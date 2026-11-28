@@ -740,6 +740,10 @@ score_pocket(s, Float:size, Float:need)
 	// (every way out held, none built: not much of a Base Builder base)
 	if (held == g_ON)
 		score += 3.0
+	// (nor one whose only wall is its doorway: the door takes it all and nothing gets built -
+	// bb_aztec's best pockets were a single 24-50 unit doorway, 0 blocks a round)
+	else if (wall < DOOR_W + 3.0 * CELL)
+		score += 6.0
 
 	new Float:c[3]
 	pocket_center(c)
@@ -2520,10 +2524,22 @@ pick_class(id, bool:door)
 	}
 	if (want != C_BUILDER)
 		bb_bot_unlock(id, want)
-	if (bb_bot_class(id, want, class_level(id, want)))
+	new bool:got = bb_bot_class(id, want, class_level(id, want)) != 0
+	if (got)
 	{
 		g_Class[id] = want
 		g_ClassDoor[id] = door
+	}
+	if (get_pcvar_num(g_pDebug))
+	{
+		new owned
+		for (new c = C_BUILDER; c <= C_MINER; c++)
+			if (owns_class(id, c))
+				owned++
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		dbg("class %s (skill %d, role %d): owns %d, picked %d level %d%s%s", name, people_get_safe(id, "skill"), people_get_safe(id, "role"),
+			owned, want, class_level(id, want), door ? " (door)" : "", got ? "" : " REFUSED")
 	}
 	return g_Class[id]
 }
@@ -2800,7 +2816,9 @@ buy(id, item, cost)
 {
 	if (!g_Shop || bb_get_nugget(id) < cost + 150)
 		return 0
-	return bb_bot_buy(id, item)
+	new had = bb_get_nugget(id), r = bb_bot_buy(id, item)
+	dbg("%d: shop item %d (%d nuggets before, %d after)%s", id, item, had, bb_get_nugget(id), r ? "" : " refused")
+	return r
 }
 
 // A gap along an opening's wall a zombie gets through: its first cell (none: -1; an opening
@@ -2946,4 +2964,10 @@ public cmd_info()
 			g_Act[g_BotBase[id]], g_DoorHold[id] ? " (door)" : "", g_Sealer[g_BotBase[id]] == id ? " (sealer)" : "", g_Class[id], g_Quota[id], g_Placed[id])
 	}
 	return PLUGIN_HANDLED
+}
+
+// gm_people's value, -1 without it (for the debug log)
+people_get_safe(id, const key[])
+{
+	return LibraryExists("gm_people", LibType_Library) ? people_get(id, key) : -1
 }
