@@ -1734,6 +1734,9 @@ pick_door_holders()
 {
 	new bots[32]
 	new nb = human_bots(bots)
+	// (all cleared first: cleared inside the loop, the second base's pass undid the first's picks)
+	for (new i = 0; i < nb; i++)
+		g_DoorHold[bots[i]] = false
 	for (new s = 0; s < g_ActN; s++)
 	{
 		g_DoorBots[s] = 0
@@ -1743,7 +1746,6 @@ pick_door_holders()
 		for (new i = 0; i < nb; i++)
 		{
 			new id = bots[i]
-			g_DoorHold[id] = false
 			if (g_BotBase[id] != s)
 				continue
 			list[n] = id
