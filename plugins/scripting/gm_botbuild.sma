@@ -28,7 +28,9 @@
 	  - each base has a sealer, its best builder: it stays at the walls, takes the blocks the
 	    others fetch from them at the base and puts them in; the others fetch (a worker the
 	    opening that needs most, a helper the one a teammate is working on), the free block
-	    that's quickest to fetch and carry there, walks to it (gm_botnav), takes it when it
+	    that's quickest to fetch and carry there - only one with a place left along that wall
+	    (the door, what's up and what teammates are bringing kept out of it; a short gap
+	    between wall that's up takes a thin block stood in front of it) - walks to it (gm_botnav), takes it when it
 	    sees any face of it from close by, and carries it in front of it into the base
 	    (through the door when it's outside) - held the way Base Builder holds a block someone
 	    is moving (its own, see-through, not solid). Every block a bot puts in is its own, as
@@ -36,7 +38,8 @@
 	  - at the opening the block is turned first when that lies it much longer along the wall
 	    (Base Builder's rotate key: only blocks the map's set-up gives turned twins), put in
 	    the lowest place along the wall, a little off for the sloppy ones, and let go of where
-	    it is when nobody stands there
+	    it is when nobody stands there - never in the door's gap (one dropped there goes
+	    back where it came from)
 	  - fewer wasted trips: a block that can't be carried in is tried another way, put in from
 	    close by, or left where it is still its own to come back for; one for a wall that
 	    filled meanwhile goes to the nearest that didn't
@@ -65,8 +68,9 @@
 	    them, the nearest with a frost grenade freezes the hole (ls_bot throw, urgent); zombies
 	    piling into the door are frozen by a holder who has one; clear again, back to the spots
 	  - each builder takes a class for its job (Base Builder's classes, bb_bot_class), uses
-	    its power when it makes sense ("moc") and shops when the fight starts (bb_bot_buy,
-	    its own nuggets): a frost grenade first, kept for a breach; zombies shop for health.
+	    its power when it makes sense ("moc") and shops when the fight starts and now and then
+	    after (bb_bot_buy, its own nuggets, no reserve kept: once it can afford it, as people
+	    do): a frost grenade first, kept for a breach; zombies shop for health.
 	    (This Base Builder's blocks don't break, so there's nothing for anyone to repair)
 	  - each zombie bot goes for an opening: mostly the weakest (a gap, the door, a low wall),
 	    some the nearest, and packs up at it; at a wall it can't get through it hacks at it
@@ -213,6 +217,9 @@ new g_Style[33], g_Quota[33], g_Task[33], g_TBlk[33], g_TOp[33], g_TLeg[33]
 new Float:g_TUntil[33], Float:g_TAt[33], Float:g_NextJob[33], Float:g_Jit[33]
 new Float:g_TWork[33][3], Float:g_TDoor[33][3]
 new Float:g_PFrom[33][3], Float:g_PTo[33][3]
+new Float:g_PlanS[33], Float:g_PlanA[33]               // where along its opening the block it's bringing goes, and how long it is
+new g_Bought[33]                                       // shop items bought this round (bits)
+new bool:g_SlotFront                                   // find_slot's last place is in front of the wall (a gap shorter than the block)
 new Float:g_GapAt
 new g_ZTarget[33], Float:g_ZUntil[33], bool:g_ZBash[33], Float:g_ZAt[33][3]
 new bool:g_Told[33]
@@ -303,6 +310,8 @@ reset_bot(id)
 	g_Retry[id] = 0
 	g_Placed[id] = 0
 	g_FellBack[id] = false
+	g_Bought[id] = 0
+	g_PlanS[id] = g_PlanA[id] = 0.0
 }
 
 stock dbg(const fmt[], any:...)
@@ -1138,6 +1147,7 @@ public bb_start_release()
 		else if (!g_Told[id])
 			task_defend(id)
 		// (the shop opens with the fight: what each would get, a moment apart)
+		remove_task(id + TASK_SHOP)
 		set_task(random_float(1.0, 6.0), "task_shop", id + TASK_SHOP)
 	}
 }
@@ -1154,6 +1164,8 @@ public bb_spawned(id, first)
 		give_up(id, false)
 	g_Task[id] = T_NONE
 	g_DoorHold[id] = false
+	// (what it had bought died with it)
+	g_Bought[id] = 0
 	if (!g_Brain)
 		return
 	// (its goals from before are off too: Base Builder swaps the teams, and a builder's defend
@@ -1165,6 +1177,7 @@ public bb_spawned(id, first)
 		if (bb_game())
 		{
 			zombie_spawned(id)
+			remove_task(id + TASK_SHOP)
 			set_task(random_float(1.0, 4.0), "task_shop", id + TASK_SHOP)
 		}
 	}
@@ -1382,22 +1395,26 @@ pick_job(id, Float:now)
 			}
 		}
 	}
+	// (each opening's worth now: a worker the one needing most, near the end a gap first)
+	new Float:val[MAX_OPEN]
+	for (new o = 0; o < g_OpN[k]; o++)
+	{
+		val[o] = -1.0
+		new need = op_need(o)
+		if (!need || (outer && g_OpInner[k][o]))
+			continue
+		val[o] = float(need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
+		if (late && op_gap(o, 0) >= 0)
+			val[o] += 6.0
+	}
 	if (best < 0)
 	{
 		for (new o = 0; o < g_OpN[k]; o++)
-		{
-			new need = op_need(o)
-			if (!need || (outer && g_OpInner[k][o]))
-				continue
-			new Float:val = float(need) / float(1 + g_Workers[g_S][o]) + random_float(0.0, 2.0)
-			if (late && op_gap(o, 0) >= 0)
-				val += 6.0
-			if (val > bestVal)
+			if (val[o] > bestVal)
 			{
-				bestVal = val
+				bestVal = val[o]
 				best = o
 			}
-		}
 	}
 	if (best < 0)
 	{
@@ -1412,50 +1429,91 @@ pick_job(id, Float:now)
 		return
 	}
 	// the block: quickest to fetch and carry there (one of the few quickest); free, or one of its
-	// own it left somewhere; the sealer looks near the base first
-	new Float:target[3]
-	op_point(best, op_mid(best), 0.0, target)
-	new pick[3] = { -1, -1, -1 }, Float:cost[3] = { 999999.0, 999999.0, 999999.0 }
-	new Float:c[3]
-	for (new b = 0; b < g_BN; b++)
+	// own it left somewhere; the sealer looks near the base first. Only one with a place left
+	// along that wall - the door, what's up and what teammates are bringing kept out of it -
+	// else the next opening (nobody fetches a block with nowhere to put it)
+	new b = -1, Float:slotS, Float:slotBase, Float:bcost
+	for (new tries = 0; tries < MAX_OPEN && best >= 0 && b < 0; tries++)
 	{
-		if (g_BState[b] != B_FREE || !pev_valid(g_BEnt[b]) || pev(g_BEnt[b], pev_iuser3) || !block_fits(b, best))
-			continue
-		new owner = pev(g_BEnt[b], pev_iuser1)
-		if (owner && owner != id)
-			continue
-		block_center(b, c)
-		new Float:v = dist2d(me, g_BFetch[b]) + dist2d(c, target) * (sealer ? 2.0 : 1.2)
-		for (new i = 0; i < 3; i++)
+		new Float:target[3]
+		op_point(best, op_mid(best), 0.0, target)
+		// (only blocks with a place along it - a short one for a short gap: worked out once per
+		// length, the blocks come in a few sizes)
+		new pick[6] = { -1, -1, -1, -1, -1, -1 }, Float:cost[6] = { 999999.0, 999999.0, 999999.0, 999999.0, 999999.0, 999999.0 }
+		new Float:lens[8], bool:lensOk[8], nl
+		new Float:c[3]
+		for (new bb = 0; bb < g_BN; bb++)
 		{
-			if (v < cost[i])
+			if (g_BState[bb] != B_FREE || !pev_valid(g_BEnt[bb]) || pev(g_BEnt[bb], pev_iuser3) || !block_fits(bb, best))
+				continue
+			new owner = pev(g_BEnt[bb], pev_iuser1)
+			if (owner && owner != id)
+				continue
+			new Float:len = turn_along(bb, best), li = -1
+			for (new q = 0; q < nl && li < 0; q++)
+				if (floatabs(lens[q] - len) < 1.0)
+					li = q
+			if (li < 0)
 			{
-				for (new j = 2; j > i; j--)
+				new Float:ts, Float:tb
+				li = nl < sizeof lens ? nl++ : sizeof lens - 1
+				lens[li] = len
+				lensOk[li] = find_slot(id, bb, best, ts, tb)
+			}
+			if (!lensOk[li])
+				continue
+			block_center(bb, c)
+			new Float:v = dist2d(me, g_BFetch[bb]) + dist2d(c, target) * (sealer ? 2.0 : 1.2)
+			for (new i = 0; i < 6; i++)
+			{
+				if (v < cost[i])
 				{
-					cost[j] = cost[j - 1]
-					pick[j] = pick[j - 1]
+					for (new j = 5; j > i; j--)
+					{
+						cost[j] = cost[j - 1]
+						pick[j] = pick[j - 1]
+					}
+					cost[i] = v
+					pick[i] = bb
+					break
 				}
-				cost[i] = v
-				pick[i] = b
-				break
 			}
 		}
+		// (late, or the careful sealer, the quickest; else one of the few quickest)
+		new nok = pick[2] >= 0 ? 3 : pick[1] >= 0 ? 2 : pick[0] >= 0 ? 1 : 0
+		if (nok)
+		{
+			new i = (late || sealer) ? 0 : random(nok)
+			find_slot(id, pick[i], best, slotS, slotBase)
+			b = pick[i]
+			bcost = cost[i]
+			break
+		}
+		dbg("%d: no block with a place at opening %d (%d needing)", id, best, op_need(best))
+		// (none: the next opening by worth)
+		val[best] = -1.0
+		best = -1
+		bestVal = 0.0
+		for (new o = 0; o < g_OpN[k]; o++)
+			if (val[o] > bestVal)
+			{
+				bestVal = val[o]
+				best = o
+			}
 	}
-	new n = pick[2] >= 0 ? 3 : pick[1] >= 0 ? 2 : pick[0] >= 0 ? 1 : 0
-	// (late, or the careful sealer: the quickest; else one of the few quickest)
-	new i = (late || sealer) ? 0 : random(max(n, 1))
-	if (!n)
+	if (b < 0)
 	{
 		loiter(id)
 		return
 	}
-	new b = pick[i]
 	// (too far to get there and back in time: not worth it)
-	if (cost[i] / 230.0 + 6.0 > g_BuildEnd - now)
+	if (bcost / 230.0 + 6.0 > g_BuildEnd - now)
 	{
 		loiter(id)
 		return
 	}
+	g_PlanS[id] = slotS
+	g_PlanA[id] = turn_along(b, best)
 	g_BState[b] = B_TAKEN
 	g_BBy[b] = id
 	g_TBlk[id] = b
@@ -1751,22 +1809,159 @@ carry_tick(id, Float:now)
 // The lowest place along the opening's wall a block this long fits (never over the door), next
 // to what's built (a wall closes up from its sides, rather than blocks spread along it); a
 // fetcher by the base's sealer hands it the block instead
+// Where along an opening a block goes - turned the way it'd be put in - as a careful player
+// sees it: on what's there, beside the wall's end or the door's frame, never in the door, and
+// not where a teammate is already bringing one (false: nowhere left for it)
+bool:find_slot(id, b, o, &Float:bestS, &Float:bestBase)
+{
+	new k = g_Act[g_S]
+	new r = best_turn(b, o)
+	if (r < 0)
+		return false
+	new axis = g_OpAxis[k][o]
+	new Float:along = g_BTurn[b][r][axis == 0 ? 0 : 1]
+	new Float:width = g_OpA1[k][o] - g_OpA0[k][o]
+	new cells = g_Cells[g_S][o]
+	// (the wall as it'll be: the cells a teammate's block is on its way to count as full)
+	new Float:h[CELLS]
+	for (new c = 0; c < cells; c++)
+		h[c] = g_H[g_S][o][c]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (p == id || g_TOp[p] != o || g_BotBase[p] != g_S || (g_Task[p] != T_FETCH && g_Task[p] != T_CARRY))
+			continue
+		for (new c = 0; c < cells; c++)
+		{
+			new Float:c0 = c * CELL
+			if (h[c] >= 0.0 && c0 + CELL > g_PlanS[p] + 2.0 && c0 < g_PlanS[p] + g_PlanA[p] - 2.0)
+				h[c] = g_OpTop[k][o]
+		}
+	}
+	// the door, as a stretch along the opening
+	new Float:d0 = 99999.0, Float:d1 = -99999.0
+	for (new c = 0; c < cells; c++)
+		if (h[c] < 0.0)
+		{
+			d0 = floatmin(d0, c * CELL)
+			d1 = floatmax(d1, (c + 1) * CELL)
+		}
+	new Float:bestScore = 999999.0
+	for (new i = 0; i <= cells; i++)
+	{
+		// (each cell's start, and the block put flush with the far end)
+		new Float:st = i < cells ? i * CELL : width - along
+		if (st + along > d0 && st < d1)
+			continue
+		new Float:base = 0.0, covered, needing
+		for (new c = 0; c < cells; c++)
+		{
+			new Float:c0 = c * CELL
+			if (c0 < st - 2.0 || c0 + CELL > st + along + 2.0)
+				continue
+			covered++
+			base = floatmax(base, h[c])
+			if (h[c] < g_OpTop[k][o])
+				needing++
+		}
+		if (!covered || !needing || base >= g_OpTop[k][o])
+			continue
+		new Float:score = base * 2.0 - needing * 4.0 + (covered - needing) * 10.0
+		// (beside the wall's end, the door's frame or a block already at this height: the wall
+		// grows from there)
+		new l = floatround(st / CELL, floatround_floor) - 1, rr = floatround((st + along) / CELL, floatround_ceil)
+		new bool:leftOk = st <= 4.0 || (l >= 0 && l < cells && (h[l] < 0.0 || h[l] > base + 8.0))
+		new bool:rightOk = st + along >= width - 4.0 || (rr >= 0 && rr < cells && (h[rr] < 0.0 || h[rr] > base + 8.0))
+		if (leftOk || rightOk)
+			score -= 8.0
+		if (leftOk && rightOk)
+			score -= 4.0
+		if (score < bestScore)
+		{
+			bestScore = score
+			bestS = st
+			bestBase = base
+		}
+	}
+	g_SlotFront = false
+	if (bestScore < 999999.0)
+		return true
+	// a gap shorter than the block, between wall that's up: the block in front of it, on the floor,
+	// over the gap and the wall either side (as people stop a hole they can't fit a block into)
+	// (a thin one only: the wall check's box runs 48 out from the line, and a block further out
+	// than that isn't in the way of it)
+	new bool:found
+	for (new c = 0; c < cells && g_BTurn[b][r][axis == 0 ? 1 : 0] <= 44.0; )
+	{
+		if (h[c] < 0.0 || h[c] >= g_OpTop[k][o])
+		{
+			c++
+			continue
+		}
+		new e = c
+		while (e + 1 < cells && h[e + 1] >= 0.0 && h[e + 1] < g_OpTop[k][o])
+			e++
+		new Float:g0 = c * CELL, Float:g1 = (e + 1) * CELL
+		if (g1 - g0 <= along)
+		{
+			new Float:st = floatclamp((g0 + g1) * 0.5 - along * 0.5, 0.0, floatmax(0.0, width - along))
+			if (!(st + along > d0 && st < d1) && st <= g0 + 2.0 && st + along >= g1 - 2.0)
+			{
+				bestS = st
+				bestBase = 0.0
+				found = true
+				break
+			}
+		}
+		c = e + 1
+	}
+	g_SlotFront = found
+	return found
+}
+
+// How long a block lies along an opening, turned the way it'd go in
+Float:turn_along(b, o)
+{
+	new r = best_turn(b, o)
+	return r < 0 ? 0.0 : g_BTurn[b][r][g_OpAxis[g_Act[g_S]][o] == 0 ? 0 : 1]
+}
+
+// A block lying in or right by the door's gap (dropped there, it shuts the builders out)
+bool:blocks_door(b)
+{
+	new o = g_DoorOp[g_S]
+	if (o < 0 || !pev_valid(g_BEnt[b]))
+		return false
+	new k = g_Act[g_S]
+	new Float:c[3]
+	block_center(b, c)
+	if (floatabs(c[2] - (g_OpZ[k][o] + g_BSize[b][2] * 0.5)) > 96.0)
+		return false
+	new axis = g_OpAxis[k][o]
+	new Float:along = axis == 0 ? c[0] : c[1]
+	new Float:across = ((axis == 0 ? c[1] : c[0]) - g_OpLine[k][o]) * g_OpIn[k][o]
+	new Float:ha = g_BSize[b][axis == 0 ? 0 : 1] * 0.5, Float:hd = g_BSize[b][axis == 0 ? 1 : 0] * 0.5
+	new Float:mid = door_mid()
+	return along + ha > mid - DOOR_W * 0.5 - 12.0 && along - ha < mid + DOOR_W * 0.5 + 12.0
+		&& across + hd > -120.0 && across - hd < 140.0
+}
+
 start_place(id)
 {
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
 	botnav_stop(id)
 	if (hand_over(id))
 		return
-	if (!op_need(o))
+	new Float:bestS, Float:bestBase
+	if (!op_need(o) || !find_slot(id, b, o, bestS, bestBase))
 	{
-		// (filled up meanwhile: another opening that needs it - the nearest - or the inner layer
-		// once the walls are up; else it stays here, still its own)
-		new other = -1, Float:near = 999999.0, Float:me[3], Float:p[3]
+		// (filled up meanwhile: another opening with a place for it - the nearest - or the inner
+		// layer once the walls are up; else it goes back where it came from)
+		new other = -1, Float:near = 999999.0, Float:me[3], Float:p[3], Float:ts, Float:tb, Float:otherS
 		new bool:outer = !outer_done()
 		pev(id, pev_origin, me)
 		for (new q = 0; q < g_OpN[k]; q++)
 		{
-			if (!op_need(q) || !block_fits(b, q) || (outer && g_OpInner[k][q]))
+			if (q == o || !op_need(q) || (outer && g_OpInner[k][q]) || !find_slot(id, b, q, ts, tb))
 				continue
 			op_point(q, op_mid(q), 0.0, p)
 			new Float:d = dist2d(me, p)
@@ -1774,6 +1969,7 @@ start_place(id)
 			{
 				near = d
 				other = q
+				otherS = ts
 			}
 		}
 		if (other < 0)
@@ -1786,10 +1982,12 @@ start_place(id)
 		g_Workers[g_S][o]--
 		g_Workers[g_S][other]++
 		g_TOp[id] = other
+		g_PlanS[id] = otherS
+		g_PlanA[id] = turn_along(b, other)
 		plan_carry(id, b)
 		return
 	}
-	// (turned to lie along the wall first, the rotate key pressed once or twice)
+	// (then turned to lie along the wall, the rotate key pressed once or twice)
 	new turns = best_turn(b, o)
 	if (turns > 0)
 	{
@@ -1800,7 +1998,6 @@ start_place(id)
 	}
 	new axis = g_OpAxis[k][o]
 	new Float:along = g_BSize[b][axis == 0 ? 0 : 1], Float:depth = g_BSize[b][axis == 0 ? 1 : 0], Float:tall = g_BSize[b][2]
-	new Float:width = g_OpA1[k][o] - g_OpA0[k][o]
 	new cells = g_Cells[g_S][o]
 	// the door, as a stretch along the opening
 	new Float:d0 = 99999.0, Float:d1 = -99999.0
@@ -1810,51 +2007,6 @@ start_place(id)
 			d0 = floatmin(d0, c * CELL)
 			d1 = floatmax(d1, (c + 1) * CELL)
 		}
-	new Float:bestS = 0.0, Float:bestBase = 0.0, Float:bestScore = 999999.0
-	for (new i = 0; i <= cells; i++)
-	{
-		// (each cell's start, and the block put flush with the far end)
-		new Float:s = i < cells ? i * CELL : width - along
-		if (s + along > d0 && s < d1)
-			continue
-		new Float:base = 0.0, covered, needing
-		for (new c = 0; c < cells; c++)
-		{
-			new Float:c0 = c * CELL
-			if (c0 < s - 2.0 || c0 + CELL > s + along + 2.0)
-				continue
-			covered++
-			base = floatmax(base, g_H[g_S][o][c])
-			if (g_H[g_S][o][c] < g_OpTop[k][o])
-				needing++
-		}
-		if (!covered || !needing || base >= g_OpTop[k][o])
-			continue
-		new Float:score = base * 2.0 - needing * 4.0 + (covered - needing) * 10.0
-		// (beside the wall's end, the door's frame or a block already at this height: the wall
-		// grows from there)
-		new l = floatround(s / CELL, floatround_floor) - 1, r = floatround((s + along) / CELL, floatround_ceil)
-		new bool:leftOk = s <= 4.0 || (l >= 0 && l < cells && (g_H[g_S][o][l] < 0.0 || g_H[g_S][o][l] > base + 8.0))
-		new bool:rightOk = s + along >= width - 4.0 || (r >= 0 && r < cells && (g_H[g_S][o][r] < 0.0 || g_H[g_S][o][r] > base + 8.0))
-		if (leftOk || rightOk)
-			score -= 8.0
-		if (leftOk && rightOk)
-			score -= 4.0
-		if (score < bestScore)
-		{
-			bestScore = score
-			bestS = s
-			bestBase = base
-		}
-	}
-	if (bestScore >= 999999.0)
-	{
-		// (no place along it this block fits without covering the door)
-		g_Stat[ST_FULL]++
-		drop_stray(id)
-		give_up(id, false)
-		return
-	}
 	// sloppy hands
 	new Float:j = g_Jit[id]
 	new Float:s = bestS + random_float(-j, j)
@@ -1866,8 +2018,12 @@ start_place(id)
 		else
 			s = floatmax(s, d1)
 	}
-	// (the outer wall on the line, outside it; the inner layer right behind it)
+	// (the outer wall on the line, outside it; the inner layer right behind it; a block stopping
+	// a short gap a block's depth further out - or in, for the inner layer)
+	new bool:front = g_SlotFront
 	new Float:across = (g_OpInner[k][o] ? depth * 0.5 + 1.0 : -depth * 0.5) + random_float(-j, j) * 0.5
+	if (front)
+		across += g_OpInner[k][o] ? depth : -depth
 	new Float:z = g_OpZ[k][o] + bestBase + random_float(0.0, j * 0.5) + tall * 0.5
 	new Float:to[3]
 	op_point(o, g_OpA0[k][o] + s + along * 0.5, across, to)
@@ -1878,7 +2034,7 @@ start_place(id)
 		new Float:c0 = c * CELL
 		if (c0 < s - 1.0 || c0 + CELL > s + along + 1.0 || g_H[g_S][o][c] < 0.0)
 			continue
-		if (z - tall * 0.5 - g_OpZ[k][o] <= g_H[g_S][o][c] + 4.0)
+		if (front || z - tall * 0.5 - g_OpZ[k][o] <= g_H[g_S][o][c] + 4.0)
 			g_H[g_S][o][c] = floatmax(g_H[g_S][o][c], z + tall * 0.5 - g_OpZ[k][o])
 	}
 	block_center(b, g_PFrom[id])
@@ -1916,6 +2072,9 @@ bool:hand_over(id)
 	g_BBy[b] = sl
 	g_TBlk[sl] = b
 	g_TOp[sl] = o
+	// (the place it was bringing it to is the sealer's now)
+	g_PlanS[sl] = o == g_TOp[id] ? g_PlanS[id] : 0.0
+	g_PlanA[sl] = o == g_TOp[id] ? g_PlanA[id] : 0.0
 	g_Task[sl] = T_CARRY
 	g_TAt[sl] = now
 	g_TUntil[sl] = now + 10.0
@@ -2043,7 +2202,7 @@ drop_block(id, bool:here)
 		lo[i] = c[i] - g_BSize[b][i] * 0.5 - 2.0
 		hi[i] = c[i] + g_BSize[b][i] * 0.5 + 2.0
 	}
-	if (here && !box_taken(lo, hi))
+	if (here && !box_taken(lo, hi) && !blocks_door(b))
 	{
 		settle(b, id)
 		g_BState[b] = B_PLACED
@@ -2073,7 +2232,7 @@ drop_stray(id)
 		lo[i] = c[i] - g_BSize[b][i] * 0.5 - 2.0
 		hi[i] = c[i] + g_BSize[b][i] * 0.5 + 2.0
 	}
-	if (box_taken(lo, hi) || !fetch_spot(b))
+	if (box_taken(lo, hi) || blocks_door(b) || !fetch_spot(b))
 	{
 		drop_block(id, false)
 		return
@@ -2782,14 +2941,16 @@ bool:zombie_near(id, const Float:me[3], Float:range, bool:seen)
 	return false
 }
 
-// Shopping when the fight starts, as players do: the door's guns more damage and no recoil,
-// the others a frost or fire grenade; zombies more health and regeneration; never all their
-// nuggets (some keep them for later), a reserve kept
+// Shopping when the fight starts and now and then after, as players do once they have the
+// nuggets: the door's guns more damage and no recoil, the others a frost or fire grenade;
+// zombies more health and regeneration (some keep their nuggets for later)
 public task_shop(taskid)
 {
 	new id = taskid - TASK_SHOP
 	if (!g_Shop || !is_user_alive(id) || !is_user_bot(id) || !bb_game())
 		return
+	// (looked at again now and then through the fight, as people do once they've the nuggets)
+	set_task(random_float(20.0, 35.0), "task_shop", taskid)
 	if (random_num(1, 100) <= 25)
 		return
 	if (get_user_team(id) == USER_HUMAN)
@@ -2814,12 +2975,15 @@ public task_shop(taskid)
 	}
 }
 
-// One item from the bot's team's shop, if it has the nuggets and a reserve after
+// One item from the bot's team's shop, if it has the nuggets (the shop's own price and checks
+// decide); each once a life but the health
 buy(id, item, cost)
 {
-	if (!g_Shop || bb_get_nugget(id) < cost + 150)
+	if (!g_Shop || bb_get_nugget(id) < cost || (item && (g_Bought[id] & (1 << item))))
 		return 0
 	new had = bb_get_nugget(id), r = bb_bot_buy(id, item)
+	if (r)
+		g_Bought[id] |= 1 << item
 	dbg("%d: shop item %d (%d nuggets before, %d after)%s", id, item, had, bb_get_nugget(id), r ? "" : " refused")
 	return r
 }
