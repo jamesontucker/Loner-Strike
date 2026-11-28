@@ -564,6 +564,55 @@ registered. Creatures target bots as players (§6.2).
 | `flee` | new: maximise `.lsv` cover, break line of sight, hide (hints first) | hunted survivors, outgunned BR bots, hurt PMCs |
 | `meeting` | stand still, talk via botchat, vote | Traitor |
 
+### 4.3.1 Base Builder (gm_botbuild + `ls_mode wall`)
+
+Base Builder (TURBO) is no longer a steered mode: `gm_botbuild` builds, the brain plays the rest.
+
+- **The base**, once a map from the nav mesh (gm_botnav, new natives `botnav_area_box` and
+  `botnav_area_link`): pockets grown from ~300 seed areas, each step taking the area that leaves
+  the fewest ways out, never on the zombies' side of the barrier or over a huge open area. Each
+  way out is an opening where two areas meet, trimmed to the walls by traces; one a block can't
+  close (a drop, a ledge, wider than 512) is held instead. The three best pockets (openings,
+  widths, distance from the builders' spawn and from the zombies, room for the team) are kept;
+  a round takes the best one 60 % of the time. With `gm_botbuild_split` (6) human bots or more,
+  a second base (the best other one, 500+ units away) is built too, the bots dealt out half each.
+- **Building.** One walled opening keeps a 52-unit door in its middle: TURBO puts every
+  builder back at the spawn when prep starts and no block moves after the build time, so the
+  way back in must stay open. Each human bot is a worker (4-7 blocks), helper (2-4, joins the
+  opening a teammate works on) or lazy (0-2, then hangs about in the base); it fetches the
+  quickest free block (gm_botnav), takes it when it sees it from close by, carries it in front of
+  it (BB's look: owner set, see-through, not solid), through the door when outside, and puts it
+  in the lowest place along the wall, a few units off by how sloppy it is. A block with turned
+  shapes (TURBO's rotate key: only where the map's clone set-up links a block to turned twins,
+  `pev_team`) is turned first when that lies it clearly longer along the wall.
+  Stuck or taken blocks are given up; carrying stops 1.5 s before the build ends.
+- **The brain** (`ls_mode wall <ent> <until> [team]`, `ls_mode_ver` 5): at prep, every owned
+  block (people's bases too) is a wall. A wall doesn't shut nav areas (the room next to it stays
+  walkable): it shuts the opening between two areas only where the blocks fill it from step to
+  jump height with no 36-unit gap, and paths through that opening go through the gap. So
+  builders stay in, zombies path to the door and gaps, and a sealed base leaves zombies at the
+  closest spot outside.
+- **The door** is a defended entrance: it can't be closed (nothing moves after the build time,
+  and teleporting builders in isn't what people can do), so each base's best builders (kills,
+  deaths, a little luck; a third of them, 1-3) hold it from 80-140 units behind, `defend` prio 90.
+- **The fight.** The others get `defend` goals behind the other openings (held ones and gaps
+  first). Zombies (role `zombie`) get a `go_hold` every 6-12 s at an opening of either base: the
+  weakest 65 % (a gap, a held opening, the door - weaker the fewer hold it - the lowest wall),
+  the nearest 35 %, aimed inside when there's a way in, outside when not; at a wall they can't
+  pass they slash at it and jump now and then (TURBO's blocks take no damage). Infected builders
+  come back as zombies and play as zombies.
+- **Classes and the shop** (Loner-Strike's Base Builder natives `bb_bot_class`, `bb_bot_buy`:
+  the menus' own effects, prices and limits). At prep each builder takes a class for its job,
+  mostly keeping last round's: the door Aimer / Deadman / Bulldozer / Hunter, one Healer a base,
+  the walls casters and stations, the lazy the plain builder or the miner (never the Seeker: its
+  rocket takes over the view). Powers (`moc`) when they make sense: the Healer when someone near
+  is hurt, traps and stations a few seconds into the fight or with zombies near, the rest at a
+  zombie in sight. At release they shop with their own nuggets, keeping 150 back, a quarter not
+  at all: the door more damage and no recoil, the others a frost or fire grenade, +50 HP when low;
+  zombies +1000 HP for the round, sometimes regeneration.
+- Limits: blocks without turned twins aren't turned; no human players' bases helped; a map
+  without a nav mesh plays as before (bots don't build). `gm_botbuild_info` shows the bases.
+
 ### 4.4 Traitor: suspicion and personalities
 
 `suspicion[player]` (0..1, decaying) per bot. The kit sends `ls_mode evidence` lines with the event's

@@ -62,7 +62,7 @@ const FEW_KILLS: [&str; 5] = ["kreedz", "soccerjam", "basebuilder", "hns", "deat
 const WORLD_DEATHS_OK: [&str; 3] = ["deathrun", "kreedz", "surf"];
 const STILL_OK: [&str; 3] = ["basebuilder", "hns", "kreedz"];
 /// Modes whose own plugin drives the bots (bot_ls_fight 0): no map knowledge by design.
-const NO_FIGHT: [&str; 8] = ["basebuilder", "deathrun", "hns", "kreedz", "soccerjam", "surf", "zombie", "zp5"];
+const NO_FIGHT: [&str; 7] = ["deathrun", "hns", "kreedz", "soccerjam", "surf", "zombie", "zp5"];
 
 // ---- the report ----------------------------------------------------------------------------
 

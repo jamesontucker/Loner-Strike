@@ -455,6 +455,46 @@ public plugin_natives(){
 	register_native("bb_get_user_id", 	"return_getUserId",1);
 	register_native("bb_get_login", 		"playerLogged",1);
 	register_native("bb_get_fps", 		"return_get_fps",1);
+	// Loner-Strike: bots can't use menus - gm_botbuild picks their class and shops for them
+	register_native("bb_bot_class", 		"return_botClass",1);
+	register_native("bb_bot_buy", 		"return_botBuy",1);
+	register_native("bb_bot_unlock", 	"return_botUnlock",1);
+}
+// Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
+// at the next spawn after that); its level raised to "level" (what the bot's persona has
+// played, within the class's max) when its saved level is lower
+public return_botClass(id, class, level){
+	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
+	if(!hasClassHuman(id, class)) return 0;
+	level = clamp(level, 1, MAXLVLCLASS);
+	if(userHumanLevel[id][class] < level) userHumanLevel[id][class] = level;
+	userNewClassHuman[id] = class;
+	if(get_user_team(id) == USER_HUMAN && (buildTime || prepTime)){
+		userClassHuman[id] = class;
+		setHumanClass(id);
+	}
+	return 1;
+}
+// Loner-Strike: a class a bot has bought - bots can't open the buy menu, so gm_botbuild says which
+// ones the bot's persona has bought over its time on the server (a newcomer few, a regular most)
+public return_botUnlock(id, class){
+	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
+	addClassHuman(id, class);
+	return 1;
+}
+// Loner-Strike: a bot buys from its team's shop as the shop menu would (same price, limits
+// and checks); 1 when it bought it
+public return_botBuy(id, item){
+	if(!is_user_alive(id) || !is_user_bot(id)) return 0;
+	new before = userNugget[id];
+	if(get_user_team(id) == USER_HUMAN){
+		if(item < 0 || item >= shopB_TOTAL) return 0;
+		shopBuilder_2(id, 0, item);
+	}else if(get_user_team(id) == USER_ZOMBIE){
+		if(item < 0 || item >= shopZ_TOTAL) return 0;
+		shopZombie_2(id, 0, item);
+	}
+	return userNugget[id] < before;
 }
 
 

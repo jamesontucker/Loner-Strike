@@ -28,6 +28,10 @@
 	  botnav_area_count()
 	  botnav_area(index, Float:center[3])        returns area flags | (number of exits << 8)
 	  botnav_area_at(Float:pos[3])               area under a point (-1 none)
+	  botnav_area_box(index, Float:lo[3], Float:hi[3])
+	                                             the area's extent (its corners' lowest and highest z)
+	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
+	                                             is botnav_area's exits)
 	  botnav_flood(slot, Float:origin[3])        walking distance from origin to every area (slots 0, 1)
 	  Float:botnav_flood_dist(slot, area)        -1.0 when unreachable
 	  botnav_farthest(slot, Float:out[3])        area farthest from the flood origin
@@ -158,6 +162,8 @@ public plugin_natives()
 	register_native("botnav_area_count", "n_area_count")
 	register_native("botnav_area", "n_area")
 	register_native("botnav_area_at", "n_area_at")
+	register_native("botnav_area_box", "n_area_box")
+	register_native("botnav_area_link", "n_area_link")
 	register_native("botnav_flood", "n_flood")
 	register_native("botnav_flood_dist", "n_flood_dist")
 	register_native("botnav_farthest", "n_farthest")
@@ -1442,6 +1448,27 @@ public n_area_at(plugin, params)
 	new Float:pos[3]
 	get_array_f(1, pos, 3)
 	return area_at(pos)
+}
+
+public n_area_box(plugin, params)
+{
+	new a = get_param(1)
+	if (a < 0 || a >= g_Areas)
+		return 0
+	new Float:lo[3], Float:hi[3]
+	lo[0] = g_AX0[a]; lo[1] = g_AY0[a]; lo[2] = floatmin(floatmin(g_AZ0[a], g_AZ1[a]), floatmin(g_ANeZ[a], g_ASwZ[a]))
+	hi[0] = g_AX1[a]; hi[1] = g_AY1[a]; hi[2] = floatmax(floatmax(g_AZ0[a], g_AZ1[a]), floatmax(g_ANeZ[a], g_ASwZ[a]))
+	set_array_f(2, lo, 3)
+	set_array_f(3, hi, 3)
+	return 1
+}
+
+public n_area_link(plugin, params)
+{
+	new a = get_param(1), n = get_param(2)
+	if (a < 0 || a >= g_Areas || n < 0 || n >= g_AFirst[a + 1] - g_AFirst[a])
+		return -1
+	return g_Conn[g_AFirst[a] + n]
 }
 
 public n_flood(plugin, params)

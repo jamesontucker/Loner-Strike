@@ -112,7 +112,9 @@ public addExp(id, Float:value){
 /* BRYLKI */
 public addKillNugget(id, value){
 	
-	if( !is_user_connected(id) || is_user_bot(id) || is_user_hltv(id)) return PLUGIN_CONTINUE;
+	// (Loner-Strike: bots pick up the nuggets their kills drop like anyone, and keep them - the bot
+	// brain shops with what it earned; the stock mod left bots out)
+	if( !is_user_connected(id) || is_user_hltv(id)) return PLUGIN_CONTINUE;
 	
 
 	if((userScrollNugget[id] - playedTime(id)) > 0 ) value *= 2;

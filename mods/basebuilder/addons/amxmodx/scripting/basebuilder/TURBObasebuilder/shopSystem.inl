@@ -19,7 +19,8 @@ public shopGlobalMenu(id){
 }
 public shopBuilder(id){
 	
-	if(!is_user_connected(id)) return PLUGIN_CONTINUE;
+	// (Loner-Strike: bots shop through bb_bot_buy, never the menu)
+	if(!is_user_connected(id) || is_user_bot(id)) return PLUGIN_CONTINUE;
 	
 	new gText[128];
 	format(gText, sizeof(gText), "\r[BaseBuilder]\y Sklep Budowniczych:^n^n\y%s^t^t\dPosiadasz:\r %d Brylek", symbolsCustom[SYMBOL_DR_ARROW], userNugget[id]);
@@ -255,7 +256,8 @@ public removeWeapon(id){
 }
 public shopZombie(id){
 	
-	if(!is_user_connected(id)) return PLUGIN_CONTINUE;
+	// (Loner-Strike: bots shop through bb_bot_buy, never the menu)
+	if(!is_user_connected(id) || is_user_bot(id)) return PLUGIN_CONTINUE;
 	
 	new gText[128];
 	format(gText, sizeof(gText), "\r[BaseBuilder]\y Sklep Zobmie:^n^n\y%s^t^t\dPosiadasz:\r %d Brylek",symbolsCustom[SYMBOL_DR_ARROW], userNugget[id]);
