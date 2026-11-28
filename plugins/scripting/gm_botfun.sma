@@ -247,7 +247,7 @@ public plugin_cfg()
 	g_DarkMap = contain(map, "night") != -1 || contain(map, "nite") != -1 || contain(map, "dark") != -1
 		|| contain(map, "black") != -1 || contain(map, "shadow") != -1
 	// the mode: ones a plugin steers bots through get nothing (gm_humanbots' NO_IDLE: keep
-	// the two lists alike); match mode plays like a match; buying (for drops) only where
+	// the two lists alike; basebuilder's builders are steered while they build); match mode plays like a match; buying (for drops) only where
 	// it's normal
 	new mode[32]
 	read_mode(mode, charsmax(mode))
