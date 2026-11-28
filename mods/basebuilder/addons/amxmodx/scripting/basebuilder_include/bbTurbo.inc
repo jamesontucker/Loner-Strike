@@ -172,6 +172,16 @@ native bb_get_user_id(id);
 native bb_get_login(id);
 
 /**
+	* Loner-Strike: a bot builder's class (as the class menu sets it). 1 when set.
+**/
+native bb_bot_class(id, class);
+
+/**
+	* Loner-Strike: a bot buys item from its team's shop (as the shop menu). 1 when bought.
+**/
+native bb_bot_buy(id, item);
+
+/**
 	 * Multiforward called on player spawn.
 	 *
 	 * @param id        	Player index
