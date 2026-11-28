@@ -31,8 +31,10 @@ use std::time::{Duration, Instant, UNIX_EPOCH};
 pub const LONER_INC: &str = include_str!("../../../../plugins/scripting/include/loner.inc");
 /// The game-mode components' include (gm_components), which loner.inc pulls in.
 pub const LS_COMPONENTS_INC: &str = include_str!("../../../../plugins/scripting/include/ls_components.inc");
+/// The bot API's include (gm_botapi's natives, docs/BOT-API.md).
+pub const LS_BOTS_INC: &str = include_str!("../../../../plugins/scripting/include/ls_bots.inc");
 /// The includes the app ships: shown in the include folder and handed to the compiler.
-pub const APP_INCS: &[(&str, &str)] = &[("loner.inc", LONER_INC), ("ls_components.inc", LS_COMPONENTS_INC)];
+pub const APP_INCS: &[(&str, &str)] = &[("loner.inc", LONER_INC), ("ls_components.inc", LS_COMPONENTS_INC), ("ls_bots.inc", LS_BOTS_INC)];
 
 const NO_GAME: &str = "Set up the game on this computer first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.";

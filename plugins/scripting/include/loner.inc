@@ -114,7 +114,7 @@ stock ls_optional()
 
 public ls__module_filter(const library[], LibType:type)
 {
-	return equal(library, "modekit") || equal(library, "gm_modes") || equal(library, "ls_components") ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+	return equal(library, "modekit") || equal(library, "gm_modes") || equal(library, "ls_components") || equal(library, "ls_bots") ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
 }
 
 public ls__native_filter(const name[], index, trap)
@@ -127,6 +127,9 @@ public ls__native_filter(const name[], index, trap)
 			ls__missing_native(name);
 		return PLUGIN_HANDLED;
 	}
+	/* (the bot API's, ls_bots.inc: missing without gm_botapi, a call does nothing) */
+	if (equal(name, "lsbot_", 6))
+		return PLUGIN_HANDLED;
 	return PLUGIN_CONTINUE;
 }
 
