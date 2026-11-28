@@ -15,10 +15,14 @@
 	ZP's forwards (infect, cure, last human, round start) and a check every second (respawns,
 	players joining, a class set by an admin).
 
-	Extra items: human bots buy what helps a holdout with their ammo packs - a better gun when
-	theirs is weak, then a frost and a fire grenade - only with no zombie close by, through ZP's
-	own buying (its prices and limits); a zombie badly hurt in a fight buys Zombie Madness. ZP's
-	own random bot buys stand aside while this is on (gm_zpbots_buy).
+	Extra items: human bots buy what helps a holdout with their ammo packs, in the order a good
+	player does - an unlimited clip (when the server has such an item), then a better gun when
+	theirs is weak, then a frost, then a fire grenade, and a flare on a dark map last - only with
+	no zombie close by, through ZP's own buying (its prices and limits). The packs are earned as
+	everyone earns them (ZP's damage reward: a pack per 500 damage by default), none handed out.
+	A bot close to affording the clip keeps its packs for it rather than spend them on fire. A
+	zombie badly hurt in a fight buys Zombie Madness. ZP's own random bot buys stand aside while
+	this is on (gm_zpbots_buy).
 
 	Without the brain (no ls_mode_ver 5) it does nothing but the buying.
 
@@ -29,7 +33,7 @@
 #include <fakemeta>
 
 #define PLUGIN  "GM ZP Bots"
-#define VERSION "1.0"
+#define VERSION "1.1"
 #define AUTHOR  "Loner-Strike"
 
 // ZP 4.3 (zombieplague.inc)
@@ -66,6 +70,9 @@ new const ROLE_NAMES[][] = { "-", "human", "survivor", "sniper", "zombie", "neme
 #define ITEM_FROST   "Frost Nade"
 #define ITEM_FIRE    "Napalm Nade"
 #define ITEM_MADNESS "Zombie Madness"
+#define ITEM_FLARE   "Flare"
+// (no stock ZP has an unlimited clip: the names the common add-on items go by)
+new const CLIP_ITEMS[][] = { "Unlimited Clip", "Infinite Clip", "Unlimited Ammo", "Infinite Ammo" }
 
 // the brain keeps 32 avoids at most
 #define MAX_AVOIDS 24
@@ -74,7 +81,8 @@ new g_zp, bool:g_brain
 new g_pOn, g_pBuy, g_pDebug
 new g_role[33], Float:g_leap[33], bool:g_avoid[33], g_navoid
 new g_last
-new Float:g_buyAt[33], Float:g_triedAt[33][5], bool:g_madness[33], Float:g_peak[33]
+new Float:g_buyAt[33], Float:g_triedAt[33][6], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
+new g_clipItem = -2	// the server's unlimited clip item (-1 none, -2 not looked up yet)
 
 #define STRONG_GUNS ((1<<CSW_M249)|(1<<CSW_SG550)|(1<<CSW_G3SG1)|(1<<CSW_AWP)|(1<<CSW_AK47)|(1<<CSW_M4A1)|(1<<CSW_AUG)|(1<<CSW_SG552))
 
@@ -142,7 +150,8 @@ public client_putinserver(id)
 	g_avoid[id] = false
 	g_madness[id] = false
 	g_buyAt[id] = 0.0
-	for (new k = 0; k < 5; k++)
+	g_clip[id] = false
+	for (new k = 0; k < 6; k++)
 		g_triedAt[id][k] = -100.0
 }
 
@@ -166,7 +175,10 @@ public ev_new_round()
 	// (a plugin's ls_mode reset all, or a mode change, turns it off: on again each round)
 	hint("zp on")
 	for (new id = 1; id <= MaxClients; id++)
+	{
 		g_madness[id] = false
+		g_clip[id] = false
+	}
 	set_task(0.5, "sync_all")
 }
 
@@ -264,6 +276,9 @@ sync(id)
 		return
 	new bool:alive = is_user_alive(id) != 0
 	new role = alive ? role_of(id) : R_HUMAN
+	// (an unlimited clip is for a life as a human)
+	if (!alive || zombie_role(role))
+		g_clip[id] = false
 	if (role != g_role[id])
 	{
 		g_role[id] = role
@@ -326,7 +341,7 @@ public sync_all()
 
 /* ---- extra items ---- */
 
-enum { BUY_GUN, BUY_FROST, BUY_FIRE, BUY_MADNESS }
+enum { BUY_GUN, BUY_FROST, BUY_FIRE, BUY_MADNESS, BUY_CLIP, BUY_FLARE }
 
 item_id(const name[])
 {
@@ -339,10 +354,9 @@ packs(id)
 }
 
 // Bought through ZP (its price, its limits, its own checks); true if it took the packs
-bool:buy(id, slot, const name[])
+bool:buy_item(id, slot, item, const name[])
 {
 	new now_packs = packs(id)
-	new item = item_id(name)
 	g_triedAt[id][slot] = get_gametime()
 	if (item < 0)
 		return false
@@ -358,6 +372,46 @@ bool:buy(id, slot, const name[])
 	if (took && get_pcvar_num(g_pDebug))
 		log_amx("bot %d bought %s", id, name)
 	return took
+}
+
+bool:buy(id, slot, const name[])
+{
+	return buy_item(id, slot, item_id(name), name)
+}
+
+// The server's unlimited clip item, if it has one (looked up once a map)
+clip_item()
+{
+	if (g_clipItem == -2)
+	{
+		g_clipItem = -1
+		for (new k = 0; k < sizeof CLIP_ITEMS && g_clipItem < 0; k++)
+			g_clipItem = item_id(CLIP_ITEMS[k])
+		if (g_clipItem < 0)
+			g_clipItem = -1
+	}
+	return g_clipItem
+}
+
+// Close to affording the clip (ZP 5.0 says its price; 4.3 doesn't): its packs kept for it
+bool:saving_for_clip(id)
+{
+	new item = clip_item()
+	if (item < 0 || g_clip[id] || g_zp != ZP_50)
+		return false
+	new cost = zp_items_get_cost(item)
+	return cost > packs(id) && packs(id) * 10 >= cost * 6
+}
+
+// A dark map (ZP's lighting a to h): a flare shows them coming
+bool:dark_map()
+{
+	new p = get_cvar_pointer("zp_lighting")
+	if (!p)
+		return false
+	new light[4]
+	get_pcvar_string(p, light, charsmax(light))
+	return light[1] == 0 && light[0] >= 'a' && light[0] <= 'h'
 }
 
 // A zombie of the other side within that far
@@ -401,13 +455,22 @@ public buy_tick()
 			// (not with a zombie close: a menu at the wrong moment gets people bitten)
 			if (zombie_near(id, 700.0, true))
 				continue
+			// (in order: the clip, a better gun, frost, fire, a flare on a dark map)
 			new bool:bought
-			if (weak_gun(id) && now - g_triedAt[id][BUY_GUN] > 20.0)
+			new clip = clip_item()
+			if (clip >= 0 && !g_clip[id] && now - g_triedAt[id][BUY_CLIP] > 15.0)
+			{
+				bought = buy_item(id, BUY_CLIP, clip, "an unlimited clip")
+				g_clip[id] = bought
+			}
+			if (!bought && weak_gun(id) && now - g_triedAt[id][BUY_GUN] > 20.0)
 				bought = buy(id, BUY_GUN, random_num(0, 2) ? ITEM_M249 : ITEM_SG550)
 			if (!bought && !has_weapon(id, CSW_FLASHBANG) && now - g_triedAt[id][BUY_FROST] > 20.0)
 				bought = buy(id, BUY_FROST, ITEM_FROST)
-			if (!bought && !has_weapon(id, CSW_HEGRENADE) && now - g_triedAt[id][BUY_FIRE] > 20.0)
+			if (!bought && !saving_for_clip(id) && !has_weapon(id, CSW_HEGRENADE) && now - g_triedAt[id][BUY_FIRE] > 20.0)
 				bought = buy(id, BUY_FIRE, ITEM_FIRE)
+			if (!bought && !saving_for_clip(id) && dark_map() && !has_weapon(id, CSW_SMOKEGRENADE) && now - g_triedAt[id][BUY_FLARE] > 30.0)
+				bought = buy(id, BUY_FLARE, ITEM_FLARE)
 			// (one at a time, a moment apart, as a person goes through the menu)
 			g_buyAt[id] = now + (bought ? random_float(3.0, 6.0) : random_float(4.0, 8.0))
 		}
