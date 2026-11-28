@@ -460,11 +460,13 @@ public plugin_natives(){
 	register_native("bb_bot_buy", 		"return_botBuy",1);
 }
 // Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
-// at the next spawn after that); a class it never played starts at level 1
-public return_botClass(id, class){
+// at the next spawn after that); its level raised to "level" (what the bot's persona has
+// played, within the class's max) when its saved level is lower
+public return_botClass(id, class, level){
 	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
 	if(!hasClassHuman(id, class)) return 0;
-	if(userHumanLevel[id][class] < 1) userHumanLevel[id][class] = 1;
+	level = clamp(level, 1, MAXLVLCLASS);
+	if(userHumanLevel[id][class] < level) userHumanLevel[id][class] = level;
 	userNewClassHuman[id] = class;
 	if(get_user_team(id) == USER_HUMAN && (buildTime || prepTime)){
 		userClassHuman[id] = class;

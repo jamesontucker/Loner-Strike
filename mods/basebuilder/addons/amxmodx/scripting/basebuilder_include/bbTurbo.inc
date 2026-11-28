@@ -172,9 +172,10 @@ native bb_get_user_id(id);
 native bb_get_login(id);
 
 /**
-	* Loner-Strike: a bot builder's class (as the class menu sets it). 1 when set.
+	* Loner-Strike: a bot builder's class (as the class menu sets it), its level raised to
+	* level (capped at the class's max) when the saved one is lower. 1 when set.
 **/
-native bb_bot_class(id, class);
+native bb_bot_class(id, class, level = 1);
 
 /**
 	* Loner-Strike: a bot buys item from its team's shop (as the shop menu). 1 when bought.

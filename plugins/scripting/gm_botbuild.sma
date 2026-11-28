@@ -100,7 +100,9 @@ native bb_prep()
 native bb_game()
 native bb_get_nugget(id)
 // (Loner-Strike's Base Builder: bots pick a class and shop without the menus)
-native bb_bot_class(id, class)
+native bb_bot_class(id, class, level = 1)
+// gm_people (optional): who the bot is - how good, and a regular or a drifter
+native people_get(id, const key[])
 native bb_bot_buy(id, item)
 
 native botnav_has_mesh()
@@ -191,6 +193,16 @@ public plugin_init()
 	register_srvcmd("gm_botbuild_info", "cmd_info")
 	for (new id = 1; id <= 32; id++)
 		g_Style[id] = -1
+}
+
+public plugin_natives()
+{
+	set_native_filter("native_filter")
+}
+
+public native_filter(const name[], index, trap)
+{
+	return (!trap && equal(name, "people_", 7)) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public plugin_precache()
@@ -1838,11 +1850,42 @@ pick_class(id, bool:door)
 			want = WALL[random(sizeof WALL)]
 		}
 	}
-	if (bb_bot_class(id, want))
+	if (bb_bot_class(id, want, class_level(id, want)))
 	{
 		g_Class[id] = want
 		g_ClassDoor[id] = door
 	}
+}
+
+// How far a bot has got with a class, by who it is (gm_people): a newbie a few levels, an
+// average player the low teens, a good one about twenty, a pro near the top; regulars, clan
+// players and admins have played more (+4), someone mostly afk less. The same person gets the
+// same level every time (from its name), each class a little different
+class_level(id, cls)
+{
+	new skill = 1, role = 1
+	if (LibraryExists("gm_people", LibType_Library))
+	{
+		new v = people_get(id, "skill")
+		if (v >= 0)
+			skill = v
+		v = people_get(id, "role")
+		if (v >= 0)
+			role = v
+	}
+	static const LO[] = { 2, 8, 15, 22 }, HI[] = { 5, 14, 22, 30 }
+	skill = clamp(skill, 0, 3)
+	new name[32], h = cls * 7919
+	get_user_name(id, name, charsmax(name))
+	for (new i = 0; name[i]; i++)
+		h = (h * 31 + name[i]) & 0xFFFFFF
+	new level = LO[skill] + h % (HI[skill] - LO[skill] + 1)
+	// (role: regular drifter admin clan afk)
+	if (role == 0 || role == 2 || role == 3)
+		level += 4
+	else if (role == 4)
+		level -= 2
+	return clamp(level, 1, 30)
 }
 
 // The class's power (Base Builder's "moc" bind), when it makes sense: the medic when someone
