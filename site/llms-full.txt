@@ -16,6 +16,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Counter-Strike 1.6 and/or Condition Zero, the Steam versions. Non-Steam copies are not supported.
 - Windows: download and open Loner-Strike; setup finds the game.
 - Mac: the Mac version of Counter-Strike can't run mods. Install Windows Steam and the game in CrossOver (paid, free trial), and Loner-Strike finds it there. With Parallels, run the Windows version of Loner-Strike inside the Windows virtual machine.
+- Linux and the Steam Deck (beta): the AppImage (any 64-bit Linux and the Steam Deck), the .deb (Ubuntu, Mint, Pop!_OS) or the .rpm (Fedora, Nobara). Works with Steam's own Counter-Strike, native or through Proton; setup finds Steam, including Flatpak and Snap. On the Steam Deck, run setup in Desktop Mode, then play in Game Mode (map two buttons to F3 and F4 for the menus). Windows Steam inside Wine, Lutris or Bottles isn't supported.
 - Everything it changes is backed up and can be removed from the app.
 
 ## Bots
@@ -114,11 +115,17 @@ Yes, on Steam: Counter-Strike 1.6, Condition Zero, or both.
 Does it work on a Mac?
 Through CrossOver (Windows Steam inside it), or with Parallels by running the Windows version in the virtual machine. Not with the Mac version of Counter-Strike.
 
+Does it work on Linux or the Steam Deck?
+Yes, in beta since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode.
+
 Windows says it protected my PC.
 That's SmartScreen, which warns about apps that aren't widely downloaded yet. Click More info, then Run anyway.
 
 Will it mess up my game?
 No. Every file it changes is backed up first, and you can remove any mode or all of it from the app.
+
+Can it get me VAC banned?
+No. The mods and bots are standard server mods (Metamod and AMX Mod X) that only run in games you host, the same way community servers have run them for 20 years. Nothing is injected into your game, and on other people's servers nothing of Loner-Strike's runs.
 
 Do my friends need it?
 No. They only need Counter-Strike; the server sends them the maps and sounds.
