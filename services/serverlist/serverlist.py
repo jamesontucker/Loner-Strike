@@ -491,6 +491,13 @@ def main():
                        apply_channel=os.environ.get("DISCORD_APPLY_CHANNEL_ID", "").strip(),
                        apply_roles=os.environ.get("DISCORD_APPLY_ROLES", "").split(","),
                        apply_privileged=os.environ.get("DISCORD_APPLY_PRIVILEGED", "moderator").split(","))
+            everyone_role = os.environ.get("DISCORD_EVERYONE_ROLE", "Spectators").strip()
+            guild = os.environ.get("DISCORD_GUILD_ID", "").strip()
+            if everyone_role and guild:
+                # the role every member has, given to newcomers every couple of minutes (everyone.py)
+                import everyone
+                threading.Thread(target=everyone.Everyone(modbot.Bot(bot_token, channel), guild, everyone_role).run,
+                                 daemon=True).start()
         if a.roles_db:
             import roles
             # POLAR_WEBHOOK_SECRET from the env file; taken out of the environment once read
