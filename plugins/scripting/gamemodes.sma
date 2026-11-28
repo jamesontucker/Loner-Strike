@@ -235,7 +235,7 @@ new const SETTINGS[][SettingData] =
 	{ "zp_nem_enabled",     "Nemesis rounds",   "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_surv_enabled",    "Survivor rounds",  "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 
-	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5",              "All Knives Pistols Deagle AWP Scout", CAT_FUN,    SC_MODE,   "w" },
+	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5 6",            "All Knives Pistols Deagle AWP Scout Grenades", CAT_FUN, SC_MODE, "w" },
 	{ "sv_gravity",         "Gravity",          "800 600 400 210",          "Normal|Low|Lower|Scoutz & Knivez",    CAT_FUN,    SC_MODE,   "" },
 	{ "sv_airaccelerate",   "Air control",      "10 100",                   "Normal|Surf / bhop",                  CAT_FUN,    SC_MODE,   "" },
 	{ "gm_infammo",         "Unlimited ammo",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
@@ -2144,6 +2144,8 @@ apply_weapons()
 			}
 			set_pcvar_num(g_pBotWeapons, 2)
 		}
+		// (bots get no "only" choice: knives-only would keep them off their grenades)
+		case 6: { server_cmd("amx_restrict on;amx_restrict off hegrenade");          set_pcvar_string(g_pLoadout, "hegrenade"); set_pcvar_num(g_pBotWeapons, 0); }
 		default:{ server_cmd("amx_restrict off");                                    set_pcvar_string(g_pLoadout, ""); }
 	}
 	apply_bot_weapons()
@@ -5652,6 +5654,7 @@ new const MODE_PREFIXES[][][] =
 	{ "basebuilder", "bb_ basebuilder" },
 	{ "paintball",   "pb_ paintball cspaintball" },
 	{ "knife",       "ka_ knife 35hp" },
+	{ "grenadewar",  "he_" },
 	{ "awp",         "awp_" },
 	{ "scoutz",      "scoutz scout" },
 	{ "pistols",     "aim_ fy_ pistol" },

@@ -32,7 +32,7 @@ const ratingOf = (c: CatalogItem) => {
   const mode = c.id.replace(/^mode-/, "");
   return BOT_RATING[mode] ?? "great";
 };
-const BASICS = "Classic, Deathmatch, Free for all, knife/pistol/deagle/AWP/scout modes, Surf, Match (5v5), Last Stand and Battle Royale";
+const BASICS = "Classic, Deathmatch, Free for all, knife/pistol/deagle/AWP/scout/grenade modes, Surf, Match (5v5), Last Stand and Battle Royale";
 
 export const anySetUp = (scan: Scan | null) => !!scan?.installs.some((i) => i.games.some((g) => g.installed));
 
