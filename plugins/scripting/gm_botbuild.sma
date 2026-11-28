@@ -101,6 +101,8 @@ native bb_game()
 native bb_get_nugget(id)
 // (Loner-Strike's Base Builder: bots pick a class and shop without the menus)
 native bb_bot_class(id, class, level = 1)
+// (...and the classes the bot has bought, as a player buys them over time: bb_bot_unlock)
+native bb_bot_unlock(id, class)
 // gm_people (optional): who the bot is - how good, and a regular or a drifter
 native people_get(id, const key[])
 native bb_bot_buy(id, item)
@@ -1852,11 +1854,81 @@ pick_class(id, bool:door)
 			want = WALL[random(sizeof WALL)]
 		}
 	}
+	// (only a class it has bought: the wanted one, else another of the same kind it has, else
+	// the free builder)
+	if (!owns_class(id, want))
+	{
+		static const DOOR[] = { C_AIMER, C_DEADMAN, C_BULLDOZER, C_HUNTER, C_SHOOTER }
+		static const OTHER[] = { C_HEALER, C_FIRE, C_ICE, C_ELECTRIC, C_SHOOTER, C_BOMBER, C_SCIENTIST, C_HUNTER, C_MINER }
+		new alt = -1, start = random(16)
+		if (door)
+		{
+			for (new i = 0; i < sizeof DOOR && alt < 0; i++)
+				if (owns_class(id, DOOR[(start + i) % sizeof DOOR]))
+					alt = DOOR[(start + i) % sizeof DOOR]
+		}
+		for (new i = 0; i < sizeof OTHER && alt < 0; i++)
+			if (owns_class(id, OTHER[(start + i) % sizeof OTHER]))
+				alt = OTHER[(start + i) % sizeof OTHER]
+		want = alt >= 0 ? alt : C_BUILDER
+	}
+	if (want != C_BUILDER)
+		bb_bot_unlock(id, want)
 	if (bb_bot_class(id, want, class_level(id, want)))
 	{
 		g_Class[id] = want
 		g_ClassDoor[id] = door
 	}
+}
+
+// The classes a bot has bought (Base Builder sells each for thousands of nuggets): how many by
+// who it is - a newbie the free builder and maybe one, an average player a few, a good one
+// most, a pro nearly all; regulars, clan players and admins two more, someone mostly afk one
+// less. The everyday classes come first, the door's gun and pusher classes (Aimer, Deadman,
+// Bulldozer) last, so only the experienced have those. The same person owns the same ones
+// every time (from its name); never the Seeker (its rocket takes over the view)
+bool:owns_class(id, cls)
+{
+	if (cls == C_BUILDER)
+		return true
+	if (cls == C_SEEKER || cls < 0)
+		return false
+	new skill = 1, role = 1
+	if (LibraryExists("gm_people", LibType_Library))
+	{
+		new v = people_get(id, "skill")
+		if (v >= 0)
+			skill = v
+		v = people_get(id, "role")
+		if (v >= 0)
+			role = v
+	}
+	static const LO[] = { 0, 2, 5, 9 }, HI[] = { 1, 4, 8, 12 }
+	skill = clamp(skill, 0, 3)
+	new name[32], h = 104729
+	get_user_name(id, name, charsmax(name))
+	for (new i = 0; name[i]; i++)
+		h = (h * 31 + name[i]) & 0xFFFFFF
+	new count = LO[skill] + h % (HI[skill] - LO[skill] + 1)
+	if (role == 0 || role == 2 || role == 3)
+		count += 2
+	else if (role == 4)
+		count -= 1
+	// (the order it bought them in: the usual order, each class nudged by up to two places)
+	static const ORDER[] = { C_HEALER, C_SHOOTER, C_HUNTER, C_FIRE, C_ICE, C_ELECTRIC, C_MINER, C_SCIENTIST,
+		C_BOMBER, C_BULLDOZER, C_AIMER, C_DEADMAN }
+	new mine = -1
+	for (new i = 0; i < sizeof ORDER; i++)
+		if (ORDER[i] == cls)
+			mine = i
+	if (mine < 0)
+		return false
+	new Float:at = float(mine) + float((h / (mine + 3)) % 25) / 10.0
+	new before
+	for (new i = 0; i < sizeof ORDER; i++)
+		if (i != mine && float(i) + float((h / (i + 3)) % 25) / 10.0 < at)
+			before++
+	return before < count
 }
 
 // How far a bot has got with a class, by who it is (gm_people): a newbie a few levels, an

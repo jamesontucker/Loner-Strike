@@ -181,6 +181,8 @@ native bb_bot_class(id, class, level = 1);
 	* Loner-Strike: a bot buys item from its team's shop (as the shop menu). 1 when bought.
 **/
 native bb_bot_buy(id, item);
+// Loner-Strike: a class the bot has bought (bots can't open the buy menu)
+native bb_bot_unlock(id, class);
 
 /**
 	 * Multiforward called on player spawn.

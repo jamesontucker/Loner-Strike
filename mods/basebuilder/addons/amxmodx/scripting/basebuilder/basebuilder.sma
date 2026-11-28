@@ -458,15 +458,14 @@ public plugin_natives(){
 	// Loner-Strike: bots can't use menus - gm_botbuild picks their class and shops for them
 	register_native("bb_bot_class", 		"return_botClass",1);
 	register_native("bb_bot_buy", 		"return_botBuy",1);
+	register_native("bb_bot_unlock", 	"return_botUnlock",1);
 }
 // Loner-Strike: a bot builder's class, as the class menu sets it (now in build and prep time,
 // at the next spawn after that); its level raised to "level" (what the bot's persona has
 // played, within the class's max) when its saved level is lower
 public return_botClass(id, class, level){
 	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
-	// (a class is bought from the menu, which bots can't open: the bot has the classes its persona
-	// has played, at that level - without this every class but the free one was refused)
-	if(!hasClassHuman(id, class)) addClassHuman(id, class);
+	if(!hasClassHuman(id, class)) return 0;
 	level = clamp(level, 1, MAXLVLCLASS);
 	if(userHumanLevel[id][class] < level) userHumanLevel[id][class] = level;
 	userNewClassHuman[id] = class;
@@ -474,6 +473,13 @@ public return_botClass(id, class, level){
 		userClassHuman[id] = class;
 		setHumanClass(id);
 	}
+	return 1;
+}
+// Loner-Strike: a class a bot has bought - bots can't open the buy menu, so gm_botbuild says which
+// ones the bot's persona has bought over its time on the server (a newcomer few, a regular most)
+public return_botUnlock(id, class){
+	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
+	addClassHuman(id, class);
 	return 1;
 }
 // Loner-Strike: a bot buys from its team's shop as the shop menu would (same price, limits
