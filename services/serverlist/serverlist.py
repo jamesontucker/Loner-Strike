@@ -508,7 +508,13 @@ def main():
             threading.Thread(target=community.rolesvc.sync_loop, daemon=True).start()
         if a.recheck_hours > 0:
             threading.Thread(target=community.recheck_loop, args=(a.recheck_hours,), daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.1", a.listen), make_handler(registry, RateLimit(MAX_REGISTER), community=community))
+    radio_hook = os.environ.pop("DISCORD_RADIO_WEBHOOK", "").strip()
+    if radio_hook:
+        # the radio board in Discord: what every station is playing, once a minute (radio.py)
+        import radio
+        board = radio.Board(radio_hook, os.path.join(os.path.dirname(os.path.abspath(a.state)), "radio.json"))
+        threading.Thread(target=board.run, daemon=True).start()
+    server =ThreadingHTTPServer(("127.0.0.1", a.listen), make_handler(registry, RateLimit(MAX_REGISTER), community=community))
     server.daemon_threads = True
     server.serve_forever()
 

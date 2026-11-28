@@ -1,0 +1,170 @@
+[
+ {
+  "name": "Bassdrive",
+  "desc": "Worldwide drum and bass",
+  "site": "https://www.bassdrive.com/",
+  "chill": false,
+  "kind": "icecast",
+  "now": "https://ice.bassdrive.net/status-json.xsl"
+ },
+ {
+  "name": "Kniteforce Radio",
+  "desc": "Old-school hardcore, jungle and breakbeat",
+  "site": "https://kniteforce-radio.com/",
+  "chill": false,
+  "kind": "airtime",
+  "now": "https://kniteforce.airtime.pro/api/live-info"
+ },
+ {
+  "name": "SomaFM The Trip",
+  "desc": "Progressive house and trance",
+  "site": "https://somafm.com/thetrip/",
+  "chill": false,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/thetrip.json"
+ },
+ {
+  "name": "PsyStream",
+  "desc": "Psytrance, from Goa to forest, by PsyMusic UK",
+  "site": "https://www.psymusic.co.uk/",
+  "chill": false,
+  "kind": "azuracast",
+  "now": "https://radio.psymusic.co.uk/api/nowplaying/psystream"
+ },
+ {
+  "name": "TechnoBase.FM",
+  "desc": "Hands up, dance and techno, a German webradio classic",
+  "site": "https://www.technobase.fm/",
+  "chill": false,
+  "tag": "Hands up and techno"
+ },
+ {
+  "name": "HardBase.FM",
+  "desc": "Hardstyle and jumpstyle",
+  "site": "https://www.hardbase.fm/",
+  "chill": false,
+  "tag": "Hardstyle"
+ },
+ {
+  "name": "SomaFM DEF CON Radio",
+  "desc": "Music for hacking, from the DEF CON hacker conference",
+  "site": "https://somafm.com/defcon/",
+  "chill": false,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/defcon.json"
+ },
+ {
+  "name": "SceneSat",
+  "desc": "Demoscene and computer music",
+  "site": "https://scenesat.com/",
+  "chill": false,
+  "kind": "icecast",
+  "now": "https://streams.scenesat.com/status-json.xsl",
+  "mount": "/main/hq.mp3"
+ },
+ {
+  "name": "Rainwave",
+  "desc": "Video game music, on air since 2003",
+  "site": "https://rainwave.cc/",
+  "chill": false,
+  "kind": "rainwave",
+  "now": "https://rainwave.cc/api4/info?sid=1"
+ },
+ {
+  "name": "0N 2000s",
+  "desc": "Hits from the 2000s",
+  "site": "https://www.0nlineradio.com/",
+  "chill": false,
+  "kind": "icecast",
+  "now": "https://0n-2000s.radionetz.de/status-json.xsl",
+  "mount": "/0n-2000s.mp3"
+ },
+ {
+  "name": "Radio Bob Nu Metal",
+  "desc": "Nu metal, from Korn to Linkin Park",
+  "site": "https://www.radiobob.de/",
+  "chill": false,
+  "tag": "Nu metal"
+ },
+ {
+  "name": "SomaFM Groove Salad",
+  "desc": "Ambient and downtempo",
+  "site": "https://somafm.com/groovesalad/",
+  "chill": true,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/groovesalad.json"
+ },
+ {
+  "name": "SomaFM Drone Zone",
+  "desc": "Ambient textures with no beat",
+  "site": "https://somafm.com/dronezone/",
+  "chill": true,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/dronezone.json"
+ },
+ {
+  "name": "SomaFM Fluid",
+  "desc": "Instrumental hip-hop and future soul",
+  "site": "https://somafm.com/fluid/",
+  "chill": true,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/fluid.json"
+ },
+ {
+  "name": "SomaFM Deep Space One",
+  "desc": "Deep ambient and space music",
+  "site": "https://somafm.com/deepspaceone/",
+  "chill": true,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/deepspaceone.json"
+ },
+ {
+  "name": "SomaFM Vaporwaves",
+  "desc": "Vaporwave, slowed and dreamy",
+  "site": "https://somafm.com/vaporwaves/",
+  "chill": true,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/vaporwaves.json"
+ },
+ {
+  "name": "Nightride FM Chillsynth",
+  "desc": "Chill synthwave",
+  "site": "https://nightride.fm/",
+  "chill": true,
+  "kind": "nightride",
+  "now": "https://nightride.fm/meta",
+  "key": "chillsynth"
+ },
+ {
+  "name": "Radio Paradise Mellow Mix",
+  "desc": "Mellow rock, folk and world music, mixed by hand",
+  "site": "https://radioparadise.com/",
+  "chill": true,
+  "tag": "Mellow rock and folk",
+  "short": "Radio Paradise Mellow"
+ },
+ {
+  "name": "Rainwave OC ReMix",
+  "desc": "Fan remixes of video game music",
+  "site": "https://rainwave.cc/ocremix/",
+  "chill": true,
+  "kind": "rainwave",
+  "now": "https://rainwave.cc/api4/info?sid=2"
+ },
+ {
+  "name": "Rainwave Chiptune",
+  "desc": "Chiptunes from old consoles and computers",
+  "site": "https://rainwave.cc/chiptune/",
+  "chill": true,
+  "kind": "rainwave",
+  "now": "https://rainwave.cc/api4/info?sid=4"
+ },
+ {
+  "name": "Rainwave Chill",
+  "desc": "Calm video game music",
+  "site": "https://rainwave.cc/chill/",
+  "chill": true,
+  "kind": "rainwave",
+  "now": "https://rainwave.cc/api4/info?sid=6"
+ }
+]

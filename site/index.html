@@ -2401,6 +2401,16 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     show();
     visualise(false);
     setMin(phone || keep.get("ls-radio-min") === "1", false);
+
+    // ?radio=groove-salad (the Discord radio board's links): that station, the player open and
+    // Play focused. Never plays by itself; browsers want a click first anyway.
+    const slug = (s) => s.toLowerCase().replace(/^somafm /, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const want = new URLSearchParams(location.search).get("radio");
+    const hit = want ? STATIONS.findIndex((s) => slug(s.name) === want.toLowerCase()) : -1;
+    if (hit >= 0) {
+      tuneTo(hit);
+      setMin(false, true);
+    }
   }
 
 // Community: shown once there's a Discord invite (data-invite, or the server's widget
