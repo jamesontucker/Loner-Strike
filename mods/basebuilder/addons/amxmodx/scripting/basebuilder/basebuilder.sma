@@ -464,7 +464,9 @@ public plugin_natives(){
 // played, within the class's max) when its saved level is lower
 public return_botClass(id, class, level){
 	if(!is_user_connected(id) || !is_user_bot(id) || class < 0 || class >= human_TOTAL) return 0;
-	if(!hasClassHuman(id, class)) return 0;
+	// (a class is bought from the menu, which bots can't open: the bot has the classes its persona
+	// has played, at that level - without this every class but the free one was refused)
+	if(!hasClassHuman(id, class)) addClassHuman(id, class);
 	level = clamp(level, 1, MAXLVLCLASS);
 	if(userHumanLevel[id][class] < level) userHumanLevel[id][class] = level;
 	userNewClassHuman[id] = class;
