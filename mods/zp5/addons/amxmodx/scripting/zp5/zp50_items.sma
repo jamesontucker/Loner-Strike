@@ -82,6 +82,10 @@ public task_bot_buy()
 		if (random_num(1, 100) > get_pcvar_num(cvar_bot_buy_chance))
 			continue;
 		
+		// (not while Loner-Strike's gm_zpbots buys for them - gm_zpbots_buy)
+		if (get_cvar_pointer("gm_zpbots_buy") && get_cvar_num("gm_zpbots_buy"))
+			continue;
+		
 		// Items this bot can buy right now (cost is checked by the item/economy plugins)
 		count = 0
 		for (index = 0; index < g_ItemCount && count < sizeof items; index++)

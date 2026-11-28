@@ -2269,7 +2269,8 @@ public fw_PlayerSpawn_Post(id)
 		cs_set_user_nvg(id, 0)
 		
 		// Automatically buy extra items/weapons after first zombie is chosen
-		if (get_pcvar_num(cvar_extraitems))
+		// (CZ setup: not while Loner-Strike's gm_zpbots buys for them - gm_zpbots_buy)
+		if (get_pcvar_num(cvar_extraitems) && !(get_cvar_pointer("gm_zpbots_buy") && get_cvar_num("gm_zpbots_buy")))
 		{
 			if (g_newround) set_task(10.0 + get_pcvar_float(cvar_warmup), "bot_buy_extras", id+TASK_SPAWN)
 			else set_task(10.0, "bot_buy_extras", id+TASK_SPAWN)

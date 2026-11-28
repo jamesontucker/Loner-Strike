@@ -38,6 +38,8 @@ Paths: `REPO` = this repository, `FORK` = a checkout of the ReGameDLL_CS fork
   `botplay.ini` (team/solo/hold per mode or map).
 - `STEERED_MODES` / `steered_mode()` turns the brain's fight/solo off for modes a plugin drives
   through `gm_botnav`; `apply_ls_cvars()` has the last word on `bot_ls_*`.
+  Both Zombie Plague modes came off it (and off `gm_humanbots`' `NO_IDLE` and gm_botfun's
+  `NOVELTY`): the brain plays them through `gm_zpbots` (§4.6).
 - Add-ons: `addons.ini` + `addons/<id>.ini|cfg`, loaded via `plugins-gmaddons.ini`.
 - Catalog (`REPO/catalog/components.json` + `parts/mode-*.json`, `addon-*.json`): `vendor`,
   `fetch` (archive/url + sha256 per file), `patches`, `compile` (sma → amxx with the bundled
@@ -656,6 +658,50 @@ gm_botchat's `STEERED` (no sprays, holds or AFKs on the pitch).
 - **Console:** `ls_sj` (ball, goals, holder, roles, duties). Off switch: `bot_ls_soccer 0`.
 
 ---
+
+### 4.6 Zombie Plague: the brain plays it (`zombie`, `zp5`)
+
+`gm_zpbots` (in both modes' `plugins.ini`) finds ZP 5.0 by its `zp50_core` library and 4.3 by
+`zp_delay`, then keeps the brain told from ZP's forwards (infect, cure, last human, round start)
+and a check every second:
+
+- the sides as roles, never the team: `ls_mode role <id> zombie | nemesis | assassin | human |
+  survivor | sniper`; with `ls_mode zp on` the roles decide `BotRelationship` (`LsZpTie`), so
+  everyone is a teammate before the first infection
+- `ls_mode zp leap <id> <cooldown>` by ZP's leap cvars for the class (ZP launches a bot's leap
+  itself; the brain notices the launch and knows when it's back), `ls_mode zp last <id>`
+- `ls_mode avoid_ent zp<id> <id> 260 4 0 3` on each living zombie (400 and 4.5 for a nemesis or an
+  assassin); avoid team 3 is the human side, 4 the zombie side (new in `ls_mode_ver` 5). The cost
+  stays under 5 so a zombie at the door isn't a "strong avoid" a human runs out of
+- extra items through ZP's own buying: a human with no zombie within 700 buys a better gun when
+  its gun is weak, then a frost and a fire grenade; a zombie down to a third of its health in a fight
+  buys Zombie Madness. ZP's own random bot buys stand aside while `gm_zpbots_buy` is 1
+
+The brain (`cs_bot_ls_zombie.cpp`):
+
+- **Zombies** pick a human every 1-2 s: near, alone (no human within 450), reloading (heard
+  within 1200), hurt; not a survivor unless they're a nemesis; less so one three of the pack are
+  already on. They know where that human is only roughly (100-350 units off by skill, refreshed
+  every 2-4 s; exactly once in sight). The nearest of the pack goes straight in, the others to
+  points 55-150° round either side of the human, then in. The chase (the attack state's knife
+  part) runs to where the human will be, by its velocity (more for the skilled), stays on the
+  ground for a leap and weaves when it can't leap. Losing over 12 % of its health a second to a
+  shooter more than 380 away with walls on both sides (a corridor), it goes round to a spot
+  beside the shooter out of their sight (the bold less often; never a nemesis). No retreating.
+- **Humans** pick a holdout once a nav (no waypoints): each area with the ground within 300 of it,
+  scored by the ways into that ground (a dead end best), room for a group, cover, a ladder top
+  and high ground (map knowledge); the best 48, 450 apart. Each round the best of those near the
+  humans and away from the zombies is everyone's Last Stand `defend` goal (prio 80). It falls when
+  as many zombies are in it as humans holding it; then the next one, away from the ones that
+  fell. In a fight a human keeps its distance from a zombie by its gun (shotgun 170, rifle 280,
+  pistol 320, sniper 450), more reloading, low on ammo, with more zombies close or a nemesis,
+  backing off shooting (sideways when there's a wall or a drop behind). The last human runs and
+  hides somewhere it reaches before the zombies, again when they come near; a survivor or sniper
+  hunts the nearest zombie and keeps half the distance.
+
+To check in a sim (bot-only, `de_dust2` and `cs_office`, both modes): human survival time
+after the first infection, the zombie win rate, stuck bots (`bot_ls_trace`'s `zp:` labels),
+how often a holdout falls and the next is reached.
 
 ## 5. Hunted, Heist, King of the Ramp (coordinator's ideas, brief)
 

@@ -1,0 +1,426 @@
+/*
+	gm_zpbots - Zombie Plague for Loner-Strike's bot brain (Zombie Plague 4.3 and 5.0)
+
+	Tells the brain who is a zombie, through the mode's roles (ls_mode role <id> zombie |
+	nemesis | assassin | human | survivor | sniper), never by team: ZP moves players between
+	teams late and other zombie mods use either team. Also who can leap and how often (ZP
+	launches a bot's leap itself; the brain lines it up and knows when it's back), who the last
+	human is, and an avoid riding on each zombie for the human side's paths (ls_mode avoid_ent,
+	team 3). With that the brain plays zombie (packs from several sides, leading the run, going
+	for the lone and the reloading, round the side of a corridor) and human (a holdout from the
+	nav mesh, together, backing off while shooting, the next holdout when one falls, the last
+	human hiding) - cs_bot_ls_zombie.cpp.
+
+	Which ZP: 5.0 by its core library (zp50_core), 4.3 by its zp_delay cvar. Kept in sync from
+	ZP's forwards (infect, cure, last human, round start) and a check every second (respawns,
+	players joining, a class set by an admin).
+
+	Extra items: human bots buy what helps a holdout with their ammo packs - a better gun when
+	theirs is weak, then a frost and a fire grenade - only with no zombie close by, through ZP's
+	own buying (its prices and limits); a zombie badly hurt in a fight buys Zombie Madness. ZP's
+	own random bot buys stand aside while this is on (gm_zpbots_buy).
+
+	Without the brain (no ls_mode_ver 5) it does nothing but the buying.
+
+	Cvars: gm_zpbots 1 (on), gm_zpbots_buy 1 (the buying), gm_zpbots_debug 0 (log what it sends)
+*/
+
+#include <amxmodx>
+#include <fakemeta>
+
+#define PLUGIN  "GM ZP Bots"
+#define VERSION "1.0"
+#define AUTHOR  "Loner-Strike"
+
+// ZP 4.3 (zombieplague.inc)
+native zp_get_user_zombie(id)
+native zp_get_user_nemesis(id)
+native zp_get_user_survivor(id)
+native zp_get_user_first_zombie(id)
+native zp_get_user_last_zombie(id)
+native zp_get_user_last_human(id)
+native zp_get_user_ammo_packs(id)
+native zp_get_extra_item_id(const name[])
+native zp_force_buy_extra_item(id, itemid, ignorecost = 0)
+// ZP 5.0 (zp50_core.inc, zp50_class_*.inc, zp50_items.inc, zp50_ammopacks.inc)
+native zp_core_is_zombie(id)
+native zp_core_is_first_zombie(id)
+native zp_core_is_last_zombie(id)
+native zp_core_is_last_human(id)
+native zp_class_nemesis_get(id)
+native zp_class_assassin_get(id)
+native zp_class_survivor_get(id)
+native zp_class_sniper_get(id)
+native zp_ammopacks_get(id)
+native zp_items_get_id(const real_name[])
+native zp_items_get_cost(itemid)
+native zp_items_force_buy(id, itemid, ignorecost = false)
+
+enum { ZP_NONE, ZP_43, ZP_50 }
+enum { R_NONE, R_HUMAN, R_SURVIVOR, R_SNIPER, R_ZOMBIE, R_NEMESIS, R_ASSASSIN }
+new const ROLE_NAMES[][] = { "-", "human", "survivor", "sniper", "zombie", "nemesis", "assassin" }
+
+// the items, by their names in zombieplague.ini (both versions use the same)
+#define ITEM_M249    "M249 Para Machinegun"
+#define ITEM_SG550   "SG550 Auto-Sniper"
+#define ITEM_FROST   "Frost Nade"
+#define ITEM_FIRE    "Napalm Nade"
+#define ITEM_MADNESS "Zombie Madness"
+
+// the brain keeps 32 avoids at most
+#define MAX_AVOIDS 24
+
+new g_zp, bool:g_brain
+new g_pOn, g_pBuy, g_pDebug
+new g_role[33], Float:g_leap[33], bool:g_avoid[33], g_navoid
+new g_last
+new Float:g_buyAt[33], Float:g_triedAt[33][5], bool:g_madness[33], Float:g_peak[33]
+
+#define STRONG_GUNS ((1<<CSW_M249)|(1<<CSW_SG550)|(1<<CSW_G3SG1)|(1<<CSW_AWP)|(1<<CSW_AK47)|(1<<CSW_M4A1)|(1<<CSW_AUG)|(1<<CSW_SG552))
+
+public plugin_natives()
+{
+	set_native_filter("native_filter")
+}
+
+// (one version's natives are missing: fine, only the other's are called)
+public native_filter(const name[], index, trap)
+{
+	return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED
+}
+
+public plugin_init()
+{
+	register_plugin(PLUGIN, VERSION, AUTHOR)
+	g_pOn = register_cvar("gm_zpbots", "1")
+	g_pBuy = register_cvar("gm_zpbots_buy", "1")
+	g_pDebug = register_cvar("gm_zpbots_debug", "0")
+	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
+}
+
+public plugin_cfg()
+{
+	if (LibraryExists("zp50_core", LibType_Library))
+		g_zp = ZP_50
+	else if (get_cvar_pointer("zp_delay"))
+		g_zp = ZP_43
+	new ver = get_cvar_pointer("ls_mode_ver")
+	g_brain = ver && get_pcvar_num(ver) >= 5
+	if (g_zp == ZP_NONE)
+	{
+		log_amx("no Zombie Plague found: nothing to do")
+		return
+	}
+	log_amx("Zombie Plague %s, bots: %s", g_zp == ZP_50 ? "5.0" : "4.3", g_brain ? "the brain plays it" : "no brain (buying only)")
+	hint("zp on")
+	set_task(1.0, "sync_all", 0, _, _, "b")
+	set_task(2.0, "buy_tick", 0, _, _, "b")
+}
+
+public plugin_end()
+{
+	if (g_zp != ZP_NONE)
+		hint("zp off")
+}
+
+stock hint(const fmt[], any:...)
+{
+	if (!g_brain || !get_pcvar_num(g_pOn))
+		return 0
+	new line[160]
+	vformat(line, charsmax(line), fmt, 2)
+	if (get_pcvar_num(g_pDebug))
+		log_amx("ls_mode %s", line)
+	server_cmd("ls_mode %s", line)
+	return 1
+}
+
+public client_putinserver(id)
+{
+	g_role[id] = R_NONE
+	g_leap[id] = -1.0
+	g_avoid[id] = false
+	g_madness[id] = false
+	g_buyAt[id] = 0.0
+	for (new k = 0; k < 5; k++)
+		g_triedAt[id][k] = -100.0
+}
+
+public client_disconnected(id)
+{
+	if (g_avoid[id])
+	{
+		g_avoid[id] = false
+		g_navoid--
+		hint("forget zp%d", id)
+	}
+	g_role[id] = R_NONE
+	if (g_last == id)
+		g_last = 0
+}
+
+public ev_new_round()
+{
+	if (g_zp == ZP_NONE)
+		return
+	// (a plugin's ls_mode reset all, or a mode change, turns it off: on again each round)
+	hint("zp on")
+	for (new id = 1; id <= MaxClients; id++)
+		g_madness[id] = false
+	set_task(0.5, "sync_all")
+}
+
+/* ---- ZP's forwards: a change right away ---- */
+
+public zp_user_infected_post(id, infector, nemesis) sync(id)
+public zp_user_humanized_post(id, survivor) sync(id)
+public zp_user_last_human(id) sync_last()
+public zp_user_last_zombie(id) set_task(0.1, "sync_all")
+public zp_round_started(gamemode, id) set_task(0.1, "sync_all")
+
+public zp_fw_core_infect_post(id, attacker) sync(id)
+public zp_fw_core_cure_post(id, attacker) sync(id)
+public zp_fw_core_last_human(id) sync_last()
+public zp_fw_core_last_zombie(id) set_task(0.1, "sync_all")
+public zp_fw_gamemodes_start(game_mode_id) set_task(0.1, "sync_all")
+
+/* ---- who is what ---- */
+
+bool:lib(const name[])
+{
+	return LibraryExists(name, LibType_Library) != 0
+}
+
+role_of(id)
+{
+	if (g_zp == ZP_50)
+	{
+		if (zp_core_is_zombie(id))
+		{
+			if (lib("zp50_class_nemesis") && zp_class_nemesis_get(id))
+				return R_NEMESIS
+			if (lib("zp50_class_assassin") && zp_class_assassin_get(id))
+				return R_ASSASSIN
+			return R_ZOMBIE
+		}
+		if (lib("zp50_class_survivor") && zp_class_survivor_get(id))
+			return R_SURVIVOR
+		if (lib("zp50_class_sniper") && zp_class_sniper_get(id))
+			return R_SNIPER
+		return R_HUMAN
+	}
+	if (zp_get_user_zombie(id))
+		return zp_get_user_nemesis(id) ? R_NEMESIS : R_ZOMBIE
+	return zp_get_user_survivor(id) ? R_SURVIVOR : R_HUMAN
+}
+
+Float:cvar_f(const name[])
+{
+	new p = get_cvar_pointer(name)
+	return p ? get_pcvar_float(p) : 0.0
+}
+
+cvar_n(const name[])
+{
+	new p = get_cvar_pointer(name)
+	return p ? get_pcvar_num(p) : 0
+}
+
+// How often this player can leap (0: not at all), by ZP's leap cvars for its class
+Float:leap_of(id, role)
+{
+	new bool:z5 = g_zp == ZP_50
+	switch (role)
+	{
+		case R_NEMESIS, R_ASSASSIN:
+			return cvar_n("zp_leap_nemesis") ? cvar_f("zp_leap_nemesis_cooldown") : 0.0
+		case R_SURVIVOR:
+			return cvar_n("zp_leap_survivor") ? cvar_f("zp_leap_survivor_cooldown") : 0.0
+		case R_ZOMBIE:
+		{
+			new mode = cvar_n(z5 ? "zp_leap_zombie" : "zp_leap_zombies")
+			new bool:can
+			switch (mode)
+			{
+				case 1: can = true
+				case 2: can = (z5 ? zp_core_is_first_zombie(id) : zp_get_user_first_zombie(id)) != 0
+				case 3: can = (z5 ? zp_core_is_last_zombie(id) : zp_get_user_last_zombie(id)) != 0
+				default: can = false
+			}
+			return can ? cvar_f(z5 ? "zp_leap_zombie_cooldown" : "zp_leap_zombies_cooldown") : 0.0
+		}
+	}
+	return 0.0
+}
+
+bool:zombie_role(role)
+{
+	return role >= R_ZOMBIE
+}
+
+sync(id)
+{
+	if (g_zp == ZP_NONE || !is_user_connected(id))
+		return
+	new bool:alive = is_user_alive(id) != 0
+	new role = alive ? role_of(id) : R_HUMAN
+	if (role != g_role[id])
+	{
+		g_role[id] = role
+		g_madness[id] = false
+		g_peak[id] = 0.0
+		hint("role %d %s", id, ROLE_NAMES[role])
+	}
+	new Float:leap = alive ? leap_of(id, role) : 0.0
+	if (leap != g_leap[id])
+	{
+		g_leap[id] = leap
+		hint("zp leap %d %.1f", id, leap)
+	}
+	// (the human side's paths keep off a living zombie: the brain drops it when they die)
+	new bool:want = alive && zombie_role(role)
+	if (want && !g_avoid[id] && g_navoid < MAX_AVOIDS)
+	{
+		g_avoid[id] = true
+		g_navoid++
+		// (a path cost under 5: the brain's "strong avoid" would have a human run out of it
+		// rather than hold a holdout with a zombie at the door)
+		new bool:big = role == R_NEMESIS || role == R_ASSASSIN
+		hint("avoid_ent zp%d %d %d %s 0 3", id, id, big ? 400 : 260, big ? "4.5" : "4")
+	}
+	else if (!want && g_avoid[id])
+	{
+		g_avoid[id] = false
+		g_navoid--
+		hint("forget zp%d", id)
+	}
+}
+
+sync_last()
+{
+	new last = 0
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id))
+			continue
+		if (g_zp == ZP_50 ? zp_core_is_last_human(id) : zp_get_user_last_human(id))
+		{
+			last = id
+			break
+		}
+	}
+	if (last != g_last)
+	{
+		g_last = last
+		hint("zp last %d", last)
+	}
+}
+
+public sync_all()
+{
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id))
+			sync(id)
+	sync_last()
+}
+
+/* ---- extra items ---- */
+
+enum { BUY_GUN, BUY_FROST, BUY_FIRE, BUY_MADNESS }
+
+item_id(const name[])
+{
+	return g_zp == ZP_50 ? zp_items_get_id(name) : zp_get_extra_item_id(name)
+}
+
+packs(id)
+{
+	return g_zp == ZP_50 ? zp_ammopacks_get(id) : zp_get_user_ammo_packs(id)
+}
+
+// Bought through ZP (its price, its limits, its own checks); true if it took the packs
+bool:buy(id, slot, const name[])
+{
+	new now_packs = packs(id)
+	new item = item_id(name)
+	g_triedAt[id][slot] = get_gametime()
+	if (item < 0)
+		return false
+	if (g_zp == ZP_50)
+	{
+		if (zp_items_get_cost(item) > now_packs)
+			return false
+		zp_items_force_buy(id, item, false)
+	}
+	else
+		zp_force_buy_extra_item(id, item, 0)
+	new bool:took = packs(id) < now_packs
+	if (took && get_pcvar_num(g_pDebug))
+		log_amx("bot %d bought %s", id, name)
+	return took
+}
+
+// A zombie of the other side within that far
+bool:zombie_near(id, Float:range, bool:zombies)
+{
+	new Float:at[3], Float:o[3]
+	pev(id, pev_origin, at)
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (i == id || !is_user_alive(i) || zombie_role(g_role[i]) != zombies)
+			continue
+		pev(i, pev_origin, o)
+		if (get_distance_f(at, o) < range)
+			return true
+	}
+	return false
+}
+
+bool:weak_gun(id)
+{
+	return !(pev(id, pev_weapons) & STRONG_GUNS)
+}
+
+has_weapon(id, csw)
+{
+	return (pev(id, pev_weapons) & (1<<csw)) != 0
+}
+
+public buy_tick()
+{
+	if (g_zp == ZP_NONE || !get_pcvar_num(g_pBuy))
+		return
+	new Float:now = get_gametime()
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id) || !is_user_bot(id) || now < g_buyAt[id])
+			continue
+		new role = g_role[id]
+		if (role == R_HUMAN)
+		{
+			// (not with a zombie close: a menu at the wrong moment gets people bitten)
+			if (zombie_near(id, 700.0, true))
+				continue
+			new bool:bought
+			if (weak_gun(id) && now - g_triedAt[id][BUY_GUN] > 20.0)
+				bought = buy(id, BUY_GUN, random_num(0, 2) ? ITEM_M249 : ITEM_SG550)
+			if (!bought && !has_weapon(id, CSW_FLASHBANG) && now - g_triedAt[id][BUY_FROST] > 20.0)
+				bought = buy(id, BUY_FROST, ITEM_FROST)
+			if (!bought && !has_weapon(id, CSW_HEGRENADE) && now - g_triedAt[id][BUY_FIRE] > 20.0)
+				bought = buy(id, BUY_FIRE, ITEM_FIRE)
+			// (one at a time, a moment apart, as a person goes through the menu)
+			g_buyAt[id] = now + (bought ? random_float(3.0, 6.0) : random_float(4.0, 8.0))
+		}
+		else if (role == R_ZOMBIE && !g_madness[id])
+		{
+			// (badly hurt in a fight - a third of its health as a zombie left: a moment of madness)
+			new Float:hp
+			pev(id, pev_health, hp)
+			if (hp > g_peak[id])
+				g_peak[id] = hp
+			if (hp < 0.35 * g_peak[id] && zombie_near(id, 600.0, false) && now - g_triedAt[id][BUY_MADNESS] > 15.0)
+				g_madness[id] = buy(id, BUY_MADNESS, ITEM_MADNESS)
+			g_buyAt[id] = now + random_float(1.5, 3.0)
+		}
+	}
+}

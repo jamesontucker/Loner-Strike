@@ -2355,7 +2355,7 @@ wanted_profile(mode, const map[], out[], len)
 // gm_botfun's NOVELTY, as gm_botnav drives the builders during the build time)
 // (nor soccerjam: the brain plays it itself, bot_ls_soccer - it stays in NOVELTY and NO_IDLE, no
 // sprays, holds or AFKs on the pitch)
-new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf", "zombie", "zp5" }
+new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf" }
 
 bool:steered_mode(mode)
 {

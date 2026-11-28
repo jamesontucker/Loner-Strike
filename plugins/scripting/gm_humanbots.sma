@@ -716,7 +716,7 @@ public plugin_cfg()
 	read_mode(mode, charsmax(mode))
 	// (gm_botfun skips the same modes: keep the two lists alike; gamemodes' STEERED_MODES is
 	// these but basebuilder, where gm_botbuild steers the builders only while they build)
-	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "basebuilder" }
+	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder" }
 	g_IdleMode = true
 	for (new i = 0; i < sizeof NO_IDLE; i++)
 		if (equal(mode, NO_IDLE[i]))

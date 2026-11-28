@@ -33,7 +33,7 @@
 	from its name, so a regular keeps them; the newer habits are each only some bots'
 	(from the name, leaning on personality and how good a player it is). Nothing happens
 	in a match (or with the Matchmaking style on Classic) but quiet freeze time looks, in modes a plugin steers bots
-	through (Hide and Seek, Deathrun, zombies...), with the Classic bot style, or at
+	through (Hide and Seek, Deathrun, SoccerJam...), with the Classic bot style, or at
 	gm_personality 0; gm_personality scales how often. Deathmatch (and Gun Game) keeps the
 	quick ones (flicks, scopes, a reload after a kill; coming back in, nearly half do
 	something like leaving spawn in a round), and none of the standing about.
@@ -251,7 +251,7 @@ public plugin_cfg()
 	// it's normal
 	new mode[32]
 	read_mode(mode, charsmax(mode))
-	static const NOVELTY[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "basebuilder" }
+	static const NOVELTY[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder" }
 	for (new i = 0; i < sizeof NOVELTY; i++)
 		if (equal(mode, NOVELTY[i]))
 			g_Novelty = true
