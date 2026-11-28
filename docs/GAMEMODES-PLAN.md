@@ -630,6 +630,31 @@ the suspect; vote the highest over a threshold, quiet personalities abstain more
 squads feature (fireteam names, `/alpha go long`), `gm_botchat_obey 3`, squad HUD in the left slot;
 the planned voice-to-text (0.1.3 plan) feeds the same parser. 1 week once the kit exists.
 
+### 4.6 SoccerJam (brain-side, `cs_bot_ls_soccer.cpp`)
+
+The brain plays SoccerJam 2.07a itself with its own movement and aim; the plugin's old velocity
+helper (`BotThink`) only runs when the brain doesn't (stock bots, the Original style). `soccerjam`
+is off `STEERED_MODES`, so `bot_ls_fight` is on there; it stays in `NO_IDLE`, `NOVELTY` and
+gm_botchat's `STEERED` (no sprays, holds or AFKs on the pitch).
+
+- **What the brain reads:** the ball (`PwnBall`; held = not solid, the nearest player is the
+  holder), the nets (`soccerjam_goalnet`, `pev->team` = the team's own goal), the mascots
+  (`Mascot`, hurt the other side within `sj_goalsafety`; a carrier there dies), `sj_goalsafety`.
+- **Roles** (per team, a few times a second): a keeper (the most careful bot, teams of 3+),
+  attackers (the bolder half), defenders. A loose ball: whoever'd be on it soonest goes (two on a
+  bigger team), plus the odd ball-hog; the rest take spots (attackers ahead and wide, defenders
+  between the ball and goal, spaced, out of the enemy mascot). The other side has it: one or two
+  press and knife the carrier (`LsModeLetsBe` lets soccer pick who's fought).
+- **Carrier:** runs at the goal, weaves, turbos, shoots for a corner in range with a clear line or
+  before the mascot reach, passes under pressure or to a better-placed teammate, clears from its
+  own end. Kicks: look at the lofted spot, then `+use` (the plugin's own kick); skill sets the
+  aim tolerance, how long it waits to be on target, and the shot's error.
+- **Keeper:** on the goal-to-ball line, across to a shot coming in, holds use for the catch.
+- **Plugin side (`soccerjam.sma`):** bots turbo with the reload key (they can't send `drop`);
+  their turbo meter runs like a person's; upgrades come every few seconds, weighted by the role
+  the brain publishes in `vuser1.y` (32 keeper, 64 defender, 128 attacker).
+- **Console:** `ls_sj` (ball, goals, holder, roles, duties). Off switch: `bot_ls_soccer 0`.
+
 ---
 
 ## 5. Hunted, Heist, King of the Ramp (coordinator's ideas, brief)
