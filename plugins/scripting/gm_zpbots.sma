@@ -16,9 +16,9 @@
 	players joining, a class set by an admin).
 
 	Extra items: human bots buy what helps a holdout with their ammo packs, in the order a good
-	player does - an unlimited clip (when the server has such an item), then a better gun when
-	theirs is weak, then a frost, then a fire grenade, and a flare on a dark map last - only with
-	no zombie close by, through ZP's own buying (its prices and limits). The packs are earned as
+	player does - an unlimited clip (when the server has such an item), then a machine gun or
+	auto-sniper (a spawn-menu rifle runs dry too soon), then a frost, then a fire grenade, and
+	a flare on a dark map last - only with no zombie close by, through ZP's own buying (its prices and limits). The packs are earned as
 	everyone earns them (ZP's damage reward: a pack per 500 damage by default), none handed out.
 	A bot close to affording the clip keeps its packs for it rather than spend them on fire. A
 	zombie badly hurt in a fight buys Zombie Madness. ZP's own random bot buys stand aside while
@@ -84,7 +84,9 @@ new g_last
 new Float:g_buyAt[33], Float:g_triedAt[33][6], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
 new g_clipItem = -2	// the server's unlimited clip item (-1 none, -2 not looked up yet)
 
-#define STRONG_GUNS ((1<<CSW_M249)|(1<<CSW_SG550)|(1<<CSW_G3SG1)|(1<<CSW_AWP)|(1<<CSW_AK47)|(1<<CSW_M4A1)|(1<<CSW_AUG)|(1<<CSW_SG552))
+// (the extra-item guns a holdout wants: a hundred-round machine gun or an auto-sniper - a rifle
+// from the spawn menu runs dry with a zombie on top of it)
+#define ZOMBIE_GUNS ((1<<CSW_M249)|(1<<CSW_SG550)|(1<<CSW_G3SG1))
 
 public plugin_natives()
 {
@@ -432,7 +434,7 @@ bool:zombie_near(id, Float:range, bool:zombies)
 
 bool:weak_gun(id)
 {
-	return !(pev(id, pev_weapons) & STRONG_GUNS)
+	return !(pev(id, pev_weapons) & ZOMBIE_GUNS)
 }
 
 has_weapon(id, csw)
