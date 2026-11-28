@@ -1156,6 +1156,9 @@ public bb_spawned(id, first)
 	g_DoorHold[id] = false
 	if (!g_Brain)
 		return
+	// (its goals from before are off too: Base Builder swaps the teams, and a builder's defend
+	// at the base outranked the go_hold it got as a zombie - zombies stood in the builders' spots)
+	server_cmd("ls_mode goal_clear %d", id)
 	if (get_user_team(id) == USER_ZOMBIE)
 	{
 		server_cmd("ls_mode role %d zombie", id)
