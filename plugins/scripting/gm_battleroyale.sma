@@ -204,7 +204,7 @@ public cmd_nobuy(id)
 public cmd_help(id)
 {
 	ls_chat(id, "Battle Royale: loot crates (hold USE) and floor weapons, stay inside the zone, be the last one standing.");
-	ls_chat(id, "F or say /heal: healing items. USE on a crate where someone fell: what they had. Squads: say /squad.");
+	ls_chat(id, "Healing items: slot 5, F or say /heal. USE on a crate where someone fell: what they had. Squads: say /squad.");
 	return PLUGIN_HANDLED;
 }
 

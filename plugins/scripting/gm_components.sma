@@ -5403,6 +5403,21 @@ enum { HEAL_BANDAGE = 0, HEAL_MEDKIT, HEAL_DRINK, HEAL_KINDS };
 new const W3_HEAL_ID[HEAL_KINDS][] = { "bandage", "medkit", "drink" };
 new const W3_HEAL_TITLE[HEAL_KINDS][] = { "Bandage", "Medkit", "Energy drink" };
 new g_w3Heals[33][HEAL_KINDS];
+/* the slot-5 items (see "the healing items in slot 5") */
+#define W3_HEAL_IMP 47311
+#define W3_TASK_REARM 7737300
+#define W3_PISTOL_IDS ((1 << CSW_P228) | (1 << CSW_ELITE) | (1 << CSW_FIVESEVEN) | (1 << CSW_USP) | (1 << CSW_GLOCK18) | (1 << CSW_DEAGLE))
+/* (m_rgAmmo: the player's ammo per type, from this offset) */
+#define W3_OFS_AMMO 376
+new const W3_HEAL_HUDID[HEAL_KINDS] = { CSW_C4, 2, 31 };
+new const W3_HEAL_AMMO[HEAL_KINDS] = { 15, 16, 17 };
+new const W3_HEAL_CMD[HEAL_KINDS][] = { "weapon_lsbandage", "weapon_lsmedkit", "weapon_lsdrink" };
+new g_w3ItemEnt[33];
+new g_w3Sel[33];
+new bool:g_w3FromItem[33];
+new bool:g_w3BotBack[33];
+new g_w3OldBtn[33];
+new g_w3cHealSlot;
 new g_w3Using[33];
 new Float:g_w3UseEnd[33];
 new Float:g_w3BoostEnd[33];
@@ -5438,6 +5453,8 @@ new g_w3MenuDc[33];
 new g_w3cDeathCrates, g_w3fwCrate, g_w3fwCrateTake;
 new g_w3DcTaken, g_w3DcMade;
 /* counts for the round's log line */
+new g_w3StatHealBot, g_w3StatHealHand, g_w3StatHealCut, g_w3StatHealDied, g_w3StatGlides, Float:g_w3StatGlideU, Float:g_w3StatGlideOff, Float:g_w3StatGlideMax;
+new Float:g_w3BotStart[33][2];
 new g_w3StatHeal[HEAL_KINDS], g_w3StatVest[4], g_w3StatHelm[4], g_w3DcLooted;
 /* match HUD */
 #define W3_TASK_SPEC 7737000
@@ -5451,6 +5468,8 @@ new g_w3Killer[33];
 /* drop-in */
 new g_w3cDropHeight, g_w3fwLanded, g_w3cGlide, g_w3cDropCam, bool:g_w3CamReady;
 new bool:g_w3Falling[33];
+/* a bot's glide: where it lands, when it starts steering, its own pace and sway */
+new Float:g_w3BotLand[33][3], Float:g_w3BotGlideAt[33], Float:g_w3BotGlideK[33], Float:g_w3BotGlidePhase[33];
 /* (for code above this line: still in the drop from the sky) */
 stock bool:w3_falling(id)
 	return g_w3Falling[id];
@@ -5561,7 +5580,7 @@ public cmd_w3_gear(id)
 	for (new i = 0; i < num; i++)
 	{
 		new w = weapons[i];
-		if (w <= 0 || w == CSW_KNIFE || !get_weaponname(w, name, charsmax(name)))
+		if (w <= 0 || w == CSW_KNIFE || (w == CSW_C4 && w3_heal_item(id)) || !get_weaponname(w, name, charsmax(name)))
 			continue;
 		new clip, ammo, t = clamp(w3_item_tier(name[7]), 1, 5);
 		get_user_ammo(id, w, clip, ammo);
@@ -5738,6 +5757,18 @@ stock w3_init()
 	g_w3cHealKey = register_cvar("ls_heal_key", "1");
 	/* 1: bots heal by themselves when hurt and nobody's in sight */
 	g_w3cHealBots = register_cvar("ls_heal_bots", "1");
+	/* 1: carried healing items are also in slot 5, a kind an entry (number keys or the mouse wheel,
+	   click to use); F and say /heal work either way */
+	g_w3cHealSlot = register_cvar("ls_heal_slot", "1");
+	RegisterHam(Ham_Item_Deploy, "weapon_c4", "ham_w3_item_deploy", 1);
+	RegisterHam(Ham_Item_Holster, "weapon_c4", "ham_w3_item_holster");
+	RegisterHam(Ham_Weapon_PrimaryAttack, "weapon_c4", "ham_w3_item_attack");
+	register_message(get_user_msgid("WeaponList"), "msg_w3_weaponlist");
+	register_message(get_user_msgid("CurWeapon"), "msg_w3_curweapon");
+	register_forward(FM_UpdateClientData, "fm_w3_clientdata", 1);
+	for (new k = 0; k < HEAL_KINDS; k++)
+		register_clcmd(W3_HEAL_CMD[k], "cmd_w3_item_select");
+	register_clcmd("drop", "cmd_w3_item_drop");
 	g_w3fwHeal = CreateMultiForward("ls_on_heal", ET_STOP, FP_CELL, FP_STRING, FP_CELL);
 	register_clcmd("ls_heal", "cmd_w3_heal");
 	register_srvcmd("ls_comp_players", "cmd_w3_players");
@@ -5831,6 +5862,9 @@ stock w3_reset_player(p)
 	g_w3HelmHp[p] = 0.0;
 	if (g_w3Falling[p])
 		w3_land(p, false);
+	if (is_user_alive(p))
+		w3_heal_sync(p);
+	g_w3BotBack[p] = false;
 }
 
 public client_putinserver(id)
@@ -5849,6 +5883,8 @@ public client_putinserver(id)
 
 public ham_w3_killed(id, killer, gib)
 {
+	if (g_w3Using[id])
+		g_w3StatHealDied++;
 	w3_heal_stop(id, false);
 	if (g_w3Falling[id] || g_stormFog[id])
 		w3_drop_fog(id, false);
@@ -5858,6 +5894,9 @@ public ham_w3_killed(id, killer, gib)
 	if (get_pcvar_num(g_w3cDeathCrates) && g_w3SnapN[id])
 		w3_dc_from_death(id);
 	g_w3SnapN[id] = 0;
+	/* (the game takes the slot-5 item away with the rest) */
+	g_w3ItemEnt[id] = 0;
+	g_w3BotBack[id] = false;
 	w3_match_death(id, killer);
 	g_w3Down[id] = false;
 	for (new k = 0; k < HEAL_KINDS; k++)
@@ -5938,8 +5977,11 @@ stock w3_heal_give(id, kind, n)
 		return 0;
 	g_w3Heals[id][kind] += n;
 	w3_heals_hint(id);
+	w3_heal_sync(id);
 	emit_sound(id, CHAN_ITEM, "items/smallmedkit1.wav", 0.7, ATTN_NORM, 0, PITCH_NORM);
-	if (!is_user_bot(id) && get_pcvar_num(g_w3cHealKey))
+	if (!is_user_bot(id) && w3_heal_item(id))
+		client_print(id, print_center, get_pcvar_num(g_w3cHealKey) ? "%s x%d  (slot 5, F or say /heal to use)" : "%s x%d  (slot 5 to use)", W3_HEAL_TITLE[kind], g_w3Heals[id][kind]);
+	else if (!is_user_bot(id) && get_pcvar_num(g_w3cHealKey))
 		client_print(id, print_center, "%s x%d  (F or say /heal to use)", W3_HEAL_TITLE[kind], g_w3Heals[id][kind]);
 	return n;
 }
@@ -5961,6 +6003,9 @@ stock bool:w3_heal_useful(id, kind)
 /* starts using one; kind -1 = the best one for now */
 stock w3_heal_start(id, kind)
 {
+	/* (from the slot-5 item: putting it away stops the heal; F and the menu: not) */
+	new bool:fromItem = g_w3FromItem[id];
+	g_w3FromItem[id] = false;
 	if (!is_user_alive(id) || g_w3Using[id])
 		return 0;
 	if (kind < 0)
@@ -5980,11 +6025,19 @@ stock w3_heal_start(id, kind)
 	act_cancel(id);
 	new Float:secs = w3_kind_secs(kind);
 	g_w3Using[id] = kind + 1;
+	g_w3FromItem[id] = fromItem;
 	g_w3UseEnd[id] = get_gametime() + secs;
 	bar_time(id, floatround(secs, floatround_ceil));
-	/* bots stand still while healing (people: moving cancels) */
+	/* the item shows the kind in use */
+	if (w3_heal_item(id) && g_w3Sel[id] != kind)
+	{
+		g_w3Sel[id] = kind;
+		w3_curweapon(id);
+	}
+	/* bots stand still while healing (people: moving cancels), the item in hand */
 	if (is_user_bot(id))
 	{
+		w3_bot_take_item(id);
 		set_user_maxspeed(id, 1.0);
 		hint("heal %d %s %.0f", id, W3_HEAL_ID[kind], secs);
 	}
@@ -6013,16 +6066,21 @@ stock w3_heal_stop(id, bool:cancelled)
 		return;
 	new kind = g_w3Using[id] - 1;
 	g_w3Using[id] = 0;
+	g_w3FromItem[id] = false;
 	if (is_user_connected(id))
 	{
 		bar_time(id, 0);
 		if (is_user_alive(id))
 			ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 		if (is_user_bot(id))
+		{
 			hint("heal %d -", id);
+			w3_bot_put_back(id);
+		}
 	}
 	if (cancelled)
 	{
+		g_w3StatHealCut++;
 		new ret;
 		ExecuteForward(g_w3fwHeal, ret, id, W3_HEAL_ID[kind], 2);
 	}
@@ -6037,10 +6095,24 @@ stock w3_heal_finish(id)
 		g_w3Heals[id][kind]--;
 	w3_heals_hint(id);
 	g_w3StatHeal[kind]++;
+	if (is_user_bot(id))
+	{
+		g_w3StatHealBot++;
+		if (w3_holding_item(id))
+			g_w3StatHealHand++;
+	}
+	g_w3FromItem[id] = false;
 	w3_heal_apply(id, kind);
 	ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	if (is_user_bot(id))
+	{
 		hint("heal %d -", id);
+		w3_bot_put_back(id);
+	}
+	/* the item's counter (the item gone with the last one) */
+	w3_heal_sync(id);
+	if (!is_user_bot(id) && w3_holding_item(id) && g_w3Heals[id][g_w3Sel[id]] > 0)
+		w3_item_hint(id);
 	new ret;
 	ExecuteForward(g_w3fwHeal, ret, id, W3_HEAL_ID[kind], 1);
 }
@@ -6066,6 +6138,310 @@ stock w3_heal_apply(id, kind)
 	emit_sound(id, CHAN_ITEM, "items/smallmedkit1.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
 }
 
+/* ---- the healing items in slot 5 (the bomb's slot, free without a bomb): bandages, medkits and
+   energy drinks each have their own entry there, after one another like grenades in slot 4 (press 5
+   again for the next, or the mouse wheel), only the kinds carried, each with its own count on the
+   ammo counter. Click uses the one in hand. F and say /heal stay the quick way; both share the same
+   counts and heal. How: the player holds one real item, the game's weapon_c4 (the one weapon nobody
+   holds in these modes) marked as ours, no bomb in hand and nothing planted; the HUD is told of three
+   entries - the bomb's weapon id and two ids the game never uses (2 and 31) - named weapon_lsbandage,
+   weapon_lsmedkit and weapon_lsdrink (sprites/weapon_ls*.txt, the icons in sprites/lsheal_hud*.spr),
+   each counting on an ammo type of its own the game never uses (15-17). Picking an entry takes the
+   item out with that kind. ls_heal_slot 0: no item (F and the menu only) ---- */
+
+
+/* our item on this player (0: none) */
+stock w3_heal_item(id)
+{
+	new e = g_w3ItemEnt[id];
+	if (e > 0 && pev_valid(e) && pev(e, pev_owner) == id && pev(e, pev_impulse) == W3_HEAL_IMP)
+		return e;
+	g_w3ItemEnt[id] = 0;
+	return 0;
+}
+
+stock bool:w3_holding_item(id)
+	return get_user_weapon(id) == CSW_C4 && w3_heal_item(id) > 0;
+
+/* the HUD's entry of a kind (heal false: the bomb's own entry back) */
+stock w3_weaponlist(id, kind, bool:heal = true)
+{
+	static msg;
+	if (!msg)
+		msg = get_user_msgid("WeaponList");
+	if (is_user_bot(id) || !is_user_connected(id))
+		return;
+	message_begin(MSG_ONE, msg, _, id);
+	if (heal)
+	{
+		write_string(W3_HEAL_CMD[kind]);
+		write_byte(W3_HEAL_AMMO[kind]);
+		write_byte(w3_heal_limit(kind));
+	}
+	else
+	{
+		write_string("weapon_c4");
+		write_byte(14);
+		write_byte(1);
+	}
+	write_byte(-1);
+	write_byte(-1);
+	write_byte(4);
+	write_byte(heal ? 3 + kind : 3);
+	write_byte(heal ? W3_HEAL_HUDID[kind] : CSW_C4);
+	write_byte(24);
+	message_end();
+}
+
+/* (the game sends the bomb's entry again after a full update: ours stays ours) */
+public msg_w3_weaponlist(msgid, dest, id)
+{
+	if (1 <= id <= MaxClients && get_msg_arg_int(8) == CSW_C4 && w3_heal_item(id))
+	{
+		set_msg_arg_string(1, W3_HEAL_CMD[HEAL_BANDAGE]);
+		set_msg_arg_int(2, ARG_BYTE, W3_HEAL_AMMO[HEAL_BANDAGE]);
+		set_msg_arg_int(3, ARG_BYTE, w3_heal_limit(HEAL_BANDAGE));
+	}
+	return PLUGIN_CONTINUE;
+}
+
+/* the HUD's weapon in hand: the item is the kind picked */
+public msg_w3_curweapon(msgid, dest, id)
+{
+	if (1 <= id <= MaxClients && get_msg_arg_int(1) && get_msg_arg_int(2) == CSW_C4 && w3_heal_item(id))
+		set_msg_arg_int(2, ARG_BYTE, W3_HEAL_HUDID[g_w3Sel[id]]);
+	return PLUGIN_CONTINUE;
+}
+
+stock w3_curweapon(id)
+{
+	static msg;
+	if (!msg)
+		msg = get_user_msgid("CurWeapon");
+	if (is_user_bot(id) || !w3_holding_item(id))
+		return;
+	message_begin(MSG_ONE, msg, _, id);
+	write_byte(1);
+	write_byte(W3_HEAL_HUDID[g_w3Sel[id]]);
+	write_byte(-1);
+	message_end();
+}
+
+/* what the HUD sees carried: an entry per kind with any left (the real item's bit only as one) */
+public fm_w3_clientdata(id, sendweapons, cd)
+{
+	if (!(1 <= id <= MaxClients) || !g_w3ItemEnt[id] || !is_user_alive(id) || !w3_heal_item(id))
+		return FMRES_IGNORED;
+	new bits = get_cd(cd, CD_Weapons);
+	for (new k = 0; k < HEAL_KINDS; k++)
+	{
+		if (g_w3Heals[id][k] > 0)
+			bits |= (1 << W3_HEAL_HUDID[k]);
+		else
+			bits &= ~(1 << W3_HEAL_HUDID[k]);
+	}
+	set_cd(cd, CD_Weapons, bits);
+	return FMRES_HANDLED;
+}
+
+/* the kind to show when the one in hand ran out: the best for now, else any carried */
+stock w3_heal_pick(id)
+{
+	new k = w3_heal_best(id);
+	if (k >= 0)
+		return k;
+	for (k = 0; k < HEAL_KINDS; k++)
+		if (g_w3Heals[id][k] > 0)
+			return k;
+	return 0;
+}
+
+/* the counters (each kind's own ammo type: the game sends the HUD the changes) */
+stock w3_heal_counts(id)
+{
+	for (new k = 0; k < HEAL_KINDS; k++)
+		set_pdata_int(id, W3_OFS_AMMO + W3_HEAL_AMMO[k], g_w3Heals[id][k]);
+}
+
+/* the item follows what's carried: given with the first heal, counted, gone with the last */
+stock w3_heal_sync(id)
+{
+	if (!is_user_alive(id))
+		return;
+	new ent = w3_heal_item(id);
+	if (!get_pcvar_num(g_w3cHealSlot) || !get_pcvar_num(g_w3cHealCarry) || !w3_heals_total(id))
+	{
+		if (ent)
+			w3_heal_item_remove(id, ent);
+		return;
+	}
+	if (!ent)
+	{
+		/* (a real bomb carried: F and the menu only) */
+		if (user_has_weapon(id, CSW_C4))
+			return;
+		for (new k = 0; k < HEAL_KINDS; k++)
+			w3_weaponlist(id, k);
+		/* (the game takes out a new item that outweighs a knife or grenade in hand: put back) */
+		new was = get_user_weapon(id), wasName[32];
+		ent = give_item(id, "weapon_c4");
+		if (was && was != CSW_C4 && get_user_weapon(id) == CSW_C4 && get_weaponname(was, wasName, charsmax(wasName)))
+			engclient_cmd(id, wasName);
+		if (ent <= 0 || !pev_valid(ent) || pev(ent, pev_owner) != id)
+		{
+			w3_weaponlist(id, 0, false);
+			return;
+		}
+		set_pev(ent, pev_impulse, W3_HEAL_IMP);
+		g_w3ItemEnt[id] = ent;
+		g_w3Sel[id] = w3_heal_pick(id);
+	}
+	w3_heal_counts(id);
+	if (g_w3Heals[id][g_w3Sel[id]] <= 0)
+	{
+		g_w3Sel[id] = w3_heal_pick(id);
+		w3_curweapon(id);
+	}
+}
+
+stock w3_heal_item_remove(id, ent)
+{
+	g_w3ItemEnt[id] = 0;
+	if (get_user_weapon(id) == CSW_C4)
+		ExecuteHamB(Ham_Weapon_RetireWeapon, ent);
+	if (pev_valid(ent) && pev(ent, pev_owner) == id)
+	{
+		if (ExecuteHamB(Ham_RemovePlayerItem, id, ent))
+			ExecuteHamB(Ham_Item_Kill, ent);
+		set_pev(id, pev_weapons, pev(id, pev_weapons) & ~(1 << CSW_C4));
+	}
+	for (new k = 0; k < HEAL_KINDS; k++)
+		set_pdata_int(id, W3_OFS_AMMO + W3_HEAL_AMMO[k], 0);
+	w3_weaponlist(id, 0, false);
+}
+
+stock w3_item_hint(id)
+{
+	static const DESC[HEAL_KINDS][] = { "+15 up to 75", "full health", "+40 over 10 s" };
+	new k = g_w3Sel[id];
+	client_print(id, print_center, "%s x%d (%s, %.0f s)^nClick to use", W3_HEAL_TITLE[k], g_w3Heals[id][k], DESC[k], w3_kind_secs(k));
+}
+
+public ham_w3_item_deploy(ent)
+{
+	if (pev(ent, pev_impulse) != W3_HEAL_IMP)
+		return HAM_IGNORED;
+	new id = pev(ent, pev_owner);
+	if (!(1 <= id <= MaxClients))
+		return HAM_IGNORED;
+	/* (no stock model is a medkit in hand: empty hands, not a bomb) */
+	set_pev(id, pev_viewmodel2, "");
+	set_pev(id, pev_weaponmodel2, "");
+	if (g_w3Heals[id][g_w3Sel[id]] <= 0)
+		g_w3Sel[id] = w3_heal_pick(id);
+	g_w3OldBtn[id] = pev(id, pev_button);
+	if (!is_user_bot(id))
+		w3_item_hint(id);
+	return HAM_IGNORED;
+}
+
+/* put away while healing from it: the heal stops (a bot's brain may switch guns: it heals on) */
+public ham_w3_item_holster(ent)
+{
+	if (pev(ent, pev_impulse) != W3_HEAL_IMP)
+		return HAM_IGNORED;
+	new id = pev(ent, pev_owner);
+	if (1 <= id <= MaxClients && g_w3Using[id] && g_w3FromItem[id] && !is_user_bot(id))
+	{
+		w3_heal_stop(id, true);
+		client_print(id, print_center, "Healing stopped");
+	}
+	return HAM_IGNORED;
+}
+
+/* never a bomb plant */
+public ham_w3_item_attack(ent)
+	return pev(ent, pev_impulse) == W3_HEAL_IMP ? HAM_SUPERCEDE : HAM_IGNORED;
+
+/* the HUD picked an entry: the item comes out as that kind */
+public cmd_w3_item_select(id)
+{
+	if (!is_user_alive(id) || !w3_heal_item(id))
+		return PLUGIN_HANDLED;
+	new cmd[24];
+	read_argv(0, cmd, charsmax(cmd));
+	for (new k = 0; k < HEAL_KINDS; k++)
+	{
+		if (!equali(cmd, W3_HEAL_CMD[k]) || g_w3Heals[id][k] <= 0)
+			continue;
+		/* (not another kind mid-heal) */
+		if (g_w3Using[id] && g_w3Using[id] - 1 != k)
+			break;
+		g_w3Sel[id] = k;
+		if (get_user_weapon(id) == CSW_C4)
+		{
+			w3_curweapon(id);
+			w3_item_hint(id);
+		}
+		else
+			engclient_cmd(id, "weapon_c4");
+		break;
+	}
+	return PLUGIN_HANDLED;
+}
+
+/* it can't be dropped (heals go into the death crate as before) */
+public cmd_w3_item_drop(id)
+	return is_user_alive(id) && w3_holding_item(id) ? PLUGIN_HANDLED : PLUGIN_CONTINUE;
+
+/* a bot's heal: it takes the item out as that kind (people see it) and its gun back after */
+stock w3_bot_take_item(id)
+{
+	if (!w3_heal_item(id) || get_user_weapon(id) == CSW_C4)
+		return;
+	g_w3BotBack[id] = true;
+	engclient_cmd(id, "weapon_c4");
+}
+
+stock w3_bot_put_back(id)
+{
+	if (!g_w3BotBack[id])
+		return;
+	g_w3BotBack[id] = false;
+	if (!is_user_alive(id) || get_user_weapon(id) != CSW_C4)
+		return;
+	engclient_cmd(id, "lastinv");
+	if (get_user_weapon(id) == CSW_C4)
+		set_task(0.3, "task_w3_bot_rearm", W3_TASK_REARM + id);
+}
+
+public task_w3_bot_rearm(tid)
+{
+	new id = tid - W3_TASK_REARM;
+	if (!is_user_alive(id) || get_user_weapon(id) != CSW_C4 || g_w3Using[id])
+		return;
+	/* a gun: a primary, else the pistol, else the knife */
+	new weapons[32], n, best = 0, bestRank = 0, name[32];
+	get_user_weapons(id, weapons, n);
+	for (new i = 0; i < n; i++)
+	{
+		new w = weapons[i], rank = 3;
+		if ((1 << w) & W3_PISTOL_IDS)
+			rank = 2;
+		else if (w == CSW_KNIFE)
+			rank = 1;
+		else if (!((1 << w) & W3_GUN_IDS))
+			rank = 0;
+		if (rank > bestRank)
+		{
+			bestRank = rank;
+			best = w;
+		}
+	}
+	if (best && get_weaponname(best, name, charsmax(name)))
+		engclient_cmd(id, name);
+}
+
 public ham_w3_maxspeed(id)
 {
 	if (!is_user_alive(id) || (pev(id, pev_flags) & FL_FROZEN))
@@ -6082,6 +6458,21 @@ public fm_w3_cmdstart(id, uc, seed)
 {
 	if (!is_user_alive(id))
 		return FMRES_IGNORED;
+	/* the slot-5 item in hand: click uses the kind in hand */
+	if (!is_user_bot(id) && w3_holding_item(id))
+	{
+		new b = get_uc(uc, UC_Buttons), old = g_w3OldBtn[id];
+		g_w3OldBtn[id] = b;
+		if (!g_w3Using[id])
+		{
+			if ((b & IN_ATTACK) && !(old & IN_ATTACK))
+			{
+				g_w3FromItem[id] = true;
+				w3_heal_start(id, g_w3Sel[id]);
+			}
+		}
+		set_uc(uc, UC_Buttons, b & ~(IN_ATTACK | IN_ATTACK2));
+	}
 	if (g_w3Using[id])
 	{
 		new b = get_uc(uc, UC_Buttons);
@@ -6290,6 +6681,8 @@ stock w3_tick(bool:sec)
 			else if (!g_bot[p])
 				hud_add(p, false, "Using %s... (moving stops it)", W3_HEAL_TITLE[g_w3Using[p] - 1]);
 		}
+		else if (!g_bot[p] && w3_holding_item(p))
+			hud_add(p, false, "%s x%d - click to use (5 again: the next kind)", W3_HEAL_TITLE[g_w3Sel[p]], g_w3Heals[p][g_w3Sel[p]]);
 		/* the drink's heal over time */
 		if (g_w3BoostEnd[p] > 0.0)
 		{
@@ -6309,6 +6702,9 @@ stock w3_tick(bool:sec)
 		/* (the brain picks its own heal moment from ls_mode_ver 2: W2) */
 		if (sec && g_bot[p] && !g_w3Using[p] && get_pcvar_num(g_w3cHealBots) && get_pcvar_num(g_w3cHealCarry) && get_cvar_num("ls_mode_ver") < 2) /* W1 for W3 */
 			w3_bot_heal(p, now);
+		/* (the item lost to something that took every weapon away: given again) */
+		if (sec && !g_w3Falling[p] && !w3_heal_item(p) && get_pcvar_num(g_w3cHealSlot) && get_pcvar_num(g_w3cHealCarry) && w3_heals_total(p))
+			w3_heal_sync(p);
 		if (sec && g_bot[p])
 			w3_bot_crate(p);
 		else if (!g_bot[p] && !g_act[p])
@@ -6463,6 +6859,12 @@ stock w3_round_stats()
 	new any = g_w3DcMade + g_w3StatHeal[0] + g_w3StatHeal[1] + g_w3StatHeal[2];
 	for (new l = 1; l <= 3; l++)
 		any += g_w3StatVest[l] + g_w3StatHelm[l];
+	if (g_w3StatHealBot || g_w3StatGlides)
+		log_amx("BR pieces last round, bots: %d heals (%d with the slot-5 item in hand), heals stopped %d, died healing %d (anyone); %d glided in %.0f u on average, landing %.0f u off their spot on average (%.0f at most)",
+			g_w3StatHealBot, g_w3StatHealHand, g_w3StatHealCut, g_w3StatHealDied, g_w3StatGlides,
+			g_w3StatGlides ? g_w3StatGlideU / float(g_w3StatGlides) : 0.0, g_w3StatGlides ? g_w3StatGlideOff / float(g_w3StatGlides) : 0.0, g_w3StatGlideMax);
+	g_w3StatHealBot = g_w3StatHealHand = g_w3StatHealCut = g_w3StatHealDied = g_w3StatGlides = 0;
+	g_w3StatGlideU = g_w3StatGlideOff = g_w3StatGlideMax = 0.0;
 	if (any)
 		log_amx("BR pieces last round: heals used %d bandage %d medkit %d drink; armor found vest %d/%d/%d helmet %d/%d/%d (levels 1/2/3); death crates %d made, %d searched, %d items taken",
 			g_w3StatHeal[0], g_w3StatHeal[1], g_w3StatHeal[2], g_w3StatVest[1], g_w3StatVest[2], g_w3StatVest[3],
@@ -8060,6 +8462,9 @@ stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 	if (get_tr2(0, TR_StartSolid) || hit[2] - a[2] < 250.0)
 		return false;
 	hit[2] -= 16.0;
+	/* bots start off to one side and glide in at an angle, as people do */
+	if (is_user_bot(id))
+		w3_bot_drop_start(id, land, hit);
 	engfunc(EngFunc_SetOrigin, id, hit);
 	set_pev(id, pev_velocity, Float:{0.0, 0.0, 0.0});
 	/* (the "on the ground" flag from where they stood stays until the next physics frame: cleared now,
@@ -8086,6 +8491,16 @@ stock w3_land(id, bool:tell)
 	w3_drop_cam(id, false);
 	if (is_user_alive(id))
 		set_user_gravity(id, 1.0);
+	if (tell && is_user_bot(id))
+	{
+		new Float:o[3];
+		pev(id, pev_origin, o);
+		new Float:off = floatsqroot((o[0] - g_w3BotLand[id][0]) * (o[0] - g_w3BotLand[id][0]) + (o[1] - g_w3BotLand[id][1]) * (o[1] - g_w3BotLand[id][1]));
+		g_w3StatGlides++;
+		g_w3StatGlideU += floatsqroot((o[0] - g_w3BotStart[id][0]) * (o[0] - g_w3BotStart[id][0]) + (o[1] - g_w3BotStart[id][1]) * (o[1] - g_w3BotStart[id][1]));
+		g_w3StatGlideOff += off;
+		g_w3StatGlideMax = floatmax(g_w3StatGlideMax, off);
+	}
 	if (tell)
 	{
 		new ret;
@@ -8108,15 +8523,9 @@ public fm_w3_postthink(id)
 			return FMRES_IGNORED;
 		}
 	}
-	/* bots come straight down on the spot they picked (people steer) */
+	/* bots steer toward the spot they picked (people: WASD) */
 	if (is_user_bot(id))
-	{
-		new Float:v[3];
-		pev(id, pev_velocity, v);
-		v[0] = 0.0;
-		v[1] = 0.0;
-		set_pev(id, pev_velocity, v);
-	}
+		w3_bot_glide(id);
 	else
 		w3_glide(id);
 	return FMRES_IGNORED;
@@ -8155,6 +8564,107 @@ stock w3_glide(id)
 	new Float:len = floatsqroot(wx * wx + wy * wy), Float:speed = floatclamp(get_pcvar_float(g_w3cGlide), 0.0, 2000.0);
 	wx = wx / len * speed;
 	wy = wy / len * speed;
+	new Float:e = floatmin(dt * 4.0, 1.0);
+	v[0] += (wx - v[0]) * e;
+	v[1] += (wy - v[1]) * e;
+	set_pev(id, pev_velocity, v);
+}
+
+stock Float:w3_drop_gravity()
+{
+	static pc;
+	if (!pc)
+		pc = get_cvar_pointer("sv_gravity");
+	return floatmax(get_pcvar_float(pc) * 0.2, 20.0);
+}
+
+/* a bot's drop starts up to most of what a glide can cover off its landing spot (in a random
+   direction with open sky on the way down), so it comes in diagonally; top: over the spot, moved */
+stock w3_bot_drop_start(id, const Float:land[3], Float:top[3])
+{
+	vcopy(land, g_w3BotLand[id]);
+	g_w3BotStart[id][0] = top[0];
+	g_w3BotStart[id][1] = top[1];
+	/* a person's moment to look around first, their own pace (85-100% of the glide speed), a sway */
+	g_w3BotGlideAt[id] = random_float(0.4, 1.4);
+	g_w3BotGlideK[id] = random_float(0.85, 1.0);
+	g_w3BotGlidePhase[id] = random_float(0.0, 6.28);
+	new Float:speed = floatclamp(get_pcvar_float(g_w3cGlide), 0.0, 2000.0) * g_w3BotGlideK[id];
+	new Float:fall = floatsqroot(2.0 * (top[2] - land[2]) / w3_drop_gravity());
+	new Float:reach = speed * floatmax(fall - g_w3BotGlideAt[id] - 1.5, 0.0) * 0.8;
+	if (reach < 150.0)
+		return;
+	new Float:want = floatmin(reach * random_float(0.4, 0.95), 2500.0);
+	new Float:start[3], Float:low[3], Float:f;
+	for (new t = 0; t < 10; t++)
+	{
+		new Float:yaw = random_float(0.0, 360.0);
+		start[0] = top[0] + floatcos(yaw, degrees) * want;
+		start[1] = top[1] + floatsin(yaw, degrees) * want;
+		start[2] = top[2];
+		/* across the sky to there, and from there down toward the spot (half way down is enough:
+		   the last part is over the spot itself) */
+		engfunc(EngFunc_TraceHull, top, start, IGNORE_MONSTERS, HULL_HUMAN, id, 0);
+		get_tr2(0, TR_flFraction, f);
+		if (f < 1.0 || get_tr2(0, TR_StartSolid))
+			continue;
+		low[0] = land[0] + (start[0] - land[0]) * 0.25;
+		low[1] = land[1] + (start[1] - land[1]) * 0.25;
+		low[2] = land[2] + (top[2] - land[2]) * 0.3;
+		engfunc(EngFunc_TraceHull, start, low, IGNORE_MONSTERS, HULL_HUMAN, id, 0);
+		get_tr2(0, TR_flFraction, f);
+		if (f < 1.0)
+		{
+			if (t >= 5)
+				want *= 0.7;
+			continue;
+		}
+		vcopy(start, top);
+		g_w3BotStart[id][0] = top[0];
+		g_w3BotStart[id][1] = top[1];
+		return;
+	}
+}
+
+/* a bot glides to its spot as a person steers: the same top speed and ease-in, aiming to be over it
+   with the fall's time to spare (so it slows as it gets there and comes down the last bit nearly
+   straight), a little sway on the way */
+stock w3_bot_glide(id)
+{
+	static Float:last[33];
+	new Float:now = get_gametime();
+	new Float:dt = floatclamp(now - last[id], 0.0, 0.1);
+	last[id] = now;
+	if (dt <= 0.0)
+		return;
+	new Float:v[3], Float:o[3];
+	pev(id, pev_velocity, v);
+	pev(id, pev_origin, o);
+	new Float:dx = g_w3BotLand[id][0] - o[0], Float:dy = g_w3BotLand[id][1] - o[1];
+	new Float:dist = floatsqroot(dx * dx + dy * dy);
+	new Float:wx = 0.0, Float:wy = 0.0;
+	if (now - g_w3FallAt[id] >= g_w3BotGlideAt[id] && dist > 16.0)
+	{
+		new Float:g = w3_drop_gravity(), Float:h = floatmax(o[2] - g_w3BotLand[id][2], 0.0), Float:down = floatmax(-v[2], 0.0);
+		new Float:left = (down + floatsqroot(down * down + 2.0 * g * h)) / g;
+		new Float:speed = floatclamp(get_pcvar_float(g_w3cGlide), 0.0, 2000.0) * g_w3BotGlideK[id];
+		new Float:s = floatmin(speed, dist / floatmax(left - 0.8, 0.3));
+		/* the sway: up to about 15 degrees off, less as it closes in */
+		new Float:sway = floatsin(now * 0.8 + g_w3BotGlidePhase[id]) * 15.0 * floatmin(dist / 500.0, 1.0);
+		new Float:c = floatcos(sway, degrees), Float:sn = floatsin(sway, degrees);
+		new Float:ux = dx / dist, Float:uy = dy / dist;
+		wx = (ux * c - uy * sn) * s;
+		wy = (ux * sn + uy * c) * s;
+	}
+	else if (now - g_w3FallAt[id] < g_w3BotGlideAt[id])
+	{
+		/* (not steering yet: what it has dies away, as for people letting go) */
+		new Float:k = 1.0 - floatmin(dt * 0.6, 1.0);
+		v[0] *= k;
+		v[1] *= k;
+		set_pev(id, pev_velocity, v);
+		return;
+	}
 	new Float:e = floatmin(dt * 4.0, 1.0);
 	v[0] += (wx - v[0]) * e;
 	v[1] += (wy - v[1]) * e;
@@ -8220,6 +8730,12 @@ public n_w3_drop_reset(plugin, params)
 
 stock w3_precache()
 {
+	/* the slot-5 healing items' HUD entries and icons (sent to players who lack them) */
+	static const HUD[][] = { "sprites/weapon_lsbandage.txt", "sprites/weapon_lsmedkit.txt", "sprites/weapon_lsdrink.txt",
+		"sprites/lsheal_hud1.spr", "sprites/lsheal_hud2.spr" };
+	for (new i = 0; i < sizeof HUD; i++)
+		if (file_exists(HUD[i]))
+			precache_generic(HUD[i]);
 	g_w3SprMark = precache_model("sprites/radio.spr");
 	/* (the engine module's third-person camera is this model, drawn invisible: the drop's view;
 	   Battle Royale only - other modes' maps can be near the engine's model limit) */
