@@ -348,6 +348,8 @@ new Float:g_botHoldStart[MAX_PLAYER]
 new Float:g_botNextKick[MAX_PLAYER]
 new g_botChaser[TEAMS]
 new g_botLastHolder
+new g_pBrainSoccer, g_pBrainFight
+new Float:g_botUpgradeAt[MAX_PLAYER]
 
 /*====================================================================================================
  [Precache]
@@ -450,6 +452,9 @@ public plugin_init() {
 		CVAR_BOTS = register_cvar("sj_bots","1")
 		CVAR_BOTKICKDIST = register_cvar("sj_botkickdist","1000")
 		CVAR_BOTROLES = register_cvar("sj_bot_roles","1")
+		// Loner-Strike's bot brain plays SoccerJam itself when it can (bot_ls_soccer, with bot_ls_fight)
+		g_pBrainSoccer = get_cvar_pointer("bot_ls_soccer")
+		g_pBrainFight = get_cvar_pointer("bot_ls_fight")
 		set_task(0.3, "BotPickChasers", 7654322, "", 0, "b")
 		register_cvar( "sj_timelimit", "0" );
 		
@@ -1676,6 +1681,10 @@ public client_PreThink(id)
 		if(g_sprint[id])
 			entity_set_float(id, EV_FL_fuser2, 0.0)
 
+		// the brain's bots can't send "drop": their turbo key is reload (a knife has nothing to reload)
+		if((button & IN_RELOAD) && !g_sprint[id] && is_user_bot(id) && is_user_alive(id) && BrainPlays())
+			Turbo(id)
+
 		if( id != ballholder )
 			PressedAction[id] = usekey
 		else {
@@ -1689,7 +1698,7 @@ public client_PreThink(id)
 }
 
 public client_PostThink(id) {
-	if(is_kickball && is_user_connected(id) && is_user_bot(id) && is_user_alive(id) && get_pcvar_num(CVAR_BOTS))
+	if(is_kickball && is_user_connected(id) && is_user_bot(id) && is_user_alive(id) && get_pcvar_num(CVAR_BOTS) && !BrainPlays())
 		BotThink(id)
 	if(is_kickball && is_user_connected(id)) {
 		new Float:gametime = get_gametime()
@@ -2052,8 +2061,13 @@ public meter()
 	format(turboTitle,31,"%L",LANG_PLAYER,"TURBO_TITLE");
 	for(id=1; id<=maxplayers; id++)
 	{
-		if(!is_user_connected(id) || !is_user_alive(id) || is_user_bot(id))
+		if(!is_user_connected(id) || !is_user_alive(id))
 			continue
+		// (a bot's turbo runs out and comes back like anyone's; it just has no meter to see)
+		if(is_user_bot(id)) {
+			BotTurboMeter(id)
+			continue
+		}
 
 		sec = seconds[id]
 		team = get_user_team(id)
@@ -2270,6 +2284,7 @@ public eraser(num) {
 ====================================================================================================*/
 public client_disconnect(id) {
 	g_botSkill[id] = 0.0
+	g_botUpgradeAt[id] = 0.0
 	if(is_kickball) {
 		new x
 		for(x = 1; x<=RECORDS; x++)
@@ -2794,7 +2809,13 @@ flameWave(myorig[3]) {
 /*====================================================================================================
  [CZ Bot helper]  (added for the Condition Zero install)
 
- Bots cannot press +use to kick and do not know about the ball. This makes, per team, the bot
+ With Loner-Strike's bot brain (bot_ls_soccer 1 and bot_ls_fight 1: the brain's own SoccerJam play,
+ regamedll cs_bot_ls_soccer.cpp) the brain does all of this with the bots' own movement and aim:
+ they kick with use, turbo with reload, and the helper below stands down. What's left here for
+ the brain's bots: the turbo key and meter, and their upgrades (by the role the brain gives them).
+
+ Without it (stock bots, the Original bot style): bots cannot press +use to kick and do not
+ know about the ball. This makes, per team, the bot
  nearest to a loose ball run to it, makes a bot that holds the ball run toward the enemy goal,
  and kicks it at the goal when close enough (sj_botkickdist) or after holding it for 6 seconds.
  Steering is done by setting the bot's horizontal velocity after its own movement each frame.
@@ -2883,7 +2904,7 @@ public BotPickChasers() {
 	g_botKeeper[2] = 0
 	g_botPresser[1] = 0
 	g_botPresser[2] = 0
-	if(!get_pcvar_num(CVAR_BOTS) || !is_valid_ent(aball))
+	if(!get_pcvar_num(CVAR_BOTS) || !is_valid_ent(aball) || BrainPlays())
 		return
 	new roles = get_pcvar_num(CVAR_BOTROLES)
 	new Float:borig[3], Float:porig[3], Float:best[TEAMS], id, team, Float:d
@@ -3200,18 +3221,79 @@ BotRole(id, team) {
 		BotSteer(id, target)
 }
 
+// Is Loner-Strike's bot brain playing SoccerJam (its bots kick and turbo themselves)?
+bool:BrainPlays() {
+	return g_pBrainSoccer && g_pBrainFight && get_pcvar_num(g_pBrainSoccer) > 0 && get_pcvar_num(g_pBrainFight) > 0
+}
+
+// A bot's turbo meter: as meter() runs a person's, without the HUD
+BotTurboMeter(id) {
+	new sec = seconds[id]
+	if(sec > 30) {
+		sec -= 2
+		set_speedchange(id)
+		g_sprint[id] = 0
+	}
+	else if(sec >= 0 && sec < 30 && g_sprint[id]) {
+		sec += 2
+		set_speedchange(id, 100.0)
+	}
+	switch(sec) {
+		case 30: sec = 92
+		case 32: sec = 0
+	}
+	seconds[id] = sec
+}
+
+// What a bot puts its points into: now and then (people don't spend the moment they can), by the
+// role the brain gave it (vuser1.y bits: 32 keeper, 64 defender, 128 attacker) - a keeper catches
+// (dexterity) and lasts, a defender knocks the ball loose (disarm) and lasts, an attacker kicks
+// harder and runs faster - with a bit of its own taste; any bot without a role, anything it can
 BotUpgrade(id) {
-	new opts[UPGRADES+1], n, x, price
+	new Float:now = get_gametime()
+	if(now < g_botUpgradeAt[id])
+		return
+	g_botUpgradeAt[id] = now + random_float(3.0, 12.0)
+	new Float:v[3], role
+	pev(id, pev_vuser1, v)
+	role = floatround(v[1]) & (32|64|128)
+	// weights: stamina, strength, agility, dexterity, disarm
+	static const W_KEEPER[UPGRADES+1] = { 0, 3, 1, 1, 5, 1 }
+	static const W_DEFENDER[UPGRADES+1] = { 0, 3, 1, 2, 1, 4 }
+	static const W_ATTACKER[UPGRADES+1] = { 0, 1, 4, 4, 1, 1 }
+	new opts[UPGRADES+1], n, x, price, total
 	for(x=1; x<=UPGRADES; x++) {
 		if(PlayerUpgrades[id][x] >= UpgradeMax[x])
 			continue
 		price = ((PlayerUpgrades[id][x] * UpgradePrice[x]) / 2) + UpgradePrice[x]
-		if(g_Experience[id] >= price)
-			opts[n++] = x
+		if(g_Experience[id] < price)
+			continue
+		new w = 1
+		if(role & 32) w = W_KEEPER[x]
+		else if(role & 64) w = W_DEFENDER[x]
+		else if(role & 128) w = W_ATTACKER[x]
+		// (its own taste: one upgrade it likes, from who it is)
+		if((id * 7 + 3) % UPGRADES + 1 == x)
+			w += 2
+		opts[x] = w
+		total += w
+		n++
 	}
 	if(!n)
 		return
-	new upgrade = opts[random_num(0, n-1)]
+	// (a saver now and then holds out for the dearer one it wants)
+	if(role && random_num(1, 100) <= 25)
+		return
+	new pick = random_num(1, total), upgrade
+	for(x=1; x<=UPGRADES; x++) {
+		pick -= opts[x]
+		if(opts[x] && pick <= 0) {
+			upgrade = x
+			break
+		}
+	}
+	if(!upgrade)
+		return
 	new playerupgrade = PlayerUpgrades[id][upgrade]
 	price = ((playerupgrade * UpgradePrice[upgrade]) / 2) + UpgradePrice[upgrade]
 	if(playerupgrade < UpgradeMax[upgrade]-1)

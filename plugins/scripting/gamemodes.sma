@@ -235,7 +235,7 @@ new const SETTINGS[][SettingData] =
 	{ "zp_nem_enabled",     "Nemesis rounds",   "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_surv_enabled",    "Survivor rounds",  "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 
-	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5",              "All Knives Pistols Deagle AWP Scout", CAT_FUN,    SC_MODE,   "w" },
+	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5 6",            "All Knives Pistols Deagle AWP Scout Grenades", CAT_FUN, SC_MODE, "w" },
 	{ "sv_gravity",         "Gravity",          "800 600 400 210",          "Normal|Low|Lower|Scoutz & Knivez",    CAT_FUN,    SC_MODE,   "" },
 	{ "sv_airaccelerate",   "Air control",      "10 100",                   "Normal|Surf / bhop",                  CAT_FUN,    SC_MODE,   "" },
 	{ "gm_infammo",         "Unlimited ammo",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
@@ -2144,6 +2144,8 @@ apply_weapons()
 			}
 			set_pcvar_num(g_pBotWeapons, 2)
 		}
+		// (bots get no "only" choice: knives-only would keep them off their grenades)
+		case 6: { server_cmd("amx_restrict on;amx_restrict off hegrenade");          set_pcvar_string(g_pLoadout, "hegrenade"); set_pcvar_num(g_pBotWeapons, 0); }
 		default:{ server_cmd("amx_restrict off");                                    set_pcvar_string(g_pLoadout, ""); }
 	}
 	apply_bot_weapons()
@@ -2351,7 +2353,9 @@ wanted_profile(mode, const map[], out[], len)
 // cfgs say so too; keep the two lists alike, and gm_botfun's NOVELTY)
 // (not basebuilder: gm_botbuild builds, the brain plays it - still in gm_humanbots' NO_IDLE and
 // gm_botfun's NOVELTY, as gm_botnav drives the builders during the build time)
-new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5" }
+// (nor soccerjam: the brain plays it itself, bot_ls_soccer - it stays in NOVELTY and NO_IDLE, no
+// sprays, holds or AFKs on the pitch)
+new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf", "zombie", "zp5" }
 
 bool:steered_mode(mode)
 {
@@ -5652,6 +5656,7 @@ new const MODE_PREFIXES[][][] =
 	{ "basebuilder", "bb_ basebuilder" },
 	{ "paintball",   "pb_ paintball cspaintball" },
 	{ "knife",       "ka_ knife 35hp" },
+	{ "grenadewar",  "he_" },
 	{ "awp",         "awp_" },
 	{ "scoutz",      "scoutz scout" },
 	{ "pistols",     "aim_ fy_ pistol" },

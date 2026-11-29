@@ -218,6 +218,15 @@
    "bot_patched": false
   },
   {
+   "id": "mode-grenadewar",
+   "kind": "mode",
+   "name": "Grenade War",
+   "mode_id": "grenadewar",
+   "plugins": [],
+   "source": "this repo / built in",
+   "bot_patched": false
+  },
+  {
    "id": "mode-pistols",
    "kind": "mode",
    "name": "Pistols Only",

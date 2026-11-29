@@ -517,7 +517,7 @@ const MODE_PREFIX: Record<string, string[]> = {
   br: ["br_", "de_aztec", "cs_italy", "de_dust2", "de_inferno", "de_train"],
   laststand: ["ls_", "de_dust2", "de_inferno", "de_nuke", "de_aztec", "cs_office"],
   kreedz: ["kz_", "bkz_", "xc_", "kzm_"], surf: ["surf_"], soccerjam: ["soccerjam", "sj_"], basebuilder: ["bb_", "basebuilder"],
-  paintball: ["pb_", "paintball", "cspaintball"], knife: ["ka_", "knife", "35hp"], awp: ["awp_"], scoutz: ["scoutz", "scout"],
+  paintball: ["pb_", "paintball", "cspaintball"], knife: ["ka_", "knife", "35hp"], grenadewar: ["he_"], awp: ["awp_"], scoutz: ["scoutz", "scout"],
   pistols: ["aim_", "fy_", "pistol"], deagle: ["aim_", "fy_", "deagle"], classic: ["de_", "cs_", "as_"], war3: ["de_", "cs_"], shero: ["de_", "cs_"],
 };
 
@@ -573,7 +573,7 @@ function SwitchMode({ mode, current, map, maps, onClose, onGo }: { mode: Mode; c
   // a map built for one particular mode (a SoccerJam pitch, a zombie or climb map): its goals,
   // traps or course are part of the map and stay whatever mode is loaded
   const madeForOther = Object.entries(MODE_PREFIX).some(
-    ([id, ps]) => id !== mode.id && !["classic", "war3", "shero", "pistols", "deagle", "awp", "scoutz", "knife"].includes(id) && ps.some((p) => map.toLowerCase().startsWith(p)),
+    ([id, ps]) => id !== mode.id && !["classic", "war3", "shero", "pistols", "deagle", "awp", "scoutz", "knife", "grenadewar"].includes(id) && ps.some((p) => map.toLowerCase().startsWith(p)),
   );
   const same = mode.id === current;
   const chosen = pick === "" ? null : pick ?? (same || fits ? null : suggested[0]?.name ?? null);

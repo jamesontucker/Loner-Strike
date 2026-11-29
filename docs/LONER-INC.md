@@ -104,7 +104,8 @@ three seconds and calls your public function at zero.
 
 These send Loner-Strike's own bots (the ReGameDLL fork's `ls_bot` command) orders that work
 today. An order lasts until it's done, a fight starts or `ls_bot_release`; the bot picks it back
-up after the fight.
+up after the fight. For more (enemies, ignores, freezing, weapon blocks, zombies, marking
+entities, asking a bot what it's doing), use the bot API: `#include <ls_bots>`, docs/BOT-API.md.
 
 ```pawn
 new Float:stash[3] = {512.0, -128.0, 36.0}
