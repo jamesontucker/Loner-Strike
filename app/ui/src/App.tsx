@@ -984,7 +984,7 @@ function shortCount(n: number) {
 }
 
 /** Modes that never end a round (respawn or climb): the top bar counts kills instead. */
-const NO_ROUNDS = new Set(["csdm", "csdm_ffa", "gungame", "gungame_team", "kreedz"]);
+const NO_ROUNDS = new Set(["csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo", "kreedz"]);
 
 /** "up 2 h 5 min", for a server's top bar. */
 function srvUptime(s: number) {

@@ -171,7 +171,7 @@ mode_perks(const mode[])
 		return PERKS_FULL
 	// armor and a kit only: free grenades or money would change these modes
 	if (equal(mode, "csdm") || equal(mode, "csdm_ffa") || equal(mode, "pistols") || equal(mode, "deagle")
-		|| equal(mode, "awp") || equal(mode, "scoutz") || equal(mode, "gungame") || equal(mode, "gungame_team"))
+		|| equal(mode, "awp") || equal(mode, "scoutz") || equal(mode, "gungame", 7))
 		return PERKS_LIGHT
 	// knife, zombie, zp5, hns, deathrun, kreedz, basebuilder, soccerjam, paintball...
 	return PERKS_NONE

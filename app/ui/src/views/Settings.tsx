@@ -163,7 +163,7 @@ const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes
 // Live, the game itself says which settings a mode has (its plugins' cvars exist). For
 // another mode the page uses what that mode showed the last time it was played, and for
 // one it hasn't seen yet these rules (the same ones the Game Mode Menu applies).
-const GG = ["gungame", "gungame_team"];
+const GG = ["gungame", "gungame_team", "gungame_solo"];
 const DM = ["csdm", "csdm_ffa"];
 const FAMILIES: [string, string[]][] = [
   ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5"]], ["zp_", ["zombie", "zp5"]],

@@ -113,6 +113,17 @@
    "bot_patched": true
   },
   {
+   "id": "mode-gungame_solo",
+   "kind": "mode",
+   "name": "Gun Game (Solo)",
+   "mode_id": "gungame_solo",
+   "plugins": [
+    "gungame.amxx"
+   ],
+   "source": "AlliedModders: Gun Game by Avalanche",
+   "bot_patched": true
+  },
+  {
    "id": "mode-zombie",
    "kind": "mode",
    "name": "Zombie Plague",

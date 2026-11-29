@@ -868,7 +868,7 @@ build_pool()
 // ---- clans: clanmates on the same side ------------------------------------------------
 
 // Plain team modes, where who's on which side doesn't matter to the mode
-new const CLAN_MODES[][] = { "classic", "csdm", "gungame_team", "knife", "grenadewar", "pistols", "deagle", "awp", "scoutz", "paintball", "war3", "shero" }
+new const CLAN_MODES[][] = { "classic", "csdm", "gungame_team", "gungame_solo", "knife", "grenadewar", "pistols", "deagle", "awp", "scoutz", "paintball", "war3", "shero" }
 
 public ev_round_end()
 {
