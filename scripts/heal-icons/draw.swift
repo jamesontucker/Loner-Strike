@@ -94,23 +94,43 @@ func cell(_ c: CGContext, ox: CGFloat, oy: CGFloat, k: Int, sel: Bool) {
         rim.addLine(to: CGPoint(x: 102, y: 34.5)); rim.addLine(to: CGPoint(x: 97.5, y: 34.5)); rim.addLine(to: CGPoint(x: 97.5, y: 24.5)); rim.addLine(to: CGPoint(x: 102, y: 24.5)); rim.closeSubpath()
         c.addPath(rim); c.strokePath(); c.restoreGState()
         label(c, "MEDKIT", x: 7, y: 42, v: v(205))
-    default: // an energy drink can lying down, top to the right, a bolt on its side
-        let body = CGPath(roundedRect: CGRect(x: 84, y: 9, width: 56, height: 28), cornerWidth: 3, cornerHeight: 3, transform: nil)
-        shaded(c, body, top: v(225), bottom: v(100), edge: v(235))
-        // the rims
-        c.setStrokeColor(gray: g(v(90)), alpha: 1); c.setLineWidth(1.2)
-        c.move(to: CGPoint(x: 90, y: 10)); c.addLine(to: CGPoint(x: 90, y: 36))
-        c.move(to: CGPoint(x: 134, y: 10)); c.addLine(to: CGPoint(x: 134, y: 36)); c.strokePath()
-        let top = CGPath(ellipseIn: CGRect(x: 136, y: 9, width: 12, height: 28), transform: nil)
-        shaded(c, top, top: v(240), bottom: v(140), edge: v(250))
-        c.setFillColor(gray: g(v(70)), alpha: 1); c.fill(CGRect(x: 140.5, y: 19, width: 3, height: 8))
-        // the bolt
+    default: // an upright energy drink can: tapered top, a rim, a pull tab, a bolt on its side
+        let cx: CGFloat = 132, w: CGFloat = 24, top: CGFloat = 9, bot: CGFloat = 41
+        let can = CGMutablePath()
+        can.move(to: CGPoint(x: cx - w / 2, y: top + 4))
+        can.addLine(to: CGPoint(x: cx - w / 2 + 3.5, y: top))          // the shoulder, in
+        can.addLine(to: CGPoint(x: cx + w / 2 - 3.5, y: top))
+        can.addLine(to: CGPoint(x: cx + w / 2, y: top + 4))
+        can.addLine(to: CGPoint(x: cx + w / 2, y: bot - 3))
+        can.addQuadCurve(to: CGPoint(x: cx + w / 2 - 3, y: bot), control: CGPoint(x: cx + w / 2, y: bot))
+        can.addLine(to: CGPoint(x: cx - w / 2 + 3, y: bot))
+        can.addQuadCurve(to: CGPoint(x: cx - w / 2, y: bot - 3), control: CGPoint(x: cx - w / 2, y: bot))
+        can.closeSubpath()
+        // shaded left to right like a cylinder
+        c.saveGState(); c.addPath(can); c.clip()
+        let grad = CGGradient(colorsSpace: CGColorSpaceCreateDeviceGray(), colors: [CGColor(gray: g(v(120)), alpha: 1), CGColor(gray: g(v(235)), alpha: 1), CGColor(gray: g(v(95)), alpha: 1)] as CFArray, locations: [0, 0.35, 1])!
+        c.drawLinearGradient(grad, start: CGPoint(x: cx - w / 2, y: 0), end: CGPoint(x: cx + w / 2, y: 0), options: [])
+        c.restoreGState()
+        c.addPath(can); c.setStrokeColor(gray: g(v(240)), alpha: 1); c.setLineWidth(1.4); c.strokePath()
+        // the lid's rim and the bottom rim
+        let lid = CGPath(roundedRect: CGRect(x: cx - w / 2 + 3, y: top - 3, width: w - 6, height: 3.5), cornerWidth: 1.5, cornerHeight: 1.5, transform: nil)
+        shaded(c, lid, top: v(250), bottom: v(170), edge: v(250), lw: 1)
+        c.setStrokeColor(gray: g(v(85)), alpha: 1); c.setLineWidth(1)
+        c.move(to: CGPoint(x: cx - w / 2 + 0.5, y: top + 4.5)); c.addLine(to: CGPoint(x: cx + w / 2 - 0.5, y: top + 4.5))
+        c.move(to: CGPoint(x: cx - w / 2 + 0.5, y: bot - 4)); c.addLine(to: CGPoint(x: cx + w / 2 - 0.5, y: bot - 4))
+        c.strokePath()
+        // the pull tab on the lid
+        let tab = CGMutablePath()
+        tab.addRoundedRect(in: CGRect(x: cx - 1, y: top - 6.5, width: 7, height: 4), cornerWidth: 1.5, cornerHeight: 1.5)
+        tab.addEllipse(in: CGRect(x: cx + 2.5, y: top - 5.5, width: 2, height: 2))
+        c.saveGState(); c.addPath(tab); c.setFillColor(gray: g(v(240)), alpha: 1); c.fillPath(using: .evenOdd); c.restoreGState()
+        // the bolt logo
         let bolt = CGMutablePath()
-        bolt.move(to: CGPoint(x: 108, y: 12)); bolt.addLine(to: CGPoint(x: 94, y: 25)); bolt.addLine(to: CGPoint(x: 102, y: 25))
-        bolt.addLine(to: CGPoint(x: 96, y: 35)); bolt.addLine(to: CGPoint(x: 112, y: 20)); bolt.addLine(to: CGPoint(x: 104, y: 20)); bolt.closeSubpath()
+        bolt.move(to: CGPoint(x: cx + 3, y: 16)); bolt.addLine(to: CGPoint(x: cx - 5, y: 27)); bolt.addLine(to: CGPoint(x: cx, y: 27))
+        bolt.addLine(to: CGPoint(x: cx - 3, y: 35)); bolt.addLine(to: CGPoint(x: cx + 5, y: 24)); bolt.addLine(to: CGPoint(x: cx + 0.5, y: 24)); bolt.closeSubpath()
         c.saveGState(); c.setShadow(offset: .zero, blur: 0, color: nil)
         c.addPath(bolt); c.setFillColor(gray: g(v(45)), alpha: 1); c.fillPath()
-        c.addPath(bolt); c.setStrokeColor(gray: g(v(250)), alpha: 1); c.setLineWidth(1); c.strokePath(); c.restoreGState()
+        c.addPath(bolt); c.setStrokeColor(gray: g(v(250)), alpha: 1); c.setLineWidth(0.9); c.strokePath(); c.restoreGState()
         label(c, "ENERGY DRINK", x: 7, y: 42, v: v(205))
     }
     c.restoreGState()
@@ -133,11 +153,14 @@ func ammo(_ c: CGContext, ox: CGFloat, oy: CGFloat, k: Int) {
         c.setFillColor(gray: g(40), alpha: 1)
         c.fill(CGRect(x: 10.5, y: 8.5, width: 3, height: 10)); c.fill(CGRect(x: 7, y: 12, width: 10, height: 3))
     default:
-        let can = CGPath(roundedRect: CGRect(x: 6, y: 2, width: 12, height: 20), cornerWidth: 2, cornerHeight: 2, transform: nil)
+        let can = CGMutablePath()
+        can.move(to: CGPoint(x: 6, y: 6)); can.addLine(to: CGPoint(x: 8.5, y: 3)); can.addLine(to: CGPoint(x: 15.5, y: 3)); can.addLine(to: CGPoint(x: 18, y: 6))
+        can.addLine(to: CGPoint(x: 18, y: 21)); can.addLine(to: CGPoint(x: 6, y: 21)); can.closeSubpath()
         shaded(c, can, top: 240, bottom: 160, edge: 255, lw: 1)
+        c.setFillColor(gray: g(255), alpha: 1); c.fill(CGRect(x: 10, y: 1, width: 5, height: 2))
         let bolt = CGMutablePath()
-        bolt.move(to: CGPoint(x: 14, y: 5)); bolt.addLine(to: CGPoint(x: 8.5, y: 13)); bolt.addLine(to: CGPoint(x: 12, y: 13))
-        bolt.addLine(to: CGPoint(x: 10, y: 19)); bolt.addLine(to: CGPoint(x: 15.5, y: 11)); bolt.addLine(to: CGPoint(x: 12, y: 11)); bolt.closeSubpath()
+        bolt.move(to: CGPoint(x: 14, y: 8)); bolt.addLine(to: CGPoint(x: 8.5, y: 15)); bolt.addLine(to: CGPoint(x: 12, y: 15))
+        bolt.addLine(to: CGPoint(x: 10, y: 20)); bolt.addLine(to: CGPoint(x: 15.5, y: 13)); bolt.addLine(to: CGPoint(x: 12, y: 13)); bolt.closeSubpath()
         c.addPath(bolt); c.setFillColor(gray: g(40), alpha: 1); c.fillPath()
     }
     c.restoreGState()
