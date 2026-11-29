@@ -1356,22 +1356,100 @@ eye_pos(id, Float:out[3])
 
 bool:can_see(id, const Float:from[3], target)
 {
-	new Float:to[3], tr = create_tr2()
+	new Float:to[3]
 	eye_pos(target, to)
-	engfunc(EngFunc_TraceLine, from, to, DONT_IGNORE_MONSTERS, id, tr)
+	if (sight_hits(id, from, to, target))
+		return true
+	// head hidden? try the chest
+	pev(target, pev_origin, to)
+	return sight_hits(id, from, to, target)
+}
+
+// The sight line's answer: true if it gets there or hits the one it's looking at. A trace that
+// can hit players tests their hitboxes (the model's bones worked out - the costly part: 3-23 ms a
+// scan on an open map); so the walls first, then a player's box on the way, and only with one
+// there the full trace - the same answer as the full trace every time
+bool:sight_hits(id, const Float:from[3], const Float:to[3], target)
+{
 	new Float:frac
-	get_tr2(tr, TR_flFraction, frac)
-	new hit = get_tr2(tr, TR_pHit)
-	if (frac < 1.0 && hit != target)
+	engfunc(EngFunc_TraceLine, from, to, IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	new Float:len = get_distance_f(from, to)
+	// (a wall or brush in the way well short of them: the full trace would stop there too)
+	if (frac < 1.0 && (1.0 - frac) * len > 48.0)
+		return false
+	if (frac >= 1.0 && !box_on_line(id, target, from, to))
+		return true
+	engfunc(EngFunc_TraceLine, from, to, DONT_IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return frac >= 1.0 || get_tr2(0, TR_pHit) == target
+}
+
+// Anything else the full trace could stop on - a player (its hitboxes reach a little past its
+// box: 24 units' room), a hostage, a ball, a grenade (anything with a box) - on the line
+bool:box_on_line(id, target, const Float:from[3], const Float:to[3])
+{
+	for (new e = 1; e <= MaxClients; e++)
 	{
-		// head hidden? try the chest
-		pev(target, pev_origin, to)
-		engfunc(EngFunc_TraceLine, from, to, DONT_IGNORE_MONSTERS, id, tr)
-		get_tr2(tr, TR_flFraction, frac)
-		hit = get_tr2(tr, TR_pHit)
+		if (e == id || e == target || !is_user_connected(e) || pev(e, pev_solid) == SOLID_NOT)
+			continue
+		if (seg_box(e, from, to, 24.0))
+			return true
 	}
-	free_tr2(tr)
-	return frac >= 1.0 || hit == target
+	// (the other boxed things, gathered once a frame)
+	static ents[256], count, Float:at
+	new Float:now = get_gametime()
+	if (now != at)
+	{
+		at = now
+		count = 0
+		new last = global_get(glb_maxEntities)
+		for (new e = MaxClients + 1; e < last && count < sizeof ents; e++)
+		{
+			if (!pev_valid(e))
+				continue
+			new so = pev(e, pev_solid)
+			if (so == SOLID_BBOX || so == SOLID_SLIDEBOX)
+				ents[count++] = e
+		}
+	}
+	for (new k = 0; k < count; k++)
+		if (pev_valid(ents[k]) && seg_box(ents[k], from, to, 4.0))
+			return true
+	return false
+}
+
+// Does the segment cross this entity's box (a little bigger)?
+bool:seg_box(e, const Float:from[3], const Float:to[3], Float:pad)
+{
+	new Float:lo[3], Float:hi[3]
+	pev(e, pev_absmin, lo)
+	pev(e, pev_absmax, hi)
+	new Float:t0 = 0.0, Float:t1 = 1.0
+	for (new i = 0; i < 3; i++)
+	{
+		new Float:d = to[i] - from[i], Float:a = lo[i] - pad, Float:b = hi[i] + pad
+		if (floatabs(d) < 0.0001)
+		{
+			if (from[i] < a || from[i] > b)
+				return false
+			continue
+		}
+		new Float:u = (a - from[i]) / d, Float:v = (b - from[i]) / d
+		if (u > v)
+		{
+			new Float:w = u
+			u = v
+			v = w
+		}
+		if (u > t0)
+			t0 = u
+		if (v < t1)
+			t1 = v
+		if (t0 > t1)
+			return false
+	}
+	return true
 }
 
 public task_scan()
