@@ -182,10 +182,11 @@ pub(crate) fn maps(rec: &mut Record, ctx: &Ctx, comp: &Value, base: f64, span: f
     rec.data.maps.insert(id.clone(), Value::from(ours.clone()));
     let maps_dir = store.maps_dir();
     // what's to fetch: not there already, and not put in by us once and removed by the player since
-    let todo: Vec<(Vec<String>, i64, i64)> = list
+    // (an entry with "pick": a map pack only some of whose maps are taken: just those come in)
+    let todo: Vec<(Vec<String>, i64, i64, bool)> = list
         .iter()
-        .filter_map(|m| Some((strs(&m["maps"]), m["mod"].as_i64()?, m["file"].as_i64()?)))
-        .filter(|(names, mod_id, _)| !(names.iter().all(|n| maps_dir.join(format!("{n}.bsp")).exists()) || (ours.contains(mod_id) && !installed(*mod_id))))
+        .filter_map(|m| Some((strs(&m["maps"]), m["mod"].as_i64()?, m["file"].as_i64()?, m["pick"].as_bool() == Some(true))))
+        .filter(|(names, mod_id, _, _)| !(names.iter().all(|n| maps_dir.join(format!("{n}.bsp")).exists()) || (ours.contains(mod_id) && !installed(*mod_id))))
         .collect();
     let total = todo.len();
     if total == 0 {
@@ -203,9 +204,9 @@ pub(crate) fn maps(rec: &mut Record, ctx: &Ctx, comp: &Value, base: f64, span: f
     say(0);
     loop {
         while active.len() < PARALLEL_MAPS {
-            let Some((names, mod_id, file_id)) = waiting.next() else { break };
+            let Some((names, mod_id, file_id, pick)) = waiting.next() else { break };
             let theirs = installed(mod_id);
-            let job = store.start_install(mod_id, file_id);
+            let job = if pick { store.start_install_picked(mod_id, file_id, names.clone()) } else { store.start_install(mod_id, file_id) };
             active.push((job, names, mod_id, theirs, std::time::Instant::now() + Duration::from_secs(1800)));
         }
         if active.is_empty() {

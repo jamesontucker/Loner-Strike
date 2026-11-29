@@ -1,5 +1,5 @@
 {
- "_note": "The maps every game gets (setup's core-funmaps step): the classics the fun modes are played on and GameBanana's most downloaded maps, each pinned to one file checked to be whole (every model and sprite it names in the download or the game, textures inside the map). The map presets switch to the matching mode when one loads.",
+ "_note": "The maps every game gets (setup's core-funmaps step): the classics the fun modes are played on and GameBanana's most downloaded maps, each pinned to one file checked to be whole (every model, sprite, sky and wad texture it names in the download or the game, textures inside the map). An entry with \"pick\" takes only its listed maps (and the files they name) out of a map pack. The map presets switch to the matching mode when one loads.",
  "id": "funmaps",
  "name": "Fun and popular maps",
  "maps": [
@@ -31,6 +31,11 @@
   {"mod": 84487, "file": 306831, "maps": ["de_mirage"]},
   {"mod": 85382, "file": 320834, "maps": ["de_westwood"]},
   {"mod": 85019, "file": 320930, "maps": ["de_simpsons"]},
-  {"mod": 97091, "file": 290437, "maps": ["de_rats", "cs_rats2", "de_rats3", "de_rats4_final"]}
+  {"mod": 97091, "file": 290437, "maps": ["de_rats", "cs_rats2", "de_rats3", "de_rats4_final"]},
+  {"mod": 96403, "file": 320601, "maps": ["gg_mario-impact"]},
+  {"mod": 96413, "file": 303170, "maps": ["gg_minecraft"]},
+  {"mod": 96414, "file": 291490, "maps": ["gg_minecraftempire"]},
+  {"mod": 96115, "file": 302748, "maps": ["gg_assault_city"]},
+  {"mod": 96068, "file": 291246, "pick": true, "maps": ["gg_mini_dust2", "gg_fy_aztec_fire", "gg_csbase_cs16", "gg_fy_spongebob", "gg_toycarpark", "gg_pool_suite", "gg_snow3", "gg_4season", "gg_Star", "gg_Masaka", "gg_transform", "gg_ng_lab", "gg_skycompound", "gg_mini_inferno", "gg_mindmaze2", "gg_mini_cbble", "gg_death_arena2_cs16", "gg_castle_lac_cs16", "gg_snow2011"]}
  ]
 }
