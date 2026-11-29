@@ -5449,7 +5449,7 @@ new Float:g_w3FeedAt[W3_FEED];
 new g_w3HudText[128];
 new g_w3Killer[33];
 /* drop-in */
-new g_w3cDropHeight, g_w3fwLanded, g_w3cGlide;
+new g_w3cDropHeight, g_w3fwLanded, g_w3cGlide, g_w3cDropCam, bool:g_w3CamReady;
 new bool:g_w3Falling[33];
 /* (for code above this line: still in the drop from the sky) */
 stock bool:w3_falling(id)
@@ -5782,6 +5782,8 @@ stock w3_init()
 	g_w3cDropHeight = register_cvar("ls_drop_height", "3000");
 	/* how fast people glide sideways while dropping in, steering with WASD (u/s) */
 	g_w3cGlide = register_cvar("ls_drop_glide", "350");
+	/* 1: dropping in is seen in third person, back to first person on landing */
+	g_w3cDropCam = register_cvar("ls_drop_thirdperson", "1");
 	g_w3fwLanded = CreateMultiForward("ls_on_landed", ET_IGNORE, FP_CELL);
 	register_forward(FM_PlayerPostThink, "fm_w3_postthink", 1);
 	RegisterHamPlayer(Ham_TakeDamage, "ham_w3_hurt_pre");
@@ -5850,6 +5852,8 @@ public ham_w3_killed(id, killer, gib)
 	w3_heal_stop(id, false);
 	if (g_w3Falling[id] || g_stormFog[id])
 		w3_drop_fog(id, false);
+	if (g_w3Falling[id])
+		w3_drop_cam(id, false);
 	g_w3Falling[id] = false;
 	if (get_pcvar_num(g_w3cDeathCrates) && g_w3SnapN[id])
 		w3_dc_from_death(id);
@@ -8065,6 +8069,7 @@ stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 	set_user_gravity(id, 0.2);
 	g_w3Falling[id] = true;
 	w3_drop_fog(id, true);
+	w3_drop_cam(id, true);
 	w3_zmax(true);
 	g_w3FallAt[id] = get_gametime();
 	if (!is_user_bot(id))
@@ -8078,6 +8083,7 @@ stock w3_land(id, bool:tell)
 		return;
 	g_w3Falling[id] = false;
 	w3_drop_fog(id, false);
+	w3_drop_cam(id, false);
 	if (is_user_alive(id))
 		set_user_gravity(id, 1.0);
 	if (tell)
@@ -8215,6 +8221,24 @@ public n_w3_drop_reset(plugin, params)
 stock w3_precache()
 {
 	g_w3SprMark = precache_model("sprites/radio.spr");
+	/* (the engine module's third-person camera is this model, drawn invisible: the drop's view;
+	   Battle Royale only - other modes' maps can be near the engine's model limit) */
+	if (equal(g_modeId, "br"))
+	{
+		precache_model("models/rpgrocket.mdl");
+		g_w3CamReady = true;
+	}
+}
+
+/* the drop's camera: third person while falling (people see themselves glide in), their own eyes
+   again on landing (ls_drop_thirdperson 0: first person all the way) */
+stock w3_drop_cam(id, bool:falling)
+{
+	if (!g_w3CamReady || !is_user_connected(id) || is_user_bot(id))
+		return;
+	if (falling && !get_pcvar_num(g_w3cDropCam))
+		return;
+	set_view(id, falling ? CAMERA_3RDPERSON : CAMERA_NONE);
 }
 
 /* on the same side: the same squad when squads are on, else the same team (for revives and the like) */
