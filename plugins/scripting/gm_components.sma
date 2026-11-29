@@ -13446,7 +13446,12 @@ stock wt_creature(const type[], const Float:o[3], speed)
 			flee = g_wtRowFlee[r];
 	}
 	if (hunt)
+	{
 		set_kv(ent, "aggression", "1");
+		/* a hunting wave comes in by several ways: each one's route kept off the ones the others
+		   already take, and its own line in at the end (the fork's spread key; ls_creature_ver 3) */
+		set_kv(ent, "spread", "1");
+	}
 	if (!flee)
 		set_kv(ent, "flee_hp", "0");
 	set_kv(ent, "hates", g_wtTeam == 1 ? "t" : "ct");

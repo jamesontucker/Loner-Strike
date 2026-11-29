@@ -50,7 +50,18 @@ nulls), `LsCreatureOf(ent)`, `LsCreaturesExist()`, `LsCreatureSpawn(type, origin
     nav areas within `radius`), guard (holds its spot and fights only near it), chase (a hunter that always knows where the
     nearest enemy is: horde mode).
   - Then: chase → melee attack (a wind-up of `attack_delay`, then a hit if the target is still in reach and in sight, with
-    view punch) or ranged attack (a trace with `spread`, a tracer, and damage to whatever it hits).
+    view punch) or ranged attack (a trace with `spread`, a tracer, and damage to whatever it hits) or a shockwave (below).
+  - Shockwave (`attack = shockwave`, Half-Life's houndeye blast): it closes to `attack_range`, winds up for
+    `attack_delay` (the attack sound, its range-attack sequence), then blasts: everyone on the other side it can see from
+    where it stands within `blast_radius` takes `damage` × (1 − distance ÷ `blast_radius`), sonic damage with a little
+    view punch. Walls stop it (a barricade built with gaps lets it by); it doesn't hurt its own side. Each packmate (a live
+    one of the same type within `blast_radius`, up to 3) adds `pack_bonus` × damage. The blast is drawn as Half-Life's two
+    expanding rings (`sprites/shockwave.spr` from valve/, precached with the first type that uses it; bluer with a bigger
+    pack) and plays the `snd_hit` sound. A blast once begun goes off: stepping out of the ring is the dodge.
+  - Spread (key `spread=1` on the entity; the wave table sets it on hunting waves): a hunter plans its route on the nav
+    paying more for areas on the routes others of its kind already plan (up to 2.5×), and far from the target heads for a
+    spot to one side of it (by its entity number: straight, ±30° or ±55° off the line from where it spawned, 300 units out), so a wave comes in by
+    several ways rather than in one file.
   - Search: it goes to where it last saw or heard someone and looks around.
   - Flee: when below `flee_hp`, or when passive (`aggression 0`) and someone comes close or hurts it. It picks the nav area
     that best puts distance between it and the threat, then comes back after a cooldown.
@@ -115,12 +126,14 @@ aggression = 1              ; 0 never starts a fight (fights back, or flees if 0
 detect_radius = 1200
 detect_fov = 160            ; degrees, 360 = all round
 hearing = 1                 ; times the bots' hearing ranges, 0 = deaf
-attack = melee              ; none | melee | ranged
+attack = melee              ; none | melee | ranged | shockwave
 damage = 10
 attack_range = 64
 attack_rate = 1.6           ; attacks a second
 attack_delay = 0.25         ; wind-up before it lands
 spread = 3                  ; ranged: degrees
+blast_radius = 384          ; shockwave: how far the blast reaches (attack_range: how close it gets first)
+pack_bonus = 0              ; shockwave: + this x damage for each packmate near it (up to 3)
 flee_hp = 0                 ; flee below this part of its health
 behaviour = chase           ; idle | wander | patrol | guard | chase | flee
 radius = 400                ; guard/wander/patrol range from home
@@ -176,7 +189,7 @@ Built-in types:
 | `runner` | infected | 60 hp, 300 speed, melee 10 fast, chases (horde); `houndeye.mdl` (a real run) |
 | `brute` | alien | 450 hp, slow, melee 40; `agrunt.mdl` (alien grunt) |
 | `spitter` | alien | ranged 8 @ 900, flees at 30 %; `bullsquid.mdl` |
-| `hound` | wildlife | territorial (aggression 0.35, guard 350), flees at 35 %; `houndeye.mdl` |
+| `hound` | wildlife | territorial (aggression 0.35, guard 350), flees at 35 %; shockwave 15 (blast 384, from 192, 1.6 s wind-up, 0.6/s, pack +30 % each); `houndeye.mdl` |
 | `turret` | mechanical | doesn't move, ranged 6 × 4/s @ 1200, all-round sight; `sentry.mdl` |
 | `boss` | boss | 3000 hp, melee 60, chases; `garg.mdl` at scale 0.7 (the hull stays player-sized) |
 | `headcrab` | infected | 25 hp, small (36 tall), melee 8 by leaping (`anim_attack jump`); `headcrab.mdl` |
@@ -204,7 +217,7 @@ Otherwise the spawn is refused with a message. The fork counts its own precaches
 models + sounds, out of the engine's 512/512). On ReHLDS, `rescount` shows the whole picture.
 
 **Map entity** `ls_creature` (point). Keys: `type`, `behaviour`, `path` (first `path_corner` of a patrol), `radius`,
-`respawn`, `health`, `speed`, `damage`, `aggression`, `detect`, `hates`, `persist`, `tier`, `angles`.
+`respawn`, `health`, `speed`, `damage`, `aggression`, `detect`, `hates`, `persist`, `tier`, `spread`, `angles`.
 
 **Tiers and enrage: the look.** The same on every type, with no extra models or precache: tier 2 a yellow glow shell
 (255 200 0), tier 3 a red-orange shell (255 70 10) and 8 % bigger (the hull stays), enraged a bright red shell that
@@ -225,7 +238,7 @@ or body where the model has one. A tier is set at spawn (`tier=2`); enrage happe
 | `adopt <classname> [type]` | register someone else's monsters (see §5) |
 | `list` / `types` / `reload` | |
 
-Cvars: `ls_creature_ver` (1, for detection), `ls_creature_file`, `ls_creature_precache`, `ls_creature_max`,
+Cvars: `ls_creature_ver` (3: the `spread` key and `attack = shockwave`; 2: state in iuser3), `ls_creature_file`, `ls_creature_precache`, `ls_creature_max`,
 `ls_creature_budget`, `ls_creature_debug` (1 beams for mode/target, 2 path debug, 3 console lines), `ls_creature_last`,
 `ls_creature_alive`, `ls_creature_frags` (0: kills don't add score).
 

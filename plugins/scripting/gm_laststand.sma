@@ -54,6 +54,7 @@ new g_cWaves, g_cDiff, g_cPrepare, g_cBreak, g_cRevive, g_cDrops, g_cCreatures, 
 
 new Float:g_gunNext[33];
 new g_botGunsBought;
+new g_fallBacks;
 new g_botRifles;
 new bool:g_lostLast;
 const PRIMARY_BITS = (1<<CSW_SCOUT)|(1<<CSW_XM1014)|(1<<CSW_MAC10)|(1<<CSW_AUG)|(1<<CSW_UMP45)|(1<<CSW_SG550)|(1<<CSW_GALIL)|(1<<CSW_FAMAS)|(1<<CSW_AWP)|(1<<CSW_MP5NAVY)|(1<<CSW_M249)|(1<<CSW_M3)|(1<<CSW_M4A1)|(1<<CSW_TMP)|(1<<CSW_G3SG1)|(1<<CSW_SG552)|(1<<CSW_AK47)|(1<<CSW_P90);
@@ -146,6 +147,8 @@ new g_holdPick[33] = { -1, ... };
 new Float:g_holdScore[33];
 new Float:g_holdUntil[33];
 new Float:g_reweighAt;
+new Float:g_fallUntil;       /* overrun: the bots fall back to the middle together until then */
+new Float:g_fallNext;
 new g_stepSecs, g_floorSecs;
 new bool:g_preHeld;
 new g_role[33];
@@ -427,6 +430,9 @@ public round_setup()
 				cs_set_user_money(p, start);
 	}
 	g_botGunsBought = 0;
+	g_fallBacks = 0;
+	g_fallUntil = 0.0;
+	g_fallNext = 0.0;
 	g_botRifles = 0;
 	clear_powerups();
 	for (new p = 1; p <= MaxClients; p++)
@@ -782,10 +788,23 @@ stock weigh_defenders(bool:force = false)
 	for (new g = 0; g < g_ngates; g++)
 		threat[g] = gate_threat(g);
 	new inside = creatures_inside();
-	new taken[MAX_HOLD];
+	/* overrun (three or more inside): no one-by-one hunting, everyone falls back to the middle
+	   together and holds there, back to back, until it's cleared */
+	if (inside >= 3 || now < g_fallUntil)
+	{
+		if (inside >= 3 && now >= g_fallNext)
+			fall_back(inside);
+		if (now < g_fallUntil)
+			return;
+	}
+	new taken[MAX_HOLD], gateTaken[16];
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_holdPick[p] >= 0 && g_holdPick[p] < MAX_HOLD)
+		{
 			taken[g_holdPick[p]]++;
+			if (g_holdGate[g_holdPick[p]] >= 0)
+				gateTaken[g_holdGate[g_holdPick[p]]]++;
+		}
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (g_role[p] != 1 || !is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT)
@@ -824,6 +843,16 @@ stock weigh_defenders(bool:force = false)
 				sc *= 1.25;
 			/* spread out: a spot someone else holds counts less */
 			sc /= 1.0 + 0.8 * float(taken[i] - (g_holdPick[p] == i ? 1 : 0));
+			/* lanes: every way in watched - a gate nobody holds is worth more, one others already
+			   hold less (not the whole team looking down one way) */
+			if (g >= 0)
+			{
+				new others = gateTaken[g] - (g_holdPick[p] >= 0 && g_holdGate[g_holdPick[p]] == g ? 1 : 0);
+				if (others <= 0)
+					sc *= 1.6;
+				else
+					sc /= 1.0 + 0.45 * float(others);
+			}
 			/* the way there counts (no running across the yard for a slightly better spot) */
 			sc -= get_distance_f(o, g_hold[i]) / 300.0;
 			sc += random_float(0.0, 1.0);
@@ -844,8 +873,14 @@ stock weigh_defenders(bool:force = false)
 		if (cur >= 0 && now < g_holdUntil[p] && (bs < curSc + 4.0 || bs < curSc * 1.5))
 			continue;
 		if (cur >= 0)
+		{
 			taken[cur]--;
+			if (g_holdGate[cur] >= 0)
+				gateTaken[g_holdGate[cur]]--;
+		}
 		taken[best]++;
+		if (g_holdGate[best] >= 0)
+			gateTaken[g_holdGate[best]]++;
 		g_holdPick[p] = best;
 		g_holdScore[p] = bs;
 		new secs = random_num(25, 55);
@@ -856,6 +891,67 @@ stock weigh_defenders(bool:force = false)
 		formatex(line, charsmax(line), "goal %d %s %.0f %.0f %.0f 0 40 %d %d", p, g_holdHigh[best] ? "capture" : "defend", g_hold[best][0], g_hold[best][1], g_hold[best][2] + 1.0, secs + 5, g_holdHigh[best] ? 110 : 160);
 		ls_comp_bots_hint(line);
 	}
+}
+
+/* the base's middle: lst_base's spot, else the base the mode worked out */
+stock base_middle(Float:out[3])
+{
+	new b = ls_comp_by_name("lst_base");
+	if (b)
+		pev(b, pev_origin, out);
+	else
+		out = g_base;
+}
+
+/* overrun: every bot back to the middle, away from where the creatures got in, to hold there
+   together (a defend goal with a tight radius: they stand near each other and shoot outwards) */
+stock fall_back(inside)
+{
+	new Float:now = get_gametime();
+	g_fallNext = now + 8.0;
+	g_fallUntil = now + 12.0;
+	new Float:mid[3], Float:sum[3], n = 0, e = -1, Float:o[3];
+	base_middle(mid);
+	while ((e = find_ent_by_class(e, "ls_creature")))
+	{
+		if (pev(e, pev_deadflag) != DEAD_NO || pev(e, pev_team) == 1)
+			continue;
+		pev(e, pev_origin, o);
+		if (!in_base_pt(o))
+			continue;
+		sum[0] += o[0];
+		sum[1] += o[1];
+		n++;
+	}
+	new Float:spot[3];
+	spot = mid;
+	if (n)
+	{
+		/* a little way from them, still inside */
+		new Float:dx = mid[0] - sum[0] / float(n), Float:dy = mid[1] - sum[1] / float(n);
+		new Float:len = floatsqroot(dx * dx + dy * dy);
+		if (len > 1.0)
+		{
+			spot[0] = mid[0] + dx / len * 120.0;
+			spot[1] = mid[1] + dy / len * 120.0;
+			if (!in_base_pt(spot))
+				spot = mid;
+		}
+	}
+	new line[112];
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_alive(p) || !is_user_bot(p) || cs_get_user_team(p) != CS_TEAM_CT || g_repairing[p])
+			continue;
+		formatex(line, charsmax(line), "goal_clear %d capture", p);
+		ls_comp_bots_hint(line);
+		g_holdPick[p] = -1;
+		formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 200 12 150", p, spot[0], spot[1], spot[2] + 1.0);
+		ls_comp_bots_hint(line);
+	}
+	g_fallBacks++;
+	log_amx("Last Stand: overrun (%d inside), the bots fall back to the middle together", inside);
+	toast(0, 3.0, false, "Overrun! Fall back to the middle!");
 }
 
 /* step vs floor time (for tuning) */
@@ -2900,6 +2996,13 @@ stock bots_shop_tick()
 			continue;
 		g_gunNext[p] = get_gametime() + 5.0;
 		bot_buy_guns(p);
+		/* HE grenades for the packs (most bots, once the rifle's there): bought where they are */
+		if (g_shopEnt && !user_has_weapon(p, CSW_HEGRENADE) && bot_gun_rank(p) <= RIFLE_LAST && random_num(0, 99) < 65)
+		{
+			new price = ls_shop_price(g_shopEnt, "@he3");
+			if (price > 0 && cs_get_user_money(p) - price >= 300)
+				ls_shop_buy(g_shopEnt, p, "@he3", false);
+		}
 	}
 	/* the armory: armour, ammo, sometimes grenades or a repair kit - once it has a rifle, or with
 	   the rifle's money kept */
