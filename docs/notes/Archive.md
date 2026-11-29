@@ -8,6 +8,10 @@ Scope: `app/src-tauri/src/archive.rs` after the Caps commits (0ef33d0, 36d422a),
   Windows 10's tar.exe can only list (RAR with filters); its listing refuses links and over-budget
   archives first; dest is cleared before 7-Zip runs; links are stripped after; 7-Zip errors are
   reported. Bundled copy: `resources/windows/7zip/` (7-Zip 26.05 x64) -> `<exe dir>\7zip\7z.exe`.
+- Mac (2026-11-29): the Mac's bsdtar fails the same RAR files ("Parsing filters is unsupported"), so
+  the Mac app brings 7-Zip too: the official 26.05 console build `7zz` (universal), committed at
+  `resources/macos/7zip/` and shipped as an external binary (`Contents/MacOS/7zz`) so Tauri signs
+  it with the app (hardened runtime) and it's notarized with it; then a user-installed `7zz`.
 - tar is `%SystemRoot%\System32\tar.exe` (bsdtar), then PATH; the zip crate reads .zip first.
 - Caps: the 7-Zip listing's entry count goes to bomb_check; the watcher stops any unpacker past
   65,536 files or the size budget.

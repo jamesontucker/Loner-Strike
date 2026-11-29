@@ -67,6 +67,8 @@ jobs:
         include:
           - platform: macos-latest
             args: --target universal-apple-darwin
+            # 7-Zip goes in as a program, not a resource, so it's signed and notarized with the app
+            extra_bins: ',"binaries/7zz"'
           - platform: windows-latest
             args: ""
           # the oldest Ubuntu runner: the AppImage runs on systems at least this new (glibc 2.35)
@@ -260,6 +262,19 @@ jobs:
             if ($deps -match "(?i)msvcp|vcruntime|vcomp") { throw "ls-$p needs the Visual C++ runtime" }
           }
 
+      # 7-Zip's official Mac console build (universal), committed with its license: the Mac's
+      # bsdtar can't unpack RAR files that use filters, which many older maps do. Checked against
+      # the sha256 in its README, then handed to Tauri as an external binary, which signs it
+      # with the app's identity and the hardened runtime (a program among the resources isn't
+      # signed, and notarization would refuse it)
+      - name: 7-Zip (Mac)
+        if: matrix.platform == 'macos-latest'
+        run: |
+          S=app/src-tauri/resources/macos/7zip/7zz
+          echo "8e495531e1b2b8cb169ca583493922d4ab386007756418c15b95f07f642c35fb  $S" | shasum -a 256 -c -
+          B=app/src-tauri/binaries; mkdir -p "$B"
+          for t in universal aarch64 x86_64; do cp "$S" "$B/7zz-$t-apple-darwin"; chmod 755 "$B/7zz-$t-apple-darwin"; done
+
       # Notarization reads the App Store Connect key from a file
       - name: Write the notarization key
         if: matrix.platform == 'macos-latest'
@@ -287,7 +302,7 @@ jobs:
           tauriScript: npx --yes @tauri-apps/cli@2.12.4
           # playitd goes next to the app's own program (and is signed with it on a Mac)
           args: >-
-            ${{ matrix.args }} --config '{"bundle":{"externalBin":["binaries/playitd","binaries/ls-voice","binaries/ls-intent"]}}'
+            ${{ matrix.args }} --config '{"bundle":{"externalBin":["binaries/playitd","binaries/ls-voice","binaries/ls-intent"${{ matrix.extra_bins }}]}}'
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           releaseName: "Loner-Strike ${{ github.ref_name }}"
           releaseBody: ${{ steps.notes.outputs.body }}

@@ -220,18 +220,18 @@ pub fn extract(archive: &Path, dest: &Path, budget: u64) -> Result<(), String> {
     if readable && links {
         return Err(HAS_LINKS.into());
     }
-    // Windows 10's tar.exe (libarchive 3.5) can list but not unpack RAR files that use
-    // filters ("Parsing filters is unsupported"), which many older maps do: 7-Zip can.
-    // Linux's GNU tar reads no rar or 7z at all: 7-Zip there too
-    #[cfg(any(windows, target_os = "linux"))]
-    if let Some(sz) = seven_zip() {
-        match seven_zip_listing(&sz, archive) {
+    // Windows 10's tar.exe (libarchive 3.5) and the Mac's bsdtar can list but not unpack RAR
+    // files that use filters ("Parsing filters is unsupported"), which many older maps do:
+    // 7-Zip can. Linux's GNU tar reads no rar or 7z at all: 7-Zip there too
+    let sz = seven_zip();
+    if let Some(sz) = sz.as_ref() {
+        match seven_zip_listing(sz, archive) {
             Some((_, true, _)) => return Err(HAS_LINKS.into()),
             Some((size, false, _)) if size > budget => return Err(TOO_BIG.into()),
             Some((size, false, entries)) => {
                 bomb_check(entries, size, packed_len(archive))?; // [Caps]
                 clear_dir(dest);
-                let mut c = sys::command(&sz);
+                let mut c = sys::command(sz);
                 c.args(seven_zip_x_args(dest)).arg(archive);
                 let (ok, err) = run_limited(c, dest, budget)?;
                 strip_links(dest);
@@ -271,8 +271,9 @@ pub fn extract(archive: &Path, dest: &Path, budget: u64) -> Result<(), String> {
     let why_src = tar_err.unwrap_or(list_err);
     let why = why_src.trim().lines().last().unwrap_or("unknown error").to_string();
     let why = if why.is_empty() { "unknown error".to_string() } else { why };
-    let hint = if unar.is_none() && cfg!(target_os = "macos") {
-        " Installing unar (brew install unar) lets Loner-Strike open newer RAR files."
+    // the Mac and Windows builds bring their own 7-Zip; a dev build may not have one
+    let hint = if unar.is_none() && sz.is_none() && cfg!(target_os = "macos") {
+        " Installing 7-Zip (brew install sevenzip) lets Loner-Strike open it."
     } else if unar.is_none() && cfg!(target_os = "linux") {
         " Installing unar or 7zip (7zz) from your system's packages lets Loner-Strike open it."
     } else {
@@ -352,13 +353,29 @@ fn seven_zip() -> Option<PathBuf> {
     sys::find_tool("7zz")
 }
 
+/// 7-Zip for Mac: the official console build (7zz, 7-Zip 26.05, universal) the Mac build ships
+/// next to the app's own program (Contents/MacOS/7zz: an external binary, so it's signed and
+/// notarized with the app; see resources/macos/7zip/README.md), then a 7zz the user installed
+/// (Homebrew's sevenzip; dev builds have no bundled copy).
+#[cfg(target_os = "macos")]
+fn seven_zip() -> Option<PathBuf> {
+    use std::os::unix::fs::PermissionsExt;
+    let runnable = |p: &Path| p.metadata().is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0);
+    sys::bundled_places("7zz").into_iter().take(1).find(|p| runnable(p)).or_else(|| sys::find_tool("7zz").filter(|p| runnable(p)))
+}
+
+/// No 7-Zip elsewhere.
+#[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
+fn seven_zip() -> Option<PathBuf> {
+    None
+}
+
 /// `7z x` arguments (before the archive). 7-Zip does make symbolic and hard links on
 /// extraction unless told not to (seen with 26.05: "Cannot create symbolic link" under Wine),
 /// so -snl- -snh- skip link entries; -sns- writes no NTFS alternate streams (they'd be
 /// invisible to the size watcher) and turns a ':' in a name into '_'. Without -spf it keeps
 /// every path inside dest: "..", drive letters and \\server\share are dropped, CON/AUX/NUL
 /// get a leading '_'. The output folder goes in as an OsString so no character is lost.
-#[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
 fn seven_zip_x_args(dest: &Path) -> Vec<std::ffi::OsString> {
     let mut out = std::ffi::OsString::from("-o");
     out.push(dest.as_os_str());
@@ -369,7 +386,6 @@ fn seven_zip_x_args(dest: &Path) -> Vec<std::ffi::OsString> {
 
 /// The line worth showing from 7-Zip's stderr: its last ERROR line ("Open ERROR: Cannot
 /// open the file as [7z] archive", "ERROR: Data Error : maps\x.bsp"), else its last line.
-#[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
 fn seven_zip_error(stderr: &str) -> String {
     let lines: Vec<&str> = stderr.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
     let line = lines.iter().rev().find(|l| l.contains("ERROR")).or(lines.last()).copied().unwrap_or("unknown error");
@@ -377,7 +393,6 @@ fn seven_zip_error(stderr: &str) -> String {
 }
 
 /// (total unpacked size, has links, entries) from `7z l -slt`, or None if 7-Zip can't read it.
-#[cfg(any(windows, target_os = "linux"))]
 fn seven_zip_listing(sz: &Path, archive: &Path) -> Option<(u64, bool, usize)> {
     let mut c = sys::command(sz);
     c.args(["l", "-slt"]).arg(archive);
@@ -392,7 +407,6 @@ fn seven_zip_listing(sz: &Path, archive: &Path) -> Option<(u64, bool, usize)> {
 /// the archive); each entry starts with "Path = ". [Caps] the entry count is for bomb_check.
 /// Links: tar/RAR5 entries say "Symbolic Link = /target" (or Hard/Copy Link), but a zip's
 /// Unix link only shows in its mode ("Attributes =  lrwxrwxrwx"; tar's "Mode = lrwx...").
-#[cfg_attr(not(windows), allow(dead_code))]
 fn read_7z_listing(out: &str) -> Option<(u64, bool, usize)> {
     let entries = out.split_once("\n----------")?.1;
     let (mut total, mut links, mut count) = (0u64, false, 0usize);
@@ -1229,6 +1243,28 @@ mod tests {
         assert_eq!(a[7], format!("-o{}", dest.to_str().unwrap()));
         assert_eq!(a.len(), 8, "the archive goes last, added by the caller");
         assert!(!a.iter().any(|s| s == "-spf" || s == "-snl" || s == "-snld"));
+    }
+
+    // The Mac build's 7-Zip (resources/macos/7zip/7zz, shipped as Contents/MacOS/7zz) runs here
+    // and its real listing and unpack go through the app's own reading and arguments
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn seven_zip_mac_build_round_trip() {
+        let sz = Path::new(env!("CARGO_MANIFEST_DIR")).join("resources/macos/7zip/7zz");
+        let r = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "7zz-").unwrap();
+        std::fs::create_dir_all(r.join("in/maps")).unwrap();
+        std::fs::write(r.join("in/maps/gg_a.bsp"), b"abc").unwrap();
+        std::fs::write(r.join("in/maps/gg_a.txt"), b"hello").unwrap();
+        let archive = r.join("a.7z");
+        let made = std::process::Command::new(&sz).args(["a", "-bso0", "-bsp0"]).arg(&archive).arg(r.join("in/maps")).status().unwrap();
+        assert!(made.success());
+        assert_eq!(seven_zip_listing(&sz, &archive), Some((8, false, 3)), "maps/ and its two files");
+        let dest = r.join("out");
+        std::fs::create_dir_all(&dest).unwrap();
+        let ok = std::process::Command::new(&sz).args(seven_zip_x_args(&dest)).arg(&archive).status().unwrap();
+        assert!(ok.success());
+        assert_eq!(std::fs::read(dest.join("maps/gg_a.txt")).unwrap(), b"hello");
+        let _ = std::fs::remove_dir_all(&r);
     }
 
     #[test]

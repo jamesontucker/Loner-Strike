@@ -36,6 +36,7 @@
   {"mod": 96413, "file": 303170, "maps": ["gg_minecraft"]},
   {"mod": 96414, "file": 291490, "maps": ["gg_minecraftempire"]},
   {"mod": 96115, "file": 302748, "maps": ["gg_assault_city"]},
-  {"mod": 96068, "file": 291246, "pick": true, "maps": ["gg_mini_dust2", "gg_fy_aztec_fire", "gg_csbase_cs16", "gg_fy_spongebob", "gg_toycarpark", "gg_pool_suite", "gg_snow3", "gg_4season", "gg_Star", "gg_Masaka", "gg_transform", "gg_ng_lab", "gg_skycompound", "gg_mini_inferno", "gg_mindmaze2", "gg_mini_cbble", "gg_death_arena2_cs16", "gg_castle_lac_cs16", "gg_snow2011"]}
+  {"mod": 96108, "file": 288538, "maps": ["gg_anubis"]},
+  {"mod": 96068, "file": 291246, "pick": true, "maps": ["gg_mini_dust2", "gg_fy_aztec_fire", "gg_csbase_cs16", "gg_fy_spongebob", "gg_toycarpark", "gg_pool_suite", "gg_snow3", "gg_4season", "gg_Star", "gg_Masaka", "gg_transform", "gg_ng_lab", "gg_skycompound", "gg_mini_inferno", "gg_mindmaze2", "gg_mini_cbble", "gg_death_arena2_cs16", "gg_castle_lac_cs16", "gg_snow2011", "gg_dusty_fortress", "gg_pillars_colored", "gg_ng_anubis", "gg_battlefield", "gg_dust_deathmatch_cs16", "gg_element", "gg_ng_centralcore"]}
  ]
 }
