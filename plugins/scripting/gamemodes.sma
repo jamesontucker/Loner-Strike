@@ -2353,7 +2353,9 @@ wanted_profile(mode, const map[], out[], len)
 // cfgs say so too; keep the two lists alike, and gm_botfun's NOVELTY)
 // (not basebuilder: gm_botbuild builds, the brain plays it - still in gm_humanbots' NO_IDLE and
 // gm_botfun's NOVELTY, as gm_botnav drives the builders during the build time)
-new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5" }
+// (nor soccerjam: the brain plays it itself, bot_ls_soccer - it stays in NOVELTY and NO_IDLE, no
+// sprays, holds or AFKs on the pitch)
+new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf", "zombie", "zp5" }
 
 bool:steered_mode(mode)
 {
