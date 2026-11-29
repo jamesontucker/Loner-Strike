@@ -180,6 +180,9 @@ new bool:g_BotFun                               // gm_botfun is running (bf_dang
 new bool:g_NoBfDanger                           // ...but an older one, without bf_danger (never called)
 new bool:g_AfkOn[33]                            // the afk has started (it waits for solid ground)
 new bool:g_ByBrain[33]                          // the enemy it's on came from the brain's pick (it already reacted)
+new g_pAttention                               // gm_hb_attention 1: enemies off the crosshair looked at less often (a test, off by default)
+new Float:g_LookNext[MAX_PLAYERS + 1][MAX_PLAYERS + 1], bool:g_LookSeen[MAX_PLAYERS + 1][MAX_PLAYERS + 1]
+new Float:g_LookGap[MAX_PLAYERS + 1][MAX_PLAYERS + 1], Float:g_LookLag[MAX_PLAYERS + 1]
 new bool:g_Brain                                // Loner-Strike's bot brain (ls_bot) is there: it does the standing still
 new Float:g_BlockedSince[33]                    // a teammate has been waiting behind this one since
 new Trie:g_LastMap                              // bots here at the end of the last map (gm_botchat writes it)
@@ -243,6 +246,7 @@ public plugin_init()
 	// (Pub server until someone picks: a few sharp players, most average, some bad)
 	g_pStyle     = register_cvar("gm_botstyle", "1")
 	g_pReaction  = register_cvar("gm_hb_reaction", "1")
+	g_pAttention = register_cvar("gm_hb_attention", "0")
 	g_pAim       = register_cvar("gm_hb_aim", "1")
 	g_pMistakes  = register_cvar("gm_hb_mistakes", "1")
 	g_pBhop      = register_cvar("gm_hb_bhop", "1")
@@ -1460,9 +1464,13 @@ public task_scan()
 	static half
 	half = 1 - half
 	new Float:now = get_gametime()
+	// (gm_hb_attention 1: every bot every pass, 0.1 s, but only the one it's fighting looked at
+	// every time - the others by how far off the crosshair they are: 0.10-0.15 s near the middle,
+	// 0.2-0.3 s at the edge of its view, as a person's attention goes)
+	new bool:att = get_pcvar_num(g_pAttention) != 0
 	for (new id = 1; id <= MaxClients; id++)
 	{
-		if ((id & 1) != half || !is_user_alive(id) || !is_user_bot(id))
+		if ((!att && (id & 1) != half) || !is_user_alive(id) || !is_user_bot(id))
 			continue
 		new s = bot_style(id), seen
 		// the personality factor, worked out here rather than every frame
@@ -1488,8 +1496,27 @@ public task_scan()
 			new Float:dot = (dir[0] * fwd[0] + dir[1] * fwd[1] + dir[2] * fwd[2]) / dist
 			new Float:angle = floatacos(floatclamp(dot, -1.0, 1.0), degrees)
 			// one line-of-sight check per enemy in view (traces are the expensive part)
-			if (angle >= STYLES[s][ST_ViewFov] || !can_see(id, eye, e))
+			if (angle >= STYLES[s][ST_ViewFov])
 				continue
+			if (!att || e == g_Target[id])
+			{
+				if (!can_see(id, eye, e))
+					continue
+				g_LookGap[id][e] = att ? 0.1 : 0.2
+			}
+			else
+			{
+				if (now >= g_LookNext[id][e] || g_LookNext[id][e] - now > 1.0)
+				{
+					new Float:off = angle / STYLES[s][ST_ViewFov]
+					new Float:gap = 0.1 + 0.1 * off + 0.05 * (1.0 + off) * float((id * 7 + e * 13) % 10) / 10.0
+					g_LookNext[id][e] = now + gap
+					g_LookGap[id][e] = gap
+					g_LookSeen[id][e] = can_see(id, eye, e)
+				}
+				if (!g_LookSeen[id][e])
+					continue
+			}
 			seen++
 			if (angle < bestAngle)
 			{
@@ -1585,6 +1612,7 @@ public task_scan()
 			g_PanicUntil[id] = now + random_float(1.0, 2.0)
 		g_TargetDist[id] = bestDist
 		g_TargetAngVel[id] = angular_speed(id, best, bestDist)
+		g_LookLag[id] = att ? 0.5 * g_LookGap[id][best] : 0.0
 		if (best != g_Target[id])
 			engage(id, best, bestAngle, bestDist, s, now)
 	}
@@ -1703,6 +1731,10 @@ engage(id, target, Float:angle, Float:dist, s, Float:now)
 		over *= 1.6
 	}
 
+	// (gm_hb_attention: they'd been in view about half a look's gap already - inside the reaction,
+	// not on top of it)
+	if (g_LookLag[id] > 0.0)
+		rt = floatmax(rt - g_LookLag[id], 0.5 * rt)
 	g_Unlock[id] = get_pcvar_num(g_pReaction) ? now + rt : now
 	g_FlickStart[id] = g_Unlock[id]
 	g_FlickDur[id] = STYLES[s][ST_FlickTime] * (0.6 + 0.4 * log2(1.0 + angle / 4.0)) * skill
