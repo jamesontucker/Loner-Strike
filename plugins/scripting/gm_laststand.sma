@@ -908,7 +908,9 @@ stock base_middle(Float:out[3])
 stock fall_back(inside)
 {
 	new Float:now = get_gametime();
-	g_fallNext = now + 8.0;
+	/* (not again for 20 s: on a small base three inside is common, and every 8 s had them
+	   running to the middle a dozen times a wave) */
+	g_fallNext = now + 20.0;
 	g_fallUntil = now + 12.0;
 	new Float:mid[3], Float:sum[3], n = 0, e = -1, Float:o[3];
 	base_middle(mid);
