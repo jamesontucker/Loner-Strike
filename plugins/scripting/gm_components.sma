@@ -5470,6 +5470,8 @@ new g_w3cDropHeight, g_w3fwLanded, g_w3cGlide, g_w3cDropCam, bool:g_w3CamReady;
 new bool:g_w3Falling[33];
 /* a bot's glide: where it lands, when it starts steering, its own pace and sway */
 new Float:g_w3BotLand[33][3], Float:g_w3BotGlideAt[33], Float:g_w3BotGlideK[33], Float:g_w3BotGlidePhase[33];
+/* (its sideways speed kept here: the brain's own move input in the air would add to it each frame) */
+new Float:g_w3BotGlideV[33][2];
 /* (for code above this line: still in the drop from the sky) */
 stock bool:w3_falling(id)
 	return g_w3Falling[id];
@@ -8583,6 +8585,7 @@ stock Float:w3_drop_gravity()
 stock w3_bot_drop_start(id, const Float:land[3], Float:top[3])
 {
 	vcopy(land, g_w3BotLand[id]);
+	g_w3BotGlideV[id][0] = g_w3BotGlideV[id][1] = 0.0;
 	g_w3BotStart[id][0] = top[0];
 	g_w3BotStart[id][1] = top[1];
 	/* a person's moment to look around first, their own pace (85-100% of the glide speed), a sway */
@@ -8626,9 +8629,9 @@ stock w3_bot_drop_start(id, const Float:land[3], Float:top[3])
 	}
 }
 
-/* a bot glides to its spot as a person steers: the same top speed and ease-in, aiming to be over it
-   with the fall's time to spare (so it slows as it gets there and comes down the last bit nearly
-   straight), a little sway on the way */
+/* a bot glides to its spot as a person steers: the same top speed and ease-in, full pace and easing
+   off as it gets there (over it with the fall's time to spare: the last bit nearly straight down), a
+   little sway on the way */
 stock w3_bot_glide(id)
 {
 	static Float:last[33];
@@ -8646,9 +8649,10 @@ stock w3_bot_glide(id)
 	if (now - g_w3FallAt[id] >= g_w3BotGlideAt[id] && dist > 16.0)
 	{
 		new Float:g = w3_drop_gravity(), Float:h = floatmax(o[2] - g_w3BotLand[id][2], 0.0), Float:down = floatmax(-v[2], 0.0);
-		new Float:left = (down + floatsqroot(down * down + 2.0 * g * h)) / g;
+		new Float:left = (floatsqroot(down * down + 2.0 * g * h) - down) / g;
 		new Float:speed = floatclamp(get_pcvar_float(g_w3cGlide), 0.0, 2000.0) * g_w3BotGlideK[id];
-		new Float:s = floatmin(speed, dist / floatmax(left - 0.8, 0.3));
+		/* full pace, easing off over the last stretch (about 200 u/s each second), sooner if time's short */
+		new Float:s = floatmin(speed, floatmax(floatsqroot(400.0 * dist), dist / floatmax(left - 0.8, 0.3)));
 		/* the sway: up to about 15 degrees off, less as it closes in */
 		new Float:sway = floatsin(now * 0.8 + g_w3BotGlidePhase[id]) * 15.0 * floatmin(dist / 500.0, 1.0);
 		new Float:c = floatcos(sway, degrees), Float:sn = floatsin(sway, degrees);
@@ -8656,18 +8660,11 @@ stock w3_bot_glide(id)
 		wx = (ux * c - uy * sn) * s;
 		wy = (ux * sn + uy * c) * s;
 	}
-	else if (now - g_w3FallAt[id] < g_w3BotGlideAt[id])
-	{
-		/* (not steering yet: what it has dies away, as for people letting go) */
-		new Float:k = 1.0 - floatmin(dt * 0.6, 1.0);
-		v[0] *= k;
-		v[1] *= k;
-		set_pev(id, pev_velocity, v);
-		return;
-	}
 	new Float:e = floatmin(dt * 4.0, 1.0);
-	v[0] += (wx - v[0]) * e;
-	v[1] += (wy - v[1]) * e;
+	g_w3BotGlideV[id][0] += (wx - g_w3BotGlideV[id][0]) * e;
+	g_w3BotGlideV[id][1] += (wy - g_w3BotGlideV[id][1]) * e;
+	v[0] = g_w3BotGlideV[id][0];
+	v[1] = g_w3BotGlideV[id][1];
 	set_pev(id, pev_velocity, v);
 }
 
