@@ -136,3 +136,30 @@ Sims on the Linux bench, 10 bots, fun_allinone 600-900 s a run (base = ls24 05ce
   press `start` and stand on the track (10 run over, 27 trigger_hurt deaths, 0 kills); fun_wall: teleports land off
   the nav, bots fall (36 world deaths); fun_waterpark2: nav splits the park into 8 regions, teams never meet;
   fun_derprace: spawn walled by a breakable, nav learns 4 areas - bots can't run it.
+
+## Odd-map pack in Fun mode (fun-3, 2026-11-30)
+GameBanana 97075 / file 298054 (Nipper's maps: blahhhh, duhhh, gahhhhh, whaaa, huhhh). Every one is a bomb map
+(func_bomb_target on all five, no buy zones so CS's automatic ones apply, almost no guns laid out) with novelty
+rooms: joke buttons (sounds, gravity, a "crazytank"), trap teleports to "hell" rooms and back, a few vehicles.
+**Verdict: classic for all five** - no map presets added. Fun mode takes away their bomb and their guns (no buy zones:
+buying off), leaving pistol deathmatch across bomb-map layouts; none of their buttons open anything (0 presses).
+300 s each, 10 bots, ls24 75f24dd, shipped (classic-learned) navs:
+
+| Map | Fun: rounds / kills / world | Classic: rounds / kills / world, plants |
+|---|---|---|
+| blahhhh | 2 / 1 / 5 hurt | 3 / 13 / 6 hurt, 1 plant |
+| duhhh | 4 / 25 / 3 hurt | 4 / 17 / 1 hurt, 2 plants (1 bombed) |
+| gahhhhh | 3 / 14 / 0 | 3 / 15 / 0, 0 plants |
+| whaaa | 5 / 32 / 0 | 3 / 20 / 0, 0 plants |
+| huhhh | 4 / 29 / 0 | 3 / 16 / 0, 0 plants |
+
+- Teleports: the classic navs link almost none for the map I/O (blahhhh 2 of 11 links, duhhh 0 of 4, gahhhhh 0 of 4).
+  Relearning with Fun mode on adds little: these triggers are thin portal sheets (8-16 units deep) in doorways, and
+  the map I/O wants 16 units of overlap with an area. Widening thin triggers by a step either side (stash on ls-fun3,
+  "portal-thin-teleport experiment") links them (blahhhh 7, duhhh 2, gahhhhh 3, huhhh 4) - but here that mostly sends
+  bots into the trap rooms (the map I/O counts any teleport destination as an arena): blahhhh 1 kill in 300 s,
+  246 teleports. Not merged; worth it with a "one-way room with no way back = a trap, not an arena" check.
+- Classic bots rarely plant on these (0-2 plants in 300 s): the bomb routes go through teleport portals classic bots
+  don't use (blahhhh's CT spawn exits are portals, two of them to "hell").
+- One Fun run on huhhh (portal build, relearned nav) stalled at 58 s of game time (steamclient "BMainLoop stalled",
+  the server ignored SIGTERM); two repeats, the merged brain and the portal build, ran clean - not attributed.
