@@ -22,6 +22,8 @@
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
 	  botnav_set_fight(id, Float:radius)         let it fight enemies seen within radius (0 = never)
+	  botnav_set_speed(id, Float:speed)          move no faster than this (0 = full speed; 130 or
+	                                             less is a walk: no footsteps anyone hears)
 	  botnav_hiding_spot_count()
 	  botnav_hiding_spot(index, Float:pos[3])    floor position, returns flags (1 cover, 2/4 sniper)
 	  botnav_spot_area(index)
@@ -124,6 +126,7 @@ new Float:g_BackUntil[33], bool:g_RunJump[33], Float:g_TakeOff[33]
 new Float:g_JumpUntil[33], Float:g_NextJump[33], Float:g_WaitUntil[33]
 new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 new bool:g_HoldDuck[33]
+new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
 new g_OffTicks[33]
 new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint in straight reach
 
@@ -168,6 +171,7 @@ public plugin_natives()
 	register_native("botnav_flood_dist", "n_flood_dist")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
+	register_native("botnav_set_speed", "n_set_speed")
 }
 
 // A mesh made by the bots learning the map only exists after they finished
@@ -189,6 +193,7 @@ reset_bot(id)
 	g_Released[id] = false
 	g_FightRadius[id] = 0.0
 	g_HoldDuck[id] = false
+	g_SpeedCap[id] = 0.0
 	g_BackUntil[id] = 0.0
 	g_RunJump[id] = false
 }
@@ -605,6 +610,13 @@ Float:edge_cost(a, b)
 		c += 50.0
 	if (g_ACz[b] - g_ACz[a] > STEP_HEIGHT)
 		c += 30.0
+	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
+	// one that would most likely kill as dear as deadly ground
+	new Float:drop = g_ACz[a] - g_ACz[b]
+	if (drop > 210.0)
+		c += (drop - 210.0) * 8.0
+	if (drop > 500.0)
+		c += DEADLY_COST
 	if (g_Deadly[b])
 		c += DEADLY_COST
 	return c
@@ -934,6 +946,8 @@ public fw_postthink(id)
 		return FMRES_IGNORED                         // frozen (freeze time, Hide and Seek seekers)
 	if (speed > 900.0)
 		speed = 250.0
+	if (g_SpeedCap[id] > 0.0 && speed > g_SpeedCap[id])
+		speed = g_SpeedCap[id]
 
 	new Float:org[3], Float:now = get_gametime()
 	pev(id, pev_origin, org)
@@ -1389,6 +1403,14 @@ public n_status(plugin, params)
 {
 	new id = get_param(1)
 	return (1 <= id <= 32) ? g_State[id] : BN_IDLE
+}
+
+public n_set_speed(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+		g_SpeedCap[id] = floatmax(get_param_f(2), 0.0)
+	return 1
 }
 
 public n_set_fight(plugin, params)
