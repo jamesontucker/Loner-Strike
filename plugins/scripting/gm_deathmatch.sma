@@ -18,6 +18,7 @@
 #include <fun>
 #include <fakemeta>
 #include <hamsandwich>
+#include <ls_navspawns>
 
 // gm_people (optional): the bot's playstyle (an AWPer keeps to the AWP)
 native people_get(id, const key[])
@@ -27,8 +28,6 @@ native people_get(id, const key[])
 #define AUTHOR  "local"
 
 #define MAX_SPAWNS     128
-#define NAV_SPAWNS     64
-#define NAV_CANDIDATES 2048
 #define TASK_RESPAWN   5100
 #define TASK_PROTECT   5200
 #define TASK_EQUIP     5300
@@ -212,134 +211,21 @@ public task_wait_nav()
 	load_nav_spawns(map)
 }
 
-// Nav area attributes that make a poor spawn spot
-#define NAV_CROUCH  0x01
-#define NAV_JUMP    0x02
-#define NAV_PRECISE 0x04
-
-new Float:g_Cand[NAV_CANDIDATES][3]
-new Float:g_Near[NAV_CANDIDATES]
-
-read_u8(f)
-{
-	new v
-	fread(f, v, BLOCK_BYTE)
-	return v & 0xFF
-}
-
-read_u16(f)
-{
-	new v
-	fread(f, v, BLOCK_SHORT)
-	return v & 0xFFFF
-}
-
-read_u32(f)
-{
-	new v
-	fread(f, v, BLOCK_INT)
-	return v
-}
-
-Float:read_float(f)
-{
-	new v
-	fread(f, v, BLOCK_INT)
-	return Float:v
-}
-
-skip(f, bytes)
-{
-	if (bytes > 0)
-		fseek(f, bytes, SEEK_CUR)
-}
-
-// No spawn file: spread spawn points over the walkable areas the bots mapped
+// No spawn file: spread spawn points over the playable part of the map the bots mapped
+// (ls_navspawns.inc: the region the map's spawns are in, islands left out)
 load_nav_spawns(const map[])
 {
-	new path[96]
-	formatex(path, charsmax(path), "maps/%s.nav", map)
-	new f = fopen(path, "rb", true)
-	if (!f)
-		return
-
-	new version
-	if (read_u32(f) != 0xFEEDFACE || (version = read_u32(f)) > 5)
+	new n = navspawn_load(map)
+	for (new i = 0; i < n && g_SpawnCount < MAX_SPAWNS; i++)
 	{
-		fclose(f)
-		return
-	}
-	if (version >= 4)
-		read_u32(f)                                  // bsp size
-	if (version >= 5)
-		for (new n = read_u16(f); n > 0; n--)        // place names
-			skip(f, read_u16(f))
-
-	new areas = read_u32(f)
-	// an empty or broken file (a huge count reads as negative): nothing to pick from
-	if (areas <= 0)
-	{
-		fclose(f)
-		return
-	}
-	new stride = areas / NAV_CANDIDATES + 1
-	new count, Float:lo[3], Float:hi[3]
-	for (new a = 0; a < areas && !feof(f); a++)
-	{
-		read_u32(f)                                  // id
-		new flags = read_u8(f)
-		for (new i = 0; i < 3; i++) lo[i] = read_float(f)
-		for (new i = 0; i < 3; i++) hi[i] = read_float(f)
-		skip(f, 8)                                   // corner heights
-		for (new d = 0; d < 4; d++)
-			skip(f, read_u32(f) * 4)                 // connections
-		skip(f, read_u8(f) * (version == 1 ? 12 : 17))   // hiding spots
-		skip(f, read_u8(f) * 14)                     // approach areas
-		for (new n = read_u32(f); n > 0; n--)        // encounter paths
-		{
-			skip(f, 10)
-			skip(f, read_u8(f) * 5)
-		}
-		if (version >= 5)
-			read_u16(f)                              // place
-
-		if (flags & (NAV_CROUCH | NAV_JUMP | NAV_PRECISE) || a % stride)
-			continue
-		if (floatabs(hi[0] - lo[0]) < 32.0 || floatabs(hi[1] - lo[1]) < 32.0 || count >= NAV_CANDIDATES)
-			continue
-		g_Cand[count][0] = (lo[0] + hi[0]) / 2.0
-		g_Cand[count][1] = (lo[1] + hi[1]) / 2.0
-		g_Cand[count][2] = floatmax(lo[2], hi[2]) + 37.0   // player origin sits above the floor
-		count++
-	}
-	fclose(f)
-	if (count < 4)
-		return
-
-	// Farthest-point sampling, so spawns cover the whole map rather than clumping
-	new pick = random(count)
-	for (new i = 0; i < count; i++)
-		g_Near[i] = 999999.0
-	while (g_SpawnCount < NAV_SPAWNS && g_SpawnCount < count)
-	{
-		g_Spawns[g_SpawnCount] = g_Cand[pick]
+		g_Spawns[g_SpawnCount] = g_NsSpot[i]
+		g_SpawnAngles[g_SpawnCount][0] = 0.0
 		g_SpawnAngles[g_SpawnCount][1] = random_float(-180.0, 180.0)
+		g_SpawnAngles[g_SpawnCount][2] = 0.0
 		g_SpawnCount++
-		new Float:far = -1.0, next = -1
-		for (new i = 0; i < count; i++)
-		{
-			g_Near[i] = floatmin(g_Near[i], get_distance_f(g_Cand[i], g_Cand[pick]))
-			if (g_Near[i] > far)
-			{
-				far = g_Near[i]
-				next = i
-			}
-		}
-		if (next == -1 || far < 64.0)
-			break
-		pick = next
 	}
-	log_amx("Picked %d random spawn points for %s from its bot nav file", g_SpawnCount, map)
+	if (n)
+		log_amx("Picked %d random spawn points for %s from its bot nav file", g_SpawnCount, map)
 }
 
 // Buying is replaced by the gun menu
@@ -485,8 +371,8 @@ random_spawn(id)
 		new i = (start + n) % g_SpawnCount
 		origin = g_Spawns[i]
 
-		engfunc(EngFunc_TraceHull, origin, origin, 0, hull, id, 0)
-		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid) || !get_tr2(0, TR_InOpen))
+		// room for the player, inside the world and over a floor (else the team spawn)
+		if (!ns_spot_ok(origin, hull, id))
 			continue
 
 		// distance to the closest living enemy (one that can see the spot counts as right

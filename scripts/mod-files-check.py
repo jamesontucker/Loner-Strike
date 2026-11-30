@@ -8,6 +8,8 @@ that only show up on a running server:
     "CURRENT_TIMESTAMPWHERE" and the query fails on every map.
   * AMX Mod X language files (data/lang/*.txt): before the first [xx] section only blank lines
     and ; comments are allowed, and "//" is never a comment ("Invalid multi-lingual line").
+  * ls_navspawns.inc: Gun Game keeps its own copy next to gungame.sma (mods compile before
+    our includes are installed); it must match plugins/scripting/include/ls_navspawns.inc.
 
     python3 scripts/mod-files-check.py        # exit 1 on any problem
 """
@@ -76,8 +78,16 @@ def check_lang():
     return problems
 
 
+def check_copies():
+    a = ROOT / "plugins/scripting/include/ls_navspawns.inc"
+    b = ROOT / "mods/gungame/addons/amxmodx/scripting/ls_navspawns.inc"
+    if a.read_bytes() != b.read_bytes():
+        return [f"{b.relative_to(ROOT)} differs from {a.relative_to(ROOT)}: copy it over"]
+    return []
+
+
 def main():
-    problems = check_sql() + check_lang()
+    problems = check_sql() + check_lang() + check_copies()
     for p in problems:
         print(p)
     print(f"{len(problems)} problem(s)" if problems else "Mod files OK")

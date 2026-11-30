@@ -185,8 +185,9 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     for name in OUR_PLUGINS {
         rec.copy(&src.join(format!("{name}.sma")), &format!("addons/amxmodx/scripting/{name}.sma"))?;
     }
-    // our own includes (loner.inc, ls_components.inc, ls_bots.inc): the modes' sources #include them
-    for inc in ["loner.inc", "ls_components.inc", "ls_bots.inc"] {
+    // our own includes (loner.inc, ls_components.inc, ls_bots.inc, ls_navspawns.inc): the modes'
+    // sources #include them
+    for inc in ["loner.inc", "ls_components.inc", "ls_bots.inc", "ls_navspawns.inc"] {
         rec.copy(&src.join("include").join(inc), &format!("addons/amxmodx/scripting/include/{inc}"))?;
     }
     // files the plugins use in the game itself (the bots' spray), at the same place there
