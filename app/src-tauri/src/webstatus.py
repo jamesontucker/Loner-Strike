@@ -268,13 +268,18 @@ def status_message(info, address):
 
 
 def busy_message(info, address):
-    """What's said when people come on to play."""
-    people = info["players"] - info["bots"]
+    """What's said when people come on to play: which server (its name as the title, so a
+    channel shared by several servers stays clear), who's on, the map and how to join."""
+    people, bots = info["players"] - info["bots"], info["bots"]
     verb = "is" if people == 1 else "are"
-    text = f"{_people(people)} {verb} playing on **{info['map']}** right now."
+    text = f"**{_people(people)}** {verb} playing **{info['map']}** right now"
+    text += f", with {bots} bot{'' if bots == 1 else 's'}." if bots else "."
+    embed = {"title": (info.get("name") or "Server")[:256], "description": text, "color": 0x8FA24A}
+    embed["fields"] = [{"name": "Players", "value": f"{info['players']}/{info['max_players']}", "inline": True}]
     if address:
-        text += f" Join with `connect {address}`."
-    return {"content": text, "allowed_mentions": {"parse": []}}
+        embed["fields"].append({"name": "Join", "value": f"`connect {address}`", "inline": True})
+    embed["timestamp"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    return {"embeds": [embed], "allowed_mentions": {"parse": []}}
 
 
 # how long the game doesn't answer, while its service is meant to be running, before Discord is told
