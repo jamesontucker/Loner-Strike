@@ -48,6 +48,7 @@ The MultiModServer collection as a whole is published under GPL-3.0. Warcraft 3'
 | Round-end music | based on REMusic 2.3.1 by OciXCrom | [GitHub](https://github.com/OciXCrom/REMusic) | Not stated upstream |
 | Ultimate Gore Enhancement 1.6 | mike_cao, fizzarum, jtp10181 | [jtpage.net](http://www.jtpage.net), as published on [Pastebin](https://pastebin.com/raw/vUSkR2e6) | GPL-2.0-or-later |
 | CSB Grappling Hook 1.0.0 | counter-strike-boost.com | [counter-strike-boost.com](https://counter-strike-boost.com/plugins/csb-grappling-hook) | GPL-3.0-or-later |
+| Parachute 1.3 | KRoTaL, JTP10181; the parachute model from Firearms | [GameBanana](https://gamebanana.com/mods/39555) (uploaded by shinorochi3); Loner-Strike ships only its changes and applies them to the original at install | Not stated in the source (CC BY-NC-ND 4.0 on GameBanana) |
 | Quake sounds (miscstats) | AMX Mod X Development Team | Comes with AMX Mod X | GPL-3.0-or-later |
 | Quake sounds' announcer | Hattrick (ClaudiuHKS) | The announcer sounds from [Advanced Quake Sounds](https://github.com/ClaudiuHKS/AdvancedQuakeSounds), downloaded at install from a fixed commit and checked | MIT |
 
