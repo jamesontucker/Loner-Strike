@@ -326,6 +326,13 @@ more speed). Loot items `bandage`, `medkit`, `drink` (`bandage:3` gives three).
   (menu) or the console command `ls_heal [bandage|medkit|drink]`. A progress bar runs for `ls_heal_secs`
   ("3 7 4"); no shooting meanwhile, moving stops it. `ls_heal_carry 0` (default): they heal at once when
   picked up (a medkit +50, as before).
+- Slot 5 (`ls_heal_slot 1`, the default, with `ls_heal_carry 1`): each kind carried is also its own entry
+  in slot 5 (the bomb's slot), picked with 5 (again for the next kind) or the mouse wheel like grenades,
+  with its count on the ammo counter; attack uses it, putting it away stops the heal. F and `say /heal`
+  work as well, on the same counts. Under the hood one item (the game's `weapon_c4`, marked, no bomb in
+  hand) and three HUD entries (`weapon_lsbandage`/`lsmedkit`/`lsdrink`, icons `sprites/lsheal_hud1/2.spr`,
+  made by `scripts/heal-icons/`); someone carrying a real bomb gets F and the menu only. Bots heal the
+  same way and take the item out while they do.
 - Natives: `ls_heal_give(id, kind[], n = 1)`, `ls_heal_count(id, kind[] = "")`, `ls_heal_use(id, kind[] = "")`,
   `ls_heal_cancel(id)`, `ls_heal_using(id)`. Forward `ls_on_heal(id, kind[], stage)` (0 starting *(handled:
   refused)*, 1 used, 2 stopped).
