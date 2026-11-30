@@ -39,7 +39,6 @@
   {"mod": 709008, "file": 1795514, "maps": ["ze_cardinal_corp_v1"]},
   {"mod": 436866, "file": 984622, "maps": ["ze_blackmesa_cave"]},
   {"mod": 535925, "file": 1282131, "maps": ["ze_HTC_level1"]},
-  {"mod": 563111, "file": 1344775, "maps": ["ze_HTC_level2"]},
-  {"mod": 539538, "file": 1488737, "maps": ["ze_foxriver_prison"]}
+  {"mod": 563111, "file": 1344775, "maps": ["ze_HTC_level2"]}
  ]
 }
