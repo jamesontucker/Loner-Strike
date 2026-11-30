@@ -715,8 +715,9 @@ public plugin_cfg()
 	new mode[32]
 	read_mode(mode, charsmax(mode))
 	// (gm_botfun skips the same modes: keep the two lists alike; gamemodes' STEERED_MODES is
-	// these but basebuilder, where gm_botbuild steers the builders only while they build)
-	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder" }
+	// these but basebuilder, where gm_botbuild steers the builders only while they build, and fun,
+	// where the brain plays but the map runs on timers - doors, lasers - an idle bot would sit out)
+	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder", "fun" }
 	g_IdleMode = true
 	for (new i = 0; i < sizeof NO_IDLE; i++)
 		if (equal(mode, NO_IDLE[i]))

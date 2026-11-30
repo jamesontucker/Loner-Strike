@@ -868,7 +868,7 @@ build_pool()
 // ---- clans: clanmates on the same side ------------------------------------------------
 
 // Plain team modes, where who's on which side doesn't matter to the mode
-new const CLAN_MODES[][] = { "classic", "csdm", "gungame_team", "gungame_solo", "knife", "grenadewar", "pistols", "deagle", "awp", "scoutz", "paintball", "war3", "shero" }
+new const CLAN_MODES[][] = { "classic", "csdm", "gungame_team", "gungame_solo", "knife", "grenadewar", "pistols", "deagle", "awp", "scoutz", "paintball", "war3", "shero", "fun" }
 
 public ev_round_end()
 {
@@ -1247,7 +1247,7 @@ public task_change(const map[])
 // ---------------------------------------------------------------------------
 
 // Votable modes when neither votemodes.ini exists (zp5 shows as "Zombie Plague")
-new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "deathrun", "basebuilder",
+new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "deathrun", "fun", "basebuilder",
 	"soccerjam", "zp5", "scoutz", "grenadewar", "war3", "hns", "paintball", "shero", "br", "br_duo", "br_squads" }
 
 new g_Phase                   // 1: voting on modes, 2: voting on a map for a mode
