@@ -5,7 +5,7 @@ const P: Record<string, string> = {
   maps: '<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   bots: '<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/>',
   match: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
-  fun: '<path d="M4 20l4.5-11.5 7 7z"/><path d="M13 3.5v2.5M19 6l-2 2M20.5 11.5H18M15.5 9.5l1-1M10 4.5l.5 1.5"/>',
+  effects: '<path d="M4 20l4.5-11.5 7 7z"/><path d="M13 3.5v2.5M19 6l-2 2M20.5 11.5H18M15.5 9.5l1-1M10 4.5l.5 1.5"/>',
   players: '<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="8" r="2.5"/><path d="M15.5 13.5c2.3.2 4 1.8 4.6 4.5"/>',
   addons: '<path d="M9 3v4M15 3v4M6 7h12v5a6 6 0 0 1-12 0zM12 18v3"/>',
   friends: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.6 3.2 14.4 0 18M12 3c-3.2 3.6-3.2 14.4 0 18"/>',

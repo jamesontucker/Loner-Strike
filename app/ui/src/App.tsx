@@ -48,7 +48,7 @@ const NAV: { id: Section; label: string; icon: string; group?: string; live?: bo
   { id: "play", label: "Play", icon: "play", group: "Game" },
   { id: "bots", label: "Bots", icon: "bots", live: true },
   { id: "match", label: "Rules", icon: "rules", live: true },
-  { id: "fun", label: "Fun", icon: "fun", live: true },
+  { id: "fun", label: "Fun", icon: "effects", live: true },
   { id: "addons", label: "Add-ons", icon: "addons", live: true },
   { id: "extras", label: "Rotation & extras", icon: "extras" },
   { id: "players", label: "Players", icon: "players", live: true, group: "People" },
