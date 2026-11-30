@@ -21,7 +21,7 @@
 	The bot brain: "ls_mode ze on" each round and "ls_mode ze end" when the escape goes off
 	(gm_zpbots tells it who is a zombie).
 
-	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0,
+	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0 (ze.cfg 2.5),
 	gm_ze_debug 0
 */
 
@@ -69,7 +69,7 @@ new const RESTORE[][][] =
 	{ "zp_zombie_first_hp_multiplier", "2.0" }, { "zp_knockback_distance", "500" },
 	{ "zp_human_unlimited_ammo", "0" }, { "zp_buy_custom_time", "15" },
 	{ "zp_spawn_protection_time", "3" }, { "zp_zombie_fov", "110" }, { "zp_lighting", "d" },
-	{ "zp_infection_chance", "1" }, { "zp_infection_min_players", "0" }
+	{ "zp_infection_chance", "1" }, { "zp_infection_min_players", "0" }, { "zp_human_armor_default", "0" }
 }
 
 public plugin_natives()
