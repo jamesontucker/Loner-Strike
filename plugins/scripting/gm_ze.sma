@@ -115,6 +115,11 @@ public plugin_cfg()
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
 	set_task(1.0, "task_clock", TASK_CLOCK, _, _, "b")
 	brain("ze on")
+	// (an env_explosion takes itself out after it goes off, and a new round doesn't bring it back:
+	// made repeatable, it's there again next round - ze_blackmesa_cave's lost its blast after one)
+	new x = -1
+	while ((x = engfunc(EngFunc_FindEntityByString, x, "classname", "env_explosion")) > 0)
+		set_pev(x, pev_spawnflags, pev(x, pev_spawnflags) | 2)
 	// (each train's speed as the map made it: a path_corner's speed sticks into the next round)
 	new e = -1
 	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "func_train")) > 0 && g_trains < sizeof g_train)
