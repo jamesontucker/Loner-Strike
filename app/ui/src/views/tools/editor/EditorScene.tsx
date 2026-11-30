@@ -53,6 +53,8 @@ import { markerColour, useKits } from "./kits";
 import { blenderFly, useNav } from "./navigation";
 import { NavCamera, navTookPress } from "./NavCamera";
 import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } from "./SceneExtras";
+import { HintMarkers } from "../common/HintMarkers";
+import { useHints } from "../common/hints";
 
 // ---- small helpers ---------------------------------------------------------------------
 
@@ -846,6 +848,20 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       return;
     }
 
+    if (tool === "hint") {
+      // (a click, not a drag: a drag still turns or pans the view)
+      if (!hit) return;
+      const at = hit.point;
+      const up = (u: PointerEvent) => {
+        window.removeEventListener("pointerup", up);
+        if (Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
+        useHints.getState().click(at, 40);
+        state.invalidate();
+      };
+      window.addEventListener("pointerup", up);
+      return;
+    }
+
     if (tool === "entity") {
       if (!hit) return;
       const cls = s.entityClass;
@@ -1055,6 +1071,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       <DropTarget />
       <LeakLine />
       <CheckMarkers /> {/* Checks: the live checks' findings */}
+      {!gameView && <HintMarkers dim={tool !== "hint"} /> /* the map's hints for the bots (common/hints.ts) */}
       <P4SceneParts />
       <MarqueeHot />
       {clip.map((p, i) => (

@@ -20,6 +20,8 @@ import { World, type ModelMesh } from "../viewer/World";
 import { REACH_FALLS, REACH_NEVER, REACH_TRAP } from "./navfixApi";
 import { FixCamera, visibleHit } from "./FixCamera";
 import { useFix, type LinkShow, type Mode, type ViewKind } from "./fixStore";
+import { HintMarkers } from "../common/HintMarkers";
+import { useHints } from "../common/hints";
 
 export type { Mode } from "./fixStore";
 export type ColourBy = "reach" | Exclude<NavColour, "island">;
@@ -101,6 +103,7 @@ function Root(p: Props) {
       <Hovered nav={p.nav} view={p.view} />
       {p.mode === "link" && p.linkFrom !== null && <LinkBand nav={p.nav} from={p.linkFrom} oneWay={p.oneWay} />}
       {draft && <DraftBox draft={draft} />}
+      <HintMarkers dim={p.mode !== "hints"} />
       <Picker root={root} tiles={tiles} view={p.view} nav={p.nav} onPick={p.onPick} onDraw={p.onDraw} setDraft={setDraft} />
     </group>
   );
@@ -530,6 +533,10 @@ function Picker({ root, tiles, view, nav, onPick, onDraw, setDraft }: {
           const y: [number, number] = [Math.min(d.a[1], d.b[1]), Math.max(d.a[1], d.b[1])];
           if (x[1] - x[0] >= 2 && y[1] - y[0] >= 2) drew(x, y, d.a[2]);
         }
+      } else if (!moved && m === "hints" && e.target === el) {
+        // (the Hints layer: place a hint there, or pick the one by it - about 14 pixels)
+        const p = surfaceAt(e);
+        if (p) useHints.getState().click(p, Math.max(16, Math.min(160, 14 / pxPerUnit(p))));
       } else if (!moved && m !== "draw" && e.target === el) {
         pick(areaAt(e), e.shiftKey);
       }

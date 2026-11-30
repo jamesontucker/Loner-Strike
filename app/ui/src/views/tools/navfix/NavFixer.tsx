@@ -23,6 +23,8 @@ import { useModelMeshes } from "../viewer/World";
 import { FixScene, LINK, type ColourBy, type Mode } from "./FixScene";
 import { saveLayout, saveLinks, savedLayout, savedLinks, useFix, type Layout, type LinkShow, type ViewKind } from "./fixStore";
 import { ATTRS, DIRS, editNav, openFix, rebuildKnowledge, redoNav, reloadNav, saveNav, undoNav, REACH_FALLS, REACH_NEVER, REACH_OK, REACH_TRAP, type FixState, type Op, type Problem } from "./navfixApi";
+import { HintsPanel } from "../common/HintsPanel";
+import { isDirty, useHints } from "../common/hints";
 import "./navfix.css";
 
 export default function NavFixer({ maps }: ToolProps) {
@@ -77,9 +79,10 @@ const HINTS: Record<Mode, string> = {
   select: "Click an area to pick it · Shift-click adds more · F looks at it · scroll zooms to the mouse",
   draw: "Drag on the floor to draw an area · right-drag pans · Alt: no snapping · Esc stops",
   link: "Click an area, then the one it leads to · Shift-click for a one-way drop · Esc stops",
+  hints: "Click the map to place a hint · click a hint to pick it · Del deletes it · Esc stops",
 };
-const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L" };
-const MODE_NAME: Record<Mode, string> = { select: "Select", draw: "Draw area", link: "Link" };
+const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H" };
+const MODE_NAME: Record<Mode, string> = { select: "Select", draw: "Draw area", link: "Link", hints: "Hints" };
 
 /** The middle and size of some areas (for F and Look at). */
 function areasBox(st: FixState, ids: Iterable<number>): { at: [number, number, number]; size: number } | null {
@@ -122,7 +125,10 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   const [rebuilding, setRebuilding] = useState(false);
   const [saved, setSaved] = useState<string | null>(null);
 
-  useDirty("navfix", !!st?.dirty);
+  const hintsDirty = useHints(isDirty);
+  useDirty("navfix", !!st?.dirty || hintsDirty);
+  // the map's hints (maps/<map>.lsh): the same file the Map editor's Hints layer edits
+  useEffect(() => void useHints.getState().load(map, true), [map]);
   useLayoutEffect(() => useFix.setState({ mode, busy: !!busy }), [mode, busy]);
   // "look at" asked for through Tools (a link to a spot, another tool): this page's cameras
   useEffect(() => {
@@ -258,6 +264,28 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     const on = (e: KeyboardEvent) => {
       if (isField(e.target) || document.querySelector(".sheet-backdrop")) return;
       const mod = e.metaKey || e.ctrlKey;
+      // the Hints layer has its own undo, delete, Enter and Esc
+      if (mode === "hints") {
+        const h = useHints.getState();
+        if (mod && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          if (e.shiftKey) h.redo();
+          else h.undo();
+          return;
+        }
+        if (!mod && !e.altKey) {
+          if (e.key === "Enter" && h.route.length) return void (e.preventDefault(), h.finishRoute());
+          if ((e.key === "Delete" || e.key === "Backspace") && h.sel != null) return void (e.preventDefault(), h.remove(h.sel));
+          if (e.key === "Escape") {
+            e.preventDefault();
+            if (h.armed) h.set({ armed: null });
+            else if (h.route.length) h.set({ route: [] });
+            else if (h.sel != null) h.set({ sel: null });
+            else setMode("select");
+            return;
+          }
+        }
+      }
       if (mod && e.key.toLowerCase() === "z") {
         e.preventDefault();
         if (e.shiftKey) void redo();
@@ -290,6 +318,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       } else if (e.code === "KeyV") setMode("select");
       else if (e.code === "KeyD") setMode("draw");
       else if (e.code === "KeyL") setMode("link");
+      else if (e.code === "KeyH") setMode("hints");
       else if (e.code === "KeyO") setLayout("orbit");
       else if (e.code === "KeyT") setLayout("top");
       else if (e.code === "KeyS") setLayout(layout === "split" ? "orbit" : "split");
@@ -319,12 +348,12 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         <span className="map-title">{map}</span>
         {st?.file && <span className="muted small-note">{st.file}</span>}
-        <button className="btn small" onClick={async () => (!st?.dirty || (await confirm("Leave without saving your changes to the nav?", { ok: "Leave", danger: true }))) && onBack()}>
+        <button className="btn small" onClick={async () => (!(st?.dirty || hintsDirty) || (await confirm("Leave without saving your changes to the nav and its hints?", { ok: "Leave", danger: true }))) && onBack()}>
           Other map
         </button>
         <span className="push" />
         <div className="navfix-tools" role="group" aria-label="What clicks do">
-          {(["select", "draw", "link"] as Mode[]).map((m) => (
+          {(["select", "draw", "link", "hints"] as Mode[]).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} disabled={m !== "select" && !ready} title={`${HINTS[m]} (${MODE_KEY[m]})`} onClick={() => setMode(mode === m && m !== "select" ? "select" : m)}>
               {MODE_NAME[m]}<kbd>{MODE_KEY[m]}</kbd>
             </button>
@@ -418,8 +447,9 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
               <section className="tools-panel"><Skeleton rows={4} /></section>
             ) : (
               <>
+                {mode === "hints" && <HintsPanel map={map} where="navfix" />}
                 <ReachPanel st={st} colourBy={colourBy} setColourBy={setColourBy} links={links} setLinks={setLinks} onShow={showReach} />
-                {mode !== "select" && (
+                {mode !== "select" && mode !== "hints" && (
                   <section className="tools-panel navfix-mode">
                     <h3>{mode === "link" ? "Link areas" : "Draw an area"} <Info text={mode === "link" ? "Click the area to link from, then the one it leads to. Each link carries on from the last area, so you can click along a beam. One way is for a drop bots can't climb back up (or hold Shift)." : "Drag a box on the floor where players can walk. It's laid at the height you start on and each corner is dropped to the floor. Corners snap to an 8-unit grid and to the edges of areas next to it (the edge turns blue); hold Alt for no snapping. Top-down (T) or Split (S) makes narrow spots easiest. Then link it to its neighbors."} /></h3>
                     {mode === "link" ? (
@@ -491,11 +521,13 @@ function ModeChip({ mode, linkFrom, oneWay, setOneWay, onDone, fly }: { mode: Mo
   if (mode === "select") return null;
   return (
     <div className={`navfix-chip navfix-chip-${mode}`} role="status" data-mode={mode}>
-      <strong>{mode === "draw" ? "Drawing areas" : "Linking"}</strong>
+      <strong>{mode === "draw" ? "Drawing areas" : mode === "hints" ? "Map hints" : "Linking"}</strong>
       <span className="navfix-chip-text">
         {mode === "draw"
           ? `Drag on the floor · ${fly ? "middle" : "right"}-drag pans · Alt: no snapping`
-          : linkFrom === null
+          : mode === "hints"
+            ? "Like waypoints, on top of the nav: click to place or pick · drag turns the view"
+            : linkFrom === null
             ? "Click the area to link from"
             : `From ${linkFrom}: click the area it leads to`}
       </span>
@@ -518,7 +550,7 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
   const area = useFix((s) => s.hoverArea);
   const draft = useFix((s) => s.draft);
   const shift = useShift();
-  if (mode === "select" || !mouse || !view) return null;
+  if (mode === "select" || mode === "hints" || !mouse || !view) return null;
   let text: string;
   let tone = "";
   if (mode === "draw") {

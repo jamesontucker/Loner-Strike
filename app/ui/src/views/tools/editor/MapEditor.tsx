@@ -36,6 +36,7 @@ const AUTOSAVE_MS = 3 * 60 * 1000;
 import "./editor.css";
 import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selection
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
+import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
 
 type Tab = "inspect" | "outline" | "textures" | "library" | "checks" | "compile" | "project" | "history" | "content"; // P5: project, history, content
 
@@ -65,6 +66,7 @@ export default function MapEditor(_: ToolProps) {
   const toast = useToast();
   const ask = useConfirm();
   useSelectionSync(); // MCP
+  useHintKeys();
 
   useEffect(() => {
     useEditor.getState().setNotify((t, e) => toast(t, e));

@@ -38,6 +38,7 @@ export const TOOLS: { id: ToolId; label: string; key: string; tip: string }[] = 
   { id: "entity", label: "Entity", key: "N", tip: "Click a surface to place an entity there." },
   { id: "texture", label: "Texture", key: "T", tip: "Click a face to pick it (Shift adds more), drag it to slide the texture, drag the handles to turn or stretch it. Alt-click picks up a texture." },
   { id: "measure", label: "Measure", key: "M", tip: "Drag between two points to measure the distance." },
+  { id: "hint", label: "Hint", key: "Y", tip: "Map hints for the bots, like waypoints: click a floor to place the kind picked in the Hints panel, click one to pick it." },
 ];
 
 const ICONS: Record<ToolId, ReactNode> = {
@@ -52,6 +53,7 @@ const ICONS: Record<ToolId, ReactNode> = {
   clip: <path d="M9.6 7.6A3 3 0 1 0 8 9.4L10.6 12 8 14.6a3 3 0 1 0 1.6 1.8L12 14l7 7h3L9.6 7.6zM6 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm0 10a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm8.4-7.6L19 3h3l-6.2 8.8z" />,
   entity: <path d="M12 2a6 6 0 0 1 6 6c0 4.5-6 12-6 12S6 12.5 6 8a6 6 0 0 1 6-6zm0 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" />,
   texture: <path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8zM5 5v4h4V5zm10 10v4h4v-4z" />,
+  hint: <path d="M5 2h2v20H5zm3 1h11l-3 4 3 4H8z" />,
 };
 
 export function Toolbar() {
@@ -229,6 +231,7 @@ export function ToolOptions() {
         </label>
       )}
       {s.tool === "entity" && fgd?.get(s.entityClass) && <span className="muted editor-option-note">{fgd.get(s.entityClass)!.description}</span>}
+      {s.tool === "hint" && <span className="muted editor-option-note">Map hints for the bots (like waypoints, on top of the nav): pick a kind in the Hints panel, then click a floor. Esc: stop a route or the pick.</span>}
       {s.tool === "measure" && (
         <span className="mono">
           {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : "Drag from one point to another."}

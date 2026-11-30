@@ -1,0 +1,444 @@
+//! Map hints: marks a person (or an imported waypoint file) puts on a map for the bot brain,
+//! "like waypoints" but only as hints on top of the nav, never in place of it. One file per
+//! map, next to its nav: `maps/<map>.lsh`, a small versioned text format the brain (our
+//! ReGameDLL, cs_bot_ls_hints.cpp) reads at map start. No file: the bots play as they always did.
+//!
+//! ```text
+//! lsh 1
+//! // comments and blank lines are skipped
+//! camp 120 -340 64 yaw=90 team=ct
+//! sniper -1020 480 160 yaw=180
+//! hold 300 200 0 r=160
+//! use 640 -96 40 ent=*12
+//! jump 10 20 30 yaw=45
+//! duck 10 20 30 r=40
+//! avoid 0 0 0 r=200
+//! route 0 0 0 ; 200 0 0 ; 400 100 0 team=t
+//! ```
+//!
+//! A line is a kind, its point (a route: two or more points, split by `;`), then `key=value`
+//! settings; `note=` takes the rest of the line. Unknown kinds and keys are skipped by both
+//! sides, so a newer file still loads. The Nav fixer and the Map editor both edit this file
+//! (common/hints.ts); Import turns SyPB / YaPB / E-Bot / PODBot waypoint files into hints
+//! (waypoints.rs). Hint files could ship in the nav pack later, next to each .nav and .lsv.
+
+use super::{blocking, find_map, json_answer, Done, Fail};
+use crate::server::Shared;
+use axum::extract::{Path, State};
+use axum::http::{HeaderMap, StatusCode};
+use axum::response::Response;
+use axum::routing::{get, post};
+use axum::Router;
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Value};
+use std::path::PathBuf;
+
+/// The format's version (the `lsh N` first line).
+pub const VERSION: u32 = 1;
+/// What the brain reads at most (the rest is skipped there too).
+pub const MAX_HINTS: usize = 2000;
+pub const MAX_ROUTE_POINTS: usize = 64;
+const MAX_FILE: u64 = 1 << 20;
+/// How far from the map's middle a point may be (GoldSrc's world is ±4096; a little more for
+/// big custom maps' coordinates, and nothing silly).
+const MAX_COORD: f32 = 16384.0;
+
+/// The kinds, in the order the page lists them.
+pub const KINDS: [&str; 8] = ["camp", "sniper", "hold", "use", "jump", "duck", "avoid", "route"];
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Hint {
+    pub kind: String,
+    /// one point; a route: its points in order
+    pub pts: Vec<[f32; 3]>,
+    /// how far it reaches (units): a zone's size, how close counts as "here"
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub r: Option<f32>,
+    /// which way to look (camp, sniper, hold) or to jump (degrees, GoldSrc: 0 east, 90 north)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub yaw: Option<f32>,
+    /// "t" or "ct": only that side uses it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub team: Option<String>,
+    /// use: the button's model ("*12") or name, when the nearest one isn't it
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ent: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+
+fn num(v: f32) -> String {
+    let r = (v * 10.0).round() / 10.0;
+    if r == r.trunc() {
+        format!("{}", r as i64)
+    } else {
+        format!("{r:.1}")
+    }
+}
+
+/// Why a hint can't be saved as it is (None: fine).
+pub fn problem(h: &Hint) -> Option<String> {
+    if !KINDS.contains(&h.kind.as_str()) {
+        return Some(format!("\"{}\" isn't a hint kind.", h.kind));
+    }
+    let want_route = h.kind == "route";
+    if want_route && !(2..=MAX_ROUTE_POINTS).contains(&h.pts.len()) {
+        return Some(format!("A route needs 2 to {MAX_ROUTE_POINTS} points."));
+    }
+    if !want_route && h.pts.len() != 1 {
+        return Some("A hint has one point.".into());
+    }
+    if h.pts.iter().flatten().any(|c| !c.is_finite() || c.abs() > MAX_COORD) {
+        return Some("A hint is outside the map.".into());
+    }
+    if let Some(r) = h.r {
+        if !(r.is_finite() && (8.0..=4096.0).contains(&r)) {
+            return Some("A hint's size is 8 to 4096 units.".into());
+        }
+    }
+    if let Some(y) = h.yaw {
+        if !y.is_finite() {
+            return Some("A hint's direction isn't a number.".into());
+        }
+    }
+    if let Some(t) = &h.team {
+        if t != "t" && t != "ct" {
+            return Some("A hint's team is t or ct.".into());
+        }
+    }
+    if let Some(e) = &h.ent {
+        if e.is_empty() || e.len() > 64 || !e.chars().all(|c| c.is_ascii_alphanumeric() || "*_-.".contains(c)) {
+            return Some("A button's name can only use letters, numbers and * _ - .".into());
+        }
+    }
+    None
+}
+
+/// The file's text for these hints (checked first: `problem`).
+pub fn write(hints: &[Hint]) -> String {
+    let mut out = format!("lsh {VERSION}\n// Loner-Strike map hints for the bots (Nav fixer / Map editor). Hints only: the nav still decides where bots can walk.\n");
+    for h in hints {
+        let pts: Vec<String> = h.pts.iter().map(|p| format!("{} {} {}", num(p[0]), num(p[1]), num(p[2]))).collect();
+        out.push_str(&h.kind);
+        out.push(' ');
+        out.push_str(&pts.join(" ; "));
+        if let Some(r) = h.r {
+            out.push_str(&format!(" r={}", num(r)));
+        }
+        if let Some(y) = h.yaw {
+            out.push_str(&format!(" yaw={}", num(y.rem_euclid(360.0))));
+        }
+        if let Some(t) = &h.team {
+            out.push_str(&format!(" team={t}"));
+        }
+        if let Some(e) = &h.ent {
+            out.push_str(&format!(" ent={e}"));
+        }
+        if let Some(n) = h.note.as_deref().map(clean_note).filter(|n| !n.is_empty()) {
+            out.push_str(&format!(" note={n}"));
+        }
+        out.push('\n');
+    }
+    out
+}
+
+fn clean_note(n: &str) -> String {
+    n.chars().map(|c| if c.is_control() { ' ' } else { c }).collect::<String>().trim().chars().take(120).collect()
+}
+
+/// The hints in a file's text, and what was skipped (lines it couldn't read). A file that
+/// isn't a hints file (no `lsh` line) is an error.
+pub fn parse(text: &str) -> Result<(Vec<Hint>, Vec<String>), String> {
+    let mut lines = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with("//"));
+    let head = lines.next().unwrap_or("");
+    let mut hw = head.split_whitespace();
+    if hw.next() != Some("lsh") {
+        return Err("That isn't a Loner-Strike hints file.".into());
+    }
+    let ver: u32 = hw.next().and_then(|v| v.parse().ok()).unwrap_or(0);
+    if ver == 0 {
+        return Err("That hints file has no version.".into());
+    }
+    let mut hints = vec![];
+    let mut skipped = vec![];
+    for line in lines {
+        if hints.len() >= MAX_HINTS {
+            skipped.push(format!("Only the first {MAX_HINTS} hints are read."));
+            break;
+        }
+        match parse_line(line) {
+            Ok(Some(h)) => hints.push(h),
+            Ok(None) => {}
+            Err(why) => skipped.push(why),
+        }
+    }
+    Ok((hints, skipped))
+}
+
+fn parse_line(line: &str) -> Result<Option<Hint>, String> {
+    let (body, note) = match line.find(" note=") {
+        Some(i) => (&line[..i], Some(clean_note(&line[i + 6..]))),
+        None => (line, None),
+    };
+    let mut words = body.split_whitespace();
+    let kind = words.next().unwrap_or("").to_string();
+    if !KINDS.contains(&kind.as_str()) {
+        // (a newer kind: skipped, not an error)
+        return Ok(None);
+    }
+    let mut h = Hint { kind, pts: vec![], r: None, yaw: None, team: None, ent: None, note: note.filter(|n| !n.is_empty()) };
+    let mut cur: Vec<f32> = vec![];
+    let bad = || format!("Couldn't read \"{}\".", line.chars().take(60).collect::<String>());
+    let mut flush = |cur: &mut Vec<f32>, pts: &mut Vec<[f32; 3]>| -> bool {
+        if cur.is_empty() {
+            return true;
+        }
+        let ok = cur.len() == 3;
+        if ok {
+            pts.push([cur[0], cur[1], cur[2]]);
+        }
+        cur.clear();
+        ok
+    };
+    for w in words {
+        if w == ";" {
+            if !flush(&mut cur, &mut h.pts) {
+                return Err(bad());
+            }
+        } else if let Some((k, v)) = w.split_once('=') {
+            match k {
+                "r" => h.r = v.parse().ok(),
+                "yaw" => h.yaw = v.parse().ok(),
+                "team" => h.team = Some(v.to_ascii_lowercase()),
+                "ent" => h.ent = Some(v.to_string()),
+                _ => {}
+            }
+        } else {
+            cur.push(w.parse::<f32>().map_err(|_| bad())?);
+        }
+    }
+    if !flush(&mut cur, &mut h.pts) {
+        return Err(bad());
+    }
+    match problem(&h) {
+        Some(why) => Err(why),
+        None => Ok(Some(h)),
+    }
+}
+
+// ---- where the file goes ------------------------------------------------------------------
+
+/// Next to the map's .bsp (and nav) when the map is on this computer, else in the game's own
+/// maps folder (a map still being made in the editor, not compiled yet).
+fn hints_path(game: &crate::game::Game, name: &str) -> PathBuf {
+    if let Some(m) = super::mapinfo::locate(game, name) {
+        if let Some(p) = m.sibling("lsh") {
+            return p;
+        }
+        if let Some(dir) = m.bsp.parent() {
+            return dir.join(format!("{}.lsh", m.name));
+        }
+    }
+    game.dir.join("maps").join(format!("{name}.lsh"))
+}
+
+fn read_file(p: &std::path::Path) -> Done<(Vec<Hint>, Vec<String>, bool)> {
+    match std::fs::metadata(p) {
+        Err(_) => Ok((vec![], vec![], false)),
+        Ok(md) if md.len() > MAX_FILE => Err(Fail::new(StatusCode::OK, "That map's hints file is too big to read.")),
+        Ok(_) => {
+            let b = std::fs::read(p).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't read the hints file ({e}).")))?;
+            let text = String::from_utf8_lossy(&b);
+            let (h, s) = parse(&text).map_err(|e| Fail::new(StatusCode::OK, e))?;
+            Ok((h, s, true))
+        }
+    }
+}
+
+fn answer(p: &std::path::Path, hints: Vec<Hint>, skipped: Vec<String>, exists: bool) -> Value {
+    json!({ "file": p.to_string_lossy(), "exists": exists, "hints": hints, "skipped": skipped, "version": VERSION })
+}
+
+/// Writes the hints (none: the file goes, so the map plays as it did without one).
+pub fn save_to(p: &std::path::Path, hints: &[Hint]) -> Result<bool, String> {
+    if hints.len() > MAX_HINTS {
+        return Err(format!("A map can have up to {MAX_HINTS} hints."));
+    }
+    if let Some(why) = hints.iter().find_map(problem) {
+        return Err(why);
+    }
+    if hints.is_empty() {
+        if p.is_file() {
+            std::fs::remove_file(p).map_err(|e| format!("Couldn't remove the hints file ({e})."))?;
+        }
+        return Ok(false);
+    }
+    if let Some(dir) = p.parent() {
+        std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't make the maps folder ({e})."))?;
+    }
+    crate::sys::write_atomic(p, write(hints).as_bytes()).map_err(|e| format!("Couldn't save the hints ({e})."))?;
+    Ok(true)
+}
+
+#[derive(Deserialize)]
+struct SaveBody {
+    hints: Vec<Hint>,
+}
+
+#[derive(Deserialize)]
+struct ImportBody {
+    /// the file's name (its extension says the format when the bytes don't)
+    name: String,
+    /// its bytes, base64
+    data: String,
+}
+
+fn panel(h: &HeaderMap) -> Done<()> {
+    if crate::panel_api::from_panel(h) {
+        Ok(())
+    } else {
+        Err(Fail::new(StatusCode::FORBIDDEN, "Only Loner-Strike's own pages can change hints."))
+    }
+}
+
+async fn api_open(State(st): State<Shared>, Path(name): Path<String>) -> Response {
+    let r = match find_map(&st, &name) {
+        Err(f) => Err(f),
+        Ok((game, name)) => {
+            blocking(move || {
+                let p = hints_path(&game, &name);
+                let (h, s, exists) = read_file(&p)?;
+                Ok(answer(&p, h, s, exists))
+            })
+            .await
+        }
+    };
+    json_answer(r)
+}
+
+async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap, body: axum::body::Bytes) -> Response {
+    let r = match (find_map(&st, &name), panel(&h)) {
+        (Err(f), _) | (_, Err(f)) => Err(f),
+        (Ok((game, name)), Ok(())) => {
+            blocking(move || {
+                let b: SaveBody = serde_json::from_slice(&body[..body.len().min(4 << 20)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "Those hints couldn't be read."))?;
+                let p = hints_path(&game, &name);
+                let wrote = save_to(&p, &b.hints).map_err(|e| Fail::new(StatusCode::OK, e))?;
+                let n = b.hints.len();
+                let mut v = answer(&p, b.hints, vec![], wrote);
+                v["saved"] = json!(true);
+                v["message"] = json!(if wrote { format!("Saved {n} hint{} for {name}.", if n == 1 { "" } else { "s" }) } else { format!("No hints left: {name} plays as it does without them.") });
+                Ok(v)
+            })
+            .await
+        }
+    };
+    json_answer(r)
+}
+
+async fn api_import(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap, body: axum::body::Bytes) -> Response {
+    let r = match (find_map(&st, &name), panel(&h)) {
+        (Err(f), _) | (_, Err(f)) => Err(f),
+        (Ok(_), Ok(())) => {
+            blocking(move || {
+                let b: ImportBody = serde_json::from_slice(&body[..body.len().min(24 << 20)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                use base64::Engine;
+                let bytes = base64::engine::general_purpose::STANDARD.decode(b.data.as_bytes()).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                let got = super::waypoints::import(&b.name, &bytes).map_err(|e| Fail::new(StatusCode::OK, e))?;
+                Ok(serde_json::to_value(got).unwrap_or_default())
+            })
+            .await
+        }
+    };
+    json_answer(r)
+}
+
+pub fn routes() -> Router<Shared> {
+    Router::new()
+        .route("/api/tools/hints/:name", get(api_open))
+        .route("/api/tools/hints/:name/save", post(api_save))
+        .route("/api/tools/hints/:name/import", post(api_import))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn h(kind: &str, pts: Vec<[f32; 3]>) -> Hint {
+        Hint { kind: kind.into(), pts, r: None, yaw: None, team: None, ent: None, note: None }
+    }
+
+    #[test]
+    fn hints_round_trip() {
+        let mut a = h("camp", vec![[120.0, -340.5, 64.0]]);
+        a.yaw = Some(-90.0);
+        a.team = Some("ct".into());
+        a.note = Some("under the window\nsecond line".into());
+        let mut r = h("route", vec![[0.0, 0.0, 0.0], [200.0, 0.0, 0.0], [400.0, 100.0, 8.0]]);
+        r.team = Some("t".into());
+        let mut u = h("use", vec![[640.0, -96.0, 40.0]]);
+        u.ent = Some("*12".into());
+        let mut z = h("avoid", vec![[1.0, 2.0, 3.0]]);
+        z.r = Some(200.0);
+        let all = vec![a, r, u, z];
+        let text = write(&all);
+        assert!(text.starts_with("lsh 1\n"));
+        assert!(text.contains("camp 120 -340.5 64 yaw=270 team=ct note=under the window second line"));
+        assert!(text.contains("route 0 0 0 ; 200 0 0 ; 400 100 8 team=t"));
+        let (back, skipped) = parse(&text).unwrap();
+        assert!(skipped.is_empty(), "{skipped:?}");
+        assert_eq!(back.len(), 4);
+        assert_eq!(back[0].yaw, Some(270.0));
+        assert_eq!(back[0].note.as_deref(), Some("under the window second line"));
+        assert_eq!(back[1].pts.len(), 3);
+        assert_eq!(back[2].ent.as_deref(), Some("*12"));
+        assert_eq!(back[3].r, Some(200.0));
+    }
+
+    #[test]
+    fn hints_parse_skips_unknown_and_bad() {
+        let text = "// made by hand\nlsh 2\nportal 1 2 3\ncamp 1 2\nsniper 1 2 3 yaw=10 future=yes\nroute 1 2 3\nduck a b c\n";
+        let (h, skipped) = parse(text).unwrap();
+        assert_eq!(h.len(), 1);
+        assert_eq!(h[0].kind, "sniper");
+        assert_eq!(skipped.len(), 3, "{skipped:?}");
+        assert!(parse("camp 1 2 3\n").is_err());
+        assert!(parse("").is_err());
+    }
+
+    #[test]
+    fn hints_problems() {
+        assert!(problem(&h("camp", vec![[0.0, 0.0, 0.0]])).is_none());
+        assert!(problem(&h("camp", vec![])).is_some());
+        assert!(problem(&h("route", vec![[0.0, 0.0, 0.0]])).is_some());
+        assert!(problem(&h("camp", vec![[f32::NAN, 0.0, 0.0]])).is_some());
+        assert!(problem(&h("camp", vec![[99999.0, 0.0, 0.0]])).is_some());
+        let mut t = h("hold", vec![[0.0, 0.0, 0.0]]);
+        t.team = Some("spec".into());
+        assert!(problem(&t).is_some());
+        let mut e = h("use", vec![[0.0, 0.0, 0.0]]);
+        e.ent = Some("bad name; rm".into());
+        assert!(problem(&e).is_some());
+        let mut r = h("avoid", vec![[0.0, 0.0, 0.0]]);
+        r.r = Some(2.0);
+        assert!(problem(&r).is_some());
+    }
+
+    #[test]
+    fn hints_save_and_clear() {
+        let dir = std::env::temp_dir().join(format!("ls-hints-test-{}", std::process::id()));
+        let p = dir.join("maps").join("de_test.lsh");
+        assert!(save_to(&p, &[h("jump", vec![[1.0, 2.0, 3.0]])]).unwrap());
+        let (back, _, exists) = read_file(&p).unwrap();
+        assert!(exists);
+        assert_eq!(back.len(), 1);
+        // none left: no file, so the map plays as it does without hints
+        assert!(!save_to(&p, &[]).unwrap());
+        assert!(!p.exists());
+        let (none, _, exists) = read_file(&p).unwrap();
+        assert!(none.is_empty() && !exists);
+        assert!(save_to(&p, &[h("camp", vec![])]).is_err());
+        let _ = std::fs::remove_dir(dir.join("maps"));
+        let _ = std::fs::remove_dir(&dir);
+    }
+}
