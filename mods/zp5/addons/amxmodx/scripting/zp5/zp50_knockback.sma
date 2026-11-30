@@ -197,6 +197,10 @@ public fw_TraceAttack_Post(victim, attacker, Float:damage, Float:direction[3], t
 		xs_vec_mul_scalar(direction, zp_class_zombie_get_kb(zp_class_zombie_get_current(victim)), direction)
 	}
 	
+	// CZ setup: Zombie Escape (Loner-Strike's gm_ze) scales it, by gm_ze_knockback
+	if (LibraryExists("gm_ze", LibType_Library))
+		xs_vec_mul_scalar(direction, get_cvar_float("gm_ze_knockback"), direction)
+
 	// Add up the new vector
 	xs_vec_add(velocity, direction, direction)
 	

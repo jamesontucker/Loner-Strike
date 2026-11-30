@@ -166,7 +166,7 @@ const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes
 const GG = ["gungame", "gungame_team"];
 const DM = ["csdm", "csdm_ffa"];
 const FAMILIES: [string, string[]][] = [
-  ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5"]], ["zp_", ["zombie", "zp5"]],
+  ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]],
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
   ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["sj_", ["soccerjam"]],
 ];

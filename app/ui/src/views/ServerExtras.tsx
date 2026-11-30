@@ -216,7 +216,7 @@ function useReportDirty(dirty: boolean, onDirty: (v: boolean) => void) {
 
 // Modes played on maps made for them: without a list of their own they rotate through those
 // automatically (gamemodes.amxx's gm_modes_rotation), not the main rotation
-const OWN_MAP_MODES = new Set(["kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "zombie", "zp5", "hns", "paintball"]);
+const OWN_MAP_MODES = new Set(["kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "zombie", "zp5", "ze", "hns", "paintball"]);
 
 function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings; onDirty: (v: boolean) => void }) {
   const ask = useConfirm();

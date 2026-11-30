@@ -3,13 +3,14 @@
  "name": "Zombie Plague Advanced",
  "kind": "mode",
  "modes": [
-  "zp5"
+  "zp5",
+  "ze"
  ],
  "games": [
   "czero",
   "cstrike"
  ],
- "description": "Zombie Plague 5.0.8 with Sniper, Assassin, Nemesis, Survivor, Swarm, Plague and Armageddon rounds",
+ "description": "Zombie Plague 5.0.8 with Sniper, Assassin, Nemesis, Survivor, Swarm, Plague and Armageddon rounds; also Zombie Escape (run the ze_ map to its escape)",
  "installable": true,
  "vendor": "mods/zp5",
  "compile": [

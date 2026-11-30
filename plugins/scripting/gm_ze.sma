@@ -1,0 +1,386 @@
+/*
+	gm_ze - Zombie Escape on Zombie Plague 5.0 (the "ze" mode)
+
+	ZP 5.0 runs its infection round; this adds the escape rules:
+	  - the infection starts after a countdown (zp_gamemode_delay), with a HUD count;
+	  - the first zombies (one per gm_ze_first_per players, at least one) go back to where they
+	    spawned, with high health (gm_ze_zombie_health, the first ones zp_zombie_first_hp_multiplier
+	    times that) and strong knockback (gm_ze_knockback scales ZP's, read by zp50_knockback);
+	  - a zombie that dies comes back as a zombie (ZP's deathmatch), a human who dies (a fall, a
+	    trap, a suicide) comes back as one too; the kill command is blocked (ZP);
+	  - the map's end: a trigger_hurt that starts off and does 1000+ damage being switched on is
+	    the escape going off - from then nobody comes back, and once no zombie is left the humans
+	    have escaped and win; all zombies dead at any time with none to come back also wins;
+	  - the zombies win once every human is infected, or when the round time runs out (the humans
+	    still out are lost);
+	  - zombies don't buy extra items (ZP's menu shows them none).
+	Rounds are ended here, by ReGameDLL's endround: ze.cfg turns off the game's own team
+	extermination check (mp_round_infinite f), which would end the round the moment a lone
+	zombie fell, before it came back.
+
+	The bot brain: "ls_mode ze on" each round and "ls_mode ze end" when the escape goes off
+	(gm_zpbots tells it who is a zombie).
+
+	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0,
+	gm_ze_debug 0
+*/
+
+#include <amxmodx>
+#include <fakemeta>
+#include <hamsandwich>
+
+#define PLUGIN  "GM Zombie Escape"
+#define VERSION "1.0"
+#define AUTHOR  "Loner-Strike"
+
+native zp_core_is_zombie(id)
+native zp_core_infect(id, attacker = 0)
+native zp_gamemodes_get_current()
+
+#define ZP_NO_GAME_MODE -2
+#define ZP_ITEM_DONT_SHOW 2
+
+#define TASK_COUNT 7100
+#define TASK_CHECK 7101
+#define TASK_CLOCK 7102
+#define TASK_DOORS 7103
+
+// CBaseToggle's m_toggle_state
+#define TS_AT_BOTTOM 1
+#define TS_GOING_DOWN 3
+
+new g_pOn, g_pFirstPer, g_pHealth, g_pDebug
+new g_pDelay, g_pRoundTime, g_pFirstMult
+new bool:g_started, bool:g_escape, bool:g_ended
+new g_count
+new Float:g_roundStart
+new Float:g_spawn[33][3], Float:g_spawnAng[33][3], bool:g_hasSpawn[33]
+new bool:g_brain
+new g_hud
+
+// ZP cvars ze.cfg changes that ZP's own config doesn't set: back to ZP's defaults when the mode
+// ends, so the next Zombie Plague mode plays as it always did
+new const RESTORE[][][] =
+{
+	{ "zp_deathmatch", "0" }, { "zp_respawn_delay", "5" }, { "zp_respawn_zombies", "1" },
+	{ "zp_respawn_humans", "1" }, { "zp_respawn_on_suicide", "0" }, { "zp_gamemode_delay", "10" },
+	{ "zp_infection_allow_respawn", "1" }, { "zp_respawn_after_last_human", "1" },
+	{ "zp_zombie_first_hp_multiplier", "2.0" }, { "zp_knockback_distance", "500" },
+	{ "zp_human_unlimited_ammo", "0" }, { "zp_buy_custom_time", "15" },
+	{ "zp_spawn_protection_time", "3" }, { "zp_zombie_fov", "110" }, { "zp_lighting", "d" },
+	{ "zp_infection_chance", "1" }, { "zp_infection_min_players", "0" }
+}
+
+public plugin_natives()
+{
+	register_library("gm_ze")
+	set_native_filter("native_filter")
+}
+
+public native_filter(const name[], index, trap)
+{
+	return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED
+}
+
+public plugin_init()
+{
+	register_plugin(PLUGIN, VERSION, AUTHOR)
+	g_pOn = register_cvar("gm_ze", "1")
+	g_pFirstPer = register_cvar("gm_ze_first_per", "8")
+	g_pHealth = register_cvar("gm_ze_zombie_health", "5000")
+	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
+	g_pDebug = register_cvar("gm_ze_debug", "0")
+	register_cvar("gm_ze_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
+
+	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
+	register_logevent("ev_round_start", 2, "1=Round_Start")
+	register_logevent("ev_round_end", 2, "1=Round_End")
+	register_event("TextMsg", "ev_round_end", "a", "2=#Game_will_restart_in")
+	RegisterHam(Ham_Spawn, "player", "fw_spawn_post", 1)
+	RegisterHam(Ham_Killed, "player", "fw_killed_post", 1)
+	RegisterHam(Ham_Use, "trigger_hurt", "fw_hurt_use_post", 1)
+	RegisterHam(Ham_Use, "func_button", "fw_button_use_post", 1)
+	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
+	g_hud = CreateHudSyncObj()
+}
+
+public plugin_cfg()
+{
+	g_pDelay = get_cvar_pointer("zp_gamemode_delay")
+	g_pRoundTime = get_cvar_pointer("mp_roundtime")
+	g_pFirstMult = get_cvar_pointer("zp_zombie_first_hp_multiplier")
+	new ver = get_cvar_pointer("ls_mode_ver")
+	g_brain = ver && get_pcvar_num(ver) >= 5
+	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
+	set_task(1.0, "task_clock", TASK_CLOCK, _, _, "b")
+	brain("ze on")
+}
+
+public plugin_end()
+{
+	brain("ze off")
+	for (new i = 0; i < sizeof RESTORE; i++)
+		if (get_cvar_pointer(RESTORE[i][0]))
+			set_cvar_string(RESTORE[i][0], RESTORE[i][1])
+}
+
+brain(const what[])
+{
+	if (g_brain)
+		server_cmd("ls_mode %s", what)
+}
+
+dbg(const fmt[], any:...)
+{
+	if (!get_pcvar_num(g_pDebug))
+		return
+	new line[192]
+	vformat(line, charsmax(line), fmt, 2)
+	log_amx("%s", line)
+}
+
+/* ---- the round ---- */
+
+public ev_new_round()
+{
+	g_started = false
+	g_escape = false
+	g_ended = false
+	remove_task(TASK_COUNT)
+	if (!get_pcvar_num(g_pOn))
+		return
+	brain("ze on")
+	g_count = g_pDelay ? get_pcvar_num(g_pDelay) : 10
+	set_task(1.0, "task_count", TASK_COUNT, _, _, "a", g_count)
+	// (once the game has put the map back: this message comes just before it does)
+	set_task(0.1, "task_doors", TASK_DOORS)
+}
+
+// The game puts a door back by closing it at its own speed: a slow one stood open into the new
+// round for seconds (a hold's door, the escape's). Shut at once instead, as a new round should be
+public task_doors()
+{
+	new const DOORS[][] = { "func_door", "func_door_rotating" }
+	new Float:zero[3], n = 0
+	for (new k = 0; k < sizeof DOORS; k++)
+	{
+		new e = -1
+		while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", DOORS[k])) > 0)
+		{
+			if (ExecuteHam(Ham_GetToggleState, e) != TS_GOING_DOWN)
+				continue
+			ExecuteHam(Ham_SetToggleState, e, TS_AT_BOTTOM)
+			set_pev(e, pev_velocity, zero)
+			set_pev(e, pev_avelocity, zero)
+			n++
+		}
+	}
+	if (n)
+		dbg("ze: %d doors shut for the new round", n)
+}
+
+public ev_round_start()
+{
+	g_roundStart = get_gametime()
+}
+
+public ev_round_end()
+{
+	g_ended = true
+	g_started = false
+	remove_task(TASK_COUNT)
+}
+
+public task_count()
+{
+	if (--g_count <= 0 || g_started)
+		return
+	set_hudmessage(255, 160, 40, -1.0, 0.25, 0, 0.0, 1.1, 0.0, 0.0, -1)
+	ShowSyncHudMsg(0, g_hud, "The infection starts in %d", g_count)
+	if (g_count <= 5)
+		client_cmd(0, "spk ^"fvox/%s^"", g_count == 1 ? "one" : g_count == 2 ? "two" : g_count == 3 ? "three" : g_count == 4 ? "four" : "five")
+}
+
+public fw_spawn_post(id)
+{
+	if (!is_user_alive(id))
+		return
+	pev(id, pev_origin, g_spawn[id])
+	pev(id, pev_v_angle, g_spawnAng[id])
+	g_hasSpawn[id] = true
+}
+
+public client_disconnected(id)
+{
+	g_hasSpawn[id] = false
+}
+
+// ZP's infection round began: its first zombie is picked; pick the rest, send them all back
+public zp_fw_gamemodes_start(game_mode_id)
+{
+	if (!get_pcvar_num(g_pOn))
+		return
+	g_started = true
+	remove_task(TASK_COUNT)
+	new alive[32], n = 0, first = 0
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id))
+			continue
+		if (zp_core_is_zombie(id))
+			first = id
+		else
+			alive[n++] = id
+	}
+	new per = max(2, get_pcvar_num(g_pFirstPer))
+	new want = max(1, (n + 1 + per - 1) / per) - (first ? 1 : 0)
+	new Float:mult = g_pFirstMult ? get_pcvar_float(g_pFirstMult) : 2.0
+	while (want-- > 0 && n > 1)
+	{
+		new k = random(n)
+		new id = alive[k]
+		alive[k] = alive[--n]
+		zp_core_infect(id, id)
+		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)) * mult)
+	}
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id) && zp_core_is_zombie(id))
+			send_back(id)
+	dbg("ze: infection started, %d humans", n)
+}
+
+send_back(id)
+{
+	if (!g_hasSpawn[id])
+		return
+	new Float:zero[3]
+	set_pev(id, pev_velocity, zero)
+	engfunc(EngFunc_SetOrigin, id, g_spawn[id])
+	set_pev(id, pev_angles, g_spawnAng[id])
+	set_pev(id, pev_v_angle, g_spawnAng[id])
+	set_pev(id, pev_fixangle, 1)
+}
+
+// a zombie's health: ZE's, not the class's (the first zombie's multiplier comes after, from ZP)
+public zp_fw_core_infect_post(id, attacker)
+{
+	if (get_pcvar_num(g_pOn) && is_user_alive(id))
+		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
+}
+
+// once the escape went off nobody comes back
+public zp_fw_deathmatch_respawn_pre(id)
+{
+	return (g_escape || g_ended) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+}
+
+public zp_fw_items_select_pre(id, itemid, ignorecost)
+{
+	return (get_pcvar_num(g_pOn) && zp_core_is_zombie(id)) ? ZP_ITEM_DONT_SHOW : PLUGIN_CONTINUE
+}
+
+// the map's end: a kill-everyone trigger_hurt switched on
+public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
+{
+	if (!pev_valid(ent) || g_escape || !g_started)
+		return
+	new Float:dmg
+	pev(ent, pev_dmg, dmg)
+	if (dmg < 1000.0 || pev(ent, pev_solid) != SOLID_TRIGGER)
+		return
+	g_escape = true
+	new name[32]
+	pev(ent, pev_targetname, name, charsmax(name))
+	dbg("ze: the escape went off (%s, %.0f damage)", name, dmg)
+	brain("ze end")
+}
+
+public fw_killed_post(victim, attacker, shouldgib)
+{
+	set_task(0.1, "task_check", TASK_CHECK + 100)
+	if (g_started && get_pcvar_num(g_pDebug))
+	{
+		new Float:o[3], name[32], cls[32]
+		pev(victim, pev_origin, o)
+		get_user_name(victim, name, charsmax(name))
+		if (pev_valid(attacker))
+			pev(attacker, pev_classname, cls, charsmax(cls))
+		dbg("ze: died %s (%s) by %s at %.0f %.0f %.0f (%.0f s in)", name, zp_core_is_zombie(victim) ? "zombie" : "human", cls, o[0], o[1], o[2], get_gametime() - g_roundStart)
+	}
+}
+
+public zp_fw_core_infect(id, attacker)
+{
+	set_task(0.1, "task_check", TASK_CHECK + 100)
+	if (g_started && get_pcvar_num(g_pDebug) && is_user_alive(id))
+	{
+		new Float:o[3], name[32]
+		pev(id, pev_origin, o)
+		get_user_name(id, name, charsmax(name))
+		dbg("ze: infected %s at %.0f %.0f %.0f (%.0f s in)", name, o[0], o[1], o[2], get_gametime() - g_roundStart)
+	}
+}
+
+// (gm_ze_debug: who pressed what, for the sims)
+public fw_button_use_post(ent, caller, activator, use_type, Float:value)
+{
+	if (!get_pcvar_num(g_pDebug) || !is_user_connected(activator) || !pev_valid(ent))
+		return
+	new tgt[32], name[32]
+	pev(ent, pev_target, tgt, charsmax(tgt))
+	get_user_name(activator, name, charsmax(name))
+	dbg("ze: %s pressed %d (%s) %.0f s in", name, ent, tgt, get_gametime() - g_roundStart)
+}
+
+/* ---- who won ---- */
+
+public task_check()
+{
+	if (!g_started || g_ended || !get_pcvar_num(g_pOn) || zp_gamemodes_get_current() == ZP_NO_GAME_MODE)
+		return
+	new humans, zombies, waiting
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id))
+			continue
+		new team = get_user_team(id)
+		if (team != 1 && team != 2)
+			continue
+		if (is_user_alive(id))
+		{
+			if (zp_core_is_zombie(id))
+				zombies++
+			else
+				humans++
+		}
+		else if (!g_escape)
+			waiting++	// (comes back as a zombie)
+	}
+	if (!humans)
+		end_round("T", "all humans infected")
+	else if (!zombies && !waiting)
+		end_round("CT", g_escape ? "escaped" : "no zombies left")
+}
+
+end_round(const side[], const why[])
+{
+	if (g_ended)
+		return
+	g_ended = true
+	dbg("ze: round over, %s win (%s)", side[0] == 'T' ? "zombies" : "humans", why)
+	server_cmd("endround %s", side)
+}
+
+// time's up: the humans still out there are lost
+public task_clock()
+{
+	if (!g_started || g_ended || !g_pRoundTime || g_roundStart <= 0.0)
+		return
+	new Float:left = get_pcvar_float(g_pRoundTime) * 60.0 - (get_gametime() - g_roundStart)
+	if (left > 1.5)
+		return
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id) && !zp_core_is_zombie(id))
+			user_silentkill(id)
+	end_round("T", "time ran out")
+}

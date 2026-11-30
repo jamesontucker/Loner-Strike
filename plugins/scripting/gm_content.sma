@@ -53,7 +53,7 @@ public plugin_precache()
 
 	new mode[32]
 	read_data_line("current.txt", mode, charsmax(mode))
-	g_Off = equal(mode, "zombie") || equal(mode, "zp5") || equal(mode, "basebuilder") || equal(mode, "paintball") || equal(mode, "hns")
+	g_Off = equal(mode, "zombie") || equal(mode, "zp5") || equal(mode, "ze") || equal(mode, "basebuilder") || equal(mode, "paintball") || equal(mode, "hns")
 	g_NoPlayers = equal(mode, "shero") || equal(mode, "war3")
 	if (g_Off)
 		return

@@ -432,7 +432,7 @@ public detect()
 	}
 
 	// the menu's own modes for it set the bots up themselves
-	if ((zombie_mod() && menu_mode_is(mode, "zombie", "zp5", "basebuilder"))
+	if ((zombie_mod() && (menu_mode_is(mode, "zombie", "zp5", "basebuilder") || menu_mode_is(mode, "ze")))
 		|| (g_Mod == LSB_MOD_CSDM && menu_mode_is(mode, "csdm", "csdm_ffa"))
 		|| (g_Mod == LSB_MOD_KNIFE && menu_mode_is(mode, "knife")))
 	{
