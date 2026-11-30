@@ -57,6 +57,7 @@ new Float:g_roundStart
 new Float:g_spawn[33][3], Float:g_spawnAng[33][3], bool:g_hasSpawn[33]
 new bool:g_brain
 new g_hud
+new g_train[64], Float:g_trainSpeed[64], g_trains
 
 // ZP cvars ze.cfg changes that ZP's own config doesn't set: back to ZP's defaults when the mode
 // ends, so the next Zombie Plague mode plays as it always did
@@ -114,6 +115,13 @@ public plugin_cfg()
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
 	set_task(1.0, "task_clock", TASK_CLOCK, _, _, "b")
 	brain("ze on")
+	// (each train's speed as the map made it: a path_corner's speed sticks into the next round)
+	new e = -1
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "func_train")) > 0 && g_trains < sizeof g_train)
+	{
+		g_train[g_trains] = e
+		pev(e, pev_speed, g_trainSpeed[g_trains++])
+	}
 }
 
 public plugin_end()
@@ -157,7 +165,8 @@ public ev_new_round()
 }
 
 // The game puts a door back by closing it at its own speed: a slow one stood open into the new
-// round for seconds (a hold's door, the escape's). Shut at once instead, as a new round should be
+// round for seconds (a hold's door, the escape's). Shut at once instead, as a new round should be;
+// and a train gets back its own speed (the last path_corner's stuck: the escape train ran 6x fast)
 public task_doors()
 {
 	new const DOORS[][] = { "func_door", "func_door_rotating" }
@@ -175,6 +184,9 @@ public task_doors()
 			n++
 		}
 	}
+	for (new i = 0; i < g_trains; i++)
+		if (pev_valid(g_train[i]))
+			set_pev(g_train[i], pev_speed, g_trainSpeed[i])
 	if (n)
 		dbg("ze: %d doors shut for the new round", n)
 }
