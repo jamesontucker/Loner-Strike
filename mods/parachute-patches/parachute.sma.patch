@@ -1,0 +1,199 @@
+--- a/addons/amxmodx/scripting/parachute.sma
++++ b/addons/amxmodx/scripting/parachute.sma
+@@ -35,6 +35,8 @@
+ 	amx_parachute @all  -  gives everyone a free parachute (CStrike ONLY)
+ 
+ 	Press +use to slow down your fall.
++	Loner-Strike: hold jump while falling (or hold a key bound to +parachute) instead;
++	+use is left to doors, buttons, hostages and the bomb.
+ 
+   Cvars:
+ 
+@@ -62,7 +64,14 @@
+ #include <cstrike>
+ #include <fun>
+ 
++// Loner-Strike: gm_components' Battle Royale drop-in (optional: checked before each call)
++native bool:ls_dropping(id)
++
+ new bool:has_parachute[33]
++// Loner-Strike: +parachute held, the gravity the player had before opening, whether ls_dropping exists
++new bool:g_wantChute[33]
++new Float:g_gravBefore[33]
++new bool:g_hasDrop
+ new para_ent[33]
+ new gCStrike = 0
+ new pDetach, pFallSpeed, pEnabled, pCost, pPayback
+@@ -86,6 +95,11 @@
+ 		register_concmd("amx_parachute", "admin_give_parachute", PARACHUTE_LEVEL, "<nick, #userid or @team>" )
+ 	}
+ 
++	// Loner-Strike: a key of its own for those who want one (bind <key> +parachute)
++	register_clcmd("+parachute", "chute_down")
++	register_clcmd("-parachute", "chute_up")
++	g_hasDrop = get_func_id("n_w3_dropping", find_plugin_byfile("gm_components.amxx")) != -1
++
+ 	register_clcmd("say", "HandleSay")
+ 	register_clcmd("say_team", "HandleSay")
+ 
+@@ -160,17 +174,58 @@
+ 		}
+ 	}
+ 
+-	if (is_user_alive(id)) set_user_gravity(id, 1.0)
++	if (is_user_alive(id) && para_ent[id] > 0) chute_gravity_back(id)
+ 
+ 	has_parachute[id] = false
+ 	para_ent[id] = 0
++	g_wantChute[id] = false
++}
++
++// Loner-Strike: the parachute put its own gravity on; closing gives back what the player had
++// (another plugin's low gravity: a Warcraft 3 skill, a dice roll, a mode) instead of 1.0
++chute_gravity_back(id)
++{
++	if (get_user_gravity(id) == 0.1) set_user_gravity(id, g_gravBefore[id] > 0.0 ? g_gravBefore[id] : 1.0)
++}
++
++public chute_down(id)
++{
++	g_wantChute[id] = true
++	return PLUGIN_HANDLED
++}
++
++public chute_up(id)
++{
++	g_wantChute[id] = false
++	return PLUGIN_HANDLED
++}
++
++// Loner-Strike: does the player ask for the parachute now? People: jump held while falling
++// faster than a jump's own fall (a plain jump or a bunny hop never opens it), or +parachute
++// held while falling. Bots (who jump and use at will) never ask; one falls from high up with
++// no ground close below opens it by itself.
++bool:chute_wanted(id, button, Float:vz, bool:open)
++{
++	if (vz >= 0.0) return false
++	if (is_user_bot(id)) {
++		if (open) return true
++		if (vz > -500.0) return false
++		new Float:from[3], Float:to[3], Float:hit[3]
++		entity_get_vector(id, EV_VEC_origin, from)
++		to[0] = from[0]; to[1] = from[1]; to[2] = from[2] - 300.0
++		trace_line(id, from, to, hit)
++		return hit[2] <= to[2] + 1.0
++	}
++	if (g_wantChute[id]) return true
++	if (!(button & IN_JUMP)) return false
++	return open || vz < -350.0
+ }
+ 
+ public newSpawn(id)
+ {
+ 	if(para_ent[id] > 0) {
+ 		remove_entity(para_ent[id])
+-		set_user_gravity(id, 1.0)
++		chute_gravity_back(id)
+ 		para_ent[id] = 0
+ 	}
+ 
+@@ -205,7 +260,7 @@
+ 
+ 	if (containi(args, "parachute") != -1) {
+ 		if (gCStrike) client_print(id, print_chat, "[AMXX] Parachute commands: buy_parachute, sell_parachute, give_parachute")
+-		client_print(id, print_chat, "[AMXX] To use your parachute press and hold your +use button while falling")
++		client_print(id, print_chat, "[AMXX] To use your parachute hold jump while falling (or bind a key to +parachute)")
+ 	}
+ 
+ 	return PLUGIN_CONTINUE
+@@ -235,7 +290,7 @@
+ 	}
+ 
+ 	cs_set_user_money(id, money - cost)
+-	client_print(id, print_chat, "[AMXX] You have bought a parachute. To use it, press +use while falling.")
++	client_print(id, print_chat, "[AMXX] You have bought a parachute. To use it, hold jump while falling.")
+ 	has_parachute[id] = true
+ 
+ 	return PLUGIN_HANDLED
+@@ -378,20 +433,31 @@
+ 	//2 - detach - 29 frames
+ 
+ 	if (!get_pcvar_num(pEnabled)) return
+-	if (!is_user_alive(id) || !has_parachute[id]) return
++	if (!is_user_alive(id)) return
++	// Loner-Strike: bots get no ResetHUD in Condition Zero, so a free parachute is handed out here
++	if (!has_parachute[id] && is_user_bot(id) && (!gCStrike || get_pcvar_num(pCost) <= 0)) has_parachute[id] = true
++	if (!has_parachute[id]) return
++	// Loner-Strike: the Battle Royale drop-in steers its own fall; no parachute on top of it
++	if (g_hasDrop && ls_dropping(id)) {
++		if (para_ent[id] > 0) {
++			remove_entity(para_ent[id])
++			chute_gravity_back(id)
++			para_ent[id] = 0
++		}
++		return
++	}
+ 
+ 	new Float:fallspeed = get_pcvar_float(pFallSpeed) * -1.0
+ 	new Float:frame
+ 
+ 	new button = get_user_button(id)
+-	new oldbutton = get_user_oldbutton(id)
+ 	new flags = get_entity_flags(id)
+ 
+ 	if (para_ent[id] > 0 && (flags & FL_ONGROUND)) {
+ 
+ 		if (get_pcvar_num(pDetach)) {
+ 
+-			if (get_user_gravity(id) == 0.1) set_user_gravity(id, 1.0)
++			chute_gravity_back(id)
+ 
+ 			if (entity_get_int(para_ent[id],EV_INT_sequence) != 2) {
+ 				entity_set_int(para_ent[id], EV_INT_sequence, 2)
+@@ -414,21 +480,23 @@
+ 		}
+ 		else {
+ 			remove_entity(para_ent[id])
+-			set_user_gravity(id, 1.0)
++			chute_gravity_back(id)
+ 			para_ent[id] = 0
+ 		}
+ 
+ 		return
+ 	}
+ 
+-	if (button & IN_USE) {
++	// Loner-Strike: opened by jump (or +parachute) instead of +use, see chute_wanted (a parachute
++	// still folding up after a landing doesn't count as open: jumping again closes it)
++	new Float:velocity[3]
++	entity_get_vector(id, EV_VEC_velocity, velocity)
++	if (chute_wanted(id, button, velocity[2], para_ent[id] > 0 && entity_get_int(para_ent[id], EV_INT_sequence) != 2) && !(flags & FL_ONGROUND) && entity_get_int(id, EV_INT_movetype) != MOVETYPE_FLY && entity_get_int(id, EV_INT_waterlevel) < 2) {
+ 
+-		new Float:velocity[3]
+-		entity_get_vector(id, EV_VEC_velocity, velocity)
+-
+ 		if (velocity[2] < 0.0) {
+ 
+ 			if(para_ent[id] <= 0) {
++				g_gravBefore[id] = get_user_gravity(id)
+ 				para_ent[id] = create_entity("info_target")
+ 				if(para_ent[id] > 0) {
+ 					entity_set_string(para_ent[id],EV_SZ_classname,"parachute")
+@@ -473,13 +541,13 @@
+ 		}
+ 		else if (para_ent[id] > 0) {
+ 			remove_entity(para_ent[id])
+-			set_user_gravity(id, 1.0)
++			chute_gravity_back(id)
+ 			para_ent[id] = 0
+ 		}
+ 	}
+-	else if ((oldbutton & IN_USE) && para_ent[id] > 0 ) {
++	else if (para_ent[id] > 0) {
+ 		remove_entity(para_ent[id])
+-		set_user_gravity(id, 1.0)
++		chute_gravity_back(id)
+ 		para_ent[id] = 0
+ 	}
+ }
+\ No newline at end of file
