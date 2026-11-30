@@ -112,3 +112,27 @@ Recommendation (the user's decision):
   sequence and the activator's teleport rooms, more than fits before QA.
 - **deathrun_temple**: keep it. Bots play a believable round (they run, the activator springs traps), they just rarely
   finish. If 0-3% is too low for 1.0, drop it the same way.
+
+## Fun mode round 2 (fun-2 / ls-fun2, 2026-11-30)
+Sims on the Linux bench, 10 bots, fun_allinone 600-900 s a run (base = ls24 05ce9f7):
+- **Double presses**: a press whose effect overlaps one someone pressed in the last 6 s (or another bot is pressing
+  that frame) is left alone, and a toggle is never pressed back (toggle door open, toggled wall out of the way).
+  T and CT chooser buttons share the glass doors (`blockdoors`), so the two-at-once toggle can't happen from bots.
+- **The laser rounds that remain** are not double presses (0 in every run, base too): the map's `reset` manager fires the
+  chooser laser 24 s after the first player walks out of spawn; when the airlock (`blockbutton`, func_train pairs) is
+  cycled too slowly nobody picks in time and the spawn side dies. Base 13 and 29 world deaths in 8 and 9 rounds;
+  final build 15 in 12 rounds. Tried and dropped (worse in sims): following the presser into the airlock, re-picking
+  while on the way to an airlock, fleeing a timed trap (the spawns are inside the laser box).
+- **Para**: the arena hunt never ran before (an enemy in the same arena returned first). Steered para: 9 rounds in 600 s,
+  87 entries, 0 world deaths, rounds 46-71 s, no draws.
+- **Sniper**: bots walk off tower tops while hunting and land in the slow-hurt pit. Drop path costs + edge guard
+  (outside fights too unless the path means to drop): deaths after entering 0.25 -> 0.17 a player. Still open.
+- **HE**: can't be forced on fun_allinone - its HE buttons stay dead (`hedoorkill`) until the reset trigger, and the
+  shotgun room isn't a separate arena (its landing is in the pistols region). Played once naturally.
+- **Shoot buttons**: already worked (jail_buyukisyan_csgo: a bot shot the button that opens `hucre_kapisi`). Trap shoot
+  buttons (fun_rollercoaster's rock blasts, a deadly hurt switched on) are no longer pressed as a way on.
+- Other fun maps (300 s each): fun_minecraft_v2 and fun_atraccions play well as fight maps (atraccions: knife
+  fights, its 3 func_vehicle + 1 func_tracktrain ignored); fun_rollercoaster: 8 func_tracktrain coasters, bots
+  press `start` and stand on the track (10 run over, 27 trigger_hurt deaths, 0 kills); fun_wall: teleports land off
+  the nav, bots fall (36 world deaths); fun_waterpark2: nav splits the park into 8 regions, teams never meet;
+  fun_derprace: spawn walled by a breakable, nav learns 4 areas - bots can't run it.
