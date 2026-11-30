@@ -197,14 +197,16 @@ pub(crate) fn maps(rec: &mut Record, ctx: &Ctx, comp: &Value, base: f64, span: f
         ctx.progress.detail(&format!("Downloading maps ({} of {total})", (finished + 1).min(total)));
         ctx.progress.fraction(base + span * finished as f64 / total as f64);
     };
-    let mut waiting = todo.into_iter();
+    let mut waiting: std::collections::VecDeque<(Vec<String>, i64, i64, bool)> = todo.into();
     // (job id, names, mod id, the player's own copy of it already (never claimed), deadline)
     let mut active: Vec<(String, Vec<String>, i64, bool, std::time::Instant)> = Vec::new();
     let mut finished = 0;
     say(0);
     loop {
         while active.len() < PARALLEL_MAPS {
-            let Some((names, mod_id, file_id, pick)) = waiting.next() else { break };
+            // (a second file of a mod waits for the first: the store runs one job a mod)
+            let Some(at) = waiting.iter().position(|(_, m, _, _)| !active.iter().any(|a| a.2 == *m)) else { break };
+            let Some((names, mod_id, file_id, pick)) = waiting.remove(at) else { break };
             let theirs = installed(mod_id);
             let job = if pick { store.start_install_picked(mod_id, file_id, names.clone()) } else { store.start_install(mod_id, file_id) };
             active.push((job, names, mod_id, theirs, std::time::Instant::now() + Duration::from_secs(1800)));

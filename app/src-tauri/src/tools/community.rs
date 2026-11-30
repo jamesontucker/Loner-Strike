@@ -2265,7 +2265,7 @@ pub fn gamebanana_form(p: &Package) -> Value {
         Some("deathrun") => "Maps > Deathrun",
         Some("hns") => "Maps > Hide and Seek",
         Some("jailbreak") => "Maps > Jailbreak",
-        Some("zombie") | Some("zp5") => "Maps > Zombie",
+        Some("zombie") | Some("zp5") | Some("ze") => "Maps > Zombie",
         Some("gungame") => "Maps > Gun Game",
         Some("kreedz") => "Maps > Climb",
         _ if m.name.starts_with("de_") => "Maps > Bomb/Defuse",
