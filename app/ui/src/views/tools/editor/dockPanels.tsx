@@ -15,6 +15,7 @@ import { HistoryPanel } from "./HistoryPanel";
 import { ContentBrowser } from "./ContentBrowser";
 import { BudgetPanel } from "./BudgetPanel";
 import { useEditor } from "./store";
+import { HintsDock } from "./HintsDock";
 
 /** `subtitle`: one line under the panel's tabs and in its tooltips (what it holds). Ids stay as
  *  saved layouts and key settings have them ("library" is the Gameplay panel). */
@@ -45,6 +46,7 @@ export const DOCK_PANELS: DockPanel[] = [
   { id: "compile", title: "Compile", render: () => <CompilePanel />, busy: compileRunning }, // 1.0.1: a running dot
   { id: "project", title: "Project", render: () => <ProjectPanel /> },
   { id: "history", title: "History", render: () => <HistoryPanel /> },
+  { id: "hints", title: "Hints", subtitle: "Map hints for the bots, like waypoints: camp and sniper spots, buttons, jumps, places to avoid", render: () => <HintsDock /> },
 ];
 
 export const panelById = (id: string) => DOCK_PANELS.find((p) => p.id === id);

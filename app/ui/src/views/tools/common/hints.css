@@ -1,0 +1,24 @@
+/* The Hints layer's panel (common/HintsPanel.tsx), in the Nav fixer and the Map editor */
+.hints-panel h3 { display: flex; align-items: center; gap: 6px; }
+.hints-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.hints-kinds button { display: flex; align-items: center; gap: 6px; min-width: 0; border: 0; border-radius: 2px; padding: 5px 8px; background: var(--bg); box-shadow: var(--sunken); color: var(--bone-dim); font: inherit; font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.hints-kinds button:hover { color: var(--bone); }
+.hints-kinds button[aria-pressed="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.hints-dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; margin-right: 2px; vertical-align: middle; }
+.hints-help { min-height: 2.6em; }
+.hints-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hints-row .push { flex: 1; }
+.hints-counts { gap: 4px 10px; font-size: 13px; color: var(--bone-dim); }
+.hints-count { white-space: nowrap; }
+.hints-picked { display: grid; gap: 8px; padding: 8px; border-radius: 3px; background: var(--bg); box-shadow: var(--sunken); }
+.hints-picked strong { display: inline-flex; align-items: center; gap: 4px; }
+.hints-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.hints-fields label { display: grid; gap: 2px; font-size: 12px; color: var(--bone-dim); min-width: 0; }
+.hints-fields input, .hints-fields select { width: 100%; min-width: 0; }
+.hints-fields .hints-note-field { grid-column: 1 / -1; }
+.hints-file { overflow-wrap: anywhere; font-size: 12px; }
+.hints-error { color: var(--bad, #e2574c); }
+.hints-import { display: grid; gap: 10px; padding: 18px 20px; max-width: 460px; }
+.hints-import h3 { margin: 0; }
+.hints-import-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.hints-import details ul { margin: 6px 0 0; padding-left: 18px; }

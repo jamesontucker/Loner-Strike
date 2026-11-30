@@ -84,6 +84,7 @@ const LONER: Keys = {
   "tool.entity": ["N"],
   "tool.texture": ["T"],
   "tool.measure": ["M"],
+  "tool.hint": ["Y"],
   "help.palette": ["Mod+K", "Mod+Shift+P"],
   "help.cheats": ["?"],
   "map.inspect": ["Alt+Enter"],
@@ -131,6 +132,7 @@ const HAMMER: Keys = {
   "tool.vertex": ["Shift+V"],
   "tool.measure": [],
   "tool.shape": [],
+  "tool.hint": [],
   "sel.isolate": [],
   "view.gridShow": [],
 };

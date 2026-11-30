@@ -8,7 +8,7 @@ import type { Vec3 } from "../viewer/coords";
 
 export type ViewKind = "orbit" | "top";
 /** what a left click does: pick, draw a box, or link two areas */
-export type Mode = "select" | "draw" | "link";
+export type Mode = "select" | "draw" | "link" | "hints";
 export type Layout = ViewKind | "split";
 export type LinkShow = "picked" | "all";
 

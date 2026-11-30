@@ -66,6 +66,9 @@
 .navfix-chip-draw strong { color: #fff6b0; }
 .navfix-chip-link { border-left-color: #7fd1ff; }
 .navfix-chip-link strong { color: #7fd1ff; }
+.navfix-chip-hints { border-left-color: #6fc2b0; }
+.navfix-chip-hints strong { color: #6fc2b0; }
+.navfix-canvas.navfix-hints canvas { cursor: crosshair; }
 .navfix-chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone-dim); }
 .navfix-chip kbd { font: 600 10px/1 var(--text); padding: 2px 3px; border-radius: 2px; background: var(--panel); color: var(--bone-faint); margin-left: 4px; }
 .navfix-chip-seg { display: inline-flex; flex: none; background: var(--bg); border-radius: 2px; padding: 2px; gap: 2px; }

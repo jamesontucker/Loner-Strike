@@ -12,6 +12,8 @@ pub mod overlays;
 pub mod spray;
 pub mod replay;
 pub mod navfix;
+pub mod hints; // map hints for the bot brain (maps/<map>.lsh), Nav fixer + Map editor
+pub mod waypoints; // SyPB / YaPB / E-Bot / PODBot waypoint files turned into hints
 pub mod health;
 pub mod editor;
 pub mod doctor;
@@ -315,6 +317,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(overlays::routes())
         .merge(spray::routes())
         .merge(navfix::routes())
+        .merge(hints::routes())
         .merge(health::routes())
         .merge(editor::routes())
         .merge(doctor::routes())
