@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "resources": {
+      "resources/macos/7zip/License.txt": "macos/7zip/License.txt",
+      "resources/macos/7zip/README.md": "macos/7zip/README.md"
+    }
+  }
+}

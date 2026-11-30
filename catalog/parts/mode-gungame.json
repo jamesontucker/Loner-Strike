@@ -4,13 +4,14 @@
  "kind": "mode",
  "modes": [
   "gungame",
-  "gungame_team"
+  "gungame_team",
+  "gungame_solo"
  ],
  "games": [
   "czero",
   "cstrike"
  ],
- "description": "Gun Game - climb through every weapon by getting kills; first to the knife level wins (free-for-all or teams)",
+ "description": "Gun Game - climb through every weapon by getting kills; first to the knife level wins (free-for-all, teams sharing a level, or two teams where everyone levels alone)",
  "installable": true,
  "vendor": "mods/gungame",
  "compile": [

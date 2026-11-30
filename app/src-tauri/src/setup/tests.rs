@@ -522,3 +522,54 @@ fn uninstall_removes_leftovers() {
     assert_eq!(left, ["config.cfg", "liblist.gam", "liblist.gam.steam-", "liblist.gam.steam-mine"]);
     let _ = std::fs::remove_dir_all(&root);
 }
+
+#[test]
+fn funmaps_pick_maps_out_of_a_pack() {
+    // a pack (as unpacked, nested archives and all) with two maps, of which setup takes one:
+    // that map, its own files, and only the files it names come in
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "pick-").unwrap();
+    let bsp = |ents: &str| {
+        let mut b = Vec::new();
+        b.extend_from_slice(&30i32.to_le_bytes());
+        b.extend_from_slice(&12u32.to_le_bytes());
+        b.extend_from_slice(&(ents.len() as u32).to_le_bytes());
+        b.extend_from_slice(ents.as_bytes());
+        b
+    };
+    let put = |rel: &str, data: &[u8]| {
+        let p = root.join(rel);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, data).unwrap();
+    };
+    let wanted = "{\n\"classname\" \"worldspawn\"\n\"skyname\" \"gg_sky\"\n\"wad\" \"\\\\half-life\\\\cstrike\\\\gg_Star.wad;\\\\half-life\\\\valve\\\\halflife.wad\"\n}\n{\n\"classname\" \"ambient_generic\"\n\"message\" \"gg_Star/heal.wav\"\n}\n{\n\"model\" \"models\\gg/tree.mdl\"\n\"classname\" \"cycler\"\n}\n";
+    put("nested-a/gg_Star/cstrike/maps/gg_Star.bsp", &bsp(wanted));
+    put("nested-a/gg_Star/cstrike/maps/gg_Star.res", b"// files\r\nsprites\\gg_star\\glow.spr\r\n");
+    put("nested-a/gg_Star/cstrike/maps/gg_Star_Credits.txt", b"thanks");
+    put("nested-a/gg_Star/cstrike/gg_Star.wad", b"WAD3");
+    put("nested-a/gg_Star/cstrike/sound/gg_Star/heal.wav", b"RIFF");
+    put("nested-a/gg_Star/cstrike/sprites/gg_star/glow.spr", b"IDSP");
+    put("nested-a/gg_Star/cstrike/models/gg/tree.mdl", b"IDST");
+    for side in ["bk", "dn", "ft", "lf", "rt", "up"] {
+        put(&format!("nested-a/gg_Star/cstrike/gfx/env/gg_sky{side}.tga"), b"tga");
+    }
+    let other = "{\n\"classname\" \"worldspawn\"\n\"skyname\" \"junk\"\n\"wad\" \"junk.wad\"\n}\n{\n\"model\" \"models/junk.mdl\"\n}\n";
+    put("nested-b/maps/gg_junk.bsp", &bsp(other));
+    put("nested-b/maps/gg_junk.nav", b"nav");
+    put("nested-b/junk.wad", b"WAD3");
+    put("nested-b/models/junk.mdl", b"IDST");
+    put("nested-b/gfx/env/junkbk.tga", b"tga");
+    put("gg_loose.bsp", &bsp(other));
+    let (plan, _) = crate::archive::plan(&root);
+    let mut got: Vec<String> = crate::gamebanana::pick_maps(plan, &["gg_Star".to_string()]).into_iter().map(|(_, d)| d).collect();
+    got.sort();
+    let mut want = vec![
+        "gfx/env/gg_skybk.tga", "gfx/env/gg_skydn.tga", "gfx/env/gg_skyft.tga", "gfx/env/gg_skylf.tga", "gfx/env/gg_skyrt.tga", "gfx/env/gg_skyup.tga",
+        "gg_Star.wad", "maps/gg_Star.bsp", "maps/gg_Star.res", "models/gg/tree.mdl", "sound/gg_Star/heal.wav", "sprites/gg_star/glow.spr",
+    ];
+    want.sort();
+    assert_eq!(got, want);
+    // without a pick, the whole pack
+    let (plan, _) = crate::archive::plan(&root);
+    assert!(plan.iter().any(|(_, d)| d == "maps/gg_junk.bsp") && plan.iter().any(|(_, d)| d == "maps/gg_loose.bsp"));
+    let _ = std::fs::remove_dir_all(root);
+}

@@ -224,6 +224,10 @@ pub struct Job {
     /// plain ASCII names, every file new (`archive::extract_strict`)
     #[serde(skip)]
     pub strict: bool,
+    /// only these maps out of the download (a map pack setup takes a few maps from, see
+    /// `pick_maps`); None: everything in it
+    #[serde(skip)]
+    pub pick: Option<Vec<String>>,
 }
 
 /// Single files a section takes as they are (anything else has to be an archive).
@@ -777,16 +781,21 @@ impl MapStore {
         self.start_section_install("maps", mod_id, file_id).unwrap_or_default()
     }
 
+    /// Only the named maps out of a map pack (and the files they name), as `pick_maps` chooses.
+    pub fn start_install_picked(self: &Arc<Self>, mod_id: i64, file_id: i64, maps: Vec<String>) -> String {
+        self.start_job("maps", mod_id, file_id, false, Some(maps)).unwrap_or_default()
+    }
+
     pub fn start_section_install(self: &Arc<Self>, section: &str, mod_id: i64, file_id: i64) -> Result<String, StoreError> {
-        self.start_job(section, mod_id, file_id, false)
+        self.start_job(section, mod_id, file_id, false, None)
     }
 
     /// A Community creation's download (Try it, an update, Go back): installed strictly.
     pub fn start_community_install(self: &Arc<Self>, section: &str, mod_id: i64, file_id: i64) -> Result<String, StoreError> {
-        self.start_job(section, mod_id, file_id, true)
+        self.start_job(section, mod_id, file_id, true, None)
     }
 
-    fn start_job(self: &Arc<Self>, section: &str, mod_id: i64, file_id: i64, strict: bool) -> Result<String, StoreError> {
+    fn start_job(self: &Arc<Self>, section: &str, mod_id: i64, file_id: i64, strict: bool, pick: Option<Vec<String>>) -> Result<String, StoreError> {
         let sec = content::section(section).ok_or_else(|| StoreError::Bad("unknown section".into()))?;
         let job_id = {
             let mut jobs = self.jobs.lock().unwrap();
@@ -800,7 +809,7 @@ impl MapStore {
                 id.clone(),
                 Job {
                     id: id.clone(), mod_id, file: file_id, section: sec.key.into(), state: "queued".into(), got: 0, size: 0,
-                    message: "Waiting".into(), maps: vec![], kept: vec![], skipped: vec![], replaced: vec![], ended: None, local: None, strict,
+                    message: "Waiting".into(), maps: vec![], kept: vec![], skipped: vec![], replaced: vec![], ended: None, local: None, strict, pick,
                 },
             );
             id
@@ -831,7 +840,7 @@ impl MapStore {
             id.clone(),
             Job {
                 id: id.clone(), mod_id, file: 0, section: sec.key.into(), state: "queued".into(), got: 0, size: meta.len(),
-                message: format!("Adding {name}"), maps: vec![], kept: vec![], skipped: vec![], replaced: vec![], ended: None, local: Some(path.to_path_buf()), strict: false,
+                message: format!("Adding {name}"), maps: vec![], kept: vec![], skipped: vec![], replaced: vec![], ended: None, local: Some(path.to_path_buf()), strict: false, pick: None,
             },
         );
         let me = self.clone();
@@ -948,6 +957,11 @@ impl MapStore {
 
         self.update(id, |j| j.message = "Copying map files".into());
         let (plan, skipped) = archive::plan(&src);
+        let pick = self.jobs.lock().unwrap().get(id).and_then(|j| j.pick.clone());
+        let plan = match pick {
+            Some(names) => pick_maps(plan, &names),
+            None => plan,
+        };
         if !plan.iter().any(|(_, d)| d.to_lowercase().ends_with(".bsp")) {
             return Err(bad("No map (.bsp) found in that download."));
         }
@@ -1394,23 +1408,90 @@ fn exists_ci(base: &Path, rel: &str) -> bool {
     dir.exists()
 }
 
-/// The models and sprites a map's entities name (its entity lump) that neither the download
-/// (`provided`, paths under cstrike, lower case) nor the game's folders have. Brush models
-/// ("*12") are inside the map. A file that can't be read as a map names nothing.
-pub fn missing_map_files(bsp: &Path, provided: &HashSet<String>, game_dirs: &[PathBuf]) -> Vec<String> {
+/// A map's entity lump as text (None: not a Half-Life map).
+fn entity_text(bsp: &Path) -> Option<String> {
     use std::io::{Read, Seek, SeekFrom};
-    let Ok(mut f) = std::fs::File::open(bsp) else { return vec![] };
+    let mut f = std::fs::File::open(bsp).ok()?;
     let mut head = [0u8; 12];
     if f.read_exact(&mut head).is_err() || i32::from_le_bytes(head[0..4].try_into().unwrap()) != 30 {
-        return vec![];
+        return None;
     }
     let ofs = u32::from_le_bytes(head[4..8].try_into().unwrap()) as u64;
     let len = (u32::from_le_bytes(head[8..12].try_into().unwrap()) as usize).min(8 * 1024 * 1024);
     let mut ents = vec![0u8; len];
-    if f.seek(SeekFrom::Start(ofs)).is_err() || f.read_exact(&mut ents).is_err() {
-        return vec![];
+    f.seek(SeekFrom::Start(ofs)).ok()?;
+    f.read_exact(&mut ents).ok()?;
+    Some(String::from_utf8_lossy(&ents).into_owned())
+}
+
+/// The files outside the map a map names (paths under cstrike, lower case): its entities'
+/// models, sprites and sounds, the sky's six sides, and its wads (by file name).
+fn map_needs(bsp: &Path) -> HashSet<String> {
+    let mut out = HashSet::new();
+    let Some(text) = entity_text(bsp) else { return out };
+    static PAIR: OnceLock<Regex> = OnceLock::new();
+    let re = PAIR.get_or_init(|| Regex::new(r#""([^"]*)"\s*"([^"]*)""#).unwrap());
+    for c in re.captures_iter(&text) {
+        let key = c[1].to_lowercase();
+        let value = c[2].trim().replace('\\', "/").to_lowercase().split('/').filter(|p| !p.is_empty()).collect::<Vec<_>>().join("/");
+        if key == "skyname" && !value.is_empty() {
+            out.extend(["bk", "dn", "ft", "lf", "rt", "up"].iter().map(|s| format!("gfx/env/{value}{s}.tga")));
+        } else if key == "wad" {
+            out.extend(value.split(';').filter_map(|w| w.rsplit('/').next()).filter(|w| !w.is_empty()).map(String::from));
+        } else if value.ends_with(".mdl") || value.ends_with(".spr") {
+            out.insert(value);
+        } else if value.ends_with(".wav") || value.ends_with(".mp3") {
+            out.insert(if value.starts_with("sound/") { value } else { format!("sound/{value}") });
+        }
     }
-    let text = String::from_utf8_lossy(&ents);
+    out
+}
+
+/// A plan cut down to the named maps (a map pack setup takes a few maps from): each map's own
+/// files in maps/ and overviews/, and the other files those maps name (`map_needs`, and the
+/// lines of their .res lists). The pack's other maps and their files stay out.
+pub fn pick_maps(plan: Vec<(PathBuf, String)>, names: &[String]) -> Vec<(PathBuf, String)> {
+    let want: HashSet<String> = names.iter().map(|n| n.to_lowercase()).collect();
+    // maps/x.bsp, maps/x.res, overviews/x.txt...: whether x is one of the maps
+    let own = |d: &str| {
+        let file = d.strip_prefix("maps/").or_else(|| d.strip_prefix("overviews/"));
+        file.map(|f| f.rsplit_once('.').map(|(s, _)| s).unwrap_or(f)).is_some_and(|s| want.contains(s))
+    };
+    let mut needs = HashSet::new();
+    for (path, dest) in &plan {
+        let d = dest.to_lowercase();
+        if !own(&d) {
+            continue;
+        }
+        if d.ends_with(".bsp") {
+            needs.extend(map_needs(path));
+        } else if d.ends_with(".res") {
+            let text = std::fs::read(path).map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
+            for line in text.lines() {
+                let line = line.split("//").next().unwrap_or_default().trim().replace('\\', "/").to_lowercase();
+                if !line.is_empty() {
+                    needs.insert(line.trim_start_matches('/').to_string());
+                }
+            }
+        }
+    }
+    plan.into_iter()
+        .filter(|(_, dest)| {
+            let d = dest.to_lowercase();
+            if d.starts_with("maps/") || d.starts_with("overviews/") {
+                own(&d)
+            } else {
+                needs.contains(&d) || (d.ends_with(".wad") && d.rsplit('/').next().is_some_and(|w| needs.contains(w)))
+            }
+        })
+        .collect()
+}
+
+/// The models and sprites a map's entities name (its entity lump) that neither the download
+/// (`provided`, paths under cstrike, lower case) nor the game's folders have. Brush models
+/// ("*12") are inside the map. A file that can't be read as a map names nothing.
+pub fn missing_map_files(bsp: &Path, provided: &HashSet<String>, game_dirs: &[PathBuf]) -> Vec<String> {
+    let Some(text) = entity_text(bsp) else { return vec![] };
     static NAMED: OnceLock<Regex> = OnceLock::new();
     let re = NAMED.get_or_init(|| Regex::new(r#"(?i)"([^"*][^"]*\.(?:mdl|spr))""#).unwrap());
     let mut out: Vec<String> = re

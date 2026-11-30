@@ -911,7 +911,7 @@ public plugin_cfg()
 	g_BuyMode = !mode[0] || equal(mode, "classic") || equal(mode, "match") || equal(mode, "war3") || equal(mode, "shero")
 	find_spots()
 	g_MatchMode = bool:equal(mode, "match")
-	g_GunGame = bool:equal(mode, "gungame") || bool:equal(mode, "gungame_team")
+	g_GunGame = bool:equal(mode, "gungame", 7)
 	if (g_GunGame)
 		set_task(4.0, "task_gg_lead", TASK_GGLEAD, _, _, "b")
 	// a map the bots haven't learned yet: they wander while they do; say so once
