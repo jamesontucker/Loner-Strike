@@ -251,7 +251,7 @@ public plugin_cfg()
 	// it's normal
 	new mode[32]
 	read_mode(mode, charsmax(mode))
-	static const NOVELTY[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder" }
+	static const NOVELTY[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder", "fun" }
 	for (new i = 0; i < sizeof NOVELTY; i++)
 		if (equal(mode, NOVELTY[i]))
 			g_Novelty = true

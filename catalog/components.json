@@ -227,6 +227,17 @@
    "bot_patched": false
   },
   {
+   "id": "mode-fun",
+   "kind": "mode",
+   "name": "Fun",
+   "mode_id": "fun",
+   "plugins": [
+    "gm_fun.amxx"
+   ],
+   "source": "this repo / built in",
+   "bot_patched": false
+  },
+  {
    "id": "mode-pistols",
    "kind": "mode",
    "name": "Pistols Only",
