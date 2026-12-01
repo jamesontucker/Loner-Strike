@@ -61,7 +61,7 @@ public plugin_cfg()
 		trim(mode)
 		fclose(f)
 	}
-	static const NO_SPEC[][] = { "hns", "deathrun", "zombie", "zp5", "ze", "basebuilder", "kreedz", "surf", "soccerjam", "match" }
+	static const NO_SPEC[][] = { "hns", "deathrun", "zombie", "zp5", "ze", "basebuilder", "kreedz", "surf", "soccerjam", "match", "race" }
 	g_SpecMode = true
 	for (new i = 0; i < sizeof NO_SPEC; i++)
 		if (equal(mode, NO_SPEC[i]))

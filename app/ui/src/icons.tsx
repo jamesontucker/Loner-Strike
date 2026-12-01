@@ -21,6 +21,8 @@ const P: Record<string, string> = {
   csdm_ffa: '<path d="M5 4l9.5 9.5M19 4L9.5 13.5M13 15.5l1.5-1.5 4.5 4.5-1.5 1.5zM11 15.5L9.5 14 5 18.5 6.5 20z"/>',
   gungame: '<path d="M4 20h4v-4H4zM10 20h4v-9h-4zM16 20h4V4h-4z"/>',
   zp5: '<circle cx="12" cy="11" r="7"/><path d="M9 9l2 2M11 9l-2 2M13 9l2 2M15 9l-2 2M9 15h6"/>',
+  // a checkered flag on its pole: Racing
+  race: '<path d="M5 21V4"/><path d="M5 4h13l-2 4 2 4H5"/><path d="M9 4v8M13 4v8M5 8h13"/>',
   ze: '<path d="M4 20V5h9v15M13 9h4l3 3v8h-7"/><path d="M7 9h3M7 12h3"/><path d="M15.5 15.5l2 2M17.5 15.5l-2 2"/>',
   war3: '<path d="M12 3l7 2.8V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.8z"/><path d="M12 7.5v9M8.5 11h7"/>',
   shero: '<path d="M13.5 2.5L5 14h6.5L10.5 21.5 19 10h-6.5z"/>',

@@ -25,6 +25,7 @@ const BUILT_IN: { id: string; name: string; kind: "mode" | "addon"; description:
   { id: "scoutz", name: "Scoutz & Knivez", kind: "mode", description: "Scouts, low gravity, air control" },
   { id: "grenadewar", name: "Grenade War", kind: "mode", description: "HE grenades only: a new one after every throw" },
   { id: "fun", name: "Fun", kind: "mode", description: "Fun and jail maps played as built: the map's own buttons, teleports, arenas and guns (bots work them out too)" },
+  { id: "race", name: "Racing", kind: "mode", description: "Kart and race maps: to the finish or laps of a circuit, the finish order on the HUD (bots drive the karts too)" },
   { id: "surf", name: "Surf", kind: "mode", description: "Air control, free guns, long rounds" },
   { id: "br", name: "Battle Royale", kind: "mode", description: "Everyone for themselves (or squads): loot up, stay in the closing zone, be the last one standing" },
   { id: "br_duo", name: "Battle Royale: Duos", kind: "mode", description: "Battle Royale in pairs: knocked down first, your partner gets you up" },

@@ -312,6 +312,17 @@
    "bot_patched": false
   },
   {
+   "id": "mode-race",
+   "kind": "mode",
+   "name": "Racing",
+   "mode_id": "race",
+   "plugins": [
+    "gm_race.amxx"
+   ],
+   "source": "this repo / built in",
+   "bot_patched": false
+  },
+  {
    "id": "mode-pistols",
    "kind": "mode",
    "name": "Pistols Only",
