@@ -44,6 +44,8 @@
 #include <fakemeta_util>
 #include <cstrike>
 #include <hamsandwich>
+// random spawns from the bot nav file (a copy of plugins/scripting/include/ls_navspawns.inc)
+#include "ls_navspawns.inc"
 
 // defines to be left alone
 new const GG_VERSION[] =	"2.13c";
@@ -2599,76 +2601,17 @@ public task_wait_nav()
 	}
 }
 
-// nav area attributes that make a poor spawn spot
-#define NAV_CROUCH	0x01
-#define NAV_JUMP	0x02
-#define NAV_PRECISE	0x04
-#define NAV_CANDIDATES	2048
-#define NAV_SPAWNS	64
-
-new Float:navCand[NAV_CANDIDATES][3], Float:navNear[NAV_CANDIDATES];
-
-nav_u8(f) { new v; fread(f,v,BLOCK_BYTE); return v & 0xFF; }
-nav_u16(f) { new v; fread(f,v,BLOCK_SHORT); return v & 0xFFFF; }
-nav_u32(f) { new v; fread(f,v,BLOCK_INT); return v; }
-Float:nav_float(f) { new v; fread(f,v,BLOCK_INT); return Float:v; }
-nav_skip(f,bytes) { if(bytes > 0) fseek(f,bytes,SEEK_CUR); }
-
-// read maps/<map>.nav and pick spawn points spread over the whole map.
+// read maps/<map>.nav and pick spawn points spread over the playable part of the map
+// (ls_navspawns.inc: the region the map's spawns are in, islands left out).
 // returns how many it picked (counted as CSDM spawns, for gg_dm_spawn_random 2)
 load_nav_spawns(mapName[])
 {
-	new path[96];
-	formatex(path,95,"maps/%s.nav",mapName);
-	new f = fopen(path,"rb",true);
-	if(!f) return 0;
-
-	new version;
-	if(nav_u32(f) != 0xFEEDFACE || (version = nav_u32(f)) > 5)
+	new n = navspawn_load(mapName);
+	for(new i = 0; i < n && spawnCount < MAX_SPAWNS; i++)
 	{
-		fclose(f);
-		return 0;
-	}
-	if(version >= 4) nav_u32(f); // bsp size
-	if(version >= 5) for(new n = nav_u16(f); n > 0; n--) nav_skip(f,nav_u16(f)); // place names
-
-	new areas = nav_u32(f), stride = areas / NAV_CANDIDATES + 1;
-	new count, Float:lo[3], Float:hi[3], i;
-	for(new a = 0; a < areas && !feof(f); a++)
-	{
-		nav_u32(f); // id
-		new flags = nav_u8(f);
-		for(i=0;i<3;i++) lo[i] = nav_float(f);
-		for(i=0;i<3;i++) hi[i] = nav_float(f);
-		nav_skip(f,8); // corner heights
-		for(new d = 0; d < 4; d++) nav_skip(f,nav_u32(f) * 4); // connections
-		nav_skip(f,nav_u8(f) * (version == 1 ? 12 : 17)); // hiding spots
-		nav_skip(f,nav_u8(f) * 14); // approach areas
-		for(new n = nav_u32(f); n > 0; n--) // encounter paths
-		{
-			nav_skip(f,10);
-			nav_skip(f,nav_u8(f) * 5);
-		}
-		if(version >= 5) nav_u16(f); // place
-
-		if(flags & (NAV_CROUCH|NAV_JUMP|NAV_PRECISE) || a % stride) continue;
-		if(floatabs(hi[0] - lo[0]) < 32.0 || floatabs(hi[1] - lo[1]) < 32.0 || count >= NAV_CANDIDATES) continue;
-		navCand[count][0] = (lo[0] + hi[0]) / 2.0;
-		navCand[count][1] = (lo[1] + hi[1]) / 2.0;
-		navCand[count][2] = floatmax(lo[2],hi[2]) + 37.0; // player origin sits above the floor
-		count++;
-	}
-	fclose(f);
-	if(count < 4) return 0;
-
-	// farthest-point sampling, so spawns cover the map rather than clumping
-	new pick = random(count);
-	for(i=0;i<count;i++) navNear[i] = 999999.0;
-	while(spawnCount < NAV_SPAWNS && spawnCount < count && spawnCount < MAX_SPAWNS)
-	{
-		spawns[spawnCount][0] = navCand[pick][0];
-		spawns[spawnCount][1] = navCand[pick][1];
-		spawns[spawnCount][2] = navCand[pick][2];
+		spawns[spawnCount][0] = g_NsSpot[i][0];
+		spawns[spawnCount][1] = g_NsSpot[i][1];
+		spawns[spawnCount][2] = g_NsSpot[i][2];
 		spawns[spawnCount][3] = 0.0;
 		spawns[spawnCount][4] = random_float(-180.0,180.0);
 		spawns[spawnCount][5] = 0.0;
@@ -2676,21 +2619,8 @@ load_nav_spawns(mapName[])
 		spawns[spawnCount][7] = spawns[spawnCount][4];
 		spawns[spawnCount][8] = 0.0;
 		spawnCount++;
-		csdmSpawnCount++;
-
-		new Float:far = -1.0, next = -1;
-		for(i=0;i<count;i++)
-		{
-			navNear[i] = floatmin(navNear[i],get_distance_f(navCand[i],navCand[pick]));
-			if(navNear[i] > far)
-			{
-				far = navNear[i];
-				next = i;
-			}
-		}
-		if(next == -1 || far < 64.0) break;
-		pick = next;
 	}
+	if(!n) return 0;
 	// a real random set, like a CSDM spawn file: gg_dm_spawn_random 2 only spawns at random with one
 	csdmSpawnCount = spawnCount;
 	log_amx("Picked %d random spawn points for %s from its bot nav file",spawnCount,mapName);
@@ -2863,51 +2793,23 @@ do_random_spawn(id,spawn_random)
 		return;
 
 	static Float:vecHolder[3];
-	new sp_index = random_num(0,spawnCount-1);
 
-	// get origin for comparisons
-	vecHolder[0] = spawns[sp_index][0];
-	vecHolder[1] = spawns[sp_index][1];
-	vecHolder[2] = spawns[sp_index][2];
-
-	// this one is taken
-	if(!is_hull_vacant(vecHolder,HULL_HUMAN) && spawnCount > 1)
+	// a free spot, starting from a random one: room for a player, inside the world and over a
+	// floor. None: the player keeps the map's own spawn
+	new start = random_num(0,spawnCount-1), sp_index = -1;
+	for(new n = 0; n < spawnCount; n++)
 	{
-		// attempt to pick another random one up to three times
-		new i;
-		for(i=0;i<3;i++)
+		new i = (start + n) % spawnCount;
+		vecHolder[0] = spawns[i][0];
+		vecHolder[1] = spawns[i][1];
+		vecHolder[2] = spawns[i][2];
+		if(ns_spot_ok(vecHolder,HULL_HUMAN,id))
 		{
-			sp_index = random_num(0,spawnCount-1);
-
-			vecHolder[0] = spawns[sp_index][0];
-			vecHolder[1] = spawns[sp_index][1];
-			vecHolder[2] = spawns[sp_index][2];
-			
-			if(is_hull_vacant(vecHolder,HULL_HUMAN)) break;
-		}
-
-		// we made it through the entire loop, no free spaces
-		if(i == 3)
-		{
-			// just find the first available
-			for(i=sp_index+1;i!=sp_index;i++)
-			{
-				// start over when we reach the end
-				if(i >= spawnCount) i = 0;
-
-				vecHolder[0] = spawns[i][0];
-				vecHolder[1] = spawns[i][1];
-				vecHolder[2] = spawns[i][2];
-
-				// free space! office space!
-				if(is_hull_vacant(vecHolder,HULL_HUMAN))
-				{
-					sp_index = i;
-					break;
-				}
-			}
+			sp_index = i;
+			break;
 		}
 	}
+	if(sp_index == -1) return;
 
 	// origin
 	vecHolder[0] = spawns[sp_index][0];
