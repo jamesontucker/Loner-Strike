@@ -71,6 +71,16 @@ The Sounds page offers these packs from [GameBanana](https://gamebanana.com). Th
 ## Maps
 Maps are downloaded from [GameBanana](https://gamebanana.com) and belong to their creators. The panel shows each map's author. Zombie Plague Advanced suggests zm_silent_hill, zm_zod_labtest, zm_ice_attack3 and zm_deko2, by their authors.
 
+Zombie Escape maps pinned for the mode (each CC BY-NC-ND 4.0 on GameBanana, downloaded from there unchanged):
+
+| Map | By |
+|---|---|
+| [ze_moon_palace_b3](https://gamebanana.com/mods/711997) | a1s77 (level design, textures, sounds); in-map credit "a1s77 \| Kitsuyi \| Jack Cocker"; thanks to Goodbay |
+| [ze_jurassicpark4](https://gamebanana.com/mods/98191) | Jairito Mapper; testing and ideas www.DrunkGaming.net. Its dinosaur models aren't credited on the page (third-party, maker unknown) |
+| [ze_safe_base4](https://gamebanana.com/mods/97971) | z0h1r-LK, for the Dark Professional community; map idea Roobal |
+| [ze_mario_tower_lg](https://gamebanana.com/mods/98226) | JaiiRiToO (Jairito Mapper), LG; signature thanks DEAD, gameplay ideas sR. L[!]Mo |
+| [ze_nuke_v1](https://gamebanana.com/mods/98255) | Jairito Mapper (co-creator) and \_Badger\_ (creator of the Counter-Strike: Source Zombie Escape original it's ported from); ideas and gameplay Aaron, test server LANCELOTgames. Built on de_nuke (original by Jo Bieg, Valve), with Condition Zero ambience sounds; the maker of its "dnc_" models and textures isn't named |
+
 ## From your own game
 Setup's music (Half-Life's menu theme and pieces of its soundtrack) and the app's button sounds are played from your own copy of Half-Life; Loner-Strike doesn't include them. The game and its files are Valve's.
 
