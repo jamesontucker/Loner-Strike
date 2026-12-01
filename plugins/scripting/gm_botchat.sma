@@ -653,6 +653,7 @@ public plugin_init()
 	register_srvcmd("gm_voice", "cmd_voice")
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
+	register_srvcmd("gm_botchat_names", "cmd_names")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
 	// the app sets it to "127.0.0.1:port" while its model is ready, "" when not
@@ -10374,7 +10375,8 @@ model_short(id, out[], len)
 		for (new k = 0; k < sizeof FILL; k++)
 			if (equali(w, FILL[k]))
 				fill = true
-		if (fill && n == 0 && rest[0])
+		// (a filler, or a word under 3 letters, while a better one follows: "i paid for this")
+		if ((fill || l < 3) && n == 0 && rest[0])
 			continue
 		copy(words[n++], charsmax(words[]), w)
 	}
@@ -10384,13 +10386,34 @@ model_short(id, out[], len)
 		return
 	}
 	copy(out, len, words[0])
-	// before a dot or underscore, if that leaves 3+ characters
-	for (new i = 3; out[i]; i++)
-		if (out[i] == '.' || out[i] == '_')
+	// the first part between dots and underscores with 3+ characters that isn't decoration
+	// ("Lynx.dignitas_fan" is Lynx, "xXx_Killer_xXx" is Killer)
+	new part[32], k, best[32]
+	for (new i = 0; ; i++)
+	{
+		new c = out[i]
+		if (c && c != '.' && c != '_')
 		{
-			out[i] = 0
+			if (k < charsmax(part))
+				part[k++] = c
+			continue
+		}
+		part[k] = 0
+		new bool:deco = true
+		for (new j = 0; j < k; j++)
+			if (tolower(part[j]) != 'x')
+				deco = false
+		if (k >= 3 && !deco)
+		{
+			copy(best, charsmax(best), part)
 			break
 		}
+		k = 0
+		if (!c)
+			break
+	}
+	if (best[0])
+		copy(out, len, best)
 	// trailing dots and dashes
 	new l = strlen(out)
 	while (l > 1 && (out[l - 1] == '.' || out[l - 1] == '-' || out[l - 1] == ','))
@@ -10521,6 +10544,20 @@ public cmd_filter()
 		server_print("[filter] off (no regex module)")
 	else
 		server_print("[filter] %s <- ^"%s^"", banned(text, cat, charsmax(cat)) ? cat : "ok", text)
+	return PLUGIN_HANDLED
+}
+
+// gm_botchat_names: each player's name as the model's prompt shows it (testing)
+public cmd_names()
+{
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id))
+		{
+			new full[32], short[32]
+			get_user_name(id, full, charsmax(full))
+			model_name(id, short, charsmax(short))
+			server_print("[names] %s -> %s", full, short)
+		}
 	return PLUGIN_HANDLED
 }
 
