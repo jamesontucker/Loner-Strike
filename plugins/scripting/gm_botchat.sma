@@ -9536,10 +9536,14 @@ clean_ai(text[])
 // llama-server next to the game. gm_ai_model "127.0.0.1:port" turns it on ("" is off, the
 // default). It writes the same lines the app's model would (answers to people, threads);
 // whether a bot answers at all is still decided above, so every chat setting holds as before.
-// The prompt is built exactly as in training (chatty/gen/fmt.py build_prompt, the run 5
-// eval): [game] [you] [events] [memory] [chat] [card], then "Name>To:". What comes back:
+// The model is run 6b (SFT+DPO, Q8_0: answers normal questions, can go silent on bait, sounds
+// meaner in toxic lobbies). The prompt is built exactly as in training (chatty/gen/fmt.py
+// build_prompt, the run 6 eval): [game] [you] [events] [memory] [chat] [card], then "Name>To:". What comes back:
 //  - "<silent>": the bot says nothing (the model was taught to ignore bait that way)
-//  - a line that reuses a word bots already said twice in the recent chat: asked once more
+//  - a line that reuses a word bots already said twice in the recent chat (or this bot in two of
+//    its own last 3 lines): asked once more; if it still repeats, the written line
+//  - rude off or a friendly lobby: a line insulting or gloating at someone gives way to the
+//    written line (logged as rude_off)
 //  - anything banned (filter_init): the written line instead, or nothing if that's banned
 //    too; every hit is logged (logs/botchat_ai_hits.log) for the next round of training
 //  - no answer in gm_ai_model_wait seconds: the written line
@@ -10201,8 +10205,16 @@ model_parse(bot)
 		return
 	}
 	clean_ai(said)
-	// a word bots already said twice lately: once more, if there's time
-	if (g_AiTries[bot] == 1 && model_repeats(said) && get_gametime() - g_AiT0[bot] < get_pcvar_float(g_pAiModelWait) * 0.6)
+	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
+	// if there's time; a line that still repeats gives way to the written one
+	new bool:rep = model_repeats(said, bot)
+	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= get_pcvar_float(g_pAiModelWait) * 0.6))
+	{
+		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		model_done(bot, "", "repeat")
+		return
+	}
+	if (rep)
 	{
 		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
 		socket_close(g_AiSock[bot])
@@ -10213,7 +10225,7 @@ model_parse(bot)
 			g_AiReq[bot][g_AiSeedAt[bot] + k] = seed[k]
 		if (model_send(bot))
 			return
-		model_done(bot, said, "model")
+		model_done(bot, "", "repeat")
 		return
 	}
 	model_done(bot, said, "model")
@@ -10238,6 +10250,14 @@ model_done(bot, const said[], const how[])
 			add(outcome, charsmax(outcome), "+silent")
 			g_AiFallback[bot][0] = 0
 		}
+	}
+	// rude off, or a friendly lobby: no insults or gloating at people (the model sometimes carries a
+	// toxic lobby's tone over); the written line instead, which follows the settings already
+	if (line[0] && (!rude_on() || lobby_mood() == 0) && insults_someone(line))
+	{
+		ai_hit(bot, "rude_off", line)
+		formatex(outcome, charsmax(outcome), "filtered:rude_off")
+		line[0] = 0
 	}
 	if (get_pcvar_num(g_pAiModelLog))
 	{
@@ -10427,7 +10447,7 @@ model_short(id, out[], len)
 // as it is, on a normalized copy (lowercase, leetspeak undone, punctuation as spaces, runs
 // of a letter cut to two, and to one), and on that copy with the spaces taken out.
 #define RX_COUNT 8
-new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxMasked
+new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf
 new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk" }
 
 filter_init()
@@ -10457,7 +10477,11 @@ filter_init()
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
 	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
-	if (g_RxNoSpace < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK)
+	// rude off (or a friendly lobby): an insult or gloat aimed at someone, as the training filter has it
+	// (chatty/gen/filters.py AT_PERSON / SELF_REF; a clause about oneself, "im such a noob", doesn't count)
+	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
+	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
+	if (g_RxNoSpace < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
 		g_Regex = false
@@ -10501,6 +10525,41 @@ filter_norm(const src[], out[], len, mode)
 }
 
 // true (and the category) when the line has anything banned in it
+// A model line that insults or gloats at someone (rude off / friendly lobby: not allowed). Clause by
+// clause, like the training filter: "fuck off" / "stfu" always count; any other hit only in a clause
+// that isn't about the bot itself
+bool:insults_someone(const text[])
+{
+	if (!g_Regex || !text[0])
+		return false
+	new low[160], cl[160], ret, k
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	replace_all(low, charsmax(low), " but ", ",")
+	replace_all(low, charsmax(low), " and ", ",")
+	for (new i = 0; ; i++)
+	{
+		new c = low[i]
+		if (c && c != ',' && c != '.' && c != ';' && c != '!' && c != '?')
+		{
+			if (k < charsmax(cl))
+				cl[k++] = c
+			continue
+		}
+		cl[k] = 0
+		if (k && regex_match_c(cl, g_RxInsult, ret) > 0)
+		{
+			if (contain(cl, "fuck off") != -1 || contain(cl, "fuck you") != -1 || contain(cl, "fuck u") != -1 || contain(cl, "stfu") != -1
+				|| regex_match_c(cl, g_RxSelf, ret) <= 0)
+				return true
+		}
+		k = 0
+		if (!c)
+			break
+	}
+	return false
+}
+
 bool:banned(const text[], cat[], len)
 {
 	if (!g_Regex || !text[0])
@@ -10623,20 +10682,26 @@ rep_words(const text[], out[], len)
 	}
 }
 
-bool:model_repeats(const line[])
+bool:model_repeats(const line[], bot = 0)
 {
 	static mine[256]
 	rep_words(line, mine, charsmax(mine))
 	if (!mine[0])
 		return false
-	// bot lines among the last 10 in the chat
-	static lines[10][256]
-	new nl
+	// bot lines among the last 10 in the chat, and this bot's own last 3 lines (further back too)
+	static lines[10][256], own[3][256]
+	new nl, no
 	for (new back = 0; back < g_HistCount && back < 10; back++)
 	{
 		new i = (g_HistPos - 1 - back + HIST * 2) % HIST
 		if (g_HistBot[i])
 			rep_words(g_HistText[i], lines[nl++], charsmax(lines[]))
+	}
+	for (new back = 0; bot && back < g_HistCount && back < HIST && no < 3; back++)
+	{
+		new i = (g_HistPos - 1 - back + HIST * 2) % HIST
+		if (g_HistId[i] == bot)
+			rep_words(g_HistText[i], own[no++], charsmax(own[]))
 	}
 	new w[32]
 	static rest[256], left[256]
@@ -10648,11 +10713,14 @@ bool:model_repeats(const line[])
 			break
 		strtok(left, w, charsmax(w), rest, charsmax(rest), ' ')
 		copy(left, charsmax(left), rest)
-		new count
+		new count, mine_n
 		for (new j = 0; j < nl; j++)
 			if (contain(lines[j], fmt(" %s ", w)) != -1)
 				count++
-		if (count >= 2)
+		for (new j = 0; j < no; j++)
+			if (contain(own[j], fmt(" %s ", w)) != -1)
+				mine_n++
+		if (count >= 2 || mine_n >= 2)
 			return true
 	}
 	return false
