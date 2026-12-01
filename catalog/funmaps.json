@@ -51,7 +51,6 @@
   {"mod": 535925, "file": 1282131, "maps": ["ze_HTC_level1"]},
   {"mod": 563111, "file": 1344775, "maps": ["ze_HTC_level2"]},
   {"mod": 98478, "file": 284352, "maps": ["ka_kart-race"]},
-  {"mod": 509975, "file": 1182923, "maps": ["he_kart-race"]},
-  {"mod": 93463, "file": 318819, "maps": ["fun_derprace"]}
+  {"mod": 509975, "file": 1182923, "maps": ["he_kart-race"]}
  ]
 }

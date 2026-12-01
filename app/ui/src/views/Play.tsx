@@ -513,7 +513,7 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
 
 // Map names that suit a mode, for modes without their own map list
 const MODE_PREFIX: Record<string, string[]> = {
-  zombie: ["zm_", "zp_", "ze_"], zp5: ["zm_", "zp_", "ze_"], ze: ["ze_"], hns: ["hns_", "hide_", "hide"], deathrun: ["deathrun_", "dr_"], fun: ["fun_", "jail_"], race: ["race_", "kart_", "ka_kart", "he_kart", "fun_derprace"],
+  zombie: ["zm_", "zp_", "ze_"], zp5: ["zm_", "zp_", "ze_"], ze: ["ze_"], hns: ["hns_", "hide_", "hide"], deathrun: ["deathrun_", "dr_"], fun: ["fun_", "jail_"], race: ["race_", "kart_", "ka_kart", "he_kart"],
   br: ["br_", "de_aztec", "cs_italy", "de_dust2", "de_inferno", "de_train"],
   laststand: ["ls_", "de_dust2", "de_inferno", "de_nuke", "de_aztec", "cs_office"],
   kreedz: ["kz_", "bkz_", "xc_", "kzm_"], surf: ["surf_"], soccerjam: ["soccerjam", "sj_"], basebuilder: ["bb_", "basebuilder"],

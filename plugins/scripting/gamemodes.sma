@@ -5652,7 +5652,7 @@ new const MODE_PREFIXES[][][] =
 	{ "hns",         "hns_ hide_ hide" },
 	{ "deathrun",    "deathrun_ dr_" },
 	{ "fun",         "fun_ jail_" },
-	{ "race",        "race_ kart_ ka_kart he_kart fun_derprace" },
+	{ "race",        "race_ kart_ ka_kart he_kart" },
 	{ "kreedz",      "kz_ bkz_ xc_ kzm_" },
 	{ "surf",        "surf_" },
 	{ "soccerjam",   "soccerjam sj_" },
