@@ -46,8 +46,8 @@ Sims on the test bench, server B only, files in ~/sim/vehsnap (B backed up there
   far as it; the escape train has no nav at its platform. ze_blackmesa_cave: "the escape is a ride" (the heli),
   all humans heading for it at its first stop. ze_atix_apocalyptic_dp: the heli's stops are in the sky (its
   landing is a stop seen only once it stands there - from the second round).
-- ka_kart-race (Racing, karts, 8-10 bots, 6 min rounds): course 23354 u, 26 checkpoints; finishers in 3 of 6
-  rounds - 3:00, 2:34 and one more in a round that ran out; he_kart-race: 1st 3:51 and 2nd 4:19, then 1st 1:46
+- ka_kart-race (Racing, karts, 8-10 bots, 6 min rounds): course 23354 u, 26 checkpoints; a winner in 2 of 6
+  rounds (3:00 and 2:34), the rest ran out of time with the leaders at checkpoint 12-25; he_kart-race: 1st 3:51 and 2nd 4:19, then 1st 1:46
   and 2nd 1:48. Getting in fails often at the start (20 karts packed in a box), wedges and orbits remain.
 - Driving on gahhhhh / crazycar: in and out works, the steering conventions checked against the vehicle's own
   velocity (nose = -v_forward of its angles, + wheel turns left, same way reversing); tight spaces still beat it
