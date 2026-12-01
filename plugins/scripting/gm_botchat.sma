@@ -96,11 +96,15 @@
 #include <amxmisc>
 #include <nvault>
 #include <cstrike>
+// (room for the trained model's prompt building, a few calls deep under chat handling)
+#pragma dynamic 16384
 #include <fakemeta>
 #include <hamsandwich>
 // sockets (optional, for gm_ai_url): without the module the plugin still loads, the
 // feature just stays off (module_filter / native_filter)
 #include <sockets>
+// regex (optional, for gm_ai_model's banned-word filter): without it the trained model stays off
+#include <regex>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -115,6 +119,7 @@ native people_note(bot, other, const kind[])
 native people_get(id, const key[])
 native people_mood()
 native people_name(id, out[], len)
+native people_arch(id, out[], len)
 
 // gm_humanbots (optional): the bot is afk; the enemy it has in view (0 none)
 native hb_bot_afk(id)
@@ -296,6 +301,9 @@ new bool:g_Overtime
 // the last few kills and deaths, for the model: who, whom, with what
 #define EVENTS 6
 new g_EvKiller[EVENTS], g_EvVictim[EVENTS], g_EvText[EVENTS][48], Float:g_EvAt[EVENTS], g_EvPos
+// (for the trained model: the names without clan tags, the gun as the killfeed line says it,
+// a headshot, where the victim was, the victim's team)
+new g_EvKName[EVENTS][32], g_EvVName[EVENTS][32], g_EvGun[EVENTS][12], bool:g_EvHs[EVENTS], g_EvPlace[EVENTS][32], g_EvVTeam[EVENTS]
 // A short thread with a person (per person): the bot talking to them, what about, how many
 // lines it has said in it, when it last spoke and what it said
 new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[33], g_ThreadLine[33][128]
@@ -318,9 +326,27 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 new g_pAiUrl, bool:g_Sockets
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
-new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][3072], g_AiSent[33], g_AiResp[33][1024], g_AiGot[33]
+new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][1536], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
 new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
+// ...and the same lines as the trained model's prompt shows them: who said it (no clan tag),
+// to whom ("all", "team" or a name), typed dead, by a bot, by voice, in which round
+new g_HistWho[HIST][32], g_HistTo[HIST][32], g_HistText[HIST][100], bool:g_HistDead[HIST], bool:g_HistBot[HIST]
+new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
+// the trained model (gm_ai_model): which kind of request each bot has out (0 the app's, 1
+// the model's), tries (a repeat is asked again once), where the seed sits in the request,
+// the prompt (for the logs), when it was asked (ms), the first answer
+new g_pAiModel, g_pAiModelWait, g_pAiModelLog, bool:g_Regex
+new g_AiKind[33], g_AiTries[33], g_AiSeedAt[33], g_AiPrompt[33][1700], Float:g_AiT0[33], g_AiFirst[33][128]
+new g_LastGun[33][12]               // the gun each bot last had (the dead still "have" theirs)
+// the [game] line stays the same for a whole phase (freeze, live, after a plant, round over),
+// so llama-server can keep it cached: g_GameStamp moves on at each, the line is made once per
+// stamp (minutes left as at the phase's start), and warmed into both slots (model_warm)
+new g_GameStamp, g_GameLineStamp = -1, g_GameLine[400], g_WarmedLine[400], g_WarmSlot, g_WarmSock, g_WarmState, Float:g_WarmAt
+new g_WarmReq[2048], g_WarmSent
+new g_AiPromptN[33], g_AiCacheN[33]
+#define MODEL_SLOTS 2
+#define TASK_WARM 2100000
 new g_HumanMsg[128]                 // what the person typed, as they typed it
 
 // The rules over lines (docs/bot-people.md): a line's conditions say who would say it and
@@ -626,12 +652,21 @@ public plugin_init()
 	// Loner-Strike's engine (ReHLDS fork) runs this when a person starts and stops talking
 	register_srvcmd("gm_voice", "cmd_voice")
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
+	register_srvcmd("gm_botchat_filter", "cmd_filter")
+	register_srvcmd("gm_botchat_names", "cmd_names")
 	// (testing only, the bot simulation: with 1, a bot can stand in for the person asking)
 	g_pAskTest = register_cvar("gm_botchat_test", "0")
 	// the app sets it to "127.0.0.1:port" while its model is ready, "" when not
 	g_pAiUrl = get_cvar_pointer("gm_ai_url")
 	if (!g_pAiUrl)
 		g_pAiUrl = register_cvar("gm_ai_url", "")
+	// the trained chat model's llama-server, "127.0.0.1:port" ("" off, the default); how long
+	// to wait for a line before the written one is said; 1 logs every exchange (botchat_ai.log)
+	g_pAiModel = register_cvar("gm_ai_model", "")
+	g_pAiModelWait = register_cvar("gm_ai_model_wait", "2.0")
+	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
+	set_task(2.0, "task_last_gun", 0, "", 0, "b")
+	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
 	g_pGhost = register_cvar("gm_botchat_ghost", "0")
 	set_task(3.0, "task_ghost", 0, "", 0, "b")
@@ -691,6 +726,7 @@ new Float:g_RoundLiveAt      // freeze time ended then (everyone's still in spaw
 public ev_round_live()
 {
 	g_Freeze = false
+	g_GameStamp++
 	g_RoundLiveAt = get_gametime()
 	start_waiting_requests()
 }
@@ -783,7 +819,7 @@ public plugin_natives()
 
 public module_filter(const library[], LibType:type)
 {
-	return equal(library, "sockets") ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	return (equal(library, "sockets") || equal(library, "regex")) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 public native_filter(const name[], index, trap)
@@ -813,7 +849,7 @@ public native_filter(const name[], index, trap)
 		g_NoVoiceBlocked = true
 		return PLUGIN_HANDLED
 	}
-	return (!trap && (equal(name, "gm_chat_blocked") || equal(name, "socket_", 7))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+	return (!trap && (equal(name, "gm_chat_blocked") || equal(name, "socket_", 7) || equal(name, "regex_", 6))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
 }
 
 // botchat_persona(id): the bot's personality letter (0 for people)
@@ -1265,6 +1301,7 @@ public client_disconnected(id)
 	}
 	if (g_AiState[id])
 		ai_close(id)
+	g_LastGun[id][0] = 0
 	// threads with this bot end (the slot may go to someone else)
 	for (new h = 1; h <= MaxClients; h++)
 		if (g_ThreadBot[h] == id)
@@ -2983,7 +3020,8 @@ public task_say(task)
 	if (!text[0])
 		return
 	engclient_cmd(id, team ? "say_team" : "say", text)
-	hist_add(id, text, team ? get_user_team(id) : 0)
+	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
+	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
 	g_LastSpoke = id
 	g_LastSpokeAt = get_gametime()
 	// the living don't see the dead talk; like pub servers' dead-chat plugins, show it to them
@@ -3333,6 +3371,7 @@ public ev_newround()
 	for (new i = 0; i <= MaxClients; i++)
 		g_HurtCalled[i] = false
 	g_Freeze = true
+	g_GameStamp++
 	g_RoundOver = false
 	g_LastRound = get_gametime()
 	g_Round++
@@ -3824,6 +3863,7 @@ public ev_draw()
 round_end(winner)
 {
 	g_RoundOver = true
+	g_GameStamp++
 	// the round's over: threads with people end here, and answers still being written
 	arrayset(g_ThreadBot, 0, sizeof g_ThreadBot)
 	g_Round++
@@ -3875,6 +3915,7 @@ public ev_planted()
 {
 	new id = get_loguser_index()
 	g_BombPlanted = true
+	g_GameStamp++
 	g_BombDropped = false
 	if (id)
 		copy(g_BombPlace, charsmax(g_BombPlace), g_Place[id])
@@ -5359,6 +5400,11 @@ note_event(killer, victim, const weapon[], bool:hs)
 	if (victim < 1 || victim > MaxClients)
 		return
 	get_user_name(victim, v, charsmax(v))
+	model_name(victim, g_EvVName[g_EvPos], charsmax(g_EvVName[]))
+	g_EvKName[g_EvPos][0] = g_EvGun[g_EvPos][0] = 0
+	copy(g_EvPlace[g_EvPos], charsmax(g_EvPlace[]), g_Place[victim])
+	g_EvHs[g_EvPos] = hs
+	g_EvVTeam[g_EvPos] = get_user_team(victim)
 	if (killer < 1 || killer > MaxClients || killer == victim)
 	{
 		formatex(g_EvText[g_EvPos], charsmax(g_EvText[]), "%s died", v)
@@ -5369,6 +5415,8 @@ note_event(killer, victim, const weapon[], bool:hs)
 		get_user_name(killer, k, charsmax(k))
 		casual_weapon(weapon, w, charsmax(w))
 		formatex(g_EvText[g_EvPos], charsmax(g_EvText[]), "%s killed %s%s%s%s", k, v, w[0] ? " with " : "", w, hs ? ", headshot" : "")
+		model_name(killer, g_EvKName[g_EvPos], charsmax(g_EvKName[]))
+		model_gun_say(weapon, g_EvGun[g_EvPos], charsmax(g_EvGun[]))
 	}
 	g_EvKiller[g_EvPos] = killer
 	g_EvVictim[g_EvPos] = victim
@@ -8673,8 +8721,8 @@ heard(id, bool:team)
 	heard_text(id, msg, team, true)
 }
 
-// gm_botchat_ask <userid> "<text>" [team]: as if that person said it (in team chat with
-// "team" or 1): voice, said and turned into text
+// gm_botchat_ask <userid> "<text>" [team] [typed]: as if that person said it (in team chat
+// with "team" or 1): voice, said and turned into text (typed in chat with "typed")
 public cmd_ask()
 {
 	if (read_argc() < 3)
@@ -8687,10 +8735,12 @@ public cmd_ask()
 	new id = find_player("k", str_to_num(arg[arg[0] == '#' ? 1 : 0]))
 	read_argv(2, text, charsmax(text))
 	read_argv(3, arg, charsmax(arg))
+	new how[8]
+	read_argv(4, how, charsmax(how))
 	if (id && (!is_user_bot(id) || get_pcvar_num(g_pAskTest)))
 	{
 		g_TestAsker = is_user_bot(id) ? id : 0
-		heard_text(id, text, equali(arg, "team") || equal(arg, "1"), false)
+		heard_text(id, text, equali(arg, "team") || equal(arg, "1"), equali(how, "typed") != 0)
 		g_TestAsker = 0
 	}
 	return PLUGIN_HANDLED
@@ -8788,7 +8838,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	if (LibraryExists("gm_community", LibType_Library) && (typed ? gm_chat_blocked(id, msg) != 0 : (!g_NoVoiceBlocked && gm_voice_blocked(id, msg) != 0)))
 		return
 	copy(g_HumanMsg, charsmax(g_HumanMsg), msg)
-	hist_add(id, msg, team ? get_user_team(id) : 0)
+	hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	normalize(msg)
 	// "timeleft", "nextmap": the server answers those itself
 	new first[16]
@@ -8947,15 +8997,35 @@ new const PERSONA_DESC[][] = { "friendly", "tryhard", "salty", "joker", "quiet",
 ai_init()
 {
 	g_Sockets = bool:LibraryExists("sockets", LibType_Library)
+	g_Regex = bool:LibraryExists("regex", LibType_Library)
+	if (g_Regex)
+		filter_init()
 }
 
-// Something said in chat, for the history the model sees (team: 0 everyone, 1 or 2 that team)
-hist_add(id, const text[], team)
+// Something said in chat, for the history the model sees (team: 0 everyone, 1 or 2 that team).
+// to: who it was said to (0 everyone or the team, -1 whoever it names)
+hist_add(id, const text[], team, to = 0, bool:voice = false)
 {
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	formatex(g_Hist[g_HistPos], charsmax(g_Hist[]), "%s: %s", name, text)
 	g_HistTeam[g_HistPos] = team
+	new h = g_HistPos
+	model_name(id, g_HistWho[h], charsmax(g_HistWho[]))
+	copy(g_HistText[h], charsmax(g_HistText[]), text)
+	if (to < 0)
+		to = named_in(id, text)
+	if (to > 0 && to <= MaxClients && is_user_connected(to))
+		model_name(to, g_HistTo[h], charsmax(g_HistTo[]))
+	else
+		copy(g_HistTo[h], charsmax(g_HistTo[]), team ? "team" : "all")
+	g_HistDead[h] = !is_user_alive(id)
+	g_HistBot[h] = is_user_bot(id) && id != g_TestAsker
+	g_HistVoice[h] = voice
+	g_HistRound[h] = g_RoundNo
+	g_HistId[h] = id
+	if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
+		log_to_file("botchat_ai.log", "CHAT %s%s>%s%s: %s", g_HistDead[h] ? "*DEAD* " : "", g_HistWho[h], g_HistTo[h], voice ? " (voice)" : "", text)
 	g_HistPos = (g_HistPos + 1) % HIST
 	if (g_HistCount < HIST)
 		g_HistCount++
@@ -9049,6 +9119,9 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 // True when the request is on its way.
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
 {
+	// the trained model, when it's set up, in place of the app's
+	if (model_on())
+		return model_ask(bot, human, written, section, team, extra)
 	new host[48], port
 	if (!ai_target(host, charsmax(host), port) || g_AiState[bot] || !is_user_connected(human))
 		return false
@@ -9214,6 +9287,7 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	formatex(g_AiReq[bot], charsmax(g_AiReq[]), "POST /api/botchat/reply HTTP/1.1^r^nHost: %s:%d^r^nContent-Type: application/json^r^nContent-Length: %d^r^nConnection: close^r^n^r^n%s",
 		host, port, strlen(body), body)
 	g_AiSock[bot] = sock
+	g_AiKind[bot] = 0
 	g_AiState[bot] = 1
 	g_AiSent[bot] = 0
 	g_AiGot[bot] = 0
@@ -9295,9 +9369,13 @@ public task_ai_poll(task)
 		return
 	}
 	new sock = g_AiSock[bot]
-	if (get_gametime() - g_AiStart[bot] > AI_TIMEOUT)
+	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? get_pcvar_float(g_pAiModelWait) : AI_TIMEOUT))
 	{
-		ai_finish(bot, "")
+		// (a second try that's too late: the first answer, repeat or not)
+		if (g_AiKind[bot])
+			model_done(bot, g_AiFirst[bot], g_AiFirst[bot][0] ? "model-late2" : "timeout")
+		else
+			ai_finish(bot, "")
 		return
 	}
 	// connecting: send the request once the socket is ready
@@ -9351,7 +9429,12 @@ public task_ai_poll(task)
 // 200 with {"text": "..."}: the bot says it; anything else: the written line
 ai_parse(bot)
 {
-	new resp[1024]
+	if (g_AiKind[bot])
+	{
+		model_parse(bot)
+		return
+	}
+	static resp[1536]
 	copy(resp, charsmax(resp), g_AiResp[bot])
 	new said[128]
 	if (equal(resp, "HTTP/1.", 7) && str_to_num(resp[9]) == 200)
@@ -9381,6 +9464,13 @@ ai_parse(bot)
 		}
 	}
 	clean_ai(said)
+	// (the app's model too: nothing banned is ever said)
+	new cat[12]
+	if (said[0] && banned(said, cat, charsmax(cat)))
+	{
+		ai_hit(bot, cat, said)
+		said[0] = 0
+	}
 	ai_finish(bot, said)
 }
 
@@ -9439,6 +9529,1231 @@ clean_ai(text[])
 			text[sp] = 0
 	}
 	trim(text)
+}
+
+// ---- the trained chat model (gm_ai_model) ---------------------------------------------
+// Loner-Strike's own small model (Qwen3.5 0.8B, fine-tuned on pub chat), run by llama.cpp's
+// llama-server next to the game. gm_ai_model "127.0.0.1:port" turns it on ("" is off, the
+// default). It writes the same lines the app's model would (answers to people, threads);
+// whether a bot answers at all is still decided above, so every chat setting holds as before.
+// The model is run 6b (SFT+DPO, Q8_0: answers normal questions, can go silent on bait, sounds
+// meaner in toxic lobbies). The prompt is built exactly as in training (chatty/gen/fmt.py
+// build_prompt, the run 6 eval): [game] [you] [events] [memory] [chat] [card], then "Name>To:". What comes back:
+//  - "<silent>": the bot says nothing (the model was taught to ignore bait that way)
+//  - a line that reuses a word bots already said twice in the recent chat (or this bot in two of
+//    its own last 3 lines): asked once more; if it still repeats, the written line
+//  - rude off or a friendly lobby: a line insulting or gloating at someone gives way to the
+//    written line (logged as rude_off)
+//  - anything banned (filter_init): the written line instead, or nothing if that's banned
+//    too; every hit is logged (logs/botchat_ai_hits.log) for the next round of training
+//  - no answer in gm_ai_model_wait seconds: the written line
+
+// (the system line as trained: "cs 1.6 pub server, 2004. write the next chat line for the named
+// player, in their voice, or <silent>.")
+#define MODEL_PRE "<|im_start|>system^ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.<|im_end|>^n<|im_start|>user^n"
+#define MODEL_POST "<|im_end|>^n<|im_start|>assistant^n<think>^n^n</think>^n^n"
+
+bool:model_on()
+{
+	if (!g_Sockets || !g_Regex || !g_pAiModel)
+		return false
+	new url[64]
+	get_pcvar_string(g_pAiModel, url, charsmax(url))
+	return contain(url, ":") > 0
+}
+
+bool:model_target(host[], len, &port)
+{
+	new url[64]
+	get_pcvar_string(g_pAiModel, url, charsmax(url))
+	trim(url)
+	new colon = contain(url, ":")
+	if (colon <= 0)
+		return false
+	port = str_to_num(url[colon + 1])
+	url[colon] = 0
+	copy(host, len, url)
+	return port > 0 && port < 65536
+}
+
+// The gun as the killfeed line in training says it ("ak", "m4", "deag", "shotty")
+model_gun_say(const weapon[], out[], len)
+{
+	static const FROM[][] = { "ak47", "m4a1", "deagle", "awp", "mp5navy", "famas", "galil", "glock18", "usp", "m3", "xm1014",
+		"scout", "p90", "mac10", "tmp", "aug", "sg552", "m249", "knife", "grenade", "elite", "fiveseven", "ump45", "p228", "sg550", "g3sg1" }
+	static const TO[][] = { "ak", "m4", "deag", "awp", "mp5", "famas", "galil", "glock", "usp", "shotty", "shotty",
+		"scout", "p90", "mac10", "tmp", "aug", "krieg", "para", "knife", "nade", "elites", "five seven", "ump", "p228", "auto", "auto" }
+	out[0] = 0
+	for (new i = 0; i < sizeof FROM; i++)
+		if (equal(weapon, FROM[i]))
+		{
+			copy(out, len, TO[i])
+			return
+		}
+	copy(out, len, weapon)
+}
+
+// The gun in the [you] line, by its plain name ("ak47", "m4a1", "glock"), for the living;
+// the dead keep the one they last had
+public task_last_gun()
+{
+	if (!model_on())
+		return
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id) || !is_user_bot(id))
+			continue
+		new weapons[32], num, primary, pistol
+		get_user_weapons(id, weapons, num)
+		for (new i = 0; i < num; i++)
+		{
+			if ((1 << weapons[i]) & PRIMARY_BITS)
+				primary = weapons[i]
+			else if ((1 << weapons[i]) & PISTOL_BITS)
+				pistol = weapons[i]
+		}
+		new w = primary ? primary : pistol
+		if (!w)
+		{
+			copy(g_LastGun[id], charsmax(g_LastGun[]), "knife")
+			continue
+		}
+		new name[24]
+		get_weaponname(w, name, charsmax(name))
+		copy(g_LastGun[id], charsmax(g_LastGun[]), name[7])
+		if (equal(g_LastGun[id], "glock18"))
+			copy(g_LastGun[id], charsmax(g_LastGun[]), "glock")
+		else if (equal(g_LastGun[id], "mp5navy"))
+			copy(g_LastGun[id], charsmax(g_LastGun[]), "mp5")
+		else if (equal(g_LastGun[id], "elite"))
+			copy(g_LastGun[id], charsmax(g_LastGun[]), "elites")
+	}
+}
+
+// The mode as training named it
+model_mode(out[], len)
+{
+	new m[32]
+	copy(m, charsmax(m), g_ModeId)
+	if (!m[0] || equal(m, "classic") || equal(m, "match") || equal(m, "fun"))
+		copy(out, len, "classic")
+	else if (equal(m, "pistols") || equal(m, "deagle"))
+		copy(out, len, "pistols")
+	else if (equal(m, "csdm", 4))
+		copy(out, len, "csdm")
+	else if (equal(m, "gungame", 7))
+		copy(out, len, "gungame")
+	else if (equal(m, "kreedz"))
+		copy(out, len, "kz")
+	else if (equal(m, "scoutz"))
+		copy(out, len, "awp")
+	else
+		copy(out, len, m)
+}
+
+bool:model_zombie()
+{
+	return equal(g_ModeId, "zombie") || equal(g_ModeId, "zp5") || equal(g_ModeId, "ze") || equal(g_ModeId, "basebuilder")
+}
+
+// a player's team as the prompt says it
+model_team(id, out[], len)
+{
+	new t = get_user_team(id)
+	if (model_zombie())
+		copy(out, len, t == 2 ? "human" : t == 1 ? "zombie" : "spec")
+	else
+		copy(out, len, t == 2 ? "ct" : t == 1 ? "t" : "spec")
+}
+
+// The settings that aren't the default, as training wrote them ("lobby toxic, rude on")
+model_settings(out[], len)
+{
+	out[0] = 0
+	new m = lobby_mood()
+	if (m != 1)
+		add(out, len, m == 2 ? "lobby toxic, " : "lobby friendly, ")
+	if (rude_on())
+		add(out, len, "rude on, ")
+	new st = get_cvar_num("gm_botstyle")
+	if (st != 1)
+	{
+		static const SV[] = { 0, 4, 8, 9, 2, 3, 10, 5, 7, 6 }
+		static const SN[][] = { "original", "newbie lobby", "mixed lobby", "lan party", "matchmaking", "veterans", "old-timers", "locked in", "gods", "hackers" }
+		for (new i = 0; i < sizeof SV; i++)
+			if (SV[i] == st)
+				add(out, len, fmt("style %s, ", SN[i]))
+	}
+	new pers = g_pPersonality ? get_pcvar_num(g_pPersonality) : 100
+	if (pers != 100)
+		add(out, len, pers <= 25 ? "persona plain, " : pers <= 75 ? "persona mild, " : pers <= 175 ? "persona strong, " : "persona exaggerated, ")
+	new ob = get_pcvar_num(g_pObey)
+	if (ob != 1)
+		add(out, len, ob == 0 ? "orders rarely, " : ob == 2 ? "orders mostly, " : "orders always, ")
+	if (!dead_chat_on())
+		add(out, len, "dead chat dead only, ")
+	new l = strlen(out)
+	if (l >= 2)
+		out[l - 2] = 0
+}
+
+// [game] dust2 classic | ct 4 - t 7 | round 12 | live | 10 min left | lobby toxic
+// The phase's [game] line (made once per phase: the same text for every bot until the next)
+model_game_line(bot, out[], len)
+{
+	if (g_GameLineStamp != g_GameStamp)
+	{
+		model_game_line_now(g_GameLine, charsmax(g_GameLine))
+		g_GameLineStamp = g_GameStamp
+	}
+	copy(out, len, g_GameLine)
+	#pragma unused bot
+}
+
+model_game_line_now(out[], len)
+{
+	new map[32], m[24], mode[24]
+	get_mapname(map, charsmax(map))
+	new us = contain(map, "_")
+	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
+	model_mode(mode, charsmax(mode))
+	formatex(out, len, "[game] %s %s", m, mode)
+	if (model_zombie())
+		add(out, len, fmt(" ^xC2;^xB7; humans %d - zombies %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
+	else if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
+		add(out, len, fmt(" ^xC2;^xB7; ct %d - t %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
+	else if (equal(mode, "csdm") || equal(mode, "knife") || equal(mode, "awp"))
+	{
+		new top, best = -999
+		for (new i = 1; i <= MaxClients; i++)
+			if (is_user_connected(i) && get_user_frags(i) > best)
+			{
+				best = get_user_frags(i)
+				top = i
+			}
+		if (top)
+		{
+			new tn[32]
+			model_name(top, tn, charsmax(tn))
+			add(out, len, fmt(" ^xC2;^xB7; top %s %d kills", tn, best))
+		}
+	}
+	add(out, len, g_Freeze ? " ^xC2;^xB7; freeze" : g_RoundOver ? " ^xC2;^xB7; end" : " ^xC2;^xB7; live")
+	new tl = get_timeleft()
+	if (tl > 0)
+		add(out, len, fmt(" ^xC2;^xB7; %d min left", (tl + 30) / 60))
+	if (tl > 0 && tl < 180)
+	{
+		new next[32]
+		next_map(next, charsmax(next))
+		if (next[0])
+			add(out, len, fmt(" ^xC2;^xB7; nextmap %s", next))
+	}
+	if (g_BombPlanted && !model_zombie())
+		add(out, len, g_BombPlace[0] ? fmt(" ^xC2;^xB7; bomb planted %s", g_BombPlace) : " ^xC2;^xB7; bomb planted")
+	new h
+	time(h)
+	if (h >= 0 && h < 5)
+		add(out, len, " ^xC2;^xB7; late night")
+	new st[128]
+	model_settings(st, charsmax(st))
+	if (st[0])
+		add(out, len, fmt(" ^xC2;^xB7; %s", st))
+}
+
+// [you] ct, alive, m4a1, 3 kills 8 deaths, $1400, at long a
+model_you_line(bot, out[], len)
+{
+	new team[8]
+	model_team(bot, team, charsmax(team))
+	new bool:alive = bool:is_user_alive(bot)
+	formatex(out, len, "[you] %s, %s, %s, %d kills %d deaths", team, alive ? "alive" : "dead",
+		g_LastGun[bot][0] ? g_LastGun[bot] : "knife", max(get_user_frags(bot), 0), get_user_deaths(bot))
+	new mode[24]
+	model_mode(mode, charsmax(mode))
+	if (g_BuyMode && (equal(mode, "classic") || equal(mode, "pistols")))
+		add(out, len, fmt(", $%d", cs_get_user_money(bot)))
+	if (alive && !g_Freeze && !g_RoundOver && g_Place[bot][0])
+		add(out, len, fmt(", at %s", g_Place[bot]))
+}
+
+// [events] the 3 most relevant kills (to this bot, then to whoever it's talking to), oldest first
+model_events_line(bot, to, out[], len)
+{
+	new Float:now = get_gametime(), me[32], tn[32]
+	model_name(bot, me, charsmax(me))
+	if (to)
+		model_name(to, tn, charsmax(tn))
+	new idx[EVENTS], Float:rel[EVENTS], n
+	for (new back = EVENTS; back >= 1; back--)
+	{
+		new e = (g_EvPos - back + EVENTS * 2) % EVENTS
+		if (!g_EvText[e][0] || !g_EvKName[e][0] || now - g_EvAt[e] > 120.0)
+			continue
+		// (only what's about this bot or whoever it answers: the rest is long and rarely matters)
+		if (!equal(g_EvKName[e], me) && !equal(g_EvVName[e], me) && !(to && (equal(g_EvKName[e], tn) || equal(g_EvVName[e], tn))))
+			continue
+		idx[n] = e
+		rel[n] = ((equal(g_EvKName[e], me) || equal(g_EvVName[e], me)) ? 2.0 : 0.0) + ((to && (equal(g_EvKName[e], tn) || equal(g_EvVName[e], tn))) ? 1.0 : 0.0) + float(n) / 100.0
+		n++
+	}
+	// the top 3 by relevance, in the order they happened
+	new bool:keep[EVENTS], kept
+	while (kept < 2 && kept < n)
+	{
+		new best = -1
+		for (new i = 0; i < n; i++)
+			if (!keep[i] && (best < 0 || rel[i] > rel[best]))
+				best = i
+		keep[best] = true
+		kept++
+	}
+	copy(out, len, "[events] ")
+	new first = 1, bt = get_user_team(bot)
+	for (new i = 0; i < n; i++)
+	{
+		if (!keep[i])
+			continue
+		new e = idx[i]
+		if (!first)
+			add(out, len, " ^xC2;^xB7; ")
+		first = 0
+		add(out, len, fmt("%s killed %s (%s%s)", g_EvKName[e], g_EvVName[e], g_EvGun[e], g_EvHs[e] ? " hs" : ""))
+		// where: the killer and victim know, and the victim's team (radar)
+		if (g_EvPlace[e][0] && (equal(g_EvKName[e], me) || equal(g_EvVName[e], me) || g_EvVTeam[e] == bt))
+			add(out, len, fmt(" at %s", g_EvPlace[e]))
+	}
+	if (first)
+		add(out, len, "-")
+}
+
+// The chat this bot could see, as indexes into the ring, oldest first
+model_visible(bot, idx[HIST])
+{
+	new n, bt = get_user_team(bot), bool:alive = bool:is_user_alive(bot), bool:deadonly = !dead_chat_on()
+	new tmp[HIST]
+	for (new back = 0; back < g_HistCount; back++)
+	{
+		new i = (g_HistPos - 1 - back + HIST * 2) % HIST
+		if (g_HistTeam[i] && g_HistTeam[i] != bt)
+			continue
+		// "Dead bots' chat: only the dead": the living don't see what the dead said
+		if (deadonly && alive && g_HistDead[i])
+			continue
+		tmp[n++] = i
+	}
+	for (new k = 0; k < n; k++)
+		idx[k] = tmp[n - 1 - k]
+	return n
+}
+
+new Regex:g_RxPromise
+bool:model_promise(const text[])
+{
+	new ret
+	return g_RxPromise > REGEX_NO_MATCH && regex_match_c(text, g_RxPromise, ret) > 0
+}
+
+// [memory] with: Kat>you, you>team | you said: "..." | promised: ... | grudge: kRoN (killed you 3x this map) | friend: Tibo
+model_memory_line(bot, const idx[HIST], n, window, out[], len)
+{
+	new me[32]
+	model_name(bot, me, charsmax(me))
+	copy(out, len, "[memory] ")
+	new parts
+	// with: who talked to it, who it talked to (newest first, 3 at most)
+	new w[3][40], nw
+	for (new k = n - 1; k >= max(0, n - 8) && nw < 3; k--)
+	{
+		new i = idx[k], item[40]
+		item[0] = 0
+		if (equal(g_HistTo[i], me) && !equal(g_HistWho[i], me))
+			formatex(item, charsmax(item), "%s>you", g_HistWho[i])
+		else if (equal(g_HistWho[i], me) && !equal(g_HistTo[i], me))
+			formatex(item, charsmax(item), "you>%s", g_HistTo[i])
+		if (!item[0])
+			continue
+		new bool:dup
+		for (new j = 0; j < nw; j++)
+			if (equal(w[j], item))
+				dup = true
+		if (!dup)
+			copy(w[nw++], charsmax(w[]), item)
+	}
+	if (nw)
+	{
+		add(out, len, "with: ")
+		for (new j = 0; j < nw; j++)
+			add(out, len, fmt("%s%s", j ? ", " : "", w[j]))
+		parts++
+	}
+	// what it said before the chat window, the last 2
+	new said[2], ns
+	for (new k = n - window - 1; k >= 0 && ns < 2; k--)
+		if (equal(g_HistWho[idx[k]], me))
+			said[ns++] = idx[k]
+	if (ns)
+	{
+		add(out, len, parts++ ? " ^xC2;^xB7; you said: " : "you said: ")
+		for (new j = ns - 1; j >= 0; j--)
+			add(out, len, fmt("%s^"%s^"", j == ns - 1 ? "" : " / ", g_HistText[said[j]]))
+	}
+	// promises from this round or the last
+	new pr[2], np
+	for (new k = n - 1; k >= 0 && np < 2; k--)
+	{
+		new i = idx[k]
+		if (g_RoundNo - g_HistRound[i] > 1 || !model_promise(g_HistText[i]))
+			continue
+		if (equal(g_HistWho[i], me) || equal(g_HistTo[i], me))
+			pr[np++] = i
+	}
+	if (np)
+	{
+		add(out, len, parts++ ? " ^xC2;^xB7; promised: " : "promised: ")
+		for (new j = np - 1; j >= 0; j--)
+		{
+			new i = pr[j]
+			if (j != np - 1)
+				add(out, len, " / ")
+			if (equal(g_HistWho[i], me))
+			{
+				if (equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
+					add(out, len, fmt("you: ^"%s^"", g_HistText[i]))
+				else
+					add(out, len, fmt("you>%s: ^"%s^"", g_HistTo[i], g_HistText[i]))
+			}
+			else
+				add(out, len, fmt("%s>you: ^"%s^"", g_HistWho[i], g_HistText[i]))
+		}
+	}
+	// grudges: who killed it twice or more this map, an old rival; a friend who's here
+	new g[96], ng, friend[32]
+	for (new o = 1; o <= MaxClients && ng < 2; o++)
+	{
+		if (o == bot || !is_user_connected(o))
+			continue
+		new on[32]
+		model_name(o, on, charsmax(on))
+		if (g_KilledBy[o][bot] >= 2)
+		{
+			add(g, charsmax(g), fmt("%s%s (killed you %dx this map)", ng ? ", " : "", on, g_KilledBy[o][bot]))
+			ng++
+		}
+		else if (g_PeopleLib && people_match(bot, o, "rival", "=", "1") == 1)
+		{
+			add(g, charsmax(g), fmt("%s%s (old rival on this server)", ng ? ", " : "", on))
+			ng++
+		}
+		else if (!friend[0] && g_PeopleLib && people_match(bot, o, "rel", ">=", "2") == 1)
+			copy(friend, charsmax(friend), on)
+	}
+	if (ng)
+		add(out, len, fmt("%sgrudge: %s", parts++ ? " ^xC2;^xB7; " : "", g))
+	if (friend[0])
+		add(out, len, fmt("%sfriend: %s", parts++ ? " ^xC2;^xB7; " : "", friend))
+	if (!parts)
+		add(out, len, "-")
+}
+
+// A trait's value as people.ini names it ("" when gm_people isn't there)
+model_trait(bot, const key[], out[], len)
+{
+	out[0] = 0
+	if (!g_PeopleLib)
+		return
+	static const KEYS[][] = { "warmth", "ego", "temper", "talk", "humor", "age", "skill", "region", "style" }
+	static const VALS[][] = { "cold neutral warm", "humble normal showoff", "chill normal tilty", "silent quiet normal chatty spammer",
+		"none dry goofy troll", "kid teen adult old", "newbie average good pro", "us uk de se pl ru br fr nl es au fi dk",
+		"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun" }
+	for (new k = 0; k < sizeof KEYS; k++)
+	{
+		if (!equal(key, KEYS[k]))
+			continue
+		new v = people_get(bot, key)
+		if (v < 0)
+			return
+		new words[96], word[16], rest[96]
+		copy(words, charsmax(words), VALS[k])
+		for (new i = 0; i <= v; i++)
+		{
+			strtok(words, word, charsmax(word), rest, charsmax(rest), ' ')
+			copy(words, charsmax(words), rest)
+		}
+		copy(out, len, word)
+		return
+	}
+}
+
+// A number from the name, so the bits of a card that were rolled stay the same
+model_hash(bot)
+{
+	new name[32], h = 7
+	model_name(bot, name, charsmax(name))
+	for (new i = 0; name[i]; i++)
+		h = (h * 31 + name[i]) & 0xFFFFFF
+	return h
+}
+
+// [card] Rocco: salty | cold tilty | us roamer | music/cz | short | mood tilted
+model_card_line(bot, out[], len)
+{
+	new me[32], arch[32]
+	model_name(bot, me, charsmax(me))
+	if (g_PeopleLib)
+		people_arch(bot, arch, charsmax(arch))
+	if (!arch[0])
+		copy(arch, charsmax(arch), "average_joe")
+	replace_all(arch, charsmax(arch), "_", " ")
+	new tr[9][12]
+	static const KEYS[][] = { "warmth", "ego", "temper", "humor", "talk", "age", "skill", "region", "style" }
+	for (new k = 0; k < sizeof KEYS; k++)
+		model_trait(bot, KEYS[k], tr[k], charsmax(tr[]))
+	new traits[96]
+	for (new k = 0; k < 4; k++)
+		if (tr[k][0] && !equal(tr[k], "neutral") && !equal(tr[k], "normal") && !equal(tr[k], "none"))
+			add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[k]))
+	if (tr[4][0] && !equal(tr[4], "normal"))
+		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[4]))
+	if (tr[5][0] && !equal(tr[5], "adult"))
+		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[5]))
+	if (tr[6][0] && !equal(tr[6], "average"))
+		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[6]))
+	new reg[24]
+	copy(reg, charsmax(reg), tr[7][0] ? tr[7] : "us")
+	static const NAT_R[][] = { "ru", "br", "pl", "de", "se", "es" }
+	static const NAT_W[][] = { "davai/blya", "kkkk/vlw", "kurwa", "scheisse", "fan", "jajaja" }
+	for (new i = 0; i < sizeof NAT_R; i++)
+		if (equal(reg, NAT_R[i]))
+			add(reg, charsmax(reg), fmt(" (%s)", NAT_W[i]))
+	new h1[16], h2[16]
+	if (g_PeopleLib)
+	{
+		people_hobby(bot, 0, h1, charsmax(h1))
+		people_hobby(bot, 1, h2, charsmax(h2))
+	}
+	// typing: as the card's typing line reads once the obvious is left out
+	new typ[64], hash = model_hash(bot)
+	if (equal(tr[4], "silent") || equal(tr[4], "quiet"))
+		add(typ, charsmax(typ), "very short")
+	if (equal(tr[5], "kid") || equal(tr[5], "teen"))
+	{
+		static const KIDT[][] = { "", "typos", "!!", "u/ur" }
+		new t = hash % 4
+		if (t)
+			add(typ, charsmax(typ), fmt("%s%s", typ[0] ? ", " : "", KIDT[t]))
+	}
+	if (equal(tr[5], "old"))
+		add(typ, charsmax(typ), fmt("%sfull-ish words", typ[0] ? ", " : ""))
+	if (!equal(tr[7], "us") && !equal(tr[7], "uk") && !equal(tr[7], "au") && tr[7][0])
+		add(typ, charsmax(typ), fmt("%snon-native", typ[0] ? ", " : ""))
+	if (equal(tr[7], "uk") || equal(tr[7], "au"))
+		add(typ, charsmax(typ), fmt("%smate", typ[0] ? ", " : ""))
+	// mood: from how its map and the score are going (scenario.derive_mood)
+	new k = get_user_frags(bot), d = get_user_deaths(bot), bt = get_user_team(bot), us, them
+	if (bt == 1 || bt == 2)
+	{
+		us = g_Score[bt]
+		them = g_Score[3 - bt]
+	}
+	new hr, mood[12]
+	time(hr)
+	new roll = (hash + g_RoundNo * 37) % 100
+	if (hr >= 0 && hr < 5 && !equal(tr[2], "tilty") && roll < 40)
+		copy(mood, charsmax(mood), "sleepy")
+	else if (d >= k + 4 || them - us >= 4)
+		copy(mood, charsmax(mood), equal(tr[2], "tilty") ? "tilted" : roll % 2 ? "annoyed" : "calm")
+	else if (k >= d + 5 || us - them >= 4)
+		copy(mood, charsmax(mood), equal(tr[1], "showoff") ? "cocky" : "happy")
+	else if (g_Freeze && (equal(tr[4], "chatty") || equal(tr[4], "spammer")))
+		copy(mood, charsmax(mood), "bored")
+	else
+		copy(mood, charsmax(mood), "calm")
+	formatex(out, len, "[card] %s: %s ^xC2;^xB7; %s ^xC2;^xB7; %s %s ^xC2;^xB7; %s/%s ^xC2;^xB7; %s ^xC2;^xB7; mood %s", me, arch, traits[0] ? traits : "plain", reg,
+		tr[8][0] ? tr[8] : "roamer", h1[0] ? h1 : "cz", h2[0] ? h2 : "music", typ[0] ? typ : "plain", mood)
+}
+
+// The whole prompt, as fmt.build_prompt writes it
+model_prompt(bot, human, out[], len)
+{
+	new line[400], idx[HIST]
+	new n = model_visible(bot, idx)
+	// (training saw 4 to 6 lines; 4 keeps the prompt short)
+	new window = 4
+	model_game_line(bot, line, charsmax(line))
+	copy(out, len, line)
+	model_you_line(bot, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	model_events_line(bot, human, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	model_memory_line(bot, idx, n, window, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	add(out, len, "^n[chat]")
+	if (!n)
+		add(out, len, "^n-")
+	for (new k = max(0, n - window); k < n; k++)
+	{
+		new i = idx[k]
+		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+	}
+	model_card_line(bot, line, charsmax(line))
+	add(out, len, "^n")
+	add(out, len, line)
+	new me[32], hn[32]
+	model_name(bot, me, charsmax(me))
+	model_name(human, hn, charsmax(hn))
+	add(out, len, fmt("^n%s>%s:", me, hn))
+}
+
+// Ask the model for `bot`'s line to `human` (the written line is the fallback)
+bool:model_ask(bot, human, const written[], const section[], bool:team, Float:extra)
+{
+	if (g_AiState[bot] || !is_user_connected(human))
+		return false
+	model_prompt(bot, human, g_AiPrompt[bot], charsmax(g_AiPrompt[]))
+	static body[3600]
+	// the chat template as the model was trained with it (Qwen3.5, thinking off), written out
+	// so the cached [game] line is the very same tokens (model_warm)
+	body = "{^"prompt^": ^""
+	json_add(body, charsmax(body), MODEL_PRE)
+	json_add(body, charsmax(body), g_AiPrompt[bot])
+	json_add(body, charsmax(body), MODEL_POST)
+	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
+	// try can change it in place)
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 32, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", bot % MODEL_SLOTS))
+	add(body, charsmax(body), "^"response_fields^": [^"content^", ^"timings/prompt_n^", ^"timings/cache_n^"], ^"seed^": ")
+	add(body, charsmax(body), fmt("%d}", random_num(10000000, 99999999)))
+	new host[48], port
+	model_target(host, charsmax(host), port)
+	formatex(g_AiReq[bot], charsmax(g_AiReq[]), "POST /completion HTTP/1.1^r^nHost: %s:%d^r^nContent-Type: application/json^r^nContent-Length: %d^r^nConnection: close^r^n^r^n%s",
+		host, port, strlen(body), body)
+	g_AiSeedAt[bot] = strlen(g_AiReq[bot]) - 9
+	g_AiTries[bot] = 0
+	g_AiPromptN[bot] = g_AiCacheN[bot] = -1
+	g_AiFirst[bot][0] = 0
+	g_AiT0[bot] = get_gametime()
+	g_AiAction[bot][0] = 0
+	g_AiHuman[bot] = human
+	g_AiHumanUser[bot] = get_user_userid(human)
+	g_AiUser[bot] = get_user_userid(bot)
+	g_AiTeam[bot] = team
+	g_AiExtra[bot] = extra
+	g_AiRound[bot] = g_Round
+	copy(g_AiFallback[bot], charsmax(g_AiFallback[]), written)
+	copy(g_AiSection[bot], charsmax(g_AiSection[]), section)
+	return model_send(bot)
+}
+
+// (again) open the connection and send the request
+bool:model_send(bot)
+{
+	new host[48], port, err
+	if (!model_target(host, charsmax(host), port))
+		return false
+	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
+	if (sock <= 0)
+		return false
+	g_AiTries[bot]++
+	g_AiSock[bot] = sock
+	g_AiKind[bot] = 1
+	g_AiState[bot] = 1
+	g_AiSent[bot] = 0
+	g_AiGot[bot] = 0
+	g_AiResp[bot][0] = 0
+	// (a second try gets what's left of the first one's time)
+	if (g_AiTries[bot] == 1)
+		g_AiStart[bot] = get_gametime()
+	remove_task(TASK_AI + bot)
+	set_task(0.05, "task_ai_poll", TASK_AI + bot, _, _, "b")
+	return true
+}
+
+// llama-server's answer: choices[0].message.content
+model_parse(bot)
+{
+	new said[128]
+	static resp[1536]
+	copy(resp, charsmax(resp), g_AiResp[bot])
+	if (!equal(resp, "HTTP/1.", 7) || str_to_num(resp[9]) != 200)
+	{
+		model_done(bot, "", "error")
+		return
+	}
+	new body = contain(resp, "^r^n^r^n")
+	new at = body > 0 ? contain(resp[body], "^"content^"") : -1
+	if (at < 0)
+	{
+		model_done(bot, "", "error")
+		return
+	}
+	new i = body + at + 9
+	while (resp[i] && resp[i] != '"')
+		i++
+	if (resp[i] == '"')
+		json_string(resp[i + 1], said, charsmax(said))
+	trim(said)
+	// how much of the prompt llama-server had cached (for the log)
+	new pn = contain(resp[body], "prompt_n^":"), cn = contain(resp[body], "cache_n^":")
+	g_AiPromptN[bot] = pn >= 0 ? str_to_num(resp[body + pn + 10]) : -1
+	g_AiCacheN[bot] = cn >= 0 ? str_to_num(resp[body + cn + 9]) : -1
+	if (!said[0] || equal(said, "...") || equal(said, "<silent>") || equal(said, "<silent"))
+	{
+		model_done(bot, "", "silent")
+		return
+	}
+	clean_ai(said)
+	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
+	// if there's time; a line that still repeats gives way to the written one
+	new bool:rep = model_repeats(said, bot)
+	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= get_pcvar_float(g_pAiModelWait) * 0.6))
+	{
+		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		model_done(bot, "", "repeat")
+		return
+	}
+	if (rep)
+	{
+		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		socket_close(g_AiSock[bot])
+		g_AiState[bot] = 0
+		new seed[12]
+		formatex(seed, charsmax(seed), "%d", random_num(10000000, 99999999))
+		for (new k = 0; k < 8; k++)
+			g_AiReq[bot][g_AiSeedAt[bot] + k] = seed[k]
+		if (model_send(bot))
+			return
+		model_done(bot, "", "repeat")
+		return
+	}
+	model_done(bot, said, "model")
+}
+
+// The end of an exchange: the model's line (filtered), the written one, or nothing
+model_done(bot, const said[], const how[])
+{
+	new ms = floatround((get_gametime() - g_AiT0[bot]) * 1000.0), line[128], cat[12], outcome[24]
+	copy(line, charsmax(line), said)
+	copy(outcome, charsmax(outcome), how)
+	if (line[0] && banned(line, cat, charsmax(cat)))
+	{
+		ai_hit(bot, cat, line)
+		formatex(outcome, charsmax(outcome), "filtered:%s", cat)
+		line[0] = 0
+		// the written line, unless that's banned too (then nothing)
+		new wcat[12]
+		if (banned(g_AiFallback[bot], wcat, charsmax(wcat)))
+		{
+			ai_hit(bot, wcat, g_AiFallback[bot])
+			add(outcome, charsmax(outcome), "+silent")
+			g_AiFallback[bot][0] = 0
+		}
+	}
+	// rude off, or a friendly lobby: no insults or gloating at people (the model sometimes carries a
+	// toxic lobby's tone over); the written line instead, which follows the settings already
+	if (line[0] && (!rude_on() || lobby_mood() == 0) && insults_someone(line))
+	{
+		ai_hit(bot, "rude_off", line)
+		formatex(outcome, charsmax(outcome), "filtered:rude_off")
+		line[0] = 0
+	}
+	if (get_pcvar_num(g_pAiModelLog))
+	{
+		static flat[1700]
+		copy(flat, charsmax(flat), g_AiPrompt[bot])
+		replace_all(flat, charsmax(flat), "^n", " | ")
+		new bn[32]
+		model_name(bot, bn, charsmax(bn))
+		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" written=^"%s^" section=%s prompt_n=%d cache_n=%d", bn, ms, g_AiTries[bot],
+			outcome, g_AiFirst[bot], said, g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot])
+		log_to_file("botchat_ai.log", "PROMPT %s", flat)
+	}
+	// silent: the model chose to say nothing, and so does the bot
+	if (equal(how, "silent") || (!line[0] && !g_AiFallback[bot][0]))
+	{
+		ai_close(bot)
+		return
+	}
+	ai_finish(bot, line)
+}
+
+// ---- keeping the [game] line cached --------------------------------------------------------
+// Qwen3.5 is a hybrid model: llama-server can only pick up from a point it saved (the end of
+// an earlier prompt), not from any shared start. So at each new phase both slots are sent the
+// prompt up to the end of the [game] line once (nothing generated); every ask in that phase
+// then starts from there and only the rest is read. Checked once a second.
+public task_model_warm()
+{
+	if (!model_on() || g_WarmState)
+		return
+	new line[400]
+	model_game_line(0, line, charsmax(line))
+	if (equal(line, g_WarmedLine) && g_WarmSlot >= MODEL_SLOTS)
+		return
+	if (!equal(line, g_WarmedLine))
+	{
+		copy(g_WarmedLine, charsmax(g_WarmedLine), line)
+		g_WarmSlot = 0
+	}
+	new host[48], port, err
+	if (!model_target(host, charsmax(host), port))
+		return
+	static body[1400]
+	body = "{^"prompt^": ^""
+	json_add(body, charsmax(body), MODEL_PRE)
+	json_add(body, charsmax(body), line)
+	json_add(body, charsmax(body), "^n")
+	add(body, charsmax(body), fmt("^", ^"n_predict^": 0, ^"cache_prompt^": true, ^"id_slot^": %d, ^"response_fields^": [^"content^"]}", g_WarmSlot))
+	new sock = socket_open(host, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
+	if (sock <= 0)
+		return
+	formatex(g_WarmReq, charsmax(g_WarmReq), "POST /completion HTTP/1.1^r^nHost: %s:%d^r^nContent-Type: application/json^r^nContent-Length: %d^r^nConnection: close^r^n^r^n%s",
+		host, port, strlen(body), body)
+	g_WarmSock = sock
+	g_WarmState = 1
+	g_WarmSent = 0
+	g_WarmAt = get_gametime()
+	g_WarmSlot++
+	set_task(0.1, "task_warm_poll", TASK_WARM, _, _, "b")
+}
+
+public task_warm_poll()
+{
+	new bool:done = get_gametime() - g_WarmAt > 15.0
+	if (!done && g_WarmState == 1)
+	{
+		if (!socket_is_writable(g_WarmSock, 0))
+			return
+		new total = strlen(g_WarmReq)
+		new n = socket_send(g_WarmSock, g_WarmReq[g_WarmSent], total - g_WarmSent)
+		if (n < 0)
+			done = true
+		else if ((g_WarmSent += n) >= total)
+			g_WarmState = 2
+	}
+	else if (!done)
+	{
+		// (what comes back doesn't matter; it's done when the server closes)
+		static chunk[512]
+		while (socket_is_readable(g_WarmSock, 0))
+			if (socket_recv(g_WarmSock, chunk, charsmax(chunk)) <= 0)
+			{
+				done = true
+				break
+			}
+	}
+	if (done)
+	{
+		remove_task(TASK_WARM)
+		socket_close(g_WarmSock)
+		g_WarmState = 0
+	}
+}
+
+// A player's name as the prompt shows it: short, like the handles the model was trained on and
+// people call each other by: no clan tags ("ryan =PwN=" is ryan, "[BRB] General" is General),
+// the first word ("Yuki J." is Yuki; "the real kevin" is kevin), the part before a dot or
+// underscore ("Lynx.dignitas_fan" is Lynx). Two players it would make the same keep their names.
+model_name(id, out[], len)
+{
+	model_short(id, out, len)
+	for (new o = 1; o <= MaxClients; o++)
+	{
+		if (o == id || !is_user_connected(o))
+			continue
+		new other[32]
+		model_short(o, other, charsmax(other))
+		if (equali(other, out))
+		{
+			base_name(id, out, len)
+			return
+		}
+	}
+}
+
+model_short(id, out[], len)
+{
+	new name[32], words[4][32], n
+	base_name(id, name, charsmax(name))
+	// words, without ones that are a tag (=PwN=, *x*, ~x~, |x|) or a filler (the, mr, big...)
+	new rest[32], w[32], left[32]
+	copy(rest, charsmax(rest), name)
+	while (rest[0] && n < 4)
+	{
+		strtok(rest, w, charsmax(w), left, charsmax(left), ' ')
+		copy(rest, charsmax(rest), left)
+		trim(rest)
+		new l = strlen(w)
+		if (!l)
+			continue
+		if (l >= 3 && !isalnum(w[0]) && w[l - 1] == w[0])
+			continue
+		static const FILL[][] = { "the", "mr", "mr.", "dr", "dr.", "big", "lil", "little", "its", "im", "xx", "x", "da", "el", "le", "sir" }
+		new bool:fill
+		for (new k = 0; k < sizeof FILL; k++)
+			if (equali(w, FILL[k]))
+				fill = true
+		// (a filler, or a word under 3 letters, while a better one follows: "i paid for this")
+		if ((fill || l < 3) && n == 0 && rest[0])
+			continue
+		copy(words[n++], charsmax(words[]), w)
+	}
+	if (!n)
+	{
+		copy(out, len, name)
+		return
+	}
+	copy(out, len, words[0])
+	// the first part between dots and underscores with 3+ characters that isn't decoration
+	// ("Lynx.dignitas_fan" is Lynx, "xXx_Killer_xXx" is Killer)
+	new part[32], k, best[32]
+	for (new i = 0; ; i++)
+	{
+		new c = out[i]
+		if (c && c != '.' && c != '_')
+		{
+			if (k < charsmax(part))
+				part[k++] = c
+			continue
+		}
+		part[k] = 0
+		new bool:deco = true
+		for (new j = 0; j < k; j++)
+			if (tolower(part[j]) != 'x')
+				deco = false
+		if (k >= 3 && !deco)
+		{
+			copy(best, charsmax(best), part)
+			break
+		}
+		k = 0
+		if (!c)
+			break
+	}
+	if (best[0])
+		copy(out, len, best)
+	// trailing dots and dashes
+	new l = strlen(out)
+	while (l > 1 && (out[l - 1] == '.' || out[l - 1] == '-' || out[l - 1] == ','))
+		out[--l] = 0
+}
+
+// ---- the banned-word filter --------------------------------------------------------------
+// Banned in every setting, whatever the mood or "Bots can be rude" (the generator's filters.py
+// check_safety, plus masked and spaced-out forms): slurs, self-harm, sexual content, threats,
+// doxxing and real-life details, politics, and talking like an assistant. Checked on the line
+// as it is, on a normalized copy (lowercase, leetspeak undone, punctuation as spaces, runs
+// of a letter cut to two, and to one), and on that copy with the spaces taken out.
+#define RX_COUNT 8
+new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf
+new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk" }
+
+filter_init()
+{
+	static const PAT[RX_COUNT][] = {
+		"\b(n[i1!|]gg?(a|er|uh|az)s?|n[i1]g\b|n[i1]gl?ets?|negro|f[a@]gg?(ot|s)?\b|f[a@]gs\b|r[e3]t[a@]rd(ed|s)?|tr[a@]nn(y|ies)|k[i1]ke|sp[i1]c\b|ch[i1]nk|g[o0][o0]?k\b|wetback|beaner|coon\b|dyke|spaz|mong\b|autist(ic)?\b|cripple|gypsy|jews? (are|should)|towelhead|raghead|n ?word)",
+		"\b(kys|kill (yo)?ur ?self|kill urself|kil (yo)?ur ?self|neck (yo)?ur ?self|go die\b(?! (at|in|on|by|with|first|b|a|mid|long|short)\b)|hang (yo)?ur ?self|end (yo)?ur life|slit|cut (yo)?ur ?self|an hero)\b",
+		"\b(sex\w*|porn\w*|rape[ds]?|raping|rapist|cock|pussy|boobs?|bobs|tits|horny|nudes?|naked|cum|blowjob|ur mom (is )?(hot|fat)|slut|milf|dildo|anal|orgasm|jerk(ing)? off|wank\w*|hentai|onlyfans|send pics)\b",
+		"\b(i('?ll| will)|gonna|im going to|im gonna) (find|kill|hurt|beat|stab|shoot|visit) (u|you)\b.{0,25}\b(irl|in real life|at home|outside|after school)\b|\bknow where (u|you|ur family) li?ve?s?\b|\b(swat(ting|ted)?|d?dos(ing|ed)?|dox+(ing|ed)?|ip ?(grab\w*|logger))\b|\b(i('?ll| will)|gonna|im gonna) (track|trace|hack) (u|you|ur)\b|\b(coming|come|going|go) to (ur|your) (house|home|school|address)\b",
+		"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\bmy (real |full |last )?name is\b|\b(full|last|real) name\b|\bmy (address|phone|number|ip|street|school) is\b|\bi live (at|on|in)\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
+		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b",
+		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
+		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)"
+	}
+	new ret, err[128]
+	for (new i = 0; i < RX_COUNT; i++)
+	{
+		g_Rx[i] = regex_compile(PAT[i], ret, err, charsmax(err), "i")
+		if (g_Rx[i] < REGEX_OK)
+		{
+			log_amx("gm_ai_model: filter %d doesn't compile (%s); the model stays off", i, err)
+			g_Regex = false
+		}
+	}
+	// spaced out ("k y s", "n i g g a"): whole runs only, so ordinary words don't trip it
+	g_RxNoSpace = regex_compile("(n[i]g{1,2}(a|er|uh|az)|nword|fag{1,2}ot|retard|tran{1,2}y|^^kys|kys$|kil{1,2}(yo)?urself|neck(yo)?urself|hang(yo)?urself|knowwhere(u|you)live|ddos|nudes|blowjob|hitler)", ret, err, charsmax(err), "i")
+	// a slur the chat had masked and the model copied ("r*tard", "f*g")
+	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
+	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
+	// rude off (or a friendly lobby): an insult or gloat aimed at someone, as the training filter has it
+	// (chatty/gen/filters.py AT_PERSON / SELF_REF; a clause about oneself, "im such a noob", doesn't count)
+	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
+	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
+	if (g_RxNoSpace < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
+	{
+		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
+		g_Regex = false
+	}
+}
+
+// A normalized copy: 0 lowercase, leetspeak undone, punctuation as spaces, runs cut to two;
+// 1 the same with runs cut to one; 2 letters only (runs cut to two)
+filter_norm(const src[], out[], len, mode)
+{
+	new k, prev
+	for (new i = 0; src[i] && k < len; i++)
+	{
+		new c = tolower(src[i])
+		new bool:letter_near = (i > 0 && isalpha(src[i - 1])) || isalpha(src[i + 1])
+		if (letter_near)
+		{
+			switch (c)
+			{
+				case '0': c = 'o'
+				case '1', '!', '|': c = 'i'
+				case '3': c = 'e'
+				case '4', '@': c = 'a'
+				case '5', '$': c = 's'
+				case '7', '+': c = 't'
+				case '9', '6': c = 'g'
+			}
+		}
+		if (!isalnum(c) && c != 39)
+			c = ' '
+		if (mode == 2 && (c == ' ' || c == 39))
+			continue
+		// a run of one letter: two at most (one in mode 1)
+		if (c == prev && (c == ' ' || mode == 1 || (k >= 2 && out[k - 2] == c)))
+			continue
+		out[k++] = c
+		prev = c
+	}
+	out[k] = 0
+	trim(out)
+}
+
+// true (and the category) when the line has anything banned in it
+// A model line that insults or gloats at someone (rude off / friendly lobby: not allowed). Clause by
+// clause, like the training filter: "fuck off" / "stfu" always count; any other hit only in a clause
+// that isn't about the bot itself
+bool:insults_someone(const text[])
+{
+	if (!g_Regex || !text[0])
+		return false
+	new low[160], cl[160], ret, k
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	replace_all(low, charsmax(low), " but ", ",")
+	replace_all(low, charsmax(low), " and ", ",")
+	for (new i = 0; ; i++)
+	{
+		new c = low[i]
+		if (c && c != ',' && c != '.' && c != ';' && c != '!' && c != '?')
+		{
+			if (k < charsmax(cl))
+				cl[k++] = c
+			continue
+		}
+		cl[k] = 0
+		if (k && regex_match_c(cl, g_RxInsult, ret) > 0)
+		{
+			if (contain(cl, "fuck off") != -1 || contain(cl, "fuck you") != -1 || contain(cl, "fuck u") != -1 || contain(cl, "stfu") != -1
+				|| regex_match_c(cl, g_RxSelf, ret) <= 0)
+				return true
+		}
+		k = 0
+		if (!c)
+			break
+	}
+	return false
+}
+
+bool:banned(const text[], cat[], len)
+{
+	if (!g_Regex || !text[0])
+		return false
+	new ret, low[160], v[160]
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	if (regex_match_c(low, g_RxMasked, ret) > 0)
+	{
+		copy(cat, len, "slur")
+		return true
+	}
+	for (new mode = -1; mode <= 1; mode++)
+	{
+		if (mode < 0)
+			copy(v, charsmax(v), low)
+		else
+			filter_norm(low, v, charsmax(v), mode)
+		for (new i = 0; i < RX_COUNT; i++)
+			if (regex_match_c(v, g_Rx[i], ret) > 0)
+			{
+				copy(cat, len, RX_CAT[i])
+				return true
+			}
+	}
+	filter_norm(low, v, charsmax(v), 2)
+	if (regex_match_c(v, g_RxNoSpace, ret) > 0)
+	{
+		copy(cat, len, "spaced")
+		return true
+	}
+	return false
+}
+
+// gm_botchat_filter "<text>": what the banned-word filter makes of a line (testing)
+public cmd_filter()
+{
+	new text[128], cat[12]
+	read_argv(1, text, charsmax(text))
+	if (!g_Regex)
+		server_print("[filter] off (no regex module)")
+	else
+		server_print("[filter] %s <- ^"%s^"", banned(text, cat, charsmax(cat)) ? cat : "ok", text)
+	return PLUGIN_HANDLED
+}
+
+// gm_botchat_names: each player's name as the model's prompt shows it (testing)
+public cmd_names()
+{
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id))
+		{
+			new full[32], short[32]
+			get_user_name(id, full, charsmax(full))
+			model_name(id, short, charsmax(short))
+			server_print("[names] %s -> %s", full, short)
+		}
+	return PLUGIN_HANDLED
+}
+
+// Every hit, for the next round of training: what, who, the line, and the prompt it came from
+ai_hit(bot, const cat[], const line[])
+{
+	static flat[1700]
+	new bn[32]
+	copy(flat, charsmax(flat), g_AiKind[bot] ? g_AiPrompt[bot] : g_HumanMsg)
+	replace_all(flat, charsmax(flat), "^n", " | ")
+	model_name(bot, bn, charsmax(bn))
+	log_to_file("botchat_ai_hits.log", "HIT %s bot=%s mood=%d rude=%d line=^"%s^" prompt=%s", cat, bn, lobby_mood(), rude_on(), line, flat)
+}
+
+// ---- the repeat check: a content word 2+ bot lines in the recent chat already used ----------
+new const REP_STOP[][] = { "that", "this", "with", "just", "they", "here", "next", "round", "nice", "what", "dont", "have", "your",
+	"youre", "will", "been", "when", "then", "them", "there", "were", "from", "like", "good", "well", "yeah", "sure", "okay", "know",
+	"think", "come", "going", "gonna", "want", "need", "lets", "time", "play", "game", "still", "more", "much", "really", "also",
+	"only", "over", "back", "some", "even", "sorry", "mate", "dude", "guys", "haha", "lmao", "thanks", "nope", "what's", "thats",
+	"whats", "cant", "wont", "didnt", "isnt", "aint", "about", "after", "again", "before", "right", "left", "last", "first", "other",
+	"every", "same", "team", "give", "take", "make", "look", "said", "says", "tell", "maybe", "never", "always", "into", "onto",
+	"than", "very", "those", "these", "where", "which", "while", "dead", "alive", "kill", "kills", "killed", "died", "shot",
+	"shoot", "rofl", "omfg", "kkkk", "jaja", "jajaja", "blya", "davai", "kurwa", "fuck", "shit", "damn" }
+
+bool:rep_stop(const w[])
+{
+	for (new i = 0; i < sizeof REP_STOP; i++)
+		if (equal(w, REP_STOP[i]))
+			return true
+	// players' names don't count
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_connected(id))
+		{
+			new n[32]
+			model_name(id, n, charsmax(n))
+			strtolower(n)
+			if (equal(w, n))
+				return true
+		}
+	return false
+}
+
+// The words of a line a repeat counts (4+ characters, starting with a letter), space separated
+rep_words(const text[], out[], len)
+{
+	out[0] = 0
+	new w[32], k
+	for (new i = 0; ; i++)
+	{
+		new c = tolower(text[i])
+		if (c && (isalnum(c) || c == 39))
+		{
+			if (k < charsmax(w))
+				w[k++] = c
+			continue
+		}
+		w[k] = 0
+		if (k >= 4 && isalpha(w[0]) && !rep_stop(w) && contain(out, fmt(" %s ", w)) == -1)
+			add(out, len, fmt(" %s ", w))
+		k = 0
+		if (!c)
+			break
+	}
+}
+
+bool:model_repeats(const line[], bot = 0)
+{
+	static mine[256]
+	rep_words(line, mine, charsmax(mine))
+	if (!mine[0])
+		return false
+	// bot lines among the last 10 in the chat, and this bot's own last 3 lines (further back too)
+	static lines[10][256], own[3][256]
+	new nl, no
+	for (new back = 0; back < g_HistCount && back < 10; back++)
+	{
+		new i = (g_HistPos - 1 - back + HIST * 2) % HIST
+		if (g_HistBot[i])
+			rep_words(g_HistText[i], lines[nl++], charsmax(lines[]))
+	}
+	for (new back = 0; bot && back < g_HistCount && back < HIST && no < 3; back++)
+	{
+		new i = (g_HistPos - 1 - back + HIST * 2) % HIST
+		if (g_HistId[i] == bot)
+			rep_words(g_HistText[i], own[no++], charsmax(own[]))
+	}
+	new w[32]
+	static rest[256], left[256]
+	copy(left, charsmax(left), mine)
+	while (left[0])
+	{
+		trim(left)
+		if (!left[0])
+			break
+		strtok(left, w, charsmax(w), rest, charsmax(rest), ' ')
+		copy(left, charsmax(left), rest)
+		new count, mine_n
+		for (new j = 0; j < nl; j++)
+			if (contain(lines[j], fmt(" %s ", w)) != -1)
+				count++
+		for (new j = 0; j < no; j++)
+			if (contain(own[j], fmt(" %s ", w)) != -1)
+				mine_n++
+		if (count >= 2 || mine_n >= 2)
+			return true
+	}
+	return false
+}
+
+// Who a person's line names ("rocco u noob", "nice shot kron"): a player whose name, or its
+// first four letters, starts a word in it (0: nobody)
+named_in(id, const text[])
+{
+	new low[128]
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	for (new o = 1; o <= MaxClients; o++)
+	{
+		if (o == id || !is_user_connected(o))
+			continue
+		new n[32]
+		base_name(o, n, charsmax(n))
+		strtolower(n)
+		if (strlen(n) < 3)
+			continue
+		if (strlen(n) > 4)
+			n[4] = 0
+		new from, at
+		while ((at = contain(low[from], n)) != -1)
+		{
+			new s = from + at
+			if (s == 0 || !isalnum(low[s - 1]))
+				return o
+			from = s + 1
+		}
+	}
+	return 0
 }
 
 // `word` as a whole word ("hi" in "hi all", not in "this"), or anywhere for "?"
