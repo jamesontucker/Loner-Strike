@@ -5651,7 +5651,8 @@ new const MODE_PREFIXES[][][] =
 	{ "ze",          "ze_" },
 	{ "hns",         "hns_ hide_ hide" },
 	{ "deathrun",    "deathrun_ dr_" },
-	{ "fun",         "fun_ jail_" },
+	{ "fun",         "fun_" },
+	{ "jailbreak",   "jail_ jb_" },
 	{ "kreedz",      "kz_ bkz_ xc_ kzm_" },
 	{ "surf",        "surf_" },
 	{ "soccerjam",   "soccerjam sj_" },
@@ -5695,7 +5696,7 @@ bool:also_fits(a, const map[])
 }
 
 // Modes that only work on maps made for them: never offered on an everyday map
-new const MAP_MODES[][] = { "kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "fun" }
+new const MAP_MODES[][] = { "kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "fun", "jailbreak" }
 // Modes with a look of their own: their maps aren't everyday maps for other modes
 new const THEMED_MODES[][] = { "zombie", "zp5", "ze", "hns", "paintball" }
 
