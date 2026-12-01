@@ -218,7 +218,7 @@ pub fn check(a: &Ask, known_setting: &dyn Fn(&str, &str) -> bool) -> Verdict {
 const CONSOLE_NEVER: &[&str] = &[
     "exec", "alias", "writecfg", "cfg", "unbind", "bind", "quit", "exit", "sv_downloadurl", "sv_allowupload", "sv_allowdownload", "log", "developer",
     "meta", "amxx", "amx_rcon", "amx_cvar", "amx_cfg", "amx_addadmin", "amx_reloadadmins", "amx_execall", "amx_exec", "amx_execteam", "amx_pausecfg", "amx_on", "amx_off",
-    "amx_plugincmd", "gm_crash", "gm_fastdl", "gm_ai_url", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
+    "amx_plugincmd", "gm_crash", "gm_fastdl", "gm_ai_url", "gm_ai_model", "mapchangecfgfile", "motd_write", "ls_list", "setinfo", "localinfo", "motdfile", "mapcyclefile", "servercfgfile", "lservercfgfile", "bannedcfgfile", "listipcfgfile",
 ];
 /// What a Moderator types: talk, look, kick, ban and mute for up to 7 days, change the map
 /// (kicks, slaps and slays by SteamID, like bans).
@@ -398,7 +398,7 @@ mod tests {
         for ok in ["mp_timelimit 30", "changelevel de_inferno", "bot_add", "say \"hello there\"", "amx_ban bob 0 cheating"] {
             assert!(console_line(a, ok).is_ok(), "admin: {ok}");
         }
-        for bad in ["\"exec\" x.cfg", "\"logaddress_add\" 1.2.3.4 27500", "\"alias\" x quit", "gm_fastdl http://x", "gm_ai_url 1.2.3.4:80", "\u{e9}exec x", "rcon_password x", "sv_password abc", "say hi; rcon_password x", "exec evil.cfg", "alias x quit", "amx_cvar sv_password x", "amx_rcon status", "amx_addadmin me abcdefghijklmnopqrstu", "sv_downloadurl http://x", "logaddress_add 1.2.3.4 1", "meta unload amxx", "amxx pause admin.amxx", "quit", "echo hi
+        for bad in ["\"exec\" x.cfg", "\"logaddress_add\" 1.2.3.4 27500", "\"alias\" x quit", "gm_fastdl http://x", "gm_ai_url 1.2.3.4:80", "gm_ai_model 1.2.3.4:80", "\u{e9}exec x", "rcon_password x", "sv_password abc", "say hi; rcon_password x", "exec evil.cfg", "alias x quit", "amx_cvar sv_password x", "amx_rcon status", "amx_addadmin me abcdefghijklmnopqrstu", "sv_downloadurl http://x", "logaddress_add 1.2.3.4 1", "meta unload amxx", "amxx pause admin.amxx", "quit", "echo hi
 quit", "SV_PASSWORD x", "sv_rcon_banpenalty 0", "amx_pluginsdisable x"] {
             assert!(console_line(a, bad).is_err(), "admin: {bad}");
         }
