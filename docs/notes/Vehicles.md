@@ -72,3 +72,26 @@ Sims on the test bench, server B only, files in ~/sim/vehsnap (B backed up there
 ## Requests
 - (for whoever learns navs) fun_derprace learns 4 areas: worth a look in the learner; and ze_cardinal_corp_v1
   wants its escape train platform in the nav (learned with door_train open).
+
+## Round 2 (after the first report)
+- Driving: other vehicles ahead are moving obstacles, no faster than a point can be turned onto (w d / 2 sin),
+  the bend further along eased into, patient unsticking. ka_kart-race, 10 bots, 36 min: a winner in 5 of 6
+  rounds (2:17-3:08), was 2 of 6.
+- Nav learning seeds beside trains, track trains and lifts too, and `bot_ls_nav_drop <units>` (0: the stock 200)
+  joins generated areas with deeper jump-downs. Navs learned this way live in ~/sim/vehsnap/out on the bench.
+- Zombie Escape: focused fire at holds and ride waits, named doors nothing opens kept out of the paths (walls),
+  unnamed doors no longer holds, escape rides boarded where the ride was seen landing.
+- What still keeps ZE humans from escaping, per map (12 bots, 10 min a map):
+  - ze_cardinal_corp_v1: the humans' spawn isn't joined to the rest of the nav (no path out: they pace the spawn
+    hall); the escape train's platform still has no nav beside the train (the seeds find only the trench).
+  - ze_keep_surviving_dp_v2: every human stalls about 1660 u short of the escape at (-1152, 2560, -1120), where
+    the way on is a drop into water past func_water curtains - not in the nav (deeper than 200).
+  - ze_blackmesa_cave: the humans head for the heli (stop 0) but never reach its pad in time ("it isn't coming").
+  - ze_HTC_level1: humans held at its swinging (unnamed) doors - fixed (no holds left), but the zombies still
+    catch them within ~990 u of the spawn (0 of 6).
+  - ze_atix_apocalyptic_dp: 0 of 10 rounds in 20 min; no human reached the heli's call trigger, so its landing
+    was never seen.
+  - Human wins: 0 of 11 rounds before these changes (keep 0/1, cardinal 0/3, HTC1 0/2, blackmesa 0/5), 0 of
+    about 30 after (keep 0/4, cardinal 0/1, HTC1 0/11, blackmesa 0/5, atix 0/10). keep_surviving with jump-downs
+    to 480 learned: no change (the stall at 1661 u isn't that drop).
+
