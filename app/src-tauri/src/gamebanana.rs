@@ -997,7 +997,15 @@ impl MapStore {
             b[..b.len() - 4].to_string()
         };
         let (mut installed, mut kept, mut maps, mut already, mut shared) = (vec![], vec![], vec![], vec![], vec![]);
+        let valve = self.cstrike.parent().map(|hl| hl.join("valve"));
         for (path, dest) in &plan {
+            // (a file named like one of Half-Life's own (valve/) isn't put in cstrike, where it would
+            // replace that sound or sprite on every other map too: the map uses the game's.
+            // ze_nuke_v1 brings Condition Zero's cricket.wav and computalk2.wav under stock names)
+            if !dest.to_lowercase().ends_with(".bsp") && !self.cstrike.join(dest).exists() && valve.as_ref().is_some_and(|v| exists_ci(v, dest)) {
+                kept.push(dest.clone());
+                continue;
+            }
             let full = self.cstrike.join(dest);
             if full.exists() {
                 if dest.to_lowercase().ends_with(".bsp") {
@@ -1635,6 +1643,45 @@ mod tests {
         store.uninstall_section("maps", m).unwrap();
         assert!(!hl.join("cstrike/maps/de_mytest.bsp").exists());
         assert!(store.installed_list().is_empty());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A download that brings a file under one of Half-Life's own names (valve/) leaves it out:
+    /// the game's stays the one every map uses (ze_nuke_v1's cricket.wav).
+    #[test]
+    fn map_files_named_like_half_life_ones_are_left_out() {
+        use std::io::Write;
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "valveskip-").unwrap();
+        let hl = root.join("hl");
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(hl.join("czero/maps")).unwrap();
+        std::fs::create_dir_all(hl.join("valve/sound/ambience")).unwrap();
+        std::fs::write(hl.join("valve/sound/ambience/cricket.wav"), b"stock").unwrap();
+        let archive = root.join("ze_test.zip");
+        {
+            let mut z = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            let o = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+            for (name, body) in [("maps/ze_test.bsp", &b"BSP30 not really a map"[..]), ("sound/ambience/Cricket.wav", b"cz"), ("sound/ambience/new.wav", b"new")] {
+                z.start_file(name, o).unwrap();
+                z.write_all(body).unwrap();
+            }
+            z.finish().unwrap();
+        }
+        let store = Arc::new(MapStore::new(&hl, &hl.join("czero"), &root.join("app"), Arc::new(Mutex::new(None))));
+        let job = store.start_local_install("maps", &archive).unwrap();
+        let j = loop {
+            std::thread::sleep(Duration::from_millis(100));
+            let j = store.job_list().into_iter().find(|j| j.id == job).unwrap();
+            if j.ended.is_some() {
+                break j;
+            }
+        };
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert!(hl.join("cstrike/maps/ze_test.bsp").is_file());
+        assert!(hl.join("cstrike/sound/ambience/new.wav").is_file(), "a new file goes in");
+        assert!(!hl.join("cstrike/sound/ambience/Cricket.wav").exists() && !hl.join("cstrike/sound/ambience/cricket.wav").exists(), "Half-Life's cricket.wav stays the one used");
+        assert_eq!(std::fs::read(hl.join("valve/sound/ambience/cricket.wav")).unwrap(), b"stock");
+        assert!(j.kept.iter().any(|k| k.eq_ignore_ascii_case("sound/ambience/cricket.wav")), "{:?}", j.kept);
         let _ = std::fs::remove_dir_all(&root);
     }
 
