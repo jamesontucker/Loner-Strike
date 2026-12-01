@@ -161,6 +161,7 @@ new bool:g_FFSet, g_FFWas
 new bool:g_Rebel[33], g_RebelWhy[33][24], Float:g_RebelAt[33]
 new g_Freekills[33], bool:g_FkMove[33]
 new bool:g_Giving[33]
+new Float:g_WayAt[33], Float:g_WayWas[33], Float:g_WayNow[33]
 new Float:g_StayAt[33][3], Float:g_OutSince[33], Float:g_SpawnAt[33][3], Float:g_FollowGrace
 new g_Sent[33], Float:g_SentAt[33]		// bots: the order serial acted on
 new Float:g_React[33]					// bots: seconds to react to an order
@@ -725,6 +726,12 @@ public task_spots()
 			if (near)
 				continue
 			c[2] += 20.0
+			// (not in water: a pool's floor is on the mesh, and a prisoner told to stay there drowns)
+			new Float:head[3]
+			head = c
+			head[2] += 40.0
+			if (engfunc(EngFunc_PointContents, c) == CONTENTS_WATER || engfunc(EngFunc_PointContents, head) == CONTENTS_WATER)
+				continue
 			g_Spot[g_SpotN++] = c
 		}
 	}
@@ -1082,6 +1089,9 @@ set_order(order, by, const Float:pos[3])
 	{
 		g_RaceIn[id] = 0
 		g_OutSince[id] = 0.0
+		g_WayAt[id] = 0.0
+		g_WayWas[id] = 0.0
+		g_WayNow[id] = 0.0
 		if (is_user_alive(id))
 			pev(id, pev_origin, g_StayAt[id])
 	}
@@ -1098,7 +1108,7 @@ set_order(order, by, const Float:pos[3])
 				pev(id, pev_origin, o)
 				far = floatmax(far, get_distance_f(o, wo))
 			}
-		g_FollowGrace = floatclamp(far / 180.0 + 15.0, 20.0, 45.0)
+		g_FollowGrace = floatclamp(far / 180.0 + 15.0, 20.0, 60.0)
 	}
 	if (order == O_RACE)
 	{
@@ -1311,6 +1321,7 @@ public fw_add_item_post(id, item)
 	new wid = cs_get_weapon_id(item)
 	if (wid == CSW_KNIFE || (g_DuelOn && id == g_Duel[0]))
 		return
+	jlog("got_gun %d weapon %d rebel %d plan %s", id, wid, g_Rebel[id], PLAN_ID[g_Plan[id]])
 	if (g_Rebel[id])
 		return
 	make_rebel(id, "picked up a gun")
@@ -1664,8 +1675,9 @@ check_orders(Float:now)
 			case O_FOLLOW:
 				out = since > g_FollowGrace && g_Warden && is_user_alive(g_Warden)
 					&& get_distance_f(o, w) > 1000.0 && (!g_OrderByBot || get_distance_f(o, g_OrderPos) > 600.0)
+					&& !on_the_way(id, o, g_OrderByBot ? g_OrderPos : w, now)
 			case O_GOTO:
-				out = since > 30.0 && get_distance_f(o, g_OrderPos) > 450.0
+				out = since > 30.0 && get_distance_f(o, g_OrderPos) > 450.0 && !on_the_way(id, o, g_OrderPos, now)
 			case O_RACE:
 			{
 				if (!g_RaceIn[id] && get_distance_f(o, g_OrderPos) < 160.0)
@@ -1718,6 +1730,19 @@ check_orders(Float:now)
 		set_order(O_STAY, g_Warden, Float:{0.0, 0.0, 0.0})
 		g_NextOrderAt = now + random_float(10.0, 15.0)
 	}
+}
+
+// Still coming: closer by 80 units than six seconds ago (a long walk isn't disobeying)
+bool:on_the_way(id, const Float:o[3], const Float:to[3], Float:now)
+{
+	new Float:d = get_distance_f(o, to)
+	if (now - g_WayAt[id] >= 6.0)
+	{
+		g_WayWas[id] = g_WayNow[id]
+		g_WayNow[id] = d
+		g_WayAt[id] = now
+	}
+	return g_WayWas[id] > 0.0 && g_WayWas[id] - d > 80.0
 }
 
 // The bot warden: the cell button, then orders in turn
@@ -2065,6 +2090,17 @@ prisoner_bot(id, Float:now)
 		}
 		case O_STAY:
 		{
+			// (in deep water: out of it first, then still)
+			if (pev(id, pev_waterlevel) >= 2)
+			{
+				lsbot_freeze(id, 0.0)
+				g_Sent[id] = 0
+				// (the way out isn't moving off)
+				pev(id, pev_origin, g_StayAt[id])
+				if (g_SpotN)
+					lsbot_go_to(id, g_Spot[random(g_SpotN)], 95, 4.0, 150.0)
+				return
+			}
 			if (fresh)
 			{
 				server_cmd("ls_mode goal_clear %d", id)
