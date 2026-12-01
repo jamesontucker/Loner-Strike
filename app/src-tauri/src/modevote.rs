@@ -20,7 +20,7 @@ use std::path::Path;
 
 /// The plugin's built-in list, in order (zp5 shows in the vote as "Zombie Plague")
 pub const DEFAULT: &[&str] = &[
-    "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "deathrun", "fun", "race", "basebuilder", "soccerjam", "zp5", "scoutz", "grenadewar", "war3", "hns",
+    "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "deathrun", "fun", "race", "jailbreak", "basebuilder", "soccerjam", "zp5", "scoutz", "grenadewar", "war3", "hns",
     "paintball", "shero", "br", "br_duo", "br_squads",
 ];
 const FILE: &str = "votemodes.ini";

@@ -323,6 +323,18 @@
    "bot_patched": false
   },
   {
+   "id": "mode-jailbreak",
+   "kind": "mode",
+   "name": "Jailbreak",
+   "mode_id": "jailbreak",
+   "plugins": [
+    "gm_jail.amxx",
+    "gm_botnav.amxx"
+   ],
+   "source": "this repo / built in (Loner-Strike's own Jailbreak rules: warden, orders, rebels, freedays, last request)",
+   "bot_patched": false
+  },
+  {
    "id": "mode-pistols",
    "kind": "mode",
    "name": "Pistols Only",

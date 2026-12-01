@@ -41,6 +41,8 @@ const P: Record<string, string> = {
   // a round grenade with its lever and pin ring
   grenadewar: '<circle cx="12" cy="14.5" r="6"/><path d="M10 8.7V6.5h4v2.2M14 6.5l3.5 2.5"/><circle cx="9" cy="4.5" r="1.6"/>',
   // a jack-in-the-box: a fun map's surprise behind a button
+  // cell bars
+  jailbreak: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 4v16M12 4v16M16 4v16"/>',
   fun: '<rect x="5" y="13" width="14" height="8" rx="1"/><path d="M12 13V9.5M10 7.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M9 5.5l-1.5-2M15 5.5l1.5-2"/>',
   admins: '<path d="M12 3l7 2.8V11c0 4.8-3 8.3-7 10-4-1.7-7-5.2-7-10V5.8z"/><path d="M12 8l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z"/>',
   browser: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M4 10.5h13M10.5 4c2 2 2 11 0 13M10.5 4c-2 2-2 11 0 13M15.5 15.5L21 21"/>',

@@ -1,6 +1,6 @@
 /*
 	GM Fun
-	The Fun mode (fun_ and jail_ maps): classic rules without the objectives, played with what the
+	The Fun mode (fun_ maps): classic rules without the objectives, played with what the
 	map itself hands out.
 
 	- Buying only where the map has buy zones. A map without any gets CS's automatic ones round

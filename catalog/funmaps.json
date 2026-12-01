@@ -51,6 +51,10 @@
   {"mod": 535925, "file": 1282131, "maps": ["ze_HTC_level1"]},
   {"mod": 563111, "file": 1344775, "maps": ["ze_HTC_level2"]},
   {"mod": 98478, "file": 284352, "maps": ["ka_kart-race"]},
-  {"mod": 509975, "file": 1182923, "maps": ["he_kart-race"]}
+  {"mod": 509975, "file": 1182923, "maps": ["he_kart-race"]},
+  {"mod": 90239, "file": 295402, "maps": ["jb_oasis"]},
+  {"mod": 89941, "file": 319688, "maps": ["jail_rehab"]},
+  {"mod": 89652, "file": 320276, "maps": ["jail_healbrake"]},
+  {"mod": 90102, "file": 294775, "maps": ["jail_xgames"]}
  ]
 }

@@ -920,7 +920,7 @@ public plugin_cfg()
 	if (!file_exists(fmt("maps/%s.nav", map)))
 		set_task(20.0, "task_nav_hint", TASK_NAV)
 	g_ClassicMode = bool:equal(mode, "classic")
-	static const STEERED[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race" }
+	static const STEERED[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race", "jailbreak" }
 	for (new i = 0; i < sizeof STEERED; i++)
 		if (equal(mode, STEERED[i]))
 			g_SteeredMode = true
