@@ -46,7 +46,6 @@
   {"mod": 562163, "file": 1346244, "maps": ["ze_glacial_facility_1_dp"]},
   {"mod": 547340, "file": 1295488, "maps": ["ze_atix_apocalyptic_dp"]},
   {"mod": 534266, "file": 1254967, "maps": ["ze_keep_surviving_dp_v2"]},
-  {"mod": 709008, "file": 1795514, "maps": ["ze_cardinal_corp_v1"]},
   {"mod": 436866, "file": 984622, "maps": ["ze_blackmesa_cave"]},
   {"mod": 535925, "file": 1282131, "maps": ["ze_HTC_level1"]},
   {"mod": 563111, "file": 1344775, "maps": ["ze_HTC_level2"]},
@@ -55,6 +54,8 @@
   {"mod": 90239, "file": 295402, "maps": ["jb_oasis"]},
   {"mod": 89941, "file": 319688, "maps": ["jail_rehab"]},
   {"mod": 89652, "file": 320276, "maps": ["jail_healbrake"]},
-  {"mod": 90102, "file": 294775, "maps": ["jail_xgames"]}
+  {"mod": 90102, "file": 294775, "maps": ["jail_xgames"]},
+  {"mod": 90275, "file": 313370, "maps": ["jb_snow"]},
+  {"mod": 90285, "file": 300875, "maps": ["jb_temple"]}
  ]
 }
