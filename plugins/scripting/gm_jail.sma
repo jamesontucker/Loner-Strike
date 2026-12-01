@@ -825,8 +825,9 @@ public ev_round_end()
 {
 	g_Live = false
 	restore_ff()
+	// (the duel's last kill ends the round before the kill's own hook runs: who's still up won it)
 	if (g_DuelOn)
-		end_duel(0, "the round ended")
+		end_duel(!is_user_alive(g_Duel[0]) ? g_Duel[1] : (!is_user_alive(g_Duel[1]) ? g_Duel[0] : 0), "the round ended")
 }
 
 public ev_t_win()
