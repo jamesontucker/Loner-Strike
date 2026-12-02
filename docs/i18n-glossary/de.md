@@ -342,3 +342,36 @@ Mausrad hoch/runter, Ziffernblock.
 | orbit / pan / mouse-look | orbiten / schwenken / Maus-Look | |
 | wireframe / collision | Drahtgitter / Kollision | |
 | unit (map) | Unit, pl. Units | |
+
+## Tools and Game Mode Studio (tools, toolsCommon, studio, panels, viewer)
+
+| English | German | Note |
+|---|---|---|
+| Map editor / Map doctor / Map simulator / Map viewer | Map-Editor / Map-Doktor / Map-Simulator / Map-Viewer | tool names |
+| Nav fixer / Radar maker / Spray maker | Nav-Fixer / Radar-Maker / Spray-Maker | |
+| Bot people / Crosshair & config / Textures & models | Bot-Leute / Crosshair & Config / Texturen & Models | |
+| Game Mode Studio, Creature Studio, Plugin Studio, Replay, Demos, Callouts | stay | |
+| Watch & inspect / Personalize / Map tools / Create / Share | Ansehen & prüfen / Personalisieren / Map-Tools / Erstellen / Teilen | tool groups |
+| recording (Replay) / bot thoughts / trace | Aufnahme / Bot-Gedanken / Trace | |
+| History & restore / version | Verlauf & Wiederherstellen / Version | „die aktuelle Fassung“ = the file as it is now |
+| focus mode | Fokusmodus | |
+| spot / Go to / bookmark | Stelle / Gehe zu / Lesezeichen | |
+| frame (sprite) / frame (camera, verb) | Frame / ins Bild holen | |
+| map hints: camp spot, sniper spot, hold point, button, jump, duck, avoid zone, preferred route | Camp-Spot, Sniper-Spot, Haltepunkt, Knopf, Sprung, Ducken, Meidezone, bevorzugte Route | |
+| layer (viewer) / heat map / hiding spot / one-way link | Ebene / Heatmap / Versteck / Einbahn-Verbindung | |
+| node / pin / wire | Node (der), Nodes / Pin, Pins / Verbindung | |
+| flow (pins) | Ablauf (Ablauf-Pins) | |
+| reroute point / comment / canvas / minimap | Umleitungspunkt / Kommentar / Canvas (die) / Minimap | |
+| event / Custom Event / Event Graph | Event / Custom Event / Event Graph | Blueprint names stay |
+| Function / Pure Function / Macro | Funktion / Pure Funktion / Makro | |
+| variable / local variable / struct / enum / array / map (collection) | Variable / lokale Variable / Struct / Enum / Array / Map | |
+| data table / Timeline / track / key (keyframe) | Datentabelle / Timeline / Spur / Key | |
+| Promote to Variable / Collapse to Function | Zu Variable hochstufen / Zu Funktion zusammenfassen | |
+| snippet / library / Starter library | Snippet / Bibliothek / Starter-Bibliothek | |
+| My mode (panel) / Your modes / Make it mine | Mein Modus / Deine Modi / Übernehmen | |
+| Quick check / Full check / Compile | Schnellprüfung / Volle Prüfung / Kompilieren | |
+| Test run / Playtest / Install / breakpoint | Testlauf / Playtest / Installieren / Breakpoint | |
+| map marker / map kit / map advice | Map-Marker / Map-Kit / Map-Empfehlung | |
+| game setting / mode setting | Spieleinstellung / Modus-Einstellung | |
+| scope: the whole mode / each player / each team | Gilt für: den ganzen Modus / jeden Spieler / jedes Team | |
+| map maker | Mapper | |
