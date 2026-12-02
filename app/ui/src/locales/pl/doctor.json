@@ -1,7 +1,7 @@
 {
   "allGood": "Wszystko OK",
   "allPassed": "Wszystko zaliczone.",
-  "allTexturesFound_one": "Znaleziono {{count}} teksturę z {{count}}",
+  "allTexturesFound_one": "Znaleziono jedyną teksturę",
   "allTexturesFound_few": "Znaleziono wszystkie {{count}} tekstury",
   "allTexturesFound_many": "Znaleziono wszystkie {{count}} tekstur",
   "allTexturesFound_other": "Znaleziono wszystkie tekstury ({{count}})",

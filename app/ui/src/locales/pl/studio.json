@@ -1381,7 +1381,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "NPC prosi o znalezienie jego notatki; przynieś ją, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
+      "blurb": "NPC prosi o znalezienie swojej notatki; przynieś ją, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
     },
     "exampleName": "{{name}} (przykład)",
     "tourName": "{{name}} (samouczek)"
@@ -1440,7 +1440,7 @@
     "addedRowsHeader_few": "Dodano {{count}} wiersze (pierwszy wiersz zawierał nazwy kolumn)",
     "addedRowsHeader_many": "Dodano {{count}} wierszy (pierwszy wiersz zawierał nazwy kolumn)",
     "addedRowsHeader_other": "Dodano {{count}} wiersza (pierwszy wiersz zawierał nazwy kolumn)",
-    "didntFit": "nie zmieściło się: {{count}} (maksymalnie {{max}} wierszy)",
+    "didntFit": "nie zmieściło się: {{count}} (maks. wierszy: {{max}})",
     "refused": "odrzucono {{count}}: {{list}}",
     "lineReason": "wiersz {{line}}, {{reason}}",
     "andMore": "; i jeszcze {{count}}",
@@ -1458,7 +1458,7 @@
       "notSound": "„{{text}}” to nie dźwięk (.wav z folderu sound/)",
       "notSprite": "„{{text}}” to nie sprite (sprites/….spr)",
       "notModel": "„{{text}}” to nie model (models/….mdl)",
-      "tooLong": "ma ponad {{max}} znaków",
+      "tooLong": "jest za długie (maks. znaków: {{max}})",
       "badChars": "zawiera {{chars}}, a tabela nie może tego przechowywać"
     },
     "valuesNeeded_one": "{{count}} wartość, a potrzeba {{needed}} ({{columns}})",

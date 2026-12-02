@@ -95,3 +95,38 @@ are still English-only in the app, as before.
 ## QA
 
 - App (visual QA): `common:units.hMin` „{{h}} godz. {{min}} min” → „{{h}} h {{min}} min” (SI symbol, fits any number): the Played column on Stats wrapped to two lines.
+
+## Delta review (2026-12-02)
+
+Two reviews (A: 15 rows, B: 17) of the 480 keys added or reworded after the main pass; 23 distinct
+findings once the overlaps are merged.
+
+- **Applied: 21.** Picks: A's «wykracza poza własną grę» over B's «wychodzi poza własną rozgrywkę»
+  (shorter, "game" as in the EN); B's «do domyślnego stanu Loner-Strike» in all four askMany forms
+  (matches askOneOriginal); A's «Ekipa Loner-Strike wycofała to dzieło … go» for trust.pulled.note;
+  B's «Wyrzuca gracza» for kick.risk (kick = wyrzucać, as the badge says) with A's «node'em»; A's
+  run_command.help with «mają oznaczenie»; B's «Znaleziono jedyną teksturę» (pl `_one` is only 1);
+  JB_HIDE_SEEK B's idea, shortened to «Kto się nie schował, ten odpada: strażnicy szukają!»; JB_RR_BANG
+  «BACH!» rather than A's «PAF!» (a gunshot).
+- **Rejected: 2.**
+
+| Finding | Proposal | Why not |
+|---|---|---|
+| A editor faceSheet.justifyCenter | «Wyśrodkuj» | It sits under «Wyrównaj» with «Do lewej», «Do prawej», «Do góry», «Do dołu»: «Do środka» reads as "align to center" there; a verb would break the set. Kept. |
+| B game JB_ORDER_REDLIGHT etc. (optional) | «Baba Jaga patrzy» | The game is driven by the light calls (JB_RED / JB_GREEN, «na czerwonym»), which would then no longer match the game's name; the literal name is understood. Kept. |
+
+Patterns swept across all of pl:
+- Jailbreak warden calls to all prisoners are plural now (SIMON_*, PLAIN_*, SIMON_LAST_*, REACT_*),
+  not only JB_SIMON_START.
+- «robi więcej niż jego własna gra» → «wykracza poza własną grę» (also community modeMoreOwnGame,
+  and «wpis na liście» → «opis» in risk.questionDiffers).
+- Bare UI names in sentences quoted with a verb: navfix areasClickOneToChange (4 forms), addedHints
+  (4), community couldntReachGamebananaLoner, noMapProjectsEditors, pickAllSeeEverything, demos
+  noHltvDemosYet.
+- Declined noun after a number without plural keys: tables.cell.tooLong, tables.didntFit, server
+  editor.shear.thatsTooSteepToShear.
+- Node risk texts «pokazuje „…”» → «ma oznaczenie „…”» (run_command.risk, amx_command.risk); «nodem» →
+  «node'em» (kick.risk, amx~call.risk, fx~marker.help).
+
+Checks: i18n-check pl 100%, no PROBLEM lines; i18n-langcheck pl 50 hits, none from these keys;
+i18n-studio-nodes --check passes. No GMS_* keys changed.

@@ -991,7 +991,7 @@
     "removeTheKeyFromUndoable": "Usuń klucz „{{key}}” z {{entity}} (można cofnąć)",
     "whatThePickedEntitySets": "Co zaznaczona encja odpala dalej w łańcuchu i co do niej prowadzi",
     "noneBroken": " · żadne nie jest zerwane",
-    "nothingHasThisName": "„{{name}}”: nic nie ma tej nazwy",
+    "nothingHasThisName": "„{{name}}”: nic nie nosi tej nazwy",
     "filter": {
       "all": "Wszystkie",
       "broken": "Zerwane",
@@ -2349,7 +2349,7 @@
     "windowsDevice": "Windows rezerwuje tę nazwę dla urządzenia (np. CON, NUL, AUX lub COM1), więc nie da się zapisać mapy. Wybierz inną nazwę."
   },
   "kits": {
-    "marks": "Oznacza",
+    "marks": "Znacznik",
     "marksHelp": "Znacznik z zestawu (albo komponent ls_, który robią z niego komponenty trybu).",
     "forMode": "Dla trybu",
     "forModeHelp": "Używa go tylko ten tryb; „Dowolny tryb”: każdy tryb z tym znacznikiem.",

@@ -514,3 +514,18 @@ spod szablonu · Arcade (spray template) kept · How blatant (cheaters) = Styl c
 botów (Dowolna|TT|CT) · Auto X = Automatyczny/-a/-e X · the 2000s = lata dwutysięczne · drag with a mouse
 button = przeciąganie lewym / prawym / środkowym (przyciskiem), never a bare „Prawym” · CP class line:
 „Od następnego spawnu twoja klasa: %s.” (%s is a class name).
+
+## Settled in the delta review (2026-12-02)
+
+- "does more than its own game" (risk badges): «wykracza poza własną grę» (never «robi więcej niż jego
+  własna gra»); "than its listing says": «niż podaje jego opis».
+- Jailbreak: everything the warden calls to all prisoners is plural («wykonujcie», «kucnijcie»,
+  «wstańcie», «skaczcie»); reasons stay present-tense verb phrases («robi to bez „Szymon mówi”»);
+  HUD tally «(odpadło: %d)» in every form; BANG «BACH!». Red light, green light stays literal (the
+  game says the lights, JB_RED / JB_GREEN).
+- Marks (kit field): «Znacznik». node instrumental: «node'em» (like «node'ów»), never «nodem».
+- Risk badges in node help: «Tryb społeczności z tym node'em ma oznaczenie „…”» (not «pokazuje»).
+- A number from a value without plural keys never takes a declined noun: «maks. znaków: {{max}}»,
+  «maks. jedn. …: {{max}}» (not «ponad {{max}} znaków»).
+- Loner-Strike's defaults: «do domyślnego stanu Loner-Strike».
+- demos: "the folder" in «Pokaż w {{FOLDER}}» is «folderze» (Mac shows «Finder»).

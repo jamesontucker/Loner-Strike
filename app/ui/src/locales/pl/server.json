@@ -477,7 +477,7 @@
     "shear": {
       "pickEdgeSelectionShear": "Wybierz krawędź zaznaczenia, wzdłuż której pochylić.",
       "thatShearIsntANumber": "To pochylenie nie jest liczbą.",
-      "thatsTooSteepToShear": "Za stromo, żeby pochylić (ponad {{max}} jednostek wzdłuż na każdą w poprzek). Pochyl mniej albo obróć brush."
+      "thatsTooSteepToShear": "Za stromo, żeby pochylić (maks. jedn. wzdłuż na każdą w poprzek: {{max}}). Pochyl mniej albo obróć brush."
     },
     "vertex": {
       "pickSomeCornersFirst": "Najpierw wybierz jakieś wierzchołki.",

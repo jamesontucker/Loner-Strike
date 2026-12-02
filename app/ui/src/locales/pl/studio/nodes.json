@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Uruchom komendę serwera",
-      "help": "Uruchamia komendę konsoli serwera, np. sv_gravity 400 albo mp_restartgame 1. Komendy dotyczące haseł, plików, pluginów albo wyłączające serwer są odrzucane, i tylko jedna komenda naraz (bez ; ). Tryby społeczności, które tego używają, pokazują „Uruchamia komendy serwera”.",
-      "risk": "Dozwolone są tylko ustawienia rozgrywki i krótka lista bezpiecznych komend; cała reszta jest odrzucana, a „Wykonano” to Nie. Tryb społeczności, który to ma, pokazuje „Uruchamia komendy serwera”.",
+      "help": "Uruchamia komendę konsoli serwera, np. sv_gravity 400 albo mp_restartgame 1. Komendy dotyczące haseł, plików, pluginów albo wyłączające serwer są odrzucane; naraz można dać tylko jedną komendę (bez ; ). Tryby społeczności z tym node'em mają oznaczenie „Uruchamia komendy serwera”.",
+      "risk": "Dozwolone są tylko ustawienia rozgrywki i krótka lista bezpiecznych komend; cała reszta jest odrzucana, a „Wykonano” to Nie. Tryb społeczności z tym node'em ma oznaczenie „Uruchamia komendy serwera”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę serwera”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Uruchom komendę AMX",
       "help": "Uruchamia komendę admina AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar na hasłach, wczytywanie pluginów, bany i zmiany adminów są odrzucane.",
-      "risk": "Przepuszczane są tylko slap, slay, kick, komendy say, zmiany mapy na istniejące mapy i dozwolone ustawienia. Tryb społeczności z tym node'em pokazuje „Uruchamia komendy AMX Mod X”.",
+      "risk": "Przepuszczane są tylko slap, slay, kick, komendy say, zmiany mapy na istniejące mapy i dozwolone ustawienia. Tryb społeczności z tym node'em ma oznaczenie „Uruchamia komendy AMX Mod X”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę AMX”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
@@ -7230,7 +7230,7 @@
     "player~kick": {
       "title": "Wyrzuć z serwera",
       "help": "Wyrzuca gracza z serwera z podanym powodem. Gdy robi to agent, najpierw pyta; tryby społeczności, które go używają, mają oznaczenie „Może wyrzucać graczy”. (Bany zostają przy adminach aplikacji: użyj „Powiadom adminów”.)",
-      "risk": "Zabiera gracza z serwera. Tryb społeczności z tym nodem ma oznaczenie „Może wyrzucać graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
+      "risk": "Wyrzuca gracza z serwera. Tryb społeczności z tym node'em ma oznaczenie „Może wyrzucać graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć z serwera”.",
       "in": {
         "exec": {
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Znacznik celu",
-      "help": "Sprite unoszący się nad encją (podłączoną do pinu Śledź: gracz, NPC, obiekt interaktywny, komponent; podąża za nią) albo w pozycji, dla wszystkich, jednej drużyny albo jednego gracza. Sprite to jeden ze sprite'ów gry (sprites/arrow1.spr) albo twój własny (sprites/...spr: idzie razem z trybem, jak jego inne pliki). Usuń go nodem „Usuń znacznik”; znika sam, gdy to, za czym podąża, zniknie.",
+      "help": "Sprite unoszący się nad encją (podłączoną do pinu Śledź: gracz, NPC, obiekt interaktywny, komponent; podąża za nią) albo w pozycji, dla wszystkich, jednej drużyny albo jednego gracza. Sprite to jeden ze sprite'ów gry (sprites/arrow1.spr) albo twój własny (sprites/...spr: idzie razem z trybem, jak jego inne pliki). Usuń go node'em „Usuń znacznik”; znika sam, gdy to, za czym podąża, zniknie.",
       "example": "Gdy runda się zaczyna, uruchamia się „Znacznik celu”.",
       "in": {
         "exec": {
@@ -8604,7 +8604,7 @@
     "amx~call": {
       "title": "Wywołaj funkcję pluginu",
       "help": "Wywołuje publiczną funkcję w innym pluginie AMX Mod X (po pliku, np. gm_components.amxx) z maks. dwiema liczbami; Wynik to to, co zwraca. Tryby społeczności, które go używają, mają oznaczenie „wywołuje inne pluginy”.",
-      "risk": "Wywołuje inny plugin. Jeśli tego pluginu albo funkcji nie ma, „Wywołano” ma wartość Nie i nic się nie dzieje. Tryb społeczności z tym nodem ma oznaczenie „wywołuje inne pluginy”.",
+      "risk": "Wywołuje inny plugin. Jeśli tego pluginu albo funkcji nie ma, „Wywołano” ma wartość Nie i nic się nie dzieje. Tryb społeczności z tym node'em ma oznaczenie „wywołuje inne pluginy”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Wywołaj funkcję pluginu”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {

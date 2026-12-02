@@ -36,7 +36,7 @@
   "name": "Nazwa",
   "noDemosMatch": "Brak pasujących dem.",
   "noDemosYet": "Brak dem",
-  "noHltvDemosYet": "Na razie brak dem HLTV. HLTV na jednym z twoich serwerów nagrywa całe mecze: Serwery, potem HLTV serwera.",
+  "noHltvDemosYet": "Na razie brak dem HLTV. HLTV na jednym z twoich serwerów nagrywa całe mecze: otwórz „Serwery”, potem HLTV serwera.",
   "opening": "Otwieranie…",
   "playersSeen": "Widziani gracze ({{count}}{{limit}})",
   "problem": "Problem",
@@ -55,8 +55,8 @@
   "searchNameMapPlace": "Szukaj po nazwie, mapie albo miejscu",
   "searchDemos": "Szukaj dem",
   "server": "Serwer",
-  "show": "Pokaż {{name}} w: {{FOLDER}}",
-  "showAlt": "Pokaż w: {{FOLDER}}",
+  "show": "Pokaż {{name}} w {{FOLDER}}",
+  "showAlt": "Pokaż w {{FOLDER}}",
   "showMyPathReplay": "Pokaż moją trasę w Powtórce z {{name}}",
   "showMyPathReplayAlt": "Pokaż moją trasę w Powtórce",
   "size": "Rozmiar",
@@ -80,6 +80,6 @@
   "demoCount_few": "{{count}} dema",
   "demoCount_many": "{{count}} dem",
   "demoCount_other": "{{count}} dema",
-  "theFolder": "folder",
+  "theFolder": "folderze",
   "seconds": "{{n}} s"
 }

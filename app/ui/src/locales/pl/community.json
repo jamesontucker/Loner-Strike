@@ -105,7 +105,7 @@
   "couldntLoadYouvePublished": "Nie udało się wczytać twoich publikacji.",
   "couldntLoadPrefabs": "Nie udało się wczytać twoich prefabów.",
   "couldntOpenOne": "Nie udało się tego otworzyć.",
-  "couldntReachGamebananaLoner": "Brak połączenia z GameBanana ani z listą Loner-Strike. Sprawdź połączenie z internetem i kliknij Odśwież.",
+  "couldntReachGamebananaLoner": "Brak połączenia z GameBanana ani z listą Loner-Strike. Sprawdź połączenie z internetem i kliknij „Odśwież”.",
   "couldntReadCreature": "Nie udało się odczytać tego stwora.",
   "couldntReadPrefab": "Nie udało się odczytać tego prefabu.",
   "couldntStartInstall": "Nie udało się rozpocząć instalacji.",
@@ -306,7 +306,7 @@
   "nextUploadGamebananasSkins": "Dalej: wyślij to do działu Skins na GameBanana i dodaj do Społeczności.",
   "noBotNavBots": "Brak nava dla botów: boty uczą się mapy przy pierwszym wczytaniu.",
   "noGameModeStudio": "Brak trybów z Game Mode Studio",
-  "noMapProjectsEditors": "Brak projektów map na liście ostatnich w edytorze. Otwórz raz projekt mapy w edytorze map, a potem Sprawdź ponownie.",
+  "noMapProjectsEditors": "Brak projektów map na liście ostatnich w edytorze. Otwórz raz projekt mapy w edytorze map, a potem kliknij „Sprawdź ponownie”.",
   "noNavFitsMap": "Nie ma jeszcze nava pasującego do tej mapy, więc nie dostanie odznaki Działa z botami.",
   "noOverviewRadarPicture": "Brak obrazka overview (radaru) dla tej mapy.",
   "noPictureYet": "Brak obrazka.",
@@ -374,7 +374,7 @@
   "havePermissionOf": "Mam zgodę autora ({{maker}}) na udostępnienie tego",
   "haveMakersPermission": "Mam zgodę autora na udostępnienie tego",
   "pickMapPublish": "Wybierz mapę do publikacji",
-  "pickAllSeeEverything": "Wybierz Wszystko, żeby zobaczyć wszystko, co zainstalowano.",
+  "pickAllSeeEverything": "Wybierz „Wszystko”, żeby zobaczyć wszystko, co zainstalowano.",
   "pickGetMoreSprays": " Wybierz go w „Pobierz więcej > Spraye”, żeby go używać.",
   "pickSomethingElse": "Wybierz coś innego",
   "picked": "Wybrane · ",
@@ -472,7 +472,7 @@
   "titleCanStayEmpty": "(tytuł może zostać pusty), potem kliknij + i zapisz. Tak Społeczność to znajdzie.",
   "waveSpawnersTypes": "typy ze spawnera fal",
   "creaturesGoGameKept": "Te stwory trafiają z tym do twojej gry, oddzielnie od twoich własnych typów.",
-  "modeMoreOwnGame": "Ten tryb robi więcej niż jego własna gra. Przed instalacją padnie pytanie.",
+  "modeMoreOwnGame": "Ten tryb wykracza poza własną grę. Przed instalacją padnie pytanie.",
   "thoseModes": "te tryby",
   "tickMakersPermissionFirst": "Najpierw zaznacz, że masz zgodę autora.",
   "tryMapModePrefab": "Wypróbuj mapę, tryb albo prefab z zakładki „Przeglądaj”, a pojawi się tutaj i w swoim zwykłym miejscu z tagiem „Społeczność”.",
@@ -692,13 +692,13 @@
       "pluginCalls": "wywołuje inne pluginy",
       "kicksPlayers": "może wyrzucać graczy"
     },
-    "question": "Ten tryb robi więcej niż jego własna gra: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?",
-    "questionDiffers": "Ten tryb robi więcej, niż podaje jego wpis na liście: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?"
+    "question": "Ten tryb wykracza poza własną grę: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?",
+    "questionDiffers": "Ten tryb robi więcej, niż podaje jego opis: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?"
   },
   "trust": {
     "pulled": {
       "label": "Wycofane",
-      "note": "Zespół Loner-Strike to wycofał, więc aplikacja tego nie zainstaluje."
+      "note": "Ekipa Loner-Strike wycofała to dzieło, więc aplikacja go nie zainstaluje."
     },
     "content": {
       "label": "Zawartość",
@@ -714,7 +714,7 @@
     },
     "settingsRisky": {
       "label": "Tylko ustawienia",
-      "note": "Tryb z Game Mode Studio: bez własnych pluginów, ale robi więcej niż jego własna gra (zobacz odznaki)."
+      "note": "Tryb z Game Mode Studio: bez własnych pluginów, ale wykracza poza własną grę (zobacz odznaki)."
     },
     "plugins": {
       "label": "Pluginy",
