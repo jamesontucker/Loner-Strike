@@ -331,3 +331,40 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Maintenance (server Overview section) | Обслуговування | |
 | Phone access | Доступ із телефона | |
 | Security and health | Безпека й стан | |
+
+### Map editor (`editor`)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| pick / select; what's picked | виділити; виділене | "Pick something first" = Спершу щось виділи; "choose" in pickers = обрати |
+| world brushes / brush entity / point entity | світові браші / браш-ентіті / точкове ентіті | ентіті is neuter: "це ентіті", "виділене ентіті" |
+| key / value (entity) | ключ / значення | keyboard key = клавіша |
+| set off / sets off / set off by | запускати / Запускає / Запускається від | |
+| edge / corner (vertex tool) | ребро / вершина | |
+| view / pane | вид | "3D-вид", "вид згори"; Top/Front/Side = Згори/Спереду/Збоку |
+| frame (camera verb) | показати | "Frame selection" = Показати виділене |
+| dock / float | закріпити / відкріпити | panel layout = розкладка панелей |
+| Inspect / Outline / Content (panels) | Інспектор / Структура / Контент | Content browser = браузер контенту, Content drawer = шухляда контенту |
+| Mine (imported files) | Мої | |
+| Budget (engine limits) | Бюджет | precache = прекеш |
+| Checks / Problem / Warning / Note | Перевірки / Проблема / Попередження / Примітка | |
+| compile / Playtest / Publish | компіляція / плейтест / опублікувати | Playtest button: Плейтест |
+| leak / leak line / pointfile | лік / лінія ліку / pointfile | the hole = дірка, gap = щілина |
+| cordon / seal | кордон / заглушка | |
+| texture lock / scale lock | блокування текстур / блокування масштабу | tight: Блок. текстур |
+| Hollow / Carve (commands) | Hollow / Carve | Hammer names kept on buttons; in sentences "зробити порожнистим", "вирізати" |
+| clip (tool) / cut | Розріз / розрізати | |
+| merge / tie to entity / move to world | об'єднати / прив'язати до ентіті / перенести у світ | |
+| group / ungroup | згрупувати / розгрупувати | |
+| transform | трансформація | |
+| line up / spread out | вирівняти / розподілити | bottoms/tops/middles = низи/верхи/центри |
+| tool names | Виділення, Рух, Поворот, Масштаб, Вершини, Коробка, Розріз, Ентіті, Текстура, Вимір, Підказка | |
+| shapes | циліндр, клин, шип, конус, сфера, арка, тор | |
+| render modes | Текстури, Пласко, Каркас, Колізія | |
+| roll / pitch / yaw | крен / тангаж / рискання | |
+| orbit / pan / fly / mouse-look | орбіта / панорама / політ / огляд мишею | |
+| box (draw / cordon / marquee) | коробка / рамка (selection box) | |
+| face sheet: shift / scale / fit / justify | зсув / масштаб / вмістити / вирівняти | |
+| map hints (bots) | підказки мапи | |
+| mode kit / marker | набір режиму / маркер | |
+| units | юніти, short "юн." | u/s stays |
