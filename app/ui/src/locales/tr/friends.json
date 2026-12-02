@@ -35,10 +35,10 @@
     "stop": "Paylaşım durduruluyor…",
     "server": "Sunucun kaydediliyor…",
     "method": "Arkadaşların bağlanma yolu değiştiriliyor…",
-    "other": "Çalışıyor…"
+    "other": "İşleniyor…"
   },
   "vlanInfo": {
-    "zerotier": "ZeroTier bilgisayarlarınızı internet üzerinden tek bir özel ağa bağlar, böylece oyunun arkadaşlarının LAN sekmesinde aynı odadaymışsınız gibi görünür. Herkes kurar ve senin ağına katılır.",
+    "zerotier": "ZeroTier senin ve arkadaşlarının bilgisayarlarını internet üzerinden tek bir özel ağa bağlar, böylece oyunun arkadaşlarının LAN sekmesinde aynı odadaymışsınız gibi görünür. Herkes kurar ve senin ağına katılır.",
     "radmin": "Radmin VPN, Windows için ücretsiz, eski oyunlarda popüler bir sanal LAN. Herkes kurar ve senin ağına katılır, sonra oyunun onların LAN sekmesinde görünür.",
     "hamachi": "Hamachi, birçok kişinin oyunlar için hâlâ kullandığı eski bir sanal LAN. Herkes ağına ID ve şifresiyle katılır; ücretsiz ağlar 5 kişi alır."
   },
@@ -88,15 +88,15 @@
     "sameNote": "Aynı Wi-Fi ya da aynı modeme kablolu bağlı.",
     "startServer": "Sunucuyu başlat",
     "startGame": "Oyununu başlat",
-    "mac": "Bir arkadaş ilk kez girdiğinde Mac'in oyun (CrossOver) için gelen bağlantılara izin verilip verilmeyeceğini sorabilir: İzin Ver'e tıkla.",
-    "windows": "İlk seferde Windows oyunun güvenlik duvarından geçmesine izin verilip verilmeyeceğini sorabilir: özel ağlarda izin ver. Arkadaşlar hâlâ göremiyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: Ayarlar, Ağ ve internet'te Wi-Fi ağını aç ve Özel ağ'ı seç.",
+    "mac": "Bir arkadaşın ilk kez girdiğinde Mac'in oyun (CrossOver) için gelen bağlantılara izin verilip verilmeyeceğini sorabilir: \"İzin Ver\"e tıkla.",
+    "windows": "İlk seferde Windows oyunun güvenlik duvarından geçmesine izin verilip verilmeyeceğini sorabilir: özel ağlarda izin ver. Arkadaşların hâlâ göremiyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: \"Ayarlar > Ağ ve internet\" altında Wi-Fi ağını aç ve \"Özel ağ\" seçeneğini seç.",
     "join": "Arkadaşlar LAN sekmesinden girer",
     "joinNote": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada.",
     "joinNoteNamed": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada \"{{name}}\" adıyla."
   },
   "direct": {
     "open": "Modemde portu aç",
-    "openInfo": "Arkadaşlar doğrudan senin bilgisayarına bağlanır, yani ping olabildiğince düşük. Modeminde UPnP'nin açık olması gerekir; internet sağlayıcın bir adresi birden fazla müşteriyle paylaştırıyorsa çalışmaz.",
+    "openInfo": "Arkadaşlar doğrudan senin bilgisayarına bağlanır, yani ping olabildiğince düşük. Modeminde UPnP'nin açık olması gerekir; internet sağlayıcın tek bir adresi birden fazla müşteriye veriyorsa çalışmaz.",
     "note": "Loner-Strike modeminden oyun trafiğini bu bilgisayara yönlendirmesini ister (UPnP) ve sen durdurunca ya da çıkınca tekrar kapatır.",
     "elsewhereServer": "Doğrudan bağlantı şu an {{port}} portu için açık. Burada başlatmak onu bu sunucuya taşır.",
     "elsewhereGame": "Doğrudan bağlantı şu an {{port}} portu için açık. Burada başlatmak onu bu oyuna taşır.",
@@ -106,12 +106,12 @@
     "asking": "Modeme soruluyor…",
     "shared": "İnternet bağlantın adresini başka müşterilerle paylaşıyor (mobil ve bazı fiber sağlayıcılarda yaygın), yani arkadaşlar sana doğrudan ulaşamaz. Onun yerine playit.gg kullan.",
     "send": "Arkadaşlarına adresini gönder",
-    "sendNoteWho": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. Kimler girebilir altından bir giriş şifresi koy.",
-    "sendNoteServer": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. Sunucun altından bir giriş şifresi koy."
+    "sendNoteWho": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. \"Kimler girebilir\" altından bir giriş şifresi koy.",
+    "sendNoteServer": "Bu, evinin internet adresi; sadece arkadaşlarınla paylaş. \"Sunucun\" bölümünden bir giriş şifresi koy."
   },
   "playit": {
     "account": "Ücretsiz bir playit.gg hesabı aç",
-    "accountInfo": "playit.gg oyun trafiğini kendi sunucularından geçirir, yani modemine dokunmazsın ve arkadaşlar hiçbir şey kurmaz. Ping, aktarıcının ne kadar uzakta olduğuna göre Doğrudan'dan biraz yüksektir.",
+    "accountInfo": "playit.gg oyun trafiğini kendi sunucularından geçirir, yani modemine dokunmazsın ve arkadaşlar hiçbir şey kurmaz. Ping, aktarıcının ne kadar uzakta olduğuna göre \"Doğrudan\" bağlantıdan biraz yüksektir.",
     "done": "Tamam.",
     "signUp": "<link>playit.gg'ye kaydol</link>, sonra gönderdikleri e-postayı onayla. Ücretsiz plan yeterli.",
     "connect": "Bu bilgisayarı hesabına bağla",
@@ -140,7 +140,7 @@
   "tailscale": {
     "intro": "Önce Tailscale açık olsun ve seninle paylaştığım ağda oturum aç (tailscale.com/download).",
     "install": "Bu bilgisayara Tailscale kur",
-    "installInfo": "Tailscale, cihazların ve davet ettiğin arkadaşlar için özel bir ağdır. Oyununa sadece ağdakiler ulaşabilir; her arkadaşın da Tailscale kurar.",
+    "installInfo": "Tailscale, senin cihazların ve davet ettiğin arkadaşların için özel bir ağ. Oyununa sadece ağdakiler ulaşabilir; her arkadaşın da Tailscale kurar.",
     "installed": "Kurulu.",
     "download": "Tailscale'i indir (ücretsiz) ve oturum aç.",
     "turnOn": "Aç",
@@ -181,7 +181,7 @@
   "copyMessage": "Mesajı kopyala",
   "note": "Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
   "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Steam'de Counter-Strike'a ihtiyaçları var. Nasıl bağlanacaklarını seç.",
-  "lanOnly": "Bu sunucu sadece senin ağındakileri içeri alır. Bunu kullanmak için Kimler girebilir altında Adresi olan herkes ya da Steam'de listelenir'i seç, sonra kaydet.",
+  "lanOnly": "Bu sunucu sadece senin ağındakileri içeri alır. Bunu kullanmak için \"Kimler girebilir\" altında \"Adresi olan herkes\" ya da \"Steam'de listelenir\" seçeneğini seç, sonra kaydet.",
   "how": "Arkadaşlar nasıl bağlanır",
   "cantGetIn": "Arkadaşlar giremiyor mu? <link>Neleri kontrol etmeli</link>.",
   "startGame": "Oyunu başlat, arkadaşlar girebilsin",

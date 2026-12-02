@@ -6,8 +6,8 @@
   "all": {
     "heal": "Herkesi iyileştir",
     "healing": "Herkes iyileştiriliyor…",
-    "respawn": "Ölüleri doğur",
-    "respawning": "Ölüler doğuruluyor…",
+    "respawn": "Ölüleri respawn et",
+    "respawning": "Ölüler respawn ediliyor…",
     "swap": "Takımları değiştir",
     "swapAsk": "Herkes karşı takıma geçirilsin mi? Raunt yeniden başlar.",
     "swapping": "Takımlar değiştiriliyor…"
@@ -17,7 +17,7 @@
     "hour": "1 saatliğine banla",
     "day": "1 günlüğüne banla",
     "week": "1 haftalığına banla",
-    "forever": "kalıcı olarak banla"
+    "forever": "Kalıcı olarak banla"
   },
   "banAsk": {
     "hour": "{{name}} 1 saatliğine banlansın mı? Şimdi kicklenir. {{more}}",
@@ -32,8 +32,8 @@
     "forever": "{{name}} kalıcı olarak banlandı"
   },
   "banNote": {
-    "lift": "Bir Admin ya da sahibi bunu Moderasyon, Banlar altından kaldırabilir.",
-    "liftYou": "Bunu Moderasyon, Banlar altından kaldırabilirsin.",
+    "lift": "Bir Admin ya da sunucu sahibi bunu \"Moderasyon > Banlar\" altından kaldırabilir.",
+    "liftYou": "Bunu \"Moderasyon > Banlar\" altından kaldırabilirsin.",
     "timed": "Süreli ban, oyun ya da sunucu yeniden başlarsa da biter."
   },
   "banning": "Banlanıyor…",
@@ -43,13 +43,13 @@
     "noclip": "Noclip değiştiriliyor: {{name}}…",
     "heal": "İyileştiriliyor: {{name}}…",
     "money": "$16,000 veriliyor: {{name}}…",
-    "respawn": "Doğuruluyor: {{name}}…",
+    "respawn": "Respawn ediliyor: {{name}}…",
     "team": "Takımı değiştiriliyor: {{name}}…",
     "weapon": "Silah veriliyor: {{name}}…",
     "bring": "Getiriliyor: {{name}}…",
     "goTo": "Yanına gidiliyor: {{name}}…",
     "freeze": "Donduruluyor: {{name}}…",
-    "unfreeze": "Çözülüyor: {{name}}…",
+    "unfreeze": "Dondurma kaldırılıyor: {{name}}…",
     "slap": "Slap atılıyor: {{name}}…",
     "slay": "Slay ediliyor: {{name}}…",
     "kick": "Kickleniyor: {{name}}…",
@@ -118,7 +118,7 @@
   "removeRole": "Rolü kaldır",
   "removeRoleAsk": "{{name}} adlı oyuncunun {{role}} rolü alınsın mı? Normal oyuncuya döner.",
   "removing": "Kaldırılıyor…",
-  "respawning": "Doğuruluyor…",
+  "respawning": "Respawn ediliyor…",
   "roleAdmin": "Admin",
   "roleIs": "{{role}}.",
   "roleModerator": "Moderatör",
@@ -126,7 +126,7 @@
   "roleUntil": "{{role}}, bitiş: {{date}}.",
   "roleVip": "VIP",
   "roles": "Roller",
-  "rolesLoadFailed": "Roller yüklenemedi. Tekrar denemek için Adminler'i aç.",
+  "rolesLoadFailed": "Roller yüklenemedi. Tekrar denemek için \"Adminler\" sekmesini aç.",
   "rolesNotSetUp": "Loner-Strike bu oyun için henüz kurulmadı, o yüzden roller bir işe yaramaz.",
   "saveFailed": "Kaydedilemedi. Tekrar dene.",
   "saving": "Kaydediliyor…",
@@ -140,7 +140,7 @@
   "steamidCopied": "SteamID kopyalandı",
   "swapping": "Değiştiriliyor…",
   "switching": "Değiştiriliyor…",
-  "unfreezing": "Çözülüyor…",
+  "unfreezing": "Dondurma kaldırılıyor…",
   "unreachable": "Uygulamaya ulaşılamadı.",
   "vip": {
     "days30": "30 günlüğüne VIP yap",
@@ -152,7 +152,7 @@
     "autoShotgun": "Otomatik pompalı",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",
-    "grenades": "Bomba paketi"
+    "grenades": "El bombası paketi"
   },
   "you": "Sen",
   "role": {

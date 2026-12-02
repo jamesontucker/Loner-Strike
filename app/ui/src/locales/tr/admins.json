@@ -30,14 +30,14 @@
     "tickTheAbilitiesEachRole": "Her rolün oyunda kullanabileceği yetenekleri işaretle. Değişiklikler çalışan oyuna hemen ulaşır.",
     "ability": "Yetenek",
     "someModes": "Bazı modlar",
-    "offInModesItWould": "Bozacağı modlarda (Zombie ya da Deathrun gibi) kapalıdır, aşağıdan Her modda izin ver'i açmadıkça.",
+    "offInModesItWould": "Bozacağı modlarda (Zombie ya da Deathrun gibi) kapalıdır; aşağıdaki \"Her modda izin ver\"i açarsan orada da çalışır.",
     "theHookAddOnIsnt": "Hook eklentisi kurulu değil, bu yüzden bu henüz bir şey yapmıyor. <TabLink>Modlar</TabLink>'dan ekle.",
     "mods": "Modlar",
     "adminPowers": "Admin yetkileri",
     "kickBanChangeMapsAnd": "Kick, ban, harita değiştirme ve benzeri. Rolün kendisi belirler; adminler menüyü konsolda amxmodmenu ile açar.",
     "allowInEveryMode": "Her modda izin ver",
     "doubleJumpRespawnNoclipAnd": "Çift zıplama, respawn, noclip ve god mode normalde Zombie, Hide and Seek, Deathrun, Kreedz, Bıçak arenası, Base Builder, Soccer Jam, Paintball ve Tour of Duty'de kapalıdır, çünkü oyunu bozarlar.",
-    "aPlayerCountsAsTheir": "Bir oyuncu en yüksek rolüne göre sayılır. Botlar asla yetenek almaz. Sen, host, sadece VIP ve bağışlar altında \"Ayrıcalıklar sana da\" açıksa sahip sayılırsın. Oyuncular neleri kullanabileceklerini görmek için oyunda <b>/vip</b> yazabilir.",
+    "aPlayerCountsAsTheir": "Bir oyuncu en yüksek rolüne göre sayılır. Botlar asla yetenek almaz. Host olarak sen, sadece \"VIP ve bağışlar\" altındaki \"Ayrıcalıklar sana da\" açıksa sahip sayılırsın. Oyuncular neleri kullanabileceklerini görmek için oyunda <b>/vip</b> yazabilir.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Spawn ekipmanının ne verdiği ve insanların sunucunu nereden destekleyebileceği.",
     "lonerStrikeDoesntTakePayments": "Loner-Strike ödeme almaz. Bağış istiyorsan Ko-fi, PayPal, Patreon ya da benzeri bir sayfa kur, linki aşağıya koy; oyuncular görmek için oyunda <b>/donate</b> yazabilir. Biri bağış yapınca ona buradan istediğin kadar süreyle VIP ver.",
@@ -50,7 +50,7 @@
     "everySpawn": "Her spawn'da.",
     "defuseKit": "Defuse kiti",
     "forVipsOnTheCt": "CT tarafındaki VIP'ler için.",
-    "freeGrenades": "Bedava bombalar",
+    "freeGrenades": "Bedava el bombaları",
     "heFlashAndSmokeEach": "Her spawn'da HE, flaş ve sis.",
     "extraMoneyAddedAtThe": "Ekstra para<span>Her raundun başında eklenir.</span>",
     "addedAtTheStartOf": "Her raundun başında eklenir.",
@@ -121,7 +121,7 @@
     "unban2": "{{player}} adlı oyuncunun banı kaldırılsın mı?",
     "nobodyIsBannedForGood": "Kalıcı banlı kimse yok.",
     "bansForASetTime": "Süreli banlar süresi dolana ya da sunucu yeniden başlayana kadar sürer, bu yüzden burada listelenmez. Birini erken kaldırmak için oyunu ya da sunucuyu yeniden başlat.",
-    "moderatorsBanForUpTo": " Moderatörler en fazla bir hafta banlar; kalıcı banları bir Admin ya da sahibi kaldırır.",
+    "moderatorsBanForUpTo": " Moderatörler en fazla bir hafta banlar; kalıcı banları bir Admin ya da sunucu sahibi kaldırır.",
     "unbanned": "Ban kaldırıldı"
   },
   "playerHistory": {
@@ -167,7 +167,7 @@
     "moderator": "Moderatör"
   },
   "abilities": {
-    "theArmorDefuseKitGrenades": "VIP ve bağışlar altında ayarlanan zırh, defuse kiti, bombalar ve para.",
+    "theArmorDefuseKitGrenades": "\"VIP ve bağışlar\" altında ayarlanan zırh, defuse kiti, el bombaları ve para.",
     "givenAutomatically": "Otomatik verilir",
     "shootsARopeAndPulls": "Bir ip fırlatır ve oyuncuyu nişan aldığı yere çeker.",
     "bindAKeyToHook": "Bir tuşa +hook bind'la",

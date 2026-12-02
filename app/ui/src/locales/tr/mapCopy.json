@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Uygulamaya ulaşılamadı."
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "Kopyalamanın takibi kaybedildi. Neyin geldiğini görmek için sunucunun haritalarına bak.",
+    "lostTrackOfTheCopy": "Kopyalamanın izini kaybettik. Neyin geldiğini görmek için sunucunun haritalarına bak.",
     "copied": "Kopyalandı.",
     "couldntCopyThoseMaps": "Bu haritalar kopyalanamadı.",
     "stopping": "Durduruluyor…"
@@ -60,7 +60,7 @@
     "arenaFun": "Arena ve eğlence",
     "all": "Tümü",
     "favorites": "Favoriler",
-    "objectives": "Görevli",
+    "objectives": "Görev haritaları",
     "surf": "Surf",
     "other": "Diğer"
   },

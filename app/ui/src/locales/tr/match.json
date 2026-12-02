@@ -15,7 +15,7 @@
     "title": "Oyun içi komutlar",
     "ready": "başlamaya hazır (/notready geri alır)",
     "score": "şu ana kadarki skor",
-    "pause": "kaptanlar ve adminler; mola sonraki freeze time'da başlar",
+    "pause": "kaptanlar ve adminler; mola sonraki donma süresinde başlar",
     "start": "adminler: herkesi beklemeden başlat",
     "restart": "adminler: maçı 0 - 0'dan yeniden başlat",
     "warmup": "adminler: maçı durdur"
@@ -36,8 +36,8 @@
   "matchOver": "Maç bitti",
   "missing": {
     "askOwner": "Sunucunun sahibinden eklemesini iste (Modlar sekmesi, Onar).",
-    "repairServer": "Eklemek için bu sunucunun Modlar sekmesini açıp Onar'a tıkla. Ayarları, adminleri ve haritaları kalır.",
-    "runSetup": "Eklemek için Modlar'daki Tam kurulumu çalıştır'ı kullan."
+    "repairServer": "Eklemek için bu sunucunun \"Modlar\" sekmesini açıp \"Onar\" düğmesine tıkla. Ayarları, adminleri ve haritaları kalır.",
+    "runSetup": "Eklemek için \"Modlar\" sayfasındaki \"Tam kurulumu çalıştır\" düğmesini kullan."
   },
   "noMatchGame": "Bu oyunda henüz Maç modu yok.",
   "noMatchServer": "Bu sunucuda henüz Maç modu yok.",
@@ -53,7 +53,7 @@
   "openMods": "Modlar'ı aç",
   "overtime": "Uzatma",
   "pause": "Mola",
-  "pauseAtFreeze": "Mola sonraki freeze time'da başlar",
+  "pauseAtFreeze": "Mola sonraki donma süresinde başlar",
   "pauseCalled": "Mola alındı",
   "pauseEnd": "Molayı bitir",
   "pauseEnded": "Mola bitti",
@@ -69,19 +69,19 @@
   "restarting": "Yeniden başlatılıyor…",
   "sending": "Gönderiliyor",
   "settings": {
-    "botsNote": "Açık: botlar, diğer tüm modlardaki gibi bot ayarlarına göre oynar (kaç tane; Sabit, Sunucuyu doldur ya da İnsan başına) ve her zaman hazır sayılır. Kapalı: sadece insanlar. Hemen değişir.",
+    "botsNote": "Açık: botlar, diğer tüm modlardaki gibi bot ayarlarına göre oynar (kaç tane; \"Sabit\", \"Sunucuyu doldur\" ya da \"İnsan başına\") ve her zaman hazır sayılır. Kapalı: sadece insanlar. Hemen değişir.",
     "kept": "Buradaki ayarların o zamana kadar saklanır.",
     "knifeNote": "Maçtan önce sadece bıçak. Kazananlar tarafta kalmak ya da değiştirmek için oylar.",
     "lengthNote": "16'yı ilk alan (MR15) ya da 13'ü ilk alan (MR12). Takımlar devre arasında taraf değiştirir.",
     "mr12": "MR12, 24 raunt",
-    "note": "Bunlar sonraki maçtan itibaren uygulanır. Raunt süresi, başlangıç parası, freeze time ve dost ateşi, diğer modlardaki gibi modun kendi ayarlarıdır: başlangıçta $800, 1:45 ve dost ateşi açık.",
+    "note": "Bunlar sonraki maçtan itibaren uygulanır. Raunt süresi, başlangıç parası, donma süresi (freeze time) ve dost ateşi, diğer modlardaki gibi modun kendi ayarlarıdır: başlangıçta $800, 1:45 ve dost ateşi açık.",
     "overtimeNote": "Beraberlikte: $10,000 ile 6 rauntluk bloklar, 4'ü ilk alan kazanır. Kapalı: eşitlik beraberlik olur.",
     "pauseLength": "Mola süresi",
     "pauseLengthNote": "Bundan sonra herkes /unpause yazarak bir takımın molasını bitirebilir.",
     "pauses": "Takım başına mola",
     "pausesNote": "Bir kaptanın bir maçta alabileceği taktik mola sayısı. Adminler her zaman mola verebilir.",
     "playersNote": "İki takım toplam. Botlar açıkken, oynayan herkes hazır olunca (botlar hep hazırdır) maç başlar, en fazla bu kadar oyuncuyla.",
-    "playersToStart": "Başlamak için oyuncu",
+    "playersToStart": "Başlamak için gereken oyuncu",
     "saving": "Maç ayarları kaydediliyor…",
     "title": "Maç ayarları",
     "mr15": "MR15, 30 raunt"

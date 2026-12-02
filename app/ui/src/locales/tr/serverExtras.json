@@ -17,7 +17,7 @@
     "removingSOwnRotation": "{{modeName}} modunun kendi döngüsü kaldırılıyor…",
     "mapRotation": "Harita döngüsü",
     "aMapVoteStillWins": "Harita oylaması yine önceliklidir ve harita hazır ayarları yine modu seçer (surf_ haritası Surf oynatır). Oyuncular sırada ne olduğunu görmek için <b>nextmap</b> yazabilir.",
-    "whenAMapsTimeRuns": "Bir haritanın süresi bitince sonraki bu listeden rastgele seçilir (Rastgele sıra açık).",
+    "whenAMapsTimeRuns": "Bir haritanın süresi bitince sonraki bu listeden rastgele seçilir (\"Rastgele sıra\" açık).",
     "whenAMapsTimeRuns2": "Bir haritanın süresi bitince sonraki bu listeden sırayla gelir.",
     "whichRotation": "Hangi döngü",
     "theMainRotationIsUsed": "Ana döngüyü normal haritalarda oynanan modlar kullanır. Deathrun, Base Builder ya da Zombie Plague gibi kendileri için yapılmış haritalarda oynanan modlar o haritaları kendi başına döndürür. Her modun ayrıca kendi listesi olabilir; o mod açıkken liste devreye girer.",
@@ -43,7 +43,7 @@
     "useTheMapsMadeFor": "Onun için yapılmış haritaları kullan",
     "useTheMainRotation": "Ana döngüyü kullan",
     "removing": "Kaldırılıyor…",
-    "withRandomOrderOnThe": "Rastgele sıra açıkken buradaki sıranın önemi yok.",
+    "withRandomOrderOnThe": "\"Rastgele sıra\" açıkken buradaki sıranın önemi yok.",
     "dragMapsToReorderThem": "Sıralamak için haritaları sürükle ya da butonları kullan.",
     "randomOrder": "Rastgele sıra",
     "theNextMapIsA": "Sonraki harita listeden rastgele seçilir, son oynananlar atlanır.",
@@ -54,7 +54,7 @@
     "theMainRotation": "ana döngü",
     "missing_other": "Listedeki {{count}} harita kurulu değil. Kaydetmeden önce kaldır.",
     "removeMissing_other": "Kurulu olmayan {{count}} haritayı kaldır",
-    "mapCount_other": "{{count}} harita. Listedeki değişiklikler Döngüyü kaydet'e basınca kaydedilir; aşağıdaki anahtarlar hemen kaydedilir."
+    "mapCount_other": "{{count}} harita. Listedeki değişiklikler \"Döngüyü kaydet\" düğmesine basınca kaydedilir; aşağıdaki anahtarlar hemen kaydedilir."
   },
   "messages": {
     "messagesSaved": "Mesajlar kaydedildi",
@@ -84,7 +84,7 @@
     "moveMessageDown": "{{number}}. mesajı aşağı taşı",
     "removeMessage": "{{number}}. mesajı kaldır",
     "addAMessage": "Mesaj ekle",
-    "fillIns": "Doldurulanlar",
+    "fillIns": "Yer tutucular",
     "fillsIn": "Doldurur: {{field}}",
     "clickOneToAdd": "Düzenlediğin mesaja eklemek için birine tıkla. Oyun, mesaj gösterilirken bunları doldurur.",
     "tapOneToAdd": "Düzenlediğin mesaja eklemek için birine dokun. Oyun, mesaj gösterilirken bunları doldurur.",
@@ -97,7 +97,7 @@
     "count_other": "{{count}} mesaj."
   },
   "kickers": {
-    "youTheHostNeverAre": " Sen, host olarak, asla taşınmaz ya da kicklenmezsin.",
+    "youTheHostNeverAre": " Sen (host) asla taşınmazsın, kicklenmezsin.",
     "awayPing": "AFK ve ping",
     "keepSlotsFreeForPeople": "Slotları gerçekten oynayanlara açık tut. Botlar ve muafiyeti olanlar (sahipler) asla taşınmaz ya da kicklenmez.{{host}}",
     "awayPlayers": "AFK oyuncular",
@@ -116,7 +116,7 @@
   },
   "joinsVotes": {
     "joinMessages": "Giriş mesajları",
-    "aLineInChatWhen": "Biri girip çıkınca sohbette bir satır, örneğin Alex (Almanya) oyuna girdi.",
+    "aLineInChatWhen": "Biri girip çıkınca sohbette bir satır, örneğin \"Alex (Almanya) oyuna girdi.\"",
     "joinAndLeaveMessages": "Giriş ve çıkış mesajları",
     "notOnMapChangesOnly": "Harita değişimlerinde değil, sadece biri gerçekten gelip gidince.",
     "showTheCountry": "Ülkeyi göster",
@@ -147,7 +147,7 @@
     "savingTheMapToGo": "Dönülecek harita kaydediliyor…",
     "savingTheModeToGo": "Dönülecek mod kaydediliyor…",
     "whenTheServerEmpties": "Sunucu boşalınca",
-    "onceTheLastRealPlayer": "Son gerçek oyuncu çıkınca biraz bekle, sonra seçtiğin bir harita ve moda dön. Botlar oyuncu sayılmaz.",
+    "onceTheLastRealPlayer": "Son gerçek oyuncu çıkınca biraz beklenir, sonra seçtiğin harita ve moda dönülür. Botlar oyuncu sayılmaz.",
     "goBackToASet": "Belirli bir haritaya dön",
     "soTheNextPeopleTo": "Böylece sonra girenler sunucuyu senin istediğin gibi bulur.",
     "yourOwnGameClosesWhen": "Kendi oyunun sen çıkınca kapanır, bu yüzden bu daha çok dedicated sunucuda önemlidir.",
@@ -193,16 +193,16 @@
     "copyFilesForYourWeb": "Web sunucun için dosyaları kopyala",
     "copying": "Kopyalanıyor…",
     "copiesTheCustomMapsAnd": "Özel haritaları ve ihtiyaç duyduklarını, ayrıca oyun modlarının ses ve modellerini seçtiğin bir klasöre yüklemeye hazır şekilde kopyalar.",
-    "setByFastDownloads": "Bu adresi, sunucunun <tab>Site, indirmeler ve Discord</tab> sekmesindeki Hızlı indirme ayarladı; dosyalar sunucunun kendisinden sunuluyor. Yüklenecek bir şey yok.",
-    "thisServerIsOnA": "Bu sunucu bir Linux makinede, bu yüzden kendi web sunucuna ihtiyacı yok. Site, indirmeler ve Discord sekmesinde Hızlı indirme'yi aç: dosyaları sunucu sunar ve bu adresi doldurur. Sahibi olduğun bir alan adında bir adres gerekir, ama web sitesi gerekmez.",
+    "setByFastDownloads": "Bu adresi, sunucunun <tab>Site, indirmeler ve Discord</tab> sekmesindeki \"Hızlı indirme\" ayarı belirledi; dosyalar sunucunun kendisinden sunuluyor. Yüklenecek bir şey yok.",
+    "thisServerIsOnA": "Bu sunucu bir Linux makinede, bu yüzden kendi web sunucuna ihtiyacı yok. \"Site, indirmeler ve Discord\" sekmesinde \"Hızlı indirme\"yi aç: dosyaları sunucu sunar ve bu adresi doldurur. Sahibi olduğun bir alan adında bir adres gerekir, ama web sitesi gerekmez.",
     "setUpFastDownloads": "Hızlı indirmeyi kur",
-    "forAServerOnA": "Linux makinedeki bir sunucu için kendi web sunucuna gerek yok: Site, indirmeler ve Discord sekmesinde Hızlı indirme'yi aç; dosyaları sunar ve bu adresi doldurur."
+    "forAServerOnA": "Linux makinedeki bir sunucu için kendi web sunucuna gerek yok: \"Site, indirmeler ve Discord\" sekmesinde \"Hızlı indirme\"yi aç; dosyaları sunucu sunar ve bu adresi doldurur."
   },
   "toggle": {
     "savingTheSetting": "Ayar kaydediliyor…"
   },
   "sample": {
-    "fridayNightFrags": "Cuma gecesi frag"
+    "fridayNightFrags": "Cuma gecesi fragları"
   },
   "examples": {
     "joinOurDiscordDiscordGg": "Discord'umuza gel: discord.gg/yourserver",
@@ -232,7 +232,7 @@
     "theMap": "harita",
     "theNextMap": "sonraki harita",
     "timeLeftOnTheMap": "haritada kalan süre",
-    "players": "oyuncular, örn. 9/16"
+    "players": "oyuncu sayısı, örn. 9/16"
   },
   "labels": {
     "moveMapUp": "{{map}} haritasını yukarı taşı",

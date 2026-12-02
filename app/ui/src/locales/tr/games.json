@@ -21,16 +21,16 @@
   },
   "botStyleNote": {
     "0": "Oyunun kendi botları, hiç değişmeden: robot gibi ve tahmin edilebilir",
-    "4": "Yeni oyuncular: geç tepki verir, tarar ve çok ıskalarlar",
+    "4": "Yeni oyuncular: geç tepki verirler, tarayıp çok ıskalarlar",
     "1": "Tipik bir public sunucu: birkaç keskin oyuncu, çoğu orta, bazıları kötü",
-    "8": "Herkes farklı, yeniden çok iyiye. Müdavimler seviyesini korur",
+    "8": "Herkes farklı, çaylaktan çok iyiye. Müdavimler seviyesini korur",
     "9": "Net kafede arkadaşlar: her seviye, bol muhabbet, birlikte oynarlar",
     "2": "Takım olarak oynayan sağlam oyuncular",
     "3": "Tecrübeli: hızlı, isabetli, kısa seriler",
     "10": "İyi nişan, yavaş ve sistemli. Çok kamp yaparlar, nadiren konuşurlar",
     "5": "Çok iyi ve odaklı. Çatışmalar arasında bunny hop yaparlar",
-    "6": "Hileli sunucu: herkes hile açık (wallhack, aimbot, spinbot, triggerbot), her biri kendi tarzıyla",
-    "7": "Her şey maksimumda. Yanından geçen neredeyse her mermi HS"
+    "6": "Hileli sunucu: herkes hile kullanıyor (wallhack, aimbot, spinbot, triggerbot), her biri kendi tarzıyla",
+    "7": "Her şey maksimumda. Sana gelen neredeyse her mermi HS"
   },
   "botsNote": {
     "waiting": "Biri gelince botlar da katılır",

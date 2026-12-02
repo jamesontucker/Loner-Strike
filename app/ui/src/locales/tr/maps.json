@@ -14,7 +14,7 @@
   "cancel": "İptal",
   "card": {
     "hiddenNote": "Üzerinde oyun başlatmak için tekrar göster.",
-    "madeByMe": "Bu haritayı sen yaptın (Loner-Strike'tan derlendi ya da yayımlandı)",
+    "madeByMe": "Bu haritayı sen yaptın (Loner-Strike'ta derlendi ya da yayımlandı)",
     "notLearned": "Botlar bunu öğrenmedi",
     "originalUpdated": "Remikslediğin harita Topluluk'ta güncellendi. Neyin değiştiğini görmek için haritayı aç.",
     "sendNav": "Botların bu harita hakkında öğrendiklerini (.nav dosyasını) şimdi tüm sunucularına gönderir. Sadece o dosya gider: haritanın kendisi olmayan bir sunucuya yine harita gerekir.",
@@ -29,8 +29,8 @@
   "downloaded": "İndirilen",
   "downloadedFirst": "Önce indirilenler",
   "empty": {
-    "game": "Loner-Strike oyununda hiç harita bulamadı. Daha fazlası sayfasından indir ya da bir harita dosyası ekle.",
-    "server": "Bu sunucuda harita yok. Harita al ile indir ya da sunucunun oyun dosyalarını kontrol et."
+    "game": "Loner-Strike oyununda hiç harita bulamadı. \"Daha fazlası\" sayfasından indir ya da bir harita dosyası ekle.",
+    "server": "Bu sunucuda harita yok. \"Harita al\" düğmesiyle indir ya da sunucunun oyun dosyalarını kontrol et."
   },
   "favorite": "Favori",
   "favoritesFirst": "Önce favoriler",
@@ -54,7 +54,7 @@
   "noMapsMatch": "Eşleşen harita yok.",
   "noMapsYet": "Henüz harita yok",
   "noOtherMatch": "Bu filtrelere uyan başka harita yok.",
-  "nowHidden": "{{name}} gizlendi. Göster: Gizli ile bulabilirsin.",
+  "nowHidden": "{{name}} gizlendi. \"Göster: Gizli\" filtresiyle bulabilirsin.",
   "openInTools": "Araçlar'da aç",
   "origin": {
     "cs16": "Counter-Strike 1.6'dan. Genelde Condition Zero'da da çalışır",
@@ -76,8 +76,8 @@
   "removeAsk": "{{name}} kaldırılsın mı? Dosyaları silinir.",
   "removeFailed": "Kaldırılamadı.",
   "removeFromFavorites": "Favorilerden çıkar",
-  "removePackAskMore_other": "{{name}}, \"{{pack}}\" paketinde {{count}} başka haritayla birlikte geldi ({{list}} ve dahası). Kaldırmak tüm indirmeyi kaldırır. Devam edilsin mi?",
-  "removePackAsk_other": "{{name}}, \"{{pack}}\" paketinde {{count}} başka haritayla birlikte geldi ({{list}}). Kaldırmak tüm indirmeyi kaldırır. Devam edilsin mi?",
+  "removePackAskMore_other": "{{name}}, \"{{pack}}\" paketinde {{count}} başka haritayla birlikte geldi ({{list}} ve diğerleri). Kaldırırsan paketin tamamı silinir. Devam edilsin mi?",
+  "removePackAsk_other": "{{name}}, \"{{pack}}\" paketinde {{count}} başka haritayla birlikte geldi ({{list}}). Kaldırırsan paketin tamamı silinir. Devam edilsin mi?",
   "removing": "Kaldırılıyor…",
   "saveFailed": "Kaydedilemedi.",
   "saving": "Kaydediliyor…",
@@ -101,8 +101,8 @@
     "busy": "Botlara haritalar öğretiliyor…",
     "done": "Botlar haritaları öğrendi.",
     "failed": "Botlar bu haritaları öğrenemedi.",
-    "how": "Bu bilgisayarda gizli bir sunucu her haritayı yükler ve bir bot haritanın her yerini yürür, harita başına birkaç dakika. Arka planda düşük öncelikle çalışır; oyunun açık olması gerekmez. Botların öğrendikleri sunucularına da gider.",
-    "lostTrack": "Botların harita öğrenmesi takip edilemedi. Ne öğrendiklerini görmek için harita listesine bak.",
+    "how": "Bu bilgisayarda gizli bir sunucu her haritayı yükler ve bir bot haritanın her yerini dolaşır, harita başına birkaç dakika. Arka planda düşük öncelikle çalışır; oyunun açık olması gerekmez. Botların öğrendikleri sunucularına da gider.",
+    "lostTrack": "Botların harita öğrenmesinin izini kaybettik. Ne öğrendiklerini görmek için harita listesine bak.",
     "nonePicked": "Henüz harita seçilmedi.",
     "pickUnknown": "Botların bilmediklerini seç",
     "relearn": "Botların bildiği haritaları yeniden öğret",

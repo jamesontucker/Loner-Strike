@@ -11,20 +11,20 @@
     "rebuildFromScratchEverythingIn": "\"{{name}}\" sıfırdan yeniden kurulsun mu? {{host}} üzerindeki klasöründe ne varsa silinir (ayarları, adminleri, banları, istatistikleri ve eklenen tüm haritalar) ve ilk oluşturduğun haliyle yeniden kurulur. 5 ila 15 dakika sürer."
   },
   "useJoinRestart": {
-    "isUnlistedSoTheGame": "{{name}} listelenmiyor, bu yüzden oyunun adresiyle başlaması gerekiyor. Bilgisayardaki Counter-Strike'ı kapat, sonra Katıl'a bas.",
-    "counterStrikeIsOpenRestart": "Counter-Strike açık. Yeniden başlatıp {{name}} sunucusuna katılınsın mı? Listelenmeyen sunuculara sadece oyun açılırken katılınabilir.",
+    "isUnlistedSoTheGame": "{{name}} listelenmiyor, bu yüzden oyunun sunucunun adresiyle açılması gerekiyor. Bilgisayardaki Counter-Strike'ı kapat, sonra \"Katıl\" düğmesine bas.",
+    "counterStrikeIsOpenRestart": "Counter-Strike açık. Oyunu yeniden başlatıp {{name}} sunucusuna katılmak ister misin? Listelenmeyen sunuculara sadece oyun açılırken katılınabilir.",
     "restartAndJoin": "Yeniden başlat ve katıl"
   },
   "stateTag": {
     "cantReach": "Ulaşılamıyor"
   },
   "updateNote": {
-    "updatesWaitingTheirTurnAnother": "Güncellemeler sırasını bekliyor: şu an başka bir sunucununkiler yükleniyor.",
+    "updatesWaitingTheirTurnAnother": "Güncellemeler sırasını bekliyor: şu an başka bir sunucununkiler kuruluyor.",
     "updatesWaiting": "Bekleyen güncellemeler: {{what}}. ",
     "automaticUpdatesAreOffFor": "Bu sunucu için otomatik güncellemeler kapalı.",
-    "theyDidntGoInBy": "3 denemeden sonra kendiliğinden yüklenemediler, bu yüzden Şimdi güncelle'yi bekliyorlar.",
-    "theyGoInByThemselves": "Kimse oynamadığında kendiliğinden yüklenirler.",
-    "uploadsOtherThanItsSettings": " Yüklemeler (ayarları hariç) güncellemesi yüklenene kadar bekler.",
+    "theyDidntGoInBy": "3 denemede kendiliğinden kurulamadılar, bu yüzden \"Şimdi güncelle\"ye basmanı bekliyorlar.",
+    "theyGoInByThemselves": "Kimse oynamadığında kendiliğinden kurulurlar.",
+    "uploadsOtherThanItsSettings": " Yüklemeler (ayarları hariç) güncellemesi kurulana kadar bekler.",
     "updateNow": "Şimdi güncelle",
     "botBrain": "bot beyni",
     "part": {
@@ -43,7 +43,7 @@
   "unreachable": {
     "tryAgain": "Tekrar dene",
     "troubleshooting": "Sorun giderme",
-    "moreFixesInAllServers": "Daha fazla çözüm: Tüm sunucular'da Linux sunucu kurmak'ı, sonra Sorun giderme'yi aç.",
+    "moreFixesInAllServers": "Daha fazla çözüm: \"Tüm sunucular\" sayfasında \"Linux sunucu kurulumu\" bölümünü, sonra \"Sorun giderme\"yi aç.",
     "checkingBusy": "{{host}} kontrol ediliyor…"
   },
   "servers": {
@@ -96,7 +96,7 @@
     "addOneYouAlreadyRun": "Zaten çalıştırdığın bir sunucuyu ekle",
     "backUpServers": "Sunucuları yedekle",
     "restoreABackup": "Yedeği geri yükle",
-    "settingUpALinuxServer": "Linux sunucu kurmak",
+    "settingUpALinuxServer": "Linux sunucu kurulumu",
     "stepByStepFromRenting": "Adım adım, makine kiralamaktan ilk oyuna kadar",
     "settingUpALinuxServer2": "Linux sunucu kurmak",
     "joiningBusy": "Bağlanılıyor…"
@@ -149,7 +149,7 @@
     "tryAgain": "Tekrar dene",
     "yourServer": "sunucun",
     "itsPlayingClassicNowPicking": "{{safemode}}. Şu an Classic oynuyor; bir mod seçmek bunu kaldırır.",
-    "itsLonerStrikeUpdatesAre": "Loner-Strike güncellemeleri sırasını bekliyor: şu an başka bir sunucununkiler yükleniyor.",
+    "itsLonerStrikeUpdatesAre": "Loner-Strike güncellemeleri sırasını bekliyor: şu an başka bir sunucununkiler kuruluyor.",
     "whatYouCanDo": "Neler yapabilirsin",
     "newFilesAndStartOptions": "Yeni dosyalar ve başlatma seçenekleri kaydedildi. Yeniden başlatmadan sonra kullanılır.",
     "newFilesAreOnThe": "Yeni dosyalar sunucuda. Yeniden başlatmadan (ya da sonraki haritadan) sonra kullanılır.",
@@ -246,14 +246,14 @@
     "joinSettings": "Giriş ayarları",
     "whoFindsIt": "Kim bulabilir",
     "joinPassword": "Giriş şifresi",
-    "playersTypeThisToGet": "Oyuncular girmek için bunu yazar. Şifre istemiyorsan boş bırak. Kaydettiğin anda geçerli olur; bu uygulamadaki Katıl onu senin yerine kullanır ve aşağıdaki davette de bulunur.",
+    "playersTypeThisToGet": "Oyuncular girmek için bunu yazar. Şifre istemiyorsan boş bırak. Kaydettiğin anda geçerli olur; bu uygulamadaki \"Katıl\" düğmesi onu senin yerine kullanır ve aşağıdaki davette de bulunur.",
     "none": "Yok",
     "makeOne": "Oluştur",
     "lettersNumbersAnd": "Harf, rakam, - ve _.",
     "publicAddress": "Genel adres",
     "playExampleCom": "play.example.com",
     "optional": "İsteğe bağlı.",
-    "onTheLonerStrikeServer": "Loner-Strike sunucu listesinde<span>Loner-Strike'taki Sunucu bul'da görünür, diğer oyuncular tek tıkla katılır. İnternetten ulaşılabilir olması gerekir</span>",
+    "onTheLonerStrikeServer": "Loner-Strike sunucu listesinde<span>Loner-Strike'taki \"Sunucu bul\" sayfasında görünür, diğer oyuncular tek tıkla katılır. İnternetten ulaşılabilir olması gerekir</span>",
     "onTheLonerStrikeServer2": "Loner-Strike sunucu listesinde",
     "save": "Kaydet",
     "savingAndUploading": "Kaydediliyor ve yükleniyor…",
@@ -266,11 +266,11 @@
   },
   "updates": {
     "itUpdatesByItselfWhen": "Kimse oynamadığında kendiliğinden güncellenir",
-    "itUpdatesOnlyWhenYou": "Sadece Şimdi güncelle'ye bastığında güncellenir",
+    "itUpdatesOnlyWhenYou": "Sadece \"Şimdi güncelle\" düğmesine bastığında güncellenir",
     "saving": "Kaydediliyor…",
     "updates": "Güncellemeler",
     "itsLonerStrikePluginsAnd": "Loner-Strike pluginleri ve bot beyni güncel.",
-    "updateByItselfWhenNobodys": "Kimse oynamadığında kendiliğinden güncellensin<span>Loner-Strike'ı güncelledikten sonra bu sunucu, boşaldığında (botlar sayılmaz) yeni pluginleri ve bot beynini alır. Kapalı: sadece Şimdi güncelle'ye bastığında</span>",
+    "updateByItselfWhenNobodys": "Kimse oynamadığında kendiliğinden güncellensin<span>Loner-Strike'ı güncelledikten sonra bu sunucu, boşaldığında (botlar sayılmaz) yeni pluginleri ve bot beynini alır. Kapalı: sadece \"Şimdi güncelle\" düğmesine bastığında</span>",
     "updateByItselfWhenNobodys2": "Kimse oynamadığında kendiliğinden güncellensin",
     "updateValvesServerFiles": "Valve'ın sunucu dosyalarını güncelle",
     "getsTheLatestVersionOf": "Sunucunun en son sürümünü Valve'dan alır. Modların ve ayarların kalır.",
@@ -320,14 +320,14 @@
     "passwordLoginsTurnedOff": "Şifreyle giriş kapatıldı.",
     "fixed": "Düzeltildi.",
     "restartTheMachineNowThe": "{{host}} makinesi şimdi yeniden başlatılsın mı? Sunucu bir iki dakika kapalı kalır ve kendiliğinden yeniden açılır. Kimse oynamıyorken yap.",
-    "turnOffSshPasswordLogins": "SSH şifreyle girişi kapatılsın mı? Loner-Strike ve anahtarın olan herkes yine girebilir. Bu makineye kendin şifreyle giriyorsan önce bir anahtar kur.",
+    "turnOffSshPasswordLogins": "SSH'de şifreyle giriş kapatılsın mı? Loner-Strike ve anahtarın olan herkes yine girebilir. Bu makineye kendin şifreyle giriyorsan önce bir anahtar kur.",
     "isRestarting": "{{host}} yeniden başlatılıyor.",
     "restartingTheMachine": "Makine yeniden başlatılıyor…",
     "cleaningUpLogs": "Loglar temizleniyor…",
     "fixingItOnTheMachine": "Makinede düzeltiliyor…",
     "securityAndHealth": "Güvenlik ve sağlık",
     "checkAgain": "Tekrar kontrol et",
-    "isRestartingItsCheckedAgain": "{{host}} yeniden başlatılıyor. İki dakika sonra tekrar kontrol edilir, ya da geri gelince Tekrar kontrol et'e tıkla.",
+    "isRestartingItsCheckedAgain": "{{host}} yeniden başlatılıyor. İki dakika sonra tekrar kontrol edilir ya da geri gelince \"Tekrar kontrol et\" düğmesine tıkla.",
     "checkingTheMachine": "Makine kontrol ediliyor…",
     "everythingLonerStrikeChecksLooks": "Loner-Strike'ın kontrol ettiği her şey yolunda görünüyor.",
     "good": "İyi",
@@ -338,11 +338,11 @@
   },
   "maintenance": {
     "repairOrRemove": "Onar ya da kaldır",
-    "itsLonerStrikeUpdatesAre": "Loner-Strike güncellemeleri şu an yükleniyor.",
+    "itsLonerStrikeUpdatesAre": "Loner-Strike güncellemeleri şu an kuruluyor.",
     "reinstallLonerStrikeAndIts": "Loner-Strike ve modlarını yeniden kur",
     "reinstall": "Yeniden kur",
     "reinstalling": "Yeniden kuruluyor…",
-    "tryRepairInTheMods": "Önce <TabLink>Modlar</TabLink> sekmesindeki Onar'ı dene. Bu, {{host}} üzerindeki klasöründe ne varsa siler (ayarlar, adminler, banlar, istatistikler ve eklenen haritalar) ve ilk oluşturduğun haliyle yeniden kurar. Açılmayan ya da ciddi bozulmuş sunucular için. 5 ila 15 dakika sürer.",
+    "tryRepairInTheMods": "Önce <TabLink>Modlar</TabLink> sekmesindeki \"Onar\"ı dene. \"Sil ve yeniden kur\", {{host}} üzerindeki klasöründe ne varsa siler (ayarlar, adminler, banlar, istatistikler ve eklenen haritalar) ve ilk oluşturduğun haliyle yeniden kurar. Açılmayan ya da ciddi bozulmuş sunucular için. 5 ila 15 dakika sürer.",
     "removeFromLonerStrike": "Loner-Strike'tan kaldır",
     "deleteTheServer": "Sunucuyu sil",
     "takesItOffTheList": "Listeden çıkarır. Klasörü olduğu yerde kalır.",
@@ -350,7 +350,7 @@
     "deletesItsFolderMapsSettings": "Klasörünü, haritalarını, ayarlarını ve adminlerini siler. Kendi oyununa dokunulmaz.",
     "remove": "Kaldır",
     "delete": "Sil",
-    "stopToRebuild": "Yeniden kurmak için önce sunucuyu durdur.",
+    "stopToRebuild": "Sıfırdan kurmak için önce sunucuyu durdur.",
     "stopToReinstall": "Yeniden kurmak için önce sunucuyu durdur.",
     "reinstallsExtra_other": "Metamod-P, AMX Mod X, ReGameDLL'i ve üzerindeki {{count}} ek modu ve eklentileri yeniden kurar. Açılmayan ya da modlarını kaybetmiş sunucuyu düzeltir. Ayarlar, adminler ve haritalar kalır.",
     "reinstallsBuiltIn": "Metamod-P, AMX Mod X, ReGameDLL'i ve yerleşik modları yeniden kurar. Açılmayan ya da modlarını kaybetmiş sunucuyu düzeltir. Ayarlar, adminler ve haritalar kalır."
@@ -398,7 +398,7 @@
     "giveItAName": "Bir ad ver.",
     "newServer": "Yeni sunucu",
     "whereItRuns": "Nerede çalışacak",
-    "thisComputerALinuxServer": "Bu bilgisayar: Loner-Strike açıkken çalışır, ya da Genel bakış sekmesinde Loner-Strike'ı kapatınca çalışmaya devam etsin'i açarsan sen çıktıktan sonra da. Linux sunucu ise kiraladığın ve sürekli çalışan bir makinedir (VPS, örneğin Oracle'ın ücretsiz katmanı); uygulama onu anahtarınla SSH üzerinden kurar.",
+    "thisComputerALinuxServer": "Bu bilgisayar: Loner-Strike açıkken çalışır; \"Genel bakış\" sekmesinde \"Loner-Strike'ı kapatınca çalışmaya devam etsin\" ayarını açarsan sen çıktıktan sonra da çalışır. Linux sunucu ise kiraladığın ve sürekli çalışan bir makinedir (VPS, örneğin Oracle'ın ücretsiz katmanı); uygulama onu anahtarınla SSH üzerinden kurar.",
     "thisComputer": "Bu bilgisayar",
     "aLinuxServerVps": "Linux sunucu (VPS)",
     "dontHaveAMachineOr": "Henüz makinen ya da SSH anahtarın yok mu? <button>Rehbere bak</button>",
@@ -435,7 +435,7 @@
     "setItUpLike": "Şöyle kur",
     "whatTheNewServerStarts": "Yeni sunucunun neyle başlayacağı. Modları sonra Modlar sekmesinden ekleyip kaldırabilirsin.",
     "youCanChangeItLater": "{{note}}. Sonra değiştirebilirsin.",
-    "friendsOutsideYourHomeNetwork": " Ev ağının dışındaki arkadaşların için bir giriş yolu gerekir: oluşturduktan sonra Kimler girebilir sekmesinde Doğrudan'ı aç ya da portunu modeminde aç.",
+    "friendsOutsideYourHomeNetwork": " Ev ağının dışındaki arkadaşların için bir giriş yolu gerekir: oluşturduktan sonra \"Kimler girebilir\" sekmesinde \"Doğrudan\"ı aç ya da portunu modeminde aç.",
     "joinPassword": "Giriş şifresi",
     "playersTypeThisToGet": "Oyuncular girmek için bunu yazar. Şifre istemiyorsan boş bırak. Sonra sunucunun sayfasından değiştirebilirsin.",
     "none": "Yok",
@@ -462,7 +462,7 @@
     "bansMapsAndYourPlugins": "Banlar, haritalar ve pluginlerin olduğu gibi kalır",
     "serverFolder": "Sunucu klasörü",
     "browse": "Gözat",
-    "onAMacTheFolder": "Mac'te klasörün çalışabilmesi için bir CrossOver bottle içinde olması gerekir. Linux VPS'teki bir sunucu için Yeni sunucu'yu kullan.",
+    "onAMacTheFolder": "Mac'te sunucunun çalışabilmesi için klasörün bir CrossOver bottle'ı içinde olması gerekir. Linux VPS'teki bir sunucu için \"Yeni sunucu\"yu kullan.",
     "addServer": "Sunucu ekle",
     "cancel": "İptal",
     "addedMoved_other": "Eklendi. {{count}} admin ve VIP, Adminler sayfasına taşındı."
@@ -477,16 +477,16 @@
     "useAJoinPasswordFor": "Özel oyunlar için giriş şifresi kullan. Birinin artık girmemesi gerekiyorsa değiştir.",
     "onlyInstallModsMapsAnd": "Mod, harita ve pluginleri sadece güvendiğin yerlerden kur: bir plugin bilgisayarında ya da makinende çalışır.",
     "letTheRightPeopleIn": "Doğru kişileri içeri al",
-    "thisNetworkOnlyYourWi": "Bu ağ: sadece senin Wi-Fi'n ya da LAN'ın. Adresi olan herkes: adresi gönderdiğin arkadaşlar. Steam'de listelenir: herkes; sunucunun adresi de herkese açık görünür (bilgisayarındaki bir sunucu için bu, evinin adresidir).",
+    "thisNetworkOnlyYourWi": "Bu ağ: sadece senin Wi-Fi'n ya da LAN'ın. Adresi olan herkes: adresi gönderdiğin arkadaşlar. Steam'de listelenir: herkes; sunucunun adresi de herkese açık görünür (bilgisayarındaki bir sunucu için bu, evinin IP adresidir).",
     "friendsOutsideYourNetworkNeed": "Ağının dışındaki arkadaşların için bir giriş yolu gerekir: sunucunun UDP portunu modeminde yönlendir ya da hep birlikte sanal LAN üzerinden oynayın (ZeroTier, Radmin VPN, Tailscale). Sunucunun Kimler girebilir sekmesine bak.",
     "onWindowsAllowLonerStrike": "Windows'ta, sorduğunda Loner-Strike'a ve sunucuya güvenlik duvarından izin ver, yoksa kimse bağlanamaz. İptal'e mi bastın? Windows Güvenliği › Güvenlik duvarından uygulamaya izin ver › hlds.exe: Özel ve Ortak'ı işaretle.",
     "shareTheWorkSharedControl": "İşi paylaş (Ortak kontrol)",
     "inviteOnlyPeopleYouTrust": "Sadece güvendiğin kişileri davet et ve onları Moderatör olarak başlat: kickleme, susturma, kısa banlar ve harita değiştirme çoğu geceye yeter.",
     "makeSomeoneAnAdminWhen": "Ayarları, modları, haritaları değiştirmesi ve yeniden başlatması gerektiğinde birini Admin yap. Kimler girebilir, şifreler, makine ve silme sende kalır.",
-    "lookAtWhatPeopleChanged": "Ara sıra Kim ne değiştirdi'ye bak; Geri al ayarları geri getirir ve banları kaldırır. Biri yardım etmeyi bırakınca erişimini hemen kaldır; dışarıda kalması gerekiyorsa giriş şifresini değiştir.",
+    "lookAtWhatPeopleChanged": "Ara sıra \"Kim ne değiştirdi\" bölümüne bak; \"Geri al\" ayarları eski haline getirir ve banları kaldırır. Biri yardım etmeyi bırakınca erişimini hemen kaldır; dışarıda kalması gerekiyorsa giriş şifresini değiştir.",
     "friendsReachYourAppOn": "Arkadaşların uygulamana tek bir TCP portundan ulaşır (değiştirmezsen 27030): butonla modeminde aç ya da sanal LAN kullan. Onlar için uygulamanın açık olması gerekir. Linux sunucuda yardımcılar sunucunun kendisine adresinden ulaşır (Site, indirmeler ve Discord), böylece bilgisayarın kapalı olabilir.",
     "keepItRunningSmoothly": "Sorunsuz çalıştır",
-    "backUpAServerBefore": "Büyük değişikliklerden önce sunucuyu yedekle (Sağlık, Bu sunucuyu yedekle) ve bir kopyasını başka bir yerde tut. Ayarlar, Yedekle ve geri yükle her şeyi tek seferde kaydeder.",
+    "backUpAServerBefore": "Büyük değişikliklerden önce sunucuyu yedekle (Sağlık › Bu sunucuyu yedekle) ve bir kopyasını başka bir yerde tut. \"Ayarlar › Yedekle ve geri yükle\" her şeyi tek seferde kaydeder.",
     "botsCostCpuOnA": "Botlar CPU yer: küçük bir makinede kimse oynamıyorken daha az bot ya da hiç bot (Boş sunucuda botlar oynasın).",
     "aDailyRestartKeepsA": "Günlük yeniden başlatma uzun süre açık kalan sunucuyu taze tutar (Sağlık, Günlük yeniden başlatma).",
     "dontGiveEveryoneAdminA": "Herkese admin verme: doğru rolde birkaç güvenilir kişi, her yetkiye sahip bir kalabalıktan iyidir."
@@ -502,7 +502,7 @@
   },
   "crashBadge": {
     "crashProneModule": "Çökmeye yatkın modül",
-    "seeHealthForTheDetails": "Ayrıntılar için Sağlık'a bak",
+    "seeHealthForTheDetails": "Ayrıntılar için \"Sağlık\" sekmesine bak",
     "crashes_other": "24 saatte {{count}} çökme"
   },
   "crashRow": {
@@ -516,7 +516,7 @@
     "thisCopyOfLonerStrike": "Loner-Strike'ın bu kopyası henüz çökmeleri okuyamıyor. Yeniden başlat, sonra tekrar kontrol et.",
     "newCrashesWillBePosted": "Yeni çökmeler sunucunun Discord kanalına gönderilecek.",
     "crashesWontBePostedTo": "Çökmeler Discord'a gönderilmeyecek.",
-    "linkedNowTurnOnPost": "Bağlandı. Şimdi Çökmeleri Discord'a gönder'i aç.",
+    "linkedNowTurnOnPost": "Bağlandı. Şimdi \"Çökmeleri Discord'a gönder\" ayarını aç.",
     "theDiscordChannelIsUnlinked": "Discord kanalının bağlantısı kaldırıldı.",
     "crashes": "Çökmeler",
     "crashTracking": "çökme takibi",
@@ -600,7 +600,7 @@
     "tryingAgainRebuildingAndDeleting": "Tekrar deneme, yeniden kurma ve silme Loner-Strike'ın çalıştığı bilgisayarda yapılır."
   },
   "runsWhile": {
-    "aServerOnThisComputer": "Bu bilgisayardaki bir sunucu Loner-Strike açıkken çalışır, ya da Genel bakış sekmesinde Loner-Strike'ı kapatınca çalışmaya devam etsin'i açarsan sen çıktıktan sonra da."
+    "aServerOnThisComputer": "Bu bilgisayardaki bir sunucu Loner-Strike açıkken çalışır; \"Genel bakış\" sekmesinde \"Loner-Strike'ı kapatınca çalışmaya devam etsin\" ayarını açarsan sen çıktıktan sonra da çalışır."
   },
   "publicAddressInfo": {
     "aDomainNameThatPoints": "Bu sunucuyu gösteren bir alan adı. Uygulama IP yerine bunu gösterir: davetlerde, HLTV adresinde ve katılma linklerinde. Alan adını DNS sağlayıcında sunucunun IP'sine yönlendir; Cloudflare'de DNS only (gri bulut) yap, çünkü oyun trafiği onun proxy'sinden geçemez."
@@ -650,10 +650,10 @@
     "library": "Kütüphane"
   },
   "hosts": {
-    "makeAServerHereFriends": "Sunucuyu burada oluştur. Loner-Strike açıkken çalışır, ya da Genel bakış sekmesinde Loner-Strike'ı kapatınca çalışmaya devam etsin'i açarsan sen çıktıktan sonra da. Ağının dışındaki arkadaşlar Doğrudan, playit.gg ya da sanal LAN ile girer (bkz. Arkadaşlarla oyna).",
+    "makeAServerHereFriends": "Sunucuyu burada oluştur. Loner-Strike açıkken çalışır; \"Genel bakış\" sekmesinde \"Loner-Strike'ı kapatınca çalışmaya devam etsin\" ayarını açarsan sen çıktıktan sonra da çalışır. Ağının dışındaki arkadaşlar \"Doğrudan\", playit.gg ya da sanal LAN ile girer (bkz. \"Arkadaşlarla oyna\").",
     "nothingExtra": "Ek bir şey gerekmez.",
     "anOldWindowsPcOr": "Sürekli açık kalan eski bir Windows PC ya da laptop. Üzerine Loner-Strike'ı ve Counter-Strike'lı Steam'i kur, sonra sunucuyu orada oluştur.",
-    "leaveItOnAndOpen": "Açık bırak ve sunucunun UDP portunu modeminde aç (ilk sunucu için 27016) ya da Doğrudan'ı kullan.",
+    "leaveItOnAndOpen": "Açık bırak ve sunucunun UDP portunu modeminde aç (ilk sunucu için 27016) ya da \"Doğrudan\" seçeneğini kullan.",
     "oracleCloudsAlwaysFreeTier": "Oracle Cloud'un Always Free katmanında iki küçük AMD sunucu var; birkaç botla yaklaşık 10 oyuncuya yeter. AMD olanı seç: ücretsiz Arm sunucular oyunu çalıştıramaz. AWS ve Azure 12 ay boyunca küçük bir sunucuyu ücretsiz verir. Google'ın ücretsiz katmanı çok az trafiğe izin veriyor.",
     "signUpACardIs": "Kaydol (kart gerekiyor), genel IP'li bir AMD Ubuntu sunucu oluştur, güvenlik duvarında UDP 27015-27020 portlarını aç, sonra buraya ekle: Yeni sunucu, Linux sunucu (VPS).",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr ve OVH'nin hepsi çalışır; OVH'de DDoS koruması da var. IPv4 adresi ve x86 (AMD ya da Intel) işlemcisi olan bir paket seç, Arm değil.",
@@ -666,7 +666,7 @@
     "rentedServer": "Kiralık sunucu (VPS)"
   },
   "hookHowto": {
-    "inDiscordOpenTheChannels": "Discord'da kanalın ayarlarını aç (Kanalı Düzenle), sonra Entegrasyonlar, sonra Webhook'lar. Yeni bir webhook oluştur ve Webhook URL'sini Kopyala'ya bas."
+    "inDiscordOpenTheChannels": "Discord'da kanalın ayarlarını aç (Kanalı Düzenle), sonra Entegrasyonlar, sonra Webhook'lar. Yeni bir webhook oluştur ve \"Webhook URL'sini Kopyala\" düğmesine bas."
   },
   "busy": {
     "wiping": "{{name}} siliniyor…",

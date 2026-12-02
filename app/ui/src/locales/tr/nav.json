@@ -43,8 +43,8 @@
   },
   "mine": {
     "head": "Oyunum",
-    "title": "Bu sayfalar senin kendi oyunun, {{server}} değil",
-    "titleGame": "Bu sayfalar senin kendi oyunun ({{game}}), {{server}} değil",
+    "title": "Bu sayfalar senin kendi oyunun için, {{server}} için değil",
+    "titleGame": "Bu sayfalar senin kendi oyunun ({{game}}) için, {{server}} için değil",
     "theServer": "sunucu"
   },
   "switchGame": {
@@ -94,7 +94,7 @@
   },
   "foot": {
     "website": "Web sitesi",
-    "docs": "Belgeler",
+    "docs": "Dokümanlar",
     "madeBy": "Yapan: <link>nanoshrine</link>"
   },
   "more": {
@@ -137,7 +137,7 @@
     "left": "{{time}} kaldı",
     "next": "sıradaki: {{map}}",
     "paused": "Duraklatıldı",
-    "recording": "Kaydediliyor",
+    "recording": "Kayıt yapılıyor",
     "scoreRounds": "Kazanılan raunt: T {{t}}, CT {{ct}}",
     "scoreKills": "Öldürme: T {{t}}, CT {{ct}}",
     "scoreKillsByTeam": "Takıma göre öldürme: T {{t}}, CT {{ct}}",
@@ -163,8 +163,8 @@
     "yourGame": "Senin oyunun"
   },
   "waiting": {
-    "gameOpenComputer": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama oyun açılmamış: oyunun Yeni Oyun menüsünden bir oyun başlat ya da Oyna'dan birini seç, Loner-Strike oyunu yeniden başlatır.",
-    "gameOpenPhone": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama oyun açılmamış: oyunun Yeni Oyun menüsünden bir oyun başlat ya da bilgisayarda kapatıp Oyna'dan bir oyun başlat.",
+    "gameOpenComputer": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama bir oyun host etmiyor: \"New Game\" menüsünden bir oyun başlat ya da \"Oyna\" sayfasından birini seç, Loner-Strike oyunu yeniden başlatır.",
+    "gameOpenPhone": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama bir oyun host etmiyor: \"New Game\" menüsünden bir oyun başlat ya da bilgisayarda kapatıp \"Oyna\" sayfasından bir oyun başlat.",
     "start": "Bu, senin açtığın bir oyunda çalışır. Oyna'dan bir oyun başlat, bu sayfa kendiliğinden dolar.",
     "goToPlay": "Oyna'ya git",
     "startGame": "Oyun başlat",
@@ -173,7 +173,7 @@
   },
   "homeHint": {
     "ios": "Loner-Strike'ı ana ekranına ekle: <b>Paylaş</b>'a, sonra <b>Ana Ekrana Ekle</b>'ye dokun. Uygulama gibi açılır.",
-    "android": "Loner-Strike'ı ana ekranına ekle: <b>⋮</b>'ye, sonra <b>Ana ekrana ekle</b>'ye dokun.",
+    "android": "Loner-Strike'ı ana ekranına ekle: <b>⋮</b> simgesine, sonra <b>Ana ekrana ekle</b>'ye dokun.",
     "gotIt": "Anladım"
   }
 }

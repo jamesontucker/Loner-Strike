@@ -12,8 +12,8 @@
   "unknownMap": "Botlar {{map}} haritasını henüz bilmiyor. Öğrenmek birkaç dakika sürer. Oyun duraklayabilir, sonra harita yeniden başlar.",
   "count": "Botlar",
   "countInfo": "Kaç bot oynayacağı. Her bot bir oyuncu slotu kaplar, arkadaşlarına yer bırak.",
-  "fewer": "Bir bot eksik",
-  "more": "Bir bot fazla",
+  "fewer": "Bir bot çıkar",
+  "more": "Bir bot ekle",
   "liveOnly": "Takıma bot eklemek, botları öldürmek ve kicklemek bir oyun çalışırken işe yarar.",
   "addT": "Terörist ekle",
   "addCT": "Anti-Terörist ekle",
@@ -27,7 +27,7 @@
   "kicking": "Kickleniyor…",
   "kickAsk": "Tüm botlar kicklensin mi? Sen yenilerini ekleyene kadar dışarıda kalırlar.",
   "kickingAll": "Tüm botlar kickleniyor…",
-  "killInfo": "Hepsini öldür sadece botları öldürür, sonraki rauntta geri gelirler. Hepsini kickle, sen yenilerini ekleyene kadar tüm botları oyundan çıkarır.",
+  "killInfo": "\"Hepsini öldür\" sadece botları öldürür, sonraki rauntta geri gelirler. \"Hepsini kickle\" ise sen yenilerini ekleyene kadar tüm botları oyundan çıkarır.",
   "resetTitle": "Bot ve eğlence ayarlarını sıfırla",
   "resetNote": "Tüm modlarda ortak olan her bot ve eğlence ayarı varsayılana döner. Bot sayısı kalır.",
   "personality": {
@@ -48,7 +48,7 @@
     }
   },
   "smartChat": {
-    "notWorking": "Çalışmıyor. {{reason}} Botlar hazır yazılmış satırlarını kullanır.",
+    "notWorking": "Çalışmıyor. {{reason}} Botlar hazır mesajlarını kullanır.",
     "readyTrial": "Denemeye hazır.",
     "ready": "Hazır. Botlar cevaplarını kendileri yazar.",
     "starting": "Başlatılıyor…",
@@ -59,7 +59,7 @@
     "loadFailed": "Daha akıllı sohbet yüklenemedi. Biraz sonra tekrar dene.",
     "loading": "Yükleniyor…",
     "unsupported": "Daha akıllı sohbet bu tür bir bilgisayarda henüz çalışmıyor.",
-    "lostDownload": "İndirme takip edilemedi. Bir dakika sonra tekrar bak.",
+    "lostDownload": "İndirmenin izini kaybettik. Bir dakika sonra tekrar bak.",
     "downloaded": "İndirildi: {{name}}",
     "downloading": "İndiriliyor: {{name}}…",
     "removeAsk": "{{name}} kaldırılsın mı? {{size}} yer açar. Sonra tekrar indirebilirsin.",
@@ -97,7 +97,7 @@
     "done": "Tamam"
   },
   "learningStep": "Botlar haritayı öğreniyor: {{map}} ({{step}}, %{{pct}}). Her harita için bir kez olur, büyük haritalar biraz sürebilir; oyun duraklayabilir, sonra harita yeniden başlar.",
-  "working": "çalışıyor",
+  "working": "işleniyor",
   "learningSent": "Botlar haritayı öğreniyor: {{map}}. Oyun duraklayabilir, sonra harita yeniden başlar.",
   "learningBatch_other": "Botlar haritayı öğreniyor: {{map}}… {{count}} harita kaldı.",
   "saving": "Kaydediliyor…"

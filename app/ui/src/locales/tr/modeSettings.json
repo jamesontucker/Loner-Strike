@@ -3,7 +3,7 @@
     "name": "Bot sayısı"
   },
   "gm_mappresets": {
-    "name": "Harita ayarları",
+    "name": "Harita hazır ayarları",
     "options": {
       "0": "Kapalı",
       "1": "Açık"
@@ -39,7 +39,7 @@
   "bot_join_team": {
     "name": "Botların takımı",
     "options": {
-      "0": "Farketmez",
+      "0": "Fark etmez",
       "1": "Teröristler",
       "2": "CT'ler"
     }
@@ -76,7 +76,7 @@
     }
   },
   "gm_hb_aim": {
-    "name": "İnsan gibi nişan ve tarama",
+    "name": "İnsan gibi nişan ve seri atış",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Botlar kırılabilirlere ateş eder",
+    "name": "Botlar kırılabilir objelere ateş eder",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -340,7 +340,7 @@
     }
   },
   "gm_bf_bad": {
-    "name": "Çaylak kötü alışkanlıkları",
+    "name": "Çaylakların kötü alışkanlıkları",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -455,7 +455,7 @@
     "name": "Karşılama ekranı",
     "options": {
       "0": "Oturumda bir kez",
-      "1": "Her harita",
+      "1": "Her haritada",
       "2": "Kapalı"
     }
   },
@@ -467,7 +467,7 @@
     }
   },
   "gm_atmo_spec": {
-    "name": "Botlar izleyicide oturur",
+    "name": "Botlar izleyiciye geçer",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -531,7 +531,7 @@
     }
   },
   "zp_starting_ammo_packs": {
-    "name": "Başlangıç ammo pack",
+    "name": "Başlangıç ammo pack sayısı",
     "options": {
       "0": "5",
       "1": "20",
@@ -567,7 +567,7 @@
     "name": "Paintball yeniden doğma",
     "options": {
       "0": "Eleme",
-      "1": "3 sn sonra doğ"
+      "1": "3 sn sonra respawn"
     }
   },
   "pbmoves_enabled": {
@@ -669,7 +669,7 @@
     }
   },
   "lst_lives": {
-    "name": "Kâbus canları",
+    "name": "Kâbus zorluğunda can sayısı",
     "options": {
       "0": "3",
       "1": "5",
@@ -706,7 +706,7 @@
     }
   },
   "dr_bot_traps": {
-    "name": "Bot tuzak tetikler",
+    "name": "Botlar tuzak tetikler",
     "options": {
       "0": "Açık",
       "1": "Kapalı"
@@ -836,7 +836,7 @@
     }
   },
   "bot_allow_grenades": {
-    "name": "Botlar bomba kullanır",
+    "name": "Botlar el bombası kullanır",
     "options": {
       "0": "Evet",
       "1": "Hayır"
@@ -859,7 +859,7 @@
   "bot_allow_rogues": {
     "name": "Başına buyruk botlar",
     "options": {
-      "0": "Biraz",
+      "0": "Bazıları",
       "1": "Yok"
     }
   },
@@ -932,7 +932,7 @@
     }
   },
   "mp_limitteams": {
-    "name": "Takımlar arası fark",
+    "name": "Max takım farkı",
     "options": {
       "0": "2 oyuncu",
       "1": "1 oyuncu",
@@ -1015,7 +1015,7 @@
     }
   },
   "mp_auto_reload_weapons": {
-    "name": "Otomatik şarjör",
+    "name": "Otomatik şarjör değiştirme",
     "options": {
       "0": "Kapalı",
       "1": "Açık"
@@ -1099,7 +1099,7 @@
     }
   },
   "gmdm_grenade": {
-    "name": "Bedava bomba",
+    "name": "Bedava el bombası",
     "options": {
       "0": "Evet",
       "1": "Hayır"
@@ -1171,7 +1171,7 @@
     }
   },
   "gg_kills_botmod": {
-    "name": "Bot leşleri sayılır",
+    "name": "Bot leşinin değeri",
     "options": {
       "0": "Tam",
       "1": "Yarım"
@@ -1192,7 +1192,7 @@
     }
   },
   "gg_nade_glock": {
-    "name": "Bombayla tabanca",
+    "name": "El bombası seviyesinde tabanca",
     "options": {
       "0": "Evet",
       "1": "Hayır"
@@ -1245,7 +1245,7 @@
   "zp_human_speed": {
     "name": "İnsan hızı",
     "options": {
-      "0": "Silah hızı",
+      "0": "Silaha göre",
       "1": "Normal",
       "2": "Hızlı"
     }
@@ -1297,7 +1297,7 @@
       "3": "Deagle",
       "4": "AWP",
       "5": "Scout",
-      "6": "Bombalar"
+      "6": "El bombaları"
     }
   },
   "sv_gravity": {
@@ -1363,28 +1363,28 @@
     }
   },
   "mp_infinite_grenades": {
-    "name": "Sınırsız bomba",
+    "name": "Sınırsız el bombası",
     "options": {
       "0": "Kapalı",
       "1": "Açık"
     }
   },
   "gm_impacts": {
-    "name": "Mermi izlerini göster",
+    "name": "Kurşun deliklerini göster",
     "options": {
       "0": "Kapalı",
       "1": "Açık"
     }
   },
   "gm_nadetrail": {
-    "name": "Bomba izleri",
+    "name": "El bombası izleri",
     "options": {
       "0": "Kapalı",
       "1": "Açık"
     }
   },
   "gm_autorespawn": {
-    "name": "Beni anında doğur",
+    "name": "Anında respawn ol",
     "options": {
       "0": "Kapalı",
       "1": "Açık"

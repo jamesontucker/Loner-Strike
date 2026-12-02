@@ -59,16 +59,16 @@
     "dragAbove": "Sonra onu path'i olmayan {{host}} route'unun üstüne sürükle: Cloudflare eşleşen ilk route'u kullanır."
   },
   "serverReach": {
-    "helpersConnectToTheServer": "Yardımcılar sunucunun kendisine bağlanır, böylece bu bilgisayar kapalı olabilir. Bunun için sahibi olduğun bir alan adında bir adres gerekir: bu sunucunun Site, indirmeler ve Discord sekmesinden gir.",
+    "helpersConnectToTheServer": "Yardımcılar sunucunun kendisine bağlanır, böylece bu bilgisayar kapalı olabilir. Bunun için sahibi olduğun bir alan adında bir adres gerekir: bu sunucunun \"Site, indirmeler ve Discord\" sekmesine yaz.",
     "setUpAnAddress": "Adres ayarla",
     "reachable": "Ulaşılabilir",
     "notReachableYet": "Henüz ulaşılamıyor",
-    "openWebsiteDownloadsDiscord": "Site, indirmeler ve Discord'u aç",
+    "openWebsiteDownloadsDiscord": "\"Site, indirmeler ve Discord\" sekmesini aç",
     "theCloudflareRouteItUses": "Kullandığı Cloudflare route'u",
     "onlyInvitePeopleYouTrust": "Sadece güvendiğin kişileri davet et.",
     "helpersConnectAt": "Yardımcılar sunucunun kendisine <code>{{url}}</code> adresinden bağlanır, böylece bu bilgisayar kapalı olabilir.",
-    "cantReach": "Yardımcıların uygulamaları oraya henüz ulaşamıyor. Site, indirmeler ve Discord sekmesini kontrol et, sonra bu sekmeyi tekrar aç.",
-    "cantReachWhy": "Yardımcıların uygulamaları oraya henüz ulaşamıyor ({{error}}). Site, indirmeler ve Discord sekmesini kontrol et, sonra bu sekmeyi tekrar aç."
+    "cantReach": "Yardımcıların uygulamaları oraya henüz ulaşamıyor. \"Site, indirmeler ve Discord\" sekmesini kontrol et, sonra bu sekmeyi tekrar aç.",
+    "cantReachWhy": "Yardımcıların uygulamaları oraya henüz ulaşamıyor ({{error}}). \"Site, indirmeler ve Discord\" sekmesini kontrol et, sonra bu sekmeyi tekrar aç."
   },
   "shareControl": {
     "addAtLeastOneAddress": "Arkadaşların bu bilgisayara ulaşacağı en az bir adres ekle.",
@@ -77,14 +77,14 @@
     "makeAnAdminTheyCan": "{{name}} Admin yapılsın mı? Ayarları, modları, haritaları değiştirebilir ve sunucuyu yeniden başlatabilir.",
     "makeThemAnAdmin": "Admin yap",
     "changingSRole": "Rol değiştiriliyor: {{name}}…",
-    "takeAwaySAccessTo": "{{helper}} adlı kişinin {{server}} erişimi kaldırılsın mı? Uygulaması onda hemen çalışmayı bırakır.",
+    "takeAwaySAccessTo": "{{helper}} adlı kişinin {{server}} sunucusuna erişimi kaldırılsın mı? Uygulaması o sunucuda hemen çalışmayı bırakır.",
     "takeAwayAccess": "Erişimi kaldır",
-    "noLongerHasAccessStopped": "{{helper}} artık erişime sahip değil. {{server}} banlarını diğer sunucularınla paylaşmayı bıraktı, yani yardımcılar yönetirken yapılan değişiklikler orada kalır; paylaşımı Moderasyon, Banlar altından tekrar aç.",
-    "noLongerHasAccess": "{{name}} artık erişime sahip değil",
+    "noLongerHasAccessStopped": "{{helper}} artık erişime sahip değil. {{server}} banlarını diğer sunucularınla paylaşmayı bıraktı, yani yardımcılar yönetirken yapılan değişiklikler orada kalır; paylaşımı \"Moderasyon › Banlar\" altından tekrar aç.",
+    "noLongerHasAccess": "{{name}} artık erişemiyor",
     "takingAwaySAccess": "Erişim kaldırılıyor: {{name}}…",
     "changeSJoinPasswordToo": "{{server}} sunucusunun giriş şifresi de değiştirilsin mi? {{helper}} adlı kişinin oyununda eski şifre hâlâ olabilir.",
     "makeANewPassword": "Yeni şifre oluştur",
-    "newJoinPasswordJoinIn": "Yeni giriş şifresi: {{pw}}. Bu uygulamadaki Katıl onu senin yerine kullanır; birlikte oynadığın kişilere söyle.",
+    "newJoinPasswordJoinIn": "Yeni giriş şifresi: {{pw}}. Bu uygulamadaki \"Katıl\" düğmesi onu senin yerine kullanır; birlikte oynadığın kişilere söyle.",
     "copy": "Kopyala",
     "makingANewPassword": "Yeni şifre oluşturuluyor…",
     "cancelThisInviteWhoeverHas": "Bu davet iptal edilsin mi? Kimde varsa artık kullanamaz.",
@@ -138,7 +138,7 @@
     "friendsReachThisComputerWhile": "Arkadaşların bu bilgisayara Loner-Strike açıkken ulaşır. Windows ilk seferde Loner-Strike'ın güvenlik duvarından geçmesine izin vermeni isteyebilir: izin ver, yoksa uygulamaları bağlanamaz. Sadece güvendiğin kişileri davet et.",
     "makeAnInvite": "Davet oluştur",
     "making": "Oluşturuluyor…",
-    "sendItToThemHowever": "İstediğin yoldan gönder. Bir kez, bir kişi için, 24 saat geçerli. Sunucular, Paylaşılan sunucu ekle'ye yapıştırırlar. Sadece şimdi gösteriliyor: dışarı sızarsa aşağıdan iptal et.",
+    "sendItToThemHowever": "İstediğin yoldan gönder. Bir kez, bir kişi için, 24 saat geçerli. Onlar \"Sunucular › Paylaşılan sunucu ekle\" kısmına yapıştırır. Sadece şimdi gösteriliyor: dışarı sızarsa aşağıdan iptal et.",
     "invitesNotUsedYet": "Henüz kullanılmamış davetler",
     "madeByRunsOut": "oluşturan: {{by}} · bitiş: {{until}}",
     "canceling": "İptal ediliyor…",
@@ -162,7 +162,7 @@
     "whatYoullBeAbleTo": "Neler yapabileceksin",
     "everythingYouChangeShowsIn": "{{ownerOnlyNote}} Değiştirdiğin her şey sahibinin etkinlik kaydında görünür ve seni istediği zaman çıkarabilir.",
     "thatInviteLooksCutOff": "Bu davet yarım kalmış gibi. Tamamını kopyala.",
-    "joining": "Katılınıyor…",
+    "joining": "Bağlanılıyor…",
     "cancel": "İptal",
     "inYourServersAdmin": "{{name}} artık sunucularında. Orada Adminsin.",
     "inYourServersModerator": "{{name}} artık sunucularında. Orada Moderatörsün.",
@@ -175,7 +175,7 @@
     "asAnAdminYouCan": "Admin olarak yardım için Moderatör getirebilirsin: oyuncuları kickleme, banlama (en fazla 7 gün), susturma ve gag, haritayı değiştirme ya da yeniden başlatma, konsolu ve sohbeti görme. Sahibi kimi davet ettiğini görür ve onları çıkarabilir.",
     "makesThemAnInGame": "Onu bu sunucuda oyun içi Moderatör de yapar ve diğer Moderatörlerin onu banlamasını, susturmasını ya da kicklemesini engeller. STEAM_0:1:12345 gibi görünür.",
     "steam0112345": "STEAM_0:1:12345",
-    "itWorksOnceForOne": "Bir kez, bir kişi için, 24 saat geçerli. Sunucular, Paylaşılan sunucu ekle'ye yapıştırırlar. Dışarı sızarsa sahibinden iptal etmesini iste."
+    "itWorksOnceForOne": "Bir kez, bir kişi için, 24 saat geçerli. Onlar \"Sunucular › Paylaşılan sunucu ekle\" kısmına yapıştırır. Dışarı sızarsa sunucu sahibinden iptal etmesini iste."
   },
   "listName": {
     "admins": "Adminler ve VIP'ler",
@@ -185,12 +185,12 @@
     "messages": "Sohbet mesajları"
   },
   "shareListFor": {
-    "useTheSharedByThis": "{{servers}} tarafından paylaşılan liste kullanılsın mı ({{label}})? Bu sunucununkiler onlarınkiyle değiştirilir.",
+    "useTheSharedByThis": "{{servers}} tarafından paylaşılan \"{{label}}\" listesi kullanılsın mı? Bu sunucununki onlarınkiyle değiştirilir.",
     "useTheSharedList": "Paylaşılan listeyi kullan",
-    "sAreReplacedWithThis": "{{server}} sunucusundaki liste ({{label}}) bununkiyle değiştirilecek. Devam edilsin mi?",
+    "sAreReplacedWithThis": "{{server}} sunucusundaki \"{{label}}\" listesi bu sunucununkiyle değiştirilecek. Devam edilsin mi?",
     "shareThe": "Paylaş: {{label}}",
     "shareAcrossServers": "Sunucular arasında paylaş",
-    "changesToTheHereAre": "Buradaki listede ({{label}}) yapılan değişiklikler işaretlediğin sunuculara kopyalanır, onlarınkiler de buraya gelir. Modlar, pluginler ve diğer ayarlar ayrı kalır.",
+    "changesToTheHereAre": "Buradaki \"{{label}}\" listesinde yapılan değişiklikler işaretlediğin sunuculara kopyalanır, onlarınkiler de buraya gelir. Modlar, pluginler ve diğer ayarlar ayrı kalır.",
     "tickTheServersToShare": "Paylaşılacak sunucuları işaretle.",
     "sharedBy": "Paylaşan: {{servers}}."
   },
@@ -205,7 +205,7 @@
     "stopping": "Liste paylaşımı durduruluyor: {{list}}…",
     "stoppingWith": "Liste paylaşımı durduruluyor ({{label}}): {{name}}…",
     "stopped": "Liste paylaşımı durduruldu: {{list}}",
-    "nowSharingWith": "Liste ({{list}}) artık paylaşılıyor: {{servers}}",
+    "nowSharingWith": "\"{{list}}\" listesi artık şu sunucularla paylaşılıyor: {{servers}}",
     "sharingBusy": "Liste paylaşılıyor: {{list}}…"
   },
   "ago": {
@@ -258,5 +258,5 @@
   "inMinutes_other": "{{count}} dakika içinde",
   "inHours_other": "{{count}} saat içinde",
   "untilNow": "şimdi",
-  "memberRole": "Rol: {{name}}"
+  "memberRole": "{{name}} adlı kişinin rolü"
 }

@@ -34,7 +34,7 @@
       "blurb": "Başkalarının Loner-Strike ile yaptıklarını bul, kendininkini paylaş."
     }
   },
-  "lonerStrikeCantFind": "Loner-Strike oyununda henüz hiç harita bulamıyor. Daha fazlası ya da Haritalar sayfasından birkaç harita ekle, sonra içlerine bakmak için geri gel.",
+  "lonerStrikeCantFind": "Loner-Strike oyununda henüz hiç harita bulamıyor. \"Daha fazlası\" ya da \"Haritalar\" sayfasından birkaç harita ekle, sonra içlerine bakmak için geri gel.",
   "makeOwnMapsModes": "Kendi haritalarını ve modlarını yap, her haritayı botlara hazırla, oyunu kendine göre yap. Harita editörü ve stüdyolar beta aşamasında.",
   "min": "{{round}} dk",
   "minS": "{{floor}} dk {{sec}} sn",
@@ -69,7 +69,7 @@
     },
     "creatures": {
       "label": "Creature Studio",
-      "blurb": "Modların üstüne saldığı yaratıkları yap: zombiler, uzaylılar, taretler ve bosslar, dalgalarıyla birlikte."
+      "blurb": "Modların senin üstüne saldığı yaratıkları yap: zombiler, uzaylılar, taretler ve bosslar, dalgalarıyla birlikte."
     },
     "plugins": {
       "label": "Plugin Studio",
@@ -89,11 +89,11 @@
     },
     "callouts": {
       "label": "Callout'lar",
-      "blurb": "Haritadaki yerlere isim ver; botlar nerede olduklarını söylesin, senin neresini kastettiğini anlasın."
+      "blurb": "Haritadaki yerlere isim ver; botlar nerede olduklarını söylesin, senin nereyi kastettiğini anlasın."
     },
     "radar": {
       "label": "Radar yapıcı",
-      "blurb": "Haritanın overview'ını yap: izleyicilerin ve HLTV seyircilerinin gördüğü, haritadan çizilen kuşbakışı resim."
+      "blurb": "Haritanın overview'unu yap: izleyicilerin ve HLTV seyircilerinin gördüğü, haritadan çizilen kuşbakışı resim."
     },
     "playercfg": {
       "label": "Nişangâh ve config",
@@ -138,7 +138,7 @@
   "mapIsntComputer": "Bu harita bu bilgisayarda yok",
   "n3dViewStopped": "3D görünüm durdu",
   "fileIsntGame": "{{wads}} dosyası oyununda yok.",
-  "texturesMissingList_other": "{{count}} doku eksik: {{list}}{{more}}. Macenta damalı desen olarak görünürler.",
+  "texturesMissingList_other": "{{count}} texture eksik: {{list}}{{more}}. Macenta dama deseni olarak görünürler.",
   "testRoomNoNav": "Test odasının nav'ı yok.",
   "testRoomNoKnowledge": "Test odasının harita bilgisi yok.",
   "filesArentGame": "Bu dosyalar oyununda yok: {{list}}.",
@@ -150,17 +150,17 @@
   "wasdMoveShiftFaster": "WASD ile hareket · Shift daha hızlı · Seçmek için tıkla · Bırakmak için Esc",
   "cameraGameUnitsX": "Kameranın oyun birimi cinsinden konumu (x y z) ve baktığı yön",
   "botThoughts": " · bot düşünceleriyle",
-  "computersGraphicsStoppedDrawing": "Bilgisayarının grafikleri haritayı çizmeyi bıraktı. Bu, uyku modundan ya da sürücü güncellemesinden sonra olabilir.",
+  "computersGraphicsStoppedDrawing": "Ekran kartın haritayı çizmeyi bıraktı. Bu, uyku modundan ya da sürücü güncellemesinden sonra olabilir.",
   "systemCantShow3d": "Sistemin 3D gösteremiyor",
   "lonerStrikeCouldntStart": "Loner-Strike bu bilgisayarda 3D çizimi başlatamadı. Sistemini ya da ekran kartı sürücülerini güncellemek genelde bunu çözer.",
-  "dragTurnRightDrag": "Döndürmek için sürükle · Kaydırmak için sağ sürükle · Yakınlaştırmak için tekerlek · Seçmek için tıkla",
+  "dragTurnRightDrag": "Döndürmek için sürükle · Kaydırmak için sağ tıkla sürükle · Yakınlaştırmak için tekerlek · Seçmek için tıkla",
   "clickViewLookAround": "Etrafa bakmak için görünüme tıkla",
   "dragMoveScrollZoom": "Kaydırmak için sürükle · Yakınlaştırmak için tekerlek · Seçmek için tıkla",
   "unknownMap": "bilinmeyen harita",
   "cameraOrbit": "Yörünge",
   "cameraFly": "Uç",
   "cameraTop": "Kuşbakışı",
-  "atPoint": "konum {{point}}",
+  "atPoint": "konum: {{point}}",
   "damagedKnowledge": "Bu haritanın bilgi dosyası okunamadı. Bozuk olabilir; haritayı botlarla oynamak onu yeniden oluşturur.",
   "damagedRecording": "Bu kayıt okunamadı. Yarım kalmış ya da bozuk olabilir."
 }

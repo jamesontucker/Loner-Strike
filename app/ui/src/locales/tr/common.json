@@ -13,7 +13,7 @@
   "back": "Geri",
   "bitDepth": "Bit derinliği",
   "both": "İkisi de",
-  "builtIn": "Dahili",
+  "builtIn": "Yerleşik",
   "button": "Düğme",
   "cancel": "İptal",
   "cards": "Kartlar",
@@ -63,7 +63,7 @@
   "note": "Not",
   "original": "Orijinal",
   "pageFailed": {
-    "title": "Bu sayfa yüklenmedi",
+    "title": "Bu sayfa yüklenemedi",
     "text": "Bu sayfa açıldıktan sonra Loner-Strike güncellenmiş ya da bağlantı kopmuş olabilir."
   },
   "pickedHint": "Seçili ipucu",
@@ -92,7 +92,7 @@
   "shared": {
     "onComputerOnly": "Bunu Loner-Strike'ın çalıştığı bilgisayarda yap.",
     "setupOnComputer": "Bunu Loner-Strike'ın çalıştığı bilgisayarda kur.",
-    "signedOut": "Bu telefonda artık oturum açık değil. Bilgisayarda Ayarlar'daki QR kodu tara.",
+    "signedOut": "Bu telefonda artık oturum açık değil. Bilgisayarda \"Ayarlar\" sayfasındaki QR kodu tara.",
     "unsafeValue": "Bu değer oyuna gönderilemez.",
     "gameUnreachable": "Oyuna ulaşılamadı.",
     "gameRefused": "Oyun bunu kabul etmedi.",
@@ -100,7 +100,7 @@
     "appUnreachableRetry": "Uygulamaya ulaşılamadı. Tekrar dene.",
     "addFailed": "Bu dosya eklenemedi.",
     "added": "Eklendi",
-    "stillAdding": "Hâlâ ekleniyor. İlerlemeyi Daha fazlası sayfasında gör.",
+    "stillAdding": "Hâlâ ekleniyor. İlerlemeyi \"Daha fazlası\" sayfasında gör.",
     "lostComputer": "Loner-Strike ile bağlantı koptu. Tekrarlanırsa uygulamayı yeniden başlat.",
     "lostPhone": "Bilgisayarına ulaşılamıyor. Açık olduğundan ve bu telefonla aynı Wi-Fi'da olduğundan emin ol.",
     "leaveAsk": "Değişiklikleri kaydetmeden çıkılsın mı?",
@@ -124,7 +124,7 @@
   "waypointFile": "Waypoint dosyası",
   "whatsThis": "Bu nedir?",
   "width": "Genişlik",
-  "working": "Çalışıyor…",
+  "working": "İşleniyor…",
   "yours": "Seninkiler",
   "units": {
     "kb": "{{n}} KB",

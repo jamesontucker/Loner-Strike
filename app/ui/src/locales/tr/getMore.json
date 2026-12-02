@@ -49,7 +49,7 @@
   "playerModel": "Oyuncu modeli",
   "playerModels": "Oyuncu modelleri",
   "precacheNote": "Sunucu, bir sonraki harita başlatışında her haritanın yüklediklerini sayar (model ve ses, her birinden en fazla 512).",
-  "previewFailed": "Önizleme çalınamadı.",
+  "previewFailed": "Önizleme oynatılamadı.",
   "remove": "Kaldır",
   "removeAsk": "{{name}} kaldırılsın mı? {{what}}",
   "removeFailed": "Kaldırılamadı.",
@@ -61,18 +61,18 @@
   "showMore": "Daha fazla göster",
   "skins": {
     "back": "Skinler ve modellere dön",
-    "none": "Burada henüz bir şey yok: oyunun kendininkileri kullanıyor. Yukarıdaki düğmeyle GameBanana'dan al.",
+    "none": "Burada henüz bir şey yok: oyunun kendi skin ve modellerini kullanıyor. Yukarıdaki düğmeyle GameBanana'dan al.",
     "noneServer": "Bu sunucu oyunun kendi skin ve modellerini kullanıyor. Yukarıdan al: kendi adlarıyla eklenirler, oyunun dosyaları olduğu gibi kalır.",
-    "note": "Oyunundaki silah skinleri, oyuncu modelleri, spreyler, efektler ve HUD. Sadece sen görürsün. Birini kaldırınca oyunun kendisi geri gelir.",
+    "note": "Oyunundaki silah skinleri, oyuncu modelleri, sprayler, efektler ve HUD. Sadece sen görürsün. Birini kaldırınca oyunun orijinali geri gelir.",
     "noteServer": "Bu sunucunun kullandığı silah skinleri ve oyuncu modelleri. Oyuncular girince indirir. Değişiklikler sonraki haritadan itibaren geçerli."
   },
   "skinsModels": "Skinler ve modeller",
   "sort": "Sırala",
   "sound": "Ses",
   "sounds": "Sesler",
-  "spray": "Sprey",
+  "spray": "Spray",
   "startOn": "Oyun başlat: {{map}}",
-  "texturePack": "Doku paketi",
+  "texturePack": "Texture paketi",
   "tryAgain": "Tekrar dene",
   "ts": "Teröristler",
   "type": "Tür",
@@ -97,7 +97,7 @@
   "searchWhat": "Ara: {{what}}",
   "stopName": "Durdur: {{name}}",
   "playName": "Çal: {{name}}",
-  "getName": "Al: {{name}}",
+  "getName": "{{name}} al",
   "installedDone": "Kuruldu.",
   "installedDoneRemote": "Kuruldu. Kaldırmak için Loner-Strike'ın çalıştığı bilgisayarı kullan.",
   "libraryNote": "İndirdiklerin Kütüphanem'de; istemediklerini oradan kaldırabilirsin:",
@@ -132,9 +132,9 @@
       "one": "Ses"
     },
     "sprays": {
-      "name": "Spreyler",
-      "lower": "spreyler",
-      "one": "Sprey"
+      "name": "Sprayler",
+      "lower": "sprayler",
+      "one": "Spray"
     },
     "sprites": {
       "name": "Efektler ve sprite'lar",
@@ -147,9 +147,9 @@
       "one": "HUD veya menü"
     },
     "textures": {
-      "name": "Dokular",
-      "lower": "dokular",
-      "one": "Doku"
+      "name": "Texture'lar",
+      "lower": "texture'lar",
+      "one": "Texture"
     }
   },
   "install": "Kur"

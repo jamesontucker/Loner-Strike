@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "Süreli banlar için oyunun açık olması gerekir. Kalıcı ban her zaman çalışır.",
+    "bansForASetTime": "Süreli ban için oyunun açık olması gerekir. Kalıcı ban her zaman atılabilir.",
     "couldntRead": "{{kind}} okunamadı ({{reason}}).",
     "couldntReadTheServersUsers": "Sunucunun users.ini dosyası okunamadı ({{reason}}).",
     "couldntSaveTheAdminList": "Admin listesi kaydedilemedi ({{reason}}).",
@@ -41,7 +41,7 @@
     "downloadFileWhoseName": "Bu indirmede adı tutarsız bir dosya var ({{file}}: {{reason}}), bu yüzden kurulmadı.",
     "downloadTwoFilesUnpack": "Bu indirmede aynı yere ({{path}}) açılan iki dosya var, bu yüzden kurulmadı.",
     "downloadUnpacksFileFar": "Bu indirme {{packed}} boyutundaki dosyadan {{unpacked}} olarak açılıyor; gerçek oyun içeriğinden çok daha fazla, bu yüzden açılmadı.",
-    "lonerStrikeCreationsCome": "Loner-Strike yapımları .zip dosyası olarak gelir; bu öyle değil, bu yüzden kurulmadı.",
+    "lonerStrikeCreationsCome": "Loner-Strike eserleri .zip dosyası olarak gelir; bu öyle değil, bu yüzden kurulmadı.",
     "lonerStrikePackagesCome": "Loner-Strike paketleri .zip dosyası olarak gelir; bu öyle değil, bu yüzden kurulmadı.",
     "thisDownloadHasAFile": "Bu indirmede başka bir yere düşebilecek şekilde adlandırılmış bir dosya var ({{path}}), bu yüzden kurulmadı.",
     "thisDownloadHasTwoFiles": "Bu indirmede aynı dosya olarak açılan iki dosya var, bu yüzden kurulmadı.",
@@ -63,7 +63,7 @@
     "couldntOpenWhy": "Açılamadı ({{reason}}).",
     "couldntPack": "{{it}} paketlenemedi ({{reason}}).",
     "couldntReachCheckServer": "Sunucunun durduğunu kontrol etmek için {{host}} adresine ulaşılamadı ({{reason}}). Geri geldiğinde tekrar dene.",
-    "couldntReachToReadS": "{{name}} ayarlarını okumak için {{host}} adresine ulaşılamadı. Geri geldiğinde tekrar dene.",
+    "couldntReachToReadS": "{{name}} sunucusunun ayarlarını okumak için {{host}} adresine ulaşılamadı. Geri geldiğinde tekrar dene.",
     "couldntRead": "{{key}} okunamadı ({{reason}}).",
     "couldntSaveCopyWhats": "Önce mevcut halin kopyası kaydedilemedi, bu yüzden hiçbir şey değiştirilmedi: {{reason}}",
     "couldntSetUpTheService": "Servis kurulamadı ({{reason}}).",
@@ -88,7 +88,7 @@
     "modFilesPutBack_other": "Yedekten {{count}} mod dosyası indirmeden geri kondu.",
     "notAvailable": "Mevcut değil.",
     "notPutBackVersion": "Loner-Strike'ın bu sürümü kuramadığı için geri konmadı: {{names}}.",
-    "olderVersionLonerStrike": "Loner-Strike'ın eski bir sürümünden, oldukları gibi bırakıldı: {{names}}. Kendi sayfasındaki Tümünü güncelle onları güncel hale getirir.",
+    "olderVersionLonerStrike": "Loner-Strike'ın eski bir sürümünden, oldukları gibi bırakıldı: {{names}}. Kendi sayfalarındaki \"Tümünü güncelle\" düğmesi onları günceller.",
     "pickAtLeastOnePart": "Yedeklenecek en az bir kısım seç.",
     "pickBack": "Neyin yedekleneceğini seç.",
     "pickLeastOnePart": "Geri yüklenecek en az bir kısım seç.",
@@ -117,7 +117,7 @@
     "passwordsCanUseLettersNumbers": "Şifrede harf, rakam, - ve _ kullanılabilir (en fazla 24).",
     "thatIsntAServerAddress": "Bu bir sunucu adresi değil.",
     "theServerDidntAnswer": "Sunucu cevap vermedi.",
-    "thisServerRunsWhichIsnt": "Bu sunucu {{game}} çalıştırıyor, o da burada kurulu değil.",
+    "thisServerRunsWhichIsnt": "Bu sunucu {{game}} çalıştırıyor, ama bu oyun burada kurulu değil.",
     "typeAnAddressLikePlay": "play.example.com ya da 1.2.3.4:27015 gibi bir adres yaz.",
     "unknownTab": "Bilinmeyen sekme."
   },
@@ -238,7 +238,7 @@
   "editor": {
     "bulk": {
       "aGroupCantGoInside": "Bir grup kendi içine giremez.",
-      "aKeyIsToCharacters": "Anahtar 1 ile 63 karakter arası olmalı; boşluk ve tırnak olmadan.",
+      "aKeyIsToCharacters": "Key 1 ile 63 karakter arası olmalı; boşluk ve tırnak olmadan.",
       "aValueIsAtMost": "Değer en fazla 1023 karakter olabilir; tırnak ve satır sonu olmadan.",
       "everyEntityNeedsAClassname": "Her entity'nin bir classname'i olmalı.",
       "groupNameCharactersWithout": "Grup adı 1 ile 64 karakter arası olmalı; tırnak olmadan.",
@@ -256,7 +256,7 @@
       "thatNameIsTooLong": "Bu ad çok uzun (en fazla 63 karakter).",
       "thatValueIsTooLong": "Bu değer çok uzun (en fazla 1023 karakter).",
       "thatsTooFarToMove": "Bir kopyayı taşımak için bu çok uzak.",
-      "thatsTooManyKeys": "Tek seferde bu kadar çok anahtar olmaz.",
+      "thatsTooManyKeys": "Tek seferde bu kadar çok key olmaz.",
       "typeWhatToFindFirst": "Önce ne aranacağını yaz."
     },
     "checks": {
@@ -266,7 +266,7 @@
       },
       "surfaces": {
         "hiddenSavesOne_other": "Kimsenin göremediği {{count}} yüzey NULL değil. Bunları NULL yapmak yaklaşık {{kb}} KB ışıklandırma ve derleyicinin tutacağı 1 yüzey tasarruf ettirir.",
-        "hiddenSaves_other": "Kimsenin göremediği {{count}} yüzey NULL değil. Bunları NULL yapmak yaklaşık {{kb}} KB ışıklandırma ve derleyicinin tutacağı {{kept}} yüzey tasarruf ettirir.",
+        "hiddenSaves_other": "Kimsenin göremediği {{count}} yüzey NULL değil. Bunları NULL yaparsan yaklaşık {{kb}} KB ışıklandırmadan ve derleyicinin tutacağı {{kept}} yüzeyden tasarruf edersin.",
         "hiddenTidy_other": "Kimsenin göremediği {{count}} yüzey NULL değil. Derleyici bunları zaten kendisi atar, NULL yalnızca haritayı toparlar.",
         "hiddenVoidSavesOne_other": "Kimsenin göremediği {{count}} yüzey ({{void}} tanesi haritanın dışındaki boşluğa bakıyor) NULL değil. Bunları NULL yapmak yaklaşık {{kb}} KB ışıklandırma ve derleyicinin tutacağı 1 yüzey tasarruf ettirir.",
         "hiddenVoidSaves_other": "Kimsenin göremediği {{count}} yüzey ({{void}} tanesi haritanın dışındaki boşluğa bakıyor) NULL değil. Bunları NULL yapmak yaklaşık {{kb}} KB ışıklandırma ve derleyicinin tutacağı {{kept}} yüzey tasarruf ettirir.",
@@ -299,19 +299,19 @@
       "lineExpected": "Satır {{line}}: \"{{expected}}\" bekleniyordu.",
       "lineExpectedAClassName": "Satır {{line}}: bir sınıf adı bekleniyordu.",
       "lineExpectedAClassType": "Satır {{line}}: @ işaretinden sonra bir sınıf türü bekleniyordu.",
-      "lineExpectedAKeyName": "Satır {{line}}: bir anahtar adı bekleniyordu.",
+      "lineExpectedAKeyName": "Satır {{line}}: bir key adı bekleniyordu.",
       "lineExpectedAValue": "Satır {{line}}: bir değer bekleniyordu.",
       "lineExpectedAnClass": "Satır {{line}}: bir @ sınıfı bekleniyordu.",
       "lineExpectedAndAClass": "Satır {{line}}: \"=\" ve bir sınıf adı bekleniyordu.",
       "lineExpectedTextAfter": "Satır {{line}}: \"+\" işaretinden sonra metin bekleniyordu.",
       "lineExpectedTextQuotes": "Satır {{line}}: tırnak içinde metin bekleniyordu.",
-      "lineExpectedTheKeysType": "Satır {{line}}: anahtarın türü bekleniyordu.",
+      "lineExpectedTheKeysType": "Satır {{line}}: key'in türü bekleniyordu.",
       "lineFlagMustNumber": "Satır {{line}}: flag bir sayı olmalı.",
       "listChoicesNeverClosed": "Bir seçenek listesi hiç kapanmıyor."
     },
     "history": {
       "fileCalledAlready": "Orada zaten {{file}} adlı bir dosya var.",
-      "keysAndValuesCantContain": "Anahtarlar ve değerler tırnak içeremez.",
+      "keysAndValuesCantContain": "Key'ler ve değerler tırnak içeremez.",
       "makeBetweenAndCopies": "1 ile 256 arası kopya oluştur.",
       "pickSomeBrushesFirst": "Önce birkaç brush seç.",
       "pickSomethingToCopyFirst": "Önce kopyalanacak bir şey seç.",
@@ -331,7 +331,7 @@
       "lineExpectedButFound": "Satır {{line}}: '{{expected}}' bekleniyordu, ama {{found}} bulundu.",
       "lineIsAQuakeDoom": "Satır {{line}}: '{{word}}' bir Quake 3 / Doom 3 özelliği, GoldSrc değil.",
       "lineIsntANumber": "Satır {{line}}: '{{word}}' bir sayı değil.",
-      "lineKeyHasNoValue": "Satır {{line}}: \"{{key}}\" anahtarının değeri yok ({{found}} bulundu).",
+      "lineKeyHasNoValue": "Satır {{line}}: \"{{key}}\" key'inin değeri yok ({{found}} bulundu).",
       "lineUnexpectedInABrush": "Satır {{line}}: brush içinde beklenmeyen {{found}}.",
       "lineUnexpectedInAnEntity": "Satır {{line}}: entity içinde beklenmeyen {{found}}.",
       "textureNameCantWritten": "\"{{texture}}\" texture adı bir .map dosyasına yazılamaz.",
@@ -411,7 +411,7 @@
     "shear": {
       "pickEdgeSelectionShear": "Shear için seçimin bir kenarını seç.",
       "thatShearIsntANumber": "Bu shear değeri bir sayı değil.",
-      "thatsTooSteepToShear": "Shear için bu çok dik (her birim çapraza karşı {{max}} birimden fazla). Daha az shear yap ya da brush'ı döndür."
+      "thatsTooSteepToShear": "Shear için bu çok dik (enine her birim için boyuna {{max}} birimden fazla). Daha az shear yap ya da brush'ı döndür."
     },
     "vertex": {
       "pickSomeCornersFirst": "Önce birkaç köşe seç.",
@@ -426,7 +426,7 @@
     "couldntWrite": "{{file}} yazılamadı ({{reason}}).",
     "couldntWriteExtrasCfg": "extras.cfg yazılamadı ({{reason}}).",
     "couldntWriteTheChatMessages": "Sohbet mesajları yazılamadı ({{reason}}).",
-    "dedicatedServersRestartSchedule": "Yalnızca dedicated sunucular zamanlanmış olarak yeniden başlar.",
+    "dedicatedServersRestartSchedule": "Zamanlı yeniden başlatma yalnızca dedicated sunucularda var.",
     "downloadAddressStartHttp": "İndirme adresi http:// ya da https:// ile başlamalı; boşluk ya da tırnak olmadan.",
     "keepAtLeastOneMap": "Döngüde en az bir harita bırak.",
     "keepItToMessages": "En fazla {{max}} mesaj olabilir.",
@@ -452,9 +452,9 @@
     "unknownServer": "Bilinmeyen sunucu."
   },
   "game": {
-    "offline": "Yüklü bir oyun yok. Oyna sayfasından birini başlat.",
+    "offline": "Açık bir oyun yok. \"Oyna\" sayfasından başlat.",
     "serverUsingGamesPort": "\"{{name}}\" sunucusu oyununun portunu ({{port}}) kullanıyor. Kendi oyunundan host etmek için onu durdur.",
-    "theGameIsRunningBut": "Oyun açık ama içinde Loner-Strike cevap vermiyor. Haritayı yeniden başlat; işe yaramazsa Modlar'ı aç ve Onar'a tıkla."
+    "theGameIsRunningBut": "Oyun açık ama içinde Loner-Strike cevap vermiyor. Haritayı yeniden başlat; işe yaramazsa \"Modlar\" sayfasını aç ve \"Onar\"a tıkla."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_other": "{{name}} kuruldu ({{count}} dosya, {{replaced}} yerine geçti; kaldırırsan orijinaller geri gelir).",
@@ -472,9 +472,9 @@
     "couldntOpenTheFolder": "Klasör açılamadı ({{reason}}).",
     "couldntSetHltvServer": "HLTV sunucuda kurulamadı.",
     "couldntWriteHltvsSettings": "HLTV ayarları yazılamadı ({{reason}}).",
-    "demosServerUseCopy": "Demolar sunucuda. Birini oyununa kopyalamak için Oyunuma kopyala'yı kullan.",
+    "demosServerUseCopy": "Demolar sunucuda. Birini oyununa kopyalamak için \"Oyunuma kopyala\" düğmesini kullan.",
     "hltvDidntStart": "HLTV başlamadı ({{reason}}).",
-    "hltvIsntInThisServers": "HLTV bu sunucunun dosyalarında yok. Sunucuyu durdur, Genel bakış, Bakım altında Güncelle'ye bas, sonra tekrar dene.",
+    "hltvIsntInThisServers": "HLTV bu sunucunun dosyalarında yok. Sunucuyu durdur, \"Genel bakış\" > \"Bakım\" altında \"Güncelle\"ye bas, sonra tekrar dene.",
     "hltvNeedsPortOwn": "HLTV'nin sunucununkinden ayrı, kendi portu olmalı.",
     "hltvOnUsesPortPick": "\"{{name}}\" üzerindeki HLTV {{port}} portunu kullanıyor. Başka bir port seç.",
     "hltvSetServerBut": "HLTV sunucuda kuruldu, ama ayarları burada kaydedilemedi ({{reason}}).",
@@ -530,7 +530,7 @@
     "stoppedBotsLearnedMaps_other": "Durduruldu. Botlar {{count}} haritanın {{learned}} tanesini öğrendi.",
     "theHiddenServerDidntStart": "Gizli sunucu başlamadı ({{reason}}).",
     "theHiddenServersStartFile": "Gizli sunucunun başlatma dosyası yazılamadı ({{reason}}).",
-    "valvesServerForCameWithout": "Valve'ın {{game}} sunucusu bot olmadan geldi ve oyununda ona verecek bot yok. Modlar'ı aç, Onar'a tıkla, sonra tekrar dene."
+    "valvesServerForCameWithout": "Valve'ın {{game}} sunucusu bot olmadan geldi ve oyununda ona verecek bot yok. Modlar sayfasını aç, \"Onar\"a tıkla, sonra tekrar dene."
   },
   "panelApi": {
     "couldntFindConditionZero": "Bu bilgisayarda Condition Zero ya da Counter-Strike 1.6 bulunamadı."
@@ -738,7 +738,7 @@
     "assets": {
       "added": "Eklendi: {{path}}.",
       "addingTextures": "{{file}} ekleniyor ({{textures}} texture).",
-      "addingTheGamesOwnFile": "{{file}} ekleniyor. Oyunun kendi dosyası saklanır ve Daha fazlası'nda bunu kaldırırsan geri gelir.",
+      "addingTheGamesOwnFile": "{{file}} ekleniyor. Oyunun kendi dosyası saklanır; bunu \"Daha fazlası\" sayfasından kaldırırsan geri gelir.",
       "couldntCopyTheModel": "Model kopyalanamadı: {{reason}}",
       "couldntMakeTheFolder": "Klasör oluşturulamadı: {{reason}}",
       "couldntRemoveWhy": "Kaldırılamadı: {{reason}}",
@@ -761,7 +761,7 @@
     "callouts": {
       "namedFromCstrikeNav_other": "CS 1.6'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
       "namedFromCzeroNav_other": "Condition Zero'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
-      "namedFromMarks_other": "Haritanın bomba bölgeleri, spawn'ları ve alanları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromMarks_other": "Haritanın bomba bölgeleri, spawn'ları ve diğer bölgeleri kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
       "namedFromUsual_other": "Bu haritanın bilinen callout'ları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
       "no": "{{game_dir}} içinde {{file}} yok.",
       "noAreaNav": "Bu nav'da {{id}} numaralı alan yok.",
@@ -795,13 +795,13 @@
       "gamebananaStillCheckingPages": "GameBanana sayfanın dosyasını hâlâ kontrol ediyor. Birkaç dakika sonra tekrar dene.",
       "giveItAName": "Bir ad ver.",
       "giveNameSayMade": "Bir ad ver ve kimin yaptığını yaz (GameBanana adın).",
-      "isntOneCreations": "Bu senin yapımlarından biri değil.",
+      "isntOneCreations": "Bu senin eserlerinden biri değil.",
       "isntOneGameMode": "Bu senin Game Mode Studio modlarından biri değil.",
       "itBringsYourOwnCreatures": "Bu, kendi yaratıklarını getiriyor: senin adınla anılmaları için GameBanana profil linkini ekle.",
       "keepTheNoteUnderCharacters": "Not {{max}} karakterden kısa olmalı.",
       "makeThePackageFirstPublish": "Önce paketi oluştur (Yayınla), yükle, sonra linki yapıştır.",
       "noneOfThePagesFiles": "Sayfadaki dosyaların hiçbiri uygulamanın oluşturduğu paket değil. O zip'i (değiştirmeden) yükle, GameBanana'nın kontrol etmesini bekle, sonra tekrar dene.",
-      "onGamebananasTechnicalTabUnder": "GameBanana'nın Technical sekmesinde, Tags altında {{tag}} değeriyle bir Custom Tag ekle (başlık boş kalabilir), sonra + tuşuna bas ve kaydet. Sonra tekrar dene.",
+      "onGamebananasTechnicalTabUnder": "GameBanana'nın Technical sekmesinde, Tags altında {{tag}} değeriyle bir Custom Tag ekle (başlık boş kalabilir), sonra + düğmesine bas ve kaydet. Sonra tekrar dene.",
       "onlyOwnPrefabs": "Yalnızca senin yaptığın (ya da eklediğin) prefab'lar yayınlanabilir.",
       "pageDoesntCarryLoner": "Bu sayfada Loner-Strike etiketi yok, bu yüzden buradan kurulmaz. Onun yerine Daha fazlası'nı kullan.",
       "pasteLinkGamebananaPage": "GameBanana sayfanın linkini yapıştır (gamebanana.com/mods/…).",
@@ -911,7 +911,7 @@
       "couldntFindSpawnPut": "{{map}} haritasında koyulacak bir spawn noktası bulunamadı.",
       "couldntRead": "{{path}} okunamadı: {{reason}}",
       "couldntSave": "{{file}} kaydedilemedi: {{reason}}",
-      "gameDoesntKnowSave": "Oyun henüz {{kind}} türünü tanımıyor: önce kaydet, sonra Oyuna uygula.",
+      "gameDoesntKnowSave": "Oyun henüz {{kind}} türünü tanımıyor: önce kaydet, sonra \"Oyuna uygula\"ya bas.",
       "lastStandReadsLaststand": "Last Stand, harita başında [laststand] bölümünü okur (orada adı geçen türler o harita için yüklenir).",
       "notAModelPath": "Bu bir model yolu değil.",
       "notInYourGamesFolders": "Oyununun klasörlerinde değil.",
@@ -952,7 +952,7 @@
       "renamed": "Yeni adı: {{name}}.",
       "startingGameDemo": "Oyun demonla başlatılıyor…",
       "switchedGameDemo": "Oyun demona geçirildi.",
-      "theGameCantBeTold": "Adında böyle harfler olan bir demoyu oynatması oyuna söylenemiyor. Önce yeniden adlandır (örneğin {{name}} olarak).",
+      "theGameCantBeTold": "Oyun, adında bu tür harfler olan bir demoyu oynatamıyor. Önce yeniden adlandır (örneğin {{name}} olarak).",
       "theGameIsOpenAlready": "Oyun zaten açık. Konsolunu aç (~ tuşu) ve şunu yaz: {{command}}",
       "theresAlreadyADemoCalled": "Zaten {{name}} adlı bir demo var.",
       "thisDemoHasNoPlayer": "Bu demoda dolaşan bir oyuncu yok (HLTV demosu bir oyuncuyu değil, bir kamerayı takip eder).",
@@ -993,20 +993,20 @@
         "entitiesWhat": "haritadaki her entity, dünya dahil",
         "faces_other": "{{texture}}, {{count}} yüzeyde",
         "fromLastCompile": "son derlemeden",
-        "geometryFix": "Küçük detayları func_detail'e bağla ki dünyanın yapraklarını bölmesinler; yuvarlak şekillerde daha az kenar; kimsenin görmediği yüzeylerde NULL.",
-        "lightingFix": "Büyük yüzeylerde daha büyük doku ölçeği (daha az lightmap örneği); kimsenin görmediği yüzeylerde NULL ya da SKY.",
+        "geometryFix": "Küçük detayları func_detail'e bağla ki world'ün leaf'lerini bölmesin; yuvarlak şekillerde daha az kenar; kimsenin görmediği yüzeylerde NULL.",
+        "lightingFix": "Büyük yüzeylerde daha büyük texture ölçeği (daha az lightmap örneği); kimsenin görmediği yüzeylerde NULL ya da SKY.",
         "liveEdictsFix": "Daha az canlı entity: adsız ışıklar, func_detail ve func_group sayılmaz; env_sprite, cycler_sprite ve ambient_generic her biri sayılır.",
         "liveEntitiesFix": "Adsız ışıklar derlemede kalkar; daha az info_ ve env_ yardımcısı kullan ya da birçok hedef için tek bir multi_manager.",
-        "liveModelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir tanede birleştir (ya da func_detail yap); her kapı, tetik ve kırılabilir şey bir modeldir.",
-        "liveTexturesFix": "Az kullanılan dokuları haritada zaten olanlarla değiştir (Düzen > Bul ve değiştir).",
-        "modelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir tanede birleştir ya da func_detail yap.",
+        "liveModelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir func_wall'da birleştir (ya da func_detail yap); her kapı, trigger ve kırılabilir nesne bir modeldir.",
+        "liveTexturesFix": "Az kullanılan texture'ları haritada zaten olanlarla değiştir (Düzen > Bul ve değiştir).",
+        "modelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir func_wall'da birleştir ya da func_detail yap.",
         "modelsName": "Brush entity'leri (modeller)",
         "modelsWhat": "her brush entity bir modeldir, artı dünya (func_detail ve func_group değil)",
-        "texinfoFix": "Daha az farklı doku hizalaması: Izgaraya oturt ve eşleşen yüzeylerde aynı ölçek.",
-        "texturesFix": "Daha az farklı doku ya da daha küçükleri; büyük WAD'ları wadinclude etme.",
-        "texturesName": "Farklı dokular",
-        "texturesWhat": "bir yüzeyin kullandığı her doku, bir kez sayılır",
-        "worldBrush": "dünya brush'ı #{{brush}}"
+        "texinfoFix": "Daha az farklı texture hizalaması: \"Grid'e oturt\" ve eşleşen yüzeylerde aynı ölçek.",
+        "texturesFix": "Daha az farklı texture ya da daha küçükleri; büyük WAD'ları wadinclude etme.",
+        "texturesName": "Farklı texture'lar",
+        "texturesWhat": "yüzeylerin kullandığı her texture, bir kez sayılır",
+        "worldBrush": "world brush #{{brush}}"
       },
       "carvedBrushes_other": "{{count}} brush oyuldu (carve).",
       "components": {
@@ -1035,8 +1035,8 @@
         "saveTheProjectFirstImported": "Önce projeyi kaydet: içe aktarılan dosyalar onun klasörüne gider. Ya da Araçlar › Kendininkini ekle ile oyuna koy.",
         "thatsMoreMbOne": "Tek seferde {{maxMb}} MB'tan fazla. Daha az dosya içe aktar."
       },
-      "keyValueTooLong": "Bu anahtar ya da değer çok uzun.",
-      "keysValuesCantEmpty": "Anahtarlar ve değerler boş, çok uzun ya da tırnaklı olamaz.",
+      "keyValueTooLong": "Bu key ya da değer çok uzun.",
+      "keysValuesCantEmpty": "Key'ler ve değerler boş, çok uzun ya da tırnaklı olamaz.",
       "kits": {
         "aCreatureNameIsntPlain": "Bir yaratık adı düz metin değil.",
         "componentNotAnLsClassname": "Bileşen \"{{classname}}\": ls_ classname'i değil ya da min/max aralık dışında.",
@@ -1171,7 +1171,7 @@
       "theKnowledgeCouldntBeBuilt": "Harita bilgisi oluşturulamadı: {{reason}}",
       "theNavCouldntBeCopied": "Nav kopyalanamadı ({{reason}}).",
       "thisNavHasTooMany": "Bu nav'da çok fazla bölge adı var.",
-      "yourGameHasADifferent": "Oyununda Loner-Strike'ın bot beyninden farklı bir sunucu DLL'i var, bu yüzden harita bilgisi oluşturulamıyor. Modlar'ı aç, Onar'a tıkla, sonra tekrar dene."
+      "yourGameHasADifferent": "Oyununda Loner-Strike'ın bot beyninden farklı bir sunucu DLL'i var, bu yüzden harita bilgisi oluşturulamıyor. Modlar sayfasını aç, \"Onar\"a tıkla, sonra tekrar dene."
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "overviews klasörü oluşturulamadı ({{reason}}).",
@@ -1262,22 +1262,22 @@
     },
     "spray": {
       "couldntFindCounterStrike": "Bu bilgisayarda Counter-Strike 1.6 ya da Condition Zero bulunamadı.",
-      "couldntKeepCopyOld": "Eski spray'inin kopyası saklanamadı: {{reason}}",
+      "couldntKeepCopyOld": "Eski sprayinin kopyası saklanamadı: {{reason}}",
       "couldntOpenThatFile": "Bu dosya açılamadı: {{reason}}",
-      "couldntReadCopyOld": "Eski spray'inin kopyası okunamadı: {{reason}}",
+      "couldntReadCopyOld": "Eski sprayinin kopyası okunamadı: {{reason}}",
       "couldntSaveTheDesign": "Tasarım kaydedilemedi: {{reason}}",
       "designIsntMore": "Bu tasarım artık yok.",
       "designIsntMoreSave": "Bu tasarım artık yok. Yeni bir tasarım olarak kaydet.",
       "nothingToSave": "Kaydedilecek bir şey yok.",
       "savedDesignsTakeMb": "Kayıtlı tasarımların {{maxMb}} MB yer kaplıyor, saklanabilecek en fazla miktar bu. Önce birkaçını sil.",
-      "sprayInstalledPressGame": "Spray kuruldu. Oyunda sıkmak için T'ye bas.",
+      "sprayInstalledPressGame": "Spray kuruldu. Oyunda spray atmak için T'ye bas.",
       "thatDesignsFileIsDamaged": "Bu tasarımın dosyası bozuk.",
       "thatPictureIsTooBig": "Bu resim çok büyük ({{size}} MB). {{maxMb}} MB'tan küçük bir resim seç.",
       "theDrawnSprayIsToo": "Çizilen spray çok büyük.",
       "theDrawnSprayWasDamaged": "Çizilen spray bozuldu.",
       "theresNoEarlierSprayKept": "{{label}} için saklanan eski bir spray yok.",
       "thisDesignIsTooBig": "Bu tasarım kaydetmek için çok büyük ({{body}} MB). Daha küçük resimler kullan.",
-      "yourPreviousSprayIsBack": "Önceki spray'in {{label}} için geri geldi."
+      "yourPreviousSprayIsBack": "Önceki sprayin {{label}} için geri geldi."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Bu font okunamadı.",
@@ -1301,8 +1301,8 @@
         "yesNo": "Yalnızca evet ya da hayır."
       },
       "graph": {
-        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
-        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
+        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
+        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0,2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Sürüm geçmişi saklanamadı ({{reason}})."
@@ -1355,7 +1355,7 @@
     "somethingWentWrongInstalling": "Kurulurken bir şeyler ters gitti. Tekrar dene.",
     "theVoiceProgramDidntArrive": "Ses programı sunucuya eksiksiz ulaşmadı ({{details}}). Tekrar dene.",
     "turnOffFailed": "Ses sunucuda kapatılamadı ({{reason}}). Tekrar dene; hata sürerse sunucunun Güvenlik ve sağlık paneline bak.",
-    "voiceDidntStartTryTurning": "Ses başlamadı ({{reason}}). Kapatıp tekrar açmayı dene ya da Kaldır ve yeniden kur.",
+    "voiceDidntStartTryTurning": "Ses başlamadı ({{reason}}). Kapatıp tekrar açmayı dene ya da \"Kaldır\" ile kaldırıp yeniden kur.",
     "voiceOnALinuxServer": "Linux sunucuda ses, sunucunun kendi sayfasından kurulur."
   },
   "webstatus": {
@@ -1371,7 +1371,7 @@
     "setUpFailedWhy": "Durum sayfası sunucuda kurulamadı ({{reason}}).",
     "showingStatusWebsiteNeeds": "Durumu sitende göstermek için status.example.com gibi bir adres gerekiyor.",
     "thatDoesntLookLikeA": "Bu bir tünel token'ına benzemiyor. Cloudflare'de tünelin Install connector sayfasından kopyala: cloudflared service install'dan sonraki uzun metin.",
-    "theVisitCounterCountsVisits": "Ziyaret sayacı sitene gelen ziyaretleri sayar. Siteni Gösterebilecek siteler altına gir, https://example.com gibi.",
+    "theVisitCounterCountsVisits": "Ziyaret sayacı sitene gelen ziyaretleri sayar. Siteni \"Gösterebilecek siteler\" altına gir (https://example.com gibi).",
     "theresNoCloudflareTunnelRunning": "Bu makinede çalışan bir Cloudflare Tunnel yok. Tünelin token'ını Cloudflare'den yapıştır.",
     "unknownSetting": "Bilinmeyen ayar.",
     "useHttps": "{{host}} için https:// kullan.",

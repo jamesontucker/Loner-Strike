@@ -14,7 +14,7 @@
     "addingToFavorites": "Favorilere ekleniyor…",
     "removingFromFavorites": "Favorilerden çıkarılıyor…",
     "findServers": "Sunucu bul",
-    "findServersIsOnThe": "Sunucu bul, oyunun olduğu bilgisayarda.",
+    "findServersIsOnThe": "\"Sunucu bul\" sadece oyunun olduğu bilgisayarda var.",
     "serversOtherLonerStrikePlayers": "Diğer Loner-Strike oyuncularının paylaştığı sunucular, favorilerin, oynadığın sunucular ve kendi ağındaki oyunlar. Katılmak için bir sunucuya çift tıkla.",
     "serverLists": "Sunucu listeleri",
     "password": "Şifre",
@@ -91,15 +91,15 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Şu an listede hiç sunucu yok. Sunucular altından bir tane aç ve Kimler girebilir sekmesinde \"Loner-Strike sunucu listesinde\"yi aç.",
-    "noFavoritesYetAddA": "Henüz favori yok. Adresiyle bir sunucu ekle ya da başka bir sekmede birini seçip Favorilere ekle'ye bas.",
+    "noServersAreOnThe": "Şu an listede hiç sunucu yok. \"Sunucular\" sayfasından bir sunucu aç ve \"Kimler girebilir\" sekmesinde \"Loner-Strike sunucu listesinde\" ayarını aç.",
+    "noFavoritesYetAddA": "Henüz favori yok. Adresiyle bir sunucu ekle ya da başka bir sekmede birini seçip \"Favorilere ekle\" düğmesine bas.",
     "serversYouJoinFromHere": "Buradan katıldığın sunucular burada görünür.",
-    "noGamesFoundOnYour": "Ağında oyun bulunamadı. Oyunun diğer bilgisayarda açık olduğundan ve ikinizin de aynı Wi-Fi'da olduğundan emin ol, sonra Hepsini yenile'ye tıkla."
+    "noGamesFoundOnYour": "Ağında oyun bulunamadı. Oyunun diğer bilgisayarda açık olduğundan ve ikinizin de aynı Wi-Fi'da olduğundan emin ol, sonra \"Hepsini yenile\" düğmesine tıkla."
   },
   "tabs": {
     "internet": "İnternet",
     "favorites": "Favoriler",
     "history": "Geçmiş"
   },
-  "tableLabel": "{{tab}} sunucuları"
+  "tableLabel": "Sunucular: {{tab}}"
 }
