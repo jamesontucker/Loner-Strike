@@ -63,6 +63,7 @@ Polish `pl` (`pl`), Turkish `tr` (`tr`), Spanish `es` (`es`), German `de` (`de`)
   into your reply; read them in parts.
 - Commit only your files: `git add <your files> && git commit -m "i18n(<lang>): <what>"`;
   if git says index.lock exists, wait a few seconds and retry. No Co-Authored-By. Never push.
+- Temporary files: use your own folder, e.g. `mktemp -d` or a path with your language code and namespace in it (`/tmp/claude-501/.../i18n-<lang>-<ns>/`). Other translators run at the same time; never reuse generic names like `part1.json`.
 - Light work only on this Mac: no builds needed (JSON only); never `rm -r`.
 - Report in 3 lines: files written, glossary terms added, anything in the English that was
   unclear or seemed wrong (don't change the English yourself).
