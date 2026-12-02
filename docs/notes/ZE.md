@@ -378,3 +378,33 @@ Brain ls-ze2 `b1fdf23` (sims on v64-v66, 15 min a run):
 - safe_base4: humans now stall at (-1000..-750, -250..-150), off the nav, west of a dead-end strip (area 3720), and
   are caught there. The in-game shortest route spawn -> end is 50,000 units (east, north, west), and doesn't pass
   there. Not resolved yet. Boosts: 30 tries, 0 up this run (13 last run).
+
+## Round 13: rides with a call button, safe's pocket, a keep regression to settle
+
+Brain ls-ze2 `981982b`, `883c65c`:
+
+- blackmesa heli: its cabin is 38 units high, so the bots couldn't board it standing ("can't get on"). Boarding a
+  ride with no room to stand is now done crouched, and the bot stays crouched on board. The heli's button `mhe`
+  calls it 40 s later (read from its multi_manager). The ride's button was never pressed because a switch given up
+  on for now read as already pressed; it is now judged by the button's state. New rule for any escape ride with a
+  call button: press it once most humans are within reach of the ride in its delay, or one has waited 20 s by it, or
+  the clock is short. The human nearest the button presses it, stepping off the ride for a moment if it's on it.
+  Not yet seen working in a sim: in the last run no human got to the pad.
+- moon: the escape it read was the train's pit (z -400), which another hurt (`*91`) kills. Spared floor now leaves
+  out areas inside a hurt that already kills, and a ride the end's own switch sets going is the escape, boarded where
+  it stands. So moon's escape is now the train at its first stop. The press can be the end switch itself. In play,
+  the `finalseq` button is on the button side of `doorescape`, a door that opens 15 s after the press; the train is
+  past it, and the run from the button to the train takes about 3.5 s of the 7.5 s left. In the v72 sim the humans
+  that teleported across kept stopping for "waiting for the others" (most were still at the spawn hall's boosts),
+  then gave up on the ride after 300 s. No press. Next: the pack wait shouldn't hold for humans left behind a
+  teleport, and enough of them have to get through the spawn hall.
+- safe_base4: the boost "regression" was fewer tries (30), not fewer climbs. A later run made 13 climbs in 168
+  tries. The off-nav pocket was mine: making walls only the map opens impassable (round 11) cut safe's only ways
+  on, so the paths went to a dead end. They are now 6000 dearer, not shut. The humans now get to (1150 -300). The
+  wall `breakable` (1904 -312) is broken by trigger `*30` (1272 -168), which hangs at z 208-400 over a z 0 floor;
+  the floor beside it at z 151-208 is reached by boosts. Next blocker.
+- Possible regression on keep_surviving: 2 wins in 12 rounds on v73-v75, against 5 of 7 on v58 in the same weeks.
+  A/B in one window: v58 2/4, v61 1/3, v68 0/3, v75 1/3. Too few rounds to pin down. Suspects: v61 (hops from
+  teleport landings and map I/O worked out again; keep has a teleport) and v62 (14 links cut on keep, all up out of
+  a pit at z -1864 near (-300 2650)). Settle this before the next ride work.
+- Servers restored. No new navs.
