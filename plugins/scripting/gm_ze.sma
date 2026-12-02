@@ -26,6 +26,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <fakemeta>
 #include <hamsandwich>
 
@@ -85,6 +86,7 @@ public native_filter(const name[], index, trap)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_ze", "1")
 	g_pFirstPer = register_cvar("gm_ze_first_per", "8")
@@ -213,7 +215,7 @@ public task_count()
 	if (--g_count <= 0 || g_started)
 		return
 	set_hudmessage(255, 160, 40, -1.0, 0.25, 0, 0.0, 1.1, 0.0, 0.0, -1)
-	ShowSyncHudMsg(0, g_hud, "The infection starts in %d", g_count)
+	ShowSyncHudMsg(0, g_hud, "%L", LANG_PLAYER, "ZE_INFECTION_IN", g_count)
 	if (g_count <= 5)
 		client_cmd(0, "spk ^"fvox/%s^"", g_count == 1 ? "one" : g_count == 2 ? "two" : g_count == 3 ? "three" : g_count == 4 ? "four" : "five")
 }

@@ -26,6 +26,7 @@
  */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <fakemeta>
 #include <hamsandwich>
@@ -449,6 +450,7 @@ public plugin_natives()
 
 public plugin_init()
 {
+	ls_register_dictionaries();
 	register_plugin(PLUGIN, VERSION, "Loner-Strike");
 	register_cvar("ls_components_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY);
 	g_canPrecache = false;
@@ -2053,15 +2055,15 @@ stock tick_capture(s, bool:sec)
 		if (g_label[s][0])
 			formatex(name, charsmax(name), " %s", g_label[s]);
 		if (g_aux[s] == -1)
-			hud_add(p, true, "Point%s contested!", name);
+			hud_add(p, true, "%L", p, "CP_POINT_CONTESTED", name);
 		else if (locked && owner != side_of(p, s))
-			hud_add(p, false, "Point%s is locked for %d s", name, floatround(g_pf[s][CP_LOCK] - g_now, floatround_ceil));
+			hud_add(p, false, "%L", p, "CP_POINT_IS_LOCKED_FOR", name, floatround(g_pf[s][CP_LOCK] - g_now, floatround_ceil));
 		else if (g_aux[s] > 0 && g_aux[s] == side_of(p, s))
-			hud_add(p, false, "Taking point%s: %d%%", name, floatround(g_val[s] * 100.0));
+			hud_add(p, false, "%L", p, "CP_TAKING_POINT", name, floatround(g_val[s] * 100.0));
 		else if (owner && owner == side_of(p, s))
-			hud_add(p, false, "Holding point%s", name);
+			hud_add(p, false, "%L", p, "CP_HOLDING_POINT", name);
 		else if (tl && !ffa && g_pteam[p] != tl)
-			hud_add(p, false, "Your team can't take point%s", name);
+			hud_add(p, false, "%L", p, "CP_YOUR_TEAM_CAN_T", name);
 	}
 
 	if (sec && owner)
@@ -2167,7 +2169,7 @@ stock tick_zone(s, bool:sec)
 		if (!out)
 		{
 			if (!g_bot[p] && g_pf[s][Z_TOR] < r - 1.0)
-				hud_add(p, false, "The zone is closing in");
+				hud_add(p, false, "%L", p, "CP_THE_ZONE_IS_CLOSING");
 			continue;
 		}
 		/* (with the match HUD on, its compass says it in red instead) */
@@ -2175,7 +2177,7 @@ stock tick_zone(s, bool:sec)
 		{
 			new dir[24];
 			dir_word(p, g_va[s], dir, charsmax(dir));
-			hud_add(p, true, "OUTSIDE THE ZONE - %d m %s", floatround((d - r) * 0.0254), dir);
+			hud_add(p, true, "%L", p, "CP_OUTSIDE_THE_ZONE_M", floatround((d - r) * 0.0254), dir);
 		}
 		if (dmgnow && g_pf[s][Z_DMG] > 0.0)
 		{
@@ -2309,7 +2311,7 @@ stock tick_shrinker(s)
 		g_pf[s][S_PHASE] = 0.0;
 		g_pf[s][S_NEXT] = g_now + shrink;
 		fwd2(g_fwZoneStage, g_ent[z], n);
-		announce(0, 255, 90, 60, 3.0, "The zone is closing!");
+		announce(0, 255, 90, 60, 3.0, "#CP_ZONE_CLOSING_NOW#");
 		if (ki(s, "roundtime", 1))
 			round_timer(floatround(shrink));
 	}
@@ -2373,7 +2375,7 @@ stock tick_damage(s)
 		if (!g_bot[p] && ki(s, "hud_warning", 1))
 		{
 			ks(s, "kind", kind, charsmax(kind), "danger");
-			hud_add(p, true, "Danger: %s", kind);
+			hud_add(p, true, "%L", p, "CP_DANGER", kind);
 		}
 		if (!now)
 			continue;
@@ -2515,7 +2517,7 @@ stock locked_msg(id)
 	if (1 <= id <= MaxClients && is_user_connected(id) && !is_user_bot(id) && get_gametime() >= g_lockMsg[id])
 	{
 		g_lockMsg[id] = get_gametime() + 2.0;
-		client_print(id, print_center, "Locked");
+		client_print(id, print_center, "%L", id, "CP_LOCKED");
 	}
 }
 
@@ -2782,9 +2784,9 @@ stock loot_give(s, id)
 	if (!is_user_bot(id))
 	{
 		if (got)
-			client_print(id, print_center, "Found: %s", list);
+			client_print(id, print_center, "%L", id, "CP_FOUND", list);
 		else
-			client_print(id, print_center, "Nothing you can carry");
+			client_print(id, print_center, "%L", id, "CP_NOTHING_YOU_CAN_CARRY");
 	}
 	if (got)
 		emit_sound(id, CHAN_ITEM, "items/ammopickup1.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
@@ -2866,7 +2868,7 @@ stock drop_call(const Float:at[3], const keys[])
 	vel[2] = -(top - ground[2]) / fall;
 	set_pev(ent, pev_velocity, vel);
 	fwd_drop(ent, 0, ground);
-	announce(0, 120, 220, 255, 3.0, "Supply drop incoming!");
+	announce(0, 120, 220, 255, 3.0, "#CP_SUPPLY_DROP#");
 	comp_debug("drop %d: lands at %.0f %.0f %.0f in %.0f s", ent, ground[0], ground[1], ground[2], fall);
 	hint("avoid c%d %.0f %.0f %.0f 96 5 %.0f", ent, ground[0], ground[1], ground[2], fall);
 	return ent;
@@ -3437,9 +3439,9 @@ stock tick_extract(s)
 			{
 				new Float:opens = g_pf[s][X_OPENAT] - rt;
 				if (g_pf[s][X_OPENAT] >= 0.0 && opens > 0.0 && rt >= 0.0)
-					hud_add(p, false, "Extraction closed (opens in %d:%02d)", floatround(opens) / 60, floatround(opens) % 60);
+					hud_add(p, false, "%L", p, "CP_EXTRACTION_CLOSED_OPENS_IN", floatround(opens) / 60, floatround(opens) % 60);
 				else
-					hud_add(p, false, "Extraction closed");
+					hud_add(p, false, "%L", p, "CP_EXTRACTION_CLOSED");
 			}
 			continue;
 		}
@@ -3461,7 +3463,7 @@ stock tick_extract(s)
 		}
 		g_xprog[p] += TICK * rate;
 		if (!g_bot[p])
-			hud_add(p, false, "Extracting... %d s", floatround(floatmax(hold - g_xprog[p], 0.0) / rate, floatround_ceil));
+			hud_add(p, false, "%L", p, "CP_EXTRACTING_S", floatround(floatmax(hold - g_xprog[p], 0.0) / rate, floatround_ceil));
 		if (g_xprog[p] >= hold)
 			extract_done(s, p);
 	}
@@ -3489,7 +3491,7 @@ stock extract_done(s, p)
 		if (money < cost)
 		{
 			if (!g_bot[p])
-				client_print(p, print_center, "Extracting here costs $%d", cost);
+				client_print(p, print_center, "%L", p, "CP_EXTRACTING_HERE_COSTS", cost);
 			extract_cancel(p);
 			g_xprog[p] = 0.0;
 			return;
@@ -3509,7 +3511,7 @@ stock extract_done(s, p)
 		return;
 	new name[32];
 	get_user_name(p, name, charsmax(name));
-	client_print(0, print_chat, "%s extracted.", name);
+	client_print(0, print_chat, "%L", LANG_PLAYER, "CP_EXTRACTED", name);
 	new action[16];
 	ks(s, "action", action, charsmax(action), "spectate");
 	if (equali(action, "spectate"))
@@ -3561,7 +3563,7 @@ stock tick_checkpoint(s)
 			new Float:secs = g_now - g_lapStart[p];
 			fwd3f(g_fwLap, p, g_laps[p], secs);
 			if (!g_bot[p])
-				client_print(p, print_center, "Lap %d: %d:%05.2f", g_laps[p], floatround(secs, floatround_floor) / 60, secs - float((floatround(secs, floatround_floor) / 60) * 60));
+				client_print(p, print_center, "%L", p, "CP_LAP_F", g_laps[p], floatround(secs, floatround_floor) / 60, secs - float((floatround(secs, floatround_floor) / 60) * 60));
 			g_cpLast[p] = 0;
 			g_cpLapAt[p] = s + 1;
 		}
@@ -3636,7 +3638,7 @@ stock tick_meeting(s)
 	new left = floatround(g_pf[s][M_END] - g_now, floatround_ceil);
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_alive[p] && !g_bot[p])
-			hud_add(p, false, "Meeting: %d s left. Vote in the menu (say /vote)", max(left, 0));
+			hud_add(p, false, "%L", p, "CP_MEETING_S_LEFT_VOTE", max(left, 0));
 	if (g_pf[s][M_MENUAT] > 0.0 && g_now >= g_pf[s][M_MENUAT])
 	{
 		g_pf[s][M_MENUAT] = 0.0;
@@ -3759,7 +3761,7 @@ stock meeting_finish(bool:count)
 			user_kill(best, 1);
 		}
 		else
-			announce(0, 200, 200, 200, 3.0, "Nobody was voted out");
+			announce(0, 200, 200, 200, 3.0, "#CP_NOBODY_VOTED_OUT#");
 	}
 	for (new p = 1; p <= MaxClients; p++)
 		g_vote[p] = -1;
@@ -3773,8 +3775,8 @@ stock vote_menu(id)
 {
 	if (g_meeting < 0 || !is_user_alive(id))
 		return;
-	new m = menu_create("\yVote: who goes?", "menu_vote");
-	menu_additem(m, "Skip", "0");
+	new m = menu_create(fmt("%L", id, "CP_VOTE_WHO_GOES"), "menu_vote");
+	menu_additem(m, fmt("%L", id, "CP_SKIP"), "0");
 	new name[32], info[4];
 	for (new p = 1; p <= MaxClients; p++)
 	{
@@ -3811,7 +3813,7 @@ stock meeting_vote(voter, target)
 	fwd3(g_fwMeetVote, g_ent[g_meeting], voter, target);
 	new name[32];
 	get_user_name(voter, name, charsmax(name));
-	client_print(0, print_chat, "%s voted.", name);
+	client_print(0, print_chat, "%L", LANG_PLAYER, "CP_VOTED", name);
 	return 1;
 }
 
@@ -3930,7 +3932,7 @@ stock on_use(id)
 		return;
 	if (type == ACT_REPAIR && g_pf[s][B_COST] > 0.0 && cs_get_user_money(id) < floatround(g_pf[s][B_COST]))
 	{
-		client_print(id, print_center, "Repairing costs $%d", floatround(g_pf[s][B_COST]));
+		client_print(id, print_center, "%L", id, "CP_REPAIRING_COSTS", floatround(g_pf[s][B_COST]));
 		return;
 	}
 	act_start(id, s, type, secs);
@@ -4037,16 +4039,16 @@ stock use_hints()
 			continue;
 		switch (type)
 		{
-			case ACT_LOOT: hud_add(p, false, "Hold USE to open");
+			case ACT_LOOT: hud_add(p, false, "%L", p, "CP_HOLD_USE_TO_OPEN");
 			case ACT_REPAIR:
 			{
 				if (g_pf[s][B_COST] > 0.0)
-					hud_add(p, false, "Hold USE to repair ($%d)", floatround(g_pf[s][B_COST]));
+					hud_add(p, false, "%L", p, "CP_HOLD_USE_TO_REPAIR", floatround(g_pf[s][B_COST]));
 				else
-					hud_add(p, false, "Hold USE to repair (%d%%)", floatround(100.0 * g_val[s] / g_pf[s][B_MAX]));
+					hud_add(p, false, "%L", p, "CP_HOLD_USE_TO_REPAIR_2", floatround(100.0 * g_val[s] / g_pf[s][B_MAX]));
 			}
-			case ACT_LOCK: hud_add(p, false, "Hold USE to lock the door");
-			case ACT_MEET: hud_add(p, false, "Hold USE to call a meeting");
+			case ACT_LOCK: hud_add(p, false, "%L", p, "CP_HOLD_USE_TO_LOCK");
+			case ACT_MEET: hud_add(p, false, "%L", p, "CP_HOLD_USE_TO_CALL");
 		}
 	}
 	/* checkpoint progress */
@@ -4059,7 +4061,7 @@ stock use_hints()
 			top = checkpoint_max();
 		new Float:t = g_now - g_lapStart[p];
 		new mins = floatround(t, floatround_floor) / 60;
-		hud_add(p, false, "Checkpoint %d/%d   %d:%04.1f", g_cpLast[p], top, mins, t - float(mins * 60));
+		hud_add(p, false, "%L", p, "CP_CHECKPOINT_F", g_cpLast[p], top, mins, t - float(mins * 60));
 	}
 }
 
@@ -4347,7 +4349,7 @@ public cmd_class_menu(id)
 stock class_menu(id)
 {
 	new team = get_user_team(id);
-	new m = menu_create("\yChoose a class", "menu_class");
+	new m = menu_create(fmt("%L", id, "CP_CHOOSE_A_CLASS"), "menu_class");
 	new info[8], text[64], n = 0;
 	for (new s = 0; s < g_nslots; s++)
 	{
@@ -4367,7 +4369,7 @@ stock class_menu(id)
 	if (!n)
 	{
 		menu_destroy(m);
-		client_print(id, print_chat, "No classes for your team here.");
+		client_print(id, print_chat, "%L", id, "CP_NO_CLASSES_FOR_YOUR");
 		return;
 	}
 	menu_display(id, m);
@@ -4387,9 +4389,9 @@ public menu_class(id, menu, item)
 	if (s >= 0 && s < g_nslots && g_ent[s] && g_kind[s] == K_CLASS)
 	{
 		if (class_set(id, s))
-			client_print(id, print_chat, "You're %s%s.", g_label[s], is_user_alive(id) && round_time() >= 15.0 ? " from your next spawn" : "");
+			client_print(id, print_chat, "%L", id, is_user_alive(id) && round_time() >= 15.0 ? "CP_YOU_RE_NEXT_SPAWN" : "CP_YOU_RE", g_label[s]);
 		else
-			client_print(id, print_chat, "You can't be %s right now.", g_label[s]);
+			client_print(id, print_chat, "%L", id, "CP_YOU_CAN_T_BE", g_label[s]);
 	}
 	return PLUGIN_HANDLED;
 }
@@ -4812,17 +4814,21 @@ stock announce(id, r, g, b, Float:secs, const text[])
 /* ---- the toast line: every big announcement (this plugin's and the modes', ls_toast) goes
    through one queue per player and shows one at a time at one spot, so two never overlap ---- */
 
-stock toast_add(id, r, g, b, Float:secs, const text[], bool:replace)
+stock toast_add(id, r, g, b, Float:secs, const text_in[], bool:replace)
 {
 	if (!id)
 	{
 		for (new p = 1; p <= MaxClients; p++)
 			if (is_user_connected(p) && !is_user_bot(p))
-				toast_add(p, r, g, b, secs, text, replace);
+				toast_add(p, r, g, b, secs, text_in, replace);
 		return;
 	}
 	if (id < 1 || id > 32)
 		return;
+	/* #KEY# in the text: that key's words in this player's language (ls_lang.inc) */
+	new text[128];
+	copy(text, charsmax(text), text_in);
+	ls_expand(id, text, charsmax(text));
 	/* the same text again (a countdown's repeat) or a replace: shown now, in place */
 	if (replace || equal(g_tqShown[id], text))
 	{
@@ -5984,7 +5990,7 @@ stock w3_heal_give(id, kind, n)
 	if (!is_user_bot(id) && w3_heal_item(id))
 		client_print(id, print_center, get_pcvar_num(g_w3cHealKey) ? "%s x%d  (slot 5, F or say /heal to use)" : "%s x%d  (slot 5 to use)", W3_HEAL_TITLE[kind], g_w3Heals[id][kind]);
 	else if (!is_user_bot(id) && get_pcvar_num(g_w3cHealKey))
-		client_print(id, print_center, "%s x%d  (F or say /heal to use)", W3_HEAL_TITLE[kind], g_w3Heals[id][kind]);
+		client_print(id, print_center, "%L", id, "CP_X_F_OR_SAY", W3_HEAL_TITLE[kind], g_w3Heals[id][kind]);
 	return n;
 }
 
@@ -6326,7 +6332,7 @@ stock w3_item_hint(id)
 {
 	static const DESC[HEAL_KINDS][] = { "+15 up to 75", "full health", "+40 over 10 s" };
 	new k = g_w3Sel[id];
-	client_print(id, print_center, "%s x%d (%s, %.0f s)^nClick to use", W3_HEAL_TITLE[k], g_w3Heals[id][k], DESC[k], w3_kind_secs(k));
+	client_print(id, print_center, "%L", id, "CP_X_F_S_CLICK", W3_HEAL_TITLE[k], g_w3Heals[id][k], DESC[k], w3_kind_secs(k));
 }
 
 public ham_w3_item_deploy(ent)
@@ -6356,7 +6362,7 @@ public ham_w3_item_holster(ent)
 	if (1 <= id <= MaxClients && g_w3Using[id] && g_w3FromItem[id] && !is_user_bot(id))
 	{
 		w3_heal_stop(id, true);
-		client_print(id, print_center, "Healing stopped");
+		client_print(id, print_center, "%L", id, "CP_HEALING_STOPPED");
 	}
 	return HAM_IGNORED;
 }
@@ -6481,7 +6487,7 @@ public fm_w3_cmdstart(id, uc, seed)
 		if (!is_user_bot(id) && (b & (IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_JUMP)))
 		{
 			w3_heal_stop(id, true);
-			client_print(id, print_center, "Healing stopped");
+			client_print(id, print_center, "%L", id, "CP_HEALING_STOPPED");
 			return FMRES_IGNORED;
 		}
 		set_uc(uc, UC_Buttons, b & ~(IN_ATTACK | IN_ATTACK2));
@@ -6565,11 +6571,11 @@ stock w3_heal_menu(id)
 		return;
 	if (!w3_heals_total(id))
 	{
-		client_print(id, print_center, "No healing items");
+		client_print(id, print_center, "%L", id, "CP_NO_HEALING_ITEMS");
 		return;
 	}
 	static const DESC[HEAL_KINDS][] = { "+15 up to 75", "full health", "+40 over 10 s, a little faster" };
-	new m = menu_create("Healing items", "menu_w3_heal");
+	new m = menu_create(fmt("%L", id, "CP_HEALING_ITEMS"), "menu_w3_heal");
 	new line[96], info[4];
 	for (new k = 0; k < HEAL_KINDS; k++)
 	{
@@ -6681,10 +6687,10 @@ stock w3_tick(bool:sec)
 			if (now >= g_w3UseEnd[p])
 				w3_heal_finish(p);
 			else if (!g_bot[p])
-				hud_add(p, false, "Using %s... (moving stops it)", W3_HEAL_TITLE[g_w3Using[p] - 1]);
+				hud_add(p, false, "%L", p, "CP_USING_MOVING_STOPS_IT", W3_HEAL_TITLE[g_w3Using[p] - 1]);
 		}
 		else if (!g_bot[p] && w3_holding_item(p))
-			hud_add(p, false, "%s x%d - click to use (5 again: the next kind)", W3_HEAL_TITLE[g_w3Sel[p]], g_w3Heals[p][g_w3Sel[p]]);
+			hud_add(p, false, "%L", p, "CP_X_CLICK_TO_USE", W3_HEAL_TITLE[g_w3Sel[p]], g_w3Heals[p][g_w3Sel[p]]);
 		/* the drink's heal over time */
 		if (g_w3BoostEnd[p] > 0.0)
 		{
@@ -6926,9 +6932,9 @@ stock w3_armor_set(id, vest, helm, bool:tell = false)
 	if (tell && is_user_connected(id) && !is_user_bot(id))
 	{
 		if (vest == 0 && helm < 0)
-			client_print(id, print_center, "Your vest is broken");
+			client_print(id, print_center, "%L", id, "CP_YOUR_VEST_IS_BROKEN");
 		else if (helm == 0 && vest < 0)
-			client_print(id, print_center, "Your helmet is broken");
+			client_print(id, print_center, "%L", id, "CP_YOUR_HELMET_IS_BROKEN");
 	}
 	new ret;
 	ExecuteForward(g_w3fwArmor, ret, id, g_w3Vest[id], g_w3Helm[id]);
@@ -6961,7 +6967,7 @@ stock w3_give_armor(id, const item[])
 	}
 	emit_sound(id, CHAN_ITEM, "items/ammopickup1.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
 	if (!is_user_bot(id))
-		client_print(id, print_center, "Vest %d   Helmet %d", g_w3Vest[id], g_w3Helm[id]);
+		client_print(id, print_center, "%L", id, "CP_VEST_HELMET", g_w3Vest[id], g_w3Helm[id]);
 	return 1;
 }
 
@@ -7699,7 +7705,7 @@ public fm_w3_prethink(id)
 stock w3_crate_hint(p)
 {
 	if (w3_dc_aimed(p) >= 0)
-		hud_add(p, false, "Press USE to search the crate");
+		hud_add(p, false, "%L", p, "CP_PRESS_USE_TO_SEARCH");
 }
 
 stock w3_dc_menu(id, c)
@@ -7715,7 +7721,7 @@ stock w3_dc_menu(id, c)
 		num_to_str(i, info, charsmax(info));
 		menu_additem(m, line, info);
 	}
-	menu_additem(m, "Take everything that fits", "all");
+	menu_additem(m, fmt("%L", id, "CP_TAKE_EVERYTHING_THAT_FITS"), "all");
 	g_w3MenuDc[id] = c + 1;
 	menu_display(id, m);
 }
@@ -7748,7 +7754,7 @@ public menu_w3_crate(id, menu, item)
 			}
 	}
 	else if (!w3_dc_take(id, c, str_to_num(info), true))
-		client_print(id, print_center, "You can't carry that");
+		client_print(id, print_center, "%L", id, "CP_YOU_CAN_T_CARRY");
 	w3_dc_after(c);
 	if (g_w3Dc[c])
 		w3_dc_menu(id, c);
@@ -8185,7 +8191,7 @@ public w3_compass_tick()
 				new name[32];
 				get_user_name(target, name, charsmax(name));
 				set_hudmessage(200, 200, 200, -1.0, 0.11, 0, 0.0, 0.3, 0.0, 0.05, -1);
-				ShowSyncHudMsg(p, g_w3SyncCompass, "Watching %s  -  Space: next player", name);
+				ShowSyncHudMsg(p, g_w3SyncCompass, "%L", p, "CP_WATCHING_SPACE_NEXT_PLAYER", name);
 			}
 			continue;
 		}
@@ -8480,7 +8486,7 @@ stock bool:w3_drop_in(id, const Float:spot[3], Float:height)
 	w3_zmax(true);
 	g_w3FallAt[id] = get_gametime();
 	if (!is_user_bot(id))
-		toast_add(id, 255, 200, 60, 4.0, "Pick your landing! (steer as you fall)", false);
+		toast_add(id, 255, 200, 60, 4.0, "#CP_PICK_LANDING#", false);
 	return true;
 }
 
@@ -9000,7 +9006,7 @@ stock w3_lobby_start(Float:secs)
 	g_w3LobbyEnd = get_gametime() + secs;
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_bot(p) && g_w3SquadMax > 1)
-			client_print_color(p, print_team_default, "^4[Squads]^1 Squads of %d: say ^3/squad^1 to make one, invite friends or join with a code. The rest fill up when the game starts.", g_w3SquadMax);
+			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "CP_TAG", p, "CP_SQUADS_OF_SAY_SQUAD", g_w3SquadMax);
 }
 
 stock w3_lobby_end()
@@ -9111,12 +9117,12 @@ stock bool:w3_can_change(id)
 {
 	if (g_w3SquadMax <= 1)
 	{
-		client_print(id, print_chat, "[Squads] This game is solo.");
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_THIS_GAME_IS_SOLO");
 		return false;
 	}
 	if (!g_w3Lobby && is_user_alive(id) && g_w3Squad[id])
 	{
-		client_print(id, print_chat, "[Squads] Squads are set until the next game's lobby.");
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_SQUADS_ARE_SET_UNTIL");
 		return false;
 	}
 	return true;
@@ -9132,14 +9138,14 @@ stock w3_join_code(id, const code[])
 			continue;
 		if (w3_squad_count(sq, false) >= g_w3SquadMax)
 		{
-			client_print(id, print_chat, "[Squads] That squad is full.");
+			client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_THAT_SQUAD_IS_FULL");
 			return;
 		}
 		w3_squad_set(id, sq);
-		client_print(id, print_chat, "[Squads] You joined squad %s.", g_w3Code[sq]);
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_YOU_JOINED_SQUAD", g_w3Code[sq]);
 		return;
 	}
-	client_print(id, print_chat, "[Squads] No squad has the code %s.", code);
+	client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_NO_SQUAD_HAS_THE", code);
 }
 
 stock w3_squad_menu(id)
@@ -9153,9 +9159,9 @@ stock w3_squad_menu(id)
 		formatex(title, charsmax(title), "Squads of %d", g_w3SquadMax);
 	new m = menu_create(title, "menu_w3_squad");
 	menu_additem(m, g_w3Squad[id] ? "Start a new squad" : "Start a squad", "new");
-	menu_additem(m, "Invite someone", "inv");
+	menu_additem(m, fmt("%L", id, "CP_INVITE_SOMEONE"), "inv");
 	if (g_w3Squad[id])
-		menu_additem(m, "Leave my squad", "leave");
+		menu_additem(m, fmt("%L", id, "CP_LEAVE_MY_SQUAD"), "leave");
 	menu_display(id, m);
 }
 
@@ -9172,7 +9178,7 @@ public menu_w3_squad(id, menu, item)
 	if (equal(info, "new"))
 	{
 		w3_squad_set(id, w3_free_squad());
-		client_print(id, print_chat, "[Squads] Your squad's code is %s: friends say /squad %s to join.", g_w3Code[g_w3Squad[id]], g_w3Code[g_w3Squad[id]]);
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_YOUR_SQUAD_S_CODE", g_w3Code[g_w3Squad[id]], g_w3Code[g_w3Squad[id]]);
 	}
 	else if (equal(info, "leave"))
 		w3_squad_set(id, 0);
@@ -9185,7 +9191,7 @@ stock w3_invite_menu(id)
 {
 	if (!g_w3Squad[id])
 		w3_squad_set(id, w3_free_squad());
-	new m = menu_create("Invite to your squad", "menu_w3_invite"), name[40], info[4];
+	new m = menu_create(fmt("%L", id, "CP_INVITE_TO_YOUR_SQUAD"), "menu_w3_invite"), name[40], info[4];
 	/* people first, then bots */
 	for (new pass = 0; pass < 2; pass++)
 		for (new q = 1; q <= MaxClients; q++)
@@ -9216,7 +9222,7 @@ public menu_w3_invite(id, menu, item)
 		return PLUGIN_HANDLED;
 	if (w3_squad_count(sq, false) >= g_w3SquadMax)
 	{
-		client_print(id, print_chat, "[Squads] Your squad is full.");
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_YOUR_SQUAD_IS_FULL");
 		return PLUGIN_HANDLED;
 	}
 	/* a bot says yes; a person is asked */
@@ -9230,8 +9236,8 @@ public menu_w3_invite(id, menu, item)
 	get_user_name(id, name, charsmax(name));
 	formatex(title, charsmax(title), "%s asks you into their squad", name);
 	new m = menu_create(title, "menu_w3_accept");
-	menu_additem(m, "Join", "yes");
-	menu_additem(m, "No thanks", "no");
+	menu_additem(m, fmt("%L", id, "CP_JOIN"), "yes");
+	menu_additem(m, fmt("%L", id, "CP_NO_THANKS"), "no");
 	menu_display(q, m);
 	return PLUGIN_HANDLED;
 }
@@ -9248,7 +9254,7 @@ public menu_w3_accept(id, menu, item)
 		return PLUGIN_HANDLED;
 	if (w3_squad_count(g_w3Squad[from], false) >= g_w3SquadMax)
 	{
-		client_print(id, print_chat, "[Squads] That squad is full now.");
+		client_print(id, print_chat, "[%L] %L", id, "CP_TAG", id, "CP_THAT_SQUAD_IS_FULL_2");
 		return PLUGIN_HANDLED;
 	}
 	w3_squad_set(id, g_w3Squad[from]);
@@ -11230,7 +11236,7 @@ stock bool:perk_buy(s, id, k, bool:tell)
 	cs_set_user_money(id, cs_get_user_money(id) - price);
 	perk_give(id, k);
 	if (!g_bot[id])
-		client_print(id, print_center, "Perk: %s (%s)", PK_NAME[k], PK_WHAT[k]);
+		client_print(id, print_center, "%L", id, "CP_PERK", PK_NAME[k], PK_WHAT[k]);
 	emit_sound(id, CHAN_ITEM, "items/suitchargeok1.wav", 0.6, ATTN_NORM, 0, PITCH_NORM);
 	log_amx("Upgrades: %d bought the %s perk for $%d in wave %d", id, PK_NAME[k], price, g_wave);
 	return true;
@@ -11343,7 +11349,7 @@ stock bool:bench_use(s, id, bool:tell)
 	if (why[0])
 	{
 		if (tell)
-			client_print(id, print_center, "Upgrade: %s", why);
+			client_print(id, print_center, "%L", id, "CP_UPGRADE", why);
 		return false;
 	}
 	new lv = wpn_level(w);
@@ -11360,7 +11366,7 @@ stock bool:bench_use(s, id, bool:tell)
 	replace(wname, charsmax(wname), "weapon_", "");
 	strtoupper(wname);
 	if (!g_bot[id])
-		client_print(id, print_center, "%s Mk %s!", wname, lv == 3 ? "III" : "II");
+		client_print(id, print_center, "%L", id, "CP_MK_UPGRADED", wname, lv == 3 ? "III" : "II");
 	emit_sound(id, CHAN_ITEM, "items/gunpickup2.wav", 0.8, ATTN_NORM, 0, PITCH_NORM);
 	log_amx("Upgrades: %d upgraded a %s to Mk %d for $%d in wave %d", id, wname, lv, price, g_wave);
 	new ret;
@@ -11439,7 +11445,7 @@ stock bool:box_use(s, id, bool:tell)
 	if (cs_get_user_money(id) < price)
 	{
 		if (tell)
-			client_print(id, print_center, "The box: not enough money");
+			client_print(id, print_center, "%L", id, "CP_THE_BOX_NOT_ENOUGH");
 		return false;
 	}
 	new gun[32], wname[40];
@@ -11494,7 +11500,7 @@ stock bool:box_use(s, id, bool:tell)
 		new sname[48];
 		ks(s, "super_name", sname, charsmax(sname), "the Grinder");
 		if (super)
-			client_print(id, print_center, "%s - %s (Mk II, %d rounds)!", up, sname, ki(s, "super_clip", 150));
+			client_print(id, print_center, "%L", id, "CP_MK_SUPER", up, sname, ki(s, "super_clip", 150));
 		else
 			client_print(id, print_center, "%s!", up);
 	}
@@ -11560,7 +11566,7 @@ stock box_move(s)
 	}
 	box_show(s, false);
 	box_show(others[random(n)], true);
-	toast_add(0, 80, 200, 255, 3.0, "The mystery box moved!", false);
+	toast_add(0, 80, 200, 255, 3.0, "#CP_BOX_MOVED#", false);
 	up_offers_all();
 }
 
@@ -11823,16 +11829,16 @@ stock bool:trap_buy(s, id, bool:tell)
 		if (tell)
 		{
 			if (g_state[s] == TRAP_COOLDOWN)
-				client_print(id, print_center, "The trap is recharging (%d s)", floatround(g_pf[s][T_ARMAT] - g_now));
+				client_print(id, print_center, "%L", id, "CP_THE_TRAP_IS_RECHARGING", floatround(g_pf[s][T_ARMAT] - g_now));
 			else if (g_state[s] == TRAP_ACTIVE)
-				client_print(id, print_center, "The trap is on");
+				client_print(id, print_center, "%L", id, "CP_THE_TRAP_IS_ON");
 		}
 		return false;
 	}
 	if (cs_get_user_money(id) < cost)
 	{
 		if (tell)
-			client_print(id, print_center, "The trap: not enough money");
+			client_print(id, print_center, "%L", id, "CP_THE_TRAP_NOT_ENOUGH");
 		return false;
 	}
 	cs_set_user_money(id, cs_get_user_money(id) - cost);
@@ -11916,7 +11922,7 @@ stock up_hint(s, id)
 		{
 			new k = g_aux[s];
 			perk_why_not(s, id, k, why, charsmax(why));
-			hud_add(id, false, "%s perk: %s - $%d  %s", PK_NAME[k], PK_WHAT[k], perk_price_at(s, id), why[0] ? why : "(USE to buy)");
+			hud_add(id, false, "%L", id, "CP_PERK_2", PK_NAME[k], PK_WHAT[k], perk_price_at(s, id), why[0] ? why : "(USE to buy)");
 		}
 		case K_BENCH:
 		{
@@ -11925,15 +11931,15 @@ stock up_hint(s, id)
 			hud_add(id, false, "Upgrade bench: Mk %s - $%d  %s", lv >= 2 ? "III" : "II", bench_price(s, lv), why[0] ? why : "(USE to upgrade the gun in hand)");
 		}
 		case K_BOX:
-			hud_add(id, false, "Mystery box - $%d for a random gun  (USE)", floatround(g_pf[s][BX_PRICE]));
+			hud_add(id, false, "%L", id, "CP_MYSTERY_BOX_FOR_A", floatround(g_pf[s][BX_PRICE]));
 		case K_TRAP:
 		{
 			new name[32];
 			ks(s, "name", name, charsmax(name), "Electric trap");
 			if (g_state[s] == TRAP_ACTIVE)
-				hud_add(id, false, "%s - on", name);
+				hud_add(id, false, "%L", id, "CP_ON", name);
 			else if (g_state[s] == TRAP_COOLDOWN)
-				hud_add(id, false, "%s - recharging (%d s)", name, floatround(floatmax(g_pf[s][T_ARMAT] - g_now, 0.0)));
+				hud_add(id, false, "%L", id, "CP_RECHARGING_S", name, floatround(floatmax(g_pf[s][T_ARMAT] - g_now, 0.0)));
 			else
 				hud_add(id, false, "%s - $%d for %d s  (USE to switch on)", name, floatround(kf(s, "cost", 0.0)), floatround(kf(s, "active_secs", 0.0)));
 		}
@@ -12302,7 +12308,7 @@ stock get_up(d, by)
 		{
 			cs_set_user_money(by, min(cs_get_user_money(by) + pay, 16000));
 			if (!is_user_bot(by))
-				client_print(by, print_center, "+$%d revive", pay);
+				client_print(by, print_center, "%L", by, "CP_REVIVE", pay);
 		}
 	}
 }
@@ -12790,7 +12796,7 @@ stock up_tick(bool:sec)
 		turret_tick();
 	for (new p = 1; p <= MaxClients; p++)
 		if (g_turKits[p] > 0 && g_alive[p] && !g_bot[p])
-			hud_add(p, false, "Turret kit: press USE where you want it");
+			hud_add(p, false, "%L", p, "CP_TURRET_KIT_PRESS_USE");
 	if (!any && g_turPrice <= 0)
 		return;
 	if (!any)
@@ -12980,7 +12986,12 @@ stock bool:shop_buy_item(s, id, i, bool:tell)
 	if (g_state[s] != 0)
 	{
 		if (tell)
-			client_print(id, print_center, "The %s is closed", g_label[s][0] ? g_label[s] : "shop");
+		{
+			if (g_label[s][0])
+				client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED", g_label[s]);
+			else
+				client_print(id, print_center, "%L", id, "CP_SHOP_CLOSED");
+		}
 		return false;
 	}
 	new price = shop_price_now(s, base);
@@ -13001,27 +13012,27 @@ stock bool:shop_buy_item(s, id, i, bool:tell)
 		if (turret_count(id) + g_turKits[id] >= g_turPer)
 		{
 			if (tell)
-				client_print(id, print_center, "%s: you have %d already", name, g_turPer);
+				client_print(id, print_center, "%L", id, "CP_YOU_HAVE_ALREADY", name, g_turPer);
 			return false;
 		}
 	}
 	else if (give[0] != '@' && !give_thing(id, give))
 	{
 		if (tell)
-			client_print(id, print_center, "%s: you can't carry it", name);
+			client_print(id, print_center, "%L", id, "CP_YOU_CAN_T_CARRY_2", name);
 		return false;
 	}
 	if (equali(give, "turret"))
 	{
 		g_turKits[id]++;
 		if (!g_bot[id])
-			client_print(id, print_center, "Turret kit: press USE where you want it");
+			client_print(id, print_center, "%L", id, "CP_TURRET_KIT_PRESS_USE");
 	}
 	cs_set_user_money(id, cs_get_user_money(id) - price);
 	log_amx("Shop: %d bought %s for $%d in wave %d", id, name, price, g_wave);
 	if (tell)
 	{
-		client_print(id, print_center, "%s bought", name);
+		client_print(id, print_center, "%L", id, "CP_BOUGHT", name);
 		keeper_thanks(s, id);
 	}
 	return true;
@@ -13076,7 +13087,7 @@ stock shop_menu(s, id)
 		}
 	}
 	if (ki(s, "buy_menu", 0))
-		menu_additem(m, "Open the gun menu \d(B)", "99");
+		menu_additem(m, fmt("%L", id, "CP_OPEN_THE_GUN_MENU"), "99");
 	g_shopMenuUntil[id] = get_gametime() + 30.0;
 	g_shopMenuSlot[id] = s + 1;
 	menu_display(id, m);
@@ -13386,7 +13397,10 @@ stock bool:shop_use(id)
 		return false;
 	if (g_state[s] != 0)
 	{
-		client_print(id, print_center, "The %s is closed now", g_label[s][0] ? g_label[s] : "shop");
+		if (g_label[s][0])
+			client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED_NOW", g_label[s]);
+		else
+			client_print(id, print_center, "%L", id, "CP_SHOP_CLOSED_NOW");
 		return true;
 	}
 	shop_menu(s, id);
@@ -13442,7 +13456,7 @@ stock turret_place(id, bool:pay)
 	if (turret_count(id) >= g_turPer)
 	{
 		if (!g_bot[id])
-			client_print(id, print_center, "You have %d turret%s out already", g_turPer, g_turPer == 1 ? "" : "s");
+			client_print(id, print_center, "%L", id, g_turPer == 1 ? "CP_TURRET_OUT_1" : "CP_TURRET_OUT_N", g_turPer);
 		return 0;
 	}
 	new Float:ang[3], Float:o[3], Float:p[3];
@@ -13493,7 +13507,7 @@ stock turret_place(id, bool:pay)
 		return e;
 	}
 	if (!g_bot[id])
-		client_print(id, print_center, "No room for the turret there");
+		client_print(id, print_center, "%L", id, "CP_NO_ROOM_FOR_THE");
 	return 0;
 }
 
@@ -13520,7 +13534,7 @@ stock turret_tick()
 			g_turEnt[i] = 0;
 			new o = g_turOwner[i];
 			if (1 <= o <= MaxClients && is_user_connected(o) && !is_user_bot(o))
-				client_print(o, print_center, "Your turret ran out");
+				client_print(o, print_center, "%L", o, "CP_YOUR_TURRET_RAN_OUT");
 		}
 	}
 }
@@ -13732,7 +13746,7 @@ stock wt_tick(bool:sec)
 		new dir[16];
 		pev(best, pev_origin, o);
 		dir_word(p, o, dir, charsmax(dir));
-		hud_add(p, false, "%d creature%s left - the nearest %d m %s", n, n == 1 ? "" : "s", floatround(bd / 40.0), dir);
+		hud_add(p, false, "%L", p, n == 1 ? "CP_CREATURE_LEFT_1" : "CP_CREATURE_LEFT_N", n, floatround(bd / 40.0), dir);
 	}
 	if (sec && g_now >= g_wtCallAt)
 	{
@@ -15607,7 +15621,7 @@ stock npc_hints()
 		{
 			new who[32];
 			npc_name(s, who, charsmax(who));
-			hud_add(p, false, "Press E to talk to %s", who);
+			hud_add(p, false, "%L", p, "CP_PRESS_E_TO_TALK", who);
 			continue;
 		}
 		if (g_now < g_pf[s][IN_NEXT])
@@ -15794,7 +15808,7 @@ stock bool:npc_choose(npc, id, const text[], const replies[], Float:timeout)
 		return false;
 	}
 	menu_setprop(m, MPROP_EXIT, MEXIT_ALL);
-	menu_setprop(m, MPROP_EXITNAME, "Walk away");
+	menu_setprop(m, MPROP_EXITNAME, fmt("%L", id, "CP_WALK_AWAY"));
 	g_cvNpc[id] = npc;
 	g_cvOpen[id] = true;
 	if (s >= 0)
