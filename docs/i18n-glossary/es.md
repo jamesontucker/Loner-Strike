@@ -445,3 +445,26 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | regular (bot) | habitual | |
 | tilty / chill / salty | tiltero / tranquilo / enojarse | |
 | play styles | Rusher, Roamer, Lurker, Camper kept; Cuidadoso, Cuchillero, Tira granadas, Juega el objetivo | |
+
+## In game (loner_es.txt)
+
+| English | es | Notes |
+|---|---|---|
+| On / Off (setting values, GM_ON/OFF) | Activado / Desactivado | Yes / No = Sí / No |
+| seconds in values | `5 s`, `0,5 s` | decimal comma; `1,5x` |
+| USE (the use key) | USAR | "hold USE" = mantén USAR; key letters E, F, B kept |
+| warden (Jailbreak) | Simon | what Spanish JB servers say ("el Simon") |
+| prisoner / guard / rebel | preso / guardia / rebelde | freeday, freekill kept |
+| last request (LR) | último deseo | `/lr` kept |
+| wave / armory / barricade / power-up | oleada / armería / barricada | double pay = paga doble; airstrike = ataque aéreo |
+| down / out (LST, BR) | caído (CAÍDO) / fuera | revive = revivir |
+| loot up / crate / squad | lootear / caja / escuadrón | Solo, Dúos, Escuadrones de 4 |
+| supply drop / zone / safe zone | suministros / zona / zona segura | |
+| perk / upgrade bench / turret | perk / banco de mejoras / torreta | Mk II, Mk III kept |
+| rarity | Común, Poco común, Raro, Épico, Legendario | tags C, P, R, É, L |
+| compass | N, NE, E, SE, S, SO, O, NO | |
+| meeting / voted out | reunión / expulsado | |
+| race place | `%dº` | lap = vuelta, checkpoint kept |
+| healing items | venda, botiquín, bebida energética | |
+| point (capture) | punto | "en disputa" = contested |
+| bot chatter (voice lines) / bot chat (text) | voces de los bots / chat de los bots | |

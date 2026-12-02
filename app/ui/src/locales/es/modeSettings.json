@@ -1,0 +1,1400 @@
+{
+  "bot_quota": {
+    "name": "Cantidad de bots"
+  },
+  "gm_mappresets": {
+    "name": "Presets de mapa",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "bot_difficulty": {
+    "name": "Dificultad",
+    "options": {
+      "0": "Fácil",
+      "1": "Normal",
+      "2": "Difícil",
+      "3": "Experto"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Armas de los bots",
+    "options": {
+      "0": "Cualquiera",
+      "1": "Pistolas",
+      "2": "Snipers",
+      "3": "Cuchillos"
+    }
+  },
+  "bot_chatter": {
+    "name": "Voces de los bots",
+    "options": {
+      "0": "Normal",
+      "1": "Mínimo",
+      "2": "Radio",
+      "3": "Desactivado"
+    }
+  },
+  "bot_join_team": {
+    "name": "Los bots entran a",
+    "options": {
+      "0": "Cualquiera",
+      "1": "Terroristas",
+      "2": "CTs"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Estilo de bots",
+    "options": {
+      "0": "Original",
+      "1": "Lobby de novatos",
+      "2": "Servidor público",
+      "3": "Lobby mixto",
+      "4": "Ciber",
+      "5": "Matchmaking",
+      "6": "Veteranos",
+      "7": "Vieja escuela",
+      "8": "Enfocados",
+      "9": "Dioses",
+      "10": "Hackers"
+    }
+  },
+  "gm_mood": {
+    "name": "Ambiente del lobby",
+    "options": {
+      "0": "Amigable",
+      "1": "Normal",
+      "2": "Tóxico"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Reacciones humanas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Puntería y ráfagas humanas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Errores de los bots",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Bots pro hacen bunny hop",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_level": {
+    "name": "Qué tan descarado",
+    "options": {
+      "0": "Disimulado",
+      "1": "Mixto",
+      "2": "Rage"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack y ESP",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbot",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbot",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbot",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "No flash ni humo",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Wallbangs",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Script de bhop",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Hacker ocasional",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_personality": {
+    "name": "Personalidad",
+    "options": {
+      "0": "Simple",
+      "1": "Suave",
+      "2": "Normal",
+      "3": "Fuerte",
+      "4": "Exagerada"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Los bots holdean ángulos",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "bot_profile_db": {
+    "name": "Lista de bots",
+    "options": {
+      "0": "Clásica",
+      "1": "Mejorada (próximo mapa)"
+    }
+  },
+  "bot_stop": {
+    "name": "Congelar bots",
+    "options": {
+      "0": "No",
+      "1": "Sí"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Dificultad automática",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado (los bots se adaptan a cómo te va)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Nombres de bots",
+    "options": {
+      "0": "Habituales y clan tags",
+      "1": "Nombres clásicos de CZ"
+    }
+  },
+  "gm_churn": {
+    "name": "Jugadores van y vienen",
+    "options": {
+      "0": "Desactivado",
+      "1": "De vez en cuando",
+      "2": "Servidor concurrido"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Bots con su propio estilo",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Bots se tiltean y entran en pánico",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Bots se lucen",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Bots se van AFK",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Bots ponen sprays",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Bots usan la radio",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Los bots pueden ser groseros",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Bots juegan con las armas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Bots hacen el tonto en el spawn",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Bots juegan con la linterna",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Bots saludan a su equipo",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_look": {
+    "name": "Bots miran alrededor",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Bots celebran las victorias",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Bots rompen cosas a tiros",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Bots tiran armas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Malos hábitos de novato",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Bots pícaros",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botchat": {
+    "name": "Chat de los bots",
+    "options": {
+      "0": "Desactivado",
+      "1": "De vez en cuando",
+      "2": "Normal",
+      "3": "Charlatanes"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Los bots te responden",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Chat de bots muertos",
+    "options": {
+      "0": "Lo ven todos",
+      "1": "Solo los muertos"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Bots se paran a escribir",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Bots siguen órdenes",
+    "options": {
+      "0": "Rara vez",
+      "1": "A su manera",
+      "2": "Casi siempre",
+      "3": "Siempre"
+    }
+  },
+  "gm_clans": {
+    "name": "Los clanes juegan juntos",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botjoin": {
+    "name": "Bots entran de a poco",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botvotes": {
+    "name": "Bots votan mapas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_botping": {
+    "name": "Bots muestran ping",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_rtv": {
+    "name": "Votar cambio (rtv)",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_modevote": {
+    "name": "Votación de modo",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Cambio de modo al final del mapa",
+    "options": {
+      "0": "Desactivado",
+      "1": "Cada 2 mapas",
+      "2": "Cada 3 mapas",
+      "3": "Cada 5 mapas"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Cómo cambia el modo",
+    "options": {
+      "0": "Votan los jugadores",
+      "1": "Siguiente de la lista",
+      "2": "Aleatorio de la lista"
+    }
+  },
+  "gm_welcome": {
+    "name": "Pantalla de bienvenida",
+    "options": {
+      "0": "Una vez por sesión",
+      "1": "Cada mapa",
+      "2": "Desactivado"
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Anuncios del servidor",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Bots se quedan de espectador",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Velocidad de subida de nivel",
+    "options": {
+      "0": "Muy rápida",
+      "1": "Rápida",
+      "2": "Normal",
+      "3": "Lenta (original)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Nivel inicial",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Razas",
+    "options": {
+      "0": "Las 8 estándar",
+      "1": "Más Camaleón"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Recarga de la definitiva",
+    "options": {
+      "0": "Corta",
+      "1": "Normal",
+      "2": "Larga"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Bots compran ítems",
+    "options": {
+      "0": "Nunca",
+      "1": "A veces",
+      "2": "Seguido",
+      "3": "Siempre"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Rondas de Sniper",
+    "options": {
+      "0": "Seguido",
+      "1": "A veces",
+      "2": "Raras"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Rondas de Assassin",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Ammo packs iniciales",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Tiempo para esconderse",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Flashbangs de los que se esconden",
+    "options": {
+      "0": "Ninguna",
+      "1": "Una",
+      "2": "Dos"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Atravesar jugadores",
+    "options": {
+      "0": "Desactivado",
+      "1": "Compañeros",
+      "2": "Todos"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Respawn en Paintball",
+    "options": {
+      "0": "Eliminación",
+      "1": "Respawn a los 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprint (clic derecho)",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Gancho al terminar",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Vidas extra",
+    "options": {
+      "0": "Ninguna",
+      "1": "Una",
+      "2": "Dos"
+    }
+  },
+  "lst_waves": {
+    "name": "Oleadas",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Sin fin"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Dificultad de las oleadas",
+    "options": {
+      "0": "Fácil",
+      "1": "Normal",
+      "2": "Difícil",
+      "3": "Pesadilla"
+    }
+  },
+  "lst_revive": {
+    "name": "Tiempo para revivir",
+    "options": {
+      "0": "Desactivado",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Escuadrones",
+    "options": {
+      "0": "Solo",
+      "1": "Dúos",
+      "2": "Escuadrones de 4"
+    }
+  },
+  "br_start": {
+    "name": "Empiezas con",
+    "options": {
+      "0": "Cuchillo",
+      "1": "Cuchillo y una pistola"
+    }
+  },
+  "br_drop": {
+    "name": "Tiempo para lootear",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "La zona empieza tras",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Base invadida tras",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nunca"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Última oportunidad de los bots",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Los bots siguen solos"
+    }
+  },
+  "lst_lives": {
+    "name": "Vidas en Pesadilla",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Vendedor",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Nadie (próximo mapa)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Comprar en cualquier lado",
+    "options": {
+      "0": "Desactivado",
+      "1": "Entre oleadas"
+    }
+  },
+  "lst_creatures": {
+    "name": "Enemigos",
+    "options": {
+      "0": "Criaturas (próximo mapa)",
+      "1": "Bots zombis"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Los runners reciben una USP",
+    "options": {
+      "0": "No",
+      "1": "Sí"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "El bot activa trampas",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Ganas del bot de usar trampas",
+    "options": {
+      "0": "Pocas",
+      "1": "Normales",
+      "2": "Muchas"
+    }
+  },
+  "bb_build_time": {
+    "name": "Tiempo de construcción",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Clases de zombi de los bots",
+    "options": {
+      "0": "Básica",
+      "1": "3",
+      "2": "6",
+      "3": "Todas"
+    }
+  },
+  "sj_score": {
+    "name": "Goles para ganar",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Mezclar equipos",
+    "options": {
+      "0": "No",
+      "1": "Sí"
+    }
+  },
+  "sj_bots": {
+    "name": "Bots persiguen la pelota",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Máx. de héroes",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Nivel inicial",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Héroes con tecla de poder",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Bots usan poderes",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Bots usan pistolas",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Bots usan escopetas",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Bots usan subfusiles",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Bots usan rifles",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Bots usan ametralladoras",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Bots usan snipers",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Bots usan granadas",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Dejarme el objetivo",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "bot_walk": {
+    "name": "Bots solo caminan",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Bots rebeldes",
+    "options": {
+      "0": "Algunos",
+      "1": "Ninguno"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Modo de cantidad de bots",
+    "options": {
+      "0": "Fijo",
+      "1": "Llenar servidor",
+      "2": "Por humano"
+    }
+  },
+  "bot_zombie": {
+    "name": "Bots pacíficos",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado (no se mueven ni disparan)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Tiempo de ronda",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Freeze time",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Tiempo de compra",
+    "options": {
+      "0": "Ninguno",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Dinero inicial",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Fuego amigo",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Balance de equipos",
+    "options": {
+      "0": "Automático",
+      "1": "Desactivado"
+    }
+  },
+  "mp_limitteams": {
+    "name": "Diferencia máx. entre equipos",
+    "options": {
+      "0": "2 jugadores",
+      "1": "1 jugador",
+      "2": "3 jugadores",
+      "3": "Sin límite"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Respawn",
+    "options": {
+      "0": "Desactivado",
+      "1": "Tras 1 s",
+      "2": "Tras 3 s",
+      "3": "Tras 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Protección de spawn",
+    "options": {
+      "0": "Desactivado",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Límite de tiempo del mapa",
+    "options": {
+      "0": "Ninguno",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Límite de rondas",
+    "options": {
+      "0": "Ninguno",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Comprar en cualquier lado",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Rondas sin fin",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "mp_falldamage": {
+    "name": "Daño por caída",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "mp_footsteps": {
+    "name": "Pasos",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "mp_free_armor": {
+    "name": "Chaleco gratis",
+    "options": {
+      "0": "Desactivado",
+      "1": "Kevlar",
+      "2": "Kevlar + casco"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Recarga automática",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Armas del mapa",
+    "options": {
+      "0": "Mantener",
+      "1": "Quitar"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Vida en la tabla",
+    "options": {
+      "0": "Visible",
+      "1": "Oculta"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Dinero en la tabla",
+    "options": {
+      "0": "Visible",
+      "1": "Oculto"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Plantar la bomba",
+    "options": {
+      "0": "Permitido",
+      "1": "Desactivado"
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bomba y rehenes",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "mp_c4timer": {
+    "name": "Temporizador de la C4",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Puntos de spawn",
+    "options": {
+      "0": "Aleatorio",
+      "1": "Spawns del equipo"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Espera de respawn",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Protección de spawn",
+    "options": {
+      "0": "Desactivado",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Menú de armas",
+    "options": {
+      "0": "Todo",
+      "1": "Rifles",
+      "2": "Subfusiles y escopetas",
+      "3": "Snipers",
+      "4": "Solo pistolas"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Granada gratis",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "gg_dm": {
+    "name": "Respawn",
+    "options": {
+      "0": "Instantáneo",
+      "1": "Próxima ronda"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Puntos de spawn",
+    "options": {
+      "0": "Aleatorio",
+      "1": "Spawns del equipo"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Espera de respawn",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Protección de spawn",
+    "options": {
+      "0": "Desactivado",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Orden de armas",
+    "options": {
+      "0": "Clásico",
+      "1": "Sin escopetas",
+      "2": "Partida corta",
+      "3": "Armas grandes primero",
+      "4": "Pistolas y snipers"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Calentamiento",
+    "options": {
+      "0": "Desactivado",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Los bots pueden ganar",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kills por arma",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Valor de kills a bots",
+    "options": {
+      "0": "Completo",
+      "1": "La mitad"
+    }
+  },
+  "gg_turbo": {
+    "name": "Arma nueva",
+    "options": {
+      "0": "Al instante",
+      "1": "Próximo spawn"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "El cuchillo roba un nivel",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistola con la granada",
+    "options": {
+      "0": "Sí",
+      "1": "No"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Respawn",
+    "options": {
+      "0": "Desactivado",
+      "1": "Como humano",
+      "2": "Como zombi",
+      "3": "Aleatorio",
+      "4": "Balanceado"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Espera de respawn",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Vida de los zombis",
+    "options": {
+      "0": "La mitad",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "El doble"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Velocidad de los zombis",
+    "options": {
+      "0": "Más lentos",
+      "1": "Normal",
+      "2": "Más rápidos",
+      "3": "Mucho más rápidos"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Vida del primer zombi",
+    "options": {
+      "0": "Normal",
+      "1": "El doble",
+      "2": "El triple"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Velocidad de los humanos",
+    "options": {
+      "0": "Según el arma",
+      "1": "Normal",
+      "2": "Rápida"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Visión nocturna",
+    "options": {
+      "0": "Encendida",
+      "1": "En el inventario",
+      "2": "Ninguna"
+    }
+  },
+  "zp_human_health": {
+    "name": "Vida de los humanos",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Rondas especiales",
+    "options": {
+      "0": "Seguido",
+      "1": "A veces",
+      "2": "Rara vez"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Rondas de Nemesis",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Rondas de Survivor",
+    "options": {
+      "0": "Activado",
+      "1": "Desactivado"
+    }
+  },
+  "gm_weapons": {
+    "name": "Armas",
+    "options": {
+      "0": "Todas",
+      "1": "Cuchillos",
+      "2": "Pistolas",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granadas"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravedad",
+    "options": {
+      "0": "Normal",
+      "1": "Baja",
+      "2": "Más baja",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Control en el aire",
+    "options": {
+      "0": "Normal",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Munición infinita",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_hsonly": {
+    "name": "Solo headshots",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "zp_lighting": {
+    "name": "Oscuridad zombi",
+    "options": {
+      "0": "Negro total",
+      "1": "Muy oscuro",
+      "2": "Oscuro",
+      "3": "Penumbra",
+      "4": "Luz normal"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Bunny hop automático",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_tracers": {
+    "name": "Trazadoras",
+    "options": {
+      "0": "Desactivado",
+      "1": "Trazadoras",
+      "2": "Láseres"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Números de daño",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Granadas infinitas",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_impacts": {
+    "name": "Ver impactos de bala",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Estela de granadas",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Reaparecer al instante",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  },
+  "gm_infmoney": {
+    "name": "Dinero infinito",
+    "options": {
+      "0": "Desactivado",
+      "1": "Activado"
+    }
+  }
+}
