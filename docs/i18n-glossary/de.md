@@ -236,3 +236,55 @@ Mausrad hoch/runter, Ziffernblock.
 | Spawn protection | Spawnschutz |
 | Welcome screen | Willkommensbildschirm |
 | None / Remove / Random | Keine / Entfernen / Zufällig |
+
+## Server hosting terms (servers, sharing, moderation, admins, hltv, webStatus)
+
+| English | German | Note |
+|---|---|---|
+| join (a server) | joinen; button „Joinen“ | „beitreten“ for roles: „Als Moderator beitreten“ |
+| join password / console password | Join-Passwort / Konsolenpasswort | RCON stays |
+| Who finds it | Wer ihn findet | |
+| this computer / the computer running Loner-Strike | dieser Computer / der Computer, auf dem Loner-Strike läuft | |
+| Wipe and rebuild | Neu aufsetzen | |
+| Reinstall | Neu installieren | |
+| Valve's server files | Valves Serverdateien | |
+| bot brain | Bot-Brain | |
+| tick rate | Tickrate | |
+| start options | Startoptionen | |
+| Keep running after I close Loner-Strike | Weiterlaufen, wenn ich Loner-Strike schließe | |
+| On the Loner-Strike server list | In der Loner-Strike-Serverliste | |
+| Public address | Öffentliche Adresse | |
+| crash / crash-prone module | Absturz / absturzanfälliges Modul | |
+| fast downloads | Schnelle Downloads (tab: FastDL) | |
+| mirror (FastDL) | Mirror | |
+| service (on the machine) | Dienst | |
+| SSH key / fingerprint | SSH-Schlüssel / Fingerabdruck | |
+| provider | Anbieter | plan: Tarif |
+| map rotation / main rotation / own list | Map-Rotation / Haupt-Rotation / eigene Liste | |
+| away (AFK) players | AFK-Spieler | |
+| chat messages / fill-ins | Chatnachrichten / Platzhalter | |
+| Daily restart | Täglicher Neustart | |
+| helper | Helfer | |
+| invite / cancel an invite | Einladung / Einladung zurückziehen | |
+| take away access | Zugriff entziehen | |
+| What people changed | Was Leute geändert haben | activity log |
+| People who can run it | Wer ihn mitverwalten kann | |
+| report (/report) | Meldung, melden | |
+| chat log | Chatlog | |
+| swear filter / star it out | Schimpfwortfilter / Aussternen | |
+| mute / unmute | muten / entmuten; Mute | |
+| ban for good / timed ban | dauerhaft bannen / befristeter Bann | |
+| player history | Spielerverlauf | |
+| stats & ranks | Statistik & Ränge | K/D, HS stay; Acc. = Treff. |
+| claim / unclaim (a server) | beanspruchen / Anspruch aufgeben | |
+| supporter (VIP) | Supporter(-VIP) | |
+| application (moderator) | Bewerbung | |
+| Owner (role) | Besitzer | in-game tag [OWNER] stays |
+| VIP perks / spawn gear | VIP-Vorteile / Spawn-Ausrüstung | |
+| What each role gets (tab) | Rollenrechte | |
+| VIP & donations | VIP & Spenden | |
+| abilities | Fähigkeiten | Doppelsprung, Enterhaken, Noclip, God Mode |
+| Spectators & demos | Zuschauer & Demos | HLTV stays |
+| delay (HLTV) / broadcast | Verzögerung / Übertragung | |
+| Find servers tabs | Internet / Favoriten / Verlauf / LAN | |
+| latency (column) | Ping | |
