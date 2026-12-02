@@ -12,7 +12,16 @@ dictionary Russian.
 - **Buttons and menu items: infinitive or noun** («Сохранить», «Отмена», «Удалить карту»),
   as in Windows/macOS/Steam in Russian. **Instructions in sentences: imperative «ты»**
   («Выбери карту», «Нажми F3»).
-- **Busy labels**: noun or present participle form with «…»: «Сохранение…», «Загрузка…».
+- **Busy labels**: verbal noun with «…», never a first-person verb («Сохранение…», not
+  «Сохраняю…» / «Сохраняем…»): «Загрузка…», «Чтение карты…», «Проверка серверов…», «Рестарт
+  карты…», «Повторная попытка…», «Ожидание ответа…». With a name in it use «Действие: имя…»
+  («Кик: {{name}}…», «Включение: {{name}}…», «Выдача: {{weapon}} → {{name}}…»). The same goes
+  for in-game lines that announce something in progress («Переключение на %s…»).
+- **Units in Studio pin and setting labels**: «(с)», not «(секунд)» / «(секунды)»: «Повторять
+  каждые (с)», «Время (с)».
+- **Plurals**: `_one` also covers 21, 31…; write it so «21 сервер ждёт… и получит» still
+  reads right (no «Он» / «Она» starting a new sentence).
+- **Paths through the UI**: «в разделе «Модерация» → «Баны»», never «в «Модерация», «Баны»».
 - Short and plain. Russian runs ~20-30% longer than English: on tabs, sidebar items and
   buttons prefer the shortest common word («Настройки», «Ещё», «Боты»).
 - Typography: quotes «ёлочки» (inner „лапки“), em dash «—» with spaces, «ё» written
@@ -122,6 +131,8 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | admin / moderator / owner / VIP | админ / модератор / владелец / VIP | |
 | role | роль | |
 | ban / kick / mute / slay / slap | бан, забанить / кик, кикнуть / мут, замутить / убить (slay) / шлёпнуть (slap) | admin community words |
+| muted (player) | в муте, с мутом («Игроки с мутом», «Мутов нет») | never «замученный» (= tortured) |
+| say /cmd (in game) | напиши /cmd | not «скажи» |
 | freeze | заморозить | |
 | spectator | наблюдатель (спектатор) | |
 | report | жалоба | |
@@ -135,7 +146,11 @@ cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
 | Game Mode Menu | меню режимов (F3) | |
 | Quick bar | быстрая панель | |
 | preset | пресет | |
-| Play (page/button) | Играть | |
+| Play (page/button) | Играть | only for playing the game |
+| play / playback (Replay, demos, sounds, animations, Timelines) | воспроизвести / проиграть, «звучит» for sounds | never «Играть»: the Replay play button is «Воспроизвести»; «Прогнать режим» for a test run |
+| Leave them (unsaved changes, editor) | Не сохранять («Не сохранять их и открыть другую?») | «Оставить» means keep |
+| human / real player (vs bot) | реальный игрок (не бот) | «живой» means alive in CS |
+| knocked down (revive modes) | сбить с ног / нокдаун | not «уронить», «свалить» |
 | Get more | Ещё контент | page name |
 | Community | Сообщество | |
 | backup / restore | резервная копия (бэкап) / восстановить | |
@@ -472,7 +487,7 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 |---|---|---|
 | nav area / link / both ways / one way / drop | область / связь / в обе стороны / в одну сторону / спуск | Nav fixer |
 | reach check | проверка доступности | |
-| hiding spot | укрытие | |
+| hiding spot | укрытие | «Укрытия» on the Replay panel |
 | crouch / jump / precise / no jump (area flags) | Присед / Прыжок / Точно / Без прыжков | |
 | snap to floor | опустить на пол | |
 | bot knowledge | знания ботов | = map knowledge |
@@ -512,3 +527,26 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 | compass N NE E SE S SW W NW | С СВ В ЮВ Ю ЮЗ З СЗ | |
 | place in a race | `RC_PLACE = %d-е` («1-е место») | |
 | player actions in chat | present tense («%s запускает матч», «%s заходит на сервер») | avoids gendered past tense |
+| cheat settings | Без отдачи / Без разброса (no recoil / no spread); ВХ, Аимбот… as above | |
+| bot behaviors in setting names | «Про-боты бхопят», «Боты стоят, пока пишут», «Команда ботов» | labels read as «Name: value» |
+
+## After the validation pass (2026-12)
+
+- Studio node names anywhere outside nodes.json (shortcut sheet, tour, inspector, drop
+  hints) use the Russian titles from `studio/nodes.json` in «»: «Получить» / «Задать» /
+  «Прибавить» (variables), «Задержка», «Ветвление», «Вызов», «Макрос»; pin types «Энтити»,
+  «Существо»; casting «приведение типа» (not «каст»).
+- Setter nodes are titled as actions: «Задать здоровье баррикады», «Задать модификатор игрока»
+  (the getter keeps «Модификатор игрока»), «Задать уровни брони», «Выполнить команду
+  сервера», «Отправить в нокдаун», «Разыграть лут», «Запустить ловушку», «NPC: задать
+  поведение», «NPC: смотреть на», «Создать интерактивный объект»; bot personality node
+  «Характер бота».
+- Objective Marker «Метка цели» everywhere (pin type, limits, typePicker).
+- Angles: «(тангаж, рыскание, крен)», never English pitch/yaw/roll.
+- Bot difficulty choices are feminine (agree with «Сложность»): Лёгкая / Нормальная /
+  Сложная / Эксперт.
+- Radio lines in node choices as the Russian game says them: «Вперёд, вперёд, вперёд!»,
+  «Заряжай!», «Спецназ победил», «Террористы победили», «Ничья», «Бомба заложена».
+- BSP leafs: «листы (leafs)»; callouts «коллауты»; bombsite in sentences «точка закладки
+  бомбы»; GameBanana category names stay English (Weapon skins, Map props).
+- In loner_ru.txt the dash is « — » too (scores stay «%d - %d»).
