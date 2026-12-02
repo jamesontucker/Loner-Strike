@@ -412,3 +412,11 @@ Studio nodes:
   (extraction), 营业 (shop). Spin 自旋 (Rotation 旋转). Trail's entity pin 对象.
 - “At entity named” labels: 位于实体（名字） / 实体名 / 目标实体名 (not 名为此名的实体).
 - Help text names pins and settings in quotes: “位于实体”, “个性影响”, “重伤时逃跑”.
+
+Delta review (2026-12):
+
+- **kill on sight** 格杀勿论 is a status, never a passive verb: “X 已被列为格杀勿论”, not “X 被格杀勿论”
+  (that reads as “X was killed”).
+- “does more than its own game” (community risk badges): 做的不只是自己的玩法.
+- Deagle in game chat is 沙鹰 too (gun toss lines). AMX command names in node help stay Latin (slap、slay、
+  kick、say). Simon Says addresses everyone: 大家都原地别动.

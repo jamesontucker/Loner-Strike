@@ -104,3 +104,25 @@ pass. modeSettings.json was regenerated from loner_cn.txt (only zh-CN's output c
 
 - Spray maker › layers: `spray:aa` "汉字 Aa" → "汉字": the text layer's glyph sample wrapped in its
   28 px box and was cut (tools visual QA, I18N-QA-tools.md).
+
+## Delta review (480 keys added or reworded after the main round)
+
+Inputs: A (11 findings) and B (10); 7 keys overlapped. **Applied: 14 of 15 unique keys**,
+rejected 1.
+
+- High first: JB_KOS → “已被列为格杀勿论” (both; B high).
+- community risk.question / trust.settingsRisky.note → 做的不只是自己的玩法 (A's “作用于”, B's shorter
+  clause); risk.questionDiffers (A); trust.content.note 贴图 → 纹理 (B's punctuation).
+- JB_TOSS_START / JB_TOSS_WIN Deagle → 沙鹰 (B); JB_WARDAY, JB_HIDE_SEEK (B's wording, A's “搜”),
+  rules filter_other “比如：”, studio duplicateNodes_other (A), tables.cell.notYesNo (B), node
+  game~amx_command.risk command names back to slap/slay/kick/say (A).
+- JB_SPECIAL_LATE: A's “牢门已经开了” rejected as written: the plugin also refuses when a special
+  day is already running (gm_jail.sma), so it now says “现在不能开特殊日：只能在牢门打开前开始。”
+- Rejected: B studio examples.quest.name “任务发布者”: the other five example names (Infection,
+  Gun Game Lite, Juggernaut…) stay English in zh-CN; kept consistent.
+- Cross-language: JB_SIMON_START now addresses everyone (大家都原地别动); other JB_SIMON_* lines are
+  imperatives with no singular/plural issue; JB_SIMON_LAST_STAND already right. kits.marks is 标记
+  (the marker noun) already.
+
+Patterns swept: 被 + 格杀勿论 (no other case; JB_HNSDAY's 被找到的 is fine), 贴图 for textures (none
+left: 光照贴图 = lightmap and sprite strings are right), Latin Deagle (none left), 全副武装 (none).

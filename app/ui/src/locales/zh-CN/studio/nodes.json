@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "运行 AMX 命令",
       "help": "运行一条 AMX Mod X 管理命令（amx_slay、amx_slap…）。amx_rcon、对密码用 amx_cvar、加载插件、封禁和修改管理员都会被拒绝。",
-      "risk": "只放行掌掴、处死、踢出、说话类命令、换到真实存在的地图，以及允许的设置。带这个节点的社区模式会显示“会运行 AMX Mod X 命令”。",
+      "risk": "只放行 slap、slay、kick、say 类命令、换到真实存在的地图，以及允许的设置。带这个节点的社区模式会显示“会运行 AMX Mod X 命令”。",
       "example": "回合开始时运行“运行 AMX 命令”，并打印其结果。",
       "in": {
         "exec": {
