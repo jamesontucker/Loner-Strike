@@ -15,7 +15,7 @@ import { useToolArg } from "../../../stores/tools";
 import { Sheet, useConfirm, useToast } from "../../../ui";
 import { get, post, useBusy } from "./api";
 import "./history.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type SafetyVersion = {
@@ -263,7 +263,7 @@ function useSafetyActions(refresh: () => void) {
     const text =
       list.length === 1
         ? `${defaultWords(list[0])} ${KEPT_NOTE()}`
-        : tx("putFilesBackLoner", { count: list.length, join: list.map((f) => f.rel).join(", "), keptNote: KEPT_NOTE() });
+        : tx("putFilesBackLoner", { count: list.length, list: fmtList(list.map((f) => f.rel), "unit"), keptNote: KEPT_NOTE() });
     if (!(await ask(text, { ok: list.length === 1 ? tx("restoreDefault") : tx("restoreDefaults"), danger: true }))) return;
     await run("Restoring defaults…", async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
   };

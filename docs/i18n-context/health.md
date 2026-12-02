@@ -22,14 +22,14 @@ side, and a recording to watch in Replay. Used by map makers and mode makers tes
 - `botsForMinYouCan`: `{{phase}}` the current step (`startingServer`, `botsPlaying`...), `{{server}}`
   is `hiddenTemporaryServerMade` or `hiddenCopy` ("on a hidden copy of …"), so it continues
   "… for N min, on a hidden …".
-- `botsRecorded`: `{{plugins}}` is `pluginsModesGame` or `pluginsModes2` (start with " · ") or empty.
+- `botsRecorded`: `{{plugins}}` is `pluginsModesGame` or `pluginsModesAlt` (start with " · ") or empty.
 - `about`: `{{plusSetup}}` is `plusFewMinutesSet` (", plus a few minutes …") or empty; `{{server}}`
   is `usesHiddenCopyServer` or empty.
 - `{{when}}`: a relative or formatted date. `{{duration}}`: an already formatted duration.
 - `min`: `{{min}}` a number. `minS`: `{{floor}}` minutes, `{{sec}}` seconds.
 - `winsNotRecordedOlder`, `winsNotRecordedNoRounds`: shown instead of the round wins chart.
 - `aboveLayer.*`: the map picture's label for each layer (`{{map}}` a map name). `spotAt`: a spot with no place name, `{{at}}` its coordinates.
-- `of`, `of2`, `of3`: "X of Y" pairs of numbers. `tCt`, `tCt2`, `ct`: numbers per side.
+- `of`, `ofAlt`, `ofNote`: "X of Y" pairs of numbers. `tCt`, `tCtAlt`, `ct`: numbers per side.
 - `{{placeOr}}`: a place name (callout) or a position. `noBotCame`: `{{round}} {{round2}}` are coordinates.
 - `terrorists`: `{{round}}` is a percentage number.
 - `roundTime`, `roundTWin`, `roundCtWin`: a round bar's tooltip; `{{round}}` the round number, `{{duration}}` its length. T = Terrorists, CT = Counter-Terrorists.
@@ -40,7 +40,7 @@ side, and a recording to watch in Replay. Used by map makers and mode makers tes
 - `spotAt`: "the spot at {{at}}" when a spot has no place name (fills `{{placeOr}}`).
 
 ## Keys
-- `numbers`, `map2`, `problemsFights`, `roundsSides`, `fightsHappen`, `botsWent`, `died`,
+- `numbers`, `mapAlt`, `problemsFights`, `roundsSides`, `fightsHappen`, `botsWent`, `died`,
   `killsCame`, `nobodyWent`, `botsFell`, `botsGotStuck`, `mapKilledBots`: report section headings.
 - `falls`, `fights`, `stuck`: layer names (short). `deathsMap`, `killsSide`, `roundsWon`,
   `roundLength`, `mapKnowledge`, `standingStill`, `neverLeftSpawn`, `killsBotMinute`: stat labels (short).

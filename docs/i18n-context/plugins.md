@@ -24,7 +24,7 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
   {{code}}: {{message}}` (English, from the compiler). Keep `\n`.
 - `newPlugin`, `template`: `{{pre}}` is "/" or empty (typed at the start of a line); `{{label}}` a template name.
 - `problems`: `{{count}}` is " (N)" or empty (tab label).
-- `read2`: `{{n}}` file name, `{{changed}}` is `changedLonerStrikesVersion` (starts with ", ") or empty.
+- `readOnly`: `{{n}}` file name, `{{changed}}` is `changedLonerStrikesVersion` (starts with ", ") or empty.
 - `everyTimeIsSavedThe`: `{{file}}` a file name or `file` ("the file").
 - `fromIncludeFilesCount_*` / `fromYourIncludeFiles`: `{{nothing}}` is `nothingList_*` or empty.
 - `nothingList_*`: `{{join}}` file names; starts with " (".
@@ -33,7 +33,7 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
 - `lettersNumbersAndItBecomes`: `{{file}}` the typed name or `nameWord` ("name").
 - `searchFunctionsForwardsConstants`: `{{total}}` a formatted number.
 - `deprecated`: `{{deprecated}}` the docs' English note. `suggestionsAndDocsArenT`, `errors`: error text.
-- `openAtIt`: `{{pop}}` a file name. `line2`: file name and line number. `kb`: starts with a space.
+- `openAtIt`: `{{pop}}` a file name. `lineAlt`: file name and line number. `kb`: starts with a space.
 - `amxxGameRebuiltToo`: starts with a space; `{{stemOf}}` the plugin name.
 - `putBackLonerStrikes`: `{{part}}` is `copyGameChangedLoner` (starts with a space) or empty.
 
@@ -43,7 +43,7 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
 - `checkCompilerCtrlEnter`, `ctrlSSavesCtrl`: keep the key names and ⌘.
 - `make` ("Make it") / `making`; `take` ("Take it out") = remove the plugin from the game.
 - `tryMyGame`: compile, copy into the game and restart the map. `putMyCode`: insert a snippet.
-- `delete` / `delete2` / `delete3`, `rename` / `rename2` / `rename3`: aria label with name,
+- `delete` / `deleteAlt` / `deleteNote`, `rename` / `renameNote` / `renameAlt`: aria label with name,
   menu item with "…", and button.
 - `start` ("Start from"): label before the template picker.
 - `communityDoesntTakePlugins` + Show in Finder/Explorer + `underMoreShareMode` + link "Game Mode

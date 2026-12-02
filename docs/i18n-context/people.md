@@ -24,7 +24,7 @@ a real server crowd.
 - `regularsOfThisKind`: `{{join}}` bot names, `{{more}}` "…" or empty.
 - `asAHacker`: `{{level}}` a level word, `{{join}}` cheat names.
 - `common`: `{{word}}` a trait name ("Temper, how common").
-- `for`: `{{game}}` a game name. `newName`, `remove2`: `{{n}}` a name.
+- `for`: `{{game}}` a game name. `newName`, `removeAlt`: `{{n}}` a name.
 - `removeRegularsKindBecome`: `{{archLabel}}` a kind's name.
 - `showingTheFirstSearchTo`: `{{PAGE}}` a number.
 
@@ -43,8 +43,8 @@ a real server crowd.
   English for now), so translate as short nouns.
 - `keep` ("Keep") / `keepEveryones`: keep the names bots already have. `freshName` / `freshNamesEveryone`:
   give a new name (buttons).
-- `putBack`, `putBack2`, `putBackPreviousFile`: restore the file from before the last save.
+- `putBack`, `putBackAlt`, `putBackPreviousFile`: restore the file from before the last save.
 - `startLonerStrikes` / `startOver`: load the app's shipped kinds of people.
-- `noYears19502039`, `noQuotesGameCouldnt`, `keepUnder32Characters`, `noSpacesStartEnd`: name rules.
-- `name2` ("Who has which name"), `fixedTraits`, `names`: headings.
+- `noYearsGameSkips`, `noQuotesGameCouldnt`, `keepUnder32Characters`, `noSpacesStartEnd`: name rules.
+- `whoHasWhichName` ("Who has which name"), `fixedTraits`, `names`: headings.
 - `weightNumber`: aria label of the number input.

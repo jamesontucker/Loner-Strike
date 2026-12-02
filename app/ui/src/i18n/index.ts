@@ -257,11 +257,23 @@ export function useT(ns = "common"): { t: T; lang: string } {
 
 /** Numbers and dates in the current language's way. */
 export const fmtNumber = (n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(locale(), o).format(n);
+/** A list in the current language's way: "a, b and c" (conjunction) or "a, b, c" (unit). */
+export function fmtList(items: string[], type: "conjunction" | "unit" = "conjunction"): string {
+  const LF = (Intl as unknown as { ListFormat?: new (l: string, o: object) => { format(a: string[]): string } }).ListFormat;
+  if (LF) return new LF(locale(), { type, style: "long" }).format(items);
+  return items.join(tr("common:listSep"));
+}
+/** A name in the current language's quotation marks (common:quoted). */
+export const quoted = (text: string) => tr("common:quoted", { text });
 export const fmtDate = (d: Date | number, o?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), o).format(d);
 const locale = () => {
   const l = useLang.getState().lang;
   return isPseudo(l) ? SOURCE : l;
 };
+
+/** Markup text writes a literal < > & as &lt; &gt; &amp; (`connect &lt;address&gt;`). */
+const ENTITY: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: "\"" };
+const unentity = (s: string) => (s.includes("&") ? s.replace(/&(lt|gt|amp|quot);/g, (_, e: string) => ENTITY[e]) : s);
 
 // ---- text with markup -----------------------------------------------------------------
 /**
@@ -278,15 +290,15 @@ export function Trans({ t, k, vars, components = {} }: { t: T; k: string; vars?:
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(unentity(text.slice(last, m.index)));
     if (m[1]) out.push(m[1] === "br" ? createElement("br", { key: i++ }) : components[m[1]] ? cloneElement(components[m[1]], { key: i++ }) : "");
     else {
       const el = components[m[2]];
-      out.push(el && isValidElement(el) ? cloneElement(el, { key: i++ }, m[3]) : m[3]);
+      out.push(el && isValidElement(el) ? cloneElement(el, { key: i++ }, unentity(m[3])) : unentity(m[3]));
     }
     last = re.lastIndex;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(unentity(text.slice(last)));
   return createElement(Fragment, null, ...out);
 }
 

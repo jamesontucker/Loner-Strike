@@ -19,14 +19,14 @@ draws it, and installs it. Used by players.
 
 ## Placeholders
 - `addSticker.*`: the add button's accessible name for each sticker.
-- `settings`: `{{kindword}}` is `picture2`, `words` or `sticker` ("Picture settings").
-- `installedComputerPickAnother`: `{{map}}` a list of font names in quotes, `{{part}}` is `isnt`
-  or `arent`, `{{part2}}` is `wordsShow2` or `wordsShow`, `{{fALLBACK}}` a fallback font name.
-  One sentence built from those pieces: "“X” isn't installed on this computer, so its words show in Arial".
+- `settings`: `{{kindword}}` is `pictureAlt`, `words` or `sticker` ("Picture settings").
+- `fontsNotInstalled_*`: `{{fonts}}` a list of font names, each in quotes (`common:quoted`), `{{count}}`
+  how many, `{{fallback}}` the fallback font name.
+- `builtIn` / `computer`: the font picker's groups (the app's own fonts / fonts installed on this computer).
 - `isnTInstalledOnThis`: `{{value}}` a font name, `{{FALLBACK}}` the fallback font.
 - `dragToMoveACorner`: `{{gw}}`×`{{gh}}` is the pixel size the game gets.
-- `font`: `{{label}}` a font name. `spray2`: `{{label}}` a game name. `saved3`: a date.
-- `inGame2`: pixel size. `sprayStillSaysInstall`: `{{text}}` the template's placeholder text ("YOUR TAG").
+- `font`: `{{label}}` a font name. `sprayAlt`: `{{label}}` a game name. `savedNote`: a date.
+- `gameAlt`: pixel size. `sprayStillSaysInstall`: `{{text}}` the template's placeholder text ("YOUR TAG").
 
 ## Keys
 - `aa` ("Aa"): the font preview sample; use what shows your script's letters.
@@ -34,7 +34,7 @@ draws it, and installs it. Used by players.
   (Install warns when it's still there, `sprayStillSaysInstall`).
 - `move` ("Move up (])") / `moveDown`: keep the bracket keys. `duplicateModD`, `undoModZ`,
   `redoShiftModZ`, `deleteDelete`: keep the shortcut in parentheses (Mod = Cmd/Ctrl).
-- `color2` ("Color it"): a verb (tint a picture). `paint` / `paintLightParts`: color only the light parts.
+- `colorAlt` ("Color it"): a verb (tint a picture). `paint` / `paintLightParts`: color only the light parts.
 - `clearBackground`, `makesColorPicturesTop`: make the background color transparent.
 - `keep` ("Keep it") / `keepBeingReplaced`, `beingReplacedGamesOptions`, `readGameKeeps`:
   the read-only lock option and its notes.

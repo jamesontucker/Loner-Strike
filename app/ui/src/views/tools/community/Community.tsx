@@ -32,7 +32,7 @@ import InstalledList, { InstalledActions } from "./Installed";
 import "./community.css";
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import { DiscordButton } from "../../DiscordButton";
-import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 type Tab = "browse" | "installed" | "publish" | "yours";
@@ -318,7 +318,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
         {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
         {(e.creatures ?? 0) > 0 && (
           <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeGo")}>
-            <Trans t={tx} k="includesCreature" vars={{ creatures: e.creatures, count: e.creatures }} />
+            <Trans t={tx} k="includesCreature" vars={{ count: e.creatures }} />
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
@@ -625,7 +625,7 @@ function Creation({ d }: { d: Details }) {
             </ul>
           </details>
         )}
-        <p className="muted small-note"><Trans t={tx} k="likesDownloads" vars={{ likes: d.likes, downloads: d.downloads, category: d.category ? ` · ${d.category}` : "" }} /></p>
+        <p className="muted small-note"><Trans t={tx} k="likesDownloads" vars={{ likes: tx("likesCount", { count: d.likes }), downloads: tx("downloadsCount", { count: d.downloads }), category: d.category ? ` · ${d.category}` : "" }} /></p>
       </div>
     </div>
   );
@@ -712,7 +712,7 @@ function BotFacts({ d }: { d: Details }) {
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { falls: h.falls }) : "", stuckPct: h.stuckPct.toFixed(1), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { count: h.falls }) : "", stuckPct: fmtNumber(h.stuckPct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>

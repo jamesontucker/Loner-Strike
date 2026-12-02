@@ -25,10 +25,10 @@ makers and server hosts with custom maps.
 ## Placeholders
 - `dragOnTheFloorCorners`, `dragFloorDragPans`: `{{button}}` is `middle` or `right` (which mouse button).
 - `hidingSpot_*`: fragment starting with " · ".
-- `linking2`: `{{linkFrom}}` an area number, `{{oneWay}}` is `oneWay` (" (one way)") or empty.
+- `linkingAlt`: `{{linkFrom}}` an area number, `{{oneWay}}` is `oneWay` (" (one way)") or empty.
 - `text` (draw tooltip): `{{round}} × {{round2}}` size in units, `{{snapped}}` is `linedAreaNext` or empty.
 - `text2` (link tooltip): `{{linkFrom}}` and `{{area}}` area numbers, `{{arrow}}` is → or ↔,
-  `{{direction}}` is `oneWayDrop2` or `bothWays2`.
+  `{{direction}}` is `oneWayDropAlt` or `bothWaysAlt`.
 - `unitsFloorAt`: size, floor height, then `{{place}}` " · place name" or empty, `{{reach}}` a reach
   note (`botsCantGet`, `botsCantGetBack`, `botsGetFallingNo`) or empty, `{{hiding}}` is `hidingSpot_*`
   or empty. All start with " · ".
@@ -40,7 +40,7 @@ makers and server hosts with custom maps.
 
 ## Keys
 - Tool modes (`select`, `drawArea`, `link`, `ladders`, `hints`): toolbar buttons; keep short.
-  `drawArea2` ("Draw an area") is the longer tooltip; `linkAreas` likewise.
+  `drawAreaAlt` ("Draw an area") is the longer tooltip; `linkAreas` likewise.
 - Area actions (`deleteArea`, `split`, `move` "Move it", `unlink`, `snapFloor`, `name` "Name them",
   `look` "Look at"): buttons in the side panel, verbs.
 - `crouch`, `jump`, `precise`, `noJump`: area attributes (toggle labels), each with a description.
@@ -48,8 +48,8 @@ makers and server hosts with custom maps.
   `mapHints`, `view`, `colors`, `linkColors`, `linkDirection`, `clicks` ("What clicks do"): headings.
 - Short status phrases (`cantGet`, `cantGetBack`, `botsGetBack`, `botsWalkBothWays`, `falling`,
   `noRoomStand`): legend entries of the reach colors.
-- `oneWay4` ("one way out →"): arrow belongs to the text; `fromADropIntoThis` "↓ from N".
-- `bothWays`, `bothWays2`, `bothWays3`; `oneWay`, `oneWay2`, `oneWay3`, `oneWayDrop`, `oneWayDrop2`:
+- `oneWayOut` ("one way out →"): arrow belongs to the text; `fromADropIntoThis` "↓ from N".
+- `bothWays`, `bothWaysAlt`, `bothWaysNote`; `oneWay`, `oneWayAlt`, `oneWayNote`, `oneWayDrop`, `oneWayDropAlt`:
   the same idea capitalized, as a fragment (" · ", ", ") or in parentheses; keep each one's punctuation.
 - `catwalk`: an example place name in the name field's placeholder; translate or keep as an example.
 - `nameAreasBotsSay`: prompt; keep the examples (they are place IDs).

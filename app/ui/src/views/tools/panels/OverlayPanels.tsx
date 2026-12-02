@@ -9,7 +9,7 @@ import { attrWords, stateAt, traceRow, type Know, type Nav, type Replay, type Tr
 import { fmtVec } from "../viewer/coords";
 import { knowFacts } from "../viewer/KnowLayer";
 import { TEAM_COLOUR } from "../viewer/ReplayLayer";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const DIRS = ["North", "East", "South", "West"];
@@ -45,7 +45,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
         <dt>{tx("height")}</dt>
         <dd className="mono">{tx("range", { from: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), to: Math.round(Math.max(a.nw[2], a.se[2], a.neZ, a.swZ)) })}</dd>
         <dt>{tx("moves")}</dt>
-        <dd>{moves.length ? moves.join(", ") : "walk"}</dd>
+        <dd>{moves.length ? fmtList(moves, "unit") : tx("moveWalk")}</dd>
         <dt>{tx("group")}</dt>
         <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffRestAlt")}</span>}</dd>
         <dt>{tx("hidingSpots")}</dt>

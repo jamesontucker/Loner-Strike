@@ -18,7 +18,7 @@ import { canDraw3d, Scene, SceneBoundary } from "./viewer/Scene";
 import { useModelMeshes } from "./viewer/World";
 import { ViewerControl, ViewerTools } from "./common/ViewerTools";
 import { matches, searchWords } from "./common/search";
-import { tr, Trans, type Vars } from "../../i18n";
+import { fmtList, tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 const NO_3D = () => ((
@@ -125,9 +125,8 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
       </div>
       {missing.length > 0 && (
         <Banner>
-          {missing.length === 1 ? tx("n1TextureMissing") : tx("texturesMissing", { count: missing.length })}: {missing.slice(0, 6).join(", ")}
-          {missing.length > 6 ? "…" : ""}{tx("showMagentaChecker")}
-          {wads.length > 0 && <> {wads.length === 1 ? tx("fileIsntGame", { wads: wads[0] }) : tx("filesArentGame", { join: wads.join(", ") })}</>}
+          {tx("texturesMissingList", { count: missing.length, list: fmtList(missing.slice(0, 6), "unit"), more: missing.length > 6 ? "…" : "" })}
+          {wads.length > 0 && <> {wads.length === 1 ? tx("fileIsntGame", { wads: wads[0] }) : tx("filesArentGame", { list: fmtList(wads) })}</>}
         </Banner>
       )}
       {ents.isError && <Banner>{tx("mapsEntitiesCouldntRead")}</Banner>}

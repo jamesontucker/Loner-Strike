@@ -261,13 +261,9 @@ export default function Creatures() {
       </div>
       <p className="cs-target" role="note">
         {st.server ? (
-          <>
-            {tx("editingCreatures")} <strong>{st.game}</strong> {tx("computerServerUses")}
-          </>
+          <Trans t={tx} k="editingCreaturesServer" vars={{ game: st.game }} components={{ b: <strong /> }} />
         ) : (
-          <>
-            {tx("editingCreatures")} <strong>{st.game}</strong> {tx("computerGamesHostUse")}
-          </>
+          <Trans t={tx} k="editingCreaturesHost" vars={{ game: st.game }} components={{ b: <strong /> }} />
         )}{" "}
         {tx("changesCountAfterApply")}{" "}
         <a href={`${DOCS_URL}#creatures-how`} target="_blank" rel="noreferrer">
@@ -276,15 +272,14 @@ export default function Creatures() {
       </p>
 
       <p className="cs-npc-hint muted">
-        {tx("makingTalkingCharacterSomething")}{" "}
-        <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "editor")}>
-          {tx("mapEditor")}
-        </button>{" "}
-        {tx("or")}{" "}
-        <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "studio")}>
-          {tx("gameModeStudio")}
-        </button>
-        .
+        <Trans
+          t={tx}
+          k="npcHint"
+          components={{
+            editor: <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "editor")} />,
+            studio: <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "studio")} />,
+          }}
+        />
       </p>
 
       {tab === "waves" && <WavesTab />}
@@ -508,7 +503,7 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
       </p>
       {onEditType && (
         <p className="cs-note">
-          {tx("playsAlt")} <strong>{p.type}</strong> {tx("typeHealthAttackModel")}{" "}
+          <Trans t={tx} k="playsAsType" vars={{ type: p.type }} components={{ b: <strong /> }} />{" "}
           <button type="button" className="btn small" onClick={onEditType}>
             {tx("editType")}
           </button>

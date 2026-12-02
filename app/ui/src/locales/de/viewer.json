@@ -1,6 +1,9 @@
 {
   "anglesWatched": "Beobachtete Winkel",
-  "areas": "{{sees}} Areas",
+  "sees": "Sieht",
+  "corners": "Ecken",
+  "areas_one": "{{count}} Area",
+  "areas_other": "{{count}} Areas",
   "hp": "{{name}} · {{hp}} HP",
   "likeGameLightColors": "Wie im Spiel: Licht, Farben, Himmel, Wasser und durchsichtige Teile so, wie Counter-Strike sie zeichnet, mit Helligkeit und Gamma deines Spiels. Hell: dasselbe, aufgehellt, um in dunkle Ecken zu schauen.",
   "look": "Darstellung",

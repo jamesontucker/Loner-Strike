@@ -39,48 +39,47 @@ a server's Community content tab.
 - `{{map}}`, `{{mode}}`: map or mode names. `{{join}}`: a comma-separated list of names.
 - `{{note}}`, `{{why}}`, `{{reason}}`, `{{error}}`: another sentence or a server's reason (may be English).
 - `{{ago}}`: "3 days ago"-style text from `daysAgo`/`hAgo`. `{{date}}`: a date.
-- `{{part}}`, `{{author}}` in `community`/`community3`-`5`, `communityOpensPage`, `remix3`,
-  `remixPackagePageCredit`: an optional fragment such as `by2` (" · by Someone") or empty.
-- `installed2`: `{{kind}}` a kind word (Map, Spray...), `{{author}}` optional " · by ...".
+- `{{part}}`, `{{author}}` in `community`/`communityNote`-`5`, `communityOpensPage`, `remixAlt`,
+  `remixPackagePageCredit`: an optional fragment such as `byAlt` (" · by Someone") or empty.
+- `installedAlt`: `{{kind}}` a kind word (Map, Spray...), `{{author}}` optional " · by ...".
 - `installed`: `{{sprayNote}}` is `pickGetMoreSprays` (starts with a space) or empty.
-- `inThePackageTheMap`: `{{nav}}` is `botNav2`, `{{knowledge}}` is `botMapKnowledge2` (both start
-  with ", "), `{{files}}` is `fileUses_*` or `files2` (" and its files").
+- `inThePackageTheMap`: `{{nav}}` is `botNavAlt`, `{{knowledge}}` is `botMapKnowledgeAlt` (both start
+  with ", "), `{{files}}` is `fileUses_*` or `filesAlt` (" and its files").
 - `botSimulationMinBotsStuck`: `{{verdict}}` is `noRealProblems` / `realProblemsFound` /
   `fewThingsWorthLook`, `{{falls}}` is `falls` (", N falls") or empty, `{{coverage}}` is
   `botsUsedMap` or empty.
 - `removeServersCarryingItDrop`: `{{files}}` is `fileUses_*` or empty.
-- `mapSharePermissionCredit`: `{{part}}` is `someoneElses` or `makers` ("the maker's").
+- `mapSharePermissionCreditBy`: `{{maker}}` the map's maker; `mapSharePermissionCredit` when the name isn't known.
+- `havePermissionOf` (`{{maker}}` a name) / `haveMakersPermission`: the "I have permission" checkbox.
+- `uploadStep` (`{{file}}` a zip, `{{game}}` a game section, `{{category}}` GameBanana's category),
+  `customTagStep` (`{{value}}` the tag's value): GameBanana upload steps; keep the `<b>` around
+  GameBanana's own (English) tab and field names.
 - `needsPackageReadmePage`: `{{parts}}` a list of requirements (`botBrainVersionOrNewer`...).
 - `orBetter`: `{{ok}}` a badge or rating. `lastRun`: `{{verdict}}` as above.
-- `likesDownloads`: `{{category}}` an optional " · category" fragment.
+- `likesDownloads`: `{{likes}}` is `likesCount_*`, `{{downloads}}` is `downloadsCount_*`, `{{category}}` an optional " · category" fragment.
 - `lonerStrikeSComponentsThey`, `creatures`: keep `<mark/>` and `<span>`; `{{components}}`/`{{types}}` names.
 - `updateLonerStrikeToSee`: `{{ending}}` an optional end of sentence.
 - `thanksTheLonerStrikeModerators`: `{{about}}` is `about` (" about X") or empty.
-- `waitingNextMapChange`, `waitingNextMapChange2`: `{{waiting}}` a count or names.
-- `files3`, `brushesPlainMapGoldsrc`, `entities`, `screenshotsBeside`: package summary pieces;
+- `waitingNextMapChange`, `waitingNextMapChangeAlt`: `{{waiting}}` a count or names.
+- `filesNote`, `brushesPlainMapGoldsrc`, `entities`, `screenshotsBeside`: package summary pieces;
   `{{part}}` continues the list.
 - `mostScreenshots`: `{{MAX_SHOTS}}` a number. `anythingThatHelpsOptionalCharacters`: `{{left}}` a number.
 
 ## Keys
-- Sentences split into pieces around links or buttons (keep them readable in order):
-  `gamebananasTechnicalTabUnder2` + `value` + `titleStayEmptyPress`/`titleStayEmptyPress2`;
-  `gamebananas` + `section` ("section (") + `tabUnder` + `screenshots2` ("), with the screenshots.");
-  `add` (", add a"), `unchanged` ("unchanged in the"), `nameAboutAddMaps` (starts with ". ").
-  Ask in the Discord or check the page if the order can't work in your language.
 - Fragments starting with " · " or ", " (`game`, `default`, `picked`, `picked2`, `badgesMayMissingEarlier`,
   `flaggedGamebananasVirusCheck`, `notSomethingAppInstalls`, `oneLonerStrikeLists`, `updatesAvailable_*`,
-  `fileUses_*`, `files2`, `uploaded`, `namedLikeMap`): appended to other text; keep the leading punctuation.
-- `kind` values: `map2`, `gameMode2`, `prefab`, `spray`, `textures`, `creature`, `other`: filter chips and
+  `fileUses_*`, `filesAlt`, `uploaded`, `namedLikeMap`): appended to other text; keep the leading punctuation.
+- `kind` values: `map`, `gameModeAlt`, `prefab`, `spray`, `textures`, `creature`, `other`: filter chips and
   card labels. `gameMode` ("GAME MODE") is drawn in capitals on the cover card image.
-- `i` ("I have") + `permissionShare` + `iHaveTheRightTo`: checkbox texts; keep `<a>` around "Terms".
+- `iHaveTheRightTo`: checkbox text; keep `<a>` around "Terms".
 - `pasteTheAuthorsCreditsCopy`, `waitForGamebananaSFile`: keep `<b>`.
-- Badges: `installed3`, `installedCommunity`, `updateAvailable`,
+- Badges: `installedNote`, `installedCommunity`, `updateAvailable`,
   `youHaveIt`, `worksBots`, `checkedBots`, `featured`, `madeLonerStrike`, `mustFix`, `worthLook`: short badges.
 - `try` ("Try it"): install and play in a click (main button). `get` / `getEverything`: install with requirements.
-- `checked2` ("Checked only"), `bots2` ("With bots"), `any`, `all`, `newest`, `mostLiked`, `sort`: filters.
+- `checkedOnly` ("Checked only"), `botsAlt` ("With bots"), `any`, `all`, `newest`, `mostLiked`, `sort`: filters.
 - `report`, `reportCreation`, report reasons (`doesntWorkCrashesMissing`, `looksHarmfulMalwareSomething`,
   `offensiveInappropriate`, `someoneElsesWork`, `isntLonerStrikeCreation`, `somethingElse`): options.
-- `madeMe`, `made2`, `notSaying`: answers to "Did you make this map?" (`makeMap`).
+- `madeMe`, `madeAlt`, `notSaying`: answers to "Did you make this map?" (`makeMap`).
 - `commercialUse`, `useMapShare`, `freeInstall`: permission rows (start with "· " or end with ":").
 - `entry` ("Entry"): a Community listing. `creation`/`creations`: the shared things.
 - Step numbers appear in sentences ("in step 3"): keep the numbers.

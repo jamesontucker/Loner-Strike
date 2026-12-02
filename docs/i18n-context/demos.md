@@ -15,18 +15,18 @@ was in them, rename, delete and watch them in the game.
 
 ## Keys
 - `about`: heading "About {{name}}" for a demo's detail panel; `{{name}}` is the demo's file name.
-- `delete` / `rename` / `watch` / `show`: tooltips or aria labels with the demo name. `delete2`,
-  `rename2`, `watch3`, `show2`: the same as short buttons.
-- `rename3`: button "Rename to {{safeName}}": suggests a name with only safe characters.
+- `delete` / `rename` / `watch` / `show`: tooltips or aria labels with the demo name. `deleteAlt`,
+  `renameAlt`, `watchAlt`, `showAlt`: the same as short buttons.
+- `renameNote`: button "Rename to {{safeName}}": suggests a name with only safe characters.
 - `renamePlainNameFirst`: why Watch is disabled: the game can't be told to play names with odd characters.
-- `watch2` / `watchGameOpen`: heading of the box that explains how to watch; the second when
+- `howWatch` / `watchGameOpen`: heading of the box that explains how to watch; the second when
   the game is already running.
 - `copyMyGameWatch`: for HLTV demos on a server: copy the file into the game, then watch.
 - `game` ("In game"), `server`: where the demo was recorded (column/filter values).
 - `demos` ("Which demos"): label of the filter; its options are `kindAll`, `kindMine`, `kindHltv`.
 - `hMin`: duration, `{{floor}}` hours, `{{min}}` minutes (numbers).
 - `kb` / `mb`: file size; `{{n}}` is a number. `empty`: a file with nothing in it.
-- `playersSeen`: `{{count}}` is a number; `{{limit}}` is empty or the text of `first64`
-  (", the first 64"), so `first64` starts with a comma and a space and continues the parentheses.
+- `playersSeen`: `{{count}}` is a number; `{{limit}}` is empty or the text of `first`
+  (", the first 64"), so `first` starts with a comma and a space and continues the parentheses.
 - `lookedInServersOnOther`: `{{join}}` is a list of folders.
 - `recordOneInTheGame`: keep the `<code>` tags around the commands.

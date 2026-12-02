@@ -174,6 +174,7 @@
   },
   "listSep": "、",
   "listLastSep": "和",
+  "quoted": "“{{text}}”",
   "sentenceSep": "。",
   "charsLeft_other": "还剩 {{count}} 字节"
 }

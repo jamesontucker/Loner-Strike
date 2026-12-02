@@ -9,7 +9,7 @@ import { Empty, Loading } from "./common";
 import { Viewer } from "./MapViewer";
 import { openRecording, ToolsError, useRecordings, useReplay, useTrace } from "./toolsApi";
 import { BundleError } from "./viewer/bundle";
-import { tr, Trans, type Vars } from "../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 export default function ReplayTool() {
@@ -25,13 +25,12 @@ function when(v: number | string) {
 /** A length: "45 s", "3 min 20 s" (under 10 minutes), "26 min". */
 const mins = (s: number) => {
   const t = Math.max(0, Math.round(s));
-  if (t < 60) return `${t} s`;
+  if (t < 60) return tx("sec", { sec: t });
   if (t < 600 && t % 60) return tx("minS", { floor: Math.floor(t / 60), sec: t % 60 });
   return tx("min", { round: Math.round(t / 60) });
 };
-const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 /** Who's in it: bots when it has any, else the players (a demo's path is one person). */
-const who = (r: { bots: number; players: number }) => (r.bots > 0 ? count(r.bots, "bot", "bots") : count(r.players, "player", "players"));
+const who = (r: { bots: number; players: number }) => (r.bots > 0 ? tx("botsCount", { count: r.bots, n: fmtNumber(r.bots) }) : tx("playersCount", { count: r.players, n: fmtNumber(r.players) }));
 
 function RecordingList() {
   const list = useRecordings(true);
@@ -66,8 +65,7 @@ function RecordingList() {
               <Info
                 text={
                   <>
-                    {tx("recordingCsvFilePer")}
-                    {list.data?.folders?.[0] ? <>{tx("put")} <span className="mono">{list.data.folders[0]}</span> {tx("show")}</> : ""}.
+                    {list.data?.folders?.[0] ? <Trans t={tx} k="recordingCsvFilePerFolder" vars={{ folder: list.data.folders[0] }} components={{ folder: <span className="mono" /> }} /> : tx("recordingCsvFilePer")}
                   </>
                 }
               />
@@ -94,7 +92,7 @@ function RecordingList() {
               ) : (
                 <span className="small-note">
                   {mins(r.seconds)} · {who(r)}
-                  {r.kills > 0 ? ` · ${count(r.kills, "kill", "kills")}` : ""}
+                  {r.kills > 0 ? tx("killsPart", { count: r.kills, n: fmtNumber(r.kills) }) : ""}
                   {r.hasTrace ? tx("botThoughts") : ""}
                 </span>
               )}
@@ -147,7 +145,7 @@ function ReplayOpen({ id }: { id: string }) {
         data: rec.data,
         trace: trace.data ?? null,
         title: rec.data.map,
-        note: tx("text", { count: count(rec.data.players.length, "player", "players"), mins: mins(rec.data.end - rec.data.start), thoughts: rec.data.hasTrace ? tx("botThoughts") : "" }),
+        note: tx("text", { players: tx("playersCount", { count: rec.data.players.length, n: fmtNumber(rec.data.players.length) }), mins: mins(rec.data.end - rec.data.start), thoughts: rec.data.hasTrace ? tx("botThoughts") : "" }),
         onBack: back,
       }}
       key={`${file}:${rec.data.map}`}

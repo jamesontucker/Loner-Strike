@@ -19,7 +19,7 @@ who want bots to talk about a custom map.
   identifiers the game and bots use (letters, digits, _; max 31). `{{file}}` / `.bak`, map names.
 
 ## Placeholders
-- `areaNamedYourselfKept_*`: `{{kept}}` a number, `{{names}}` is `name3` ("its name") or `names`
+- `areaNamedYourselfKept_*`: `{{kept}}` a number, `{{names}}` is `nameAlt` ("its name") or `names`
   ("their names"). The text starts with a space: it's added after another message.
 - `areasPlaces`: `{{picked}}` is empty or `picked` (" · N picked").
 - `nav`: "From {{game}} nav": `{{game}}` is `cs16s` ("CS 1.6's") or `conditionZeros` ("Condition
@@ -35,15 +35,15 @@ who want bots to talk about a custom map.
 
 ## Keys
 - `areaHeight`: tooltip fragment, starts with "· " and continues a line.
-- `botsSayRadio` (lowercase fragment) / `botsSayRadio2` (label) / `radioVoiceLine`, `chat`,
-  `chat2`, `saidRadio`: badges/filters for whether a name is spoken.
+- `botsSayRadio` (lowercase fragment) / `botsSayRadioAlt` (label) / `radioVoiceLine`, `chat`,
+  `chatOnly`, `saidRadio`: badges/filters for whether a name is spoken.
 - `botChatKnows`: badge: bot chat understands the name.
 - `checks`, `suggestions`, `places`, `floors`: panel headings.
 - `bombSitesSpawns`: "From bomb sites and spawns": a source of suggested names.
 - `from`, `to`: labels of the floor height range.
 - `dragging`: heading "What dragging does" over the drag modes.
 - `erase`, `brush`: tool names (nouns/verbs as short buttons).
-- `noName` (lowercase, inline) vs `noName2` (label).
+- `noName` (lowercase, inline) vs `noNameAlt` (label).
 - `usualCallouts`: the usual callouts for stock maps, offered as suggestions.
 - `placeCount_*`: a badge in the map list ("3 places").
 - `toolPick`, `toolPaint`, `toolErase`: the three tool buttons (short, verbs).

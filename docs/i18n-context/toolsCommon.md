@@ -33,28 +33,28 @@ Readers are map makers, mode makers and players, depending on the tool around it
 ## Placeholders
 - `assetKind.<model|sprite|sound>.*`: the file picker's button title, dialog name, search box and list name.
 - `importAFile`, `addFileComputerDrop`, `isntFile`: `{{ext}}` is a file extension (.mdl, .spr, .wav).
-- `crop`: `{{side}}` is `left2`/`top2` ("from left"/"from top") or `cropWidth`/`cropHeight`.
-- `frame`, `removeFrame`, `spot`: `{{number}}` a number. `gb`/`gb2`/`kb`/`mb`: sizes.
+- `crop`: `{{side}}` is `leftAlt`/`topAlt` ("from left"/"from top") or `cropWidth`/`cropHeight`.
+- `frame`, `removeFrame`, `spot`: `{{number}}` a number. `gb`/`gbAlt`/`kb`/`mb`: sizes.
 - `keptFirstHistoryAtThe_*`: `{{dropped}}` is `changesHaventSavedDropped` (ends with a space) or
   empty; `{{files}}` is `fileNow` ("The file as it is now is") or `filesNow`; then "kept first".
   One sentence built from three keys.
 - `thisIsnTAText`: `{{sizeText}}` a size; `{{now}}` is `now` (" and N KB now") or `notNow`
   (", and not there now").
 - `versionWaypoints`: `{{format}}` program name, `{{version}}` number, `{{map}}` is `for`
-  (" for de_dust2") or empty, `{{author}}` is `by2` (", by Someone") or empty, `{{nodes}}` a number.
+  (" for de_dust2") or empty, `{{author}}` is `byAlt` (", by Someone") or empty, `{{nodes}}` a number.
 - `makeItInTheCreature`: `{{missing}}` is `gameNoCreatureType` or `gameNoCreatureTypes`.
-- `noMapsMatch2`: `{{filters}}` is `filters2` (" with these filters") or empty.
-- `keys2`: `{{entry}}` is " · tool name" or empty (heading of the shortcut sheet).
+- `noMapsMatchAlt`: `{{filters}}` is `theseFilters` (" with these filters") or empty.
+- `keysAlt`: `{{entry}}` is " · tool name" or empty (heading of the shortcut sheet).
 - `gameNow` / `gameNowConverted`: `{{file}}` a file name, `{{converted}}` what it was converted from. `noMapsMatch` / `noMapsMatchFiltered`: `{{query}}` the search text.
-- `putBackWayBefore2`, `removeWasntBefore2`: `{{reason}}` is a short description of the change
+- `putBackWayWas`, `removeWasntThereBefore`: `{{reason}}` is a short description of the change
   (like `madeFile`, `deletedFile`, from a tool), `{{whenText}}` a date.
 - `{{rel}}` a file path relative to the game folder. `{{whenText}}`, `today`/`yesterday` `{{time}}`: times.
 - `putFilesBackLoner`: `{{join}}` file list; `{{KEPT_NOTE}}` another sentence about backups.
-- `by`: "· by {{who}}" fragment; `by2` ", by {{author}}"; `for` " for {{map}}": inline fragments.
+- `by`: "· by {{who}}" fragment; `byAlt` ", by {{author}}"; `for` " for {{map}}": inline fragments.
 - `backMousesBackButton` `{{BACK_KEY}}`, `showAppAroundTool` `{{FOCUS_KEY}}`: key names.
 
 ## Keys
-- **Shortcut sheet** (`modZ`, `modS`, `altAlt`, `bClick`, `fTap`, `n19Ctrl1`, `hShiftHU`, `esc`, `space`, ...):
+- **Shortcut sheet** (`modZ`, `modS`, `altAlt`, `bClick`, `fTap`, `ctrl`, `hShiftHU`, `esc`, `space`, ...):
   key combinations; translate only words (click, tap, or), keep keys. The descriptions next to
   them (`undoRedo`, `copyCutPaste`, `frameSelectionEverything`, `nudgeOneGridStep`, `dropGetOntoPin`...)
   are short table cells.
@@ -65,8 +65,8 @@ Readers are map makers, mode makers and players, depending on the tool around it
   `frame`, `frames`, `addFrames`, `removeFrame`, `cropFrame`: sprite frames (noun).
 - `break` ("Break it"): split a struct pin into its parts (Studio), a verb.
 - `focus` / `exitFocus` / `leaveFocusMode`: the focus-mode button.
-- `drawn`/`drawn2`, `faces`/`faces2`/`facing`: sprite options (labels).
-- `restoreVersion`, `compareVersionNow`, `compare`/`compare2`, `differences`: History panel.
+- `drawn`/`howDrawn`, `faces`/`howFaces`/`facing`: sprite options (labels).
+- `restoreVersion`, `compareVersionNow`, `compare`/`compareAlt`, `differences`: History panel.
   `original`: the file before Loner-Strike first changed it. `changed`: badge.
 - `backLonerStrikesDefault`, `backFileBeforeLoner`, `removedWasntBefore`, `madeFile`, `deletedFile`,
   `fileWasnt`, `noVisibleChange`, `linesMoved`: lowercase fragments in the history list.

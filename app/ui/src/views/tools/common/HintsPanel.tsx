@@ -178,7 +178,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
       <div className="hints-import">
         <h3>{tx("waypointsHints")}</h3>
         <p className="small-note">
-          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("byAlt", { author: got.author }) : "", nodes: got.nodes }} />
+          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("byAlt", { author: got.author }) : "", count: got.nodes }} />
         </p>
         {got.hints.length ? (
           <ul className="hints-import-list">
@@ -211,7 +211,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
           <span className="push" />
           {have > 0 && (
             <button type="button" className="btn" disabled={!got.hints.length} onClick={() => onKeep(true)}>
-              <Trans t={tx} k="replaceHints" vars={{ have }} />
+              <Trans t={tx} k="replaceHints" vars={{ count: have }} />
             </button>
           )}
           <button type="button" className="btn primary" disabled={!got.hints.length} onClick={() => onKeep(false)} autoFocus>

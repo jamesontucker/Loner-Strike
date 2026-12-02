@@ -7,7 +7,7 @@
 // preview, the same install, backups and "put back". Designs are kept as JSON in the app's
 // folder (sprays/designs) and open again for changing.
 
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, quoted, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -271,7 +271,7 @@ export function SprayMaker() {
       h.reset(doc);
       // fonts it was made with that this computer doesn't have: say so once
       const missing = await fontsReady(doc);
-      if (missing.length) toast(tx("installedComputerPickAnother", { map: missing.map((f) => `“${f}”`).join(", "), part: missing.length > 1 ? tx("arent") : tx("isnt"), part2: missing.length > 1 ? tx("wordsShow") : tx("wordsShowAlt"), fALLBACK: FALLBACK }));
+      if (missing.length) toast(tx("fontsNotInstalled", { count: missing.length, fonts: fmtList(missing.map(quoted)), fallback: FALLBACK }));
       setSelected(null);
       setDesign({ id: d.id, name: (r as { name: string }).name || d.name, saved: doc });
     });

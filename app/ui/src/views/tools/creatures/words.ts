@@ -27,7 +27,7 @@ export const TARGET_WORDS = (): Record<string, { label: string; help: string }> 
   random: { label: tx("random"), help: tx("picksSomeoneSeeRandom") },
 });
 
-export const HATES_WORDS = (): Record<string, string> => ({ all: tx("everyone"), t: tx("terrorists"), ct: "Counter-Terrorists" });
+export const HATES_WORDS = (): Record<string, string> => ({ all: tx("everyone"), t: tx("terrorists"), ct: tx("counterTerrorists") });
 export const BLOOD_WORDS = (): Record<string, string> => ({ red: tx("red"), yellow: tx("yellow"), none: tx("none") });
 export const ATTACK_WORDS = (): Record<string, string> => ({ none: tx("none"), melee: tx("melee"), ranged: tx("ranged") });
 

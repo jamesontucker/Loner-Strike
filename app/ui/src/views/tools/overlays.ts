@@ -139,7 +139,7 @@ export function toNav(raw: Record<string, unknown>): Nav {
 /** The moves an area asks for, in plain words. */
 export function attrWords(nav: Nav, attr: number): string[] {
   const b = nav.attrBits;
-  return [attr & b.crouch && "crouch", attr & b.jump && "jump", attr & b.precise && "walk carefully", attr & b.noJump && "no jumping"].filter(Boolean) as string[];
+  return [attr & b.crouch && tr("panels:moveCrouch"), attr & b.jump && tr("panels:moveJump"), attr & b.precise && tr("panels:moveCarefully"), attr & b.noJump && tr("panels:moveNoJump")].filter(Boolean) as string[];
 }
 
 // ---- knowledge (.lsv) -----------------------------------------------------------------------

@@ -145,7 +145,7 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
                 <div key={i.group + i.value} role="presentation">
                   {(n === 0 && i.group === "builtin") || n === firstSystem ? (
                     <div className="sc-font-group" role="presentation">
-                      {i.group === "builtin" ? "Built-in" : tx("computer")}
+                      {i.group === "builtin" ? tx("builtIn") : tx("computer")}
                     </div>
                   ) : null}
                   <div

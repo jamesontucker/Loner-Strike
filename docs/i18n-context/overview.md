@@ -22,10 +22,10 @@ hosts draw one from the map, install it into the game and send it to players.
 - `game`, `clean`, `simple`: names of the three drawing styles (short buttons). Their
   descriptions are `likeGameMapsOwn`, `cleanColorsHeightMaps`, `simpleColorsHeight`.
 - `black`, `greenLikeGames`: background color options.
-- `overview` ("Has an overview"), `overviewMade`, `installed2` (with ✓): status badges in the map list.
-- `drawing` vs `drawing2`: the first is a busy label ("Drawing…"), the second a status word.
-- `fit0DoubleClick`, `zoom3`, `zoom5`: tooltips with the key in parentheses; keep the keys.
+- `overview` ("Has an overview"), `overviewMade`, `installedAlt` (with ✓): status badges in the map list.
+- `drawing` vs `drawingAlt`: the first is a busy label ("Drawing…"), the second a status word.
+- `fit0DoubleClick`, `zoomNote`, `zoomOutAlt`: tooltips with the key in parentheses; keep the keys.
 - `putBack` (button), `putOldOneBack` (button), `putOldOverviewBack` (sentence: done message),
-  `putOldOverviewBack2` (hint pointing at the More section).
-- `sendPlayers` (sentence-case heading) vs `sendPlayers2` (button).
+  `putOldOverviewBackAlt` (hint pointing at the More section).
+- `sendPlayers` (sentence-case heading) vs `sendPlayersAlt` (button).
 - `n256ColorsBmpGames`: explains the two file formats; keep .bmp and .tga.

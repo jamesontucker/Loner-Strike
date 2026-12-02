@@ -230,7 +230,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               <summary>{tx("cropFrame")}</summary>
               {(["x", "y", "w", "h"] as const).map((k) => (
                 <label key={k} className="sm-crop-row">
-                  <span>{{ x: tx("left"), y: tx("top"), w: "Width", h: "Height" }[k]}</span>
+                  <span>{{ x: tx("left"), y: tx("top"), w: tx("width"), h: tx("height") }[k]}</span>
                   <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { side: { x: tx("leftAlt"), y: tx("topAlt"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
                   <span className="muted">{crop[k]}%</span>
                 </label>

@@ -87,7 +87,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
       <div className="sheet-body">
         <h2>{tx("resetLonerStrikesDefaultAlt")}</h2>
         <p>
-          {files.length === 1 ? tx("fileChanges") : tx("filesChange", { count: files.length })}
+          {tx("filesChange", { count: files.length })}
         </p>
         <ul className="tl-reset-files">
           {files.map((f) => (

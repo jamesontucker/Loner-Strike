@@ -1,6 +1,9 @@
 {
   "anglesWatched": "Angles watched",
-  "areas": "{{sees}} areas",
+  "sees": "Sees",
+  "corners": "Corners",
+  "areas_one": "{{count}} area",
+  "areas_other": "{{count}} areas",
   "hp": "{{name}} · {{hp}} hp",
   "likeGameLightColors": "Like the game: the light, colors, sky, water and see-through parts as Counter-Strike draws them, with your game's own brightness and gamma settings. Bright: the same, lifted, for looking into dark corners.",
   "look": "Look",

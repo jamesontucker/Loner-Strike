@@ -206,7 +206,7 @@ function ModeList({ onPick }: { onPick: (id: string) => void }) {
           <li key={g.id}>
             <button className="tl-map" onClick={() => onPick(g.id)}>
               <span className="tl-map-name">{g.name}</span>
-              <span className="muted small-note">{g.nodes != null ? tx("nodes", { nodes: g.nodes }) : ""}</span>
+              <span className="muted small-note">{g.nodes != null ? tx("nodes", { count: g.nodes }) : ""}</span>
             </button>
           </li>
         ))}
@@ -304,7 +304,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
         ? { state: "warn", title: tx("botSimulation"), why: tx("lastRunFoundReal"), fix: { label: tx("seeReport"), to: `health:${map}` } }
         : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { date: new Date(r.health.when * 1000).toLocaleDateString(), verdict: r.health.verdict }) },
     maker !== null
-      ? { state: "warn", title: tx("creditsPermissions"), why: tx("mapSharePermissionCredit", { part: maker ? `by ${maker}` : tx("someoneElses") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
+      ? { state: "warn", title: tx("creditsPermissions"), why: maker ? tx("mapSharePermissionCreditBy", { maker }) : tx("mapSharePermissionCredit"), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length
         ? { state: creditNo ? "bad" : "warn", title: tx("creditsPermissions"), why: tx(creditNo ? "creditFilesNotShareable" : "creditFilesAskFirst", { count: credit.length }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
         : { state: "ok", title: tx("creditsPermissions"), why: tx("everyoneWhoseFilesUses") },
@@ -330,7 +330,7 @@ function MadeIt({ origin, maker, mine, setMine, allowed, setAllowed }: { origin:
       <Segmented label={tx("makeMap")} values="yes no" labels={[tx("mineYes"), tx("mineNo")].join("|")} current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
       {mine === "no" && (
         <label className="cm-wide-check">
-          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {tx("i")} {maker ? `${maker}'s` : tx("makers")} {tx("permissionShare")}
+          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {maker ? tx("havePermissionOf", { maker }) : tx("haveMakersPermission")}
         </label>
       )}
     </div>
@@ -862,14 +862,14 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
   };
   return (
     <>
-      <Step n={1} title={tx("packageReady")} note={tx("filesNote", { file: pkg.file, size: sizeText(pkg.size), contentsCount: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { screenshotsCount: pkg.screenshots.length }) : "" })}>
+      <Step n={1} title={tx("packageReady")} note={tx("filesNote", { file: pkg.file, size: sizeText(pkg.size), count: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { count: pkg.screenshots.length }) : "" })}>
         {pkg.warnings.map((w) => <p key={w} className="cm-line warn">{w}</p>)}
         <div className="row"><button className="btn" onClick={show}>{tx("showFolderAlt")}</button></div>
       </Step>
       <Step n={2} title={tx("uploadGamebanana")} note={tx("signFirst")}>
         <ol className="cm-checklist" aria-label={tx("gettingCommunity")}>
-          <li>{tx("upload")} <b>{form.file}</b> {tx("unchanged")} <b>{form.game}</b> {tx("section")}{form.category}{tx("screenshotsAlt")}</li>
-          <li>{tx("gamebananas")} <b>{tx("technical")}</b> {tx("tabUnder")} <b>{tx("tags")}</b>{tx("add")} <b>{tx("customTag")}</b> {tx("value")} <b>{form.tag.value}</b> {tx("titleStayEmptyPress")} <b>+</b> {tx("saveCopyValueBelow")}</li>
+          <li><Trans t={tx} k="uploadStep" vars={{ file: form.file, game: form.game, category: form.category }} components={{ b: <b /> }} /></li>
+          <li><Trans t={tx} k="customTagStep" vars={{ value: form.tag.value }} components={{ b: <b /> }} /></li>
           <li><Trans t={tx} k="pasteTheAuthorsCreditsCopy" components={{ b: <b /> }} /></li>
           <li><Trans t={tx} k="waitForGamebananaSFile" components={{ b: <b /> }} /></li>
         </ol>

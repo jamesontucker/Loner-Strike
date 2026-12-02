@@ -260,12 +260,12 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
               {tx("allTypes")}
             </button>
             {kinds.big.map(([k, c]) => (
-              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={tx("mapsAlt", { c })}>
+              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={tx("mapsAlt", { count: c })}>
                 {k}_
               </button>
             ))}
             {kinds.other > 0 && (
-              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={tx("mapsNote", { other: kinds.other })}>
+              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={tx("mapsNote", { count: kinds.other })}>
                 {tx("other")}
               </button>
             )}

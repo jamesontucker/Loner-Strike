@@ -174,6 +174,7 @@
   },
   "listSep": ", ",
   "listLastSep": " ve ",
+  "quoted": "“{{text}}”",
   "sentenceSep": ". ",
   "charsLeft_other": "{{count}} bayt kaldı"
 }

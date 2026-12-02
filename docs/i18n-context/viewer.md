@@ -12,10 +12,10 @@ Most of the viewer's labels are in panels.md and tools.md; this file has the lef
 
 ## Keys
 - `anglesWatched`: heading over a list of the angles a bot watches from a spot (bot map knowledge).
-- `areas`: `{{sees}}` is a number: how many nav areas are visible from the picked area.
+- `areas_*` (value of `sees`, "Sees"): `{{count}}` is how many nav areas are visible from the picked area. `corners`: label of a number.
 - `hp`: `{{name}}` is a player or bot name, `{{hp}}` a number. Tooltip-sized.
 - `look`: a heading/tab "Look" (how the map is drawn), not the verb "look at".
 - `likeGameLightColors`: description of the "Game" look option (draw it as the game does).
-- `openAround`: open the viewer looking around that spot (button; verb).
+- `openAround`: a label in the picked area's facts: how open the space around it is (`unitsAverage` is its value), not a verb.
 - `preparedNewerLonerStrike`: the saved view data came from a newer app version.
 - `unitsAverage`: `{{round}}` is a number of game units.

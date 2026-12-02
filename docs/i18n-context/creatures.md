@@ -35,17 +35,16 @@ and can send types to servers or share them in Community. Used by mode makers an
   `playerModelName` (each starts with ", " or " (") or empty.
 - `nameNewTypeSmall`: `{{from}}` a type name; ends with `{{suggested}}`, a suggested id.
 - `fromCommunityReadOnly_*`: `{{base}}` is `starts` (" It starts from X.") or empty. Keep `<strong>`.
-- `tier1Tier2`: four options with `|`: "Tier 1|Tier 2|Tier 3|{{rage}}", `{{rage}}` is `enraged`
-  or `enragedOff`. Keep exactly three `|`.
+- `tier`: "Tier {{tier}}" (1 to 3), shown with `enraged` / `enragedOff` as the fourth option.
 - `leadsWave_ordinal_*`: `{{boss}}` a type name, `{{count}}` the wave interval as an ordinal ("every 3rd wave").
   Ordinal forms follow your language's ordinal rules (`_ordinal_one`, `_two`, `_few`, `_other` in English);
   if your language has no ordinal suffixes, write `_ordinal_other` only ("every 3 waves" style works too).
 - `putBackGameChanges`, `removeModesMapsSpawn`: `{{type}}` a type's shown name; `{{name}}` its id.
 - `{{rowLabel}}`: a wave line's label ("Waves 3 to 5"). `{{modeName}}`/`{{modeName2}}`: a mode name.
-- `wave`, `waveAfter`, `waves3`: wave numbers. `overlapsLineWave`: `{{from}}` a wave number.
+- `wave`, `waveAfter`, `wavesAlt`: wave numbers. `overlapsLineWave`: `{{from}}` a wave number.
 - `theseModesOnOnlyLoad_*`: `{{name}}` a server, `{{join}}`/`{{join2}}` type lists.
 - `gameRunning`: `{{part}}` is `creaturesAbout_*` (starts with " with ...") or empty.
-- `savingNowMeansItS`: `{{note}}` another sentence. `copy`/`copy2`: "{{shownBase}} (copy N)", a duplicate's name.
+- `savingNowMeansItS`: `{{note}}` another sentence. `copy`/`copyAlt`: "{{shownBase}} (copy N)", a duplicate's name.
 - `belowHealthDeepRoar`, `belowHealthComesBack`: `{{round}}` a percentage.
 - `gameDoesntStands`, `drawn`, `starts`, `tintedGame`, `tintedStandModelPlays`, `noRunAnimationRuns`:
   sentences that start with a space and follow another; keep the space.
@@ -55,17 +54,19 @@ and can send types to servers or share them in Community. Used by mode makers an
   "<name>: description"; the name is the template type.
 - Categories (`infected`, `alien`, `wildlife`, `machine`, `special`): kinds of creature.
 - `everyone`, `terrorists`, `friendly`, `playersSide`: whose side it is on.
-- Events (`noticesSomeone`, `startsAttack`, `attackLands`, `attackMisses`, `hurt2`, `dies2`,
+- Events (`noticesSomeone`, `startsAttack`, `attackLands`, `attackMisses`, `whenHurt`, `whenDies`,
   `nowWhileNothing`, `spotsEnemy`): when a sound plays.
 - `walk`, `run`, `attack`, `flinch`, `die`, `idle`: animation names (short options).
 - `nearest`, `weakest`, `lastAttacker`, `random`: whom it goes for (option labels; `goes` "Goes for" is the label).
 - `sees` ("Sees up to"), `hearing`, `deaf`, `seesAllRound`, `viewCone`, `n1HearsBotHears`: senses.
-- `health2` ("Health ×"), `timesDamage`, `timesSpeeds`, `healthScale`, `enemyCountScale`: multipliers.
+- `healthAlt` ("Health ×"), `timesDamage`, `timesSpeeds`, `healthScale`, `enemyCountScale`: multipliers.
 - `money`, `score`, `whoeverKillsLastStand`: rewards for the killer.
 - `bodyStays`, `comesBack`, `neverMapPlacedOnes`: what happens after it dies.
 - `applyGame` / `saveApplyGame`: write to the game (button). `sendServers`, `sendMyCreatures`: send to servers.
-- `wave2` ("From wave"), `wave3` ("To wave"): labels of the wave range fields.
+- `waveAlt` ("From wave"), `waveNote` ("To wave"): labels of the wave range fields.
 - `date` ("Up to date"), `changed` ("Changed here"), `not` ("Not there"), `serversOwn`: per-server status badges.
-- `mapEditor` (lowercase "map editor"): link text inside `makingTalkingCharacterSomething`.
+- `npcHint`: `<editor>` and `<studio>` are links that open the map editor and the Game Mode Studio.
+- `editingCreaturesServer` / `editingCreaturesHost`: `{{game}}` a game name. `playsAsType`: `{{type}}` a type name.
+- `leadsWaveUnset`: the boss line before "every N waves" is set.
 - `add` ("+ Add"): keep the plus.
 - `default` ("Default:"): label before the default value.
