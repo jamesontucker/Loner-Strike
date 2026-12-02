@@ -1871,37 +1871,16 @@ stock hud()
 {
 	new Float:now = get_gametime();
 	new top[160];
-	/* the team: who's up, who's down */
-	/* (at most 8 lines; more players: "+N more", so the block stays under the HUD's limit) */
-	new team[400], name[24], len = 0, lines = 0, more = 0;
-	for (new p = 1; p <= MaxClients; p++)
-	{
-		if (!is_user_connected(p) || cs_get_user_team(p) != CS_TEAM_CT)
-			continue;
-		if (lines >= 8 || len > charsmax(team) - 40)
-		{
-			more++;
-			continue;
-		}
-		lines++;
-		get_user_name(p, name, charsmax(name));
-		if (is_user_alive(p) && !is_down(p))
-			len += formatex(team[len], charsmax(team) - len, "%s  %d^n", name, get_user_health(p));
-		else if (ls_is_down(p))
-			len += formatex(team[len], charsmax(team) - len, "%s  DOWN %ds^n", name, floatround(ls_down_left(p)));
-		else if (g_down[p])
-			len += formatex(team[len], charsmax(team) - len, "%s  DOWN %ds^n", name, max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
-		else
-			len += formatex(team[len], charsmax(team) - len, "%s  out^n", name);
-	}
-	if (more)
-		len += formatex(team[len], charsmax(team) - len, "+%d more^n", more);
-	new gates[200];
-	gates_text(gates, charsmax(gates));
+	/* the barricades' state (what changed since the last look: rebuilding) */
+	new team[400], gates[320];
+	gates_update();
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p))
 			continue;
+		/* the team and the gates in this person's language */
+		team_text(p, team, charsmax(team), now);
+		gates_text(gates, charsmax(gates), false, p);
 		/* in the armory, how to buy, under the wave line (the centre is the game's own
 		   centre text and the toasts': nothing of ours sits there for long) */
 		new tags[48];
@@ -1989,9 +1968,56 @@ stock gate_compass(b, out[], len)
 	copy(out, len, DIRS[floatround(a / 45.0) % 8]);
 }
 
-stock gates_text(out[], len, bool:all = false)
+/* the team: who's up, who's down, for one person to read (at most 8 lines; more players:
+   "+N more", so the block stays under the HUD's limit) */
+stock team_text(id, team[], tlen, Float:now)
 {
-	new ents[16], names[16][28], pct[16], n = 0;
+	new name[24], len = 0, lines = 0, more = 0;
+	team[0] = EOS;
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || cs_get_user_team(p) != CS_TEAM_CT)
+			continue;
+		if (lines >= 8 || len > tlen - 40)
+		{
+			more++;
+			continue;
+		}
+		lines++;
+		get_user_name(p, name, charsmax(name));
+		if (is_user_alive(p) && !is_down(p))
+			len += formatex(team[len], tlen - len, "%s  %d^n", name, get_user_health(p));
+		else if (ls_is_down(p))
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_DOWN", floatround(ls_down_left(p)));
+		else if (g_down[p])
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_DOWN", max(floatround(get_pcvar_float(g_cRevive) - (now - g_downAt[p])), 0));
+		else
+			len += formatex(team[len], tlen - len, "%s  %L^n", name, id, "LST_TEAM_OUT");
+	}
+	if (more)
+		len += formatex(team[len], tlen - len, "%L^n", id, "LST_TEAM_MORE", more);
+}
+
+/* rebuilding: a barricade's health went up in the last 3 s (looked at once a HUD update) */
+stock gates_update()
+{
+	new Float:now = get_gametime();
+	for (new b = ls_comp_find("ls_barricade"); b; b = ls_comp_find("ls_barricade", b))
+	{
+		if (b >= sizeof g_gatePct)
+			continue;
+		new mx = floatround(ls_comp_getf(b, "hp", 500.0));
+		new pct = clamp(100 * ls_barricade_hp(b) / max(mx, 1), 0, 100);
+		/* (stored + 1: 0 is "not seen yet") */
+		if (g_gatePct[b] && pct + 1 > g_gatePct[b])
+			g_gateUpAt[b] = now;
+		g_gatePct[b] = pct + 1;
+	}
+}
+
+stock gates_text(out[], len, bool:all = false, id = LANG_SERVER)
+{
+	new ents[16], names[16][48], pct[16], n = 0;
 	for (new b = ls_comp_find("ls_barricade"); b && n < sizeof ents; b = ls_comp_find("ls_barricade", b))
 	{
 		ents[n] = b;
@@ -2009,7 +2035,7 @@ stock gates_text(out[], len, bool:all = false)
 			continue;
 		new dir[4];
 		gate_compass(ents[i], dir, charsmax(dir));
-		formatex(names[i], charsmax(names[]), "%s gate", dir);
+		formatex(names[i], charsmax(names[]), "%L", id, "LST_GATE_COMPASS", dir);
 	}
 	for (new i = 0; i < n; i++)
 	{
@@ -2021,18 +2047,7 @@ stock gates_text(out[], len, bool:all = false)
 				format(names[j], charsmax(names[]), "%s %d", names[j], k);
 			}
 	}
-	/* rebuilding: health went up in the last 3 s */
 	new Float:now = get_gametime();
-	for (new i = 0; i < n; i++)
-	{
-		new e = ents[i];
-		if (e >= sizeof g_gatePct)
-			continue;
-		/* (stored + 1: 0 is "not seen yet") */
-		if (g_gatePct[e] && pct[i] + 1 > g_gatePct[e])
-			g_gateUpAt[e] = now;
-		g_gatePct[e] = pct[i] + 1;
-	}
 	new order[16], shown = n;
 	for (new i = 0; i < n; i++)
 		order[i] = i;
@@ -2048,20 +2063,20 @@ stock gates_text(out[], len, bool:all = false)
 				}
 		shown = 3;
 	}
-	copy(out, len, "^n^nGates");
+	formatex(out, len, "^n^n%L", id, "LST_GATES");
 	for (new k = 0; k < shown; k++)
 	{
-		new i = order[k], e = ents[i], st[24];
+		new i = order[k], e = ents[i], st[48];
 		if (pct[i] <= 0)
-			copy(st, charsmax(st), "broken");
+			formatex(st, charsmax(st), "%L", id, "LST_GATE_BROKEN");
 		else if (e < sizeof g_gatePct && pct[i] < 100 && now - g_gateUpAt[e] < 3.0)
-			formatex(st, charsmax(st), "rebuilding %d%%", pct[i]);
+			formatex(st, charsmax(st), "%L", id, "LST_GATE_REBUILDING", pct[i]);
 		else
 			formatex(st, charsmax(st), "%d%%%s", pct[i], pct[i] < 50 ? " !" : "");
 		format(out, len, "%s^n%s  %s", out, names[i], st);
 	}
 	if (shown < n)
-		format(out, len, "%s^nand %d more", out, n - shown);
+		format(out, len, "%s^n%L", out, id, "LST_GATES_MORE", n - shown);
 }
 
 stock nearest_barricade(p)
@@ -2745,9 +2760,10 @@ stock clear_powerups()
  * ========================================================================= */
 
 new Float:g_useNext[33];
-new const SHOP_ITEMS[] = "Barricade repair kit|600|@repair|rebuild the most broken barricade fully; Armor|650|vesthelm|kevlar + helmet; 3 HE grenades|900|@he3|three HE grenades; Ammo|300|ammo|refill all your guns; Medkit|500|hp:50|+50 HP";
+/* (names and descriptions are dictionary keys between # signs: the shop shows each person theirs) */
+new const SHOP_ITEMS[] = "#LST_ITEM_REPAIR#|600|@repair|#LST_ITEM_REPAIR_D#; #LST_ITEM_ARMOR#|650|vesthelm|#LST_ITEM_ARMOR_D#; #LST_ITEM_HE3#|900|@he3|#LST_ITEM_HE3_D#; #LST_ITEM_AMMO#|300|ammo|#LST_ITEM_AMMO_D#; #LST_ITEM_MEDKIT#|500|hp:50|+50 HP";
 /* with friendly creatures in the game DLL (ls-next3 cfd2c3d+): a sentry turret, placed from a kit */
-new const SHOP_TURRET[] = "; Sentry turret|2500|turret|guards where you put it for 150 s";
+new const SHOP_TURRET[] = "; #LST_ITEM_TURRET#|2500|turret|#LST_ITEM_TURRET_D#";
 
 
 /* an entity or component named lst_shop (the map's armory), else the base */
@@ -2786,8 +2802,8 @@ stock shop_component()
 	get_pcvar_string(g_cKeeper, keeper, charsmax(keeper));
 	new keys[512], Float:o[3];
 	o = g_shop;
-	formatex(keys, charsmax(keys), "name=Armory radius=160 height=200 team=ct price_rise=0.05 upgrades=1 buy_menu=1 keeper=%s hint=^"Armory: B for weapons - USE at the counter for supplies^" greet=^"%s^" items=^"%s^"",
-		keeper, equali(keeper, "gman") ? "Weapons... on the B menu. Supplies... from me." : "Guns are on the B menu, supplies from me.", SHOP_ITEMS);
+	formatex(keys, charsmax(keys), "name=#LST_ARMORY# radius=160 height=200 team=ct price_rise=0.05 upgrades=1 buy_menu=1 keeper=%s hint=^"#LST_ARMORY_HINT#^" greet=^"%s^" items=^"%s^"",
+		keeper, equali(keeper, "gman") ? "#LST_GREET_GMAN#" : "#LST_GREET#", SHOP_ITEMS);
 	if (turrets_ok())
 	{
 		new l = strlen(keys);
@@ -2821,12 +2837,12 @@ public ls_on_shop_item(ent, id, const item[])
 {
 	if (equal(item, "@repair") && !most_broken_barricade())
 	{
-		ls_shop_why("the barricades are fine");
+		ls_shop_why("#LST_WHY_BARRICADES_FINE#");
 		return PLUGIN_HANDLED;
 	}
 	if (equal(item, "@he3") && (g_carryRaised ? cs_get_user_bpammo(id, CSW_HEGRENADE) >= clamp(get_pcvar_num(g_cHeCarry), 1, 10) : g_hePack[id] >= 3))
 	{
-		ls_shop_why("you have 3 already");
+		ls_shop_why("#LST_WHY_HAVE_3#");
 		return PLUGIN_HANDLED;
 	}
 	return PLUGIN_CONTINUE;

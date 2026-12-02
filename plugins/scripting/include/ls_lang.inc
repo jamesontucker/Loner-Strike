@@ -206,3 +206,46 @@ stock ls_expand(id, s[], len)
 	copy(s, len, out)
 	ls_utf8_trim(s)
 }
+
+/* A dictionary key with its values packed into one string, for text that's made once and
+ * shown later to several people (a kill feed line, a mode's HUD text): each person sees it in
+ * their own language when it's shown (ls_unkey). The values are text (write %s for each in
+ * the dictionary, numbers too), at most 4.
+ *   new line[96]; ls_keyed(line, charsmax(line), "BR_KNOCKED", killer, victim); ls_feed(line) */
+#define LS_KEYED_SEP 0x1F
+stock ls_keyed(out[], len, const key[], const a1[] = "", const a2[] = "", const a3[] = "", const a4[] = "")
+{
+	return formatex(out, len, "%cL%c%s%c%s%c%s%c%s%c%s", LS_KEYED_SEP, LS_KEYED_SEP, key, LS_KEYED_SEP, a1, LS_KEYED_SEP, a2, LS_KEYED_SEP, a3, LS_KEYED_SEP, a4);
+}
+
+/* The text of a string from ls_keyed for one person (anything else: its #KEY#s translated). */
+stock ls_unkey(id, const text[], out[], len)
+{
+	if (text[0] != LS_KEYED_SEP || text[1] != 'L' || text[2] != LS_KEYED_SEP)
+	{
+		copy(out, len, text);
+		ls_expand(id, out, len);
+		return;
+	}
+	new part[5][64], n = 0, o = 0;
+	for (new i = 3; text[i] && n < 5; i++)
+	{
+		if (text[i] == LS_KEYED_SEP)
+		{
+			part[n][o] = 0;
+			n++;
+			o = 0;
+			continue;
+		}
+		if (o < charsmax(part[]))
+			part[n][o++] = text[i];
+	}
+	if (n < 5)
+		part[n][o] = 0;
+	new tmpl[256];
+	if (!ls_lookup(tmpl, charsmax(tmpl), part[0], id))
+		copy(tmpl, charsmax(tmpl), part[0]);
+	formatex(out, len, tmpl, part[1], part[2], part[3], part[4]);
+	ls_utf8_trim(out);
+}
+

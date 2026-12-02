@@ -1417,15 +1417,15 @@ public ls_on_down(id, attacker)
 				set_task(0.1, "task_squad_out", TASK_GEAR + 128 + q);
 		return PLUGIN_HANDLED;
 	}
-	new vn[32], kn[32], line[96];
+	new vn[32], kn[32], line[112];
 	get_user_name(id, vn, charsmax(vn));
 	if (1 <= attacker <= MaxClients && attacker != id && is_user_connected(attacker))
 	{
 		get_user_name(attacker, kn, charsmax(kn));
-		formatex(line, charsmax(line), "%s knocked down %s", kn, vn);
+		ls_keyed(line, charsmax(line), "BR_FEED_KNOCKED", kn, vn);
 	}
 	else
-		formatex(line, charsmax(line), "%s is down", vn);
+		ls_keyed(line, charsmax(line), "BR_FEED_DOWN", vn);
 	ls_feed(line);
 	g_knocks++;
 	log_amx("Battle Royale: player %d knocked down at %d s by %d", id, floatround(get_gametime() - g_playAt), attacker);
@@ -1633,10 +1633,17 @@ stock hud()
 	/* (players left, kills, zone, armor, heals, the kill feed and the squad list: gm_components'
 	   match HUD; this adds the game's phase in place of the zone timer until the zone starts) */
 	new Float:now = get_gametime();
-	new text[96];
+	new text[96], secs[12];
+	/* (each person reads it in their language: gm_components' match HUD unpacks it) */
 	if (g_phase == PH_DROP)
-		formatex(text, charsmax(text), "Loot up: fighting in %d s", max(floatround(g_phaseEnd - now), 0));
+	{
+		num_to_str(max(floatround(g_phaseEnd - now), 0), secs, charsmax(secs));
+		ls_keyed(text, charsmax(text), "BR_HUD_LOOT_UP", secs);
+	}
 	else if (g_phase == PH_PLAY && !g_zoneStarted)
-		formatex(text, charsmax(text), "The zone starts closing in %d s", max(floatround(zone_start_secs() - (now - g_playAt)), 0));
+	{
+		num_to_str(max(floatround(zone_start_secs() - (now - g_playAt)), 0), secs, charsmax(secs));
+		ls_keyed(text, charsmax(text), "BR_HUD_ZONE_STARTS", secs);
+	}
 	ls_match_hud_text(text);
 }

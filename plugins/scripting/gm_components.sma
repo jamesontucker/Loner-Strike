@@ -7988,11 +7988,11 @@ stock w3_feed_add(const text[])
    (ls_feed) with its #KEY#s in their language. Returns the bytes written. */
 stock w3_feed_line(p, const entry[], out[], len)
 {
-	if (entry[0] != W3_FEED_SEP)
+	if (entry[0] != W3_FEED_SEP || entry[1] == 'L')
 	{
-		new t[160];
-		copy(t, charsmax(t), entry);
-		ls_expand(p, t, charsmax(t));
+		/* a mode's own line (ls_feed): plain, with #KEY#s, or made with ls_keyed */
+		new t[192];
+		ls_unkey(p, entry, t, charsmax(t));
 		return formatex(out, len, "%s^n", t);
 	}
 	new parts[5][40], n = 0, o = 0;
@@ -8094,8 +8094,7 @@ stock w3_match_hud()
 		if (g_w3HudText[0])
 		{
 			new mt[192];
-			copy(mt, charsmax(mt), g_w3HudText);
-			ls_expand(p, mt, charsmax(mt));
+			ls_unkey(p, g_w3HudText, mt, charsmax(mt));
 			len += formatex(top[len], charsmax(top) - len, "   %s", mt);
 		}
 		else if (z >= 0)
@@ -8357,7 +8356,7 @@ public n_w3_match_hud_text(plugin, params)
 /* native ls_feed(const text[]) */
 public n_w3_feed(plugin, params)
 {
-	new t[96];
+	new t[112];
 	get_string(1, t, charsmax(t));
 	w3_feed_add(t);
 	return 1;
@@ -13080,7 +13079,7 @@ stock bool:shop_buy_item(s, id, i, bool:tell)
 		if (tell)
 		{
 			if (g_label[s][0])
-				client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED", g_label[s]);
+				client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED", label_for(s, id));
 			else
 				client_print(id, print_center, "%L", id, "CP_SHOP_CLOSED");
 		}
@@ -13498,7 +13497,7 @@ stock bool:shop_use(id)
 	if (g_state[s] != 0)
 	{
 		if (g_label[s][0])
-			client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED_NOW", g_label[s]);
+			client_print(id, print_center, "%L", id, "CP_LABEL_CLOSED_NOW", label_for(s, id));
 		else
 			client_print(id, print_center, "%L", id, "CP_SHOP_CLOSED_NOW");
 		return true;
@@ -14951,6 +14950,16 @@ stock npc_clean(const in[], out[], len)
 	for (new i = 0; in[i] && j < len; i++)
 		out[j++] = in[i] < ' ' ? ' ' : in[i];
 	out[j] = EOS;
+}
+
+/* a component's label for one person: a #KEY# label (a mode's own, like Last Stand's armory) in
+   their language */
+stock label_for(s, id)
+{
+	new out[64];
+	copy(out, charsmax(out), g_label[s]);
+	ls_expand(id, out, charsmax(out));
+	return out;
 }
 
 stock npc_name(s, out[], len, id = LANG_SERVER)
