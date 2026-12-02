@@ -310,3 +310,26 @@ komponent · Make it mine Zrób własną kopię · Your modes Twoje tryby · Bla
 Node titles (Get, Set, Call, Branch, Switch on …, Set Timer by …, Round Started, Find Marker) stay English, as the
 nodes themselves are English for now. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
 Model, Sprite, Dźwięk, Decal, Kolor, NPC, Stwór, Pocisk, Strefa triggera, Znacznik celu, Komponent, Pętla dźwięku.
+
+## Community, Creature Studio, Spray maker, Bot people (settled)
+
+Community: creation dzieło (dzieła) · publish opublikować, Publish (tab/step) Publikacja · package paczka · unlist /
+list again zdejmij z listy / przywróć na listę · entry wpis · the Loner-Strike list lista Loner-Strike · Loner-Strike
+team ekipa Loner-Strike · credits autorzy (Credits and permissions Autorzy i zgody), credit someone podać / wymienić
+autora · permission zgoda · ported port z innej gry · cover card okładka · Try it Wypróbuj · Get / Get everything
+Pobierz / Pobierz wszystko · Installed / Yours Zainstalowane / Twoje · badges odznaki: Works with bots Działa z botami,
+Checked with bots Sprawdzone z botami, Featured Polecane, Made with Loner-Strike Zrobione w Loner-Strike, Must fix
+Do poprawy, Worth a look Warte uwagi · bot nav nav dla botów · map knowledge wiedza o mapie · GameBanana UI words
+(Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) kept in English · "by X" fragments: " · autor: X".
+Creature Studio: type typ (built in wbudowany, template szablon) · wave fala · mix mieszanka · lineup zestaw fal ·
+weight waga · boss boss · pack round runda ze stadem · tier tier (Tier 2) · enrage / enraged wściekłość / wściekły ·
+aggression agresja · Hunt Poluj · Guard Pilnuj · Patrol Patroluj · Wander Wałęsaj się · Stand still Stój w miejscu ·
+Keep away Trzymaj dystans · Flee Uciekaj · home range zasięg terenu · stand-in zastępczy model · tint barwa ·
+spawner spawner fal · Apply to game Zastosuj w grze. Half-Life creature names and template names (headcrab, garg,
+gonarch, vortigaunt, hound, snark, Zombie, Runner, Brute, Spitter, Turret...) kept in English.
+Spray maker: design projekt · layer warstwa · sticker naklejka · canvas płótno · template szablon · lettering / words
+napis · one color / full color jeden kolor / pełny kolor · opacity krycie · snap przyciąganie · read-only tylko do
+odczytu (Keep it Chroń) · YOUR TAG TWÓJ TAG · Nice try / Noob / One tap kept.
+Bot people: kind of people rodzaj ludzi · trait cecha (fixed stała, Random Losowo) · value wartość · weight waga ·
+regular stały bywalec · Never together Nigdy razem · Fresh name Nowa nazwa · Rusher, Roamer, Lurker kept · Camper
+Kamper · Knifer Nożownik · Nade thrower Granaciarz · tilty tiltujący · chill wyluzowany · salty wkurza się.
