@@ -413,3 +413,26 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | wireframe | tel kafes | |
 | decal | decal | |
 | Cut short (demo) | Yarım kalmış | |
+
+## In game (added with loner_tr.txt)
+
+| English | Turkish | Notes |
+|---|---|---|
+| Jailbreak: warden / guard / prisoner | komutan / gardiyan / mahkum | Turkish JB servers' words |
+| rebel / freeday / freekill | isyancı / freeday / freekill | |
+| last request (LR) / the ring | son istek (/lr) / ring | |
+| wave held / overrun (Last Stand) | dalga tamam / üs düştü | |
+| armory / shopkeeper / shop | cephanelik / dükkâncı / dükkân | |
+| down / out (revivable / gone) | yerde / elendi | |
+| zone / safe zone / supply drop | bölge / güvenli bölge / destek paketi | "Bölge daralıyor" |
+| squad / squads of 4 / duos | takım / 4 kişilik takım / ikili | |
+| crate / loot up | sandık / loot topla | |
+| extraction | tahliye | |
+| meeting / voted out | toplantı / oylamayla atıldı | |
+| point (capture) | nokta | "Nokta A", "%s noktasını aldı" |
+| rarity | Yaygın, Sıradışı, Nadir, Destansı, Efsanevi | tags Y S N D E |
+| compass | K, KD, D, GD, G, GB, B, KB | |
+| perks | Dayanıklı, Hızlı eller, Çift atış, Hızlı diriliş, Hafif adımlar | tags DYN HE ÇA HD HA |
+| power-ups | Tam ikmal, Çift para, Tek vuruşta öldürme, Hava saldırısı | |
+| class (component) | sınıf | "Sınıfın: %s." |
+| race place (RC_PLACE) | %d. | "1. sırada bitirdi" |
