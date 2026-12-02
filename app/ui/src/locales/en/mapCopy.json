@@ -11,11 +11,9 @@
   "copyProgress": {
     "copyingMaps": "Copying maps…",
     "stop": "Stop",
-    "stopping": "Stopping…",
     "mapsAlreadyCopiedStayOn": "Maps already copied stay on the server."
   },
   "copyToServers": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "copyToAServer": "Copy {{map}} to a server",
     "theMapGoesWithWhat": "The map goes with what it needs (textures, sky, models, sounds, the bots' file). Files a server already has stay as they are.",
     "lookingAtYourServers": "Looking at your servers…",
@@ -26,13 +24,12 @@
     "conditionZero": "Condition Zero",
     "cs16": "CS 1.6",
     "isAConditionZeroMap": "{{map}} is a Condition Zero map. It usually works on CS 1.6, but check it loads.",
-    "copyToServers": "Copy to {{size}} servers",
     "copy": "Copy",
-    "copying": "Copying…",
-    "close": "Close"
+    "close": "Close",
+    "copyToServers_one": "Copy to {{count}} server",
+    "copyToServers_other": "Copy to {{count}} servers"
   },
   "copyFromGame": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "copyingMapsTo": "Copying maps to {{name}}…",
     "copyMapsFromYourGame": "Copy maps from your game",
     "mapsInYourGameThat": "Maps in your game that {{name}} doesn't have yet. Each goes with what it needs; files the server already has stay as they are.",
@@ -50,7 +47,11 @@
     "conditionZeroMapsUsuallyWork": "Condition Zero maps usually work on CS 1.6, but check they load.",
     "copy": "Copy",
     "copying": "Copying…",
-    "close": "Close"
+    "close": "Close",
+    "pickedSize_one": "{{count}} map, {{size}}",
+    "pickedSize_other": "{{count}} maps, {{size}}",
+    "copyMaps_one": "Copy {{count}} map",
+    "copyMaps_other": "Copy {{count}} maps"
   },
   "copyNote": {
     "playersDownloadEachMapThe": "Players download each map the first time it plays. Big collections download slowly unless the server has Fast downloads (Rotation & extras, Fast downloads)."
@@ -65,5 +66,8 @@
     "objectives": "Objectives",
     "surf": "Surf",
     "other": "Other"
+  },
+  "busy": {
+    "copyingMap": "Copying {{map}}…"
   }
 }

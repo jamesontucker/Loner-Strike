@@ -86,7 +86,7 @@ export function Hltv({ server }: { server: ServerInfo }) {
 
   const load = async () => {
     const r = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/hltv`).catch(() => null);
-    if (!r || !r.settings) return setFailed(r?.error || tr("hltv:hltv.couldntReachTheApp"));
+    if (!r || !r.settings) return setFailed(r?.error || tr("hltv:post.couldntReachTheApp"));
     setFailed("");
     setSt(r);
     if (!dirty.current) {
@@ -235,8 +235,8 @@ export function Hltv({ server }: { server: ServerInfo }) {
           ) : running ? (
             <>
               <dl className="hltv-facts">
-                <Fact label={tr("hltv:hltv.watching")}>{st.spectators === null ? tr("hltv:hltv.notKnownYet") : tr("hltv:hltv.of", { spectators: st.spectators, value: st.slots ?? saved.max_spectators })}</Fact>
-                <Fact label={tr("hltv:hltv.game")}>{st.connected ? tr("hltv:hltv.followingTheMatchBehind", { toLowerCase: delayText(saved.delay).toLowerCase() }) : tr("hltv:hltv.connectingToTheServer")}</Fact>
+                <Fact label={tr("hltv:hltv.watching")}>{st.spectators === null ? tr("hltv:hltv.notKnownYet") : tr("hltv:hltv.of", { spectators: st.spectators, slots: st.slots ?? saved.max_spectators })}</Fact>
+                <Fact label={tr("hltv:hltv.game")}>{st.connected ? tr("hltv:hltv.followingTheMatchBehind", { delay: delayText(saved.delay).toLowerCase() }) : tr("hltv:hltv.connectingToTheServer")}</Fact>
                 <Fact label={tr("hltv:hltv.recording")}>{st.recording ?? (saved.record ? tr("hltv:hltv.startsWithTheNextMap") : tr("hltv:hltv.off"))}</Fact>
               </dl>
               <Addresses st={st} />
@@ -256,7 +256,7 @@ export function Hltv({ server }: { server: ServerInfo }) {
                   <BusyButton className="btn danger" busy={busy(key("act:stop"))} disabled={acting} label={tr("hltv:hltv.stopHltv")} busyLabel={tr("hltv:hltv.stopping")} onClick={() => act("stop")} />
                 </>
               ) : (
-                st.state !== "starting" && <BusyButton className="btn primary" busy={busy(key("act:start"))} disabled={acting || !st.available} label={tr("hltv:hltv.startHltv")} busyLabel={tr("hltv:hltv.starting2")} onClick={() => act("start")} />
+                st.state !== "starting" && <BusyButton className="btn primary" busy={busy(key("act:start"))} disabled={acting || !st.available} label={tr("hltv:hltv.startHltv")} busyLabel={tr("hltv:hltv.startingBusy")} onClick={() => act("start")} />
               )}
             </div>
           )}
@@ -436,7 +436,7 @@ function Demos({ server, st, reload, ask }: { server: ServerInfo; st: Status; re
                     ) : (
                       <a className="btn" href={`/api/servers/${encodeURIComponent(server.id)}/hltv/demos/${encodeURIComponent(d.name)}`} download={d.name}>{tr("hltv:demos.download")}</a>
                     )}
-                    {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(d))} disabled={live} label={tr("hltv:demos.delete")} busyLabel={tr("hltv:demos.deleting2")} onClick={() => remove(d)} />}
+                    {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(d))} disabled={live} label={tr("hltv:demos.delete")} busyLabel={tr("hltv:demos.deletingBusy")} onClick={() => remove(d)} />}
                   </div>
                 </li>
               );

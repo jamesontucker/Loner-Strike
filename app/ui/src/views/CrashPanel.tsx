@@ -67,7 +67,7 @@ export function CrashBadge({ id, inline }: { id: string; inline?: boolean }) {
     return () => window.clearInterval(t);
   }, [load]);
   if (!s || (!s.last24h && !s.warnings)) return null;
-  const parts = [s.last24h ? `${s.last24h} crash${s.last24h === 1 ? "" : "es"} in 24 h` : "", s.warnings ? tr("servers:crashBadge.crashProneModule") : ""].filter(Boolean);
+  const parts = [s.last24h ? tr("servers:crashBadge.crashes", { count: s.last24h }) : "", s.warnings ? tr("servers:crashBadge.crashProneModule") : ""].filter(Boolean);
   return (
     <span className={`live off-line crash-badge${inline ? " inline" : ""}`} title={tr("servers:crashBadge.seeHealthForTheDetails")}>
       {parts.join(" · ")}
@@ -105,7 +105,7 @@ function CrashRow({ server, c }: { server: string; c: Crash }) {
           <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? tr("servers:crashRow.hide") : tr("servers:crashRow.details")}
           </button>
-          <button type="button" className="btn small" onClick={async () => toast((await copyText(crashText(server, c))) ? tr("servers:crashRow.copied") : tr("servers:crashRow.couldntCopyIt"), false)}>
+          <button type="button" className="btn small" onClick={async () => toast((await copyText(crashText(server, c))) ? tr("servers:crashRow.copied") : tr("servers:console.couldntCopyIt"), false)}>
             {tr("servers:crashRow.copy")}
           </button>
         </div>
@@ -134,7 +134,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
       }
     } catch (e) {
       const status = (e as { status?: number })?.status;
-      setError(status === 404 || status === 403 ? tr("servers:crashPanel.thisCopyOfLonerStrike") : tr("servers:crashPanel.couldntReachTheApp"));
+      setError(status === 404 || status === 403 ? tr("servers:crashPanel.thisCopyOfLonerStrike") : tr("servers:post.couldntReachTheApp"));
     } finally {
       setLoading(false);
     }
@@ -146,7 +146,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
   const alerts = async (on: boolean) => {
     setSaving(true);
     try {
-      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/alerts`, { discord: on }).catch((): Report => ({ error: tr("servers:crashPanel.couldntReachTheApp") }) as Report);
+      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/alerts`, { discord: on }).catch((): Report => ({ error: tr("servers:post.couldntReachTheApp") }) as Report);
       if (v.error) return toast(serverText({ ...v }), true);
       setR(v);
       toast(on ? tr("servers:crashPanel.newCrashesWillBePosted") : tr("servers:crashPanel.crashesWontBePostedTo"));
@@ -160,7 +160,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
   const link = async (url: string | null) => {
     setLinking(true);
     try {
-      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/discord`, { url }).catch((): Report => ({ error: tr("servers:crashPanel.couldntReachTheApp") }) as Report);
+      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/discord`, { url }).catch((): Report => ({ error: tr("servers:post.couldntReachTheApp") }) as Report);
       if (v.error) return toast(serverText({ ...v }), true);
       setR(v);
       setHook("");
@@ -177,7 +177,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
         <h3>{tr("servers:crashPanel.crashes")}</h3>
         <span className="row">
           <DocsLink to="crashes" what={tr("servers:crashPanel.crashTracking")} />
-          <BusyButton className="btn small" busy={loading && !!r} label={tr("servers:crashPanel.checkAgain")} busyLabel={tr("servers:crashPanel.checking")} onClick={() => void load(true)} />
+          <BusyButton className="btn small" busy={loading && !!r} label={tr("servers:crashPanel.checkAgain")} busyLabel={tr("servers:state.checking")} onClick={() => void load(true)} />
         </span>
       </div>
       {error && <p className="err-text small-note">{error}</p>}
@@ -199,7 +199,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
           <p className="muted small-note">
             {r.total === 0
               ? tr("servers:crashPanel.noCrashesRecorded")
-              : tr(r.capture === "bot brain's crash log" ? "servers:crashPanel.inLast24hBrain" : "servers:crashPanel.inLast24h", { last24h: r.last24h, total: r.total })}
+              : tr(r.capture === "bot brain's crash log" ? "servers:crashPanel.inLast24hBrain" : "servers:crashPanel.inLast24h", { recent: r.last24h, total: r.total })}
           </p>
           {shown.length > 0 && (
             <ul className="upkeep crash-list">
@@ -227,7 +227,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
             {saving ? (
               <span className="muted small-note">
                 <span className="spinner" aria-hidden="true" />
-                {tr("servers:crashPanel.saving")}
+                {tr("servers:updates.saving")}
               </span>
             ) : (
               <Switch on={r.alerts.discord} label={tr("servers:crashPanel.postCrashesToDiscord")} disabled={!r.alerts.discordLinked && !r.alerts.discord} onChange={(v) => void alerts(v)} />
@@ -237,7 +237,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
             (r.alerts.discordLinked ? (
               <div className="row">
                 <span className="muted small-note">{tr("servers:crashPanel.aDiscordChannelIsLinked")}</span>
-                <BusyButton className="btn small" busy={linking} label={tr("servers:crashPanel.unlink")} busyLabel={tr("servers:crashPanel.saving")} onClick={() => void link(null)} />
+                <BusyButton className="btn small" busy={linking} label={tr("servers:crashPanel.unlink")} busyLabel={tr("servers:updates.saving")} onClick={() => void link(null)} />
               </div>
             ) : (
               <div className="stack-tight">
@@ -254,7 +254,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
                     value={hook}
                     onChange={(e) => setHook(e.target.value)}
                   />
-                  <BusyButton className="btn small" busy={linking} disabled={!hook.trim()} label={tr("servers:crashPanel.link")} busyLabel={tr("servers:crashPanel.saving")} onClick={() => void link(hook)} />
+                  <BusyButton className="btn small" busy={linking} disabled={!hook.trim()} label={tr("servers:crashPanel.link")} busyLabel={tr("servers:updates.saving")} onClick={() => void link(hook)} />
                 </div>
               </div>
             ))}

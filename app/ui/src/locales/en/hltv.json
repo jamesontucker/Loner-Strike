@@ -3,7 +3,6 @@
     "couldntReachTheApp": "Couldn't reach the app."
   },
   "hltv": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "savedRestartHltvToUse": "Saved. Restart HLTV to use the new settings.",
     "saved": "Saved",
     "savingHltvSettingsFor": "Saving HLTV settings for {{name}}…",
@@ -31,9 +30,9 @@
     "hltvIsOffTurnIt": "HLTV is off. Turn it on above and it starts and stops with the server.",
     "watching": "Watching",
     "notKnownYet": "Not known yet",
-    "of": "{{spectators}} of {{value}}",
+    "of": "{{spectators}} of {{slots}}",
     "game": "Game",
-    "followingTheMatchBehind": "Following the match, {{toLowerCase}} behind",
+    "followingTheMatchBehind": "Following the match, {{delay}} behind",
     "connectingToTheServer": "Connecting to the server…",
     "recording": "Recording",
     "startsWithTheNextMap": "Starts with the next map",
@@ -44,7 +43,6 @@
     "stopHltv": "Stop HLTV",
     "stopping": "Stopping…",
     "startHltv": "Start HLTV",
-    "starting2": "Starting…",
     "settings": "Settings",
     "name": "Name",
     "shownOnTheScoreboardAnd": "Shown on the scoreboard and in the server browser.",
@@ -71,7 +69,8 @@
     "turningOffHltv": "Turning off HLTV on {{name}}…",
     "stoppingHltv": "Stopping HLTV on {{name}}…",
     "restartingHltv": "Restarting HLTV on {{name}}…",
-    "startingHltvOn": "Starting HLTV on {{name}}…"
+    "startingHltvOn": "Starting HLTV on {{name}}…",
+    "startingBusy": "Starting…"
   },
   "addresses": {
     "copied": "Copied",
@@ -107,9 +106,9 @@
     "show": "Show",
     "download": "Download",
     "delete": "Delete",
-    "deleting2": "Deleting…",
     "copyToMyGamePuts": "Copy to my game puts a demo in your game's folder. Then type viewdemo followed by its name in the console.",
-    "toWatchOnePutIt": "To watch one, put it in your game's {{game}} folder and type viewdemo followed by its name in the console."
+    "toWatchOnePutIt": "To watch one, put it in your game's {{game}} folder and type viewdemo followed by its name in the console.",
+    "deletingBusy": "Deleting…"
   },
   "wholeNumber": "{{what}}: a whole number from {{min}} to {{max}}.",
   "delayText": {

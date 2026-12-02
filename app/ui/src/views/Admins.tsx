@@ -186,8 +186,8 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
     if (!draft) return;
     const ok = await send("/api/admins/person", { ...draft, id: draft.id.trim(), expires: draft.expires || null }, tr("admins:admins.savedTakesEffectRightAway"));
     if (ok) setDraft(null);
-  }, `Saving ${draft?.name || draft?.id.trim() || "them"}…`);
-  const remove = async (p: Person) => (await ask(tr("admins:admins.takeOffTheList", { value: p.name || p.id }), { ok: tr("admins:admins.remove"), danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, tr("admins:admins.removed")), `Removing ${p.name || p.id}…`);
+  }, draft?.name || draft?.id.trim() ? tr("admins:busy.saving", { player: draft?.name || draft?.id.trim() }) : tr("admins:busy.savingThem"));
+  const remove = async (p: Person) => (await ask(tr("admins:admins.takeOffTheList", { player: p.name || p.id }), { ok: tr("admins:admins.remove"), danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, tr("admins:admins.removed")), `Removing ${p.name || p.id}…`);
   const settings = (change: (s: RoleSettings) => RoleSettings, done?: string) =>
     queue({ donate: d.donate, perks: d.perks, abilities: d.abilities }, change, (full) => send("/api/admins/settings", full, done));
   // each control is off while its own change is saving; different ones still queue up
@@ -215,7 +215,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
       </div>
       {tab === "people" && (
       <div>
-        <SectionHead title={tr("admins:admins.adminsVips")} note={tr("admins:admins.givePeopleAdminPowersOr")}>
+        <SectionHead title={tr("admins:tabs.adminsVips")} note={tr("admins:admins.givePeopleAdminPowersOr")}>
           <button className="btn primary" onClick={() => openDraft({ ...EMPTY })}>{tr("admins:admins.addSomeone")}</button>
         </SectionHead>
         <ShareList list="admins" onShared={load} />
@@ -241,7 +241,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
                     busy={busy(`extend:${p.id}`)}
                     label={tr("admins:admins.n30Days")}
                     busyLabel={tr("admins:admins.saving")}
-                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, "30 more days"), tr("admins:admins.adding30DaysFor", { value: p.name || p.id }))}
+                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, "30 more days"), tr("admins:admins.adding30DaysFor", { player: p.name || p.id }))}
                   />
                 )}
                 <button className="btn" onClick={() => openDraft({ id: p.id, name: p.name, role: p.role, expires: p.expires ?? "", note: p.note, was: p.id })}>{tr("admins:admins.edit")}</button>
@@ -259,7 +259,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
 
       {tab === "abilities" && (
       <div>
-        <SectionHead title={tr("admins:admins.whatEachRoleGets")} note={tr("admins:admins.tickTheAbilitiesEachRole")} />
+        <SectionHead title={tr("admins:tabs.whatEachRoleGets")} note={tr("admins:admins.tickTheAbilitiesEachRole")} />
         <div className="ability-wrap">
           <table className="ability-grid">
             <thead>
@@ -328,7 +328,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
 
       {tab === "vip" && (
       <div>
-        <SectionHead title={tr("admins:admins.vipDonations")} note={tr("admins:admins.whatSpawnGearGivesAnd")} />
+        <SectionHead title={tr("admins:tabs.vipDonations")} note={tr("admins:admins.whatSpawnGearGivesAnd")} />
         <div className="panel vip-note">
           <p>
             <Trans t={tr} k="admins:admins.lonerStrikeDoesntTakePayments" components={{ b: <b /> }} />
@@ -391,7 +391,7 @@ function Editor({ draft, setDraft, today, onSave, saving }: { draft: Draft; setD
   }, [draft.was]);
   return (
     <div className="panel editor" ref={box}>
-      <h3>{draft.was ? tr("admins:editor.edit", { value: draft.name || draft.was }) : tr("admins:editor.addSomeone")}</h3>
+      <h3>{draft.was ? tr("admins:editor.edit", { player: draft.name || draft.was }) : tr("admins:editor.addSomeone")}</h3>
       <div className="editor-grid">
         <label className="field">
           <span>{tr("admins:editor.steamid")}<Info text={tr("admins:editor.aSteamAccountsPermanentId")} /></span>
@@ -422,20 +422,20 @@ function Editor({ draft, setDraft, today, onSave, saving }: { draft: Draft; setD
             <button type="button" aria-pressed={!draft.expires} onClick={() => set({ expires: "" })}>{tr("admins:editor.forGood")}</button>
             {[7, 30, 90, 365].map((n) => (
               <button key={n} type="button" aria-pressed={draft.expires === addDays(today, n)} onClick={() => set({ expires: addDays(today, n) })}>
-                {n === 365 ? tr("admins:editor.n1Year") : tr("admins:editor.days", { n })}
+                {n === 365 ? tr("admins:editor.n1Year") : tr("admins:editor.days", { count: n })}
               </button>
             ))}
           </div>
           <input type="date" className="search date" value={draft.expires} min={today} onChange={(e) => set({ expires: e.target.value })} aria-label={tr("admins:editor.lastDay")} />
         </div>
-        <small>{draft.expires ? tr("admins:editor.untilTheEndOf", { niceDate: niceDate(draft.expires, today) }) : tr("admins:editor.noEndDate")}</small>
+        <small>{draft.expires ? tr("admins:editor.untilTheEndOf", { date: niceDate(draft.expires, today) }) : tr("admins:editor.noEndDate")}</small>
       </div>
       <label className="field">
         <span>{tr("admins:editor.note")}<Info text={tr("admins:editor.onlyForYouToRemember")} /></span>
         <input className="search" placeholder={tr("admins:editor.likeDonated5OnKo")} value={draft.note} maxLength={120} onChange={(e) => set({ note: e.target.value })} />
       </label>
       <div className="row">
-        <BusyButton className="btn primary" busy={saving} disabled={!validId} label={tr("admins:editor.save")} busyLabel={tr("admins:editor.saving")} onClick={onSave} />
+        <BusyButton className="btn primary" busy={saving} disabled={!validId} label={tr("admins:editor.save")} busyLabel={tr("admins:admins.saving")} onClick={onSave} />
         <button className="btn" onClick={() => setDraft(null)}>{tr("admins:editor.cancel")}</button>
       </div>
     </div>
@@ -465,7 +465,7 @@ function useModList() {
         // the Players page's menus read the same list
         if ("people" in r && r.people) setAdminList(r as Data);
       })
-      .catch((e) => !isAbort(e) && oops(tr("admins:useModList.couldntReachTheApp")));
+      .catch((e) => !isAbort(e) && oops(tr("admins:admins.couldntReachTheApp")));
   }, [shared, toast]);
   useEffect(() => {
     void load();
@@ -473,12 +473,12 @@ function useModList() {
   /** Posts a change. Your own list comes back with the answer; a shared server's owner only says it worked. */
   const send = async (path: string, body: unknown, done?: string) => {
     const r = await postJson<Data | { ok?: boolean; error?: string }>(path, body).catch(() => null);
-    if (!r) return toast(tr("admins:useModList.couldntReachTheApp"), true), false;
+    if (!r) return toast(tr("admins:admins.couldntReachTheApp"), true), false;
     if ("people" in r) {
       setD({ bans: r.bans, seen: r.seen, people: r.people, today: r.today });
       setAdminList(r);
     } else if (r.ok && !r.error) void load();
-    else return toast(r.error || tr("admins:useModList.couldntSaveThatTryAgain"), true), false;
+    else return toast(r.error || tr("admins:admins.couldntSaveThatTryAgain"), true), false;
     if (done) toast(done);
     return true;
   };
@@ -500,12 +500,13 @@ function useBanAsk(send: (path: string, body: unknown, done?: string) => Promise
   const { act } = useAdminActions();
   return async (id: string, minutes: number, name?: string, after?: () => void) => {
     const label = BAN_TIMES().find((t) => t[0] === minutes)?.[1].toLowerCase();
-    const what = minutes ? (label ? tr("admins:useBanAsk.forTime", { time: label }) : tr("admins:useBanAsk.forMinutes", { count: minutes })) : tr("admins:useBanAsk.forGood");
+    const player = name || id;
+    const question = minutes ? (label ? tr("admins:useBanAsk.banForTime", { player, time: label }) : tr("admins:useBanAsk.banForMinutes", { player, count: minutes })) : tr("admins:useBanAsk.banForGood", { player });
     const timed = minutes ? tr("admins:useBanAsk.aTimedBanAlsoEnds") : "";
-    if (!(await ask(tr("admins:useBanAsk.banTheyreKickedIfTheyre", { value: name || id, what, timed }), { ok: tr("admins:useBanAsk.ban"), danger: true }))) return;
+    if (!(await ask(question + timed, { ok: tr("admins:useBanAsk.ban"), danger: true }))) return;
     await act(`ban:${id.trim()}`, async () => {
       if (await send("/api/admins/ban", { id: id.trim(), minutes }, tr("admins:useBanAsk.banned"))) after?.();
-    }, `Banning ${name || id.trim()}…`);
+    }, tr("admins:busy.banning", { player: name || id.trim() }));
   };
 }
 
@@ -554,7 +555,7 @@ export function BanList() {
                   busy={busy(`unban:${b.value}`)}
                   label={tr("admins:banList.unban")}
                   busyLabel={tr("admins:banList.unbanning")}
-                  onClick={async () => (await ask(tr("admins:banList.unban2", { value: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), `Unbanning ${who?.name || b.value}…`)}
+                  onClick={async () => (await ask(tr("admins:banList.unban2", { player: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), `Unbanning ${who?.name || b.value}…`)}
                 />
               )}
             </li>
@@ -598,7 +599,7 @@ export function PlayerHistory() {
       "/api/admins/person",
       { id: pl.steamid, name: existing?.name || pl.name, role: r, expires: days ? addDays(d.today, days) : null, note: existing?.note ?? "", was: existing?.id },
       r === "vip" ? (days ? tr("admins:vip.forDays", { name: pl.name, days }) : tr("admins:vip.now", { name: pl.name })) : r === "admin" ? tr("admins:vip.nowAdmin", { name: pl.name }) : tr("admins:vip.nowRole", { name: pl.name, role: roleName(r).toLowerCase() }),
-    ), `Giving ${pl.name} a role…`);
+    ), tr("admins:busy.givingRole", { player: pl.name }));
   };
 
   // who's playing now first, then everyone who's been here
@@ -633,7 +634,7 @@ export function PlayerHistory() {
                   <span className="person-sub">
                     <span className="mono">{pl.id}</span>
                     {pl.last ? tr(pl.online ? "admins:playerHistory.joined" : "admins:playerHistory.lastSeen", { ago: ago(pl.last), count: pl.visits }) : ""}
-                    {pl.aka.length > 0 && tr("admins:playerHistory.also", { join: pl.aka.slice(0, 3).join(", ") })}
+                    {pl.aka.length > 0 && tr("admins:playerHistory.also", { names: pl.aka.slice(0, 3).join(", ") })}
                   </span>
                 </div>
                 <div className="row">
@@ -643,7 +644,7 @@ export function PlayerHistory() {
                       value=""
                       disabled={busy(`grant:${pl.id}`)}
                       aria-busy={busy(`grant:${pl.id}`)}
-                      aria-label={`Give ${pl.name} a role`}
+                      aria-label={tr("admins:busy.giveRole", { player: pl.name })}
                       onChange={(e) => {
                         const g = GIVE().find((x) => x.key === e.target.value);
                         if (g) grant({ steamid: pl.id, name: pl.name }, g.role, g.days);
@@ -658,7 +659,7 @@ export function PlayerHistory() {
                       className="btn danger"
                       busy={busy(`ban:${pl.id}`)}
                       label={role === "moderator" ? tr("admins:playerHistory.banForAWeek") : tr("admins:playerHistory.ban")}
-                      busyLabel={tr("admins:playerHistory.banning")}
+                      busyLabel={tr("admins:banList.banning")}
                       onClick={() => ban(pl.id, role === "moderator" ? 10080 : 0, pl.name)}
                     />
                   )}

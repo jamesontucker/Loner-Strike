@@ -40,7 +40,7 @@ const STARTER = ["fuck", "fucking", "shit", "bitch", "cunt", "asshole", "bastard
 
 type Tab = "stats" | "matches" | "chat" | "reports" | "mod" | "bans" | "history";
 const MOD_TABS = (): [Tab, string][] => ([["reports", tr("moderation:modTabs.reports")], ["chat", tr("moderation:modTabs.chatLog")], ["mod", tr("moderation:modTabs.mutesFilter")], ["bans", tr("moderation:modTabs.bans")], ["history", tr("moderation:modTabs.playerHistory")]]);
-const STAT_TABS = (): [Tab, string][] => ([["stats", tr("moderation:statTabs.statsRanks")], ["matches", "5v5 matches"]]);
+const STAT_TABS = (): [Tab, string][] => ([["stats", tr("moderation:statsTab.statsRanks")], ["matches", "5v5 matches"]]);
 /** Which part of the page: a server's Moderation or Stats tab, or both (your own game). */
 export type CommunityPart = "moderation" | "stats" | "all";
 const HEAD = (): Record<CommunityPart, [string, string]> => ({
@@ -80,8 +80,8 @@ const activeGags = (d: Data, now: number) => d.gags.filter((g) => !g.until || g.
 function left(until: number, now: number) {
   if (!until) return tr("moderation:left.untilRemoved");
   const m = Math.max(1, Math.ceil((until - now) / 60));
-  if (m < 60) return tr("moderation:timeLeft.min", { m });
-  if (m < 1440 * 2) return tr("moderation:timeLeft.hMin", { h: Math.floor(m / 60), m: m % 60 });
+  if (m < 60) return tr("moderation:timeLeft.min", { minutes: m });
+  if (m < 1440 * 2) return tr("moderation:timeLeft.hMin", { hours: Math.floor(m / 60), minutes: m % 60 });
   return tr("moderation:timeLeft.days", { count: Math.round(m / 1440) });
 }
 
@@ -140,7 +140,7 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
   const reload = useCallback(() => {
     getJson<Data | Err>("/api/community")
       .then((r) => (failed(r) ? setError(r.error) : (setD(r), setError(""))))
-      .catch((e) => !isAbort(e) && setError(tr("moderation:community.couldntReachTheApp")));
+      .catch((e) => !isAbort(e) && setError(tr("moderation:get.couldntReachTheApp")));
   }, []);
 
   useEffect(() => {
@@ -223,7 +223,7 @@ function useSettings(d: Data, setD: SetData) {
       setD(r);
       if (done) toast(done);
       ok = true;
-    }, SAVING()[Object.keys(s)[0] as keyof Settings] ?? tr("moderation:useSettings.saving"));
+    }, SAVING()[Object.keys(s)[0] as keyof Settings] ?? tr("moderation:modTab.saving"));
     return ok;
   };
 }
@@ -237,12 +237,12 @@ function useBan() {
     if (!STEAMID.test(id)) return toast(tr("moderation:useBan.onlyPlayersWithASteamid"), true);
     const mod = sharedRole() === "moderator";
     const lift = isSharedId(targetKey()) ? tr("moderation:useBan.anAdminOrTheOwner") : tr("moderation:useBan.youCanLiftItUnder");
-    if (!(await ask(tr(mod ? "moderation:useBan.banWeek" : "moderation:useBan.banGood", { who: name || id, after: mod ? tr("moderation:useBan.aTimedBanAlsoEnds") : lift }), { ok: tr("moderation:useBan.ban"), danger: true }))) return;
+    if (!(await ask(tr(mod ? "moderation:useBan.banWeek" : "moderation:useBan.banGood", { player: name || id, note: mod ? tr("moderation:useBan.aTimedBanAlsoEnds") : lift }), { ok: tr("moderation:useBan.ban"), danger: true }))) return;
     await run(ck(`ban:${id}`), async () => {
       const r = await postJson<{ error?: string }>("/api/admins/ban", { id, minutes: mod ? 10080 : 0 }).catch(() => OFFLINE);
       if (failed(r)) toast(serverText({ ...r }), true);
-      else toast(tr("moderation:useBan.isBanned", { value: name || id }));
-    }, tr("moderation:useBan.banning", { value: name || id }));
+      else toast(tr("moderation:useBan.isBanned", { player: name || id }));
+    }, tr("moderation:useBan.banning", { player: name || id }));
   };
 }
 
@@ -398,8 +398,8 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
             </div>
           )}
           <p className="muted small-note">
-            {s.updated ? tr("moderation:statsTab.updated", { clockTime: clockTime(s.updated) }) : ""}
-            {s.players.length} {s.players.length === 1 ? "player" : "players"}
+            {s.updated ? tr("moderation:statsTab.updated", { time: clockTime(s.updated) }) : ""}
+            {tr("moderation:statsTab.players", { count: s.players.length })}
             {s.bots_hidden ? tr("moderation:statsTab.botsLeftOut", { count: s.bots_hidden }) : ""}.
             {s.rank_by === 0 ? tr("moderation:statsTab.ranksGoByPlayerName") : ""}
           </p>
@@ -450,7 +450,7 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
       )}
       <p className="muted small-note">
         <span className="mono">{p.auth}</span>
-        {muted ? tr("moderation:statDetail.muted", { left: left(muted.until, now) }) : ""}
+        {muted ? tr("moderation:chatTab.muted", { left: left(muted.until, now) }) : ""}
       </p>
       {p.steam && (
         <div className="row">
@@ -649,14 +649,14 @@ function ReportsTab({ d, setD, reload, showChat }: { d: Data; setD: SetData; rel
                   {open === key && STEAMID.test(r.about_id) && (
                     <div className="row cm-report-actions">
                       <MuteControl steamid={r.about_id} name={r.about} onDone={setD} />
-                      <BanButton id={r.about_id} name={r.about} label={`Ban ${r.about}`} />
+                      <BanButton id={r.about_id} name={r.about} label={tr("moderation:labels.banPlayer", { player: r.about })} />
                     </div>
                   )}
                 </div>
                 <div className="row cm-report-buttons">
                   <button className="btn" onClick={() => showChat(STEAMID.test(r.about_id) ? r.about_id : r.about)}>{tr("moderation:reportsTab.theirChat")}</button>
                   {STEAMID.test(r.about_id) && <button className="btn" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>{tr("moderation:reportsTab.muteOrBan")}</button>}
-                  <BusyButton busy={busy(reportKey(r))} label={r.done ? tr("moderation:reportsTab.reopen") : tr("moderation:reportsTab.markHandled")} busyLabel={tr("moderation:reportsTab.saving")} onClick={() => act(r.done ? "open" : "done", r)} />
+                  <BusyButton busy={busy(reportKey(r))} label={r.done ? tr("moderation:reportsTab.reopen") : tr("moderation:reportsTab.markHandled")} busyLabel={tr("moderation:modTab.saving")} onClick={() => act(r.done ? "open" : "done", r)} />
                 </div>
               </li>
             );
@@ -696,19 +696,19 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
   useEffect(() => () => onDirty(false), [onDirty]);
 
   const unmute = async (g: Gag) => {
-    if (!(await ask(tr("moderation:modTab.unmute", { value: g.name || g.id }), { ok: tr("moderation:modTab.unmute2") }))) return;
+    if (!(await ask(tr("moderation:modTab.unmute", { player: g.name || g.id }), { ok: tr("moderation:modTab.unmute2") }))) return;
     await run(ck(`unmute:${g.id}`), async () => {
       const r = await postJson<Data | Err>("/api/community/ungag", { id: g.id }).catch(() => OFFLINE);
       if (failed(r)) return toast(serverText({ ...r }), true);
       setD(r);
-      toast(tr("moderation:modTab.canTalkAgain", { value: g.name || g.id }));
-    }, tr("moderation:modTab.unmuting", { value: g.name || g.id }));
+      toast(tr("moderation:modTab.canTalkAgain", { player: g.name || g.id }));
+    }, tr("moderation:modTab.unmuting", { player: g.name || g.id }));
   };
   const addWord = () => {
     const parts = word.toLowerCase().split(/[\s,]+/).filter(Boolean);
     if (!parts.length) return;
     const bad = parts.find((w) => w.length < 2 || w.length > 31);
-    if (bad) return toast(tr("moderation:modTab.isTooShortOrToo", { bad }), true);
+    if (bad) return toast(tr("moderation:modTab.isTooShortOrToo", { word: bad }), true);
     setDraft([...new Set([...words, ...parts])].sort());
     setWord("");
   };
@@ -731,7 +731,7 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
                   {g.name ? <> · <span className="mono">{g.id}</span></> : null}
                 </span>
               </div>
-              {sharedRole() === "moderator" ? <span className="muted small-note">{tr("moderation:modTab.anAdminOrTheOwner")}</span> : <BusyButton busy={busy(ck(`unmute:${g.id}`))} label={tr("moderation:modTab.unmute2")} busyLabel={tr("moderation:modTab.unmuting2")} onClick={() => unmute(g)} />}
+              {sharedRole() === "moderator" ? <span className="muted small-note">{tr("moderation:modTab.anAdminOrTheOwner")}</span> : <BusyButton busy={busy(ck(`unmute:${g.id}`))} label={tr("moderation:modTab.unmute2")} busyLabel={tr("moderation:modTab.unmutingBusy")} onClick={() => unmute(g)} />}
             </li>
           ))}
           {!gags.length && <li className="empty">{tr("moderation:modTab.nobodyIsMuted")}</li>}
@@ -783,7 +783,7 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
             <div className="chips cm-words" aria-label={tr("moderation:modTab.filteredWords")}>
               {words.map((w) => (
                 sharedRole() === "moderator" ? <span key={w} className="chip">{w}</span> : (
-                <button key={w} className="chip" aria-label={`Remove ${w}`} onClick={() => setDraft(words.filter((x) => x !== w))}>
+                <button key={w} className="chip" aria-label={tr("moderation:labels.removeWord", { word: w })} onClick={() => setDraft(words.filter((x) => x !== w))}>
                   {w}
                   <Glyph d="M6 6l12 12M18 6L6 18" />
                 </button>)

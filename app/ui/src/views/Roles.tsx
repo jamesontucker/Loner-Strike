@@ -15,7 +15,7 @@ import { tr, Trans, serverText } from "../i18n";
 import "./roles.css";
 
 type Answer = { ok?: boolean; error?: string };
-const post = <T extends Answer>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("moderation:post.couldntReachTheApp") }) as T);
+const post = <T extends Answer>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("moderation:get.couldntReachTheApp") }) as T);
 const get = <T extends Answer>(path: string) => getJson<T>(path).catch((): T => ({ error: tr("moderation:get.couldntReachTheApp") }) as T);
 
 const DISCORD = "https://discord.gg/K9eBHVVwZE";
@@ -86,7 +86,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
       const r = await post<Answer & { settings?: RolesSettings }>(`${base}/settings`, { ...now, [k]: v });
       if (r.error) return toast(serverText({ ...r }), true);
       setS((x) => (x ? { ...x, settings: r.settings ?? { ...now, [k]: v } } : x));
-    }, tr("moderation:rolesCard.saving"));
+    }, tr("moderation:modTab.saving"));
   const unclaim = async () => {
     if (
       !(await ask(
@@ -149,7 +149,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
                   <button type="button" className="btn small" onClick={() => void copyCode(s.owner_code!)}>
                     {tr("moderation:rolesCard.copy")}
                   </button>
-                  <span className="muted small-note">{inTime(s.owner_code_expires) ? tr("moderation:rolesCard.worksOnceEnds", { inTime: inTime(s.owner_code_expires) }) : tr("moderation:rolesCard.worksOnceFor10Minutes")}</span>
+                  <span className="muted small-note">{inTime(s.owner_code_expires) ? tr("moderation:rolesCard.worksOnceEnds", { when: inTime(s.owner_code_expires) }) : tr("moderation:rolesCard.worksOnceFor10Minutes")}</span>
                   <BusyButton className="btn small" busy={busy(`roles:${server.id}:code`)} label={tr("moderation:rolesCard.newCode")} busyLabel={tr("moderation:rolesCard.making")} onClick={newCode} />
                 </div>
               ) : (
@@ -291,7 +291,7 @@ export function Applications({ server }: { server: ServerInfo }) {
                     <BusyButton className="btn small danger" busy={busy(`roles:app:${a.id}`)} label={a.state === "active" ? tr("moderation:applications.revoke") : tr("moderation:applications.cancelInvite")} busyLabel={tr("moderation:applications.revoking")} onClick={() => void revoke(a)} />
                   )}
                 </div>
-                {a.state === "invited" && <p className="small-note muted">{left ? tr("moderation:applications.waitingForThemToAccept", { left }) : tr("moderation:applications.waitingForThemToAccept2")}</p>}
+                {a.state === "invited" && <p className="small-note muted">{left ? tr("moderation:applications.waitingForThemToAccept", { when: left }) : tr("moderation:applications.waitingForThemToAccept2")}</p>}
                 {a.state === "approved" && a.invite?.state === "expired" && <p className="small-note muted">{tr("moderation:applications.theirLastInviteRanOut")}</p>}
                 {a.decided_by && <p className="small-note muted">{tr("moderation:applications.decidedBy", { decided_by: a.decided_by })}</p>}
                 {handOver[a.id] && <InviteBox invite={handOver[a.id]} note={tr("moderation:applications.theirDiscordDmsAreClosed")} />}
@@ -349,7 +349,7 @@ export function SupporterVip() {
     return (
       <p className="muted small-note">
         <span className="spinner" aria-hidden="true" />
-        {tr("moderation:supporterVip.reading")}
+        {tr("moderation:rolesCard.reading")}
       </p>
     );
   if (d.error && d.honor === undefined)
@@ -371,10 +371,10 @@ export function SupporterVip() {
         {!d.official && (
           <div className="setting">
             <span className="name">
-              {tr("moderation:supporterVip.honorLonerStrikeSupporters")}
+              {tr("moderation:rolesCard.honorLonerStrikeSupporters")}
               <span className="note">{d.claimed ? tr("moderation:supporterVip.offUnlessYouTurnIt") : tr("moderation:supporterVip.claimTheServerFirstUnder")}</span>
             </span>
-            <Switch on={!!d.honor} onChange={(v) => set({ honor: v })} label={tr("moderation:supporterVip.honorLonerStrikeSupporters")} disabled={b("honor") || !d.claimed} />
+            <Switch on={!!d.honor} onChange={(v) => set({ honor: v })} label={tr("moderation:rolesCard.honorLonerStrikeSupporters")} disabled={b("honor") || !d.claimed} />
           </div>
         )}
         {d.official && <p className="small-note">{tr("moderation:supporterVip.thisIsAnOfficialServer")}</p>}

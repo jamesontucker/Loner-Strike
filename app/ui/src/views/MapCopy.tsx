@@ -41,7 +41,6 @@ export function size(bytes: number) {
   return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Starts a copy and follows it to the end with a toast. Whether it started. */
 function useCopy() {
@@ -74,7 +73,7 @@ function CopyProgress({ stop, stopping }: { stop: () => void; stopping: boolean 
     <div className="stack-tight">
       <JobProgress title={tr("mapCopy:copyProgress.copyingMaps")} onEnd={() => {}} />
       <div className="row">
-        <BusyButton className="btn" busy={stopping} label={tr("mapCopy:copyProgress.stop")} busyLabel={tr("mapCopy:copyProgress.stopping")} onClick={stop} />
+        <BusyButton className="btn" busy={stopping} label={tr("mapCopy:copyProgress.stop")} busyLabel={tr("mapCopy:useCopy.stopping")} onClick={stop} />
         <span className="muted small-note">{tr("mapCopy:copyProgress.mapsAlreadyCopiedStayOn")}</span>
       </div>
     </div>
@@ -92,7 +91,7 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
   const load = () =>
     getJsonAt<{ servers?: ServerChoice[]; error?: string }>(`/api/mapcopy/servers?map=${encodeURIComponent(map)}`, null)
       .then((r) => (r.error ? setError(r.error) : setList(r.servers ?? [])))
-      .catch(() => setError(tr("mapCopy:copyToServers.couldntReachTheApp")));
+      .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -103,7 +102,7 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
     else n.delete(id);
     return n;
   });
-  const start = () => copy(key, [map], [...chosen], `Copying ${map}…`, () => {
+  const start = () => copy(key, [map], [...chosen], tr("mapCopy:busy.copyingMap", { map }), () => {
     setChosen(new Set());
     void load();
   });
@@ -136,7 +135,7 @@ export function CopyToServers({ map, onClose }: { map: string; onClose: () => vo
         <p className="muted small-note">{COPY_NOTE()}</p>
         {(working || running) && <CopyProgress stop={stop} stopping={busy("mapcopy:stop")} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size > 1 ? tr("mapCopy:copyToServers.copyToServers", { size: chosen.size }) : tr("mapCopy:copyToServers.copy")} busyLabel={tr("mapCopy:copyToServers.copying")} onClick={start} />
+          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size > 1 ? tr("mapCopy:copyToServers.copyToServers", { count: chosen.size }) : tr("mapCopy:copyToServers.copy")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={start} />
           <button className="btn" onClick={onClose}>{tr("mapCopy:copyToServers.close")}</button>
         </div>
       </div>
@@ -158,7 +157,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
   const load = () =>
     getJsonAt<{ maps?: LocalMap[]; error?: string }>(`/api/mapcopy/local?server=${encodeURIComponent(server)}`, null)
       .then((r) => (r.error ? setError(r.error) : setMaps(r.maps ?? [])))
-      .catch(() => setError(tr("mapCopy:copyFromGame.couldntReachTheApp")));
+      .catch(() => setError(tr("mapCopy:post.couldntReachTheApp")));
   useEffect(() => {
     void load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -221,7 +220,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
             <div className="row">
               <button className="btn" disabled={locked || !shown.length || allShown} onClick={() => setChosen((c) => new Set([...c, ...shown.map((m) => m.name)]))}>{tr("mapCopy:copyFromGame.selectAll")}</button>
               <button className="btn" disabled={locked || !chosen.size} onClick={() => setChosen(new Set())}>{tr("mapCopy:copyFromGame.clear")}</button>
-              <span className="muted">{chosen.size ? `${plural(chosen.size, "map")}, ${size(total)}` : tr("mapCopy:copyFromGame.noMapsPickedYet")}</span>
+              <span className="muted">{chosen.size ? tr("mapCopy:copyFromGame.pickedSize", { count: chosen.size, size: size(total) }) : tr("mapCopy:copyFromGame.noMapsPickedYet")}</span>
             </div>
             <div className="pick-list" role="group" aria-label={tr("mapCopy:copyFromGame.yourMaps")}>
               {shown.map((m) => (
@@ -242,7 +241,7 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
         <p className="muted small-note">{COPY_NOTE()}</p>
         {locked && <CopyProgress stop={stop} stopping={busy("mapcopy:stop")} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size ? `Copy ${plural(chosen.size, "map")}` : tr("mapCopy:copyFromGame.copy")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={start} />
+          <BusyButton className="btn primary" busy={working} disabled={!chosen.size || running} label={chosen.size ? tr("mapCopy:copyFromGame.copyMaps", { count: chosen.size }) : tr("mapCopy:copyFromGame.copy")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={start} />
           <button className="btn" onClick={onClose}>{tr("mapCopy:copyFromGame.close")}</button>
         </div>
       </div>

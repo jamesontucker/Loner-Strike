@@ -83,16 +83,16 @@ function Glyph({ d }: { d: string }) {
 /** Action keys for this page, per game or server. */
 const xk = (what: string) => `extras:${targetKey()}:${what}`;
 
-const UP = () => (tr("serverExtras:up.m615l6666"));
-const DOWN = () => (tr("serverExtras:down.m69l6666"));
-const CROSS = () => (tr("serverExtras:cross.m66l1212m186l618"));
+const UP = () => ("M6 15l6-6 6 6");
+const DOWN = () => ("M6 9l6 6 6-6");
+const CROSS = () => ("M6 6l12 12M18 6L6 18");
 
 /** Map rotation, chat messages, away and ping kicks, and fast downloads for the game or server being managed. */
 type ExtrasTab = "rotation" | "chat" | "kickers" | "people" | "schedule" | "downloads";
 const EXTRAS_TABS = (): [ExtrasTab, string][] => ([
   ["rotation", tr("serverExtras:extrasTabs.mapRotation")],
   ["chat", tr("serverExtras:extrasTabs.chatMessages")],
-  ["kickers", tr("serverExtras:extrasTabs.awayPing")],
+  ["kickers", tr("serverExtras:kickers.awayPing")],
   ["people", tr("serverExtras:extrasTabs.joinsVotes")],
   ["schedule", tr("serverExtras:extrasTabs.whenItEmpties")],
   ["downloads", tr("serverExtras:extrasTabs.fastDownloads")],
@@ -277,7 +277,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
   }, (scope ? tr("serverExtras:rotation.savingMode", { mode: modeName(scope) }) : tr("serverExtras:rotation.saving")));
   const dropOwn = async () => {
     const back = OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.theMapsMadeForIt") : tr("serverExtras:rotation.theMainRotation");
-    if (!(await ask(tr("serverExtras:rotation.removeSOwnListIt", { modeName: modeName(scope), back }), { ok: tr("serverExtras:rotation.remove"), danger: true }))) return;
+    if (!(await ask(tr("serverExtras:rotation.removeSOwnListIt", { mode: modeName(scope), fallback: back }), { ok: tr("serverExtras:rotation.remove"), danger: true }))) return;
     await run(rotKey("drop"), async () => {
       if (await send("/api/extras/rotation", { mode: scope, maps: [] }, `${modeName(scope)} uses ${back} again.`)) setDraft(null);
     }, tr("serverExtras:rotation.removingSOwnRotation", { modeName: modeName(scope) }));
@@ -325,7 +325,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
         ) : (
           <>
             {!scope && d.rotation.main_error ? (
-              <p className="inline-error" role="alert" data-testid="rot-main-error">{tr("serverExtras:rotation.refreshThePageToTry", { main_error: d.rotation.main_error })}</p>
+              <p className="inline-error" role="alert" data-testid="rot-main-error">{tr("serverExtras:rotation.refreshThePageToTry", { error: d.rotation.main_error })}</p>
             ) : list.length === 0 ? (
               <p className="muted rot-empty">{tr("serverExtras:rotation.noMapsYetAddSome")}</p>
             ) : (
@@ -361,9 +361,9 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
                       {maps.length > 0 && !installed.has(m.toLowerCase()) && <span className="err-text"> {tr("serverExtras:rotation.notInstalled")}</span>}
                     </span>
                     <span className="rot-actions">
-                      <button className="btn icon" aria-label={`Move ${m} up`} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
-                      <button className="btn icon" aria-label={`Move ${m} down`} disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
-                      <button className="btn icon" aria-label={`Remove ${m}`} onClick={() => edit(list.filter((_, j) => j !== i))}><Glyph d={CROSS()} /></button>
+                      <button className="btn icon" aria-label={tr("serverExtras:labels.moveMapUp", { map: m })} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
+                      <button className="btn icon" aria-label={tr("serverExtras:labels.moveMapDown", { map: m })} disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
+                      <button className="btn icon" aria-label={tr("serverExtras:labels.removeMap", { map: m })} onClick={() => edit(list.filter((_, j) => j !== i))}><Glyph d={CROSS()} /></button>
                     </span>
                   </li>
                 ))}
@@ -390,10 +390,10 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
             {missing.length > 0 && (
               <div className="row rot-missing">
                 <p className="err-text">
-                  {missing.length === 1 ? tr("serverExtras:rotation.n1MapInTheList") : tr("serverExtras:rotation.mapsInTheListArent", { count: missing.length })}{tr("serverExtras:rotation.remove2")} {missing.length === 1 ? "it" : "them"} {tr("serverExtras:rotation.beforeSaving")}
+                  {tr("serverExtras:rotation.missing", { count: missing.length })}
                 </p>
                 <button className="btn small" onClick={() => edit(list.filter((m) => installed.has(m.toLowerCase())))}>
-                  {tr("serverExtras:rotation.removeThe")} {missing.length === 1 ? tr("serverExtras:rotation.oneThatIsnt") : tr("serverExtras:rotation.thatArent", { count: missing.length })} {tr("serverExtras:rotation.installed")}
+                  {tr("serverExtras:rotation.removeMissing", { count: missing.length })}
                 </button>
               </div>
             )}
@@ -405,7 +405,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
               {scope && own && <BusyButton className="btn danger push" busy={busy(rotKey("drop"))} disabled={rotBusy} label={OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.useTheMapsMadeFor") : tr("serverExtras:rotation.useTheMainRotation")} busyLabel={tr("serverExtras:rotation.removing")} onClick={dropOwn} />}
             </div>
             <p className="muted small-note">
-              {d.settings.rotation_random ? tr("serverExtras:rotation.withRandomOrderOnThe") : tr("serverExtras:rotation.dragMapsToReorderThem")} {list.length} {list.length === 1 ? "map" : "maps"}{tr("serverExtras:rotation.changesToTheListAre")}
+              {d.settings.rotation_random ? tr("serverExtras:rotation.withRandomOrderOnThe") : tr("serverExtras:rotation.dragMapsToReorderThem")} {tr("serverExtras:rotation.mapCount", { count: list.length })}
             </p>
           </>
         )}
@@ -470,7 +470,7 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
       <SectionHead title={tr("serverExtras:messages.chatMessages")} note={tr("serverExtras:messages.messagesThatShowUpIn")} />
       <ShareList list="messages" onShared={onShared} />
       <div className="settings">
-        <Toggle label={tr("serverExtras:messages.showMessages")} note={ads.messages.length ? `${ads.messages.length} ${ads.messages.length === 1 ? "message" : "messages"}.` : tr("serverExtras:messages.writeSomeBelowFirst")} on={ads.on} set={(v) => saveSettings((cur) => ({ ads: { ...cur.ads, on: v } }))} />
+        <Toggle label={tr("serverExtras:messages.showMessages")} note={ads.messages.length ? tr("serverExtras:messages.count", { count: ads.messages.length }) : tr("serverExtras:messages.writeSomeBelowFirst")} on={ads.on} set={(v) => saveSettings((cur) => ({ ads: { ...cur.ads, on: v } }))} />
         <Toggle
           label={tr("serverExtras:messages.mentionLonerStrike")}
           note={tr("serverExtras:messages.every20MinutesWhileOther")}
@@ -481,7 +481,7 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
           <span className="name"><Trans t={tr} k="serverExtras:messages.howOftenOneMessageEach" components={{ span: <span className="note" /> }} /></span>
           <div className="seg" role="group" aria-label={tr("serverExtras:messages.howOften")}>
             {MINUTES.map((m) => (
-              <button key={m} type="button" aria-pressed={ads.minutes === m} disabled={busy(xk("ads:minutes"))} onClick={() => pick("minutes", { minutes: m }, tr("serverExtras:messages.savingHowOftenMessagesShow"))}>{tr("serverExtras:messages.min", { m })}</button>
+              <button key={m} type="button" aria-pressed={ads.minutes === m} disabled={busy(xk("ads:minutes"))} onClick={() => pick("minutes", { minutes: m }, tr("serverExtras:messages.savingHowOftenMessagesShow"))}>{tr("serverExtras:messages.min", { minutes: m })}</button>
             ))}
           </div>
         </div>
@@ -518,17 +518,17 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
                 maxLength={150}
                 value={m.text}
                 placeholder={tr("serverExtras:messages.yourMessage")}
-                aria-label={`Message ${i + 1}`}
+                aria-label={tr("serverExtras:labels.message", { number: i + 1 })}
                 onFocus={() => setFocus(i)}
                 onChange={(e) => setMsg(i, { text: e.target.value })}
               />
               <div className="ad-tools">
-                <select value={m.color} aria-label={tr("serverExtras:messages.colorOfMessage", { value: i + 1 })} onChange={(e) => setMsg(i, { color: e.target.value as Color })}>
+                <select value={m.color} aria-label={tr("serverExtras:messages.colorOfMessage", { number: i + 1 })} onChange={(e) => setMsg(i, { color: e.target.value as Color })}>
                   {COLORS().map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
-                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageUp", { value: i + 1 })} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
-                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageDown", { value: i + 1 })} disabled={i === cur.messages.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
-                <button className="btn icon" aria-label={tr("serverExtras:messages.removeMessage", { value: i + 1 })} onClick={() => set({ messages: cur.messages.filter((_, j) => j !== i) })}><Glyph d={CROSS()} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageUp", { number: i + 1 })} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageDown", { number: i + 1 })} disabled={i === cur.messages.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.removeMessage", { number: i + 1 })} onClick={() => set({ messages: cur.messages.filter((_, j) => j !== i) })}><Glyph d={CROSS()} /></button>
               </div>
             </li>
           ))}
@@ -540,7 +540,7 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
           <span>{tr("serverExtras:messages.fillIns")}</span>
           <div className="chips">
             {PLACEHOLDERS().map(([k, label]) => (
-              <button key={k} className="chip" title={tr("serverExtras:messages.fillsIn", { label })} onClick={() => insert(k)}>{k}</button>
+              <button key={k} className="chip" title={tr("serverExtras:messages.fillsIn", { field: label })} onClick={() => insert(k)}>{k}</button>
             ))}
           </div>
           <small>{ON_THIS_COMPUTER ? tr("serverExtras:messages.click") : tr("serverExtras:messages.tap")} {tr("serverExtras:messages.oneToAddItTo")}</small>
@@ -769,7 +769,7 @@ function DailyRestartSection({ sched, send, panel }: { sched: NonNullable<Data["
   const servers = useServers().data?.servers;
   const remote = !!open && !!servers?.find((x) => x.id === open)?.host;
   const saveRestart = (on: boolean, t = at) =>
-    send("/api/extras/schedule", { on, time: t }, on ? tr("serverExtras:dailyRestartSection.theServerRestartsEveryDay", { t }) : tr("serverExtras:dailyRestartSection.dailyRestartIsOff")).then((ok) => ok && setTime(null));
+    send("/api/extras/schedule", { on, time: t }, on ? tr("serverExtras:dailyRestartSection.theServerRestartsEveryDay", { time: t }) : tr("serverExtras:dailyRestartSection.dailyRestartIsOff")).then((ok) => ok && setTime(null));
   const Box = panel ? "div" : "section";
   return (
     <Box className={panel ? "panel" : undefined}>
@@ -796,7 +796,7 @@ function DailyRestartSection({ sched, send, panel }: { sched: NonNullable<Data["
               busy={busy(xk("schedule:time"))}
               disabled={time === null || time === sched.time || !/^\d{2}:\d{2}$/.test(at)}
               label={tr("serverExtras:dailyRestartSection.saveTime")}
-              busyLabel={tr("serverExtras:dailyRestartSection.saving")}
+              busyLabel={tr("serverExtras:messages.saving")}
               onClick={() => run(xk("schedule:time"), () => saveRestart(sched.on, at), tr("serverExtras:dailyRestartSection.savingTheRestartTime"))}
             />
           </div>
@@ -816,14 +816,14 @@ export function DailyRestart({ target }: { target: string }) {
     setError("");
     getJson<Reply>("/api/extras")
       .then((r) => (failed(r) ? setError(r.error) : setD(r)))
-      .catch((e) => !isAbort(e) && setError(tr("serverExtras:dailyRestart.couldntReachTheApp")));
+      .catch((e) => !isAbort(e) && setError(tr("serverExtras:serverExtras.couldntReachTheApp")));
   }, []);
   useEffect(() => {
     setD(null);
     load();
   }, [target, load]);
   const send: Send = async (path, body, done) => {
-    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: tr("serverExtras:dailyRestart.couldntReachTheApp") }));
+    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: tr("serverExtras:serverExtras.couldntReachTheApp") }));
     if (failed(r)) {
       toast(serverText({ ...r }), true);
       return false;
@@ -864,7 +864,7 @@ function FastDownloads({ d, saveSettings }: { d: Data; saveSettings: SaveSetting
   }, tr("serverExtras:fastDownloads.savingTheFastDownloadAddress"));
   const exportFiles = () => run(xk("export"), async () => {
     type Done = { ok?: boolean; cancelled?: boolean; files?: number; mb?: number; dir?: string; error?: string };
-    const r = await postJson<Done>("/api/extras/export").catch((): Done => ({ error: tr("serverExtras:fastDownloads.couldntReachTheApp") }));
+    const r = await postJson<Done>("/api/extras/export").catch((): Done => ({ error: tr("serverExtras:serverExtras.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     if (r.cancelled) return;
     toast(r.files ? tr("serverExtras:fastDownloads.copiedFilesMbUploadThat", { files: r.files, mb: r.mb }) : tr("serverExtras:fastDownloads.theresNoCustomContentTo"));
@@ -885,7 +885,7 @@ function FastDownloads({ d, saveSettings }: { d: Data; saveSettings: SaveSetting
           {isSharedId(targetKey()) ? (
             <span className="muted small-note">{tr("serverExtras:fastDownloads.onlyTheServersOwnerChanges")}</span>
           ) : (
-            <BusyButton className="btn primary" busy={busy(xk("fastdl"))} disabled={url === null || url.trim() === d.settings.fastdl || !ok} label={tr("serverExtras:fastDownloads.save")} busyLabel={tr("serverExtras:fastDownloads.saving")} onClick={save} />
+            <BusyButton className="btn primary" busy={busy(xk("fastdl"))} disabled={url === null || url.trim() === d.settings.fastdl || !ok} label={tr("serverExtras:fastDownloads.save")} busyLabel={tr("serverExtras:messages.saving")} onClick={save} />
           )}
           {ON_THIS_COMPUTER && !bySt && !isSharedId(targetKey()) && (
             <BusyButton busy={busy(xk("export"))} label={tr("serverExtras:fastDownloads.copyFilesForYourWeb")} busyLabel={tr("serverExtras:fastDownloads.copying")} onClick={exportFiles} />
@@ -936,7 +936,7 @@ function Choice({ label, note, values, current, show, pick }: { label: string; n
       <span className="name">{label}<span className="note">{note}</span></span>
       <div className="seg" role="group" aria-label={label}>
         {all.map((v) => (
-          <button key={v} type="button" aria-pressed={current === v} disabled={busy(k)} onClick={() => run(k, async () => { await pick(v); }, tr("serverExtras:choice.savingTheSetting"))}>{show(v)}</button>
+          <button key={v} type="button" aria-pressed={current === v} disabled={busy(k)} onClick={() => run(k, async () => { await pick(v); }, tr("serverExtras:toggle.savingTheSetting"))}>{show(v)}</button>
         ))}
       </div>
     </div>

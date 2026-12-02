@@ -72,9 +72,9 @@ function uptime(s: number) {
 
 /** The one question before deleting (or removing) a server: [question, button]. */
 function deleteQuestion(s: ServerInfo): [string, string] {
-  if (s.imported) return [tr("servers:deleteQuestion.removeFromLonerStrikeIts", { name: s.name }), tr("servers:deleteQuestion.removeFromLonerStrike")];
-  if (s.host) return [tr("servers:deleteQuestion.deleteStopsItAndDeletes", { name: s.name, host: s.host }), tr("servers:deleteQuestion.deleteTheServer")];
-  return [tr("servers:deleteQuestion.deleteItsFolderMapsSettings", { name: s.name }), tr("servers:deleteQuestion.deleteTheServer")];
+  if (s.imported) return [tr("servers:deleteQuestion.removeFromLonerStrikeIts", { name: s.name }), tr("servers:maintenance.removeFromLonerStrike")];
+  if (s.host) return [tr("servers:deleteQuestion.deleteStopsItAndDeletes", { name: s.name, host: s.host }), tr("servers:maintenance.deleteTheServer")];
+  return [tr("servers:deleteQuestion.deleteItsFolderMapsSettings", { name: s.name }), tr("servers:maintenance.deleteTheServer")];
 }
 const wipeQuestion = (s: ServerInfo) =>
   tr("servers:wipeQuestion.rebuildFromScratchEverythingIn", { name: s.name, host: s.host });
@@ -141,7 +141,7 @@ function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpd
         {s.auto_update === false ? tr("servers:updateNote.automaticUpdatesAreOffFor") : s.auto_update_stopped ? tr("servers:updateNote.theyDidntGoInBy") : tr("servers:updateNote.theyGoInByThemselves")}
         {s.uploads_held && tr("servers:updateNote.uploadsOtherThanItsSettings")}
       </span>
-      <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:updateNote.updating")} onClick={onUpdate} />
+      <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
     </div>
   );
 }
@@ -152,7 +152,7 @@ function useApplyUpdates(onChanged: () => void) {
   const toast = useToast();
   const { run } = useActions();
   type Applied = Reply & { people?: number | null; queued?: boolean };
-  const apply = (id: string, body: unknown) => postJson<Applied>(`/api/servers/${id}/apply-updates`, body).catch((): Applied => ({ error: tr("servers:useApplyUpdates.couldntReachTheApp") }));
+  const apply = (id: string, body: unknown) => postJson<Applied>(`/api/servers/${id}/apply-updates`, body).catch((): Applied => ({ error: tr("servers:post.couldntReachTheApp") }));
   return (s: ServerInfo) => run(`${s.id}:apply-updates`, async () => {
     let r = await apply(s.id, {});
     if (r.ok === false) {
@@ -163,7 +163,7 @@ function useApplyUpdates(onChanged: () => void) {
     if (r.error) return toast(serverText({ ...r }), true);
     toast(r.queued ? tr("servers:useApplyUpdates.updatesAfterTheOneGoing", { name: s.name }) : tr("servers:useApplyUpdates.updating", { name: s.name }));
     onChanged();
-  }, tr("servers:useApplyUpdates.updating2", { name: s.name }));
+  }, tr("servers:useApplyUpdates.updatingBusy", { name: s.name }));
 }
 
 /** A server on a machine that didn't answer: why, the fix if one fits, and asking again. */
@@ -175,7 +175,7 @@ function Unreachable({ s, onGuide }: { s: ServerInfo; onGuide?: () => void }) {
       <p className="err-text">{s.unreachable}</p>
       {tip && <p className="small-note"><b>{tip.q}.</b> <span className="muted">{tip.a}</span></p>}
       <div className="row">
-        <BusyButton className="btn small" busy={busy(`${s.id}:recheck`)} label={tr("servers:unreachable.tryAgain")} busyLabel={tr("servers:unreachable.checking")} onClick={() => run(`${s.id}:recheck`, () => reloadServers(), tr("servers:unreachable.checking2", { host: s.host }))} />
+        <BusyButton className="btn small" busy={busy(`${s.id}:recheck`)} label={tr("servers:unreachable.tryAgain")} busyLabel={tr("servers:state.checking")} onClick={() => run(`${s.id}:recheck`, () => reloadServers(), tr("servers:unreachable.checkingBusy", { host: s.host }))} />
         {onGuide ? (
           <button className="btn small" onClick={onGuide}>{tr("servers:unreachable.troubleshooting")}</button>
         ) : (
@@ -238,7 +238,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     }
     if (action === "rebuild" && !(await ask(wipeQuestion(s), { ok: tr("servers:servers.wipeAndRebuild"), danger: true }))) return;
     // the list doesn't know who's on, so stopping always asks
-    if (action === "stop" && !(await ask(tr("servers:servers.stopAnyonePlayingIsDisconnected", { name: s.name }), { ok: tr("servers:servers.stopTheServer"), danger: true }))) return;
+    if (action === "stop" && !(await ask(tr("servers:sharedCard.stopAsk", { name: s.name }), { ok: tr("servers:servers.stopTheServer"), danger: true }))) return;
     return once(`${s.id}:${action}`, async () => {
     let r: Reply | null = await post(action === "join" ? joinPath(s) : `/api/servers/${s.id}/${action}`);
     if (r.need_restart_game) r = await joinRestart(s);
@@ -310,7 +310,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
             </div>
             {s.error && <p className="err-text">{s.error}</p>}
             <UpdateNote s={s} busy={busy(`${s.id}:apply-updates`)} onUpdate={() => updateNow(s)} />
-            {s.restart_needs_app && <p className="muted small-note">{tr("servers:servers.theDailyRestartOnlyHappens", { HERE: HERE() })}</p>}
+            {s.restart_needs_app && <p className="muted small-note">{tr("servers:servers.theDailyRestartOnlyHappens", { thisComputer: HERE() })}</p>}
             {s.unreachable && s.state !== "setting-up" && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? openGuide : undefined} />}
             {s.state === "setting-up" ? (
               <JobProgress server={s.id} long={!!s.host} onEnd={(ok) => { toast(ok ? tr("servers:servers.isReady", { name: s.name }) : tr("servers:servers.settingUpStoppedItSays", { name: s.name }), !ok); onChanged(); }} />
@@ -333,7 +333,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
                 <button className="btn primary" onClick={() => onOpen(s.id)}>{tr("servers:servers.open")}</button>
                 {s.state === "running" ? (
                   <>
-                    <BusyButton busy={busy(`${s.id}:join`)} label={ON_THIS_COMPUTER ? tr("servers:servers.join") : tr("servers:servers.joinOnTheComputer")} busyLabel={tr("servers:servers.joining2")} onClick={() => act(s, "join")} />
+                    <BusyButton busy={busy(`${s.id}:join`)} label={ON_THIS_COMPUTER ? tr("servers:servers.join") : tr("servers:servers.joinOnTheComputer")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act(s, "join")} />
                     <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label={tr("servers:servers.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act(s, "stop")} />
                   </>
                 ) : (
@@ -506,7 +506,7 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
   const role = s.shared!.role;
   const reachable = s.shared!.reachable;
   const act = async (action: "start" | "stop" | "restart") => {
-    if (action !== "start" && !(await ask((action === "stop" ? tr("servers:sharedCard.stopAsk", { name: s.name }) : tr("servers:sharedCard.restartAsk", { name: s.name })), { ok: action === "stop" ? tr("servers:sharedCard.stopTheServer") : tr("servers:sharedCard.restartTheServer"), danger: true }))) return;
+    if (action !== "start" && !(await ask((action === "stop" ? tr("servers:sharedCard.stopAsk", { name: s.name }) : tr("servers:sharedCard.restartAsk", { name: s.name })), { ok: action === "stop" ? tr("servers:servers.stopTheServer") : tr("servers:serverPage.restartServer"), danger: true }))) return;
     return run(`${s.id}:${action}`, async () => {
     const r = await post(`/api/servers/${s.id}/${action}`);
     if (r.error) return toast(serverText({ ...r }), true);
@@ -520,8 +520,8 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
     if (r.need_restart_game) r = await joinRestart(s);
     if (!r) return;
     if (r.error) return toast(serverText({ ...r }), true);
-    toast(tr("servers:sharedCard.joining", { name: s.name }));
-  }, tr("servers:sharedCard.joining", { name: s.name }));
+    toast(tr("servers:servers.joining", { name: s.name }));
+  }, tr("servers:servers.joining", { name: s.name }));
   const leave = async () => {
     if (!(await ask(tr("servers:sharedCard.takeOffYourListTo", { name: s.name }), { ok: tr("servers:sharedCard.takeItOff"), danger: true }))) return;
     return run(`${s.id}:leave`, async () => {
@@ -545,16 +545,16 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
       {!reachable && <p className="muted small-note">{s.shared!.why}</p>}
       <div className="row">
         <button className="btn primary" disabled={!reachable} onClick={() => onOpen(s.id)}>{tr("servers:sharedCard.open")}</button>
-        {reachable && s.state === "running" && <BusyButton busy={busy(`${s.id}:join`)} label={tr("servers:sharedCard.join")} busyLabel={tr("servers:sharedCard.joining2")} onClick={join} />}
+        {reachable && s.state === "running" && <BusyButton busy={busy(`${s.id}:join`)} label={tr("servers:sharedCard.join")} busyLabel={tr("servers:servers.joiningBusy")} onClick={join} />}
         {reachable && role === "admin" && s.state !== "checking" && (s.state === "running" ? (
           <>
-            <BusyButton busy={busy(`${s.id}:restart`)} disabled={!!s.updating} label={tr("servers:sharedCard.restart")} busyLabel={tr("servers:sharedCard.restarting2")} onClick={() => act("restart")} />
-            <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label={tr("servers:sharedCard.stop")} busyLabel={tr("servers:sharedCard.stopping")} onClick={() => act("stop")} />
+            <BusyButton busy={busy(`${s.id}:restart`)} disabled={!!s.updating} label={tr("servers:sharedCard.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
+            <BusyButton className="btn danger" busy={busy(`${s.id}:stop`)} disabled={!!s.updating} label={tr("servers:sharedCard.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
           </>
         ) : (
-          <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.updating} label={tr("servers:sharedCard.start")} busyLabel={tr("servers:sharedCard.starting2")} onClick={() => act("start")} />
+          <BusyButton busy={busy(`${s.id}:start`)} disabled={!!s.updating} label={tr("servers:sharedCard.start")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />
         ))}
-        <BusyButton className="btn push" busy={busy(`${s.id}:leave`)} label={tr("servers:sharedCard.takeOffMyList")} busyLabel={tr("servers:sharedCard.removing")} onClick={leave} />
+        <BusyButton className="btn push" busy={busy(`${s.id}:leave`)} label={tr("servers:sharedCard.takeOffMyList")} busyLabel={tr("servers:servers.removing")} onClick={leave} />
       </div>
     </div>
   );
@@ -652,12 +652,11 @@ export function ServerPage(props: {
       if (!(await ask(q, { ok, danger: true }))) return;
     }
     if (action === "stop" || action === "restart") {
-      const verb = action === "stop" ? tr("servers:serverPage.stop") : tr("servers:serverPage.restart");
       // who's on comes from the live connection; without one, stopping asks anyway
       const q = humans > 0
-        ? tr("servers:serverPage.playingAsk", { count: humans, name: s.name, verb })
-        : action === "stop" && !data ? tr("servers:serverPage.stopAnyonePlayingIsDisconnected", { name: s.name }) : null;
-      if (q && !(await ask(q, { ok: tr("servers:serverPage.verbServer", { verb }), danger: true }))) return;
+        ? tr(action === "stop" ? "servers:serverPage.playingAskStop" : "servers:serverPage.playingAskRestart", { count: humans, name: s.name })
+        : action === "stop" && !data ? tr("servers:sharedCard.stopAsk", { name: s.name }) : null;
+      if (q && !(await ask(q, { ok: action === "stop" ? tr("servers:servers.stopTheServer") : tr("servers:serverPage.restartServer"), danger: true }))) return;
     }
     return once(`${s.id}:${action}`, async () => {
     const startIn = action === "start" && startMode && startMode !== startModes?.mode ? { mode: startMode } : {};
@@ -665,8 +664,8 @@ export function ServerPage(props: {
     if (r.need_restart_game) r = await joinRestart(s);
     if (!r) return;
     if (r.error) return toast(serverText({ ...r }), true);
-    if (action === "join") toast(tr("servers:serverPage.joining", { name: s.name }));
-    if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: startModes?.modes.find((m) => m.id === startIn.mode)?.name ?? startIn.mode }) : tr("servers:serverPage.starting", { name: s.name })));
+    if (action === "join") toast(tr("servers:servers.joining", { name: s.name }));
+    if (action === "start") toast((startIn.mode ? tr("servers:serverPage.startingIn", { name: s.name, mode: startModes?.modes.find((m) => m.id === startIn.mode)?.name ?? startIn.mode }) : tr("servers:sharedCard.starting", { name: s.name })));
     if (action === "restart") clearRestart(s.id);
     if (action === "update" && r.job) setJob({ title: tr("servers:serverPage.updatingValvesServerFiles"), done: tr("servers:serverPage.valvesServerFilesAreUp"), retry: () => act("update") });
     if (action === "delete") return onBack(), onChanged();
@@ -698,14 +697,14 @@ export function ServerPage(props: {
   // a server on another machine: wipe it and set it up again with the same details
   // (same key as the server list's Rebuild, so either shows it's under way)
   const wipeRebuild = async () => {
-    if (!(await ask(wipeQuestion(s), { ok: tr("servers:serverPage.wipeAndRebuild"), danger: true }))) return;
+    if (!(await ask(wipeQuestion(s), { ok: tr("servers:servers.wipeAndRebuild"), danger: true }))) return;
     await once(`${s.id}:rebuild`, async () => {
     const r = await post(`/api/servers/${s.id}/rebuild`);
     if (r.error) return toast(serverText({ ...r }), true);
-    toast(tr("servers:serverPage.rebuildingOnItTakes5", { host: s.host }));
+    toast(tr("servers:servers.rebuildingOnItTakes5", { host: s.host }));
     onChanged();
     onBack();
-    }, `Wiping ${s.name}…`);
+    }, tr("servers:busy.wiping", { name: s.name }));
   };
 
   // a live tab waits for the server's answer; after a few seconds it says why it's waiting
@@ -747,35 +746,35 @@ export function ServerPage(props: {
             <h2 className="server-title">{s.name}{role && <> <span className={`tag role-${role}`}>{ROLE_NAME()[role]}</span></>}</h2>
             <p className="muted">
               {/* each part keeps its " ·" after it, so a line never starts with a lone separator */}
-              {(role ? [tr("servers:serverPage.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : `port ${s.port}`])
+              {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : `port ${s.port}`])
                 .filter(Boolean)
                 .map((part, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{part} · </span>)}
               <span style={{ whiteSpace: "nowrap" }}><StateTag s={s} inline /></span>{!role && <> <CrashBadge id={s.id} inline /></>}
             </p>
           </div>
           <div className="row">
-            {role && running && ON_THIS_COMPUTER && <BusyButton className="btn primary" busy={busy("join")} label={tr("servers:serverPage.join")} busyLabel={tr("servers:serverPage.joining2")} onClick={() => act("join")} />}
+            {role && running && ON_THIS_COMPUTER && <BusyButton className="btn primary" busy={busy("join")} label={tr("servers:serverPage.join")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act("join")} />}
             {role === "moderator" || (role && s.state === "checking") ? null : role === "admin" ? (
               running ? (
                 <>
                   <BusyButton busy={busy("restart")} label={tr("servers:serverPage.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
-                  <BusyButton className="btn danger" busy={busy("stop")} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:serverPage.stopping")} onClick={() => act("stop")} />
+                  <BusyButton className="btn danger" busy={busy("stop")} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
                 </>
               ) : (
-                <>{modePick}<BusyButton className="btn primary" busy={busy("start")} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:serverPage.starting2")} onClick={() => act("start")} /></>
+                <>{modePick}<BusyButton className="btn primary" busy={busy("start")} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} /></>
               )
             ) : running ? (
               <>
-                <BusyButton className="btn primary" busy={busy("join")} label={ON_THIS_COMPUTER ? tr("servers:serverPage.join") : tr("servers:serverPage.joinOnTheComputer")} busyLabel={tr("servers:serverPage.joining2")} onClick={() => act("join")} />
+                <BusyButton className="btn primary" busy={busy("join")} label={ON_THIS_COMPUTER ? tr("servers:serverPage.join") : tr("servers:servers.joinOnTheComputer")} busyLabel={tr("servers:servers.joiningBusy")} onClick={() => act("join")} />
                 <BusyButton busy={busy("restart")} disabled={!!s.updating} label={tr("servers:serverPage.restart")} busyLabel={tr("servers:serverPage.restarting")} onClick={() => act("restart")} />
-                <BusyButton className="btn danger" busy={busy("stop")} disabled={!!s.updating} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:serverPage.stopping")} onClick={() => act("stop")} />
+                <BusyButton className="btn danger" busy={busy("stop")} disabled={!!s.updating} label={tr("servers:serverPage.stop")} busyLabel={tr("servers:servers.stopping")} onClick={() => act("stop")} />
               </>
             ) : s.state === "setting-up" ? null : s.state === "failed" ? (
               // (setup didn't finish: carrying on is the way forward, not starting it; that's
               // done at the computer)
-              ON_THIS_COMPUTER ? <BusyButton className="btn primary" busy={busy("retry")} label={tr("servers:serverPage.tryAgain")} busyLabel={tr("servers:serverPage.tryingAgain")} onClick={() => act("retry")} /> : <span className="muted small-note">{FAILED_ON_COMPUTER()}</span>
+              ON_THIS_COMPUTER ? <BusyButton className="btn primary" busy={busy("retry")} label={tr("servers:serverPage.tryAgain")} busyLabel={tr("servers:servers.tryingAgain")} onClick={() => act("retry")} /> : <span className="muted small-note">{FAILED_ON_COMPUTER()}</span>
             ) : (
-              <>{modePick}<BusyButton className="btn primary" busy={busy("start")} disabled={off || !!s.updating} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:serverPage.starting2")} onClick={() => act("start")} /></>
+              <>{modePick}<BusyButton className="btn primary" busy={busy("start")} disabled={off || !!s.updating} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} /></>
             )}
             <DocsLink to="server-tabs" what={tr("servers:serverPage.yourServer")} small={false} />
           </div>
@@ -840,8 +839,8 @@ export function ServerPage(props: {
           <h2>{TABS().find((t) => t.id === tab)!.label}</h2>
           {!running ? (
             <>
-              <p className="muted">{s.state === "checking" ? tr("servers:serverPage.checkingWhetherTheServerIs") : off ? tr("servers:serverPage.thisNeedsTheServerRunning", { value: s.host ?? tr("servers:serverPage.itsOwnersLonerStrike") }) : role === "moderator" ? tr("servers:serverPage.thisNeedsTheServerRunning2") : tr("servers:serverPage.thisNeedsTheServerRunning3")}</p>
-              {role !== "moderator" && s.state !== "checking" && <BusyButton className="btn primary" busy={busy("start")} disabled={off} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:serverPage.starting2")} onClick={() => act("start")} />}
+              <p className="muted">{s.state === "checking" ? tr("servers:serverPage.checkingWhetherTheServerIs") : off ? tr("servers:serverPage.thisNeedsTheServerRunning", { host: s.host ?? tr("servers:serverPage.itsOwnersLonerStrike") }) : role === "moderator" ? tr("servers:serverPage.thisNeedsTheServerRunning2") : tr("servers:serverPage.thisNeedsTheServerRunning3")}</p>
+              {role !== "moderator" && s.state !== "checking" && <BusyButton className="btn primary" busy={busy("start")} disabled={off} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />}
             </>
           ) : !slow ? (
             <p className="muted"><span className="spinner" aria-hidden="true" />{tr("servers:serverPage.connectingToTheServer")}</p>
@@ -1044,7 +1043,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
       if (r.restart && server.uptime > 0) mark(server.id, server.uptime);
       toast(r.restart ? tr("servers:serverDetails.savedRestartItToUse", { name }) : tr("servers:serverDetails.saved", { name }));
       onChanged();
-    }, server.host ? tr("servers:serverDetails.savingAndUploadingTo", { name: server.name }) : tr("servers:serverDetails.saving", { name: server.name }));
+    }, server.host ? tr("servers:joinSettings.savingAndUploadingTo", { name: server.name }) : tr("servers:joinSettings.saving", { name: server.name }));
   };
 
   // the maps on the server, and the current one even if it isn't among them
@@ -1096,7 +1095,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
           <Switch on={botsShown} disabled={ro} label={tr("servers:serverDetails.botsPlayOnAnEmpty")} onChange={setBotsEmpty} />
         </div>
         {!sharedRole && <div className="setting">
-          <span className="name">{tr("servers:serverDetails.tellMeWhenSomeoneJoins")}<span className="note">{tr("servers:serverDetails.aNotificationOnWhenA", { HERE: HERE() })}</span></span>
+          <span className="name">{tr("servers:serverDetails.tellMeWhenSomeoneJoins")}<span className="note">{tr("servers:serverDetails.aNotificationOnWhenA", { thisComputer: HERE() })}</span></span>
           <Switch on={joins} disabled={ro} label={tr("servers:serverDetails.tellMeWhenSomeoneJoins2")} onChange={setJoins} />
         </div>}
         {!sharedRole && !server.host && <div className="setting">
@@ -1119,7 +1118,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
               </label>
               {!server.host && (
                 <label className="field">
-                  <span>{tr("servers:serverDetails.listenAddress")}<Info text={tr("servers:serverDetails.leaveEmptyToAnswerOn", { HERE: HERE() })} /></span>
+                  <span>{tr("servers:serverDetails.listenAddress")}<Info text={tr("servers:serverDetails.leaveEmptyToAnswerOn", { thisComputer: HERE() })} /></span>
                   <input className="search" disabled={ro} placeholder={tr("servers:serverDetails.allAddresses")} value={listenIp} onChange={(e) => setListenIp(e.target.value.trim())} spellCheck={false} />
                 </label>
               )}
@@ -1146,7 +1145,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
         </details>}
         {!ro && (
           <div className="row">
-            <BusyButton className="btn primary" busy={saving} label={tr("servers:serverDetails.saveChanges")} busyLabel={server.host ? tr("servers:serverDetails.savingAndUploading") : tr("servers:serverDetails.saving2")} onClick={save} />
+            <BusyButton className="btn primary" busy={saving} label={tr("servers:serverDetails.saveChanges")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:updates.saving")} onClick={save} />
             {dirty && !saving && <span className="muted small-note">{tr("servers:serverDetails.unsavedChanges")}</span>}
           </div>
         )}
@@ -1184,7 +1183,7 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
       // (an uptime of 0 means it's unknown: a restart couldn't be told apart, so no bar)
       if (r.restart && server.uptime > 0) mark(server.id, server.uptime);
       // just put on the server list: what the list said after checking the server
-      if (r.listing && !r.listing.ok) toast(tr("servers:joinSettings.savedButIsntOnThe", { name: server.name, error: r.listing.error }), true);
+      if (r.listing && !r.listing.ok) toast(tr("servers:joinSettings.savedButIsntOnThe", { server: server.name, error: r.listing.error }), true);
       else if (r.listing?.ok) toast(tr("servers:joinSettings.savedIsOnTheLoner", { name: server.name }));
       else toast(r.restart ? tr("servers:joinSettings.savedRestartTheServerTo") : tr("servers:joinSettings.saved"));
       onChanged();
@@ -1200,7 +1199,7 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
       <h3>{tr("servers:joinSettings.joinSettings")}</h3>
       <div className="field">
         <span>{tr("servers:joinSettings.whoFindsIt")}<Info text={WHO_CAN_JOIN()} /></span>
-        <div className="seg" role="group" aria-label={tr("servers:joinSettings.whoCanJoin")}>
+        <div className="seg" role="group" aria-label={tr("servers:tabs.whoCanJoin")}>
           {VISIBILITY().filter((v) => v.id !== "lan" || !server.host || vis === "lan").map((v) => (
             <button key={v.id} type="button" aria-pressed={vis === v.id} onClick={() => setVis(v.id)}>{v.name}</button>
           ))}
@@ -1225,7 +1224,7 @@ function JoinSettings({ server, onChanged }: { server: ServerInfo; onChanged: ()
         <Switch on={listed} label={tr("servers:joinSettings.onTheLonerStrikeServer2")} onChange={setListed} />
       </div>
       <div className="row">
-        <BusyButton className="btn primary" busy={saving} label={tr("servers:joinSettings.save")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:joinSettings.saving2")} onClick={save} />
+        <BusyButton className="btn primary" busy={saving} label={tr("servers:joinSettings.save")} busyLabel={server.host ? tr("servers:joinSettings.savingAndUploading") : tr("servers:updates.saving")} onClick={save} />
         {dirty && !saving && <span className="muted small-note">{tr("servers:joinSettings.unsavedChanges")}</span>}
       </div>
     </div>
@@ -1293,7 +1292,7 @@ function Updates({ server, act, busy, onChanged }: { server: ServerInfo; act: (a
               <b>{tr("servers:updates.updateValvesServerFiles")}</b>
               <p className="muted">{tr("servers:updates.getsTheLatestVersionOf")}{running ? tr("servers:updates.stopTheServerFirst") : ""}</p>
             </div>
-            <BusyButton className="btn" busy={busy("update")} disabled={running || !!server.updating} label={tr("servers:updates.update")} busyLabel={tr("servers:updates.updating")} onClick={() => act("update")} />
+            <BusyButton className="btn" busy={busy("update")} disabled={running || !!server.updating} label={tr("servers:updates.update")} busyLabel={tr("servers:servers.updating")} onClick={() => act("update")} />
           </li>
         </ul>
       )}
@@ -1310,13 +1309,13 @@ function ConsolePassword({ server }: { server: ServerInfo }) {
   const show = () => {
     if (shown !== null) return setShown(null);
     return run(`${server.id}:rcon:show`, async () => {
-      const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password/show`).catch((): Reply => ({ error: tr("servers:consolePassword.couldntReachTheApp") }));
+      const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password/show`).catch((): Reply => ({ error: tr("servers:post.couldntReachTheApp") }));
       if (r.error) return toast(serverText({ ...r }), true);
       setShown(r.password ?? "");
     }, tr("servers:consolePassword.gettingSConsolePassword", { name: server.name }));
   };
   const change = (password?: string) => run(`${server.id}:rcon`, async () => {
-    const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password`, password ? { password } : {}).catch((): Reply => ({ error: tr("servers:consolePassword.couldntReachTheApp") }));
+    const r = await postJson<Reply>(`/api/servers/${server.id}/rcon-password`, password ? { password } : {}).catch((): Reply => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     // (the phone never gets it back: it's shown on the computer)
     setShown(r.password ?? null);
@@ -1365,10 +1364,10 @@ function CopyMods({ server, others, onStarted }: { server: ServerInfo; others: S
   // a running server on this computer has its files open: the install is refused
   const localRunning = !server.host && server.state === "running";
   const copy = () => run(`${server.id}:copy-mods`, async () => {
-    if (!missing.length) return toast(tr("servers:copyMods.alreadyHasEverythingHas", { name: server.name, name2: source.name }));
+    if (!missing.length) return toast(tr("servers:copyMods.alreadyHasEverythingHas", { server: server.name, source: source.name }));
     const r = await post("/api/setup/install", { hl: server.dir, games: [server.game], components: missing });
     if (r.error) return toast(serverText({ ...r }), true);
-    onStarted(`Copying ${missing.length} mod${missing.length === 1 ? "" : "s"} from ${source.name}…`);
+    onStarted(tr("servers:copyMods.copying", { count: missing.length, server: source.name }));
   }, tr("servers:copyMods.copyingModsTo", { name: server.name }));
   return (
     <div className="panel">
@@ -1379,9 +1378,9 @@ function CopyMods({ server, others, onStarted }: { server: ServerInfo; others: S
           {sources.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
         </select>
         <span className="muted small-note">{missing.length ? tr("servers:copyMods.toAdd", { count: missing.length }) : tr("servers:copyMods.nothingToAdd")}</span>
-        <BusyButton className="btn" busy={busy(`${server.id}:copy-mods`)} label={tr("servers:copyMods.copyMods")} busyLabel={tr("servers:copyMods.starting")} disabled={!missing.length || localRunning} onClick={copy} />
+        <BusyButton className="btn" busy={busy(`${server.id}:copy-mods`)} label={tr("servers:copyMods.copyMods")} busyLabel={tr("servers:servers.starting")} disabled={!missing.length || localRunning} onClick={copy} />
       </div>
-      {localRunning && missing.length > 0 && <p className="muted small-note">{tr("servers:copyMods.stopTheServerFirst")}</p>}
+      {localRunning && missing.length > 0 && <p className="muted small-note">{tr("servers:addLoner.stopTheServerFirst")}</p>}
     </div>
   );
 }
@@ -1397,7 +1396,7 @@ function BackupPanel({ server, others, onChanged }: { server: ServerInfo; others
       </p>
       <div className="row">
         <button className="btn" onClick={() => setOpen("backup")}>{tr("servers:backupPanel.backUpThisServer")}</button>
-        <button className="btn" onClick={() => setOpen("restore")}>{tr("servers:backupPanel.restoreABackup")}</button>
+        <button className="btn" onClick={() => setOpen("restore")}>{tr("servers:servers.restoreABackup")}</button>
       </div>
       {open === "backup" && <BackupSheet only={[server.id]} onClose={() => setOpen(null)} />}
       {open === "restore" && <RestoreSheet to={{ where: "server", id: server.id }} servers={[server, ...others]} onClose={() => setOpen(null)} onChanged={onChanged} />}
@@ -1432,7 +1431,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     } catch (e) {
       // (refused or not there: an app older than this page, until it restarts)
       const status = (e as { status?: number })?.status;
-      setError(status === 404 || status === 403 ? tr("servers:securityPanel.thisCopyOfLonerStrike") : tr("servers:securityPanel.couldntReachTheApp"));
+      setError(status === 404 || status === 403 ? tr("servers:securityPanel.thisCopyOfLonerStrike") : tr("servers:post.couldntReachTheApp"));
     } finally {
       setChecking(false);
     }
@@ -1448,7 +1447,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     if (item.fix === "passwords" && !(await ask(tr("servers:securityPanel.turnOffSshPasswordLogins"), { ok: tr("servers:securityPanel.turnOffPasswordLogins"), danger: true }))) return;
     run(`${server.id}:security:${item.id}`, async () => {
     type FixReply = { items?: SecurityItem[]; rebooting?: boolean; error?: string };
-    const r = await postJson<FixReply>(`/api/servers/${server.id}/security/fix`, { item: item.fix }).catch((): FixReply => ({ error: tr("servers:securityPanel.couldntReachTheApp") }));
+    const r = await postJson<FixReply>(`/api/servers/${server.id}/security/fix`, { item: item.fix }).catch((): FixReply => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     if (r.rebooting) {
       toast(tr("servers:securityPanel.isRestarting", { host: server.host }));
@@ -1466,7 +1465,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
     <div className="panel">
       <div className="row between">
         <h3>{tr("servers:securityPanel.securityAndHealth")}</h3>
-        <BusyButton className="btn small" busy={checking} label={tr("servers:securityPanel.checkAgain")} busyLabel={tr("servers:securityPanel.checking")} onClick={() => void check()} />
+        <BusyButton className="btn small" busy={checking} label={tr("servers:securityPanel.checkAgain")} busyLabel={tr("servers:state.checking")} onClick={() => void check()} />
       </div>
       {error && <p className="err-text small-note">{error}</p>}
       {restarting && !items && <p className="muted small-note">{tr("servers:securityPanel.isRestartingItsCheckedAgain", { host: server.host })}</p>}
@@ -1482,7 +1481,7 @@ function SecurityPanel({ server }: { server: ServerInfo }) {
                   {!i.ok && <p className="muted">{i.why}</p>}
                 </div>
                 {!i.ok && i.fix && (
-                  <BusyButton className="btn small" busy={busy(`${server.id}:security:${i.id}`)} label={fixLabel(i.fix)} busyLabel={i.fix === "reboot" ? tr("servers:securityPanel.restarting") : i.fix === "logs" ? tr("servers:securityPanel.cleaningUp") : tr("servers:securityPanel.fixing")} onClick={() => fix(i)} />
+                  <BusyButton className="btn small" busy={busy(`${server.id}:security:${i.id}`)} label={fixLabel(i.fix)} busyLabel={i.fix === "reboot" ? tr("servers:serverPage.restarting") : i.fix === "logs" ? tr("servers:securityPanel.cleaningUp") : tr("servers:securityPanel.fixing")} onClick={() => fix(i)} />
                 )}
               </li>
             ))}
@@ -1509,8 +1508,8 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
         )}
         {server.host && (
           <li>
-            <div><b>{tr("servers:maintenance.wipeAndRebuild")}</b><p className="muted"><Trans t={tr} k="servers:maintenance.tryRepairInTheMods" vars={{ host: server.host }} components={{ TabLink: <TabLink tab="mods">{""}</TabLink> }} /></p></div>
-            <BusyButton className="btn danger" busy={busy("rebuild")} disabled={running || !!server.updating} label={tr("servers:maintenance.wipeAndRebuild")} busyLabel={tr("servers:maintenance.wiping")} onClick={wipeRebuild} />
+            <div><b>{tr("servers:servers.wipeAndRebuild")}</b><p className="muted"><Trans t={tr} k="servers:maintenance.tryRepairInTheMods" vars={{ host: server.host }} components={{ TabLink: <TabLink tab="mods">{""}</TabLink> }} /></p></div>
+            <BusyButton className="btn danger" busy={busy("rebuild")} disabled={running || !!server.updating} label={tr("servers:servers.wipeAndRebuild")} busyLabel={tr("servers:servers.wiping")} onClick={wipeRebuild} />
           </li>
         )}
         <li>
@@ -1524,7 +1523,7 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
                   : tr("servers:maintenance.deletesItsFolderMapsSettings")}
             </p>
           </div>
-          <BusyButton className="btn danger" busy={busy("delete")} disabled={!!server.updating} label={server.imported ? tr("servers:maintenance.remove") : tr("servers:maintenance.delete")} busyLabel={server.imported ? tr("servers:maintenance.removing") : tr("servers:maintenance.deleting")} onClick={() => act("delete")} />
+          <BusyButton className="btn danger" busy={busy("delete")} disabled={!!server.updating} label={server.imported ? tr("servers:maintenance.remove") : tr("servers:maintenance.delete")} busyLabel={server.imported ? tr("servers:servers.removing") : tr("servers:servers.deleting")} onClick={() => act("delete")} />
         </li>
       </ul>
     </div>
@@ -1732,7 +1731,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
     setProbe(null);
     setCheckErr("");
     type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string }[] };
-    const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: tr("servers:newServer.couldntReachTheApp") }));
+    const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error || !r.fingerprint) return setCheckErr(r.error || tr("servers:newServer.couldntCheckTheServer"));
     setProbe({ fingerprint: r.fingerprint, known: !!r.known, arch: r.arch ?? "", x86: !!r.x86, used: r.used ?? [] });
     setPort(r.port ? String(r.port) : "");
@@ -1825,7 +1824,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
                 <div className="probe">
                   <code>{probe.fingerprint}</code>
                   {!probe.x86 ? (
-                    <ErrorWithFix error={`This machine is ${probe.arch}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.`} />
+                    <ErrorWithFix error={tr("servers:busy.wrongArch", { arch: probe.arch })} />
                   ) : probe.known ? (
                     <p className="muted small-note">{tr("servers:newServer.matchesWhatThisComputersSsh", { host })}</p>
                   ) : (
@@ -1840,7 +1839,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
                 <input className="search narrow" inputMode="numeric" value={port} onChange={(e) => setPort(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-label={tr("servers:newServer.port")} />
                 <small>
                   {probe.used.length
-                    ? tr("servers:newServer.usedOnThisMachine", { join: probe.used.map((u) => `${u.port} by ${u.by}`).join(", ") })
+                    ? tr("servers:newServer.usedOnThisMachine", { ports: probe.used.map((u) => tr("servers:newServer.portUsedBy", { port: u.port, program: u.by })).join(", ") })
                     : tr("servers:newServer.nothingElseOfYoursRuns")}
                   {portBad && port ? tr("servers:newServer.pickAFreePortFrom") : ""}
                 </small>
@@ -1874,8 +1873,8 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
           </div>
         </div>
         <div className="field">
-          <span>{tr("servers:newServer.whoCanJoin")}<Info text={WHO_CAN_JOIN()} /></span>
-          <div className="seg" role="group" aria-label={tr("servers:newServer.whoCanJoin")}>
+          <span>{tr("servers:tabs.whoCanJoin")}<Info text={WHO_CAN_JOIN()} /></span>
+          <div className="seg" role="group" aria-label={tr("servers:tabs.whoCanJoin")}>
             {/* (a server on a VPS isn't on your network) */}
             {VISIBILITY().filter((v) => v.id !== "lan" || where !== "vps").map((v) => (
               <button key={v.id} type="button" aria-pressed={vis === v.id} onClick={() => setVis(v.id)}>{v.name}</button>
@@ -1893,11 +1892,11 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
         <p className="muted">
           {where === "vps"
             ? tr("servers:newServer.connectsToTheMachineInstalls")
-            : tr("servers:newServer.downloadsValvesFreeServerWith", { RUNS_WHILE: RUNS_WHILE() })}
+            : tr("servers:newServer.downloadsValvesFreeServerWith", { runsWhileNote: RUNS_WHILE() })}
         </p>
         {makeErr && <ErrorWithFix error={makeErr} />}
         <div className="row">
-          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:newServer.starting")} onClick={create} />
+          <BusyButton className="btn primary" busy={sending} disabled={!!why} label={tr("servers:newServer.makeTheServer")} busyLabel={tr("servers:servers.starting")} onClick={create} />
           <button className="btn" type="button" onClick={close}>{tr("servers:newServer.cancel")}</button>
           {why && <span className="muted small-note">{why}</span>}
         </div>
@@ -1943,7 +1942,7 @@ function ImportServer({ onClose, onDone }: { onClose: () => void; onDone: () => 
         </div>
         <p className="muted">{tr("servers:importServer.onAMacTheFolder")}</p>
         <div className="row">
-          <BusyButton className="btn primary" busy={busy("server:import")} disabled={!dir.trim()} label={tr("servers:importServer.addServer")} busyLabel={tr("servers:importServer.adding")} onClick={go} />
+          <BusyButton className="btn primary" busy={busy("server:import")} disabled={!dir.trim()} label={tr("servers:importServer.addServer")} busyLabel={tr("servers:addLoner.adding")} onClick={go} />
           <button className="btn" onClick={close}>{tr("servers:importServer.cancel")}</button>
         </div>
       </div>

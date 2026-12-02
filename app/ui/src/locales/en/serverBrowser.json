@@ -6,11 +6,9 @@
     "d": "{{count}} d ago"
   },
   "serverBrowser": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "lookingForGamesOnYour": "Looking for games on your network…",
     "askingTheServers": "Asking the servers…",
-    "joining": "Joining {{value}}",
-    "joining2": "Joining {{value}}…",
+    "joining": "Joining {{server}}",
     "addedToFavorites": "Added to favorites",
     "removedFromFavorites": "Removed from favorites",
     "addingToFavorites": "Adding to favorites…",
@@ -28,21 +26,20 @@
     "hideFilters": "Hide filters",
     "changeFilters": "Change filters",
     "lookingOnYourNetwork": "Looking on your network…",
-    "addAServer": "Add a server",
     "removeFromFavorites": "Remove from favorites",
-    "addToFavorites": "Add to favorites",
     "saving": "Saving…",
     "serverInfo": "Server info",
     "refreshAll": "Refresh all",
-    "refreshing": "Refreshing…",
     "join": "Join",
-    "joining3": "Joining…",
     "servers": "Servers",
     "game": "Game",
     "players": "Players",
     "bots": "Bots",
     "map": "Map",
-    "latency": "Latency"
+    "latency": "Latency",
+    "peopleOfSlots_one": "{{count}} person of {{slots}} slots",
+    "peopleOfSlots_other": "{{count}} people of {{slots}} slots",
+    "joiningBusy": "Joining {{server}}…"
   },
   "filterBar": {
     "game": "Game",
@@ -51,7 +48,7 @@
     "conditionZero": "Condition Zero",
     "map": "Map",
     "latency": "Latency",
-    "lessThanMs": "Less than {{p}} ms",
+    "lessThanMs": "Less than {{ping}} ms",
     "hasPeoplePlaying": "Has people playing",
     "serverNotFull": "Server not full",
     "noPassword": "No password"
@@ -59,7 +56,7 @@
   "serverInfo": {
     "couldntReachTheApp": "Couldn't reach the app.",
     "askingTheServer": "Asking the server…",
-    "serverInfo": "Server info: {{value}}",
+    "serverInfo": "Server info: {{server}}",
     "address": "Address",
     "game": "Game",
     "map": "Map",

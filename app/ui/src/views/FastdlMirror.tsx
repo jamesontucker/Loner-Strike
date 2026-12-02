@@ -36,12 +36,12 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
     await save(on ? "" : url, on ? tr("servers:fastdlMirror.fastDownloadsAreOff") : tr("servers:fastdlMirror.savedPlayersDownloadFromThe"));
   }, on ? tr("servers:fastdlMirror.turningTheMirrorOff") : tr("servers:fastdlMirror.pointingTheServerAtThe"));
   const prepare = () => run(k("prep"), async () => {
-    const r = await postJsonAt<Prepared>(`/api/fastdl/${encodeURIComponent(id)}/prepare`, {}, null).catch((): Prepared => ({ error: tr("servers:fastdlMirror.couldntReachTheApp") }));
+    const r = await postJsonAt<Prepared>(`/api/fastdl/${encodeURIComponent(id)}/prepare`, {}, null).catch((): Prepared => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     setPrep(r);
   }, tr("servers:fastdlMirror.collectingTheServersCustomFiles"));
   const runCheck = () => run(k("check"), async () => {
-    const r = await postJsonAt<Checked>(`/api/fastdl/${encodeURIComponent(id)}/check`, {}, null).catch((): Checked => ({ error: tr("servers:fastdlMirror.couldntReachTheApp") }));
+    const r = await postJsonAt<Checked>(`/api/fastdl/${encodeURIComponent(id)}/check`, {}, null).catch((): Checked => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     setCheck(r);
   }, tr("servers:fastdlMirror.checkingTheMirrorAgainstThe"));
@@ -56,9 +56,9 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
         {tr("servers:fastdlMirror.forLonerStrikesOwnServers")} <code>{url}</code>{tr("servers:fastdlMirror.onCloudflarePrepareTheFiles")}
       </p>
       <div className="row">
-        <BusyButton className={on ? "btn" : "btn primary"} busy={busy(k("use"))} label={on ? tr("servers:fastdlMirror.stopUsingTheMirror") : tr("servers:fastdlMirror.useTheMirror")} busyLabel={tr("servers:fastdlMirror.saving")} onClick={toggle} />
+        <BusyButton className={on ? "btn" : "btn primary"} busy={busy(k("use"))} label={on ? tr("servers:fastdlMirror.stopUsingTheMirror") : tr("servers:fastdlMirror.useTheMirror")} busyLabel={tr("servers:updates.saving")} onClick={toggle} />
         <BusyButton busy={busy(k("prep"))} label={tr("servers:fastdlMirror.prepareFiles")} busyLabel={tr("servers:fastdlMirror.collecting")} onClick={prepare} />
-        <BusyButton busy={busy(k("check"))} label={tr("servers:fastdlMirror.checkFastDownloads")} busyLabel={tr("servers:fastdlMirror.checking")} onClick={runCheck} />
+        <BusyButton busy={busy(k("check"))} label={tr("servers:fastdlMirror.checkFastDownloads")} busyLabel={tr("servers:state.checking")} onClick={runCheck} />
       </div>
       {prep?.ok && (
         <div className="stack-tight">
@@ -67,8 +67,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
           </p>
           {!!prep.needs_czero?.length && (
             <p className="small-note">
-              {tr("servers:fastdlMirror.needsConditionZeroFiles", { count: prep.needs_czero.length })} {prep.needs_czero.length === 1 ? "map" : "maps"} ({prep.needs_czero.slice(0, 8).join(", ")}
-              {prep.needs_czero.length > 8 ? ", …" : ""}{tr("servers:fastdlMirror.theMirrorNeverHasValves")}
+              {tr("servers:fastdlMirror.needsCzero", { count: prep.needs_czero.length, maps: prep.needs_czero.slice(0, 8).join(", ") + (prep.needs_czero.length > 8 ? ", …" : "") })}
             </p>
           )}
           {prep.command && (
@@ -84,7 +83,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
       {check && (
         <div className="stack-tight">
           {check.ok ? (
-            <p className="small-note">{tr("servers:fastdlMirror.allFilesMatchTheServer", { files: check.files, checked: check.checked })}{check.extra ? tr("servers:fastdlMirror.extraOnTheMirror", { extra: check.extra }) : ""}).</p>
+            <p className="small-note">{check.extra ? tr("servers:fastdlMirror.allMatchExtra", { files: check.files, checked: check.checked, extra: check.extra }) : tr("servers:fastdlMirror.allMatch", { files: check.files, checked: check.checked })}</p>
           ) : (
             <>
               <p className="small-note err-text">{tr("servers:fastdlMirror.toFix", { count: (check.problems ?? []).length })}</p>
@@ -97,7 +96,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
             </>
           )}
           {check.cloudflare && Object.keys(check.cloudflare).length > 0 && (
-            <p className="muted small-note">{tr("servers:fastdlMirror.cloudflareCache", { join: Object.entries(check.cloudflare).map(([s, n]) => `${s.toLowerCase()} ${n}`).join(", ") })}</p>
+            <p className="muted small-note">{tr("servers:fastdlMirror.cloudflareCache", { status: Object.entries(check.cloudflare).map(([s, n]) => `${s.toLowerCase()} ${n}`).join(", ") })}</p>
           )}
         </div>
       )}

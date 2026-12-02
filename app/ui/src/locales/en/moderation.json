@@ -2,22 +2,18 @@
   "community": {
     "leaveWithoutSavingYourChanges": "Leave without saving your changes to the word list?",
     "leave": "Leave",
-    "couldntReachTheApp": "Couldn't reach the app.",
     "thisGameIsMissingThe": "This game is missing the Loner-Strike plugin for stats and moderation."
-  },
-  "useSettings": {
-    "saving": "Saving…"
   },
   "useBan": {
     "onlyPlayersWithASteamid": "Only players with a SteamID can be banned. LAN players and bots can't.",
     "anAdminOrTheOwner": "An Admin or the owner can lift it under Bans.",
     "youCanLiftItUnder": "You can lift it under Bans.",
     "ban": "Ban",
-    "isBanned": "{{value}} is banned",
-    "banning": "Banning {{value}}…",
+    "isBanned": "{{player}} is banned",
+    "banning": "Banning {{player}}…",
     "aTimedBanAlsoEnds": "A timed ban also ends if the server restarts.",
-    "banWeek": "Ban {{who}} for a week? They're kicked if they're playing. {{after}}",
-    "banGood": "Ban {{who}} for good? They're kicked if they're playing. {{after}}"
+    "banWeek": "Ban {{player}} for a week? They're kicked if they're playing. {{note}}",
+    "banGood": "Ban {{player}} for good? They're kicked if they're playing. {{note}}"
   },
   "banButton": {
     "banning": "Banning…",
@@ -51,15 +47,16 @@
     "played": "Played",
     "showMore": "Show more (",
     "left": "left)",
-    "updated": "Updated {{clockTime}}. ",
+    "updated": "Updated {{time}}. ",
     "ranksGoByPlayerName": " Ranks go by player name, so a name change starts a new entry.",
     "countGamesAgainstBots": "Count games against bots",
     "killsAndDeathsAgainstBots": "Kills and deaths against bots count toward everyone's stats. Turn it off to rank only games between people. From the next map.",
     "startOverClearsEveryPlayers": "Start over<span>Clears every player's stats and rank, here and in the game's /rank and /top15.</span>",
-    "clearsEveryPlayersStatsAnd": "Clears every player's stats and rank, here and in the game's /rank and /top15.",
     "resetting": "Resetting…",
     "botsLeftOut_one": ", {{count}} bot entry left out",
-    "botsLeftOut_other": ", {{count}} bot entries left out"
+    "botsLeftOut_other": ", {{count}} bot entries left out",
+    "players_one": "{{count}} player",
+    "players_other": "{{count}} players"
   },
   "statDetail": {
     "serverRank": "Server rank",
@@ -70,7 +67,6 @@
     "bombs": "Bombs",
     "plantedWentOffDefused": "{{planted}} planted, {{exploded}} went off, {{defused}} defused",
     "whereTheirShotsHit": "Where their shots hit",
-    "muted": " · muted, {{left}}",
     "head": "Head",
     "chest": "Chest",
     "stomach": "Stomach",
@@ -109,7 +105,6 @@
     "muteOrBan": "Mute or ban",
     "reopen": "Reopen",
     "markHandled": "Mark handled",
-    "saving": "Saving…",
     "removeHandledReports": "Remove handled reports",
     "removing": "Removing…",
     "remove": "Remove",
@@ -117,11 +112,11 @@
     "removeHandled_other": "Remove the {{count}} handled reports?"
   },
   "modTab": {
-    "unmute": "Unmute {{value}}?",
+    "unmute": "Unmute {{player}}?",
     "unmute2": "Unmute",
-    "canTalkAgain": "{{value}} can talk again",
-    "unmuting": "Unmuting {{value}}…",
-    "isTooShortOrToo": "\"{{bad}}\" is too short or too long. Words are 2 to 31 letters.",
+    "canTalkAgain": "{{player}} can talk again",
+    "unmuting": "Unmuting {{player}}…",
+    "isTooShortOrToo": "\"{{word}}\" is too short or too long. Words are 2 to 31 letters.",
     "wordListSaved": "Word list saved",
     "mutedPlayers": "Muted players",
     "aMutedPlayerCantUse": "A muted player can't use chat, voice or both until it runs out, even if they leave and come back. Their commands like /rtv still work. Bots are never muted.",
@@ -129,17 +124,13 @@
     "chat": "Chat",
     "voice": "Voice",
     "anAdminOrTheOwner": "An admin or the owner lifts mutes",
-    "unmuting2": "Unmuting…",
     "nobodyIsMuted": "Nobody is muted.",
     "muteBySteamid": "Mute by SteamID",
     "mutesThemForEveryoneOn": "Mutes them for everyone on the server. Players can still mute someone only for themselves from the scoreboard.",
     "steamidLikeSteam01": "SteamID, like STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "Or select someone on the <TabLink>Players</TabLink> tab, in the chat log or in the stats.",
-    "players": "Players",
     "thatIsntASteamidYet": "That isn't a SteamID yet. It looks like STEAM_0:1:12345.",
     "adminsAndModeratorsInThe": "Admins and moderators in the game: <span>amx_gag &lt;name&gt; &lt;minutes&gt; [chat|voice|both]</span> and <span2>amx_ungag &lt;name&gt;</span2> in the console. 0 minutes means until removed.",
-    "amxGagLtNameGt": "amx_gag &lt;name&gt; &lt;minutes&gt; [chat|voice|both]",
-    "amxUngagLtNameGt": "amx_ungag &lt;name&gt;",
     "swearFilter": "Swear filter",
     "wordsThatGetStarredOut": "Words that get starred out, or stop the message. A word also catches longer words that start with it, so fuck catches fucking. Commands like /rtv are never touched.",
     "whenSomeoneSwears": "When someone swears",
@@ -162,7 +153,8 @@
     "tap": "Tap",
     "onList_one": "{{count}} word on the list.",
     "onList_other": "{{count}} words on the list.",
-    "nothing": "Nothing"
+    "nothing": "Nothing",
+    "unmutingBusy": "Unmuting…"
   },
   "describeRoles": {
     "madeAModeratorInviteFor": "Made a Moderator invite for {{who}}",
@@ -174,16 +166,12 @@
     "aModerator": "a Moderator",
     "removedApplication": "Removed {{who}} (application)"
   },
-  "post": {
-    "couldntReachTheApp": "Couldn't reach the app."
-  },
   "get": {
     "couldntReachTheApp": "Couldn't reach the app."
   },
   "linkHelp": {
     "linkYourSteamAccountTo": "Link your Steam account to Discord",
     "onAnyLonerStrikeServer": "On any Loner-Strike server, say <b>/link</b> in the game chat. You get a code like <code>ABCD-EFGH</code>, good for 10 minutes.",
-    "link": "/link",
     "inThe": "In the ",
     "serverTypeLinkCodeAbcd": " server, type <code>/link code:ABCD-EFGH</code> in any channel (not in a DM to the bot). Only you see the reply.",
     "lonerStrikeDiscord": "Loner-Strike Discord",
@@ -193,7 +181,6 @@
     "claimedFinishItInThe": "Claimed. Finish it in the Loner-Strike Discord with the code below.",
     "claimingTheServer": "Claiming the server…",
     "makingACode": "Making a code…",
-    "saving": "Saving…",
     "unclaimOpenApplicationsCloseAnd": "Unclaim {{name}}? Open applications close and players can't make link codes here. Moderators you added keep their access until you remove them under People who can run it.",
     "unclaim": "Unclaim",
     "isUnclaimed": "{{name}} is unclaimed.",
@@ -204,17 +191,15 @@
     "claimed": "Claimed",
     "officialServer": "Official server",
     "playersLinkTheirSteamAccount": "Players link their Steam account to Discord with <b>/link</b> here, apply to moderate it in the Loner-Strike Discord, and supporters can get their VIP. Claiming proves you run this server: Loner-Strike's list reads a setting your app puts on it for a moment.",
-    "link": "/link",
     "reading": "Reading…",
     "claimThisServer": "Claim this server",
     "claiming": "Claiming…",
     "theServerHasToBe": "The server has to be running and reachable from the internet (not LAN only).",
     "oneMoreStepInThe": "<b>One more step:</b> in the ",
     "typeTheLineBelowSo": ", type the line below, so applications reach you by DM.",
-    "oneMoreStep": "One more step:",
     "lonerStrikeDiscord": "Loner-Strike Discord",
     "copy": "Copy",
-    "worksOnceEnds": "Works once, ends {{inTime}}.",
+    "worksOnceEnds": "Works once, ends {{when}}.",
     "worksOnceFor10Minutes": "Works once, for 10 minutes.",
     "newCode": "New code",
     "making": "Making…",
@@ -253,7 +238,7 @@
     "aLinkMadeOnA": "A link made on a host's server only proves what that server saw.",
     "revoke": "Revoke",
     "cancelInvite": "Cancel invite",
-    "waitingForThemToAccept": "Waiting for them to accept; the invite ends {{left}}.",
+    "waitingForThemToAccept": "Waiting for them to accept; the invite ends {{when}}.",
     "waitingForThemToAccept2": "Waiting for them to accept.",
     "theirLastInviteRanOut": "Their last invite ran out unused. You can make another.",
     "decidedBy": "Decided by {{decided_by}}.",
@@ -263,12 +248,10 @@
   },
   "supporterVip": {
     "savingSupporterVip": "Saving supporter VIP…",
-    "reading": "Reading…",
     "theSupportersVipSettingsDidnt": "The supporters' VIP settings didn't load",
     "lonerStrikeDidntAnswerIf": "Loner-Strike didn't answer. If it's still starting, wait a moment, then try again.",
     "lonerStrikeSupporters": "Loner-Strike supporters",
     "peopleWhoSupportLonerStrike": "People who support Loner-Strike get a cosmetic VIP on the official servers. You can honor it on yours too: your app asks Loner-Strike only about the players on the server right now. It never gives admin powers, gear, money or abilities.",
-    "honorLonerStrikeSupporters": "Honor Loner-Strike supporters",
     "offUnlessYouTurnIt": "Off unless you turn it on.",
     "claimTheServerFirstUnder": "Claim the server first, under Shared control › Loner-Strike roles.",
     "thisIsAnOfficialServer": "This is an official server: supporters always get their VIP here.",
@@ -278,13 +261,12 @@
     "theScoreboardsVipColumn": "The scoreboard's VIP column.",
     "joinMessage": "Join message",
     "reservedSlotsKeptFreeFor": "Reserved slots <span>Kept free for supporters and your own VIPs. Someone else who takes one is moved out, or a bot leaves to make room.</span>",
-    "keptFreeForSupportersAnd": "Kept free for supporters and your own VIPs. Someone else who takes one is moved out, or a bot leaves to make room.",
     "reservedSlots": "Reserved slots",
     "none": "None"
   },
   "timeLeft": {
-    "min": "{{m}} min left",
-    "hMin": "{{h}} h {{m}} min left",
+    "min": "{{minutes}} min left",
+    "hMin": "{{hours}} h {{minutes}} min left",
     "days": "{{count}} days left"
   },
   "left": {
@@ -299,9 +281,6 @@
     "playerHistory": "Player history",
     "reports": "Reports",
     "bans": "Bans"
-  },
-  "statTabs": {
-    "statsRanks": "Stats & ranks"
   },
   "head": {
     "playerReportsTheChatLog": "Player reports, the chat log, mutes and the swear filter, bans, and everyone who has joined.",
@@ -340,5 +319,15 @@
     "notSentSwearing": "not sent: swearing",
     "mutedNotSent": "muted, not sent",
     "report": "report"
+  },
+  "time": {
+    "inMinutes_one": "in {{count}} minute",
+    "inMinutes_other": "in {{count}} minutes",
+    "inHours_one": "in {{count}} hour",
+    "inHours_other": "in {{count}} hours"
+  },
+  "labels": {
+    "banPlayer": "Ban {{player}}",
+    "removeWord": "Remove {{word}}"
   }
 }

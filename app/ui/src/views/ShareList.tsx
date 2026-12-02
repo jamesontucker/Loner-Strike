@@ -42,7 +42,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
     let ok = false;
     setDoing(saying);
     await run(key, async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/lists", { list, members: next, from }).catch(() => ({ error: tr("sharing:shareListFor.couldntReachTheApp") }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/lists", { list, members: next, from }).catch(() => ({ error: tr("sharing:post.couldntReachTheApp") }));
       if (r.error) return toast(serverText({ ...r }), true);
       ok = true;
       toast(done);
@@ -57,22 +57,22 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
       if (picking && !on) return setPicking(false);
       // the ones who stay keep sharing (they all have the same list, so any of them is the source)
       const rest = members.filter((m) => m !== me);
-      return set(rest, rest.find((m) => data.targets.some((t) => t.id === m)) ?? rest[0] ?? me, `Stopped sharing the ${label}`, `Stopping sharing the ${label}…`);
+      return set(rest, rest.find((m) => data.targets.some((t) => t.id === m)) ?? rest[0] ?? me, tr("sharing:shareList.stopped", { list: label }), tr("sharing:shareList.stopping", { list: label }));
     }
     // a group already shares it: join that one and take its list
     if (members.length >= 2) {
       const names = members.map(nameOf).join(", ");
-      if (!(await ask(tr("sharing:shareListFor.useTheSharedByThis", { label, names }), { ok: tr("sharing:shareListFor.useTheSharedList") }))) return;
+      if (!(await ask(tr("sharing:shareListFor.useTheSharedByThis", { label, servers: names }), { ok: tr("sharing:shareListFor.useTheSharedList") }))) return;
       // the source has to be one the app can open right now (your other game may not be)
       const from = members.find((m) => data.targets.some((t) => t.id === m)) ?? members[0];
-      return set([...members, me], from, `Now sharing the ${label} with ${names}`, `Sharing the ${label}…`);
+      return set([...members, me], from, tr("sharing:shareList.nowSharingWith", { list: label, servers: names }), tr("sharing:shareList.sharingBusy", { list: label }));
     }
     // nothing shared yet: pick which servers to share with
     setPicking(true);
   };
   const tick = async (id: string, v: boolean) => {
     if (v) {
-      if (!(await ask(tr("sharing:shareListFor.sAreReplacedWithThis", { nameOf: nameOf(id), label }), { ok: tr("sharing:shareListFor.shareThe", { label }) }))) return;
+      if (!(await ask(tr("sharing:shareListFor.sAreReplacedWithThis", { server: nameOf(id), label }), { ok: tr("sharing:shareListFor.shareThe", { label }) }))) return;
       // the first tick starts the group, with this one in it
       const next = on ? [...members, id] : [me, id];
       // the list stays open when it didn't work, to try again
@@ -105,7 +105,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
           ))}
         </div>
       )}
-      {!on && members.length >= 2 && <p className="muted small-note">{tr("sharing:shareListFor.sharedBy", { join: members.map(nameOf).join(", ") })}</p>}
+      {!on && members.length >= 2 && <p className="muted small-note">{tr("sharing:shareListFor.sharedBy", { servers: members.map(nameOf).join(", ") })}</p>}
     </div>
   );
 }

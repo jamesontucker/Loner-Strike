@@ -3,7 +3,6 @@
     "couldntReachTheApp": "Couldn't reach the app."
   },
   "webStatus": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "theServiceMovedToPort": "The service moved to port {{port}}. In Cloudflare, point the hostname at http://localhost:{{port}}.",
     "theServiceIsUpdated": "The service is updated",
     "theServiceIsSetUp": "The service is set up. The HTTPS certificate can take a minute.",
@@ -32,12 +31,10 @@
     "theCounterAddressGoesWhere": " The counter address goes where it asks for a visit counter.",
     "checkedFromThisComputerEvery": "Checked from this computer every 15 seconds.",
     "turnOff": "Turn off",
-    "turningOff2": "Turning off…",
     "settings": "Settings",
     "discord": "Discord",
-    "keepsAMessageInA": "Keeps a message in a channel up to date with who's playing, and posts when people come on to play, at most once an hour. Works without an address. {{HOOK_HOWTO}}",
+    "keepsAMessageInA": "Keeps a message in a channel up to date with who's playing, and posts when people come on to play, at most once an hour. Works without an address. {{hookHowto}}",
     "setAPublicAddressFor": "Set a Public address for the server first, under <TabLink>Who can join</TabLink>, so the messages can say how to join.",
-    "whoCanJoin": "Who can join",
     "liveStatusMessage": "Live status message",
     "theChannelForTheLive": "the channel for the live message",
     "whenPeopleComeOn": "When people come on",
@@ -72,7 +69,6 @@
     "sitesThatMayShowIt2": "Sites that may show it",
     "onlyForShowingTheServers": "Only for showing the server's name, map and players on your own site. Leave it empty if you don't have one.",
     "visitCounterCountsEachVisit": "Visit counter<span>Counts each visit to your site. Keeps no addresses and sets no cookies. Needs a site above</span>",
-    "countsEachVisitToYour": "Counts each visit to your site. Keeps no addresses and sets no cookies. Needs a site above",
     "visitCounter": "Visit counter",
     "savedTokensAndLinksShow": "Saved tokens and links show on the computer running Loner-Strike. Here you can replace them.",
     "saveAndUpdate": "Save and update",
@@ -87,7 +83,8 @@
     "playingOnBots": "{{name}}, {{players}} of {{max_players}} playing on {{map}} ({{bots}} bots)",
     "yourAddress": "your address",
     "running": "Running",
-    "off": "Off"
+    "off": "Off",
+    "turningOffBusy": "Turning off…"
   },
   "hookField": {
     "removedWhenYouSave": "Removed when you save",
@@ -101,7 +98,7 @@
     "show": "Show"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "Port {{USUAL_PORT}} is already used on this machine, so this server uses port {{port}}. Use",
+    "portIsAlreadyUsedOn": "Port {{usualPort}} is already used on this machine, so this server uses port {{port}}. Use",
     "inCloudflare": "in Cloudflare."
   },
   "pagesPreviews": {
@@ -111,7 +108,6 @@
     "cancel": "Cancel"
   },
   "health": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "sharedControl": "Shared control",
     "fastDownloads": "Fast downloads",
     "discordLiveMessage": "Discord live message",

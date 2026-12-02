@@ -82,7 +82,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
 
   const load = async () => {
     const r = await getJson<Status & { error?: string }>(`/api/servers/${server.id}/webstatus`).catch(() => null);
-    if (!r || !r.settings) return setFailed(r?.error || tr("webStatus:webStatus.couldntReachTheApp"));
+    if (!r || !r.settings) return setFailed(r?.error || tr("webStatus:post.couldntReachTheApp"));
     setFailed("");
     setSt(r);
     if (!dirty.current) {
@@ -226,7 +226,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
           )}
           {saved.enabled && (
             <div className="row">
-              <BusyButton className="btn danger" busy={turningOff} disabled={working} label={tr("webStatus:webStatus.turnOff")} busyLabel={tr("webStatus:webStatus.turningOff2")} onClick={turnOff} />
+              <BusyButton className="btn danger" busy={turningOff} disabled={working} label={tr("webStatus:webStatus.turnOff")} busyLabel={tr("webStatus:webStatus.turningOffBusy")} onClick={turnOff} />
             </div>
           )}
         </div>
@@ -237,7 +237,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
           <div className="field">
             <span>{tr("webStatus:webStatus.discord")}<Info text={HOOK_HELP()} /></span>
             <small>
-              {tr("webStatus:webStatus.keepsAMessageInA", { HOOK_HOWTO: HOOK_HOWTO() })}
+              {tr("webStatus:webStatus.keepsAMessageInA", { hookHowto: HOOK_HOWTO() })}
               {!st.discord.address && <> <Trans t={tr} k="webStatus:webStatus.setAPublicAddressFor" components={{ TabLink: <TabLink tab="join">{""}</TabLink> }} /></>}
             </small>
           </div>
@@ -381,7 +381,7 @@ function SecretInput({ value, onChange, placeholder, label, disabled, saved }: {
 }
 
 function PortNote({ port }: { port: number }) {
-  return <p className="muted small-note">{tr("webStatus:portNote.portIsAlreadyUsedOn", { USUAL_PORT, port })} <code>http://localhost:{port}</code> {tr("webStatus:portNote.inCloudflare")}</p>;
+  return <p className="muted small-note">{tr("webStatus:portNote.portIsAlreadyUsedOn", { usualPort: USUAL_PORT, port })} <code>http://localhost:{port}</code> {tr("webStatus:portNote.inCloudflare")}</p>;
 }
 
 /** Adds https://*.<project>.pages.dev, for a site on Cloudflare Pages and its previews. */
@@ -413,7 +413,7 @@ function Health({ id }: { id: string }) {
     try {
       setH(await getJson<HealthReply>(`/api/servers/${id}/webstatus/health`));
     } catch {
-      setH({ error: tr("webStatus:health.couldntReachTheApp") });
+      setH({ error: tr("webStatus:post.couldntReachTheApp") });
     } finally {
       setChecking(false);
     }

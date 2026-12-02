@@ -67,9 +67,9 @@ export function answerPairs(a: Application["answers"]): { q: string; a: string }
 export function inTime(unix: number | null | undefined, now = Date.now() / 1000): string {
   if (!unix || unix <= now) return "";
   const m = Math.max(Math.round((unix - now) / 60), 1);
-  if (m < 60) return `in ${m} minute${m === 1 ? "" : "s"}`;
+  if (m < 60) return tr("moderation:time.inMinutes", { count: m });
   const h = Math.round(m / 60);
-  return `in ${h} hour${h === 1 ? "" : "s"}`;
+  return tr("moderation:time.inHours", { count: h });
 }
 
 /** A Discord owner code as XXXX-XXXX (what the person types after /server claim code:). */

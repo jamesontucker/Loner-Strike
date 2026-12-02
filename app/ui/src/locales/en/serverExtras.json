@@ -12,14 +12,13 @@
     "leaveWithoutSavingYourChanges": "Leave without saving your changes to this rotation?",
     "leave": "Leave",
     "rotationSavedItCountsFrom": "Rotation saved. It counts from the next map change.",
-    "removeSOwnListIt": "Remove {{modeName}}'s own list? It goes back to {{back}}.",
+    "removeSOwnListIt": "Remove {{mode}}'s own list? It goes back to {{fallback}}.",
     "remove": "Remove",
     "removingSOwnRotation": "Removing {{modeName}}'s own rotation…",
     "mapRotation": "Map rotation",
     "aMapVoteStillWins": "A map vote still wins, and map presets still pick the mode (a surf_ map plays Surf). Players can say <b>nextmap</b> to see what's coming.",
     "whenAMapsTimeRuns": "When a map's time runs out, the next one is picked at random from this list (Random order is on).",
     "whenAMapsTimeRuns2": "When a map's time runs out, the next one comes from this list, in order.",
-    "nextmap": "nextmap",
     "whichRotation": "Which rotation",
     "theMainRotationIsUsed": "The main rotation is used by modes played on everyday maps. Modes played on maps made for them, like Deathrun, Base Builder or Zombie Plague, go through those maps on their own. Any mode can also have its own list, which takes over while that mode is on.",
     "mainRotationEveryMode": "Main rotation (every mode, {{file}})",
@@ -30,21 +29,13 @@
     "usesTheMainRotationGive": "{{modeName}} uses the main rotation. Give it its own list to play other maps while it's on.",
     "usedByModesPlayedOn": "Used by modes played on everyday maps that have no list of their own. This is the game's own map cycle, so map votes from the admin menu use it too.",
     "giveItsOwnList": "Give {{modeName}} its own list",
-    "refreshThePageToTry": "{{main_error}} Refresh the page to try again.",
+    "refreshThePageToTry": "{{error}} Refresh the page to try again.",
     "noMapsYetAddSome": "No maps yet. Add some below.",
     "mapsInTheRotation": "Maps in the rotation",
     "notInstalled": "not installed",
     "addAMap": "Add a map",
     "typePartOfAMaps": "Type part of a map's name",
     "noInstalledMapMatchesOr": "No installed map matches, or it's already in the list.",
-    "remove2": ". Remove",
-    "beforeSaving": "before saving.",
-    "n1MapInTheList": "1 map in the list isn't installed",
-    "mapsInTheListArent": "{{count}} maps in the list aren't installed",
-    "removeThe": "Remove the",
-    "installed": "installed",
-    "oneThatIsnt": "one that isn't",
-    "thatArent": "{{count}} that aren't",
     "saveRotation": "Save rotation",
     "saving": "Saving the rotation…",
     "shuffle": "Shuffle",
@@ -52,7 +43,6 @@
     "useTheMapsMadeFor": "Use the maps made for it",
     "useTheMainRotation": "Use the main rotation",
     "removing": "Removing…",
-    "changesToTheListAre": ". Changes to the list are kept when you press Save rotation; the switches below save right away.",
     "withRandomOrderOnThe": "With Random order on, the order here doesn't matter.",
     "dragMapsToReorderThem": "Drag maps to reorder them, or use the buttons.",
     "randomOrder": "Random order",
@@ -61,7 +51,13 @@
     "whenPlayersVoteForThe": "When players vote for the next map (by saying rtv in chat), the vote only offers maps from the rotation, instead of every map bots can play.",
     "savingMode": "Saving the {{mode}} rotation…",
     "theMapsMadeForIt": "the maps made for it",
-    "theMainRotation": "the main rotation"
+    "theMainRotation": "the main rotation",
+    "missing_one": "1 map in the list isn't installed. Remove it before saving.",
+    "missing_other": "{{count}} maps in the list aren't installed. Remove them before saving.",
+    "removeMissing_one": "Remove the one that isn't installed",
+    "removeMissing_other": "Remove the {{count}} that aren't installed",
+    "mapCount_one": "{{count}} map. Changes to the list are kept when you press Save rotation; the switches below save right away.",
+    "mapCount_other": "{{count}} maps. Changes to the list are kept when you press Save rotation; the switches below save right away."
   },
   "messages": {
     "messagesSaved": "Messages saved",
@@ -73,9 +69,8 @@
     "mentionLonerStrike": "Mention Loner-Strike",
     "every20MinutesWhileOther": "Every 20 minutes while other people are playing: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. Separate from your own messages.",
     "howOftenOneMessageEach": "How often<span>One message each time.</span>",
-    "oneMessageEachTime": "One message each time.",
     "howOften": "How often",
-    "min": "{{m}} min",
+    "min": "{{minutes}} min",
     "savingHowOftenMessagesShow": "Saving how often messages show…",
     "order": "Order",
     "inOrder": "In order",
@@ -87,13 +82,13 @@
     "noMessagesYetStartFrom": "No messages yet. Start from an example, or write your own.",
     "messages": "Messages",
     "yourMessage": "Your message",
-    "colorOfMessage": "Color of message {{value}}",
-    "moveMessageUp": "Move message {{value}} up",
-    "moveMessageDown": "Move message {{value}} down",
-    "removeMessage": "Remove message {{value}}",
+    "colorOfMessage": "Color of message {{number}}",
+    "moveMessageUp": "Move message {{number}} up",
+    "moveMessageDown": "Move message {{number}} down",
+    "removeMessage": "Remove message {{number}}",
     "addAMessage": "Add a message",
     "fillIns": "Fill-ins",
-    "fillsIn": "Fills in {{label}}",
+    "fillsIn": "Fills in {{field}}",
     "oneToAddItTo": "one to add it to the message you're editing. The game fills them in when the message shows.",
     "click": "Click",
     "tap": "Tap",
@@ -102,7 +97,9 @@
     "withExampleDetailsRedAnd": "With example details. Red and blue show as the team colors.",
     "saveMessages": "Save messages",
     "saving": "Saving…",
-    "undoChanges": "Undo changes"
+    "undoChanges": "Undo changes",
+    "count_one": "{{count}} message.",
+    "count_other": "{{count}} messages."
   },
   "kickers": {
     "youTheHostNeverAre": " You, the host, never are.",
@@ -164,51 +161,40 @@
     "map": "Map",
     "mapToGoBackTo": "Map to go back to",
     "modeKeepTheModeOr": "Mode<span>Keep the mode, or switch to one.</span>",
-    "keepTheModeOrSwitch": "Keep the mode, or switch to one.",
     "modeToGoBackTo": "Mode to go back to",
     "keepTheCurrentMode": "Keep the current mode",
-    "theDailyRestartIsOn": "The daily restart is on the <TabLink>Health</TabLink> tab.",
-    "health": "Health"
+    "theDailyRestartIsOn": "The daily restart is on the <TabLink>Health</TabLink> tab."
   },
   "dailyRestartSection": {
-    "theServerRestartsEveryDay": "The server restarts every day at {{t}}.",
+    "theServerRestartsEveryDay": "The server restarts every day at {{time}}.",
     "dailyRestartIsOff": "Daily restart is off",
     "dailyRestart": "Daily restart",
     "runsFromThisComputerLoner": "Runs from this computer: Loner-Strike has to be open at that time. The time is this computer's, not the server's.",
     "restartEveryDay": "Restart every day",
     "onlyWhileTheServerIs": "Only while the server is running and Loner-Strike is open on this computer.",
     "atThisComputersTimePick": "At<span>This computer's time. Pick a quiet hour.</span>",
-    "thisComputersTimePickA": "This computer's time. Pick a quiet hour.",
     "restartTime": "Restart time",
     "saveTime": "Save time",
-    "saving": "Saving…",
     "savingTheRestartTime": "Saving the restart time…"
   },
   "dailyRestart": {
-    "couldntReachTheApp": "Couldn't reach the app.",
     "dailyRestart": "Daily restart"
   },
   "fastDownloads": {
     "savedItsUsedFromThe": "Saved. It's used from the next map.",
     "fastDownloadsAreOff": "Fast downloads are off",
     "savingTheFastDownloadAddress": "Saving the fast download address…",
-    "couldntReachTheApp": "Couldn't reach the app.",
     "copiedFilesMbUploadThat": "Copied {{files}} files ({{mb}} MB). Upload that folder's contents to your web server.",
     "theresNoCustomContentTo": "There's no custom content to copy: everything here comes with the game.",
     "copyingFilesForYourWeb": "Copying files for your web server…",
     "fastDownloads": "Fast downloads",
     "playersWhoDontHaveA": "Players who don't have a custom map, sound or model download it from the game server, which is slow. With fast downloads they get it from your web server over HTTP instead, in seconds. The folder on the web server has to look like the game folder: <b>maps/</b>, <b2>sound/</b2>, <b3>models/</b3>, <b4>sprites/</b4> and so on.",
-    "maps": "maps/",
-    "sound": "sound/",
-    "models": "models/",
-    "sprites": "sprites/",
     "webAddressOfThatFolder": "Web address of that folder",
     "playersDownloadMissingMapsAnd": "Players download missing maps and sounds from this web folder instead of the game server. Any host that serves plain files works.",
     "leaveItEmptyToTurn": "Leave it empty to turn fast downloads off.",
     "startWithHttpOrHttps": "Start with http:// or https://, with no spaces or quotes.",
     "onlyTheServersOwnerChanges": "Only the server's owner changes where players download from.",
     "save": "Save",
-    "saving": "Saving…",
     "copyFilesForYourWeb": "Copy files for your web server",
     "copying": "Copying…",
     "copiesTheCustomMapsAnd": "Copies the custom maps and what they need, plus the sounds and models of your game modes, into a folder you pick, ready to upload.",
@@ -222,9 +208,6 @@
   "toggle": {
     "savingTheSetting": "Saving the setting…"
   },
-  "choice": {
-    "savingTheSetting": "Saving the setting…"
-  },
   "sample": {
     "fridayNightFrags": "Friday night frags"
   },
@@ -234,19 +217,9 @@
     "sayRtvToVoteFor": "Say rtv to vote for a new map. Next up: {nextmap}",
     "likeTheServerSayDonate": "Like the server? Say /donate to help keep it running."
   },
-  "up": {
-    "m615l6666": "M6 15l6-6 6 6"
-  },
-  "down": {
-    "m69l6666": "M6 9l6 6 6-6"
-  },
-  "cross": {
-    "m66l1212m186l618": "M6 6l12 12M18 6L6 18"
-  },
   "extrasTabs": {
     "mapRotation": "Map rotation",
     "chatMessages": "Chat messages",
-    "awayPing": "Away & ping",
     "joinsVotes": "Joins & votes",
     "whenItEmpties": "When it empties",
     "fastDownloads": "Fast downloads"
@@ -266,5 +239,11 @@
     "theMap": "the map",
     "theNextMap": "the next map",
     "timeLeftOnTheMap": "time left on the map"
+  },
+  "labels": {
+    "moveMapUp": "Move {{map}} up",
+    "moveMapDown": "Move {{map}} down",
+    "removeMap": "Remove {{map}}",
+    "message": "Message {{number}}"
   }
 }
