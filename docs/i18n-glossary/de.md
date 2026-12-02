@@ -442,3 +442,29 @@ Mausrad hoch/runter, Ziffernblock.
 | My plugins | „Meine Plugins“ | |
 | decal / bones / props / looks (skins) | Decal / Bones / Props / Varianten | |
 | demo cut short | Abgebrochen | |
+
+## In game (loner_de.txt)
+
+| English | German | Note |
+|---|---|---|
+| Game Mode (chat tag) / quick actions | Spielmodus / Schnellaktionen | F3 / F4 |
+| spot (saved position) | Position | „Position speichern“ |
+| warden / guard / prisoner / rebel | Warden / Wärter / Gefangener / Rebell | Jailbreak |
+| freeday / freekill / last request (LR) | Freeday / Freekill, freekillen / Last Request | |
+| armory / counter / supplies | Waffenkammer / Theke / Vorräte | Last Stand |
+| wave / held / cleared | Welle / gehalten / geschafft | |
+| down / out (tags) | DOWN / raus | down = can be revived |
+| revive | wiederbeleben, Wiederbelebung | perk name „Quick Revive“ stays |
+| power-ups: Full resupply, Double pay, One-hit kills, Airstrike | Volle Nachversorgung, Doppelter Lohn, One-Hit-Kills, Luftschlag | |
+| loot up / crate / supply drop | looten / Kiste / Versorgungsabwurf | |
+| zone / safe zone / extraction | Zone / sichere Zone / Extraktion | |
+| squad / squads of 4 | Squad (das) / 4er-Squads, „Squads zu %d“ | |
+| rarity: Common … Legendary | Gewöhnlich, Ungewöhnlich, Selten, Episch, Legendär (G U S E L) | |
+| compass | N, NO, O, SO, S, SW, W, NW | |
+| healing items: bandage, medkit, energy drink | Heilitems: Verband, Medkit, Energydrink | |
+| upgrade bench / trap / mystery box | Upgrade-Werkbank / Falle / Mystery Box | |
+| meeting / voted out / skip | Meeting / rausgewählt / Überspringen | |
+| report (/report) | Meldung | |
+| vote kick / vote ban | Vote-Kick / Vote-Ban | |
+| race place | `%d.` (RC_PLACE) | |
+| seconds in values | „5 s“, „0,5 s“; minutes „10 Min.“ | |
