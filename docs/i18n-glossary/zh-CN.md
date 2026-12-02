@@ -219,3 +219,20 @@ prefab 预制件 · visgroup 可见组 · grid 网格 · vertex/corner 顶点 ·
 carve 切割 · cylinder/cone/sphere/arch/ring/tube/spike 圆柱/圆锥/球体/拱/圆环/管子/尖锥 · component 组件 ·
 "Line {{line}}:" 第 {{line}} 行： · "expected X" 应为 X. `{{what}}` nouns (caps.what.*, tools.editor.what.*) sit
 directly against Chinese, without spaces (“这个{{what}}太大了”).
+
+## Map editor (added with editor)
+
+pick / what's picked 选中 / 所选 · frame (camera) 聚焦 · pane 窗格 · dock / float 停靠 / 浮动 · flat views 平面视图 ·
+Top / Front / Side 顶视图 / 前视图 / 侧视图 · Inspect(or) 检查器 · Outline 大纲 · Content browser / drawer 内容浏览器 / 内容抽屉 ·
+Mine (own files) “我的” · Budget 预算 · precache 预缓存 · Checks 检查 (Problem 问题 · Warning 警告 · Note 提示) ·
+point entity / brush entity / world brush 点实体 / 笔刷实体 / 世界笔刷 · key / value (entity) 键 / 值 · raw keys 原始键 ·
+set off (trigger) 触发 (Sets off 触发目标 · Set off by 触发来源) · I/O 谁触发谁 · broken link 断开的连接 · compile 编译 ·
+Playtest 试玩 · Publish 发布 · teach bots the map 让机器人学习地图 · leak / leak line 漏洞 / 漏洞线 · pointfile kept ·
+cordon 隔离区 · seal 封口 (sky 天空 / black 黑色) · Clip tool / cut 裁剪 (carve stays 切割) · Hollow 镂空 · Merge 合并 ·
+Tie to entity 绑定到实体 · Move to world 移到世界 · Group / Ungroup 编组 / 取消编组 · Isolate 单独显示 · Transform 变换 ·
+snap 吸附 · texture lock / scale lock 纹理锁定 / 缩放锁定 · pick up (texture) 吸取 · paint (texture) 涂 / 涂刷 ·
+texture shift / scale / turn 偏移 / 缩放 / 旋转 · across / down (texture axes) 横向 / 纵向 · justify / fit 对齐 / 适配 ·
+roll / pitch / yaw 滚转 / 俯仰 / 偏航 · Paste special 特殊粘贴 · Duplicate 复制一份 · mode kit 模式套件 · marker 标记 ·
+key set (shortcuts) 按键方案 · tools: Select 选择 · Move 移动 · Rotate 旋转 · Scale 缩放 · Vertex 顶点 · Box 方块 · Clip 裁剪 ·
+Entity 实体 · Texture 纹理 · Measure 测量 · Hint 提示 · shapes: wedge 楔形 · torus 圆环 · pick modes (Hammer Groups/Objects/Solids)
+选组 / 选对象 / 选笔刷 · render modes: Textured 纹理 · Flat 纯色 · Wireframe 线框 · Collision 碰撞 · illusionary kept.
