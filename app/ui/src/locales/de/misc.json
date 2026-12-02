@@ -234,7 +234,7 @@
     "modsNoFix_other": "{{count}} Mods ohne die Bot-Fixes",
     "and": "{{list}} und {{last}}",
     "core": "Die eigenen Plugins von Loner-Strike",
-    "foundation": "Das Bot-Gehirn (ReGameDLL)",
+    "foundation": "Das Bot-Brain (ReGameDLL)",
     "unreachable": "Die App ist nicht erreichbar.",
     "updating": "{{name}} wird aktualisiert…",
     "updated": "Aktualisiert: {{names}}",

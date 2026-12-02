@@ -4492,7 +4492,7 @@ lsg_n6(ctx[])
 	#pragma unused lsgWait
 }
 
-// Play Sound At (snd)
+// Play Sound at Position (Old) (snd)
 lsg_n7(ctx[])
 {
 	lsg_sound_at(ctx[5], "custom/boo.wav")

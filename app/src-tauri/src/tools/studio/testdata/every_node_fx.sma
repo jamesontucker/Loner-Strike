@@ -3545,7 +3545,7 @@ lsg_n2(ctx[])
 	lsg_n3(ctx)
 }
 
-// Decal (dc)
+// Place Decal (dc)
 lsg_n3(ctx[])
 {
 	static const lsgD[][] = { "{blood1", "{blood2", "{blood3", "{blood4", "{blood5", "{blood6", "{blood7", "{blood8" }

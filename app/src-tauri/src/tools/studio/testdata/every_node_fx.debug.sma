@@ -4291,7 +4291,7 @@ lsg_n2(ctx[])
 	lsg_n3(ctx)
 }
 
-// Decal (dc)
+// Place Decal (dc)
 lsg_n3(ctx[])
 {
 	new lsi0 = lsg_vec(0.0, 0.0, 40.0)

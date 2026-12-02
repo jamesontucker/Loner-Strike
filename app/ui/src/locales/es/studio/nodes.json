@@ -275,9 +275,9 @@
       }
     },
     "comp~on_zone_stage": {
-      "title": "Etapa de la zona",
+      "title": "Empezó una etapa de la zona",
       "help": "Una zona que se achica empezó una etapa nueva.",
-      "example": "\"Etapa de la zona\" muestra en la consola del servidor lo que entrega.",
+      "example": "\"Empezó una etapa de la zona\" muestra en la consola del servidor lo que entrega.",
       "out": {
         "then": {
           "help": "Sigue cuando termina."
@@ -1159,7 +1159,7 @@
       "params": {
         "weapon": {
           "label": "Arma",
-          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10…. Si hay un cable en el pin del mismo nombre, se usa ese.",
+          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 y 13 más. Si hay un cable en el pin del mismo nombre, se usa ese.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -1288,8 +1288,7 @@
     },
     "player~set_team": {
       "title": "Fijar equipo",
-      "help": "Pasa a un jugador a un equipo (se nota desde su próximo spawn).",
-      "more": "Pasa al jugador al otro equipo enseguida, sin matarlo.",
+      "help": "Pasa a un jugador a un equipo al instante, sin matarlo; su modelo de jugador cambia en su próximo spawn.",
       "example": "Cuando un jugador spawnea, se ejecuta \"Fijar equipo\".",
       "in": {
         "exec": {
@@ -1518,11 +1517,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         }
       },
       "out": {
@@ -1535,11 +1534,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -1557,7 +1556,7 @@
       "params": {
         "kind": {
           "label": "Componente",
-          "help": "Elige uno: Punto de captura, Zona segura, Zona que se achica, Zona de daño, Contenedor de loot, Spawner de armas, Drop de suministros, Spawner de oleadas, Punto de extracción, Checkpoint, Trampa, Punto de respawn….",
+          "help": "Elige uno: Punto de captura, Zona segura, Zona que se achica, Zona de daño, Contenedor de loot, Spawner de armas, Drop de suministros, Spawner de oleadas, Punto de extracción, Checkpoint, Trampa, Punto de respawn y 6 más.",
           "choices": {
             "ls_capture_point": "Punto de captura",
             "ls_safe_zone": "Zona segura",
@@ -2033,11 +2032,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -2058,11 +2057,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -2092,9 +2091,12 @@
         },
         "tier": {
           "label": "Nivel (aspecto y furia; 0 ninguno)",
-          "help": "Elige uno: Ninguno, 1, 2, 3.",
+          "help": "Elige uno: Ninguno, Nivel 1, Nivel 2, Nivel 3.",
           "choices": {
-            "0": "Ninguno"
+            "0": "Ninguno",
+            "1": "Nivel 1",
+            "2": "Nivel 2",
+            "3": "Nivel 3"
           }
         },
         "pay": {
@@ -2444,7 +2446,7 @@
       "out": {
         "then": {
           "label": "Encontrado",
-          "help": "Sigue cuando termina."
+          "help": "Se ejecuta con el jugador elegido."
         },
         "none": {
           "label": "Ninguno",
@@ -2493,7 +2495,7 @@
       "out": {
         "then": {
           "label": "Encontrado",
-          "help": "Sigue cuando termina."
+          "help": "Se ejecuta con la entidad elegida."
         },
         "none": {
           "label": "Ninguno",
@@ -2726,9 +2728,9 @@
       }
     },
     "player~set_gravity": {
-      "title": "Fijar gravedad",
+      "title": "Fijar gravedad del jugador",
       "help": "Qué tan fuerte cae un jugador (1 es lo normal, 0.5 la mitad).",
-      "example": "Cuando un jugador spawnea, se ejecuta \"Fijar gravedad\".",
+      "example": "Cuando un jugador spawnea, se ejecuta \"Fijar gravedad del jugador\".",
       "in": {
         "exec": {
           "help": "Ejecuta este nodo."
@@ -3034,19 +3036,19 @@
         },
         "c1": {
           "label": "1",
-          "help": "Se ejecuta en el caso \"1\"."
+          "help": "Se ejecuta cuando el jugador elige la opción 1."
         },
         "c2": {
           "label": "2",
-          "help": "Se ejecuta en el caso \"2\"."
+          "help": "Se ejecuta cuando el jugador elige la opción 2."
         },
         "c3": {
           "label": "3",
-          "help": "Se ejecuta en el caso \"3\"."
+          "help": "Se ejecuta cuando el jugador elige la opción 3."
         },
         "c4": {
           "label": "4",
-          "help": "Se ejecuta en el caso \"4\"."
+          "help": "Se ejecuta cuando el jugador elige la opción 4."
         }
       },
       "params": {
@@ -3132,7 +3134,7 @@
       "params": {
         "cvar": {
           "label": "Opción",
-          "help": "Elige uno: Free for all (1 activado), Fuego amigo (1 activado), Gravedad (800 normal), Tiempo de compra (minutos), Dinero inicial, Control en el aire (10 normal), Tiempo de ronda (minutos, desde la próxima ronda), Freeze time (segundos, desde la próxima ronda), Las rondas solo terminan cuando el modo lo dice (1 activado), Balance de equipos (1 activado), Máx. jugadores de más sobre el otro equipo (0 sin límite), Bomba para los Terroristas (1 activado)….",
+          "help": "Elige uno: Free for all (1 activado), Fuego amigo (1 activado), Gravedad (800 normal), Tiempo de compra (minutos), Dinero inicial, Control en el aire (10 normal), Tiempo de ronda (minutos, desde la próxima ronda), Freeze time (segundos, desde la próxima ronda), Las rondas solo terminan cuando el modo lo dice (1 activado), Balance de equipos (1 activado), Máx. jugadores de más sobre el otro equipo (0 sin límite), Bomba para los Terroristas (1 activado) y 2 más.",
           "choices": {
             "mp_freeforall": "Free for all (1 activado)",
             "mp_friendlyfire": "Fuego amigo (1 activado)",
@@ -3961,35 +3963,35 @@
       "out": {
         "r1": {
           "label": "Respuesta 1",
-          "help": "Se ejecuta en el caso \"Respuesta 1\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 1."
         },
         "r2": {
           "label": "Respuesta 2",
-          "help": "Se ejecuta en el caso \"Respuesta 2\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 2."
         },
         "r3": {
           "label": "Respuesta 3",
-          "help": "Se ejecuta en el caso \"Respuesta 3\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 3."
         },
         "r4": {
           "label": "Respuesta 4",
-          "help": "Se ejecuta en el caso \"Respuesta 4\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 4."
         },
         "r5": {
           "label": "Respuesta 5",
-          "help": "Se ejecuta en el caso \"Respuesta 5\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 5."
         },
         "r6": {
           "label": "Respuesta 6",
-          "help": "Se ejecuta en el caso \"Respuesta 6\"."
+          "help": "Se ejecuta cuando el jugador elige la respuesta 6."
         },
         "timeout": {
           "label": "Se acabó el tiempo",
-          "help": "Se ejecuta en el caso \"Se acabó el tiempo\"."
+          "help": "Se ejecuta cuando no se eligió respuesta a tiempo."
         },
         "away": {
           "label": "Se alejó",
-          "help": "Se ejecuta en el caso \"Se alejó\"."
+          "help": "Se ejecuta cuando el jugador se fue."
         },
         "picked": {
           "label": "Elegida",
@@ -4160,11 +4162,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -4189,11 +4191,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -4292,11 +4294,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -4321,11 +4323,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -4424,11 +4426,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -4465,11 +4467,11 @@
         },
         "on_hit": {
           "label": "Al impactar",
-          "help": "Se ejecuta en el caso \"Al impactar\"."
+          "help": "Se ejecuta cuando choca con algo."
         },
         "on_expire": {
           "label": "Al expirar",
-          "help": "Se ejecuta en el caso \"Al expirar\"."
+          "help": "Se ejecuta cuando se le acaba el tiempo."
         },
         "hit_pos": {
           "label": "Posición del impacto",
@@ -4501,11 +4503,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -4760,7 +4762,7 @@
     },
     "br~armor": {
       "title": "Fijar niveles de armadura",
-      "help": "Fija los niveles de chaleco y casco de un jugador (1-3; 0 ninguno; mantener: como están).",
+      "help": "Fija los niveles de chaleco y casco de un jugador (Nivel 1 a 3, Ninguno o Mantener: como están).",
       "example": "Cuando un jugador spawnea, se ejecuta \"Fijar niveles de armadura\".",
       "in": {
         "exec": {
@@ -4779,18 +4781,24 @@
       "params": {
         "vest": {
           "label": "Chaleco",
-          "help": "Elige uno: Mantener, Ninguno, 1, 2, 3.",
+          "help": "Elige uno: Mantener, Ninguno, Nivel 1, Nivel 2, Nivel 3.",
           "choices": {
             "-1": "Mantener",
-            "0": "Ninguno"
+            "0": "Ninguno",
+            "1": "Nivel 1",
+            "2": "Nivel 2",
+            "3": "Nivel 3"
           }
         },
         "helmet": {
           "label": "Casco",
-          "help": "Elige uno: Mantener, Ninguno, 1, 2, 3.",
+          "help": "Elige uno: Mantener, Ninguno, Nivel 1, Nivel 2, Nivel 3.",
           "choices": {
             "-1": "Mantener",
-            "0": "Ninguno"
+            "0": "Ninguno",
+            "1": "Nivel 1",
+            "2": "Nivel 2",
+            "3": "Nivel 3"
           }
         }
       }
@@ -5693,7 +5701,7 @@
     },
     "world~set_gravity": {
       "title": "Fijar gravedad",
-      "help": "Qué tan fuerte cae todo el mundo (800 normal). (sv_gravity)",
+      "help": "Fija qué tan fuerte cae todo el mundo (800 normal). (sv_gravity)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar gravedad\".",
       "in": {
         "exec": {
@@ -5729,7 +5737,7 @@
     },
     "world~set_friction": {
       "title": "Fijar fricción",
-      "help": "Qué tan rápido dejan de deslizarse los jugadores (4 normal). (sv_friction)",
+      "help": "Fija qué tan rápido dejan de deslizarse los jugadores (4 normal). (sv_friction)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar fricción\".",
       "in": {
         "exec": {
@@ -5765,7 +5773,7 @@
     },
     "world~set_max_speed": {
       "title": "Fijar velocidad máxima",
-      "help": "Lo más rápido que alguien puede correr (320 normal). (sv_maxspeed)",
+      "help": "Fija lo más rápido que puede correr cualquiera (320 normal). (sv_maxspeed)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar velocidad máxima\".",
       "in": {
         "exec": {
@@ -5801,7 +5809,7 @@
     },
     "world~set_round_time": {
       "title": "Fijar tiempo de ronda",
-      "help": "Minutos que dura una ronda. (mp_roundtime)",
+      "help": "Fija cuántos minutos dura una ronda. (mp_roundtime)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar tiempo de ronda\".",
       "in": {
         "exec": {
@@ -5837,7 +5845,7 @@
     },
     "world~set_freeze_time": {
       "title": "Fijar freeze time",
-      "help": "Segundos congelados al inicio de la ronda. (mp_freezetime)",
+      "help": "Fija cuántos segundos quedan todos congelados al empezar la ronda. (mp_freezetime)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar freeze time\".",
       "in": {
         "exec": {
@@ -5873,7 +5881,7 @@
     },
     "world~set_buy_time": {
       "title": "Fijar tiempo de compra",
-      "help": "Minutos en que los jugadores pueden comprar después de que empieza la ronda. (mp_buytime)",
+      "help": "Fija cuántos minutos se puede comprar después de que empieza la ronda. (mp_buytime)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar tiempo de compra\".",
       "in": {
         "exec": {
@@ -5909,7 +5917,7 @@
     },
     "world~set_friendly_fire": {
       "title": "Fijar fuego amigo",
-      "help": "¿Los compañeros pueden herirse entre sí? (mp_friendlyfire)",
+      "help": "Deja que los compañeros se hieran entre sí (activado) o no (desactivado). (mp_friendlyfire)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar fuego amigo\".",
       "in": {
         "exec": {
@@ -5945,7 +5953,7 @@
     },
     "world~set_team_balance": {
       "title": "Fijar balance de equipos",
-      "help": "¿El juego mueve jugadores para equilibrar los equipos? (mp_autoteambalance)",
+      "help": "Deja que el juego mueva jugadores para igualar los equipos (activado) o no (desactivado). (mp_autoteambalance)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar balance de equipos\".",
       "in": {
         "exec": {
@@ -5981,7 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "Fijar límite de equipo",
-      "help": "Cuántos jugadores de más puede tener un equipo (0: sin límite). (mp_limitteams)",
+      "help": "Fija cuántos jugadores de más puede tener un equipo (0: sin límite). (mp_limitteams)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar límite de equipo\".",
       "in": {
         "exec": {
@@ -6017,7 +6025,7 @@
     },
     "world~set_start_money": {
       "title": "Fijar dinero inicial",
-      "help": "Dinero al empezar. (mp_startmoney)",
+      "help": "Fija el dinero con el que empiezan los jugadores. (mp_startmoney)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar dinero inicial\".",
       "in": {
         "exec": {
@@ -6053,7 +6061,7 @@
     },
     "world~set_c4_timer": {
       "title": "Fijar timer de la C4",
-      "help": "Segundos hasta que explota una bomba plantada. (mp_c4timer)",
+      "help": "Fija cuántos segundos tarda en explotar una bomba plantada. (mp_c4timer)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar timer de la C4\".",
       "in": {
         "exec": {
@@ -6089,7 +6097,7 @@
     },
     "world~set_fall_damage": {
       "title": "Fijar daño por caída",
-      "help": "Las caídas hacen daño (realista) o no. (mp_falldamage)",
+      "help": "Hace que las caídas hagan daño (activado, realista) o no (desactivado). (mp_falldamage)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar daño por caída\".",
       "in": {
         "exec": {
@@ -6125,7 +6133,7 @@
     },
     "world~set_footsteps": {
       "title": "Fijar pasos",
-      "help": "¿Se escuchan los pasos? (mp_footsteps)",
+      "help": "Hace que los pasos se oigan (activado) o no (desactivado). (mp_footsteps)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar pasos\".",
       "in": {
         "exec": {
@@ -6161,7 +6169,7 @@
     },
     "world~set_alltalk": {
       "title": "Fijar alltalk",
-      "help": "¿Todos escuchan la voz de todos? (sv_alltalk)",
+      "help": "Deja que todos oigan la voz de todos (activado) o solo la de su equipo (desactivado). (sv_alltalk)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar alltalk\".",
       "in": {
         "exec": {
@@ -6197,7 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Fijar límite de tiempo",
-      "help": "Minutos hasta que cambia el mapa (0: sin límite). (mp_timelimit)",
+      "help": "Fija cuántos minutos faltan para cambiar de mapa (0: ninguno). (mp_timelimit)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar límite de tiempo\".",
       "in": {
         "exec": {
@@ -6233,7 +6241,7 @@
     },
     "world~set_win_limit": {
       "title": "Fijar límite de victorias",
-      "help": "Rondas ganadas hasta que cambia el mapa (0: sin límite). (mp_winlimit)",
+      "help": "Fija cuántas rondas gana un equipo antes de cambiar de mapa (0: ninguno). (mp_winlimit)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar límite de victorias\".",
       "in": {
         "exec": {
@@ -6269,7 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Fijar límite de frags",
-      "help": "Kills hasta que cambia el mapa (0: sin límite). (mp_fraglimit)",
+      "help": "Fija cuántas kills antes de cambiar de mapa (0: ninguno). (mp_fraglimit)",
       "example": "Cuando empieza una ronda, se ejecuta \"Fijar límite de frags\".",
       "in": {
         "exec": {
@@ -6387,7 +6395,7 @@
       "params": {
         "weapon": {
           "label": "Arma",
-          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 y 13 más.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6612,7 +6620,7 @@
     },
     "player~gravity": {
       "title": "Gravedad del jugador",
-      "help": "La gravedad propia de un jugador (1 normal; \"Fijar gravedad\" la cambia).",
+      "help": "La gravedad propia de un jugador (1 normal; \"Fijar gravedad del jugador\" la cambia).",
       "example": "Cuando un jugador spawnea, se lee \"Gravedad del jugador\" y se muestra en la consola del servidor.",
       "in": {
         "player": {
@@ -6678,7 +6686,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z)."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll)."
         },
         "vel": {
           "label": "Velocidad",
@@ -6716,7 +6724,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -6747,7 +6755,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z). Necesita un cable."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll). Necesita un cable."
         }
       },
       "out": {
@@ -7056,7 +7064,7 @@
       "params": {
         "weapon": {
           "label": "Arma",
-          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 y 14 más.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -7109,7 +7117,7 @@
       "params": {
         "weapon": {
           "label": "Arma",
-          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Elige uno: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 y 14 más.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -7414,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Crear prop",
-      "help": "Un modelo (models/...mdl, cargado con el mapa) en el lugar de una entidad; sólido o no. \"Si el lugar está ocupado\" (el Spawn Collision Handling de Unreal): \"Crear siempre, ignorar colisiones\" (Always Spawn de Unreal: puede quedar trabado); \"Probar un lugar cercano, pero crear siempre\" (Adjust If Possible But Always Spawn); \"Probar un lugar cercano, no crear si sigue ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"No crear si está ocupado\" (Do Not Spawn); o \"Reintentar cada N segundos, hasta M intentos\" (0: hasta que se libere). Cercano significa dentro de la distancia máxima; \"Movido\" dice que se movió. Salidas: \"Después\" sigue enseguida; \"Creado\" cuando ya existe, \"Falló\" cuando se rinde (con reintentos pueden llegar más tarde); \"Entidad\", \"Éxito\", \"Movido\" y \"Motivo del fallo\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te dejan probar un plan B, como otro lugar. Dónde: \"En la entidad\" (su lugar, movido por \"Desplazamiento local\" según su propio adelante, derecha y arriba; mira hacia donde mira la entidad si \"Mirar hacia donde mira la entidad\" está activado, girado por \"Desplazamiento de rotación\") o \"En la posición\". \"Rotación (pitch, yaw, roll)\" fija la orientación directamente; \"Velocidad\" lo pone en movimiento (algo quieto después cae y se desliza); \"Escala\" cambia el tamaño de modelos y sprites. \"Colisión\": \"Ninguna (se atraviesa)\", \"Caja, solo jugadores\" o \"Caja, jugadores y balas\": una caja del tamaño del modelo. En el juego, las dos cajas también frenan las balas (el motor no tiene un sólido solo para jugadores en una entidad; en el editor de mapas, solo jugadores es un brush CLIP invisible).",
+      "help": "Un modelo (models/...mdl, cargado con el mapa) en el lugar de una entidad; sólido o no. \"Si el lugar está ocupado\" (el Spawn Collision Handling de Unreal): \"Crear siempre, ignorar colisiones\" (Always Spawn de Unreal: puede quedar trabado); \"Probar un lugar cercano, pero crear siempre\" (Adjust If Possible But Always Spawn); \"Probar un lugar cercano, no crear si sigue ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"No crear si está ocupado\" (Do Not Spawn); o \"Reintentar cada N segundos, hasta M intentos\" (0: hasta que se libere). Cercano significa dentro de la distancia máxima; \"Movido\" dice que se movió. Salidas: \"Después\" sigue enseguida; \"Creado\" cuando ya existe, \"Falló\" cuando se rinde (con reintentos pueden llegar más tarde); \"Entidad\", \"Éxito\", \"Movido\" y \"Motivo del fallo\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te dejan probar un plan B, como otro lugar. Dónde: \"En la entidad\" (su lugar, movido por \"Desplazamiento local\" según su propio adelante, derecha y arriba; mira hacia donde mira la entidad si \"Mirar hacia donde mira la entidad\" está activado, girado por \"Desplazamiento de rotación\") o \"En la posición\". \"Rotación (pitch, yaw, roll)\" fija la orientación directamente; \"Velocidad\" lo pone en movimiento (algo quieto después cae y se desliza); \"Escala\" cambia el tamaño de modelos y sprites. \"Colisión\": \"Según 'Sólido' (una caja de 32 unidades)\", \"Ninguna (se atraviesa)\", \"Caja, solo jugadores\" o \"Caja, jugadores y balas\": una caja del tamaño del modelo. En el juego, las dos cajas también frenan las balas (el motor no tiene un sólido solo para jugadores en una entidad; en el editor de mapas, solo jugadores es un brush CLIP invisible).",
       "more": "Pone un modelo en el mundo en el lugar de una entidad. El modelo se carga cuando carga el mapa, así que tiene que ser un archivo que tengan el servidor y los jugadores.",
       "risk": "Cada prop es una entidad; el juego tiene un límite (unas 900). Quita los props que ya no necesites.",
       "example": "Cuando empieza una ronda, se ejecuta \"Crear prop\" y se muestra su resultado.",
@@ -7436,11 +7444,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -7465,11 +7473,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -7593,7 +7601,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z). Necesita un cable."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll). Necesita un cable."
         }
       },
       "out": {
@@ -7706,9 +7714,9 @@
       }
     },
     "fx~sound_at": {
-      "title": "Reproducir sonido en posición",
+      "title": "Reproducir sonido en posición (antiguo)",
       "help": "Un sonido (sound/...wav, cargado con el mapa) que se escucha alrededor de una posición. Reemplazado por \"Reproducir sonido en un lugar\" (volumen, tono, atenuación); este sigue funcionando.",
-      "example": "Cuando empieza una ronda, se ejecuta \"Reproducir sonido en posición\".",
+      "example": "Cuando empieza una ronda, se ejecuta \"Reproducir sonido en posición (antiguo)\".",
       "in": {
         "exec": {
           "help": "Ejecuta este nodo."
@@ -7817,7 +7825,7 @@
       "params": {
         "icon": {
           "label": "Ícono",
-          "help": "Elige uno: Zona de compra (carrito), C4, Quién la desactivó, Zona de rescate, Zona de escape, Zona segura del VIP, Cronómetro, Calavera, C4 pequeña, VIP pequeño, Rehén, Signo de dólar….",
+          "help": "Elige uno: Zona de compra (carrito), C4, Quién la desactivó, Zona de rescate, Zona de escape, Zona segura del VIP, Cronómetro, Calavera, C4 pequeña, VIP pequeño, Rehén, Signo de dólar y 13 más.",
           "choices": {
             "buyzone": "Zona de compra (carrito)",
             "c4": "C4",
@@ -7962,7 +7970,7 @@
         },
         "marker": {
           "label": "Marcador",
-          "help": "Marcador: una entidad (algo en el mapa). Opcional."
+          "help": "El marcador de objetivo que quitar (un handle de \"Marcador de objetivo\"). Sin cable: todos."
         }
       },
       "out": {
@@ -8000,7 +8008,7 @@
       "params": {
         "weapon": {
           "label": "Ícono del arma",
-          "help": "Elige uno: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1…."
+          "help": "Elige uno: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1 y 16 más."
         },
         "hs": {
           "label": "Headshot",
@@ -8307,7 +8315,7 @@
         },
         "angles": {
           "label": "Ángulos",
-          "help": "Ángulos: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Ángulos: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "to": {
           "label": "Moverse a",
@@ -8315,7 +8323,7 @@
         },
         "to_angles": {
           "label": "Girar a los ángulos",
-          "help": "Girar a los ángulos: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Girar a los ángulos: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "look": {
           "label": "Mirar a",
@@ -8432,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Jugador",
@@ -8460,11 +8468,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Criatura",
@@ -8561,7 +8569,7 @@
       "params": {
         "kind": {
           "label": "Tipo",
-          "help": "Elige uno: Cualquier componente, Punto de captura, Zona de extracción, Checkpoint, Tienda, Barricada, Trampa, Contenedor de loot, Drop de suministros, Caja de suministros, Máquina de perks, Banco de mejoras….",
+          "help": "Elige uno: Cualquier componente, Punto de captura, Zona de extracción, Checkpoint, Tienda, Barricada, Trampa, Contenedor de loot, Drop de suministros, Caja de suministros, Máquina de perks, Banco de mejoras y 14 más.",
           "choices": {
             "any": "Cualquier componente",
             "ls_capture_point": "Punto de captura",
@@ -9237,7 +9245,7 @@
           "help": "Un nombre, tal como lo conoce el mapa o el juego (letras, dígitos, _ . -)."
         },
         "kind": {
-          "label": "Qué",
+          "label": "Tipo",
           "help": "Elige uno: Un perk, Un banco de mejoras, Una caja misteriosa, El interruptor de una trampa, Un lugar para torreta, Un interactuable (le dan a la E), Un pickup (pasan por encima; \"Precio\" es su peso 0-100, \"Orden\" 0 un objeto, 1 un arma, 2 vida).",
           "choices": {
             "perk": "Un perk",
@@ -10353,11 +10361,11 @@
       "out": {
         "then0": {
           "label": "Después 0",
-          "help": "Se ejecuta en el caso \"Después 0\"."
+          "help": "Se ejecuta por turno, después de las salidas de arriba."
         },
         "then1": {
           "label": "Después 1",
-          "help": "Se ejecuta en el caso \"Después 1\"."
+          "help": "Se ejecuta por turno, después de las salidas de arriba."
         }
       },
       "params": {
@@ -10407,7 +10415,7 @@
         },
         "n": {
           "label": "N",
-          "help": "El valor de N. Déjalo vacío para usar el valor del nodo."
+          "help": "Cuántas veces deja pasar el flujo. Déjalo vacío para usar el valor del nodo."
         }
       },
       "out": {
@@ -10474,11 +10482,11 @@
       "out": {
         "a": {
           "label": "A",
-          "help": "Se ejecuta en el caso \"A\"."
+          "help": "Se ejecuta la primera vez y luego una vez sí y otra no."
         },
         "b": {
           "label": "B",
-          "help": "Se ejecuta en el caso \"B\"."
+          "help": "Se ejecuta la segunda vez y luego una vez sí y otra no."
         },
         "is_a": {
           "label": "Es A",
@@ -10489,7 +10497,7 @@
     "flow~for_loop": {
       "title": "Bucle For",
       "help": "Ejecuta \"Cuerpo del bucle\" una vez por cada número de \"Primero\" a \"Último\" (como mucho 10000 veces) y después \"Completado\".",
-      "cost": "Cada paso ejecuta todo lo conectado al cuerpo. Miles de pasos de una vez pueden trabar el servidor un momento.",
+      "cost": "Cada paso ejecuta todo lo conectado a \"Cuerpo del bucle\". Miles de pasos de una vez pueden trabar el servidor un momento.",
       "example": "Cuando empieza una ronda, se ejecuta \"Bucle For\" y se muestra su resultado.",
       "in": {
         "exec": {
@@ -10720,9 +10728,9 @@
       }
     },
     "flow~if_valid": {
-      "title": "¿Es válido?",
+      "title": "Si es válido",
       "help": "Va a \"Es válido\" cuando la entidad existe; si no, a \"No es válido\". Sirve cualquier handle de entidad: un jugador o bot, un prop, criatura, NPC, interactuable, componente, entidad o arma creada (la \"Entidad\" de un nodo de creación), una entidad del mapa. Una entidad quitada no es válida.",
-      "example": "Cuando empieza una ronda, se ejecuta \"¿Es válido?\".",
+      "example": "Cuando empieza una ronda, se ejecuta \"Si es válido\".",
       "in": {
         "exec": {
           "help": "Ejecuta este nodo."
@@ -10847,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Evento personalizado",
-      "help": "Se ejecuta cuando algo llama a este Evento personalizado (\"Llamar evento personalizado\", \"Fijar timer por evento\", o el mapa: una entidad ls_event, o un info_target llamado lsev_<su nombre en el mapa>, cuando se activa). Sus entradas son propias (Mi modo, Eventos personalizados).",
+      "help": "Se ejecuta cuando algo llama a este Evento personalizado (\"Llamar evento personalizado\", \"Fijar timer por evento\", o el mapa: una entidad ls_event, o un info_target llamado lsev_ seguido de su nombre en el mapa, cuando se activa). Sus entradas son propias (Mi modo, Eventos personalizados).",
       "out": {
         "then": {
           "help": "Sigue cuando termina."
@@ -11431,7 +11439,7 @@
       "out": {
         "out": {
           "label": "Filas",
-          "help": "Filas: cualquier valor."
+          "help": "Los números de las filas que coinciden, como lista (en orden de filas)."
         }
       },
       "params": {
@@ -11467,7 +11475,7 @@
       "out": {
         "out": {
           "label": "Claves",
-          "help": "Claves: cualquier valor."
+          "help": "Las keys, como lista (en orden de filas)."
         }
       },
       "params": {
@@ -11515,11 +11523,11 @@
       "out": {
         "update": {
           "label": "Actualizar",
-          "help": "Se ejecuta en el caso \"Actualizar\"."
+          "help": "Se ejecuta en cada tick mientras suena."
         },
         "finished": {
           "label": "Terminado",
-          "help": "Se ejecuta en el caso \"Terminado\"."
+          "help": "Se ejecuta cuando llega al final."
         },
         "forward": {
           "label": "Hacia adelante",
@@ -11539,7 +11547,7 @@
     },
     "timer~clear": {
       "title": "Borrar timer",
-      "help": "Detiene un timer (el handle de \"Esperar\", \"Repetir\", \"Cuenta regresiva\" o un \"Fijar timer\").",
+      "help": "Detiene un timer: el \"Timer\" de \"Esperar\", \"Repetir\", \"Cuenta regresiva\", \"Fijar timer por Función\" o \"Fijar timer por evento\".",
       "in": {
         "exec": {
           "help": "Ejecuta este nodo."
@@ -11574,7 +11582,7 @@
     "debug~print": {
       "title": "Imprimir texto",
       "help": "Imprime texto (y un valor conectado) en la consola del servidor y en la salida del Studio, y en el chat si quieres.",
-      "more": "Escribe una línea en la consola del servidor (y en el chat, salvo que esté desactivado). Útil mientras armas el modo: el log del Ensayo muestra estas líneas.",
+      "more": "Escribe una línea en la consola del servidor (y en el chat, si \"También en el chat\" está activado). Útil mientras armas el modo: el log del Ensayo muestra estas líneas.",
       "example": "Cuando empieza una ronda, se ejecuta \"Imprimir texto\".",
       "in": {
         "exec": {
@@ -12408,7 +12416,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z)."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll)."
         },
         "vel": {
           "label": "Velocidad",
@@ -12466,7 +12474,7 @@
       "out": {
         "out": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z)."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll)."
         }
       }
     },
@@ -13525,7 +13533,7 @@
       "params": {
         "weapon": {
           "label": "Arma",
-          "help": "Elige uno: La que tiene en la mano, Cuchillo, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90….",
+          "help": "Elige uno: La que tiene en la mano, Cuchillo, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90 y 15 más.",
           "choices": {
             "current": "La que tiene en la mano",
             "knife": "Cuchillo",
@@ -13796,7 +13804,7 @@
         },
         "track": {
           "label": "Tema",
-          "help": "Elige uno: 2: Horror adrenalínico, 3: Voces vagas, 4: Ritmo de sirena, 5: Océano espacial, 6: Ambiente de caverna, 7: Inquietud (corto), 8: Cuerda de bajo (corto), 9: Cuerdas huracanadas, 10: Guitarra diabólica y adrenalínica, 11: Tema de Valve (largo), 12: Monasterio en Nepal, 13: Shock alienígena….",
+          "help": "Elige uno: 2: Horror adrenalínico, 3: Voces vagas, 4: Ritmo de sirena, 5: Océano espacial, 6: Ambiente de caverna, 7: Inquietud (corto), 8: Cuerda de bajo (corto), 9: Cuerdas huracanadas, 10: Guitarra diabólica y adrenalínica, 11: Tema de Valve (largo), 12: Monasterio en Nepal, 13: Shock alienígena y 15 más.",
           "choices": {
             "2": "2: Horror adrenalínico",
             "3": "3: Voces vagas",
@@ -14515,7 +14523,7 @@
         },
         "angles": {
           "label": "Ángulos",
-          "help": "Ángulos: una posición o dirección (X, Y, Z)."
+          "help": "Ángulos: ángulos en grados (pitch, yaw, roll)."
         },
         "found": {
           "label": "Encontrado",
@@ -14744,7 +14752,7 @@
         },
         "angles": {
           "label": "Rotación",
-          "help": "Rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "at_ent": {
           "label": "En la entidad",
@@ -14761,11 +14769,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "out": {
           "label": "Entidad",
@@ -15053,7 +15061,7 @@
     },
     "col~on_landed": {
       "title": "Jugador aterrizó",
-      "help": "Se ejecuta cuando un jugador aterriza después de una caída: qué tan rápido caía (unidades por segundo; más de 580 hace daño) y el daño por caída que da el juego (0 si \"Daño por caída\" está desactivado). Los saltitos no cuentan.",
+      "help": "Se ejecuta cuando un jugador aterriza después de una caída: qué tan rápido caía (unidades por segundo; más de 580 hace daño) y el daño por caída que da el juego (0 con \"Sin daño por caída\" o con el daño por caída desactivado). Los saltitos no cuentan.",
       "example": "\"Jugador aterrizó\" muestra en la consola del servidor lo que entrega.",
       "out": {
         "then": {
@@ -15238,7 +15246,7 @@
         },
         "pick": {
           "label": "Elegir",
-          "help": "Elige uno: Modo de render: Normal, Modo de render: Color, Modo de render: Textura (translúcido), Modo de render: Brillo (sprites), Modo de render: Sólido (recorte), Modo de render: Aditivo (brillante, translúcido), Efecto: Ninguno, Efecto: Pulso, Efecto: Pulso rápido, Efecto: Desvanecer lento, Efecto: Estroboscópico, Efecto: Parpadeo….",
+          "help": "Elige uno: Modo de render: Normal, Modo de render: Color, Modo de render: Textura (translúcido), Modo de render: Brillo (sprites), Modo de render: Sólido (recorte), Modo de render: Aditivo (brillante, translúcido), Efecto: Ninguno, Efecto: Pulso, Efecto: Pulso rápido, Efecto: Desvanecer lento, Efecto: Estroboscópico, Efecto: Parpadeo y 13 más.",
           "choices": {
             "normal": "Modo de render: Normal",
             "color": "Modo de render: Color",
@@ -15975,7 +15983,7 @@
       "params": {
         "line": {
           "label": "Frase",
-          "help": "Elige uno: ¡Vamos, vamos, vamos!, ¡Equipo, retirada!, Manténganse juntos, equipo., Tomen posiciones y esperen., ¡Asalten el frente!, Reporten, equipo., Afirmativo / Recibido., Recibido., Enemigo a la vista., Necesito refuerzos., Sector despejado., Estoy en posición.….",
+          "help": "Elige uno: ¡Vamos, vamos, vamos!, ¡Equipo, retirada!, Manténganse juntos, equipo., Tomen posiciones y esperen., ¡Asalten el frente!, Reporten, equipo., Afirmativo / Recibido., Recibido., Enemigo a la vista., Necesito refuerzos., Sector despejado., Estoy en posición. y 20 más.",
           "choices": {
             "go": "¡Vamos, vamos, vamos!",
             "fallback": "¡Equipo, retirada!",
@@ -16170,11 +16178,11 @@
         },
         "arrived": {
           "label": "Llegó",
-          "help": "Se ejecuta en el caso \"Llegó\"."
+          "help": "Se ejecuta cuando llega."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         }
       },
       "params": {
@@ -16215,15 +16223,15 @@
         },
         "point": {
           "label": "En el punto",
-          "help": "Se ejecuta en el caso \"En el punto\"."
+          "help": "Se ejecuta en cada punto al que llega."
         },
         "finished": {
           "label": "Terminado",
-          "help": "Se ejecuta en el caso \"Terminado\"."
+          "help": "Se ejecuta cuando llega al final."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         }
       },
       "params": {
@@ -16320,7 +16328,7 @@
       "params": {
         "flag": {
           "label": "Flag",
-          "help": "Elige uno: Inmunidad (a), Slot reservado (b), Kickear (c), Banear (d), Matar y abofetear (e), Cambiar mapa (f), Cambiar opciones (g), Config del servidor (h), Chat de admins (i), Iniciar votaciones (j), Contraseña del servidor (k), RCON (l)….",
+          "help": "Elige uno: Inmunidad (a), Slot reservado (b), Kickear (c), Banear (d), Matar y abofetear (e), Cambiar mapa (f), Cambiar opciones (g), Config del servidor (h), Chat de admins (i), Iniciar votaciones (j), Contraseña del servidor (k), RCON (l) y 9 más.",
           "choices": {
             "a": "Inmunidad (a)",
             "b": "Slot reservado (b)",
@@ -16362,43 +16370,43 @@
         },
         "w1": {
           "label": "1",
-          "help": "Se ejecuta en el caso \"1\"."
+          "help": "Se ejecuta cuando gana la respuesta 1."
         },
         "w2": {
           "label": "2",
-          "help": "Se ejecuta en el caso \"2\"."
+          "help": "Se ejecuta cuando gana la respuesta 2."
         },
         "w3": {
           "label": "3",
-          "help": "Se ejecuta en el caso \"3\"."
+          "help": "Se ejecuta cuando gana la respuesta 3."
         },
         "w4": {
           "label": "4",
-          "help": "Se ejecuta en el caso \"4\"."
+          "help": "Se ejecuta cuando gana la respuesta 4."
         },
         "w5": {
           "label": "5",
-          "help": "Se ejecuta en el caso \"5\"."
+          "help": "Se ejecuta cuando gana la respuesta 5."
         },
         "w6": {
           "label": "6",
-          "help": "Se ejecuta en el caso \"6\"."
+          "help": "Se ejecuta cuando gana la respuesta 6."
         },
         "w7": {
           "label": "7",
-          "help": "Se ejecuta en el caso \"7\"."
+          "help": "Se ejecuta cuando gana la respuesta 7."
         },
         "w8": {
           "label": "8",
-          "help": "Se ejecuta en el caso \"8\"."
+          "help": "Se ejecuta cuando gana la respuesta 8."
         },
         "tie": {
           "label": "Empate",
-          "help": "Se ejecuta en el caso \"Empate\"."
+          "help": "Se ejecuta cuando las respuestas más votadas empatan."
         },
         "none": {
           "label": "Sin votos",
-          "help": "Se ejecuta si no se encontró nada."
+          "help": "Se ejecuta cuando nadie votó, o cuando ya había otra votación en curso."
         }
       },
       "params": {
@@ -17018,9 +17026,9 @@
       }
     },
     "fx~decal": {
-      "title": "Decal",
+      "title": "Colocar decal",
       "help": "Pone un decal (una quemadura, sangre, un agujero de bala...) en la superficie más cercana a una posición: mira en seis direcciones desde el punto dentro del Alcance y pinta la pared, el piso o el techo más cercano, o una puerta que encuentre. Los decals del propio juego; se desvanecen como cualquier decal.",
-      "example": "Cuando empieza una ronda, se ejecuta \"Decal\".",
+      "example": "Cuando empieza una ronda, se ejecuta \"Colocar decal\".",
       "in": {
         "exec": {
           "help": "Ejecuta este nodo."
@@ -17522,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Crear entidad",
-      "help": "Crea una de las entidades del juego con tus keys (pares key=value como en un mapa, con | entre ellos: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Solo aparecen las clases que son seguras de crear mientras corre el juego: efectos, sonidos, marcadores, relés, pickups. Nunca jugadores, worldspawn, controles del servidor game_* ni nada que ejecute comandos. Los archivos que nombran sus keys se cargan con el mapa; si uno no está en el servidor se salta, nunca un crash. Dónde: \"En la entidad\" (su lugar, movido por \"Desplazamiento local\" según su propio adelante, derecha y arriba; mira hacia donde mira la entidad si \"Mirar hacia donde mira la entidad\" está activado, girado por \"Desplazamiento de rotación\") o \"En la posición\". \"Rotación (pitch, yaw, roll)\" fija la orientación directamente; \"Velocidad\" lo pone en movimiento (algo quieto luego cae y se desliza); \"Escala\" da el tamaño a modelos y sprites. \"Si el lugar está ocupado\" (el Spawn Collision Handling de Unreal): \"Crear siempre, ignorar colisiones\" (Always Spawn de Unreal: puede quedar trabado); \"Probar un lugar cercano, pero crear siempre\" (Adjust If Possible But Always Spawn); \"Probar un lugar cercano, no crear si sigue ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"No crear si está ocupado\" (Do Not Spawn); o \"Reintentar cada N segundos, hasta M intentos\" (0: hasta que se libere). Cercano significa dentro de la distancia máxima; \"Movido\" dice que se movió. Salidas: \"Después\" sigue enseguida; \"Creado\" cuando ya existe, \"Falló\" cuando se rinde (con reintentos pueden llegar más tarde); \"Entidad\", \"Éxito\", \"Movido\" y \"Motivo del fallo\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te dejan probar un plan B, como otro lugar. Colisión (una clase de modelo: cycler_sprite, cycler): Ninguna (se atraviesa), Caja, solo jugadores, o Caja, jugadores y balas: una caja del tamaño del propio modelo. Al correr, ambas cajas también frenan las balas (el motor no tiene un sólido solo para jugadores en una entidad; en el editor de mapas, solo jugadores es un brush CLIP invisible).",
+      "help": "Crea una de las entidades del juego con tus keys (pares key=value como en un mapa, con | entre ellos: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Solo aparecen las clases que son seguras de crear mientras corre el juego: efectos, sonidos, marcadores, relés, pickups. Nunca jugadores, worldspawn, controles del servidor game_* ni nada que ejecute comandos. Los archivos que nombran sus keys se cargan con el mapa; si uno no está en el servidor se salta, nunca un crash. Dónde: \"En la entidad\" (su lugar, movido por \"Desplazamiento local\" según su propio adelante, derecha y arriba; mira hacia donde mira la entidad si \"Mirar hacia donde mira la entidad\" está activado, girado por \"Desplazamiento de rotación\") o \"En la posición\". \"Rotación (pitch, yaw, roll)\" fija la orientación directamente; \"Velocidad\" lo pone en movimiento (algo quieto luego cae y se desliza); \"Escala\" da el tamaño a modelos y sprites. \"Si el lugar está ocupado\" (el Spawn Collision Handling de Unreal): \"Crear siempre, ignorar colisiones\" (Always Spawn de Unreal: puede quedar trabado); \"Probar un lugar cercano, pero crear siempre\" (Adjust If Possible But Always Spawn); \"Probar un lugar cercano, no crear si sigue ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"No crear si está ocupado\" (Do Not Spawn); o \"Reintentar cada N segundos, hasta M intentos\" (0: hasta que se libere). Cercano significa dentro de la distancia máxima; \"Movido\" dice que se movió. Salidas: \"Después\" sigue enseguida; \"Creado\" cuando ya existe, \"Falló\" cuando se rinde (con reintentos pueden llegar más tarde); \"Entidad\", \"Éxito\", \"Movido\" y \"Motivo del fallo\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) te dejan probar un plan B, como otro lugar. Colisión (una clase de modelo: cycler_sprite, cycler): Como la crea la clase, Ninguna (se atraviesa), Caja, solo jugadores, o Caja, jugadores y balas: una caja del tamaño del propio modelo. Al correr, ambas cajas también frenan las balas (el motor no tiene un sólido solo para jugadores en una entidad; en el editor de mapas, solo jugadores es un brush CLIP invisible).",
       "example": "Cuando empieza una ronda, se ejecuta \"Crear entidad\" y se muestra su resultado.",
       "in": {
         "exec": {
@@ -17542,11 +17550,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -17567,11 +17575,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -17589,7 +17597,7 @@
       "params": {
         "class": {
           "label": "Clase",
-          "help": "Elige uno: Sprite en el mapa (env_sprite: model=sprites/...spr), Brillo (env_glow: model=sprites/...spr), Sprite animado o modelo (cycler_sprite: model=...), Chispas (env_spark), Explosión (env_explosion: iMagnitude=100), Sacudida de pantalla (env_shake), Fundido de pantalla (env_fade), Cambio de render (env_render), Chorro de sangre (env_blood), Embudo de partículas (env_funnel), Máquina de latas (env_beverage), Lanzador de modelos (env_shooter: shootmodel=models/...mdl)….",
+          "help": "Elige uno: Sprite en el mapa (env_sprite: model=sprites/...spr), Brillo (env_glow: model=sprites/...spr), Sprite animado o modelo (cycler_sprite: model=...), Chispas (env_spark), Explosión (env_explosion: iMagnitude=100), Sacudida de pantalla (env_shake), Fundido de pantalla (env_fade), Cambio de render (env_render), Chorro de sangre (env_blood), Embudo de partículas (env_funnel), Máquina de latas (env_beverage), Lanzador de modelos (env_shooter: shootmodel=models/...mdl) y 11 más.",
           "choices": {
             "env_sprite": "Sprite en el mapa (env_sprite: model=sprites/...spr)",
             "env_glow": "Brillo (env_glow: model=sprites/...spr)",
@@ -17685,11 +17693,11 @@
         },
         "angles": {
           "label": "Rotación (pitch, yaw, roll)",
-          "help": "Rotación (pitch, yaw, roll): una posición o dirección (X, Y, Z). Opcional."
+          "help": "Rotación (pitch, yaw, roll): ángulos en grados. Opcional."
         },
         "angles_offset": {
           "label": "Desplazamiento de rotación",
-          "help": "Desplazamiento de rotación: una posición o dirección (X, Y, Z). Opcional."
+          "help": "Desplazamiento de rotación: ángulos en grados (pitch, yaw, roll). Opcional."
         },
         "vel": {
           "label": "Velocidad",
@@ -17718,11 +17726,11 @@
         },
         "spawned": {
           "label": "Creado",
-          "help": "Se ejecuta en el caso \"Creado\"."
+          "help": "Se ejecuta en cuanto existe (con Reintentar, quizá más tarde)."
         },
         "failed": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando se rinde."
         },
         "ok": {
           "label": "Éxito",
@@ -17740,7 +17748,7 @@
       "params": {
         "item": {
           "label": "Arma u objeto",
-          "help": "Elige uno: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, Escopeta M3….",
+          "help": "Elige uno: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, Escopeta M3 y 18 más.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -18863,7 +18871,7 @@
       "out": {
         "out": {
           "label": "Ángulos",
-          "help": "Ángulos: una posición o dirección (X, Y, Z)."
+          "help": "Ángulos: ángulos en grados (pitch, yaw, roll)."
         }
       }
     },
@@ -18874,7 +18882,7 @@
       "in": {
         "a": {
           "label": "Ángulos",
-          "help": "Ángulos: una posición o dirección (X, Y, Z). Necesita un cable."
+          "help": "Ángulos: ángulos en grados (pitch, yaw, roll). Necesita un cable."
         }
       },
       "out": {
@@ -19116,11 +19124,11 @@
       "out": {
         "then0": {
           "label": "Salida 0",
-          "help": "Se ejecuta en el caso \"Salida 0\"."
+          "help": "Se ejecuta cuando le toca a esta salida."
         },
         "then1": {
           "label": "Salida 1",
-          "help": "Se ejecuta en el caso \"Salida 1\"."
+          "help": "Se ejecuta cuando le toca a esta salida."
         }
       },
       "params": {
@@ -19500,11 +19508,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "NPC",
@@ -19528,11 +19536,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Proyectil",
@@ -19556,11 +19564,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Volumen trigger",
@@ -19584,11 +19592,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Marcador de objetivo",
@@ -19612,11 +19620,11 @@
       "out": {
         "ok": {
           "label": "Éxito",
-          "help": "Se ejecuta en el caso \"Éxito\"."
+          "help": "Se ejecuta cuando lo es."
         },
         "fail": {
           "label": "Falló",
-          "help": "Se ejecuta en el caso \"Falló\"."
+          "help": "Se ejecuta cuando no lo es."
         },
         "out": {
           "label": "Componente",
@@ -19870,7 +19878,7 @@
     },
     "asset~decal": {
       "title": "Decal",
-      "help": "Un tipo de decal del decals.wad del juego (agujero de bala, quemadura, sangre...): guárdalo en una variable o un array, y conéctalo a \"Decal\", que elige uno de ese tipo.",
+      "help": "Un tipo de decal del decals.wad del juego (agujero de bala, quemadura, sangre...): guárdalo en una variable o un array, y conéctalo a \"Colocar decal\", que elige uno de ese tipo.",
       "out": {
         "out": {
           "label": "Decal",

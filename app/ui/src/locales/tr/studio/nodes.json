@@ -275,9 +275,9 @@
       }
     },
     "comp~on_zone_stage": {
-      "title": "Bölge aşaması",
+      "title": "Bölge aşaması başladı",
       "help": "Daralan bir bölge yeni bir aşamaya geçti.",
-      "example": "\"Bölge aşaması\" verdiği her şeyi sunucu konsoluna yazar.",
+      "example": "\"Bölge aşaması başladı\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -1034,8 +1034,8 @@
     "timer~repeat": {
       "title": "Tekrarla",
       "help": "\"Her seferinde\" çıkışını birkaç saniyede bir, belirli sayıda çalıştırır (0: raunt bitene kadar). \"Sonra\" hemen çalışır.",
-      "more": "Tick'i her birkaç saniyede bir, Kaç kez kadar çalıştırır (0: raunt bitene ya da sen durdurana kadar). Sonra hemen devam eder.",
-      "cost": "Kısa bir aralık ve Tick'ten sonra bir sürü iş, bir modun ağırlaşmasının en yaygın yoludur. Yarım saniye veya daha fazlası genelde yeter.",
+      "more": "\"Her seferinde\" çıkışını her birkaç saniyede bir, Kaç kez kadar çalıştırır (0: raunt bitene ya da sen durdurana kadar). Sonra hemen devam eder.",
+      "cost": "Kısa bir aralık ve \"Her seferinde\" çıkışından sonra bir sürü iş, bir modun ağırlaşmasının en yaygın yoludur. Yarım saniye veya daha fazlası genelde yeter.",
       "example": "Raunt başlayınca \"Tekrarla\" çalışır.",
       "in": {
         "exec": {
@@ -1159,7 +1159,7 @@
       "params": {
         "weapon": {
           "label": "Silah",
-          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10…. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır.",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 ve 13 tane daha. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -1197,7 +1197,7 @@
     "player~strip": {
       "title": "Silahları al",
       "help": "Bir oyuncunun silahlarını alır (istersen bıçak kalır).",
-      "more": "Bütün silahları alır; Bıçak'ı kapatmadıkça bıçak kalır.",
+      "more": "Bütün silahları alır; \"Bıçak kalsın\" açıksa bıçak kalır.",
       "example": "Oyuncu spawn olunca \"Silahları al\" çalışır.",
       "in": {
         "exec": {
@@ -1288,8 +1288,7 @@
     },
     "player~set_team": {
       "title": "Takım ayarla",
-      "help": "Bir oyuncuyu bir takıma taşır (bir sonraki spawn'ından itibaren görünür).",
-      "more": "Oyuncuyu öldürmeden hemen diğer takıma geçirir.",
+      "help": "Bir oyuncuyu öldürmeden, hemen bir takıma taşır; oyuncu modeli bir sonraki spawn'ında değişir.",
       "example": "Oyuncu spawn olunca \"Takım ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -1518,11 +1517,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         }
       },
       "out": {
@@ -1535,11 +1534,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -1557,7 +1556,7 @@
       "params": {
         "kind": {
           "label": "Bileşen",
-          "help": "Birini seç: Ele geçirme noktası, Güvenli bölge, Daralan bölge, Hasar bölgesi, Loot sandığı, Silah spawner'ı, Destek paketi, Dalga spawner'ı, Tahliye noktası, Checkpoint, Tuzak, Respawn point….",
+          "help": "Birini seç: Ele geçirme noktası, Güvenli bölge, Daralan bölge, Hasar bölgesi, Loot sandığı, Silah spawner'ı, Destek paketi, Dalga spawner'ı, Tahliye noktası, Checkpoint, Tuzak, Respawn point ve 6 tane daha.",
           "choices": {
             "ls_capture_point": "Ele geçirme noktası",
             "ls_safe_zone": "Güvenli bölge",
@@ -2033,11 +2032,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -2058,11 +2057,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -2092,9 +2091,12 @@
         },
         "tier": {
           "label": "Kademe (görünüm ve öfke; 0 yok)",
-          "help": "Birini seç: Yok, 1, 2, 3.",
+          "help": "Birini seç: Yok, Kademe 1, Kademe 2, Kademe 3.",
           "choices": {
-            "0": "Yok"
+            "0": "Yok",
+            "1": "Kademe 1",
+            "2": "Kademe 2",
+            "3": "Kademe 3"
           }
         },
         "pay": {
@@ -2444,7 +2446,7 @@
       "out": {
         "then": {
           "label": "Bulundu",
-          "help": "Bitince devam eder."
+          "help": "Seçilen oyuncuyla çalışır."
         },
         "none": {
           "label": "Yok",
@@ -2493,7 +2495,7 @@
       "out": {
         "then": {
           "label": "Bulundu",
-          "help": "Bitince devam eder."
+          "help": "Seçilen entity ile çalışır."
         },
         "none": {
           "label": "Yok",
@@ -2726,9 +2728,9 @@
       }
     },
     "player~set_gravity": {
-      "title": "Yerçekimi ayarla",
+      "title": "Oyuncu yerçekimini ayarla",
       "help": "Bir oyuncunun ne kadar sert düştüğü (1 normal, 0,5 yarısı).",
-      "example": "Oyuncu spawn olunca \"Yerçekimi ayarla\" çalışır.",
+      "example": "Oyuncu spawn olunca \"Oyuncu yerçekimini ayarla\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -3034,19 +3036,19 @@
         },
         "c1": {
           "label": "1",
-          "help": "\"1\" çıkışında çalışır."
+          "help": "Oyuncu 1. seçeneği seçince çalışır."
         },
         "c2": {
           "label": "2",
-          "help": "\"2\" çıkışında çalışır."
+          "help": "Oyuncu 2. seçeneği seçince çalışır."
         },
         "c3": {
           "label": "3",
-          "help": "\"3\" çıkışında çalışır."
+          "help": "Oyuncu 3. seçeneği seçince çalışır."
         },
         "c4": {
           "label": "4",
-          "help": "\"4\" çıkışında çalışır."
+          "help": "Oyuncu 4. seçeneği seçince çalışır."
         }
       },
       "params": {
@@ -3132,7 +3134,7 @@
       "params": {
         "cvar": {
           "label": "Ayar",
-          "help": "Birini seç: Herkes herkese (1 açık), Dost ateşi (1 açık), Yerçekimi (800 normal), Satın alma süresi (dakika), Başlangıç parası, Havada kontrol (10 normal), Raunt süresi (dakika, sonraki raunt), Donma süresi (saniye, sonraki raunt), Rauntlar sadece mod deyince biter (1 açık), Takım dengesi (1 açık), Bir takımın diğerinden en fazla kaç oyuncu fazlası olabilir (0 sınırsız), Teröristlere bomba (1 açık)….",
+          "help": "Birini seç: Herkes herkese (1 açık), Dost ateşi (1 açık), Yerçekimi (800 normal), Satın alma süresi (dakika), Başlangıç parası, Havada kontrol (10 normal), Raunt süresi (dakika, sonraki raunt), Donma süresi (saniye, sonraki raunt), Rauntlar sadece mod deyince biter (1 açık), Takım dengesi (1 açık), Bir takımın diğerinden en fazla kaç oyuncu fazlası olabilir (0 sınırsız), Teröristlere bomba (1 açık) ve 2 tane daha.",
           "choices": {
             "mp_freeforall": "Herkes herkese (1 açık)",
             "mp_friendlyfire": "Dost ateşi (1 açık)",
@@ -3961,35 +3963,35 @@
       "out": {
         "r1": {
           "label": "Cevap 1",
-          "help": "\"Cevap 1\" çıkışında çalışır."
+          "help": "Oyuncu 1. cevabı seçince çalışır."
         },
         "r2": {
           "label": "Cevap 2",
-          "help": "\"Cevap 2\" çıkışında çalışır."
+          "help": "Oyuncu 2. cevabı seçince çalışır."
         },
         "r3": {
           "label": "Cevap 3",
-          "help": "\"Cevap 3\" çıkışında çalışır."
+          "help": "Oyuncu 3. cevabı seçince çalışır."
         },
         "r4": {
           "label": "Cevap 4",
-          "help": "\"Cevap 4\" çıkışında çalışır."
+          "help": "Oyuncu 4. cevabı seçince çalışır."
         },
         "r5": {
           "label": "Cevap 5",
-          "help": "\"Cevap 5\" çıkışında çalışır."
+          "help": "Oyuncu 5. cevabı seçince çalışır."
         },
         "r6": {
           "label": "Cevap 6",
-          "help": "\"Cevap 6\" çıkışında çalışır."
+          "help": "Oyuncu 6. cevabı seçince çalışır."
         },
         "timeout": {
           "label": "Süre doldu",
-          "help": "\"Süre doldu\" çıkışında çalışır."
+          "help": "Zamanında cevap seçilmezse çalışır."
         },
         "away": {
           "label": "Uzaklaştı",
-          "help": "\"Uzaklaştı\" çıkışında çalışır."
+          "help": "Oyuncu uzaklaşınca çalışır."
         },
         "picked": {
           "label": "Seçilen",
@@ -4160,11 +4162,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -4189,11 +4191,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -4292,11 +4294,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -4321,11 +4323,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -4424,11 +4426,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -4465,11 +4467,11 @@
         },
         "on_hit": {
           "label": "Çarpınca",
-          "help": "\"Çarpınca\" çıkışında çalışır."
+          "help": "Bir şeye çarpınca çalışır."
         },
         "on_expire": {
           "label": "Süre bitince",
-          "help": "\"Süre bitince\" çıkışında çalışır."
+          "help": "Süresi dolunca çalışır."
         },
         "hit_pos": {
           "label": "Vuruş konumu",
@@ -4501,11 +4503,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -4760,7 +4762,7 @@
     },
     "br~armor": {
       "title": "Zırh seviyesi ayarla",
-      "help": "Bir oyuncunun yelek ve kask seviyelerini ayarlar (1-3; 0 yok; koru: oldukları gibi).",
+      "help": "Bir oyuncunun yelek ve kask seviyelerini ayarlar (Seviye 1-3, Yok ya da Koru: oldukları gibi).",
       "example": "Oyuncu spawn olunca \"Zırh seviyesi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -4779,18 +4781,24 @@
       "params": {
         "vest": {
           "label": "Yelek",
-          "help": "Birini seç: Koru, Yok, 1, 2, 3.",
+          "help": "Birini seç: Koru, Yok, Seviye 1, Seviye 2, Seviye 3.",
           "choices": {
             "-1": "Koru",
-            "0": "Yok"
+            "0": "Yok",
+            "1": "Seviye 1",
+            "2": "Seviye 2",
+            "3": "Seviye 3"
           }
         },
         "helmet": {
           "label": "Kask",
-          "help": "Birini seç: Koru, Yok, 1, 2, 3.",
+          "help": "Birini seç: Koru, Yok, Seviye 1, Seviye 2, Seviye 3.",
           "choices": {
             "-1": "Koru",
-            "0": "Yok"
+            "0": "Yok",
+            "1": "Seviye 1",
+            "2": "Seviye 2",
+            "3": "Seviye 3"
           }
         }
       }
@@ -5623,7 +5631,7 @@
     "game~run_command": {
       "title": "Sunucu komutu çalıştır",
       "help": "Bir sunucu konsol komutu çalıştırır, sv_gravity 400 veya mp_restartgame 1 gibi. Şifrelere, dosyalara, pluginlere dokunan ya da sunucuyu kapatan komutlar reddedilir ve aynı anda sadece bir komut çalışır (; yok). Bunu kullanan topluluk modlarında \"sunucu komutları çalıştırır\" yazar.",
-      "risk": "Sadece oynanış ayarlarına ve kısa bir güvenli komut listesine izin verilir; diğer her şey reddedilir ve node'un OK çıkışı Hayır olur. Bunu içeren bir topluluk modunda \"sunucu komutları çalıştırır\" yazar.",
+      "risk": "Sadece oynanış ayarlarına ve kısa bir güvenli komut listesine izin verilir; diğer her şey reddedilir ve \"Çalıştı\" Hayır olur. Bunu içeren bir topluluk modunda \"sunucu komutları çalıştırır\" yazar.",
       "example": "Raunt başlayınca \"Sunucu komutu çalıştır\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -5693,7 +5701,7 @@
     },
     "world~set_gravity": {
       "title": "Yerçekimi ayarla",
-      "help": "Herkesin ne kadar sert düştüğü (800 normal). (sv_gravity)",
+      "help": "Herkesin ne kadar sert düştüğünü ayarlar (800 normal). (sv_gravity)",
       "example": "Raunt başlayınca \"Yerçekimi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5729,7 +5737,7 @@
     },
     "world~set_friction": {
       "title": "Sürtünme ayarla",
-      "help": "Oyuncuların kaymayı ne kadar çabuk bıraktığı (4 normal). (sv_friction)",
+      "help": "Oyuncuların ne kadar çabuk kaymayı bıraktığını ayarlar (4 normal). (sv_friction)",
       "example": "Raunt başlayınca \"Sürtünme ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5765,7 +5773,7 @@
     },
     "world~set_max_speed": {
       "title": "Max hız ayarla",
-      "help": "Herhangi birinin koşabileceği en yüksek hız (320 normal). (sv_maxspeed)",
+      "help": "Herkesin koşabileceği en yüksek hızı ayarlar (320 normal). (sv_maxspeed)",
       "example": "Raunt başlayınca \"Max hız ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5801,7 +5809,7 @@
     },
     "world~set_round_time": {
       "title": "Raunt süresi ayarla",
-      "help": "Bir rauntun kaç dakika sürdüğü. (mp_roundtime)",
+      "help": "Bir rauntun kaç dakika sürdüğünü ayarlar. (mp_roundtime)",
       "example": "Raunt başlayınca \"Raunt süresi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5837,7 +5845,7 @@
     },
     "world~set_freeze_time": {
       "title": "Donma süresi ayarla",
-      "help": "Raunt başında donuk geçen saniye. (mp_freezetime)",
+      "help": "Raunt başında herkesin kaç saniye donduğunu ayarlar. (mp_freezetime)",
       "example": "Raunt başlayınca \"Donma süresi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5873,7 +5881,7 @@
     },
     "world~set_buy_time": {
       "title": "Satın alma süresi ayarla",
-      "help": "Raunt başladıktan sonra oyuncuların kaç dakika satın alabileceği. (mp_buytime)",
+      "help": "Raunt başladıktan sonra kaç dakika satın alınabileceğini ayarlar. (mp_buytime)",
       "example": "Raunt başlayınca \"Satın alma süresi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5909,7 +5917,7 @@
     },
     "world~set_friendly_fire": {
       "title": "Dost ateşi ayarla",
-      "help": "Takım arkadaşları birbirine hasar verebilir mi? (mp_friendlyfire)",
+      "help": "Takım arkadaşlarının birbirine hasar vermesine izin verir (açık) ya da vermez (kapalı). (mp_friendlyfire)",
       "example": "Raunt başlayınca \"Dost ateşi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5945,7 +5953,7 @@
     },
     "world~set_team_balance": {
       "title": "Takım dengesi ayarla",
-      "help": "Oyun takımları eşitlemek için oyuncuları taşır mı? (mp_autoteambalance)",
+      "help": "Oyunun takımları eşitlemek için oyuncu taşımasına izin verir (açık) ya da vermez (kapalı). (mp_autoteambalance)",
       "example": "Raunt başlayınca \"Takım dengesi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -5981,7 +5989,7 @@
     },
     "world~set_team_limit": {
       "title": "Takım sınırı ayarla",
-      "help": "Bir takımın kaç fazla oyuncusu olabileceği (0: sınırsız). (mp_limitteams)",
+      "help": "Bir takımın en fazla kaç oyuncu fazlası olabileceğini ayarlar (0: sınır yok). (mp_limitteams)",
       "example": "Raunt başlayınca \"Takım sınırı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6017,7 +6025,7 @@
     },
     "world~set_start_money": {
       "title": "Başlangıç parası ayarla",
-      "help": "Başlangıçtaki para. (mp_startmoney)",
+      "help": "Oyuncuların başladığı parayı ayarlar. (mp_startmoney)",
       "example": "Raunt başlayınca \"Başlangıç parası ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6053,7 +6061,7 @@
     },
     "world~set_c4_timer": {
       "title": "C4 süresi ayarla",
-      "help": "Kurulan bombanın patlamasına kalan saniye. (mp_c4timer)",
+      "help": "Kurulan bombanın kaç saniyede patladığını ayarlar. (mp_c4timer)",
       "example": "Raunt başlayınca \"C4 süresi ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6089,7 +6097,7 @@
     },
     "world~set_fall_damage": {
       "title": "Düşme hasarı ayarla",
-      "help": "Düşmeler hasar verir (gerçekçi) ya da vermez. (mp_falldamage)",
+      "help": "Düşmelerin can yakmasını sağlar (açık, gerçekçi) ya da yakmaz (kapalı). (mp_falldamage)",
       "example": "Raunt başlayınca \"Düşme hasarı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6125,7 +6133,7 @@
     },
     "world~set_footsteps": {
       "title": "Ayak sesleri ayarla",
-      "help": "Ayak sesleri duyulur mu? (mp_footsteps)",
+      "help": "Ayak seslerini duyulur (açık) ya da sessiz (kapalı) yapar. (mp_footsteps)",
       "example": "Raunt başlayınca \"Ayak sesleri ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6161,7 +6169,7 @@
     },
     "world~set_alltalk": {
       "title": "Alltalk ayarla",
-      "help": "Herkes herkesin sesini duyabilir mi? (sv_alltalk)",
+      "help": "Herkesin herkesin sesini duymasını (açık) ya da sadece kendi takımını duymasını (kapalı) sağlar. (sv_alltalk)",
       "example": "Raunt başlayınca \"Alltalk ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6197,7 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Süre sınırı ayarla",
-      "help": "Harita değişmeden önceki dakika (0: yok). (mp_timelimit)",
+      "help": "Harita değişene kadar kaç dakika olduğunu ayarlar (0: yok). (mp_timelimit)",
       "example": "Raunt başlayınca \"Süre sınırı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6233,7 +6241,7 @@
     },
     "world~set_win_limit": {
       "title": "Galibiyet sınırı ayarla",
-      "help": "Harita değişmeden önce kazanılacak raunt (0: yok). (mp_winlimit)",
+      "help": "Harita değişmeden önce bir takımın kaç raunt kazanacağını ayarlar (0: yok). (mp_winlimit)",
       "example": "Raunt başlayınca \"Galibiyet sınırı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6269,7 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Frag sınırı ayarla",
-      "help": "Harita değişmeden önceki leş sayısı (0: yok). (mp_fraglimit)",
+      "help": "Harita değişene kadar kaç kill olduğunu ayarlar (0: yok). (mp_fraglimit)",
       "example": "Raunt başlayınca \"Frag sınırı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6387,7 +6395,7 @@
       "params": {
         "weapon": {
           "label": "Silah",
-          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 ve 13 tane daha.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -6612,7 +6620,7 @@
     },
     "player~gravity": {
       "title": "Oyuncunun yerçekimi",
-      "help": "Oyuncunun kendi yerçekimi (1 normal; \"Yerçekimi ayarla\" değiştirir).",
+      "help": "Oyuncunun kendi yerçekimi (1 normal; \"Oyuncu yerçekimini ayarla\" değiştirir).",
       "example": "Oyuncu spawn olunca \"Oyuncunun yerçekimi\" okunur ve sunucu konsoluna yazılır.",
       "in": {
         "player": {
@@ -6678,7 +6686,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z)."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll)."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -6716,7 +6724,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -6747,7 +6755,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll). Kablo bağlanmalı."
         }
       },
       "out": {
@@ -7056,7 +7064,7 @@
       "params": {
         "weapon": {
           "label": "Silah",
-          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 ve 14 tane daha.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -7109,7 +7117,7 @@
       "params": {
         "weapon": {
           "label": "Silah",
-          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10 ve 14 tane daha.",
           "choices": {
             "ak47": "AK-47",
             "m4a1": "M4A1",
@@ -7414,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Prop oluştur",
-      "help": "Bir entity'nin yerinde bir model (models/...mdl, haritayla yüklenir); katı ya da değil. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; Kaydırıldı, yerinin değiştiğini söyler. Çıkışlar: Sonra hemen devam eder; Oluştu var olunca, Başarısız vazgeçince (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer. Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Çarpışma: Yok (içinden geçilir), Kutu, sadece oyuncular ya da Kutu, oyuncular ve mermiler: modelin kendi boyunda bir kutu. Oyun sırasında iki kutu da mermileri durdurur (motorda entity için sadece oyunculara katı bir mod yok; harita editöründe \"sadece oyuncular\" görünmez bir CLIP brush'tır).",
+      "help": "Bir entity'nin yerinde bir model (models/...mdl, haritayla yüklenir); katı ya da değil. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; Kaydırıldı, yerinin değiştiğini söyler. Çıkışlar: Sonra hemen devam eder; Oluştu var olunca, Başarısız vazgeçince (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer. Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Çarpışma: Katı ayarına göre (32 birimlik kutu), Yok (içinden geçilir), Kutu, sadece oyuncular ya da Kutu, oyuncular ve mermiler: modelin kendi boyunda bir kutu. Oyun sırasında iki kutu da mermileri durdurur (motorda entity için sadece oyunculara katı bir mod yok; harita editöründe \"sadece oyuncular\" görünmez bir CLIP brush'tır).",
       "more": "Bir entity'nin yerine dünyaya bir model koyar. Model harita yüklenirken yüklenir, bu yüzden sunucuda ve oyuncularda olan bir dosya olmalı.",
       "risk": "Her prop bir entity'dir; oyunun bir sınırı var (yaklaşık 900). Artık gerekmeyen prop'ları kaldır.",
       "example": "Raunt başlayınca \"Prop oluştur\" çalışır ve sonucu konsola yazılır.",
@@ -7436,11 +7444,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -7465,11 +7473,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -7593,7 +7601,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll). Kablo bağlanmalı."
         }
       },
       "out": {
@@ -7706,9 +7714,9 @@
       }
     },
     "fx~sound_at": {
-      "title": "Konumda ses çal",
+      "title": "Konumda ses çal (eski)",
       "help": "Bir konumun çevresinde duyulan bir ses (sound/...wav, haritayla yüklenir). Yerini \"Konumda ses çal (ayrıntılı)\" aldı (ses seviyesi, perde, uzaklıkla azalma); bu da hâlâ çalışır.",
-      "example": "Raunt başlayınca \"Konumda ses çal\" çalışır.",
+      "example": "Raunt başlayınca \"Konumda ses çal (eski)\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -7817,7 +7825,7 @@
       "params": {
         "icon": {
           "label": "İkon",
-          "help": "Birini seç: Satın alma bölgesi (araba), C4, Defuse kiti, Kurtarma bölgesi, Kaçış bölgesi, VIP güvenli bölgesi, Kronometre, Kurukafa, Küçük C4, Küçük VIP, Rehine, Dolar işareti….",
+          "help": "Birini seç: Satın alma bölgesi (araba), C4, Defuse kiti, Kurtarma bölgesi, Kaçış bölgesi, VIP güvenli bölgesi, Kronometre, Kurukafa, Küçük C4, Küçük VIP, Rehine, Dolar işareti ve 13 tane daha.",
           "choices": {
             "buyzone": "Satın alma bölgesi (araba)",
             "c4": "C4",
@@ -7962,7 +7970,7 @@
         },
         "marker": {
           "label": "İşaret",
-          "help": "İşaret: entity (haritadaki bir nesne). İsteğe bağlı."
+          "help": "Kaldırılacak hedef işareti (Hedef işareti tutamacı). Kablo yoksa: hepsi."
         }
       },
       "out": {
@@ -8000,7 +8008,7 @@
       "params": {
         "weapon": {
           "label": "Silah ikonu",
-          "help": "Birini seç: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1…."
+          "help": "Birini seç: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1 ve 16 tane daha."
         },
         "hs": {
           "label": "Headshot",
@@ -8307,7 +8315,7 @@
         },
         "angles": {
           "label": "Açılar",
-          "help": "Açılar: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Açılar: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "to": {
           "label": "Şuraya kay",
@@ -8315,7 +8323,7 @@
         },
         "to_angles": {
           "label": "Kayınca açılar",
-          "help": "Kayınca açılar: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Kayınca açılar: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "look": {
           "label": "Şuna bak",
@@ -8432,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Oyuncu",
@@ -8460,11 +8468,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Yaratık",
@@ -8561,7 +8569,7 @@
       "params": {
         "kind": {
           "label": "Tür",
-          "help": "Birini seç: Herhangi bir bileşen, Ele geçirme noktası, Tahliye bölgesi, Checkpoint, Dükkân, Barikat, Tuzak, Loot sandığı, Destek paketi, Destek sandığı, Perk makinesi, Geliştirme tezgâhı….",
+          "help": "Birini seç: Herhangi bir bileşen, Ele geçirme noktası, Tahliye bölgesi, Checkpoint, Dükkân, Barikat, Tuzak, Loot sandığı, Destek paketi, Destek sandığı, Perk makinesi, Geliştirme tezgâhı ve 14 tane daha.",
           "choices": {
             "any": "Herhangi bir bileşen",
             "ls_capture_point": "Ele geçirme noktası",
@@ -9237,7 +9245,7 @@
           "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
         },
         "kind": {
-          "label": "Ne",
+          "label": "Tür",
           "help": "Birini seç: Perk, Geliştirme tezgâhı, Gizemli kutu, Tuzak şalteri, Taret yeri, Etkileşimli nesne (üstünde E'ye basarlar), Bonus (üstünden geçerler; Fiyat ağırlığıdır 0-100, Sıra 0 eşya, 1 silah, 2 can).",
           "choices": {
             "perk": "Perk",
@@ -10353,11 +10361,11 @@
       "out": {
         "then0": {
           "label": "Sonra 0",
-          "help": "\"Sonra 0\" çıkışında çalışır."
+          "help": "Sırası gelince, üstündeki çıkışlardan sonra çalışır."
         },
         "then1": {
           "label": "Sonra 1",
-          "help": "\"Sonra 1\" çıkışında çalışır."
+          "help": "Sırası gelince, üstündeki çıkışlardan sonra çalışır."
         }
       },
       "params": {
@@ -10407,7 +10415,7 @@
         },
         "n": {
           "label": "N",
-          "help": "N. Boş bırakırsan ayardaki değer kullanılır."
+          "help": "Akışı kaç kez geçireceği. Boş bırakırsan ayardaki değer kullanılır."
         }
       },
       "out": {
@@ -10474,11 +10482,11 @@
       "out": {
         "a": {
           "label": "A",
-          "help": "\"A\" çıkışında çalışır."
+          "help": "İlk seferde, sonra bir atlayarak çalışır."
         },
         "b": {
           "label": "B",
-          "help": "\"B\" çıkışında çalışır."
+          "help": "İkinci seferde, sonra bir atlayarak çalışır."
         },
         "is_a": {
           "label": "A mı",
@@ -10489,7 +10497,7 @@
     "flow~for_loop": {
       "title": "For döngüsü",
       "help": "İlk'ten Son'a kadar her sayı için Döngü gövdesi'ni bir kez çalıştırır (en fazla 10.000 kez), sonra Tamamlandı.",
-      "cost": "Her adım Gövde'ye bağlı her şeyi çalıştırır. Tek seferde binlerce adım sunucuyu bir an durdurabilir.",
+      "cost": "Her adım \"Döngü gövdesi\" çıkışına bağlı her şeyi çalıştırır. Tek seferde binlerce adım sunucuyu bir an durdurabilir.",
       "example": "Raunt başlayınca \"For döngüsü\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -10847,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Custom Event",
-      "help": "Bir şey bu Custom Event'i çağırınca çalışır (\"Custom Event çağır\", \"Event ile zamanlayıcı kur\" ya da harita: tetiklenince bir ls_event entity'si ya da lsev_<harita adı> adlı bir info_target). Girişleri kendisine aittir (Modum, Custom event'ler).",
+      "help": "Bir şey bu Custom Event'i çağırınca çalışır (\"Custom Event çağır\", \"Event ile zamanlayıcı kur\" ya da harita: tetiklenince bir ls_event entity'si ya da adı lsev_ ile başlayıp harita adıyla devam eden bir info_target). Girişleri kendisine aittir (Modum, Custom event'ler).",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -11010,7 +11018,7 @@
     },
     "creature~go_to": {
       "title": "Yaratığı gönder",
-      "help": "Bir yaratığı bir yere gönderir: kablolanan bir entity (oyuncu, bir işaretin entity'si), bir nokta ya da bu adı taşıyan entity. Orada nöbet tut: orada kalır ve savaşır. Sonra avlanmaya dön: oraya varınca yeniden avlanmaya başlar.",
+      "help": "Bir yaratığı bir yere gönderir: kablolanan bir entity (oyuncu, bir işaretin entity'si), bir nokta ya da bu adı taşıyan entity. Sonra: \"Orada nöbet tut\" (orada kalır ve savaşır) ya da \"Avlanmaya dön\" (oraya varınca yeniden avlanmaya başlar).",
       "example": "Raunt başlayınca \"Yaratığı gönder\" çalışır.",
       "in": {
         "exec": {
@@ -11431,7 +11439,7 @@
       "out": {
         "out": {
           "label": "Satırlar",
-          "help": "Satırlar: herhangi bir değer."
+          "help": "Eşleşen satır numaraları, liste olarak (satır sırasıyla)."
         }
       },
       "params": {
@@ -11467,7 +11475,7 @@
       "out": {
         "out": {
           "label": "Key'ler",
-          "help": "Key'ler: herhangi bir değer."
+          "help": "Key'ler, liste olarak (satır sırasıyla)."
         }
       },
       "params": {
@@ -11515,11 +11523,11 @@
       "out": {
         "update": {
           "label": "Güncelleme",
-          "help": "\"Güncelleme\" çıkışında çalışır."
+          "help": "Oynarken her tick çalışır."
         },
         "finished": {
           "label": "Bitti",
-          "help": "\"Bitti\" çıkışında çalışır."
+          "help": "Sona gelince çalışır."
         },
         "forward": {
           "label": "İleri",
@@ -11574,7 +11582,7 @@
     "debug~print": {
       "title": "Metin yazdır",
       "help": "Metni (ve kablolanan bir değeri) sunucu konsoluna ve Studio'nun çıktısına, istersen sohbete de yazar.",
-      "more": "Sunucu konsoluna bir satır yazar (Sohbet kapalı değilse sohbete de). Yaparken işe yarar: Deneme turu'nun logu bu satırları gösterir.",
+      "more": "Sunucu konsoluna bir satır yazar (\"Sohbete de\" açıksa sohbete de). Yaparken işe yarar: Deneme turu'nun logu bu satırları gösterir.",
       "example": "Raunt başlayınca \"Metin yazdır\" çalışır.",
       "in": {
         "exec": {
@@ -12408,7 +12416,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z)."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll)."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -12466,7 +12474,7 @@
       "out": {
         "out": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z)."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll)."
         }
       }
     },
@@ -13525,7 +13533,7 @@
       "params": {
         "weapon": {
           "label": "Silah",
-          "help": "Birini seç: Eldeki silah, Bıçak, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90….",
+          "help": "Birini seç: Eldeki silah, Bıçak, AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90 ve 15 tane daha.",
           "choices": {
             "current": "Eldeki silah",
             "knife": "Bıçak",
@@ -13796,7 +13804,7 @@
         },
         "track": {
           "label": "Parça",
-          "help": "Birini seç: 2: Adrenaline Horror, 3: Vague Voices, 4: Klaxon Beat, 5: Space Ocean, 6: Cavern Ambiance, 7: Apprehensive Short, 8: Bass String Short, 9: Hurricane Strings, 10: Diabolical Adrenaline Guitar, 11: Valve Theme (long), 12: Nepal Monastery, 13: Alien Shock….",
+          "help": "Birini seç: 2: Adrenaline Horror, 3: Vague Voices, 4: Klaxon Beat, 5: Space Ocean, 6: Cavern Ambiance, 7: Apprehensive Short, 8: Bass String Short, 9: Hurricane Strings, 10: Diabolical Adrenaline Guitar, 11: Valve Theme (long), 12: Nepal Monastery, 13: Alien Shock ve 15 tane daha.",
           "choices": {
             "2": "2: Adrenaline Horror",
             "3": "3: Vague Voices",
@@ -14515,7 +14523,7 @@
         },
         "angles": {
           "label": "Açılar",
-          "help": "Açılar: konum veya yön (X, Y, Z)."
+          "help": "Açılar: derece cinsinden açılar (pitch, yaw, roll)."
         },
         "found": {
           "label": "Bulundu",
@@ -14744,7 +14752,7 @@
         },
         "angles": {
           "label": "Dönüş",
-          "help": "Dönüş: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "at_ent": {
           "label": "Entity'de",
@@ -14761,11 +14769,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "out": {
           "label": "Entity",
@@ -15053,7 +15061,7 @@
     },
     "col~on_landed": {
       "title": "Oyuncu yere indi",
-      "help": "Bir oyuncu düştükten sonra yere inince çalışır: ne kadar hızlı düştüğü (saniyede birim; 580'in üstü acıtır) ve oyunun bunun için verdiği düşme hasarı (Düşme hasarı kapalıysa 0). Küçük zıplamalar sayılmaz.",
+      "help": "Bir oyuncu düştükten sonra yere inince çalışır: ne kadar hızlı düştüğü (saniyede birim; 580'in üstü acıtır) ve oyunun bunun için verdiği düşme hasarı (\"Düşme hasarını kapat\" ile ya da düşme hasarı kapalıyken 0). Küçük zıplamalar sayılmaz.",
       "example": "\"Oyuncu yere indi\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
@@ -15238,7 +15246,7 @@
         },
         "pick": {
           "label": "Seç",
-          "help": "Birini seç: Render modu: Normal, Render modu: Renk, Render modu: Texture (saydam), Render modu: Glow (sprite'lar), Render modu: Solid (oyuk), Render modu: Additive (parlak, saydam), Efekt: Yok, Efekt: Nabız, Efekt: Hızlı nabız, Efekt: Yavaşça sön, Efekt: Strobe, Efekt: Titreme….",
+          "help": "Birini seç: Render modu: Normal, Render modu: Renk, Render modu: Texture (saydam), Render modu: Glow (sprite'lar), Render modu: Solid (oyuk), Render modu: Additive (parlak, saydam), Efekt: Yok, Efekt: Nabız, Efekt: Hızlı nabız, Efekt: Yavaşça sön, Efekt: Strobe, Efekt: Titreme ve 13 tane daha.",
           "choices": {
             "normal": "Render modu: Normal",
             "color": "Render modu: Renk",
@@ -15975,7 +15983,7 @@
       "params": {
         "line": {
           "label": "Replik",
-          "help": "Birini seç: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position.….",
+          "help": "Birini seç: Go go go!, Team, fall back!, Stick together, team., Get in position and wait., Storm the front!, Report in, team., Affirmative / Roger that., Roger that., Enemy spotted., Need backup., Sector clear., I'm in position. ve 20 tane daha.",
           "choices": {
             "go": "Go go go!",
             "fallback": "Team, fall back!",
@@ -16170,11 +16178,11 @@
         },
         "arrived": {
           "label": "Vardı",
-          "help": "\"Vardı\" çıkışında çalışır."
+          "help": "Oraya varınca çalışır."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         }
       },
       "params": {
@@ -16215,15 +16223,15 @@
         },
         "point": {
           "label": "Noktada",
-          "help": "\"Noktada\" çıkışında çalışır."
+          "help": "Vardığı her noktada çalışır."
         },
         "finished": {
           "label": "Bitti",
-          "help": "\"Bitti\" çıkışında çalışır."
+          "help": "Sona gelince çalışır."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         }
       },
       "params": {
@@ -16320,7 +16328,7 @@
       "params": {
         "flag": {
           "label": "Yetki",
-          "help": "Birini seç: Dokunulmazlık (a), Ayrılmış slot (b), Kick (c), Ban (d), Slay ve slap (e), Harita değiştir (f), Ayarları değiştir (g), Sunucu config (h), Admin sohbeti (i), Oylama başlat (j), Sunucu şifresi (k), RCON (l)….",
+          "help": "Birini seç: Dokunulmazlık (a), Ayrılmış slot (b), Kick (c), Ban (d), Slay ve slap (e), Harita değiştir (f), Ayarları değiştir (g), Sunucu config (h), Admin sohbeti (i), Oylama başlat (j), Sunucu şifresi (k), RCON (l) ve 9 tane daha.",
           "choices": {
             "a": "Dokunulmazlık (a)",
             "b": "Ayrılmış slot (b)",
@@ -16362,43 +16370,43 @@
         },
         "w1": {
           "label": "1",
-          "help": "\"1\" çıkışında çalışır."
+          "help": "1. cevap kazanınca çalışır."
         },
         "w2": {
           "label": "2",
-          "help": "\"2\" çıkışında çalışır."
+          "help": "2. cevap kazanınca çalışır."
         },
         "w3": {
           "label": "3",
-          "help": "\"3\" çıkışında çalışır."
+          "help": "3. cevap kazanınca çalışır."
         },
         "w4": {
           "label": "4",
-          "help": "\"4\" çıkışında çalışır."
+          "help": "4. cevap kazanınca çalışır."
         },
         "w5": {
           "label": "5",
-          "help": "\"5\" çıkışında çalışır."
+          "help": "5. cevap kazanınca çalışır."
         },
         "w6": {
           "label": "6",
-          "help": "\"6\" çıkışında çalışır."
+          "help": "6. cevap kazanınca çalışır."
         },
         "w7": {
           "label": "7",
-          "help": "\"7\" çıkışında çalışır."
+          "help": "7. cevap kazanınca çalışır."
         },
         "w8": {
           "label": "8",
-          "help": "\"8\" çıkışında çalışır."
+          "help": "8. cevap kazanınca çalışır."
         },
         "tie": {
           "label": "Berabere",
-          "help": "\"Berabere\" çıkışında çalışır."
+          "help": "En çok oy alan cevaplar berabere kalınca çalışır."
         },
         "none": {
           "label": "Oy yok",
-          "help": "Hiç oy verilmezse çalışır."
+          "help": "Kimse oy vermezse ya da başka bir oylama sürüyorsa çalışır."
         }
       },
       "params": {
@@ -17018,9 +17026,9 @@
       }
     },
     "fx~decal": {
-      "title": "Decal",
+      "title": "Decal yerleştir",
       "help": "Bir konuma en yakın yüzeye bir decal koyar (yanık izi, kan, kurşun deliği...): noktadan \"Erişim\" içinde altı yöne bakar ve en yakın duvarı, zemini, tavanı veya çarptığı bir kapıyı boyar. Oyunun kendi decal'leri; her decal gibi solarlar.",
-      "example": "Raunt başlayınca \"Decal\" çalışır.",
+      "example": "Raunt başlayınca \"Decal yerleştir\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -17522,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Entity oluştur",
-      "help": "Oyunun entity'lerinden birini senin key'lerinle oluşturur (haritadaki gibi key=value çiftleri, aralarında |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sadece oyun çalışırken oluşturulması güvenli sınıflar listelenir: efektler, sesler, işaretler, relay'ler, alınabilir eşyalar. Asla oyuncular, worldspawn, game_* sunucu kontrolleri veya komut çalıştıran herhangi bir şey değil. Key'lerinin adını verdiği dosyalar haritayla yüklenir; biri sunucuda yoksa atlanır, asla çökme olmaz. Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; Kaydırıldı, yerinin değiştiğini söyler. Çıkışlar: Sonra hemen devam eder; Oluştu var olunca, Başarısız vazgeçince (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer. Çarpışma (model sınıfı: cycler_sprite, cycler): Yok (içinden geçilir), Kutu, sadece oyuncular veya Kutu, oyuncular ve kurşunlar: modelin kendi boyutunda bir kutu. Oyun çalışırken iki kutu da kurşunları durdurur (motorda entity için sadece oyunculara katı bir mod yok; harita editöründe \"sadece oyuncular\" görünmez bir CLIP brush'tır).",
+      "help": "Oyunun entity'lerinden birini senin key'lerinle oluşturur (haritadaki gibi key=value çiftleri, aralarında |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sadece oyun çalışırken oluşturulması güvenli sınıflar listelenir: efektler, sesler, işaretler, relay'ler, alınabilir eşyalar. Asla oyuncular, worldspawn, game_* sunucu kontrolleri veya komut çalıştıran herhangi bir şey değil. Key'lerinin adını verdiği dosyalar haritayla yüklenir; biri sunucuda yoksa atlanır, asla çökme olmaz. Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; Kaydırıldı, yerinin değiştiğini söyler. Çıkışlar: Sonra hemen devam eder; Oluştu var olunca, Başarısız vazgeçince (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer. Çarpışma (model sınıfı: cycler_sprite, cycler): Sınıfın yaptığı gibi, Yok (içinden geçilir), Kutu, sadece oyuncular veya Kutu, oyuncular ve kurşunlar: modelin kendi boyutunda bir kutu. Oyun çalışırken iki kutu da kurşunları durdurur (motorda entity için sadece oyunculara katı bir mod yok; harita editöründe \"sadece oyuncular\" görünmez bir CLIP brush'tır).",
       "example": "Raunt başlayınca \"Entity oluştur\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -17542,11 +17550,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -17567,11 +17575,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -17589,7 +17597,7 @@
       "params": {
         "class": {
           "label": "Sınıf",
-          "help": "Birini seç: Sprite (env_sprite: model=sprites/...spr), Parıltı (env_glow: model=sprites/...spr), Animasyonlu sprite veya model (cycler_sprite: model=...), Kıvılcımlar (env_spark), Patlama (env_explosion: iMagnitude=100), Ekran sarsıntısı (env_shake), Ekran solması (env_fade), Render değiştirici (env_render), Kan fışkırması (env_blood), Parçacık hunisi (env_funnel), Kutu içecek makinesi (env_beverage), Model fırlatıcı (env_shooter: shootmodel=models/...mdl)….",
+          "help": "Birini seç: Sprite (env_sprite: model=sprites/...spr), Parıltı (env_glow: model=sprites/...spr), Animasyonlu sprite veya model (cycler_sprite: model=...), Kıvılcımlar (env_spark), Patlama (env_explosion: iMagnitude=100), Ekran sarsıntısı (env_shake), Ekran solması (env_fade), Render değiştirici (env_render), Kan fışkırması (env_blood), Parçacık hunisi (env_funnel), Kutu içecek makinesi (env_beverage), Model fırlatıcı (env_shooter: shootmodel=models/...mdl) ve 11 tane daha.",
           "choices": {
             "env_sprite": "Sprite (env_sprite: model=sprites/...spr)",
             "env_glow": "Parıltı (env_glow: model=sprites/...spr)",
@@ -17685,11 +17693,11 @@
         },
         "angles": {
           "label": "Dönüş (pitch, yaw, roll)",
-          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş (pitch, yaw, roll): derece cinsinden açılar. İsteğe bağlı."
         },
         "angles_offset": {
           "label": "Dönüş kaydırması",
-          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+          "help": "Dönüş kaydırması: derece cinsinden açılar (pitch, yaw, roll). İsteğe bağlı."
         },
         "vel": {
           "label": "Hız vektörü",
@@ -17718,11 +17726,11 @@
         },
         "spawned": {
           "label": "Oluştu",
-          "help": "\"Oluştu\" çıkışında çalışır."
+          "help": "Var olduğu anda çalışır (Tekrar dene ile belki daha sonra)."
         },
         "failed": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Vazgeçtiğinde çalışır."
         },
         "ok": {
           "label": "Başarılı",
@@ -17740,7 +17748,7 @@
       "params": {
         "item": {
           "label": "Silah veya eşya",
-          "help": "Birini seç: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, M3 pompalı….",
+          "help": "Birini seç: MP5, TMP, P90, MAC-10, AK-47, SG 552, M4A1, AUG, Scout, G3SG1, AWP, M3 pompalı ve 18 tane daha.",
           "choices": {
             "mp5navy": "MP5",
             "tmp": "TMP",
@@ -18863,7 +18871,7 @@
       "out": {
         "out": {
           "label": "Açılar",
-          "help": "Açılar: konum veya yön (X, Y, Z)."
+          "help": "Açılar: derece cinsinden açılar (pitch, yaw, roll)."
         }
       }
     },
@@ -18874,7 +18882,7 @@
       "in": {
         "a": {
           "label": "Açılar",
-          "help": "Açılar: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+          "help": "Açılar: derece cinsinden açılar (pitch, yaw, roll). Kablo bağlanmalı."
         }
       },
       "out": {
@@ -19116,11 +19124,11 @@
       "out": {
         "then0": {
           "label": "Çıkış 0",
-          "help": "\"Çıkış 0\" çıkışında çalışır."
+          "help": "Sıra bu çıkışa gelince çalışır."
         },
         "then1": {
           "label": "Çıkış 1",
-          "help": "\"Çıkış 1\" çıkışında çalışır."
+          "help": "Sıra bu çıkışa gelince çalışır."
         }
       },
       "params": {
@@ -19500,11 +19508,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "NPC",
@@ -19528,11 +19536,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Mermi",
@@ -19556,11 +19564,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Tetikleme alanı",
@@ -19584,11 +19592,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Hedef işareti",
@@ -19612,11 +19620,11 @@
       "out": {
         "ok": {
           "label": "Başarılı",
-          "help": "\"Başarılı\" çıkışında çalışır."
+          "help": "Oysa çalışır."
         },
         "fail": {
           "label": "Başarısız",
-          "help": "\"Başarısız\" çıkışında çalışır."
+          "help": "Değilse çalışır."
         },
         "out": {
           "label": "Bileşen",
@@ -19870,7 +19878,7 @@
     },
     "asset~decal": {
       "title": "Decal",
-      "help": "Oyunun decals.wad dosyasından bir decal türü (kurşun deliği, yanık izi, kan...): bir değişkende veya array'de tut ve o türden birini seçen \"Decal\" node'una bağla.",
+      "help": "Oyunun decals.wad dosyasından bir decal türü (kurşun deliği, yanık izi, kan...): bir değişkende veya array'de tut ve o türden birini seçen \"Decal yerleştir\" node'una bağla.",
       "out": {
         "out": {
           "label": "Decal",

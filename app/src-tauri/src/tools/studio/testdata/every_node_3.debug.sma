@@ -8412,7 +8412,7 @@ lsg_n66(ctx[])
 	lsg_n67(ctx)
 }
 
-// Play Sound At (n113)
+// Play Sound at Position (Old) (n113)
 lsg_n67(ctx[])
 {
 	new lsi0 = lsg_vec(0.0, 0.0, 64.0)
