@@ -12,7 +12,10 @@ add to it when you settle a new term.
 - **Buttons, menu items, tabs: infinitive or noun**, as Ukrainian software does: "Зберегти",
   "Скасувати", "Застосувати", "Перезапустити". Sentences that ask the player to do something
   use the ти imperative: "Спробуй ще раз", "Відкрий налаштування".
-- Busy labels: "Збереження…", "Завантаження…" (noun + ellipsis "…").
+- Busy labels: "Збереження…", "Завантаження…" (noun + ellipsis "…"), never a first-person verb
+  ("Шукаю…", "Читаємо…", "Банимо…", "Додаємо…"): «Пошук…», «Читання…», «Бан…», «Додавання…». With a
+  name that can't decline, add the noun: «Кік гравця {{name}}…», «Видача зброї гравцю {{name}}…».
+  The same goes for in-game status lines ("Перемикання на %s, мапа %s…").
 - Status/past results: impersonal or passive ("Збережено.", "Не вдалося підключитися до гри.").
   "Couldn't X" = "Не вдалося X" (never "Не міг").
 - Quotes: «…». Ellipsis: "…". Dash: " — ". Decimal comma (44,1 кГц). Apostrophe: ' (ASCII,
@@ -100,7 +103,7 @@ file names, F-keys (F3).
 | dedicated server | виділений сервер | |
 | host / hosting | хостити / хостинг | "host a game" = запустити гру як сервер / хостити |
 | admin / moderator | адмін / модератор | |
-| ban / kick / mute | бан / кік / мут; забанити / кікнути / замутити | community words |
+| ban / kick / mute | бан / кік / мут; забанити / кікнути / замутити | community words. Muted = «у тебе мут», «гравці з мутом», «{{name}} має мут»; never «замучено / замучений» (reads "tortured") |
 | report (player report) | скарга | |
 | preset | пресет | |
 | plugin | плагін | |
@@ -145,7 +148,7 @@ file names, F-keys (F3).
 | Rename | Перейменувати |
 | Open | Відкрити |
 | Start / Stop | Запустити / Зупинити |
-| Undo / Redo | Скасувати дію / Повторити (toast "Undo" = Відмінити) |
+| Undo / Redo | Скасувати дію / Повторити (toast "Undo" = Відмінити); Undo changes = Скасувати зміни |
 | Try again | Спробувати ще раз |
 | Look again | Шукати знову |
 | Copy | Копіювати |
@@ -203,7 +206,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | hidden (map) | приховані | |
 | Backups & defaults | Резервні копії та стандартні | |
 | Backup & restore | Резервна копія та відновлення | |
-| Restore default(s) | Скинути до стандартного / стандартних | |
+| Restore default(s) | Скинути до стандартного / стандартних | not «типового» |
 | Run full setup | Повне налаштування | |
 | Repair | Відновити | |
 | Remove everything | Вилучити все | |
@@ -383,7 +386,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | spot / Go to / bookmark | місце / Перейти / закладка | |
 | frame (sprite) / frame (camera verb) | кадр / показати | "Frame everything" = Показати все |
 | hint kinds | Кемп-позиція, Снайперська позиція, Точка утримання, Кнопка, Стрибок, Присід, Зона уникнення, Бажаний маршрут | |
-| Mod (Cmd/Ctrl), click, drag | Mod, клік, тягни / перетягнути | "B + click" = B + клік |
+| Mod (Cmd/Ctrl), click, drag | Mod, клац, тягни / перетягнути | "B + click" = B + клац |
 | node / pin / wire / flow | вузол / пін / зв'язок / потік | |
 | event / Custom Event / Event Graph | подія / власна подія / Event Graph | node names in studio/toolsCommon text follow the titles in studio/nodes.json («Викликати», «Отримати», «Задати») |
 | Function / Pure Function / Macro | функція / чиста функція / макрос | |
@@ -572,7 +575,7 @@ Part 3 (nodes 443-662) settled:
 | area attributes: crouch / jump / precise / no jump | Присід / Стрибок / Точно / Без стрибків | |
 | Start over (reload file) | Почати заново | |
 | bot knowledge | знання ботів | "Rebuild bot knowledge" = Перебудувати знання ботів |
-| Teach bots this map | Навчити ботів мапі | busy: Навчаємо ботів мапі… |
+| Teach bots this map | Навчити ботів мапі | busy: Навчання ботів мапі… |
 | download list (.res) | список завантажень (.res) | |
 | Fix all safe / safe fix | Виправити безпечне / безпечне виправлення | |
 | checkerboard (missing texture) | шахівниця | |
@@ -611,3 +614,39 @@ Part 3 (nodes 443-662) settled:
 | RTV / nominate | RTV / номінувати | rtv, rtm typed words stay |
 | race place (RC_PLACE) | %d-е (місце) | "фінішував: 2-е місце" |
 | units in values | 5 с, 10 хв, 0,5 с | decimal comma |
+
+## Settled in the validation pass (2026-12)
+
+Two reviewers read every string; these decisions came out of it (see `docs/notes/I18N-validation-uk.md`).
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Now playing X (mode) | Зараз режим X | the mode "is on": «(зараз іде)», tag «Зараз у грі»; a map: «на мапі грають». Never «грається / програється» (Russian-style reflexive) |
+| breakable (func_breakable) | ламкий: «Ламке», «ламкі об'єкти» | never «руйнівний» (= destructive) |
+| Normal (option value) | agree with the setting: «Звичайний», «Звичайна»; or «Як зазвичай» | never a bare «Звичайно» (reads "of course") |
+| cooldown | кулдаун (palette «Кулдауни») | «перезарядка» is a weapon reload only |
+| click / Click X | клац / Клацни X; «подвійний клац», «правий клац» | the whole app, as the editor does; the idiom «в один клік» stays |
+| by {{author}} | автор — {{author}} / (автор — {{author}}) | never «від {{author}}» |
+| menu paths in a sentence | у розділі «Інструменти > Спільнота», з розділу «…», на вкладці «Огляд» | never a bare nominative after в/з/у |
+| Edit / View menus (editor) | Правка / Вид | as menuBar shows them |
+| shared server | спільний сервер | backend errors too («Shared with you» stays «Надані тобі») |
+| joins (notifications) | вхід гравців | «заходи» means events/measures |
+| upload / submit page | вивантажити / сторінка публікації на GameBanana | «завантаження» is download |
+| teammate | тіммейт | |
+| handle (Studio) | посилання | not «дескриптор» |
+| hull (free spot) | габарит | |
+| Dot (dot product pin) | A·B | like A×B |
+| "X: the type set in Holds / the variable's type" | X: значення типу, заданого в «Містить» / значення того ж типу, що й змінна | not «X: тип …» |
+| "(wins over the setting)", "separate pins win" | (замість налаштування), (окремі піни мають пріоритет) | not «важливіший» |
+| Limits settings named in node help | the studio `limits.*` names in «…», «в лімітах режиму» | |
+| "is used by N nodes" | Використовується в {{count}} вузлі / вузлах / вузла | not «Використовує» |
+| suggestions (callouts) | пропозиції | «підказка» is a bot hint |
+| BSP leaves | листя | |
+| bit depth | розрядність | |
+| Old-timer (bot trait) | Олд | the style is «Олди» |
+| have fun (welcome line) | розважайся | |
+| Rise and shine (G-Man) | Прокидайтеся... і співайте | |
+| "at death", "on a draw", "when the map changes" | після смерті, у разі нічиєї, коли зміниться мапа | never «при смерті» (= near death), «при нічиїй», «при зміні» |
+| other calques to avoid | «вираховують» → визначають; «виглядає» (seems) → схоже; «нічого показати» → нема чого показати; «займе N хвилин» → триватиме; «живить» (wires) → передає дані; «схлопнулася» → виродилася; «слідує налаштуванням» → береться з налаштувань; «кемпінг» → кемп | |
+| `_one` forms | keep {{count}}: «Зміниться {{count}} файл» | `_one` also covers 21, 31… |
+| `_many` predicates | neuter singular: «5 оновлень готово / доступно» | |

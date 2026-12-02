@@ -6,8 +6,8 @@
     "d": "{{count}} д тому"
   },
   "serverBrowser": {
-    "lookingForGamesOnYour": "Шукаємо ігри у твоїй мережі…",
-    "askingTheServers": "Опитуємо сервери…",
+    "lookingForGamesOnYour": "Пошук ігор у твоїй мережі…",
+    "askingTheServers": "Опитування серверів…",
     "joining": "Підключення до {{server}}",
     "addedToFavorites": "Додано в улюблені",
     "removedFromFavorites": "Вилучено з улюблених",
@@ -25,7 +25,7 @@
     "noReply": "Немає відповіді",
     "hideFilters": "Сховати фільтри",
     "changeFilters": "Змінити фільтри",
-    "lookingOnYourNetwork": "Шукаємо у твоїй мережі…",
+    "lookingOnYourNetwork": "Пошук у твоїй мережі…",
     "removeFromFavorites": "Вилучити з улюблених",
     "saving": "Збереження…",
     "serverInfo": "Про сервер",
@@ -57,7 +57,7 @@
   },
   "serverInfo": {
     "couldntReachTheApp": "Не вдалося зв'язатися із застосунком.",
-    "askingTheServer": "Опитуємо сервер…",
+    "askingTheServer": "Опитування сервера…",
     "serverInfo": "Про сервер: {{server}}",
     "address": "Адреса",
     "game": "Гра",
