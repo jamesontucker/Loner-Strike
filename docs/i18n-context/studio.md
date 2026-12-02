@@ -56,12 +56,14 @@ players know them by a local name), GameBanana, Steam, CrossOver.
 
 ### What stays English on purpose
 
-Some Studio text isn't in this file yet and shows in English even in a full translation: node
-titles, node pin labels and node documentation (schema, library, Node help pages), example
-modes and templates, editor kits, setting limits, bot notes, and the generated Pawn code
-(it goes into the game). So a translated Studio mixes your language (the app around the
-canvas) with English node names. Keep palette categories and type names here consistent with
-how you'd describe those English nodes.
+Node titles, pin labels, node help, settings and choices are translated, in their own catalog
+(`locales/<lang>/studio/nodes.json`, see TRANSLATING.md). Wherever text in this file names a
+node (`canvas.start.*`, `palette.callEvent`/`setTimer`/`switch`, tour and help sentences), use
+that node's title as your nodes.json has it. Some Studio text still shows in English even in
+a full translation: the node documentation pages (schema, library, Node help pages), example
+modes and templates, editor kits, setting limits, bot notes, and the generated Pawn code (it
+goes into the game). Keep palette categories and type names here consistent with the
+translated node titles.
 
 ## Placeholders
 
@@ -91,7 +93,8 @@ how you'd describe those English nodes.
   `refreshNodes` + `whatAnUpdateChanged` likewise.
 - `canvas.macro`, `canvas.make`, `canvas.break`: **not shown anywhere** (left over from a code
   comment). Leave them as they are.
-- `canvas.start.*`: names of the three starter events on an empty canvas (button labels).
+- `canvas.start.*`: names of the three starter events on an empty canvas (button labels): the
+  node titles of Round Started, Player Killed, Player Spawned as studio/nodes.json has them.
 - `canvas.align*`, `spaceEvenly*`, `straightenWires`: node layout menu items, short.
 - `canvas.breakTheWire`, `breakLink(s)`: "break" = disconnect (verb).
 - `canvas.promoteToVariable`, `promoteToLocalVariable`: Blueprint menu items.

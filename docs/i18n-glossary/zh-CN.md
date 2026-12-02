@@ -293,6 +293,14 @@ Chat 语音禁言 / 打字禁言 · Get Row / Get Cell / Find Rows 获取行 / �
 tier 阶. Pins: Completed / Finished 已完成 · Loop Body 循环体 · Item (array) 项 · Holds 容纳 · Default 默认 · Cases 分支值 · Selection 选择项 ·
 First / Last (For Loop) 起始 / 结束 · Is Valid / Is Not Valid 有效 / 无效. Part 3 titles named in part 2 help: Play Sound 2D 播放 2D 声音 ·
 Play Sound at Location 在位置播放声音 · Color 颜色 · Make Color 创建颜色.
+Part 3 (ids 443-662): Break X 拆分X (Break Vector 拆分向量 · Break Struct 拆分结构体 · Break Color 拆分颜色) · Make Struct / Array
+创建结构体 / 创建数组 · Map Add/Find/Keys… (collection) 映射添加 / 映射查找 / 映射键 · Reroute 转向点 · As NPC / As Trigger Volume 转换为 NPC /
+转换为触发体积 · trigger volume 触发体积 (Begin / End Overlap 开始重叠 / 结束重叠) · cooldown 冷却 (Is Ready 是否就绪) · Local offset 本地偏移 ·
+view model 视图模型 · handle 句柄 · channel (sound) 声道 · Volume (sound) 音量 · Pitch (sound) 音调, (angle) 俯仰 · Yaw 偏航 · Roll 滚转 ·
+render mode / effect 渲染模式 / 渲染效果 · solid / pass-through 实心 / 可穿过 · attachment (model) 附着点 · bone 骨骼 · decal 贴花 ·
+On Tick 每 Tick · Multi Gate 多路门 · Map Range 映射范围 · Nearly Equal 近似相等 · Dot / Cross Product 点积 / 叉积 · Lerp Vector 向量 Lerp ·
+radio lines in plain Chinese (Go go go! 冲冲冲！ · Fire in the hole! 小心手雷！); Half-Life soundtrack track names kept. Box, players only
+方块，只挡玩家 (spawn collision); Box (volume shape) 盒子.
 
 ## Community, Creature Studio, spray maker, bot people (added with community/creatures/spray/people)
 
