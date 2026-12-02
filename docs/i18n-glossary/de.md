@@ -414,3 +414,31 @@ Mausrad hoch/runter, Ziffernblock.
 | fresh name | frischer Name | |
 | salty / tilty / chill | salty / tiltet schnell / chillig | |
 | play styles: Rusher, Roamer, Lurker, Camper, Ninja | stay | Vorsichtig, Messer-Fan, Granatenwerfer, Spielt aufs Ziel, Exoten-Waffen |
+
+## Map tools and player tools (navfix, callouts, doctor, health, overview, assets, playercfg, plugins, demos)
+
+| English | German | Note |
+|---|---|---|
+| link (nav) / link areas / unlink | Verbindung / Areas verbinden / Trennen | |
+| one way / both ways / drop | Einbahn / in beide Richtungen / Drop | „Einbahn-Drop“ |
+| reach check / reach (color) | Erreichbarkeit | |
+| bot knowledge | Map-Wissen | same as map knowledge |
+| floor (story) / top-down | Stockwerk / Draufsicht | floor height: Boden |
+| crouch / jump / precise / no jump (area flags) | Ducken / Springen / Präzise / Kein Sprung | |
+| paint / erase / pick (callouts tools) / brush | Malen / Radieren / Auswählen / Pinsel | |
+| radio voice line | Funk-Sprachzeile | |
+| teach bots this map | Bots diese Map beibringen | |
+| safe fix / Fix all safe | sicherer Fix / Alles Sichere beheben | |
+| download list (.res) | Download-Liste (.res) | |
+| overview (radar) | Übersicht (Radar) | overview mode: Übersichtsmodus |
+| simulation / run / bot-minute | Simulation / Lauf / Bot-Minute | |
+| stuck / falls / fights | hängen geblieben / Stürze / Gefechte | |
+| choke point | Engstelle | |
+| put back (a file) | zurückspielen | button „Zurückspielen“ |
+| take out (config lines, plugin) | entfernen | |
+| crosshair / sensitivity / net graph | Crosshair / Empfindlichkeit / Net-Graph | |
+| raw mouse input / quick switch | Raw Input / Quickswitch | |
+| template (plugin) / include file | Vorlage / Include-Datei | native, forward, stock stay |
+| My plugins | „Meine Plugins“ | |
+| decal / bones / props / looks (skins) | Decal / Bones / Props / Varianten | |
+| demo cut short | Abgebrochen | |
