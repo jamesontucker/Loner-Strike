@@ -523,10 +523,10 @@ impl Pack {
         let mut out = vec![(PACK_FILE.to_string(), self.text.clone().into_bytes())];
         let mut total = 0u64;
         for (rel, p) in self.files.iter().chain(self.npc.iter().filter(|(r, _)| !self.files.iter().any(|(x, _)| x.eq_ignore_ascii_case(r)))) {
-            let b = std::fs::read(p).map_err(|e| format!("Couldn't read {rel} ({e})."))?;
+            let b = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
             total += b.len() as u64;
             if total > limit {
-                return Err(format!("The creatures' models and sounds are over {} MB.", limit >> 20));
+                return Err(crate::i18n::Msg::new("tools.creaturepack.theCreaturesModelsAndSounds", "The creatures' models and sounds are over {{limit}} MB.").arg("limit", &(limit >> 20)).en());
             }
             out.push((rel.clone(), b));
         }
@@ -707,7 +707,7 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
     }
     let slug = namespace.to_string();
     if !author_part(&slug) {
-        return Err("That isn't a name creatures can be shared under.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.thatIsntANameCreatures", "That isn't a name creatures can be shared under.").en().into());
     }
     let mut renames: BTreeMap<String, String> = BTreeMap::new();
     let mut notes: Vec<String> = Vec::new();
@@ -849,7 +849,7 @@ pub struct Parsed {
 
 pub fn parse_pack(text: &str) -> Result<Parsed, String> {
     if text.len() > 64 << 10 || text.lines().any(|l| l.len() > 511) {
-        return Err("The creature list in this download is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theCreatureListInThis", "The creature list in this download is too big.").en().into());
     }
     let mut p = Parsed::default();
     let mut cur: Option<String> = None;
@@ -858,7 +858,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         if let Some(f) = t.strip_prefix("; files:") {
             for w in f.split_whitespace() {
                 if !safe_rel(w) {
-                    return Err(format!("The download names a creature file it can't use ({w})."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesACreature", "The download names a creature file it can't use ({{value}}).").arg("value", &w).en());
                 }
                 if !p.files.iter().any(|x| x.eq_ignore_ascii_case(w)) {
                     p.files.push(w.to_string());
@@ -878,7 +878,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         if let Some(f) = t.strip_prefix("; npc:") {
             for w in f.split_whitespace() {
                 if !safe_rel(w) {
-                    return Err(format!("The download names an NPC file it can't use ({w})."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesAnNpc", "The download names an NPC file it can't use ({{value}}).").arg("value", &w).en());
                 }
                 if !p.npc.iter().any(|x| x.eq_ignore_ascii_case(w)) {
                     p.npc.push(w.to_ascii_lowercase());
@@ -891,10 +891,10 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
             L::Section(n) => {
                 let n = n.to_ascii_lowercase();
                 if is_builtin(&n) || !n.contains('.') && creatures::builtin(&n).is_some() {
-                    return Err(format!("The download changes the built-in creature {n}, so it wasn't installed."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadChangesTheBuilt", "The download changes the built-in creature {{count}}, so it wasn't installed.").arg("count", &n).en());
                 }
                 if let Some(e) = shared_name_problem(&n) {
-                    return Err(format!("The download's creatures aren't named for who made them: {e}"));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreaturesArentNamed", "The download's creatures aren't named for who made them: {{reason}}").arg("reason", &e).en());
                 }
                 if !p.types.contains(&n) {
                     p.types.push(n.clone());
@@ -911,25 +911,25 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // (only the keys by their own names: no aliases, and no `ls =` or `sounds =`, which
                 // carry paths in their own formats)
                 if !(low == "base" || creatures::KEYS.contains(&low.as_str())) {
-                    return Err(format!("The download's creature list has a setting the game doesn't know ({k})."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas", "The download's creature list has a setting the game doesn't know ({{value}}).").arg("value", &k).en());
                 }
                 if v.chars().any(|c| c.is_control()) || v.len() > 480 {
-                    return Err("The download's creature list has a value the game can't read.".into());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas2", "The download's creature list has a value the game can't read.").en().into());
                 }
                 // no value may hold .. \\ or : (whatever the key); file values are models/....mdl
                 // and sounds under sound/
                 let file_key = low == "model" || low.starts_with("snd_");
                 if v.contains("..") || v.contains('\\') || v.contains(':') {
-                    return Err(format!("A creature in the download names a file it can't use ({v})."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{value}}).").arg("value", &v).en());
                 }
                 if !file_key && low != "name" && v.contains('/') {
-                    return Err(format!("The download's creature list has a value the game can't read ({k})."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas3", "The download's creature list has a value the game can't read ({{value}}).").arg("value", &k).en());
                 }
                 if file_key {
                     let model = low == "model";
                     let ok = v.split([' ', '|']).filter(|w| !w.is_empty()).all(|w| file_token(&w.to_ascii_lowercase(), model));
                     if !ok {
-                        return Err(format!("A creature in the download names a file it can't use ({v})."));
+                        return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{value}}).").arg("value", &v).en());
                     }
                     let refs = p.refs.entry(cur.clone().unwrap_or_default()).or_default();
                     for w in v.split([' ', '|']).filter(|w| !w.is_empty()) {
@@ -938,7 +938,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                     }
                 }
                 if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) {
-                    return Err(format!("A creature in the download is based on {v}, which it doesn't bring."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload2", "A creature in the download is based on {{value}}, which it doesn't bring.").arg("value", &v).en());
                 }
                 p.body.push_str(&format!("{k} = {v}\n"));
                 if let Some(last) = p.sections.last_mut() {
@@ -952,24 +952,24 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         let low = f.to_ascii_lowercase();
         let users: Vec<&String> = p.refs.iter().filter(|(_, r)| r.iter().any(|x| *x == low)).map(|(t, _)| t).collect();
         if users.is_empty() {
-            return Err(format!("The download lists a file none of its creatures use ({f})."));
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadListsAFile", "The download lists a file none of its creatures use ({{value}}).").arg("value", &f).en());
         }
         let at_home = users.iter().any(|t| {
             let ns = t.split('.').next().unwrap_or("");
             low.starts_with(&format!("models/{ns}/")) || low.starts_with(&format!("sound/{ns}/"))
         });
         if !at_home {
-            return Err(format!("The download's file {f} isn't in its creature maker's own folder."));
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsFileIsntIn", "The download's file {{value}} isn't in its creature maker's own folder.").arg("value", &f).en());
         }
     }
     if p.types.is_empty() && p.npc.is_empty() {
-        return Err("The download's creature list is empty.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListIs", "The download's creature list is empty.").en().into());
     }
     if p.npc.len() > 64 {
-        return Err("The download brings more than 64 NPC files.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsMoreThan", "The download brings more than 64 NPC files.").en().into());
     }
     if p.types.len() > 32 {
-        return Err("The download brings more than 32 creature types.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsMoreThan2", "The download brings more than 32 creature types.").en().into());
     }
     Ok(p)
 }
@@ -1117,17 +1117,17 @@ fn read_ini(game_dir: &Path) -> Result<String, String> {
     if !p.exists() {
         return Ok(String::new());
     }
-    crate::sys::read_latin1(&p).map_err(|e| format!("Couldn't read creatures.ini ({e})."))
+    crate::sys::read_latin1(&p).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntReadCreaturesIni", "Couldn't read creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 fn write_ini(game_dir: &Path, text: &str, why: &str) -> Result<(), String> {
     let p = ini_path(game_dir);
     crate::safety::before(TOOL, why, &p);
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save creatures.ini ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&p);
-    crate::sys::write_latin1_atomic(&p, text).map_err(|e| format!("Couldn't save creatures.ini ({e})."))
+    crate::sys::write_latin1_atomic(&p, text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Whether a pack would go in (before anything else of the download is installed): it reads,
@@ -1144,7 +1144,7 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     let (user, blocks) = split_blocks(&read_ini(game_dir)?);
     let own: BTreeSet<String> = sections_in(&user).into_iter().collect();
     if let Some(n) = p.types.iter().find(|t| own.contains(*t)) {
-        return Err(format!("You already have a creature type called {n}, so this download's isn't added. Rename yours in the Creature Studio to use it."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.youAlreadyHaveACreature", "You already have a creature type called {{count}}, so this download's isn't added. Rename yours in the Creature Studio to use it.").arg("count", &n).en());
     }
     let others: Vec<Block> = blocks.into_iter().filter(|b| b.id != replacing).collect();
     if let Some(e) = namespace_problem(&p, &others, namespace) {
@@ -1153,7 +1153,7 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     // never the game's own files
     let game = game_dir.file_name().map(|g| g.to_string_lossy().to_string()).unwrap_or_default();
     if let Some(f) = p.files.iter().chain(p.npc.iter()).find(|f| super::doctor::is_stock(f, &game)) {
-        return Err(format!("The download brings {f}, one of the game's own files, so it wasn't installed."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsOneOf", "The download brings {{value}}, one of the game's own files, so it wasn't installed.").arg("value", &f).en());
     }
     Ok(p)
 }
@@ -1203,7 +1203,7 @@ pub fn install_pack(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, n
 
 fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publisher: Option<&str>) -> Result<Done, String> {
     if !valid_id(id) {
-        return Err("That isn't a package id.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.thatIsntAPackageId", "That isn't a package id.").en().into());
     }
     let (p, owner) = match publisher {
         Some(who) => (check_for(game_dir, text, who, id)?, who.to_string()),
@@ -1213,7 +1213,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             let p = parse_pack(text)?;
             let (user, _) = split_blocks(&read_ini(game_dir)?);
             if let Some(n) = p.types.iter().find(|t| sections_in(&user).contains(t)) {
-                return Err(format!("There's already a creature type called {n} there, so it wasn't added."));
+                return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyACreatureType", "There's already a creature type called {{count}} there, so it wasn't added.").arg("count", &n).en());
             }
             (p, owner)
         }
@@ -1229,21 +1229,21 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
         owner.is_empty() || low.starts_with(&format!("models/{owner}/")) || low.starts_with(&format!("sound/{owner}/"))
     };
     if let Some(f) = p.files.iter().find(|f| !in_owner(f)) {
-        return Err(format!("The download brings {f}, which isn't in its uploader's own folder, so it wasn't installed."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{value}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("value", &f).en());
     }
     let own_files: Vec<String> = p.files.iter().filter(|f| in_owner(f) && p.refs.iter().any(|(t, r)| is_own(t) && r.iter().any(|x| x.eq_ignore_ascii_case(f)))).cloned().collect();
     // NPC-editor: NPC files, each in the uploader's own folders and named by the package's own
     // maps or graphs (a downloaded package: its unpacked files say)
     if owner.is_empty() && !p.npc.is_empty() {
-        return Err("Couldn't tell who uploaded this download, so its NPC files weren't added.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.couldntTellWhoUploadedThis", "Couldn't tell who uploaded this download, so its NPC files weren't added.").en().into());
     }
     if let Some(f) = p.npc.iter().find(|f| !in_owner(f)) {
-        return Err(format!("The download brings {f}, which isn't in its uploader's own folder, so it wasn't installed."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{value}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("value", &f).en());
     }
     if let (Some(s), Some(_)) = (src, publisher) {
         let named = npc_refs_in(s);
         if let Some(f) = p.npc.iter().find(|f| !named.contains(&f.to_ascii_lowercase())) {
-            return Err(format!("The download brings {f}, which none of its NPCs use, so it wasn't installed."));
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichNone", "The download brings {{value}}, which none of its NPCs use, so it wasn't installed.").arg("value", &f).en());
         }
     }
     let own_npc: Vec<String> = p.npc.iter().filter(|f| !own_files.iter().any(|x| x.eq_ignore_ascii_case(f))).cloned().collect();
@@ -1272,7 +1272,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
                     return Err(format!("{rel} in the download isn't inside it."));
                 }
                 crate::safety::before(TOOL, "update a shared creature's file", &dest);
-                std::fs::copy(&real, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+                std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 wrote.push(rel.clone());
             }
             (Some(_), true) => done.kept.push(rel.clone()),
@@ -1282,9 +1282,9 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
                     return Err(format!("{rel} in the download isn't inside it."));
                 }
                 if let Some(d) = dest.parent() {
-                    std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+                    std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 }
-                std::fs::copy(&real, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+                std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 wrote.push(rel.clone());
             }
             (None, true) => {}
@@ -1373,7 +1373,7 @@ pub fn restore_block(game_dir: &Path, id: &str, kept: Option<&str>) -> Result<()
     let now = blocks.iter().position(|b| b.id == id).map(|i| blocks.remove(i));
     if let Some(k) = kept {
         let (_, mut back) = split_blocks(k);
-        let Some(mut b) = back.pop().filter(|b| b.id == id) else { return Err("The kept creature list couldn't be read.".into()) };
+        let Some(mut b) = back.pop().filter(|b| b.id == id) else { return Err(crate::i18n::Msg::new("tools.creaturepack.theKeptCreatureListCouldnt", "The kept creature list couldn't be read.").en().into()) };
         // files the newer block wrote that the old one doesn't list go
         if let Some(n) = &now {
             for w in &n.wrote {
@@ -1416,7 +1416,7 @@ pub fn remix_type(game_dir: &Path, shared: &str, new_name: &str) -> Result<(), S
     let old = read_ini(game_dir)?;
     let (user, blocks) = split_blocks(&old);
     if sections_in(&user).iter().any(|n| n.eq_ignore_ascii_case(new_name)) || is_builtin(new_name) {
-        return Err(format!("There's already a type called {new_name}."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyATypeCalled", "There's already a type called {{new_name}}.").arg("new_name", &new_name).en());
     }
     let Some(b) = blocks.iter().find(|b| b.types.iter().any(|t| t.eq_ignore_ascii_case(shared))) else { return Err(format!("{shared} isn't installed.")) };
     // the chain inside the block, root first
@@ -1492,7 +1492,7 @@ pub fn repack_zip(zip_path: &Path, pack: &Pack, limit: u64) -> Result<(), String
         }
         w.finish().map_err(|e| e.to_string())?;
     }
-    crate::sys::write_atomic(zip_path, &buf.into_inner()).map_err(|e| format!("Couldn't save the package ({e})."))
+    crate::sys::write_atomic(zip_path, &buf.into_inner()).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveThePackage", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())
 }
 
 // ---- NPC-editor: NPCs' and interactables' own models and sounds --------------------------------
@@ -1671,7 +1671,7 @@ impl Pack {
             return Ok(self);
         }
         if !author_part(namespace) {
-            return Err("That isn't a name files can be shared under.".into());
+            return Err(crate::i18n::Msg::new("tools.creaturepack.thatIsntANameFiles", "That isn't a name files can be shared under.").en().into());
         }
         for (r, p) in custom {
             let to = relocate(&r, namespace);
@@ -1785,7 +1785,7 @@ pub fn npc_files_in_zip_maps(zip_path: &Path) -> Result<BTreeSet<String>, String
 /// aligned) and the header points at it. The engine's map checksum skips the entity lump.
 pub fn bsp_with_entities(bsp: &[u8], ents: &str) -> Result<Vec<u8>, String> {
     if bsp.len() < 124 || u32::from_le_bytes([bsp[0], bsp[1], bsp[2], bsp[3]]) != 30 {
-        return Err("That map file isn't a Half-Life map.".into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.thatMapFileIsntA", "That map file isn't a Half-Life map.").en().into());
     }
     let mut out = bsp.to_vec();
     while out.len() % 4 != 0 {

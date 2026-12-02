@@ -52,7 +52,7 @@ fn decode(b: &Body) -> Result<Vec<u8>, Fail> {
 async fn api_screenshot(State(st): State<Shared>, h: HeaderMap, Query(q): Query<Name>, Json(body): Json<Body>) -> Response {
     use tauri_plugin_dialog::DialogExt;
     if !crate::panel_api::from_panel(&h) {
-        return (StatusCode::FORBIDDEN, Json(json!({"error": "Not allowed."}))).into_response();
+        return (StatusCode::FORBIDDEN, Json(json!({"error": crate::i18n::Msg::new("control.client.notAllowed", "Not allowed.").en()}))).into_response();
     }
     let png = match decode(&body) {
         Ok(p) => p,
@@ -67,7 +67,7 @@ async fn api_screenshot(State(st): State<Shared>, h: HeaderMap, Query(q): Query<
             };
             let dest = dest.into_path().map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
             std::fs::write(&dest, png).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, format!("Couldn't save it: {e}")))?;
-            Ok(json!({"ok": true, "message": format!("Saved {}.", dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())}))
+            Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{count}}.").arg("count", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
         })
         .await,
     )

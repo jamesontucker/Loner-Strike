@@ -55,7 +55,7 @@ fn own_type(ini: &str, name: &str) -> Result<(), String> {
     }
     let (user, _) = cp::split_blocks(ini);
     if !user.lines().any(|l| l.trim().strip_prefix('[').and_then(|r| r.split(']').next()).is_some_and(|s| s.trim().eq_ignore_ascii_case(&n))) {
-        return Err(format!("There's no type called {n} in your creatures. Save it in Creature Studio first."));
+        return Err(crate::i18n::Msg::new("tools.creaturekind.theresNoTypeCalledIn", "There's no type called {{count}} in your creatures. Save it in Creature Studio first.").arg("count", &n).en());
     }
     Ok(())
 }
@@ -93,7 +93,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     let title = one_line(&req.publish.title, 80);
     let author = one_line(&req.publish.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err("Give it a name and say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveItANameAnd", "Give it a name and say who made it (your GameBanana name).").en().into());
     }
     // named under your GameBanana member id ("gb<id>.<type>"): nobody else can publish under it
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
@@ -103,7 +103,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
         return Err(format!("{n} couldn't be packed."));
     }
     let shared = pack.renames.get(&n).cloned().unwrap_or_else(|| pack.types.last().map(|t| t.name.clone()).unwrap_or_default());
-    let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
+    let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addAPreviewPictureThe", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&n)).cloned();
     let item = Item {
         kind: Kind::Creature,
@@ -131,7 +131,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntMakeThePackagesFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = format!("{}-creature-loner-strike", shared.replace('.', "_"));
     let mut buf = std::io::Cursor::new(Vec::new());
     {
@@ -144,13 +144,13 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
         z.finish().map_err(|e| e.to_string())?;
     }
     let bytes = buf.into_inner();
-    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveThePackage", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     // the preview beside it, for GameBanana's picture upload
     let shot_dir = out_dir.join(format!("{stem}-screenshots"));
     let _ = std::fs::remove_dir_all(&shot_dir);
-    std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.creaturekind.couldntSaveThePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let shot = format!("{stem}-1.{ext}");
-    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| crate::i18n::Msg::new("tools.creaturekind.couldntSaveThePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let pkg = Package {
         file: format!("{stem}.zip"),
         size: bytes.len() as u64,
@@ -248,7 +248,7 @@ fn save_credit(lib: &Path, key: &str, c: Credit) -> Result<(), String> {
     let mut all: BTreeMap<String, Credit> = super::communitylib::credits(lib);
     all.insert(key.to_string(), c);
     std::fs::create_dir_all(lib).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&lib.join("remixes.json"), &serde_json::to_vec_pretty(&all).unwrap_or_default()).map_err(|e| format!("Couldn't note where it came from ({e})."))
+    crate::sys::write_atomic(&lib.join("remixes.json"), &serde_json::to_vec_pretty(&all).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.creaturekind.couldntNoteWhereItCame", "Couldn't note where it came from ({{reason}}).").arg("reason", &e).en())
 }
 
 // ---- routes --------------------------------------------------------------------------------------
@@ -305,7 +305,7 @@ async fn api_remix(State(st): State<Shared>, h: HeaderMap, Json(r): Json<RemixRe
         blocking(move || {
             let g = own_game(&st)?;
             let name = remix(&g.dir, &super::communitylib::lib_dir(), &r.name, Some(r.to.as_str())).map_err(|e| Fail::new(StatusCode::OK, e))?;
-            Ok(json!({"ok": true, "name": name, "message": format!("Made {name}, your own copy of {}. Share it when you've made it yours.", r.name)}))
+            Ok(json!({"ok": true, "name": name, "message": crate::i18n::Msg::new("tools.creaturekind.madeYourOwnCopyOf", "Made {{name}}, your own copy of {{name2}}. Share it when you've made it yours.").arg("name", &name).arg("name2", &r.name).en()}))
         })
         .await,
     )

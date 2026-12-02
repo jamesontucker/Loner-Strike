@@ -116,21 +116,21 @@ pub enum Command {
 pub fn set_value(ty: &str, raw: &str) -> Result<String, String> {
     let raw = raw.trim();
     match ty {
-        "number" => raw.parse::<f64>().ok().filter(|n| n.is_finite() && n.abs() <= 100000.0).map(|n| format!("{n}")).ok_or_else(|| "That isn't a number (up to 100000).".into()),
+        "number" => raw.parse::<f64>().ok().filter(|n| n.is_finite() && n.abs() <= 100000.0).map(|n| format!("{n}")).ok_or_else(|| crate::i18n::Msg::new("tools.studio.debug.thatIsntANumberUp", "That isn't a number (up to 100000).").en().into()),
         "bool" => match raw {
             "true" | "1" | "yes" => Ok("1".into()),
             "false" | "0" | "no" => Ok("0".into()),
-            _ => Err("Yes or no only.".into()),
+            _ => Err(crate::i18n::Msg::new("tools.studio.debug.yesOrNoOnly", "Yes or no only.").en().into()),
         },
         "text" => {
             if raw.chars().count() > 60 || !raw.chars().all(super::graph::label_char) {
-                Err("Text: up to 60 letters, digits, spaces and plain punctuation.".into())
+                Err(crate::i18n::Msg::new("tools.studio.debug.textUpToLettersDigits", "Text: up to 60 letters, digits, spaces and plain punctuation.").en().into())
             } else {
                 Ok(raw.to_string())
             }
         }
-        t if t.starts_with("enum:") => raw.parse::<u32>().ok().filter(|n| *n < 32).map(|n| n.to_string()).ok_or_else(|| "Pick one of the enum's values.".into()),
-        _ => Err("Only numbers, yes/no, text and enum values can be changed while playing.".into()),
+        t if t.starts_with("enum:") => raw.parse::<u32>().ok().filter(|n| *n < 32).map(|n| n.to_string()).ok_or_else(|| crate::i18n::Msg::new("tools.studio.debug.pickOneOfTheEnums", "Pick one of the enum's values.").en().into()),
+        _ => Err(crate::i18n::Msg::new("tools.studio.debug.onlyNumbersYesNoText", "Only numbers, yes/no, text and enum values can be changed while playing.").en().into()),
     }
 }
 

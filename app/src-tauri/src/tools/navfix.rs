@@ -72,7 +72,7 @@ impl Doc {
     }
 
     fn pos(&self, id: u32) -> Result<usize, String> {
-        self.areas.iter().position(|a| a.id == id).ok_or_else(|| format!("There's no area {id} in this nav (it may have been deleted)."))
+        self.areas.iter().position(|a| a.id == id).ok_or_else(|| crate::i18n::Msg::new("tools.navfix.theresNoAreaInThis", "There's no area {{id}} in this nav (it may have been deleted).").arg("id", &id).en())
     }
 
     /// A copy with a new version stamp, for an edit to change.
@@ -295,15 +295,15 @@ const ATTR_MASK: u8 = nav::ATTR_CROUCH | nav::ATTR_JUMP | nav::ATTR_PRECISE | na
 fn check_box(x: [f32; 2], y: [f32; 2], z: Option<f32>) -> Result<([f32; 2], [f32; 2]), String> {
     let all = [x[0], x[1], y[0], y[1], z.unwrap_or(0.0)];
     if all.iter().any(|v| !v.is_finite() || v.abs() > WORLD) {
-        return Err("That's outside the map.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.thatsOutsideTheMap", "That's outside the map.").en().into());
     }
     let lo = [x[0].min(x[1]), y[0].min(y[1])];
     let hi = [x[0].max(x[1]), y[0].max(y[1])];
     if hi[0] - lo[0] < 1.0 || hi[1] - lo[1] < 1.0 {
-        return Err("That area is too small: draw it at least a unit wide each way.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.thatAreaIsTooSmall", "That area is too small: draw it at least a unit wide each way.").en().into());
     }
     if hi[0] - lo[0] > 16384.0 || hi[1] - lo[1] > 16384.0 {
-        return Err("That area is bigger than any map.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.thatAreaIsBiggerThan", "That area is bigger than any map.").en().into());
     }
     Ok((lo, hi))
 }
@@ -366,7 +366,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
     // several edits, one step: each on the last one's result, all or none
     if let Op::Batch { ops, label } = op {
         if ops.is_empty() || ops.len() > MAX_BATCH || ops.iter().any(|o| matches!(o, Op::Batch { .. })) {
-            return Err("That edit isn't one the nav fixer knows.".into());
+            return Err(crate::i18n::Msg::new("tools.navfix.thatEditIsntOneThe", "That edit isn't one the nav fixer knows.").en().into());
         }
         let mut cur: Option<Edited> = None;
         let mut notes = Vec::new();
@@ -386,7 +386,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
     let label = match op {
         Op::Add { x, y, z, attr, place, snap } => {
             if d.areas.len() >= MAX_AREAS {
-                return Err(format!("This nav has {MAX_AREAS} areas, the most the fixer makes."));
+                return Err(crate::i18n::Msg::new("tools.navfix.thisNavHasAreasThe", "This nav has {{max}} areas, the most the fixer makes.").arg("max", &MAX_AREAS).en());
             }
             let (lo, hi) = check_box(*x, *y, Some(*z))?;
             let id = d.areas.iter().map(|a| a.id).max().unwrap_or(0).checked_add(1).ok_or("This nav's area numbers have run out.")?;
@@ -403,7 +403,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
         Op::Delete { ids } => {
             let gone: HashSet<u32> = ids.iter().copied().collect();
             if gone.is_empty() {
-                return Err("Pick the areas to delete first.".into());
+                return Err(crate::i18n::Msg::new("tools.navfix.pickTheAreasToDelete", "Pick the areas to delete first.").en().into());
             }
             for id in &gone {
                 d.pos(*id)?;
@@ -463,7 +463,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
         }
         Op::Link { a, b, one_way } => {
             if a == b {
-                return Err("Pick two different areas to link.".into());
+                return Err(crate::i18n::Msg::new("tools.navfix.pickTwoDifferentAreasTo", "Pick two different areas to link.").en().into());
             }
             let (ia, ib) = (d.pos(*a)?, d.pos(*b)?);
             let had = (links_to(&d.areas[ia], *b), links_to(&d.areas[ib], *a));
@@ -492,7 +492,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             let (ia, ib) = (d.pos(*a)?, d.pos(*b).ok());
             let back = *both && a != b && ib.is_some_and(|ib| links_to(&d.areas[ib], *a));
             if !links_to(&d.areas[ia], *b) && !back {
-                return Err(format!("Areas {a} and {b} aren't linked."));
+                return Err(crate::i18n::Msg::new("tools.navfix.areasAndArentLinked", "Areas {{value}} and {{value2}} aren't linked.").arg("value", &a).arg("value2", &b).en());
             }
             for c in Arc::make_mut(&mut d.areas[ia]).conns.iter_mut() {
                 c.retain(|i| i != b);
@@ -508,7 +508,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
         }
         Op::Attr { ids, set, clear } => {
             if ids.is_empty() {
-                return Err("Pick the areas first.".into());
+                return Err(crate::i18n::Msg::new("tools.navfix.pickTheAreasFirst", "Pick the areas first.").en().into());
             }
             for id in ids {
                 let i = d.pos(*id)?;
@@ -525,10 +525,10 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             }
         }
         // (handled above)
-        Op::Batch { .. } => return Err("That edit isn't one the nav fixer knows.".into()),
+        Op::Batch { .. } => return Err(crate::i18n::Msg::new("tools.navfix.thatEditIsntOneThe", "That edit isn't one the nav fixer knows.").en().into()),
         Op::Place { ids, name } => {
             if ids.is_empty() {
-                return Err("Pick the areas first.".into());
+                return Err(crate::i18n::Msg::new("tools.navfix.pickTheAreasFirst", "Pick the areas first.").en().into());
             }
             let p = place_index(&mut d, name)?;
             for id in ids {
@@ -553,13 +553,13 @@ fn place_index(d: &mut Doc, name: &str) -> Result<u16, String> {
         return Ok(0);
     }
     if !place_ok(name) {
-        return Err("Place names can use letters, numbers, _ - and . (no spaces), up to 63 characters. The game shows them on the radar, like BombsiteA or Long.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.placeNamesCanUseLetters", "Place names can use letters, numbers, _ - and . (no spaces), up to 63 characters. The game shows them on the radar, like BombsiteA or Long.").en().into());
     }
     if let Some(i) = d.places.iter().position(|p| p == name) {
         return Ok(i as u16 + 1);
     }
     if d.places.len() >= u16::MAX as usize - 1 {
-        return Err("This nav has too many place names.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.thisNavHasTooMany", "This nav has too many place names.").en().into());
     }
     d.places.push(name.to_string());
     Ok(d.places.len() as u16)
@@ -1319,7 +1319,7 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
 fn rebuild_ready(st: &Shared, m: &MapFile) -> Result<(), String> {
     let client = crate::servers::client(st).ok_or("Set up the game on this computer first.")?;
     if client.kind == "crossover" && !std::path::Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     brain_dll(m).map(|_| ())
 }
@@ -1533,10 +1533,10 @@ fn brain_dll(m: &MapFile) -> Result<PathBuf, String> {
     let gdir = m.hl.join(&m.game);
     let f = crate::mapcopy::Finder::default();
     let p = f.find(&gdir, crate::gamebin::MP).ok_or("The bot brain isn't installed in your game. Open Mods and click Repair, then try again.")?;
-    let b = std::fs::read(&p).map_err(|e| format!("The bot brain couldn't be read ({e})."))?;
+    let b = std::fs::read(&p).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
     let needle = b"lonerstrike_mapknow";
     if !b.windows(needle.len()).any(|w| w == needle) {
-        return Err("Your game has a different server DLL than Loner-Strike's bot brain, so it can't build map knowledge. Open Mods and click Repair, then try again.".into());
+        return Err(crate::i18n::Msg::new("tools.navfix.yourGameHasADifferent", "Your game has a different server DLL than Loner-Strike's bot brain, so it can't build map knowledge. Open Mods and click Repair, then try again.").en().into());
     }
     Ok(p)
 }
@@ -1573,7 +1573,7 @@ fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = crate::servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27140..27190)
         .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
-        .ok_or_else(|| "No free port for the hidden server.".to_string())
+        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortForThe", "No free port for the hidden server.").en())
 }
 
 #[cfg(unix)]
@@ -1615,7 +1615,7 @@ fn read_new(path: &std::path::Path, from: &mut u64) -> String {
 fn start_rebuild(client: crate::steam::Install, m: MapFile, nav_path: PathBuf) -> Result<String, String> {
     use crate::navs::Learner;
     if client.kind == "crossover" && !std::path::Path::new(crate::servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     let brain = brain_dll(&m)?;
     let n = Nav::parse(&crate::caps::read_file(&nav_path, "saved nav", crate::goldsrc::nav::MAX_NAV)?).map_err(|e| e.to_string())?; // [Caps]
@@ -1649,10 +1649,10 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     let dll = gdir.join(liblist_dll(&gdir));
     let keep = dll.with_extension("dll.ls-valve");
     if dll.is_file() && !keep.is_file() {
-        std::fs::rename(&dll, &keep).map_err(|e| format!("The hidden server's files couldn't be changed ({e})."))?;
+        std::fs::rename(&dll, &keep).map_err(|e| crate::i18n::Msg::new("tools.navfix.theHiddenServersFilesCouldnt", "The hidden server's files couldn't be changed ({{reason}}).").arg("reason", &e).en())?;
     }
     let _swap = DllSwap { dll: dll.clone(), keep };
-    std::fs::copy(brain, &dll).map_err(|e| format!("The bot brain couldn't be copied ({e})."))?;
+    std::fs::copy(brain, &dll).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe2", "The bot brain couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     // bots and the brain on (Valve's server has no ReGameDLL game.cfg)
     let cfg = gdir.join("server.cfg");
     let mut text = std::fs::read_to_string(&cfg).unwrap_or_default();
@@ -1663,7 +1663,7 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     let f = crate::mapcopy::Finder::default();
     let bsp = maps.join(format!("{}.bsp", m.name));
     let stock = dir.parent().map(|r| r.join(".base").join(&m.game).join("maps").join(format!("{}.bsp", m.name)).is_file()).unwrap_or(false);
-    std::fs::copy(&m.bsp, &bsp).map_err(|e| format!("The map couldn't be copied ({e})."))?;
+    std::fs::copy(&m.bsp, &bsp).map_err(|e| crate::i18n::Msg::new("tools.health.theMapCouldntBeCopied", "The map couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     if let Some(text) = crate::navs::entity_text(&m.bsp) {
         for rel in crate::navs::referenced_files(&text) {
             if [gdir.clone(), dir.join("cstrike"), dir.join("valve")].iter().any(|d| f.find(d, &rel).is_some()) {
@@ -1681,12 +1681,12 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     }
     for ext in ["nav", "lsv"] {
         while let Some(p) = crate::mapcopy::Finder::default().find(&maps, &format!("{}.{ext}", m.name)) {
-            std::fs::remove_file(&p).map_err(|_| "An old file in the hidden server's folder couldn't be cleared.".to_string())?;
+            std::fs::remove_file(&p).map_err(|_| crate::i18n::Msg::new("tools.navfix.anOldFileInThe", "An old file in the hidden server's folder couldn't be cleared.").en())?;
         }
     }
     let nav_copy = maps.join(format!("{}.nav", m.name));
     let lsv_out = maps.join(format!("{}.lsv", m.name));
-    std::fs::copy(nav_path, &nav_copy).map_err(|e| format!("The nav couldn't be copied ({e})."))?;
+    std::fs::copy(nav_path, &nav_copy).map_err(|e| crate::i18n::Msg::new("tools.navfix.theNavCouldntBeCopied", "The nav couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
 
     // start it
     let port = free_port()?;
@@ -1697,21 +1697,21 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     };
     let hlds = crate::servers::hlds_in(dir);
     if !hlds.is_file() {
-        return Err("The hidden server's files are missing.".into());
+        return Err(crate::i18n::Msg::new("navs.theHiddenServersFilesAre", "The hidden server's files are missing.").en().into());
     }
     let log_path = dir.join("knowledge-server.log");
     let log = std::fs::File::create(&log_path).map_err(|e| e.to_string())?;
     crate::navs::write_learn_map(&dir.join(&m.game), &m.name)?;
     let spawn = |log: std::fs::File| -> Result<std::process::Child, String> {
         let mut cmd = crate::servers::hlds_command(&client.kind, client.bottle.as_deref(), dir, &m.game, true)
-            .map_err(|_| "The hidden server has to be inside the game's CrossOver bottle.".to_string())?;
+            .map_err(|_| crate::i18n::Msg::new("navs.theHiddenServerHasTo", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
         low_priority(&mut cmd);
         cmd.args(crate::navs::learn_args(&m.game, port, &password))
             .current_dir(dir)
             .stdin(std::process::Stdio::null())
             .stdout(log.try_clone().map_err(|e| e.to_string())?)
             .stderr(log);
-        cmd.spawn().map_err(|e| format!("The hidden server didn't start ({e})."))
+        cmd.spawn().map_err(|e| crate::i18n::Msg::new("navs.theHiddenServerDidntStart", "The hidden server didn't start ({{reason}}).").arg("reason", &e).en())
     };
     let mut child = spawn(log)?;
     crate::sys::tie_to_app(&child);
@@ -1779,11 +1779,11 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     }
     crate::sys::stop_child(child, Duration::from_secs(3));
     let finish = || -> Result<(), String> {
-        result.map_err(|why| format!("The knowledge couldn't be built: {why}"))?;
+        result.map_err(|why| crate::i18n::Msg::new("tools.navfix.theKnowledgeCouldntBeBuilt", "The knowledge couldn't be built: {{reason}}").arg("reason", &why).en())?;
         let b = crate::caps::read_file(&lsv_out, "knowledge file", crate::goldsrc::lsv::MAX_LSV).map_err(|e| if e.contains("too big") { e } else { "The knowledge couldn't be built: the hidden server didn't save it.".to_string() })?; // [Caps]
-        let k = lsv::Lsv::parse(&b).map_err(|e| format!("The knowledge came out damaged ({e})."))?;
+        let k = lsv::Lsv::parse(&b).map_err(|e| crate::i18n::Msg::new("tools.navfix.theKnowledgeCameOutDamaged", "The knowledge came out damaged ({{reason}}).").arg("reason", &e).en())?;
         if k.head.key != lsv::nav_key(n) || k.head.stage < 4 {
-            return Err("The knowledge that came out isn't for this nav. Try again.".into());
+            return Err(crate::i18n::Msg::new("tools.navfix.theKnowledgeThatCameOut", "The knowledge that came out isn't for this nav. Try again.").en().into());
         }
         let dest = sibling_lsv(nav_path).unwrap_or_else(|| nav_path.with_extension("lsv"));
         let name = dest.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();

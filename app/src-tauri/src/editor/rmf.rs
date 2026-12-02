@@ -69,7 +69,7 @@ impl<'a> R<'a> {
         let s = self.take(4)?;
         let v = f32::from_le_bytes([s[0], s[1], s[2], s[3]]) as f64;
         if !v.is_finite() {
-            return Err(format!("This {} file has a broken number at byte {}.", self.what, self.at - 4));
+            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasABroken", "This {{what}} file has a broken number at byte {{at}}.").arg("what", &self.what).arg("at", &(self.at - 4)).en());
         }
         Ok(v)
     }
@@ -83,7 +83,7 @@ impl<'a> R<'a> {
     fn count(&mut self, what: &str) -> Res<usize> {
         let n = self.i32()?;
         if n < 0 || n as usize > MAX_COUNT || n as usize > self.b.len() {
-            return Err(format!("This {} file has an impossible {what} count ({n}) at byte {}.", self.what, self.at - 4));
+            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasAnImpossible", "This {{what}} file has an impossible {{what2}} count ({{count}}) at byte {{at}}.").arg("what", &self.what).arg("what2", &what).arg("count", &n).arg("at", &(self.at - 4)).en());
         }
         Ok(n as usize)
     }
@@ -105,7 +105,7 @@ impl<'a> R<'a> {
             return Ok(String::new());
         }
         if n as usize > 1 << 20 {
-            return Err(format!("This {} file has an impossible text length at byte {}.", self.what, self.at - 4));
+            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasAnImpossible2", "This {{what}} file has an impossible text length at byte {{at}}.").arg("what", &self.what).arg("at", &(self.at - 4)).en());
         }
         self.fixed(n as usize)
     }
@@ -359,17 +359,17 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
     let mut r = R::new(bytes, ".rmf");
     let ver = (r.f32()? * 10.0).round() as i32;
     if ![8, 9, 14, 16, 18, 22].contains(&ver) {
-        return Err(format!("This isn't a Hammer .rmf file this editor knows (version {:.1}).", ver as f64 / 10.0));
+        return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAHammerRmf", "This isn't a Hammer .rmf file this editor knows (version {{ver}}).").arg("ver", format!("{:.1}", ver as f64 / 10.0)).en());
     }
     if r.take(3)? != b"RMF" {
-        return Err("This isn't a Hammer .rmf file (no RMF mark).".into());
+        return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAHammerRmf2", "This isn't a Hammer .rmf file (no RMF mark).").en().into());
     }
     let mut b = Builder::new();
     let mut notes = Vec::new();
     if ver > 9 {
         let n = r.count("visgroup")?;
         if n > MAX_GROUPS {
-            return Err(format!("This .rmf file lists {n} visgroups. It may be damaged."));
+            return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileListsVisgroups", "This .rmf file lists {{count}} visgroups. It may be damaged.").arg("count", &n).en());
         }
         for _ in 0..n {
             let name = r.fixed(128)?;
@@ -385,7 +385,7 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
     }
     let kind = r.bstr()?;
     if kind != "CMapWorld" {
-        return Err("This .rmf file doesn't start with the world.".into());
+        return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileDoesntStart", "This .rmf file doesn't start with the world.").en().into());
     }
     let mut groups = 0usize;
     let mut paths = 0usize;
@@ -475,7 +475,7 @@ fn rmf_face(r: &mut R, ver: i32) -> Res<RawFace> {
 #[allow(clippy::too_many_arguments)]
 fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kind: &str, group: Option<GroupId>, entity: Option<EntityId>, notes: &mut Vec<String>, depth: usize) -> Res<()> {
     if depth > MAX_DEPTH {
-        return Err(format!("This .rmf file has groups inside groups more than {MAX_DEPTH} deep, which no editor writes. It may be damaged."));
+        return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasGroups", "This .rmf file has groups inside groups more than {{max}} deep, which no editor writes. It may be damaged.").arg("max", &MAX_DEPTH).en());
     }
     let vis = rmf_base(r, ver)?;
     let n = r.count("object")?;
@@ -489,7 +489,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
             if ver <= 9 {
                 let ng = r.count("visgroup")?;
                 if ng > MAX_GROUPS {
-                    return Err(format!("This .rmf file lists {ng} visgroups. It may be damaged."));
+                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileListsVisgroups2", "This .rmf file lists {{value}} visgroups. It may be damaged.").arg("value", &ng).en());
                 }
                 for _ in 0..ng {
                     let name = r.fixed(128)?;
@@ -513,7 +513,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
         "CMapGroup" => {
             *groups += 1;
             if *groups > MAX_GROUPS {
-                return Err(format!("This .rmf file has more than {MAX_GROUPS} groups. It may be damaged."));
+                return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasMore", "This .rmf file has more than {{max}} groups. It may be damaged.").arg("max", &MAX_GROUPS).en());
             }
             let g = b.group(group, *groups);
             for _ in 0..n {
@@ -522,7 +522,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
         }
         "CMapSolid" => {
             if n > 0 {
-                return Err("This .rmf file has a brush with things inside it, which Hammer never writes.".into());
+                return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA", "This .rmf file has a brush with things inside it, which Hammer never writes.").en().into());
             }
             let nf = r.count("face")?;
             let mut faces = Vec::with_capacity(nf.min(64));
@@ -538,11 +538,11 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
             for _ in 0..n {
                 let k = r.bstr()?;
                 if k != "CMapSolid" {
-                    return Err(format!("This .rmf file has a {k} inside an entity, which this editor can't read."));
+                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA2", "This .rmf file has a {{value}} inside an entity, which this editor can't read.").arg("value", &k).en());
                 }
                 let sv = rmf_base(r, ver)?;
                 if r.count("object")? > 0 {
-                    return Err("This .rmf file has a brush with things inside it.".into());
+                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA3", "This .rmf file has a brush with things inside it.").en().into());
                 }
                 let nf = r.count("face")?;
                 let mut faces = Vec::with_capacity(nf.min(64));
@@ -562,7 +562,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
                 b.brush(faces, Some(e), None, &sv);
             }
         }
-        _ => return Err(format!("This .rmf file has a {kind}, which this editor can't read.")),
+        _ => return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA4", "This .rmf file has a {{kind}}, which this editor can't read.").arg("kind", &kind).en()),
     }
     Ok(())
 }
@@ -572,7 +572,7 @@ fn rmf_object(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, group: O
     let kind = r.bstr()?;
     match kind.as_str() {
         "CMapGroup" | "CMapSolid" | "CMapEntity" => rmf_object_body(r, ver, b, groups, &kind, group, entity, notes, depth),
-        other => Err(format!("This .rmf file has a {other}, which this editor can't read.")),
+        other => Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA5", "This .rmf file has a {{other}}, which this editor can't read.").arg("other", &other).en()),
     }
 }
 
@@ -668,11 +668,11 @@ fn resolve_groups(b: &mut Builder, order: &[i32], parent_of: &HashMap<i32, i32>)
 pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     let mut r = R::new(bytes, ".jmf");
     if r.take(4)? != b"JHMF" {
-        return Err("This isn't a J.A.C.K. .jmf file (no JHMF mark).".into());
+        return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAJA", "This isn't a J.A.C.K. .jmf file (no JHMF mark).").en().into());
     }
     let ver = r.i32()?;
     if ver != 121 && ver != 122 {
-        return Err(format!("This .jmf file is version {ver}; this editor reads versions 121 and 122."));
+        return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileIsVersion", "This .jmf file is version {{ver}}; this editor reads versions 121 and 122.").arg("ver", &ver).en());
     }
     let mut notes = Vec::new();
     let ne = r.count("export path")?;
@@ -694,7 +694,7 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     // groups: id, parent, flags, count, colour
     let ng = r.count("group")?;
     if ng > MAX_GROUPS {
-        return Err(format!("This .jmf file has {ng} groups (more than {MAX_GROUPS}). It may be damaged."));
+        return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileHasGroups", "This .jmf file has {{value}} groups (more than {{max}}). It may be damaged.").arg("value", &ng).arg("max", &MAX_GROUPS).en());
     }
     let mut order = Vec::with_capacity(ng);
     let mut parent_of: HashMap<i32, i32> = HashMap::with_capacity(ng);
@@ -709,7 +709,7 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     let gid = resolve_groups(&mut b, &order, &parent_of);
     let nv = r.count("visgroup")?;
     if nv > MAX_GROUPS {
-        return Err(format!("This .jmf file lists {nv} visgroups. It may be damaged."));
+        return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileListsVisgroups", "This .jmf file lists {{value}} visgroups. It may be damaged.").arg("value", &nv).en());
     }
     for _ in 0..nv {
         let name = r.istr()?;
@@ -770,7 +770,7 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     while !r.done() {
         entities += 1;
         if entities > MAX_COUNT {
-            return Err("This .jmf file has too many entities.".into());
+            return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileHasToo", "This .jmf file has too many entities.").en().into());
         }
         let class = r.istr()?;
         let origin = r.vec()?;

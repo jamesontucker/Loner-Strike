@@ -355,12 +355,12 @@ fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
         return Ok(false);
     }
     let parent = dest.parent().ok_or("No folder to copy to.")?;
-    std::fs::create_dir_all(parent).map_err(|e| format!("Couldn't make {} ({e}).", parent.display()))?;
+    std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.editor.assets.couldntMake", "Couldn't make {{parent}} ({{reason}}).").arg("parent", &parent.display()).arg("reason", &e).en())?;
     let (real_parent, real_base) = (std::fs::canonicalize(parent).map_err(|e| e.to_string())?, std::fs::canonicalize(base).map_err(|e| e.to_string())?);
     if !real_parent.starts_with(&real_base) {
         return Err(format!("{} leads outside {}, so {rel} wasn't copied.", parent.display(), base.display()));
     }
-    std::fs::copy(src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+    std::fs::copy(src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(true)
 }
 

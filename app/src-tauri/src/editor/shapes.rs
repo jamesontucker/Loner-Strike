@@ -15,7 +15,7 @@ pub const MAX_SIDES: usize = 64;
 pub fn brush_from_points(points: &[Vec3], texture: &str) -> OpResult<Brush> {
     let planes = convex_hull_planes(points);
     if planes.len() < 4 {
-        return Err("That shape is flat: drag out a bigger one.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.thatShapeIsFlatDrag", "That shape is flat: drag out a bigger one.").en().into());
     }
     brush_from_planes(&planes, |p| (texture.to_string(), world_aligned(p.normal)))
 }
@@ -43,14 +43,14 @@ fn sides_ok(sides: usize) -> OpResult<()> {
     if (3..=MAX_SIDES).contains(&sides) {
         Ok(())
     } else {
-        Err(format!("Pick between 3 and {MAX_SIDES} sides."))
+        Err(crate::i18n::Msg::new("editor.shapes.pickBetweenAndSides", "Pick between 3 and {{max}} sides.").arg("max", &MAX_SIDES).en())
     }
 }
 
 fn size_ok(min: Vec3, max: Vec3) -> OpResult<()> {
     let s = max - min;
     if s.x < 1.0 || s.y < 1.0 || s.z < 1.0 {
-        return Err("The shape is too thin: drag out a bigger one.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theShapeIsTooThin", "The shape is too thin: drag out a bigger one.").en().into());
     }
     Ok(())
 }
@@ -85,7 +85,7 @@ pub fn make_spike(a: Vec3, b: Vec3, sides: usize, grid: f64, texture: &str) -> O
         pts.push(apex);
         let b = brush_from_points(&pts, texture)?;
         if b.faces.len() != sides + 1 {
-            return Err("Rounding bent the spike.".into());
+            return Err(crate::i18n::Msg::new("editor.shapes.roundingBentTheSpike", "Rounding bent the spike.").en().into());
         }
         Ok(b)
     };
@@ -101,7 +101,7 @@ pub fn make_spike(a: Vec3, b: Vec3, sides: usize, grid: f64, texture: &str) -> O
 /// many bands from pole to pole. 8-16 sides look round enough; every facet is one brush face.
 pub fn make_sphere(a: Vec3, b: Vec3, sides: usize, texture: &str) -> OpResult<Brush> {
     if !(4..=32).contains(&sides) {
-        return Err("A sphere needs between 4 and 32 sides.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.aSphereNeedsBetweenAnd", "A sphere needs between 4 and 32 sides.").en().into());
     }
     let (min, max) = (a.min(b), a.max(b));
     size_ok(min, max)?;
@@ -158,16 +158,16 @@ pub struct Arch {
 pub fn make_arch(a: &Arch, grid: f64, texture: &str) -> OpResult<Vec<Brush>> {
     sides_ok(a.sides)?;
     if !(a.radius_x >= 2.0 && a.radius_y >= 2.0 && a.height >= 1.0) {
-        return Err("The arch is too small.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theArchIsTooSmall", "The arch is too small.").en().into());
     }
     if !(a.wall >= 1.0) || a.wall >= a.radius_x.min(a.radius_y) {
-        return Err("The wall must be thinner than the arch is wide.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theWallMustBeThinner", "The wall must be thinner than the arch is wide.").en().into());
     }
     if !(a.arc > 0.0 && a.arc <= 360.0) {
-        return Err("The arch must go between 1 and 360 degrees round.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theArchMustGoBetween", "The arch must go between 1 and 360 degrees round.").en().into());
     }
     if !a.add_height.is_finite() || a.add_height.abs() > 4096.0 {
-        return Err("Add height must be between -4096 and 4096.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.addHeightMustBeBetween", "Add height must be between -4096 and 4096.").en().into());
     }
     let point = |deg: f64, inner: bool, z: f64, g: f64| {
         let t = deg.to_radians();
@@ -190,7 +190,7 @@ pub fn make_arch(a: &Arch, grid: f64, texture: &str) -> OpResult<Vec<Brush>> {
                 }
                 let b = brush_from_points(&pts, texture)?;
                 if b.faces.len() != 6 {
-                    return Err("Rounding bent a piece of the arch.".into());
+                    return Err(crate::i18n::Msg::new("editor.shapes.roundingBentAPieceOf", "Rounding bent a piece of the arch.").en().into());
                 }
                 Ok(b)
             })
@@ -208,7 +208,7 @@ pub fn make_arch(a: &Arch, grid: f64, texture: &str) -> OpResult<Vec<Brush>> {
 /// as a share of the base's (0 comes to a point, like a spike; more cuts it off flat).
 pub fn make_cone(a: Vec3, b: Vec3, sides: usize, top: f64, grid: f64, texture: &str) -> OpResult<Brush> {
     if !(0.0..=0.95).contains(&top) {
-        return Err("The cone's top must be between 0% and 95% of its base.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theConesTopMustBe", "The cone's top must be between 0% and 95% of its base.").en().into());
     }
     if top < 1e-3 {
         return make_spike(a, b, sides, grid, texture);
@@ -227,7 +227,7 @@ pub fn make_cone(a: Vec3, b: Vec3, sides: usize, top: f64, grid: f64, texture: &
         pts.extend(base.iter().map(|p| tidy(v3(c.x + (p.x - c.x) * top, c.y + (p.y - c.y) * top, p.z + lift))));
         let b = brush_from_points(&pts, texture)?;
         if b.faces.len() != sides + 2 {
-            return Err("Rounding bent the cone.".into());
+            return Err(crate::i18n::Msg::new("editor.shapes.roundingBentTheCone", "Rounding bent the cone.").en().into());
         }
         Ok(b)
     };
@@ -264,19 +264,19 @@ pub struct Torus {
 pub fn make_torus(t: &Torus, texture: &str) -> OpResult<Vec<Brush>> {
     sides_ok(t.sides)?;
     if !(3..=32).contains(&t.tube_sides) {
-        return Err("The tube needs between 3 and 32 sides.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theTubeNeedsBetweenAnd", "The tube needs between 3 and 32 sides.").en().into());
     }
     if !(t.radius_x >= 2.0 && t.radius_y >= 2.0 && t.height >= 1.0) {
-        return Err("The ring is too small.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theRingIsTooSmall", "The ring is too small.").en().into());
     }
     if !(t.wall >= 1.0) || t.wall > t.radius_x.min(t.radius_y) {
-        return Err("The tube must be thinner than the ring is wide.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theTubeMustBeThinner", "The tube must be thinner than the ring is wide.").en().into());
     }
     if !(t.arc > 0.0 && t.arc <= 360.0) {
-        return Err("The ring must go between 1 and 360 degrees round.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.theRingMustGoBetween", "The ring must go between 1 and 360 degrees round.").en().into());
     }
     if !t.add_height.is_finite() || t.add_height.abs() > 4096.0 {
-        return Err("Add height must be between -4096 and 4096.".into());
+        return Err(crate::i18n::Msg::new("editor.shapes.addHeightMustBeBetween", "Add height must be between -4096 and 4096.").en().into());
     }
     let (half_w, half_h) = (t.wall / 2.0, t.height / 2.0);
     let (mx, my) = (t.radius_x - half_w, t.radius_y - half_w);
@@ -301,7 +301,7 @@ pub fn make_torus(t: &Torus, texture: &str) -> OpResult<Vec<Brush>> {
             pts.extend(section(k + 1));
             let b = brush_from_points(&pts, texture)?;
             if b.faces.len() < t.tube_sides + 2 {
-                return Err("A piece of the ring came out flat: make it bigger or use fewer pieces.".into());
+                return Err(crate::i18n::Msg::new("editor.shapes.aPieceOfTheRing", "A piece of the ring came out flat: make it bigger or use fewer pieces.").en().into());
             }
             Ok(b)
         })

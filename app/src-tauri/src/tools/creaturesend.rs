@@ -169,10 +169,10 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
     };
     crate::safety::before("Creature Studio", &format!("Add your creatures to {}'s list on a server", m["name"].as_str().unwrap_or(mode)), &path);
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save it ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&path);
-    crate::sys::write_latin1_atomic(&path, &new).map_err(|e| format!("Couldn't save it ({e})."))?;
+    crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     Ok(add)
 }
 
@@ -271,7 +271,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let mut results: Vec<Value> = Vec::new();
             for id in &r.servers {
                 let Some(e) = all.iter().find(|e| e.id == *id) else {
-                    results.push(json!({"id": id, "ok": false, "error": "That server isn't in your list any more."}));
+                    results.push(json!({"id": id, "ok": false, "error": crate::i18n::Msg::new("tools.creaturesend.thatServerIsntInYour", "That server isn't in your list any more.").en()}));
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);

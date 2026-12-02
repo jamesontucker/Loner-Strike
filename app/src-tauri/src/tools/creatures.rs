@@ -1394,9 +1394,9 @@ pub fn write(old: &str, types: &[Creature]) -> Result<String, String> {
             Some(r) if r.t.fingerprint() == t.fingerprint() => {}
             Some(r) => {
                 let k = KEYS.iter().find(|k| r.t.get(k) != t.get(k)).copied().unwrap_or("?");
-                return Err(format!("Not saved: {} would come out different in the game ({k}: {} instead of {}). The file may have something the Studio doesn't understand there.", t.name, r.t.get(k), t.get(k)));
+                return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldComeOut", "Not saved: {{name}} would come out different in the game ({{value}}: {{value2}} instead of {{value3}}). The file may have something the Studio doesn't understand there.").arg("name", &t.name).arg("value", &k).arg("value2", &(r.t.get(k))).arg("value3", &(t.get(k))).en());
             }
-            None => return Err(format!("Not saved: {} wouldn't be in the game (too many types?).", t.name)),
+            None => return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldntBeIn", "Not saved: {{name}} wouldn't be in the game (too many types?).").arg("name", &t.name).en()),
         }
     }
     Ok(text)
@@ -1866,7 +1866,7 @@ pub fn model_report(hl: &Path, game: &str, app: &Path, models: &str) -> Value {
         .enumerate()
         .map(|(i, m)| {
             if !safe_model(m) {
-                return json!({"path": m, "found": false, "kind": "bad", "note": "Not a model path."});
+                return json!({"path": m, "found": false, "kind": "bad", "note": crate::i18n::Msg::new("tools.creatures.notAModelPath", "Not a model path.").en()});
             }
             match find_in(&dirs, m) {
                 Some((folder, _)) => {
@@ -1874,7 +1874,7 @@ pub fn model_report(hl: &Path, game: &str, app: &Path, models: &str) -> Value {
                     let (kind, note) = availability(&folder, m, &imported);
                     json!({"path": m, "found": true, "folder": folder, "kind": kind, "note": note})
                 }
-                None => json!({"path": m, "found": false, "kind": "missing", "note": "Not in your game's folders."}),
+                None => json!({"path": m, "found": false, "kind": "missing", "note": crate::i18n::Msg::new("tools.creatures.notInYourGamesFolders", "Not in your game's folders.").en()}),
             }
         })
         .collect();
@@ -2052,7 +2052,7 @@ fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{value}}: {{reason}}").arg("value", &p.display()).arg("reason", &e).en()),
     }
 }
 
@@ -2061,7 +2061,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
     let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     crate::safety::before(TOOL, reason, path);
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
     crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
@@ -2190,7 +2190,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     let (user, blocks) = super::creaturepack::split_blocks(&old);
     let installed = installed_list(&old).len();
     if let Some(p) = check_with(&req.types, installed).into_iter().find(|p| p.error && p.at.is_empty()) {
-        return Err(format!("Not saved: {}", p.text));
+        return Err(crate::i18n::Msg::new("tools.creatures.notSaved", "Not saved: {{text}}").arg("text", &p.text).en());
     }
     let mut new = write(&user, &req.types)?;
     if old.is_empty() && !new.is_empty() {
@@ -2209,7 +2209,7 @@ pub fn waves_status(f: &Files) -> Result<Value, String> {
     let sets = parse_waves(text.as_deref().unwrap_or(""));
     let types = wave_type_names(f)?;
     Ok(json!({"file": WAVES_REL, "exists": text.is_some(), "sets": sets, "defaults": {"laststand": laststand_default()}, "types": types,
-              "modes": [{"id": "laststand", "name": "Last Stand", "reads": true, "note": "Last Stand reads [laststand] at map start (types it names are loaded for that map)."}]}))
+              "modes": [{"id": "laststand", "name": "Last Stand", "reads": true, "note": crate::i18n::Msg::new("tools.creatures.lastStandReadsLaststandAt", "Last Stand reads [laststand] at map start (types it names are loaded for that map).").en()}]}))
 }
 
 /// The types a wave can name: the game's and creatures.ini's, and the round table's types the
@@ -2235,7 +2235,7 @@ pub fn save_waves(f: &Files, w: &WaveSet) -> Result<bool, String> {
     let types = wave_type_names(f)?;
     let errors: Vec<Problem> = check_waves(w, &types).into_iter().filter(|p| p.error).collect();
     if let Some(first) = errors.first() {
-        return Err(format!("Not saved: {}", first.text));
+        return Err(crate::i18n::Msg::new("tools.creatures.notSaved", "Not saved: {{text}}").arg("text", &first.text).en());
     }
     let old = read_text(&f.waves())?.unwrap_or_default();
     let new = write_waves(&old, w);
@@ -2272,7 +2272,7 @@ pub fn drop_waves(old: &str, mode: &str) -> String {
 /// "Reset to the mode's own": its section goes, so the mode plays its built-in round table.
 pub fn reset_waves(f: &Files, mode: &str) -> Result<bool, String> {
     if !mode_ok(mode) {
-        return Err("That isn't a mode id.".into());
+        return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into());
     }
     let Some(old) = read_text(&f.waves())? else { return Ok(false) };
     let new = drop_waves(&old, mode);
@@ -2310,7 +2310,7 @@ pub fn reload(g: &crate::game::Game) -> Result<Value, String> {
     if no_creatures(&r) {
         return Err(NO_FORK.into());
     }
-    Ok(json!({"ok": true, "reply": r, "message": "The game read your creature types again. New models and sounds wait for the next map."}))
+    Ok(json!({"ok": true, "reply": r, "message": crate::i18n::Msg::new("tools.creatures.theGameReadYourCreature", "The game read your creature types again. New models and sounds wait for the next map.").en()}))
 }
 
 /// The map the game is on, from `status`.
@@ -2362,7 +2362,7 @@ pub struct SpawnReq {
 /// else at a spawn.
 pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
     if name_problem(&req.kind).is_some() {
-        return Err("That isn't a creature type's name.".into());
+        return Err(crate::i18n::Msg::new("tools.creatures.thatIsntACreatureTypes", "That isn't a creature type's name.").en().into());
     }
     let aim = g.rcon.send("gm_aim").ok().and_then(|r| parse_aim(&r));
     let (at, yaw, where_) = match aim {
@@ -2370,7 +2370,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         None => {
             let st = g.rcon.send("status").map_err(live_error)?;
             let map = current_map(&st).ok_or("Couldn't tell which map the game is on.")?;
-            let (o, yaw) = spawn_point(g, &map).ok_or_else(|| format!("Couldn't find a spawn on {map} to put it at."))?;
+            let (o, yaw) = spawn_point(g, &map).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntFindASpawnOn", "Couldn't find a spawn on {{map}} to put it at.").arg("map", &map).en())?;
             (o, yaw, "at a Terrorist spawn")
         }
     };
@@ -2388,12 +2388,12 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         return Err(not_loaded_text(&req.kind, lst.contains("\"lst_waves\" is")));
     }
     if r.contains("unknown type") {
-        return Err(format!("The game doesn't know {} yet: save, then Apply to game first.", req.kind));
+        return Err(crate::i18n::Msg::new("tools.creatures.theGameDoesntKnowYet", "The game doesn't know {{kind}} yet: save, then Apply to game first.").arg("kind", &req.kind).en());
     }
     if !r.contains("spawned") {
         return Err(if r.is_empty() { "The game didn't say whether it worked.".into() } else { format!("The game said: {r}") });
     }
-    Ok(json!({"ok": true, "reply": r, "at": at, "message": format!("A {} is in the game {where_}.", req.kind)}))
+    Ok(json!({"ok": true, "reply": r, "at": at, "message": crate::i18n::Msg::new("tools.creatures.aIsInTheGame", "A {{kind}} is in the game {{where}}.").arg("kind", &req.kind).arg("where", &where_).en()}))
 }
 
 /// The brain's answer for a type the map didn't load ("type 'x' wasn't precached when the map
@@ -2701,7 +2701,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: edit its creatures there.".into());
+        return Err(crate::i18n::Msg::new("tools.creatures.thisServerIsOnAnother", "This server is on another computer: edit its creatures there.").en().into());
     }
     let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), app: g.app.clone(), label };
@@ -2782,7 +2782,7 @@ async fn api_model(State(st): State<Shared>, Query(q): Query<ModelQ>) -> Respons
     };
     blocking(move || {
         if q.models.len() > 400 {
-            return Err("Too many models.".into());
+            return Err(crate::i18n::Msg::new("tools.creatures.tooManyModels", "Too many models.").en().into());
         }
         let report = model_report(&f.hl, &f.game, &f.app, &q.models);
         let mut anims: [String; 6] = Default::default();

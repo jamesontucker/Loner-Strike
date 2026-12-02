@@ -20,10 +20,10 @@ pub fn find_vertex(b: &Brush, p: Vec3) -> Option<Vec3> {
 /// a corner, when the brush would go flat, dent inwards or lose a corner.
 pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> {
     if picks.is_empty() {
-        return Err("Pick some corners first.".into());
+        return Err(crate::i18n::Msg::new("editor.vertex.pickSomeCornersFirst", "Pick some corners first.").en().into());
     }
     if !delta.is_finite() {
-        return Err("That move isn't a number.".into());
+        return Err(crate::i18n::Msg::new("editor.vertex.thatMoveIsntANumber", "That move isn't a number.").en().into());
     }
     let verts = brush_vertices(b);
     let mut moved = vec![false; verts.len()];
@@ -34,10 +34,10 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
     let pts: Vec<Vec3> = verts.iter().zip(&moved).map(|(v, m)| if *m { tidy(*v + delta) } else { *v }).collect();
     let planes = convex_hull_planes(&pts);
     if planes.len() < 4 {
-        return Err("That would flatten the brush.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en().into());
     }
     let src = sources_of([b]);
-    let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| "That would flatten the brush.".to_string())?;
+    let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en())?;
     out.entity = b.entity;
     out.group = b.group;
     // every corner must still be a corner: anything inside the hull means the shape the
@@ -61,10 +61,10 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
 fn rebuild(b: &Brush, pts: &[Vec3], must: &[(Vec3, &str)]) -> OpResult<Brush> {
     let planes = convex_hull_planes(pts);
     if planes.len() < 4 {
-        return Err("That would flatten the brush.".into());
+        return Err(crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en().into());
     }
     let src = sources_of([b]);
-    let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| "That would flatten the brush.".to_string())?;
+    let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en())?;
     out.entity = b.entity;
     out.group = b.group;
     let after = brush_vertices(&out);
@@ -81,12 +81,12 @@ fn rebuild(b: &Brush, pts: &[Vec3], must: &[(Vec3, &str)]) -> OpResult<Brush> {
 /// the brush stays convex; a split pushed inwards is refused.
 pub fn add_vertex(b: &Brush, at: Vec3, delta: Vec3) -> OpResult<Brush> {
     if !at.is_finite() || !delta.is_finite() {
-        return Err("That move isn't a number.".into());
+        return Err(crate::i18n::Msg::new("editor.vertex.thatMoveIsntANumber", "That move isn't a number.").en().into());
     }
     let verts = brush_vertices(b);
     let p = tidy(at + delta);
     if verts.iter().any(|v| (*v - p).len() <= PICK_EPS) {
-        return Err("There's a corner there already.".into());
+        return Err(crate::i18n::Msg::new("editor.vertex.theresACornerThereAlready", "There's a corner there already.").en().into());
     }
     let mut pts = verts.clone();
     pts.push(p);
@@ -99,7 +99,7 @@ pub fn add_vertex(b: &Brush, at: Vec3, delta: Vec3) -> OpResult<Brush> {
 /// on another). The other corners must stay corners.
 pub fn merge_vertices(b: &Brush, picks: &[Vec3]) -> OpResult<Brush> {
     if picks.len() < 2 {
-        return Err("Pick two or more corners to merge.".into());
+        return Err(crate::i18n::Msg::new("editor.vertex.pickTwoOrMoreCorners", "Pick two or more corners to merge.").en().into());
     }
     let verts = brush_vertices(b);
     let mut merged = vec![false; verts.len()];

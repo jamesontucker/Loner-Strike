@@ -438,17 +438,17 @@ impl MapDocument {
     }
 
     pub fn from_json(s: &str) -> Result<MapDocument, String> {
-        let raw: serde_json::Value = serde_json::from_str(s).map_err(|e| format!("This project file isn't valid JSON: {e}"))?;
+        let raw: serde_json::Value = serde_json::from_str(s).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsntValid", "This project file isn't valid JSON: {{reason}}").arg("reason", &e).en())?;
         let version = raw.get("version").and_then(|v| v.as_u64()).unwrap_or(0);
         if version == 0 {
-            return Err("This doesn't look like a Loner-Strike map project.".into());
+            return Err(crate::i18n::Msg::new("editor.doc.thisDoesntLookLikeA", "This doesn't look like a Loner-Strike map project.").en().into());
         }
         if version > DOC_VERSION as u64 {
             return Err(crate::compat::newer("map project", raw.get("saved_by").and_then(|v| v.as_str())));
         }
         // Older versions would be upgraded here, one step at a time.
         let mut doc: MapDocument =
-            serde_json::from_value(raw).map_err(|e| format!("This project file is damaged: {e}"))?;
+            serde_json::from_value(raw).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsDamaged", "This project file is damaged: {{reason}}").arg("reason", &e).en())?;
         doc.version = DOC_VERSION;
         // Never hand out an id that's already taken, even if the file was edited by hand.
         let max_id = doc

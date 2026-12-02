@@ -42,18 +42,18 @@ pub fn which_ok(which: &str) -> bool {
 pub fn keep(dir: &Path, map: &str, which: &str, text: &str, mut summary: Value) -> Result<PathBuf, String> {
     let f = folder(map).ok_or("That isn't a map name.")?;
     if !which_ok(which) {
-        return Err("Unknown log.".into());
+        return Err(crate::i18n::Msg::new("tools.buildlog.unknownLog", "Unknown log.").en().into());
     }
     let d = dir.join(f);
-    std::fs::create_dir_all(&d).map_err(|e| format!("Couldn't keep the log ({e})."))?;
+    std::fs::create_dir_all(&d).map_err(|e| crate::i18n::Msg::new("tools.buildlog.couldntKeepTheLog", "Couldn't keep the log ({{reason}}).").arg("reason", &e).en())?;
     let txt = d.join(format!("{which}.txt"));
-    crate::sys::write_atomic(&txt, text.as_bytes()).map_err(|e| format!("Couldn't keep the log ({e})."))?;
+    crate::sys::write_atomic(&txt, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.buildlog.couldntKeepTheLog", "Couldn't keep the log ({{reason}}).").arg("reason", &e).en())?;
     if let Some(o) = summary.as_object_mut() {
         o.entry("when").or_insert(json!(now_secs()));
         o.insert("log".into(), json!(txt.to_string_lossy()));
         o.insert("map".into(), json!(map));
     }
-    crate::sys::write_atomic(&d.join(format!("{which}.json")), serde_json::to_string(&summary).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't keep the log ({e})."))?;
+    crate::sys::write_atomic(&d.join(format!("{which}.json")), serde_json::to_string(&summary).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.buildlog.couldntKeepTheLog", "Couldn't keep the log ({{reason}}).").arg("reason", &e).en())?;
     Ok(txt)
 }
 

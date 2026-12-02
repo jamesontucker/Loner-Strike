@@ -235,7 +235,7 @@ pub fn record_at(dir: &Path, id: &str, g: &Value, at: u64) -> Result<(), String>
     }
     // (an oldest one kept as a change needs a newer whole one or the head: it always has one)
     let text = format!("{{\"version\":2,\"meta\":{meta_text},\"head\":{head_text},\"back\":[{}]}}", back_text.join(","));
-    crate::sys::write_atomic(&file(dir, id), text.as_bytes()).map_err(|e| format!("Couldn't keep the version history ({e})."))
+    crate::sys::write_atomic(&file(dir, id), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.studio.history.couldntKeepTheVersionHistory", "Couldn't keep the version history ({{reason}}).").arg("reason", &e).en())
 }
 
 /// For the panel: each version (newest first) with what changed from the one before. Read from

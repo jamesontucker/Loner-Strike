@@ -17,13 +17,13 @@ fn unit(i: usize) -> Vec3 {
 /// pivot's). Points on the pivot's plane stay put.
 pub fn shear_affine(axis: usize, along: usize, factor: f64, pivot: Vec3) -> OpResult<Affine> {
     if axis > 2 || along > 2 || axis == along {
-        return Err("Pick an edge of the selection to shear along.".into());
+        return Err(crate::i18n::Msg::new("editor.shear.pickAnEdgeOfThe", "Pick an edge of the selection to shear along.").en().into());
     }
     if !factor.is_finite() {
-        return Err("That shear isn't a number.".into());
+        return Err(crate::i18n::Msg::new("editor.shear.thatShearIsntANumber", "That shear isn't a number.").en().into());
     }
     if factor.abs() > MAX_SLOPE {
-        return Err(format!("That's too steep to shear (more than {MAX_SLOPE} units along for every unit across). Shear less, or rotate the brush instead."));
+        return Err(crate::i18n::Msg::new("editor.shear.thatsTooSteepToShear", "That's too steep to shear (more than {{max}} units along for every unit across). Shear less, or rotate the brush instead.").arg("max", &MAX_SLOPE).en());
     }
     let mut r = Mat3::IDENTITY.r;
     r[along] = unit(along) + unit(axis) * factor;

@@ -16,23 +16,23 @@ pub const MIN_EXTRUDE: f64 = 0.5;
 /// outward normal). Errors when the face doesn't exist or the distance is too small.
 pub fn extrude_face(b: &Brush, face: usize, distance: f64) -> OpResult<Brush> {
     if !distance.is_finite() {
-        return Err("That distance isn't a number.".into());
+        return Err(crate::i18n::Msg::new("editor.extrude.thatDistanceIsntANumber", "That distance isn't a number.").en().into());
     }
     if distance < MIN_EXTRUDE {
-        return Err("Drag outwards from the face to pull out a new brush.".into());
+        return Err(crate::i18n::Msg::new("editor.extrude.dragOutwardsFromTheFace", "Drag outwards from the face to pull out a new brush.").en().into());
     }
     let f = b.faces.get(face).ok_or("That face doesn't exist.")?;
     let plane = f.plane().ok_or("That face is broken.")?;
     let poly = brush_polygons(b).into_iter().nth(face).unwrap_or_default();
     if poly.len() < 3 {
-        return Err("That face doesn't touch the brush.".into());
+        return Err(crate::i18n::Msg::new("editor.extrude.thatFaceDoesntTouchThe", "That face doesn't touch the brush.").en().into());
     }
     let d = plane.normal * distance;
     let mut pts: Vec<Vec3> = poly.clone();
     pts.extend(poly.iter().map(|p| tidy(*p + d)));
     let planes = convex_hull_planes(&pts);
     if planes.len() < 4 {
-        return Err("That face is too small to pull out.".into());
+        return Err(crate::i18n::Msg::new("editor.extrude.thatFaceIsTooSmall", "That face is too small to pull out.").en().into());
     }
     let src = sources_of([b]);
     let own = (f.texture.clone(), f.align.clone());

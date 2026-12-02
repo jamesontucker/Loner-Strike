@@ -53,10 +53,10 @@ pub fn recent(game_dir: &Path, now: SystemTime) -> Vec<(PathBuf, String, u64)> {
 
 /// A BMP or TGA as PNG, at most 1920 wide (a publish screenshot).
 pub fn to_png(bytes: &[u8]) -> Result<Vec<u8>, String> {
-    let img = image::load_from_memory(bytes).map_err(|_| "That screenshot couldn't be read.".to_string())?;
+    let img = image::load_from_memory(bytes).map_err(|_| crate::i18n::Msg::new("tools.playshots.thatScreenshotCouldntBeRead", "That screenshot couldn't be read.").en())?;
     let img = if img.width() > MAX_WIDTH { img.resize(MAX_WIDTH, MAX_WIDTH * img.height() / img.width().max(1), image::imageops::FilterType::Triangle) } else { img };
     let mut out = std::io::Cursor::new(Vec::new());
-    img.to_rgb8().write_to(&mut out, image::ImageFormat::Png).map_err(|_| "That screenshot couldn't be turned into a PNG.".to_string())?;
+    img.to_rgb8().write_to(&mut out, image::ImageFormat::Png).map_err(|_| crate::i18n::Msg::new("tools.playshots.thatScreenshotCouldntBeTurned", "That screenshot couldn't be turned into a PNG.").en())?;
     Ok(out.into_inner())
 }
 
@@ -78,7 +78,7 @@ fn shots(st: &Shared) -> Result<Value, String> {
 }
 
 async fn api_shots(State(st): State<Shared>) -> Json<Value> {
-    Json(tokio::task::spawn_blocking(move || shots(&st).unwrap_or_else(|e| json!({"error": e}))).await.unwrap_or_else(|_| json!({"error": "That didn't finish."})))
+    Json(tokio::task::spawn_blocking(move || shots(&st).unwrap_or_else(|e| json!({"error": e}))).await.unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en()})))
 }
 
 pub fn routes() -> Router<Shared> {

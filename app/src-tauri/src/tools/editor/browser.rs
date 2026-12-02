@@ -230,7 +230,7 @@ async fn api_list(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(
 }
 
 fn not_found() -> Response {
-    (StatusCode::NOT_FOUND, Json(json!({"error": "That file isn't there, or it can't be read."}))).into_response()
+    (StatusCode::NOT_FOUND, Json(json!({"error": crate::i18n::Msg::new("tools.editor.browser.thatFileIsntThereOr", "That file isn't there, or it can't be read.").en()}))).into_response()
 }
 
 async fn api_sprite_png(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<FileQ>) -> Response {
@@ -256,7 +256,7 @@ async fn api_sprite_info(State(st): State<Shared>, Extension(ed): Extension<Ed>,
         let (hl, game, _, project) = context(&st, &ed).ok_or("Set up the game first.")?;
         let p = resolve(&hl, &game, project.as_deref(), &q.folder, &q.path).ok_or("That sprite isn't there, or it can't be read.")?;
         let bytes = crate::caps::read_file(&p, "sprite", 8 << 20)?;
-        let s = spr::parse(&bytes, false).map_err(|e| format!("That sprite can't be read ({e})."))?;
+        let s = spr::parse(&bytes, false).map_err(|e| crate::i18n::Msg::new("tools.editor.browser.thatSpriteCantBeRead", "That sprite can't be read ({{reason}}).").arg("reason", &e).en())?;
         Ok(json!({"frames": s.frames.len(), "width": s.width, "height": s.height, "format": s.format.name(), "orientation": spr::orientation_name(s.orientation), "size": bytes.len()}))
     })
     .await
@@ -265,7 +265,7 @@ async fn api_sprite_info(State(st): State<Shared>, Extension(ed): Extension<Ed>,
 /// What a sound file is, and whether GoldSrc plays it (8/16-bit PCM up to 44.1 kHz).
 pub fn sound_info(bytes: &[u8], mp3: bool) -> Value {
     if mp3 {
-        return json!({"format": "mp3", "note": "MP3s play only through the music commands (mp3 play), not ambient_generic or entity sounds."});
+        return json!({"format": "mp3", "note": crate::i18n::Msg::new("tools.editor.browser.mpSPlayOnlyThrough", "MP3s play only through the music commands (mp3 play), not ambient_generic or entity sounds.").en()});
     }
     if bytes.len() < 12 || &bytes[0..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
         return json!({"format": "unknown", "warn": "This isn't a WAV file the game can read."});

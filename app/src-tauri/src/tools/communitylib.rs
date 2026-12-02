@@ -140,8 +140,8 @@ pub fn load(dir: &Path, model: Model, gb: i64) -> Option<Installed> {
 
 pub fn save(dir: &Path, it: &Installed) -> Result<(), String> {
     let d = dir.join(it.key());
-    std::fs::create_dir_all(&d).map_err(|e| format!("Couldn't note the install ({e})."))?;
-    crate::sys::write_atomic(&d.join("meta.json"), &serde_json::to_vec_pretty(it).unwrap_or_default()).map_err(|e| format!("Couldn't note the install ({e})."))
+    std::fs::create_dir_all(&d).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheInstall", "Couldn't note the install ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&d.join("meta.json"), &serde_json::to_vec_pretty(it).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheInstall", "Couldn't note the install ({{reason}}).").arg("reason", &e).en())
 }
 
 fn forget(dir: &Path, model: Model, gb: i64) {
@@ -360,18 +360,18 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     let found: Vec<PathBuf> = crate::archive::walk(src).into_iter().filter(|p| p.to_string_lossy().to_lowercase().ends_with(".graph.json")).collect();
     let p = match found.as_slice() {
         [one] => one.clone(),
-        [] => return Err("There's no Game Mode Studio graph in it.".into()),
-        _ => return Err("It has more than one Game Mode Studio graph; a mode package carries one.".into()),
+        [] => return Err(crate::i18n::Msg::new("tools.communitylib.theresNoGameModeStudio", "There's no Game Mode Studio graph in it.").en().into()),
+        _ => return Err(crate::i18n::Msg::new("tools.communitylib.itHasMoreThanOne", "It has more than one Game Mode Studio graph; a mode package carries one.").en().into()),
     };
     if std::fs::metadata(&p).map(|m| m.len()).unwrap_or(u64::MAX) > 2 << 20 {
-        return Err("Its graph is too big to be a graph.".into());
+        return Err(crate::i18n::Msg::new("tools.communitylib.itsGraphIsTooBig", "Its graph is too big to be a graph.").en().into());
     }
-    let text = std::fs::read_to_string(&p).map_err(|_| "Its graph couldn't be read.".to_string())?;
+    let text = std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.communitylib.itsGraphCouldntBeRead", "Its graph couldn't be read.").en())?;
     let g = super::studio::graph::parse(&text)?;
     let problems = super::studio::graph::validate(&g);
     if super::studio::graph::has_errors(&problems) {
         let first = problems.iter().find(|p| p.level == "error").map(|p| p.message.clone()).unwrap_or_default();
-        return Err(format!("Its graph has problems the Studio won't build ({first})."));
+        return Err(crate::i18n::Msg::new("tools.communitylib.itsGraphHasProblemsThe", "Its graph has problems the Studio won't build ({{first}}).").arg("first", &first).en());
     }
     Ok(g)
 }
@@ -432,7 +432,7 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
             }
             let r = other?;
             let first = r["problems"].as_array().and_then(|p| p.iter().find(|x| x["level"] == "error")).and_then(|x| x["message"].as_str()).unwrap_or("the compiler stopped");
-            return Err(format!("The mode couldn't be built on this computer ({first})."));
+            return Err(crate::i18n::Msg::new("tools.communitylib.theModeCouldntBeBuilt", "The mode couldn't be built on this computer ({{first}}).").arg("first", &first).en());
         }
     };
     let _ = r;
@@ -443,7 +443,7 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     it.installed = now();
     save(&dir, &it)?;
     let gp = dir.join(it.key()).join(format!("{}.graph.json", g.mode.id));
-    crate::sys::write_atomic(&gp, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't keep the graph ({e})."))?;
+    crate::sys::write_atomic(&gp, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheGraph", "Couldn't keep the graph ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name}))
 }
 
@@ -476,12 +476,12 @@ pub fn remix_id(id: &str, taken: &dyn Fn(&str) -> bool) -> String {
 /// where it came from. Returns the new id.
 pub fn remix(dir: &Path, graphs: &Path, game_dir: Option<&Path>, it: &Installed) -> Result<(String, String), String> {
     if it.kind != Kind::Mode || it.mode.is_empty() {
-        return Err("Only Game Mode Studio modes can be remixed.".into());
+        return Err(crate::i18n::Msg::new("tools.communitylib.onlyGameModeStudioModes", "Only Game Mode Studio modes can be remixed.").en().into());
     }
     let src = dir.join(it.key()).join(format!("{}.graph.json", it.mode));
     // [Caps] the same 2 MB a graph may be when it's installed
     let text = crate::caps::read_text(&src, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { "This mode's graph isn't in the library any more. Install it again.".to_string() })?;
-    let mut raw: Value = serde_json::from_str(&text).map_err(|_| "This mode's graph couldn't be read.".to_string())?;
+    let mut raw: Value = serde_json::from_str(&text).map_err(|_| crate::i18n::Msg::new("tools.communitylib.thisModesGraphCouldntBe", "This mode's graph couldn't be read.").en())?;
     let g0 = super::studio::graph::parse(&text)?;
     let modes = game_dir.map(|d| crate::extras::parse_modes(&crate::sys::read_latin1(&d.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())).unwrap_or_default();
     let id = remix_id(&g0.mode.id, &|c| graphs.join(format!("{c}.graph.json")).exists() || modes.iter().any(|(m, _)| m == c));
@@ -491,13 +491,13 @@ pub fn remix(dir: &Path, graphs: &Path, game_dir: Option<&Path>, it: &Installed)
     // your copy is a new mode: its own permanent id (the original's goes in the credit)
     raw["mode"]["uid"] = json!(super::community::new_uid());
     let g = raw;
-    std::fs::create_dir_all(graphs).map_err(|e| format!("Couldn't save your copy ({e})."))?;
+    std::fs::create_dir_all(graphs).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntSaveYourCopy", "Couldn't save your copy ({{reason}}).").arg("reason", &e).en())?;
     let path = graphs.join(format!("{id}.graph.json"));
-    crate::sys::write_atomic(&path, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save your copy ({e})."))?;
+    crate::sys::write_atomic(&path, serde_json::to_string_pretty(&g).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntSaveYourCopy", "Couldn't save your copy ({{reason}}).").arg("reason", &e).en())?;
     let mut all = credits(dir);
     all.insert(id.clone(), Credit { uid: it.uid.clone(), model: it.model, gb: it.gb, name: it.name.clone(), author: it.author.clone() });
     std::fs::create_dir_all(dir).ok();
-    crate::sys::write_atomic(&credits_path(dir), &serde_json::to_vec_pretty(&all).unwrap_or_default()).map_err(|e| format!("Couldn't note the credit ({e})."))?;
+    crate::sys::write_atomic(&credits_path(dir), &serde_json::to_vec_pretty(&all).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheCredit", "Couldn't note the credit ({{reason}}).").arg("reason", &e).en())?;
     Ok((id, name))
 }
 
@@ -525,7 +525,7 @@ pub fn load_picks(dir: &Path, server: &str) -> ServerPick {
 fn save_picks(dir: &Path, server: &str, p: &ServerPick) -> Result<(), String> {
     let path = picks_path(dir, server);
     std::fs::create_dir_all(path.parent().unwrap_or(dir)).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&path, &serde_json::to_vec_pretty(p).unwrap_or_default()).map_err(|e| format!("Couldn't save the choice ({e})."))
+    crate::sys::write_atomic(&path, &serde_json::to_vec_pretty(p).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntSaveTheChoice", "Couldn't save the choice ({{reason}}).").arg("reason", &e).en())
 }
 
 /// What changes on a server: (maps to copy, library entries whose maps go, modes to add, modes that go).
@@ -552,11 +552,11 @@ fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(),
     let plugin = super::studio::gen::plugin_name(&g.mode.id);
     let am = server_game.join("addons/amxmodx");
     if !am.join("configs/gamemodes/modes.ini").is_file() {
-        return Err("This server has no Game Mode Menu yet. Set it up (Mods) first.".into());
+        return Err(crate::i18n::Msg::new("tools.communitylib.thisServerHasNoGame", "This server has no Game Mode Menu yet. Set it up (Mods) first.").en().into());
     }
     let dest = am.join("plugins").join(format!("{plugin}.amxx"));
     crate::safety::before(TOOL, "put a community mode on a server", &dest);
-    std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| format!("Couldn't copy {} to the server ({e}).", it.name))?;
+    std::fs::copy(local.dir.join("addons/amxmodx/plugins").join(format!("{plugin}.amxx")), &dest).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &it.name).arg("reason", &e).en())?;
     // its shared creatures go with it (the block this computer's game has for it)
     super::creaturesrv::carry_block(&local.dir, server_game, &it.key())?;
     super::studio::register_mode(&am.join("configs"), &g, &plugin)
@@ -688,7 +688,7 @@ fn drop_everywhere(st: &Shared, key: &str) {
 }
 
 fn server_of(id: &str) -> Result<crate::servers::Entry, String> {
-    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| "That server isn't set up (any more).".to_string())
+    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.thatServerIsntSetUp", "That server isn't set up (any more).").en())
 }
 
 async fn api_server(axum::extract::Path(id): axum::extract::Path<String>) -> Response {
@@ -768,7 +768,7 @@ pub fn needed_by_others(maps_dirs: &[PathBuf], own: &[String]) -> std::collectio
 pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String, Value>, dir: &Path, it: &Installed) -> Result<(), String> {
     let pd = prev_dir(dir, &it.key());
     let _ = std::fs::remove_dir_all(&pd);
-    std::fs::create_dir_all(pd.join("files")).map_err(|e| format!("Couldn't keep the version you have ({e})."))?;
+    std::fs::create_dir_all(pd.join("files")).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
     if let (Some(root), Some(r)) = (game_root, records.get(&it.gb.to_string())) {
         if it.kind == Kind::Map {
             for f in r["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str()) {
@@ -782,7 +782,7 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
                     if let Some(p) = dst.parent() {
                         let _ = std::fs::create_dir_all(p);
                     }
-                    std::fs::copy(&src, &dst).map_err(|e| format!("Couldn't keep the version you have ({e})."))?;
+                    std::fs::copy(&src, &dst).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
                 }
             }
         }
@@ -808,7 +808,7 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
     }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
     if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
-        std::fs::write(pd.join("creatures.block"), b).map_err(|e| format!("Couldn't keep the version you have ({e})."))?;
+        std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
     }
     let rec = records.get(&it.gb.to_string()).cloned().unwrap_or(Value::Null);
     std::fs::write(pd.join("record.json"), serde_json::to_vec(&rec).unwrap_or_default()).map_err(|e| e.to_string())?;
@@ -837,7 +837,7 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
                 if let Some(p) = dst.parent() {
                     let _ = std::fs::create_dir_all(p);
                 }
-                std::fs::copy(&f, &dst).map_err(|e| format!("Couldn't put the earlier version back ({e})."))?;
+                std::fs::copy(&f, &dst).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntPutTheEarlierVersion", "Couldn't put the earlier version back ({{reason}}).").arg("reason", &e).en())?;
             }
             copied.push(rel);
         }
@@ -845,7 +845,7 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
         let info = json!({"name": prev.name, "author": prev.author, "url": prev.url()});
         let info = if rec.is_object() { rec.clone() } else { info };
         for m in &prev.maps {
-            g.store.record_copy(&prev.gb.to_string(), &info, m, &copied, &[]).map_err(|e| format!("Couldn't note the earlier version ({e})."))?;
+            g.store.record_copy(&prev.gb.to_string(), &info, m, &copied, &[]).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntNoteTheEarlierVersion", "Couldn't note the earlier version ({{reason}}).").arg("reason", &e).en())?;
         }
     }
     if prev.kind == Kind::Prefab && pd.join("prefabs").is_dir() {
@@ -859,13 +859,13 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
     }
     if prev.kind == Kind::Mode && !prev.mode.is_empty() {
         let gp = pd.join(format!("{}.graph.json", prev.mode));
-        let text = std::fs::read_to_string(&gp).map_err(|_| "The earlier version's graph isn't kept.".to_string())?;
+        let text = std::fs::read_to_string(&gp).map_err(|_| crate::i18n::Msg::new("tools.communitylib.theEarlierVersionsGraphIsnt", "The earlier version's graph isn't kept.").en())?;
         crate::sys::write_atomic(&dir.join(key).join(format!("{}.graph.json", prev.mode)), text.as_bytes()).map_err(|e| e.to_string())?;
         if let Some(st) = st {
             let g = super::studio::graph::parse(&text)?;
             let r = super::studio::compile(st, g, false)?;
             if r["ok"] != json!(true) {
-                return Err("The earlier version couldn't be built again.".into());
+                return Err(crate::i18n::Msg::new("tools.communitylib.theEarlierVersionCouldntBe", "The earlier version couldn't be built again.").en().into());
             }
         }
     }
@@ -942,7 +942,7 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
         }
         Err(e) => {
             let _ = restore_previous(game.as_deref(), Some(st), &dir, &it.key());
-            Err(format!("The new version couldn't be installed ({e}); you still have the one you had."))
+            Err(crate::i18n::Msg::new("tools.communitylib.theNewVersionCouldntBe", "The new version couldn't be installed ({{reason}}); you still have the one you had.").arg("reason", &e).en())
         }
     }
 }
@@ -967,7 +967,7 @@ pub fn go_back(st: &Shared, it: &Installed) -> Result<Value, String> {
         mark_servers_stale(&dir, &it.key());
         return Ok(v);
     }
-    Err("There's no earlier version to go back to.".into())
+    Err(crate::i18n::Msg::new("tools.communitylib.theresNoEarlierVersionTo", "There's no earlier version to go back to.").en().into())
 }
 
 /// The creator's update notes from GameBanana (newest first): title, version, date, changes.
@@ -1164,7 +1164,7 @@ fn answer(r: Result<Value, String>) -> Response {
 }
 
 async fn run(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into())))
 }
 
 fn forbidden() -> Response {
@@ -1173,7 +1173,7 @@ fn forbidden() -> Response {
 
 fn entry(key: &str) -> Result<Installed, String> {
     let (model, gb) = parse_key(key).ok_or("That isn't a community creation.")?;
-    load(&lib_dir(), model, gb).ok_or_else(|| "That isn't installed from Community (any more).".to_string())
+    load(&lib_dir(), model, gb).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.thatIsntInstalledFromCommunity", "That isn't installed from Community (any more).").en())
 }
 
 async fn api_library(State(st): State<Shared>) -> Response {
@@ -1252,11 +1252,11 @@ async fn api_notes(axum::extract::Path((model, id)): axum::extract::Path<(String
     run(move || {
         let model = Model::parse(&model).filter(|_| id > 0 && id < 100_000_000).ok_or("That isn't a GameBanana page.")?;
         let url = format!("https://gamebanana.com/apiv11/{}/{id}/Updates?_nPage=1&_nPerpage=5", if model == Model::Spray { "Spray" } else { "Mod" });
-        let r = crate::sys::http().get(url).header("User-Agent", "LonerStrike/1.0 (community browser)").timeout(Duration::from_secs(15)).send().map_err(|_| "Couldn't reach GameBanana.".to_string())?;
+        let r = crate::sys::http().get(url).header("User-Agent", "LonerStrike/1.0 (community browser)").timeout(Duration::from_secs(15)).send().map_err(|_| crate::i18n::Msg::new("tools.communitylib.couldntReachGamebanana", "Couldn't reach GameBanana.").en())?;
         let mut b = Vec::new();
         use std::io::Read;
-        r.take(2 << 20).read_to_end(&mut b).map_err(|_| "GameBanana's answer was cut off.".to_string())?;
-        let v: Value = serde_json::from_slice(&b).map_err(|_| "GameBanana sent something the app couldn't read.".to_string())?;
+        r.take(2 << 20).read_to_end(&mut b).map_err(|_| crate::i18n::Msg::new("tools.communitylib.gamebananasAnswerWasCutOff", "GameBanana's answer was cut off.").en())?;
+        let v: Value = serde_json::from_slice(&b).map_err(|_| crate::i18n::Msg::new("tools.communitylib.gamebananaSentSomethingTheApp", "GameBanana sent something the app couldn't read.").en())?;
         Ok(json!({"notes": notes_of(&v)}))
     })
     .await

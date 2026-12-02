@@ -180,13 +180,13 @@ pub fn regular<'a>(faces: &'a [Face], family: &str) -> Option<&'a Face> {
 /// The face as a font file of its own: the file as it is, or (from a collection) its tables
 /// copied into a new single font.
 pub fn face_bytes(face: &Face) -> Result<Vec<u8>, String> {
-    let b = std::fs::read(&face.path).map_err(|e| format!("Couldn't read the font: {e}"))?;
+    let b = std::fs::read(&face.path).map_err(|e| crate::i18n::Msg::new("tools.sprayFonts.couldntReadTheFont", "Couldn't read the font: {{reason}}").arg("reason", &e).en())?;
     let offs = face_offsets(&b);
     let dir = *offs.get(face.index as usize).ok_or("That font file has changed. Restart Loner-Strike to list fonts again.")?;
     if b.get(0..4) != Some(b"ttcf") {
         return Ok(b);
     }
-    single_font(&b, dir).ok_or_else(|| "Couldn't read that font.".into())
+    single_font(&b, dir).ok_or_else(|| crate::i18n::Msg::new("tools.sprayFonts.couldntReadThatFont", "Couldn't read that font.").en().into())
 }
 
 fn single_font(b: &[u8], dir: usize) -> Option<Vec<u8>> {

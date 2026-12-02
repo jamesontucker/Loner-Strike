@@ -218,7 +218,7 @@ impl<'a> Tx<'a> {
                 return Err(format!("{} isn't there any more.", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
             }
             if b.exists() {
-                return Err(format!("There's a file called {} there already.", b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
+                return Err(crate::i18n::Msg::new("editor.history.theresAFileCalledThere", "There's a file called {{count}} there already.").arg("count", &(b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en());
             }
         }
         let mut done: Vec<(std::path::PathBuf, std::path::PathBuf)> = Vec::new();
@@ -375,7 +375,7 @@ impl History {
 // Commands. Each one is a single undo step; on error nothing changes.
 
 fn get_brush(doc: &MapDocument, id: BrushId) -> OpResult<Brush> {
-    doc.brushes.get(&id).cloned().ok_or_else(|| "That brush no longer exists.".to_string())
+    doc.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())
 }
 
 pub fn cmd_add_brush(doc: &mut MapDocument, h: &mut History, b: Brush, label: &str) -> BrushId {
@@ -661,11 +661,11 @@ pub fn cmd_align(
 pub fn cmd_set_key(doc: &mut MapDocument, h: &mut History, id: EntityId, key: &str, value: &str) -> OpResult<()> {
     let mut e = doc.entities.get(&id).cloned().ok_or("That entity no longer exists.")?;
     if key.is_empty() || key.contains('"') || value.contains('"') {
-        return Err("Keys and values can't contain quotes.".into());
+        return Err(crate::i18n::Msg::new("editor.history.keysAndValuesCantContain", "Keys and values can't contain quotes.").en().into());
     }
     if value.is_empty() {
         if key == "classname" {
-            return Err("Every entity needs a classname.".into());
+            return Err(crate::i18n::Msg::new("editor.bulk.everyEntityNeedsAClassname", "Every entity needs a classname.").en().into());
         }
         e.remove(key);
     } else {
@@ -687,7 +687,7 @@ pub fn cmd_add_entity(doc: &mut MapDocument, h: &mut History, e: Entity) -> Enti
 /// Turn world brushes into a brush entity ("tie to entity": func_wall, func_door...).
 pub fn cmd_tie_to_entity(doc: &mut MapDocument, h: &mut History, ids: &[BrushId], classname: &str) -> OpResult<EntityId> {
     if ids.is_empty() {
-        return Err("Pick some brushes first.".into());
+        return Err(crate::i18n::Msg::new("editor.history.pickSomeBrushesFirst", "Pick some brushes first.").en().into());
     }
     let mut tx = Tx::new(doc, &format!("Tie to {classname}"));
     let eid = tx.add_entity(Entity::new(classname));
@@ -788,10 +788,10 @@ fn copy_into(tx: &mut Tx, src: &MapDocument, brushes: &[BrushId], entities: &[En
 /// before (an offset, a turn, a stretch, or all three), as one undo step.
 pub fn cmd_array(doc: &mut MapDocument, h: &mut History, brushes: &[BrushId], entities: &[EntityId], copies: usize, step: &Affine, lock: bool) -> OpResult<Created> {
     if brushes.is_empty() && entities.is_empty() {
-        return Err("Pick something to copy first.".into());
+        return Err(crate::i18n::Msg::new("editor.history.pickSomethingToCopyFirst", "Pick something to copy first.").en().into());
     }
     if copies == 0 || copies > 256 {
-        return Err("Make between 1 and 256 copies.".into());
+        return Err(crate::i18n::Msg::new("editor.history.makeBetweenAndCopies", "Make between 1 and 256 copies.").en().into());
     }
     let src = doc.clone();
     let mut tx = Tx::new(doc, if copies == 1 { "Paste special" } else { "Paste copies" });
@@ -836,10 +836,10 @@ pub fn fragment(doc: &MapDocument, brushes: &[BrushId], entities: &[EntityId]) -
 /// Paste a clipboard fragment (from this map or another), moved by `offset`.
 pub fn cmd_paste(doc: &mut MapDocument, h: &mut History, frag: &MapDocument, offset: Vec3) -> OpResult<Created> {
     if frag.brushes.is_empty() && frag.entities.is_empty() {
-        return Err("There's nothing to paste.".into());
+        return Err(crate::i18n::Msg::new("editor.history.theresNothingToPaste", "There's nothing to paste.").en().into());
     }
     if frag.brushes.len() > 50_000 || frag.entities.len() > 10_000 {
-        return Err("That's too much to paste at once.".into());
+        return Err(crate::i18n::Msg::new("editor.history.thatsTooMuchToPaste", "That's too much to paste at once.").en().into());
     }
     for m in frag.materials.values() {
         if doc.material(&m.name).is_none() {
@@ -869,10 +869,10 @@ pub fn cmd_place_prefab_with(doc: &mut MapDocument, h: &mut History, frag: &MapD
 /// P5: the same, with the group remembering the prefab it came from (its permanent uid).
 pub fn cmd_place_prefab_from(doc: &mut MapDocument, h: &mut History, frag: &MapDocument, t: &Affine, name: &str, wads: &[String], source: Option<&str>) -> OpResult<(Created, GroupId)> {
     if frag.brushes.is_empty() && frag.entities.is_empty() {
-        return Err("That prefab is empty.".into());
+        return Err(crate::i18n::Msg::new("editor.history.thatPrefabIsEmpty", "That prefab is empty.").en().into());
     }
     if frag.brushes.len() > 50_000 || frag.entities.len() > 10_000 {
-        return Err("That prefab is too big to place.".into());
+        return Err(crate::i18n::Msg::new("editor.history.thatPrefabIsTooBig", "That prefab is too big to place.").en().into());
     }
     for m in frag.materials.values() {
         if doc.material(&m.name).is_none() {
@@ -1004,14 +1004,14 @@ pub fn cmd_fix(doc: &mut MapDocument, h: &mut History, fixes: &[FixIt], with: Op
                 n += 1;
             }
             "replace-texture" => {
-                let (Some(from), Some(to)) = (f.texture.as_deref(), with) else { return Err("Pick the texture to use instead first.".into()) };
+                let (Some(from), Some(to)) = (f.texture.as_deref(), with) else { return Err(crate::i18n::Msg::new("editor.history.pickTheTextureToUse", "Pick the texture to use instead first.").en().into()) };
                 n += (replace_texture_in(&mut tx, from, to) > 0) as usize;
             }
             // Checks: the deeper checks' fixes
             other if super::checks::fixes::handles(other) => {
                 n += super::checks::fixes::apply(&mut tx, other, f.brush, f.entity, f.face, f.data.as_ref())?;
             }
-            _ => return Err("That problem can't be fixed here.".into()),
+            _ => return Err(crate::i18n::Msg::new("editor.checks.fixes.thatProblemCantBeFixed", "That problem can't be fixed here.").en().into()),
         }
     }
     tx.commit(h);

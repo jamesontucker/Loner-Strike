@@ -641,11 +641,11 @@ pub fn package_refusal(item: &Item, contents: &[String]) -> Option<String> {
 /// can't break the list), and a format newer than this app is an error.
 pub fn parse_index(bytes: &[u8]) -> Result<Index, String> {
     if bytes.len() as u64 > MAX_INDEX {
-        return Err("The community list is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.community.theCommunityListIsToo", "The community list is too big.").en().into());
     }
-    let mut idx: Index = serde_json::from_slice(bytes).map_err(|_| "The community list couldn't be read.".to_string())?;
+    let mut idx: Index = serde_json::from_slice(bytes).map_err(|_| crate::i18n::Msg::new("tools.community.theCommunityListCouldntBe", "The community list couldn't be read.").en())?;
     if idx.schema == 0 {
-        return Err("The community list couldn't be read.".into());
+        return Err(crate::i18n::Msg::new("tools.community.theCommunityListCouldntBe", "The community list couldn't be read.").en().into());
     }
     if idx.schema > SCHEMA {
         return Err(crate::compat::newer("community list", idx.min_app.as_deref()).replace("to open it", "to see it"));
@@ -1220,10 +1220,10 @@ fn profile_url(model: Model, id: i64, now_secs: u64) -> String {
 }
 
 fn profile(model: Model, id: i64) -> Result<Value, String> {
-    let b = http_get(&profile_url(model, id, now()), 4 << 20).map_err(|_| "Couldn't reach GameBanana. Check your internet connection.".to_string())?;
-    let v: Value = serde_json::from_slice(&b).map_err(|_| "GameBanana sent something the app couldn't read. Try again in a minute.".to_string())?;
+    let b = http_get(&profile_url(model, id, now()), 4 << 20).map_err(|_| crate::i18n::Msg::new("tools.community.couldntReachGamebananaCheckYour", "Couldn't reach GameBanana. Check your internet connection.").en())?;
+    let v: Value = serde_json::from_slice(&b).map_err(|_| crate::i18n::Msg::new("tools.community.gamebananaSentSomethingTheApp", "GameBanana sent something the app couldn't read. Try again in a minute.").en())?;
     if v.get("_sErrorCode").is_some() || v["_idRow"].as_i64() != Some(id) {
-        return Err("That page isn't on GameBanana (any more).".into());
+        return Err(crate::i18n::Msg::new("tools.community.thatPageIsntOnGamebanana", "That page isn't on GameBanana (any more).").en().into());
     }
     if ["_bIsTrashed", "_bIsPrivate", "_bIsWithheld"].iter().any(|k| v[*k] == json!(true)) {
         return Err(WITHDRAWN.into());
@@ -1233,7 +1233,7 @@ fn profile(model: Model, id: i64) -> Result<Value, String> {
 
 async fn api_item(State(st): State<Shared>, UrlPath((model, id)): UrlPath<(String, i64)>) -> Response {
     let Some(model) = Model::parse(&model).filter(|_| id > 0) else {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "That isn't a GameBanana page."}))).into_response();
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en()}))).into_response();
     };
     let game = st.local_game();
     json_answer(
@@ -1354,7 +1354,7 @@ async fn api_try(State(st): State<Shared>, h: HeaderMap, Json(req): Json<TryReq>
         return forbidden();
     }
     let Some(model) = Model::parse(&req.model).filter(|_| req.id > 0) else {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "That isn't a GameBanana page."}))).into_response();
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en()}))).into_response();
     };
     if st.local_game().is_none() {
         return json_answer(Err(Fail::new(StatusCode::CONFLICT, NO_GAME)));
@@ -1382,7 +1382,7 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
     }
     let page = profile(model, id)?;
     if !has_tag(&page["_aTags"]) {
-        return Err("This page doesn't carry the Loner-Strike tag, so it isn't installed from here. Use Get more instead.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thisPageDoesntCarryThe", "This page doesn't carry the Loner-Strike tag, so it isn't installed from here. Use Get more instead.").en().into());
     }
     let cat = s(&page["_aCategory"]["_sName"]);
     let root = s(&page["_aSuperCategory"]["_sName"]);
@@ -1395,7 +1395,7 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
         return Err(tr.note);
     }
     if (tr.confirm.is_some() || other_game_note(it.as_ref(), &game_id(&game)).is_some()) && !confirmed {
-        return Err("Confirm first.".into());
+        return Err(crate::i18n::Msg::new("tools.community.confirmFirst", "Confirm first.").en().into());
     }
     let author = one_line(&s(&page["_aSubmitter"]["_sName"]), 40);
     let name = it.as_ref().map(|i| i.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| one_line(&s(&page["_sName"]), 80));
@@ -1502,7 +1502,7 @@ pub fn start_try(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirm
 /// isn't on the list (or with the list unreachable) can't bring shared creatures.
 pub fn install_namespace(it: Option<&Item>) -> Result<String, String> {
     it.and_then(|i| super::creaturepack::namespace_of(i.owner_id))
-        .ok_or_else(|| "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.".into())
+        .ok_or_else(|| crate::i18n::Msg::new("tools.community.itBringsSharedCreaturesAnd", "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.").en().into())
 }
 
 /// Downloads a file from GameBanana (its own hosts only, checked against the page's MD5) and
@@ -1515,24 +1515,24 @@ fn fetch_unpacked(file: i64, fname: &str, md5: &str, limit: u64, bare_map: bool)
         .header("User-Agent", USER_AGENT)
         .timeout(Duration::from_secs(300))
         .send()
-        .map_err(|_| "Couldn't reach GameBanana. Check your internet connection.".to_string())?;
+        .map_err(|_| crate::i18n::Msg::new("tools.community.couldntReachGamebananaCheckYour", "Couldn't reach GameBanana. Check your internet connection.").en())?;
     let host = r.url().host_str().unwrap_or("").to_lowercase();
     if !HOSTS.iter().any(|h| host == *h || host.ends_with(&format!(".{h}"))) {
-        return Err(format!("The download was redirected somewhere unexpected ({host})."));
+        return Err(crate::i18n::Msg::new("sounds.theDownloadWasRedirectedSomewhere", "The download was redirected somewhere unexpected ({{host}}).").arg("host", &host).en());
     }
     if matches!(r.status().as_u16(), 404 | 410) {
-        return Err("The file isn't on GameBanana any more (the author may have removed it).".into());
+        return Err(crate::i18n::Msg::new("tools.community.theFileIsntOnGamebanana", "The file isn't on GameBanana any more (the author may have removed it).").en().into());
     }
     if !r.status().is_success() {
-        return Err("GameBanana didn't send the file. Try again in a minute.".into());
+        return Err(crate::i18n::Msg::new("tools.community.gamebananaDidntSendTheFile", "GameBanana didn't send the file. Try again in a minute.").en().into());
     }
     let mut bytes = Vec::new();
-    r.take(limit + 1).read_to_end(&mut bytes).map_err(|_| "The download was cut off. Try again.".to_string())?;
+    r.take(limit + 1).read_to_end(&mut bytes).map_err(|_| crate::i18n::Msg::new("tools.community.theDownloadWasCutOff", "The download was cut off. Try again.").en())?;
     if bytes.len() as u64 > limit {
-        return Err(format!("That download is over {} MB.", limit >> 20));
+        return Err(crate::i18n::Msg::new("tools.community.thatDownloadIsOverMb", "That download is over {{limit}} MB.").arg("limit", &(limit >> 20)).en());
     }
     if md5.len() == 32 && md5_hex(&bytes) != md5 {
-        return Err("The download doesn't match the file GameBanana lists. Try again.".into());
+        return Err(crate::i18n::Msg::new("tools.community.theDownloadDoesntMatchThe", "The download doesn't match the file GameBanana lists. Try again.").en().into());
     }
     let tmp = crate::sys::make_temp_dir(&dir().join("work"), "dl-").map_err(|e| e.to_string())?;
     let res = (|| {
@@ -1548,7 +1548,7 @@ fn fetch_unpacked(file: i64, fname: &str, md5: &str, limit: u64, bare_map: bool)
             // (a Community download: only a zip, every name checked strictly, nothing nested unpacked)
             crate::archive::extract_strict(&a, &src, 512 << 20)?;
         } else {
-            return Err("That file isn't something the app can install here (it wants a zip).".to_string());
+            return Err(crate::i18n::Msg::new("tools.community.thatFileIsntSomethingThe", "That file isn't something the app can install here (it wants a zip).").en());
         }
         Ok(src)
     })();
@@ -1811,7 +1811,7 @@ fn publish_namespace(req: &PublishReq, author: &str, any: bool) -> Result<String
         return Ok(String::new());
     }
     let member = publish_member(req.member, author, &load_mine(&mine_path()));
-    super::creaturepack::namespace_of(member).ok_or_else(|| "It brings your own creatures: add your GameBanana profile link, so they're named for you.".to_string())
+    super::creaturepack::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.community.itBringsYourOwnCreatures", "It brings your own creatures: add your GameBanana profile link, so they're named for you.").en())
 }
 
 /// The member id this computer knows for publishing (an earlier registration's uploader), 0 if none.
@@ -1872,13 +1872,13 @@ pub fn decode_shot(s: &Shot) -> Result<(Vec<u8>, &'static str), String> {
     // (each message names the screenshot: P5, QA4-G F3)
     let which = shot_name(&s.name);
     if data.len() > MAX_SHOT * 4 / 3 + 8 {
-        return Err(format!("The screenshot{which} is over 8 MB."));
+        return Err(crate::i18n::Msg::new("tools.community.theScreenshotIsOverMb", "The screenshot{{which}} is over 8 MB.").arg("which", &which).en());
     }
-    let b = base64::engine::general_purpose::STANDARD.decode(data.trim()).map_err(|_| format!("The screenshot{which} couldn't be read."))?;
+    let b = base64::engine::general_purpose::STANDARD.decode(data.trim()).map_err(|_| crate::i18n::Msg::new("tools.community.theScreenshotCouldntBeRead", "The screenshot{{which}} couldn't be read.").arg("which", &which).en())?;
     let ext = match image::guess_format(&b) {
         Ok(image::ImageFormat::Png) => "png",
         Ok(image::ImageFormat::Jpeg) => "jpg",
-        _ => return Err(format!("The screenshot{which} isn't a PNG or JPEG picture.")),
+        _ => return Err(crate::i18n::Msg::new("tools.community.theScreenshotIsntAPng", "The screenshot{{which}} isn't a PNG or JPEG picture.").arg("which", &which).en()),
     };
     // a picture that says it's one but isn't is refused too; [Caps] by pixels as well
     crate::caps::decode_picture(&b, None, crate::caps::MAX_PICTURE_SIDE).map_err(|e| if e.contains("too big") { e.replacen("That picture", &format!("The screenshot{which}"), 1) } else { format!("The screenshot{which} is damaged.") })?;
@@ -1917,14 +1917,14 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     }
     let title = one_line(&req.title, 80);
     if title.is_empty() {
-        return Err("Give it a name.".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveItAName", "Give it a name.").en().into());
     }
     let author = one_line(&req.author, 40);
     if author.is_empty() {
-        return Err("Say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.sayWhoMadeItYour", "Say who made it (your GameBanana name).").en().into());
     }
     if req.screenshots.len() > MAX_SHOTS {
-        return Err(format!("At most {MAX_SHOTS} screenshots."));
+        return Err(crate::i18n::Msg::new("tools.community.atMostScreenshots", "At most {{max}} screenshots.").arg("max", &MAX_SHOTS).en());
     }
     let shots = req.screenshots.iter().map(decode_shot).collect::<Result<Vec<_>, _>>()?;
     let mut map = r.map.clone();
@@ -1945,7 +1945,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     let project = (!req.project.trim().is_empty()).then(|| PathBuf::from(req.project.trim()));
     let source = match (&project, req.source) {
         (Some(p), true) => Some(super::mapsource::build(p, &m.hl, m.game == "czero", &m.name)?),
-        (None, true) => return Err("Pick the map's project for its editable source (or turn that off).".into()),
+        (None, true) => return Err(crate::i18n::Msg::new("tools.community.pickTheMapsProjectFor", "Pick the map's project for its editable source (or turn that off).").en().into()),
         _ => None,
     };
     let remix = match (&source, &project) {
@@ -1969,7 +1969,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
         ..Default::default()
     };
 
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntMakeThePackagesFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = format!("{}-loner-strike", m.name);
     let zip_path = out_dir.join(format!("{stem}.zip"));
     let part = out_dir.join(format!("{stem}.zip.part"));
@@ -1992,7 +1992,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     // (zip path, file on disk) for everything that ships; a fresh .res, the README and the manifest are written directly
     let mut files: Vec<(String, PathBuf)> = vec![(format!("maps/{}.bsp", m.name), m.bsp.clone())];
     if pack.rewrites() {
-        let bsp = std::fs::read(&m.bsp).map_err(|e| format!("Couldn't read the map ({e})."))?;
+        let bsp = std::fs::read(&m.bsp).map_err(|e| crate::i18n::Msg::new("tools.community.couldntReadTheMap", "Couldn't read the map ({{reason}}).").arg("reason", &e).en())?;
         let new = super::creaturepack::bsp_with_entities(&bsp, &pack.rewrite_entities(&ents))?;
         files.clear();
         extra.insert(0, (format!("maps/{}.bsp", m.name), new));
@@ -2026,29 +2026,29 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     let mut total: u64 = 0;
     let mut contents = Vec::new();
     let mut write = || -> Result<(), String> {
-        let out = std::fs::File::create(&part).map_err(|e| format!("Couldn't write the package ({e})."))?;
+        let out = std::fs::File::create(&part).map_err(|e| crate::i18n::Msg::new("tools.community.couldntWriteThePackage", "Couldn't write the package ({{reason}}).").arg("reason", &e).en())?;
         let mut z = zip::ZipWriter::new(std::io::BufWriter::new(out));
         let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated).large_file(false);
         for (name, p) in &files {
             // nothing from outside the game folders (a link pointing elsewhere)
-            let real = std::fs::canonicalize(p).map_err(|e| format!("Couldn't read {name} ({e})."))?;
+            let real = std::fs::canonicalize(p).map_err(|e| crate::i18n::Msg::new("tools.community.couldntRead", "Couldn't read {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
             if !real.starts_with(std::fs::canonicalize(&m.hl).unwrap_or_else(|_| m.hl.clone())) {
                 return Err(format!("{name} isn't inside the game folder."));
             }
             total += std::fs::metadata(&real).map(|x| x.len()).unwrap_or(0);
             if total > MAX_PACKAGE {
-                return Err("The package would be over 1 GB.".into());
+                return Err(crate::i18n::Msg::new("tools.community.thePackageWouldBeOver", "The package would be over 1 GB.").en().into());
             }
             z.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
-            let mut src = std::fs::File::open(&real).map_err(|e| format!("Couldn't read {name} ({e})."))?;
-            std::io::copy(&mut src, &mut z).map_err(|e| format!("Couldn't write {name} ({e})."))?;
+            let mut src = std::fs::File::open(&real).map_err(|e| crate::i18n::Msg::new("tools.community.couldntRead", "Couldn't read {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
+            std::io::copy(&mut src, &mut z).map_err(|e| crate::i18n::Msg::new("tools.community.couldntWrite", "Couldn't write {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
             contents.push(name.clone());
         }
         // the map with its creatures renamed, and the creatures (creatures/creatures.ini, models, sounds)
         for (name, body) in &extra {
             total += body.len() as u64;
             if total > MAX_PACKAGE {
-                return Err("The package would be over 1 GB.".into());
+                return Err(crate::i18n::Msg::new("tools.community.thePackageWouldBeOver", "The package would be over 1 GB.").en().into());
             }
             z.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
             z.write_all(body).map_err(|e| e.to_string())?;
@@ -2067,13 +2067,13 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
         for (name, body) in source.iter().flat_map(|s| s.files.iter()) {
             total += body.len() as u64;
             if total > MAX_PACKAGE {
-                return Err("The package would be over 1 GB.".into());
+                return Err(crate::i18n::Msg::new("tools.community.thePackageWouldBeOver", "The package would be over 1 GB.").en().into());
             }
             z.start_file(name.as_str(), opts).map_err(|e| e.to_string())?;
             z.write_all(body).map_err(|e| e.to_string())?;
             contents.push(name.clone());
         }
-        z.finish().map_err(|e| format!("Couldn't finish the package ({e})."))?.flush().map_err(|e| e.to_string())?;
+        z.finish().map_err(|e| crate::i18n::Msg::new("tools.community.couldntFinishThePackage", "Couldn't finish the package ({{reason}}).").arg("reason", &e).en())?.flush().map_err(|e| e.to_string())?;
         Ok(())
     };
     let done = write();
@@ -2082,7 +2082,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
         return Err(e);
     }
     let _ = std::fs::remove_file(&zip_path);
-    std::fs::rename(&part, &zip_path).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    std::fs::rename(&part, &zip_path).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveThePackage", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     let _ = game_dir;
 
     // screenshots beside it
@@ -2090,10 +2090,10 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
     let _ = std::fs::remove_dir_all(&shot_dir);
     let mut shot_names = Vec::new();
     if !shots.is_empty() {
-        std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+        std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
         for (i, (b, ext)) in shots.iter().enumerate() {
             let n = format!("{}-{}.{ext}", m.name, i + 1);
-            std::fs::write(shot_dir.join(&n), b).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+            std::fs::write(shot_dir.join(&n), b).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
             shot_names.push(n);
         }
     }
@@ -2333,13 +2333,13 @@ pub fn graph_uid(graphs: &Path, id: &str) -> String {
 
 fn read_studio_graph(graphs: &Path, id: &str) -> Result<super::studio::graph::Graph, String> {
     if !super::studio::graph::valid_mode_id(id) {
-        return Err("That isn't one of your Game Mode Studio modes.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thatIsntOneOfYour", "That isn't one of your Game Mode Studio modes.").en().into());
     }
     let p = graphs.join(format!("{id}.graph.json"));
     if std::fs::metadata(&p).map(|m| m.len()).unwrap_or(u64::MAX) > 2 << 20 {
-        return Err("That isn't one of your Game Mode Studio modes.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thatIsntOneOfYour", "That isn't one of your Game Mode Studio modes.").en().into());
     }
-    super::studio::graph::parse(&std::fs::read_to_string(&p).map_err(|_| "That isn't one of your Game Mode Studio modes.".to_string())?)
+    super::studio::graph::parse(&std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.community.thatIsntOneOfYour", "That isn't one of your Game Mode Studio modes.").en())?)
 }
 
 /// Builds the upload package for a Studio mode: `modes/<id>/<id>.graph.json` (only the graph:
@@ -2348,18 +2348,18 @@ fn read_studio_graph(graphs: &Path, id: &str) -> Result<super::studio::graph::Gr
 pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq, out_dir: &Path, needs: Option<&Value>, game: Option<(&Path, &str)>) -> Result<Package, String> {
     let g = read_studio_graph(graphs, id)?;
     if super::studio::graph::has_errors(&super::studio::graph::validate(&g)) {
-        return Err("The graph has problems. Fix them in Game Mode Studio first.".into());
+        return Err(crate::i18n::Msg::new("tools.community.theGraphHasProblemsFix", "The graph has problems. Fix them in Game Mode Studio first.").en().into());
     }
     let title = one_line(&req.title, 80);
     if title.is_empty() {
-        return Err("Give it a name.".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveItAName", "Give it a name.").en().into());
     }
     let author = one_line(&req.author, 40);
     if author.is_empty() {
-        return Err("Say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.sayWhoMadeItYour", "Say who made it (your GameBanana name).").en().into());
     }
     if req.screenshots.len() > MAX_SHOTS {
-        return Err(format!("At most {MAX_SHOTS} screenshots."));
+        return Err(crate::i18n::Msg::new("tools.community.atMostScreenshots", "At most {{max}} screenshots.").arg("max", &MAX_SHOTS).en());
     }
     let shots = req.screenshots.iter().map(decode_shot).collect::<Result<Vec<_>, _>>()?;
     let maps: Vec<String> = req.maps.iter().map(|m| m.trim().to_string()).filter(|m| crate::maps::safe_arg(m) && m.len() <= 31).take(24).collect();
@@ -2431,7 +2431,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntMakeThePackagesFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = format!("{id}-mode-loner-strike");
     let zip_path = out_dir.join(format!("{stem}.zip"));
     let mut buf = std::io::Cursor::new(Vec::new());
@@ -2445,15 +2445,15 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
         z.finish().map_err(|e| e.to_string())?;
     }
     let bytes = buf.into_inner();
-    crate::sys::write_atomic(&zip_path, &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    crate::sys::write_atomic(&zip_path, &bytes).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveThePackage", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     let shot_dir = out_dir.join(format!("{stem}-screenshots"));
     let _ = std::fs::remove_dir_all(&shot_dir);
     let mut shot_names = Vec::new();
     if !shots.is_empty() {
-        std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+        std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
         for (i, (b, ext)) in shots.iter().enumerate() {
             let n = format!("{id}-{}.{ext}", i + 1);
-            std::fs::write(shot_dir.join(&n), b).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+            std::fs::write(shot_dir.join(&n), b).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
             shot_names.push(n);
         }
     }
@@ -2475,7 +2475,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
 pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Value, String> {
     let dir = super::editor::prefabs::lib_dir(&crate::sys::app_dir().join("editor"));
     if !id.starts_with("mine:") {
-        return Err("Only prefabs you made (or added) can be published, not the starter ones.".into());
+        return Err(crate::i18n::Msg::new("tools.community.onlyPrefabsYouMadeOr", "Only prefabs you made (or added) can be published, not the starter ones.").en().into());
     }
     let (frag, meta) = super::editor::prefabs::load(&dir, id)?;
     let credits = game.map(|g| super::editor::prefabs::prefab_credits(&g.hl, if g.is_czero() { "czero" } else { "cstrike" }, &frag, &meta)).unwrap_or_default();
@@ -2493,16 +2493,16 @@ pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Va
 pub fn build_prefab_package(game: Option<&crate::game::Game>, id: &str, req: &PublishReq, out_dir: &Path) -> Result<Package, String> {
     let dir = super::editor::prefabs::lib_dir(&crate::sys::app_dir().join("editor"));
     if !id.starts_with("mine:") {
-        return Err("Only prefabs you made (or added) can be published.".into());
+        return Err(crate::i18n::Msg::new("tools.community.onlyPrefabsYouMadeOr2", "Only prefabs you made (or added) can be published.").en().into());
     }
     let (frag, meta) = super::editor::prefabs::load(&dir, id)?;
     let title = one_line(&req.title, 80);
     let author = one_line(&req.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err("Give it a name and say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveItANameAnd", "Give it a name and say who made it (your GameBanana name).").en().into());
     }
     let credits = game.map(|g| super::editor::prefabs::prefab_credits(&g.hl, if g.is_czero() { "czero" } else { "cstrike" }, &frag, &meta));
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntMakeThePackagesFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let slug = id.trim_start_matches("mine:");
     let stem = format!("{slug}-prefab-loner-strike");
     let zip_path = out_dir.join(format!("{stem}.zip"));
@@ -2573,14 +2573,14 @@ pub fn check_page(page: &Value, model: Model, id: i64, pkg: &Package) -> Result<
         return Err(why);
     }
     if page["_aGame"]["_idRow"].as_i64().is_some_and(|g| g != CS16_GAME) {
-        return Err("That page isn't in GameBanana's Counter-Strike 1.6 section.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thatPageIsntInGamebananas", "That page isn't in GameBanana's Counter-Strike 1.6 section.").en().into());
     }
     if !has_tag(&page["_aTags"]) {
-        return Err(format!("On GameBanana's Technical tab, under Tags, add a Custom Tag with the value {TAG_VALUE} (the title can stay empty), then press + and save. Then try again."));
+        return Err(crate::i18n::Msg::new("tools.community.onGamebananasTechnicalTabUnder", "On GameBanana's Technical tab, under Tags, add a Custom Tag with the value {{tag}} (the title can stay empty), then press + and save. Then try again.").arg("tag", &TAG_VALUE).en());
     }
     let files = files_of(page);
     let Some(f) = files.iter().find(|f| f["md5"].as_str() == Some(pkg.md5.as_str())) else {
-        return Err("None of the page's files is the package the app made. Upload that zip (unchanged), wait for GameBanana to check it, then try again.".into());
+        return Err(crate::i18n::Msg::new("tools.community.noneOfThePagesFiles", "None of the page's files is the package the app made. Upload that zip (unchanged), wait for GameBanana to check it, then try again.").en().into());
     };
     let mut it = pkg.item.clone();
     it.model = model;
@@ -2615,15 +2615,15 @@ pub fn check_page(page: &Value, model: Model, id: i64, pkg: &Package) -> Result<
 /// list reads that file's loner-strike.json and checks everything else itself.
 pub fn page_only_item(page: &Value, model: Model, id: i64) -> Result<Item, String> {
     if page["_aGame"]["_idRow"].as_i64().is_some_and(|g| g != CS16_GAME) {
-        return Err("That page isn't in GameBanana's Counter-Strike 1.6 section.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thatPageIsntInGamebananas", "That page isn't in GameBanana's Counter-Strike 1.6 section.").en().into());
     }
     if !has_tag(&page["_aTags"]) {
-        return Err(format!("On GameBanana's Technical tab, under Tags, add a Custom Tag with the value {TAG_VALUE} (the title can stay empty), then press + and save. Then try again."));
+        return Err(crate::i18n::Msg::new("tools.community.onGamebananasTechnicalTabUnder", "On GameBanana's Technical tab, under Tags, add a Custom Tag with the value {{tag}} (the title can stay empty), then press + and save. Then try again.").arg("tag", &TAG_VALUE).en());
     }
     // (files_of: newest first; a file GameBanana hasn't checked yet has no MD5)
     let files = files_of(page);
     let Some(f) = files.iter().find(|f| f["md5"].as_str().is_some_and(|m| m.len() == 32)) else {
-        return Err("GameBanana is still checking the page's file. Try again in a few minutes.".into());
+        return Err(crate::i18n::Msg::new("tools.community.gamebananaIsStillCheckingThe", "GameBanana is still checking the page's file. Try again in a few minutes.").en().into());
     };
     let root = s(&page["_aSuperCategory"]["_sName"]);
     let cat = s(&page["_aCategory"]["_sName"]);
@@ -2781,7 +2781,7 @@ async fn api_register(h: HeaderMap, Json(req): Json<RegisterReq>) -> Response {
     json_answer(
         blocking(move || {
             let fail = |m: String| Fail::new(StatusCode::OK, m);
-            let (model, id) = parse_gb_link(&req.url).ok_or_else(|| fail("Paste the link of your GameBanana page (gamebanana.com/mods/…).".into()))?;
+            let (model, id) = parse_gb_link(&req.url).ok_or_else(|| fail(crate::i18n::Msg::new("tools.community.pasteTheLinkOfYour", "Paste the link of your GameBanana page (gamebanana.com/mods/…).").en().into()))?;
             let page = profile(model, id).map_err(fail)?;
             let pkgs = load_packages(&packages_dir());
             let mds: Vec<String> = files_of(&page).iter().filter_map(|f| f["md5"].as_str().map(String::from)).collect();
@@ -2790,7 +2790,7 @@ async fn api_register(h: HeaderMap, Json(req): Json<RegisterReq>) -> Response {
             // page: the page's own file goes to the list, which checks it (page_only_item)
             let checked = match matching {
                 None if req.file.is_empty() => page_only_item(&page, model, id),
-                _ if pkgs.is_empty() => return Err(fail("Make the package first (Publish), upload it, then paste the link.".into())),
+                _ if pkgs.is_empty() => return Err(fail(crate::i18n::Msg::new("tools.community.makeThePackageFirstPublish", "Make the package first (Publish), upload it, then paste the link.").en().into())),
                 found => check_page(&page, model, id, found.or_else(|| pkgs.iter().find(|p| p.file == req.file)).unwrap_or(&pkgs[0])),
             };
             let item = match checked {
@@ -2933,7 +2933,7 @@ pub fn remix(st: &Shared, model: Model, id: i64) -> Result<Value, String> {
         return Err(why.into());
     }
     if it.kind != Kind::Map || !it.source {
-        return Err("This map was shared without its editable source, so it can't be remixed.".into());
+        return Err(crate::i18n::Msg::new("tools.community.thisMapWasSharedWithout", "This map was shared without its editable source, so it can't be remixed.").en().into());
     }
     let page = profile(model, id)?;
     let files = files_of(&page);
@@ -2954,7 +2954,7 @@ pub fn remix(st: &Shared, model: Model, id: i64) -> Result<Value, String> {
         let own = path.parent().ok_or("The remix folder couldn't be found.")?;
         let (_, clashed) = super::mapsource::copy_package_assets(&src, own, game);
         if !clashed.is_empty() {
-            return Err(format!("The package has the same file more than once ({}). Ask its maker to package it again.", clashed.join(", ")));
+            return Err(crate::i18n::Msg::new("tools.community.thePackageHasTheSame", "The package has the same file more than once ({{clashed}}). Ask its maker to package it again.").arg("clashed", &(clashed.join(", "))).en());
         }
         Ok(path)
     })();
@@ -2975,7 +2975,7 @@ async fn api_remix(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Remix
         return forbidden();
     }
     let Some(model) = Model::parse(&req.model).filter(|_| req.id > 0) else {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": "That isn't a GameBanana page."}))).into_response();
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.community.thatIsntAGamebananaPage", "That isn't a GameBanana page.").en()}))).into_response();
     };
     json_answer(blocking(move || remix(&st, model, req.id).map_err(|e| Fail::new(StatusCode::OK, e))).await)
 }
@@ -3113,10 +3113,10 @@ struct ReportReq {
 pub fn report_body(model: &str, id: i64, reason: &str, note: &str) -> Result<Value, String> {
     let model = Model::parse(model).filter(|_| id > 0 && id < 100_000_000).ok_or("That isn't a GameBanana page.")?;
     if !REPORT_REASONS.contains(&reason) {
-        return Err("Pick what's wrong with it.".into());
+        return Err(crate::i18n::Msg::new("tools.community.pickWhatsWrongWithIt", "Pick what's wrong with it.").en().into());
     }
     if note.chars().count() > MAX_NOTE {
-        return Err(format!("Keep the note under {MAX_NOTE} characters."));
+        return Err(crate::i18n::Msg::new("tools.community.keepTheNoteUnderCharacters", "Keep the note under {{max}} characters.").arg("max", &MAX_NOTE).en());
     }
     Ok(json!({"schema": 1, "app": env!("CARGO_PKG_VERSION"), "model": model, "id": id, "reason": reason, "note": one_line(note, MAX_NOTE)}))
 }
@@ -3136,7 +3136,7 @@ async fn api_report(h: HeaderMap, Json(req): Json<ReportReq>) -> Response {
                 .timeout(Duration::from_secs(15))
                 .body(body.to_string())
                 .send()
-                .map_err(|_| fail("Couldn't reach the Loner-Strike list. Check your internet connection, or tell us in the Discord.".into()))?;
+                .map_err(|_| fail(crate::i18n::Msg::new("tools.community.couldntReachTheLonerStrike", "Couldn't reach the Loner-Strike list. Check your internet connection, or tell us in the Discord.").en().into()))?;
             let status = r.status();
             let mut out = Vec::new();
             let _ = r.take(16 << 10).read_to_end(&mut out);
@@ -3168,7 +3168,7 @@ async fn api_unlist(h: HeaderMap, Json(req): Json<UnlistReq>) -> Response {
             let fail = |m: String| Fail::new(StatusCode::OK, m);
             let ok_key = req.key.split_once(':').is_some_and(|(m, id)| matches!(m, "mod" | "spray") && id.parse::<i64>().is_ok_and(|i| i > 0));
             if !ok_key || !matches!(req.action.as_str(), "unlist" | "list") {
-                return Err(fail("That isn't one of your creations.".into()));
+                return Err(fail(crate::i18n::Msg::new("tools.community.thatIsntOneOfYour2", "That isn't one of your creations.").en().into()));
             }
             let r = crate::sys::http()
                 .post(UNLIST_URL)
@@ -3177,7 +3177,7 @@ async fn api_unlist(h: HeaderMap, Json(req): Json<UnlistReq>) -> Response {
                 .timeout(Duration::from_secs(20))
                 .body(json!({"schema": 1, "key": req.key, "action": req.action}).to_string())
                 .send()
-                .map_err(|_| fail("Couldn't reach the Loner-Strike list. Check your internet connection, or tell us in the Discord.".into()))?;
+                .map_err(|_| fail(crate::i18n::Msg::new("tools.community.couldntReachTheLonerStrike", "Couldn't reach the Loner-Strike list. Check your internet connection, or tell us in the Discord.").en().into()))?;
             let status = r.status();
             let mut out = Vec::new();
             let _ = r.take(16 << 10).read_to_end(&mut out);

@@ -177,7 +177,7 @@ pub fn checksum_ok(path: &Path, expected: &str) -> bool {
 /// says it was checked.
 pub fn install_zip(zip: &Path, dir: &Path) -> Result<(), String> {
     if !checksum_ok(zip, SDHLT_SHA256) {
-        return Err("The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.theSdhltDownloadIsntThe", "The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later.").en().into());
     }
     let parent = dir.parent().ok_or(INTERNAL)?;
     let tmp = parent.join(format!(".unpack-{}", std::process::id()));
@@ -197,12 +197,12 @@ pub fn install_zip(zip: &Path, dir: &Path) -> Result<(), String> {
     }
     let _ = std::fs::remove_dir_all(from.join("media"));
     let _ = std::fs::remove_dir_all(dir);
-    std::fs::rename(&from, dir).map_err(|e| format!("Couldn't put SDHLT in place ({e})."))?;
+    std::fs::rename(&from, dir).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntPutSdhltInPlace", "Couldn't put SDHLT in place ({{reason}}).").arg("reason", &e).en())?;
     let _ = std::fs::remove_dir_all(&tmp);
     let marker = json!({"version": SDHLT_VERSION, "sha256": SDHLT_SHA256, "from": SDHLT_URL});
-    std::fs::write(dir.join(MARKER), marker.to_string()).map_err(|e| format!("Couldn't finish installing SDHLT ({e})."))?;
+    std::fs::write(dir.join(MARKER), marker.to_string()).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntFinishInstallingSdhlt", "Couldn't finish installing SDHLT ({{reason}}).").arg("reason", &e).en())?;
     if !release_installed(dir) {
-        return Err("The SDHLT download is missing some of its programs, so it wasn't used.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.theSdhltDownloadIsMissing", "The SDHLT download is missing some of its programs, so it wasn't used.").en().into());
     }
     Ok(())
 }
@@ -426,7 +426,7 @@ pub fn layout_for(client: &crate::steam::Install, install: &Path, copy: bool) ->
     if client.kind == "crossover" {
         let wine = PathBuf::from(crate::servers::CROSSOVER_WINE);
         if !wine.is_file() {
-            return Err("CrossOver isn't installed in Applications. The compiler runs through it, like the game.".into());
+            return Err(crate::i18n::Msg::new("tools.compile.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The compiler runs through it, like the game.").en().into());
         }
         let s = client.hl.to_string_lossy().to_string();
         let i = s.find("/drive_c/").ok_or("The game isn't in a CrossOver bottle.")?;
@@ -444,7 +444,7 @@ pub fn layout_for(client: &crate::steam::Install, install: &Path, copy: bool) ->
         linux_glibc_ok()?;
         Ok(Layout { runner: Runner::Native, tools: install.join("tools"), work: compile_dir().join("work"), x64: true, threads: None })
     } else {
-        Err("Compiling maps works on Windows, and on a Mac with CrossOver.".into())
+        Err(crate::i18n::Msg::new("tools.compile.compilingMapsWorksOnWindows", "Compiling maps works on Windows, and on a Mac with CrossOver.").en().into())
     }
 }
 
@@ -456,7 +456,7 @@ fn linux_glibc_ok() -> Result<(), String> {
     if glibc_at_least(&v, 2, 29) {
         Ok(())
     } else {
-        Err(format!("The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {v}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer."))
+        Err(crate::i18n::Msg::new("tools.compile.theMapCompilerNeedsA", "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{value}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.").arg("value", &v).en())
     }
 }
 
@@ -529,7 +529,7 @@ pub struct Cordon {
 impl Cordon {
     fn check(&self) -> Result<Bounds, String> {
         let ok = (0..3).all(|i| self.min[i].is_finite() && self.max[i].is_finite() && self.min[i].abs() <= 32768.0 && self.max[i].abs() <= 32768.0 && self.max[i] - self.min[i] >= 16.0);
-        ok.then(|| Bounds { min: v3(self.min[0], self.min[1], self.min[2]), max: v3(self.max[0], self.max[1], self.max[2]) }).ok_or_else(|| "That area is too small or too far out to compile.".to_string())
+        ok.then(|| Bounds { min: v3(self.min[0], self.min[1], self.min[2]), max: v3(self.max[0], self.max[1], self.max[2]) }).ok_or_else(|| crate::i18n::Msg::new("tools.compile.thatAreaIsTooSmall", "That area is too small or too far out to compile.").en())
     }
 }
 

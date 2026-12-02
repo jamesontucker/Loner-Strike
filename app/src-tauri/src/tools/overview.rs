@@ -1287,11 +1287,11 @@ fn install(m: &MapFile, req: &InstallReq) -> Result<Value, String> {
     let ext = if req.format == Format::Tga { "tga" } else { "bmp" };
     let image_rel = format!("overviews/{}.{ext}", m.name);
     let dir = overview_dir(m);
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't make the overviews folder ({e})."))?;
+    std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntMakeTheOverviewsFolder", "Couldn't make the overviews folder ({{reason}}).").arg("reason", &e).en())?;
     let bytes = if req.format == Format::Tga { tga24(WIDTH, HEIGHT, &rgb) } else { bmp8(WIDTH, HEIGHT, &rgb) };
     let save = super::doctor::save_file;
-    let mut backed = save(&dir.join(format!("{}.{ext}", m.name)), &bytes).map_err(|e| format!("Couldn't save the picture ({e})."))?;
-    backed |= save(&dir.join(format!("{}.txt", m.name)), write_txt(&m.name, &fr, &image_rel).as_bytes()).map_err(|e| format!("Couldn't save the overview file ({e})."))?;
+    let mut backed = save(&dir.join(format!("{}.{ext}", m.name)), &bytes).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveThePicture", "Couldn't save the picture ({{reason}}).").arg("reason", &e).en())?;
+    backed |= save(&dir.join(format!("{}.txt", m.name)), write_txt(&m.name, &fr, &image_rel).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveTheOverviewFile", "Couldn't save the overview file ({{reason}}).").arg("reason", &e).en())?;
     let mut msg = format!("Installed. Spectators see it in overview mode the next time {} loads.", m.name);
     if backed {
         msg.push_str(" The old files are kept next to them as .bak.");
@@ -1314,14 +1314,14 @@ fn restore(m: &MapFile) -> Result<Value, String> {
         let file = dir.join(format!("{}.{ext}", m.name));
         let bak = dir.join(format!("{}.{ext}.bak", m.name));
         if bak.is_file() {
-            crate::sys::rename_over(&bak, &file).map_err(|e| format!("Couldn't put {}.{ext} back ({e}).", m.name))?;
+            crate::sys::rename_over(&bak, &file).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntPutBack", "Couldn't put {{name}}.{{ext}} back ({{reason}}).").arg("name", &m.name).arg("ext", &ext).arg("reason", &e).en())?;
             put_back += 1;
         }
     }
     if put_back == 0 {
-        return Err("There's no older overview to put back.".into());
+        return Err(crate::i18n::Msg::new("tools.overview.theresNoOlderOverviewTo", "There's no older overview to put back.").en().into());
     }
-    Ok(json!({"ok": true, "message": "Put the old overview back."}))
+    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.overview.putTheOldOverviewBack", "Put the old overview back.").en()}))
 }
 
 // ---- routes -----------------------------------------------------------------------------

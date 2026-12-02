@@ -326,7 +326,7 @@ fn bots_json(m: &MapFile) -> (Value, Value, usize) {
             }
             _ => {
                 problems += 1;
-                json!({"exists": true, "error": "It isn't a map knowledge file the bots can read."})
+                json!({"exists": true, "error": crate::i18n::Msg::new("tools.doctor.itIsntAMapKnowledge", "It isn't a map knowledge file the bots can read.").en()})
             }
         },
     };
@@ -436,7 +436,7 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
         return Err(format!("{} came with the game, so it needs no download list.", m.name));
     }
     let f = Finder::default();
-    let (ents, _) = read_map_parts(&m.bsp).map_err(|e| format!("The map file can't be read: {e}"))?;
+    let (ents, _) = read_map_parts(&m.bsp).map_err(|e| crate::i18n::Msg::new("tools.doctor.theMapFileCantBe", "The map file can't be read: {{reason}}").arg("reason", &e).en())?;
     let files = file_checks(&f, &m.hl, &m.game, &m.name, &ents);
     let wanted = res_wanted(&files);
     let path = game_path(&m.hl, &m.game);
@@ -446,7 +446,7 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
     let dropped = old.as_deref().map(mapcopy::res_files).unwrap_or_default().len() - keep.len();
     let text = res_text(&m.name, &wanted, &keep);
     let listed = mapcopy::res_files(&text).len();
-    let backed = save_file(&dest, text.as_bytes()).map_err(|e| format!("The file couldn't be saved in the maps folder ({e})."))?;
+    let backed = save_file(&dest, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.doctor.theFileCouldntBeSaved", "The file couldn't be saved in the maps folder ({{reason}}).").arg("reason", &e).en())?;
     let mut msg = if listed == 0 {
         format!("Saved {}.res. The map only uses files every player has, so the list is empty.", m.name)
     } else {
@@ -486,19 +486,19 @@ pub fn copy_files(m: &MapFile, asked: &[String]) -> Result<Value, String> {
             continue;
         }
         if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make a folder for {rel} ({e})."))?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntMakeAFolderFor", "Couldn't make a folder for {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         }
         // [Caps] a map's own files (the biggest WAD in the game is 38 MB; the parsers stop at 256 MB)
-        let bytes = crate::caps::read_file(&src, &rel, crate::goldsrc::MAX_WAD).map_err(|e| format!("Couldn't copy {rel}: {e}"))?;
-        save_file(&dest, &bytes).map_err(|e| format!("Couldn't save {rel} ({e})."))?;
+        let bytes = crate::caps::read_file(&src, &rel, crate::goldsrc::MAX_WAD).map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntCopy", "Couldn't copy {{path}}: {{reason}}").arg("path", &rel).arg("reason", &e).en())?;
+        save_file(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("remote.couldntSave", "Couldn't save {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         copied.push(rel);
     }
     if copied.is_empty() {
-        return Err("Nothing needed copying: those files are where the game looks already, or aren't on this computer.".into());
+        return Err(crate::i18n::Msg::new("tools.doctor.nothingNeededCopyingThoseFiles", "Nothing needed copying: those files are where the game looks already, or aren't on this computer.").en().into());
     }
     let n = copied.len();
     Ok(json!({"ok": true, "copied": copied, "skipped": skipped,
-              "message": format!("Copied {n} file{} into {}.", if n == 1 { "" } else { "s" }, m.game)}))
+              "message": crate::i18n::Msg::new("tools.doctor.copiedFileInto", "Copied {{count}} file{{value}} into {{game}}.").arg("count", &n).arg("value", &(if n == 1 { "" } else { "s" })).arg("game", &m.game).en()}))
 }
 
 // ---- routes -----------------------------------------------------------------------------
