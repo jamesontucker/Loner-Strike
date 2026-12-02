@@ -257,3 +257,18 @@ ones that changed the most).
 - Sims (12 bots, 15 min, navs 20261202c): glacial_facility_dp 2/3, glacial_facility_1_dp 1/4 (a real escape, no
   rescue), keep_surviving 0/4 (the vents button pressed 3 times, the end set off once, nobody in the escape room
   when it went), blackmesa 0/6.
+
+## Round 7: hits
+
+- ZE humans' shooting traced (bot_ls_trace `zpdbg h`, as the Zombie Plague holdouts'): with a zombie in view within
+  500 they were engaged 98% of the time but had the trigger down only 35-48%. Why not: reloading (the biggest
+  share, the "no fire" code 6), then the fire-rate gate and aim off the body. Hit rate 14-17% whatever the speed
+  (standing 17%, walking 17%, running 15%): moving isn't what costs hits. Fights are at 400-800 units; the aim was
+  2-4 degrees off the zombie's middle, bullets high (recoil climbing: ZP humans hold the trigger to 1100 units).
+- ZE humans now fire bursts past 350 units (ls-ze2 `bd18c73`): hits 16% -> 26% on glacial, 14% -> 20% on blackmesa.
+- Unlimited clip (`zp_human_unlimited_ammo 2`, a config choice) tested: reloads gone, glacial 1/4, blackmesa 0/5 -
+  no better than the reloads; not changed.
+- Sims (v44, 15 min): glacial_facility_dp 2/4, glacial_facility_1_dp 2/6, keep_surviving 0/4 (the vents opened 2
+  times; the end went off twice but no human was in the escape room - once with the last human across the map: a
+  zombie walked into the end trigger), blackmesa 0/6.
+- Wins so far on glacial_dp across this round's builds: 2/3, 1/3, 2/4; glacial_1: 1/4, 2/6.
