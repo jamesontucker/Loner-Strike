@@ -308,3 +308,38 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | across / down (texture) | yatay / dikey | shift = kaydır, fit = sığdır, justify = yasla |
 | orbit / pan / fly | yörüngede dön / kaydır / uç | scroll = tekerlek |
 | render modes | Texture'lı, Düz, Tel kafes, Çarpışma | |
+
+## Game Mode Studio and Tools (added with studio/tools/toolsCommon/panels/viewer)
+
+| English | Turkish | Notes |
+|---|---|---|
+| node / pin | node / pin | node'u, pin'ler |
+| wire | kablo | "Kabloyu kopar" (break the wire); link = bağlantı |
+| flow | akış | flow pins = akış pin'leri |
+| event / Custom Event / Event Graph | event / Custom Event / Event Graph | event'ler; "event grafiği" in sentences |
+| Function / Pure Function / Macro | fonksiyon (Fonksiyon in labels) / Pure Fonksiyon / makro (Makro) | as Turkish UE users say |
+| variable / local variable | değişken / yerel değişken | Promote to Variable = Değişkene dönüştür |
+| struct, enum, array, map (collection) | struct, enum, array, map | typePicker "Array:", "Map:" |
+| snippet / reroute point / breakpoint | snippet / reroute noktası / breakpoint | |
+| comment (box) / bookmark / minimap | yorum / yer imi / mini harita | |
+| canvas | kanvas | |
+| My mode (panel) / Your modes | Modum / Modların | Details = Detaylar |
+| Make it mine | Kendime al | |
+| Quick check / Full check | Hızlı kontrol / Tam kontrol | |
+| Test run | Deneme turu | automatic run on a hidden server, distinct from Playtest (Test et) |
+| debugger / debugging | debugger / debug | Stop debugging = Debug'ı durdur |
+| track / key (Timeline) / tangent | track / key / tanjant | keyframe kept |
+| map marker / map advice | harita işareti / harita önerisi | |
+| Context Sensitive | Bağlama duyarlı | |
+| Tool names | Harita editörü, Harita doktoru, Harita simülatörü, Nav düzeltici, Callout'lar, Radar yapıcı, Nişangâh ve config, Bot insanları, Spray yapıcı, Harita görüntüleyici, Replay, Demolar, Texture ve modeller, Topluluk | Studio names kept |
+| crosshair | nişangâh | |
+| recording (Replay) | kayıt | |
+| History & restore / version | Geçmiş ve geri yükleme / sürüm | |
+| focus mode | odak modu; button "Odak" | |
+| frame (camera verb) / frame (sprite) | odakla / kare | |
+| hint (map hints) | ipucu | camp/sniper spot = kamp/sniper noktası, hold point = tutma noktası, avoid zone = kaçınma bölgesi, preferred route = tercih edilen rota |
+| layers / heat map / cover / wallbang | katmanlar / ısı haritası / siper / wallbang | |
+| orbit / fly / top-down (camera) | Yörünge / Uç / Kuşbakışı | |
+| units (game) | birim | |
+| see-through / clear (color) | saydam | |
+| click (in key combos) | tık | "B + tık", "Shift+tık" |
