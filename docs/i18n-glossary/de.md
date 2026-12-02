@@ -468,3 +468,61 @@ Mausrad hoch/runter, Ziffernblock.
 | vote kick / vote ban | Vote-Kick / Vote-Ban | |
 | race place | `%d.` (RC_PLACE) | |
 | seconds in values | „5 s“, „0,5 s“; minutes „10 Min.“ | |
+
+## Studio node titles (studio/nodes.json)
+
+Node titles are translated and short (they sit in the node header and the add-node list).
+
+- **Events** (something happened): noun + participle: „Runde gestartet“, „Spieler getötet“,
+  „Bombe gelegt“, „Welle geschafft“, „Perk gekauft“.
+- **Actions**: object + infinitive, like German buttons: „Waffe geben“, „Leben setzen“,
+  „Runde beenden“, „Kreatur spawnen“, „Map wechseln“. Set X = „X setzen“, Get X = „X lesen“
+  („Variable lesen“, „Einstellung lesen“, „Transform lesen“, „Entity-Transform lesen“).
+- **Getters** „X Of“ = „X von“ („Leben von“, „Team von“, „Geld von“); plain values stay nouns
+  („Rundenzeit“, „Schwerkraft“, „Spieleranzahl“). World getter/setter pairs: „Kaufzeit“ /
+  „Kaufzeit setzen“.
+- **Checks** Is/Has = „Ist …“ / „Hat …“ („Ist Bot“, „Ist im Team“, „Hat Perk“, „Ist gültig“);
+  natural verbs where shorter („Lebt“, „Liegt am Boden“).
+- Blueprint flow nodes: Branch „Verzweigung“, Sequence „Sequenz“, Delay „Verzögerung“,
+  Repeat „Wiederholen“, For Each Player „Für jeden Spieler“, For Each Entity „Für jede Entity“,
+  For Each Creature „Für jede Kreatur“, For Each (Arrays) „Für jedes“, Select „Auswählen“,
+  Compare „Vergleichen“, Math „Rechnen“, And / Or „Und / Oder“, Not „Nicht“.
+- In help text, node titles and pin/setting names go in „…“ with their German wording
+  („dafür gibt es „Für jeden Spieler““).
+- Titles from later parts already used in part 1's help text (use these): Is Valid „Ist
+  gültig“, Get Transform „Transform lesen“, Get Entity Transform „Entity-Transform lesen“,
+  Player About To Be Hurt „Spieler wird gleich verletzt“, Switch To Weapon „Zu Waffe
+  wechseln“, Remove Weapon „Waffe entfernen“, Players In Radius „Spieler im Radius“,
+  Entities In Radius „Entities im Radius“, Find Entities „Entities finden“, Play Sound 2D
+  „Sound 2D abspielen“, Kill Feed Line „Killfeed-Zeile“, Make Color „Farbe erstellen“,
+  Color (node) „Farbe“.
+
+| Pin / label | German |
+|---|---|
+| (pin type) Flow / Yes/No / Number / Vector / Anything / Color | Ablauf / Ja/Nein / Zahl / Vektor / Beliebig / Farbe |
+| Then | Dann |
+| True / False | Ja / Nein („Ja wird zu Nein“) |
+| Each (loop body, Repeat tick) | Jedes Mal |
+| Break / Index / Done / Result / In | Abbrechen / Index / Fertig / Ergebnis / Eingabe |
+| Condition / Value / Who / Only these | Bedingung / Wert / Wer / Nur diese |
+| Found / None (pick random) | Gefunden / Keiner |
+| Spawned / Failed / Success / Moved / Failure reason | Gespawnt / Fehlgeschlagen / Erfolg / Verschoben / Fehlergrund |
+| At entity / At position / Local offset / Rotation offset | An Entity / An Position / Lokaler Versatz / Rotationsversatz |
+| Face the way At entity faces | Ausrichtung der Entity übernehmen |
+| Velocity / Speed / Scale | Geschwindigkeit / Tempo / Skalierung |
+| Health / Armor / Damage / Attacker / Victim | Leben / Rüstung / Schaden / Angreifer / Opfer |
+| Hit Position / Direction | Trefferposition / Richtung |
+| knocked down / downed / bleed out / get up | niedergeschlagen / am Boden / verbluten / aufstehen |
+| turret / round table / tier | Geschütz / Rundentabelle / Stufe |
+| interactable | interaktives Objekt |
+
+Stock help phrases: „Führt diesen Node aus.“ (exec in), „Geht weiter, wenn er fertig ist.“
+(then), „Leer lassen, um die Einstellung zu nutzen.“, „Braucht eine Verbindung.“, „Eine
+Verbindung in den gleichnamigen Pin hat Vorrang.“, „Wähle: a, b, c.“, „Eine Zahl von 0 bis
+100.“ (decimal comma: 0,1), „X: eine Entity (ein Ding in der Map).“, „X: ja oder nein.“,
+„An oder aus.“. Examples: „Wenn eine Runde startet, läuft „T“.“ / „… wird „T“ gelesen und in
+die Server-Konsole geschrieben.“ / „„T“ schreibt, was er liefert, in die Server-Konsole.“ /
+„Wenn ein Spieler spawnt, …“ / „…, und sein Ergebnis wird ausgegeben.“
+
+Part 1 = pinTypes + the first 221 nodes (event~round_started … world~set_footsteps); part 2
+starts at world~all_talk.
