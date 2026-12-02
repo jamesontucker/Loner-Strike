@@ -132,8 +132,8 @@ function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpd
   if (s.update_queued) return <p className="muted small-note" role="status">{tr("servers:updateNote.updatesWaitingTheirTurnAnother")}</p>;
   const parts = s.outdated ?? [];
   if (!parts.length || s.state === "setting-up" || s.state === "failed") return null;
-  const names = parts.map((p) => (p === "core" ? "plugins" : p === "foundation" ? tr("servers:updateNote.botBrain") : "mods"));
-  const what = [...new Set(names)].join(", ");
+  const names = parts.map((p) => (p === "core" ? tr("servers:updateNote.part.core") : p === "foundation" ? tr("servers:updateNote.botBrain") : tr("servers:updateNote.part.mods")));
+  const what = [...new Set(names)].join(tr("common:listSep"));
   return (
     <div className="row between update-note">
       <span className="muted small-note">
@@ -156,8 +156,8 @@ function useApplyUpdates(onChanged: () => void) {
   return (s: ServerInfo) => run(`${s.id}:apply-updates`, async () => {
     let r = await apply(s.id, {});
     if (r.ok === false) {
-      const who = r.people == null ? tr("servers:useApplyUpdates.lonerStrikeCantTellWhos") : r.people === 1 ? tr("servers:useApplyUpdates.onePerson") : tr("servers:useApplyUpdates.people", { count: r.people });
-      if (!(await ask(tr("servers:useApplyUpdates.playingOnUpdateItNow", { who, name: s.name }), { ok: tr("servers:useApplyUpdates.updateNow"), danger: true }))) return;
+      const question = r.people == null ? tr("servers:useApplyUpdates.playingUnknown", { name: s.name }) : tr("servers:useApplyUpdates.playing", { count: r.people, name: s.name });
+      if (!(await ask(question, { ok: tr("servers:useApplyUpdates.updateNow"), danger: true }))) return;
       r = await apply(s.id, { force: true });
     }
     if (r.error) return toast(serverText({ ...r }), true);
@@ -796,7 +796,7 @@ export function ServerPage(props: {
       {role && (
         <div className="banner" role="status">
           <div>
-            <p>{tr("servers:serverPage.youre")} {role === "admin" ? tr("servers:serverPage.anAdmin") : tr("servers:serverPage.aModerator")} {tr("servers:serverPage.onThisSharedServerWhat")}</p>
+            <p>{role === "admin" ? tr("servers:serverPage.youreAdminShared") : tr("servers:serverPage.youreModeratorShared")}</p>
             <details className="role-can">
               <summary>{tr("servers:serverPage.whatYouCanDo")}</summary>
               <ul className="plain-list">
@@ -860,7 +860,7 @@ export function ServerPage(props: {
             <div className="panel">
               <h3>{TABS().find((t) => t.id === tab)!.label}</h3>
               <p className="muted">
-                {lockedFor(tab) === tr("servers:lockedFor.ownerOnly") ? tr("servers:serverPage.onlyTheServersOwnerUses") : tr("servers:serverPage.onlyTheServersOwnerAnd")} {tr("servers:serverPage.youre")} {role === "admin" ? tr("servers:serverPage.anAdmin") : tr("servers:serverPage.aModerator")} {tr("servers:serverPage.here")}
+                {lockedFor(tab) === tr("servers:lockedFor.ownerOnly") ? tr("servers:serverPage.onlyTheServersOwnerUses") : tr("servers:serverPage.onlyTheServersOwnerAnd")} {role === "admin" ? tr("servers:serverPage.youreAdminHere") : tr("servers:serverPage.youreModeratorHere")}
               </p>
               {role && (
                 <>
@@ -1065,7 +1065,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
         </label>
         {!sharedRole && (
           <p className="muted small-note">
-            {VISIBILITY().find((v) => v.id === server.visibility)?.name}{server.password ? tr("servers:serverDetails.withAJoinPassword") : ""}<Trans t={tr} k="servers:serverDetails.changeItThePasswordAnd" components={{ TabLink: <TabLink tab="join">{""}</TabLink> }} />
+            <Trans t={tr} k={server.password ? "servers:serverDetails.visibilityPasswordChange" : "servers:serverDetails.visibilityChange"} vars={{ visibility: VISIBILITY().find((v) => v.id === server.visibility)?.name ?? "" }} components={{ TabLink: <TabLink tab="join">{""}</TabLink> }} />
           </p>
         )}
         <div className="row">
@@ -1498,11 +1498,11 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
   return (
     <div className="panel">
       <h3>{tr("servers:maintenance.repairOrRemove")}</h3>
-      {server.updating ? <p className="muted">{tr("servers:maintenance.itsLonerStrikeUpdatesAre")}</p> : running && (server.host || server.loner) && <p className="muted">{tr("servers:maintenance.stopTheServerFirstTo")} {server.host ? "rebuild" : "reinstall"} {tr("servers:maintenance.it")}</p>}
+      {server.updating ? <p className="muted">{tr("servers:maintenance.itsLonerStrikeUpdatesAre")}</p> : running && (server.host || server.loner) && <p className="muted">{server.host ? tr("servers:maintenance.stopToRebuild") : tr("servers:maintenance.stopToReinstall")}</p>}
       <ul className="upkeep">
         {server.loner && !server.host && (
           <li>
-            <div><b>{tr("servers:maintenance.reinstallLonerStrikeAndIts")}</b><p className="muted">{tr("servers:maintenance.reinstallsMetamodPAmxMod")}{installed.length > 2 ? tr("servers:maintenance.extraModes", { count: installed.length - 2 }) : tr("servers:maintenance.andTheBuiltInModes")}{tr("servers:maintenance.fixesAServerThatWont")}</p></div>
+            <div><b>{tr("servers:maintenance.reinstallLonerStrikeAndIts")}</b><p className="muted">{installed.length > 2 ? tr("servers:maintenance.reinstallsExtra", { count: installed.length - 2 }) : tr("servers:maintenance.reinstallsBuiltIn")}</p></div>
             <BusyButton className="btn" busy={busy("reinstall")} disabled={running || !!server.updating} label={tr("servers:maintenance.reinstall")} busyLabel={tr("servers:maintenance.reinstalling")} onClick={rebuild} />
           </li>
         )}

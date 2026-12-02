@@ -117,7 +117,7 @@ export function HostingGuide() {
           {tr("hostingGuide:hostingGuide.serversOnALinuxMachine")}
         </p>
         <p className="muted measure">
-          {tr("hostingGuide:hostingGuide.theAppOpensThePorts")}<code>0.0.0.0/0</code>{tr("hostingGuide:hostingGuide.leaveSshTcp22Open")}
+          <Trans t={tr} k="hostingGuide:hostingGuide.openPortsRule" components={{ code: <code /> }} />
         </p>
       </div>
 

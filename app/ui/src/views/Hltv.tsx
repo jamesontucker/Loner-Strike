@@ -376,7 +376,7 @@ function Addresses({ st }: { st: Status }) {
       )}
       {!st.addresses.network && !st.addresses.computer && <p className="muted small-note">{tr("hltv:addresses.theAddressIsntKnownYet")}</p>}
       {st.visibility !== "lan" && (
-        <p className="muted small-note">{tr("hltv:addresses.peopleOutsideYourNetworkUse")} {st.addresses.internet ? tr("hltv:addresses.theInternetAddressAbove") : tr("hltv:addresses.yourInternetAddressWithPort", { port })}{tr("hltv:addresses.openUdpPortOnYour", { port })}</p>
+        <p className="muted small-note">{st.addresses.internet ? tr("hltv:addresses.outsideUseInternet", { port }) : tr("hltv:addresses.outsideUsePort", { port })}</p>
       )}
     </div>
   );

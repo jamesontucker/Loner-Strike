@@ -28,8 +28,7 @@ provider, make an SSH key, create the machine, open ports, add it in Loner-Strik
   language writes them differently).
 - `<code>`, `<code2>` ... `<code5>`: inline code (commands, user names, paths): keep the content as is,
   translate around them. `<b>` marks the bold lead-in of a bullet ("Your SSH key.").
-- `hostingGuide.theAppOpensThePorts` + `0.0.0.0/0` + `hostingGuide.leaveSshTcp22Open`: one sentence
-  around a code value; the second part starts with ").".
+- `hostingGuide.openPortsRule`: `<code>0.0.0.0/0</code>` is a value to type; keep it as is.
 - `hostingGuide.user`: "· user {{user}}" after a provider name (default SSH user).
 - `hostingGuide.pickANameTheGame`, `whoCanJoinListedOn`, `newServerAndPickA`: quote the app's own
   buttons and options ("New server", "My game", "Start fresh", "Listed on Steam", "Anyone with the address"):

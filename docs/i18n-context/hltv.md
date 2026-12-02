@@ -26,8 +26,7 @@ match live with a delay without taking a player slot, and it can record every ma
 - `hltv.thisServersFolderDoesntHave2`: `<TabLink>` is a link to the Health tab (translate its text the same as the tab).
 - `hltv.turningOnHltv` etc.: busy toasts, `{{name}}` is the server name.
 - `addresses.fromTheInternet/fromThisNetwork/fromThisComputer`: labels next to a `connect` address.
-- `addresses.peopleOutsideYourNetworkUse` + `theInternetAddressAbove` or `yourInternetAddressWithPort` +
-  `openUdpPortOnYour`: one sentence in three pieces; the last starts with ". ".
+- `addresses.outsideUseInternet` / `outsideUsePort`: `{{port}}` the HLTV port number.
 - `demos.isInYourGamesFolder`: `{{name}}` demo file, `{{game}}` game folder, `{{cmd}}` the console command.
 - `demos.recordingNow`: " · recording now" appended to a demo's size and date.
 - `demos.show` = show the file in the file manager; `demos.download` = download it from the server.

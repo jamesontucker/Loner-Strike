@@ -40,7 +40,7 @@ const STARTER = ["fuck", "fucking", "shit", "bitch", "cunt", "asshole", "bastard
 
 type Tab = "stats" | "matches" | "chat" | "reports" | "mod" | "bans" | "history";
 const MOD_TABS = (): [Tab, string][] => ([["reports", tr("moderation:modTabs.reports")], ["chat", tr("moderation:modTabs.chatLog")], ["mod", tr("moderation:modTabs.mutesFilter")], ["bans", tr("moderation:modTabs.bans")], ["history", tr("moderation:modTabs.playerHistory")]]);
-const STAT_TABS = (): [Tab, string][] => ([["stats", tr("moderation:statsTab.statsRanks")], ["matches", "5v5 matches"]]);
+const STAT_TABS = (): [Tab, string][] => ([["stats", tr("moderation:statsTab.statsRanks")], ["matches", tr("moderation:statsTab.matches")]]);
 /** Which part of the page: a server's Moderation or Stats tab, or both (your own game). */
 export type CommunityPart = "moderation" | "stats" | "all";
 const HEAD = (): Record<CommunityPart, [string, string]> => ({

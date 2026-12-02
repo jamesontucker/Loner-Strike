@@ -28,7 +28,6 @@
     "visitCounterAddress": "Visit counter address",
     "fastDownloads": "Fast downloads",
     "pasteTheStatusPageAddress": "Paste the status page address where your site asks for it.",
-    "theCounterAddressGoesWhere": " The counter address goes where it asks for a visit counter.",
     "checkedFromThisComputerEvery": "Checked from this computer every 15 seconds.",
     "turnOff": "Turn off",
     "settings": "Settings",
@@ -47,9 +46,6 @@
     "cloudflareTunnel": "Cloudflare Tunnel",
     "cloudflareCarriesTheAddressTo": "Cloudflare carries the address to the server through a tunnel, so no ports are opened.",
     "theServerAnswersOnIts": "The server answers on its own, with a free HTTPS certificate. Opens TCP ports 80 and 443.",
-    "addADnsRecordFor": "Add a DNS record for {{domain}}: type A, pointing at",
-    "withCloudflareUseTheGrey": ". With Cloudflare, use the gray cloud (DNS only), or the orange cloud with SSL/TLS mode set to Full.",
-    "theServersIpAddress": "the server's IP address",
     "theAppOpensTcp80": "The app opens TCP 80 and 443 on the machine. If your provider has its own firewall (Hetzner's Cloud Firewall, for example), allow TCP 80 and 443 there too. Caddy gets the certificate by itself once the name points at the server.",
     "usingTheCloudflareTunnelAlready": "Using the Cloudflare Tunnel already on this machine.",
     "inCloudflareTheTunnelsPublic": "In Cloudflare, the tunnel's public hostname {{domain}} should point at",
@@ -83,7 +79,10 @@
     "running": "Running",
     "off": "Off",
     "turningOffBusy": "Turning off…",
-    "settingUpInstallsService": "Setting up can take a minute or two the first time, while it installs the service."
+    "settingUpInstallsService": "Setting up can take a minute or two the first time, while it installs the service.",
+    "dnsRecordAt": "Add a DNS record for {{domain}}: type A, pointing at {{ip}}. With Cloudflare, use the gray cloud (DNS only), or the orange cloud with SSL/TLS mode set to Full.",
+    "dnsRecordAtServer": "Add a DNS record for {{domain}}: type A, pointing at the server's IP address. With Cloudflare, use the gray cloud (DNS only), or the orange cloud with SSL/TLS mode set to Full.",
+    "pasteStatusAndCounter": "Paste the status page address where your site asks for it. The counter address goes where it asks for a visit counter."
   },
   "hookField": {
     "removedWhenYouSave": "Removed when you save",

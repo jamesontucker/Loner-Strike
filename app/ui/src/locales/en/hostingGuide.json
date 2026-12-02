@@ -30,8 +30,6 @@
     "user": "· user {{user}}",
     "n4OpenUdp2701527020": "4. Open UDP 27015-27020",
     "serversOnALinuxMachine": "Servers on a Linux machine use UDP 27015 to 27019 (one port each) and 27020 for HLTV. (Servers on this computer use 27016 and up instead, since your own game has 27015.)",
-    "theAppOpensThePorts": "The app opens the ports in the machine's own firewall during setup. It can't reach your provider's firewall (security list, security group, firewall group), so add an inbound rule there: protocol UDP, ports 27015-27020, source anywhere (",
-    "leaveSshTcp22Open": "). Leave SSH (TCP 22) open; the app uses it for everything else.",
     "n5AddItHere": "5. Add it here",
     "newServerAndPickA": "New server, and pick A Linux server (VPS).",
     "addressThePublicIpUser": "Address: the public IP. User: <code>ubuntu</code> or <code2>root</code2>.",
@@ -57,7 +55,8 @@
     "removingIt": "Removing it",
     "deleteTheServerHereThat": "Delete the server here; that stops the service and removes its folder on the machine. Then delete the machine at your provider so it stops costing money.",
     "theFullGuideIsOn": "The full guide is on ",
-    "github": "GitHub"
+    "github": "GitHub",
+    "openPortsRule": "The app opens the ports in the machine's own firewall during setup. It can't reach your provider's firewall (security list, security group, firewall group), so add an inbound rule there: protocol UDP, ports 27015-27020, source anywhere (<code>0.0.0.0/0</code>). Leave SSH (TCP 22) open; the app uses it for everything else."
   },
   "providers": {
     "shapeAmdVmStandardE2": "Shape: AMD, VM.Standard.E2.1.Micro for the free tier, not Ampere. If the instance has no public IP, add an ephemeral public IP on its VNIC (Attached VNICs, IPv4 addresses, edit). Firewall: the subnet's security list. \"Out of capacity\" means no free machines there right now: try another availability domain, another shape, or later.",

@@ -48,20 +48,10 @@ reader is an Admin or Moderator there.
   (labels); `visibility.onlyPeopleOn...` etc. are their one-line explanations.
 - `servers.on` / `servers.at` / `servers.port`: pieces on the card's info line after the game name,
   separated by " · ": "on {{serverHost}}" (machine), "at {{serverAddress}}" (public address), "port 27016".
-- `useApplyUpdates.playingOnUpdateItNow`: `{{who}}` is one of `onePerson` ("1 person is"),
-  `people` ("{{count}} people are") or `lonerStrikeCantTellWhos` ("Loner-Strike can't tell who's").
-  The verb sits inside `{{who}}`; translate the three so they complete "{{who}} playing on {{name}}".
-- `updateNote.updatesWaiting`: `{{what}}` is a list such as "plugins and bot brain" (`updateNote.botBrain`
-  is that list item; "plugins"/"mods" are still English there).
-- `serverPage.youre` + `anAdmin`/`aModerator` + `onThisSharedServerWhat`: one sentence built from
-  three keys ("You're" "an Admin" "on this shared server..."). Keep the order workable or keep each
-  part a complete phrase.
-- `maintenance.stopTheServerFirstTo` + "rebuild"/"reinstall" (still English in code) + `maintenance.it`:
-  one sentence "Stop the server first to rebuild it." Known limitation.
-- `maintenance.reinstallsMetamodPAmxMod` + optional `andTheBuiltInModes` / `extraModes_*` +
-  `fixesAServerThatWont`: one sentence assembled in order; each piece starts with a space or ".".
-- `serverDetails.withAJoinPassword` (", with a join password") follows a visibility name;
-  `changeItThePasswordAnd` starts with ". " and continues that sentence.
+- `useApplyUpdates.playing_*` / `playingUnknown`: asked before updating a server people are on; `{{name}}` the server.
+- `updateNote.updatesWaiting`: `{{what}}` is a list of `updateNote.part.*` / `updateNote.botBrain` (lowercase list items).
+- `maintenance.reinstallsExtra_*` / `reinstallsBuiltIn`: what reinstalling does, with the extra modes on the server or only the built-in ones.
+- `serverDetails.visibilityChange` / `visibilityPasswordChange`: `{{visibility}}` is the server's visibility name (`<TabLink>` opens that tab).
 - Labels with `<span>…</span>` (e.g. `serverDetails.keepRunningAfterIClose`, `updates.updateByItselfWhenNobodys`):
   text before the span is the switch's label, the span is the small hint under it. Plain versions
   of the same label (`...2`) are the accessible name.

@@ -213,7 +213,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
                 {saved.fastdl && st.fastdl_url && <CopyRow label={tr("webStatus:webStatus.fastDownloads")} value={st.fastdl_url} />}
                 {saved.origins.length > 0 && (
                   <p className="muted small-note">
-                    {tr("webStatus:webStatus.pasteTheStatusPageAddress")}{st.visit_url ? tr("webStatus:webStatus.theCounterAddressGoesWhere") : ""}
+                    {st.visit_url ? tr("webStatus:webStatus.pasteStatusAndCounter") : tr("webStatus:webStatus.pasteTheStatusPageAddress")}
                   </p>
                 )}
               </div>
@@ -268,7 +268,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
           {!hasAddress ? null : !tunnel ? (
             <div className="hltv-addresses">
               <p className="muted small-note">
-                {tr("webStatus:webStatus.addADnsRecordFor", { domain })} {st.host ?? tr("webStatus:webStatus.theServersIpAddress")}{tr("webStatus:webStatus.withCloudflareUseTheGrey")}
+                {st.host ? tr("webStatus:webStatus.dnsRecordAt", { domain, ip: st.host }) : tr("webStatus:webStatus.dnsRecordAtServer", { domain })}
               </p>
               <p className="muted small-note">
                 {tr("webStatus:webStatus.theAppOpensTcp80")}

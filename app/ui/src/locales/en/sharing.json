@@ -51,24 +51,22 @@
     "inCloudflareAddASecond": "In Cloudflare, add a second published application to the tunnel:",
     "copy": "Copy",
     "copied": "{{what}} copied",
-    "thenDragItAboveThe": "Then drag it above the",
-    "routeWithoutAPathCloudflare": "route without a path: Cloudflare uses the first route that matches.",
     "hostname": "Hostname",
     "theServersAddress": "the server's address",
-    "path": "Path"
+    "path": "Path",
+    "dragAbove": "Then drag it above the {{host}} route without a path: Cloudflare uses the first route that matches."
   },
   "serverReach": {
     "helpersConnectToTheServer": "Helpers connect to the server itself, so this computer can be off. That needs an address on a domain you own: enter one in this server's Website, downloads & Discord tab.",
     "setUpAnAddress": "Set up an address",
-    "helpersConnectToTheServer2": "Helpers connect to the server itself at",
-    "soThisComputerCanBe": ", so this computer can be off. ",
     "reachable": "Reachable",
     "notReachableYet": "Not reachable yet",
-    "helpersAppsCantReachIt": "Helpers' apps can't reach it there yet",
-    "checkTheWebsiteDownloadsDiscord": ". Check the Website, downloads & Discord tab, then open this tab again.",
     "openWebsiteDownloadsDiscord": "Open Website, downloads & Discord",
     "theCloudflareRouteItUses": "The Cloudflare route it uses",
-    "onlyInvitePeopleYouTrust": "Only invite people you trust."
+    "onlyInvitePeopleYouTrust": "Only invite people you trust.",
+    "helpersConnectAt": "Helpers connect to the server itself at <code>{{url}}</code>, so this computer can be off.",
+    "cantReach": "Helpers' apps can't reach it there yet. Check the Website, downloads & Discord tab, then open this tab again.",
+    "cantReachWhy": "Helpers' apps can't reach it there yet ({{error}}). Check the Website, downloads & Discord tab, then open this tab again."
   },
   "shareControl": {
     "addAtLeastOneAddress": "Add at least one address friends reach this computer at.",
@@ -106,11 +104,11 @@
     "sharedControl2": "shared control",
     "tellMeWhenHelpersStart": "Tell me when helpers start, stop or restart it, or change downloads",
     "nobodyYetInviteSomeoneBelow": "Nobody yet. Invite someone below.",
-    "added": "added {{date}} ·",
+    "added": "added {{date}}",
     "lastHere": "last here {{ago}}",
     "hasntConnectedYet": "hasn't connected yet",
-    "invitedByAnAdmin": " · invited by an Admin",
-    "connectsThroughThisComputer": " · connects through this computer",
+    "invitedByAnAdmin": "invited by an Admin",
+    "connectsThroughThisComputer": "connects through this computer",
     "admin": "Admin",
     "moderator": "Moderator",
     "remove": "Remove",
@@ -160,18 +158,15 @@
     "whatTheOwnerSeesIn": "What the owner sees in their list of people, and next to what you change.",
     "likeYourSteamName": "Like your Steam name",
     "whatYoullBeAbleTo": "What you'll be able to do",
-    "youllJoin": "You'll join",
-    "as": "as",
-    "youllBeAbleTo": ". You'll be able to:",
-    "anAdmin": "an Admin",
-    "aModerator": "a Moderator",
     "everythingYouChangeShowsIn": "{{ownerOnlyNote}} Everything you change shows in the owner's activity log, and they can remove you any time.",
     "thatInviteLooksCutOff": "That invite looks cut off. Copy the whole thing.",
     "joining": "Joining…",
     "cancel": "Cancel",
     "inYourServersAdmin": "{{name}} is in your servers. You're an Admin there.",
     "inYourServersModerator": "{{name}} is in your servers. You're a Moderator there.",
-    "lsBusy": "LS1.…"
+    "lsBusy": "LS1.…",
+    "youllJoinAdmin": "You'll join <b>{{server}}</b> as an Admin. You'll be able to:",
+    "youllJoinModerator": "You'll join <b>{{server}}</b> as a Moderator. You'll be able to:"
   },
   "inviteModerator": {
     "inviteAModerator": "Invite a Moderator",
@@ -191,8 +186,10 @@
     "sharedBy": "Shared by {{servers}}."
   },
   "timeAgo": {
-    "minutes": "{{count}} minutes ago",
-    "hours": "{{count}} hours ago"
+    "minutes_one": "{{count}} minute ago",
+    "minutes_other": "{{count}} minutes ago",
+    "hours_one": "{{count}} hour ago",
+    "hours_other": "{{count}} hours ago"
   },
   "shareList": {
     "nowShares": "{{name}} now shares the {{label}}",
@@ -204,7 +201,9 @@
     "sharingBusy": "Sharing the {{list}}…"
   },
   "ago": {
-    "justNow": "just now"
+    "justNow": "just now",
+    "yesterday": "yesterday",
+    "never": "never"
   },
   "roleNote": {
     "settingsModesRulesAndBots": "Settings, modes, rules and bots, maps and sounds, the rotation, restarts, kicks and bans, and inviting Moderators",

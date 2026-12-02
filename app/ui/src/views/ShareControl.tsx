@@ -6,7 +6,7 @@ import { BusyButton, Info, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { openTab } from "./goto";
 import { describeRoles, previewInvite } from "./communityRoles"; // P5: community roles
 import { DocsLink } from "./DocsLink"; // P5
-import { tr, serverText } from "../i18n";
+import { tr, Trans, serverText } from "../i18n";
 
 /**
  * Shared control (control/ in the app): friends with Loner-Strike help run a server from
@@ -93,12 +93,12 @@ export function InviteBox({ invite, note }: { invite: string; note: string }) {
 
 /** "3 minutes ago", "yesterday", "12 Nov" */
 export function ago(unix: number | null | undefined) {
-  if (!unix) return "never";
+  if (!unix) return tr("sharing:ago.never");
   const s = Date.now() / 1000 - unix;
   if (s < 90) return tr("sharing:ago.justNow");
   if (s < 3600) return tr("sharing:timeAgo.minutes", { count: Math.round(s / 60) });
   if (s < 86400) return tr("sharing:timeAgo.hours", { count: Math.round(s / 3600) });
-  if (s < 172800) return "yesterday";
+  if (s < 172800) return tr("sharing:ago.yesterday");
   return new Date(unix * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
 
@@ -171,7 +171,7 @@ export function ControlRoute({ domain, port }: { domain: string; port: number })
           </div>
         ))}
       </dl>
-      <p className="muted small-note">{tr("sharing:controlRoute.thenDragItAboveThe")} {domain || "status"} {tr("sharing:controlRoute.routeWithoutAPathCloudflare")}</p>
+      <p className="muted small-note">{tr("sharing:controlRoute.dragAbove", { host: domain || "status" })}</p>
     </div>
   );
 }
@@ -192,12 +192,12 @@ function ServerReach({ c }: { c: Control }) {
   return (
     <div className="share-reach">
       <p className="muted small-note">
-        {tr("sharing:serverReach.helpersConnectToTheServer2")} <code className="mono">{c.url}</code>{tr("sharing:serverReach.soThisComputerCanBe")}
+        <Trans t={tr} k="sharing:serverReach.helpersConnectAt" vars={{ url: c.url }} components={{ code: <code className="mono" /> }} />{" "}
         {c.reachable ? <span className="live on inline">{tr("sharing:serverReach.reachable")}</span> : <span className="live inline">{tr("sharing:serverReach.notReachableYet")}</span>}
       </p>
       {!c.reachable && (
         <>
-          <p className="err-text small-note">{tr("sharing:serverReach.helpersAppsCantReachIt")}{c.reach_error ? ` (${c.reach_error})` : ""}{tr("sharing:serverReach.checkTheWebsiteDownloadsDiscord")}</p>
+          <p className="err-text small-note">{c.reach_error ? tr("sharing:serverReach.cantReachWhy", { error: c.reach_error }) : tr("sharing:serverReach.cantReach")}</p>
           <div className="row">
             <button className="btn small" onClick={() => openTab("webstatus")}>{tr("sharing:serverReach.openWebsiteDownloadsDiscord")}</button>
           </div>
@@ -375,8 +375,13 @@ export function ShareControl({ server }: { server: ServerInfo }) {
               <div>
                 <b>{m.name}</b> <span className={`tag role-${m.role}`}>{ROLE_NAME()[m.role]}</span>
                 <p className="muted small-note">
-                  {m.steam ? `${m.steam} · ` : ""}{tr("sharing:shareControl.added", { date: made(m.added) })} {m.seen ? tr("sharing:shareControl.lastHere", { ago: ago(m.seen) }) : tr("sharing:shareControl.hasntConnectedYet")}{m.invited_by && m.invited_by !== "owner" ? tr("sharing:shareControl.invitedByAnAdmin") : ""}
-                  {onServer && m.via_app ? tr("sharing:shareControl.connectsThroughThisComputer") : ""}
+                  {[
+                    m.steam ?? "",
+                    tr("sharing:shareControl.added", { date: made(m.added) }),
+                    m.seen ? tr("sharing:shareControl.lastHere", { ago: ago(m.seen) }) : tr("sharing:shareControl.hasntConnectedYet"),
+                    m.invited_by && m.invited_by !== "owner" ? tr("sharing:shareControl.invitedByAnAdmin") : "",
+                    onServer && m.via_app ? tr("sharing:shareControl.connectsThroughThisComputer") : "",
+                  ].filter(Boolean).join(" · ")}
                 </p>
               </div>
               <div className="row">
@@ -533,7 +538,7 @@ export function AddShared({ initial = "", onClose, onAdded }: { initial?: string
         {preview && (
           <div className="roles-join" aria-label={tr("sharing:addShared.whatYoullBeAbleTo")}>
             <p>
-              {tr("sharing:addShared.youllJoin")} <b>{preview.server}</b> {tr("sharing:addShared.as")} {preview.role === "admin" ? tr("sharing:addShared.anAdmin") : tr("sharing:addShared.aModerator")}{tr("sharing:addShared.youllBeAbleTo")}
+              <Trans t={tr} k={preview.role === "admin" ? "sharing:addShared.youllJoinAdmin" : "sharing:addShared.youllJoinModerator"} vars={{ server: preview.server }} components={{ b: <b /> }} />
             </p>
             <ul>
               {ROLE_CAN()[preview.role].map((c) => <li key={c}>{c}</li>)}

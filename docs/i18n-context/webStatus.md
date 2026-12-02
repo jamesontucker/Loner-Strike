@@ -25,13 +25,12 @@ their own website. Read by a host who may be new to DNS, HTTPS and Cloudflare.
 
 - `title.websiteDownloadsDiscord`: the tab name; must match servers:tabs.websiteDownloadsDiscord.
 - `webStatus.settingUp/turningOff/notAnswering/running/off`: short status badges.
-- `webStatus.addADnsRecordFor` + IP (or `theServersIpAddress`) + `withCloudflareUseTheGrey`: one sentence;
-  the second part starts with ". ".
+- `webStatus.dnsRecordAt` / `dnsRecordAtServer`: `{{domain}}` the site's address, `{{ip}}` the server's IP address.
 - `webStatus.inCloudflareTheTunnelsPublic` and `addAPublicHostnameWith`: followed by a `http://localhost:port`
   code value.
 - `webStatus.settingUpInstalls`: `{{name}}` is "cloudflared" or "Caddy" (program names). `secretShow.*` / `secretHide.*`: the eye button's label next to each secret field.
 - `webStatus.keepsAMessageInA`: `{{hookHowto}}` is the Discord webhook how-to sentence (servers:hookHowto).
-- `webStatus.theCounterAddressGoesWhere` starts with a space and follows `pasteTheStatusPageAddress`.
+- `webStatus.pasteStatusAndCounter`: `pasteTheStatusPageAddress` with the visit counter's sentence added.
 - `webStatus.playingOn` / `playingOnBots`: preview of the status line, e.g. "My server, 5 of 20 playing on de_dust2 (3 bots)".
 - `webStatus.yourAddress`: stands in for a domain not typed yet inside other sentences.
 - `webStatus.visitCounterCountsEachVisit`: label + `<span>` hint.

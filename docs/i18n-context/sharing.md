@@ -33,18 +33,16 @@ lists (admins, bans...) across several of your own servers. Read by hosts and by
 - `roleNote.*`, `roleCan.*`: what each role may do; `roleCan.*` are bullet items (start with a verb).
 - `ownerOnly.passwordsAndWebhooksTheMachine`: list of what only the owner can do; fills `{{ownerOnlyNote}}`.
 - `inviteModerator.asAnAdminYouCan`: repeats what a Moderator can do (`roleNote.kickBanUpTo7`) inside the sentence; keep the two consistent.
-- `addShared.youllJoin` + server name + `addShared.as` + `anAdmin`/`aModerator` + `youllBeAbleTo`: one sentence
-  "You'll join <server> as an Admin. You'll be able to:" built from pieces.
-- `serverReach.helpersConnectToTheServer2` + address + `soThisComputerCanBe`; `serverReach.helpersAppsCantReachIt`
-  + `checkTheWebsiteDownloadsDiscord`: sentences around an address or a status.
-- `controlRoute.thenDragItAboveThe` + hostname + `routeWithoutAPathCloudflare`: one sentence.
-- `shareControl.added` ("added {{date}} ·"), `lastHere`, `hasntConnectedYet`, `invitedByAnAdmin`,
-  `connectsThroughThisComputer`: pieces of one small info line under a helper's name, joined with " · ".
+- `addShared.youllJoinAdmin` / `youllJoinModerator`: `<b>{{server}}</b>` is the server's name, followed by a list.
+- `serverReach.helpersConnectAt`: `<code>{{url}}</code>` the server's address. `serverReach.cantReachWhy`: `{{error}}` is the network error (English, from the system).
+- `controlRoute.dragAbove`: `{{host}}` is the Cloudflare route's hostname (or "status", the route's name in the Cloudflare list; keep it).
+- `shareControl.added`, `lastHere`, `hasntConnectedYet`, `invitedByAnAdmin`, `connectsThroughThisComputer`:
+  items of one small info line under a helper's name, joined with " · " (lowercase in English).
 - `shareControl.tcp` "(TCP)" after a port number; `shareControl.onThisComputer` is a label before an address.
 - `shareControl.sharedControl2`: lowercase form used inside a sentence.
 - `shareControl.undone` (toast) vs `undone2` (badge on a log line) vs `undo` (button).
 - `shareListFor.*` / `shareList.*`: `{{label}}` / `{{list}}` is a list name already translated, plural
   ("admins", "bans"), `{{servers}}` a list of server names.
-- `timeAgo.*`: no plural forms in the source (always several); pick wording that works for any number.
+- `timeAgo.*`: "3 minutes ago"; `ago.*`: the other times shown the same way.
 - `inviteBox.inviteHidden`: accessible name when the invite text is masked.
 - `addShared.lsBusy` "LS1.…": placeholder showing how an invite starts; keep as is.

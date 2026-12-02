@@ -19,7 +19,7 @@ backup & restore, storage, help/diagnostics, About, and "Remove everything".
 - `trouble.*`: troubleshooting rows; `*Fix` are short buttons that jump to a page (keep page names as in `nav`).
 - `updates.auto` is the short checkbox text; `updates.autoLabel` its accessible label.
 - `phone.signOut` (button) vs `phone.signOutAll` (heading).
-- `app.languageAuto`: `{{name}}` is the detected language's name. `app.draft`: `{{name}}` is a language name.
+- `app.languageAuto`: `{{name}}` is the detected language's name.
 - `notifications.joinsLabel`: accessible label of the checkbox `notifications.joins`.
 - `game.notFoundAsk`: `<pick/>` is replaced by the `game.pickFolder` button; place it where the sentence needs it.
 - `game.forget`: button; `game.forgotten`: toast.

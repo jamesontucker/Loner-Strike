@@ -66,8 +66,6 @@
     "thisPhone": "For this phone only.",
     "language": "Language",
     "languageAuto": "Automatic ({{name}})",
-    "draft": "{{name}} (draft)",
-    "draftNote": "This translation is a draft that a native speaker hasn't checked yet. Anything not translated shows in English.",
     "switching": "Switching the language…"
   },
   "notifications": {

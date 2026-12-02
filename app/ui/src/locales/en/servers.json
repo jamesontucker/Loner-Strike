@@ -26,17 +26,20 @@
     "theyGoInByThemselves": "They go in by themselves once nobody's playing.",
     "uploadsOtherThanItsSettings": " Uploads (other than its settings) wait until its update goes in.",
     "updateNow": "Update now",
-    "botBrain": "bot brain"
+    "botBrain": "bot brain",
+    "part": {
+      "core": "plugins",
+      "mods": "mods"
+    }
   },
   "useApplyUpdates": {
-    "lonerStrikeCantTellWhos": "Loner-Strike can't tell who's",
-    "playingOnUpdateItNow": "{{who}} playing on {{name}}. Update it now anyway? It stops and starts again, so they're disconnected for a few minutes. Otherwise it updates by itself once they've left.",
     "updateNow": "Update now",
     "updatesAfterTheOneGoing": "{{name}} updates after the one going now",
     "updating": "Updating {{name}}",
-    "onePerson": "1 person is",
-    "people": "{{count}} people are",
-    "updatingBusy": "Updating {{name}}…"
+    "updatingBusy": "Updating {{name}}…",
+    "playingUnknown": "Loner-Strike can't tell who's playing on {{name}}. Update it now anyway? It stops and starts again, so they're disconnected for a few minutes. Otherwise it updates by itself once they've left.",
+    "playing_one": "{{count}} person is playing on {{name}}. Update it now anyway? It stops and starts again, so they're disconnected for a few minutes. Otherwise it updates by itself once they've left.",
+    "playing_other": "{{count}} people are playing on {{name}}. Update it now anyway? It stops and starts again, so they're disconnected for a few minutes. Otherwise it updates by itself once they've left."
   },
   "unreachable": {
     "tryAgain": "Try again",
@@ -148,10 +151,6 @@
     "yourServer": "your server",
     "itsPlayingClassicNowPicking": "{{safemode}}. It's playing Classic now; picking a mode clears this.",
     "itsLonerStrikeUpdatesAre": "Its Loner-Strike updates are waiting their turn: another server's are going in now.",
-    "youre": "You're",
-    "onThisSharedServerWhat": "on this shared server. What you change happens on its owner's server, and they see it in its activity.",
-    "anAdmin": "an Admin",
-    "aModerator": "a Moderator",
     "whatYouCanDo": "What you can do",
     "newFilesAndStartOptions": "New files and start options are saved. They're used after a restart.",
     "newFilesAreOnThe": "New files are on the server. They're used after a restart (or the next map).",
@@ -166,7 +165,6 @@
     "connectingToTheServer": "Connecting to the server…",
     "theServerIsntAnsweringYet": "The server isn't answering yet.",
     "openTheConsole": "Open the console",
-    "here": "here.",
     "onlyTheServersOwnerUses": "Only the server's owner uses this.",
     "onlyTheServersOwnerAnd": "Only the server's owner and its Admins use this.",
     "whatYouCanDo2": "What you can do:",
@@ -182,7 +180,11 @@
     "playingAskStop_other": "{{count}} people are playing on {{name}}. Stop it? They're disconnected.",
     "playingAskRestart_one": "{{count}} person is playing on {{name}}. Restart it? They're disconnected.",
     "playingAskRestart_other": "{{count}} people are playing on {{name}}. Restart it? They're disconnected.",
-    "restartServer": "Restart the server"
+    "restartServer": "Restart the server",
+    "youreAdminShared": "You're an Admin on this shared server. What you change happens on its owner's server, and they see it in its activity.",
+    "youreModeratorShared": "You're a Moderator on this shared server. What you change happens on its owner's server, and they see it in its activity.",
+    "youreAdminHere": "You're an Admin here.",
+    "youreModeratorHere": "You're a Moderator here."
   },
   "addLoner": {
     "addingLonerStrikeTo": "Adding Loner-Strike to {{name}}…",
@@ -202,8 +204,6 @@
     "settings": "Settings",
     "moderatorsSeeTheseTheOwner": "Moderators see these; the owner or an Admin changes them.",
     "name": "Name",
-    "changeItThePasswordAnd": ". Change it, the password and the address under <TabLink>Who can join</TabLink>.",
-    "withAJoinPassword": ", with a join password",
     "startingMap": "Starting map",
     "theMapTheServerLoads": "The map the server loads when it starts. After that, the map rotation decides what comes next.",
     "theMostPlayersTheServer": "The most players the server holds at once, bots included. Each bot takes a slot, so leave room for people.",
@@ -233,7 +233,9 @@
     "changeTheseOnTheComputer": "Change these on the computer running Loner-Strike.",
     "saveChanges": "Save changes",
     "unsavedChanges": "Unsaved changes",
-    "giveTheServerAName": "Give the server a name."
+    "giveTheServerAName": "Give the server a name.",
+    "visibilityChange": "{{visibility}}. Change it, the password and the address under <TabLink>Who can join</TabLink>.",
+    "visibilityPasswordChange": "{{visibility}}, with a join password. Change it, the password and the address under <TabLink>Who can join</TabLink>."
   },
   "joinSettings": {
     "savedButIsntOnThe": "Saved, but {{server}} isn't on the server list yet: {{error}}",
@@ -340,12 +342,7 @@
   "maintenance": {
     "repairOrRemove": "Repair or remove",
     "itsLonerStrikeUpdatesAre": "Its Loner-Strike updates are going in now.",
-    "stopTheServerFirstTo": "Stop the server first to",
-    "it": "it.",
     "reinstallLonerStrikeAndIts": "Reinstall Loner-Strike and its mods",
-    "reinstallsMetamodPAmxMod": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL",
-    "fixesAServerThatWont": ". Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
-    "andTheBuiltInModes": " and the built-in modes",
     "reinstall": "Reinstall",
     "reinstalling": "Reinstalling…",
     "tryRepairInTheMods": "Try Repair in the <TabLink>Mods</TabLink> tab first. Deletes everything in its folder on {{host}} (settings, admins, bans, stats and added maps) and sets it up again like when you made it. For a server that won't start or is badly broken. Takes 5 to 15 minutes.",
@@ -356,8 +353,11 @@
     "deletesItsFolderMapsSettings": "Deletes its folder, maps, settings and admins. Your own game isn't touched.",
     "remove": "Remove",
     "delete": "Delete",
-    "extraModes_one": " and the {{count}} extra mode and add-ons on it",
-    "extraModes_other": " and the {{count}} extra modes and add-ons on it"
+    "stopToRebuild": "Stop the server first to rebuild it.",
+    "stopToReinstall": "Stop the server first to reinstall it.",
+    "reinstallsExtra_one": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the {{count}} extra mode and add-ons on it. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
+    "reinstallsExtra_other": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the {{count}} extra modes and add-ons on it. Fixes a server that won't start or lost its mods. Settings, admins and maps stay.",
+    "reinstallsBuiltIn": "Reinstalls Metamod-P, AMX Mod X, ReGameDLL and the built-in modes. Fixes a server that won't start or lost its mods. Settings, admins and maps stay."
   },
   "console": {
     "consoleCopied": "Console copied.",

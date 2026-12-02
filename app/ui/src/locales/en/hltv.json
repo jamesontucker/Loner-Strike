@@ -83,10 +83,8 @@
     "fromThisNetwork": "from this network",
     "fromThisComputer": "from this computer",
     "theAddressIsntKnownYet": "The address isn't known yet. It shows here once HLTV is up.",
-    "peopleOutsideYourNetworkUse": "People outside your network use",
-    "openUdpPortOnYour": ". Open UDP port {{port}} on your router for them, the same way as the server's own port.",
-    "theInternetAddressAbove": "the internet address above",
-    "yourInternetAddressWithPort": "your internet address with port {{port}}"
+    "outsideUseInternet": "People outside your network use the internet address above. Open UDP port {{port}} on your router for them, the same way as the server's own port.",
+    "outsideUsePort": "People outside your network use your internet address with port {{port}}. Open UDP port {{port}} on your router for them, the same way as the server's own port."
   },
   "demos": {
     "deleteItCantBeBrought": "Delete {{name}}? It can't be brought back.",

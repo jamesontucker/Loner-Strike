@@ -56,7 +56,8 @@
     "botsLeftOut_one": ", {{count}} bot entry left out",
     "botsLeftOut_other": ", {{count}} bot entries left out",
     "players_one": "{{count}} player",
-    "players_other": "{{count}} players"
+    "players_other": "{{count}} players",
+    "matches": "5v5 matches"
   },
   "statDetail": {
     "serverRank": "Server rank",
