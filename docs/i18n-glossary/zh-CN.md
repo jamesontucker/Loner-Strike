@@ -205,3 +205,17 @@ save and teleport 存点和传送 · donate link 捐助链接 · HLTV broadcast 
 record demos 录制 demo · automatic camera 自动导播镜头 · Favorites / History / Internet (Find servers tabs) 收藏 / 历史 / 互联网.
 Cloudflare and provider console names (published application, public hostname, Zero Trust, security list,
 Networking, Firewalls) stay in English, since they are often shown untranslated.
+
+## Backend messages and the map editor (added with server)
+
+"Couldn't X ({{reason}})" 无法 X（{{reason}}） · hidden server 隐藏服务器 · catalog 目录 · install record 安装记录 ·
+setup (the installer) 安装程序 · mode map kit 模式地图套件 · knowledge (map knowledge) 地图知识 · nav fixer 导航修复器 ·
+place name 地点名 · area (nav) 区域 · simulation 模拟 · recorder 记录器 · report 报告 · hints 提示 · overview (map) 俯视图 ·
+remix 改编 · editable source 可编辑源文件 · package 包 · creation 作品 · creature 生物 · kinds of people 玩家类型 ·
+graph (Studio) 节点图 · data table 数据表 · enum 枚举 · Timeline/Tick/Update kept · claim token 认领令牌 ·
+CrossOver bottle CrossOver 容器（bottle） · "Applications" folder “应用程序” · checksum 校验和 · manifest 清单 ·
+Map editor: brush 笔刷 · face 面 · entity 实体 · classname kept · texture 纹理 (sprite stays sprite) · WAD kept ·
+prefab 预制件 · visgroup 可见组 · grid 网格 · vertex/corner 顶点 · shear 切变 · extrude 拉出 · hollow 镂空 ·
+carve 切割 · cylinder/cone/sphere/arch/ring/tube/spike 圆柱/圆锥/球体/拱/圆环/管子/尖锥 · component 组件 ·
+"Line {{line}}:" 第 {{line}} 行： · "expected X" 应为 X. `{{what}}` nouns (caps.what.*, tools.editor.what.*) sit
+directly against Chinese, without spaces (“这个{{what}}太大了”).
