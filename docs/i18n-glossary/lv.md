@@ -389,3 +389,38 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | regular (bot) / passing through / admin wannabe | pastāvīgais / garāmgājējs / grib būt admins |
 | play styles: rusher, roamer, lurker, camper, knifer | rašers, klejotājs, lurkers, kemperis, nažotājs |
 | salty / tilty / chill | vārīties / tiltīgs / mierīgs |
+
+## Settled while translating (map tools, Plugin Studio, player config, assets, demos)
+
+| English | Latvian |
+|---|---|
+| link (nav) / both ways / one way / drop | saite / abos virzienos / vienvirziena / kritiens |
+| reach check / can't get there / can't get back | sasniedzamības pārbaude / netiek tur / netiek atpakaļ |
+| hiding spot | slēptuve |
+| attributes Crouch / Jump / Precise / No jump | Pietupties / Lēkt / Precīzi / Nelēkt |
+| snap (to grid / floor) | piesaistīt (Alt: bez piesaistes; snap to floor = piesaistīt grīdai) |
+| bot knowledge | botu zināšanas (= kartes zināšanas) |
+| floor (building story) | stāvs |
+| brush / paint / erase (callouts) | ota / krāsot / dzēst (Erase tool = Dzēšgumija) |
+| overview (radar) | pārskata karte |
+| download list (.res) | lejupielāžu saraksts |
+| safe fix / Fix all safe | drošs labojums / Labot visu drošo |
+| passed (check) | izturēts (tally: izturētas) |
+| teach bots this map | iemācīt botiem šo karti |
+| simulation run / bot-minute | simulācija / bota minūte (pl. botu minūtes) |
+| kills (stat) / deaths / falls | kili / nāves / kritieni |
+| hurt areas / crushers | ievainojošas zonas / saspiedēji |
+| crosshair / sensitivity / zoomed sensitivity | tēmēklis / jutība / jutība ar tēmēkli |
+| raw mouse input / smoothing | tieša peles ievade / izlīdzināšana |
+| net graph, rate, quick switch | stay English |
+| Take out (lines from a file) / Put back | Izņemt / Atlikt atpakaļ |
+| reset (to Loner-Strike's version) | atiestatīt |
+| My plugins | Mani spraudņi (in a sentence: mapē „Mani spraudņi”) |
+| native, forward, stock | stay English (search terms) |
+| errors / warnings (compiler) | kļūdas / brīdinājumi |
+| debug mode | atkļūdošanas režīms |
+| decal / skin (model) / bones / props | decal / skins / kauli / rekvizīti |
+| see-through | caurspīdīgs |
+| Cut short (demo) | Pārtraukts |
+| slots (demo column) | vietas |
+| counts that don't have a plural key in English ("{{count}} areas") | "Zonas: {{count}}" / "Dzēst zonas ({{count}})" |
