@@ -505,3 +505,24 @@ text a node, pin, setting or choice is named in straight double quotes as transl
   mystery box "caixa misteriosa" (roll = girar) · loot roll "sortear" · round table "tabela
   de rounds" · pack (creatures) "bando" · modifier "modificador" (Times = Multiplicador) ·
   handle "handle" · keys (component key=value) "keys".
+- **Part 2 titles** (nodes 222-442; the rest is in the file): Set Transform "Definir
+  transform", Look At "Olhar para", Set Visibility "Definir visibilidade", Kick "Kickar",
+  Objective Marker "Marcador de objetivo", Show HUD Text "Mostrar texto no HUD", Kind Of "Tipo
+  da entidade", Switch on Number/Text/Enum "Switch por número/texto/enum", Is Valid? (flow)
+  "É válido? (fluxo)" vs Is Valid (pure) "É válido?", Sequence "Sequência", Do Once "Fazer uma
+  vez", Do N "Fazer N vezes", Gate "Portão", Flip Flop, For Loop "Loop For", While Loop
+  "Loop While", Retriggerable Delay "Esperar (reiniciável)", Set Timer by Function/Event
+  "Timer por Função" / "Timer por evento", Call Custom Event "Chamar evento personalizado", On
+  Custom Event "Evento personalizado recebido", Print String (stays), Select "Selecionar",
+  Clamp "Limitar (clamp)", Lerp, Append "Juntar texto", Format Text "Formatar texto", Make
+  Vector "Criar vetor", Get Row / Get Cell "Obter linha / Obter célula", For Each Row "Para
+  cada linha", Bots: X "Bots: x" (lowercase after the colon), Is Downed (revive) "Esperando
+  revive?" (downed = "caído", like knocked down), Play Sound At (old) "Tocar som em".
+- **Part 2 pins**: Spare (bullets) "Extras" · magazine "pente" · Personality influence
+  "Influência da personalidade" · Loop Body "Corpo do loop" · Completed "Concluído" · Exit
+  "Saída" · Default "Padrão" · Selection "Seleção" · Holds (type) "Contém" · Timeline pins
+  Play / Play from Start / Stop / Reverse / Reverse from End / Set New Time / Update /
+  Finished "Reproduzir / Reproduzir do início / Parar / Reverter / Reverter do fim / Definir
+  novo tempo / Atualizar / Terminou" · Casting help starts "Casting:" · enum type names
+  (Entity Kind, Component Kind) stay English.
+- **Part 3 titles fixed by part 2's help**: Play Sound at Location "Tocar som no local".

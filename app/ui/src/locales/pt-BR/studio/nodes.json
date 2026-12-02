@@ -6147,6 +6147,6060 @@
           "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
         }
       }
+    },
+    "world~alltalk": {
+      "title": "All talk",
+      "help": "Todo mundo ouve a voz de todo mundo? (sv_alltalk)",
+      "example": "Quando um round começa, \"All talk\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "All talk",
+          "help": "All talk: sim ou não."
+        }
+      }
+    },
+    "world~set_alltalk": {
+      "title": "Definir all talk",
+      "help": "Todo mundo ouve a voz de todo mundo? (sv_alltalk)",
+      "example": "Quando um round começa, \"Definir all talk\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "v": {
+          "label": "All talk",
+          "help": "All talk: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "All talk",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "world~time_limit": {
+      "title": "Limite de tempo",
+      "help": "Minutos até o mapa trocar (0: sem limite). (mp_timelimit)",
+      "example": "Quando um round começa, \"Limite de tempo\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Limite de tempo",
+          "help": "Limite de tempo: um número."
+        }
+      }
+    },
+    "world~set_time_limit": {
+      "title": "Definir limite de tempo",
+      "help": "Minutos até o mapa trocar (0: sem limite). (mp_timelimit)",
+      "example": "Quando um round começa, \"Definir limite de tempo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "v": {
+          "label": "Limite de tempo",
+          "help": "Limite de tempo: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limite de tempo",
+          "help": "Um número de 0 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Limite de vitórias",
+      "help": "Rounds vencidos até o mapa trocar (0: sem limite). (mp_winlimit)",
+      "example": "Quando um round começa, \"Limite de vitórias\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Limite de vitórias",
+          "help": "Limite de vitórias: um número."
+        }
+      }
+    },
+    "world~set_win_limit": {
+      "title": "Definir limite de vitórias",
+      "help": "Rounds vencidos até o mapa trocar (0: sem limite). (mp_winlimit)",
+      "example": "Quando um round começa, \"Definir limite de vitórias\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "v": {
+          "label": "Limite de vitórias",
+          "help": "Limite de vitórias: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limite de vitórias",
+          "help": "Um número de 0 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "world~frag_limit": {
+      "title": "Limite de frags",
+      "help": "Kills até o mapa trocar (0: sem limite). (mp_fraglimit)",
+      "example": "Quando um round começa, \"Limite de frags\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Limite de frags",
+          "help": "Limite de frags: um número."
+        }
+      }
+    },
+    "world~set_frag_limit": {
+      "title": "Definir limite de frags",
+      "help": "Kills até o mapa trocar (0: sem limite). (mp_fraglimit)",
+      "example": "Quando um round começa, \"Definir limite de frags\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "v": {
+          "label": "Limite de frags",
+          "help": "Limite de frags: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limite de frags",
+          "help": "Um número de 0 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~armor": {
+      "title": "Colete do jogador",
+      "help": "Os pontos de colete de um jogador.",
+      "example": "Quando um jogador dá spawn, \"Colete do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Colete",
+          "help": "Colete: um número."
+        }
+      }
+    },
+    "player~has_helmet": {
+      "title": "Tem capacete?",
+      "help": "O jogador tem capacete?",
+      "example": "Quando um jogador dá spawn, \"Tem capacete?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Capacete",
+          "help": "Capacete: sim ou não."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Arma na mão",
+      "help": "A arma na mão do jogador (ak47, knife...).",
+      "example": "Quando um jogador dá spawn, \"Arma na mão\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Arma",
+          "help": "Arma: texto."
+        },
+        "weapon": {
+          "label": "Tipo de arma",
+          "help": "Tipo de arma: uma arma (ak47, awp, knife...)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Munição do jogador",
+      "help": "Balas no pente da arma na mão, e as extras.",
+      "example": "Quando um jogador dá spawn, \"Munição do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "No pente",
+          "help": "No pente: um número."
+        },
+        "reserve": {
+          "label": "Extras",
+          "help": "Extras: um número."
+        }
+      }
+    },
+    "player~has_weapon": {
+      "title": "Tem a arma?",
+      "help": "O jogador carrega esta arma?",
+      "example": "Quando um jogador dá spawn, \"Tem a arma?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tem",
+          "help": "Tem: sim ou não."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arma",
+          "help": "Escolha: AK-47; M4A1; AWP; Scout; FAMAS; Galil; AUG; SG 552; MP5; P90; UMP 45; MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Escopeta M3",
+            "xm1014": "Escopeta XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granada HE",
+            "flashbang": "Flashbang",
+            "smokegrenade": "Granada de fumaça"
+          }
+        }
+      }
+    },
+    "player~is_admin": {
+      "title": "É admin?",
+      "help": "O jogador é admin (os admins do app: direito de kick no AMX Mod X)?",
+      "example": "Quando um jogador dá spawn, \"É admin?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admin",
+          "help": "Admin: sim ou não."
+        }
+      }
+    },
+    "player~is_vip": {
+      "title": "É VIP?",
+      "help": "O jogador é VIP (um slot reservado)?",
+      "example": "Quando um jogador dá spawn, \"É VIP?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: sim ou não."
+        }
+      }
+    },
+    "player~ping": {
+      "title": "Ping",
+      "help": "O ping do jogador em milissegundos.",
+      "example": "Quando um jogador dá spawn, \"Ping\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ping",
+          "help": "Ping: um número."
+        }
+      }
+    },
+    "player~steam_id": {
+      "title": "Steam ID",
+      "help": "O Steam ID do jogador (STEAM_0:1:2345): o mesmo em toda visita, para guardar coisas por jogador. Bots e jogadores de LAN não têm (vazio).",
+      "example": "Quando um jogador dá spawn, \"Steam ID\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: texto."
+        }
+      }
+    },
+    "player~is_spectator": {
+      "title": "É espectador?",
+      "help": "O jogador está assistindo (fora dos times)?",
+      "example": "Quando um jogador dá spawn, \"É espectador?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Espectador",
+          "help": "Espectador: sim ou não."
+        }
+      }
+    },
+    "player~time_connected": {
+      "title": "Tempo conectado",
+      "help": "Segundos desde que o jogador entrou.",
+      "example": "Quando um jogador dá spawn, \"Tempo conectado\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Segundos",
+          "help": "Segundos: um número."
+        }
+      }
+    },
+    "player~by_steam": {
+      "title": "Jogador pelo Steam ID",
+      "help": "O jogador conectado com este Steam ID (STEAM_0:1:2345, como \"Steam ID\" entrega), ou nenhum; \"Encontrado\" diz qual. Maiúsculas e o dígito STEAM_0 / STEAM_1 não importam (é o mesmo jogador nos dois casos). Bots e jogadores de LAN não têm Steam ID.",
+      "example": "Quando um round começa, \"Jogador pelo Steam ID\" é lido e mostrado no console do servidor.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: texto. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jogador",
+          "help": "O jogador."
+        },
+        "found": {
+          "label": "Encontrado",
+          "help": "Encontrado: sim ou não."
+        }
+      },
+      "params": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Texto: letras, números, espaços e pontuação simples. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~is_supporter": {
+      "title": "É apoiador?",
+      "help": "O jogador tem o cargo de apoiador do Loner-Strike (do Discord do Loner-Strike, sincronizado pelo app: flag de acesso s)? Não é o mesmo que \"É VIP?\" (um slot reservado neste servidor). Bots: não.",
+      "example": "Quando um jogador dá spawn, \"É apoiador?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Apoiador",
+          "help": "Apoiador: sim ou não."
+        }
+      }
+    },
+    "player~by_name": {
+      "title": "Jogador pelo nome",
+      "help": "O jogador cujo nome contém este texto (nenhum: nenhum jogador).",
+      "example": "Quando um round começa, \"Jogador pelo nome\" é lido e mostrado no console do servidor.",
+      "in": {
+        "name": {
+          "label": "Nome",
+          "help": "Nome: texto. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nome contém",
+          "help": "Texto: letras, números, espaços e pontuação simples. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~by_index": {
+      "title": "Jogador pelo slot",
+      "help": "O jogador neste slot (1 até \"Máximo de jogadores\"; nenhum se estiver vazio).",
+      "example": "Quando um round começa, \"Jogador pelo slot\" é lido e mostrado no console do servidor.",
+      "in": {
+        "i": {
+          "label": "Slot",
+          "help": "Slot: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Slot",
+          "help": "Um número de 1 a 32. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~gravity": {
+      "title": "Gravidade do jogador",
+      "help": "A gravidade própria de um jogador (1 é normal; \"Definir gravidade\" muda).",
+      "example": "Quando um jogador dá spawn, \"Gravidade do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gravidade",
+          "help": "Gravidade: um número."
+        }
+      }
+    },
+    "player~speed": {
+      "title": "Velocidade do jogador",
+      "help": "A velocidade máxima de um jogador agora (\"Definir velocidade\" muda).",
+      "example": "Quando um jogador dá spawn, \"Velocidade do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Velocidade",
+          "help": "Velocidade: um número."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Modelo do jogador",
+      "help": "O modelo de um jogador (\"Definir modelo\" muda).",
+      "example": "Quando um jogador dá spawn, \"Modelo do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Modelo",
+          "help": "Modelo: texto."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Obter transform",
+      "help": "Onde um jogador está, para onde olha (pitch, yaw), a que velocidade se move e se está no chão ou agachado.",
+      "example": "Quando um jogador dá spawn, \"Obter transform\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Posição",
+          "help": "A posição."
+        },
+        "angles": {
+          "label": "Rotação",
+          "help": "Rotação: uma posição ou direção (X, Y, Z)."
+        },
+        "vel": {
+          "label": "Velocidade",
+          "help": "Velocidade: uma posição ou direção (X, Y, Z)."
+        },
+        "ground": {
+          "label": "No chão",
+          "help": "No chão: sim ou não."
+        },
+        "duck": {
+          "label": "Agachado",
+          "help": "Agachado: sim ou não."
+        },
+        "transform": {
+          "label": "Transform",
+          "help": "O transform."
+        }
+      }
+    },
+    "player~set_transform": {
+      "title": "Definir transform",
+      "help": "Move um jogador, gira a visão dele (pitch, yaw) e define a velocidade de uma vez (as partes sem fio ficam como estão).",
+      "example": "Quando um jogador dá spawn, \"Definir transform\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Opcional."
+        },
+        "angles": {
+          "label": "Rotação",
+          "help": "Rotação: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "vel": {
+          "label": "Velocidade",
+          "help": "Velocidade: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "transform": {
+          "label": "Transform (os pins separados têm prioridade)",
+          "help": "Transform (os pins separados têm prioridade): um transform (posição, ângulos e escala). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "player~set_rotation": {
+      "title": "Definir rotação",
+      "help": "Gira a visão de um jogador (pitch, yaw).",
+      "example": "Quando um jogador dá spawn, \"Definir rotação\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "angles": {
+          "label": "Rotação",
+          "help": "Rotação: uma posição ou direção (X, Y, Z). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "player~look_at": {
+      "title": "Olhar para",
+      "help": "Vira a visão de um jogador para uma entidade ou uma posição.",
+      "example": "Quando um jogador dá spawn, \"Olhar para\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "at": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa). Opcional."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "player~slap": {
+      "title": "Dar tapa",
+      "help": "Dá um tapa no jogador: um pouco de dano e um empurrão.",
+      "example": "Quando um jogador dá spawn, \"Dar tapa\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "dmg": {
+          "label": "Dano",
+          "help": "Dano: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Dano",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~fade": {
+      "title": "Fade na tela",
+      "help": "Enche a tela do jogador com uma cor por alguns segundos (branco: cegado).",
+      "example": "Quando um jogador dá spawn, \"Fade na tela\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar da opção \"Cor\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: a opção \"Cor\"."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Cor",
+          "help": "Escolha: Branco; Preto; Vermelho; Verde.",
+          "choices": {
+            "white": "Branco",
+            "black": "Preto",
+            "red": "Vermelho",
+            "green": "Verde"
+          }
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 30."
+        },
+        "alpha": {
+          "label": "Intensidade (0-255)",
+          "help": "Um número de 0 a 255."
+        }
+      }
+    },
+    "player~shake": {
+      "title": "Tremer a tela",
+      "help": "Faz a tela do jogador tremer.",
+      "example": "Quando um jogador dá spawn, \"Tremer a tela\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "amp": {
+          "label": "Força (1-16)",
+          "help": "Um número de 1 a 16."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 30."
+        }
+      }
+    },
+    "player~godmode": {
+      "title": "God mode",
+      "help": "Nada fere o jogador (ou volta ao normal).",
+      "example": "Quando um jogador dá spawn, \"God mode\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ligado",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "player~noclip": {
+      "title": "Noclip",
+      "help": "O jogador voa através das paredes (ou volta ao normal).",
+      "example": "Quando um jogador dá spawn, \"Noclip\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ligado",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "player~render": {
+      "title": "Definir visibilidade",
+      "help": "Como um jogador é desenhado: normal, transparente (numa quantidade) ou invisível.",
+      "example": "Quando um jogador dá spawn, \"Definir visibilidade\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Aparência",
+          "help": "Escolha: Normal; Transparente; Invisível.",
+          "choices": {
+            "normal": "Normal",
+            "see": "Transparente",
+            "invisible": "Invisível"
+          }
+        },
+        "amount": {
+          "label": "Quanto transparente (0-255)",
+          "help": "Um número de 0 a 255."
+        }
+      }
+    },
+    "player~set_ammo": {
+      "title": "Definir munição",
+      "help": "Define as balas no pente da arma na mão e as extras.",
+      "example": "Quando um jogador dá spawn, \"Definir munição\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "clip": {
+          "label": "Pente",
+          "help": "Pente: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "reserve": {
+          "label": "Extras",
+          "help": "Extras: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Pente",
+          "help": "Um número de 0 a 200. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "reserve": {
+          "label": "Extras",
+          "help": "Um número de 0 a 255. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~give_ammo": {
+      "title": "Dar munição",
+      "help": "Adiciona balas extras para a arma na mão (um valor negativo tira).",
+      "example": "Quando um jogador dá spawn, \"Dar munição\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "n": {
+          "label": "Balas",
+          "help": "Balas: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Balas",
+          "help": "Um número de -255 a 255. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~take_weapon": {
+      "title": "Remover arma",
+      "help": "Tira uma arma de um jogador (as outras ficam).",
+      "more": "Tira uma arma; a escolha C4 tira a bomba (um modo sem bomb sites deveria fazer isso em \"Round começou\": a bomba não pode ser desligada por uma configuração).",
+      "example": "Quando um jogador dá spawn, \"Remover arma\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arma",
+          "help": "Escolha: AK-47; M4A1; AWP; Scout; FAMAS; Galil; AUG; SG 552; MP5; P90; UMP 45; MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Escopeta M3",
+            "xm1014": "Escopeta XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granada HE",
+            "flashbang": "Flashbang",
+            "smokegrenade": "Granada de fumaça",
+            "c4": "C4 (a bomba)"
+          }
+        }
+      }
+    },
+    "player~switch_weapon": {
+      "title": "Trocar para arma",
+      "help": "Faz o jogador sacar esta arma (se ele tiver).",
+      "example": "Quando um jogador dá spawn, \"Trocar para arma\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arma",
+          "help": "Escolha: AK-47; M4A1; AWP; Scout; FAMAS; Galil; AUG; SG 552; MP5; P90; UMP 45; MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Escopeta M3",
+            "xm1014": "Escopeta XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granada HE",
+            "flashbang": "Flashbang",
+            "smokegrenade": "Granada de fumaça",
+            "knife": "Faca"
+          }
+        }
+      }
+    },
+    "player~set_frags": {
+      "title": "Definir kills",
+      "help": "Define os kills de um jogador no placar.",
+      "example": "Quando um jogador dá spawn, \"Definir kills\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "n": {
+          "label": "Kills",
+          "help": "Kills: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Kills",
+          "help": "Um número de -1000 a 10000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~set_deaths": {
+      "title": "Definir mortes",
+      "help": "Define as mortes de um jogador no placar.",
+      "example": "Quando um jogador dá spawn, \"Definir mortes\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "n": {
+          "label": "Mortes",
+          "help": "Mortes: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Mortes",
+          "help": "Um número de 0 a 10000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~to_spectators": {
+      "title": "Mover para espectadores",
+      "help": "Tira um jogador do jogo para assistir.",
+      "more": "Move o jogador para os espectadores. Ele escolhe um time de novo para voltar.",
+      "example": "Quando um jogador dá spawn, \"Mover para espectadores\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "player~kick": {
+      "title": "Kickar",
+      "help": "Kicka um jogador do servidor com um motivo. Pergunta antes quando um agente faz isso; modos da comunidade que usam isso mostram \"kicka jogadores\". (Bans ficam com os admins do app: use \"Avisar admins\".)",
+      "risk": "Tira o jogador do servidor. Um modo da comunidade com isso mostra \"kicka jogadores\", então use só quando o modo precisar.",
+      "example": "Quando um jogador dá spawn, \"Kickar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "reason": {
+          "label": "Motivo",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        }
+      }
+    },
+    "player~mute": {
+      "title": "Mutar voz",
+      "help": "A voz do jogador não é ouvida por alguns segundos (0: até o mapa acabar).",
+      "example": "Quando um jogador dá spawn, \"Mutar voz\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0 a 3600."
+        }
+      }
+    },
+    "player~gag": {
+      "title": "Silenciar chat",
+      "help": "O chat do jogador não aparece por alguns segundos (0: até o mapa acabar).",
+      "example": "Quando um jogador dá spawn, \"Silenciar chat\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0 a 3600."
+        }
+      }
+    },
+    "msg~team_chat": {
+      "title": "Chat do time",
+      "help": "Uma linha de chat que só um time vê.",
+      "example": "Quando um round começa, \"Chat do time\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "value": {
+          "label": "Valor",
+          "help": "O valor. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "team": {
+          "label": "Time",
+          "help": "Escolha: Terroristas; Contra-Terroristas.",
+          "choices": {
+            "t": "Terroristas",
+            "ct": "Contra-Terroristas"
+          }
+        },
+        "text": {
+          "label": "Texto",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        }
+      }
+    },
+    "msg~notify_admins": {
+      "title": "Avisar admins",
+      "help": "Uma linha de chat que só os admins veem (para coisas que um modo não pode fazer sozinho, como um ban).",
+      "example": "Quando um round começa, \"Avisar admins\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "value": {
+          "label": "Valor",
+          "help": "O valor. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Texto",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        }
+      }
+    },
+    "ent~class": {
+      "title": "Classe da entidade",
+      "help": "A classe de uma entidade (func_door, ls_creature...).",
+      "example": "Quando um round começa, \"Classe da entidade\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Classe",
+          "help": "Classe: texto."
+        }
+      }
+    },
+    "ent~name": {
+      "title": "Nome da entidade",
+      "help": "O nome de uma entidade (targetname) como o mapa dá.",
+      "example": "Quando um round começa, \"Nome da entidade\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nome",
+          "help": "Nome: texto."
+        }
+      }
+    },
+    "ent~find_all": {
+      "title": "Encontrar entidades",
+      "help": "Todas as entidades de uma classe ou com um nome, como um array (no máximo 512). Procura no mapa inteiro: guarde numa variável em vez de chamar dentro de um loop.",
+      "cost": "Procura no mapa inteiro. Procure uma vez (no início de um round) e guarde a lista numa variável em vez de procurar de novo e de novo.",
+      "out": {
+        "out": {
+          "label": "Entidades",
+          "help": "Entidades: uma lista de entidades (algo no mapa)."
+        }
+      },
+      "params": {
+        "by": {
+          "label": "Por",
+          "help": "Escolha: Classe; Nome.",
+          "choices": {
+            "class": "Classe",
+            "name": "Nome"
+          }
+        },
+        "name": {
+          "label": "Classe ou nome",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "ent~spawn_prop": {
+      "title": "Criar prop",
+      "help": "Um modelo (models/...mdl, carregado com o mapa) no lugar de uma entidade; sólido ou não. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação\" (pitch, yaw, roll) define a direção direto; \"Velocidade\" o põe em movimento (uma coisa parada então cai e desliza); \"Escala\" define o tamanho de modelos e sprites. Colisão: \"Nenhuma (atravessável)\", \"Caixa, só jogadores\" ou \"Caixa, jogadores e balas\": uma caixa do tamanho do próprio modelo. Durante o jogo as duas caixas também param balas (a engine não tem sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
+      "more": "Coloca um modelo no mundo no lugar de uma entidade. O modelo é carregado quando o mapa carrega, então tem que ser um arquivo que o servidor e os jogadores têm.",
+      "risk": "Cada prop é uma entidade; o jogo tem um limite (cerca de 900). Remova os props que você não precisa mais.",
+      "example": "Quando um round começa, \"Criar prop\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "at": {
+          "label": "Na entidade",
+          "help": "Na entidade: uma entidade (algo no mapa). Opcional."
+        },
+        "pos": {
+          "label": "Na posição",
+          "help": "Na posição: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "offset": {
+          "label": "Deslocamento local (frente, direita, cima)",
+          "help": "Deslocamento local (frente, direita, cima): uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "angles": {
+          "label": "Rotação (pitch, yaw, roll)",
+          "help": "Rotação (pitch, yaw, roll): uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "angles_offset": {
+          "label": "Deslocamento da rotação",
+          "help": "Deslocamento da rotação: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "vel": {
+          "label": "Velocidade",
+          "help": "Velocidade: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "scale": {
+          "label": "Escala",
+          "help": "Escala: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "model": {
+          "label": "Modelo",
+          "help": "O modelo. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "out": {
+          "label": "Entidade",
+          "help": "A entidade."
+        },
+        "spawned": {
+          "label": "Criado",
+          "help": "Roda no caso \"Criado\"."
+        },
+        "failed": {
+          "label": "Falhou",
+          "help": "Roda no caso \"Falhou\"."
+        },
+        "ok": {
+          "label": "Sucesso",
+          "help": "Sucesso: sim ou não."
+        },
+        "moved": {
+          "label": "Movido",
+          "help": "Movido: sim ou não."
+        },
+        "reason": {
+          "label": "Motivo da falha",
+          "help": "Motivo da falha: por que a criação falhou (none, blocked, out of entity slots...)."
+        }
+      },
+      "params": {
+        "model": {
+          "label": "Modelo",
+          "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "solid": {
+          "label": "Sólido",
+          "help": "Ligado ou desligado."
+        },
+        "blocked": {
+          "label": "Se o lugar estiver ocupado",
+          "help": "Escolha: Sempre criar, ignorar colisões; Tentar um lugar perto, mas sempre criar; Tentar um lugar perto, não criar se seguir ocupado; Não criar se estiver ocupado; Tentar de novo a cada N segundos, até M vezes.",
+          "choices": {
+            "force": "Sempre criar, ignorar colisões",
+            "nearby_always": "Tentar um lugar perto, mas sempre criar",
+            "nearby": "Tentar um lugar perto, não criar se seguir ocupado",
+            "exact": "Não criar se estiver ocupado",
+            "retry": "Tentar de novo a cada N segundos, até M vezes"
+          }
+        },
+        "max_dist": {
+          "label": "Distância máx. do lugar perto",
+          "help": "Um número de 16 a 1024."
+        },
+        "retry_every": {
+          "label": "Tentar de novo a cada (segundos)",
+          "help": "Um número de 0,1 a 60."
+        },
+        "retry_tries": {
+          "label": "Tentativas (0: até liberar)",
+          "help": "Um número de 0 a 1000."
+        },
+        "copy_rot": {
+          "label": "Olhar para onde a entidade olha",
+          "help": "Ligado ou desligado."
+        },
+        "scale": {
+          "label": "Escala",
+          "help": "Um número de 0,05 a 10. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "collision": {
+          "label": "Colisão",
+          "help": "Escolha: Como \"Sólido\" diz (uma caixa de 32 unidades); Nenhuma (atravessável); Caixa, só jogadores; Caixa, jogadores e balas.",
+          "choices": {
+            "solid": "Como \"Sólido\" diz (uma caixa de 32 unidades)",
+            "none": "Nenhuma (atravessável)",
+            "box": "Caixa, só jogadores",
+            "box_bullets": "Caixa, jogadores e balas"
+          }
+        }
+      }
+    },
+    "ent~remove": {
+      "title": "Remover entidade",
+      "help": "Remove uma entidade (nunca um jogador).",
+      "risk": "Remover entidades do mapa que o jogo precisa (spawns, bomb sites, buy zones) pode quebrar um round.",
+      "example": "Quando um round começa, \"Remover entidade\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "ent~set_position": {
+      "title": "Definir posição da entidade",
+      "help": "Move uma entidade.",
+      "example": "Quando um round começa, \"Definir posição da entidade\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "ent~set_angles": {
+      "title": "Definir rotação da entidade",
+      "help": "Gira uma entidade (pitch, yaw, roll).",
+      "example": "Quando um round começa, \"Definir rotação da entidade\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        },
+        "angles": {
+          "label": "Rotação",
+          "help": "Rotação: uma posição ou direção (X, Y, Z). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "ent~set_visible": {
+      "title": "Definir visibilidade da entidade",
+      "help": "Mostra ou esconde uma entidade.",
+      "example": "Quando um round começa, \"Definir visibilidade da entidade\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Visível",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "fx~explosion": {
+      "title": "Explosão",
+      "help": "Uma explosão numa posição: o visual e o som, e dano nos jogadores dentro do raio (0: nenhum).",
+      "risk": "Com dano, pode matar jogadores, e essas mortes contam como mortes pelo mundo.",
+      "example": "Quando um round começa, \"Explosão\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
+        },
+        "dmg": {
+          "label": "Dano",
+          "help": "Quanto fere os jogadores perto (0: só o visual e o som)."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Dano",
+          "help": "Um número de 0 a 500. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "radius": {
+          "label": "Raio",
+          "help": "Um número de 16 a 2000."
+        }
+      }
+    },
+    "fx~beam": {
+      "title": "Feixe",
+      "help": "Um feixe de luz de uma posição até outra por alguns segundos.",
+      "example": "Quando um round começa, \"Feixe\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "a": {
+          "label": "De",
+          "help": "De: uma posição ou direção (X, Y, Z). Precisa de um fio."
+        },
+        "b": {
+          "label": "Para",
+          "help": "Para: uma posição ou direção (X, Y, Z). Precisa de um fio."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar da opção \"Cor\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: a opção \"Cor\"."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Cor",
+          "help": "Escolha: Vermelho; Verde; Azul; Branco; Dourado.",
+          "choices": {
+            "red": "Vermelho",
+            "green": "Verde",
+            "blue": "Azul",
+            "white": "Branco",
+            "gold": "Dourado"
+          }
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 25."
+        }
+      }
+    },
+    "fx~sound_at": {
+      "title": "Tocar som em",
+      "help": "Um som (sound/...wav, carregado com o mapa) ouvido em volta de uma posição. Substituído por \"Tocar som no local\" (volume, pitch, atenuação); este ainda funciona.",
+      "example": "Quando um round começa, \"Tocar som em\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Precisa de um fio."
+        },
+        "sound": {
+          "label": "Som",
+          "help": "O som. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Som",
+          "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "fx~sound_to": {
+      "title": "Tocar som para jogador",
+      "help": "Um som que só um jogador ouve (dos sons do próprio jogo). Substituído por \"Tocar som 2D\" (volume, pitch, atenuação); este ainda funciona.",
+      "example": "Quando um jogador dá spawn, \"Tocar som para jogador\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "sound": {
+          "label": "Som",
+          "help": "O som. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Som",
+          "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "fx~lights": {
+      "title": "Definir estilo de luz",
+      "help": "O quanto o mapa inteiro é iluminado: normal, escuro, muito escuro, claro ou piscando.",
+      "more": "Muda a luz do mapa inteiro para todo mundo, até voltar para Normal ou o mapa trocar.",
+      "example": "Quando um round começa, \"Definir estilo de luz\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "style": {
+          "label": "Luz",
+          "help": "Escolha: Normal; Escuro; Muito escuro; Claro; Piscando.",
+          "choices": {
+            "normal": "Normal",
+            "dark": "Escuro",
+            "darkest": "Muito escuro",
+            "bright": "Claro",
+            "flicker": "Piscando"
+          }
+        }
+      }
+    },
+    "msg~status_icon": {
+      "title": "Ícone de status",
+      "help": "Mostra, pisca ou esconde um dos ícones de status do próprio HUD do jogo (o carrinho da buy zone, a C4, o kit de defuse, a zona de resgate...) para um jogador ou para todos (sem \"Jogador\"), numa cor. Só os ícones que o jogo de todo jogador tem (o hud.txt dele): para suas próprias imagens use \"Marcador de objetivo\" ou \"Mostrar texto no HUD\". \"Até morrer\": some quando ele morre ou sai.",
+      "example": "Quando um round começa, \"Ícone de status\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Opcional."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar das configurações \"Vermelho\", \"Verde\" e \"Azul\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: as configurações \"Vermelho\", \"Verde\" e \"Azul\"."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "icon": {
+          "label": "Ícone",
+          "help": "Escolha: Buy zone (carrinho); C4; Kit de defuse; Zona de resgate; Zona de fuga; Zona segura do VIP; Cronômetro; Caveira; C4 pequena; VIP pequeno; Refém; Cifrão….",
+          "choices": {
+            "buyzone": "Buy zone (carrinho)",
+            "c4": "C4",
+            "defuser": "Quem desarmou",
+            "rescue": "Zona de resgate",
+            "escape": "Zona de fuga",
+            "vipsafety": "Zona segura do VIP",
+            "stopwatch": "Cronômetro",
+            "smallskull": "Caveira",
+            "smallc4": "C4 pequena",
+            "smallvip": "VIP pequeno",
+            "hostage": "Refém",
+            "dollar": "Cifrão",
+            "cross": "Cruz",
+            "item_healthkit": "Kit médico",
+            "item_battery": "Bateria",
+            "item_longjump": "Long jump",
+            "dmg_poison": "Veneno",
+            "dmg_bio": "Risco biológico",
+            "dmg_chem": "Químico",
+            "dmg_drown": "Afogamento",
+            "dmg_gas": "Gás",
+            "dmg_cold": "Frio",
+            "dmg_heat": "Calor",
+            "dmg_rad": "Radiação",
+            "dmg_shock": "Choque"
+          }
+        },
+        "show": {
+          "label": "Mostrar",
+          "help": "Escolha: Ligado; Piscando; Desligado.",
+          "choices": {
+            "on": "Ligado",
+            "flash": "Piscando",
+            "off": "Desligado"
+          }
+        },
+        "r": {
+          "label": "Vermelho",
+          "help": "Um número de 0 a 255."
+        },
+        "g": {
+          "label": "Verde",
+          "help": "Um número de 0 a 255."
+        },
+        "b": {
+          "label": "Azul",
+          "help": "Um número de 0 a 255."
+        },
+        "death": {
+          "label": "Até morrer",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "fx~marker": {
+      "title": "Marcador de objetivo",
+      "help": "Um sprite que flutua sobre uma entidade (ligada em \"Seguir\": um jogador, um NPC, um interagível, um componente; ele acompanha) ou numa posição, para todos, um time ou um jogador. O sprite é um do jogo (sprites/arrow1.spr) ou seu (sprites/...spr: vai junto com o modo, como os outros arquivos dele). Remova com \"Remover marcador\"; ele some sozinho quando o que ele segue deixa de existir.",
+      "example": "Quando um round começa, \"Marcador de objetivo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "follow": {
+          "label": "Seguir",
+          "help": "Seguir: uma entidade (algo no mapa)."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Opcional."
+        },
+        "player": {
+          "label": "Jogador (para um jogador)",
+          "help": "Jogador (para um jogador): um jogador. Opcional."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar das configurações \"Vermelho\", \"Verde\" e \"Azul\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: as configurações \"Vermelho\", \"Verde\" e \"Azul\"."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "O sprite. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "out": {
+          "label": "Marcador",
+          "help": "Marcador: um marcador de objetivo (um handle de \"Marcador de objetivo\")."
+        }
+      },
+      "params": {
+        "sprite": {
+          "label": "Sprite",
+          "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "who": {
+          "label": "Visto por",
+          "help": "Escolha: Todos; Terroristas; Contra-Terroristas; O jogador ligado.",
+          "choices": {
+            "all": "Todos",
+            "t": "Terroristas",
+            "ct": "Contra-Terroristas",
+            "player": "O jogador ligado"
+          }
+        },
+        "height": {
+          "label": "Altura acima",
+          "help": "Um número de 0 a 512."
+        },
+        "scale": {
+          "label": "Tamanho",
+          "help": "Um número de 0,05 a 5."
+        },
+        "r": {
+          "label": "Vermelho",
+          "help": "Um número de 0 a 255."
+        },
+        "g": {
+          "label": "Verde",
+          "help": "Um número de 0 a 255."
+        },
+        "b": {
+          "label": "Azul",
+          "help": "Um número de 0 a 255."
+        },
+        "pulse": {
+          "label": "Pulsar",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "fx~marker_remove": {
+      "title": "Remover marcador",
+      "help": "Tira um \"Marcador de objetivo\" (o que estiver ligado, ou todos se nenhum estiver).",
+      "example": "Quando um round começa, \"Remover marcador\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "marker": {
+          "label": "Marcador",
+          "help": "Marcador: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "msg~killfeed": {
+      "title": "Linha no kill feed",
+      "help": "Uma linha no kill feed do canto superior direito para todos: \"Quem matou\" (ou nenhum: o mundo), o ícone da arma, \"Vítima\" e a marca de headshot. Só o feed: ninguém morre, nada é contado (\"Jogador morto\" não roda).",
+      "example": "Quando um jogador dá spawn, \"Linha no kill feed\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "killer": {
+          "label": "Quem matou",
+          "help": "Quem matou: um jogador. Opcional."
+        },
+        "victim": {
+          "label": "Vítima",
+          "help": "Vítima: um jogador. Precisa de um fio."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ícone da arma",
+          "help": "Escolha: knife; ak47; m4a1; awp; deagle; usp; glock18; p228; fiveseven; elite; scout; g3sg1…."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "fun~burn": {
+      "title": "Pôr fogo",
+      "help": "Põe fogo num jogador vivo por alguns segundos: dano a cada segundo (\"Incendiado por\" leva o kill), chamas nele. Água ou o tempo acabando apagam o fogo; \"Apagar fogo\", a morte ou um novo round também.",
+      "example": "Quando um jogador dá spawn, \"Pôr fogo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "by": {
+          "label": "Incendiado por",
+          "help": "Incendiado por: um jogador. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 1 a 60."
+        },
+        "dps": {
+          "label": "Dano por segundo",
+          "help": "Um número de 0 a 100."
+        }
+      }
+    },
+    "fun~extinguish": {
+      "title": "Apagar fogo",
+      "help": "Apaga o fogo de um jogador que levou \"Pôr fogo\".",
+      "example": "Quando um jogador dá spawn, \"Apagar fogo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fun~trail": {
+      "title": "Rastro",
+      "help": "Um rastro colorido atrás de um jogador ou de uma entidade enquanto se move (ligado), ou nenhum (desligado). Ele volta depois de um respawn e quando voltam a se mover.",
+      "example": "Quando um round começa, \"Rastro\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "ent": {
+          "label": "Ligado",
+          "help": "Em: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar das configurações \"Vermelho\", \"Verde\" e \"Azul\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: as configurações \"Vermelho\", \"Verde\" e \"Azul\"."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ligado",
+          "help": "Ligado ou desligado."
+        },
+        "r": {
+          "label": "Vermelho",
+          "help": "Um número de 0 a 255."
+        },
+        "g": {
+          "label": "Verde",
+          "help": "Um número de 0 a 255."
+        },
+        "b": {
+          "label": "Azul",
+          "help": "Um número de 0 a 255."
+        },
+        "width": {
+          "label": "Largura",
+          "help": "Um número de 1 a 50."
+        },
+        "life": {
+          "label": "Comprimento (segundos)",
+          "help": "Um número de 0,1 a 25."
+        }
+      }
+    },
+    "fun~burst": {
+      "title": "Explosão de efeito",
+      "help": "Uma explosão de efeito numa posição ou entidade: faíscas, fumaça, sangue, fogos de artifício, implosão, explosão de piche, flash de teleporte, respingo de lava ou um flash colorido. \"Total\" repete (até 10); \"Cor\" vale para os fogos e o flash.",
+      "example": "Quando um round começa, \"Explosão de efeito\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "at": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa)."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Opcional."
+        },
+        "color": {
+          "label": "Cor (vale mais que a opção)",
+          "help": "Uma cor para usar no lugar das configurações \"Vermelho\", \"Verde\" e \"Azul\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: as configurações \"Vermelho\", \"Verde\" e \"Azul\"."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Efeito",
+          "help": "Escolha: Faíscas; Fumaça; Sangue; Fogos de artifício; Implosão; Explosão de piche; Flash de teleporte; Respingo de lava; Flash colorido (luz).",
+          "choices": {
+            "sparks": "Faíscas",
+            "smoke": "Fumaça",
+            "blood": "Sangue",
+            "firework": "Fogos de artifício",
+            "implosion": "Implosão",
+            "tar": "Explosão de piche",
+            "teleport": "Flash de teleporte",
+            "lava": "Respingo de lava",
+            "flash": "Flash colorido (luz)"
+          }
+        },
+        "count": {
+          "label": "Total",
+          "help": "Um número de 1 a 10."
+        },
+        "r": {
+          "label": "Vermelho",
+          "help": "Um número de 0 a 255."
+        },
+        "g": {
+          "label": "Verde",
+          "help": "Um número de 0 a 255."
+        },
+        "b": {
+          "label": "Azul",
+          "help": "Um número de 0 a 255."
+        }
+      }
+    },
+    "fun~swap": {
+      "title": "Trocar de lugar",
+      "help": "Dois jogadores vivos trocam de lugar, de direção e de velocidade. Não acontece se algum deles fosse ficar preso numa parede (\"Trocados\" fica Não nesse caso).",
+      "example": "Quando um jogador dá spawn, \"Trocar de lugar\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "a": {
+          "label": "Jogador A",
+          "help": "Jogador A: um jogador. Precisa de um fio."
+        },
+        "b": {
+          "label": "Jogador B",
+          "help": "Jogador B: um jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "ok": {
+          "label": "Trocados",
+          "help": "Trocados: sim ou não."
+        }
+      }
+    },
+    "fun~bury": {
+      "title": "Enterrar",
+      "help": "Afunda um jogador vivo no chão até o peito; ele não anda, mas pode olhar em volta e atirar. \"Desenterrar\" tira ele de lá (a morte e um novo round também).",
+      "example": "Quando um jogador dá spawn, \"Enterrar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fun~unbury": {
+      "title": "Desenterrar",
+      "help": "Tira um jogador enterrado do chão e o põe em cima dele (nunca dentro de uma parede).",
+      "example": "Quando um jogador dá spawn, \"Desenterrar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fun~camera": {
+      "title": "Definir câmera",
+      "help": "A visão de um jogador: terceira pessoa (por trás), de volta à primeira pessoa, ou alternar entre as duas. \"Voltar à primeira pessoa ao morrer/dar respawn\": ligado, a morte encerra; desligado, ele fica em terceira pessoa entre mortes e respawns. Sair do servidor sempre encerra.",
+      "example": "Quando um jogador dá spawn, \"Definir câmera\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "view": {
+          "label": "Visão",
+          "help": "Escolha: Terceira pessoa; Primeira pessoa; Alternar.",
+          "choices": {
+            "third": "Terceira pessoa",
+            "first": "Primeira pessoa",
+            "toggle": "Alternar"
+          }
+        },
+        "reset": {
+          "label": "Voltar à primeira pessoa ao morrer/dar respawn",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "fun~is_third": {
+      "title": "Está em terceira pessoa?",
+      "help": "A visão do jogador está em terceira pessoa (\"Definir câmera\")?",
+      "example": "Quando um jogador dá spawn, \"Está em terceira pessoa?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Terceira pessoa",
+          "help": "Terceira pessoa: sim ou não."
+        }
+      }
+    },
+    "fun~view_from": {
+      "title": "Ver de",
+      "help": "Uma visão cinematográfica: os jogadores escolhidos (o ligado, um time ou todos; cada um ganha a própria câmera) veem de uma posição e ângulos, ou de uma entidade (seguindo ela, \"Altura acima\" dela), por alguns segundos (0: até \"Voltar a visão\"). \"Olhar para\": uma entidade ou posição para a qual ela fica apontando (os ângulos são calculados, por cima de \"Ângulos\"). \"Mover para\": ela desliza até lá durante \"Tempo do movimento\". \"Enquadrar uma conversa\": com o jogador ligado e um NPC em \"Olhar para\", a câmera fica ao lado dos dois, olhando para o NPC (para \"Falar e escolher\"); \"Até a conversa acabar\" devolve a visão quando ela acaba. Morte, sair e um novo round devolvem a visão sozinhos. Congelar: eles não podem se mover nem atirar enquanto isso. O trigger_camera do próprio mapa continua funcionando.",
+      "example": "Quando um round começa, \"Ver de\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Opcional."
+        },
+        "from": {
+          "label": "Da entidade",
+          "help": "Da entidade: uma entidade (algo no mapa). Opcional."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição. Opcional."
+        },
+        "angles": {
+          "label": "Ângulos",
+          "help": "Ângulos: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "to": {
+          "label": "Mover para",
+          "help": "Mover para: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "to_angles": {
+          "label": "Mover para os ângulos",
+          "help": "Mover para os ângulos: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "look": {
+          "label": "Olhar para",
+          "help": "Olhar para: uma entidade (algo no mapa). Opcional."
+        },
+        "look_pos": {
+          "label": "Olhar para a posição",
+          "help": "Olhar para a posição: uma posição ou direção (X, Y, Z). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quem",
+          "help": "Escolha: O jogador ligado; Terroristas; Contra-Terroristas; Todos.",
+          "choices": {
+            "player": "O jogador ligado",
+            "t": "Terroristas",
+            "ct": "Contra-Terroristas",
+            "all": "Todos"
+          }
+        },
+        "secs": {
+          "label": "Segundos (0: até \"Voltar a visão\")",
+          "help": "Um número de 0 a 120."
+        },
+        "offset": {
+          "label": "Altura acima (de uma entidade)",
+          "help": "Um número de -256 a 512."
+        },
+        "move": {
+          "label": "Tempo do movimento",
+          "help": "Um número de 0,1 a 60."
+        },
+        "freeze": {
+          "label": "Congelar o jogador enquanto assiste",
+          "help": "Ligado ou desligado."
+        },
+        "frame": {
+          "label": "Enquadrar uma conversa",
+          "help": "Ligado ou desligado."
+        },
+        "talk": {
+          "label": "Até a conversa acabar",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "fun~view_return": {
+      "title": "Voltar a visão",
+      "help": "Devolve a visão normal (primeira ou terceira pessoa, como \"Definir câmera\" deixou) depois de \"Ver de\": para o jogador ligado, ou para todos que estão assistindo.",
+      "example": "Quando um round começa, \"Voltar a visão\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fun~drunk": {
+      "title": "Visão bêbada",
+      "help": "Faz a visão de um jogador balançar por alguns segundos, de leve (1) até muito (10); para sem tranco (também ao morrer).",
+      "example": "Quando um jogador dá spawn, \"Visão bêbada\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 1 a 60."
+        },
+        "strength": {
+          "label": "Intensidade",
+          "help": "Um número de 1 a 10."
+        }
+      }
+    },
+    "cast~player": {
+      "title": "Como jogador",
+      "help": "Casting: esta entidade é um jogador (um slot 1-32 conectado, bots também)? \"Sucesso\" com ela como Jogador, senão \"Falhou\". Use onde um fio de Entidade deveria entrar num pin de Jogador.",
+      "example": "Quando um round começa, \"Como jogador\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Sucesso",
+          "help": "Roda no caso \"Sucesso\"."
+        },
+        "fail": {
+          "label": "Falhou",
+          "help": "Roda no caso \"Falhou\"."
+        },
+        "out": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      }
+    },
+    "cast~creature": {
+      "title": "Como criatura",
+      "help": "Casting: esta entidade é uma das criaturas do bot brain? \"Sucesso\" com ela como Criatura (e o tipo dela), senão \"Falhou\".",
+      "example": "Quando um round começa, \"Como criatura\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Precisa de um fio."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Sucesso",
+          "help": "Roda no caso \"Sucesso\"."
+        },
+        "fail": {
+          "label": "Falhou",
+          "help": "Roda no caso \"Falhou\"."
+        },
+        "out": {
+          "label": "Criatura",
+          "help": "A criatura."
+        },
+        "type": {
+          "label": "Tipo",
+          "help": "Tipo: texto."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "É NPC?",
+      "help": "Casting: a entidade é um NPC (ls_npc)?",
+      "example": "Quando um round começa, \"É NPC?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: sim ou não."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "É interagível?",
+      "help": "Casting: a entidade é um interagível (ls_interactable, um ponto ou um brush)?",
+      "example": "Quando um round começa, \"É interagível?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interagível",
+          "help": "Interagível: sim ou não."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Tipo da entidade",
+      "help": "Casting: o que a entidade é, como o enum embutido Entity Kind: Player, Bot, Creature, NPC, Interactable, Component, Prop (de \"Criar prop\"), Map entity ou None. Ligue em \"Switch por enum\": uma saída por tipo, nada para digitar.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tipo",
+          "help": "Tipo: um tipo de entidade (jogador, bot, criatura, NPC...)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Tipo do componente",
+      "help": "Casting: que tipo de componente de game mode a entidade é, como o enum embutido Component Kind (ponto de captura, loja, barricada, porta com tempo...), ou None. Ligue em \"Switch por enum\" para ter uma saída por tipo.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tipo de componente",
+          "help": "O tipo de componente."
+        }
+      }
+    },
+    "ent~is_component": {
+      "title": "É componente?",
+      "help": "Casting: a entidade é um componente de game mode (qualquer um, ou de um tipo: um ponto de captura, uma loja, uma barricada...)?",
+      "example": "Quando um round começa, \"É componente?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Componente",
+          "help": "Componente: sim ou não."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tipo",
+          "help": "Escolha: Qualquer componente; Ponto de captura; Zona de extração; Checkpoint; Loja; Barricada; Armadilha; Contêiner de loot; Drop de suprimentos; Caixa de suprimentos; Máquina de perks; Bancada de upgrade….",
+          "choices": {
+            "any": "Qualquer componente",
+            "ls_capture_point": "Ponto de captura",
+            "ls_extraction_zone": "Zona de extração",
+            "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Loja",
+            "ls_barricade": "Barricada",
+            "ls_trigger_trap": "Armadilha",
+            "ls_loot_container": "Contêiner de loot",
+            "ls_supply_drop": "Drop de suprimentos",
+            "ls_supply_crate": "Caixa de suprimentos",
+            "ls_perk_machine": "Máquina de perks",
+            "ls_upgrade_bench": "Bancada de upgrade",
+            "ls_mystery_box": "Caixa misteriosa",
+            "ls_meeting_point": "Ponto de encontro",
+            "ls_moving_platform": "Plataforma móvel",
+            "ls_timed_door": "Porta com tempo",
+            "ls_wave_spawner": "Spawner de ondas",
+            "ls_safe_zone": "Zona segura",
+            "ls_zone_shrinker": "Zona que encolhe",
+            "ls_damage_zone": "Zona de dano",
+            "ls_weapon_spawner": "Spawner de armas",
+            "ls_respawn_point": "Ponto de respawn",
+            "ls_player_class": "Classe de jogador",
+            "ls_pickup": "Pickup",
+            "ls_npc": "NPC",
+            "ls_interactable": "Interagível"
+          }
+        }
+      }
+    },
+    "amx~call": {
+      "title": "Chamar função de plugin",
+      "help": "Chama uma função pública em outro plugin do AMX Mod X (pelo arquivo dele, como gm_components.amxx) com até dois números; \"Resultado\" é o que ela retorna. Modos da comunidade que usam isso mostram \"chama outros plugins\".",
+      "risk": "Chama outro plugin. Se esse plugin ou função não existir, \"Chamada\" fica Não e nada acontece. Um modo da comunidade com isso mostra \"chama outros plugins\".",
+      "example": "Quando um round começa, \"Chamar função de plugin\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "a": {
+          "label": "Argumento 1",
+          "help": "Argumento 1: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "b": {
+          "label": "Argumento 2",
+          "help": "Argumento 2: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: um número."
+        },
+        "ok": {
+          "label": "Chamada",
+          "help": "Chamada: sim ou não."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Arquivo do plugin",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "func": {
+          "label": "Função",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "args": {
+          "label": "Argumentos",
+          "help": "Escolha: Nenhum; Um; Dois.",
+          "choices": {
+            "0": "Nenhum",
+            "1": "Um",
+            "2": "Dois"
+          }
+        },
+        "a": {
+          "label": "Argumento 1",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "b": {
+          "label": "Argumento 2",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "amx~plugin_running": {
+      "title": "Plugin está rodando?",
+      "help": "Este plugin do AMX Mod X está carregado e rodando?",
+      "example": "Quando um round começa, \"Plugin está rodando?\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Rodando",
+          "help": "Rodando: sim ou não."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Arquivo do plugin",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "amx~fire": {
+      "title": "Disparar evento personalizado",
+      "help": "Envia um evento com um nome e dois números que outros plugins (e outros modos do Studio, com \"Evento personalizado recebido\") podem escutar (forward ls_studio_event(name[], a, b)).",
+      "example": "Quando um round começa, \"Disparar evento personalizado\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nome do evento",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "a": {
+          "label": "A",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "b": {
+          "label": "B",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "amx~on_event": {
+      "title": "Evento personalizado recebido",
+      "help": "Roda quando este modo ou outro plugin dispara um evento personalizado com este nome.",
+      "example": "\"Evento personalizado recebido\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: um número."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: um número."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nome do evento",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "event~player_said": {
+      "title": "Jogador disse",
+      "help": "Roda quando um jogador escreve no chat (qualquer coisa; \"Só o time\" para o chat do time).",
+      "cost": "Roda a cada linha de chat. Tudo bem para algumas verificações.",
+      "example": "\"Jogador disse\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        },
+        "text": {
+          "label": "Texto",
+          "help": "O texto."
+        },
+        "team": {
+          "label": "Só o time",
+          "help": "Só o time: sim ou não."
+        }
+      }
+    },
+    "event~freeze_ended": {
+      "title": "Freeze time terminou",
+      "help": "Roda quando o freeze time acaba e os jogadores podem se mover.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "event~map_ending": {
+      "title": "Mapa terminando",
+      "help": "Roda quando o mapa acaba (o placar aparece), logo antes do próximo mapa.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "event~weapon_fired": {
+      "title": "Arma disparou",
+      "help": "Roda quando um jogador atira (no máximo 10 vezes por segundo por jogador). Frequente: mantenha o fluxo curto.",
+      "cost": "Roda a cada tiro (no máximo dez vezes por segundo por jogador). Mantenha pequeno o que vem depois, senão um servidor cheio fica lento.",
+      "example": "\"Arma disparou\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        },
+        "weapon": {
+          "label": "Arma",
+          "help": "Arma: texto."
+        }
+      }
+    },
+    "event~reloaded": {
+      "title": "Recarregou",
+      "help": "Roda quando um jogador começa a recarregar.",
+      "example": "\"Recarregou\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        },
+        "weapon": {
+          "label": "Arma",
+          "help": "Arma: texto."
+        }
+      }
+    },
+    "event~hostage_rescued": {
+      "title": "Refém resgatado",
+      "help": "Roda quando um jogador resgata um refém.",
+      "example": "\"Refém resgatado\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      }
+    },
+    "event~vip_escaped": {
+      "title": "VIP escapou",
+      "help": "Roda quando o VIP escapa.",
+      "example": "\"VIP escapou\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      }
+    },
+    "bots~phase": {
+      "title": "Bots: fase",
+      "help": "Diz aos bots em que parte do jogo estão: Loot (ninguém é inimigo: eles se equipam e ficam afastados), Luta, ou de volta ao normal. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "example": "Quando um round começa, \"Bots: fase\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "influence": {
+          "label": "Influência da personalidade",
+          "help": "Influência da personalidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "phase": {
+          "label": "Fase",
+          "help": "Escolha: Loot (sem inimigos); Luta; Normal.",
+          "choices": {
+            "loot": "Loot (sem inimigos)",
+            "fight": "Luta",
+            "off": "Normal"
+          }
+        },
+        "influence": {
+          "label": "Influência da personalidade (0-100)",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~no_buy": {
+      "title": "Bots: não comprar",
+      "help": "Os bots pulam a compra (saem do tempo de compra na hora e seguem com o modo), ou voltam a comprar.",
+      "example": "Quando um round começa, \"Bots: não comprar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "on": {
+          "label": "Não comprar",
+          "help": "Não comprar: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Não comprar",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~friends": {
+      "title": "Bots: amigos",
+      "help": "Torna dois grupos amigos para os bots (eles não se atacam e podem andar juntos), ou não. Uma tag é dada com \"Bots: tag\".",
+      "example": "Quando um round começa, \"Bots: amigos\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "a_player": {
+          "label": "Jogador A",
+          "help": "Jogador A: um jogador. Opcional."
+        },
+        "b_player": {
+          "label": "Jogador B",
+          "help": "Jogador B: um jogador. Opcional."
+        },
+        "on": {
+          "label": "Amigos",
+          "help": "Amigos: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Grupo A",
+          "help": "Escolha: Todos; Contra-Terroristas; Terroristas; Jogador A (ligado); Com tag.",
+          "choices": {
+            "all": "Todos",
+            "ct": "Contra-Terroristas",
+            "t": "Terroristas",
+            "player": "Jogador A (ligado)",
+            "tag": "Com tag"
+          }
+        },
+        "a_tag": {
+          "label": "Tag de A",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "b": {
+          "label": "Grupo B",
+          "help": "Escolha: Todos; Contra-Terroristas; Terroristas; Jogador B (ligado); Com tag.",
+          "choices": {
+            "all": "Todos",
+            "ct": "Contra-Terroristas",
+            "t": "Terroristas",
+            "player": "Jogador B (ligado)",
+            "tag": "Com tag"
+          }
+        },
+        "b_tag": {
+          "label": "Tag de B",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "on": {
+          "label": "Amigos",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~tag": {
+      "title": "Bots: tag",
+      "help": "Dá uma tag a um jogador (um squad, uma tarefa) para que outros nodes de Bots possam citar todos de uma vez.",
+      "example": "Quando um jogador dá spawn, \"Bots: tag\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "bots~layer": {
+      "title": "Bots: preferir camada",
+      "help": "Os bots procuram loot e seguram posição nesta camada do mapa: embaixo (túneis, porões), a superfície ou no alto (telhados, cristas); ou de novo a escolha deles. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "example": "Quando um round começa, \"Bots: preferir camada\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Opcional."
+        },
+        "influence": {
+          "label": "Influência da personalidade",
+          "help": "Influência da personalidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quais bots",
+          "help": "Escolha: Todos os bots; Bots CT; Bots TR; O bot ligado; Bots com esta tag.",
+          "choices": {
+            "all": "Todos os bots",
+            "ct": "Bots CT",
+            "t": "Bots TR",
+            "player": "O bot ligado",
+            "tag": "Bots com esta tag"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "layer": {
+          "label": "Camada",
+          "help": "Escolha: Embaixo; Superfície; No alto; Escolha deles.",
+          "choices": {
+            "below": "Embaixo",
+            "surface": "Superfície",
+            "high": "No alto",
+            "-": "Escolha deles"
+          }
+        },
+        "influence": {
+          "label": "Influência da personalidade (0-100)",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~creature_enemies": {
+      "title": "Bots: lutar com criaturas",
+      "help": "Os bots tratam as criaturas do modo como inimigas (ligado por padrão onde as criaturas atacam), ou não.",
+      "example": "Quando um round começa, \"Bots: lutar com criaturas\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "on": {
+          "label": "Lutar com elas",
+          "help": "Lutar com elas: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Lutar com elas",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~goal": {
+      "title": "Bots: objetivo",
+      "help": "Dá aos bots algo para fazer numa entidade: defender ou capturar, usar (segurar USE), lootear, ou ir e segurar posição lá, com uma prioridade (0-100), por alguns segundos, dentro de um raio. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "example": "Quando um round começa, \"Bots: objetivo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Opcional."
+        },
+        "at": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "prio": {
+          "label": "Prioridade",
+          "help": "Prioridade: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "secs": {
+          "label": "Por (segundos)",
+          "help": "Por (segundos): um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "influence": {
+          "label": "Influência da personalidade",
+          "help": "Influência da personalidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quais bots",
+          "help": "Escolha: Todos os bots; Bots CT; Bots TR; O bot ligado; Bots com esta tag.",
+          "choices": {
+            "all": "Todos os bots",
+            "ct": "Bots CT",
+            "t": "Bots TR",
+            "player": "O bot ligado",
+            "tag": "Bots com esta tag"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "kind": {
+          "label": "Objetivo",
+          "help": "Escolha: Defender; Capturar; Usar; Lootear; Ir e segurar lá; Caçar (um jogador ou criatura, onde quer que vá).",
+          "choices": {
+            "defend": "Defender",
+            "capture": "Capturar",
+            "use": "Usar",
+            "loot": "Lootear",
+            "go_hold": "Ir e segurar lá",
+            "hunt": "Caçar (um jogador ou criatura, onde quer que vá)"
+          }
+        },
+        "prio": {
+          "label": "Prioridade",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "secs": {
+          "label": "Por (segundos)",
+          "help": "Um número de 1 a 3600. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "radius": {
+          "label": "Dentro de (unidades)",
+          "help": "Um número de 8 a 4000."
+        },
+        "influence": {
+          "label": "Influência da personalidade (0-100)",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~goal_clear": {
+      "title": "Bots: limpar objetivos",
+      "help": "Retira objetivos dados com \"Bots: objetivo\" (todos, ou de um tipo).",
+      "example": "Quando um round começa, \"Bots: limpar objetivos\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quais bots",
+          "help": "Escolha: Todos os bots; Bots CT; Bots TR; O bot ligado; Bots com esta tag.",
+          "choices": {
+            "all": "Todos os bots",
+            "ct": "Bots CT",
+            "t": "Bots TR",
+            "player": "O bot ligado",
+            "tag": "Bots com esta tag"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "kind": {
+          "label": "Objetivos",
+          "help": "Escolha: Todos; Defender; Capturar; Usar; Lootear; Ir e segurar.",
+          "choices": {
+            "0": "Todos",
+            "defend": "Defender",
+            "capture": "Capturar",
+            "use": "Usar",
+            "loot": "Lootear",
+            "go_hold": "Ir e segurar"
+          }
+        }
+      }
+    },
+    "bots~offer": {
+      "title": "Bots: oferta",
+      "help": "Diz aos bots que algo aqui pode ser comprado ou usado por um preço (um perk, uma bancada de upgrade, uma caixa misteriosa, uma armadilha, um ponto de torreta); eles pegam como uma pessoa pegaria, quando têm dinheiro e está calmo. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "example": "Quando um round começa, \"Bots: oferta\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Opcional."
+        },
+        "at": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "cost": {
+          "label": "Preço",
+          "help": "Preço: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "influence": {
+          "label": "Influência da personalidade",
+          "help": "Influência da personalidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quais bots",
+          "help": "Escolha: Todos os bots; Bots CT; Bots TR; O bot ligado; Bots com esta tag.",
+          "choices": {
+            "all": "Todos os bots",
+            "ct": "Bots CT",
+            "t": "Bots TR",
+            "player": "O bot ligado",
+            "tag": "Bots com esta tag"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "kind": {
+          "label": "Atributo",
+          "help": "Escolha: Um perk; Uma bancada de upgrade; Uma caixa misteriosa; O botão de uma armadilha; Um ponto de torreta; Um interagível (apertam E nele); Um pickup (passam por cima; \"Preço\" é o peso dele 0-100, \"Ordem\" 0 um item, 1 uma arma, 2 vida).",
+          "choices": {
+            "perk": "Um perk",
+            "bench": "Uma bancada de upgrade",
+            "box": "Uma caixa misteriosa",
+            "trap": "O botão de uma armadilha",
+            "turret": "Um ponto de torreta",
+            "use": "Um interagível (apertam E nele)",
+            "pickup": "Um pickup (passam por cima; \"Preço\" é o peso dele 0-100, \"Ordem\" 0 um item, 1 uma arma, 2 vida)"
+          }
+        },
+        "cost": {
+          "label": "Preço",
+          "help": "Um número de 0 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "order": {
+          "label": "Ordem (perks: menor primeiro)",
+          "help": "Um número de 0 a 20."
+        },
+        "influence": {
+          "label": "Influência da personalidade (0-100)",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bots~offer_clear": {
+      "title": "Bots: limpar oferta",
+      "help": "Retira uma oferta (foi comprada ou acabou), ou todas.",
+      "example": "Quando um round começa, \"Bots: limpar oferta\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Opcional."
+        },
+        "at": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Quais bots",
+          "help": "Escolha: Todos os bots; Bots CT; Bots TR; O bot ligado; Bots com esta tag.",
+          "choices": {
+            "all": "Todos os bots",
+            "ct": "Bots CT",
+            "t": "Bots TR",
+            "player": "O bot ligado",
+            "tag": "Bots com esta tag"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "bot~goto": {
+      "title": "Bot ir para",
+      "help": "Manda um bot até a entidade com este nome (ele continua lutando no caminho), por alguns segundos (0: até ser liberado).",
+      "example": "Quando um jogador dá spawn, \"Bot ir para\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Para a entidade chamada",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "secs": {
+          "label": "Por (segundos, 0 até ser liberado)",
+          "help": "Um número de 0 a 600."
+        }
+      }
+    },
+    "bot~hold": {
+      "title": "Bot segurar",
+      "help": "Faz um bot segurar posição onde está por alguns segundos.",
+      "example": "Quando um jogador dá spawn, \"Bot segurar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 1 a 600. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bot~follow": {
+      "title": "Bot seguir",
+      "help": "Faz um bot seguir um jogador por alguns segundos. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "example": "Quando um jogador dá spawn, \"Bot seguir\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        },
+        "who": {
+          "label": "Seguir",
+          "help": "Seguir: um jogador. Precisa de um fio."
+        },
+        "influence": {
+          "label": "Influência da personalidade",
+          "help": "Influência da personalidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 1 a 600."
+        },
+        "influence": {
+          "label": "Influência da personalidade (0-100)",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "bot~skill": {
+      "title": "Natureza do bot",
+      "help": "A natureza de um bot, como o bot brain joga com ele: Skill, Agressividade, Trabalho em equipe e Ganância (0-100) e o estilo de jogo (rusher, lurker, cuidadoso, camper...). Pessoas dão 0 e vazio.",
+      "example": "Quando um jogador dá spawn, \"Natureza do bot\" é lido e mostrado no console do servidor.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Skill",
+          "help": "Skill: um número."
+        },
+        "aggression": {
+          "label": "Agressividade",
+          "help": "Agressividade: um número."
+        },
+        "teamwork": {
+          "label": "Trabalho em equipe",
+          "help": "Trabalho em equipe: um número."
+        },
+        "greed": {
+          "label": "Ganância",
+          "help": "Ganância: um número."
+        },
+        "style": {
+          "label": "Estilo de jogo",
+          "help": "Estilo de jogo: texto."
+        }
+      }
+    },
+    "bot~trait": {
+      "title": "Traço do bot",
+      "help": "O bot é ousado, cuidadoso, de equipe, lobo solitário, ganancioso, habilidoso ou novato (como o bot brain vê)? Não para pessoas.",
+      "example": "Quando um jogador dá spawn, \"Traço do bot\" é lido e mostrado no console do servidor.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tem",
+          "help": "Tem: sim ou não."
+        }
+      },
+      "params": {
+        "trait": {
+          "label": "Traço",
+          "help": "Escolha: Ousado; Cuidadoso; De equipe; Lobo solitário; Ganancioso; Habilidoso; Novato.",
+          "choices": {
+            "bold": "Ousado",
+            "cautious": "Cuidadoso",
+            "team": "De equipe",
+            "loner": "Lobo solitário",
+            "greedy": "Ganancioso",
+            "skilled": "Habilidoso",
+            "novice": "Novato"
+          }
+        }
+      }
+    },
+    "bot~release": {
+      "title": "Liberar bot",
+      "help": "Deixa um bot fazer o que quiser de novo.",
+      "example": "Quando um jogador dá spawn, \"Liberar bot\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: um jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "comp~load_pack": {
+      "title": "Carregar pack do mapa",
+      "help": "Carrega o pack de mapa de outro modo para este mapa (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Quando um round começa, \"Carregar pack do mapa\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "pack": {
+          "label": "Pack",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "comp~start": {
+      "title": "Iniciar componente",
+      "help": "Inicia um componente que espera ser iniciado (uma zona que encolhe com start_delay -1).",
+      "example": "Quando um round começa, \"Iniciar componente\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "comp": {
+          "label": "Componente",
+          "help": "Componente: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "comp~stop": {
+      "title": "Parar componente",
+      "help": "Para um componente.",
+      "example": "Quando um round começa, \"Parar componente\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "comp": {
+          "label": "Componente",
+          "help": "Componente: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "comp~barricade_hp": {
+      "title": "Vida da barricada",
+      "help": "A vida de uma barricada agora.",
+      "example": "Quando um round começa, \"Vida da barricada\" é lido e mostrado no console do servidor.",
+      "in": {
+        "barricade": {
+          "label": "Barricada",
+          "help": "Barricada: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vida",
+          "help": "Vida: um número."
+        }
+      }
+    },
+    "comp~zone_stage": {
+      "title": "Etapa da zona atual",
+      "help": "A etapa da zona que encolhe (a zona ou o encolhedor dela); 0 antes da primeira.",
+      "example": "Quando um round começa, \"Etapa da zona atual\" é lido e mostrado no console do servidor.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Etapa",
+          "help": "Etapa: um número."
+        }
+      }
+    },
+    "comp~zone_next": {
+      "title": "Próxima etapa da zona",
+      "help": "Quando a zona se move de novo: segundos até começar (ou, enquanto fecha, até parar), o próximo raio, e se está fechando agora. \"Segundos\" é -1 quando não há nada planejado.",
+      "example": "Quando um round começa, \"Próxima etapa da zona\" é lido e mostrado no console do servidor.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número."
+        },
+        "radius": {
+          "label": "Próximo raio",
+          "help": "Próximo raio: um número."
+        },
+        "closing": {
+          "label": "Fechando",
+          "help": "Fechando: sim ou não."
+        }
+      }
+    },
+    "comp~in_zone": {
+      "title": "Está na zona?",
+      "help": "O jogador está dentro da zona?",
+      "example": "Quando um jogador dá spawn, \"Está na zona?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dentro",
+          "help": "Dentro: sim ou não."
+        }
+      }
+    },
+    "comp~respawn_at": {
+      "title": "Respawn no ponto",
+      "help": "Traz de volta um jogador morto num ponto de respawn (ls_respawn_point), ou move um vivo até lá.",
+      "example": "Quando um jogador dá spawn, \"Respawn no ponto\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "comp~drop_call": {
+      "title": "Chamar drop de suprimentos",
+      "help": "Chama um drop de suprimentos sobre uma entidade (a ligada no pin \"Em\", ou a que tem este nome).",
+      "example": "Quando um round começa, \"Chamar drop de suprimentos\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "at_ent": {
+          "label": "Em",
+          "help": "Em: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "at": {
+          "label": "Na entidade chamada",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "creature~count": {
+      "title": "Criaturas vivas",
+      "help": "Quantas criaturas estão vivas.",
+      "example": "Quando um round começa, \"Criaturas vivas\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Vivo",
+          "help": "Vivo: um número."
+        }
+      }
+    },
+    "event~player_about_hurt": {
+      "title": "Jogador vai ser ferido",
+      "help": "Roda logo antes de um jogador levar dano. Bloqueie, multiplique ou defina o dano aqui (ele acontece logo depois deste fluxo).",
+      "more": "Roda antes de o dano acontecer, então os nodes de dano depois dele podem multiplicar ou bloquear o dano.",
+      "cost": "Roda a cada acerto. Mantenha pequeno o que vem depois.",
+      "example": "\"Jogador vai ser ferido\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "victim": {
+          "label": "Vítima",
+          "help": "Vítima: um jogador."
+        },
+        "attacker": {
+          "label": "Atacante",
+          "help": "Atacante: um jogador."
+        },
+        "damage": {
+          "label": "Dano",
+          "help": "Dano: um número."
+        },
+        "kind": {
+          "label": "Tipo",
+          "help": "Tipo: texto."
+        },
+        "headshot": {
+          "label": "Headshot",
+          "help": "Headshot: sim ou não."
+        },
+        "hitgroup": {
+          "label": "Onde acertou",
+          "help": "Onde acertou: texto."
+        },
+        "zone": {
+          "label": "Zona do acerto",
+          "help": "Zona do acerto: onde o acerto pegou (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Tipo de dano",
+          "help": "Tipo de dano: o tipo de dano (tiro, corte, explosão, queimadura, queda...)."
+        }
+      }
+    },
+    "dmg~block": {
+      "title": "Bloquear dano",
+      "help": "O dano não acontece. Só num fluxo de \"Jogador vai ser ferido\".",
+      "example": "Quando um jogador vai ser ferido, \"Bloquear dano\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "dmg~scale": {
+      "title": "Multiplicar dano",
+      "help": "Multiplica o dano (0,5 corta pela metade). Só num fluxo de \"Jogador vai ser ferido\".",
+      "example": "Quando um jogador vai ser ferido, \"Multiplicar dano\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "factor": {
+          "label": "Multiplicador",
+          "help": "Multiplicador: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "factor": {
+          "label": "Multiplicador",
+          "help": "Um número de 0 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "dmg~set": {
+      "title": "Definir dano",
+      "help": "Define o dano para este valor. Só num fluxo de \"Jogador vai ser ferido\".",
+      "example": "Quando um jogador vai ser ferido, \"Definir dano\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "amount": {
+          "label": "Dano",
+          "help": "Dano: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Dano",
+          "help": "Um número de 0 a 10000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~no_fall": {
+      "title": "Sem dano de queda",
+      "help": "Impede que um jogador leve dano de queda: sempre, ou só na próxima vez que pousar (um drop-in).",
+      "example": "Quando um jogador dá spawn, \"Sem dano de queda\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Quando",
+          "help": "Escolha: Próximo pouso; Sempre; Desligar de novo.",
+          "choices": {
+            "once": "Próximo pouso",
+            "on": "Sempre",
+            "off": "Desligar de novo"
+          }
+        }
+      }
+    },
+    "player~down": {
+      "title": "Deixar caído",
+      "help": "Um jogador que acabou de morrer fica caído onde caiu: um colega de time (ou de squad) segurando USE nele por alguns segundos o traz de volta; se ninguém fizer isso a tempo, ele está fora. Os bots vêm ajudar.",
+      "example": "Quando um jogador dá spawn, \"Deixar caído\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Fora depois de (segundos)",
+          "help": "Um número de 3 a 300."
+        },
+        "hold": {
+          "label": "Segurar USE (segundos)",
+          "help": "Um número de 1 a 20."
+        },
+        "health": {
+          "label": "Vida ao ser revivido",
+          "help": "Um número de 1 a 255."
+        }
+      }
+    },
+    "comp~revive_pay": {
+      "title": "Pagamento por reviver",
+      "help": "Dinheiro por levantar um colega de time (os jogadores caídos dos componentes: Last Stand, Battle Royale), uma vez por queda, nunca por levantar a si mesmo; os bots também recebem. 0: desligado.",
+      "example": "Quando um round começa, \"Pagamento por reviver\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "amount": {
+          "label": "Valor ($)",
+          "help": "Valor ($): um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Valor ($)",
+          "help": "Um número de 0 a 16000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "player~is_downed": {
+      "title": "Esperando revive?",
+      "help": "O jogador está caído (esperando um revive)?",
+      "example": "Quando um jogador dá spawn, \"Esperando revive?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Caído",
+          "help": "Caído: sim ou não."
+        }
+      }
+    },
+    "event~player_revived": {
+      "title": "Jogador revivido",
+      "help": "Roda quando um jogador caído é trazido de volta.",
+      "example": "\"Jogador revivido\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        },
+        "by": {
+          "label": "Revivido por",
+          "help": "Revivido por: um jogador."
+        }
+      }
+    },
+    "event~down_timeout": {
+      "title": "Caído não foi revivido",
+      "help": "Roda quando ninguém reviveu um jogador caído a tempo.",
+      "example": "\"Caído não foi revivido\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador."
+        }
+      }
+    },
+    "squad~set": {
+      "title": "Definir squad",
+      "help": "Coloca um jogador num squad (1 a 32; 0 nenhum). Colegas de squad ficam do mesmo lado para os bots e não podem se ferir, a não ser que o fogo amigo no squad esteja ligado.",
+      "example": "Quando um jogador dá spawn, \"Definir squad\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "squad": {
+          "label": "Squad",
+          "help": "Squad: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "squad": {
+          "label": "Squad",
+          "help": "Um número de 0 a 32. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "squad~get": {
+      "title": "Squad do jogador",
+      "help": "O squad em que um jogador está (0 nenhum).",
+      "example": "Quando um jogador dá spawn, \"Squad do jogador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Squad",
+          "help": "Squad: um número."
+        }
+      }
+    },
+    "squad~alive": {
+      "title": "Squads restantes",
+      "help": "Quantos squads ainda têm alguém vivo (um jogador vivo sem squad conta como um).",
+      "example": "Quando um round começa, \"Squads restantes\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Squads",
+          "help": "Squads: um número."
+        }
+      }
+    },
+    "squad~friendly_fire": {
+      "title": "Fogo amigo no squad",
+      "help": "Se colegas de squad podem se ferir.",
+      "example": "Quando um round começa, \"Fogo amigo no squad\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "on": {
+          "label": "Ligado",
+          "help": "Ligado: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ligado",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "buy~where": {
+      "title": "Compras",
+      "help": "Onde os jogadores podem comprar: em qualquer lugar, só nas buy zones ou em lugar nenhum.",
+      "example": "Quando um round começa, \"Compras\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Onde",
+          "help": "Escolha: Em qualquer lugar; Só nas buy zones; Em lugar nenhum (compras desligadas).",
+          "choices": {
+            "anywhere": "Em qualquer lugar",
+            "zones": "Só nas buy zones",
+            "nowhere": "Em lugar nenhum (compras desligadas)"
+          }
+        }
+      }
+    },
+    "buy~allow": {
+      "title": "Permitir compras",
+      "help": "Deixa os jogadores comprarem só algumas coisas (ou tudo de novo).",
+      "example": "Quando um round começa, \"Permitir compras\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "allow": {
+          "label": "Atributo",
+          "help": "Escolha: Tudo; Pistolas, colete e granadas; Tudo menos snipers; Tudo menos a AWP; Tudo menos granadas; Tudo menos metralhadoras; Só colete; Nada (a pistola do spawn fica).",
+          "choices": {
+            "all": "Tudo",
+            "pistols": "Pistolas, colete e granadas",
+            "no_snipers": "Tudo menos snipers",
+            "no_awp": "Tudo menos a AWP",
+            "no_grenades": "Tudo menos granadas",
+            "no_mg": "Tudo menos metralhadoras",
+            "armor": "Só colete",
+            "knife": "Nada (a pistola do spawn fica)"
+          }
+        }
+      }
+    },
+    "save~get": {
+      "title": "Valor salvo",
+      "help": "Um número guardado para este jogador entre mapas, reinícios e crashes (0 até ser definido). Cada modo tem o próprio arquivo.",
+      "example": "Quando um jogador dá spawn, \"Valor salvo\" é lido e mostrado no console do servidor.",
+      "in": {
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Valor",
+          "help": "Valor: um número."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nome",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "save~set": {
+      "title": "Salvar valor",
+      "help": "Guarda um número para este jogador entre mapas e reinícios.",
+      "example": "Quando um jogador dá spawn, \"Salvar valor\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "value": {
+          "label": "Valor",
+          "help": "Valor: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nome",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "value": {
+          "label": "Valor",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "save~add": {
+      "title": "Somar ao salvo",
+      "help": "Soma a um número salvo (um valor negativo tira).",
+      "example": "Quando um jogador dá spawn, \"Somar ao salvo\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "amount": {
+          "label": "Quantidade",
+          "help": "Quantidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nome",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "amount": {
+          "label": "Quantidade",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "clock~set": {
+      "title": "Definir relógio do round",
+      "help": "Roda o relógio de round próprio do modo: estes segundos, mostrados no timer do round de todo mundo. Quando chega a 0, \"Tempo do round acabou\" roda (o limite de tempo do próprio jogo fica desligado enquanto ele roda).",
+      "example": "Quando um round começa, \"Definir relógio do round\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 1 a 7200. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "clock~add": {
+      "title": "Somar tempo ao round",
+      "help": "Soma segundos ao relógio de round do modo (um valor negativo tira).",
+      "example": "Quando um round começa, \"Somar tempo ao round\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de -7200 a 7200. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "clock~pause": {
+      "title": "Pausar relógio do round",
+      "help": "Para ou retoma o relógio de round do modo.",
+      "example": "Quando um round começa, \"Pausar relógio do round\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "do": {
+          "label": "Operação",
+          "help": "Escolha: Pausar; Retomar.",
+          "choices": {
+            "pause": "Pausar",
+            "resume": "Retomar"
+          }
+        }
+      }
+    },
+    "clock~left": {
+      "title": "Tempo restante do round",
+      "help": "Segundos que faltam no relógio de round do modo (0 quando ele não está rodando).",
+      "example": "Quando um round começa, \"Tempo restante do round\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Segundos",
+          "help": "Segundos: um número."
+        }
+      }
+    },
+    "player~launch": {
+      "title": "Lançar para cima",
+      "help": "Joga um jogador vivo direto para cima (com gravidade baixa e \"Sem dano de queda\", um drop-in vindo do céu).",
+      "example": "Quando um jogador dá spawn, \"Lançar para cima\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "player": {
+          "label": "Jogador",
+          "help": "O jogador. Precisa de um fio."
+        },
+        "speed": {
+          "label": "Velocidade",
+          "help": "Velocidade: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "speed": {
+          "label": "Velocidade",
+          "help": "Um número de 50 a 3000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "event~time_up": {
+      "title": "Tempo do round acabou",
+      "help": "Roda quando o relógio de round do modo chega a 0.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fn~entry": {
+      "title": "Entrada da Função",
+      "help": "Onde uma Função começa. As saídas dele são as entradas da Função (adicione em Detalhes).",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "fn~return": {
+      "title": "Retornar",
+      "help": "Encerra a Função e devolve as saídas dela (adicione em Detalhes).",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      }
+    },
+    "fn~call": {
+      "title": "Chamar",
+      "help": "Roda uma Função (com o próprio grafo), depois segue com as saídas dela.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Função",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "fn~call_pure": {
+      "title": "Chamar pura",
+      "help": "Calcula as saídas de uma Função pura onde elas são usadas (sem pins de fluxo).",
+      "params": {
+        "func": {
+          "label": "Função",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "macro~entry": {
+      "title": "Entrada da Macro",
+      "help": "Onde uma Macro começa: as entradas dela (fluxo e valores)."
+    },
+    "macro~exit": {
+      "title": "Saída da Macro",
+      "help": "Onde uma Macro termina: as saídas dela (fluxo e valores)."
+    },
+    "macro~use": {
+      "title": "Macro",
+      "help": "O grafo de uma Macro, copiado aqui quando o modo é feito.",
+      "params": {
+        "macro": {
+          "label": "Macro",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "flow~sequence": {
+      "title": "Sequência",
+      "help": "Roda cada saída por vez, de cima para baixo.",
+      "more": "Até 32 saídas: aperte \"+ Adicionar pin\" no node (ou defina \"Saídas\" em Detalhes); o menos ao lado tira a última quando não há nada ligado nela.",
+      "example": "Quando um round começa, \"Sequência\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Então 0",
+          "help": "Roda no caso \"Então 0\"."
+        },
+        "then1": {
+          "label": "Então 1",
+          "help": "Roda no caso \"Então 1\"."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Saídas",
+          "help": "Um número de 1 a 32."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Fazer uma vez",
+      "help": "Deixa o fluxo passar só na primeira vez, até \"Reiniciar\".",
+      "example": "Quando um round começa, \"Fazer uma vez\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "reset": {
+          "label": "Reiniciar",
+          "help": "Deixa rodar de novo."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Concluído",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Começar fechado",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "flow~do_n": {
+      "title": "Fazer N vezes",
+      "help": "Deixa o fluxo passar N vezes, até \"Reiniciar\".",
+      "example": "Quando um round começa, \"Fazer N vezes\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "reset": {
+          "label": "Reiniciar",
+          "help": "Deixa rodar de novo."
+        },
+        "n": {
+          "label": "N",
+          "help": "O N. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Saída",
+          "help": "Segue quando termina."
+        },
+        "counter": {
+          "label": "Contador",
+          "help": "Contador: um número."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "N",
+          "help": "Um número de 1 a 10000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "flow~gate": {
+      "title": "Portão",
+      "help": "O fluxo que entra em \"Entrar\" só passa enquanto o portão está aberto.",
+      "example": "Quando um round começa, \"Portão\" roda.",
+      "in": {
+        "exec": {
+          "label": "Entrar",
+          "help": "Roda este node."
+        },
+        "open": {
+          "label": "Abrir",
+          "help": "Abre o portão."
+        },
+        "close": {
+          "label": "Fechar",
+          "help": "Fecha o portão."
+        },
+        "toggle": {
+          "label": "Alternar",
+          "help": "Abre ou fecha o portão."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Saída",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Começar fechado",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "flow~flipflop": {
+      "title": "Flip Flop",
+      "help": "Vai para A, depois B, depois A de novo... \"É A\" diz qual acabou de fazer.",
+      "example": "Quando um round começa, \"Flip Flop\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "a": {
+          "label": "A",
+          "help": "Roda no caso \"A\"."
+        },
+        "b": {
+          "label": "B",
+          "help": "Roda no caso \"B\"."
+        },
+        "is_a": {
+          "label": "É A",
+          "help": "É A: sim ou não."
+        }
+      }
+    },
+    "flow~for_loop": {
+      "title": "Loop For",
+      "help": "Roda \"Corpo do loop\" uma vez para cada número de \"Primeiro\" até \"Último\" (no máximo 10000 vezes), depois \"Concluído\".",
+      "cost": "Cada passo roda tudo que está ligado em \"Corpo do loop\". Milhares de passos de uma vez podem travar o servidor por um momento.",
+      "example": "Quando um round começa, \"Loop For\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "first": {
+          "label": "Primeiro",
+          "help": "Primeiro: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "last": {
+          "label": "Último",
+          "help": "Último: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Corpo do loop",
+          "help": "Roda uma vez a cada passo."
+        },
+        "index": {
+          "label": "Índice",
+          "help": "Índice: um número."
+        },
+        "then": {
+          "label": "Concluído",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Primeiro",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "last": {
+          "label": "Último",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "flow~for_loop_break": {
+      "title": "Loop For com interrupção",
+      "help": "Um \"Loop For\" que para antes quando o fluxo entra em \"Interromper\".",
+      "example": "Quando um round começa, \"Loop For com interrupção\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "break": {
+          "label": "Interromper",
+          "help": "Para o loop."
+        },
+        "first": {
+          "label": "Primeiro",
+          "help": "Primeiro: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "last": {
+          "label": "Último",
+          "help": "Último: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Corpo do loop",
+          "help": "Roda uma vez a cada passo."
+        },
+        "index": {
+          "label": "Índice",
+          "help": "Índice: um número."
+        },
+        "then": {
+          "label": "Concluído",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Primeiro",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "last": {
+          "label": "Último",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "flow~while": {
+      "title": "Loop While",
+      "help": "Roda \"Corpo do loop\" enquanto a condição for verdadeira (verificada a cada vez; no máximo \"Limite\" vezes), depois \"Concluído\".",
+      "more": "Repete \"Corpo do loop\" enquanto a condição for verdadeira. \"Limite\" para depois de tantas vezes, para que uma condição que nunca fica falsa não trave o servidor.",
+      "risk": "Um loop que nunca acaba é parado por \"Limite\"; o painel Problemas avisa quando isso aconteceu.",
+      "example": "Quando um round começa, \"Loop While\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "cond": {
+          "label": "Condição",
+          "help": "Condição: sim ou não. Precisa de um fio."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Corpo do loop",
+          "help": "Roda uma vez a cada passo."
+        },
+        "then": {
+          "label": "Concluído",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Limite",
+          "help": "Um número de 1 a 10000."
+        }
+      }
+    },
+    "flow~for_each_array": {
+      "title": "Para cada",
+      "help": "Roda \"Corpo do loop\" uma vez para cada item de um array (\"Interromper\" para antes), depois \"Concluído\".",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "break": {
+          "label": "Interromper",
+          "help": "Para o loop."
+        },
+        "array": {
+          "label": "Array",
+          "help": "Array: uma lista do tipo definido em \"Contém\". Precisa de um fio."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Corpo do loop",
+          "help": "Roda uma vez a cada passo."
+        },
+        "item": {
+          "label": "Item",
+          "help": "Item: o tipo definido em \"Contém\"."
+        },
+        "index": {
+          "label": "Índice",
+          "help": "Índice: um número."
+        },
+        "then": {
+          "label": "Concluído",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contém",
+          "help": "Que tipo de valores ele contém."
+        }
+      }
+    },
+    "flow~switch_num": {
+      "title": "Switch por número",
+      "help": "Vai para a saída cujo caso é o número (casos separados por vírgulas), ou \"Padrão\".",
+      "example": "Quando um round começa, \"Switch por número\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Seleção",
+          "help": "Seleção: um número. Precisa de um fio."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Padrão",
+          "help": "Roda quando nenhum caso bate."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Casos",
+          "help": "Os casos, separados por vírgulas; cada um ganha o próprio pin de fluxo."
+        }
+      }
+    },
+    "flow~switch_text": {
+      "title": "Switch por texto",
+      "help": "Vai para a saída cujo caso é o texto (maiúsculas não importam; casos separados por vírgulas), ou \"Padrão\".",
+      "example": "Quando um round começa, \"Switch por texto\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Seleção",
+          "help": "Seleção: texto. Precisa de um fio."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Padrão",
+          "help": "Roda quando nenhum caso bate."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Casos",
+          "help": "Os casos, separados por vírgulas; cada um ganha o próprio pin de fluxo."
+        }
+      }
+    },
+    "flow~switch_enum": {
+      "title": "Switch por enum",
+      "help": "Vai para a saída do valor do enum.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Seleção",
+          "help": "Seleção: o valor do enum. Precisa de um fio."
+        }
+      },
+      "params": {
+        "enum": {
+          "label": "Enum",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "flow~if_valid": {
+      "title": "É válido? (fluxo)",
+      "help": "Vai para \"É válido\" quando a entidade existe, senão \"Não é válido\". Qualquer handle de entidade serve: um jogador ou bot, um prop, criatura, NPC, interagível, componente, entidade ou arma criada (a \"Entidade\" de um node de criação), uma entidade do mapa. Uma que foi removida não é válida.",
+      "example": "Quando um round começa, \"É válido? (fluxo)\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "in": {
+          "label": "Objeto",
+          "help": "Objeto: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "É válido",
+          "help": "Roda quando ela existe."
+        },
+        "invalid": {
+          "label": "Não é válido",
+          "help": "Roda quando ela não existe."
+        }
+      }
+    },
+    "timer~retrigger": {
+      "title": "Esperar (reiniciável)",
+      "help": "Espera e depois segue; se o fluxo entrar de novo durante a espera, a espera recomeça.",
+      "more": "Como \"Esperar\", mas rodar de novo recomeça a espera, então \"Então\" roda quando as coisas se acalmam.",
+      "example": "Quando um round começa, \"Esperar (reiniciável)\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "O timer."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 3600. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "timer~by_function": {
+      "title": "Timer por Função",
+      "help": "Roda uma Função (com o próprio grafo) depois de alguns segundos, de novo e de novo se \"Repetindo\" estiver ligado. As entradas dela não recebem nada (0, vazio).",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "O timer."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Função",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 3600. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "loop": {
+          "label": "Repetindo",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "timer~by_event": {
+      "title": "Timer por evento",
+      "help": "Roda um Evento personalizado (sem entradas) depois de alguns segundos, de novo e de novo se \"Repetindo\" estiver ligado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Segundos: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "O timer."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Evento personalizado",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 0,1 a 3600. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "loop": {
+          "label": "Repetindo",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "event~custom": {
+      "title": "Evento personalizado",
+      "help": "Roda quando algo chama este Evento personalizado (\"Chamar evento personalizado\", \"Timer por evento\", ou o mapa: uma entidade ls_event, ou um info_target chamado lsev_<its map name> (o nome dele no mapa), quando é ativado). As entradas são dele mesmo (Meu modo, Eventos personalizados).",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Evento personalizado",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "event~call": {
+      "title": "Chamar evento personalizado",
+      "help": "Roda um Evento personalizado agora, com estes valores (todos os nodes de Evento personalizado dele, na ordem dos grafos).",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Evento personalizado",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "creature~for_each": {
+      "title": "Para cada criatura",
+      "help": "Roda \"A cada vez\" uma vez para cada criatura viva (de um tipo, ou qualquer), depois \"Então\". As amigáveis (torretas) ficam de fora. Passa por todas as criaturas cada vez que roda: deixe fora de fluxos que rodam a cada frame.",
+      "example": "Quando um round começa, \"Para cada criatura\" roda e o resultado é mostrado.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "A cada vez",
+          "help": "Roda uma vez para cada item."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa)."
+        },
+        "then": {
+          "label": "Então",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tipo (vazio: qualquer)",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "creature~of_type": {
+      "title": "Criaturas do tipo",
+      "help": "Todas as criaturas vivas de um tipo (vazio: qualquer), como um array. Passa por todas elas cada vez: guarde numa variável em vez de chamar dentro de um loop.",
+      "out": {
+        "out": {
+          "label": "Criaturas",
+          "help": "Criaturas: uma lista de entidades (algo no mapa)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tipo (vazio: qualquer)",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "creature~nearest": {
+      "title": "Criatura mais próxima",
+      "help": "A criatura viva mais próxima de um ponto ou de uma entidade (um jogador, um portão), de um tipo ou qualquer; nenhuma se não houver.",
+      "example": "Quando um round começa, \"Criatura mais próxima\" é lido e mostrado no console do servidor.",
+      "in": {
+        "pos": {
+          "label": "Do ponto",
+          "help": "Do ponto: uma posição ou direção (X, Y, Z). Opcional."
+        },
+        "to": {
+          "label": "Da entidade",
+          "help": "Da entidade: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tipo (vazio: qualquer)",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "creature~type": {
+      "title": "Tipo da criatura",
+      "help": "O tipo de uma criatura (zombie, runner...); vazio para qualquer outra coisa.",
+      "example": "Quando um round começa, \"Tipo da criatura\" é lido e mostrado no console do servidor.",
+      "in": {
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tipo",
+          "help": "Tipo: texto."
+        }
+      }
+    },
+    "creature~idle_for": {
+      "title": "Parada há",
+      "help": "Segundos que uma criatura está parada (moveu menos de 32 unidades). Contado uma vez por segundo.",
+      "example": "Quando um round começa, \"Parada há\" é lido e mostrado no console do servidor.",
+      "in": {
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Segundos",
+          "help": "Segundos: um número."
+        }
+      }
+    },
+    "creature~can_see": {
+      "title": "Consegue ver?",
+      "help": "Existe uma linha livre dos olhos da criatura até um jogador ou entidade?",
+      "example": "Quando um round começa, \"Consegue ver?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "what": {
+          "label": "Jogador ou entidade",
+          "help": "Jogador ou entidade: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vê",
+          "help": "Vê: sim ou não."
+        }
+      }
+    },
+    "creature~go_to": {
+      "title": "Criatura ir para",
+      "help": "Manda uma criatura para um lugar: uma entidade ligada (um jogador, a entidade de um marcador), um ponto, ou a entidade com este nome. \"Guardar lá\": ela fica e luta lá. \"Voltar a caçar\": ela volta a caçar quando chega.",
+      "example": "Quando um round começa, \"Criatura ir para\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "to": {
+          "label": "Da entidade",
+          "help": "Da entidade: uma entidade (algo no mapa). Opcional."
+        },
+        "pos": {
+          "label": "Do ponto",
+          "help": "Do ponto: uma posição ou direção (X, Y, Z). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ou a entidade chamada",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        },
+        "then": {
+          "label": "Então",
+          "help": "Escolha: Guardar lá; Voltar a caçar.",
+          "choices": {
+            "guard": "Guardar lá",
+            "resume": "Voltar a caçar"
+          }
+        }
+      }
+    },
+    "creature~attack": {
+      "title": "Criatura atacar",
+      "help": "Faz uma criatura ir atrás de um jogador ou de uma entidade (um portão, uma torreta) até ele sumir.",
+      "example": "Quando um round começa, \"Criatura atacar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "target": {
+          "label": "Alvo",
+          "help": "Alvo: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "creature~hold": {
+      "title": "Criatura segurar",
+      "help": "Faz uma criatura ficar onde está (ela guarda o lugar: ainda luta com o que chega perto, depois volta) até \"Criatura retomar IA\" ou \"Criatura ir para\".",
+      "example": "Quando um round começa, \"Criatura segurar\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "creature~resume": {
+      "title": "Criatura retomar IA",
+      "help": "Devolve uma criatura para a própria IA: o que o tipo dela faz sozinho (vagar, patrulhar, guardar ou caçar), o ponto de spawn como casa, sem alvo forçado. Com um bot brain mais antigo ela caça em vez disso.",
+      "example": "Quando um round começa, \"Criatura retomar IA\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "creature~state": {
+      "title": "Estado da criatura",
+      "help": "O que uma criatura está fazendo agora: 1 parada, 2 vagando, 3 patrulhando, 4 guardando, 5 perseguindo, 6 fugindo, 7 atacando, 8 procurando, 9 morta (0: não é criatura). \"Nome\" dá a palavra (idle ... dead). Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "example": "Quando um round começa, \"Estado da criatura\" é lido e mostrado no console do servidor.",
+      "in": {
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "state": {
+          "label": "Estado",
+          "help": "Estado: um número."
+        },
+        "name": {
+          "label": "Nome",
+          "help": "Nome: texto."
+        }
+      }
+    },
+    "creature~target": {
+      "title": "Alvo da criatura",
+      "help": "Quem uma criatura está perseguindo agora: um jogador ou outra criatura; nenhum quando não há. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "example": "Quando um round começa, \"Alvo da criatura\" é lido e mostrado no console do servidor.",
+      "in": {
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Alvo",
+          "help": "Alvo: uma entidade (algo no mapa)."
+        }
+      }
+    },
+    "creature~set_speed": {
+      "title": "Definir velocidade da criatura",
+      "help": "Multiplica a velocidade normal de andar e correr de uma criatura (0,2 a 3; 1 é a dela) até ela morrer. Enfurecida soma por cima. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "example": "Quando um round começa, \"Definir velocidade da criatura\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "mult": {
+          "label": "Multiplicador",
+          "help": "Multiplicador: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "mult": {
+          "label": "Multiplicador da velocidade",
+          "help": "Um número de 0,2 a 3. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "creature~set_tier": {
+      "title": "Definir tier da criatura",
+      "help": "Deixa uma criatura no tier 0 a 3 (2: uma casca amarela, 3: vermelho-alaranjada e um pouco maior), como a key de spawn tier faz; a vida mantém a mesma proporção. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "example": "Quando um round começa, \"Definir tier da criatura\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "tier": {
+          "label": "Tier",
+          "help": "Tier: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "tier": {
+          "label": "Tier",
+          "help": "Um número de 0 a 3. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "creature~flee_to": {
+      "title": "Criatura fugir para",
+      "help": "Faz uma criatura fugir para um lugar (uma entidade ligada, um ponto, ou a entidade com este nome).",
+      "example": "Quando um round começa, \"Criatura fugir para\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "to": {
+          "label": "Da entidade",
+          "help": "Da entidade: uma entidade (algo no mapa). Opcional."
+        },
+        "pos": {
+          "label": "Do ponto",
+          "help": "Do ponto: uma posição ou direção (X, Y, Z). Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ou a entidade chamada",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "creature~set_health": {
+      "title": "Definir vida da criatura",
+      "help": "Define a vida de uma criatura (e a vida cheia dela, para não passar do máximo).",
+      "example": "Quando um round começa, \"Definir vida da criatura\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        },
+        "hp": {
+          "label": "Vida",
+          "help": "Vida: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "hp": {
+          "label": "Vida",
+          "help": "Um número de 1 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "creature~remove": {
+      "title": "Remover criatura",
+      "help": "Tira uma criatura. Matar: ela morre (\"Criatura morta\" roda, as ondas contam; ninguém recebe). Remover em silêncio: ela some, nada roda.",
+      "example": "Quando um round começa, \"Remover criatura\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "how": {
+          "label": "Como",
+          "help": "Escolha: Matar (conta como morte); Remover em silêncio.",
+          "choices": {
+            "kill": "Matar (conta como morte)",
+            "remove": "Remover em silêncio"
+          }
+        }
+      }
+    },
+    "creature~on_idle": {
+      "title": "Criatura parada",
+      "help": "Roda quando uma criatura ficou parada por estes segundos (e, se pedido, não vê nenhum jogador): mande ela para algum lugar com \"Criatura ir para\". Roda de novo depois dos mesmos segundos se ela continuar presa.",
+      "example": "\"Criatura parada\" mostra no console do servidor o que entrega.",
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        },
+        "creature": {
+          "label": "Criatura",
+          "help": "Criatura: uma entidade (algo no mapa)."
+        },
+        "secs": {
+          "label": "Parada há",
+          "help": "Parada há: um número."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Segundos",
+          "help": "Um número de 2 a 600."
+        },
+        "unseen": {
+          "label": "Só quando nenhum jogador está à vista",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "table~get_row": {
+      "title": "Obter linha",
+      "help": "Encontra a linha cuja chave é esta (a coluna-chave da tabela) e entrega cada célula dela. \"Encontrado\" fica Não quando nenhuma linha tem essa chave (as células ficam 0, Não ou vazias).",
+      "more": "Tabelas de dados (Meu modo > Tabelas de dados) são grades de valores que você digita ou cola de uma planilha: uma lista de armas, preços, ondas. \"Obter linha\" encontra a linha cuja coluna-chave tem este valor e entrega cada célula dela como um pin.",
+      "in": {
+        "key": {
+          "label": "Chave",
+          "help": "O valor a procurar na coluna-chave."
+        }
+      },
+      "out": {
+        "found": {
+          "label": "Encontrado",
+          "help": "Sim quando uma linha tem essa chave."
+        },
+        "row": {
+          "label": "Linha",
+          "help": "O número da linha (a partir de 0), ou -1 quando nenhuma tem a chave."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "table~get_cell": {
+      "title": "Obter célula",
+      "help": "Uma célula: uma coluna de uma linha (as linhas contam a partir de 0). Depois do fim: 0, Não ou vazio.",
+      "more": "Lê uma célula. As linhas contam a partir de 0, então a primeira linha é 0; uma linha depois do fim dá 0, Não ou texto vazio.",
+      "in": {
+        "row": {
+          "label": "Linha",
+          "help": "Linha: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Valor",
+          "help": "O valor."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "column": {
+          "label": "Coluna",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "row": {
+          "label": "Linha",
+          "help": "Um número de 0 a 255. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "table~for_each": {
+      "title": "Para cada linha",
+      "help": "Roda \"A cada vez\" uma vez para cada linha da tabela, em ordem, com as células dessa linha; depois \"Então\".",
+      "more": "Roda \"A cada vez\" para cada linha em ordem, com as células dessa linha como pins (e \"Linha\", o número dela). \"Então\" roda uma vez depois da última.",
+      "cost": "Uma tabela tem no máximo 256 linhas, e ler uma não custa quase nada: o plugin guarda as tabelas como listas fixas.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "A cada vez",
+          "help": "Roda uma vez para cada item."
+        },
+        "row": {
+          "label": "Linha",
+          "help": "Linha: um número."
+        },
+        "key": {
+          "label": "Chave",
+          "help": "Chave: qualquer valor."
+        },
+        "then": {
+          "label": "Então",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "table~find": {
+      "title": "Encontrar linhas",
+      "help": "As linhas (como números de linha) onde uma coluna tem este valor, em ordem. Use \"Obter célula\" em cada uma.",
+      "more": "Todas as linhas (como números de linha, em ordem) onde a coluna que você escolher tem este valor. Leia as células delas com \"Obter célula\", ou percorra com \"Para cada\".",
+      "in": {
+        "value": {
+          "label": "Valor",
+          "help": "O valor. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Linhas",
+          "help": "Linhas: qualquer valor."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "column": {
+          "label": "Coluna",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "table~count": {
+      "title": "Número de linhas",
+      "help": "Quantas linhas a tabela tem.",
+      "out": {
+        "out": {
+          "label": "Linhas",
+          "help": "Linhas: um número."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "table~keys": {
+      "title": "Chaves das linhas",
+      "help": "As chaves da tabela (a coluna-chave dela), na ordem das linhas.",
+      "out": {
+        "out": {
+          "label": "Keys",
+          "help": "Chaves: qualquer valor."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "timeline~play": {
+      "title": "Timeline",
+      "help": "Toca uma Timeline (Meu modo, Timelines): valores que mudam com o tempo (um número, uma posição, uma cor) e eventos em momentos definidos. \"Atualizar\" roda a cada tick enquanto ela toca; \"Terminou\" no fim. Numa Função com uma entrada de Jogador, cada jogador tem a sua. Clique duas vezes para editar as trilhas.",
+      "more": "Cada key diz como a trilha vai até a próxima: Linear, Constante (um degrau), Ease In, Ease Out, Ease In-Out, ou Personalizada, em que você arrasta as alças de tangente da key para moldar a curva (Alt arrasta um lado só; Tangentes automáticas as põe de volta). O plugin calcula as curvas com poucas multiplicações por tick, sem tabelas.",
+      "cost": "Uma Timeline numa Função com uma entrada de Jogador roda uma vez por jogador: até 32 cópias, cada uma com 20 ticks por segundo no Tick padrão.",
+      "in": {
+        "exec": {
+          "label": "Reproduzir",
+          "help": "Roda este node."
+        },
+        "play_start": {
+          "label": "Reproduzir do início",
+          "help": "Roda \"Reproduzir do início\"."
+        },
+        "stop": {
+          "label": "Parar",
+          "help": "Roda \"Parar\"."
+        },
+        "reverse": {
+          "label": "Reverter",
+          "help": "Roda \"Reverter\"."
+        },
+        "reverse_end": {
+          "label": "Reverter do fim",
+          "help": "Roda \"Reverter do fim\"."
+        },
+        "set_time": {
+          "label": "Definir novo tempo",
+          "help": "Roda \"Definir novo tempo\"."
+        },
+        "new_time": {
+          "label": "Novo tempo",
+          "help": "Novo tempo: um número."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Atualizar",
+          "help": "Roda no caso \"Atualizar\"."
+        },
+        "finished": {
+          "label": "Terminou",
+          "help": "Roda no caso \"Terminou\"."
+        },
+        "forward": {
+          "label": "Para frente",
+          "help": "Para frente: sim ou não."
+        },
+        "time": {
+          "label": "Hora",
+          "help": "Tempo: um número."
+        }
+      },
+      "params": {
+        "timeline": {
+          "label": "Timeline",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "timer~clear": {
+      "title": "Limpar timer",
+      "help": "Para um timer (o handle de um \"Esperar\", \"Repetir\", \"Contagem regressiva\", \"Timer por Função\" ou \"Timer por evento\").",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "O timer. Precisa de um fio."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      }
+    },
+    "timer~is_active": {
+      "title": "Timer está ativo?",
+      "help": "O timer está esperando para rodar?",
+      "in": {
+        "handle": {
+          "label": "Timer",
+          "help": "O timer. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ativo",
+          "help": "Ativo: sim ou não."
+        }
+      }
+    },
+    "debug~print": {
+      "title": "Print String",
+      "help": "Mostra um texto (e um valor ligado) no console do servidor e na saída do Studio, e no chat se você quiser.",
+      "more": "Escreve uma linha no console do servidor (e no chat, a não ser que \"Também no chat\" esteja desligado). Útil enquanto você monta: o log do teste mostra essas linhas.",
+      "example": "Quando um round começa, \"Print String\" roda.",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        },
+        "value": {
+          "label": "Valor",
+          "help": "O valor. Opcional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Texto",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        },
+        "chat": {
+          "label": "Também no chat",
+          "help": "Ligado ou desligado."
+        }
+      }
+    },
+    "logic~equal": {
+      "title": "Igual",
+      "help": "Os dois valores são iguais (ou diferentes)?",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: o tipo definido em \"Contém\". Precisa de um fio."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: o tipo definido em \"Contém\". Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: sim ou não."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contém",
+          "help": "Que tipo de valores ele contém."
+        },
+        "op": {
+          "label": "Comparação",
+          "help": "Escolha: igual; diferente.",
+          "choices": {
+            "eq": "igual",
+            "ne": "diferente"
+          }
+        }
+      }
+    },
+    "logic~select": {
+      "title": "Selecionar",
+      "help": "Escolhe A quando a condição é verdadeira, senão B.",
+      "in": {
+        "cond": {
+          "label": "Escolher A",
+          "help": "Escolher A: sim ou não. Deixe vazio para usar o valor escolhido no node."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: o tipo definido em \"Contém\". Opcional."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: o tipo definido em \"Contém\". Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: o tipo definido em \"Contém\"."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contém",
+          "help": "Que tipo de valores ele contém."
+        },
+        "cond": {
+          "label": "Escolher A",
+          "help": "Ligado ou desligado. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "cond~is_valid": {
+      "title": "É válido?",
+      "help": "A entidade existe? Qualquer handle de entidade serve: um jogador ou bot, um prop, criatura, NPC, interagível, componente, entidade ou arma criada (a \"Entidade\" de um node de criação), uma entidade do mapa. Uma que foi removida não é válida.",
+      "example": "Quando um round começa, \"É válido?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Objeto",
+          "help": "Objeto: uma entidade (algo no mapa). Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Válido",
+          "help": "Válido: sim ou não."
+        }
+      }
+    },
+    "player~is_player": {
+      "title": "É jogador?",
+      "help": "A entidade é um jogador (ou bot) no jogo?",
+      "example": "Quando um round começa, \"É jogador?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Jogador",
+          "help": "Jogador: sim ou não."
+        }
+      }
+    },
+    "creature~is": {
+      "title": "É criatura?",
+      "help": "A entidade é uma das criaturas do bot brain?",
+      "example": "Quando um round começa, \"É criatura?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Entidade",
+          "help": "A entidade. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Criatura",
+          "help": "Criatura: sim ou não."
+        }
+      }
+    },
+    "math~fn": {
+      "title": "Função matemática",
+      "help": "Valor absoluto, arredondamento, raiz quadrada e mais; \"Truncar\" corta a parte decimal na direção do zero (-2,7 vira -2, enquanto \"Arredondar para baixo\" dá -3).",
+      "example": "Quando um round começa, \"Função matemática\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Entrada",
+          "help": "Entrada: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: um número."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Entrada",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "op": {
+          "label": "Operação",
+          "help": "Escolha: Absoluto (sem sinal de menos); Arredondar; Arredondar para baixo; Arredondar para cima; Raiz quadrada; Negativo; Sinal (-1, 0, 1); Truncar (na direção do zero).",
+          "choices": {
+            "abs": "Absoluto (sem sinal de menos)",
+            "round": "Round",
+            "floor": "Arredondar para baixo",
+            "ceil": "Arredondar para cima",
+            "sqrt": "Raiz quadrada",
+            "neg": "Negativo",
+            "sign": "Sinal (-1, 0, 1)",
+            "trunc": "Truncar (na direção do zero)"
+          }
+        }
+      }
+    },
+    "math~clamp": {
+      "title": "Limitar (clamp)",
+      "help": "Mantém um número entre \"Mín.\" e \"Máx.\".",
+      "example": "Quando um round começa, \"Limitar (clamp)\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Valor",
+          "help": "Valor: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "min": {
+          "label": "Mín.",
+          "help": "Mín.: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "max": {
+          "label": "Máx.",
+          "help": "Máx.: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: um número."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Valor",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "min": {
+          "label": "Mín.",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "max": {
+          "label": "Máx.",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "math~lerp": {
+      "title": "Lerp",
+      "help": "Um número entre A e B: \"Alpha\" 0 é A, 1 é B, 0,5 é o meio do caminho.",
+      "example": "Quando um round começa, \"Lerp\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "alpha": {
+          "label": "Alpha",
+          "help": "Alpha: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Resultado",
+          "help": "Resultado: um número."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "b": {
+          "label": "B",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "alpha": {
+          "label": "Alpha",
+          "help": "Um número de -100 a 100. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "math~in_range": {
+      "title": "No intervalo?",
+      "help": "O número está entre \"Mín.\" e \"Máx.\"?",
+      "example": "Quando um round começa, \"No intervalo?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Valor",
+          "help": "Valor: um número. Precisa de um fio."
+        },
+        "min": {
+          "label": "Mín.",
+          "help": "Mín.: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "max": {
+          "label": "Máx.",
+          "help": "Máx.: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "No intervalo",
+          "help": "No intervalo: sim ou não."
+        }
+      },
+      "params": {
+        "min": {
+          "label": "Mín.",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "max": {
+          "label": "Máx.",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "math~number": {
+      "title": "Número",
+      "help": "Um número.",
+      "example": "Quando um round começa, \"Número\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Número",
+          "help": "O número."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Número",
+          "help": "Um número de -100000 a 100000."
+        }
+      }
+    },
+    "text~literal": {
+      "title": "Texto",
+      "help": "Um texto.",
+      "example": "Quando um round começa, \"Texto\" é lido e mostrado no console do servidor.",
+      "out": {
+        "out": {
+          "label": "Texto",
+          "help": "O texto."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Texto",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        }
+      }
+    },
+    "text~append": {
+      "title": "Juntar texto",
+      "help": "B logo depois de A (ponha um espaço em B se quiser um).",
+      "example": "Quando um round começa, \"Juntar texto\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: texto. Deixe vazio para usar o valor escolhido no node."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: texto. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texto",
+          "help": "O texto."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Texto: letras, números, espaços e pontuação simples. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "b": {
+          "label": "B",
+          "help": "Texto: letras, números, espaços e pontuação simples. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "text~format": {
+      "title": "Formatar texto",
+      "help": "Texto com [0] [1] [2] [3] trocados pelos valores ligados.",
+      "example": "Quando um round começa, \"Formatar texto\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0]: qualquer valor. Opcional."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1]: qualquer valor. Opcional."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2]: qualquer valor. Opcional."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3]: qualquer valor. Opcional."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texto",
+          "help": "O texto."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Formato",
+          "help": "Texto: letras, números, espaços e pontuação simples."
+        }
+      }
+    },
+    "text~contains": {
+      "title": "Contém o texto?",
+      "help": "B está em algum lugar de A (maiúsculas não importam)?",
+      "example": "Quando um round começa, \"Contém o texto?\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
+        },
+        "b": {
+          "label": "Procurar",
+          "help": "Procurar: texto. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Contém",
+          "help": "Contém: sim ou não."
+        }
+      },
+      "params": {
+        "b": {
+          "label": "Procurar",
+          "help": "Texto: letras, números, espaços e pontuação simples. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "text~length": {
+      "title": "Tamanho do texto",
+      "help": "Quantos caracteres o texto tem.",
+      "example": "Quando um round começa, \"Tamanho do texto\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tamanho",
+          "help": "Tamanho: um número."
+        }
+      }
+    },
+    "text~to_number": {
+      "title": "Texto para número",
+      "help": "O número escrito no texto (0 se não houver).",
+      "example": "Quando um round começa, \"Texto para número\" é lido e mostrado no console do servidor.",
+      "in": {
+        "a": {
+          "label": "Texto",
+          "help": "O texto. Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Número",
+          "help": "O número."
+        }
+      }
+    },
+    "text~from": {
+      "title": "Para texto",
+      "help": "Um valor como texto: um número, o nome de um jogador, um vetor, o nome de um enum...",
+      "in": {
+        "a": {
+          "label": "Valor",
+          "help": "Valor: o tipo definido em \"Contém\". Precisa de um fio."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Texto",
+          "help": "O texto."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Contém",
+          "help": "Que tipo de valores ele contém."
+        }
+      }
+    },
+    "marker~find": {
+      "title": "Encontrar marcador",
+      "help": "O marcador do mapa deste tipo (1º, 2º... na ordem do mapa; os pontos de um caminho na ordem deles), onde ele está e se o mapa tem.",
+      "in": {
+        "n": {
+          "label": "Qual",
+          "help": "Qual: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Marcador",
+          "help": "Marcador: uma entidade (algo no mapa)."
+        },
+        "pos": {
+          "label": "Posição",
+          "help": "A posição."
+        },
+        "found": {
+          "label": "Encontrado",
+          "help": "Encontrado: sim ou não."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marcador",
+          "help": "Escolhido entre as peças deste modo."
+        },
+        "n": {
+          "label": "Qual (1º, 2º...)",
+          "help": "Um número de 1 a 128. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
+    },
+    "marker~count": {
+      "title": "Número de marcadores",
+      "help": "Quantos marcadores deste tipo o mapa tem.",
+      "out": {
+        "out": {
+          "label": "Total",
+          "help": "Total: um número."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marcador",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "marker~get": {
+      "title": "Key do marcador",
+      "help": "Uma key que o mapa definiu num marcador (o padrão do kit quando o mapa não definiu), como texto e como número.",
+      "example": "Quando um round começa, \"Key do marcador\" é lido e mostrado no console do servidor.",
+      "in": {
+        "in": {
+          "label": "Marcador",
+          "help": "Marcador: uma entidade (algo no mapa). Precisa de um fio."
+        }
+      },
+      "out": {
+        "text": {
+          "label": "Texto",
+          "help": "O texto."
+        },
+        "num": {
+          "label": "Número",
+          "help": "O número."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Chave",
+          "help": "Um nome, como o mapa ou o jogo conhece (letras, números, _ . -)."
+        }
+      }
+    },
+    "marker~for_each": {
+      "title": "Para cada marcador",
+      "help": "Roda \"A cada vez\" uma vez para cada marcador deste tipo (os pontos de um caminho em ordem), depois \"Então\".",
+      "in": {
+        "exec": {
+          "help": "Roda este node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "A cada vez",
+          "help": "Roda uma vez para cada item."
+        },
+        "entity": {
+          "label": "Marcador",
+          "help": "Marcador: uma entidade (algo no mapa)."
+        },
+        "index": {
+          "label": "Número (a partir de 1)",
+          "help": "Número (a partir de 1): um número."
+        },
+        "then": {
+          "label": "Então",
+          "help": "Segue quando termina."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marcador",
+          "help": "Escolhido entre as peças deste modo."
+        }
+      }
+    },
+    "vec~make": {
+      "title": "Criar vetor",
+      "help": "Uma posição ou direção a partir de X, Y e Z.",
+      "example": "Quando um round começa, \"Criar vetor\" é lido e mostrado no console do servidor.",
+      "in": {
+        "x": {
+          "label": "X",
+          "help": "X: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y: um número. Deixe vazio para usar o valor escolhido no node."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z: um número. Deixe vazio para usar o valor escolhido no node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vetor",
+          "help": "Vetor: uma posição ou direção (X, Y, Z)."
+        }
+      },
+      "params": {
+        "x": {
+          "label": "X",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Um número de -100000 a 100000. Um fio ligado ao pin de mesmo nome tem prioridade."
+        }
+      }
     }
   }
 }
