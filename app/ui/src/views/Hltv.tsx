@@ -35,8 +35,8 @@ const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).c
 const DELAYS = [0, 10, 30, 60, 90, 120];
 
 function size(b: number) {
-  if (b < 1024 * 1024) return `${Math.max(1, Math.round(b / 1024))} KB`;
-  return `${(b / 1024 / 1024).toFixed(b < 100 * 1024 * 1024 ? 1 : 0)} MB`;
+  if (b < 1024 * 1024) return tr("common:units.kb", { n: Math.max(1, Math.round(b / 1024)) });
+  return tr("common:units.mb", { n: (b / 1024 / 1024).toFixed(b < 100 * 1024 * 1024 ? 1 : 0) });
 }
 function when(s: number) {
   return s ? new Date(s * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
@@ -58,7 +58,7 @@ const clampText = (text: string, min: number, max: number) => {
 };
 
 function delayText(s: number) {
-  return s === 0 ? tr("hltv:delayText.none") : s < 60 ? `${s} s` : `${s / 60} min`.replace(".5 min", " min 30 s");
+  return s === 0 ? tr("hltv:delayText.none") : s < 60 ? tr("hltv:delayText.sec", { n: s }) : s % 60 ? tr("hltv:delayText.minSec", { min: Math.floor(s / 60), sec: s % 60 }) : tr("common:units.min", { n: s / 60 });
 }
 
 /** HLTV for a dedicated server: a delayed spectator relay that can record demos. */

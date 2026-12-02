@@ -37,7 +37,9 @@
     "strong": "Strong",
     "exaggerated": "Exaggerated",
     "saving": "Saving personality…",
-    "info": "How strongly each bot's personality shows. At 0% they play their style plainly: no tilt, quirks, show-off moments or habits, and they hardly chat. 100% is normal, 200% exaggerates it."
+    "info": "How strongly each bot's personality shows. At 0% they play their style plainly: no tilt, quirks, show-off moments or habits, and they hardly chat. 100% is normal, 200% exaggerates it.",
+    "label": "Personality",
+    "valueText": "{{value}} percent, {{strength}}"
   },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",
@@ -84,11 +86,14 @@
     "nothingUsable": "Nothing usable, so a written line would be used.",
     "itWrote": "It wrote: {{text}}",
     "experimental": "Experimental",
-    "note": "Bots answer you in their own words."
+    "note": "Bots answer you in their own words.",
+    "model": "Model",
+    "done": "Done"
   },
   "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
   "working": "working",
   "learningSent": "Bots are learning {{map}}. The game may pause, then the map restarts.",
   "learningBatch_one": "Bots are learning {{map}}… {{count}} map left.",
-  "learningBatch_other": "Bots are learning {{map}}… {{count}} maps left."
+  "learningBatch_other": "Bots are learning {{map}}… {{count}} maps left.",
+  "saving": "Saving…"
 }

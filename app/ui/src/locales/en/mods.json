@@ -126,5 +126,10 @@
   "whatBasics": "the basics",
   "tryAgain": "Try again",
   "reinstall": "Reinstall",
-  "tryingAgain": "Trying again…"
+  "tryingAgain": "Trying again…",
+  "addon": "Add-on",
+  "installedSuffix": " · installed",
+  "builtInLabel": "Built-in",
+  "removedName": "Removed {{name}}",
+  "removingName": "Removing {{name}}…"
 }

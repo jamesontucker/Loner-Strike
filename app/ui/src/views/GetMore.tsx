@@ -32,7 +32,7 @@ const KINDS = ["maps", "skins", "players", "sprays", "sprites", "gui", "sounds"]
 /** Where what you have of each kind lives in My library (removing is there too): page, its
  *  focus (Sounds' own tab) and name. */
 const LIBRARY = (): [Section, string | undefined, string][] => [["maps", undefined, tr("getMore:maps")], ["skins", undefined, tr("getMore:skinsModels")], ["sounds", "yours", tr("getMore:sounds")]];
-const size = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const size = (n: number) => (n > 1048576 ? tr("common:units.mb", { n: (n / 1048576).toFixed(1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
 
 /** GameBanana's Counter-Strike 1.6 section: maps, skins, models, sounds and more.
  *  server: for a dedicated server (maps, skins and player models it sends players).
@@ -111,7 +111,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
         if (mine !== latest.current) return;
         // a new search that failed: the old results aren't its results
         if (reset) setItems([]);
-        setError((e as Error).message.includes("Start") || (e as Error).message.includes("game") ? (e as Error).message : "Couldn't reach GameBanana. Check your internet connection.");
+        setError((e as Error).message.includes("Start") || (e as Error).message.includes("game") ? (e as Error).message : tr("getMore:gbUnreachable"));
       } finally {
         if (mine === latest.current) setLoading(false);
       }
@@ -168,7 +168,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     if (d === undefined) return;
     if (d && !(d as unknown as { error?: string }).error) setOpen(d);
     else toast(tr("getMore:detailsFailed"), true);
-  }, `Opening ${name}…`);
+  }, tr("getMore:openingName", { name }));
   const install = (mod: number, file: number, name: string) => run(key(`install:${mod}:${file}`), async () => {
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/install", { mod, file, section }).catch(() => ({ error: tr("getMore:downloadFailed") }));
     if (r.error) toast(serverText(r), true);
@@ -176,17 +176,17 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
       toast(tr("getMore:downloading"));
       setOpen(null);
     }
-  }, `Installing ${name}…`);
+  }, tr("getMore:installingName", { name }));
   const remove = async (mod: number, name: string) => {
     if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:mapsDeleted") : tr("getMore:originalsBack") }), { ok: tr("getMore:remove"), danger: true }))) return;
     await run(removeKey(section, mod), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: tr("getMore:removeFailed") }));
       if (r.error) return toast(serverText(r), true);
-      toast(`Removed ${name}`);
+      toast(tr("getMore:removedName", { name }));
       setOpen(null);
       setItems((old) => old.map((m) => (m.id === mod ? { ...m, installed: false } : m)));
       onInstalled();
-    }, `Removing ${name}…`);
+    }, tr("getMore:removingName", { name }));
   };
 
   // one sound preview at a time, straight from the grid
@@ -209,7 +209,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
 
   const active = jobs.filter((j) => !["done", "error"].includes(j.state));
   const jobFor = (mod: number) => active.find((j) => j.mod === mod);
-  const jobText = (j: GbJob) => (j.size && (j.got ?? 0) < j.size ? `Downloading ${Math.round(((j.got ?? 0) / j.size) * 100)}%` : j.size ? tr("getMore:installing") : tr("getMore:downloading"));
+  const jobText = (j: GbJob) => (j.size && (j.got ?? 0) < j.size ? tr("getMore:downloadingPercent", { percent: Math.round(((j.got ?? 0) / j.size) * 100) }) : j.size ? tr("getMore:installing") : tr("getMore:downloading"));
   const label = sections.find((s) => s[0] === section)?.[1] ?? tr("getMore:maps");
 
   return (
@@ -262,7 +262,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
         ))}
         <div className="toolbar">
           <form className="gb-search" role="search" onSubmit={(e) => { e.preventDefault(); search(); }}>
-            <input className="search" type="search" aria-label={`Search ${label.toLowerCase()}`} placeholder={`Search ${label.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="search" type="search" aria-label={tr("getMore:searchWhat", { what: label.toLowerCase() })} placeholder={tr("getMore:searchWhat", { what: label.toLowerCase() })} value={q} onChange={(e) => setQ(e.target.value)} />
             <BusyButton type="submit" busy={searching && !!query} label={tr("getMore:search")} busyLabel={tr("getMore:searching")} />
           </form>
           {searching && !query && <span className="search-status" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:loading")}</span>}
@@ -306,7 +306,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                   <button
                     type="button"
                     className={`play-preview${playing === m.id ? " on" : ""}`}
-                    aria-label={playing === m.id ? `Stop ${m.name}` : `Play ${m.name}`}
+                    aria-label={playing === m.id ? tr("getMore:stopName", { name: m.name }) : tr("getMore:playName", { name: m.name })}
                     onClick={() => preview(m.id, m.audio!)}
                   >
                     {playing === m.id ? "■" : "▶"}
@@ -337,7 +337,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
             <LicenseTerms licence={(open as { licence?: Licence }).licence} />{/* (credits: the terms before download) */}
             {open.installed ? (
               <div className="banner">
-                <div>Installed.{ON_THIS_COMPUTER ? "" : " To remove it, use the computer running Loner-Strike."}</div>
+                <div>{ON_THIS_COMPUTER ? tr("getMore:installedDone") : tr("getMore:installedDoneRemote")}</div>
                 {startMap && <button className="btn primary" onClick={() => startOn(startMap)}>{tr("getMore:startOn", { map: startMap })}</button>}
                 {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(removeKey(section, open.id))} label={tr("getMore:remove")} busyLabel={tr("getMore:removing")} onClick={() => remove(open.id, open.name)} />}
               </div>
@@ -421,10 +421,10 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
     await run(removeKey(it.section, it.mod), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod: it.mod, section: it.section }).catch(() => ({ error: t("removeFailed") }));
       if (r.error) return toast(serverText(r), true);
-      toast(`Removed ${it.name}`);
+      toast(tr("getMore:removedName", { name: it.name }));
       load();
       onChanged();
-    }, `Removing ${it.name}…`);
+    }, tr("getMore:removingName", { name: it.name }));
   };
   const setKey = (it: Installed) => `getmore:${targetKey()}:set:${it.section}:${it.mod}`;
   const setItem = (it: Installed, change: { who?: string; on?: boolean }) =>
@@ -433,7 +433,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
       if (r.error) return toast(serverText(r), true);
       toast(t("changedNext", { name: it.name }));
       load();
-    }, `Saving ${it.name}…`);
+    }, tr("getMore:savingName", { name: it.name }));
   if (failed && !list) return <LoadError text={t("installedLoadFailed")} onRetry={load} />;
   if (!list) return <Skeleton />;
   if (!list.length) return <p className="muted">{empty}</p>;
@@ -491,7 +491,7 @@ export function MyContent({ kinds, title, note, empty }: { kinds: string[]; titl
       {/* the heading, its filter and note together (as Get more and Maps have them), then the list */}
       <div>
         <SectionHead title={title} note={note}>
-          <button className="btn" onClick={shop}>{`Get ${name}`}</button>
+          <button className="btn" onClick={shop}>{tr("getMore:getName", { name })}</button>
         </SectionHead>
         {kinds.length > 1 && (
           <div className="chips" role="group" aria-label={t("show")}>

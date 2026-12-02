@@ -111,7 +111,7 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
                   )}
                   {s.changed && (
                     <button type="button" className="link small" style={{ whiteSpace: "nowrap" }} disabled={!!saving} onClick={() => void send(s.cvar, { reset: [s.cvar] })} title={tr("misc:modeSettings.backTo", { value: defaultText(s) })}>
-                      Reset
+                      {tr("misc:modeSettings.reset")}
                     </button>
                   )}
                 </span>

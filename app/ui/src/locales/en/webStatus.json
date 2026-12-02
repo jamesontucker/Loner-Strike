@@ -128,5 +128,7 @@
   },
   "title": {
     "websiteDownloadsDiscord": "Website, downloads & Discord"
-  }
+  },
+  "hideWhat": "Hide {{what}}",
+  "showWhat": "Show {{what}}"
 }

@@ -238,12 +238,22 @@
     "theServersName": "the server's name",
     "theMap": "the map",
     "theNextMap": "the next map",
-    "timeLeftOnTheMap": "time left on the map"
+    "timeLeftOnTheMap": "time left on the map",
+    "players": "players, like 9/16"
   },
   "labels": {
     "moveMapUp": "Move {{map}} up",
     "moveMapDown": "Move {{map}} down",
     "removeMap": "Remove {{map}}",
     "message": "Message {{number}}"
-  }
+  },
+  "units": {
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "checks_one": "{{count}} check",
+    "checks_other": "{{count}} checks"
+  },
+  "savedUntilThen": "Until then your settings are saved here, but the game doesn't use them.",
+  "rotationBack": "{{mode}} uses {{back}} again.",
+  "youHostSuffix": ", you (the host)"
 }

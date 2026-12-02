@@ -302,5 +302,18 @@
   "working": "Working…",
   "yapbGraphPodbotSypbPwf": "YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp: their camp, sniper, button, jump and crouch marks become hints (never a nav)",
   "yesterdayTime": "Yesterday {{time}}",
-  "yours": "Yours"
+  "yours": "Yours",
+  "units": {
+    "kb": "{{n}} KB",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB",
+    "ms": "{{n}} ms",
+    "sec": "{{n}} sec",
+    "min": "{{n}} min",
+    "minSec": "{{min}} min {{sec}} sec",
+    "hMin": "{{h}} h {{min}} min",
+    "hAgo": "{{n}} h ago",
+    "dAgo": "{{n}} d ago",
+    "h": "{{n}} h"
+  }
 }

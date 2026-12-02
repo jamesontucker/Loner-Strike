@@ -12,7 +12,13 @@
   "captainNote": "Usually the player on this side who typed /ready first. The captain calls the team's tactical pauses.",
   "commands": {
     "note": "Players type these in chat. A dot works too, like .ready",
-    "title": "In-game commands"
+    "title": "In-game commands",
+    "ready": "ready to start (/notready takes it back)",
+    "score": "the score so far",
+    "pause": "captains and admins; the pause starts at the next freeze time",
+    "start": "admins: start without waiting for everyone",
+    "restart": "admins: the match again from 0 - 0",
+    "warmup": "admins: stop the match"
   },
   "counterTerrorists": "Counter-Terrorists",
   "ctsPicking": "The CTs won the knife round and are picking a side",
@@ -78,7 +84,8 @@
     "playersNote": "Both teams together. With bots on, the match starts once everyone playing is ready (bots always are), up to this many.",
     "playersToStart": "Players to start",
     "saving": "Saving match settings…",
-    "title": "Match settings"
+    "title": "Match settings",
+    "mr15": "MR15, 30 rounds"
   },
   "startNow": "Start now",
   "starting": "Starting…",
@@ -103,5 +110,14 @@
   "terrorists": "Terrorists",
   "tsPicking": "The Terrorists won the knife round and are picking a side",
   "unreachable": "Couldn't reach the app.",
-  "won": "Won"
+  "won": "Won",
+  "live": "Live",
+  "onMap": "On {{map}}",
+  "readyCount": "{{ready}} of {{needed}} ready",
+  "roundFirstHalf": "Round {{round}} of {{max}}, first half",
+  "roundSecondHalf": "Round {{round}} of {{max}}, second half",
+  "roundOvertime": "Round {{round}} of {{max}}, overtime",
+  "scoreLabel": "CT {{ct}}, T {{t}}",
+  "watching": "Watching: {{names}}",
+  "overtimeSuffix": ", overtime"
 }

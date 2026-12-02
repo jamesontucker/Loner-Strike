@@ -262,7 +262,9 @@
     "joinMessage": "Join message",
     "reservedSlotsKeptFreeFor": "Reserved slots <span>Kept free for supporters and your own VIPs. Someone else who takes one is moved out, or a bot leaves to make room.</span>",
     "reservedSlots": "Reserved slots",
-    "none": "None"
+    "none": "None",
+    "joinMessageExample": "\"<name>, a Loner-Strike supporter, joined.\"",
+    "supportersLabel": "Supporters: {{label}}"
   },
   "timeLeft": {
     "min": "{{minutes}} min left",
@@ -329,5 +331,7 @@
   "labels": {
     "banPlayer": "Ban {{player}}",
     "removeWord": "Remove {{word}}"
-  }
+  },
+  "savedUntilThen": "Until then your settings are saved here, but the game doesn't use them.",
+  "sectionsOf": "{{area}} sections"
 }

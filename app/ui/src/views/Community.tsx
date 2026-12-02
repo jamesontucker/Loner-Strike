@@ -58,9 +58,9 @@ function clockTime(t: number) {
 
 function played(s: number) {
   if (!s) return "-";
-  if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min`;
+  if (s < 3600) return tr("common:units.min", { n: Math.max(1, Math.round(s / 60)) });
   const h = Math.floor(s / 3600);
-  return h < 100 ? `${h} h ${Math.round((s % 3600) / 60)} min` : `${h} h`;
+  return h < 100 ? tr("common:units.hMin", { h, min: Math.round((s % 3600) / 60) }) : tr("common:units.h", { n: h });
 }
 
 /** The game's clock now (seconds): its time when the data came in, counted on locally.
@@ -172,10 +172,10 @@ export function Community({ target, part = "all" }: { target: string; part?: Com
     <div className="stack narrow community">
       {head}
       {!d.plugin && (
-        <NeedsSetup text={tr("moderation:community.thisGameIsMissingThe")} after="Until then your settings are saved here, but the game doesn't use them." />
+        <NeedsSetup text={tr("moderation:community.thisGameIsMissingThe")} after={tr("moderation:savedUntilThen")} />
       )}
       {/* (one section, as a Moderator's Stats: no tab bar of one) */}
-      {tabs.length > 1 && <div className="chips admin-tabs" role="tablist" aria-label={`${HEAD()[part][0]} sections`}>
+      {tabs.length > 1 && <div className="chips admin-tabs" role="tablist" aria-label={tr("moderation:sectionsOf", { area: HEAD()[part][0] })}>
         {tabs.map(([id, label]) => (
           <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>
             {label}

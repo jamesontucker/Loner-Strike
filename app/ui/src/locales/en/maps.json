@@ -126,5 +126,16 @@
   },
   "sendingNav": "Sending {{name}} to your servers…",
   "hidingNamed": "Hiding {{name}}…",
-  "showingNamed": "Showing {{name}} again…"
+  "showingNamed": "Showing {{name}} again…",
+  "fromCommunityName": "From Community: {{name}}",
+  "fromCommunityBy": "From Community: {{name}} by {{author}}",
+  "community": "Community",
+  "communityBy": "Community · {{author}}",
+  "removedNames": "Removed {{names}}",
+  "removingName": "Removing {{name}}…",
+  "byAuthor": "by {{author}}",
+  "notLearnedSuffix": " · Bots haven't learned this map yet. They learn it the first time it's played (a few minutes).",
+  "remixUpdated": "A remix of {{original}}. The original was updated.",
+  "yourMapStays": "Your map stays as it is.",
+  "playName": "Play {{name}}"
 }

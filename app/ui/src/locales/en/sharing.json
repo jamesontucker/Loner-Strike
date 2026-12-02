@@ -238,7 +238,8 @@
     "playerAction": "Player action:",
     "botNavigation": "Bot navigation:",
     "set": "Set",
-    "did": "Did"
+    "did": "Did",
+    "match": "5v5 match:"
   },
   "noSteam": {
     "inviteWithoutTheirSteamidWithout": "Invite without their SteamID? Without it the server can't tell them apart in the game, so a Moderator could ban, mute or kick them. They find it by typing status in the game's console."
@@ -246,5 +247,10 @@
   "roleName": {
     "admin": "Admin",
     "moderator": "Moderator"
-  }
+  },
+  "inMinutes_one": "in {{count}} minute",
+  "inMinutes_other": "in {{count}} minutes",
+  "inHours_one": "in {{count}} hour",
+  "inHours_other": "in {{count}} hours",
+  "memberRole": "{{name}}'s role"
 }

@@ -671,7 +671,8 @@
     "free": "Free",
     "aSparePcAtHome": "A spare PC at home",
     "freeCloudServers": "Free cloud servers",
-    "monthly": "Monthly"
+    "monthly": "Monthly",
+    "rentedServer": "A rented server (VPS)"
   },
   "hookHowto": {
     "inDiscordOpenTheChannels": "In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL."
@@ -683,5 +684,8 @@
   "busy": {
     "wiping": "Wiping {{name}}…",
     "wrongArch": "This machine is {{arch}}. The Counter-Strike server only runs on x86 (AMD or Intel) machines."
-  }
+  },
+  "upMin": "up {{min}} min",
+  "upHMin": "up {{h}} h {{min}} min",
+  "sectionsOf": "{{name}} sections"
 }

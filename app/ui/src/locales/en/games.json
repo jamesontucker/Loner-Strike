@@ -31,5 +31,9 @@
     "5": "Very good and focused. They bunnyhop between fights",
     "6": "A hacking server: everyone cheats (wallhacks, aimbots, spinbots, triggerbots), each their own way",
     "7": "Everything maxed. Nearly every bullet near you is a headshot"
+  },
+  "botsNote": {
+    "waiting": "Bots join when someone does",
+    "playing": "{{bots}} of {{target}} playing"
   }
 }

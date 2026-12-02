@@ -66,8 +66,8 @@ const post = (path: string, body: unknown = {}) =>
 
 function uptime(s: number) {
   if (s < 60) return tr("servers:uptime.justStarted");
-  if (s < 3600) return `up ${Math.floor(s / 60)} min`;
-  return `up ${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+  if (s < 3600) return tr("servers:upMin", { min: Math.floor(s / 60) });
+  return tr("servers:upHMin", { h: Math.floor(s / 3600), min: Math.floor((s % 3600) / 60) });
 }
 
 /** The one question before deleting (or removing) a server: [question, button]. */
@@ -779,7 +779,7 @@ export function ServerPage(props: {
             <DocsLink to="server-tabs" what={tr("servers:serverPage.yourServer")} small={false} />
           </div>
         </div>
-        <TabStrip label={`${s.name} sections`} tab={tab} shown={shown} allowed={allowed} onPick={pick} />
+        <TabStrip label={tr("servers:sectionsOf", { name: s.name })} tab={tab} shown={shown} allowed={allowed} onPick={pick} />
       </div>
       {!role && s.state === "setting-up" && (
         <div className="banner" role="status">
@@ -1970,7 +1970,7 @@ const HOSTS = () => ([
     you: tr("servers:hosts.signUpACardIs"),
   },
   {
-    name: "A rented server (VPS)",
+    name: tr("servers:hosts.rentedServer"),
     cost: tr("servers:hosts.monthly"),
     body: tr("servers:hosts.hetznerDigitaloceanVultrAndOvh"),
     you: tr("servers:hosts.buyAnUbuntuPlanOpen"),

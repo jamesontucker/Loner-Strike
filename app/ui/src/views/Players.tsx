@@ -6,7 +6,7 @@ import type { AdminList, AdminReply, AdminRole, Online, Player } from "../types"
 import { BusyButton, SectionHead, useAskText, useCommand, useConfirm, useToast } from "../ui";
 import { ck, failed, MuteControl, OFFLINE, STEAMID, type Data as CommunityData, type Err } from "./MuteControl";
 import { TabLink } from "./goto";
-import { tr, useT, serverText } from "../i18n";
+import { serverText, tr, Trans, useT } from "../i18n";
 
 const WEAPONS = (): [string, string][] => [
   ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", tr("players:weapons.deagle")],
@@ -88,9 +88,9 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     once(key(`${p.uid}:kick`), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/admins/kick", { uid: p.uid, reason }).catch(() => OFFLINE);
       if (r.error) return toast(serverText(r), true);
-      toast(`Kicked ${p.name}`);
+      toast(tr("players:kickedName", { name: p.name }));
       later();
-    }, `Kicking ${p.name}…`);
+    }, tr("players:kickingName", { name: p.name }));
   };
   /** Posts an Admins change; the answer is the new list, shared with the Admins page. */
   const sendAdmin = async (path: string, body: unknown): Promise<AdminList | null> => {
@@ -108,9 +108,9 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     if (!(await ask(t("banAsk", { name: p.name, how, more }), { ok: t("ban"), danger: true }))) return;
     once(adminKey(`ban:${id}`), async () => {
       if (!(await sendAdmin("/api/admins/ban", { id, minutes }))) return;
-      toast(`Banned ${p.name} ${how}`);
+      toast(tr("players:bannedName", { name: p.name, how }));
       later();
-    }, `Banning ${p.name}…`);
+    }, tr("players:banningName", { name: p.name }));
   };
   const grant = async (p: Player, role: "admin" | "vip", days?: number) => {
     if (!roster) return;
@@ -244,7 +244,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           <Menu
             className="btn small danger"
             label={t("ban")}
-            ariaLabel={`Ban ${p.name}`}
+            ariaLabel={tr("players:banName", { name: p.name })}
             items={BANS.filter(([m]) => m > 0 || sharedRole() !== "moderator").map(([m, how]) => ({ label: t("banHow", { how: t(how) }), on: () => ban(p, m), busy: busy(adminKey(`ban:${id}`)), busyLabel: t("banning") }))}
           />
         )}
@@ -261,7 +261,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           note={
             <>
               {sharedRole() === "moderator" ? t("actionsNote") : t("selectNote")}{" "}
-              Reports, the chat log and bans are under <TabLink tab="moderation">{t("moderation")}</TabLink>.
+              <Trans t={t} k="reportsUnder" components={{ tab: <TabLink tab="moderation">{null}</TabLink> }} />
             </>
           }
         />
@@ -325,11 +325,11 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                       <button className="prow" aria-expanded={open === p.uid} onClick={() => setOpen(open === p.uid ? null : p.uid)}>
                         <span className="pname">
                           {p.name}
-                          {p.host ? <small>you</small> : null}
-                          {p.bot ? <i className="flag bot" title={t("aBot")}>bot</i> : null}
-                          {p.god ? <i className="flag">god</i> : null}
-                          {p.noclip ? <i className="flag">noclip</i> : null}
-                          {p.frozen ? <i className="flag">frozen</i> : null}
+                          {p.host ? <small>{t("tag.you")}</small> : null}
+                          {p.bot ? <i className="flag bot" title={t("aBot")}>{t("tag.bot")}</i> : null}
+                          {p.god ? <i className="flag">{t("tag.god")}</i> : null}
+                          {p.noclip ? <i className="flag">{t("tag.noclip")}</i> : null}
+                          {p.frozen ? <i className="flag">{t("tag.frozen")}</i> : null}
                           {roleOf(p) && <i className={`role-badge ${roleOf(p)}`}>{t(ROLE_NAME[roleOf(p)!])}</i>}
                         </span>
                         <span className={`hp${p.hp && p.hp < 35 ? " low" : ""}`} role="meter" aria-label={t("health")} aria-valuenow={Math.max(0, p.hp)} aria-valuemin={0} aria-valuemax={Math.max(100, p.hp)}>
@@ -356,7 +356,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                           <select value={gun} onChange={(e) => setGun(e.target.value)} aria-label={t("weapon")}>
                             {WEAPONS().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                           </select>
-                          <BusyButton busy={busy(key(`${p.uid}:give`))} label={t("give")} busyLabel={t("giving")} onClick={() => once(key(`${p.uid}:give`), () => run("gm_player", [String(p.uid), "give", gun], true), `Giving ${WEAPONS().find(([v]) => v === gun)?.[1] ?? "a weapon"} to ${p.name}…`)} />
+                          <BusyButton busy={busy(key(`${p.uid}:give`))} label={t("give")} busyLabel={t("giving")} onClick={() => once(key(`${p.uid}:give`), () => run("gm_player", [String(p.uid), "give", gun], true), tr("players:givingWeapon", { weapon: WEAPONS().find(([v]) => v === gun)?.[1] ?? tr("players:aWeapon"), name: p.name }))} />
                         </div>
                         {!p.host && (
                           <div className="row">
@@ -409,11 +409,11 @@ const team = (t: unknown) => (String(t).toLowerCase() === "t" ? "t" : String(t).
 function line(e: Record<string, unknown>) {
   const s = (k: string) => String(e[k] ?? "");
   if (s("kind") === "kill") {
-    if (!s("killer")) return <><b className={team(e.vteam)}>{s("victim")}</b> <span className="quiet">died</span></>;
+    if (!s("killer")) return <><b className={team(e.vteam)}>{s("victim")}</b> <span className="quiet">{tr("players:killFeed.died")}</span></>;
     return (
       <>
         <b className={team(e.kteam)}>{s("killer")}</b> <span className="wpn">{s("weapon")}</span> <b className={team(e.vteam)}>{s("victim")}</b>
-        {Number(e.hs) ? <span className="hs">headshot</span> : null}
+        {Number(e.hs) ? <span className="hs">{tr("players:killFeed.headshot")}</span> : null}
       </>
     );
   }
@@ -421,7 +421,7 @@ function line(e: Record<string, unknown>) {
     return (
       <>
         <b className={team(e.team)}>{s("name")}</b>
-        {Number(e.teamonly) ? <span className="quiet"> (team)</span> : null}: {s("text")}
+        {Number(e.teamonly) ? <span className="quiet"> {tr("players:killFeed.team")}</span> : null}: {s("text")}
       </>
     );
   return <span className="quiet">{s("text")}</span>;

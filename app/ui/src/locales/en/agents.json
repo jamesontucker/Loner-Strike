@@ -41,7 +41,8 @@
     "note": "Set it up once. The usual setup starts Loner-Strike's bridge, which finds the app by itself, so it keeps working after restarts.",
     "port": "Port for AI agents",
     "portRange": "Pick a port from 1024 to 65535.",
-    "title": "Connect an agent"
+    "title": "Connect an agent",
+    "httpInstead": "Connect over HTTP with the token instead"
   },
   "token": {
     "keep": "Keep the same token across restarts",
@@ -49,7 +50,11 @@
     "made": "New token made.",
     "makingLong": "Making a new token…",
     "new": "New token",
-    "newAsk": "Make a new token? HTTP setups with the old one stop working until you copy the setup again. The stdio bridge picks up the new one by itself."
+    "newAsk": "Make a new token? HTTP setups with the old one stop working until you copy the setup again. The stdio bridge picks up the new one by itself.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Hide",
+    "show": "Show"
   },
   "turningOff": "Turning off AI agents…",
   "turningOn": "Turning on AI agents…",

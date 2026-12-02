@@ -137,7 +137,7 @@ export function AgentSettings() {
                 <pre className="mono small agent-command" style={{ padding: "8px 10px", background: "rgba(0,0,0,.18)", borderRadius: 2, whiteSpace: "pre-wrap", margin: 0 }}>{setup.text}</pre>
                 {hasHttp && (
                   <label className="row nowrap">
-                    <input type="checkbox" checked={http} onChange={(e) => setHttp(e.target.checked)} /> Connect over HTTP with the token instead
+                    <input type="checkbox" checked={http} onChange={(e) => setHttp(e.target.checked)} /> {t("setup.httpInstead")}
                     <Info text={t("setup.http")} />
                   </label>
                 )}
@@ -154,10 +154,10 @@ export function AgentSettings() {
                 </div>
                 <div className="row between">
                   <p className="muted">
-                    Port{" "}
+                    {t("token.portLabel")}{" "}
                     <input className="search narrow" type="number" min={1024} max={65535} aria-label={t("setup.port")} value={portText ?? String(a.port_pref)} disabled={busy("mcp:port")} onChange={(e) => setPortText(e.target.value)} onBlur={savePort} onKeyDown={(e) => e.key === "Enter" && savePort()} />
-                    {"  "}Token: <span className="mono">{showToken ? a.token : "•".repeat(12)}</span>{" "}
-                    <button className="link inline" onClick={() => setShowToken((s) => !s)}>{showToken ? "Hide" : "Show"}</button>
+                    {"  "}{t("token.tokenLabel")} <span className="mono">{showToken ? a.token : "•".repeat(12)}</span>{" "}
+                    <button className="link inline" onClick={() => setShowToken((s) => !s)}>{showToken ? t("token.hide") : t("token.show")}</button>
                   </p>
                   <BusyButton className="btn" busy={busy("mcp:token")} label={t("token.new")} busyLabel={t("making")} onClick={newToken} />
                 </div>

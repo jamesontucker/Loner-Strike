@@ -133,7 +133,7 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
           {countBusy ? (
             <>
               <span className="spinner" aria-hidden="true" />
-              Saving…
+              {tr("bots:saving")}
             </>
           ) : (
             note
@@ -213,7 +213,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
   return (
     <div className="slider-row wide-out">
       <label htmlFor="botPersonality">
-        Personality
+        {tr("bots:personality.label")}
         <Info text={tr("bots:personality.info")} />
       </label>
       <div className="slider-step">
@@ -226,7 +226,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           value={value}
           // stays usable while saving, so it keeps focus: a newer value goes after the save
           aria-busy={saving || undefined}
-          aria-valuetext={`${value} percent, ${strength(value).toLowerCase()}`}
+          aria-valuetext={tr("bots:personality.valueText", { value, strength: strength(value).toLowerCase() })}
           onChange={(e) => {
             const n = +e.target.value;
             setDraft(n);

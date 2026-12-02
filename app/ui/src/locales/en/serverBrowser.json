@@ -102,5 +102,6 @@
     "internet": "Internet",
     "favorites": "Favorites",
     "history": "History"
-  }
+  },
+  "tableLabel": "{{tab}} servers"
 }

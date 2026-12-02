@@ -88,5 +88,19 @@
   "tracksOn_one": "{{count}} track on, {{size}} in all.",
   "tracksOn_other": "{{count}} tracks on, {{size}} in all.",
   "unreachable": "Couldn't reach the app.",
-  "yourSounds": "Your sounds"
+  "yourSounds": "Your sounds",
+  "removingName": "Removing {{name}}…",
+  "removed": "Removed",
+  "turningOn": "Turning {{name}} on…",
+  "turningOff": "Turning {{name}} off…",
+  "removedName": "Removed {{name}}",
+  "stopName": "Stop {{name}}",
+  "playName": "Play {{name}}",
+  "offSuffix": " · off",
+  "moveName": "Move {{name}}",
+  "movingName": "Moving {{name}}…",
+  "moved": "Moved",
+  "nameOn": "{{name}} on",
+  "nameOff": "{{name}} off",
+  "byAuthor": "by {{author}}"
 }

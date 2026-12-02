@@ -18,7 +18,7 @@ const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
 
 type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean };
 type Storage = { downloads: number; pictures: number; folder: string };
-const mb = (n: number) => (n < 1048576 ? `${Math.max(0, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(n < 104857600 ? 1 : 0)} MB`);
+const mb = (n: number) => (n < 1048576 ? tr("common:units.kb", { n: Math.max(0, Math.round(n / 1024)) }) : tr("common:units.mb", { n: (n / 1048576).toFixed(n < 104857600 ? 1 : 0) }));
 
 // The app's own settings (always this computer's, whichever server is open), cached so
 // Settings opens with the last values instead of loading them again each time.

@@ -1,4 +1,5 @@
 // Shapes of what the app's local server returns (same protocol as the Python panel).
+import { tr } from "./i18n";
 
 export type LiveState = {
   mode: string;
@@ -240,6 +241,6 @@ export const botTarget = (st: LiveState) => (typeof st.quota === "number" ? st.q
 export function botsNote(st: LiveState): string | null {
   const target = botTarget(st);
   if (st.bots >= target) return null;
-  if (st.humans === 0 && st.bots === 0) return "Bots join when someone does";
-  return `${st.bots} of ${target} playing`;
+  if (st.humans === 0 && st.bots === 0) return tr("games:botsNote.waiting");
+  return tr("games:botsNote.playing", { bots: st.bots, target });
 }

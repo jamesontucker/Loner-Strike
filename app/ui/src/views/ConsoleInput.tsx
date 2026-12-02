@@ -258,7 +258,7 @@ export function ConsoleInput({ serverId, running, value, onChange }: { serverId:
         <p className="console-hint small-note" id={`${listId}-hint`} aria-live="polite">
           <code>{focusItem.n}{focusItem.a ? ` ${focusItem.a}` : ""}</code>
           {focusItem.d && <span className="muted"> · {focusItem.d}</span>}
-          {val !== undefined && val !== null && <span> · now <code>{val === "" ? '""' : val}</code></span>}
+          {val !== undefined && val !== null && <span> {tr("misc:console.nowPrefix")} <code>{val === "" ? '""' : val}</code></span>}
           {focusItem.s && <span className="muted"> · {focusItem.s}</span>}
         </p>
       )}

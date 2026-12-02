@@ -112,6 +112,8 @@
   },
   "wholeNumber": "{{what}}: a whole number from {{min}} to {{max}}.",
   "delayText": {
-    "none": "None"
+    "none": "None",
+    "sec": "{{n}} s",
+    "minSec": "{{min}} min {{sec}} s"
   }
 }

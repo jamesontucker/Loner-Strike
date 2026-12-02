@@ -71,7 +71,7 @@ export const MapCard = memo(function MapCard({ map, onClick, current, onFav, sel
       </div>
       <span className="map-label">{map.name}</span>
       {map.other && <span className="map-sub" title={otherNote(map)[1]}>{otherNote(map)[0]}</span>}
-      {cm && <span className="map-sub" title={`From Community: ${cm.name}${cm.author ? ` by ${cm.author}` : ""}`}>Community{cm.author ? ` · ${cm.author}` : ""}</span>}
+      {cm && <span className="map-sub" title={cm.author ? tr("maps:fromCommunityBy", { name: cm.name, author: cm.author }) : tr("maps:fromCommunityName", { name: cm.name })}>{cm.author ? tr("maps:communityBy", { author: cm.author }) : tr("maps:community")}</span>}
       {!cm && mine && <span className="map-sub" title={tr("maps:card.madeByMe")}>{tr("maps:madeByMe")}</span>}
       {originalUpdated && <span className="map-sub" title={tr("maps:card.originalUpdated")}>{tr("maps:originalUpdated")}</span>}
     </button>
@@ -258,10 +258,10 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
     await once(key(`remove:${map.mod}`), async () => {
       const r = await postJson<{ ok?: boolean; error?: string; maps?: string[] }>("/api/gb/uninstall", { mod: map.mod, section: "maps" }).catch((): { ok?: boolean; error?: string; maps?: string[] } => ({ error: t("removeFailed") }));
       if (r.error) return toast(serverText(r), true);
-      toast(`Removed ${(r.maps ?? [map.name]).join(", ")}`);
+      toast(tr("maps:removedNames", { names: (r.maps ?? [map.name]).join(", ") }));
       setPicked(null);
       reload();
-    }, `Removing ${map.name}…`);
+    }, tr("maps:removingName", { name: map.name }));
   };
 
   const flag = (map: MapInfo, f: "fav" | "hidden", on: boolean) => once(key(`flag:${f}:${map.name}`), async () => {
@@ -395,8 +395,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
             <h2 className="map-title">{picked.name}</h2>
             <p className="muted">
               {picked.title && picked.title !== picked.name ? `${picked.title} · ` : ""}
-              {picked.by !== "Other" ? `by ${picked.by}` : ""} <CommunityChip chip={communityMap(community, picked.name)} />
-              {!picked.nav && " · Bots haven't learned this map yet. They learn it the first time it's played (a few minutes)."}
+              {picked.by !== "Other" ? t("byAuthor", { author: picked.by }) : ""} <CommunityChip chip={communityMap(community, picked.name)} />
+              {!picked.nav && t("notLearnedSuffix")}
             </p>
             <p className="muted">
               {SOURCE()[sourceOf(picked)]}
@@ -408,8 +408,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
               const u = updOf(picked.name);
               return u ? (
                 <p className="muted" data-testid="remix-updated">
-                  A remix of {u.original}. The original was updated.{" "}
-                  <a href={u.url} target="_blank" rel="noreferrer">{t("seeWhatChanged")}</a> Your map stays as it is.
+                  {t("remixUpdated", { original: u.original })}{" "}
+                  <a href={u.url} target="_blank" rel="noreferrer">{t("seeWhatChanged")}</a> {t("yourMapStays")}
                 </p>
               ) : null;
             })()}
@@ -417,7 +417,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
             {!live && !currentTarget() && picked.hidden && <p className="muted">{t("card.hiddenNote")}</p>}
             <div className="row">
               {cantLoad(picked) ? null : live ? (
-                <BusyButton className="btn primary" busy={busy(key("change"))} label={`Play ${picked.name}`} busyLabel={t("changing")} onClick={() => { setPicked(null); changeMap(picked.name); }} />
+                <BusyButton className="btn primary" busy={busy(key("change"))} label={t("playName", { name: picked.name })} busyLabel={t("changing")} onClick={() => { setPicked(null); changeMap(picked.name); }} />
               ) : (
                 !currentTarget() && !picked.hidden && <button className="btn primary" onClick={() => startOn(picked.name)}>{t("startOn", { map: picked.name })}</button>
               )}

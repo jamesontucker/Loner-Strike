@@ -7,10 +7,10 @@ import type { Step, Transfer } from "./Setup";
 
 /** "184 MB", "1.2 GB", "640 KB" */
 function bytes(n: number) {
-  if (n >= 1e9) return `${(n / 1e9).toFixed(1)} GB`;
-  if (n >= 1e7) return `${Math.round(n / 1e6)} MB`;
-  if (n >= 1e6) return `${(n / 1e6).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(n / 1e3))} KB`;
+  if (n >= 1e9) return tr("common:units.gb", { n: (n / 1e9).toFixed(1) });
+  if (n >= 1e7) return tr("common:units.mb", { n: Math.round(n / 1e6) });
+  if (n >= 1e6) return tr("common:units.mb", { n: (n / 1e6).toFixed(1) });
+  return tr("common:units.kb", { n: Math.max(1, Math.round(n / 1e3)) });
 }
 /** The bytes a step reports moving, if any (and sensible). */
 function transferOf(step?: Step): Transfer | null {

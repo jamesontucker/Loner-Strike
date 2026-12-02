@@ -16,7 +16,8 @@
     "offInSounds": "Off. Turn it on or off in Sounds.",
     "openSounds": "Open Sounds",
     "turningOn": "Turning {{name}} on…",
-    "turningOff": "Turning {{name}} off…"
+    "turningOff": "Turning {{name}} off…",
+    "changingName": "Changing {{name}}…"
   },
   "modeVote": {
     "saving": "Saving the modes in the vote…",
@@ -44,7 +45,8 @@
     "backTo": "Back to {{value}}",
     "yes": "yes",
     "no": "no",
-    "suggests": "The mode's author suggests {{min}}-{{max}}"
+    "suggests": "The mode's author suggests {{min}}-{{max}}",
+    "reset": "Reset"
   },
   "job": {
     "downloading": "Downloading {{done}} of {{total}}",
@@ -134,7 +136,8 @@
     "placeholder": "A server command, like status or changelevel de_inferno",
     "label": "Server command",
     "suggestions": "Suggestions",
-    "setting": "setting"
+    "setting": "setting",
+    "nowPrefix": "· now"
   },
   "welcome": {
     "style": {
@@ -182,7 +185,23 @@
     "messageNote_other": "Shown under the commands: your rules, a Discord invite, a thank-you to supporters. {{count}} characters left.",
     "size": "{{size}} of {{max}} bytes.",
     "sizeTooLong": "{{size}} of {{max}} bytes. The game cuts off longer pages, so trim it, or host it as a web page instead.",
-    "previewTitle": "Preview"
+    "previewTitle": "Preview",
+    "styles": {
+      "builtin": "Built-in page",
+      "builtinBlurb": "The server, mode, map and commands, plus your own message",
+      "custom": "Your own page",
+      "customBlurb": "Write it in HTML, with the live details filled in",
+      "url": "A web page",
+      "urlBlurb": "The game's browser opens a page you host, like your rules or Discord"
+    },
+    "fields": {
+      "server": "the server's name",
+      "player": "the player's name",
+      "map": "the map",
+      "mode": "the game mode",
+      "players": "how many are playing"
+    },
+    "sampleServer": "Friday night frags"
   },
   "voice": {
     "unreachable": "Couldn't reach the app.",

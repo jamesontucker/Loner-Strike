@@ -369,7 +369,6 @@ type Toast = { id: number; text: string; error?: boolean; action?: ToastAction; 
 /** `ms`: how long a toast with a button stays (without: until dismissed) */
 type Push = (text: string, error?: boolean, action?: ToastAction, ms?: number) => void;
 const ToastCtx = createContext<Push>(() => {});
-const UNDO_SAVE = "Undo that save?";
 /** `toast("Saved")`, `toast("Couldn't save", true)`, or with a button:
  *  `toast("Couldn't load the maps.", true, { label: "Try again", run: reload })`. */
 export const useToast = () => useContext(ToastCtx);
@@ -388,7 +387,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         const undo = !error && !action ? t.find((x) => x.undoAt && Date.now() - x.undoAt < 3000) : undefined;
         if (undo) return t.map((x) => (x === undo ? { ...x, text, undoAt: undefined } : x));
         // the same message twice in a row shows once
-        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && (text === UNDO_SAVE || text === tr("common:toast.undoSave")) ? Date.now() : undefined }];
+        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && text === tr("common:toast.undoSave") ? Date.now() : undefined }];
       });
       // errors stay long enough to read (and until dismissed when there's something to do)
       if (!action || ms) setTimeout(() => dismiss(id), ms ?? (error ? 9000 : 2600));

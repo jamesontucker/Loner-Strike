@@ -7,18 +7,18 @@ import { serverText, tr } from "../i18n";
 
 type Data = { style: "builtin" | "custom" | "url"; note: string; html: string | null; url: string | null; max: number; error?: string };
 
-const STYLES = [
-  { id: "builtin", name: "Built-in page", blurb: "The server, mode, map and commands, plus your own message" },
-  { id: "custom", name: "Your own page", blurb: "Write it in HTML, with the live details filled in" },
-  { id: "url", name: "A web page", blurb: "The game's browser opens a page you host, like your rules or Discord" },
+const STYLES = () => [
+  { id: "builtin", name: tr("misc:welcome.styles.builtin"), blurb: tr("misc:welcome.styles.builtinBlurb") },
+  { id: "custom", name: tr("misc:welcome.styles.custom"), blurb: tr("misc:welcome.styles.customBlurb") },
+  { id: "url", name: tr("misc:welcome.styles.url"), blurb: tr("misc:welcome.styles.urlBlurb") },
 ] as const;
 
-const PLACEHOLDERS: [string, string][] = [
-  ["{server}", "the server's name"],
-  ["{player}", "the player's name"],
-  ["{map}", "the map"],
-  ["{mode}", "the game mode"],
-  ["{players}", "how many are playing"],
+const PLACEHOLDERS = (): [string, string][] => [
+  ["{server}", tr("misc:welcome.fields.server")],
+  ["{player}", tr("misc:welcome.fields.player")],
+  ["{map}", tr("misc:welcome.fields.map")],
+  ["{mode}", tr("misc:welcome.fields.mode")],
+  ["{players}", tr("misc:welcome.fields.players")],
 ];
 
 const STARTER = `<html><head><style>
@@ -33,7 +33,7 @@ h1{color:#c4b550;margin:0 0 6px}
 </ul>
 </body></html>`;
 
-const SAMPLE: Record<string, string> = { "{server}": "Friday night frags", "{player}": "Loner", "{map}": "de_dust2", "{mode}": "Classic", "{players}": "9" };
+const SAMPLE = (): Record<string, string> => ({ "{server}": tr("misc:welcome.sampleServer"), "{player}": "Loner", "{map}": "de_dust2", "{mode}": "Classic", "{players}": "9" });
 
 /** The page players see when they join (the game's MOTD window), for the game or server being managed. */
 export function Welcome({ target }: { target: string }) {
@@ -65,7 +65,7 @@ export function Welcome({ target }: { target: string }) {
       .catch((e) => !isAbort(e) && setError(tr("misc:welcome.unreachable")));
   }, [target, version]);
 
-  const preview = useMemo(() => Object.entries(SAMPLE).reduce((h, [k, v]) => h.split(k).join(v), html), [html]);
+  const preview = useMemo(() => Object.entries(SAMPLE()).reduce((h, [k, v]) => h.split(k).join(v), html), [html]);
   const dirty = !!d && (style !== d.style || note !== d.note || html !== (d.html ?? "") || url !== (d.url ?? ""));
   // a server's tab bar asks before leaving with unsaved edits
   useDirty("welcome", dirty);
@@ -119,7 +119,7 @@ export function Welcome({ target }: { target: string }) {
       />
       <ShareList list="welcome" onShared={() => setVersion((v) => v + 1)} />
       <div className="methods" role="radiogroup" aria-label={tr("misc:welcome.title")}>
-        {STYLES.map((s) => (
+        {STYLES().map((s) => (
           <button key={s.id} className="method" role="radio" aria-checked={style === s.id} onClick={() => setStyle(s.id)}>
             <span className="method-name">{tr(`misc:welcome.style.${s.id}.name`)}</span>
             <span className="method-blurb">{tr(`misc:welcome.style.${s.id}.blurb`)}</span>
@@ -149,7 +149,7 @@ export function Welcome({ target }: { target: string }) {
               {tooLong ? tr("misc:welcome.sizeTooLong", { size, max: d.max }) : tr("misc:welcome.size", { size, max: d.max })}
             </p>
             <div className="chips">
-              {PLACEHOLDERS.map(([k, label]) => (
+              {PLACEHOLDERS().map(([k, label]) => (
                 <button key={k} className="chip" title={tr("misc:welcome.fillsIn", { what: tr(`misc:welcome.placeholder.${k.slice(1, -1)}`) })} onClick={() => insert(k)}>{k}</button>
               ))}
             </div>

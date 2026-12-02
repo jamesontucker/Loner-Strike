@@ -382,7 +382,7 @@ export function SupporterVip() {
           <>
             <SupPerk label={tr("moderation:supporterVip.vipTag")} note={tr("moderation:supporterVip.inChatInFrontOf")} on={!!d.tag} busy={b("tag")} set={(v) => set({ tag: v })} />
             <SupPerk label={tr("moderation:supporterVip.scoreboardMark")} note={tr("moderation:supporterVip.theScoreboardsVipColumn")} on={!!d.scoreboard} busy={b("scoreboard")} set={(v) => set({ scoreboard: v })} />
-            <SupPerk label={tr("moderation:supporterVip.joinMessage")} note={'"<name>, a Loner-Strike supporter, joined."'} on={!!d.joinmsg} busy={b("joinmsg")} set={(v) => set({ joinmsg: v })} />
+            <SupPerk label={tr("moderation:supporterVip.joinMessage")} note={tr("moderation:supporterVip.joinMessageExample")} on={!!d.joinmsg} busy={b("joinmsg")} set={(v) => set({ joinmsg: v })} />
             <div className="setting">
               <span className="name">
                 <Trans t={tr} k="moderation:supporterVip.reservedSlotsKeptFreeFor" components={{ span: <span className="note" /> }} />
@@ -409,7 +409,7 @@ function SupPerk({ label, note, on, set, busy }: { label: string; note: string; 
         {label}
         <span className="note">{note}</span>
       </span>
-      <Switch on={on} onChange={set} label={`Supporters: ${label}`} disabled={busy} />
+      <Switch on={on} onChange={set} label={tr("moderation:supporterVip.supportersLabel", { label })} disabled={busy} />
     </div>
   );
 }

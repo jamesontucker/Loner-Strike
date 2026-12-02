@@ -221,7 +221,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
             return (
               <div key={c.id} className={`mod${on ? " on" : ""}`}>
                 <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? "Add-on" : t("gameMode")}{!c.builtin && on ? " · installed" : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: "Built-in", title: t("builtIn") }} /></span></span>
+                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? t("addon") : t("gameMode")}{!c.builtin && on ? t("installedSuffix") : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: t("builtInLabel"), title: t("builtIn") }} /></span></span>
                 {c.description && <span className="mod-desc">{c.description}</span>}
                 {/* how bots play it, under the description as on Play's mode cards */}
                 {rating && <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>}
@@ -324,8 +324,8 @@ function OwnPlugins() {
       const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: t("unreachable") }));
       if (r.error) return toast(serverText(r), true);
       setList(r.plugins ?? []);
-      toast(`Removed ${name}`);
-    }, `Removing ${name}…`);
+      toast(tr("mods:removedName", { name }));
+    }, tr("mods:removingName", { name }));
   };
   return (
     <section>

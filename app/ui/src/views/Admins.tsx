@@ -72,14 +72,14 @@ function niceDate(day: string, today: string) {
 function expiry(p: Person, today: string) {
   if (!p.expires) return "";
   if (p.expired) return "expired";
-  return `${roleName(p.role)} until ${niceDate(p.expires, today)}`;
+  return tr("admins:roleUntil", { role: roleName(p.role), date: niceDate(p.expires, today) });
 }
 
 function ago(t: number) {
   const s = Date.now() / 1000 - t;
   if (s < 3600) return tr("admins:ago.justNow");
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
+  if (s < 86400) return tr("common:units.hAgo", { n: Math.floor(s / 3600) });
+  if (s < 86400 * 30) return tr("common:units.dAgo", { n: Math.floor(s / 86400) });
   return new Date(t * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
 }
 
@@ -187,7 +187,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
     const ok = await send("/api/admins/person", { ...draft, id: draft.id.trim(), expires: draft.expires || null }, tr("admins:admins.savedTakesEffectRightAway"));
     if (ok) setDraft(null);
   }, draft?.name || draft?.id.trim() ? tr("admins:busy.saving", { player: draft?.name || draft?.id.trim() }) : tr("admins:busy.savingThem"));
-  const remove = async (p: Person) => (await ask(tr("admins:admins.takeOffTheList", { player: p.name || p.id }), { ok: tr("admins:admins.remove"), danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, tr("admins:admins.removed")), `Removing ${p.name || p.id}…`);
+  const remove = async (p: Person) => (await ask(tr("admins:admins.takeOffTheList", { player: p.name || p.id }), { ok: tr("admins:admins.remove"), danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, tr("admins:admins.removed")), tr("admins:removingName", { name: p.name || p.id }));
   const settings = (change: (s: RoleSettings) => RoleSettings, done?: string) =>
     queue({ donate: d.donate, perks: d.perks, abilities: d.abilities }, change, (full) => send("/api/admins/settings", full, done));
   // each control is off while its own change is saving; different ones still queue up
@@ -294,7 +294,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
                           checked={d.abilities[a.key].includes(r)}
                           disabled={busy(`ability:${a.key}:${r}`)}
                           onChange={(e) => toggle(a.key, r, e.target.checked)}
-                          aria-label={`${a.name} for ${roleName(r)}`}
+                          aria-label={tr("admins:nameForRole", { name: a.name, role: roleName(r) })}
                         />
                       </label>
                     </td>
@@ -555,7 +555,7 @@ export function BanList() {
                   busy={busy(`unban:${b.value}`)}
                   label={tr("admins:banList.unban")}
                   busyLabel={tr("admins:banList.unbanning")}
-                  onClick={async () => (await ask(tr("admins:banList.unban2", { player: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), `Unbanning ${who?.name || b.value}…`)}
+                  onClick={async () => (await ask(tr("admins:banList.unban2", { player: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), tr("admins:unbanningName", { name: who?.name || b.value }))}
                 />
               )}
             </li>

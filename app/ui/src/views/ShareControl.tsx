@@ -63,7 +63,7 @@ function made(stamp: string) {
 function until(unix: number) {
   const s = unix - Date.now() / 1000;
   if (s <= 0) return "now";
-  return s < 3600 ? `in ${Math.max(1, Math.round(s / 60))} minutes` : `in ${Math.round(s / 3600)} hours`;
+  return s < 3600 ? tr("sharing:inMinutes", { count: Math.max(1, Math.round(s / 60)) }) : tr("sharing:inHours", { count: Math.round(s / 3600) });
 }
 
 /** A new invite: hidden like a password until the eye shows it; Copy copies it either way. */
@@ -105,7 +105,7 @@ export function ago(unix: number | null | undefined) {
 const CMD_WORDS = (): Record<string, string> => ({
   gm_map: tr("sharing:cmdWords.changedTheMapTo"), gm_mode: tr("sharing:cmdWords.switchedTheModeTo"), gm_restartmap: tr("sharing:cmdWords.restartedTheMap"), gm_announce: tr("sharing:cmdWords.saidToEveryone"), gm_set: tr("sharing:cmdWords.set"),
   gm_bots: tr("sharing:cmdWords.changedTheBots"), gm_addon: tr("sharing:cmdWords.turnedAnAddOn"), gm_preset: tr("sharing:cmdWords.loadedThePreset"), gm_pause: tr("sharing:cmdWords.pausedOrUnpausedTheGame"), gm_team: tr("sharing:cmdWords.changedTeams"),
-  gm_votemode: tr("sharing:cmdWords.startedAModeVote"), gm_player: tr("sharing:cmdWords.playerAction"), gm_do: tr("sharing:cmdWords.did"), gm_match: "5v5 match:", gm_nav: tr("sharing:cmdWords.botNavigation"),
+  gm_votemode: tr("sharing:cmdWords.startedAModeVote"), gm_player: tr("sharing:cmdWords.playerAction"), gm_do: tr("sharing:cmdWords.did"), gm_match: tr("sharing:cmdWords.match"), gm_nav: tr("sharing:cmdWords.botNavigation"),
 });
 
 /** What a change in the activity log was, in words. */
@@ -380,7 +380,7 @@ export function ShareControl({ server }: { server: ServerInfo }) {
                 </p>
               </div>
               <div className="row">
-                <select aria-label={`${m.name}'s role`} value={m.role} disabled={busy(`member:${m.id}`)} onChange={(e) => setMemberRole(m, e.target.value as Role)}>
+                <select aria-label={tr("sharing:memberRole", { name: m.name })} value={m.role} disabled={busy(`member:${m.id}`)} onChange={(e) => setMemberRole(m, e.target.value as Role)}>
                   <option value="admin">{tr("sharing:shareControl.admin")}</option>
                   <option value="moderator">{tr("sharing:shareControl.moderator")}</option>
                 </select>

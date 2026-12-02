@@ -369,7 +369,7 @@ function SecretInput({ value, onChange, placeholder, label, disabled, saved }: {
   return (
     <div className="reveal">
       <input className="search" type={shown ? "text" : "password"} placeholder={placeholder} value={showing} readOnly={showing !== value} disabled={disabled} onChange={(e) => onChange(e.target.value)} spellCheck={false} autoComplete="off" aria-label={label} />
-      <button type="button" className="btn small" disabled={disabled || (!value && !saved)} aria-pressed={shown} aria-label={shown ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`} title={shown ? tr("webStatus:secretInput.hide") : tr("webStatus:secretInput.show")} onClick={toggle}>
+      <button type="button" className="btn small" disabled={disabled || (!value && !saved)} aria-pressed={shown} aria-label={shown ? tr("webStatus:hideWhat", { what: label.toLowerCase() }) : tr("webStatus:showWhat", { what: label.toLowerCase() })} title={shown ? tr("webStatus:secretInput.hide") : tr("webStatus:secretInput.show")} onClick={toggle}>
         <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
           <path d="M1 7c2-3.6 4.8-5.5 8-5.5S15 3.4 17 7c-2 3.6-4.8 5.5-8 5.5S3 10.6 1 7z" />
           <circle cx="9" cy="7" r="2.4" />

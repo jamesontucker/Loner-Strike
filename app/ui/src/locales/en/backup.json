@@ -185,5 +185,6 @@
     "versions_one": "{{count}} version",
     "versions_other": "{{count}} versions",
     "usageNone": "Earlier versions of the files Loner-Strike changed."
-  }
+  },
+  "onHostSuffix": " (on {{host}})"
 }

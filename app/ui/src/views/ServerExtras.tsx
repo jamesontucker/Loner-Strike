@@ -51,7 +51,7 @@ const PLACEHOLDERS = (): [string, string][] => ([
   ["{server}", tr("serverExtras:placeholders.theServersName")],
   ["{map}", tr("serverExtras:placeholders.theMap")],
   ["{nextmap}", tr("serverExtras:placeholders.theNextMap")],
-  ["{players}", "players, like 9/16"],
+  ["{players}", tr("serverExtras:placeholders.players")],
   ["{timeleft}", tr("serverExtras:placeholders.timeLeftOnTheMap")],
 ]);
 const SAMPLE = (): Record<string, string> => ({ "{server}": tr("serverExtras:sample.fridayNightFrags"), "{map}": "de_dust2", "{nextmap}": "cs_office", "{players}": "9/16", "{timeleft}": "12:30" });
@@ -69,8 +69,8 @@ const EMPTY_MINUTES = [2, 5, 10, 30];
 const MAP_NAME = /^[A-Za-z0-9_.$-]{1,31}$/;
 const URL_OK = /^https?:\/\/[^\s/."'`;\\<>{}|^][^\s"'`;\\<>{}|^]*$/;
 
-const mins = (m: number) => (m >= 60 && m % 60 === 0 ? `${m / 60} ${m === 60 ? "hour" : "hours"}` : `${m} min`);
-const secs = (s: number) => (s < 60 ? `${s} sec` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60} sec` : `${s / 60} min`);
+const mins = (m: number) => (m >= 60 && m % 60 === 0 ? tr("serverExtras:units.hours", { count: m / 60 }) : tr("common:units.min", { n: m }));
+const secs = (s: number) => (s < 60 ? tr("common:units.sec", { n: s }) : s % 60 ? tr("common:units.minSec", { min: Math.floor(s / 60), sec: s % 60 }) : tr("common:units.min", { n: s / 60 }));
 
 /** Small line icons (no arrow characters in the copy). */
 function Glyph({ d }: { d: string }) {
@@ -186,7 +186,7 @@ export function ServerExtras({ target }: { target: string }) {
     <div className="stack narrow extras">
       {head}
       {!d.plugin && (
-        <NeedsSetup text={tr("serverExtras:serverExtras.thisGameIsMissingThe")} after="Until then your settings are saved here, but the game doesn't use them." />
+        <NeedsSetup text={tr("serverExtras:serverExtras.thisGameIsMissingThe")} after={tr("serverExtras:savedUntilThen")} />
       )}
       <div className="chips admin-tabs" role="tablist" aria-label={tr("serverExtras:serverExtras.rotationAndChatSections")}>
         {EXTRAS_TABS().map(([id, label]) => (
@@ -279,7 +279,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
     const back = OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.theMapsMadeForIt") : tr("serverExtras:rotation.theMainRotation");
     if (!(await ask(tr("serverExtras:rotation.removeSOwnListIt", { mode: modeName(scope), fallback: back }), { ok: tr("serverExtras:rotation.remove"), danger: true }))) return;
     await run(rotKey("drop"), async () => {
-      if (await send("/api/extras/rotation", { mode: scope, maps: [] }, `${modeName(scope)} uses ${back} again.`)) setDraft(null);
+      if (await send("/api/extras/rotation", { mode: scope, maps: [] }, tr("serverExtras:rotationBack", { mode: modeName(scope), back }))) setDraft(null);
     }, tr("serverExtras:rotation.removingSOwnRotation", { modeName: modeName(scope) }));
   };
   const missing = list.filter((m) => maps.length > 0 && !installed.has(m.toLowerCase()));
@@ -594,13 +594,13 @@ function Kickers({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }) {
         <Toggle label={tr("serverExtras:kickers.highPing")} note={tr("serverExtras:kickers.someoneWhoseConnectionStaysSlow")} on={ping.on} set={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, on: v } }))} />
         {ping.on && (
           <>
-            <Choice label={tr("serverExtras:kickers.pingLimit")} note={tr("serverExtras:kickers.theirAveragePingOverThe")} values={PING_MAX} current={ping.max} show={(v) => `${v} ms`} pick={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, max: v } }))} />
+            <Choice label={tr("serverExtras:kickers.pingLimit")} note={tr("serverExtras:kickers.theirAveragePingOverThe")} values={PING_MAX} current={ping.max} show={(v) => tr("common:units.ms", { n: v })} pick={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, max: v } }))} />
             <Choice
               label={tr("serverExtras:kickers.kickAfter")}
               note={tr("serverExtras:kickers.checksInARowOver")}
               values={PING_CHECKS}
               current={ping.checks}
-              show={(v) => `${v} checks`}
+              show={(v) => tr("serverExtras:units.checks", { count: v })}
               pick={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, checks: v } }))}
             />
           </>
@@ -615,7 +615,7 @@ function Kickers({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }) {
 function JoinsVotes({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }) {
   const { joins, votes } = d.settings;
   const server = useNav((s) => s.server);
-  const host = d.dedicated ? "" : ", you (the host)";
+  const host = d.dedicated ? "" : tr("serverExtras:youHostSuffix");
   return (
     <>
       <section>
@@ -674,7 +674,7 @@ function JoinsVotes({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }
                 note={tr("serverExtras:joinsVotes.afterOneVoteEndsBefore")}
                 values={VOTE_COOLDOWN}
                 current={votes.cooldown}
-                show={(v) => (v ? `${v} min` : tr("serverExtras:joinsVotes.none"))}
+                show={(v) => (v ? tr("common:units.min", { n: v }) : tr("serverExtras:joinsVotes.none"))}
                 pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, cooldown: v } }))}
               />
             </>
@@ -721,7 +721,7 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
           />
           {empty.on && (
             <>
-              <Choice label={tr("serverExtras:schedule.after")} note={tr("serverExtras:schedule.withNobodyPlaying")} values={EMPTY_MINUTES} current={empty.minutes} show={(v) => `${v} min`} pick={(v) => saveSettings((cur) => ({ empty: { ...cur.empty, minutes: v } }))} />
+              <Choice label={tr("serverExtras:schedule.after")} note={tr("serverExtras:schedule.withNobodyPlaying")} values={EMPTY_MINUTES} current={empty.minutes} show={(v) => tr("common:units.min", { n: v })} pick={(v) => saveSettings((cur) => ({ empty: { ...cur.empty, minutes: v } }))} />
               <div className="setting">
                 <span className="name">{tr("serverExtras:schedule.map")}</span>
                 <select className="sched-select" aria-label={tr("serverExtras:schedule.mapToGoBackTo")} value={empty.map} disabled={busy(xk("empty:map"))} onChange={(e) => pickEmpty("map", e.target.value)}>

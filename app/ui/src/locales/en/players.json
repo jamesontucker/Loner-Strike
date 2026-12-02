@@ -155,5 +155,25 @@
     "removed": "{{name}} is a normal player again",
     "removing": "Removing {{name}}'s role…"
   },
-  "copySteamIdFailed": "Couldn't copy it. Their SteamID is {{steamid}}"
+  "copySteamIdFailed": "Couldn't copy it. Their SteamID is {{steamid}}",
+  "kickedName": "Kicked {{name}}",
+  "kickingName": "Kicking {{name}}…",
+  "bannedName": "Banned {{name}} {{how}}",
+  "banningName": "Banning {{name}}…",
+  "banName": "Ban {{name}}",
+  "givingWeapon": "Giving {{weapon}} to {{name}}…",
+  "aWeapon": "a weapon",
+  "tag": {
+    "you": "you",
+    "bot": "bot",
+    "god": "god",
+    "noclip": "noclip",
+    "frozen": "frozen"
+  },
+  "killFeed": {
+    "died": "died",
+    "headshot": "headshot",
+    "team": "(team)"
+  },
+  "reportsUnder": "Reports, the chat log and bans are under <tab>Moderation</tab>."
 }

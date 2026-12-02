@@ -25,7 +25,7 @@ function useSmartChat(fast: boolean) {
   });
 }
 
-const size = (b: number) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`);
+const size = (b: number) => (b >= 1e9 ? tr("common:units.gb", { n: (b / 1e9).toFixed(1) }) : tr("common:units.mb", { n: Math.round(b / 1e6) }));
 
 function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok" | "err" } {
   if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
@@ -256,7 +256,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
         <p className="muted">{tr("bots:smartChat.tryNote")}</p>
         {have.length > 1 && (
           <label className="row">
-            Model
+            {tr("bots:smartChat.model")}
             <select value={model} onChange={(e) => setModel(e.target.value)} disabled={asking}>
               {have.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -322,7 +322,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
         )}
         <div className="row">
           <button className="btn" onClick={onClose}>
-            Done
+            {tr("bots:smartChat.done")}
           </button>
         </div>
       </div>

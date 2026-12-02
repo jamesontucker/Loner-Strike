@@ -48,16 +48,16 @@ const PHASE = (): Record<Status["phase"], string> => ({
   warmup: "Warmup",
   knife: tr("match:knifeRound"),
   vote: tr("match:pickingSides"),
-  live: "Live",
+  live: tr("match:live"),
   over: tr("match:matchOver"),
 });
-const COMMANDS: [string, string][] = [
-  ["/ready", "ready to start (/notready takes it back)"],
-  ["/score", "the score so far"],
-  ["/pause, /unpause", "captains and admins; the pause starts at the next freeze time"],
-  ["/start", "admins: start without waiting for everyone"],
-  ["/restart", "admins: the match again from 0 - 0"],
-  ["/warmup", "admins: stop the match"],
+const COMMANDS = (): [string, string][] => [
+  ["/ready", tr("match:commands.ready")],
+  ["/score", tr("match:commands.score")],
+  ["/pause, /unpause", tr("match:commands.pause")],
+  ["/start", tr("match:commands.start")],
+  ["/restart", tr("match:commands.restart")],
+  ["/warmup", tr("match:commands.warmup")],
 ];
 
 /** Where to add something setup installs: Mods ("Run full setup") for your own game; on a
@@ -175,7 +175,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
       <section>
         <SectionHead title={t("commands.title")} note={t("commands.note")} />
         <dl className="match-commands">
-          {COMMANDS.map(([c, what]) => (
+          {COMMANDS().map(([c, what]) => (
             <div key={c}>
               <dt>{c}</dt>
               <dd>{what}</dd>
@@ -233,23 +233,22 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
   const spec = s.players.filter((p) => p.team === "SPEC");
   return (
     <section>
-      <SectionHead title={tr("match:now")} note={s.map ? `On ${s.map}` : undefined} />
+      <SectionHead title={tr("match:now")} note={s.map ? tr("match:onMap", { map: s.map }) : undefined} />
       <div className="panel match-now">
         <div className="match-phase">
           <span className={`match-tag ${s.paused ? "paused" : s.phase}`}>{s.paused ? "Paused" : PHASE()[s.phase]}</span>
-          {s.phase === "warmup" && <span>{s.ready} of {s.needed} ready</span>}
+          {s.phase === "warmup" && <span>{tr("match:readyCount", { ready: s.ready, needed: s.needed })}</span>}
           {s.phase === "vote" && <span>{s.vote_side === "CT" ? t("ctsPicking") : t("tsPicking")}</span>}
           {s.phase === "live" && (
             <span>
-              Round {s.round} of {s.maxrounds}
-              {s.overtime ? ", overtime" : s.half > 1 ? ", second half" : ", first half"}
+              {s.overtime ? tr("match:roundOvertime", { round: s.round, max: s.maxrounds }) : s.half > 1 ? tr("match:roundSecondHalf", { round: s.round, max: s.maxrounds }) : tr("match:roundFirstHalf", { round: s.round, max: s.maxrounds })}
             </span>
           )}
           {s.pause_pending ? <span>{tr("match:pauseAtFreeze")}</span> : null}
           {s.paused && s.pause_left > 0 ? <span>{t("pauseLeft", { count: s.pause_left })}</span> : null}
         </div>
         {live && (
-          <div className="match-score" aria-label={`CT ${s.ct}, T ${s.t}`}>
+          <div className="match-score" aria-label={tr("match:scoreLabel", { ct: s.ct, t: s.t })}>
             <span className="ct">CT</span>
             <b>{s.ct}</b>
             <span className="dash">-</span>
@@ -261,7 +260,7 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
           <Roster title={tr("match:counterTerrorists")} players={team("CT")} warmup={s.phase === "warmup"} />
           <Roster title={tr("match:terrorists")} players={team("T")} warmup={s.phase === "warmup"} />
         </div>
-        {spec.length > 0 && <p className="muted match-spec">Watching: {spec.map((p) => p.name).join(", ")}</p>}
+        {spec.length > 0 && <p className="muted match-spec">{tr("match:watching", { names: spec.map((p) => p.name).join(", ") })}</p>}
         <div className="row match-actions">
           {s.phase === "warmup" && (
             <BusyButton className="btn primary" busy={acting("start")} disabled={busy} label={tr("match:startNow")} busyLabel={tr("match:starting")} onClick={() => act("start", tr("match:busy.start"))} />
@@ -340,7 +339,7 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
           values={[30, 24]}
           current={s.max_rounds}
           busy={saving("max_rounds")}
-          show={(v) => (v === 30 ? "MR15, 30 rounds" : t("settings.mr12"))}
+          show={(v) => (v === 30 ? t("settings.mr15") : t("settings.mr12"))}
           pick={(v) => save({ max_rounds: v })}
         />
         <Toggle label={t("overtime")} note={t("settings.overtimeNote")} on={s.overtime} busy={saving("overtime")} set={(v) => save({ overtime: v })} />
@@ -368,7 +367,7 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
           values={PAUSE_SECONDS}
           current={s.pause_seconds}
           busy={saving("pause_seconds")}
-          show={(v) => (v < 60 ? `${v} sec` : v % 60 ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}` : `${v / 60} min`)}
+          show={(v) => (v < 60 ? tr("common:units.sec", { n: v }) : v % 60 ? `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}` : tr("common:units.min", { n: v / 60 }))}
           pick={(v) => save({ pause_seconds: v })}
         />
       </div>
@@ -391,7 +390,7 @@ function History({ matches }: { matches: Match[] }) {
                 <b>{m.map}</b>
                 <span className="muted">
                   {m.date}
-                  {m.overtime ? ", overtime" : ""}
+                  {m.overtime ? tr("match:overtimeSuffix") : ""}
                 </span>
               </div>
               <div className="match-history-teams">

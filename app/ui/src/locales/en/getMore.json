@@ -89,5 +89,18 @@
   "replacesMore_one": "Replaces {{count}} game file ({{list}} and more). Backed up first.",
   "replacesMore_other": "Replaces {{count}} game files ({{list}} and more). Backed up first.",
   "fromGameBanana": "From GameBanana's Counter-Strike 1.6 section. {{more}}",
-  "addingFromFile": "Adding {{what}} from a file…"
+  "addingFromFile": "Adding {{what}} from a file…",
+  "gbUnreachable": "Couldn't reach GameBanana. Check your internet connection.",
+  "openingName": "Opening {{name}}…",
+  "installingName": "Installing {{name}}…",
+  "removedName": "Removed {{name}}",
+  "removingName": "Removing {{name}}…",
+  "savingName": "Saving {{name}}…",
+  "downloadingPercent": "Downloading {{percent}}%",
+  "searchWhat": "Search {{what}}",
+  "stopName": "Stop {{name}}",
+  "playName": "Play {{name}}",
+  "getName": "Get {{name}}",
+  "installedDone": "Installed.",
+  "installedDoneRemote": "Installed. To remove it, use the computer running Loner-Strike."
 }

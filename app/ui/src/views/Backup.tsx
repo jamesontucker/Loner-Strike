@@ -29,10 +29,10 @@ const chars = (s: string) => [...s].length;
 
 /** "184 MB", "1.2 GB", "640 KB" */
 export function bytes(n: number) {
-  if (n >= 1e9) return `${(n / 1e9).toFixed(1)} GB`;
-  if (n >= 1e7) return `${Math.round(n / 1e6)} MB`;
-  if (n >= 1e6) return `${(n / 1e6).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(n / 1e3))} KB`;
+  if (n >= 1e9) return tr("common:units.gb", { n: (n / 1e9).toFixed(1) });
+  if (n >= 1e7) return tr("common:units.mb", { n: Math.round(n / 1e6) });
+  if (n >= 1e6) return tr("common:units.mb", { n: (n / 1e6).toFixed(1) });
+  return tr("common:units.kb", { n: Math.max(1, Math.round(n / 1e3)) });
 }
 
 const post = (path: string, body: unknown = {}) =>
@@ -470,7 +470,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
                     <span>{tr("backup:server")}</span>
                     <select value={server} onChange={(e) => setServer(e.target.value)}>
                       <option value="">{tr("backup:pickOne")}</option>
-                      {over.map((s) => <option key={s.id} value={s.id}>{s.name}{s.host ? ` (on ${s.host})` : ""}</option>)}
+                      {over.map((s) => <option key={s.id} value={s.id}>{s.name}{s.host ? tr("backup:onHostSuffix", { host: s.host }) : ""}</option>)}
                     </select>
                   </label>
                 )}

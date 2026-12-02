@@ -35,10 +35,10 @@ async function post(path: string, body: unknown = {}): Promise<Reply> {
 
 /** "184 MB", "1.2 GB", "640 KB" */
 export function size(bytes: number) {
-  if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`;
-  if (bytes >= 1e7) return `${Math.round(bytes / 1e6)} MB`;
-  if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(1)} MB`;
-  return `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+  if (bytes >= 1e9) return tr("common:units.gb", { n: (bytes / 1e9).toFixed(1) });
+  if (bytes >= 1e7) return tr("common:units.mb", { n: Math.round(bytes / 1e6) });
+  if (bytes >= 1e6) return tr("common:units.mb", { n: (bytes / 1e6).toFixed(1) });
+  return tr("common:units.kb", { n: Math.max(1, Math.round(bytes / 1e3)) });
 }
 
 

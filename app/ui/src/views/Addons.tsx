@@ -81,7 +81,7 @@ function AddonsPage({ data, refresh, saved }: { data: Online; refresh: () => voi
                         labels={s.labels}
                         current={pending.value(`set:${a.id}:${s.cvar}`, s.value)}
                         disabled={busy(`set:${a.id}:${s.cvar}`)}
-                        onPick={(v) => send(`set:${a.id}:${s.cvar}`, v, "gm_addonset", [a.id, s.cvar, v], `Changing ${s.name}…`)}
+                        onPick={(v) => send(`set:${a.id}:${s.cvar}`, v, "gm_addonset", [a.id, s.cvar, v], tr("misc:addons.changingName", { name: s.name }))}
                       />
                     </div>
                   ))}

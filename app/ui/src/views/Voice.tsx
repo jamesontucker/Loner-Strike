@@ -22,7 +22,7 @@ type Status = {
 type Reply = Partial<Status> & { ok?: boolean; error?: string };
 
 const post = (path: string, body: unknown = {}) => postJson<Reply>(path, body).catch((): Reply => ({ error: tr("misc:voice.unreachable") }));
-const mb = (b: number) => `${Math.round(b / 1024 / 1024)} MB`;
+const mb = (b: number) => tr("common:units.mb", { n: Math.round(b / 1024 / 1024) });
 
 export function Voice({ server }: { server: ServerInfo }) {
   const toast = useToast();

@@ -154,7 +154,7 @@ export function ServerBrowser() {
             <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setPicked(null); }}>{label}</button>
           ))}
         </div>
-        <div className="browser-table" role="grid" aria-label={`${TABS().find((t) => t[0] === tab)![1]} servers`} aria-busy={loading}>
+        <div className="browser-table" role="grid" aria-label={tr("serverBrowser:tableLabel", { tab: TABS().find((t) => t[0] === tab)![1] })} aria-busy={loading}>
           <div className={`browser-row head${tab === "history" ? " with-last" : ""}`} role="row">
             <span className="c-lock" role="columnheader" aria-label={tr("serverBrowser:serverBrowser.password")}><Lock /></span>
             <span className="c-vac" role="columnheader" aria-label={tr("serverBrowser:serverBrowser.valveAntiCheat")}><Shield /></span>

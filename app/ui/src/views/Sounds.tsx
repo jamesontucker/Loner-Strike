@@ -22,7 +22,7 @@ const POOL_NOTE = (): Record<string, string> => ({
   ct: tr("sounds:music.forCT"),
   any: tr("sounds:music.forBoth"),
 });
-const size = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const size = (n: number) => (n >= 1048576 ? tr("common:units.mb", { n: (n / 1048576).toFixed(1) }) : tr("common:units.kb", { n: Math.max(1, Math.round(n / 1024)) }));
 const failed = (): Reply => ({ error: tr("sounds:unreachable") });
 const busyState = (s: string) => !["done", "error"].includes(s);
 
@@ -183,7 +183,7 @@ export function Sounds({ target }: { target: string }) {
   const remove = async (pool: string, t: Track) => {
     if (!(await ask(t.pack ? tt("removeTrackPackAsk", { name: t.name, pack: t.pack }) : tt("removeTrackAsk", { name: t.name }), { ok: tt("remove"), danger: true }))) return;
     stop();
-    track({ action: "remove", pool, name: t.name, off: !t.on }, `Removing ${t.name}…`, "Removed");
+    track({ action: "remove", pool, name: t.name, off: !t.on }, tr("sounds:removingName", { name: t.name }), tr("sounds:removed"));
   };
 
   const add = (pool: string) => once(key(`add:${pool}`), async () => {
@@ -205,7 +205,7 @@ export function Sounds({ target }: { target: string }) {
     toast(tt(`${on ? "on" : "off"}${r.how === "live" ? "Restart" : "NextMap"}`, { name }));
     if (r.how === "live") setChanged(true);
     load();
-  }, `Turning ${name.toLowerCase()} ${on ? "on" : "off"}…`);
+  }, on ? tr("sounds:turningOn", { name: name.toLowerCase() }) : tr("sounds:turningOff", { name: name.toLowerCase() }));
 
   const setAnnouncer = (which: string) => once(key("announcer"), async () => {
     const r = await postJson<Reply>("/api/sounds/announcer", { which }).catch(failed);
@@ -236,7 +236,7 @@ export function Sounds({ target }: { target: string }) {
     const r = await postJson<Reply>("/api/sounds/pack", { id: p.id, action }).catch(failed);
     if (r.error) return toast(serverText(r), true);
     if (action === "remove") {
-      toast(`Removed ${p.name}`);
+      toast(tr("sounds:removedName", { name: p.name }));
       if (p.kind === "music") setChanged(true);
     }
     load();
@@ -357,7 +357,7 @@ export function Sounds({ target }: { target: string }) {
                         const key = `${p.id}/${t.on ? "" : "off/"}${t.name}`;
                         return (
                           <li key={key} className={t.on ? "" : "off"}>
-                            <button className={`track-play${playing === key ? " on" : ""}`} aria-label={playing === key ? `Stop ${t.name}` : `Play ${t.name}`} onClick={() => play(p.id, t)}>
+                            <button className={`track-play${playing === key ? " on" : ""}`} aria-label={playing === key ? tr("sounds:stopName", { name: t.name }) : tr("sounds:playName", { name: t.name })} onClick={() => play(p.id, t)}>
                               {playing === key ? (
                                 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" fill="currentColor" /></svg>
                               ) : (
@@ -367,21 +367,21 @@ export function Sounds({ target }: { target: string }) {
                             <div className="track-info">
                               <span className="track-name">{t.name}</span>
                               <small className={t.size > m.good ? "warn" : ""}>
-                                {size(t.size)} · {t.kind}{t.pack ? ` · ${t.pack}` : ""}{t.on ? "" : " · off"}
+                                {size(t.size)} · {t.kind}{t.pack ? ` · ${t.pack}` : ""}{t.on ? "" : tr("sounds:offSuffix")}
                               </small>
                               {t.problem && <small className="err-text">{t.problem}</small>}
                             </div>
                             <div className="track-actions">
                               <select
-                                aria-label={`Move ${t.name}`}
+                                aria-label={tr("sounds:moveName", { name: t.name })}
                                 value=""
                                 disabled={busy}
-                                onChange={(e) => e.target.value && track({ action: "move", pool: p.id, name: t.name, off: !t.on, to: e.target.value }, `Moving ${t.name}…`, "Moved")}
+                                onChange={(e) => e.target.value && track({ action: "move", pool: p.id, name: t.name, off: !t.on, to: e.target.value }, tr("sounds:movingName", { name: t.name }), tr("sounds:moved"))}
                               >
                                 <option value="">{tt("moveTo")}</option>
                                 {m.pools.filter((o) => o.id !== p.id).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
                               </select>
-                              <Switch on={t.on} label={`${t.name} ${t.on ? "on" : "off"}`} disabled={busy} onChange={(v) => track({ action: v ? "on" : "off", pool: p.id, name: t.name, off: !t.on }, `Turning ${t.name} ${v ? "on" : "off"}…`)} />
+                              <Switch on={t.on} label={t.on ? tr("sounds:nameOn", { name: t.name }) : tr("sounds:nameOff", { name: t.name })} disabled={busy} onChange={(v) => track({ action: v ? "on" : "off", pool: p.id, name: t.name, off: !t.on }, v ? tr("sounds:turningOn", { name: t.name }) : tr("sounds:turningOff", { name: t.name }))} />
                               {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={isBusy(`sounds:${target}:track:${key}`)} disabled={busy} label={tt("remove")} busyLabel={tt("removing")} onClick={() => remove(p.id, t)} />}
                             </div>
                           </li>
@@ -449,7 +449,7 @@ export function Sounds({ target }: { target: string }) {
                     {p.installed && <span className="tag ok">{tr("sounds:installed")}</span>}
                   </div>
                   <h3>{p.name}</h3>
-                  <p className="muted small-note">by {p.author}</p>
+                  <p className="muted small-note">{tr("sounds:byAuthor", { author: p.author })}</p>
                   <p className="pack-about">{p.about}</p>
                   {p.note && !p.installed && <p className="err-text small-note">{p.note}</p>}
                   {p.kind === "music" && !m.installed && !p.installed && <p className="muted small-note">{tr("sounds:needsMusicAddon")}</p>}
