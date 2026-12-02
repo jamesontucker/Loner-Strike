@@ -1,0 +1,32 @@
+# Round 3 (hosting namespaces; fix after hosting translations land)
+- Sentences built from pieces: servers:newServer.firstTimeThisComputerSees + code + yourProvidersWebConsoleCan; fastdlMirror.and/more; moderation:statsTab.showMore/left; serverExtras:fastDownloads.thisAddressWasSetBy + tab + tabWhichServesTheFiles; webStatus:portNote.*
+- WebStatus.tsx ~280/291 append hard-coded "." after code value.
+- Missing plurals: moderation:timeLeft.days ({{count}}), admins:vip.forDays ({{days}} -> count).
+- moderation:reportsTab.playersReportSomeoneWithReport: "/report <name> <what happened>" parsed as markup by checker -> use {{example}} placeholder or escape.
+- sharing:shareListFor.* / shareList.*: {{label}}/{{list}} filled from Rust LISTS table (lists.rs) in English; English grammar wrong for singular lists ("the welcome page are replaced") -> keys per list id.
+- No plurals: servers.serversHaveLonerStrikeUpdates, webStatus.playingOnBots.
+- supporterVip.joinMessageExample also has literal <name>.
+- pt-BR: "no Steam"/"na Steam" inconsistency (friends.json lanOnly) -> pick "na Steam".
+- views/ShareList.tsx:33 lowercases list name (toLowerCase) -> breaks German nouns; use keys per list id with proper case forms.
+- servers:here.thisComputer used both after "on" and as subject (leaveEmptyToAnswerOn) -> separate keys.
+- serverExtras:rotation.missing_one / removeMissing_one lack {{count}}.
+- {{count}} without plural forms: servers.serversHaveLonerStrikeUpdates, copyMods.toAdd, crashPanel.showAll, fastdlMirror.toFix, serverBrowser:hidden.
+- sharing:describe.* puts {{who}}/{{mode}} (placeholder words "a player"/"a mode") into sentences.
+- Admins.tsx BAN_TIMES strings ("30 minutes"...) inside useBanAsk.banForTime; Admins.tsx expiry() returns "expired"; ShareControl.tsx until() returns "now" (hard-coded English).
+- Turkish: actionLabel.* / workingOn + name + "…", modTab.click/messages.click + rest, linkHelp.inThe / rolesCard.oneMoreStepInThe + link + rest, portNote.* around code block -> one key each with placeholder/Trans.
+- admins & sharing still say "Tick" (UK) -> "Check".
+- Mods.tsx picks backend notes by matching English text -> use keys.
+- server: tools.creatures.aIsInTheGame {{where}} English phrases from tools/creatures.rs -> two keys; tools.studio.graph.timelineRunsUpUpdatesSecond {{rate}} English phrase from graph.rs; tools.creatures.notSaved {{text}} carries English check messages.
+- server near-duplicates differing only by placeholder name: archive.downloadTwoFilesUnpack/...Wasnt, backup.notPutBackVersion/...Loner.
+- server _one forms with plural grammar: backup.modFilesBackupWerent_one, pluginFilesBackupWerent_one, editor.checks.surfaces.hidden*_one, tools.editor.assets.foundAll*_one, soundsMissing_one.
+- tools.studio.kit.modeMapKitIsnt ends "a marker's fields." (cut off?).
+- setup.core.yourChangesToWereReplaced says "Settings, Backups & defaults" vs "Backup & restore" elsewhere -> check the real section name.
+- hltv.thisServersFolderDoesntHave2 says update Valve files on Health tab vs server.json serversFolderDoesntHltv says "Overview, under Maintenance" -> check which is right.
+- hostingGuide.checkTheServerItShows says "Check the server" but button is "Check the machine".
+- hltv.followingNoDelay "Following the match, none behind" awkward.
+- server English phrases as values: servers.portAlreadyUsedMachine {{who}} ("HLTV on "x""), tools.assetimport.thisPickerTakes {{kind}} ("a model (.mdl)"), tools.callouts.areasNamedLookOver_* {{words}}.
+- webstatus.discordAnsweredHttpDiscordMay / discordSaysWebhookDeleted missing final periods.
+- server editor.rmf.thisFileHasAnImpossible {{part}} gets an English word.
+- server tools.community.editableSourceUsesTexturesAren_one plural verb; tools.editor.assets.foundAll*_one "Found all 1 missing file and copied them".
+- EDITOR code English pieces: FaceSheet.tsx adds `”; ` after texture name; PrefabPanel.tsx adds `”.` `”)`; MapEditor.tsx "Untitled" and `{n} brushes,` in unsaved-work line; OutlinePanel.tsx `things`, `hidden`, `left)`; ShapeSettings.tsx `${sides} brushes. `; {{facing}} direction words (up (+Z)...) and axis words after p5Dialogs.points from code; budgetPanel.shares {{basis}}; contentBrowser.setUpTheGame `{{section}}s`.
+- EDITOR menu names (File, Edit, Brush, View, Select, Map, Tools, Help) hard-coded in MenuBar.tsx / CommandPalette.tsx -> keys; IOPanel.tsx hard-coded quotes; {{kind}}, {{side}} English words.
