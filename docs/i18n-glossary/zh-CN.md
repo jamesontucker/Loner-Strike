@@ -236,3 +236,29 @@ roll / pitch / yaw 滚转 / 俯仰 / 偏航 · Paste special 特殊粘贴 · Dup
 key set (shortcuts) 按键方案 · tools: Select 选择 · Move 移动 · Rotate 旋转 · Scale 缩放 · Vertex 顶点 · Box 方块 · Clip 裁剪 ·
 Entity 实体 · Texture 纹理 · Measure 测量 · Hint 提示 · shapes: wedge 楔形 · torus 圆环 · pick modes (Hammer Groups/Objects/Solids)
 选组 / 选对象 / 选笔刷 · render modes: Textured 纹理 · Flat 纯色 · Wireframe 线框 · Collision 碰撞 · illusionary kept.
+
+## Tools, Game Mode Studio, viewer (added with tools/toolsCommon/studio/panels/viewer)
+
+Tool names: Map editor 地图编辑器 · Game Mode Studio / Creature Studio / Plugin Studio kept · Map doctor 地图诊断 ·
+Map simulator 地图模拟器 · Nav fixer 导航修复器 · Callouts 报点 · Radar maker 雷达图制作 · Crosshair & config 准星和配置 ·
+Bot people 机器人玩家 · Spray maker 喷漆制作 · Map viewer 地图查看器 · Replay 回放 · Demos Demo · Textures & models 纹理和模型.
+Tools groups: Create 创作 · Map tools 地图工具 · Personalize 个性化 · Watch & inspect 观看和检查 · Share 分享 · "On the computer only" 仅限电脑.
+Shared tool parts: History & restore 历史和恢复 · version 版本 · Loner-Strike's default Loner-Strike 的默认 · original 原始 ·
+focus mode 专注模式 · Go to 转到 · spot 位置 · bookmark / view 书签 / 视角 · frame (camera, verb) 聚焦 · sprite kept (sprite frame 帧) ·
+recording (Replay) 录像 · bot thoughts / trace 机器人思路 / 思路记录 · camera Orbit / Fly / Top-down 环绕 / 飞行 / 俯视 ·
+game units 单位 · hp HP · heat map 热力图 · Layers 图层 · island (nav) 孤岛 · one-way link 单向连接 · hiding spot 藏身点 ·
+cover 掩护 · wallbangs 穿墙点 · corners 拐角 · "angles they watch" 盯守的角度 · Look (viewer tab) 画面 ·
+map hints 地图提示: camp spot 蹲点位 · sniper spot 狙击位 · hold point 防守点 · button 按钮 · jump 跳跃 · duck 下蹲 ·
+avoid zone 回避区 · preferred route 偏好路线 · waypoints 路点 (program names and extensions kept).
+Shortcut sheet: "B + click" B + 点击 · right-drag 右键拖动 · tap 轻按 · Mod kept.
+Studio (Blueprint terms, as the Chinese Unreal community says them): node 节点 · pin 引脚 · wire 连线 · flow 执行流
+(flow pins 执行引脚) · Event Graph 事件图表 · Function 函数 · Pure Function 纯函数 · Macro 宏 · Custom Event 自定义事件 ·
+variable / local variable 变量 / 局部变量 · struct 结构体 · enum 枚举 · array 数组 · map (collection) 映射 · data table 数据表 ·
+Timeline kept · key (Timeline) 关键帧 · track 轨道 · tangent 切线 · Ease In/Out 缓入/缓出 · Promote to Variable 提升为变量 ·
+Collapse to Function/Macro 折叠为函数/宏 · Context Sensitive 情境关联 · reroute point 转向点 · comment 注释 · snippet 片段 ·
+My library / Starter library 我的库 / 入门库 · My mode 我的模式 · Details 详情 · map marker 地图标记 · map kit 地图套件 ·
+map advice 地图建议 · setting (host-changeable) 设置项 · scope 作用域 · Quick check / Full check 快速检查 / 完整检查 ·
+Compile 编译 · Test run 测试运行 · Playtest 试玩 · Install 安装 · breakpoint 断点 · debugger 调试器 · Make it mine 归我所有 ·
+cast 类型转换 · component 组件 · creature 生物 · Requirements 依赖. Node titles and node names in text (Branch, Delay, Get, Set,
+Call, Make, Break, Find Marker, Round Started...) stay English, since the node catalog shows them in English; example mode names
+(Infection, Rifle Reward, Last Stand, Battle Royale) stay English in the Studio for the same reason.
