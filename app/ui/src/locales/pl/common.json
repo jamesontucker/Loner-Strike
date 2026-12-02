@@ -25,7 +25,6 @@
   "deleteDel": "Usuń (Del)",
   "differences": "Różnice",
   "downloaded": "Pobrane",
-  "enter": "Enter",
   "errors": {
     "unreachable": "Brak połączenia z aplikacją.",
     "somethingWrong": "Coś poszło nie tak. Spróbuj ponownie."
@@ -176,8 +175,8 @@
   "listSep": ", ",
   "listLastSep": " i ",
   "sentenceSep": ". ",
-  "charsLeft_one": "Został {{count}}",
-  "charsLeft_few": "Zostały {{count}}",
-  "charsLeft_many": "Zostało {{count}}",
-  "charsLeft_other": "Zostało {{count}}"
+  "charsLeft_one": "Został {{count}} bajt",
+  "charsLeft_few": "Zostały {{count}} bajty",
+  "charsLeft_many": "Zostało {{count}} bajtów",
+  "charsLeft_other": "Zostało {{count}} bajta"
 }

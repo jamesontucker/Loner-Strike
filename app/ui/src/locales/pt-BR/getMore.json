@@ -29,7 +29,7 @@
   "madeWithCommunity": "Feito com o Loner-Strike: Community",
   "map": "Mapa",
   "maps": "Mapas",
-  "mapsDeleted": "Os mapas dele são excluídos.",
+  "mapsDeletedUnknown": "Os mapas dele são excluídos.",
   "mapsDeleted_one": "O mapa dele é excluído.",
   "mapsDeleted_many": "Os mapas dele são excluídos.",
   "mapsDeleted_other": "Os mapas dele são excluídos.",

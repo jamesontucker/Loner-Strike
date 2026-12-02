@@ -31,3 +31,4 @@ guides plus an invite message to copy and send to friends.
 - `server.makeOne`: button that generates a password.
 - `inGame`: `{{names}}` = players in the game.
 - `cantGetIn`: keep `<link>`.
+- `lanOnly`: quotes the server's Who can join tab and its options ("Anyone with the address", "Listed on Steam"): use the same words as `friends:titleServer` and the servers namespace (`servers:…anyoneWithTheAddress`, `…listedOnSteam`, `…whoCanJoin`).

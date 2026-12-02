@@ -14,12 +14,24 @@
     "swapping": "Swapping teams…"
   },
   "ban": "Ban",
-  "ban1d": "for 1 day",
-  "ban1h": "for 1 hour",
-  "ban1w": "for 1 week",
-  "banAsk": "Ban {{name}} {{how}}? They're kicked now. {{more}}",
-  "banForever": "forever",
-  "banHow": "Ban {{how}}",
+  "banFor": {
+    "hour": "Ban for 1 hour",
+    "day": "Ban for 1 day",
+    "week": "Ban for 1 week",
+    "forever": "Ban forever"
+  },
+  "banAsk": {
+    "hour": "Ban {{name}} for 1 hour? They're kicked now. {{more}}",
+    "day": "Ban {{name}} for 1 day? They're kicked now. {{more}}",
+    "week": "Ban {{name}} for 1 week? They're kicked now. {{more}}",
+    "forever": "Ban {{name}} forever? They're kicked now. {{more}}"
+  },
+  "banned": {
+    "hour": "Banned {{name}} for 1 hour",
+    "day": "Banned {{name}} for 1 day",
+    "week": "Banned {{name}} for 1 week",
+    "forever": "Banned {{name}} forever"
+  },
   "banNote": {
     "lift": "An Admin or the owner can lift it under Moderation, Bans.",
     "liftYou": "You can lift it under Moderation, Bans.",
@@ -158,7 +170,6 @@
   "copySteamIdFailed": "Couldn't copy it. Their SteamID is {{steamid}}",
   "kickedName": "Kicked {{name}}",
   "kickingName": "Kicking {{name}}…",
-  "bannedName": "Banned {{name}} {{how}}",
   "banningName": "Banning {{name}}…",
   "banName": "Ban {{name}}",
   "givingWeapon": "Giving {{weapon}} to {{name}}…",

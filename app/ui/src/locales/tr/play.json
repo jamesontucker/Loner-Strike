@@ -28,11 +28,9 @@
     "title": "Henüz kurulmadı",
     "text": "Loner-Strike, {{game}} oyununa botları, modları ve Game Mode Menu'yü ekler. Kurulum, seçtiklerine göre genelde 2 ila 8 dakika sürer ve değiştirdiği her şeyin yedeği alınır.",
     "setUp": "Kur",
-    "stillNotOpen": "Hâlâ açılmadı mı? ",
-    "or": "Ya da ",
-    "startingLower": "{{game}} başlatılıyor…",
-    "startAgain": "Tekrar başlat",
-    "startWithout": "{{game}} oyununu onsuz başlat"
+    "stillNotOpen": "Hâlâ açılmadı mı? <start>Tekrar başlat</start>.",
+    "startWithout": "Ya da <start>{{game}} oyununu onsuz başlat</start>.",
+    "starting": "{{game}} başlatılıyor…"
   },
   "noGame": {
     "title": "Henüz oyun yok",

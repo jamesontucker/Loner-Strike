@@ -29,7 +29,7 @@
   "madeWithCommunity": "Сделано в Loner-Strike: Community",
   "map": "Карта",
   "maps": "Карты",
-  "mapsDeleted": "Его карты удалятся.",
+  "mapsDeletedUnknown": "Его карты удалятся.",
   "mapsDeleted_one": "Его карта удалится.",
   "mapsDeleted_few": "Его карты удалятся.",
   "mapsDeleted_many": "Его карты удалятся.",
@@ -151,12 +151,12 @@
     "sprites": {
       "name": "Эффекты и спрайты",
       "lower": "эффекты и спрайты",
-      "one": "Эффект"
+      "one": "Эффект или спрайт"
     },
     "gui": {
       "name": "HUD и меню",
       "lower": "HUD и меню",
-      "one": "HUD и меню"
+      "one": "HUD или меню"
     },
     "textures": {
       "name": "Текстуры",

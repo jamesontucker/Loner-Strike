@@ -15,12 +15,24 @@
     "swapping": "Maina komandas…"
   },
   "ban": "Nobanot",
-  "ban1d": "uz 1 dienu",
-  "ban1h": "uz 1 stundu",
-  "ban1w": "uz 1 nedēļu",
-  "banAsk": "Nobanot {{name}} {{how}}? Viņš tiks izmests uzreiz. {{more}}",
-  "banForever": "uz visiem laikiem",
-  "banHow": "Nobanot {{how}}",
+  "banFor": {
+    "hour": "Nobanot uz 1 stundu",
+    "day": "Nobanot uz 1 dienu",
+    "week": "Nobanot uz 1 nedēļu",
+    "forever": "Nobanot uz visiem laikiem"
+  },
+  "banAsk": {
+    "hour": "Nobanot {{name}} uz 1 stundu? Viņš tiks izmests uzreiz. {{more}}",
+    "day": "Nobanot {{name}} uz 1 dienu? Viņš tiks izmests uzreiz. {{more}}",
+    "week": "Nobanot {{name}} uz 1 nedēļu? Viņš tiks izmests uzreiz. {{more}}",
+    "forever": "Nobanot {{name}} uz visiem laikiem? Viņš tiks izmests uzreiz. {{more}}"
+  },
+  "banned": {
+    "hour": "Nobanots {{name}} uz 1 stundu",
+    "day": "Nobanots {{name}} uz 1 dienu",
+    "week": "Nobanots {{name}} uz 1 nedēļu",
+    "forever": "Nobanots {{name}} uz visiem laikiem"
+  },
   "banNote": {
     "lift": "Admins vai īpašnieks to var noņemt sadaļā Moderācija, Bani.",
     "liftYou": "Tu vari to noņemt sadaļā Moderācija, Bani.",
@@ -161,7 +173,6 @@
   "copySteamIdFailed": "Neizdevās nokopēt. Viņa SteamID ir {{steamid}}",
   "kickedName": "Izmests {{name}}",
   "kickingName": "Izmet {{name}}…",
-  "bannedName": "Nobanots {{name}} {{how}}",
   "banningName": "Nobano {{name}}…",
   "banName": "Nobanot {{name}}",
   "givingWeapon": "Dod {{weapon}} spēlētājam {{name}}…",

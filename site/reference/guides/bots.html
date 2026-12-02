@@ -41,7 +41,7 @@
   <li><b>Components</b>: capture points, extraction zones, checkpoints, loot containers, supply drops, perk machines, upgrade benches, mystery boxes and traps. Loner-Strike's components plugin tells bots about each one, so you don't need to.</li>
   <li><b>Creatures</b>: bots fight the mode's creatures where creatures attack (turn it off with <a class="node" data-node="bots.creature_enemies" href="../nodes/bots.html#n-bots-creature-enemies">Bots: Fight Creatures</a>).</li>
   <li><b>Interactables</b> made with Bots may use on: bots press them now and then when it's calm.</li>
-  <li><b>Buttons and events</b>: bots press buttons too, so <a class="node" data-node="in.pressed" href="../nodes/events.html#n-in-pressed">Player Pressed Button</a> hears them (untick Include bots for people only), and every event runs for bots as for people.</li>
+  <li><b>Buttons and events</b>: bots press buttons too, so <a class="node" data-node="in.pressed" href="../nodes/events.html#n-in-pressed">Player Pressed Button</a> hears them (uncheck Include bots for people only), and every event runs for bots as for people.</li>
 </ul>
 <p>What they don't know: anything your graph adds. A prop that heals on touch, a volume that scores a point, an NPC with a quest. That's what the nodes below are for.</p>
 
@@ -85,7 +85,7 @@
 <h2 id="avoid">Bots Avoid Area</h2>
 <p><a class="node" data-node="bots.avoid" href="../nodes/bots.html#n-bots-avoid">Bots Avoid Area</a> marks a place bots keep away from: a Position with a Radius, or At entity, which rides along (a carrier, a burning player, a trigger volume) and ends when it's gone. Strength 5 and up: they won't stand in it; below 5 they only path round it. The same tag again moves or changes it; <a class="node" data-node="bots.avoid_stop" href="../nodes/bots.html#n-bots-avoid-stop">Bots Stop Avoiding</a> ends it. Areas bots avoid at once is a comfort limit (16 to start; the bot brain keeps 32).</p>
 <p class="chain"><a class="node" data-node="proj.spawn" href="../nodes/projectiles.html#n-proj-spawn">Spawn Projectile</a> <span class="to">→</span> On Hit <span class="to">→</span> <a class="node" data-node="fx.explosion" href="../nodes/effects.html#n-fx-explosion">Explosion</a> <span class="to">→</span> <a class="node" data-node="bots.avoid" href="../nodes/bots.html#n-bots-avoid">Bots Avoid Area</a> (Position: Hit Position, Radius 200, Strength 8, Seconds 10, Tag "fire")</p>
-<p>For projectiles, ticking <b>Dangerous to bots</b> on <a class="node" data-node="proj.spawn" href="../nodes/projectiles.html#n-proj-spawn">Spawn Projectile</a> is enough for them to dodge it.</p>
+<p>For projectiles, checking <b>Dangerous to bots</b> on <a class="node" data-node="proj.spawn" href="../nodes/projectiles.html#n-proj-spawn">Spawn Projectile</a> is enough for them to dodge it.</p>
 
 <h2 id="warning">"Bots won't know about…"</h2>
 <p>The Problems tab warns when your mode makes something bots could use that nothing tells them about:</p>

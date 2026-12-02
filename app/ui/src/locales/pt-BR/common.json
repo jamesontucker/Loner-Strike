@@ -25,7 +25,6 @@
   "deleteDel": "Excluir (Del)",
   "differences": "Diferenças",
   "downloaded": "Baixado",
-  "enter": "Entrar",
   "errors": {
     "unreachable": "Não foi possível falar com o app.",
     "somethingWrong": "Algo deu errado. Tente de novo."
@@ -176,7 +175,7 @@
   "listSep": ", ",
   "listLastSep": " e ",
   "sentenceSep": ". ",
-  "charsLeft_one": "Resta {{count}}",
-  "charsLeft_many": "Restam {{count}}",
-  "charsLeft_other": "Restam {{count}}"
+  "charsLeft_one": "Resta {{count}} byte",
+  "charsLeft_many": "Restam {{count}} bytes",
+  "charsLeft_other": "Restam {{count}} bytes"
 }

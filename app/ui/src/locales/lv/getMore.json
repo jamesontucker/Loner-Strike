@@ -29,7 +29,7 @@
   "madeWithCommunity": "Veidots ar Loner-Strike: Community",
   "map": "Karte",
   "maps": "Kartes",
-  "mapsDeleted": "Tās kartes tiks izdzēstas.",
+  "mapsDeletedUnknown": "Tās kartes tiks izdzēstas.",
   "mapsDeleted_zero": "Tās kartes tiks izdzēstas.",
   "mapsDeleted_one": "Tās karte tiks izdzēsta.",
   "mapsDeleted_other": "Tās kartes tiks izdzēstas.",
@@ -147,12 +147,12 @@
     "sprites": {
       "name": "Efekti un spraiti",
       "lower": "efekti un spraiti",
-      "one": "Efekts un spraits"
+      "one": "Efekts vai spraits"
     },
     "gui": {
       "name": "HUD un izvēlnes",
       "lower": "HUD un izvēlnes",
-      "one": "HUD un izvēlne"
+      "one": "HUD vai izvēlne"
     },
     "textures": {
       "name": "Tekstūras",

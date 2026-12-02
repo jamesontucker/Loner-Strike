@@ -5,6 +5,9 @@ App: app/ui/src/locales/<lang>/<namespace>.json against locales/en, and the Game
 Studio's nodes, locales/<lang>/studio/nodes.json, against locales/en/studio/nodes.json.
 In game: plugins/game/addons/amxmodx/data/lang/loner_<code>.txt against loner_en.txt.
 
+The app's modeSettings.json (mode setting names) is generated from the game's GMS_* lines,
+so it's left out here; `python3 scripts/i18n-game-to-app.py --check` checks it.
+
 For each language: how much is translated, keys English doesn't have (stale), and texts
 whose {{placeholders}} / <tags> (app) or %s %d %n (game) differ from English's, which would
 break at run time, or whose "|"-separated choices (GMS_*_V and the like) aren't as many as
@@ -50,7 +53,9 @@ def app_catalog(lang):
     d = os.path.join(APP, lang)
     out = {}
     for f in sorted(os.listdir(d)):
-        if not f.endswith(".json") or f == "_meta.json":
+        # modeSettings.json is written from the game's dictionary (scripts/i18n-game-to-app.py):
+        # it's counted there, under In game
+        if not f.endswith(".json") or f in ("_meta.json", "modeSettings.json"):
             continue
         with open(os.path.join(d, f), encoding="utf-8") as fh:
             for k, v in flat(json.load(fh)).items():
@@ -81,7 +86,17 @@ def compare(name, en, other, rx, problems):
         src = en.get(k) or en.get(f"{base(k)}_other") or en.get(base(k))
         if src is None or not v or len(src.strip()) <= 1:
             continue
-        if marks(rx, src) != marks(rx, v):
+        forms = [en[f] for f in en if base(f) == base(k) and f != base(k)]
+        if forms:
+            # a plural: a form may leave out {{count}} ("one map") or add it (Ukrainian "one"
+            # also covers 21, 31...), but it can't bring in anything English's forms don't
+            # have, and must keep what every English form has besides the count
+            allowed = set().union(*(marks(rx, f) for f in forms))
+            needed = set.intersection(*(set(marks(rx, f)) for f in forms)) - {"{{count}}"}
+            mine = set(marks(rx, v))
+            if not mine <= allowed | {"{{count}}"} or not needed <= mine:
+                problems.append(f"{name} {k}: {sorted(mine)} but English's forms have {sorted(allowed)}")
+        elif marks(rx, src) != marks(rx, v):
             problems.append(f"{name} {k}: {marks(rx, v)} but English has {marks(rx, src)}")
         if "|" in src and src.count("|") != v.count("|"):
             problems.append(f"{name} {k}: {v.count('|') + 1} choices separated by | but English has {src.count('|') + 1}")

@@ -53,7 +53,9 @@
     "copying": "Copiando {{done}} de {{total}}",
     "uploading": "Enviando {{done}} de {{total}}",
     "underMinute": "falta menos de um minuto",
-    "minutesLeft": "faltam cerca de {{count}} min",
+    "minutesLeft_one": "falta cerca de {{count}} minuto",
+    "minutesLeft_many": "faltam cerca de {{count}} minutos",
+    "minutesLeft_other": "faltam cerca de {{count}} minutos",
     "bigBatches": "Lotes grandes levam alguns minutos.",
     "step": "Etapa {{n}} de {{total}}",
     "stepParen": "(etapa {{n}} de {{total}})",
@@ -157,13 +159,12 @@
       }
     },
     "placeholder": {
-      "server": "o nome do servidor",
-      "player": "o nome do jogador",
-      "map": "o mapa",
-      "mode": "o modo de jogo",
-      "players": "quantos estão jogando"
+      "server": "Preenche o nome do servidor",
+      "player": "Preenche o nome do jogador",
+      "map": "Preenche o mapa",
+      "mode": "Preenche o modo de jogo",
+      "players": "Preenche quantos estão jogando"
     },
-    "fillsIn": "Preenche {{what}}",
     "unreachable": "Não foi possível falar com o app.",
     "title": "Página de boas-vindas",
     "saved": "Salvo. Os jogadores veem na próxima vez que entrarem.",
@@ -189,21 +190,6 @@
     "size": "{{size}} de {{max}} bytes.",
     "sizeTooLong": "{{size}} de {{max}} bytes. O jogo corta páginas maiores, então encurte, ou hospede como página da web.",
     "previewTitle": "Prévia",
-    "styles": {
-      "builtin": "Página padrão",
-      "builtinBlurb": "O servidor, modo, mapa e comandos, mais a sua mensagem",
-      "custom": "Sua própria página",
-      "customBlurb": "Escreva em HTML, com os detalhes ao vivo preenchidos",
-      "url": "Uma página da web",
-      "urlBlurb": "O navegador do jogo abre uma página hospedada por você, como suas regras ou o Discord"
-    },
-    "fields": {
-      "server": "o nome do servidor",
-      "player": "o nome do jogador",
-      "map": "o mapa",
-      "mode": "o modo de jogo",
-      "players": "quantos estão jogando"
-    },
     "sampleServer": "Frag de sexta à noite"
   },
   "voice": {

@@ -28,11 +28,9 @@
     "title": "Not set up yet",
     "text": "Loner-Strike adds the bots, the modes and the Game Mode Menu to {{game}}. Setup usually takes 2 to 8 minutes, depending on what you pick, and everything it changes is backed up.",
     "setUp": "Set it up",
-    "stillNotOpen": "Still not open? ",
-    "or": "Or ",
-    "startingLower": "starting {{game}}…",
-    "startAgain": "Start it again",
-    "startWithout": "start {{game}} without it"
+    "stillNotOpen": "Still not open? <start>Start it again</start>.",
+    "startWithout": "Or <start>start {{game}} without it</start>.",
+    "starting": "Starting {{game}}…"
   },
   "noGame": {
     "title": "No game yet",

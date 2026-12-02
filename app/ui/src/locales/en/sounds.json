@@ -1,5 +1,5 @@
 {
-  "addedTracks_one": "Added {{count}} track. They play from the next map.",
+  "addedTracks_one": "Added {{count}} track. It plays from the next map.",
   "addedTracks_other": "Added {{count}} tracks. They play from the next map.",
   "adding": "Adding…",
   "announcer": "Announcer",
@@ -33,7 +33,8 @@
     "ownerInstalls": "The server's owner installs it (Mods on their Loner-Strike).",
     "tooBig": "That's a lot to download: friends wait longer when they join. Turn some off or use smaller files."
   },
-  "musicNotInstalled": "Round-end music isn't installed on {{where}}",
+  "musicNotInstalled": "Round-end music isn't installed in your game",
+  "musicNotInstalledServer": "Round-end music isn't installed on this server",
   "needsMusicAddon": "Needs the round-end music add-on to play.",
   "offNextMap": "{{name}} off. It changes the next time a map starts.",
   "offRestart": "{{name}} off. It changes after a map restart.",
@@ -57,7 +58,8 @@
   },
   "packsNote": "A few picks from GameBanana's Counter-Strike 1.6 sounds. Anything replaced is backed up, and removing a pack puts it back.",
   "packsNoteServer": "A few picks from GameBanana's Counter-Strike 1.6 sounds. Packs that replace game sounds change what you hear, so they go into your own game; music packs go onto this server. Anything replaced is backed up, and removing a pack puts it back.",
-  "pageNote": "Round-end music, Quake sounds and sound packs on {{where}}. Players download custom sounds the first time they join.",
+  "pageNote": "Round-end music, Quake sounds and sound packs in your game. Players download custom sounds the first time they join.",
+  "pageNoteServer": "Round-end music, Quake sounds and sound packs on this server. Players download custom sounds the first time they join.",
   "previewFailed": "Couldn't play that one here. The game may still play it.",
   "quake": {
     "announcerChanged": "Announcer changed. It's heard from the next map.",
@@ -81,8 +83,9 @@
   "restartingMap": "Restarting the map…",
   "roundEndMusic": "Round-end music",
   "sectionsLabel": "Sounds sections",
-  "setUpFirst": "Set up Loner-Strike on {{where}} first. Then round-end music can be added.",
-  "setUpFirstServer": "Set up Loner-Strike on {{where}} first, from this server's Mods tab. Then round-end music can be added.",
+  "setUpFirst": "Set up Loner-Strike in your game first. Then round-end music can be added.",
+  "setUpFirstThisServer": "Set up Loner-Strike on this server first. Then round-end music can be added.",
+  "setUpFirstServer": "Set up Loner-Strike on this server first, from its Mods tab. Then round-end music can be added.",
   "setUpInMods": "Set it up in Mods",
   "soundPacks": "Sound packs",
   "sounds": "Sounds",

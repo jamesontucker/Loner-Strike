@@ -23,9 +23,9 @@ const DOING = (): Record<string, [string, string]> => ({
   slap: [tr("players:slapping"), "busy.slap"], slay: [tr("players:slaying"), "busy.slay"], kick: [tr("players:kicking"), "busy.kick"],
 });
 
-/** Ban lengths offered for someone playing now: [minutes (0 for good), how it reads after "Ban"] */
-// (keys: translated when shown)
-const BANS: [number, string][] = [[60, "ban1h"], [1440, "ban1d"], [10080, "ban1w"], [0, "banForever"]];
+/** Ban lengths offered for someone playing now: [minutes (0 for good), the length's key
+ *  (players:banFor.<key>, banAsk.<key>, banned.<key>: whole sentences per length)] */
+const BANS: [number, string][] = [[60, "hour"], [1440, "day"], [10080, "week"], [0, "forever"]];
 const ROLE_NAME: Record<AdminRole, string> = { owner: "roleOwner", admin: "roleAdmin", moderator: "roleModerator", vip: "roleVip" };
 
 /** YYYY-MM-DD n days after day (as the Admins page counts them). */
@@ -103,12 +103,12 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   };
   const ban = async (p: Player, minutes: number) => {
     const id = p.steamid!;
-    const how = t(BANS.find(([m]) => m === minutes)?.[1] ?? "banForever");
+    const how = BANS.find(([m]) => m === minutes)?.[1] ?? "forever";
     const more = minutes ? t("banNote.timed") : isSharedId(targetKey()) ? t("banNote.lift") : t("banNote.liftYou");
-    if (!(await ask(t("banAsk", { name: p.name, how, more }), { ok: t("ban"), danger: true }))) return;
+    if (!(await ask(t(`banAsk.${how}`, { name: p.name, more }), { ok: t("ban"), danger: true }))) return;
     once(adminKey(`ban:${id}`), async () => {
       if (!(await sendAdmin("/api/admins/ban", { id, minutes }))) return;
-      toast(tr("players:bannedName", { name: p.name, how }));
+      toast(tr(`players:banned.${how}`, { name: p.name }));
       later();
     }, tr("players:banningName", { name: p.name }));
   };
@@ -170,7 +170,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           // Kick and Ban are also on the row, which shows them running
           { label: t("kick"), on: () => kick(p), disabled: busy(key(`${p.uid}:kick`)), danger: true },
           // a Moderator bans for up to a week
-          ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: t("banHow", { how: t(how) }), on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
+          ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: t(`banFor.${how}`), on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
           { label: mapMinutes ? t("mute.map") : t("mute.hour"), on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: t("muting"), show: !!id },
           item("slay", "Slay", { danger: true, show: !!p.alive && !mod }),
           item("slap", "Slap", { show: !!p.alive && !mod }),
@@ -245,7 +245,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
             className="btn small danger"
             label={t("ban")}
             ariaLabel={tr("players:banName", { name: p.name })}
-            items={BANS.filter(([m]) => m > 0 || sharedRole() !== "moderator").map(([m, how]) => ({ label: t("banHow", { how: t(how) }), on: () => ban(p, m), busy: busy(adminKey(`ban:${id}`)), busyLabel: t("banning") }))}
+            items={BANS.filter(([m]) => m > 0 || sharedRole() !== "moderator").map(([m, how]) => ({ label: t(`banFor.${how}`), on: () => ban(p, m), busy: busy(adminKey(`ban:${id}`)), busyLabel: t("banning") }))}
           />
         )}
         <Menu className="btn small pmore" label="…" caret={false} wide ariaLabel={t("moreActions", { name: p.name })} groups={menuFor(p)} />

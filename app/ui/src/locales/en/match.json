@@ -104,7 +104,7 @@
     "confirm": "Switch and restart",
     "done": "Switching to Match mode. The map reloads."
   },
-  "switchAskPlayers_one": "Switch to Match mode? The map restarts for the player on it.",
+  "switchAskPlayers_one": "Switch to Match mode? The map restarts for {{count}} player on it.",
   "switchAskPlayers_other": "Switch to Match mode? The map restarts for the {{count}} players on it.",
   "switching": "Switching…",
   "terrorists": "Terrorists",

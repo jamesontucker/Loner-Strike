@@ -28,11 +28,9 @@
     "title": "Jeszcze nie skonfigurowano",
     "text": "Loner-Strike dodaje do {{game}} boty, tryby i Menu trybów. Instalacja trwa zwykle od 2 do 8 minut, zależnie od tego, co wybierzesz, a wszystko, co zmienia, ląduje w kopii zapasowej.",
     "setUp": "Skonfiguruj",
-    "stillNotOpen": "Wciąż się nie otworzył? ",
-    "or": "Albo ",
-    "startingLower": "uruchamianie {{game}}…",
-    "startAgain": "Uruchom go ponownie",
-    "startWithout": "uruchom {{game}} bez tego"
+    "stillNotOpen": "Wciąż się nie otworzył? <start>Uruchom go ponownie</start>.",
+    "startWithout": "Albo <start>uruchom {{game}} bez tego</start>.",
+    "starting": "Uruchamianie {{game}}…"
   },
   "noGame": {
     "title": "Nie ma jeszcze gry",

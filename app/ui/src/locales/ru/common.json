@@ -25,7 +25,6 @@
   "deleteDel": "Удалить (Del)",
   "differences": "Различия",
   "downloaded": "Скачано",
-  "enter": "Enter",
   "errors": {
     "unreachable": "Не удалось связаться с приложением.",
     "somethingWrong": "Что-то пошло не так. Попробуй ещё раз."
@@ -176,8 +175,8 @@
   "listSep": ", ",
   "listLastSep": " и ",
   "sentenceSep": ". ",
-  "charsLeft_one": "Остался {{count}}",
-  "charsLeft_few": "Осталось {{count}}",
-  "charsLeft_many": "Осталось {{count}}",
-  "charsLeft_other": "Осталось {{count}}"
+  "charsLeft_one": "Остался {{count}} байт",
+  "charsLeft_few": "Осталось {{count}} байта",
+  "charsLeft_many": "Осталось {{count}} байт",
+  "charsLeft_other": "Осталось {{count}} байта"
 }

@@ -25,7 +25,6 @@
   "deleteDel": "Sil (Del)",
   "differences": "Farklar",
   "downloaded": "İndirildi",
-  "enter": "Gir",
   "errors": {
     "unreachable": "Uygulamaya ulaşılamadı.",
     "somethingWrong": "Bir şeyler ters gitti. Tekrar dene."
@@ -176,5 +175,5 @@
   "listSep": ", ",
   "listLastSep": " ve ",
   "sentenceSep": ". ",
-  "charsLeft_other": "{{count}} kaldı"
+  "charsLeft_other": "{{count}} bayt kaldı"
 }

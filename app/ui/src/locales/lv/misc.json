@@ -53,7 +53,9 @@
     "copying": "Kopē {{done}} no {{total}}",
     "uploading": "Augšupielādē {{done}} no {{total}}",
     "underMinute": "atlikusi mazāk nekā minūte",
-    "minutesLeft": "atlikušas apm. {{count}} min",
+    "minutesLeft_zero": "atlikušas apm. {{count}} minūtes",
+    "minutesLeft_one": "atlikusi apm. {{count}} minūte",
+    "minutesLeft_other": "atlikušas apm. {{count}} minūtes",
     "bigBatches": "Lielas partijas aizņem dažas minūtes.",
     "step": "Solis {{n}} no {{total}}",
     "stepParen": "(solis {{n}} no {{total}})",
@@ -157,13 +159,12 @@
       }
     },
     "placeholder": {
-      "server": "servera nosaukums",
-      "player": "spēlētāja vārds",
-      "map": "karte",
-      "mode": "spēles režīms",
-      "players": "cik spēlē"
+      "server": "Ieliek servera nosaukumu",
+      "player": "Ieliek spēlētāja vārdu",
+      "map": "Ieliek karti",
+      "mode": "Ieliek spēles režīmu",
+      "players": "Ieliek, cik spēlē"
     },
-    "fillsIn": "Ieliek: {{what}}",
     "unreachable": "Neizdevās sasniegt lietotni.",
     "title": "Sveiciena lapa",
     "saved": "Saglabāts. Spēlētāji to redzēs nākamreiz, kad pievienosies.",
@@ -189,21 +190,6 @@
     "size": "{{size}} no {{max}} baitiem.",
     "sizeTooLong": "{{size}} no {{max}} baitiem. Spēle garākas lapas nogriež, tāpēc saīsini to vai hostē kā tīmekļa lapu.",
     "previewTitle": "Priekšskatījums",
-    "styles": {
-      "builtin": "Iebūvētā lapa",
-      "builtinBlurb": "Serveris, režīms, karte un komandas, plus tavs ziņojums",
-      "custom": "Tava lapa",
-      "customBlurb": "Raksti to HTML, ar automātiski aizpildītām aktuālajām detaļām",
-      "url": "Tīmekļa lapa",
-      "urlBlurb": "Spēles pārlūks atver tevis hostētu lapu, piemēram, noteikumus vai Discord"
-    },
-    "fields": {
-      "server": "servera nosaukums",
-      "player": "spēlētāja vārds",
-      "map": "karte",
-      "mode": "spēles režīms",
-      "players": "cik spēlē"
-    },
     "sampleServer": "Piektdienas vakara fragi"
   },
   "voice": {

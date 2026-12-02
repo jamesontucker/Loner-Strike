@@ -18,7 +18,7 @@ changing. Also the "no game found" and "not set up" screens.
 
 - `launch.play` / `launch.playMode` / `launch.restartPlay*`: the big start button's label; `{{map}}` is a map name, `{{mode}}` a mode name, `{{game}}` "Counter-Strike 1.6" or "Condition Zero".
 - `launch.restartAndStart`: confirm button in the "game is already open" dialog.
-- `notSetUp.stillNotOpen` + `notSetUp.startAgain`, `notSetUp.or` + `notSetUp.startWithout`: sentence pieces joined in code ("Still not open? Start it again" / "Or start X without it"). The lowercase second halves are link buttons. Keep the trailing space.
+- `notSetUp.startWithout`, `notSetUp.stillNotOpen`: one line under the Set it up button; `<start>…</start>` is the link button that starts the game without Loner-Strike ("it" is Loner-Strike's setup) or starts it again. `notSetUp.starting`: what the link says while the game starts.
 - `start.or` + `start.openMenu` / `start.openingLower`: "Or open Counter-Strike to its main menu" (lowercase part is a link button).
 - `start.fineTune`: keep `<bots>`, `<rules>`, `<addons>` tags (links to those pages).
 - `field.*`: form labels; `field.*Info` are tooltips. `field.asMode` = dropdown option "use the mode's own time limit". `field.none` = no time limit. `field.minutes` "{{n}} min".

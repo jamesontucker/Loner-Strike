@@ -25,7 +25,6 @@
   "deleteDel": "Delete (Del)",
   "differences": "Differences",
   "downloaded": "Downloaded",
-  "enter": "Enter",
   "errors": {
     "unreachable": "Couldn't reach the app.",
     "somethingWrong": "Something went wrong. Try again."
@@ -176,6 +175,6 @@
   "listSep": ", ",
   "listLastSep": " and ",
   "sentenceSep": ". ",
-  "charsLeft_one": "{{count}} left",
-  "charsLeft_other": "{{count}} left"
+  "charsLeft_one": "{{count}} byte left",
+  "charsLeft_other": "{{count}} bytes left"
 }

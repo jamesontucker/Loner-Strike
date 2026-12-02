@@ -123,25 +123,30 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       if (sort === "bots") return (a.rating ? RANK[a.rating] : 9) - (b.rating ? RANK[b.rating] : 9) || byName;
       return byName;
     });
-  const where = game.dedicated ? "this server" : game.id === "cstrike" ? t("counterStrike16") : t("conditionZero");
+  // texts about the whole install: <key> names the game ({{game}}), <key>Server says "this server"
+  const gameName = game.id === "cstrike" ? t("counterStrike16") : t("conditionZero");
+  const w = (k: string) => t(game.dedicated ? `${k}Server` : k, { game: gameName });
 
   const unbuilt = game.unbuilt ?? [];
   const change = async (id: string | null, remove: boolean, name?: string, again = false) => {
     if (busy) return;
-    if (remove && !(await ask(id ? t("removeOneAsk", { name: name ?? id }) : t("removeAllAsk", { where }), { ok: t("remove"), danger: true }))) return;
+    if (remove && !(await ask(id ? t("removeOneAsk", { name: name ?? id }) : w("removeAllAsk"), { ok: t("remove"), danger: true }))) return;
     // again: an installed mod put in once more (its files fresh, its plugins built again)
     const body = { hl: game.hl, games: [game.id], ...(id ? { components: [id] } : remove ? {} : { components: [] }), ...(again ? { repair: true } : {}) };
-    const label = id ? t(remove ? "removingOne" : again ? "reinstallingOne" : "installingOne", { name: name ?? id }) : remove ? t("removingAll", { where }) : again ? t("repairingAll", { where }) : t("installingTheBasics");
+    const label = id ? t(remove ? "removingOne" : again ? "reinstallingOne" : "installingOne", { name: name ?? id }) : remove ? w("removingAll") : again ? w("repairingAll") : t("installingTheBasics");
     await run(`${prefix}${id ?? "core"}:${remove ? "remove" : again ? "repair" : "install"}`, async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>(remove ? "/api/setup/uninstall" : "/api/setup/install", body).catch(() => ({ error: t("unreachable") }));
       if (r.error) return toast(serverText(r), true);
       const j = await waitForSetupJob();
-      const what = id ? name ?? id : remove ? t("whatAll", { where }) : t("whatBasics");
+      const what = name ?? id ?? "";
+      // the whole install or the basics: sentences of their own (no piece passed as {{what}})
+      const whole = id ? "" : remove ? "All" : "Basics";
+      const server = whole === "All" && game.dedicated ? "Server" : "";
       if (!j) toast(t("lostTrack"), true);
       else if (j.state === "done" && j.failed_compiles?.length) toast(`${t("doneNotBuilt", { list: j.failed_compiles.join(", ") })}${(j.notes ?? []).filter((n) => n.includes("Couldn't compile") || n.includes("Left out of the mode list")).map((n) => ` ${n}`).join("")}`, true);
       else if (j.state === "done" && !id && again) toast(running || !game.dedicated ? t("repairedRestart") : t("repaired"));
-      else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${running ? "Next" : ""}`, { what }));
-      else toast(serverText(j) || (remove ? t("removeFailed", { what }) : t("installFailed", { what })), true);
+      else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${whole}${server}${running ? "Next" : ""}`, { what, game: gameName }));
+      else toast(serverText(j) || t(`${remove ? "removeFailed" : "installFailed"}${whole}${server}`, { what, game: gameName }), true);
       onChanged();
     }, label);
   };
@@ -168,7 +173,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   };
   return (
     <div className="stack">
-      <SectionHead docs="mods-page" title={t("mods")} note={t("pageNote", { where })}>
+      <SectionHead docs="mods-page" title={t("mods")} note={w("pageNote")}>
         {ON_THIS_COMPUTER && !game.dedicated && (
           <>
             <button className="btn" onClick={openSetup}>{t("runFullSetup")}</button>
@@ -192,7 +197,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
 
       {!setUp ? (
         <div className="panel">
-          <h3>{t("notOnYet", { where })}</h3>
+          <h3>{w("notOnYet")}</h3>
           <p className="muted measure">{t("basicsFirst")}</p>
           {ON_THIS_COMPUTER && (
             <div className="row">
@@ -264,7 +269,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         <div ref={repairRef} className={`panel row between lightable${lit ? " settings-lit" : ""}`}>
           <div>
             <b>{t("repairAll")}</b>
-            <p className="muted">{t("repairNote", { where })}</p>
+            <p className="muted">{w("repairNote")}</p>
           </div>
           <BusyButton className="btn" busy={busy === "core:repair"} disabled={!!busy} label={t("repair")} busyLabel={t("repairing")} onClick={() => change(null, false, undefined, true)} />
         </div>
@@ -275,7 +280,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         <div className="panel row between">
           <div>
             <b>{t("removeAll")}</b>
-            <p className="muted">{t("removeAllNote", { where })}</p>
+            <p className="muted">{w("removeAllNote")}</p>
           </div>
           {game.dedicated ? (
             <BusyButton className="btn danger" busy={busy === "core:remove"} disabled={!!busy} label={t("removeAll")} busyLabel={t("removing")} onClick={() => change(null, true)} />

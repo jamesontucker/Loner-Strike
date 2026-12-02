@@ -153,7 +153,7 @@
   "keepAway": "Keep away",
   "kind": "Kind",
   "lastAttacker": "Last attacker",
-  "lastStandGivesEnemies": "Last Stand gives its enemies its own health table (zombie 100, runner 60, brute 450, spitter 120, boss 3000), growing each wave. Tick the box to use the types' health from this Studio instead.",
+  "lastStandGivesEnemies": "Last Stand gives its enemies its own health table (zombie 100, runner 60, brute 450, spitter 120, boss 3000), growing each wave. Check the box to use the types' health from this Studio instead.",
   "loading3dView": "Loading the 3D view…",
   "looking": "Looking…",
   "lookingServers": "Looking at your servers…",

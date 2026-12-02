@@ -21,6 +21,14 @@ const NOTES = textFor("notes");
 // A "?" for settings whose name and choices don't explain them and that have no note
 const INFO = textFor("info");
 
+/** A setting's name in the current language: modeSettings:<cvar>.name, written from the game's
+ *  dictionary (GMS_<CVAR>) by scripts/i18n-game-to-app.py; else the name the game sends. */
+const settingName = (s: Pick<Setting, "cvar" | "name">) => (hasText(`modeSettings:${s.cvar}.name`) ? tr(`modeSettings:${s.cvar}.name`) : s.name);
+/** Its choices' labels ("|"-separated, in the order of its values) the same way, from
+ *  modeSettings:<cvar>.options.<n> (GMS_<CVAR>_V); a label without one stays as the game sends it. */
+const settingLabels = (s: Setting) =>
+  options(s.values, s.labels).map(([, l], i) => (hasText(`modeSettings:${s.cvar}.options.${i}`) ? tr(`modeSettings:${s.cvar}.options.${i}`) : l)).join("|");
+
 /** Settings the page shows as its own slider instead of in the list (Bots: Personality). */
 export const SLIDER_SETTINGS = ["gm_personality"];
 const listed = (s: Setting) => s.visible && !SLIDER_SETTINGS.includes(s.cvar);
@@ -285,7 +293,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
     // file; settings shared by every mode change live
     const ok = saved ? await saved.save(s.cvar, v) : editing && s.scope === SCOPE_MODE ? await editing.save(s.cvar, v) : await run("gm_set", [s.cvar, v], true);
     if (!ok) pending.clear(s.cvar);
-  }, editing ? tr("rules:changingFor", { name: s.name, mode: editing.mode.name }) : tr("rules:changing", { name: s.name }));
+  }, editing ? tr("rules:changingFor", { name: settingName(s), mode: editing.mode.name }) : tr("rules:changing", { name: settingName(s) }));
   const all = editing
     ? // another mode: its own saved settings, and the ones every mode shares (as they are now)
       data.settings.filter((s) => s.cat === cat && !SLIDER_SETTINGS.includes(s.cvar) && (s.scope === SCOPE_MODE ? belongsTo(s, editing.mode) : s.scope === SCOPE_EVERY && listed(s)))
@@ -293,7 +301,7 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   // a search looks through every tab
   const list = all.filter((s) => words.length > 0 || !tab || ruleTab(s.cvar) === tab).filter((s) => {
-    const text = `${s.name} ${NOTES[s.cvar] ?? ""} ${s.labels}`.toLowerCase();
+    const text = `${settingName(s)} ${NOTES[s.cvar] ?? ""} ${settingLabels(s)} ${s.name}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
   // with some settings per mode and some not, the per-mode ones carry the mode's name
@@ -313,11 +321,11 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
         const moodOff = s.cvar === "gm_mood" && !!personality && Number(pending.value("gm_personality", personality.value)) === 0;
         const note = moodOff ? tr("rules:moodOff") : style ? BOT_STYLE_NOTE[value] : NOTES[s.cvar];
         // our own names for the bot styles (the game's menu has older ones)
-        const labels = style ? options(s.values, s.labels).map(([v, l]) => BOT_STYLES.find(([id]) => id === v)?.[1] ?? l).join("|") : s.labels;
+        const labels = style ? options(s.values, s.labels).map(([v, l]) => BOT_STYLES.find(([id]) => id === v)?.[1] ?? l).join("|") : settingLabels(s);
         return (
           <div className="setting" key={s.cvar}>
             <div className="name">
-              {s.name}
+              {settingName(s)}
               {INFO[s.cvar] && !NOTES[s.cvar] && <Info text={INFO[s.cvar]} />}
               {markMode && s.scope === SCOPE_MODE && <span className="tag scope-tag" title={tr("rules:savedForOnly", { mode })}>{mode}</span>}
               {editing && s.scope === SCOPE_EVERY && <span className="tag scope-tag" title={tr("rules:everyModeInfo")}>{tr("rules:everyMode")}</span>}
@@ -326,14 +334,14 @@ export function SettingsList({ data, cat, refresh, q = "", tab, editing, saved }
             {style ? (
               // (bot style: a dropdown in order of difficulty, Original first - too many for buttons)
               <label className="sort style-pick">
-                <select aria-label={s.name} value={value} disabled={busy(key(s.cvar))} onChange={(e) => pick(s, e.target.value)}>
+                <select aria-label={settingName(s)} value={value} disabled={busy(key(s.cvar))} onChange={(e) => pick(s, e.target.value)}>
                   {BOT_STYLES.filter(([v]) => options(s.values, s.labels).some(([id]) => id === v)).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
                 </select>
               </label>
             ) : (
-              <Segmented label={s.name} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
+              <Segmented label={settingName(s)} values={s.values} labels={labels} current={value} disabled={busy(key(s.cvar)) || moodOff} onPick={(v) => pick(s, v)} />
             )}
           </div>
         );

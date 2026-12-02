@@ -28,11 +28,9 @@
     "title": "Noch nicht eingerichtet",
     "text": "Loner-Strike fügt {{game}} die Bots, die Modi und das Spielmodus-Menü hinzu. Die Einrichtung dauert meist 2 bis 8 Minuten, je nachdem, was du auswählst, und alles, was sie ändert, wird gesichert.",
     "setUp": "Einrichten",
-    "stillNotOpen": "Immer noch nicht offen? ",
-    "or": "Oder ",
-    "startingLower": "{{game}} startet…",
-    "startAgain": "Nochmal starten",
-    "startWithout": "{{game}} ohne starten"
+    "stillNotOpen": "Immer noch nicht offen? <start>Nochmal starten</start>.",
+    "startWithout": "Oder <start>{{game}} ohne Loner-Strike starten</start>.",
+    "starting": "{{game}} startet…"
   },
   "noGame": {
     "title": "Noch kein Spiel",

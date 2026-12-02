@@ -53,7 +53,7 @@
     "copying": "Kopyalanıyor: {{done}}/{{total}}",
     "uploading": "Yükleniyor: {{done}}/{{total}}",
     "underMinute": "bir dakikadan az kaldı",
-    "minutesLeft": "yaklaşık {{count}} dk kaldı",
+    "minutesLeft_other": "yaklaşık {{count}} dakika kaldı",
     "bigBatches": "Büyük gruplar birkaç dakika sürer.",
     "step": "Adım {{n}}/{{total}}",
     "stepParen": "(adım {{n}}/{{total}})",
@@ -157,13 +157,12 @@
       }
     },
     "placeholder": {
-      "server": "sunucunun adı",
-      "player": "oyuncunun adı",
-      "map": "harita",
-      "mode": "oyun modu",
-      "players": "kaç kişi oynuyor"
+      "server": "Sunucunun adını doldurur",
+      "player": "Oyuncunun adını doldurur",
+      "map": "Haritayı doldurur",
+      "mode": "Oyun modunu doldurur",
+      "players": "Kaç kişinin oynadığını doldurur"
     },
-    "fillsIn": "Doldurur: {{what}}",
     "unreachable": "Uygulamaya ulaşılamadı.",
     "title": "Karşılama sayfası",
     "saved": "Kaydedildi. Oyuncular bir sonraki girişte görür.",
@@ -187,21 +186,6 @@
     "size": "{{size}}/{{max}} bayt.",
     "sizeTooLong": "{{size}}/{{max}} bayt. Oyun daha uzun sayfaları keser; kısalt ya da web sayfası olarak barındır.",
     "previewTitle": "Önizleme",
-    "styles": {
-      "builtin": "Hazır sayfa",
-      "builtinBlurb": "Sunucu, mod, harita ve komutlar, artı senin mesajın",
-      "custom": "Kendi sayfan",
-      "customBlurb": "HTML ile yaz, canlı bilgiler otomatik doldurulur",
-      "url": "Bir web sayfası",
-      "urlBlurb": "Oyunun tarayıcısı senin barındırdığın bir sayfayı açar, mesela kuralların ya da Discord'un"
-    },
-    "fields": {
-      "server": "sunucunun adı",
-      "player": "oyuncunun adı",
-      "map": "harita",
-      "mode": "oyun modu",
-      "players": "kaç kişi oynuyor"
-    },
     "sampleServer": "Cuma gecesi fragları"
   },
   "voice": {

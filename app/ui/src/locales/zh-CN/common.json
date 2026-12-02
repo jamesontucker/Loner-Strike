@@ -25,7 +25,6 @@
   "deleteDel": "删除（Del）",
   "differences": "差异",
   "downloaded": "已下载",
-  "enter": "进入",
   "errors": {
     "unreachable": "无法连接到应用。",
     "somethingWrong": "出了点问题，请重试。"
@@ -176,5 +175,5 @@
   "listSep": "、",
   "listLastSep": "和",
   "sentenceSep": "。",
-  "charsLeft_other": "还剩 {{count}} 个字"
+  "charsLeft_other": "还剩 {{count}} 字节"
 }

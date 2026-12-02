@@ -25,7 +25,6 @@
   "deleteDel": "Eliminar (Supr)",
   "differences": "Diferencias",
   "downloaded": "Descargado",
-  "enter": "Entrar",
   "errors": {
     "unreachable": "No se pudo conectar con la app.",
     "somethingWrong": "Algo salió mal. Intenta de nuevo."
@@ -176,7 +175,7 @@
   "listSep": ", ",
   "listLastSep": " y ",
   "sentenceSep": ". ",
-  "charsLeft_one": "Queda {{count}}",
-  "charsLeft_other": "Quedan {{count}}",
-  "charsLeft_many": "Quedan {{count}}"
+  "charsLeft_one": "Queda {{count}} byte",
+  "charsLeft_other": "Quedan {{count}} bytes",
+  "charsLeft_many": "Quedan {{count}} bytes"
 }

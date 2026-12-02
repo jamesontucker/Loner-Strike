@@ -183,7 +183,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     }
   }, tr("getMore:installingName", { name }));
   const remove = async (mod: number, name: string) => {
-    if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:mapsDeleted") : tr("getMore:originalsBack") }), { ok: tr("getMore:remove"), danger: true }))) return;
+    if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:mapsDeletedUnknown") : tr("getMore:originalsBack") }), { ok: tr("getMore:remove"), danger: true }))) return;
     await run(removeKey(section, mod), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: tr("getMore:removeFailed") }));
       if (r.error) return toast(serverText(r), true);

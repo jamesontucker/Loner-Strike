@@ -181,7 +181,7 @@
   "gameMakesOnePick": "The game makes one when you pick a spray in Options",
   "gameMayReplaceOptions": "The game may replace it from Options",
   "sprayGameDrawShrunk": "The spray as the game will draw it: shrunk to the size the game takes, its colors cut to the game's 255 (or one color), on a wall at the wall's own scale. Where your design has nothing, the wall shows.",
-  "tickGameInstall": "Tick a game to install it for",
+  "tickGameInstall": "Check a game to install it for",
   "turn": "Turn",
   "undo": "Undo",
   "undoModZ": "Undo (Mod+Z)",

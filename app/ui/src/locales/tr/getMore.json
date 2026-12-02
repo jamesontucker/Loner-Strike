@@ -29,7 +29,7 @@
   "madeWithCommunity": "Loner-Strike: Community ile yapıldı",
   "map": "Harita",
   "maps": "Haritalar",
-  "mapsDeleted": "Haritaları silinir.",
+  "mapsDeletedUnknown": "Haritaları silinir.",
   "mapsDeleted_other": "Haritaları silinir.",
   "modesKeepModels": "Kendi modelleri olan modlar onları korur: Paintball, Hide and Seek, Base Builder ve zombi modlarında hiçbir şey değişmez, Superhero ve Warcraft 3 de kendi oyuncu modellerini korur.",
   "mostDownloaded": "En çok indirilen",
@@ -139,12 +139,12 @@
     "sprites": {
       "name": "Efektler ve sprite'lar",
       "lower": "efektler ve sprite'lar",
-      "one": "Efekt"
+      "one": "Efekt veya sprite"
     },
     "gui": {
       "name": "HUD ve menüler",
       "lower": "HUD ve menüler",
-      "one": "HUD ve menü"
+      "one": "HUD veya menü"
     },
     "textures": {
       "name": "Dokular",

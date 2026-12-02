@@ -66,7 +66,7 @@
     "bot_chatter": "The bots' voice lines, like calling out enemies. Minimal keeps only the important ones. Radio keeps only the standard radio messages.",
     "bot_stop": "Every bot stops dead where it is until you turn this off. Handy for looking around a map or lining up a shot.",
     "bot_defer_to_human": "When a person is on their team, bots leave the objective to them: planting, defusing and rescuing hostages.",
-    "bot_walk": "Bots never run, so they're slower and quieter. Good for practising.",
+    "bot_walk": "Bots never run, so they're slower and quieter. Good for practicing.",
     "bot_allow_rogues": "Now and then a bot ignores radio commands and the objective and goes off on its own, like a real pub player. None keeps every bot on task.",
     "mp_freezetime": "Seconds at the start of each round when nobody can move, for buying.",
     "mp_round_infinite": "Rounds never end on their own, not when a team is wiped out and not when the time runs out. Useful for practice.",

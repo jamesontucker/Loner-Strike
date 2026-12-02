@@ -17,8 +17,8 @@ live kill/chat feed. Read by hosts and server admins mid-game.
 
 ## Keys
 
-- `ban1h`/`ban1d`/`ban1w`/`banForever`: lowercase pieces that fill `{{how}}` in `banAsk`, `banHow`, `bannedName` ("Ban for 1 day", "Ban forever"). Make them fit those sentences.
-- `banAsk`: `{{more}}` is one of `banNote.*`.
+- Ban lengths (`hour`, `day`, `week`, `forever`) each have whole sentences: `banFor.*` (menu item "Ban for 1 day"), `banAsk.*` (the confirm question), `banned.*` (the toast after).
+- `banAsk.*`: `{{more}}` is one of `banNote.*` (a sentence of its own).
 - `menu.*`: items in a player's "…" menu. `menu.help`: submenu "Help and fun" (heal, money…).
 - `busy.*`, `*ing` keys: busy labels.
 - `tag.*`: tiny lowercase tags next to a player name (you, bot, god, noclip, frozen).

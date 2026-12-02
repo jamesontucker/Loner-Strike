@@ -25,7 +25,6 @@
   "deleteDel": "Dzēst (Del)",
   "differences": "Atšķirības",
   "downloaded": "Lejupielādēts",
-  "enter": "Ievadīt",
   "errors": {
     "unreachable": "Neizdevās sasniegt lietotni.",
     "somethingWrong": "Kaut kas nogāja greizi. Mēģini vēlreiz."
@@ -176,7 +175,7 @@
   "listSep": ", ",
   "listLastSep": " un ",
   "sentenceSep": ". ",
-  "charsLeft_zero": "Vēl {{count}}",
-  "charsLeft_one": "Vēl {{count}}",
-  "charsLeft_other": "Vēl {{count}}"
+  "charsLeft_zero": "Atlikuši {{count}} baiti",
+  "charsLeft_one": "Atlicis {{count}} baits",
+  "charsLeft_other": "Atlikuši {{count}} baiti"
 }

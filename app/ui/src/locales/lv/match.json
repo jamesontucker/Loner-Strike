@@ -106,7 +106,7 @@
     "done": "Pārslēdz uz mača režīmu. Karte pārlādējas."
   },
   "switchAskPlayers_zero": "Pārslēgties uz mača režīmu? Karte restartēsies {{count}} spēlētājiem tajā.",
-  "switchAskPlayers_one": "Pārslēgties uz mača režīmu? Karte restartēsies spēlētājam tajā.",
+  "switchAskPlayers_one": "Pārslēgties uz mača režīmu? Karte restartēsies {{count}} spēlētājam tajā.",
   "switchAskPlayers_other": "Pārslēgties uz mača režīmu? Karte restartēsies {{count}} spēlētājiem tajā.",
   "switching": "Pārslēdz…",
   "terrorists": "Teroristi",

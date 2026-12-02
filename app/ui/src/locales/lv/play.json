@@ -28,11 +28,9 @@
     "title": "Vēl nav uzstādīts",
     "text": "Loner-Strike pievieno spēlei {{game}} botus, režīmus un Game Mode Menu. Uzstādīšana parasti aizņem 2 līdz 8 minūtes atkarībā no izvēlētā, un viss, ko tā maina, tiek saglabāts rezerves kopijā.",
     "setUp": "Uzstādīt",
-    "stillNotOpen": "Joprojām nav atvērts? ",
-    "or": "Vai ",
-    "startingLower": "palaiž {{game}}…",
-    "startAgain": "Palaid vēlreiz",
-    "startWithout": "palaid {{game}} bez tā"
+    "stillNotOpen": "Joprojām nav atvērts? <start>Palaid vēlreiz</start>.",
+    "startWithout": "Vai arī <start>palaid {{game}} bez tā</start>.",
+    "starting": "Palaiž {{game}}…"
   },
   "noGame": {
     "title": "Vēl nav spēles",

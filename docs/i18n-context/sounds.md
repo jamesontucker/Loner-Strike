@@ -24,5 +24,5 @@ downloaded. For the user's game or a server they host.
 - `overLimit`: `{{on}}` tracks switched on, `{{limit}}` how many the game picks per map.
 - `tracksOn_*`: `{{count}}` tracks, `{{size}}` total size like "4.2 MB". `formats`, `friendsDownload`: `{{size}}` is a size limit.
 - `removePackAsk`: `{{what}}` is `packs.originalsBack` or `packs.tracksDeleted`.
-- `{{where}}`: "your game" or a server name.
+- `pageNote`, `musicNotInstalled`, `setUpFirst`: about your own game; `*Server` and `setUpFirstThisServer`: about "this server" (the server whose page it is).
 - `byAuthor`: `{{author}}` = pack maker.

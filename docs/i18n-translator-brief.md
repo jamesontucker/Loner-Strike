@@ -43,6 +43,10 @@ Read first: `docs/TRANSLATING.md` (rules), the context note of every namespace y
   "<English name>", "amxx": "<code>"}` (only the first agent of a language).
 - In game: `plugins/game/addons/amxmodx/data/lang/loner_<amxx>.txt`: copy `loner_en.txt`'s
   layout, first line `[<amxx>]`, then `KEY = text` for every key, UTF-8 without BOM.
+- Mode setting names (Rules page): only in the game file (`GMS_<CVAR>` name, `GMS_<CVAR>_V`
+  choices); `locales/<lang>/modeSettings.json` is generated from it by
+  `python3 scripts/i18n-game-to-app.py` (run it after writing the game file; never edit or copy
+  modeSettings.json by hand).
 - Studio nodes: `app/ui/src/locales/<lang>/studio/nodes.json`, same shape as
   `app/ui/src/locales/en/studio/nodes.json` (the English template); merge your part into the
   file with a small script (read, add your ids, write) since several parts go into one file.

@@ -28,11 +28,9 @@
     "title": "还没有安装",
     "text": "Loner-Strike 会给 {{game}} 加上机器人、各种模式和模式菜单。安装一般需要 2 到 8 分钟，取决于你选了什么，所有改动的文件都会先备份。",
     "setUp": "安装",
-    "stillNotOpen": "还没打开？",
-    "or": "或者",
-    "startingLower": "正在启动 {{game}}…",
-    "startAgain": "再启动一次",
-    "startWithout": "不装，直接启动 {{game}}"
+    "stillNotOpen": "还没打开？<start>再启动一次</start>。",
+    "startWithout": "或者<start>不装，直接启动 {{game}}</start>。",
+    "starting": "正在启动 {{game}}…"
   },
   "noGame": {
     "title": "还没有游戏",

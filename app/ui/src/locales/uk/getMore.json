@@ -29,7 +29,7 @@
   "madeWithCommunity": "Створено з Loner-Strike: Community",
   "map": "Мапа",
   "maps": "Мапи",
-  "mapsDeleted": "Його мапи буде видалено.",
+  "mapsDeletedUnknown": "Його мапи буде видалено.",
   "mapsDeleted_one": "Його мапу буде видалено.",
   "mapsDeleted_few": "Його мапи буде видалено.",
   "mapsDeleted_many": "Його мапи буде видалено.",
@@ -151,12 +151,12 @@
     "sprites": {
       "name": "Ефекти й спрайти",
       "lower": "ефекти й спрайти",
-      "one": "Ефект"
+      "one": "Ефект або спрайт"
     },
     "gui": {
       "name": "HUD і меню",
       "lower": "HUD і меню",
-      "one": "HUD і меню"
+      "one": "HUD або меню"
     },
     "textures": {
       "name": "Текстури",

@@ -53,7 +53,10 @@
     "copying": "Kopiowanie {{done}} z {{total}}",
     "uploading": "Wysyłanie {{done}} z {{total}}",
     "underMinute": "zostało mniej niż minuta",
-    "minutesLeft": "zostało około {{count}} min",
+    "minutesLeft_one": "zostało około {{count}} minuty",
+    "minutesLeft_few": "zostało około {{count}} minut",
+    "minutesLeft_many": "zostało około {{count}} minut",
+    "minutesLeft_other": "zostało około {{count}} minuty",
     "bigBatches": "Duże paczki trwają kilka minut.",
     "step": "Krok {{n}} z {{total}}",
     "stepParen": "(krok {{n}} z {{total}})",
@@ -157,13 +160,12 @@
       }
     },
     "placeholder": {
-      "server": "nazwa serwera",
-      "player": "nick gracza",
-      "map": "mapa",
-      "mode": "tryb gry",
-      "players": "ile osób gra"
+      "server": "Wstawia nazwę serwera",
+      "player": "Wstawia nick gracza",
+      "map": "Wstawia mapę",
+      "mode": "Wstawia tryb gry",
+      "players": "Wstawia, ile osób gra"
     },
-    "fillsIn": "Wstawia: {{what}}",
     "unreachable": "Brak połączenia z aplikacją.",
     "title": "Strona powitalna",
     "saved": "Zapisano. Gracze zobaczą ją przy następnym wejściu.",
@@ -190,21 +192,6 @@
     "size": "{{size}} z {{max}} bajtów.",
     "sizeTooLong": "{{size}} z {{max}} bajtów. Gra ucina dłuższe strony, więc ją skróć albo hostuj jako stronę internetową.",
     "previewTitle": "Podgląd",
-    "styles": {
-      "builtin": "Wbudowana strona",
-      "builtinBlurb": "Serwer, tryb, mapa i komendy plus twoja wiadomość",
-      "custom": "Własna strona",
-      "customBlurb": "Napisz ją w HTML, z wypełnionymi danymi na żywo",
-      "url": "Strona internetowa",
-      "urlBlurb": "Przeglądarka gry otwiera stronę, którą hostujesz, np. regulamin albo Discorda"
-    },
-    "fields": {
-      "server": "nazwa serwera",
-      "player": "nick gracza",
-      "map": "mapa",
-      "mode": "tryb gry",
-      "players": "ile osób gra"
-    },
     "sampleServer": "Piątkowe fragowanie"
   },
   "voice": {

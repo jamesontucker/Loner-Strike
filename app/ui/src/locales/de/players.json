@@ -14,12 +14,24 @@
     "swapping": "Teams werden getauscht…"
   },
   "ban": "Bannen",
-  "ban1d": "für 1 Tag",
-  "ban1h": "für 1 Stunde",
-  "ban1w": "für 1 Woche",
-  "banAsk": "{{name}} {{how}} bannen? Er wird sofort gekickt. {{more}}",
-  "banForever": "für immer",
-  "banHow": "Bann {{how}}",
+  "banFor": {
+    "hour": "Bann für 1 Stunde",
+    "day": "Bann für 1 Tag",
+    "week": "Bann für 1 Woche",
+    "forever": "Bann für immer"
+  },
+  "banAsk": {
+    "hour": "{{name}} für 1 Stunde bannen? Er wird sofort gekickt. {{more}}",
+    "day": "{{name}} für 1 Tag bannen? Er wird sofort gekickt. {{more}}",
+    "week": "{{name}} für 1 Woche bannen? Er wird sofort gekickt. {{more}}",
+    "forever": "{{name}} für immer bannen? Er wird sofort gekickt. {{more}}"
+  },
+  "banned": {
+    "hour": "{{name}} für 1 Stunde gebannt",
+    "day": "{{name}} für 1 Tag gebannt",
+    "week": "{{name}} für 1 Woche gebannt",
+    "forever": "{{name}} für immer gebannt"
+  },
   "banNote": {
     "lift": "Ein Admin oder der Besitzer kann ihn unter Moderation, Banns aufheben.",
     "liftYou": "Du kannst ihn unter Moderation, Banns aufheben.",
@@ -158,7 +170,6 @@
   "copySteamIdFailed": "Kopieren fehlgeschlagen. Die SteamID ist {{steamid}}",
   "kickedName": "{{name}} gekickt",
   "kickingName": "{{name}} wird gekickt…",
-  "bannedName": "{{name}} {{how}} gebannt",
   "banningName": "{{name}} wird gebannt…",
   "banName": "{{name}} bannen",
   "givingWeapon": "{{name}} bekommt {{weapon}}…",

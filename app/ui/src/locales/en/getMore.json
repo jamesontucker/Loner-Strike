@@ -29,7 +29,7 @@
   "madeWithCommunity": "Made with Loner-Strike: Community",
   "map": "Map",
   "maps": "Maps",
-  "mapsDeleted": "Its maps are deleted.",
+  "mapsDeletedUnknown": "Its maps are deleted.",
   "mapsDeleted_one": "Its map is deleted.",
   "mapsDeleted_other": "Its maps are deleted.",
   "modesKeepModels": "Modes with their own models keep them: nothing changes in Paintball, Hide and Seek, Base Builder or the zombie modes, and Superhero and Warcraft 3 keep their own player models.",
@@ -143,12 +143,12 @@
     "sprites": {
       "name": "Effects & sprites",
       "lower": "effects & sprites",
-      "one": "Effects & sprite"
+      "one": "Effect or sprite"
     },
     "gui": {
       "name": "HUD & menus",
       "lower": "HUD & menus",
-      "one": "HUD & menu"
+      "one": "HUD or menu"
     },
     "textures": {
       "name": "Textures",

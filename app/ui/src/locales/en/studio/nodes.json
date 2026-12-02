@@ -13420,7 +13420,7 @@
     },
     "eng~hide_hud": {
       "title": "Hide HUD Parts",
-      "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing ticked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
+      "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing checked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
       "more": "Uses the game's own HUD switches (HideWeapon), so it costs nothing while it's on. The radar, health and armor are one switch in Counter-Strike. A spectator's own HUD isn't touched.",
       "example": "When a round starts, Hide HUD Parts runs.",
       "in": {
@@ -13836,7 +13836,7 @@
     "in~pressed": {
       "title": "Player Pressed Button",
       "help": "Runs when a player presses (or lets go of) a button the game knows: fire, right click, use, jump, duck, reload, walk or a move key. It arrives with the player's ping, like everything they do. Only: wire a player (from a variable) to listen to one player only. Include bots: bots press buttons too.",
-      "more": "Works the same on your own game, a listen server and a dedicated Linux server: the server sees a button when the player's game sends it, so it arrives with their ping (a 100 ms player's press shows up about 100 ms after they pressed). Only buttons the game itself has: fire, right click, use, jump, duck, reload, walk and the move keys. For any other key, use Player Command (players bind the key to it). Include bots: bots press buttons too (on by default); untick it for something only people should set off.",
+      "more": "Works the same on your own game, a listen server and a dedicated Linux server: the server sees a button when the player's game sends it, so it arrives with their ping (a 100 ms player's press shows up about 100 ms after they pressed). Only buttons the game itself has: fire, right click, use, jump, duck, reload, walk and the move keys. For any other key, use Player Command (players bind the key to it). Include bots: bots press buttons too (on by default); uncheck it for something only people should set off.",
       "cost": "A check of each player's buttons every server frame, only when a mode has this node; the flow runs only on a press.",
       "example": "Player Pressed Button prints what it gives to the server console.",
       "in": {
@@ -15795,7 +15795,7 @@
     },
     "game~remove_objectives": {
       "title": "Remove Map Objectives",
-      "help": "Takes the map's objectives away (tick which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
+      "help": "Takes the map's objectives away (check which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
       "example": "When a round starts, Remove Map Objectives runs.",
       "in": {
         "exec": {

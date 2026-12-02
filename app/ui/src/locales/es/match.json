@@ -105,7 +105,7 @@
     "confirm": "Cambiar y reiniciar",
     "done": "Cambiando al modo Match. El mapa se recarga."
   },
-  "switchAskPlayers_one": "¿Cambiar al modo Match? El mapa se reinicia para el jugador que está en él.",
+  "switchAskPlayers_one": "¿Cambiar al modo Match? El mapa se reinicia para {{count}} jugador que está en él.",
   "switchAskPlayers_other": "¿Cambiar al modo Match? El mapa se reinicia para los {{count}} jugadores que están en él.",
   "switchAskPlayers_many": "¿Cambiar al modo Match? El mapa se reinicia para los {{count}} jugadores que están en él.",
   "switching": "Cambiando…",

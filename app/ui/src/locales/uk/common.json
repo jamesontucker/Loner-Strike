@@ -25,7 +25,6 @@
   "deleteDel": "Видалити (Del)",
   "differences": "Відмінності",
   "downloaded": "Завантажено",
-  "enter": "Enter",
   "errors": {
     "unreachable": "Не вдалося зв'язатися із застосунком.",
     "somethingWrong": "Щось пішло не так. Спробуй ще раз."
@@ -176,8 +175,8 @@
   "listSep": ", ",
   "listLastSep": " і ",
   "sentenceSep": ". ",
-  "charsLeft_one": "Залишився {{count}}",
-  "charsLeft_few": "Залишилося {{count}}",
-  "charsLeft_many": "Залишилося {{count}}",
-  "charsLeft_other": "Залишилося {{count}}"
+  "charsLeft_one": "Залишився {{count}} байт",
+  "charsLeft_few": "Залишилося {{count}} байти",
+  "charsLeft_many": "Залишилося {{count}} байтів",
+  "charsLeft_other": "Залишилося {{count}} байта"
 }

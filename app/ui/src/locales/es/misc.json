@@ -53,7 +53,9 @@
     "copying": "Copiando {{done}} de {{total}}",
     "uploading": "Subiendo {{done}} de {{total}}",
     "underMinute": "queda menos de un minuto",
-    "minutesLeft": "quedan unos {{count}} min",
+    "minutesLeft_one": "queda alrededor de {{count}} minuto",
+    "minutesLeft_many": "quedan unos {{count}} minutos",
+    "minutesLeft_other": "quedan unos {{count}} minutos",
     "bigBatches": "Los lotes grandes tardan unos minutos.",
     "step": "Paso {{n}} de {{total}}",
     "stepParen": "(paso {{n}} de {{total}})",
@@ -157,13 +159,12 @@
       }
     },
     "placeholder": {
-      "server": "el nombre del servidor",
-      "player": "el nombre del jugador",
-      "map": "el mapa",
-      "mode": "el modo de juego",
-      "players": "cuántos están jugando"
+      "server": "Completa el nombre del servidor",
+      "player": "Completa el nombre del jugador",
+      "map": "Completa el mapa",
+      "mode": "Completa el modo de juego",
+      "players": "Completa cuántos están jugando"
     },
-    "fillsIn": "Completa {{what}}",
     "unreachable": "No se pudo conectar con la app.",
     "title": "Página de bienvenida",
     "saved": "Guardada. Los jugadores la ven la próxima vez que entren.",
@@ -189,21 +190,6 @@
     "size": "{{size}} de {{max}} bytes.",
     "sizeTooLong": "{{size}} de {{max}} bytes. El juego corta las páginas más largas, así que acórtala, o alójala como página web.",
     "previewTitle": "Vista previa",
-    "styles": {
-      "builtin": "Página incluida",
-      "builtinBlurb": "El servidor, el modo, el mapa y los comandos, más tu propio mensaje",
-      "custom": "Tu propia página",
-      "customBlurb": "Escríbela en HTML, con los datos en vivo completados",
-      "url": "Una página web",
-      "urlBlurb": "El navegador del juego abre una página que tú alojas, como tus reglas o tu Discord"
-    },
-    "fields": {
-      "server": "el nombre del servidor",
-      "player": "el nombre del jugador",
-      "map": "el mapa",
-      "mode": "el modo de juego",
-      "players": "cuántos están jugando"
-    },
     "sampleServer": "Frags del viernes a la noche"
   },
   "voice": {

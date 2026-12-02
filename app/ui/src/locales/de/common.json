@@ -25,7 +25,6 @@
   "deleteDel": "Löschen (Entf)",
   "differences": "Unterschiede",
   "downloaded": "Heruntergeladen",
-  "enter": "Eingabe",
   "errors": {
     "unreachable": "Die App ist nicht erreichbar.",
     "somethingWrong": "Etwas ist schiefgelaufen. Versuch es nochmal."
@@ -176,6 +175,6 @@
   "listSep": ", ",
   "listLastSep": " und ",
   "sentenceSep": ". ",
-  "charsLeft_one": "noch {{count}}",
-  "charsLeft_other": "noch {{count}}"
+  "charsLeft_one": "noch {{count}} Byte",
+  "charsLeft_other": "noch {{count}} Byte"
 }

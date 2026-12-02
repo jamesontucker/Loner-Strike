@@ -17,7 +17,9 @@ own AMX Mod X plugins, and removing Loner-Strike from a game or server.
 ## Keys
 
 - `desc.*`: one-line descriptions on mode cards; `desc.match` "ready up, knife for sides" are match terms (see `match`).
-- `{{where}}`: "your game", a game name or a server name. `{{what}}`: a mod name or `whatBasics` / `whatAll`. `{{name}}`: a mod name.
+- Texts about the whole install come in two versions: `<key>` with `{{game}}` (the game's name, Counter-Strike 1.6 or Condition Zero) and `<key>Server` for a server ("this server").
+- `{{what}}` and `{{name}}`: a mod's name. Installing the basics and removing everything have sentences of their own (`doneInstalledBasics*`, `installFailedBasics`, `doneRemovedAll*`, `removeFailedAll*`).
+- `*Next`: the server is running, so the change takes effect on the next map.
 - `show`, `sort`: labels before filter/sort dropdowns. `aToZ`, `installedFirst`, `modesFirst`, `bestWithBots`: sort options.
 - `addon`, `builtInLabel`: small tags. `installedSuffix`: appended text starting with " · ".
 - `playIt`: button to start the mode now.

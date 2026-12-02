@@ -104,7 +104,7 @@
     "confirm": "Wechseln und neu starten",
     "done": "Wechsle zum Match-Modus. Die Map lädt neu."
   },
-  "switchAskPlayers_one": "Zum Match-Modus wechseln? Die Map startet für den Spieler darauf neu.",
+  "switchAskPlayers_one": "Zum Match-Modus wechseln? Die Map startet für {{count}} Spieler darauf neu.",
   "switchAskPlayers_other": "Zum Match-Modus wechseln? Die Map startet für die {{count}} Spieler darauf neu.",
   "switching": "Wechselt…",
   "terrorists": "Terroristen",

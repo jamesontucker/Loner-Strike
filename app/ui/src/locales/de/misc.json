@@ -53,7 +53,8 @@
     "copying": "Kopiere {{done}} von {{total}}",
     "uploading": "Lade {{done}} von {{total}} hoch",
     "underMinute": "weniger als eine Minute übrig",
-    "minutesLeft": "noch etwa {{count}} Min.",
+    "minutesLeft_one": "noch etwa {{count}} Minute",
+    "minutesLeft_other": "noch etwa {{count}} Minuten",
     "bigBatches": "Große Mengen dauern ein paar Minuten.",
     "step": "Schritt {{n}} von {{total}}",
     "stepParen": "(Schritt {{n}} von {{total}})",
@@ -157,13 +158,12 @@
       }
     },
     "placeholder": {
-      "server": "den Servernamen",
-      "player": "den Spielernamen",
-      "map": "die Map",
-      "mode": "den Spielmodus",
-      "players": "wie viele spielen"
+      "server": "Fügt den Servernamen ein",
+      "player": "Fügt den Spielernamen ein",
+      "map": "Fügt die Map ein",
+      "mode": "Fügt den Spielmodus ein",
+      "players": "Fügt wie viele spielen ein"
     },
-    "fillsIn": "Fügt {{what}} ein",
     "unreachable": "Die App ist nicht erreichbar.",
     "title": "Willkommensseite",
     "saved": "Gespeichert. Spieler sehen sie beim nächsten Beitritt.",
@@ -188,21 +188,6 @@
     "size": "{{size}} von {{max}} Bytes.",
     "sizeTooLong": "{{size}} von {{max}} Bytes. Das Spiel schneidet längere Seiten ab, also kürz sie oder hoste sie als Webseite.",
     "previewTitle": "Vorschau",
-    "styles": {
-      "builtin": "Integrierte Seite",
-      "builtinBlurb": "Server, Modus, Map und Befehle, plus deine eigene Nachricht",
-      "custom": "Eigene Seite",
-      "customBlurb": "Schreib sie in HTML, die Live-Details werden eingefügt",
-      "url": "Eine Webseite",
-      "urlBlurb": "Der Browser des Spiels öffnet eine Seite, die du hostest, etwa deine Regeln oder deinen Discord"
-    },
-    "fields": {
-      "server": "den Servernamen",
-      "player": "den Spielernamen",
-      "map": "die Map",
-      "mode": "den Spielmodus",
-      "players": "wie viele spielen"
-    },
     "sampleServer": "Freitagabend-Frags"
   },
   "voice": {

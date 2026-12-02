@@ -250,7 +250,8 @@ export function Sounds({ target }: { target: string }) {
       </div>
     );
   const m = d.music;
-  const where = d.dedicated ? "this server" : "your game";
+  // texts about where the sounds go: <key> for your game, <key>Server for a server
+  const w = (k: string) => tt(d.dedicated ? `${k}Server` : k);
   const now = setupJob?.steps.find((s) => s.state === "running");
   const count = m.pools.reduce((n, p) => n + p.on, 0);
   // setting up happens on Mods: a button for your own game, words for a server (its own Mods tab)
@@ -262,7 +263,7 @@ export function Sounds({ target }: { target: string }) {
 
   return (
     <div className="stack sounds">
-      <SectionHead docs="sounds" title={tt("sounds")} note={tt("pageNote", { where })}>
+      <SectionHead docs="sounds" title={tt("sounds")} note={w("pageNote")}>
         {/* (your own game: more from GameBanana, like Maps and Skins & models) */}
         {target === "local" && <button className="btn" onClick={() => useNav.getState().go("more", "sounds")}>{tt("getSounds")}</button>}
       </SectionHead>
@@ -306,7 +307,7 @@ export function Sounds({ target }: { target: string }) {
 
         {!m.installed && !installing && (
           <div className="panel">
-            <h3>{tt("musicNotInstalled", { where })}</h3>
+            <h3>{w("musicNotInstalled")}</h3>
             {d.setup ? (
               <>
                 <p className="muted measure">{tt("music.freeTracks")}</p>
@@ -320,7 +321,7 @@ export function Sounds({ target }: { target: string }) {
               </>
             ) : (
               <>
-                <p className="muted measure">{target === "local" ? tt("setUpFirst", { where }) : tt("setUpFirstServer", { where })}</p>
+                <p className="muted measure">{target !== "local" ? tt("setUpFirstServer") : d.dedicated ? tt("setUpFirstThisServer") : tt("setUpFirst")}</p>
                 {toMods}
               </>
             )}

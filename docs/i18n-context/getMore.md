@@ -18,10 +18,10 @@ into the game or a server, and manage what's installed.
 - `weaponSkin`, `playerModel`, `spray`, `effect`, `sound`, `map`, `texturePack`, `hudMenus`: type names (singular for one item, plural forms for list headings).
 - `whoSees`: accessible label of a dropdown with `everyone`, `cts`, `ts`, `adminsOnly` (who sees a skin/model on a server).
 - `searchWhat`, `addingFromFile`: `{{what}}` is a `section.*.lower` text (e.g. "weapon skins").
-- `section.<id>.name`: the section tabs; `.lower`: the same name as it reads inside a sentence (lowercase in English; write it as your language does mid-sentence); `.one`: one item of it, shown on a card without a picture.
+- `section.<id>.name`: the section tabs; `.lower`: the same name as it reads inside a sentence (lowercase in English; write it as your language does mid-sentence); `.one`: what one item of it is, shown on a card without a picture ("Weapon skin", "Effect or sprite").
 - `playName` / `stopName`: play/stop a sound preview (audio), not start a match.
 - `getName`: button "Get {{name}}" opening the GameBanana browser for that type.
-- `removeAsk`: `{{what}}` is `originalsBack`, `mapsDeleted*` or `offNextMap`.
+- `removeAsk`: `{{what}}` is a sentence: `originalsBack`, `mapsDeleted_*` (the count of maps), `mapsDeletedUnknown` (the count isn't known) or `offNextMap`.
 - `replacesOne` / `replacesFew_*` / `replacesMore_*`: `{{file}}`/`{{list}}` = game file names.
 - `fromGameBanana`: `{{more}}` is one of the `note.*` sentences.
 - `conflicts`: `{{list}}` = other installed item names.

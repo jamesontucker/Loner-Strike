@@ -21070,7 +21070,7 @@
    "type": "eng.hide_hud",
    "title": "Hide HUD Parts",
    "category": "HUD & View",
-   "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing ticked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
+   "help": "Hides parts of a player's HUD (or everyone's): the crosshair, money, the round timer, the radar with health and armor (one switch in the game), the weapon and ammo panel, the flashlight icon. Nothing checked shows it all again. It stays through the game redrawing the HUD; Back to normal on death/respawn ends it there.",
    "inputs": [
     {
      "id": "exec",
@@ -25021,7 +25021,7 @@
    "type": "game.remove_objectives",
    "title": "Remove Map Objectives",
    "category": "Game",
-   "help": "Takes the map's objectives away (tick which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
+   "help": "Takes the map's objectives away (check which): buy zones, bomb sites, hostages, hostage rescue zones, VIP safety zones, escape zones. The game notices at the next round (the bomb isn't given, no hostages to save); removed buy zones don't fall back to buying at spawn. Best at Map Started.",
    "inputs": [
     {
      "id": "exec",

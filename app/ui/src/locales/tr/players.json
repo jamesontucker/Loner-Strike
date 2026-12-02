@@ -13,12 +13,24 @@
     "swapping": "Takımlar değiştiriliyor…"
   },
   "ban": "Banla",
-  "ban1d": "1 günlüğüne",
-  "ban1h": "1 saatliğine",
-  "ban1w": "1 haftalığına",
-  "banAsk": "{{name}} {{how}} banlansın mı? Şimdi kicklenir. {{more}}",
-  "banForever": "kalıcı olarak",
-  "banHow": "{{how}} banla",
+  "banFor": {
+    "hour": "1 saatliğine banla",
+    "day": "1 günlüğüne banla",
+    "week": "1 haftalığına banla",
+    "forever": "kalıcı olarak banla"
+  },
+  "banAsk": {
+    "hour": "{{name}} 1 saatliğine banlansın mı? Şimdi kicklenir. {{more}}",
+    "day": "{{name}} 1 günlüğüne banlansın mı? Şimdi kicklenir. {{more}}",
+    "week": "{{name}} 1 haftalığına banlansın mı? Şimdi kicklenir. {{more}}",
+    "forever": "{{name}} kalıcı olarak banlansın mı? Şimdi kicklenir. {{more}}"
+  },
+  "banned": {
+    "hour": "{{name}} 1 saatliğine banlandı",
+    "day": "{{name}} 1 günlüğüne banlandı",
+    "week": "{{name}} 1 haftalığına banlandı",
+    "forever": "{{name}} kalıcı olarak banlandı"
+  },
   "banNote": {
     "lift": "Bir Admin ya da sahibi bunu Moderasyon, Banlar altından kaldırabilir.",
     "liftYou": "Bunu Moderasyon, Banlar altından kaldırabilirsin.",
@@ -155,7 +167,6 @@
   "copySteamIdFailed": "Kopyalanamadı. SteamID'si: {{steamid}}",
   "kickedName": "Kicklendi: {{name}}",
   "kickingName": "Kickleniyor: {{name}}…",
-  "bannedName": "{{name}} {{how}} banlandı",
   "banningName": "Banlanıyor: {{name}}…",
   "banName": "Banla: {{name}}",
   "givingWeapon": "{{weapon}} veriliyor: {{name}}…",

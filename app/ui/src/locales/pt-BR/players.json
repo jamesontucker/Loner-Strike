@@ -15,12 +15,24 @@
     "swapping": "Trocando os times…"
   },
   "ban": "Banir",
-  "ban1d": "por 1 dia",
-  "ban1h": "por 1 hora",
-  "ban1w": "por 1 semana",
-  "banAsk": "Banir {{name}} {{how}}? Ele é kickado agora. {{more}}",
-  "banForever": "para sempre",
-  "banHow": "Banir {{how}}",
+  "banFor": {
+    "hour": "Banir por 1 hora",
+    "day": "Banir por 1 dia",
+    "week": "Banir por 1 semana",
+    "forever": "Banir para sempre"
+  },
+  "banAsk": {
+    "hour": "Banir {{name}} por 1 hora? Ele é kickado agora. {{more}}",
+    "day": "Banir {{name}} por 1 dia? Ele é kickado agora. {{more}}",
+    "week": "Banir {{name}} por 1 semana? Ele é kickado agora. {{more}}",
+    "forever": "Banir {{name}} para sempre? Ele é kickado agora. {{more}}"
+  },
+  "banned": {
+    "hour": "{{name}} banido por 1 hora",
+    "day": "{{name}} banido por 1 dia",
+    "week": "{{name}} banido por 1 semana",
+    "forever": "{{name}} banido para sempre"
+  },
   "banNote": {
     "lift": "Um Admin ou o dono pode tirar o ban em Moderação, Bans.",
     "liftYou": "Você pode tirar o ban em Moderação, Bans.",
@@ -161,7 +173,6 @@
   "copySteamIdFailed": "Não foi possível copiar. O SteamID dele é {{steamid}}",
   "kickedName": "{{name}} kickado",
   "kickingName": "Kickando {{name}}…",
-  "bannedName": "{{name}} banido {{how}}",
   "banningName": "Banindo {{name}}…",
   "banName": "Banir {{name}}",
   "givingWeapon": "Dando {{weapon}} para {{name}}…",

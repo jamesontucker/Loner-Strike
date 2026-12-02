@@ -79,3 +79,4 @@ Readers are map makers, mode makers and players, depending on the tool around it
 - `perSecond`: the preview speed next to its slider, `{{fps}}` frames a second.
 - `n11KhzSmall`, `n22Khz`, `n441Khz`, `n8BitSmall`, `n2dKeepStereo`: sound import options.
 - `points_*`: how many points a route hint has. `notSavedYet`: shown before the hints file name.
+- `enter`: the tooltip of the hint editor's Finish route button, naming its shortcut, the Enter key: write it as your keyboards label it (as `common:keyNames.enter`).

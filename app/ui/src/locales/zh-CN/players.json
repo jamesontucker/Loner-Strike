@@ -13,12 +13,24 @@
     "swapping": "正在交换队伍…"
   },
   "ban": "封禁",
-  "ban1d": "1 天",
-  "ban1h": "1 小时",
-  "ban1w": "1 周",
-  "banAsk": "封禁 {{name}}（{{how}}）？对方会被立即踢出。{{more}}",
-  "banForever": "永久",
-  "banHow": "封禁（{{how}}）",
+  "banFor": {
+    "hour": "封禁 1 小时",
+    "day": "封禁 1 天",
+    "week": "封禁 1 周",
+    "forever": "永久封禁"
+  },
+  "banAsk": {
+    "hour": "将 {{name}} 封禁 1 小时？对方会被立即踢出。{{more}}",
+    "day": "将 {{name}} 封禁 1 天？对方会被立即踢出。{{more}}",
+    "week": "将 {{name}} 封禁 1 周？对方会被立即踢出。{{more}}",
+    "forever": "永久封禁 {{name}}？对方会被立即踢出。{{more}}"
+  },
+  "banned": {
+    "hour": "已将 {{name}} 封禁 1 小时",
+    "day": "已将 {{name}} 封禁 1 天",
+    "week": "已将 {{name}} 封禁 1 周",
+    "forever": "已永久封禁 {{name}}"
+  },
   "banNote": {
     "lift": "管理员或服主可以在“管理 > 封禁”里解除。",
     "liftYou": "你可以在“管理 > 封禁”里解除。",
@@ -155,7 +167,6 @@
   "copySteamIdFailed": "复制失败。对方的 SteamID 是 {{steamid}}",
   "kickedName": "已踢出 {{name}}",
   "kickingName": "正在踢出 {{name}}…",
-  "bannedName": "已封禁 {{name}}（{{how}}）",
   "banningName": "正在封禁 {{name}}…",
   "banName": "封禁 {{name}}",
   "givingWeapon": "正在给 {{name}} {{weapon}}…",

@@ -28,11 +28,9 @@
     "title": "Ainda não configurado",
     "text": "O Loner-Strike adiciona os bots, os modos e o Game Mode Menu ao {{game}}. A instalação costuma levar de 2 a 8 minutos, dependendo do que você escolher, e tudo o que ela altera ganha backup.",
     "setUp": "Configurar",
-    "stillNotOpen": "Ainda não abriu? ",
-    "or": "Ou ",
-    "startingLower": "iniciando o {{game}}…",
-    "startAgain": "Iniciar de novo",
-    "startWithout": "inicie o {{game}} sem ele"
+    "stillNotOpen": "Ainda não abriu? <start>Inicie de novo</start>.",
+    "startWithout": "Ou <start>inicie o {{game}} sem ele</start>.",
+    "starting": "Iniciando o {{game}}…"
   },
   "noGame": {
     "title": "Nenhum jogo ainda",

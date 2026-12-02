@@ -9,7 +9,8 @@ sees these, on the computer and on the phone.
 - **app**: the Loner-Strike desktop app. **game**: Counter-Strike 1.6 or Condition Zero running on the computer.
 - **phone**: the phone panel (the app opened in a phone browser on the same Wi-Fi).
 - **map**: a CS level (de_dust2). **sprite**, **hint**, **waypoint**, **nav**: map-tool terms (a sprite is a GoldSrc .spr image; a nav is the bots' navigation file; hints are marks for bots like camp/sniper spots; waypoints are other bot programs' path files).
-- Keep as-is: Loner-Strike, Get more (page name), Go to (a tool field name), file formats (PNG, WAV, .graph, .pwf, .ewp), YaPB, PODBot, SyPB, E-Bot, kHz, MB/GB/KB.
+- **Get more**: a sidebar page (downloads more content); translate it, using the same words as the sidebar (`nav:section.more`).
+- Keep as-is: Loner-Strike, Go to (a tool field name), file formats (PNG, WAV, .graph, .pwf, .ewp), YaPB, PODBot, SyPB, E-Bot, kHz, MB/GB/KB.
 
 ## Keys
 
@@ -24,3 +25,4 @@ sees these, on the computer and on the phone.
 - `whatsThis`: tooltip/label of a small "?" info button.
 - `installed`, `builtIn`: small tags/labels on cards.
 - `listSep`, `listLastSep`: what goes between items of a list (", " and " and " before the last). `sentenceSep`: what goes between two sentences shown one after the other (". "; use your language's full stop and spacing).
+- `charsLeft_*`: the counter under a server name field in its last 10 bytes: the game stores names in bytes, and a Cyrillic letter takes 2, a Chinese one 3, so it counts bytes.

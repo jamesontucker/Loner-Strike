@@ -29,7 +29,7 @@
   "madeWithCommunity": "用 Loner-Strike: Community 制作",
   "map": "地图",
   "maps": "地图",
-  "mapsDeleted": "它的地图会被删除。",
+  "mapsDeletedUnknown": "它的地图会被删除。",
   "mapsDeleted_other": "它的地图会被删除。",
   "modesKeepModels": "有自己模型的模式会保留它们：Paintball、Hide and Seek、Base Builder 和僵尸模式都不变，Superhero 和 Warcraft 3 也保留自己的人物模型。",
   "mostDownloaded": "下载最多",
@@ -139,12 +139,12 @@
     "sprites": {
       "name": "特效和贴图",
       "lower": "特效和贴图",
-      "one": "特效贴图"
+      "one": "特效或贴图"
     },
     "gui": {
       "name": "HUD 和菜单",
       "lower": "HUD 和菜单",
-      "one": "HUD 和菜单"
+      "one": "HUD 或菜单"
     },
     "textures": {
       "name": "材质",

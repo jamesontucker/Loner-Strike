@@ -7,19 +7,11 @@ import { serverText, tr } from "../i18n";
 
 type Data = { style: "builtin" | "custom" | "url"; note: string; html: string | null; url: string | null; max: number; error?: string };
 
-const STYLES = () => [
-  { id: "builtin", name: tr("misc:welcome.styles.builtin"), blurb: tr("misc:welcome.styles.builtinBlurb") },
-  { id: "custom", name: tr("misc:welcome.styles.custom"), blurb: tr("misc:welcome.styles.customBlurb") },
-  { id: "url", name: tr("misc:welcome.styles.url"), blurb: tr("misc:welcome.styles.urlBlurb") },
-] as const;
+// (names and blurbs: misc:welcome.style.<id>.*)
+const STYLES = [{ id: "builtin" }, { id: "custom" }, { id: "url" }] as const;
 
-const PLACEHOLDERS = (): [string, string][] => [
-  ["{server}", tr("misc:welcome.fields.server")],
-  ["{player}", tr("misc:welcome.fields.player")],
-  ["{map}", tr("misc:welcome.fields.map")],
-  ["{mode}", tr("misc:welcome.fields.mode")],
-  ["{players}", tr("misc:welcome.fields.players")],
-];
+// the live details a page can use (what each fills in: misc:welcome.placeholder.<name>)
+const PLACEHOLDERS = ["{server}", "{player}", "{map}", "{mode}", "{players}"];
 
 const STARTER = `<html><head><style>
 body{background:#3e4637;color:#dedfd6;font:15px Verdana,sans-serif;padding:20px}
@@ -119,7 +111,7 @@ export function Welcome({ target }: { target: string }) {
       />
       <ShareList list="welcome" onShared={() => setVersion((v) => v + 1)} />
       <div className="methods" role="radiogroup" aria-label={tr("misc:welcome.title")}>
-        {STYLES().map((s) => (
+        {STYLES.map((s) => (
           <button key={s.id} className="method" role="radio" aria-checked={style === s.id} onClick={() => setStyle(s.id)}>
             <span className="method-name">{tr(`misc:welcome.style.${s.id}.name`)}</span>
             <span className="method-blurb">{tr(`misc:welcome.style.${s.id}.blurb`)}</span>
@@ -149,8 +141,8 @@ export function Welcome({ target }: { target: string }) {
               {tooLong ? tr("misc:welcome.sizeTooLong", { size, max: d.max }) : tr("misc:welcome.size", { size, max: d.max })}
             </p>
             <div className="chips">
-              {PLACEHOLDERS().map(([k, label]) => (
-                <button key={k} className="chip" title={tr("misc:welcome.fillsIn", { what: tr(`misc:welcome.placeholder.${k.slice(1, -1)}`) })} onClick={() => insert(k)}>{k}</button>
+              {PLACEHOLDERS.map((k) => (
+                <button key={k} className="chip" title={tr(`misc:welcome.placeholder.${k.slice(1, -1)}`)} onClick={() => insert(k)}>{k}</button>
               ))}
             </div>
           </div>

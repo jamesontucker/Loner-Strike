@@ -53,7 +53,7 @@
     "copying": "正在复制 {{done}}/{{total}}",
     "uploading": "正在上传 {{done}}/{{total}}",
     "underMinute": "剩余不到一分钟",
-    "minutesLeft": "剩余约 {{count}} 分钟",
+    "minutesLeft_other": "剩余约 {{count}} 分钟",
     "bigBatches": "大批量需要几分钟。",
     "step": "第 {{n}} 步，共 {{total}} 步",
     "stepParen": "（第 {{n}}/{{total}} 步）",
@@ -157,13 +157,12 @@
       }
     },
     "placeholder": {
-      "server": "服务器名称",
-      "player": "玩家名字",
-      "map": "地图",
-      "mode": "游戏模式",
-      "players": "在玩的人数"
+      "server": "填入服务器名称",
+      "player": "填入玩家名字",
+      "map": "填入地图",
+      "mode": "填入游戏模式",
+      "players": "填入在玩的人数"
     },
-    "fillsIn": "填入{{what}}",
     "unreachable": "无法连接到应用。",
     "title": "欢迎页",
     "saved": "已保存。玩家下次加入时就能看到。",
@@ -187,21 +186,6 @@
     "size": "{{size}} / {{max}} 字节。",
     "sizeTooLong": "{{size}} / {{max}} 字节。游戏会截断更长的页面，请删减一些，或者改成托管网页。",
     "previewTitle": "预览",
-    "styles": {
-      "builtin": "内置页面",
-      "builtinBlurb": "服务器、模式、地图和命令，加上你自己的留言",
-      "custom": "你自己的页面",
-      "customBlurb": "用 HTML 写，实时信息会自动填入",
-      "url": "网页",
-      "urlBlurb": "游戏的浏览器会打开你托管的页面，比如你的规则或 Discord"
-    },
-    "fields": {
-      "server": "服务器名称",
-      "player": "玩家名字",
-      "map": "地图",
-      "mode": "游戏模式",
-      "players": "在玩的人数"
-    },
     "sampleServer": "周五夜战"
   },
   "voice": {

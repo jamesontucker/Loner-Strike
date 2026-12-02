@@ -184,8 +184,11 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
             <p className="muted">{SETUP_ON_COMPUTER}</p>
           )}
           <div className="last">
-            {overdue ? t("notSetUp.stillNotOpen") : t("notSetUp.or")}
-            <button className="link inline" disabled={starting} aria-busy={starting} onClick={() => launch()}>{starting ? t("notSetUp.startingLower", { game }) : overdue ? t("notSetUp.startAgain") : t("notSetUp.startWithout", { game })}</button>.
+            {starting ? (
+              <button className="link inline" disabled aria-busy>{t("notSetUp.starting", { game })}</button>
+            ) : (
+              <Trans t={t} k={overdue ? "notSetUp.stillNotOpen" : "notSetUp.startWithout"} vars={{ game }} components={{ start: <button className="link inline" onClick={() => launch()} /> }} />
+            )}
           </div>
         </div>
       </div>

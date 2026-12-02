@@ -29,7 +29,7 @@
   "madeWithCommunity": "Zrobione w Loner-Strike: Community",
   "map": "Mapa",
   "maps": "Mapy",
-  "mapsDeleted": "Jej mapy zostaną skasowane.",
+  "mapsDeletedUnknown": "Jej mapy zostaną skasowane.",
   "mapsDeleted_one": "Jej mapa zostanie skasowana.",
   "mapsDeleted_few": "Jej mapy zostaną skasowane.",
   "mapsDeleted_many": "Jej mapy zostaną skasowane.",
@@ -151,12 +151,12 @@
     "sprites": {
       "name": "Efekty i sprite’y",
       "lower": "efekty i sprite’y",
-      "one": "Efekt / sprite"
+      "one": "Efekt lub sprite"
     },
     "gui": {
       "name": "HUD i menu",
       "lower": "HUD i menu",
-      "one": "HUD / menu"
+      "one": "HUD lub menu"
     },
     "textures": {
       "name": "Tekstury",

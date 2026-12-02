@@ -106,7 +106,7 @@
     "confirm": "Przełącz i zrestartuj",
     "done": "Przełączanie na tryb meczowy. Mapa wczyta się od nowa."
   },
-  "switchAskPlayers_one": "Przełączyć na tryb meczowy? Mapa zrestartuje się dla gracza, który na niej jest.",
+  "switchAskPlayers_one": "Przełączyć na tryb meczowy? Mapa zrestartuje się dla {{count}} gracza, który na niej jest.",
   "switchAskPlayers_few": "Przełączyć na tryb meczowy? Mapa zrestartuje się dla {{count}} graczy, którzy na niej są.",
   "switchAskPlayers_many": "Przełączyć na tryb meczowy? Mapa zrestartuje się dla {{count}} graczy, którzy na niej są.",
   "switchAskPlayers_other": "Przełączyć na tryb meczowy? Mapa zrestartuje się dla {{count}} gracza, który na niej jest.",

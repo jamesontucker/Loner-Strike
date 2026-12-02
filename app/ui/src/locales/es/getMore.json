@@ -29,7 +29,7 @@
   "madeWithCommunity": "Hecho con Loner-Strike: Community",
   "map": "Mapa",
   "maps": "Mapas",
-  "mapsDeleted": "Se borran sus mapas.",
+  "mapsDeletedUnknown": "Se borran sus mapas.",
   "mapsDeleted_one": "Se borra su mapa.",
   "mapsDeleted_other": "Se borran sus mapas.",
   "mapsDeleted_many": "Se borran sus mapas.",

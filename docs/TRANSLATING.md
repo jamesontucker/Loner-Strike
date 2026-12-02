@@ -10,6 +10,7 @@ places with text people read:
 | The Game Mode Studio's nodes | `app/ui/src/locales/<lang>/studio/nodes.json` | the same, keyed by node id |
 | Messages the app's backend sends the app | `app/ui/src/locales/<lang>/server.json` | the same |
 | In game: menus and chat from our plugins | `plugins/game/addons/amxmodx/data/lang/loner_<code>.txt` | AMX Mod X dictionary |
+| Mode settings on the Rules page | the in-game dictionary's `GMS_*` lines, copied to `locales/<lang>/modeSettings.json` | generated |
 | What bots say | `plugins/configs/gamemodes/botchat*.ini` | English only for now (see Bot chat) |
 
 What the work on the system left to convert, and the plumbing notes, are in
@@ -70,6 +71,22 @@ to your keyboards' labels: German `Strg`, `Umschalt`, `Alt`, `Entf`, `Eingabe`; 
 Mac the app shows the symbols (⌘ ⌥ ⇧ ⌃) in every language. Shortcuts the app builds
 (menus, tooltips, the shortcut lists) use these names by themselves; a key named inside a
 sentence of another text ("Ctrl+Z undoes") is part of that text: write it your way there.
+
+### Mode settings (the Rules page)
+
+The Game Mode Menu's settings (Bot chatter: Normal, Minimal, Radio, Off; Spawn protection;
+Welcome screen...) are shown in game and on the app's Rules page. They're translated once, in
+the game's dictionary: `GMS_<CVAR>` is a setting's name and `GMS_<CVAR>_V` its choices,
+separated by `|` (same number, same order as English). The English is gamemodes.sma's
+SETTINGS table, mirrored in `loner_en.txt`.
+
+`python3 scripts/i18n-game-to-app.py` copies them into the app as
+`locales/<lang>/modeSettings.json` (`{ "<cvar>": { "name", "options": { "0": ... } } }`), for
+each `loner_<amxx>.txt` whose code a locale's `_meta.json` names in `"amxx"`. Run it after
+changing a `GMS_*` line (`--check` fails when a file is out of date or `loner_en.txt` no
+longer matches the plugin's table). Don't edit modeSettings.json by hand, and don't copy it
+when adding a language: it's written from the game file. The Rules page shows each setting by
+its cvar from there, and the game's own text when a language has none.
 
 ### The Game Mode Studio's nodes
 

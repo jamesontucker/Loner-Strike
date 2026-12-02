@@ -10,7 +10,7 @@
   },
   "prefsNote": "Checking for updates when the app starts, keeping servers running when the app closes, and join and helper notifications. Not phone access, which game is picked, or folders: those belong to this computer.",
   "passwordsNote": "The console (RCON) password, the join password, the HLTV spectator password, Discord webhooks, the website status tunnel token, and passwords in settings files (rcon_password and sv_password in server.cfg, admins' passwords in users.ini). They're locked with the password you pick here, and asked for when restoring.",
-  "pluginCodeNote": "Compiled plugins (.amxx) run inside the server, and anyone could have made or changed this file. Only tick this if you made the backup yourself or trust whoever did. Left unticked, their source (.sma) still comes back, and you can build them again on the Mods page.",
+  "pluginCodeNote": "Compiled plugins (.amxx) run inside the server, and anyone could have made or changed this file. Only check this if you made the backup yourself or trust whoever did. Left unchecked, their source (.sma) still comes back, and you can build them again on the Mods page.",
   "unreachable": "Couldn't reach the app.",
   "included": "What's included",
   "whyPick": "Pick what to back up.",
