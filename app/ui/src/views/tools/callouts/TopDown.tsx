@@ -7,6 +7,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Area } from "./calloutsApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
 type View = { cx: number; cy: number; scale: number };
 type Drag = { kind: "box" | "pan" | "paint"; x0: number; y0: number; x1: number; y1: number; view: View; mode: "set" | "add" | "remove"; moved: boolean };
@@ -335,7 +337,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
         ref={canvas}
         style={{ width: size.w, height: size.h, cursor: drag?.kind === "pan" ? "grabbing" : tool === "pick" ? "default" : "crosshair" }}
         role="img"
-        aria-label="The bot nav seen from above, colored by place"
+        aria-label={tx("theBotNavSeenFrom")}
         onMouseDown={onDown}
         onMouseMove={onHover}
         onMouseLeave={() => (setHover(null), onHoverArea?.(null))}
@@ -344,14 +346,14 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       />
       {h && hover && (
         <div className="co-tip" style={{ left: Math.min(hover.x + 14, size.w - 180), top: hover.y + 14 }}>
-          {h.place || <span className="muted">No name</span>}
-          <span className="muted"> · area {h.id} · height {Math.round(h.z)}</span>
+          {h.place || <span className="muted">{tx("noName2")}</span>}
+          <span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: h.id, round: Math.round(h.z) }} /></span>
         </div>
       )}
       <div className="co-zoom">
-        <button className="btn small" onClick={() => zoom(1.3)} aria-label="Zoom in">+</button>
-        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label="Zoom out">−</button>
-        <button className="btn small" onClick={fit}>Fit</button>
+        <button className="btn small" onClick={() => zoom(1.3)} aria-label={tx("zoomIn")}>+</button>
+        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label={tx("zoomOut")}>−</button>
+        <button className="btn small" onClick={fit}>{tx("fit")}</button>
       </div>
     </div>
   );

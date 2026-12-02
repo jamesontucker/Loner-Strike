@@ -12,6 +12,8 @@ import { getJson, ON_THIS_COMPUTER } from "../../../api";
 import { useEffect } from "react";
 import { useNav } from "../../../store";
 import { useToast } from "../../../ui";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 export type Chip = { key: string; name: string; author: string; url: string; kind: string };
 export type CommunityLookup = { maps: Record<string, Chip>; modes: Record<string, Chip>; prefabs: Record<string, Chip>; pages: Record<string, Chip>; updates?: number; waiting?: number };
@@ -47,7 +49,7 @@ export function CommunityChip({ chip }: { chip?: Chip | null }) {
       title={`From Community: ${chip.name}${chip.author ? ` by ${chip.author}` : ""}. Opens its page.`}
       onClick={(e) => e.stopPropagation()}
     >
-      Community{chip.author ? ` · ${chip.author}` : ""}
+      <Trans t={tx} k="community" vars={{ v1: chip.author ? ` · ${chip.author}` : "" }} />
     </a>
   );
 }
@@ -60,7 +62,7 @@ export function CommunityLink({ kind, label, link, before }: { kind: string; lab
     <button
       type="button"
       className={link ? "link" : "btn small"}
-      title="Opens Tools > Community: things other Loner-Strike players made, ready to try in a click"
+      title={tx("opensToolsCommunityThingsOther")}
       onClick={() => {
         before?.();
         useNav.getState().go("tools", `community:browse:${kind}`);
@@ -83,7 +85,7 @@ export function useCommunityUpdateNotice(n: number) {
   useEffect(() => {
     if (n > told) {
       told = n;
-      toast(`${n} community update${n === 1 ? "" : "s"} ready: Tools > Community > Installed.`);
+      toast(tx("communityUpdateReadyToolsCommunity", { n, v2: n === 1 ? "" : "s" }));
     }
   }, [n, toast]);
 }
@@ -120,13 +122,13 @@ export function originText(o?: Origin | null): string {
   if (!o) return "";
   switch (o.kind) {
     case "mine":
-      return "Made by me";
+      return tx("madeByMe");
     case "community":
       return `Community${o.author ? ` · ${o.author}` : ""}`;
     case "remix":
       return `Remix of ${o.of || "a community mode"}${o.author ? ` by ${o.author}` : ""}`;
     case "file":
-      return "From a file";
+      return tx("fromAFile");
   }
 }
 
@@ -153,10 +155,10 @@ export function modeSource(id: string, lib: CommunityLookup | undefined, origins
   if (cm) return { kind: "community", label: `Community${cm.author ? ` · ${cm.author}` : ""}`, title: `From Community: ${cm.name}${cm.author ? ` by ${cm.author}` : ""}` };
   const o = origins?.modes[id];
   if (o?.kind === "community") return { kind: "community", label: originText(o), title: `From Community${o.name ? `: ${o.name}` : ""}` };
-  if (o?.kind === "remix") return { kind: "mine", label: "Made by you", title: originText(o) };
-  if (o?.kind === "mine") return { kind: "mine", label: "Made by you", title: "Made in Game Mode Studio" };
-  if (o?.kind === "file") return { kind: "added", label: "Added", title: "Added from a file" };
-  return { kind: "builtin", label: "Built-in", title: "Comes with Loner-Strike" };
+  if (o?.kind === "remix") return { kind: "mine", label: tx("madeByYou"), title: originText(o) };
+  if (o?.kind === "mine") return { kind: "mine", label: tx("madeByYou"), title: tx("madeInGameModeStudio") };
+  if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFromAFile") };
+  return { kind: "builtin", label: "Built-in", title: tx("comesWithLonerStrike") };
 }
 
 /** The source as a small tag (not a link: safe inside a card's button). */
@@ -177,7 +179,7 @@ export function SourceFilter({ kinds, value, onChange, label }: { kinds: SourceK
     <div className="chips src-filter" role="group" aria-label={label}>
       {(["all", ...have] as const).map((k) => (
         <button key={k} type="button" className="chip" aria-pressed={value === k} onClick={() => onChange(k)}>
-          {k === "all" ? "All" : SOURCE_LABEL[k]}
+          {k === "all" ? tx("all") : SOURCE_LABEL[k]}
         </button>
       ))}
     </div>

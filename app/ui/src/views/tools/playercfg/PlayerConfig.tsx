@@ -13,6 +13,8 @@ import { ACTIONS, ALL_ACTIONS, COLOURS, commandWords, keyFromCode, keyLabel, MOU
 import { CrosshairPreview, CrosshairSwatch, type Motion } from "./Crosshair";
 import { cfgStatus, previewCfg, removeCfg, restoreCfg, saveCfg, type Bind, type Choice, type GameCfg } from "./playercfgApi";
 import "./playercfg.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 
 const toHex = (c: string) =>
   "#" +
@@ -29,7 +31,7 @@ function NumberField({ value, onChange, min, max, step, label, unit }: { value: 
   return (
     <span className="pc-num">
       <input type="range" min={min} max={max} step={step} value={Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min} aria-label={label} onChange={(e) => onChange(e.target.value)} />
-      <input type="number" className="search pc-num-box" min={min} max={max} step={step} value={value} aria-label={`${label} (number)`} onChange={(e) => onChange(e.target.value)} />
+      <input type="number" className="search pc-num-box" min={min} max={max} step={step} value={value} aria-label={tx("number", { label })} onChange={(e) => onChange(e.target.value)} />
       {unit && <span className="muted">{unit}</span>}
     </span>
   );
@@ -75,11 +77,11 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
   }, [waiting, onPick]);
   return (
     <span className="pc-key">
-      <button ref={btn} type="button" className={`btn small pc-key-btn${waiting ? " waiting" : ""}`} aria-label={`${label}: ${value ? keyLabel(value) : "no key"}. Press to choose a key`} onClick={() => setWaiting((w) => !w)}>
-        {waiting ? "Press a key…" : value ? keyLabel(value) : "Choose a key"}
+      <button ref={btn} type="button" className={`btn small pc-key-btn${waiting ? " waiting" : ""}`} aria-label={tx("pressToChooseAKey", { label, v2: value ? keyLabel(value) : tx("noKey") })} onClick={() => setWaiting((w) => !w)}>
+        {waiting ? tx("pressAKey") : value ? keyLabel(value) : tx("chooseAKey")}
       </button>
       {value && !waiting && (
-        <button type="button" className="btn small ghost" aria-label={`Take the key off ${label}`} title="Take this key off" onClick={onClear}>
+        <button type="button" className="btn small ghost" aria-label={tx("takeTheKeyOff", { label })} title={tx("takeThisKeyOff")} onClick={onClear}>
           ×
         </button>
       )}
@@ -93,7 +95,7 @@ const TABS: [Tab, string][] = [
   ["keys", "Keys"],
   ["mouse", "Mouse"],
   ["network", "Network"],
-  ["video", "Video & HUD"],
+  ["video", tx("videoHud")],
 ];
 const TAB_KEY = "ls-tools-playercfg-tab";
 const firstTab = (): Tab => {
@@ -183,10 +185,10 @@ export default function PlayerConfig() {
     return () => clearTimeout(t);
   }, [motion]);
 
-  if (status.isPending) return <Loading text="Reading your game's settings…" />;
-  if (status.isError) return <LoadError text={errorText(status.error, "Couldn't read your settings.")} onRetry={() => status.refetch()} />;
+  if (status.isPending) return <Loading text={tx("readingYourGameSSettings")} />;
+  if (status.isError) return <LoadError text={errorText(status.error, tx("couldnTReadYourSettings"))} onRetry={() => status.refetch()} />;
   if (!game || !choice)
-    return <Empty title="No game found" text="Couldn't find Counter-Strike 1.6 or Condition Zero on this computer. Set up the game first, then come back to make your config." />;
+    return <Empty title={tx("noGameFound")} text={tx("couldnTFindCounterStrike")} />;
 
   const s = choice.settings;
   const set = (k: string, v: string) => setChoice((c) => (c ? { ...c, settings: { ...c.settings, [k]: v } } : c));
@@ -212,19 +214,19 @@ export default function PlayerConfig() {
   };
   const save = () => run("Saving…", async () => after(await saveCfg(game.game, choice), "Saved."));
   const takeOut = async () => {
-    if (!(await ask(`Take the builder's settings out of ${game.label}? Your own lines in userconfig.cfg stay, and a copy of the file is kept first.`, { ok: "Take out" }))) return;
-    await run("Taking out…", async () => after(await removeCfg(game.game), "Taken out."));
+    if (!(await ask(`Take the builder's settings out of ${game.label}? Your own lines in userconfig.cfg stay, and a copy of the file is kept first.`, { ok: tx("takeOut") }))) return;
+    await run("Taking out…", async () => after(await removeCfg(game.game), tx("takenOut")));
   };
   const putBack = async () => {
-    if (!(await ask(`Put back the userconfig.cfg you had before the last save in ${game.label}?`, { ok: "Put back" }))) return;
-    await run("Putting back…", async () => after(await restoreCfg(game.game), "Put back."));
+    if (!(await ask(`Put back the userconfig.cfg you had before the last save in ${game.label}?`, { ok: tx("putBack") }))) return;
+    await run("Putting back…", async () => after(await restoreCfg(game.game), tx("putBack2")));
   };
 
   const keyRow = (a: (typeof ALL_ACTIONS)[number]) => {
     const k = keyOf(a.id);
     const was = k ? game.binds[k] : undefined;
     const reserved = k ? RESERVED[k] : undefined;
-    const note = reserved ? `${keyLabel(k!)} opens ${reserved}: pick another key.` : was && !game.ours.binds.some((b) => b.key === k) ? `Replaces ${keyLabel(k!)}: ${commandWords(was)}.` : a.note;
+    const note = reserved ? tx("opensPickAnotherKey", { keyLabel: keyLabel(k!), reserved }) : was && !game.ours.binds.some((b) => b.key === k) ? tx("replaces", { keyLabel: keyLabel(k!), commandWords: commandWords(was) }) : a.note;
     return (
       <Row key={a.id} name={a.label} note={<span className={reserved ? "pc-warn" : undefined}>{note}</span>}>
         <KeyPick value={k} label={a.label} onPick={(key) => setKey(a.id, key)} onClear={() => setKey(a.id, null)} />
@@ -235,38 +237,38 @@ export default function PlayerConfig() {
   const tabBody: Record<Tab, JSX.Element> = {
     crosshair: (
       <Rows bare>
-        <Row name="Show the crosshair">
-          <Switch on={on("crosshair")} onChange={toggle("crosshair")} label="Show the crosshair" />
+        <Row name={tx("showTheCrosshair")}>
+          <Switch on={on("crosshair")} onChange={toggle("crosshair")} label={tx("showTheCrosshair")} />
         </Row>
-        <Row name="Color">
+        <Row name={tx("color")}>
           <span className="pc-swatches">
             {COLOURS.map(([name, c]) => (
               <button key={c} type="button" className="pc-swatch" style={{ background: toHex(c) }} aria-pressed={s.cl_crosshair_color === c} aria-label={name} title={name} onClick={() => set("cl_crosshair_color", c)} />
             ))}
             {/* any other color: a "+" box (the picked color shows in it), not another swatch */}
-            <label className="pc-custom" title="Custom…" data-on={!COLOURS.some(([, c]) => c === s.cl_crosshair_color) || undefined} style={COLOURS.some(([, c]) => c === s.cl_crosshair_color) ? undefined : { background: toHex(s.cl_crosshair_color) }}>
+            <label className="pc-custom" title={tx("custom")} data-on={!COLOURS.some(([, c]) => c === s.cl_crosshair_color) || undefined} style={COLOURS.some(([, c]) => c === s.cl_crosshair_color) ? undefined : { background: toHex(s.cl_crosshair_color) }}>
               <span aria-hidden="true">+</span>
-              <input type="color" value={toHex(s.cl_crosshair_color)} aria-label="Custom color" onChange={(e) => set("cl_crosshair_color", fromHex(e.target.value))} />
+              <input type="color" value={toHex(s.cl_crosshair_color)} aria-label={tx("customColor")} onChange={(e) => set("cl_crosshair_color", fromHex(e.target.value))} />
             </label>
           </span>
         </Row>
-        <Row name="Size" info="Auto picks by your screen size: the bigger the screen, the bigger the crosshair.">
-          <Segmented label="Size" values="auto small medium large" labels="Auto|Small|Medium|Large" current={s.cl_crosshair_size} onPick={(v) => set("cl_crosshair_size", v)} />
+        <Row name={tx("size")} info={tx("autoPicksByYourScreen")}>
+          <Segmented label={tx("size")} values="auto small medium large" labels="Auto|Small|Medium|Large" current={s.cl_crosshair_size} onPick={(v) => set("cl_crosshair_size", v)} />
         </Row>
-        <Row name="See-through" note="Blends into the picture. Off: solid, easier to see on bright walls">
+        <Row name="See-through" note={tx("blendsIntoThePictureOff")}>
           <Switch on={on("cl_crosshair_translucent")} onChange={toggle("cl_crosshair_translucent")} label="See-through" />
         </Row>
-        <Row name="Moves when you do" note="Opens up while you run, jump and shoot, showing how accurate you are">
-          <Switch on={on("cl_dynamiccrosshair")} onChange={toggle("cl_dynamiccrosshair")} label="Moves when you do" />
+        <Row name={tx("movesWhenYouDo")} note={tx("opensUpWhileYouRun")}>
+          <Switch on={on("cl_dynamiccrosshair")} onChange={toggle("cl_dynamiccrosshair")} label={tx("movesWhenYouDo")} />
         </Row>
-        <Row name="While watching others" note="Shows a crosshair when you spectate">
-          <Switch on={on("cl_observercrosshair")} onChange={toggle("cl_observercrosshair")} label="While watching others" />
+        <Row name={tx("whileWatchingOthers")} note={tx("showsACrosshairWhenYou")}>
+          <Switch on={on("cl_observercrosshair")} onChange={toggle("cl_observercrosshair")} label={tx("whileWatchingOthers")} />
         </Row>
       </Rows>
     ),
     keys: (
       <>
-        <p className="muted pc-hint">Press a key's button, then the key, mouse button or wheel. Esc stops. F3 and F4 stay Loner-Strike's menus.</p>
+        <p className="muted pc-hint">{tx("pressAKeySButton")}</p>
         {ACTIONS.map((g) => (
           <section key={g.title} className="pc-group">
             <h4>{g.title}</h4>
@@ -277,46 +279,46 @@ export default function PlayerConfig() {
     ),
     mouse: (
       <Rows bare>
-        <Row name="Sensitivity" info="How far the view turns for a move of the mouse. Most players sit between 1.5 and 4.">
-          <NumberField label="Sensitivity" value={s.sensitivity} min={0.1} max={10} step={0.05} onChange={(v) => set("sensitivity", v)} />
+        <Row name={tx("sensitivity")} info={tx("howFarTheViewTurns")}>
+          <NumberField label={tx("sensitivity")} value={s.sensitivity} min={0.1} max={10} step={0.05} onChange={(v) => set("sensitivity", v)} />
         </Row>
-        <Row name="Zoomed sensitivity" info="With a scope, the turn is this much of your usual sensitivity scaled to the zoom. 1 keeps it the same feel; the game's own is 1.2.">
-          <NumberField label="Zoomed sensitivity" value={s.zoom_sensitivity_ratio} min={0.1} max={3} step={0.05} onChange={(v) => set("zoom_sensitivity_ratio", v)} />
+        <Row name={tx("zoomedSensitivity")} info="With a scope, the turn is this much of your usual sensitivity scaled to the zoom. 1 keeps it the same feel; the game's own is 1.2.">
+          <NumberField label={tx("zoomedSensitivity")} value={s.zoom_sensitivity_ratio} min={0.1} max={3} step={0.05} onChange={(v) => set("zoom_sensitivity_ratio", v)} />
         </Row>
-        <Row name="Raw mouse input" note="Reads the mouse directly, without the system's acceleration">
-          <Switch on={on("m_rawinput")} onChange={toggle("m_rawinput")} label="Raw mouse input" />
+        <Row name={tx("rawMouseInput")} note={tx("readsTheMouseDirectlyWithout")}>
+          <Switch on={on("m_rawinput")} onChange={toggle("m_rawinput")} label={tx("rawMouseInput")} />
         </Row>
-        <Row name="Smooth the mouse" note="Averages movement over two frames. Feels floaty; most leave it off">
-          <Switch on={on("m_filter")} onChange={toggle("m_filter")} label="Smooth the mouse" />
+        <Row name={tx("smoothTheMouse")} note="Averages movement over two frames. Feels floaty; most leave it off">
+          <Switch on={on("m_filter")} onChange={toggle("m_filter")} label={tx("smoothTheMouse")} />
         </Row>
       </Rows>
     ),
     network: (
       <>
-        <div className="pc-net-cards" role="group" aria-label="Your connection">
+        <div className="pc-net-cards" role="group" aria-label={tx("yourConnection")}>
           {NET.map((n) => (
             <button key={n.id} type="button" className={`pc-card small${netOn === n.id ? " on" : ""}`} aria-pressed={netOn === n.id} onClick={() => setMany(n.values)}>
               <strong>{n.label}</strong>
               <span className="muted">
-                {n.values.rate} rate · {n.values.cl_updaterate}/s
+                <Trans t={tx} k="rateS" vars={{ rate: n.values.rate, cl_updaterate: n.values.cl_updaterate }} />
               </span>
             </button>
           ))}
         </div>
         <p className="muted pc-hint">How much the game sends and asks for each second. On your own game or a LAN it hardly matters; on internet servers, faster settings feel sharper if your connection keeps up.</p>
-        <h4>Each setting</h4>
+        <h4>{tx("eachSetting")}</h4>
         <Rows bare>
-          <Row name="Rate" note="Bytes a second the server may send you">
-            <NumberField label="Rate" value={s.rate} min={2500} max={100000} step={500} onChange={(v) => set("rate", v)} />
+          <Row name={tx("rate")} note={tx("bytesASecondTheServer")}>
+            <NumberField label={tx("rate")} value={s.rate} min={2500} max={100000} step={500} onChange={(v) => set("rate", v)} />
           </Row>
-          <Row name="Updates a second" note="cl_updaterate: how often the server sends the world">
-            <NumberField label="Updates a second" value={s.cl_updaterate} min={10} max={128} step={1} onChange={(v) => set("cl_updaterate", v)} />
+          <Row name={tx("updatesASecond")} note={tx("clUpdaterateHowOftenThe")}>
+            <NumberField label={tx("updatesASecond")} value={s.cl_updaterate} min={10} max={128} step={1} onChange={(v) => set("cl_updaterate", v)} />
           </Row>
-          <Row name="Commands a second" note="cl_cmdrate: how often you send your moves">
-            <NumberField label="Commands a second" value={s.cl_cmdrate} min={10} max={128} step={1} onChange={(v) => set("cl_cmdrate", v)} />
+          <Row name={tx("commandsASecond")} note={tx("clCmdrateHowOftenYou")}>
+            <NumberField label={tx("commandsASecond")} value={s.cl_cmdrate} min={10} max={128} step={1} onChange={(v) => set("cl_cmdrate", v)} />
           </Row>
-          <Row name="Smoothing" info="ex_interp: how far behind the game draws others, to smooth their movement. The game never uses less than one update (0.01 at 100 updates a second).">
-            <NumberField label="Smoothing" value={s.ex_interp} min={0} max={0.1} step={0.01} unit="s" onChange={(v) => set("ex_interp", v)} />
+          <Row name={tx("smoothing")} info={tx("exInterpHowFarBehind")}>
+            <NumberField label={tx("smoothing")} value={s.ex_interp} min={0} max={0.1} step={0.01} unit="s" onChange={(v) => set("ex_interp", v)} />
           </Row>
         </Rows>
       </>
@@ -324,44 +326,44 @@ export default function PlayerConfig() {
     video: (
       <>
         <Rows bare>
-          <Row name="Frame rate limit" info="The most frames a second the game draws (fps_max). 100 is the classic; 101 lets the game hold 100.">
-            <NumberField label="Frame rate limit" value={s.fps_max} min={30} max={1000} step={1} unit="fps" onChange={(v) => set("fps_max", v)} />
+          <Row name={tx("frameRateLimit")} info="The most frames a second the game draws (fps_max). 100 is the classic; 101 lets the game hold 100.">
+            <NumberField label={tx("frameRateLimit")} value={s.fps_max} min={30} max={1000} step={1} unit="fps" onChange={(v) => set("fps_max", v)} />
           </Row>
-          <Row name="Show frames a second">
-            <Switch on={on("cl_showfps")} onChange={toggle("cl_showfps")} label="Show frames a second" />
+          <Row name={tx("showFramesASecond")}>
+            <Switch on={on("cl_showfps")} onChange={toggle("cl_showfps")} label={tx("showFramesASecond")} />
           </Row>
-          <Row name="Net graph" info="Ping, frame rate and loss at the bottom of the screen. 1 is the short one, 3 the most detail.">
-            <Segmented label="Net graph" values="0 1 2 3" labels="Off|1|2|3" current={s.net_graph} onPick={(v) => set("net_graph", v)} />
+          <Row name={tx("netGraph")} info={tx("pingFrameRateAndLoss")}>
+            <Segmented label={tx("netGraph")} values="0 1 2 3" labels="Off|1|2|3" current={s.net_graph} onPick={(v) => set("net_graph", v)} />
           </Row>
-          <Row name="Fast weapon switch" note="Number keys and the wheel switch at once, without the menu">
-            <Switch on={on("hud_fastswitch")} onChange={toggle("hud_fastswitch")} label="Fast weapon switch" />
+          <Row name={tx("fastWeaponSwitch")} note={tx("numberKeysAndTheWheel")}>
+            <Switch on={on("hud_fastswitch")} onChange={toggle("hud_fastswitch")} label={tx("fastWeaponSwitch")} />
           </Row>
-          <Row name="Switch to better weapons you pick up">
-            <Switch on={on("_cl_autowepswitch")} onChange={toggle("_cl_autowepswitch")} label="Switch to better weapons you pick up" />
+          <Row name={tx("switchToBetterWeaponsYou")}>
+            <Switch on={on("_cl_autowepswitch")} onChange={toggle("_cl_autowepswitch")} label={tx("switchToBetterWeaponsYou")} />
           </Row>
-          <Row name="Names in the middle" note="Shows who you aim at in the middle of the screen instead of the corner">
-            <Switch on={on("hud_centerid")} onChange={toggle("hud_centerid")} label="Names in the middle" />
+          <Row name={tx("namesInTheMiddle")} note={tx("showsWhoYouAimAt")}>
+            <Switch on={on("hud_centerid")} onChange={toggle("hud_centerid")} label={tx("namesInTheMiddle")} />
           </Row>
-          <Row name="Gun in the right hand">
-            <Switch on={on("cl_righthand")} onChange={toggle("cl_righthand")} label="Gun in the right hand" />
+          <Row name={tx("gunInTheRightHand")}>
+            <Switch on={on("cl_righthand")} onChange={toggle("cl_righthand")} label={tx("gunInTheRightHand")} />
           </Row>
-          <Row name="Solid radar" note="A solid radar instead of a see-through one">
-            <Switch on={on("cl_radartype")} onChange={toggle("cl_radartype")} label="Solid radar" />
+          <Row name={tx("solidRadar")} note={tx("aSolidRadarInsteadOf")}>
+            <Switch on={on("cl_radartype")} onChange={toggle("cl_radartype")} label={tx("solidRadar")} />
           </Row>
-          <Row name="Same model for everyone" note="One player model per team: easier to tell sides apart, a little faster">
-            <Switch on={on("cl_minmodels")} onChange={toggle("cl_minmodels")} label="Same model for everyone" />
+          <Row name={tx("sameModelForEveryone")} note={tx("onePlayerModelPerTeam")}>
+            <Switch on={on("cl_minmodels")} onChange={toggle("cl_minmodels")} label={tx("sameModelForEveryone")} />
           </Row>
         </Rows>
-        <h4>Sound and voice</h4>
+        <h4>{tx("soundAndVoice")}</h4>
         <Rows bare>
-          <Row name="Game volume">
-            <NumberField label="Game volume" value={s.volume} min={0} max={1} step={0.05} onChange={(v) => set("volume", v)} />
+          <Row name={tx("gameVolume")}>
+            <NumberField label={tx("gameVolume")} value={s.volume} min={0} max={1} step={0.05} onChange={(v) => set("volume", v)} />
           </Row>
-          <Row name="Voice chat" note="Hear other players' microphones">
-            <Switch on={on("voice_enable")} onChange={toggle("voice_enable")} label="Voice chat" />
+          <Row name={tx("voiceChat")} note={tx("hearOtherPlayersMicrophones")}>
+            <Switch on={on("voice_enable")} onChange={toggle("voice_enable")} label={tx("voiceChat")} />
           </Row>
-          <Row name="Voice volume">
-            <NumberField label="Voice volume" value={s.voice_scale} min={0} max={2} step={0.05} onChange={(v) => set("voice_scale", v)} />
+          <Row name={tx("voiceVolume")}>
+            <NumberField label={tx("voiceVolume")} value={s.voice_scale} min={0} max={2} step={0.05} onChange={(v) => set("voice_scale", v)} />
           </Row>
         </Rows>
       </>
@@ -371,17 +373,17 @@ export default function PlayerConfig() {
   return (
     <div className="pc tl-page">
       {status.data?.running && <Banner>The game is open. It reads these settings when it starts, so restart it after saving (or type exec userconfig.cfg in its console).</Banner>}
-      {game.overridden.length > 0 && <Banner>A line of your own after the builder's in userconfig.cfg sets {game.overridden.join(", ")} again, so yours wins there.</Banner>}
+      {game.overridden.length > 0 && <Banner><Trans t={tx} k="aLineOfYourOwn" vars={{ join: game.overridden.join(", ") }} /></Banner>}
 
       <div className="pc-layout">
         <aside className="pc-side">
-          <section className="panel pc-stage" aria-label="Your crosshair">
+          <section className="panel pc-stage" aria-label={tx("yourCrosshair")}>
             <div className="pc-stage-head">
-              <h3>Your crosshair</h3>
-              <Info text="Drawn pixel for pixel at the screen size picked, as the game draws it with a rifle. The bright patch shows how a see-through crosshair fades on light walls." />
+              <h3>{tx("yourCrosshair")}</h3>
+              <Info text={tx("drawnPixelForPixelAt")} />
               {games.length > 1 && (
                 <span className="pc-game">
-                  <Segmented label="Game" values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : "CS 1.6"))} current={game.game} onPick={(v) => (dirty ? ask("Switch game? Changes you haven't saved are dropped.", { ok: "Switch" }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
+                  <Segmented label={tx("game")} values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : tx("cs16")))} current={game.game} onPick={(v) => (dirty ? ask(tx("switchGameChangesYouHaven"), { ok: "Switch" }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
                 </span>
               )}
             </div>
@@ -389,25 +391,25 @@ export default function PlayerConfig() {
               <CrosshairPreview colour={s.cl_crosshair_color} size={s.cl_crosshair_size} translucent={on("cl_crosshair_translucent")} dynamic={on("cl_dynamiccrosshair")} show={on("crosshair")} motion={motion} width={Number(res)} zoom={zoom} />
             </div>
             <div className="pc-stage-bar">
-              <Segmented label="What you're doing" values="still run jump shoot" labels="Standing|Running|Jumping|Shooting" current={motion} onPick={(v) => setMotion(v as Motion)} />
+              <Segmented label={tx("whatYouReDoing")} values="still run jump shoot" labels="Standing|Running|Jumping|Shooting" current={motion} onPick={(v) => setMotion(v as Motion)} />
               <span className="pc-stage-bar-row">
                 {/* named, so the numbers mean something (QA4-T2 UX-L2) */}
                 <span className="pc-labelled">
-                  <span className="muted">Screen</span>
-                  <Segmented label="Screen size" values="800 1024 1920" labels="800|1024|1920" current={res} onPick={setRes} />
+                  <span className="muted">{tx("screen")}</span>
+                  <Segmented label={tx("screenSize")} values="800 1024 1920" labels="800|1024|1920" current={res} onPick={setRes} />
                 </span>
                 <span className="pc-labelled">
-                  <span className="muted">Zoom</span>
-                  <Segmented label="Zoom" values="1 2" labels="1×|2×" current={String(zoom)} onPick={(v) => setZoom(Number(v))} />
+                  <span className="muted">{tx("zoom")}</span>
+                  <Segmented label={tx("zoom")} values="1 2" labels="1×|2×" current={String(zoom)} onPick={(v) => setZoom(Number(v))} />
                 </span>
               </span>
             </div>
           </section>
 
-          <section className="panel pc-presets-panel" aria-label="Presets">
+          <section className="panel pc-presets-panel" aria-label={tx("presets")}>
             <div className="pc-stage-head">
-              <h3>Presets</h3>
-              <Info text="A preset sets the crosshair, connection and weapon switch. Your keys, sensitivity and sound stay as they are." />
+              <h3>{tx("presets")}</h3>
+              <Info text={tx("aPresetSetsTheCrosshair")} />
             </div>
             <div className="pc-presets">
               {PRESETS.map((p) => (
@@ -422,7 +424,7 @@ export default function PlayerConfig() {
         </aside>
 
         <div className="pc-main">
-          <div className="pc-tabs" role="tablist" aria-label="Settings">
+          <div className="pc-tabs" role="tablist" aria-label={tx("settings")}>
             {TABS.map(([id, label]) => (
               <button key={id} type="button" role="tab" id={`pc-tab-${id}`} aria-selected={tab === id} aria-controls="pc-tabpanel" tabIndex={tab === id ? 0 : -1} className="pc-tab" onClick={() => pickTab(id)} onKeyDown={tabKeys}>
                 {label}
@@ -436,14 +438,14 @@ export default function PlayerConfig() {
       </div>
 
       {showLines && (
-        <Sheet label="What gets saved" onClose={() => setShowLines(false)}>
-          <h2>What gets saved</h2>
-          <p className="muted">The lines Loner-Strike puts in {game.label}'s userconfig.cfg. Only settings that differ from the game's own go in.</p>
-          {lines === null ? <Loading text="Working it out…" /> : lines.length === 0 ? <p className="muted">Nothing: everything is as the game has it.</p> : <pre className="pc-lines">{lines.join("\n")}</pre>}
+        <Sheet label={tx("whatGetsSaved")} onClose={() => setShowLines(false)}>
+          <h2>{tx("whatGetsSaved")}</h2>
+          <p className="muted"><Trans t={tx} k="theLinesLonerStrikePuts" vars={{ label: game.label }} /></p>
+          {lines === null ? <Loading text={tx("workingItOut")} /> : lines.length === 0 ? <p className="muted">{tx("nothingEverythingIsAsThe")}</p> : <pre className="pc-lines">{lines.join("\n")}</pre>}
           <div className="row">
             <span className="push" />
             <button className="btn" onClick={() => setShowLines(false)}>
-              Close
+              {tx("close")}
             </button>
           </div>
         </Sheet>
@@ -458,9 +460,9 @@ export default function PlayerConfig() {
         save={{ onClick: save }}
         undo={() => setChoice(start)}
         more={[
-          { label: "Show what gets saved", onClick: () => setShowLines(true) },
-          { label: "Put back the previous file", busyLabel: "Putting back…", onClick: putBack, hidden: !game.canRestore },
-          { label: "Take out Loner-Strike's lines", busyLabel: "Taking out…", onClick: takeOut, hidden: !game.hasBlock, note: "Your own lines in userconfig.cfg stay" },
+          { label: tx("showWhatGetsSaved"), onClick: () => setShowLines(true) },
+          { label: tx("putBackThePreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !game.canRestore },
+          { label: tx("takeOutLonerStrikeS"), busyLabel: tx("takingOut"), onClick: takeOut, hidden: !game.hasBlock, note: "Your own lines in userconfig.cfg stay" },
         ]}
         reset={{ tool: "playercfg" }}
       >

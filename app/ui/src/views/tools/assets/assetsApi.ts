@@ -5,6 +5,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { get as json, getBytes, post } from "../common/api";
 import { readLsmb } from "../viewer/bundle";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 export type WadInfo = { folder: string; name: string; size: number; textures?: number; custom: boolean; stock: boolean; error?: string };
 export type WadTexture = { name: string; width: number; height: number; kind: "texture" | "decal" };
@@ -114,7 +116,7 @@ export async function getModel(m: { folder: string; path: string }, signal?: Abo
 export type Animation = { fps: number; frames: number; bones: number; loop: boolean; data: Float32Array };
 
 export async function getAnimation(m: { folder: string; path: string }, seq: number, signal?: AbortSignal): Promise<Animation> {
-  const msg = "That animation couldn't be read.";
+  const msg = tx("thatAnimationCouldnTBe");
   const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model/anim?${modelQuery(m)}&seq=${seq}`, signal), msg);
   const data = get("frames");
   const frames = Number(h.frames) || 0, bones = Number(h.bones) || 0;

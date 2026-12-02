@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 import { getAnimation, getModel, type Animation, type ModelBundle } from "../assets/assetsApi";
 import { ModelView } from "../assets/ModelView";
 import type { ModelLook, Vec3 } from "./creaturesApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const MOVES = ["Idle", "Walk", "Run", "Attack", "Flinch", "Die"];
 /** the brain's renderamt for a glow shell (creature.cpp Setup) */
@@ -31,7 +33,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
     setError(null);
     getModel(item, ac.signal).then(
       (b) => !ac.signal.aborted && setShown({ key, item, bundle: b }),
-      () => !ac.signal.aborted && setError("Couldn't read this model."),
+      () => !ac.signal.aborted && setError(tx("couldnTReadThisModel")),
     );
     return () => ac.abort();
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -82,26 +84,26 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
         ) : null}
         {(!current || waiting) && (
           <p className={`muted cs-preview-wait${shown ? " over" : ""}`}>
-            <span className="spinner" aria-hidden="true" /> Opening the model…
+            <span className="spinner" aria-hidden="true" /> {tx("openingTheModel")}
           </p>
         )}
       </div>
-      <div className="cs-moves" role="group" aria-label="Play">
+      <div className="cs-moves" role="group" aria-label={tx("play")}>
         {MOVES.map((m, i) => {
           const p = look.picks?.[i];
           const none = p?.seq == null;
           return (
-            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? "This model has nothing the game would play for this" : i === 2 && look.noRun ? "No run of its own: plays its walk faster" : `Plays ${look.sequences?.[p!.seq!]?.name}`} onClick={() => setMove(i)}>
+            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("thisModelHasNothingThe") : i === 2 && look.noRun ? tx("noRunOfItsOwn") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
               {m}
             </button>
           );
         })}
       </div>
       <p className="cs-note">
-        {seqName ? <>Playing “{seqName}”{runIsWalk ? ", sped up: this model has no run of its own" : look.picks?.[move]?.how === "activity" ? " (picked by what it's for)" : look.picks?.[move]?.how === "player" ? " (a player-model name)" : ""}.</> : "Nothing to play for this."}
-        {look.noRun && move !== 2 && " No run animation: it runs by playing its walk faster."}
-        {color && (on(glow) ? " Tinted as in the game." : " Tinted: the stand-in model plays it.")}
-        {scale !== 1 && ` Drawn at ${scale}×.`}
+        {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, v2: runIsWalk ? tx("spedUpThisModelHas") : look.picks?.[move]?.how === "activity" ? tx("pickedByWhatItS") : look.picks?.[move]?.how === "player" ? tx("aPlayerModelName") : "" }} /></> : tx("nothingToPlayForThis")}
+        {look.noRun && move !== 2 && tx("noRunAnimationItRuns")}
+        {color && (on(glow) ? tx("tintedAsInTheGame") : tx("tintedTheStandInModel"))}
+        {scale !== 1 && tx("drawnAt", { scale })}
       </p>
     </div>
   );

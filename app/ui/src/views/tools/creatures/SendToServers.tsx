@@ -7,6 +7,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { BusyButton, Sheet, useToast } from "../../../ui";
 import { addToServerModes, creatureServers, sendCreatures, type SendResult, type ServerCreatures } from "./creaturesApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const STATE_WORDS: Record<string, string> = {
   current: "Up to date",
@@ -33,7 +35,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
       const r = modes ? await addToServerModes(ids, modes, add) : await sendCreatures(ids, add, remove);
       if (r.error) return toast(r.error, true);
       setSummary(r);
-      toast(r.message || "Sent.", !r.ok);
+      toast(r.message || tx("sent"), !r.ok);
       await qc.invalidateQueries({ queryKey: ["tools", "creatures", "servers"] });
     } finally {
       setBusy(null);
@@ -43,39 +45,39 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
   const unlisted = (srv: ServerCreatures | undefined, names: string[]) => (srv?.limits ?? []).filter((m) => names.some((n) => !m.types.includes(n)));
   const lsNote = (id: string, sentNames: string[]) => {
     const modes = unlisted(servers.find((x) => x.id === id), sentNames);
-    return modes.length ? `${modes.map((m) => m.name).join(", ")} only load the types they list: add ${sentNames.join(", ")} (below)` : "";
+    return modes.length ? tx("onlyLoadTheTypesThey", { join: modes.map((m) => m.name).join(", "), join2: sentNames.join(", ") }) : "";
   };
-  const sending = `Sending to ${picked.length} server${picked.length === 1 ? "" : "s"}…`;
+  const sending = tx("sendingToServer", { count: picked.length, v2: picked.length === 1 ? "" : "s" });
 
   return (
-    <Sheet className="sheet wide cs-send" label="Send my creatures to…" onClose={busy ? undefined : onClose}>
+    <Sheet className="sheet wide cs-send" label={tx("sendMyCreaturesTo")} onClose={busy ? undefined : onClose}>
       <div className="sheet-body">
-        <h2>Send my creatures to…</h2>
-        <p className="muted">Your types go to your servers with their models and sounds. A server's own types are never changed. Servers use them from their next map.</p>
+        <h2>{tx("sendMyCreaturesTo")}</h2>
+        <p className="muted">{tx("yourTypesGoToYour")}</p>
         {q.isPending ? (
           <p className="muted">
-            <span className="spinner" aria-hidden="true" /> Looking at your servers…
+            <span className="spinner" aria-hidden="true" /> {tx("lookingAtYourServers")}
           </p>
         ) : q.data?.error ? (
           <p className="cs-error">{q.data.error}</p>
         ) : servers.length === 0 ? (
-          <p className="muted">You have no servers yet. Make one on the Servers page.</p>
+          <p className="muted">{tx("youHaveNoServersYet")}</p>
         ) : (
           <div className="cs-send-grid">
             <fieldset>
-              <legend>Servers</legend>
+              <legend>{tx("servers")}</legend>
               {servers.map((s) => (
                 <label key={s.id} className="tl-check">
                   <input type="checkbox" checked={picked.includes(s.id)} onChange={() => setPicked(toggle(picked, s.id))} /> {s.name}
-                  {s.remote && <span className="muted"> (another computer: uploaded)</span>}
-                  {!s.sameGame && <span className="muted"> ({s.game === "czero" ? "Condition Zero" : "CS 1.6"})</span>}
+                  {s.remote && <span className="muted"> {tx("anotherComputerUploaded")}</span>}
+                  {!s.sameGame && <span className="muted"> ({s.game === "czero" ? tx("conditionZero") : tx("cs16")})</span>}
                 </label>
               ))}
             </fieldset>
             <fieldset>
-              <legend>Your types</legend>
+              <legend>{tx("yourTypes")}</legend>
               {own.length === 0 ? (
-                <p className="muted">Make a type of your own first (New from a template).</p>
+                <p className="muted">{tx("makeATypeOfYour2")}</p>
               ) : (
                 own.map((n) => (
                   <label key={n} className="tl-check">
@@ -87,13 +89,13 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
           </div>
         )}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !types.length} label="Send" busyLabel={sending} onClick={() => void run("send", picked, types, [])} />
+          <BusyButton className="btn primary" busy={busy === "send"} disabled={!!busy || !picked.length || !types.length} label={tx("send")} busyLabel={sending} onClick={() => void run("send", picked, types, [])} />
           <button type="button" className="btn" disabled={!!busy} onClick={onClose}>
-            Close
+            {tx("close")}
           </button>
         </div>
         {summary && (
-          <ul className="cs-send-summary" aria-label="What was sent">
+          <ul className="cs-send-summary" aria-label={tx("whatWasSent")}>
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
@@ -102,12 +104,12 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
             ))}
           </ul>
         )}
-        {servers.length > 0 && <h3 className="cs-send-h">What's on each server</h3>}
+        {servers.length > 0 && <h3 className="cs-send-h">{tx("whatSOnEachServer")}</h3>}
         {servers.map((s: ServerCreatures) => (
-          <section key={s.id} className="cs-send-server" aria-label={`On ${s.name}`}>
+          <section key={s.id} className="cs-send-server" aria-label={tx("on", { name: s.name })}>
             <h4>{s.name}</h4>
             {s.types.length === 0 ? (
-              <p className="muted">None of your types.</p>
+              <p className="muted">{tx("noneOfYourTypes")}</p>
             ) : (
               <ul>
                 {s.types.map((t) => (
@@ -115,14 +117,14 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                     <span className="cs-send-name">{t.name}</span>
                     <span className={`cs-tag cs-send-${t.state}`}>{STATE_WORDS[t.state] ?? t.state}</span>
                     {t.state === "changed" && (
-                      <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label="Update" busyLabel="Updating…" onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
+                      <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={tx("update")} busyLabel={tx("updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
                     {t.state === "missing" && (
-                      <BusyButton className="btn small" busy={busy === `add:${s.id}:${t.name}`} disabled={!!busy} label="Add" busyLabel="Adding…" onClick={() => void run(`add:${s.id}:${t.name}`, [s.id], [t.name], [])} />
+                      <BusyButton className="btn small" busy={busy === `add:${s.id}:${t.name}`} disabled={!!busy} label={tx("add2")} busyLabel={tx("adding")} onClick={() => void run(`add:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
-                    {(s.limits?.length ?? 0) > 0 && (t.state === "current" || t.state === "changed") && s.limits!.every((m) => m.types.includes(t.name)) && <span className="cs-tag">In their lists</span>}
+                    {(s.limits?.length ?? 0) > 0 && (t.state === "current" || t.state === "changed") && s.limits!.every((m) => m.types.includes(t.name)) && <span className="cs-tag">{tx("inTheirLists")}</span>}
                     {(t.state === "current" || t.state === "changed" || t.state === "gone") && (
-                      <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label="Remove" busyLabel="Removing…" onClick={() => void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name])} />
+                      <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label={tx("remove")} busyLabel={tx("removing")} onClick={() => void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name])} />
                     )}
                   </li>
                 ))}
@@ -137,14 +139,14 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
               return (
                 <div className="cs-send-waves" role="note">
                   <p>
-                    These modes on {s.name} only load the creature types they list: {modes.map((m) => m.name).join(", ")}. Add {names.join(", ")} to their lists to use {names.length === 1 ? "it" : "them"} there.
+                    <Trans t={tx} k="theseModesOnOnlyLoad" vars={{ name: s.name, join: modes.map((m) => m.name).join(", "), join2: names.join(", "), v4: names.length === 1 ? "it" : "them" }} />
                   </p>
                   <div className="row">
                     {modes.map((m) => (
-                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={`Add to ${m.name}'s creatures`} busyLabel="Adding…" onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
+                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={tx("addToSCreatures", { name: m.name })} busyLabel={tx("adding")} onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
                     ))}
                     {modes.length > 1 && (
-                      <BusyButton className="btn small" busy={busy === `modes:${s.id}`} disabled={!!busy} label="Add to all of them" busyLabel="Adding…" onClick={() => void run(`modes:${s.id}`, [s.id], names, [], [])} />
+                      <BusyButton className="btn small" busy={busy === `modes:${s.id}`} disabled={!!busy} label={tx("addToAllOfThem")} busyLabel={tx("adding")} onClick={() => void run(`modes:${s.id}`, [s.id], names, [], [])} />
                     )}
                   </div>
                 </div>

@@ -6,6 +6,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Sheet } from "../../../ui";
 import { docsUrl, GUIDES } from "./docs";
 import type { Word, Words } from "./pluginsApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 const OWN_DOCS: { id: string; title: string; what: string; load: () => Promise<{ default: string }> }[] = [
   { id: "loner", title: "loner.inc: Loner-Strike's helpers", what: "Modes for the Game Mode Menu, shared HUD slots, weapons with ammo, timers, bot orders.", load: () => import("../../../../../../docs/LONER-INC.md?raw") },
@@ -45,22 +47,22 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
     try {
       setReading({ title: d.title, text: (await d.load()).default });
     } catch {
-      setReading({ title: d.title, text: "This document couldn't be loaded." });
+      setReading({ title: d.title, text: tx("thisDocumentCouldnTBe") });
     }
   };
   return (
     <div className="ps-help">
-      <section className="ps-help-search" aria-label="Search the docs">
+      <section className="ps-help-search" aria-label={tx("searchTheDocs")}>
         <input
           type="search"
           className="ps-help-box"
-          placeholder={words ? `Search ${words.symbols.length.toLocaleString()} functions, forwards and constants (e.g. "user health")` : "Reading the include files…"}
+          placeholder={words ? tx("searchFunctionsForwardsAndConstants", { toLocaleString: words.symbols.length.toLocaleString() }) : tx("readingTheIncludeFiles")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search the docs"
+          aria-label={tx("searchTheDocs")}
           spellCheck={false}
         />
-        {query.trim() && found.length === 0 && <p className="muted">Nothing called that. Try fewer words, or part of a name.</p>}
+        {query.trim() && found.length === 0 && <p className="muted">{tx("nothingCalledThatTryFewer")}</p>}
         <ul className="ps-help-hits">
           {found.map((s) => {
             const open = picked === `${s.file}:${s.name}`;
@@ -77,27 +79,27 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
                 {open && (
                   <div className="ps-help-doc">
                     <pre>{s.detail}</pre>
-                    {s.deprecated !== undefined && <p className="ps-help-dep">Deprecated. {s.deprecated}</p>}
+                    {s.deprecated !== undefined && <p className="ps-help-dep"><Trans t={tx} k="deprecated" vars={{ deprecated: s.deprecated }} /></p>}
                     {s.doc && <p>{s.doc}</p>}
                     {s.params.some((p) => p.doc) && (
                       <dl>
                         {s.params.map((p) => (
                           <div key={p.name}>
                             <dt><code>{p.name}</code></dt>
-                            <dd>{p.doc || <span className="muted">(no description)</span>}</dd>
+                            <dd>{p.doc || <span className="muted">{tx("noDescription")}</span>}</dd>
                           </div>
                         ))}
                       </dl>
                     )}
-                    {s.returns && <p><strong>Returns</strong> {s.returns}</p>}
+                    {s.returns && <p><strong>{tx("returns")}</strong> {s.returns}</p>}
                     {(s.notes ?? []).map((n, i) => (
-                      <p key={i} className="muted">Note: {n}</p>
+                      <p key={i} className="muted"><Trans t={tx} k="note" vars={{ n }} /></p>
                     ))}
-                    {s.error && <p className="muted">Errors: {s.error}</p>}
+                    {s.error && <p className="muted"><Trans t={tx} k="errors" vars={{ error: s.error }} /></p>}
                     <div className="row">
-                      <button className="btn small" onClick={() => onInsert(s)}>Put it in my code</button>
-                      <button className="btn small" onClick={() => onOpen(s)}>Open {s.file.split("/").pop()} at it</button>
-                      {url && <a className="btn small" href={url} target="_blank" rel="noreferrer">AMX Mod X docs ↗</a>}
+                      <button className="btn small" onClick={() => onInsert(s)}>{tx("putItInMyCode")}</button>
+                      <button className="btn small" onClick={() => onOpen(s)}><Trans t={tx} k="openAtIt" vars={{ pop: s.file.split("/").pop() }} /></button>
+                      {url && <a className="btn small" href={url} target="_blank" rel="noreferrer">{tx("amxModXDocs")}</a>}
                     </div>
                   </div>
                 )}
@@ -107,13 +109,12 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
         </ul>
         {words && (
           <p className="muted small-note">
-            From {words.files ?? "your"} include files in your game, loner.inc and ls_components.inc.
-            {words.empty?.length ? ` (${words.empty.join(", ")}: nothing in ${words.empty.length === 1 ? "it" : "them"} to list.)` : ""}
+            <Trans t={tx} k="fromIncludeFilesInYour" vars={{ v1: words.files ?? "your", v2: words.empty?.length ? tx("nothingInToList", { join: words.empty.join(", "), v2: words.empty.length === 1 ? "it" : "them" }) : "" }} />
           </p>
         )}
       </section>
-      <section className="ps-help-guides" aria-label="Guides">
-        <h4>Loner-Strike's docs</h4>
+      <section className="ps-help-guides" aria-label={tx("guides")}>
+        <h4>{tx("lonerStrikeSDocs")}</h4>
         <ul>
           {OWN_DOCS.map((d) => (
             <li key={d.id}>
@@ -122,7 +123,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
             </li>
           ))}
         </ul>
-        <h4>Guides on the web</h4>
+        <h4>{tx("guidesOnTheWeb")}</h4>
         <ul>
           {GUIDES.map((g) => (
             <li key={g.url}>
@@ -137,7 +138,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
           <div className="sheet-body">
             <Markdown text={reading.text} />
             <div className="row">
-              <button className="btn" onClick={() => setReading(null)}>Close</button>
+              <button className="btn" onClick={() => setReading(null)}>{tx("close")}</button>
             </div>
           </div>
         </Sheet>

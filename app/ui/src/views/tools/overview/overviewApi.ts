@@ -1,6 +1,8 @@
 // The radar (overview) maker's server side (tools/overview.rs).
 
 import { get, getBytes, post } from "../common/api";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "overview");
 
 export type Style = "game" | "clean" | "simple";
 export type Roofs = "nav" | "cut";
@@ -56,7 +58,7 @@ export async function previewUrl(map: string, c: Choice, signal?: AbortSignal): 
 
 /** The picture installed now, as an object URL. */
 export async function currentUrl(map: string, signal?: AbortSignal): Promise<string> {
-  const b = await getBytes(`${base(map)}/current.png`, signal, "This map has no overview yet.");
+  const b = await getBytes(`${base(map)}/current.png`, signal, tx("thisMapHasNoOverview"));
   return URL.createObjectURL(new Blob([b], { type: "image/png" }));
 }
 

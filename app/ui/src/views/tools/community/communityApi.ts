@@ -1,6 +1,8 @@
 // Community creations' server side (tools/community.rs). Files live on GameBanana; the
 // Loner-Strike index adds modes, bot readiness, bot simulation results and trust.
 
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
 export type Kind = "map" | "mode" | "prefab" | "spray" | "texture" | "creature" | "other";
@@ -173,12 +175,12 @@ export const register = (url: string, file: string) =>
 
 export type ReportReason = "broken" | "malware" | "stolen" | "offensive" | "not-loner-strike" | "other";
 export const REPORT_REASONS: { id: ReportReason; label: string }[] = [
-  { id: "broken", label: "It doesn't work (crashes, missing files, broken)" },
-  { id: "malware", label: "It looks harmful (malware, something that runs code)" },
-  { id: "stolen", label: "It's someone else's work" },
-  { id: "offensive", label: "It's offensive or inappropriate" },
-  { id: "not-loner-strike", label: "It isn't a Loner-Strike creation" },
-  { id: "other", label: "Something else" },
+  { id: "broken", label: tx("itDoesnTWorkCrashes") },
+  { id: "malware", label: tx("itLooksHarmfulMalwareSomething") },
+  { id: "stolen", label: tx("itSSomeoneElseS") },
+  { id: "offensive", label: tx("itSOffensiveOrInappropriate") },
+  { id: "not-loner-strike", label: tx("itIsnTALoner") },
+  { id: "other", label: tx("somethingElse") },
 ];
 export const NOTE_MAX = 500;
 /** Sends a report to the Loner-Strike moderators: the page, a reason and an optional note, nothing about you. */
@@ -253,20 +255,20 @@ export const KIND_LABEL: Record<Kind, string> = { map: "Map", mode: "Game mode",
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 
 export const BADGE_LABEL: Record<Badge, { label: string; help: string }> = {
-  featured: { label: "Featured", help: "Picked by the Loner-Strike team." },
-  bots: { label: "Works with bots", help: "Ships with a bot nav and finished map knowledge: bots play it well from the first round." },
-  nav: { label: "Bot nav", help: "Ships with a bot nav. The bots' map knowledge fills in as you play." },
-  checked: { label: "Checked with bots", help: "A Loner-Strike map simulation found no real problems (bots didn't fall, get stuck or hit errors)." },
-  data: { label: "Settings only", help: "A Game Mode Studio mode: settings, rules and graphs only, nothing that runs code." },
+  featured: { label: "Featured", help: tx("pickedByTheLonerStrike") },
+  bots: { label: tx("worksWithBots"), help: tx("shipsWithABotNav") },
+  nav: { label: tx("botNav"), help: tx("shipsWithABotNav2") },
+  checked: { label: tx("checkedWithBots"), help: tx("aLonerStrikeMapSimulation") },
+  data: { label: tx("settingsOnly"), help: tx("aGameModeStudioMode") },
 };
 
-export const sizeText = (b: number) => (b >= 1 << 20 ? `${(b / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { toFixed: (b / (1 << 20)).toFixed(1) }) : tx("kb", { max: Math.max(1, Math.round(b / 1024)) }));
 
 export const ago = (ts: number) => {
   if (!ts) return "";
   const d = Math.max(0, Date.now() / 1000 - ts);
   if (d < 3600) return "just now";
-  if (d < 86400) return `${Math.round(d / 3600)} h ago`;
-  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? "yesterday" : `${Math.round(d / 86400)} days ago`;
+  if (d < 86400) return tx("hAgo", { round: Math.round(d / 3600) });
+  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? "yesterday" : tx("daysAgo", { round: Math.round(d / 86400) });
   return new Date(ts * 1000).toLocaleDateString();
 };

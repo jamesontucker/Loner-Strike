@@ -22,6 +22,8 @@ import { FixCamera, visibleHit } from "./FixCamera";
 import { useFix, type LinkShow, type Mode, type ViewKind } from "./fixStore";
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 export type { Mode } from "./fixStore";
 export type ColourBy = "reach" | Exclude<NavColour, "island">;
@@ -517,7 +519,7 @@ function Picker({ root, tiles, view, nav, onPick, onDraw, setDraft }: {
       // hover: the area and the point under the mouse, in the status bar and both views
       const id = areaAt(e);
       const p = surfaceAt(e);
-      useTools.getState().setHover(id !== null ? `Nav area ${id}` : p ? "Map" : null, p);
+      useTools.getState().setHover(id !== null ? tx("navArea", { id }) : p ? "Map" : null, p);
       useFix.getState().setHover(id, p, view, mouse);
     };
     const release = (e: PointerEvent) => {

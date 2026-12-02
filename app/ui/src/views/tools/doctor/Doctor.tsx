@@ -19,6 +19,8 @@ import { Empty, Loading } from "../common";
 import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import "./doctor.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "doctor");
 
 export default function Doctor({ maps }: ToolProps) {
   const arg = useToolArg();
@@ -36,16 +38,16 @@ export default function Doctor({ maps }: ToolProps) {
         tool="doctor"
         maps={maps}
         onPick={setMap}
-        title="Pick a map to check"
-        note={<>Finds what a map is missing and fixes what it safely can. <Info text="The doctor looks for the texture files, models, sounds and sky a map needs, the list of files players download with it, the bots' nav and the overview, and fixes what it safely can. The badges here are a quick look; the full check runs when you open a map." /></>}
+        title={tx("pickAMapToCheck")}
+        note={<>{tx("findsWhatAMapIs")} <Info text="The doctor looks for the texture files, models, sounds and sky a map needs, the list of files players download with it, the bots' nav and the overview, and fixes what it safely can. The badges here are a quick look; the full check runs when you open a map." /></>}
         action="Check"
         problem={() => null}
         badges={(m, f) => {
           const b: MapBadge[] = [];
-          if (f?.missingWads?.length) b.push({ text: `${f.missingWads.length} texture file${f.missingWads.length === 1 ? "" : "s"} missing`, tone: "bad" });
-          if (f?.nav?.matchesMap === false) b.push({ text: "Nav for another version", tone: "warn" });
-          if (!(f ? f.nav : m.nav)) b.push({ text: "No bot nav", tone: "warn" });
-          return b.length ? b : f ? [{ text: "Looks OK", tone: "ok" }] : [];
+          if (f?.missingWads?.length) b.push({ text: tx("textureFileMissing", { count: f.missingWads.length, v2: f.missingWads.length === 1 ? "" : "s" }), tone: "bad" });
+          if (f?.nav?.matchesMap === false) b.push({ text: tx("navForAnotherVersion"), tone: "warn" });
+          if (!(f ? f.nav : m.nav)) b.push({ text: tx("noBotNav"), tone: "warn" });
+          return b.length ? b : f ? [{ text: tx("looksOk"), tone: "ok" }] : [];
         }}
       />
     );
@@ -57,13 +59,13 @@ type Group = "files" | "textures" | "res" | "nav" | "overview";
 type Check = { id: string; group: Group; tone: Tone; title: string; detail?: ReactNode; action?: ReactNode; more?: ReactNode; moreOpen?: boolean };
 
 const GROUPS: [Group, string][] = [
-  ["files", "Map and files"],
-  ["textures", "Textures and WADs"],
+  ["files", tx("mapAndFiles")],
+  ["textures", tx("texturesAndWads")],
   ["res", "Download list (.res)"],
-  ["nav", "Bots: nav, places, knowledge"],
-  ["overview", "Overview (radar)"],
+  ["nav", tx("botsNavPlacesKnowledge")],
+  ["overview", tx("overviewRadar")],
 ];
-const WORD: Record<Tone, string> = { ok: "Passed", warn: "Worth a look", bad: "Problem" };
+const WORD: Record<Tone, string> = { ok: "Passed", warn: tx("worthALook"), bad: "Problem" };
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function FileList({ rows }: { rows: FileRow[] }) {
@@ -91,7 +93,7 @@ function Row({ c }: { c: Check }) {
         {c.detail && <span className="doc-detail">{c.detail}</span>}
         {c.more && (
           <details className="doc-more" open={c.moreOpen}>
-            <summary>Details</summary>
+            <summary>{tx("details")}</summary>
             {c.more}
           </details>
         )}
@@ -122,7 +124,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const r = await fn();
     setBusy(null);
     if (r.error || !r.ok) toast(r.error || fail, true);
-    else if (!quiet) toast(r.message || "Done.");
+    else if (!quiet) toast(r.message || tx("done"));
     reload();
     return !r.error && !!r.ok;
   };
@@ -138,9 +140,9 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const res = await learnResult();
     setBusy(null);
     const msg = res?.result?.message;
-    if (!j) toast("Lost track of the bots learning the map. Check again in a minute.", true);
-    else if (j.state === "done") toast(msg || "Bots learned the map.");
-    else toast(msg || j.error || "Bots couldn't learn the map.", true);
+    if (!j) toast(tx("lostTrackOfTheBots"), true);
+    else if (j.state === "done") toast(msg || tx("botsLearnedTheMap"));
+    else toast(msg || j.error || tx("botsCouldnTLearnThe"), true);
     reload();
   };
 
@@ -151,7 +153,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     <>
       <span className="map-title">{map}</span>
       {r?.title && r.title !== map && <span className="muted small-note">{r.title}</span>}
-      <button className="btn small" onClick={onBack}>Other map</button>
+      <button className="btn small" onClick={onBack}>{tx("otherMap")}</button>
     </>
   );
 
@@ -159,14 +161,14 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     return (
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
-        <div className="panel"><Loading text={`Checking ${map}…`} /></div>
+        <div className="panel"><Loading text={tx("checking", { map })} /></div>
       </div>
     );
   if (q.isError || !r)
     return (
       <div className="tools-page">
         <div className="tools-bar">{title}</div>
-        <LoadError title={`Couldn't check ${map}`} text={(q.error as Error)?.message || "Couldn't check that map."} onRetry={() => q.refetch()} />
+        <LoadError title={tx("couldnTCheck", { map })} text={(q.error as Error)?.message || tx("couldnTCheckThatMap")} onRetry={() => q.refetch()} />
       </div>
     );
 
@@ -178,13 +180,13 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
   const resFix = !r.res.stockMap && (r.res.missing.length > 0 || r.res.broken.length > 0);
   const safe = (elsewhere.length ? 1 : 0) + (resFix ? 1 : 0);
   // 1.0.1: each safe fix has one name, used by its check's button, the bar's summary and the bar's button
-  const copyLabel = `Copy ${plural(elsewhere.length, "file")}`;
-  const resLabel = r.res.exists ? "Update the download list" : "Make the download list";
+  const copyLabel = tx("copy", { plural: plural(elsewhere.length, "file") });
+  const resLabel = r.res.exists ? tx("updateTheDownloadList") : tx("makeTheDownloadList");
   const fixNames = [elsewhere.length ? copyLabel : "", resFix || elsewhere.length ? resLabel : ""].filter(Boolean);
   const search = `https://gamebanana.com/search?_sSearchString=${encodeURIComponent(r.name)}`;
 
-  const copyAll = () => act("copy", () => copyFiles(map, elsewhere.map((f) => f.path)), "Couldn't copy the files.");
-  const saveRes = () => act("res", () => writeRes(map), "Couldn't save the list.");
+  const copyAll = () => act("copy", () => copyFiles(map, elsewhere.map((f) => f.path)), tx("couldnTCopyTheFiles"));
+  const saveRes = () => act("res", () => writeRes(map), tx("couldnTSaveTheList"));
   const fixAll = async () => {
     setBusy("all");
     const done: string[] = [];
@@ -193,7 +195,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       if (c.error || !c.ok) {
         setBusy(null);
         reload();
-        return toast(c.error || "Couldn't copy the files.", true);
+        return toast(c.error || tx("couldnTCopyTheFiles"), true);
       }
       done.push(`copied ${plural(elsewhere.length, "file")}`);
     }
@@ -202,30 +204,30 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       if (w.error || !w.ok) {
         setBusy(null);
         reload();
-        return toast(w.error || "Couldn't save the list.", true);
+        return toast(w.error || tx("couldnTSaveTheList"), true);
       }
       done.push(`updated ${r.name}.res`);
     }
     setBusy(null);
-    toast(done.length ? `Fixed: ${done.join(", ")}.` : "Nothing to fix.");
+    toast(done.length ? tx("fixed", { join: done.join(", ") }) : tx("nothingToFix"));
     reload();
   };
 
   // the fix buttons, by check
   const actions: Record<string, ReactNode> = {
-    copy: <BusyButton className="btn primary small" busy={busy === "copy"} disabled={off} label={copyLabel} busyLabel="Copying…" onClick={copyAll} />,
+    copy: <BusyButton className="btn primary small" busy={busy === "copy"} disabled={off} label={copyLabel} busyLabel={tx("copying")} onClick={copyAll} />,
     get: (
       <>
-        {r.gamebanana ? <a className="btn small primary" href={r.gamebanana.url} target="_blank" rel="noreferrer">Its GameBanana page</a> : <a className="btn small" href={search} target="_blank" rel="noreferrer">Search GameBanana</a>}
-        <button className="btn small" onClick={() => useNav.getState().go("more")}>Get more</button>
+        {r.gamebanana ? <a className="btn small primary" href={r.gamebanana.url} target="_blank" rel="noreferrer">{tx("itsGamebananaPage")}</a> : <a className="btn small" href={search} target="_blank" rel="noreferrer">{tx("searchGamebanana")}</a>}
+        <button className="btn small" onClick={() => useNav.getState().go("more")}>{tx("getMore")}</button>
       </>
     ),
-    res: <BusyButton className="btn primary small" busy={busy === "res"} disabled={off} label={resLabel} busyLabel="Saving…" onClick={saveRes} />,
-    teach: <BusyButton className="btn primary small" busy={busy === "learn"} disabled={off || learning} label="Teach bots this map" busyLabel="Starting…" onClick={() => teach(false)} />,
-    reteach: <BusyButton className="btn small" busy={busy === "learn"} disabled={off || learning} label="Teach bots again" busyLabel="Starting…" onClick={() => teach(true)} />,
-    navfix: <button className="btn small" onClick={() => go(`navfix:${map}`)}>Open in Nav fixer</button>,
-    places: <button className="btn small" onClick={() => go(`callouts:${map}`)}>{r.nav.places ? "Edit place names" : "Name places"}</button>,
-    radar: <button className="btn small" onClick={() => go(`radar:${map}`)}>{ov.data?.current?.imageFound ? "Open in Radar maker" : "Make one"}</button>,
+    res: <BusyButton className="btn primary small" busy={busy === "res"} disabled={off} label={resLabel} busyLabel={tx("saving")} onClick={saveRes} />,
+    teach: <BusyButton className="btn primary small" busy={busy === "learn"} disabled={off || learning} label={tx("teachBotsThisMap")} busyLabel={tx("starting")} onClick={() => teach(false)} />,
+    reteach: <BusyButton className="btn small" busy={busy === "learn"} disabled={off || learning} label={tx("teachBotsAgain")} busyLabel={tx("starting")} onClick={() => teach(true)} />,
+    navfix: <button className="btn small" onClick={() => go(`navfix:${map}`)}>{tx("openInNavFixer")}</button>,
+    places: <button className="btn small" onClick={() => go(`callouts:${map}`)}>{r.nav.places ? tx("editPlaceNames") : tx("namePlaces")}</button>,
+    radar: <button className="btn small" onClick={() => go(`radar:${map}`)}>{ov.data?.current?.imageFound ? tx("openInRadarMaker") : tx("makeOne")}</button>,
   };
   // a map that can't be read: only that problem (the other checks can't run on it, QA4-T2 UX-M4)
   const unreadable = !r.bsp.ok;
@@ -240,27 +242,27 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        <BusyButton className="btn" busy={q.isFetching && !busy} label="Check again" busyLabel="Checking…" onClick={() => reload()} />
+        <BusyButton className="btn" busy={q.isFetching && !busy} label={tx("checkAgain")} busyLabel={tx("checking2")} onClick={() => reload()} />
       </div>
-      {locked && <Banner>The game has {map} loaded. Change to another map (or close the game) to use the fixes.</Banner>}
+      {locked && <Banner><Trans t={tx} k="theGameHasLoadedChange" vars={{ map }} /></Banner>}
 
       <div className="tools-viewer doc-body">
         <div className="doc-report">
           <div className="doc-summary">
             <div className={`doc-verdict ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>
-              <strong>{count.bad ? plural(count.bad, "problem") : count.warn ? plural(count.warn, "thing") + " worth a look" : "All good"}</strong>
+              <strong>{count.bad ? plural(count.bad, "problem") : count.warn ? plural(count.warn, "thing") + " worth a look" : tx("allGood")}</strong>
               <span className="muted small-note">
-                {unreadable ? "Other checks need a readable map." : count.bad || count.warn ? `${count.ok} of ${shownChecks.length} checks passed` : `${shownChecks.length} checks passed: this map has everything it needs`}
+                {unreadable ? tx("otherChecksNeedAReadable") : count.bad || count.warn ? tx("ofChecksPassed", { ok: count.ok, count: shownChecks.length }) : tx("checksPassedThisMapHas", { count: shownChecks.length })}
               </span>
             </div>
-            <div className="doc-counts" aria-label="Checks">
+            <div className="doc-counts" aria-label={tx("checks")}>
               <span className="doc-count bad">{count.bad}<small>problems</small></span>
               <span className="doc-count warn">{count.warn}<small>warnings</small></span>
               <span className="doc-count ok">{count.ok}<small>passed</small></span>
             </div>
-            {todo > 0 && !unreadable && <Segmented label="Show" values="todo all" labels="Needs a look|All checks" current={view} onPick={(v) => setFilter(v as "all" | "todo")} />}
+            {todo > 0 && !unreadable && <Segmented label={tx("show")} values="todo all" labels="Needs a look|All checks" current={view} onPick={(v) => setFilter(v as "all" | "todo")} />}
           </div>
-          {learning && <div className="panel"><JobProgress title="Teaching bots the map…" onEnd={() => reload()} /></div>}
+          {learning && <div className="panel"><JobProgress title={tx("teachingBotsTheMap")} onEnd={() => reload()} /></div>}
           {GROUPS.map(([g, label]) => {
             const rows = shownChecks.filter((c) => c.group === g);
             const list = view === "all" ? rows : rows.filter((c) => c.tone !== "ok");
@@ -273,43 +275,43 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
                   {label}
                   <span className="muted small-note push">{rows.filter((c) => c.tone === "ok").length}/{rows.length} passed</span>
                 </h3>
-                {list.length ? <ul className="doc-lines">{list.map((c) => <Row key={c.id} c={c} />)}</ul> : <p className="small-note muted doc-allok">All passed.</p>}
+                {list.length ? <ul className="doc-lines">{list.map((c) => <Row key={c.id} c={c} />)}</ul> : <p className="small-note muted doc-allok">{tx("allPassed")}</p>}
               </section>
             );
           })}
-          {view === "todo" && todo === 0 && <Empty plain text="Nothing needs a look." />}
+          {view === "todo" && todo === 0 && <Empty plain text={tx("nothingNeedsALook")} />}
         </div>
 
         <aside className="tools-side">
           <section className="tools-panel">
-            <h3>This map</h3>
+            <h3>{tx("thisMap")}</h3>
             <dl className="doc-facts">
-              <dt>Game</dt><dd>{r.game}</dd>
-              {r.size != null && <><dt>Size</dt><dd>{(r.size / 1048576).toFixed(1)} MB</dd></>}
-              <dt>Textures</dt><dd>{r.textures.total}{r.textures.embedded ? ` (${r.textures.embedded} built in)` : ""}</dd>
-              {r.nav.exists && <><dt>Nav</dt><dd>{plural(r.nav.areas ?? 0, "area")}, {plural(r.nav.places ?? 0, "place")}</dd></>}
-              {r.gamebanana && <><dt>From</dt><dd><a href={r.gamebanana.url} target="_blank" rel="noreferrer">{r.gamebanana.name}</a></dd></>}
+              <dt>{tx("game")}</dt><dd>{r.game}</dd>
+              {r.size != null && <><dt>{tx("size")}</dt><dd>{(r.size / 1048576).toFixed(1)} MB</dd></>}
+              <dt>{tx("textures")}</dt><dd>{r.textures.total}{r.textures.embedded ? tx("builtIn", { embedded: r.textures.embedded }) : ""}</dd>
+              {r.nav.exists && <><dt>{tx("nav")}</dt><dd>{plural(r.nav.areas ?? 0, "area")}, {plural(r.nav.places ?? 0, "place")}</dd></>}
+              {r.gamebanana && <><dt>{tx("from")}</dt><dd><a href={r.gamebanana.url} target="_blank" rel="noreferrer">{r.gamebanana.name}</a></dd></>}
             </dl>
-            <p className="small-note muted">Looked where the game looks: {r.looksIn.join(", then ")}.</p>
+            <p className="small-note muted"><Trans t={tx} k="lookedWhereTheGameLooks" vars={{ join: r.looksIn.join(", then ") }} /></p>
           </section>
           {missing.length > 0 && (
             <section className="tools-panel">
-              <h3>Missing files</h3>
-              <p className="small-note">{plural(missing.length, "file isn't", "files aren't")} on this computer. Getting the map again {r.gamebanana ? `("${r.gamebanana.name}")` : "from where you found it"} usually brings them.</p>
+              <h3>{tx("missingFiles")}</h3>
+              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "file isn't", "files aren't"), v2: r.gamebanana ? `("${r.gamebanana.name}")` : tx("fromWhereYouFoundIt") }} /></p>
               <div className="row">{actions.get}</div>
             </section>
           )}
           <section className="tools-panel">
-            <h3>Other tools</h3>
+            <h3>{tx("otherTools")}</h3>
             {unreadable ? (
-              <p className="small-note muted">The other tools need a readable map. Get the map again, then check it here.</p>
+              <p className="small-note muted">{tx("theOtherToolsNeedA")}</p>
             ) : (
               <div className="doc-links">
-                <button className="btn small" onClick={() => go(`map:${map}`)}>Map viewer</button>
-                <button className="btn small" disabled={!r.nav.exists} title={r.nav.exists ? undefined : "Needs a bot nav first: Teach bots this map"} onClick={() => go(`navfix:${map}`)}>Nav fixer</button>
-                <button className="btn small" disabled={!r.nav.exists} title={r.nav.exists ? undefined : "Needs a bot nav first: Teach bots this map"} onClick={() => go(`callouts:${map}`)}>Callouts</button>
-                <button className="btn small" onClick={() => go(`radar:${map}`)}>Radar maker</button>
-                <button className="btn small" onClick={() => go(`health:${map}`)}>Simulate a match</button>
+                <button className="btn small" onClick={() => go(`map:${map}`)}>{tx("mapViewer")}</button>
+                <button className="btn small" disabled={!r.nav.exists} title={r.nav.exists ? undefined : tx("needsABotNavFirst")} onClick={() => go(`navfix:${map}`)}>{tx("navFixer")}</button>
+                <button className="btn small" disabled={!r.nav.exists} title={r.nav.exists ? undefined : tx("needsABotNavFirst")} onClick={() => go(`callouts:${map}`)}>{tx("callouts")}</button>
+                <button className="btn small" onClick={() => go(`radar:${map}`)}>{tx("radarMaker")}</button>
+                <button className="btn small" onClick={() => go(`health:${map}`)}>{tx("simulateAMatch")}</button>
               </div>
             )}
           </section>
@@ -317,11 +319,11 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       </div>
       <ActionBar
         dirty={false}
-        working={busy === "all" ? "Fixing…" : busy === "copy" ? "Copying…" : busy === "res" ? "Saving…" : busy === "learn" ? "Starting…" : null}
-        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? `${todo} to look at` : "✓ All good"}</span>}
-        where={fixNames.length > 1 ? `${fixNames.length} safe fixes: ${fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ")}` : undefined}
+        working={busy === "all" ? tx("fixing") : busy === "copy" ? tx("copying") : busy === "res" ? tx("saving") : busy === "learn" ? tx("starting") : null}
+        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("toLookAt", { todo }) : "✓ All good"}</span>}
+        where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
         info="Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
-        save={safe ? { label: fixNames.length > 1 ? "Fix all safe" : fixNames[0], busyLabel: "Fixing…", onClick: fixAll, disabled: off } : null}
+        save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: "Fixing…", onClick: fixAll, disabled: off } : null}
       />
     </div>
   );
@@ -351,8 +353,8 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
 
   // ---- map and files
   add(r.bsp.ok
-    ? { id: "bsp", group: "files", tone: "ok", title: "The map file reads fine", detail: r.size ? `${(r.size / 1048576).toFixed(1)} MB` : undefined }
-    : { id: "bsp", group: "files", tone: "bad", title: "The map file is damaged", detail: `${String(r.bsp.error ?? "").replace(/\.+$/, "")}. The game may not load it; getting it again usually fixes this.` });
+    ? { id: "bsp", group: "files", tone: "ok", title: tx("theMapFileReadsFine"), detail: r.size ? tx("mb", { toFixed: (r.size / 1048576).toFixed(1) }) : undefined }
+    : { id: "bsp", group: "files", tone: "bad", title: tx("theMapFileIsDamaged"), detail: `${String(r.bsp.error ?? "").replace(/\.+$/, "")}. The game may not load it; getting it again usually fixes this.` });
   const kinds: [FileRow["kind"], string][] = [["sky", "Sky"], ["model", "Models"], ["sprite", "Sprites"], ["sound", "Sounds"]];
   for (const [k, label] of kinds) {
     const rows = r.files.filter((f) => f.kind === k);
@@ -362,71 +364,71 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
       id: `files-${k}`,
       group: "files",
       tone: bad.some((f) => f.status === "missing") ? "bad" : bad.length ? "warn" : "ok",
-      title: bad.length ? `${label}: ${bad.length} of ${rows.length} not where the game looks` : `${label}: all ${rows.length} there`,
+      title: bad.length ? tx("ofNotWhereTheGame", { label, count: bad.length, count2: rows.length }) : tx("allThere", { label, count: rows.length }),
       more: <FileList rows={[...bad, ...rows.filter((f) => f.status === "ok")]} />,
       moreOpen: bad.length > 0 && bad.length <= 6,
     });
   }
-  if (!r.files.length) add({ id: "files-none", group: "files", tone: "ok", title: "No extra files needed", detail: "The map uses no custom sky, models, sprites or sounds." });
+  if (!r.files.length) add({ id: "files-none", group: "files", tone: "ok", title: tx("noExtraFilesNeeded"), detail: tx("theMapUsesNoCustom") });
   if (elsewhere.length)
-    add({ id: "elsewhere", group: "files", tone: "warn", title: `${plural(elsewhere.length, "file is", "files are")} in another game's folder`, detail: `In ${[...new Set(elsewhere.map((f) => f.folder))].join(", ")}, where ${r.game} doesn't look. Copying puts them in ${r.game}; nothing is replaced.` });
+    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("inAnotherGameSFolder", { plural: plural(elsewhere.length, tx("fileIs"), tx("filesAre")) }), detail: `In ${[...new Set(elsewhere.map((f) => f.folder))].join(", ")}, where ${r.game} doesn't look. Copying puts them in ${r.game}; nothing is replaced.` });
   if (missing.length)
-    add({ id: "missing", group: "files", tone: "bad", title: `${plural(missing.length, "file isn't", "files aren't")} on this computer`, detail: "They usually come with the map's download.", more: <FileList rows={missing} /> });
+    add({ id: "missing", group: "files", tone: "bad", title: tx("onThisComputer", { plural: plural(missing.length, tx("fileIsnT"), tx("filesArenT")) }), detail: tx("theyUsuallyComeWithThe"), more: <FileList rows={missing} /> });
 
   // ---- textures
   add(r.textures.missing.length === 0
-    ? { id: "tex", group: "textures", tone: "ok", title: `All ${r.textures.total} textures found`, detail: r.textures.embedded ? `${r.textures.embedded} built into the map` : undefined }
+    ? { id: "tex", group: "textures", tone: "ok", title: tx("allTexturesFound", { total: r.textures.total }), detail: r.textures.embedded ? tx("builtIntoTheMap", { embedded: r.textures.embedded }) : undefined }
     : {
         id: "tex-missing",
         group: "textures",
         tone: "bad",
-        title: `${plural(r.textures.missing.length, "texture")} missing: shown as a checkerboard`,
-        detail: r.textures.fixable ? `Copying the texture files brings back ${r.textures.fixable}.` : undefined,
+        title: tx("missingShownAsACheckerboard", { plural: plural(r.textures.missing.length, "texture") }),
+        detail: r.textures.fixable ? tx("copyingTheTextureFilesBrings", { fixable: r.textures.fixable }) : undefined,
         more: <p className="doc-tex">{r.textures.missing.join(", ")}</p>,
       });
   if (r.textures.wads.length) {
     const bad = r.textures.wads.filter((f) => f.status !== "ok");
-    add({ id: "wads", group: "textures", tone: bad.some((f) => f.status === "missing") ? "bad" : bad.length ? "warn" : "ok", title: bad.length ? `${bad.length} of ${r.textures.wads.length} WAD files not where the game looks` : `All ${r.textures.wads.length} WAD files there`, more: <FileList rows={r.textures.wads} /> });
+    add({ id: "wads", group: "textures", tone: bad.some((f) => f.status === "missing") ? "bad" : bad.length ? "warn" : "ok", title: bad.length ? tx("ofWadFilesNotWhere", { count: bad.length, count2: r.textures.wads.length }) : tx("allWadFilesThere", { count: r.textures.wads.length }), more: <FileList rows={r.textures.wads} /> });
   }
 
   // ---- .res
-  if (r.res.stockMap) add({ id: "res", group: "res", tone: "ok", title: "One of the game's own maps", detail: "Every player has it and its files; it needs no list." });
-  else if (r.res.wanted === 0 && !r.res.exists) add({ id: "res", group: "res", tone: "ok", title: "No list needed", detail: "The map only uses files every player has." });
+  if (r.res.stockMap) add({ id: "res", group: "res", tone: "ok", title: tx("oneOfTheGameS"), detail: "Every player has it and its files; it needs no list." });
+  else if (r.res.wanted === 0 && !r.res.exists) add({ id: "res", group: "res", tone: "ok", title: tx("noListNeeded"), detail: tx("theMapOnlyUsesFiles") });
   else if (r.res.missing.length)
     add({
       id: "res-missing",
       group: "res",
       tone: "warn",
       title: r.res.exists ? `${r.name}.res is missing ${plural(r.res.missing.length, "file")}` : `There's no ${r.name}.res`,
-      detail: `Players joining your server ${r.res.exists ? "won't get those" : "only get the map itself"} and may see missing textures or crash.`,
+      detail: tx("playersJoiningYourServerAnd", { v1: r.res.exists ? tx("wonTGetThose") : tx("onlyGetTheMapItself") }),
       more: <ul className="doc-files">{r.res.missing.map((p) => <li key={p}><code>{p}</code></li>)}</ul>,
     });
-  else add({ id: "res", group: "res", tone: "ok", title: `${r.name}.res lists ${plural(r.res.listed, "file")}`, detail: r.res.wanted ? "Everything players may not have is on it." : undefined });
+  else add({ id: "res", group: "res", tone: "ok", title: `${r.name}.res lists ${plural(r.res.listed, "file")}`, detail: r.res.wanted ? tx("everythingPlayersMayNotHave") : undefined });
   if (!r.res.stockMap && r.res.exists && r.res.broken.length)
-    add({ id: "res-broken", group: "res", tone: "warn", title: `${r.name}.res names ${plural(r.res.broken.length, "file")} not on this computer`, detail: "Updating the list leaves them out.", more: <ul className="doc-files">{r.res.broken.map((p) => <li key={p}><code>{p}</code></li>)}</ul> });
+    add({ id: "res-broken", group: "res", tone: "warn", title: `${r.name}.res names ${plural(r.res.broken.length, "file")} not on this computer`, detail: tx("updatingTheListLeavesThem"), more: <ul className="doc-files">{r.res.broken.map((p) => <li key={p}><code>{p}</code></li>)}</ul> });
 
   // ---- nav
-  if (!r.nav.exists) add({ id: "nav-none", group: "nav", tone: "warn", title: "No bot nav", detail: "Bots can't find their way around. Teaching them takes a few minutes on a hidden server." });
-  else if (r.nav.error) add({ id: "nav-damaged", group: "nav", tone: "bad", title: "The bot nav is damaged", detail: `${r.nav.file}: ${r.nav.error}` });
+  if (!r.nav.exists) add({ id: "nav-none", group: "nav", tone: "warn", title: tx("noBotNav"), detail: tx("botsCanTFindTheir") });
+  else if (r.nav.error) add({ id: "nav-damaged", group: "nav", tone: "bad", title: tx("theBotNavIsDamaged"), detail: `${r.nav.file}: ${r.nav.error}` });
   else {
-    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: "The nav is for another version of the map", detail: `Bots may walk into walls. Teaching them again makes a new one${r.nav.namedAreas ? " (place names would need naming again)" : ""}.` });
-    else add({ id: "nav-ok", group: "nav", tone: "ok", title: `Bots have a nav (${plural(r.nav.areas ?? 0, "area")})` });
+    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("theNavIsForAnother"), detail: tx("botsMayWalkIntoWalls", { v1: r.nav.namedAreas ? tx("placeNamesWouldNeedNaming") : "" }) });
+    else add({ id: "nav-ok", group: "nav", tone: "ok", title: tx("botsHaveANav", { plural: plural(r.nav.areas ?? 0, "area") }) });
     add(r.nav.places
-      ? { id: "places", group: "nav", tone: "ok", title: `${plural(r.nav.places, "place")} named`, detail: `${r.nav.namedAreas} of ${r.nav.areas} areas. Bots use them on the radio and in chat.` }
-      : { id: "places", group: "nav", tone: "warn", title: "No places named", detail: "Bots can't say where they are (\"enemy at Long\")." });
-    if (!r.lsv.exists) add({ id: "lsv", group: "nav", tone: "ok", title: "Bot knowledge: made on first play", detail: "Bots work out sightlines and cover the first time they play the map." });
-    else if (r.lsv.error) add({ id: "lsv", group: "nav", tone: "warn", title: "Bot knowledge can't be read", detail: `${r.lsv.error} The bots make a new one when they next play the map.` });
-    else if (r.lsv.fits === false) add({ id: "lsv", group: "nav", tone: "warn", title: "Bot knowledge is for another nav", detail: "They work it out again the next time they play the map." });
-    else add({ id: "lsv", group: "nav", tone: "ok", title: r.lsv.done ? "Bots know the sightlines and cover" : `Bots are still learning the map (${r.lsv.stage})`, detail: r.lsv.done ? undefined : "They carry on when they next play it." });
+      ? { id: "places", group: "nav", tone: "ok", title: tx("named", { plural: plural(r.nav.places, "place") }), detail: tx("ofAreasBotsUseThem", { namedAreas: r.nav.namedAreas, areas: r.nav.areas }) }
+      : { id: "places", group: "nav", tone: "warn", title: tx("noPlacesNamed"), detail: tx("botsCanTSayWhere") });
+    if (!r.lsv.exists) add({ id: "lsv", group: "nav", tone: "ok", title: tx("botKnowledgeMadeOnFirst"), detail: tx("botsWorkOutSightlinesAnd") });
+    else if (r.lsv.error) add({ id: "lsv", group: "nav", tone: "warn", title: tx("botKnowledgeCanTBe"), detail: tx("theBotsMakeANew", { error: r.lsv.error }) });
+    else if (r.lsv.fits === false) add({ id: "lsv", group: "nav", tone: "warn", title: tx("botKnowledgeIsForAnother"), detail: tx("theyWorkItOutAgain") });
+    else add({ id: "lsv", group: "nav", tone: "ok", title: r.lsv.done ? tx("botsKnowTheSightlinesAnd") : tx("botsAreStillLearningThe", { stage: r.lsv.stage }), detail: r.lsv.done ? undefined : tx("theyCarryOnWhenThey") });
   }
 
   // ---- overview
-  if (ovLoading) add({ id: "overview-wait", group: "overview", tone: "ok", title: "Looking for the overview…" });
-  else if (ovError) add({ id: "overview-err", group: "overview", tone: "warn", title: "Couldn't check the overview", detail: ovError instanceof Error ? ovError.message : undefined });
+  if (ovLoading) add({ id: "overview-wait", group: "overview", tone: "ok", title: tx("lookingForTheOverview") });
+  else if (ovError) add({ id: "overview-err", group: "overview", tone: "warn", title: tx("couldnTCheckTheOverview"), detail: ovError instanceof Error ? ovError.message : undefined });
   else if (ov) {
-    if (!ov.current) add({ id: "overview", group: "overview", tone: "warn", title: "No overview", detail: "Spectators and HLTV viewers see no map in overview mode. The Radar maker draws one from the map." });
-    else if (!ov.current.imageFound) add({ id: "overview", group: "overview", tone: "bad", title: "The overview's picture is missing", detail: `${ov.current.file} names a picture that isn't there.` });
-    else add({ id: "overview", group: "overview", tone: "ok", title: ov.current.ours ? "Has an overview made here" : "Has an overview", detail: ov.current.file });
+    if (!ov.current) add({ id: "overview", group: "overview", tone: "warn", title: tx("noOverview"), detail: tx("spectatorsAndHltvViewersSee") });
+    else if (!ov.current.imageFound) add({ id: "overview", group: "overview", tone: "bad", title: tx("theOverviewSPictureIs"), detail: tx("namesAPictureThatIsn", { file: ov.current.file }) });
+    else add({ id: "overview", group: "overview", tone: "ok", title: ov.current.ours ? tx("hasAnOverviewMadeHere") : tx("hasAnOverview"), detail: ov.current.file });
   }
   return out;
 }

@@ -9,6 +9,8 @@ import { EditorDialog } from "../editor/EditorDialog";
 import { toPng } from "./doc";
 import type { DesignInfo } from "./sprayApi";
 import { TEMPLATES, type Template } from "./templates";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** Template pictures, drawn once the fonts are in (the game's font draws late the first time). */
 function useTemplatePictures() {
@@ -76,10 +78,10 @@ export function StartFrom({
   const sorted = useMemo(() => [...designs].sort((a, b) => b.updated - a.updated), [designs]);
 
   return (
-    <EditorDialog title="Start a spray" subtitle="Pick a template to make your own, or open a design you saved." size="lg" onClose={onClose} bodyClass="sc-start" footerNote="Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.">
+    <EditorDialog title={tx("startASpray")} subtitle={tx("pickATemplateToMake")} size="lg" onClose={onClose} bodyClass="sc-start" footerNote="Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.">
       <section className="sc-start-section" aria-labelledby="sc-start-yours">
         <div className="sc-start-head">
-          <h3 id="sc-start-yours">Your designs</h3>
+          <h3 id="sc-start-yours">{tx("yourDesigns")}</h3>
           {sorted.length > 0 && <span className="muted">{sorted.length}</span>}
         </div>
         {loading ? (
@@ -90,22 +92,22 @@ export function StartFrom({
               <path d="M9 9h6v12H9zM10 9V6h4v3M11 6V4h2M17 5h.01M19 3h.01M19 7h.01" />
             </svg>
             <div>
-              <strong>No saved designs yet</strong>
-              <p className="muted">Save design keeps what you make here, so you can come back and change it after you've seen it in game.</p>
+              <strong>{tx("noSavedDesignsYet")}</strong>
+              <p className="muted">{tx("saveDesignKeepsWhatYou")}</p>
             </div>
           </div>
         ) : (
           <div className="sc-start-grid" role="list" onKeyDown={moveInGrid}>
             {sorted.map((d) => (
               <div key={d.id} role="listitem" className={`sc-start-card saved${openId === d.id ? " on" : ""}`}>
-                <button type="button" data-card ref={openId === d.id ? current : undefined} className="sc-start-open" onClick={() => onOpen(d)} aria-label={`Open ${d.name}`} aria-current={openId === d.id ? "true" : undefined}>
+                <button type="button" data-card ref={openId === d.id ? current : undefined} className="sc-start-open" onClick={() => onOpen(d)} aria-label={tx("open", { name: d.name })} aria-current={openId === d.id ? "true" : undefined}>
                   <span className="sc-start-pic">{d.thumb ? <img src={d.thumb} alt="" /> : null}</span>
                   <span className="sc-start-text">
                     <strong>{d.name}</strong>
-                    <small className="muted">{openId === d.id ? "Open now" : d.updated ? `Saved ${new Date(d.updated * 1000).toLocaleDateString(undefined, { dateStyle: "medium" })}` : "Saved"}</small>
+                    <small className="muted">{openId === d.id ? tx("openNow") : d.updated ? tx("saved3", { toLocaleDateString: new Date(d.updated * 1000).toLocaleDateString(undefined, { dateStyle: "medium" }) }) : tx("saved2")}</small>
                   </span>
                 </button>
-                <button type="button" className="btn small icon sc-start-del" aria-label={`Delete ${d.name}`} title="Delete" onClick={() => onDelete(d)}>
+                <button type="button" className="btn small icon sc-start-del" aria-label={tx("delete2", { name: d.name })} title={tx("delete")} onClick={() => onDelete(d)}>
                   ×
                 </button>
               </div>
@@ -116,8 +118,8 @@ export function StartFrom({
 
       <section className="sc-start-section" aria-labelledby="sc-start-templates">
         <div className="sc-start-head">
-          <h3 id="sc-start-templates">Templates</h3>
-          <span className="muted">Made to read well at the game's small spray size</span>
+          <h3 id="sc-start-templates">{tx("templates")}</h3>
+          <span className="muted">{tx("madeToReadWellAt")}</span>
         </div>
         <div className="sc-start-grid" role="list" onKeyDown={moveInGrid}>
           {TEMPLATES.map((t, i) => (

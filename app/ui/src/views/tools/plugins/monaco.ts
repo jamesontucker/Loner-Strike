@@ -10,6 +10,8 @@ import { KEYWORDS, pawnConfig, pawnGrammar, pawnTheme } from "./pawn";
 import { docsUrl } from "./docs";
 import type { Diag, Word, Words } from "./pluginsApi";
 import { SNIPPETS, TEMPLATES } from "./templates";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 (self as unknown as { MonacoEnvironment: monaco.Environment }).MonacoEnvironment = { getWorker: () => new EditorWorker() };
 
@@ -250,10 +252,10 @@ function palette(model: monaco.editor.ITextModel, range: monaco.Range, slash: bo
   for (const t of TEMPLATES) {
     if (!empty) break;
     const name = model.uri.path.split("/").pop()?.replace(/\.[^.]+$/, "") || "my_plugin";
-    out.push({ label: { label: `${pre}template ${t.label}`, description: "whole plugin" }, kind: K.File, detail: t.blurb, insertText: t.text(name), filterText: `${pre}template ${t.label}`, range, sortText: `0${t.id}` });
+    out.push({ label: { label: tx("template", { pre, label: t.label }), description: "whole plugin" }, kind: K.File, detail: t.blurb, insertText: t.text(name), filterText: `${pre}template ${t.label}`, range, sortText: `0${t.id}` });
   }
-  if (cmdIds.newPlugin) out.push({ label: { label: `${pre}new plugin`, description: "from a template" }, kind: K.File, detail: "Make a new plugin in My plugins from a template", insertText: "", filterText: `${pre}new plugin template`, range, sortText: "2new", command: { id: cmdIds.newPlugin, title: "New plugin" } });
-  if (cmdIds.docs) out.push({ label: { label: `${pre}docs`, description: "search every function" }, kind: K.Reference, detail: "Search the docs: every native, forward, stock and constant, and the guides", insertText: "", filterText: `${pre}docs help search`, range, sortText: "2docs", command: { id: cmdIds.docs, title: "Docs" } });
+  if (cmdIds.newPlugin) out.push({ label: { label: tx("newPlugin", { pre }), description: "from a template" }, kind: K.File, detail: tx("makeANewPluginIn"), insertText: "", filterText: `${pre}new plugin template`, range, sortText: "2new", command: { id: cmdIds.newPlugin, title: tx("newPlugin2") } });
+  if (cmdIds.docs) out.push({ label: { label: `${pre}docs`, description: "search every function" }, kind: K.Reference, detail: tx("searchTheDocsEveryNative"), insertText: "", filterText: `${pre}docs help search`, range, sortText: "2docs", command: { id: cmdIds.docs, title: tx("docs") } });
   return out;
 }
 
@@ -425,7 +427,7 @@ export function createEditor(el: HTMLElement, on: { change: () => void; save: ()
           const line = Math.min(Math.max(1, d.line), m.getLineCount());
           return {
             severity: d.severity === "warning" ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error,
-            message: d.plain ? `${d.plain}\n(compiler: ${d.severity} ${d.code}: ${d.message})` : d.message,
+            message: d.plain ? tx("compiler", { plain: d.plain, severity: d.severity, code: d.code, message: d.message }) : d.message,
             startLineNumber: line,
             endLineNumber: line,
             startColumn: m.getLineFirstNonWhitespaceColumn(line) || 1,

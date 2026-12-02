@@ -5,6 +5,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { hit, layerSize, render, SHAPES, type Doc, type Layer } from "./doc";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 type Props = {
   doc: Doc;
@@ -182,7 +184,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
             </circle>
             {corners.map((p, i) => (
               <rect key={i} data-handle="scale" className="sc-handle" x={p[0] - hs / 2} y={p[1] - hs / 2} width={hs} height={hs} strokeWidth={1.5 * k}>
-                <title>Drag to resize</title>
+                <title>{tx("dragToResize")}</title>
               </rect>
             ))}
           </>
@@ -193,7 +195,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
 
   return (
     <div className={`sc-stage${doc.background ? "" : " clear"}`} style={{ aspectRatio: `${W} / ${H}` }}>
-      <canvas ref={canvas} width={W * RES} height={H * RES} aria-label="Your spray design" role="img" />
+      <canvas ref={canvas} width={W * RES} height={H * RES} aria-label={tx("yourSprayDesign")} role="img" />
       <svg
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}

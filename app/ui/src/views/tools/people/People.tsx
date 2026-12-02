@@ -12,6 +12,8 @@ import { errorText, useBusy } from "../common/api";
 import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
 import { archLabel, groupLabel, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "never" | "names";
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
@@ -21,13 +23,13 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** A name problem the game would trip on (gm_pubserver's rules), or null. */
 function nameProblem(n: string, names: string[]): string | null {
-  if (!n.trim()) return "Type a name.";
-  if (n.trim() !== n) return "No spaces at the start or end.";
-  if (n.includes('"')) return "No quotes: the game couldn't kick that bot.";
+  if (!n.trim()) return tx("typeAName");
+  if (n.trim() !== n) return tx("noSpacesAtTheStart");
+  if (n.includes('"')) return tx("noQuotesTheGameCouldn");
   if (/^[;#]/.test(n)) return "Can't start with ; or #.";
-  if (new TextEncoder().encode(n).length >= 32) return "Keep it under 32 characters.";
-  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return "No years (1950 to 2039): the game skips those names.";
-  if (names.includes(n)) return "That name is already in the list.";
+  if (new TextEncoder().encode(n).length >= 32) return tx("keepItUnder32Characters");
+  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYears1950To2039");
+  if (names.includes(n)) return tx("thatNameIsAlreadyIn");
   return null;
 }
 
@@ -70,9 +72,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
     <div className="pp-form">
       <ProblemList list={problems} />
       <Rows bare>
-        <Row name="Chats like" info="The chat personality the bot talks with: which lines in botchat.ini it says. Each kind acts as one.">
-          <select value={arch.letter} aria-label="Chats like" onChange={(e) => onChange({ ...arch, letter: e.target.value })}>
-            {!catalog.letters.some((l) => l.letter === arch.letter) && <option value={arch.letter}>Pick one</option>}
+        <Row name={tx("chatsLike")} info="The chat personality the bot talks with: which lines in botchat.ini it says. Each kind acts as one.">
+          <select value={arch.letter} aria-label={tx("chatsLike")} onChange={(e) => onChange({ ...arch, letter: e.target.value })}>
+            {!catalog.letters.some((l) => l.letter === arch.letter) && <option value={arch.letter}>{tx("pickOne")}</option>}
             {catalog.letters.map((l) => (
               <option key={l.letter} value={l.letter}>
                 {l.desc[0].toUpperCase() + l.desc.slice(1)}
@@ -80,9 +82,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={TRAIT_WORDS.style.label} note={arch.style === "-" ? "Random: any style, by how common each is" : STYLE_NOTES[arch.style]} info={TRAIT_WORDS.style.info}>
-          <select value={arch.style} aria-label="Plays like" onChange={(e) => onChange({ ...arch, style: e.target.value })}>
-            <option value="-">Any (random)</option>
+        <Row name={TRAIT_WORDS.style.label} note={arch.style === "-" ? tx("randomAnyStyleByHow") : STYLE_NOTES[arch.style]} info={TRAIT_WORDS.style.info}>
+          <select value={arch.style} aria-label={tx("playsLike")} onChange={(e) => onChange({ ...arch, style: e.target.value })}>
+            <option value="-">{tx("anyRandom")}</option>
             {catalog.traits.find((t) => t.key === "style")?.values.map((v) => (
               <option key={v} value={v}>
                 {word(v)}
@@ -90,35 +92,35 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name="Weight" info="Bigger is more common: each kind's weight against the others' total gives its share of new bots." note={arch.weight === 0 ? "Never picked for a new bot" : `About ${share < 1 ? share.toFixed(1) : Math.round(share)} in every 100 new bots`}>
+        <Row name={tx("weight")} info={tx("biggerIsMoreCommonEach")} note={arch.weight === 0 ? tx("neverPickedForANew") : tx("aboutInEvery100New", { v1: share < 1 ? share.toFixed(1) : Math.round(share) })}>
           <span className="pp-num">
-            <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label="Weight" onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
-            <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label="Weight (number)" onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
+            <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
+            <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label={tx("weightNumber")} onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
           </span>
         </Row>
-        <Row name="Name" note="Letters, digits and _ only. Bots remember their kind by this name">
-          <input className="search pp-name" value={arch.name} maxLength={31} aria-label="Name" onChange={(e) => onChange({ ...arch, name: e.target.value.replace(/\s/g, "_") })} />
+        <Row name={tx("name")} note={tx("lettersDigitsAndOnlyBots")}>
+          <input className="search pp-name" value={arch.name} maxLength={31} aria-label={tx("name")} onChange={(e) => onChange({ ...arch, name: e.target.value.replace(/\s/g, "_") })} />
         </Row>
-        <Row name="Group" note="Which group it's listed under, here and in the file">
+        <Row name={tx("group")} note={tx("whichGroupItSListed")}>
           {newGroup ? (
-            <input className="search" autoFocus placeholder="A new group" aria-label="New group" onBlur={(e) => {
+            <input className="search" autoFocus placeholder={tx("aNewGroup")} aria-label={tx("newGroup")} onBlur={(e) => {
               setNewGroup(false);
               if (e.target.value.trim()) onChange({ ...arch, group: `; ---- ${e.target.value.trim()}` });
             }} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
           ) : (
-            <select value={arch.group} aria-label="Group" onChange={(e) => (e.target.value === "\u0000new" ? setNewGroup(true) : onChange({ ...arch, group: e.target.value }))}>
+            <select value={arch.group} aria-label={tx("group")} onChange={(e) => (e.target.value === "\u0000new" ? setNewGroup(true) : onChange({ ...arch, group: e.target.value }))}>
               {groups.map((g) => (
                 <option key={g} value={g}>
                   {groupLabel(g)}
                 </option>
               ))}
-              <option value={"\u0000new"}>New group…</option>
+              <option value={"\u0000new"}>{tx("newGroup2")}</option>
             </select>
           )}
         </Row>
       </Rows>
       <h4 className="pp-sub">
-        Fixed traits <Info text="A fixed trait is the same for every bot of this kind. Left on Random, each bot gets one at random, by how common each value is (the next tab). Fix only what makes the kind what it is: two or three at most." />
+        {tx("fixedTraits")} <Info text={tx("aFixedTraitIsThe")} />
       </h4>
       <Rows bare>
         {catalog.traits
@@ -127,7 +129,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             <Row key={t.key} name={TRAIT_WORDS[t.key]?.label ?? t.key} info={TRAIT_WORDS[t.key]?.info}>
               {t.values.length > 5 ? (
                 <select value={fixed(t.key)} aria-label={TRAIT_WORDS[t.key]?.label ?? t.key} onChange={(e) => setFixed(t.key, e.target.value)}>
-                  <option value="">Random</option>
+                  <option value="">{tx("random")}</option>
                   {t.values.map((v) => (
                     <option key={v} value={v}>
                       {word(v)}
@@ -139,9 +141,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
               )}
             </Row>
           ))}
-        <Row name="Hobby" info="Something they bring up now and then. Everyone has two; this fixes one of them.">
-          <select value={fixed("hobby")} aria-label="Hobby" onChange={(e) => setFixed("hobby", e.target.value)}>
-            <option value="">Random</option>
+        <Row name={tx("hobby")} info="Something they bring up now and then. Everyone has two; this fixes one of them.">
+          <select value={fixed("hobby")} aria-label={tx("hobby")} onChange={(e) => setFixed("hobby", e.target.value)}>
+            <option value="">{tx("random")}</option>
             {catalog.hobbies.map((h) => (
               <option key={h} value={h}>
                 {word(h)}
@@ -152,8 +154,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
       </Rows>
       {examples.length > 0 && (
         <p className="muted pp-examples">
-          Regulars of this kind: {examples.map((w) => w.name).join(", ")}
-          {examples.length === 8 ? "…" : ""}
+          <Trans t={tx} k="regularsOfThisKind" vars={{ join: examples.map((w) => w.name).join(", "), v2: examples.length === 8 ? "…" : "" }} />
         </p>
       )}
     </div>
@@ -190,7 +191,7 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
               {t.values.map((v, i) => (
                 <label key={v} className="pp-weight-row">
                   <span className="pp-weight-name">{word(v)}</span>
-                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={`${word(v)}, how common`} onChange={(e) => set(i, Number(e.target.value))} />
+                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("howCommon", { word: word(v) })} onChange={(e) => set(i, Number(e.target.value))} />
                   <span className="muted pp-pct">{Math.round((vals[i] / sum) * 100)}%</span>
                 </label>
               ))}
@@ -211,14 +212,14 @@ function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel
     const p = people.conflicts[i][side];
     return (
       <span className="pp-pair">
-        <select value={p.key} aria-label="Trait" onChange={(e) => setAt(i, side, e.target.value, values(e.target.value)[0] ?? "")}>
+        <select value={p.key} aria-label={tx("trait")} onChange={(e) => setAt(i, side, e.target.value, values(e.target.value)[0] ?? "")}>
           {keys.map((k) => (
             <option key={k} value={k}>
-              {k === "hobby" ? "Hobby" : (TRAIT_WORDS[k]?.label ?? k)}
+              {k === "hobby" ? tx("hobby") : (TRAIT_WORDS[k]?.label ?? k)}
             </option>
           ))}
         </select>
-        <select value={p.value} aria-label="Value" onChange={(e) => setAt(i, side, p.key, e.target.value)}>
+        <select value={p.value} aria-label={tx("value")} onChange={(e) => setAt(i, side, p.key, e.target.value)}>
           {values(p.key).map((v) => (
             <option key={v} value={v}>
               {word(v)}
@@ -230,22 +231,22 @@ function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel
   };
   return (
     <div className="panel">
-      <p className="muted pp-hint">A bot never has both of a pair: a random trait that would clash is picked again. A kid who's an ex-clan pro, a silent troll.</p>
+      <p className="muted pp-hint">{tx("aBotNeverHasBoth")}</p>
       <ProblemList list={problems.filter((p) => p.where.startsWith("conflict:"))} />
       <div className="pp-never">
         {people.conflicts.map((_, i) => (
           <div className="pp-never-row" key={i}>
             {pick(i, "a")}
-            <span className="muted">never with</span>
+            <span className="muted">{tx("neverWith")}</span>
             {pick(i, "b")}
-            <button type="button" className="btn small" aria-label="Remove this pair" onClick={() => onChange({ ...people, conflicts: people.conflicts.filter((__, j) => j !== i) })}>
-              Remove
+            <button type="button" className="btn small" aria-label={tx("removeThisPair")} onClick={() => onChange({ ...people, conflicts: people.conflicts.filter((__, j) => j !== i) })}>
+              {tx("remove")}
             </button>
           </div>
         ))}
       </div>
       <button type="button" className="btn" onClick={() => onChange({ ...people, conflicts: [...people.conflicts, { a: { key: "age", value: "kid" }, b: { key: "skill", value: "pro" } }] })}>
-        Add a pair
+        {tx("addAPair")}
       </button>
     </div>
   );
@@ -310,10 +311,10 @@ export default function People() {
   const dirty = peopleDirty || namesDirty || forget.length > 0;
   const errors = problems.filter((p) => p.error);
 
-  if (status.isPending) return <Loading text="Reading who the bots are…" />;
-  if (status.isError) return <LoadError text={errorText(status.error, "Couldn't read the bots' people.")} onRetry={() => status.refetch()} />;
+  if (status.isPending) return <Loading text={tx("readingWhoTheBotsAre")} />;
+  if (status.isError) return <LoadError text={errorText(status.error, tx("couldnTReadTheBots"))} onRetry={() => status.refetch()} />;
   const st = status.data;
-  if (!st || !people) return <Empty title="No bot people" text="Couldn't read people.ini." />;
+  if (!st || !people) return <Empty title={tx("noBotPeople")} text="Couldn't read people.ini." />;
   const catalog = st.catalog;
 
   const groups = Array.from(new Set(people.archetypes.map((a) => a.group)));
@@ -339,7 +340,7 @@ export default function People() {
     setSel(at);
   };
   const remove = async () => {
-    if (!arch || !(await ask(`Remove "${archLabel(arch.name)}"? Regulars of this kind become someone else (from their name) once you save.`, { ok: "Remove", danger: true }))) return;
+    if (!arch || !(await ask(tx("removeRegularsOfThisKind", { archLabel: archLabel(arch.name) }), { ok: "Remove", danger: true }))) return;
     setPeople({ ...people, archetypes: people.archetypes.filter((_, j) => j !== sel) });
     setSel(Math.max(0, sel - 1));
   };
@@ -376,26 +377,26 @@ export default function People() {
   const save = () => run("Saving…", async () => after(await savePeople(peopleDirty ? people : null, edits, forget), "Saved."));
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
-    if (r.error || !r.people) return toast(r.error || "Couldn't read that.", true);
+    if (r.error || !r.people) return toast(r.error || tx("couldnTReadThat"), true);
     setPeople(r.people);
     setSel(0);
     toast(words);
   };
   const fromShipped = async () => {
-    if (peopleDirty && !(await ask("Start over from Loner-Strike's own kinds of people? Changes you haven't saved are dropped.", { ok: "Start over" }))) return;
-    await run("Loading…", async () => loadInto(await shippedPeople(), "Loner-Strike's own kinds of people are in. Save to use them."));
+    if (peopleDirty && !(await ask(tx("startOverFromLonerStrike"), { ok: tx("startOver") }))) return;
+    await run("Loading…", async () => loadInto(await shippedPeople(), tx("lonerStrikeSOwnKinds")));
   };
-  const doImport = () => run("Opening…", async () => loadInto(await importPeople(), "Read the file. Look it over, then save to use it."));
+  const doImport = () => run("Opening…", async () => loadInto(await importPeople(), tx("readTheFileLookIt")));
   const doExport = () =>
     run("Exporting…", async () => {
       const r = await exportPeople(people);
       if (r.cancelled) return;
       if (r.error) toast(r.error, true);
-      else toast(r.message || "Saved.");
+      else toast(r.message || tx("saved"));
     });
   const putBack = async () => {
-    if (!(await ask("Put back the people.ini you had before the last save?", { ok: "Put back" }))) return;
-    await run("Putting back…", async () => after(await restorePeople(), "Put back."));
+    if (!(await ask("Put back the people.ini you had before the last save?", { ok: tx("putBack") }))) return;
+    await run("Putting back…", async () => after(await restorePeople(), tx("putBack2")));
   };
 
   const whoOf = (n: string) => who.find((w) => w.name === n);
@@ -404,40 +405,40 @@ export default function People() {
   return (
     <div className="pp tl-page">
       {st.newBeside && (
-        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label="Start from Loner-Strike's" busyLabel="Loading…" onClick={fromShipped} />}>
+        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startFromLonerStrikeS")} busyLabel={tx("loading")} onClick={fromShipped} />}>
           An update put a newer people.ini beside yours (people.ini.new). Yours is kept; start from Loner-Strike's to take the new one.
         </Banner>
       )}
       <div className="tl-head">
-        <Segmented label="Part" values="kinds weights never names" labels={`Kinds of people|How common traits are|Never together|Regulars' names`} current={tab} onPick={(v) => setTab(v as Tab)} />
-        <span className="muted">For {st.game}</span>
+        <Segmented label={tx("part")} values="kinds weights never names" labels={tx("kindsOfPeopleHowCommon")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 
       {tab === "kinds" && (
         <div className="pp-kinds">
           <div className="panel pp-list">
-            <input className="search" type="search" placeholder="Search kinds" aria-label="Search kinds of people" value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul role="listbox" aria-label="Kinds of people">
+            <input className="search" type="search" placeholder={tx("searchKinds")} aria-label={tx("searchKindsOfPeople")} value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul role="listbox" aria-label={tx("kindsOfPeople")}>
               {filtered.map(({ a, i }, k) => (
                 <li key={i}>
                   {(k === 0 || filtered[k - 1].a.group !== a.group) && <span className="pp-group">{groupLabel(a.group)}</span>}
                   <button type="button" role="option" aria-selected={i === sel} className={`pp-item${i === sel ? " on" : ""}`} onClick={() => setSel(i)}>
                     <span>{archLabel(a.name)}</span>
-                    {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title="Something to fix" /> : <span className="muted pp-w">{a.weight}</span>}
+                    {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title={tx("somethingToFix")} /> : <span className="muted pp-w">{a.weight}</span>}
                   </button>
                 </li>
               ))}
-              {filtered.length === 0 && <li className="muted pp-none">No kind matches.</li>}
+              {filtered.length === 0 && <li className="muted pp-none">{tx("noKindMatches")}</li>}
             </ul>
             <div className="row pp-list-actions">
               <button type="button" className="btn small" onClick={add}>
-                Add
+                {tx("add")}
               </button>
               <button type="button" className="btn small" disabled={!arch} onClick={duplicate}>
-                Duplicate
+                {tx("duplicate")}
               </button>
               <button type="button" className="btn small danger" disabled={!arch || people.archetypes.length <= 1} onClick={remove}>
-                Remove
+                {tx("remove")}
               </button>
             </div>
           </div>
@@ -448,7 +449,7 @@ export default function People() {
                 <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} onChange={(a) => setArch(sel, a)} />
               </>
             ) : (
-              <Empty plain title="No kinds of people" text="Add one, or start from Loner-Strike's." />
+              <Empty plain title={tx("noKindsOfPeople")} text={tx("addOneOrStartFrom")} />
             )}
           </div>
         </div>
@@ -461,17 +462,17 @@ export default function People() {
         <div className="pp-names-grid">
           <div className="panel">
             <h3>
-              Names <span className="muted pp-count">{names.length}</span>
+              {tx("names")} <span className="muted pp-count">{names.length}</span>
             </h3>
-            <p className="muted pp-hint">The names bot regulars get. Each name is always the same person: who they are shows beside it. A name the game has met before keeps the kind it first got.</p>
+            <p className="muted pp-hint">{tx("theNamesBotRegularsGet")}</p>
             <div className="row pp-add">
-              <input className="search pp-newname" value={newName} placeholder="Add a name" aria-label="Add a name" maxLength={40} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addName()} />
+              <input className="search pp-newname" value={newName} placeholder={tx("addAName")} aria-label={tx("addAName")} maxLength={40} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addName()} />
               <button type="button" className="btn" disabled={!!nameProblem(newName, names)} onClick={addName}>
-                Add
+                {tx("add")}
               </button>
               {newName && nameProblem(newName, names) && <span className="pp-warning">{nameProblem(newName, names)}</span>}
             </div>
-            <input className="search" type="search" placeholder="Search names" aria-label="Search names" value={nameQ} onChange={(e) => setNameQ(e.target.value)} />
+            <input className="search" type="search" placeholder={tx("searchNames")} aria-label={tx("searchNames")} value={nameQ} onChange={(e) => setNameQ(e.target.value)} />
             <ul className="pp-names">
               {nameMatches.map((n) => {
                 const w = whoOf(n);
@@ -479,12 +480,12 @@ export default function People() {
                   <li key={n} className="pp-name-row">
                     {renaming?.from === n ? (
                       <span className="row">
-                        <input className="search pp-newname" autoFocus value={renaming.to} aria-label={`New name for ${n}`} onChange={(e) => setRenaming({ from: n, to: e.target.value })} onKeyDown={(e) => {
+                        <input className="search pp-newname" autoFocus value={renaming.to} aria-label={tx("newNameFor", { n })} onChange={(e) => setRenaming({ from: n, to: e.target.value })} onKeyDown={(e) => {
                           if (e.key === "Escape") setRenaming(null);
                           if (e.key === "Enter" && !nameProblem(renaming.to, names.filter((x) => x !== n))) renameName(n, renaming.to);
                         }} />
                         <button type="button" className="btn small" disabled={!!nameProblem(renaming.to, names.filter((x) => x !== n))} onClick={() => renameName(n, renaming.to)}>
-                          Rename
+                          {tx("rename")}
                         </button>
                         {nameProblem(renaming.to, names.filter((x) => x !== n)) && <span className="pp-warning">{nameProblem(renaming.to, names.filter((x) => x !== n))}</span>}
                       </span>
@@ -493,7 +494,7 @@ export default function People() {
                         <strong className="pp-name-text">{n}</strong>
                         <span className="muted pp-who">
                           {w?.arch ? (
-                            <button type="button" className="pp-link" title="Open this kind" onClick={() => {
+                            <button type="button" className="pp-link" title={tx("openThisKind")} onClick={() => {
                               setSel(w.archIndex ?? 0);
                               setTab("kinds");
                             }}>
@@ -502,17 +503,17 @@ export default function People() {
                           ) : null}
                           {w?.traits && ` · ${word(w.traits.skill)}, ${word(w.traits.style).toLowerCase()}, ${word(w.traits.talk).toLowerCase()}, from ${word(w.traits.region)}`}
                           {w?.hacker && (
-                            <span className="pp-hack" title="With Hackers and How blatant set to Mixed. Turning cheats off in the bot settings leaves them out">
-                              As a hacker: {w.hacker.level}, {w.hacker.cheats.join(", ")}
+                            <span className="pp-hack" title={tx("withHackersAndHowBlatant")}>
+                              <Trans t={tx} k="asAHacker" vars={{ level: w.hacker.level, join: w.hacker.cheats.join(", ") }} />
                             </span>
                           )}
                         </span>
                         <span className="pp-name-actions">
                           <button type="button" className="btn small" onClick={() => setRenaming({ from: n, to: n })}>
-                            Rename
+                            {tx("rename")}
                           </button>
-                          <button type="button" className="btn small" aria-label={`Remove ${n}`} onClick={() => removeName(n)}>
-                            Remove
+                          <button type="button" className="btn small" aria-label={tx("remove2", { n })} onClick={() => removeName(n)}>
+                            {tx("remove")}
                           </button>
                         </span>
                       </>
@@ -521,13 +522,13 @@ export default function People() {
                 );
               })}
             </ul>
-            {names.length > 0 && nameMatches.length === PAGE && <p className="muted">Showing the first {PAGE}. Search to find others.</p>}
+            {names.length > 0 && nameMatches.length === PAGE && <p className="muted"><Trans t={tx} k="showingTheFirstSearchTo" vars={{ PAGE }} /></p>}
           </div>
           <div className="panel">
-            <h3>Who has which name</h3>
-            <p className="muted pp-hint">Each bot profile keeps the name it first got, for good. Hand one a fresh name and it gets a new one from the list next map.</p>
+            <h3>{tx("whoHasWhichName")}</h3>
+            <p className="muted pp-hint">{tx("eachBotProfileKeepsThe")}</p>
             {st.regulars.length === 0 ? (
-              <p className="muted">No bot has a regular name yet. They get one the first time they play.</p>
+              <p className="muted">{tx("noBotHasARegular")}</p>
             ) : (
               <>
                 <ul className="pp-regs">
@@ -538,14 +539,14 @@ export default function People() {
                         <span className="muted">{r.profile}</span>
                         <strong>{r.name}</strong>
                         <button type="button" className="btn small" onClick={() => setForget(gone ? forget.filter((x) => x !== r.profile) : [...forget, r.profile])}>
-                          {gone ? "Keep" : "Fresh name"}
+                          {gone ? tx("keep") : tx("freshName")}
                         </button>
                       </li>
                     );
                   })}
                 </ul>
                 <button type="button" className="btn" onClick={() => setForget(forget.length === st.regulars.length ? [] : st.regulars.map((r) => r.profile))}>
-                  {forget.length === st.regulars.length ? "Keep everyone's" : "Fresh names for everyone"}
+                  {forget.length === st.regulars.length ? tx("keepEveryoneS") : tx("freshNamesForEveryone")}
                 </button>
               </>
             )}
@@ -562,10 +563,10 @@ export default function People() {
         save={{ onClick: save }}
         undo={() => reset(st)}
         more={[
-          { label: "Import…", busyLabel: "Opening…", onClick: doImport, note: "Read a people.ini from a file" },
-          { label: "Export…", busyLabel: "Exporting…", onClick: doExport, note: "Save these people to a file" },
-          { label: "Start from Loner-Strike's", busyLabel: "Loading…", onClick: fromShipped, hidden: st.newBeside, note: "Load the shipped kinds of people to edit (not saved yet)" },
-          { label: "Put back the previous file", busyLabel: "Putting back…", onClick: putBack, hidden: !st.canRestore },
+          { label: tx("import"), busyLabel: "Opening…", onClick: doImport, note: "Read a people.ini from a file" },
+          { label: tx("export"), busyLabel: "Exporting…", onClick: doExport, note: tx("saveThesePeopleToA") },
+          { label: tx("startFromLonerStrikeS"), busyLabel: "Loading…", onClick: fromShipped, hidden: st.newBeside, note: tx("loadTheShippedKindsOf") },
+          { label: tx("putBackThePreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !st.canRestore },
         ]}
         reset={{ tool: "people", match: ["addons/amxmodx/configs/gamemodes/people.ini", "addons/amxmodx/configs/gamemodes/regular_names.ini"] }}
       >

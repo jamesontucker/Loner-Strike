@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "community");
 // MCP: an automatic cover card for a mode's GameBanana page (1280×720, GameBanana shows 16:9):
 // the mode's name, an emblem, its tags, a short line and "Made with Loner-Strike", in the
 // site's colors. Drawn on a canvas in the page, so it works offline and is drawn again whenever
@@ -71,13 +73,13 @@ export async function drawCover(info: CoverInfo): Promise<string> {
   g.fillText(initials(info.name), 180, 306);
   g.font = `600 26px ${text}`;
   g.fillStyle = C.dim;
-  g.fillText("GAME MODE", 180, 460);
+  g.fillText(tx("gameMode"), 180, 460);
   // name, up to two lines
   g.textAlign = "left";
   g.textBaseline = "alphabetic";
   g.fillStyle = C.bone;
   g.font = `700 88px ${head}`;
-  const nameLines = wrap(info.name || "Untitled mode", (s) => g.measureText(s).width <= 840, 2);
+  const nameLines = wrap(info.name || tx("untitledMode"), (s) => g.measureText(s).width <= 840, 2);
   nameLines.forEach((l, i) => g.fillText(l, 420, 190 + i * 96));
   let y = 190 + nameLines.length * 96 + 10;
   // tags as chips
@@ -101,6 +103,6 @@ export async function drawCover(info: CoverInfo): Promise<string> {
   g.fillStyle = C.signal;
   g.fillRect(420, COVER_H - 96, 64, 6);
   g.font = `700 32px ${text}`;
-  g.fillText("Made with Loner-Strike", 420, COVER_H - 50);
+  g.fillText(tx("madeWithLonerStrike"), 420, COVER_H - 50);
   return canvas.toDataURL("image/png");
 }

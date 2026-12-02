@@ -19,6 +19,8 @@ import { TypeForm } from "./TypeForm";
 import { WavesTab } from "./WavesTab";
 import { CATEGORY_WORDS, KIND_WORDS, TEMPLATE_WORDS } from "./words";
 import "./creatures.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const CreaturePreview = lazy(() => import("./CreaturePreview"));
 
@@ -28,7 +30,7 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 export function numberProblems(list: Creature[]): Problem[] {
   const out: Problem[] = [];
   for (const c of list)
-    for (const [k, v] of Object.entries(c)) if (typeof v === "number" && !Number.isFinite(v)) out.push({ at: c.name, field: k, text: "Type a number.", error: true });
+    for (const [k, v] of Object.entries(c)) if (typeof v === "number" && !Number.isFinite(v)) out.push({ at: c.name, field: k, text: tx("typeANumber"), error: true });
   return out;
 }
 /** the fields a Creature has (what's saved), from a row that also has builtin/inFile/... */
@@ -102,15 +104,15 @@ export default function Creatures() {
 
   const dirty = !!types && !!saved && JSON.stringify(types) !== JSON.stringify(saved);
   useDirty("creatures", dirty);
-  useToolCrumbs("creatures", tab === "waves" ? [{ label: "Waves" }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
+  useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
 
   const filtered = useMemo(() => {
     const w = searchWords(q);
     return (types ?? []).map((x, i) => ({ x, i })).filter(({ x }) => matches(w, x.name, x.display, x.category, CATEGORY_WORDS[x.category] ?? ""));
   }, [types, q]);
 
-  if (status.isPending) return <Loading text="Reading the creature types…" />;
-  if (status.isError) return <LoadError text={errorText(status.error, "Couldn't read the creature types.")} onRetry={() => status.refetch()} />;
+  if (status.isPending) return <Loading text={tx("readingTheCreatureTypes")} />;
+  if (status.isError) return <LoadError text={errorText(status.error, tx("couldnTReadTheCreature"))} onRetry={() => status.refetch()} />;
   const st = status.data;
   if (!types) return null;
   const builtinNames = st.templates.map((x) => x.name);
@@ -147,18 +149,18 @@ export default function Creatures() {
         .slice(0, 31);
     // (the dialog stays open, with what was typed, while the name can't be used)
     const typed = await askText(
-      `A name for the new type: small letters, digits and _ (it starts as a copy of ${from.display || from.name}). Leave it empty for ${suggested}.`,
-      { label: "Type name", placeholder: suggested, max: 31 },
-      { ok: "Make it", check: (v) => (!cleanName(v) ? "Use at least one letter or digit." : types.some((x) => x.name === cleanName(v)) ? `There's already a type called ${cleanName(v)}.` : null) },
+      tx("aNameForTheNew", { v1: from.display || from.name, suggested }),
+      { label: tx("typeName"), placeholder: suggested, max: 31 },
+      { ok: tx("makeIt"), check: (v) => (!cleanName(v) ? tx("useAtLeastOneLetter") : types.some((x) => x.name === cleanName(v)) ? tx("thereSAlreadyAType", { cleanName: cleanName(v) }) : null) },
     );
     if (typed === null) return;
     const clean = cleanName(typed);
     if (!clean || types.some((x) => x.name === clean)) return;
-    if (typed.trim() && clean !== typed.trim()) toast(`Named it ${clean}: small letters, digits and _ only.`);
+    if (typed.trim() && clean !== typed.trim()) toast(tx("namedItSmallLettersDigits", { clean }));
     // copies are numbered, so the list doesn't hold look-alikes
     const shownBase = (from.display || from.name).replace(/ \(copy( \d+)?\)$/, "");
-    let display = `${shownBase} (copy)`;
-    for (let n = 2; types.some((x) => x.display === display); n++) display = `${shownBase} (copy ${n})`;
+    let display = tx("copy", { shownBase });
+    for (let n = 2; types.some((x) => x.display === display); n++) display = tx("copy2", { shownBase, n });
     const c: Creature = { ...clone(plain(from)), name: clean, display, base: isBuiltin(from.name) ? from.name : from.base };
     setTypes([...types, c]);
     setSel(types.length);
@@ -168,7 +170,7 @@ export default function Creatures() {
     run("Remixing…", async () => {
       const r = await remixCreature(name);
       if (r.error) return toast(r.error, true);
-      toast(r.message || "Remixed.");
+      toast(r.message || tx("remixed"));
       const fresh = await qc.fetchQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
       reset(fresh);
       setInstName(null);
@@ -178,12 +180,12 @@ export default function Creatures() {
   const remove = async () => {
     if (!t) return;
     if (isBuiltin(t.name)) {
-      if (!(await ask(`Put ${t.display || t.name} back to how the game has it? Your changes to it go once you save.`, { ok: "Put back" }))) return;
+      if (!(await ask(tx("putBackToHowThe", { v1: t.display || t.name }), { ok: tx("putBack") }))) return;
       const b = st.templates.find((x) => x.name === t.name)!;
       setTypes(types.map((x) => (x.name === t.name ? clone(plain(b)) : x)));
       return;
     }
-    if (!(await ask(`Remove ${t.display || t.name}? Modes or maps that spawn "${t.name}" won't find it once you save.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tx("removeModesOrMapsThat", { v1: t.display || t.name, name: t.name }), { ok: "Remove", danger: true }))) return;
     setTypes(types.filter((x) => x.name !== t.name));
     setSel(Math.max(0, sel - 1));
   };
@@ -191,7 +193,7 @@ export default function Creatures() {
     run("Saving…", async () => {
       const r = await saveTypes(types);
       if (r.error) return toast(r.error, true);
-      toast(r.message || "Saved.");
+      toast(r.message || tx("saved"));
       if (r.status) {
         qc.setQueryData(["tools", "creatures"], r.status);
         reset(r.status);
@@ -209,7 +211,7 @@ export default function Creatures() {
       }
       const r = await applyLive();
       if (r.error) toast(r.error, true);
-      else toast(r.message || "Applied.");
+      else toast(r.message || tx("applied"));
       void live.refetch();
     });
   const spawn = () =>
@@ -217,20 +219,20 @@ export default function Creatures() {
       if (!t) return;
       const r = await spawnOne(t.name, calm);
       if (r.error) toast(r.error, true);
-      else toast(r.message || "Spawned.");
+      else toast(r.message || tx("spawned"));
       void live.refetch();
     });
 
   const liveText = live.data
     ? !live.data.running
-      ? "Your game isn't running a map: start one to try your creatures."
+      ? tx("yourGameIsnTRunning")
       : !live.data.creatures
-        ? "The running game has no creatures (they come with Loner-Strike's bot brain)."
+        ? tx("theRunningGameHasNo")
         : `Your game is running${live.data.alive ? ` with ${live.data.alive} creature${live.data.alive === 1 ? "" : "s"} about` : ""}.`
-    : "Checking your game…";
+    : tx("checkingYourGame");
   const liveType = t && live.data?.types?.find((x) => x.name === t.name);
   const canSpawn = !!t && !!live.data?.creatures && !dirty && savedNames.includes(t.name);
-  const spawnWhy = !live.data?.creatures ? liveText : dirty ? "Save and apply first." : !t || !savedNames.includes(t.name) ? "Save it first." : liveType && !liveType.precached ? "This map didn't load this type. In Last Stand, add it to the waves, then change map." : "";
+  const spawnWhy = !live.data?.creatures ? liveText : dirty ? tx("saveAndApplyFirst") : !t || !savedNames.includes(t.name) ? tx("saveItFirst") : liveType && !liveType.precached ? tx("thisMapDidnTLoad") : "";
 
   const report = placed || inst ? look.data?.report : (checked?.models ?? look.data?.report);
   const pick = (i: number) => {
@@ -255,32 +257,32 @@ export default function Creatures() {
   return (
     <div className="cs tl-page">
       <div className="tl-head">
-        <Segmented label="Part" values="types waves" labels="Creature types|Waves & spawn groups" current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="types waves" labels="Creature types|Waves & spawn groups" current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
       <p className="cs-target" role="note">
         {st.server ? (
           <>
-            Editing creatures for <strong>{st.game}</strong> on this computer. Only that server uses them.
+            {tx("editingCreaturesFor")} <strong>{st.game}</strong> {tx("onThisComputerOnlyThat")}
           </>
         ) : (
           <>
-            Editing creatures for <strong>{st.game}</strong> on this computer. Only games you host from here use them.
+            {tx("editingCreaturesFor")} <strong>{st.game}</strong> {tx("onThisComputerOnlyGames")}
           </>
         )}{" "}
-        Changes count after Apply to game or a map change. Nothing is sent to other people's games or servers.{" "}
+        {tx("changesCountAfterApplyTo")}{" "}
         <a href={`${DOCS_URL}#creatures-how`} target="_blank" rel="noreferrer">
-          How it works ↗
+          {tx("howItWorks")}
         </a>
       </p>
 
       <p className="cs-npc-hint muted">
-        Making a talking character or something to use? Place an NPC or interactable in the{" "}
+        {tx("makingATalkingCharacterOr")}{" "}
         <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "editor")}>
-          map editor
+          {tx("mapEditor")}
         </button>{" "}
         or{" "}
         <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "studio")}>
-          Game Mode Studio
+          {tx("gameModeStudio")}
         </button>
         .
       </p>
@@ -289,9 +291,9 @@ export default function Creatures() {
 
       {tab === "types" && (
         <div className="cs-grid">
-          <aside className="panel cs-list" aria-label="Creature types">
-            <input className="search" type="search" placeholder="Search types" aria-label="Search creature types" value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul role="listbox" aria-label="Creature types" onKeyDown={listKeys}>
+          <aside className="panel cs-list" aria-label={tx("creatureTypes")}>
+            <input className="search" type="search" placeholder={tx("searchTypes")} aria-label={tx("searchCreatureTypes")} value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul role="listbox" aria-label={tx("creatureTypes")} onKeyDown={listKeys}>
               {filtered.map(({ x, i }) => {
                 const err = problems.some((p) => p.error && p.at === x.name);
                 const row = rowOf(x.name);
@@ -304,15 +306,15 @@ export default function Creatures() {
                           {x.name} · {CATEGORY_WORDS[x.category] ?? x.category}
                         </span>
                       </span>
-                      {err ? <span className="cs-dot err" title="Something to fix" /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : "built in"}</span> : <span className="cs-tag own">yours</span>}
+                      {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : "built in"}</span> : <span className="cs-tag own">yours</span>}
                     </button>
                   </li>
                 );
               })}
-              {filtered.length === 0 && <li className="muted cs-none">No type matches.</li>}
+              {filtered.length === 0 && <li className="muted cs-none">{tx("noTypeMatches")}</li>}
             </ul>
-            <select className="cs-new" value="" aria-label="New from a template" onChange={(e) => void addFrom(e.target.value)}>
-              <option value="">New from a template…</option>
+            <select className="cs-new" value="" aria-label={tx("newFromATemplate")} onChange={(e) => void addFrom(e.target.value)}>
+              <option value="">{tx("newFromATemplate2")}</option>
               {st.templates.map((x) => (
                 <option key={x.name} value={x.name}>
                   {TEMPLATE_WORDS[x.name] ?? x.display}
@@ -321,20 +323,20 @@ export default function Creatures() {
             </select>
             <div className="cs-list-actions">
               <button type="button" className="btn small" disabled={!t} onClick={() => t && void addFrom(t.name)}>
-                Duplicate
+                {tx("duplicate")}
               </button>
-              <button type="button" className={`btn small${t && !isBuiltin(t.name) ? " danger" : ""}`} disabled={!t || (isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile)} title={t && isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile ? "It's as it came with the app: nothing to put back" : undefined} onClick={remove}>
-                {t && isBuiltin(t.name) ? "Put back" : "Remove"}
+              <button type="button" className={`btn small${t && !isBuiltin(t.name) ? " danger" : ""}`} disabled={!t || (isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile)} title={t && isBuiltin(t.name) && !changedFromShipped(t) && !rowOf(t.name)?.inFile ? tx("itSAsItCame") : undefined} onClick={remove}>
+                {t && isBuiltin(t.name) ? tx("putBack") : tx("remove")}
               </button>
               {t && !isBuiltin(t.name) && !st.server && (
                 <button
                   type="button"
                   className="btn small"
                   disabled={dirty || !savedNames.includes(t.name)}
-                  title={dirty || !savedNames.includes(t.name) ? "Save it first" : "Share it in Community: packed under your name with its model and sounds"}
+                  title={dirty || !savedNames.includes(t.name) ? tx("saveItFirst2") : tx("shareItInCommunityPacked")}
                   onClick={() => useNav.getState().go("tools", `community:publish:creature:${t.name}`)}
                 >
-                  Share…
+                  {tx("share")}
                 </button>
               )}
               {!st.server && (
@@ -342,10 +344,10 @@ export default function Creatures() {
                   type="button"
                   className="btn small"
                   disabled={dirty || !ownNames.length}
-                  title={dirty ? "Save first" : !ownNames.length ? "Make a type of your own first" : "Put your types on your servers, with their models and sounds"}
+                  title={dirty ? tx("saveFirst") : !ownNames.length ? tx("makeATypeOfYour") : tx("putYourTypesOnYour")}
                   onClick={() => setSending(true)}
                 >
-                  Send to servers…
+                  {tx("sendToServers")}
                 </button>
               )}
             </div>
@@ -354,11 +356,11 @@ export default function Creatures() {
               {types.length} of {st.limits.maxTypes} types <Info text={`The game always has the ${builtinNames.length} built-in types; change them or make your own from them, ${st.limits.maxTypes} in all. A mode spawns a type by its name.`} />
             </p>
             {(st.installed?.length ?? 0) > 0 && (
-              <div className="cs-placed cs-installed" role="group" aria-label="From Community">
+              <div className="cs-placed cs-installed" role="group" aria-label={tx("fromCommunity")}>
                 <h4>
-                  From Community <Info text="Types that came with maps, modes or creatures you installed. They're read only here: remix one to make your own copy." />
+                  {tx("fromCommunity")} <Info text={tx("typesThatCameWithMaps")} />
                 </h4>
-                <ul role="listbox" aria-label="From Community">
+                <ul role="listbox" aria-label={tx("fromCommunity")}>
                   {st.installed!.map((x) => (
                     <li key={x.name}>
                       <button type="button" role="option" aria-selected={instName === x.name} className={`cs-item${instName === x.name ? " on" : ""}`} onClick={() => (setPlacedId(null), setInstName(x.name))}>
@@ -366,7 +368,7 @@ export default function Creatures() {
                           <strong>{x.label ?? x.name}</strong>
                           {x.display && <span className="muted">{x.display}</span>}
                         </span>
-                        <span className="cs-tag">from Community</span>
+                        <span className="cs-tag">{tx("fromCommunity2")}</span>
                       </button>
                     </li>
                   ))}
@@ -374,11 +376,11 @@ export default function Creatures() {
               </div>
             )}
             {(st.placed?.length ?? 0) > 0 && (
-              <div className="cs-placed" role="group" aria-label="Placed by mappers">
+              <div className="cs-placed" role="group" aria-label={tx("placedByMappers")}>
                 <h4>
-                  Placed by mappers <Info text="Hazards and defenses a map puts in place, added in the map editor (Gameplay or an entity) rather than spawned in waves. Flyers join here when the game has them." />
+                  {tx("placedByMappers")} <Info text={tx("hazardsAndDefensesAMap")} />
                 </h4>
-                <ul role="listbox" aria-label="Placed by mappers">
+                <ul role="listbox" aria-label={tx("placedByMappers")}>
                   {st.placed!.map((x) => (
                     <li key={x.id}>
                       <button type="button" role="option" aria-selected={placedId === x.id} className={`cs-item${placedId === x.id ? " on" : ""}`} onClick={() => (setInstName(null), setPlacedId(x.id))}>
@@ -395,7 +397,7 @@ export default function Creatures() {
             )}
           </aside>
 
-          <section className="panel cs-main" aria-label={inst ? "From Community" : placed ? "Placed by mappers" : "Edit the type"}>
+          <section className="panel cs-main" aria-label={inst ? tx("fromCommunity") : placed ? tx("placedByMappers") : tx("editTheType")}>
             {inst ? (
               <InstalledView t={inst} onRemix={remixInstalled} />
             ) : placed ? (
@@ -418,13 +420,13 @@ export default function Creatures() {
                 />
               </>
             ) : (
-              <Empty plain title="No creature types" text="Make one from a template." />
+              <Empty plain title={tx("noCreatureTypes")} text={tx("makeOneFromATemplate")} />
             )}
           </section>
 
-          <aside className="panel cs-side" aria-label="Preview">
+          <aside className="panel cs-side" aria-label={tx("preview")}>
             {(placed || inst || t) && previewLook?.model ? (
-              <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> Loading the 3D view…</p>}>
+              <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /> {tx("loadingThe3dView")}</p>}>
                 {inst ? (
                   <CreaturePreview key={`inst:${inst.name}`} look={previewLook} waiting={!look.data} skin={0} glow={[0, 0, 0]} fallbackGlow={[0, 0, 0]} scale={1} />
                 ) : placed ? (
@@ -441,14 +443,14 @@ export default function Creatures() {
                       shellOver={as === "2" ? LOOKS.tier2 : as === "3" ? LOOKS.tier3 : as === "rage" ? LOOKS.enraged : null}
                       animScale={as === "rage" ? t!.enrage_anim : 1}
                     />
-                    <Segmented label="Show it as" values="1 2 3 rage" labels={`Tier 1|Tier 2|Tier 3|${t!.enrage_below > 0 ? "Enraged" : "Enraged (off)"}`} current={as} onPick={(v) => setAs(v as typeof as)} />
+                    <Segmented label={tx("showItAs")} values="1 2 3 rage" labels={tx("tier1Tier2Tier", { v1: t!.enrage_below > 0 ? "Enraged" : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
                   </>
                 )}
               </Suspense>
             ) : look.isFetching ? (
-              <p className="muted"><span className="spinner" aria-hidden="true" /> Looking for the model…</p>
+              <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("lookingForTheModel")}</p>
             ) : (
-              <p className="muted cs-nomodel">{look.data?.modelError ?? "None of its models are in your game, so there's nothing to show."}</p>
+              <p className="muted cs-nomodel">{look.data?.modelError ?? tx("noneOfItsModelsAre")}</p>
             )}
             {first && (
               <p className="cs-note">
@@ -456,11 +458,11 @@ export default function Creatures() {
               </p>
             )}
             {!placed && !inst && <div className="cs-try">
-              <h4>Try it in your game</h4>
+              <h4>{tx("tryItInYourGame")}</h4>
               <p className="cs-note">{liveText}</p>
-              <BusyButton className="btn" busy={working === "Spawning…"} disabled={!!working || !canSpawn} label="Spawn one in front of me" busyLabel="Spawning…" onClick={spawn} />
-              <label className="tl-check" title="It stands still so you can look at it (it still fights back)">
-                <input type="checkbox" checked={calm} onChange={(e) => setCalm(e.target.checked)} /> Standing still
+              <BusyButton className="btn" busy={working === "Spawning…"} disabled={!!working || !canSpawn} label={tx("spawnOneInFrontOf")} busyLabel={tx("spawning")} onClick={spawn} />
+              <label className="tl-check" title={tx("itStandsStillSoYou")}>
+                <input type="checkbox" checked={calm} onChange={(e) => setCalm(e.target.checked)} /> {tx("standingStill")}
               </label>
               {spawnWhy && spawnWhy !== liveText && <p className="cs-note">{spawnWhy}</p>}
             </div>}
@@ -476,7 +478,7 @@ export default function Creatures() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : `creatures.ini for ${st.game}`}
           save={{ onClick: save }}
           undo={() => reset(st)}
-          actions={[{ label: dirty ? "Save and apply to game" : "Apply to game", busyLabel: "Applying…", onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
+          actions={[{ label: dirty ? tx("saveAndApplyToGame") : tx("applyToGame"), busyLabel: "Applying…", onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
           reset={{ tool: "creatures", match: ["addons/amxmodx/configs/gamemodes/creatures.ini"] }}
         >
           {errors.length > 1 && (
@@ -502,17 +504,17 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
       <h3>{p.title}</h3>
       <p className="cs-summary">{p.about}</p>
       <p className="banner cs-placed-how">
-        <strong>Added in the map editor, not in waves.</strong> {p.how}
+        <strong>{tx("addedInTheMapEditor")}</strong> {p.how}
       </p>
       {onEditType && (
         <p className="cs-note">
-          It plays as the <strong>{p.type}</strong> type: its health, attack, model and sounds are the type's.{" "}
+          {tx("itPlaysAsThe")} <strong>{p.type}</strong> {tx("typeItsHealthAttackModel")}{" "}
           <button type="button" className="btn small" onClick={onEditType}>
-            Edit the type
+            {tx("editTheType")}
           </button>
         </p>
       )}
-      <h4 className="cs-placed-keys-title">Settings on the entity ({p.entity})</h4>
+      <h4 className="cs-placed-keys-title"><Trans t={tx} k="settingsOnTheEntity" vars={{ entity: p.entity }} /></h4>
       <div className="cs-fields">
         {p.keys.map((k) => {
           const def = k.choices?.find((c) => c.value === (k.default ?? ""))?.label ?? (k.default || "the type's own");
@@ -524,7 +526,7 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
               </span>
               <span className="cs-ctl">
                 <span>
-                  Default: <strong>{def}</strong>
+                  {tx("default")} <strong>{def}</strong>
                   {k.choices && k.choices.length > 0 && <span className="muted"> ({k.choices.map((c) => c.label).join(", ")})</span>}
                 </span>
                 {k.help && <span className="cs-label-note">{k.help}</span>}
@@ -544,16 +546,16 @@ function UsedBy({ name }: { name: string }) {
   const q = useQuery({ queryKey: ["tools", "creatures", "used-by"], queryFn: ({ signal }) => usedBy(signal), staleTime: 30_000 });
   const list = q.data?.usedBy?.[name] ?? [];
   return (
-    <p className="cs-note cs-usedby" aria-label="Used by">
-      <strong>Used by:</strong>{" "}
+    <p className="cs-note cs-usedby" aria-label={tx("usedBy")}>
+      <strong>{tx("usedBy2")}</strong>{" "}
       {q.isPending ? (
         <span className="muted">
-          <span className="spinner" aria-hidden="true" /> Looking…
+          <span className="spinner" aria-hidden="true" /> {tx("looking")}
         </span>
       ) : q.isError ? (
-        <span className="muted">Couldn't look.</span>
+        <span className="muted">{tx("couldnTLook")}</span>
       ) : list.length === 0 ? (
-        <span className="muted">none of your maps, modes or waves yet.</span>
+        <span className="muted">{tx("noneOfYourMapsModes")}</span>
       ) : (
         list.map((u, i) => (
           <span key={`${u.kind}:${u.id}`} className="cs-usedby-item">
@@ -574,13 +576,12 @@ export function InstalledView({ t, onRemix }: { t: { name: string; label?: strin
       <h3>{t.label ?? t.name}</h3>
       <p className="cs-summary">{t.summary}</p>
       <p className="banner cs-placed-how">
-        <strong>From Community, read only.</strong> It came with {t.from.length === 1 ? "an item" : `${t.from.length} items`} you installed and goes when {t.from.length === 1 ? "it's" : "they're all"} removed.
-        {t.base ? ` It starts from ${t.base}.` : ""}
+        <Trans t={tx} k="fromCommunityReadOnlyIt" vars={{ v1: t.from.length === 1 ? tx("anItem") : tx("items", { count: t.from.length }), v2: t.from.length === 1 ? "it's" : tx("theyReAll"), v3: t.base ? tx("itStartsFrom", { base: t.base }) : "" }} components={{ strong: <strong /> }} />
       </p>
       <UsedBy name={t.name} />
       {onRemix && (
         <button type="button" className="btn" onClick={() => onRemix(t.name)}>
-          Remix…
+          {tx("remix")}
         </button>
       )}
     </>

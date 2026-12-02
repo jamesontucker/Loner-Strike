@@ -11,6 +11,8 @@ import { DEFAULT_CHOICE, overviewInfo, previewBytes, type OverviewInfo } from ".
 import { FIT, PanZoom, type View } from "../overview/PanZoom";
 import "../overview/overview.css";
 import type { Report, Spot } from "./healthApi";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const W = 1024, H = 768;
 type Frame = OverviewInfo["frame"];
@@ -36,20 +38,20 @@ function box(f: Frame, x0: number, y0: number, x1: number, y1: number) {
 
 export type Layer = "time" | "deaths" | "kills" | "unvisited";
 const LAYERS: [Layer, string][] = [
-  ["time", "Where bots went"],
-  ["deaths", "Where they died"],
-  ["kills", "Where kills came from"],
-  ["unvisited", "Where nobody went"],
+  ["time", tx("whereBotsWent")],
+  ["deaths", tx("whereTheyDied")],
+  ["kills", tx("whereKillsCameFrom")],
+  ["unvisited", tx("whereNobodyWent")],
 ];
 const LEGEND: Record<Layer, string> = {
-  time: "Brighter: more bot time spent there. Dark: hardly anyone came by.",
-  deaths: "Brighter: more bots killed there by enemies. The busiest spots are where fights are decided.",
-  kills: "Brighter: more kills made from there. Spots that win many fights are strong angles.",
-  unvisited: "Nav areas no bot walked over in the whole run: cut off, hard to reach, or not worth going to.",
+  time: tx("brighterMoreBotTimeSpent"),
+  deaths: tx("brighterMoreBotsKilledThere"),
+  kills: tx("brighterMoreKillsMadeFrom"),
+  unvisited: tx("navAreasNoBotWalked"),
 };
 
 type Pin = { kind: "fall" | "stuck" | "hurt" | "fight"; at: [number, number]; text: string; size: number };
-const PIN_LABEL: Record<Pin["kind"], string> = { fall: "Falls", stuck: "Stuck", hurt: "Map kills", fight: "Fights" };
+const PIN_LABEL: Record<Pin["kind"], string> = { fall: "Falls", stuck: "Stuck", hurt: tx("mapKills"), fight: "Fights" };
 const PIN_GLYPH: Record<Pin["kind"], string> = { fall: "▼", stuck: "■", hurt: "✕", fight: "●" };
 
 const placeOr = (s: { place: string; at: number[] }) => s.place || `${Math.round(s.at[0])} ${Math.round(s.at[1])}`;
@@ -59,10 +61,10 @@ function pinsOf(r: Report): Pin[] {
   const add = (kind: Pin["kind"], list: Spot[], text: (s: Spot) => string) =>
     list.forEach((s) => p.push({ kind, at: [s.at[0], s.at[1]], text: text(s), size: s.count }));
   add("fall", r.fallSpots, (s) => `${placeOr(s)}: ${s.count} ${s.count === 1 ? "fall" : "falls"}`);
-  add("stuck", r.stuckSpots, (s) => `${placeOr(s)}: stuck ${Math.round(s.seconds)} s in all`);
-  add("hurt", r.hurtSpots, (s) => `${placeOr(s)}: the map killed ${s.count}`);
+  add("stuck", r.stuckSpots, (s) => tx("stuckSInAll", { placeOr: placeOr(s), round: Math.round(s.seconds) }));
+  add("hurt", r.hurtSpots, (s) => tx("theMapKilled", { placeOr: placeOr(s), count: s.count }));
   (r.fightSpots ?? []).forEach((s) =>
-    p.push({ kind: "fight", at: [s.at[0], s.at[1]], text: `${placeOr(s)}: ${s.deaths} died here (${s.tDeaths} T, ${s.ctDeaths} CT)`, size: s.deaths }),
+    p.push({ kind: "fight", at: [s.at[0], s.at[1]], text: tx("diedHereTCt", { placeOr: placeOr(s), deaths: s.deaths, tDeaths: s.tDeaths, ctDeaths: s.ctDeaths }), size: s.deaths }),
   );
   return p;
 }
@@ -114,7 +116,7 @@ export function SimMap({ r }: { r: Report }) {
 
   if (info.isPending) return <Skeleton rows={4} />;
   if (info.isError || !f)
-    return <LoadError text="The map picture isn't available: the map file isn't on this computer any more, or it couldn't be read." onRetry={() => info.refetch()} />;
+    return <LoadError text={tx("theMapPictureIsnT")} onRetry={() => info.refetch()} />;
 
   // the readout under the pointer: the cell's numbers and the place there
   const readout = (e: RPointerEvent<SVGSVGElement>) => {
@@ -133,7 +135,7 @@ export function SimMap({ r }: { r: Report }) {
     if (cx < 0 || cy < 0 || cx >= heat.w || cy >= heat.h) return setHover(null);
     const i = cy * heat.w + cx;
     const t = heat.time[i] ?? 0, d = heat.deaths[i] ?? 0, k = heat.kills[i] ?? 0;
-    if (!t && !d && !k) return setHover(`${Math.round(x)} ${Math.round(y)}: no bot came here`);
+    if (!t && !d && !k) return setHover(tx("noBotCameHere", { round: Math.round(x), round2: Math.round(y) }));
     setHover(`${Math.round(x)} ${Math.round(y)}: ${t >= 60 ? `${(t / 60).toFixed(1)} bot-minutes` : `${Math.round(t)} s of bot time`}, ${d} ${d === 1 ? "death" : "deaths"}, ${k} ${k === 1 ? "kill" : "kills"} made from here`);
   };
 
@@ -142,16 +144,16 @@ export function SimMap({ r }: { r: Report }) {
   return (
     <div className="sim-map">
       <div className="row sim-map-bar">
-        <Segmented label="Show on the map" options={LAYERS} current={layer} onPick={(v) => setLayer(v as Layer)} />
+        <Segmented label={tx("showOnTheMap")} options={LAYERS} current={layer} onPick={(v) => setLayer(v as Layer)} />
         <label className="sim-map-pins">
-          <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} /> Problems and fights
+          <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} /> {tx("problemsAndFights")}
         </label>
       </div>
       <div className="sim-map-pic">
         {pic.isPending || (pic.data && !picUrl) ? (
           <Skeleton rows={6} />
         ) : (
-          <PanZoom view={view} onView={setView} label={`${r.map} from above: ${LAYERS.find((l) => l[0] === layer)![1].toLowerCase()}`}>
+          <PanZoom view={view} onView={setView} label={tx("fromAbove", { map: r.map, toLowerCase: LAYERS.find((l) => l[0] === layer)![1].toLowerCase() })}>
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="sim-map-svg" onPointerMove={readout} onPointerLeave={() => setHover(null)}>
               {picUrl ? <image href={picUrl} width={W} height={H} /> : <rect width={W} height={H} className="sim-map-blank" />}
               <g className={`sim-heat ${layer}`}>
@@ -183,12 +185,12 @@ export function SimMap({ r }: { r: Report }) {
         )}
       </div>
       <p className="sim-map-readout" aria-live="polite">
-        {hover ?? (noData ? (layer === "unvisited" ? (r.navAreas ? "Bots walked over every nav area." : "This map had no nav, so there's nothing to show.") : "Nothing recorded for this layer (a report from before maps were added, or no fights).") : "Point at the map for the numbers there. Scroll to zoom, drag to move, double-click to fit.")}
+        {hover ?? (noData ? (layer === "unvisited" ? (r.navAreas ? tx("botsWalkedOverEveryNav") : tx("thisMapHadNoNav")) : tx("nothingRecordedForThisLayer")) : tx("pointAtTheMapFor"))}
       </p>
       <div className="sim-map-legend">
         <span className={`sim-swatch ${layer}`} aria-hidden="true" />
         <span>{LEGEND[layer]}</span>
-        {heat && layer !== "unvisited" && <span className="muted">Squares of {Math.round(heat.cell)} units ({Math.round(heat.cell / unit)} px).</span>}
+        {heat && layer !== "unvisited" && <span className="muted"><Trans t={tx} k="squaresOfUnitsPx" vars={{ round: Math.round(heat.cell), round2: Math.round(heat.cell / unit) }} /></span>}
         {pins && (
           <span className="sim-pin-key">
             {(Object.keys(PIN_LABEL) as Pin["kind"][]).map((k) => (

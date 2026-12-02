@@ -20,18 +20,20 @@ import { RESERVED_NAME, windowsReserved } from "../common/fileNames";
 import { compile, deleteFile, exportFile, importFiles, importPick, overview, revealFile, pluginLog, readFile, renameFile, resetFile, saveFile, stopTrying, tryIt, words, type CompileResult, type Diag, type FolderId, type LogLine, type OpenedFile, type SourceFile } from "./pluginsApi";
 import { TEMPLATES } from "./templates";
 import "./plugins.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "reset" | "resetHint" | "history">;
 type Busy = "open" | "save" | "compile" | "try" | "stop" | "reset" | "rename" | null;
 type Tab = "problems" | "log" | "output" | "help";
 /** what the action bar says while each runs */
-const WORKING: Record<Exclude<Busy, null>, string> = { open: "Opening…", save: "Saving…", compile: "Compiling…", try: "Compiling and loading…", stop: "Taking it out…", reset: "Resetting…", rename: "Renaming…" };
+const WORKING: Record<Exclude<Busy, null>, string> = { open: "Opening…", save: "Saving…", compile: "Compiling…", try: tx("compilingAndLoading"), stop: tx("takingItOut"), reset: "Resetting…", rename: "Renaming…" };
 
 const keyOf = (folder: FolderId, name: string) => `${folder}/${name}`;
 const stemOf = (name: string) => name.replace(/\.[^.]+$/, "");
 const SAFE_STEM = /^[A-Za-z0-9_][A-Za-z0-9_-]{0,59}$/;
 /** Why a plugin name (without .sma) can't be used, or null. */
-const stemProblem = (stem: string) => (!stem ? "Type a name." : !SAFE_STEM.test(stem) ? "Use only letters, numbers, - and _ in the name (no spaces)." : windowsReserved(stem) ? RESERVED_NAME : null);
+const stemProblem = (stem: string) => (!stem ? tx("typeAName") : !SAFE_STEM.test(stem) ? tx("useOnlyLettersNumbersAnd") : windowsReserved(stem) ? RESERVED_NAME : null);
 
 // what was last saved, per file (kept while the app runs, like the editor's models)
 const savedText = new Map<string, string>();
@@ -179,7 +181,7 @@ export default function PluginStudio(_: ToolProps) {
     try {
       const r = await exportFile(open.folder, open.name);
       if (r.error) toast(r.error, true);
-      else if (!r.cancelled) toast(r.message || "Exported.");
+      else if (!r.cancelled) toast(r.message || tx("exported"));
     } finally {
       setIo(null);
     }
@@ -192,22 +194,22 @@ export default function PluginStudio(_: ToolProps) {
       if (p.cancelled || !p.id || !p.files) return;
       const ok = p.files.filter((f) => !f.problem);
       const refused = p.files.filter((f) => f.problem).map((f) => f.problem);
-      if (!ok.length) return toast(refused.join(" ") || "Nothing to import.", true);
+      if (!ok.length) return toast(refused.join(" ") || tx("nothingToImport"), true);
       const taken = new Set(ok.map((f) => f.name.toLowerCase()));
       const have = new Set((ov.data?.folders.find((f) => f.id === "mine")?.files ?? []).map((f) => f.name.toLowerCase()));
       const renames: Record<string, string> = {};
       for (const f of ok.filter((x) => x.taken)) {
         const ext = f.name.slice(-4);
         const typed = await askText(
-          `There's already a ${f.name} in My plugins. Import it under another name (it's never overwritten).`,
-          { label: "New name", value: f.name.slice(0, -4) + "_2" + ext, max: 64 },
+          tx("thereSAlreadyAIn", { name: f.name }),
+          { label: tx("newName"), value: f.name.slice(0, -4) + "_2" + ext, max: 64 },
           {
-            ok: "Import as this",
+            ok: tx("importAsThis"),
             check: (v) => {
               const n = v.trim().toLowerCase().endsWith(ext.toLowerCase()) ? v.trim() : v.trim() + ext;
               if (windowsReserved(n)) return RESERVED_NAME;
-              if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n) || n.includes("..") || n.length > 64) return "Use letters, numbers, - and _.";
-              if (have.has(n.toLowerCase()) || (taken.has(n.toLowerCase()) && n.toLowerCase() !== f.name.toLowerCase())) return `There's already a file called ${n}.`;
+              if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n) || n.includes("..") || n.length > 64) return tx("useLettersNumbersAnd");
+              if (have.has(n.toLowerCase()) || (taken.has(n.toLowerCase()) && n.toLowerCase() !== f.name.toLowerCase())) return tx("thereSAlreadyAFile", { n });
               return null;
             },
           },
@@ -219,7 +221,7 @@ export default function PluginStudio(_: ToolProps) {
       }
       const r = await importFiles(p.id, renames);
       if (r.error) return toast(r.error, true);
-      toast(r.message || "Imported.", !r.ok);
+      toast(r.message || tx("imported"), !r.ok);
       await refresh();
       if (r.first) await openFile("mine", r.first);
     } finally {
@@ -262,7 +264,7 @@ export default function PluginStudio(_: ToolProps) {
       n.delete(k);
       return n;
     });
-    if (!quiet) toast("Saved");
+    if (!quiet) toast(tx("saved"));
     refresh();
     return true;
   };
@@ -274,10 +276,10 @@ export default function PluginStudio(_: ToolProps) {
     const text = ed.current.value();
     let file = "";
     const name = await askText(
-      "Save a copy in My plugins as:",
-      { label: "File name", placeholder: stemOf(o.name) + "_copy", max: 60 },
+      tx("saveACopyInMy"),
+      { label: tx("fileName"), placeholder: stemOf(o.name) + "_copy", max: 60 },
       {
-        ok: "Save copy",
+        ok: tx("saveCopy"),
         busy: "Saving…",
         check: async (typed) => {
           const stem = stemOf(typed);
@@ -290,7 +292,7 @@ export default function PluginStudio(_: ToolProps) {
       },
     );
     if (name === null || !file) return;
-    toast(`Saved as ${file} in My plugins`);
+    toast(tx("savedAsInMyPlugins", { file }));
     await refresh();
     openFile("mine", file);
   };
@@ -337,7 +339,7 @@ export default function PluginStudio(_: ToolProps) {
     const r = await resetFile(o.folder, o.name);
     setBusy(null);
     if (r.error) return toast(r.error, true);
-    toast(r.message ?? "Reset.");
+    toast(r.message ?? tx("reset"));
     const k = keyOf(o.folder, o.name);
     setDirty((d) => {
       const n = new Set(d);
@@ -355,8 +357,8 @@ export default function PluginStudio(_: ToolProps) {
     const ext = o.name.split(".").pop()?.toLowerCase() ?? "sma";
     let stem = "";
     const to = await askText(
-      `Rename ${o.name} to:`,
-      { label: "New name", placeholder: stemOf(o.name), max: 60, value: stemOf(o.name) },
+      tx("renameTo", { name: o.name }),
+      { label: tx("newName"), placeholder: stemOf(o.name), max: 60, value: stemOf(o.name) },
       {
         ok: "Rename",
         busy: "Renaming…",
@@ -390,7 +392,7 @@ export default function PluginStudio(_: ToolProps) {
     const r = await stopTrying(stemOf(open.name), true);
     setBusy(null);
     if (r.error) return toast(r.error, true);
-    toast(r.message ?? "Taken out.");
+    toast(r.message ?? tx("takenOut"));
     refresh();
   };
 
@@ -410,7 +412,7 @@ export default function PluginStudio(_: ToolProps) {
   };
 
   const remove = async (name: string) => {
-    if (!(await confirm(`Delete ${name} from My plugins? This can't be undone.`, { ok: "Delete", danger: true }))) return;
+    if (!(await confirm(tx("deleteFromMyPluginsThis", { name }), { ok: "Delete", danger: true }))) return;
     const r = await deleteFile("mine", name);
     if (r.error) return toast(r.error, true);
     const k = keyOf("mine", name);
@@ -429,15 +431,15 @@ export default function PluginStudio(_: ToolProps) {
 
   return (
     <div className="ps">
-      {!data.compiler && data.compilerProblem && <p className="ps-note warn">{data.compilerProblem} You can still write and save plugins.</p>}
+      {!data.compiler && data.compilerProblem && <p className="ps-note warn"><Trans t={tx} k="youCanStillWriteAnd" vars={{ compilerProblem: data.compilerProblem }} /></p>}
       <div className="ps-main">
-        <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label="Plugin files">
+        <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label={tx("pluginFiles")}>
           <div className="ps-files-head">
             <button className="btn small primary" onClick={() => setCreating((c) => !c)} aria-expanded={creating}>
-              New plugin
+              {tx("newPlugin2")}
             </button>
-            <button className="btn small" onClick={() => refresh()} title="Look for new files">
-              Refresh
+            <button className="btn small" onClick={() => refresh()} title={tx("lookForNewFiles")}>
+              {tx("refresh")}
             </button>
           </div>
           {creating && <NewPlugin onCreate={create} onCancel={() => setCreating(false)} />}
@@ -457,7 +459,7 @@ export default function PluginStudio(_: ToolProps) {
                 void openFile(f.id, n);
               }}
               onDelete={f.id === "mine" ? remove : undefined}
-              empty={f.id === "mine" ? "Nothing here yet. Make one with New plugin." : "No files."}
+              empty={f.id === "mine" ? tx("nothingHereYetMakeOne") : tx("noFiles")}
             />
           ))}
         </aside>
@@ -465,20 +467,20 @@ export default function PluginStudio(_: ToolProps) {
         <section className="ps-editor-col">
           <div className="ps-bar">
             <button type="button" className="btn small ps-files-toggle" aria-controls="ps-files" aria-expanded={filesOpen} onClick={() => setFilesOpen((o) => !o)}>
-              Files
+              {tx("files")}
             </button>
             <span className="ps-title" title={open ? `${open.folder === "mine" ? "My plugins" : open.folder === "game" ? "Game's plugins" : "Include files"} / ${open.name}` : undefined}>
-              {open ? open.name : "No file open"}
-              {key && dirty.has(key) && <span className="ps-dirty" role="img" aria-label="Not saved" title="Not saved" />}
-              {open?.readOnly && <span className="tag">Read only</span>}
-              {isTrying && <span className="tag ps-trying">In your game</span>}
+              {open ? open.name : tx("noFileOpen")}
+              {key && dirty.has(key) && <span className="ps-dirty" role="img" aria-label={tx("notSaved")} title={tx("notSaved")} />}
+              {open?.readOnly && <span className="tag">{tx("readOnly")}</span>}
+              {isTrying && <span className="tag ps-trying">{tx("inYourGame")}</span>}
             </span>
             <span className="ps-actions">
-              <button className="btn small" disabled={!open || !!open.readOnly || !editorReady} onClick={() => ed.current?.palette()} title="Snippets, templates and the docs (or type / at the start of a line)">
-                Insert… <kbd>/</kbd>
+              <button className="btn small" disabled={!open || !!open.readOnly || !editorReady} onClick={() => ed.current?.palette()} title={tx("snippetsTemplatesAndTheDocs")}>
+                <Trans t={tx} k="insert" components={{ kbd: <kbd /> }} />
               </button>
-              <button className="btn small" aria-pressed={tab === "help"} onClick={() => setTab(tab === "help" ? "problems" : "help")} title="Search every function, and guides on writing plugins">
-                Help & docs
+              <button className="btn small" aria-pressed={tab === "help"} onClick={() => setTab(tab === "help" ? "problems" : "help")} title={tx("searchEveryFunctionAndGuides")}>
+                {tx("helpDocs")}
               </button>
             </span>
           </div>
@@ -487,16 +489,16 @@ export default function PluginStudio(_: ToolProps) {
               <span className="ps-lock" aria-hidden="true">🔒</span>
               <span className="ps-readonly-text">
                 {open.readOnly}
-                {open.reset?.differs && " The copy in your game has been changed from Loner-Strike's version."}
+                {open.reset?.differs && tx("theCopyInYourGame")}
                 {open.resetHint && ` ${open.resetHint}`}
               </span>
               <span className="ps-readonly-actions">
                 {open.folder !== "include" || open.name.endsWith(".inc") ? (
                   <button className="btn small" onClick={saveCopy} disabled={!!busy}>
-                    Save a copy in My plugins…
+                    {tx("saveACopyInMy2")}
                   </button>
                 ) : null}
-                {open.reset?.differs && <BusyButton className="btn small" busy={busy === "reset"} label="Reset to Loner-Strike's version…" busyLabel="Resetting…" disabled={!!busy} onClick={reset} />}
+                {open.reset?.differs && <BusyButton className="btn small" busy={busy === "reset"} label={tx("resetToLonerStrikeS")} busyLabel={tx("resetting")} disabled={!!busy} onClick={reset} />}
               </span>
             </div>
           )}
@@ -504,48 +506,48 @@ export default function PluginStudio(_: ToolProps) {
             <div ref={host} className="ps-editor" />
             {!open && editorReady && (
               <div className="ps-empty">
-                <p>Open a file from the list, or make a new plugin from a template.</p>
+                <p>{tx("openAFileFromThe")}</p>
                 <p className="muted">Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles. Hover a function to see what it does; type to get suggestions.</p>
               </div>
             )}
             {!editorReady && !editorFailed && (
               <div className="ps-empty">
                 <p className="muted">
-                  <span className="spinner" aria-hidden="true" /> Opening the editor…
+                  <span className="spinner" aria-hidden="true" /> {tx("openingTheEditor")}
                 </p>
               </div>
             )}
             {editorFailed && (
               <div className="ps-empty">
-                <LoadError text="The editor couldn't load. Reload the app and try again." />
+                <LoadError text={tx("theEditorCouldnTLoad")} />
               </div>
             )}
-            {busy === "open" && <span className="ps-opening spinner" aria-label="Opening the file" />}
+            {busy === "open" && <span className="ps-opening spinner" aria-label={tx("openingTheFile")} />}
           </div>
           <div className="ps-bottom panel">
             <div className="ps-tabs" role="tablist">
               <button role="tab" className="chip" aria-selected={tab === "problems"} onClick={() => setTab("problems")}>
-                Problems{diags.length ? ` (${diags.length})` : ""}
+                <Trans t={tx} k="problems" vars={{ v1: diags.length ? ` (${diags.length})` : "" }} />
               </button>
               <button role="tab" className="chip" aria-selected={tab === "log"} onClick={() => setTab("log")}>
-                Game log
+                {tx("gameLog")}
               </button>
               <button role="tab" className="chip" aria-selected={tab === "output"} onClick={() => setTab("output")}>
-                Compiler output
+                {tx("compilerOutput")}
               </button>
               <button role="tab" className="chip" aria-selected={tab === "help"} onClick={() => setTab("help")}>
-                Help & docs
+                {tx("helpDocs")}
               </button>
               {result && (
                 <span className={`ps-result ${result.ok ? (result.warnings ? "warn" : "ok") : "bad"}`}>
                   {result.message}
-                  {result.ok && result.size ? ` ${(result.size / 1024).toFixed(1)} KB.` : ""}
+                  {result.ok && result.size ? tx("kb", { toFixed: (result.size / 1024).toFixed(1) }) : ""}
                 </span>
               )}
             </div>
             <div className="ps-tab-body">
               {tab === "problems" && <Problems diags={diags} errors={errors} compiled={!!result} onGo={(d) => ed.current?.reveal(d.line)} />}
-              {tab === "output" && (result ? <pre className="ps-output">{result.output.trim()}</pre> : <p className="muted">Compile to see what the compiler said.</p>)}
+              {tab === "output" && (result ? <pre className="ps-output">{result.output.trim()}</pre> : <p className="muted">{tx("compileToSeeWhatThe")}</p>)}
               {tab === "log" && <GameLog name={open && isSource ? stemOf(open.name) : null} trying={isTrying} running={data.running} />}
               {tab === "help" && (
                 <HelpPanel
@@ -554,7 +556,7 @@ export default function PluginStudio(_: ToolProps) {
                   setQuery={setHelpQuery}
                   onOpen={(w) => void openFile("include", w.file, w.line)}
                   onInsert={(w) => {
-                    if (!open || open.readOnly) return toast("Open one of your own plugins to put it in.", true);
+                    if (!open || open.readOnly) return toast(tx("openOneOfYourOwn"), true);
                     ed.current?.insertWord(w);
                   }}
                 />
@@ -563,18 +565,18 @@ export default function PluginStudio(_: ToolProps) {
           </div>
         </section>
       </div>
-      {!wq.isLoading && wq.error && <p className="ps-note">Suggestions and docs aren't available: {(wq.error as Error).message}</p>}
+      {!wq.isLoading && wq.error && <p className="ps-note"><Trans t={tx} k="suggestionsAndDocsArenT" vars={{ message: (wq.error as Error).message }} /></p>}
       <ActionBar
         dirty={!!key && dirty.has(key)}
         working={busy ? WORKING[busy] : null}
         where={open ? `${open.folder === "mine" ? "My plugins" : open.folder === "game" ? "game's plugins" : "include files"} / ${open.name}` : undefined}
         info="Saving keeps the version before (History). Compile checks it; Try it in my game puts it in your game and restarts the map. Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles."
-        status={open?.readOnly ? <span className="tl-ab-state">Read only</span> : !open ? <span className="tl-ab-state">No file open</span> : undefined}
+        status={open?.readOnly ? <span className="tl-ab-state">{tx("readOnly")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
         save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING.save } : null}
         actions={[
-          { label: "Compile", busyLabel: WORKING.compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? "Check it with the compiler (Ctrl/⌘+Enter)" : data.compilerProblem ?? undefined },
-          { label: "Try it in my game", busyLabel: WORKING.try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? "This file is read only: Save a copy to My plugins first, then try that" : !data.compiler ? data.compilerProblem ?? undefined : "Compile it, put it in your game and restart the map" },
-          { label: "Take it out", busyLabel: WORKING.stop, onClick: stop, hidden: !isTrying },
+          { label: tx("compile"), busyLabel: WORKING.compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkItWithTheCompiler") : data.compilerProblem ?? undefined },
+          { label: tx("tryItInMyGame"), busyLabel: WORKING.try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? tx("thisFileIsReadOnly") : !data.compiler ? data.compilerProblem ?? undefined : tx("compileItPutItIn") },
+          { label: tx("takeItOut"), busyLabel: WORKING.stop, onClick: stop, hidden: !isTrying },
         ]}
         more={moreActions({
           open,
@@ -592,25 +594,25 @@ export default function PluginStudio(_: ToolProps) {
         reset={false}
       >
         <div className="ps-share row">
-          <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label="Export…" busyLabel="Exporting…" onClick={() => void exportNow()} />
-          <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label="Import…" busyLabel="Importing…" onClick={() => void importNow()} />
+          <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
+          <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
         <p className="ps-share-note muted">
-          Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({SHOW_IN} under More). To share a mode here, make it in{" "}
+          Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({SHOW_IN} {tx("underMoreToShareA")}{" "}
           <button type="button" className="link inline" onClick={() => go("tools", "studio")}>
-            Game Mode Studio
+            {tx("gameModeStudio")}
           </button>
           .
         </p>
         </div>
       </ActionBar>
       {history && (
-        <Sheet className="sheet wide hist-sheet" label="History & restore" onClose={() => setHistory(null)}>
+        <Sheet className="sheet wide hist-sheet" label={tx("historyRestore")} onClose={() => setHistory(null)}>
           <div className="sheet-body">
-            <h2>History & restore</h2>
-            <p className="muted">Every time {open?.name ?? "the file"} is saved, the version before is kept (the last 20, and always the first one). Restoring keeps the current file too, so you can always go back.</p>
+            <h2>{tx("historyRestore")}</h2>
+            <p className="muted"><Trans t={tx} k="everyTimeIsSavedThe" vars={{ v1: open?.name ?? tx("theFile") }} /></p>
             <HistoryPanel match={[history]} none="No earlier versions yet: they're kept from the first time the file is saved here." />
             <div className="row">
-              <button className="btn" onClick={() => setHistory(null)}>Close</button>
+              <button className="btn" onClick={() => setHistory(null)}>{tx("close")}</button>
             </div>
           </div>
         </Sheet>
@@ -620,19 +622,19 @@ export default function PluginStudio(_: ToolProps) {
 }
 
 /** The action bar's More menu for the open file. */
-const SHOW_IN = navigator.userAgent.includes("Windows") ? "Show in Explorer" : navigator.userAgent.includes("Mac") ? "Show in Finder" : "Show in folder";
+const SHOW_IN = navigator.userAgent.includes("Windows") ? tx("showInExplorer") : navigator.userAgent.includes("Mac") ? tx("showInFinder") : tx("showInFolder");
 
 function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void; rename: () => void; remove: () => void; history: () => void; reset: () => void; reveal: () => void }): BarAction[] {
   const o = p.open;
   if (!o) return [];
   const mine = o.folder === "mine";
   return [
-    { label: "Save a copy in My plugins…", onClick: p.saveCopy, note: "Your own version to change and try" },
+    { label: tx("saveACopyInMy2"), onClick: p.saveCopy, note: tx("yourOwnVersionToChange") },
     { label: SHOW_IN, onClick: p.reveal, note: "The .sma file, to post it yourself" },
-    { label: "Rename…", onClick: p.rename, hidden: !mine },
-    { label: "Restore a previous version…", onClick: p.history, note: "Earlier saves of this file: compare and restore", hidden: o.folder === "include" && !o.reset },
-    { label: "Reset to Loner-Strike's version…", onClick: p.reset, danger: true, hidden: !o.reset?.differs, note: o.folder === "game" ? "The source and the plugin in your game" : "The copy in your game's include folder" },
-    { label: "Delete…", onClick: p.remove, danger: true, hidden: !mine },
+    { label: tx("rename"), onClick: p.rename, hidden: !mine },
+    { label: tx("restoreAPreviousVersion"), onClick: p.history, note: tx("earlierSavesOfThisFile"), hidden: o.folder === "include" && !o.reset },
+    { label: tx("resetToLonerStrikeS"), onClick: p.reset, danger: true, hidden: !o.reset?.differs, note: o.folder === "game" ? tx("theSourceAndThePlugin") : tx("theCopyInYourGame2") },
+    { label: tx("delete2"), onClick: p.remove, danger: true, hidden: !mine },
   ];
 }
 
@@ -663,25 +665,25 @@ function FolderList(p: {
       </button>
       {shown && (
         <>
-          {p.files.length > 12 && <input className="search ps-filter" placeholder="Filter" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={`Filter ${p.label}`} />}
+          {p.files.length > 12 && <input className="search ps-filter" placeholder={tx("filter")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("filter2", { label: p.label })} />}
           {p.files.length === 0 && <p className="muted ps-folder-empty">{p.empty}</p>}
           {p.hidden > 0 && (
             <p className="muted ps-folder-empty" title={p.path}>
-              {p.hidden === 1 ? "1 file hidden" : `${p.hidden} files hidden`}: rename {p.hidden === 1 ? "it" : "them"} to use letters, numbers, - and _.
+              <Trans t={tx} k="renameToUseLettersNumbers" vars={{ v1: p.hidden === 1 ? tx("n1FileHidden") : tx("filesHidden", { hidden: p.hidden }), v2: p.hidden === 1 ? "it" : "them" }} />
             </p>
           )}
           <ul className="ps-file-list">
             {list.map(({ name: n, readOnly, changed }) => (
               <li key={n} className={n === p.current ? "on" : undefined}>
-                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? `${n}: read only${changed ? ", changed from Loner-Strike's version" : ""}` : n}>
+                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? tx("readOnly2", { n, v2: changed ? tx("changedFromLonerStrikeS") : "" }) : n}>
                   <span className="ps-file-name">{n}</span>
-                  {p.dirty(n) && <span className="ps-dirty" role="img" aria-label="Not saved" />}
-                  {changed && <span className="ps-changed" role="img" aria-label="Changed from Loner-Strike's version" title="Changed from Loner-Strike's version">●</span>}
-                  {readOnly && <span className="ps-ro" role="img" aria-label="Read only">🔒</span>}
-                  {p.tried(n) && <span className="ps-live" title="In your game" aria-label="In your game" />}
+                  {p.dirty(n) && <span className="ps-dirty" role="img" aria-label={tx("notSaved")} />}
+                  {changed && <span className="ps-changed" role="img" aria-label={tx("changedFromLonerStrikeS2")} title={tx("changedFromLonerStrikeS2")}>●</span>}
+                  {readOnly && <span className="ps-ro" role="img" aria-label={tx("readOnly")}>🔒</span>}
+                  {p.tried(n) && <span className="ps-live" title={tx("inYourGame")} aria-label={tx("inYourGame")} />}
                 </button>
                 {p.onDelete && (
-                  <button className="ps-file-del" title={`Delete ${n}`} aria-label={`Delete ${n}`} onClick={() => p.onDelete!(n)}>
+                  <button className="ps-file-del" title={tx("delete", { n })} aria-label={tx("delete", { n })} onClick={() => p.onDelete!(n)}>
                     ✕
                   </button>
                 )}
@@ -712,7 +714,7 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
       }}
     >
       <label className="field">
-        <span>Name</span>
+        <span>{tx("name")}</span>
         <input
           value={name}
           onChange={(e) => {
@@ -730,11 +732,11 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
             {error}
           </small>
         ) : (
-          <small>Letters, numbers, - and _. It becomes {name.trim() || "name"}.sma.</small>
+          <small><Trans t={tx} k="lettersNumbersAndItBecomes" vars={{ v1: name.trim() || "name" }} /></small>
         )}
       </label>
       <label className="field">
-        <span>Start from</span>
+        <span>{tx("startFrom")}</span>
         <select value={template} onChange={(e) => setTemplate(e.target.value)}>
           {TEMPLATES.map((x) => (
             <option key={x.id} value={x.id}>
@@ -745,9 +747,9 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
         {t && <small>{t.blurb}</small>}
       </label>
       <div className="row">
-        <BusyButton type="submit" className="btn small primary" busy={busy} label="Make it" busyLabel="Making…" />
+        <BusyButton type="submit" className="btn small primary" busy={busy} label={tx("makeIt")} busyLabel={tx("making")} />
         <button type="button" className="btn small" onClick={onCancel}>
-          Cancel
+          {tx("cancel")}
         </button>
       </div>
     </form>
@@ -755,15 +757,15 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
 }
 
 function Problems({ diags, errors, compiled, onGo }: { diags: Diag[]; errors: number; compiled: boolean; onGo: (d: Diag) => void }) {
-  if (!compiled) return <p className="muted">Compile to check the plugin. Problems show here and on their lines.</p>;
-  if (!diags.length) return <p className="ps-good">No problems.</p>;
+  if (!compiled) return <p className="muted">{tx("compileToCheckThePlugin")}</p>;
+  if (!diags.length) return <p className="ps-good">{tx("noProblems")}</p>;
   return (
     <ul className="ps-problems">
       {diags.map((d, i) => (
         <li key={i} className={d.severity === "warning" ? "warn" : "bad"}>
           <button className="ps-problem" onClick={() => d.inSource && onGo(d)} disabled={!d.inSource}>
-            <span className="ps-problem-where">{d.inSource ? `Line ${d.line}` : `${d.file}, line ${d.line}`}</span>
-            <span className="ps-problem-kind">{d.severity === "warning" ? "Warning" : "Error"}</span>
+            <span className="ps-problem-where">{d.inSource ? tx("line", { line: d.line }) : tx("line2", { file: d.file, line: d.line })}</span>
+            <span className="ps-problem-kind">{d.severity === "warning" ? tx("warning") : tx("error")}</span>
             <span className="ps-problem-text">
               {d.plain || d.message}
               <span className="muted ps-problem-raw">
@@ -774,7 +776,7 @@ function Problems({ diags, errors, compiled, onGo }: { diags: Diag[]; errors: nu
           </button>
         </li>
       ))}
-      {errors === 0 && <li className="muted ps-problem-foot">Only warnings: the plugin works, but they're worth a look.</li>}
+      {errors === 0 && <li className="muted ps-problem-foot">{tx("onlyWarningsThePluginWorks")}</li>}
     </ul>
   );
 }
@@ -803,27 +805,27 @@ function GameLog({ name, trying, running }: { name: string | null; trying: boole
     const b = box.current;
     if (b) b.scrollTop = b.scrollHeight;
   }, [lines]);
-  if (!name) return <p className="muted">Open a plugin to see what it writes to the game's log.</p>;
+  if (!name) return <p className="muted">{tx("openAPluginToSee")}</p>;
   const slow = lines.filter((l) => l.slow).length;
   const shown = lines.filter((l) => !l.slow);
   return (
     <div className="ps-log-wrap">
       <p className="muted ps-log-note">
-        {trying ? (running ? `Showing ${name}'s lines from AMX Mod X's logs as they come.` : `${name} is in your game. Start a map from Play to see it run.`) : `Try ${name} in your game to see it run here. Older lines about it show too.`}
+        {trying ? (running ? tx("showingSLinesFromAmx", { name }) : tx("isInYourGameStart", { name })) : tx("tryInYourGameTo", { name })}
         {lines.length > 0 && (
           <button className="btn small" onClick={() => setLines([])}>
-            Clear
+            {tx("clear")}
           </button>
         )}
       </p>
       <div className="ps-log" ref={box} role="log" aria-live="polite">
         {slow > 0 && (
           <p className="muted ps-log-slow">
-            {slow === 1 ? "1 note" : `${slow} notes`} that a function took over 1 ms {slow === 1 ? "is" : "are"} hidden. Try it runs plugins in debug mode, so errors name their line, and debug mode writes these. They're harmless.
+            <Trans t={tx} k="thatAFunctionTookOver" vars={{ v1: slow === 1 ? tx("n1Note") : tx("notes", { slow }), v2: slow === 1 ? "is" : "are" }} />
           </p>
         )}
         {shown.length === 0 ? (
-          <p className="muted">Nothing yet.</p>
+          <p className="muted">{tx("nothingYet")}</p>
         ) : (
           shown.map((l, i) => (
             <div key={i} className={l.error ? "bad" : undefined}>

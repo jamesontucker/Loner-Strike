@@ -15,6 +15,8 @@ import { matches, searchWords } from "../common/search";
 import type { ToolProps } from "../registry";
 import { deleteDemo, demoDetail, demoToReplay, listDemos, playDemo, renameDemo, revealDemo, type Demo } from "./demosApi";
 import "./demos.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "demos");
 
 const key = (d: Demo) => `${d.at}/${d.name}`;
 const stem = (n: string) => n.replace(/\.dem$/i, "");
@@ -24,7 +26,7 @@ function length(s?: number) {
   if (!s || !Number.isFinite(s) || s <= 0) return "";
   const m = Math.floor(s / 60);
   const sec = Math.round(s % 60);
-  return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : `${sec} s`;
+  return m >= 60 ? tx("hMin", { floor: Math.floor(m / 60), v2: m % 60 }) : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : `${sec} s`;
 }
 
 const full = (t: number) => (t ? new Date(t * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "");
@@ -42,13 +44,13 @@ function ago(t: number) {
   return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" });
 }
 
-const mb = (n: number) => (n <= 0 ? "Empty" : n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(n >= 100 << 20 ? 0 : 1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const mb = (n: number) => (n <= 0 ? "Empty" : n >= 1 << 20 ? tx("mb", { toFixed: (n / (1 << 20)).toFixed(n >= 100 << 20 ? 0 : 1) }) : tx("kb", { max: Math.max(1, Math.round(n / 1024)) }));
 /** Why a new name can't be used, before asking the server (it checks again). */
 const nameProblem = (to: string) => {
   const name = /\.dem$/i.test(to) ? to : `${to}.dem`;
-  if (!to) return "Type a name.";
+  if (!to) return tx("typeAName");
   if (windowsReserved(name)) return RESERVED_NAME;
-  if (!/^[A-Za-z0-9_\-()[\]][A-Za-z0-9 _\-.()[\]]*$/.test(name) || name.length > 128) return "That name can't be used. Use letters, numbers, spaces and - _ . ( ) [ ].";
+  if (!/^[A-Za-z0-9_\-()[\]][A-Za-z0-9 _\-.()[\]]*$/.test(name) || name.length > 128) return tx("thatNameCanTBe");
   return null;
 };
 
@@ -77,14 +79,14 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
       const r = await playDemo(d);
       if (r.error) return toast(r.error, true);
       if (r.gameOpen && r.command) return onCommand(d, r.command);
-      toast(r.message || "Starting the game…");
+      toast(r.message || tx("startingTheGame"));
       if (r.copied) reload();
     });
   /** The error in words, or null when renamed. */
   const renameNow = async (d: Demo, to: string): Promise<string | null> => {
     const r = await renameDemo(d, to);
     if (r.error) return r.error;
-    toast(r.message || "Renamed.");
+    toast(r.message || tx("renamed"));
     onRenamed(d, r.name ?? (/\.dem$/i.test(to) ? to : `${to}.dem`));
     reload();
     return null;
@@ -97,16 +99,16 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
   // the dialog stays open on an error, with it under the name and what was typed kept
   const rename = (d: Demo) =>
     askText(
-      `A new name for ${d.name}`,
-      { label: "Name", placeholder: stem(d.name), max: 60, value: stem(d.name) },
+      tx("aNewNameFor", { name: d.name }),
+      { label: tx("name"), placeholder: stem(d.name), max: 60, value: stem(d.name) },
       { ok: "Rename", busy: "Renaming…", check: (to) => nameProblem(to) ?? (to === stem(d.name) ? null : doing(d, "rename", () => renameNow(d, to))) },
     );
   const remove = async (d: Demo) => {
-    if (!(await confirm(`Delete ${d.name}? It can't be brought back.`, { ok: "Delete", danger: true }))) return;
+    if (!(await confirm(tx("deleteItCanTBe", { name: d.name }), { ok: "Delete", danger: true }))) return;
     await doing(d, "delete", async () => {
       const r = await deleteDemo(d);
       if (r.error) return toast(r.error, true);
-      toast(r.message || "Deleted.");
+      toast(r.message || tx("deleted"));
       onGone(d);
       reload();
     });
@@ -119,7 +121,7 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
   const replay = (d: Demo) =>
     doing(d, "replay", async () => {
       const r = await demoToReplay(d);
-      if (r.error || !r.id) return toast(r.error || "Couldn't read the demo.", true);
+      if (r.error || !r.id) return toast(r.error || tx("couldnTReadTheDemo"), true);
       // the Replay tool knows recordings once it has listed them
       await get("/api/tools/recordings").catch(() => null);
       await qc.invalidateQueries({ queryKey: ["tools", "recordings"] });
@@ -174,12 +176,12 @@ export default function Demos({ maps }: ToolProps) {
     if (open && list.data && !picked) setOpen(null);
   }, [open, list.data, picked]);
 
-  if (list.isPending) return <Loading text="Looking for demos…" />;
-  if (list.isError) return <LoadError text={errorText(list.error, "Couldn't list your demos.")} onRetry={() => list.refetch()} />;
+  if (list.isPending) return <Loading text={tx("lookingForDemos")} />;
+  if (list.isError) return <LoadError text={errorText(list.error, tx("couldnTListYourDemos"))} onRetry={() => list.refetch()} />;
 
   const lookedIn = (
     <>
-      Looked in: {list.data?.places.map((p) => p.label).join(", ")}. Servers on other computers keep their HLTV demos there: copy one to your game from the server's HLTV page.
+      <Trans t={tx} k="lookedInServersOnOther" vars={{ join: list.data?.places.map((p) => p.label).join(", ") ?? "" }} />
     </>
   );
 
@@ -187,16 +189,15 @@ export default function Demos({ maps }: ToolProps) {
     return (
       <div className="tl-page">
         <Empty
-          title="No demos yet"
+          title={tx("noDemosYet")}
           text={
             <>
-              Record one in the game: open the console (the ~ key) and type <code>record mydemo</code>, play, then type <code>stop</code>. HLTV on your servers can record whole
-              matches too (Servers, then HLTV). They show up here.
+              <Trans t={tx} k="recordOneInTheGame" components={{ code: <code />, code2: <code /> }} />
             </>
           }
         >
           <p className="muted small-note">{lookedIn}</p>
-          <BusyButton className="btn" busy={list.isFetching} label="Look again" busyLabel="Looking…" onClick={() => list.refetch()} />
+          <BusyButton className="btn" busy={list.isFetching} label={tx("lookAgain")} busyLabel={tx("looking")} onClick={() => list.refetch()} />
         </Empty>
       </div>
     );
@@ -225,41 +226,41 @@ export default function Demos({ maps }: ToolProps) {
 
   return (
     <div className="tl-page dm-page">
-      {list.data?.gameOpen && <Banner>The game is open. Watch tells you what to type in its console instead of starting it again.</Banner>}
+      {list.data?.gameOpen && <Banner>{tx("theGameIsOpenWatch")}</Banner>}
       <div className="toolbar dm-bar">
-        <input className="search" type="search" aria-label="Search demos" placeholder="Search by name, map or place" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Segmented label="Which demos" values="all mine hltv" labels="All|Recorded in game|HLTV" current={kind} onPick={(v) => setKind(v as typeof kind)} />
+        <input className="search" type="search" aria-label={tx("searchDemos")} placeholder={tx("searchByNameMapOr")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <Segmented label={tx("whichDemos")} values="all mine hltv" labels="All|Recorded in game|HLTV" current={kind} onPick={(v) => setKind(v as typeof kind)} />
         <span className="dm-count">
           <span className="muted small-note tl-count" aria-live="polite">
             {shown.length} demo{shown.length === 1 ? "" : "s"}
           </span>
           <Info text={lookedIn} />
         </span>
-        <BusyButton className="btn dm-refresh" busy={list.isFetching} label="Refresh" busyLabel="Looking…" onClick={() => list.refetch()} />
+        <BusyButton className="btn dm-refresh" busy={list.isFetching} label={tx("refresh")} busyLabel={tx("looking")} onClick={() => list.refetch()} />
       </div>
 
       <div className={`dm-layout${picked ? " with-panel" : ""}`}>
         {shown.length === 0 ? (
           kind === "hltv" && !q.trim() ? (
-            <Empty plain text="No HLTV demos yet. HLTV on one of your servers records whole matches: Servers, then the server's HLTV.">
+            <Empty plain text={tx("noHltvDemosYetHltv")}>
               <button type="button" className="btn small" onClick={() => useNav.getState().go("servers")}>
-                Go to Servers
+                {tx("goToServers")}
               </button>
             </Empty>
           ) : (
-            <Empty plain text="No demos match." />
+            <Empty plain text={tx("noDemosMatch")} />
           )
         ) : (
           <div className="dm-table-wrap panel">
             <table className="dm-table">
               <thead>
                 <tr>
-                  {head("name", "Demo and map", "dm-c-name")}
+                  {head("name", tx("demoAndMap"), "dm-c-name")}
                   {head("seconds", "Length", "dm-c-len")}
                   {head("modified", "Recorded", "dm-c-when")}
                   {head("size", "Size", "dm-c-size")}
                   <th className="dm-c-act">
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{tx("actions")}</span>
                   </th>
                 </tr>
               </thead>
@@ -298,12 +299,12 @@ function MapPic({ name, m, big }: { name?: string; m?: MapInfo; big?: boolean })
 
 function Badge({ d }: { d: Demo }) {
   return d.hltv ? (
-    <span className="dm-badge hltv" title="Recorded by HLTV on one of your servers">
+    <span className="dm-badge hltv" title={tx("recordedByHltvOnOne")}>
       HLTV
     </span>
   ) : (
-    <span className="dm-badge mine" title="Recorded in your game (record / stop in the console)">
-      In game
+    <span className="dm-badge mine" title={tx("recordedInYourGameRecord")}>
+      {tx("inGame")}
     </span>
   );
 }
@@ -326,10 +327,10 @@ function Row({ d, map, on, gameOpen, acts, onPick, onKey }: { d: Demo; map?: Map
             </span>
             <span className="dm-sub">
               <Badge d={d} />
-              {d.error ? <span className="dm-bad">Can't be read</span> : <span className="dm-map">{d.map}</span>}
+              {d.error ? <span className="dm-bad">{tx("canTBeRead")}</span> : <span className="dm-map">{d.map}</span>}
               {d.problem && !d.error && (
                 <span className="dm-bad" title={d.problem}>
-                  Cut short
+                  {tx("cutShort")}
                 </span>
               )}
               <span className="muted">· {d.where.replace(/^Your game \((.*)\)$/, "$1")}</span>
@@ -344,21 +345,21 @@ function Row({ d, map, on, gameOpen, acts, onPick, onKey }: { d: Demo; map?: Map
       <td className="dm-c-size">{mb(d.size)}</td>
       <td className="dm-c-act">
         <span className="dm-row-acts">
-          <button type="button" className="dm-act" disabled={off || !!d.error || !!d.problem || !d.playable} aria-label={`Watch ${d.name}`} title={d.problem ? d.problem : !d.playable ? "Rename it to a plain name first" : gameOpen ? "How to watch it (the game is open)" : "Watch"} onClick={stop(() => acts.play(d))}>
+          <button type="button" className="dm-act" disabled={off || !!d.error || !!d.problem || !d.playable} aria-label={tx("watch", { name: d.name })} title={d.problem ? d.problem : !d.playable ? tx("renameItToAPlain") : gameOpen ? tx("howToWatchItThe") : tx("watch2")} onClick={stop(() => acts.play(d))}>
             {mine === "play" ? <span className="spinner" /> : <Icon d={PLAY} />}
           </button>
           {!d.hltv && !d.byHltv && !d.error && (
-            <button type="button" className="dm-act" disabled={off} aria-label={`Show my path in Replay from ${d.name}`} title="Show my path in Replay" onClick={stop(() => acts.replay(d))}>
+            <button type="button" className="dm-act" disabled={off} aria-label={tx("showMyPathInReplay", { name: d.name })} title={tx("showMyPathInReplay2")} onClick={stop(() => acts.replay(d))}>
               {mine === "replay" ? <span className="spinner" /> : <Icon d={PATH} />}
             </button>
           )}
-          <button type="button" className="dm-act" disabled={off} aria-label={`Rename ${d.name}`} title="Rename" onClick={stop(() => acts.rename(d))}>
+          <button type="button" className="dm-act" disabled={off} aria-label={tx("rename", { name: d.name })} title={tx("rename2")} onClick={stop(() => acts.rename(d))}>
             {mine === "rename" ? <span className="spinner" /> : <Icon d={PEN} />}
           </button>
-          <button type="button" className="dm-act" disabled={off} aria-label={`Show ${d.name} in ${FOLDER}`} title={`Show in ${FOLDER}`} onClick={stop(() => acts.reveal(d))}>
+          <button type="button" className="dm-act" disabled={off} aria-label={tx("showIn", { name: d.name, FOLDER })} title={tx("showIn2", { FOLDER })} onClick={stop(() => acts.reveal(d))}>
             {mine === "reveal" ? <span className="spinner" /> : <Icon d={FOLDER_ICON} />}
           </button>
-          <button type="button" className="dm-act danger" disabled={off} aria-label={`Delete ${d.name}`} title="Delete" onClick={stop(() => acts.remove(d))}>
+          <button type="button" className="dm-act danger" disabled={off} aria-label={tx("delete", { name: d.name })} title={tx("delete2")} onClick={stop(() => acts.remove(d))}>
             {mine === "delete" ? <span className="spinner" /> : <Icon d={BIN} />}
           </button>
         </span>
@@ -378,17 +379,17 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
     if (!command) return;
     try {
       await navigator.clipboard.writeText(command);
-      toast("Copied.");
+      toast(tx("copied"));
     } catch {
-      toast("Couldn't copy it. Select the text and copy it yourself.", true);
+      toast(tx("couldnTCopyItSelect"), true);
     }
   };
 
   return (
-    <aside className="panel dm-panel" aria-label={`About ${demo.name}`}>
+    <aside className="panel dm-panel" aria-label={tx("about", { name: demo.name })}>
       <div className="dm-panel-head">
         <MapPic name={demo.map} m={map} big />
-        <button type="button" className="btn small ghost dm-close" aria-label="Close" title="Close" onClick={onClose}>
+        <button type="button" className="btn small ghost dm-close" aria-label={tx("close")} title={tx("close")} onClick={onClose}>
           ×
         </button>
       </div>
@@ -405,63 +406,62 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
           className="btn primary"
           busy={mine === "play"}
           disabled={off || !!demo.error || !!demo.problem || !!d?.cutShort || !demo.playable}
-          label={gameOpen ? "How to watch it" : demo.at.startsWith("server:") ? "Copy to my game and watch" : "Watch"}
-          busyLabel={demo.at.startsWith("server:") ? "Copying…" : "Starting…"}
+          label={gameOpen ? tx("howToWatchIt") : demo.at.startsWith("server:") ? tx("copyToMyGameAnd") : tx("watch2")}
+          busyLabel={demo.at.startsWith("server:") ? tx("copying") : tx("starting")}
           onClick={() => acts.play(demo)}
         />
-        {d?.canReplay && <BusyButton className="btn" busy={mine === "replay"} disabled={off} label="Show my path in Replay" busyLabel="Reading the demo…" onClick={() => acts.replay(demo)} />}
+        {d?.canReplay && <BusyButton className="btn" busy={mine === "replay"} disabled={off} label={tx("showMyPathInReplay2")} busyLabel={tx("readingTheDemo")} onClick={() => acts.replay(demo)} />}
       </div>
       {command && (
         <div className="dm-command" role="status">
-          <span>The game is open. Open its console (the ~ key) and type:</span>
+          <span>{tx("theGameIsOpenOpen")}</span>
           <code>{command}</code>
           <button className="btn small" onClick={copy}>
-            Copy
+            {tx("copy")}
           </button>
         </div>
       )}
       {!demo.playable && !demo.error && (
         <div className="dm-note">
-          <span className="muted small-note">The game can only be told to play a demo named with plain letters, numbers and - _ . ( ) [ ].</span>
-          {demo.safeName && <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label={`Rename to ${demo.safeName}`} busyLabel="Renaming…" onClick={() => acts.renameTo(demo, demo.safeName!)} />}
+          <span className="muted small-note">{tx("theGameCanOnlyBe")}</span>
+          {demo.safeName && <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label={tx("renameTo", { safeName: demo.safeName })} busyLabel={tx("renaming")} onClick={() => acts.renameTo(demo, demo.safeName!)} />}
         </div>
       )}
 
       <dl className="dm-facts">
-        <dt>Length</dt>
+        <dt>{tx("length")}</dt>
         <dd>{length(demo.seconds) || "—"}</dd>
-        <dt>Recorded</dt>
+        <dt>{tx("recorded")}</dt>
         <dd>{full(demo.modified)}</dd>
-        <dt>Size</dt>
+        <dt>{tx("size")}</dt>
         <dd>{mb(demo.size)}</dd>
-        <dt>Where</dt>
+        <dt>{tx("where")}</dt>
         <dd>{demo.where}</dd>
         {d?.server && (
           <>
-            <dt>Server</dt>
+            <dt>{tx("server")}</dt>
             <dd>{d.server}</dd>
           </>
         )}
         {d?.maxPlayers ? (
           <>
-            <dt>Slots</dt>
+            <dt>{tx("slots")}</dt>
             <dd>{d.maxPlayers}</dd>
           </>
         ) : null}
         {(demo.error || demo.problem) && (
           <>
-            <dt>Problem</dt>
+            <dt>{tx("problem")}</dt>
             <dd className="dm-bad">{demo.error || demo.problem}</dd>
           </>
         )}
       </dl>
-      {detail.isFetching && !d && <Loading text="Looking inside…" />}
-      {detail.isError && <p className="dm-bad">{errorText(detail.error, "Couldn't look inside this demo.")}</p>}
+      {detail.isFetching && !d && <Loading text={tx("lookingInside")} />}
+      {detail.isError && <p className="dm-bad">{errorText(detail.error, tx("couldnTLookInsideThis"))}</p>}
       {d && d.names.length > 0 && (
         <div className="dm-players">
           <span className="dm-label">
-            Players seen ({d.names.length}
-            {d.names.length >= 64 ? ", the first 64" : ""})
+            <Trans t={tx} k="playersSeen" vars={{ count: d.names.length, v2: d.names.length >= 64 ? tx("theFirst64") : "" }} />
           </span>
           <ul>
             {d.names.map((n, i) => (
@@ -473,9 +473,9 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
       {d?.problem && d.problem !== demo.problem && <p className="muted small-note">{d.problem}</p>}
 
       <div className="dm-panel-more">
-        <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label="Rename" busyLabel="Renaming…" onClick={() => acts.rename(demo)} />
-        <BusyButton className="btn small" busy={mine === "reveal"} disabled={off} label={`Show in ${FOLDER}`} busyLabel="Opening…" onClick={() => acts.reveal(demo)} />
-        <BusyButton className="btn small danger" busy={mine === "delete"} disabled={off} label="Delete" busyLabel="Deleting…" onClick={() => acts.remove(demo)} />
+        <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label={tx("rename2")} busyLabel={tx("renaming")} onClick={() => acts.rename(demo)} />
+        <BusyButton className="btn small" busy={mine === "reveal"} disabled={off} label={tx("showIn2", { FOLDER })} busyLabel={tx("opening")} onClick={() => acts.reveal(demo)} />
+        <BusyButton className="btn small danger" busy={mine === "delete"} disabled={off} label={tx("delete2")} busyLabel={tx("deleting")} onClick={() => acts.remove(demo)} />
       </div>
     </aside>
   );
