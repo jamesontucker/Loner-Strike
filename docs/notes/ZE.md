@@ -357,3 +357,24 @@ Brain ls-ze2 `b1fdf23` (sims on v64-v66, 15 min a run):
   for that before jumping. Climbs went from 1 in 400 tries to 13 in 196. The humans now die further on, around
   (-690 -110). 0 wins.
 - No hand edits needed. No new navs (a blackmesa relearn came out the same as the shipped one). Servers restored.
+
+## Round 12: moon's end, blackmesa's ladder and heli, safe
+
+- moon_palace's end can be survived without a rescue. Only `finalseq` (the one button) starts the end; nothing the
+  humans do speeds the train or delays the zone. Its timings: `tr_escape` starts at 22.5 s and `corruption` comes
+  on at 37 s (a second key, "corruption " with a trailing space, matches no entity). But the `corruption` brush has
+  a hole along the train's run from about y 2700 on (`ls_mode ze hurtat`: in its brush at y 2200 and 2600, not at
+  2900-3600, z -250/-200). At 37 s the train spans y 2848-3360, inside the hole. A team on the train lives, so
+  moon does not need `gm_ze_rescue_maps`. The bots' read of the escape is a 3-area patch on the pit floor
+  (z -400, where `*91` kills); their real escape is the ride (read as one), and they have to be on the train before
+  22.5 s. In the v66 sim only a lone human was left when it pressed.
+- blackmesa's ladder at (3126 -1066) is a free-standing 8x8 post in a pool shaft. The nav's ladder facing was
+  decided by the brush's shape, so a square one always got east or west; the bots climbed its east face, and at the
+  top their hull caught the lip of the floor to the north. Square ladders are now faced by looking all four ways:
+  away from a wall, else the face with a clear climb and floor beyond the top (ls-ze2 `26b2e9f`, game_shared
+  nav_area.cpp, all modes). Sim: a human climbed it and reached the heli pad (progress 17,563 of 17,563 at 390 s)
+  and stayed there till time ran out. Next: the heli. "ride: it's here, on" then "can't get on" at (2644 2122);
+  the heli's button `mhe` (2806 2022) was never pressed. 0 wins.
+- safe_base4: humans now stall at (-1000..-750, -250..-150), off the nav, west of a dead-end strip (area 3720), and
+  are caught there. The in-game shortest route spawn -> end is 50,000 units (east, north, west), and doesn't pass
+  there. Not resolved yet. Boosts: 30 tries, 0 up this run (13 last run).
