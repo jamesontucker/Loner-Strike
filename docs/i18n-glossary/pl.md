@@ -333,3 +333,29 @@ odczytu (Keep it Chroń) · YOUR TAG TWÓJ TAG · Nice try / Noob / One tap kept
 Bot people: kind of people rodzaj ludzi · trait cecha (fixed stała, Random Losowo) · value wartość · weight waga ·
 regular stały bywalec · Never together Nigdy razem · Fresh name Nowa nazwa · Rusher, Roamer, Lurker kept · Camper
 Kamper · Knifer Nożownik · Nade thrower Granaciarz · tilty tiltujący · chill wyluzowany · salty wkurza się.
+
+## Map tools, Plugin Studio, demos (navfix, playercfg, plugins, doctor, health, assets, callouts, overview, demos; settled)
+
+Nav fixer: link (nav) połączenie, Link Połącz, Unlink Rozłącz · both ways / one way w obie strony / jednokierunkowe ·
+drop (one-way) zeskok · reach check kontrola zasięgu · attributes: Kucanie, Skok, Precyzja, Bez skoku · Snap to floor
+Przyciągnij do podłogi · Move it Przesuń · Name them Nazwij · Look at Pokaż · bot knowledge wiedza botów (fem.:
+„zbuduj ją od nowa”), Rebuild bot knowledge Zbuduj wiedzę botów od nowa · Start over Zacznij od nowa · "{{button}}-drag"
+→ "przeciąganie {{button}} przyciskiem" (middle/right = „środkowym”/„prawym”, instrumental).
+Crosshair & config: crosshair celownik · Opens up rozszerza się · sensitivity czułość, zoomed sensitivity czułość w
+zoomie · Raw mouse input Surowe wejście myszy · net graph net graph · rate / rate'y · quick switch quick switch ·
+Take out (lines/plugin) Usuń / Usuń z gry · Put back Przywróć · preset names: Domyślne gry, Pro, Klasyk 2004; Szybkie
+łącze, Normalne, Wolne albo daleko · key action fragments lowercase („idź do przodu”, „menu zakupów”).
+Plugin Studio: My plugins Moje pluginy (locative „w Moich pluginach”) · compile kompiluj, compiler kompilator,
+Compiler output Wynik kompilacji · errors / warnings błędy / ostrzeżenia · include file plik include · native / forward
+/ stock natyw / forward / stock · Try it in my game Wypróbuj w mojej grze · Docs Dokumentacja · Guides Poradniki ·
+Game log Log gry · read only tylko do odczytu · debug mode tryb debug.
+Map doctor: check kontrola, passed zaliczone · safe fix bezpieczna poprawka, Fix all safe Napraw bezpieczne · download
+list (.res) lista pobierania (.res) · overview overview (radar) everywhere in tools; Radar maker Kreator radaru ·
+Needs a look Do sprawdzenia · checkerboard szachownica · stock maps oryginalne mapy gry.
+Map simulator: simulation / run symulacja · bot-minute bot-minuta · deaths to the map zgony od mapy · fall upadek ·
+stuck utknięcie · choke point wąskie gardło · stat counts without plural keys use colon form („boty: {{bots}}”).
+Textures & models: decal decal · look (skin) wygląd · part część · bones kości · Props Propy · Weapons in hand / carried
+/ on the ground Bronie w ręku / noszone / na ziemi · tiling kafelkowanie.
+Callouts: Pick / Paint / Erase Zaznacz / Maluj / Gumka · brush (paint) pędzel · floor piętro · radio voice line kwestia
+w radiu · Undo/Redo descriptions as nouns after a colon („Cofnij: nazwa Long dla 3 obszarów”).
+Demos: Watch Obejrzyj · Cut short Urwane · Which demos Które dema · Recorded in game Nagrane w grze.
