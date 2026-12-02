@@ -273,7 +273,7 @@ fn load() -> Saved {
 
 fn store(s: &Saved) -> Result<(), String> {
     let text = serde_json::to_string_pretty(s).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&saved_path(), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
+    crate::sys::write_atomic(&saved_path(), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
 }
 
 fn now() -> u64 {
@@ -462,7 +462,7 @@ pub fn register(address: &str) -> Result<(), String> {
         .header("Content-Type", "application/json")
         .body(json!({"address": address}).to_string())
         .send()
-        .map_err(|_| crate::i18n::Msg::new("browser.couldntReachTheLonerStrike2", "Couldn't reach the Loner-Strike server list.").en())?;
+        .map_err(|_| crate::i18n::Msg::new("browser.couldntReachLonerStrike", "Couldn't reach the Loner-Strike server list.").en())?;
     let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("The server list sent something unexpected.")?;
     if v["ok"].as_bool() == Some(true) {
         Ok(())

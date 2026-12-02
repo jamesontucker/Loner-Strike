@@ -235,7 +235,7 @@ async fn api_action(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             if current_mode(g) != MODE {
                 return Err(crate::i18n::Msg::new("scrim.switchToMatchModeFirst", "Switch to Match mode first.").en());
             }
-            g.rcon.send(&line).map_err(|_| crate::i18n::Msg::new("scrim.theGameIsntRunningOr", "The game isn't running, or didn't answer.").en())?;
+            g.rcon.send(&line).map_err(|_| crate::i18n::Msg::new("scrim.gameIsntRunningDidnt", "The game isn't running, or didn't answer.").en())?;
             Ok(listing(g))
         })
         .await,

@@ -862,9 +862,9 @@ fn put(app: &Path, path: &Path, text: &str, backup: bool) -> Result<(), String> 
     crate::safety::before("Bot people", &if backup { format!("Saved {file}") } else { format!("Put back the previous {file}") }, path);
     if backup && path.is_file() {
         let b = backup_dir(app);
-        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepACopyOf", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
+        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-        std::fs::copy(path, b.join(format!("{file}-{ms:015}"))).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepACopyOf", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
+        std::fs::copy(path, b.join(format!("{file}-{ms:015}"))).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         for old in backups(app, &file).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
@@ -1091,7 +1091,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckR
         };
         let path = path.into_path().map_err(|e| e.to_string())?;
         crate::sys::write_latin1_atomic(&path, &parse(&base).write(&r.people)).map_err(|e| crate::i18n::Msg::new("tools.people.couldntSaveTheFile", "Couldn't save the file: {{reason}}").arg("reason", &e).en())?;
-        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.savedAs", "Saved as {{count}}.").arg("count", &(path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
+        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.saved", "Saved as {{count}}.").arg("count", &(path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
     })
     .await
 }

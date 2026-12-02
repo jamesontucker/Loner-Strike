@@ -13,7 +13,7 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 
 fn no_game() -> Value {
-    json!({"online": false, "reason": crate::i18n::Msg::new("panelApi.couldntFindConditionZeroOr", "Couldn't find Condition Zero or Counter-Strike 1.6 on this computer.").en()})
+    json!({"online": false, "reason": crate::i18n::Msg::new("panelApi.couldntFindConditionZero", "Couldn't find Condition Zero or Counter-Strike 1.6 on this computer.").en()})
 }
 
 fn reply(code: StatusCode, v: Value) -> Response {

@@ -208,7 +208,7 @@ pub fn tidy(mut s: Settings) -> Result<Settings, String> {
     s.ping.checks = s.ping.checks.clamp(2, 20);
     s.fastdl = s.fastdl.trim().to_string();
     if !s.fastdl.is_empty() && !valid_url(&s.fastdl) {
-        return Err(crate::i18n::Msg::new("extras.theDownloadAddressHasTo", "The download address has to start with http:// or https://, with no spaces or quotes.").en().into());
+        return Err(crate::i18n::Msg::new("extras.downloadAddressStartHttp", "The download address has to start with http:// or https://, with no spaces or quotes.").en().into());
     }
     s.votes.percent = s.votes.percent.clamp(30, 100);
     s.votes.min_players = s.votes.min_players.clamp(2, 32);
@@ -705,7 +705,7 @@ fn export_to(g: &Game, dest: &Path) -> Result<(usize, u64), String> {
         // already there from an earlier export
         if std::fs::metadata(&dst).map(|m| m.len()).ok() != Some(size) {
             if let Some(d) = dst.parent() {
-                std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntMakeAFolderThere", "Couldn't make a folder there ({{reason}}).").arg("reason", &e).en())?;
+                std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntMakeFolderWhy", "Couldn't make a folder there ({{reason}}).").arg("reason", &e).en())?;
             }
             std::fs::copy(&src, &dst).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         }
@@ -838,7 +838,7 @@ async fn api_schedule(State(st): State<Shared>, headers: HeaderMap, helper: Opti
     answer(
         with_game(&st, move |g| {
             if !g.dedicated {
-                return Err(crate::i18n::Msg::new("extras.onlyDedicatedServersRestartOn", "Only dedicated servers restart on a schedule.").en());
+                return Err(crate::i18n::Msg::new("extras.dedicatedServersRestartSchedule", "Only dedicated servers restart on a schedule.").en());
             }
             crate::servers::set_restart(&g.hl, &g.name, crate::servers::DailyRestart { on: req.on, hour, minute })?;
             Ok(for_helper(listing(g), helper))
@@ -860,7 +860,7 @@ async fn api_export(State(st): State<Shared>, headers: HeaderMap) -> Reply {
         };
         let dest = picked.into_path().map_err(|e| e.to_string())?;
         if dest.starts_with(&g.hl) {
-            return Err(crate::i18n::Msg::new("extras.pickAFolderOutsideThe", "Pick a folder outside the game's folder.").en());
+            return Err(crate::i18n::Msg::new("extras.pickFolderOutsideGames", "Pick a folder outside the game's folder.").en());
         }
         let (files, bytes) = export_to(&g, &dest)?;
         Ok(json!({"ok": true, "files": files, "mb": (bytes as f64 / 1_048_576.0 * 10.0).round() / 10.0, "dir": dest.to_string_lossy()}))

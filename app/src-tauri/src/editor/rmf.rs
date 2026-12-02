@@ -105,7 +105,7 @@ impl<'a> R<'a> {
             return Ok(String::new());
         }
         if n as usize > 1 << 20 {
-            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasAnImpossible2", "This {{format}} file has an impossible text length at byte {{byte}}.").arg("format", &self.what).arg("byte", &(self.at - 4)).en());
+            return Err(crate::i18n::Msg::new("editor.rmf.fileImpossibleTextLength", "This {{format}} file has an impossible text length at byte {{byte}}.").arg("format", &self.what).arg("byte", &(self.at - 4)).en());
         }
         self.fixed(n as usize)
     }
@@ -340,7 +340,7 @@ impl Builder {
     }
     fn finish(mut self, mut notes: Vec<String>) -> Imported {
         if self.bad_brushes > 0 {
-            notes.push(crate::i18n::Msg::plural("editor.rmf.brushesCouldnTReadClosed", "{{count}} brush couldn't be read as a closed shape and was left out.", "{{count}} brushes couldn't be read as a closed shape and were left out.").count(self.bad_brushes).en());
+            notes.push(crate::i18n::Msg::plural("editor.rmf.brushesCouldntReadClosed", "{{count}} brush couldn't be read as a closed shape and was left out.", "{{count}} brushes couldn't be read as a closed shape and were left out.").count(self.bad_brushes).en());
         }
         self.doc.editor.vis_sets.retain(|v| !v.brushes.is_empty() || !v.entities.is_empty());
         self.doc.revision += 1;
@@ -362,7 +362,7 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
         return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAHammerRmf", "This isn't a Hammer .rmf file this editor knows (version {{version}}).").arg("version", format!("{:.1}", ver as f64 / 10.0)).en());
     }
     if r.take(3)? != b"RMF" {
-        return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAHammerRmf2", "This isn't a Hammer .rmf file (no RMF mark).").en().into());
+        return Err(crate::i18n::Msg::new("editor.rmf.isntHammerRmfFile", "This isn't a Hammer .rmf file (no RMF mark).").en().into());
     }
     let mut b = Builder::new();
     let mut notes = Vec::new();
@@ -489,7 +489,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
             if ver <= 9 {
                 let ng = r.count("visgroup")?;
                 if ng > MAX_GROUPS {
-                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileListsVisgroups2", "This .rmf file lists {{count}} visgroups. It may be damaged.").arg("count", &ng).en());
+                    return Err(crate::i18n::Msg::new("editor.rmf.rmfFileListsVisgroups", "This .rmf file lists {{count}} visgroups. It may be damaged.").arg("count", &ng).en());
                 }
                 for _ in 0..ng {
                     let name = r.fixed(128)?;
@@ -522,7 +522,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
         }
         "CMapSolid" => {
             if n > 0 {
-                return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA", "This .rmf file has a brush with things inside it, which Hammer never writes.").en().into());
+                return Err(crate::i18n::Msg::new("editor.rmf.rmfFileBrushThings", "This .rmf file has a brush with things inside it, which Hammer never writes.").en().into());
             }
             let nf = r.count("face")?;
             let mut faces = Vec::with_capacity(nf.min(64));
@@ -538,11 +538,11 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
             for _ in 0..n {
                 let k = r.bstr()?;
                 if k != "CMapSolid" {
-                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA2", "This .rmf file has a {{kind}} inside an entity, which this editor can't read.").arg("kind", &k).en());
+                    return Err(crate::i18n::Msg::new("editor.rmf.rmfFileInsideEntity", "This .rmf file has a {{kind}} inside an entity, which this editor can't read.").arg("kind", &k).en());
                 }
                 let sv = rmf_base(r, ver)?;
                 if r.count("object")? > 0 {
-                    return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA3", "This .rmf file has a brush with things inside it.").en().into());
+                    return Err(crate::i18n::Msg::new("editor.rmf.rmfFileBrushThingsInside", "This .rmf file has a brush with things inside it.").en().into());
                 }
                 let nf = r.count("face")?;
                 let mut faces = Vec::with_capacity(nf.min(64));
@@ -562,7 +562,7 @@ fn rmf_object_body(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, kin
                 b.brush(faces, Some(e), None, &sv);
             }
         }
-        _ => return Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA4", "This .rmf file has a {{kind}}, which this editor can't read.").arg("kind", &kind).en()),
+        _ => return Err(crate::i18n::Msg::new("editor.rmf.rmfFileEditorCant", "This .rmf file has a {{kind}}, which this editor can't read.").arg("kind", &kind).en()),
     }
     Ok(())
 }
@@ -572,7 +572,7 @@ fn rmf_object(r: &mut R, ver: i32, b: &mut Builder, groups: &mut usize, group: O
     let kind = r.bstr()?;
     match kind.as_str() {
         "CMapGroup" | "CMapSolid" | "CMapEntity" => rmf_object_body(r, ver, b, groups, &kind, group, entity, notes, depth),
-        other => Err(crate::i18n::Msg::new("editor.rmf.thisRmfFileHasA5", "This .rmf file has a {{other}}, which this editor can't read.").arg("other", &other).en()),
+        other => Err(crate::i18n::Msg::new("editor.rmf.rmfFileEditorCantRead", "This .rmf file has a {{other}}, which this editor can't read.").arg("other", &other).en()),
     }
 }
 

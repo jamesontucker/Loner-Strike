@@ -72,7 +72,7 @@ pub fn for_server(id: &str, rcon: &Rcon, refresh: bool) -> Result<Vec<Item>, Str
     }
     let items = merge(&cmdlist, &cvarlist, &amxx_cmds, &amxx_cvars, &help);
     if items.is_empty() {
-        return Err(crate::i18n::Msg::new("consolehints.theServerDidntListIts", "The server didn't list its commands. Try again in a moment.").en().into());
+        return Err(crate::i18n::Msg::new("consolehints.serverDidntListCommands", "The server didn't list its commands. Try again in a moment.").en().into());
     }
     CACHE.lock().unwrap().get_or_insert_with(HashMap::new).insert(id.to_string(), (Instant::now(), items.clone()));
     Ok(items)

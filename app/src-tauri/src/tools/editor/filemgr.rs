@@ -133,10 +133,10 @@ pub fn move_in(project: &Path, doc: &mut MapDocument, history: &mut crate::edito
     let from = checked_rel(from)?;
     let to = checked_rel(to)?;
     if root_of(&from) != root_of(&to) {
-        return Err(crate::i18n::Msg::new("tools.editor.filemgr.aFileStaysWithIts", "A file stays with its kind: models in models/, sprites in sprites/, sounds in sound/.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.fileStaysKindModels", "A file stays with its kind: models in models/, sprites in sprites/, sounds in sound/.").en().into());
     }
     if from.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()) != to.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()) {
-        return Err(crate::i18n::Msg::new("tools.editor.filemgr.keepTheFilesTypeIts", "Keep the file's type (its ending): .mdl, .spr, .wav or .wad.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.keepFilesTypeEnding", "Keep the file's type (its ending): .mdl, .spr, .wav or .wad.").en().into());
     }
     if from.eq_ignore_ascii_case(&to) {
         return Err(crate::i18n::Msg::new("tools.editor.filemgr.thatsWhereItIsAlready", "That's where it is already.").en().into());

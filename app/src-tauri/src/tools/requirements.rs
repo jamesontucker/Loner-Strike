@@ -325,7 +325,7 @@ fn read_graph(dir: &Path, id: &str) -> Result<Graph, String> {
     if !graph::valid_mode_id(id) {
         return Err(crate::i18n::Msg::new("tools.creatures.thatIsntAModeId", "That isn't a mode id.").en().into());
     }
-    let text = std::fs::read_to_string(dir.join(format!("{id}.graph.json"))).map_err(|_| crate::i18n::Msg::new("tools.requirements.theresNoGraphWithThat", "There's no graph with that id.").en())?;
+    let text = std::fs::read_to_string(dir.join(format!("{id}.graph.json"))).map_err(|_| crate::i18n::Msg::new("tools.requirements.noGraphId", "There's no graph with that id.").en())?;
     graph::parse(&text)
 }
 

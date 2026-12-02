@@ -82,7 +82,7 @@ fn connect(r: &RemoteInfo) -> Result<Session, String> {
     s.handshake().map_err(|e| crate::i18n::Msg::new("remote.sshDidntStart", "SSH didn't start ({{reason}}).").arg("reason", &e).en())?;
     check_identity(&s, r)?;
     if !r.key.is_file() {
-        return Err(crate::i18n::Msg::new("remote.theKeyFileIsntThere", "The key file {{key}} isn't there.").arg("key", &r.key.display()).en());
+        return Err(crate::i18n::Msg::new("remote.keyFileIsnt", "The key file {{key}} isn't there.").arg("key", &r.key.display()).en());
     }
     let first = std::fs::read_to_string(&r.key).unwrap_or_default();
     if first.starts_with("PuTTY-User-Key-File") {
@@ -113,7 +113,7 @@ fn connect(r: &RemoteInfo) -> Result<Session, String> {
         }
     })?;
     if !s.authenticated() {
-        return Err(crate::i18n::Msg::new("remote.theServerDidntAcceptThe", "The server didn't accept the key.").en().into());
+        return Err(crate::i18n::Msg::new("remote.serverDidntAcceptKey", "The server didn't accept the key.").en().into());
     }
     s.set_keepalive(true, 30);
     Ok(s)
@@ -276,7 +276,7 @@ fn with_session<T>(r: &RemoteInfo, f: impl Fn(&Session) -> Result<T, ssh2::Error
                 drop_session(r, false);
                 let _ = e;
             }
-            Err(e) => return Err(crate::i18n::Msg::new("remote.couldntConnectToCheckThe", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en()),
+            Err(e) => return Err(crate::i18n::Msg::new("remote.couldntConnectCheckMachine", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en()),
         }
     }
     unreachable!()
@@ -415,7 +415,7 @@ fn exec_feed(r: &RemoteInfo, cmd: &str, feed: impl FnOnce(&mut dyn Write) -> Res
                 drop_session(r, false);
                 attempt += 1;
                 if attempt >= 2 {
-                    return Err(crate::i18n::Msg::new("remote.couldntConnectToCheckThe", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en());
+                    return Err(crate::i18n::Msg::new("remote.couldntConnectCheckMachine", "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.").arg("host", &r.host).arg("reason", &e).en());
                 }
             }
         }
@@ -1395,7 +1395,7 @@ pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
         ),
     )?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntRemoveItFromThe", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.couldntRemoveServer", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -1536,7 +1536,7 @@ pub fn same_machine(a: &RemoteInfo, b: &RemoteInfo) -> bool {
 pub fn listening(r: &RemoteInfo) -> Result<(std::collections::BTreeSet<u16>, std::collections::BTreeSet<u16>), String> {
     let (code, out) = exec_quick(r, "ss -Hlun 2>/dev/null; echo ---; ss -Hltn 2>/dev/null")?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntSeeWhichPortsAre", "Couldn't see which ports are in use on the machine.").en().into());
+        return Err(crate::i18n::Msg::new("remote.couldntSeePortsUse", "Couldn't see which ports are in use on the machine.").en().into());
     }
     let (udp, tcp) = out.split_once("---").unwrap_or((&out, ""));
     Ok((listening_ports(udp), listening_ports(tcp)))
@@ -1652,7 +1652,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
         write_file(r, &format!("{keep}.new"), HAM_LINUX)?;
         let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {keep}.new {keep}"))?;
         if code != 0 {
-            return Err(crate::i18n::Msg::new("remote.couldntKeepACopyOf", "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).").arg("details", &out.trim()).en());
+            return Err(crate::i18n::Msg::new("remote.couldntKeepCopyFixed", "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).").arg("details", &out.trim()).en());
         }
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));

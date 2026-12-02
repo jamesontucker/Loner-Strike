@@ -849,7 +849,7 @@ pub struct Parsed {
 
 pub fn parse_pack(text: &str) -> Result<Parsed, String> {
     if text.len() > 64 << 10 || text.lines().any(|l| l.len() > 511) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theCreatureListInThis", "The creature list in this download is too big.").en().into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.creatureListDownloadToo", "The creature list in this download is too big.").en().into());
     }
     let mut p = Parsed::default();
     let mut cur: Option<String> = None;
@@ -911,10 +911,10 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // (only the keys by their own names: no aliases, and no `ls =` or `sounds =`, which
                 // carry paths in their own formats)
                 if !(low == "base" || creatures::KEYS.contains(&low.as_str())) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas", "The download's creature list has a setting the game doesn't know ({{setting}}).").arg("setting", &k).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsCreatureListSetting", "The download's creature list has a setting the game doesn't know ({{setting}}).").arg("setting", &k).en());
                 }
                 if v.chars().any(|c| c.is_control()) || v.len() > 480 {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas2", "The download's creature list has a value the game can't read.").en().into());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsCreatureListValue", "The download's creature list has a value the game can't read.").en().into());
                 }
                 // no value may hold .. \\ or : (whatever the key); file values are models/....mdl
                 // and sounds under sound/
@@ -923,7 +923,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                 }
                 if !file_key && low != "name" && v.contains('/') {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas3", "The download's creature list has a value the game can't read ({{setting}}).").arg("setting", &k).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsCreatureListValueGame", "The download's creature list has a value the game can't read ({{setting}}).").arg("setting", &k).en());
                 }
                 if file_key {
                     let model = low == "model";
@@ -938,7 +938,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                     }
                 }
                 if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload2", "A creature in the download is based on {{base}}, which it doesn't bring.").arg("base", &v).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.creatureDownloadBasedDoesnt", "A creature in the download is based on {{base}}, which it doesn't bring.").arg("base", &v).en());
                 }
                 p.body.push_str(&format!("{k} = {v}\n"));
                 if let Some(last) = p.sections.last_mut() {
@@ -959,17 +959,17 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
             low.starts_with(&format!("models/{ns}/")) || low.starts_with(&format!("sound/{ns}/"))
         });
         if !at_home {
-            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsFileIsntIn", "The download's file {{file}} isn't in its creature maker's own folder.").arg("file", &f).en());
+            return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsFileIsntCreature", "The download's file {{file}} isn't in its creature maker's own folder.").arg("file", &f).en());
         }
     }
     if p.types.is_empty() && p.npc.is_empty() {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListIs", "The download's creature list is empty.").en().into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsCreatureListEmpty", "The download's creature list is empty.").en().into());
     }
     if p.npc.len() > 64 {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsMoreThan", "The download brings more than 64 NPC files.").en().into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.downloadBringsMoreNpc", "The download brings more than 64 NPC files.").en().into());
     }
     if p.types.len() > 32 {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsMoreThan2", "The download brings more than 32 creature types.").en().into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.downloadBringsMoreCreature", "The download brings more than 32 creature types.").en().into());
     }
     Ok(p)
 }
@@ -1153,7 +1153,7 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     // never the game's own files
     let game = game_dir.file_name().map(|g| g.to_string_lossy().to_string()).unwrap_or_default();
     if let Some(f) = p.files.iter().chain(p.npc.iter()).find(|f| super::doctor::is_stock(f, &game)) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsOneOf", "The download brings {{file}}, one of the game's own files, so it wasn't installed.").arg("file", &f).en());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.downloadBringsOneGames", "The download brings {{file}}, one of the game's own files, so it wasn't installed.").arg("file", &f).en());
     }
     Ok(p)
 }
@@ -1235,7 +1235,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
     // NPC-editor: NPC files, each in the uploader's own folders and named by the package's own
     // maps or graphs (a downloaded package: its unpacked files say)
     if owner.is_empty() && !p.npc.is_empty() {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.couldntTellWhoUploadedThis", "Couldn't tell who uploaded this download, so its NPC files weren't added.").en().into());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.couldntTellUploadedDownload", "Couldn't tell who uploaded this download, so its NPC files weren't added.").en().into());
     }
     if let Some(f) = p.npc.iter().find(|f| !in_owner(f)) {
         return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("file", &f).en());

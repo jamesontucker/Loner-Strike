@@ -71,7 +71,7 @@ fn err(msg: String) -> Problem {
 pub fn validate(tables: &[DataTable], enums: &[(String, usize)]) -> Vec<Problem> {
     let mut p = Vec::new();
     if tables.len() > MAX_TABLES {
-        p.push(err(crate::i18n::Msg::new("tools.studio.tables.aModeCanHaveAt", "A mode can have at most {{max}} data tables.").arg("max", &MAX_TABLES).en()));
+        p.push(err(crate::i18n::Msg::new("tools.studio.tables.modeMostDataTables", "A mode can have at most {{max}} data tables.").arg("max", &MAX_TABLES).en()));
     }
     let mut cells = 0usize;
     for t in tables {

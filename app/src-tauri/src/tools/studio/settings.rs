@@ -222,7 +222,7 @@ pub struct Where {
 
 /// The game the request is about (the player's own, or the server it names), for this.
 fn target(st: &Shared) -> Result<std::sync::Arc<crate::game::Game>, String> {
-    st.game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setUpTheGameOn", "Set up the game on this computer first.").en())
+    st.game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())
 }
 
 pub async fn api_get(State(st): State<Shared>, Query(q): Query<Where>) -> Response {

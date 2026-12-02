@@ -226,7 +226,7 @@ async fn with_target(req: Request, next: Next) -> Response {
             }
             res
         }
-        None => (StatusCode::NOT_FOUND, axum::Json(serde_json::json!({"online": false, "error": crate::i18n::Msg::new("server.thatServerIsntThereAny", "That server isn't there any more, or isn't set up yet.").en(), "reason": crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en()}))).into_response(),
+        None => (StatusCode::NOT_FOUND, axum::Json(serde_json::json!({"online": false, "error": crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en(), "reason": crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()}))).into_response(),
     }
 }
 

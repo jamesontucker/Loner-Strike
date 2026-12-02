@@ -103,7 +103,7 @@ pub fn tidy_words(words: &[String]) -> Result<Vec<String>, String> {
             return Err(format!("\"{}\" is too short or too long. Words are 2 to {MAX_WORD} letters.", clean(&w, 40)));
         }
         if w.starts_with(';') {
-            return Err(crate::i18n::Msg::new("community.aWordCantStartWith", "A word can't start with ;.").en().into());
+            return Err(crate::i18n::Msg::new("community.wordCantStart", "A word can't start with ;.").en().into());
         }
         if !out.contains(&w) {
             out.push(w);
@@ -754,7 +754,7 @@ fn yes() -> bool {
 pub fn make_gag(id: &str, name: &str, minutes: u32, chat: bool, voice: bool, now: i64) -> Result<Gag, String> {
     let id = id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return Err(crate::i18n::Msg::new("community.thatIsntASteamidIt", "That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.").en().into());
+        return Err(crate::i18n::Msg::new("community.isntSteamidLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.").en().into());
     }
     if !chat && !voice {
         return Err(crate::i18n::Msg::new("community.pickChatVoiceOrBoth", "Pick chat, voice or both.").en().into());

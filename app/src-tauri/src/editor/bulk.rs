@@ -296,17 +296,17 @@ pub fn find(doc: &MapDocument, spec: &FindSpec) -> Found {
 
 fn check_text(field: Field, s: &str) -> OpResult<()> {
     if s.chars().any(|c| c == '"' || c == '\n' || c == '\r') {
-        return Err(crate::i18n::Msg::new("editor.bulk.namesAndValuesCantHave", "Names and values can't have quotes or line breaks.").en().into());
+        return Err(crate::i18n::Msg::new("editor.bulk.namesValuesCantQuotes", "Names and values can't have quotes or line breaks.").en().into());
     }
     match field {
         Field::Texture => {
             if s.is_empty() || s.len() > 15 || !s.is_ascii() || s.contains(char::is_whitespace) {
-                return Err(crate::i18n::Msg::new("editor.bulk.aTextureNameIsTo", "A texture name is 1 to 15 letters, digits or symbols, without spaces.").en().into());
+                return Err(crate::i18n::Msg::new("editor.bulk.textureNameLettersDigits", "A texture name is 1 to 15 letters, digits or symbols, without spaces.").en().into());
             }
         }
         Field::Classname | Field::Key => {
             if s.is_empty() || s.contains(char::is_whitespace) {
-                return Err(crate::i18n::Msg::new("editor.bulk.namesCantBeEmptyOr", "Names can't be empty or have spaces.").en().into());
+                return Err(crate::i18n::Msg::new("editor.bulk.namesCantEmptySpaces", "Names can't be empty or have spaces.").en().into());
             }
             if s.len() > 63 {
                 return Err(crate::i18n::Msg::new("editor.bulk.thatNameIsTooLong", "That name is too long (63 characters at most).").en().into());
@@ -722,7 +722,7 @@ pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, S
         return Err(crate::i18n::Msg::new("editor.bulk.nothingToPaste", "Nothing to paste.").en().into());
     }
     if sets.len() > 4096 {
-        return Err(crate::i18n::Msg::new("editor.bulk.thatsTooManyKeysAt", "That's too many keys at once.").en().into());
+        return Err(crate::i18n::Msg::new("editor.bulk.thatsTooManyKeys", "That's too many keys at once.").en().into());
     }
     let mut work: std::collections::BTreeMap<EntityId, Entity> = std::collections::BTreeMap::new();
     for (id, key, value) in sets {
@@ -734,7 +734,7 @@ pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, S
             return Err(crate::i18n::Msg::new("editor.bulk.aValueIsAtMost", "A value is at most 1023 characters, without quotes or line breaks.").en().into());
         }
         if key == "classname" {
-            return Err(crate::i18n::Msg::new("editor.bulk.pasteDoesntChangeWhatAn", "Paste doesn't change what an entity is (its classname).").en().into());
+            return Err(crate::i18n::Msg::new("editor.bulk.pasteDoesntChangeEntity", "Paste doesn't change what an entity is (its classname).").en().into());
         }
         let e = match work.get_mut(id) {
             Some(e) => e,
@@ -770,7 +770,7 @@ pub fn cmd_set_keys(doc: &mut MapDocument, h: &mut History, sets: &[(EntityId, S
 pub fn cmd_rename_group(doc: &mut MapDocument, h: &mut History, id: GroupId, name: &str) -> OpResult<()> {
     let name = name.trim();
     if name.is_empty() || name.len() > 64 || name.contains(['"', '\n', '\r']) {
-        return Err(crate::i18n::Msg::new("editor.bulk.aGroupNameIsTo", "A group name is 1 to 64 characters, without quotes.").en().into());
+        return Err(crate::i18n::Msg::new("editor.bulk.groupNameCharactersWithout", "A group name is 1 to 64 characters, without quotes.").en().into());
     }
     let mut g = doc.groups.get(&id).cloned().ok_or("That group no longer exists.")?;
     if g.name == name {

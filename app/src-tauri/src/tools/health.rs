@@ -1263,7 +1263,7 @@ fn low_priority(cmd: &mut std::process::Command) {
 
 pub(crate) fn spawn(client: &crate::steam::Install, dir: &Path, args: &[String], log: std::fs::File) -> Result<std::process::Child, String> {
     let mut cmd = crate::servers::hlds_command(&client.kind, client.bottle.as_deref(), dir, crate::servers::game_in_args(args), true)
-        .map_err(|_| crate::i18n::Msg::new("navs.theHiddenServerHasTo", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
+        .map_err(|_| crate::i18n::Msg::new("navs.hiddenServerInsideGames", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
     low_priority(&mut cmd);
     cmd.args(args).current_dir(dir).stdin(std::process::Stdio::null()).stdout(log.try_clone().map_err(|e| e.to_string())?).stderr(log);
     cmd.spawn().map_err(|e| crate::i18n::Msg::new("navs.theHiddenServerDidntStart", "The hidden server didn't start ({{reason}}).").arg("reason", &e).en())
@@ -1274,7 +1274,7 @@ pub(crate) fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = crate::servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27150..27200)
         .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
-        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortForThe", "No free port for the hidden server.").en())
+        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortHidden", "No free port for the hidden server.").en())
 }
 
 /// The end of a text file (at most `max` bytes), as text.
@@ -1293,10 +1293,10 @@ pub(crate) fn tail(path: &Path, max: u64) -> String {
 fn copy_map(p: &Plan, gdir: &Path) -> Result<(), String> {
     let maps = gdir.join("maps");
     let _ = std::fs::remove_dir_all(&maps);
-    std::fs::create_dir_all(&maps).map_err(|e| crate::i18n::Msg::new("tools.health.couldntMakeTheHiddenServers2", "Couldn't make the hidden server's maps folder ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::create_dir_all(&maps).map_err(|e| crate::i18n::Msg::new("tools.health.couldntMakeHiddenServers", "Couldn't make the hidden server's maps folder ({{reason}}).").arg("reason", &e).en())?;
     let name = &p.map.name;
     std::fs::copy(&p.map.bsp, maps.join(format!("{name}.bsp"))).map_err(|e| crate::i18n::Msg::new("tools.health.theMapCouldntBeCopied", "The map couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
-    std::fs::copy(&p.nav, maps.join(format!("{name}.nav"))).map_err(|e| crate::i18n::Msg::new("tools.health.theMapsNavCouldntBe", "The map's nav couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::copy(&p.nav, maps.join(format!("{name}.nav"))).map_err(|e| crate::i18n::Msg::new("tools.health.mapsNavCouldntCopied", "The map's nav couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     if let Some(l) = &p.lsv {
         let _ = std::fs::copy(l, maps.join(format!("{name}.lsv")));
     }
@@ -1655,7 +1655,7 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
         std::thread::sleep(Duration::from_millis(500));
         let v = crate::setup::current();
         if v.id != job {
-            return Err(crate::i18n::Msg::new("tools.health.theHiddenServersSetupWas", "The hidden server's setup was replaced by another setup job. Try again.").en().into());
+            return Err(crate::i18n::Msg::new("tools.health.hiddenServersSetupReplaced", "The hidden server's setup was replaced by another setup job. Try again.").en().into());
         }
         let step = v.steps.iter().find(|s| s.state == "running").map(|s| s.label.clone()).unwrap_or_default();
         let stopping = STOP.load(Ordering::SeqCst);
@@ -1672,7 +1672,7 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
             "running" => continue,
             "done" if stopping => return Err(STOPPED.into()),
             "done" => return Ok(()),
-            _ => return Err(crate::i18n::Msg::new("tools.health.theHiddenServerCouldntBe", "The hidden server couldn't be set up: {{stopped}}").arg("stopped", &(v.error.unwrap_or_else(|| "setup stopped.".into()))).en()),
+            _ => return Err(crate::i18n::Msg::new("tools.health.hiddenServerCouldntSet", "The hidden server couldn't be set up: {{stopped}}").arg("stopped", &(v.error.unwrap_or_else(|| "setup stopped.".into()))).en()),
         }
     }
 }
@@ -1713,7 +1713,7 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     }
     let map = super::mapinfo::locate(&game, &req.map).ok_or(super::mapinfo::NO_MAP)?;
     let (nav, lsv) = nav_files(&game.hl, &map);
-    let nav = nav.ok_or_else(|| crate::i18n::Msg::new("tools.health.botsDontKnowYetIt", "Bots don't know {{name}} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.").arg("name", &map.name).en())?;
+    let nav = nav.ok_or_else(|| crate::i18n::Msg::new("tools.health.botsDontKnowNo", "Bots don't know {{name}} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.").arg("name", &map.name).en())?;
     let gf = game_folder(&game);
     let list = sources(gf);
     let entry = match req.server.as_deref().filter(|s| !s.is_empty()) {
@@ -1930,7 +1930,7 @@ async fn api_report(UrlPath(id): UrlPath<String>) -> Response {
     }
     blocking(move || {
         let p = reports_dir().join(format!("{id}.json"));
-        let b = std::fs::read(&p).map_err(|_| crate::i18n::Msg::new("tools.health.thatReportIsntHereAny", "That report isn't here any more.").en())?;
+        let b = std::fs::read(&p).map_err(|_| crate::i18n::Msg::new("tools.health.reportIsntHereMore", "That report isn't here any more.").en())?;
         let r: Report = serde_json::from_slice(&b).map_err(|_| crate::i18n::Msg::new("tools.health.thatReportCouldntBeRead", "That report couldn't be read.").en())?;
         Ok(json!({"report": r}))
     })

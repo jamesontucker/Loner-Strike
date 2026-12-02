@@ -101,7 +101,7 @@ pub fn make_spike(a: Vec3, b: Vec3, sides: usize, grid: f64, texture: &str) -> O
 /// many bands from pole to pole. 8-16 sides look round enough; every facet is one brush face.
 pub fn make_sphere(a: Vec3, b: Vec3, sides: usize, texture: &str) -> OpResult<Brush> {
     if !(4..=32).contains(&sides) {
-        return Err(crate::i18n::Msg::new("editor.shapes.aSphereNeedsBetweenAnd", "A sphere needs between 4 and 32 sides.").en().into());
+        return Err(crate::i18n::Msg::new("editor.shapes.sphereNeedsBetweenSides", "A sphere needs between 4 and 32 sides.").en().into());
     }
     let (min, max) = (a.min(b), a.max(b));
     size_ok(min, max)?;
@@ -190,7 +190,7 @@ pub fn make_arch(a: &Arch, grid: f64, texture: &str) -> OpResult<Vec<Brush>> {
                 }
                 let b = brush_from_points(&pts, texture)?;
                 if b.faces.len() != 6 {
-                    return Err(crate::i18n::Msg::new("editor.shapes.roundingBentAPieceOf", "Rounding bent a piece of the arch.").en().into());
+                    return Err(crate::i18n::Msg::new("editor.shapes.roundingBentPieceArch", "Rounding bent a piece of the arch.").en().into());
                 }
                 Ok(b)
             })
@@ -208,7 +208,7 @@ pub fn make_arch(a: &Arch, grid: f64, texture: &str) -> OpResult<Vec<Brush>> {
 /// as a share of the base's (0 comes to a point, like a spike; more cuts it off flat).
 pub fn make_cone(a: Vec3, b: Vec3, sides: usize, top: f64, grid: f64, texture: &str) -> OpResult<Brush> {
     if !(0.0..=0.95).contains(&top) {
-        return Err(crate::i18n::Msg::new("editor.shapes.theConesTopMustBe", "The cone's top must be between 0% and 95% of its base.").en().into());
+        return Err(crate::i18n::Msg::new("editor.shapes.conesTopMustBetween", "The cone's top must be between 0% and 95% of its base.").en().into());
     }
     if top < 1e-3 {
         return make_spike(a, b, sides, grid, texture);
@@ -264,7 +264,7 @@ pub struct Torus {
 pub fn make_torus(t: &Torus, texture: &str) -> OpResult<Vec<Brush>> {
     sides_ok(t.sides)?;
     if !(3..=32).contains(&t.tube_sides) {
-        return Err(crate::i18n::Msg::new("editor.shapes.theTubeNeedsBetweenAnd", "The tube needs between 3 and 32 sides.").en().into());
+        return Err(crate::i18n::Msg::new("editor.shapes.tubeNeedsBetweenSides", "The tube needs between 3 and 32 sides.").en().into());
     }
     if !(t.radius_x >= 2.0 && t.radius_y >= 2.0 && t.height >= 1.0) {
         return Err(crate::i18n::Msg::new("editor.shapes.theRingIsTooSmall", "The ring is too small.").en().into());

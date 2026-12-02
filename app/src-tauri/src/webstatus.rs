@@ -155,7 +155,7 @@ pub fn clean_origin(text: &str) -> Result<String, String> {
     let local = host == "localhost" || host == "127.0.0.1";
     if let Some(suffix) = host.strip_prefix("*.") {
         if scheme != "https" {
-            return Err(crate::i18n::Msg::new("webstatus.useHttpsFor", "Use https:// for {{host}}.").arg("host", &host).en());
+            return Err(crate::i18n::Msg::new("webstatus.useHttps", "Use https:// for {{host}}.").arg("host", &host).en());
         }
         clean_domain(suffix).map_err(|_| bad())?;
         return Ok(match port {
@@ -166,7 +166,7 @@ pub fn clean_origin(text: &str) -> Result<String, String> {
     match scheme {
         "https" => {}
         "http" if local => {}
-        "http" => return Err(crate::i18n::Msg::new("webstatus.useHttpsForOnlyA", "Use https:// for {{host}}. Only a site on your own computer (localhost) can use http://.").arg("host", &host).en()),
+        "http" => return Err(crate::i18n::Msg::new("webstatus.useHttpsSiteOwn", "Use https:// for {{host}}. Only a site on your own computer (localhost) can use http://.").arg("host", &host).en()),
         _ => return Err(bad()),
     }
     if !local {
@@ -242,7 +242,7 @@ fn needs_something(s: &Settings, discord: bool) -> bool {
 /// Checks and tidies new settings for server `me` (`all`: every server).
 pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, String> {
     if me.remote.is_none() {
-        return Err(crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordIsFor", "Website, downloads & Discord is for servers on a Linux machine.").en().into());
+        return Err(crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en().into());
     }
     if s.mode != "tunnel" {
         s.mode = "caddy".into();
@@ -268,7 +268,7 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
                 return Err(crate::i18n::Msg::new("webstatus.fastDownloadsNeedAnAddress", "Fast downloads need an address, like files.example.com. Players' games download from it.").en().into());
             }
             if s.counter || !s.origins.is_empty() {
-                return Err(crate::i18n::Msg::new("webstatus.showingTheStatusOnYour", "Showing the status on your website needs an address, like status.example.com.").en().into());
+                return Err(crate::i18n::Msg::new("webstatus.showingStatusWebsiteNeeds", "Showing the status on your website needs an address, like status.example.com.").en().into());
             }
         }
         if s.counter && s.origins.is_empty() {
@@ -950,7 +950,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
+    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())
 }
 
 /// Whether the rest works from outside, asked when the page opens (not with every status
@@ -987,7 +987,7 @@ fn health(e: &Entry) -> Value {
             // a GET only reads the webhook: nothing is posted
             let r = match http.get(&url).timeout(Duration::from_secs(6)).send() {
                 Ok(r) if r.status().is_success() => Ok(()),
-                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysThisWebhookWas", "Discord says this webhook was deleted. Make a new one and paste it here").en()),
+                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysWebhookDeleted", "Discord says this webhook was deleted. Make a new one and paste it here").en()),
                 Ok(r) => Err(crate::i18n::Msg::new("webstatus.discordAnsweredHttpDiscordMay", "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes").arg("status", &r.status().as_u16()).en()),
                 // (never the error itself: it carries the webhook's address, token and all)
                 Err(err) => Err(if err.is_timeout() { "Discord didn't answer in time. Check again in a few minutes".to_string() } else { "couldn't reach Discord from this computer. Check your internet connection, then check again".to_string() }),
@@ -1088,7 +1088,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             None => read_hook(k, &id).is_some(),
         });
         if s.enabled && !needs_something(&s, discord_after) {
-            return Err(crate::i18n::Msg::new("webstatus.theresNothingToSetUp", "There's nothing to set up yet. Paste a Discord webhook, or enter an address for fast downloads or your website.").en().into());
+            return Err(crate::i18n::Msg::new("webstatus.nothingSetPasteDiscord", "There's nothing to set up yet. Paste a Discord webhook, or enter an address for fast downloads or your website.").en().into());
         }
         if let Some(t) = &token {
             save_token(&id, t)?;

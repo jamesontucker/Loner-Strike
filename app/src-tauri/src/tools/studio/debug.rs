@@ -116,11 +116,11 @@ pub enum Command {
 pub fn set_value(ty: &str, raw: &str) -> Result<String, String> {
     let raw = raw.trim();
     match ty {
-        "number" => raw.parse::<f64>().ok().filter(|n| n.is_finite() && n.abs() <= 100000.0).map(|n| format!("{n}")).ok_or_else(|| crate::i18n::Msg::new("tools.studio.debug.thatIsntANumberUp", "That isn't a number (up to 100000).").en().into()),
+        "number" => raw.parse::<f64>().ok().filter(|n| n.is_finite() && n.abs() <= 100000.0).map(|n| format!("{n}")).ok_or_else(|| crate::i18n::Msg::new("tools.studio.debug.isntNumber", "That isn't a number (up to 100000).").en().into()),
         "bool" => match raw {
             "true" | "1" | "yes" => Ok("1".into()),
             "false" | "0" | "no" => Ok("0".into()),
-            _ => Err(crate::i18n::Msg::new("tools.studio.debug.yesOrNoOnly", "Yes or no only.").en().into()),
+            _ => Err(crate::i18n::Msg::new("tools.studio.debug.yesNo", "Yes or no only.").en().into()),
         },
         "text" => {
             if raw.chars().count() > 60 || !raw.chars().all(super::graph::label_char) {

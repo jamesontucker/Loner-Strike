@@ -568,7 +568,7 @@ fn p3(p: P3) -> Result<Vec3, String> {
     if v.is_finite() && v.abs().max_elem() <= BIG {
         Ok(v)
     } else {
-        Err(crate::i18n::Msg::new("tools.editor.thatPointIsOutsideThe", "That point is outside the map.").en().into())
+        Err(crate::i18n::Msg::new("tools.editor.pointOutsideMap", "That point is outside the map.").en().into())
     }
 }
 
@@ -772,7 +772,7 @@ fn need_brushes(d: &MapDocument, ids: &[BrushId]) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("tools.editor.pickABrushFirst", "Pick a brush first.").en().into());
     }
     if ids.len() > 100_000 {
-        return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyBrushesAt", "That's too many brushes at once.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyBrushes", "That's too many brushes at once.").en().into());
     }
     if ids.iter().any(|i| !d.brushes.contains_key(i)) {
         return Err(crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en().into());
@@ -782,7 +782,7 @@ fn need_brushes(d: &MapDocument, ids: &[BrushId]) -> Result<(), String> {
 
 fn safe_key(k: &str, v: &str) -> Result<(), String> {
     if k.is_empty() || k.len() > 64 || v.len() > 2048 || k.contains(['"', '\n', '\r']) || v.contains(['"', '\n', '\r']) {
-        return Err(crate::i18n::Msg::new("tools.editor.keysAndValuesCantBe", "Keys and values can't be empty, very long or contain quotes.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.keysValuesCantEmpty", "Keys and values can't be empty, very long or contain quotes.").en().into());
     }
     Ok(())
 }
@@ -962,7 +962,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
         Cmd::MergeVertices { brush, picks } => {
             let id = BrushId(brush);
             if picks.len() > 4096 {
-                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyCornersAt", "That's too many corners at once.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyCorners", "That's too many corners at once.").en().into());
             }
             let pts = picks.into_iter().map(p3).collect::<Result<Vec<_>, _>>()?;
             let b = d.brushes.get(&id).cloned().ok_or("That brush no longer exists.")?;
@@ -976,7 +976,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 return Err(crate::i18n::Msg::new("editor.vertex.pickSomeCornersFirst", "Pick some corners first.").en().into());
             }
             if picks.len() > 4096 {
-                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyCornersAt", "That's too many corners at once.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyCorners", "That's too many corners at once.").en().into());
             }
             let delta = p3(delta)?;
             let mut by_brush: BTreeMap<BrushId, Vec<Vec3>> = BTreeMap::new();
@@ -1024,7 +1024,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             if let Some(sc) = scale {
                 let f = p3(sc)?;
                 if [f.x, f.y, f.z].iter().any(|x| *x < 0.01 || *x > 100.0) {
-                    return Err(crate::i18n::Msg::new("tools.editor.thatStretchIsOutOf", "That stretch is out of range.").en().into());
+                    return Err(crate::i18n::Msg::new("tools.editor.stretchRange", "That stretch is out of range.").en().into());
                 }
                 m = Mat3::scale(f);
             }
@@ -1112,7 +1112,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             } else if let Some(sc) = scale {
                 let f = p3(sc)?;
                 if [f.x, f.y, f.z].iter().any(|x| x.abs() < 1e-3 || x.abs() > 1000.0) {
-                    return Err(crate::i18n::Msg::new("tools.editor.thatScaleWouldSquashIt", "That scale would squash it flat.").en().into());
+                    return Err(crate::i18n::Msg::new("tools.editor.scaleWouldSquashFlat", "That scale would squash it flat.").en().into());
                 }
                 (Affine::around(Mat3::scale(f), pivot), if f.x < 0.0 || f.y < 0.0 || f.z < 0.0 { "Mirror" } else { "Scale" })
             } else {
@@ -1212,7 +1212,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 return Err(crate::i18n::Msg::new("tools.editor.pickAFaceFirst", "Pick a face first.").en().into());
             }
             if faces.len() > 20_000 {
-                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyFacesAt", "That's too many faces at once.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyFaces", "That's too many faces at once.").en().into());
             }
             let f: Vec<(BrushId, usize)> = faces.iter().map(|(b, i)| (BrushId(*b), *i)).collect();
             let (u, v) = (num(u, -65536.0, 65536.0, "value")?, num(v, -65536.0, 65536.0, "value")?);
@@ -1221,7 +1221,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let (ou, ov, rot) = (opt(ou, -65536.0, 65536.0)?, opt(ov, -65536.0, 65536.0)?, opt(rot, -3600.0, 3600.0)?);
             let (su, sv) = (opt(su, -1024.0, 1024.0)?, opt(sv, -1024.0, 1024.0)?);
             if su.is_some_and(|x| x.abs() < 0.01) || sv.is_some_and(|x| x.abs() < 0.01) {
-                return Err(crate::i18n::Msg::new("tools.editor.aTextureScaleCantBe", "A texture scale can't be 0.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.textureScaleCant", "A texture scale can't be 0.").en().into());
             }
             // treated as one: every face works from all the faces' corners
             let all: Vec<Vec3> = if one {
@@ -1241,7 +1241,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 "shift" => history::cmd_align(d, h, &f, drag, |a, _, _, _| texture::shift(a, u, v))?,
                 "scale" => {
                     if u.abs() < 0.01 || v.abs() < 0.01 {
-                        return Err(crate::i18n::Msg::new("tools.editor.aTextureScaleCantBe", "A texture scale can't be 0.").en().into());
+                        return Err(crate::i18n::Msg::new("tools.editor.textureScaleCant", "A texture scale can't be 0.").en().into());
                     }
                     history::cmd_align(d, h, &f, drag, |a, p, _, _| texture::set_scale(a, u, v, anchor(p)))?
                 }
@@ -1273,7 +1273,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 return Err(crate::i18n::Msg::new("tools.editor.pickAFaceFirst", "Pick a face first.").en().into());
             }
             if faces.len() > 20_000 {
-                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyFacesAt", "That's too many faces at once.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.thatsTooManyFaces", "That's too many faces at once.").en().into());
             }
             let tex = texture.as_deref().map(texture_name).transpose()?;
             let f: Vec<(BrushId, usize)> = faces.iter().map(|(b, i)| (BrushId(*b), *i)).collect();
@@ -1281,7 +1281,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
         }
         Cmd::SetKey { entity, key, value } => {
             if key.len() > 64 || value.len() > 2048 {
-                return Err(crate::i18n::Msg::new("tools.editor.thatKeyOrValueIs", "That key or value is too long.").en().into());
+                return Err(crate::i18n::Msg::new("tools.editor.keyValueTooLong", "That key or value is too long.").en().into());
             }
             history::cmd_set_key(d, h, EntityId(entity), key.trim(), &value)?;
         }
@@ -1443,7 +1443,7 @@ fn write_atomic(path: &Path, text: impl AsRef<[u8]>) -> Result<(), String> {
     let tmp = path.with_extension("lsmap-tmp");
     // backups (P7, safety.rs): only files inside a game folder; a project elsewhere keeps its own copies
     crate::safety::before("Map editor", &format!("Saved {}", path.file_name().unwrap_or_default().to_string_lossy()), path);
-    std::fs::write(&tmp, text).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntWriteTheFileThere", "Couldn't write the file there. Pick another folder.").en())?;
+    std::fs::write(&tmp, text).map_err(|_| crate::i18n::Msg::new("tools.editor.couldntWriteFilePick", "Couldn't write the file there. Pick another folder.").en())?;
     std::fs::rename(&tmp, path).map_err(|_| {
         let _ = std::fs::remove_file(&tmp);
         "Couldn't save over that file. Pick another name.".to_string()

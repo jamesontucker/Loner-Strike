@@ -262,7 +262,7 @@ fn answer(p: &std::path::Path, hints: Vec<Hint>, skipped: Vec<String>, exists: b
 /// Writes the hints (none: the file goes, so the map plays as it did without one).
 pub fn save_to(p: &std::path::Path, hints: &[Hint]) -> Result<bool, String> {
     if hints.len() > MAX_HINTS {
-        return Err(crate::i18n::Msg::new("tools.hints.aMapCanHaveUp", "A map can have up to {{max}} hints.").arg("max", &MAX_HINTS).en());
+        return Err(crate::i18n::Msg::new("tools.hints.mapHints", "A map can have up to {{max}} hints.").arg("max", &MAX_HINTS).en());
     }
     if let Some(why) = hints.iter().find_map(problem) {
         return Err(why);

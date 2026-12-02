@@ -118,7 +118,7 @@ fn cstr(b: &[u8]) -> String {
 /// short, is an error in words.
 pub fn read_header<R: Read + Seek>(r: &mut R, len: u64) -> Result<Header, String> {
     let mut h = [0u8; HEADER_SIZE];
-    r.read_exact(&mut h).map_err(|_| crate::i18n::Msg::new("tools.demos.itsTooShortToBe", "It's too short to be a demo.").en())?;
+    r.read_exact(&mut h).map_err(|_| crate::i18n::Msg::new("tools.demos.tooShortDemo", "It's too short to be a demo.").en())?;
     if &h[0..6] != b"HLDEMO" {
         return Err(crate::i18n::Msg::new("tools.demos.itIsntAHalfLife", "It isn't a Half-Life demo.").en().into());
     }
@@ -132,13 +132,13 @@ pub fn read_header<R: Read + Seek>(r: &mut R, len: u64) -> Result<Header, String
     if dir > 0 && (dir as u64) + 4 <= len {
         r.seek(SeekFrom::Start(dir as u64)).map_err(|e| e.to_string())?;
         let mut n = [0u8; 4];
-        r.read_exact(&mut n).map_err(|_| crate::i18n::Msg::new("tools.demos.itsListOfPartsIs", "Its list of parts is cut short.").en())?;
+        r.read_exact(&mut n).map_err(|_| crate::i18n::Msg::new("tools.demos.listPartsCutShort", "Its list of parts is cut short.").en())?;
         let n = i32::from_le_bytes(n);
         if !(0..=MAX_ENTRIES).contains(&n) || dir as u64 + 4 + n as u64 * ENTRY_SIZE as u64 > len {
-            return Err(crate::i18n::Msg::new("tools.demos.itsListOfPartsIs2", "Its list of parts is damaged.").en().into());
+            return Err(crate::i18n::Msg::new("tools.demos.listPartsDamaged", "Its list of parts is damaged.").en().into());
         }
         let mut e = vec![0u8; n as usize * ENTRY_SIZE];
-        r.read_exact(&mut e).map_err(|_| crate::i18n::Msg::new("tools.demos.itsListOfPartsIs", "Its list of parts is cut short.").en())?;
+        r.read_exact(&mut e).map_err(|_| crate::i18n::Msg::new("tools.demos.listPartsCutShort", "Its list of parts is cut short.").en())?;
         for c in e.chunks_exact(ENTRY_SIZE) {
             segments.push(Segment {
                 kind: i32_at(c, 0),
@@ -588,8 +588,8 @@ fn rename(places: &[Place], at: &str, name: &str, to: &str) -> Result<Value, Str
         return Err(crate::i18n::Msg::new("tools.demos.theresAlreadyADemoCalled", "There's already a demo called {{name}}.").arg("name", &to).en());
     }
     crate::safety::before("Demos", &format!("Renamed {name} to {to}"), &path);
-    std::fs::rename(&path, &dest).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntRenameIt", "Couldn't rename it ({{reason}}).").arg("reason", &e).en())?;
-    Ok(json!({"ok": true, "name": to, "message": crate::i18n::Msg::new("tools.demos.renamedTo", "Renamed to {{name}}.").arg("name", &to).en()}))
+    std::fs::rename(&path, &dest).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntRenameWhy", "Couldn't rename it ({{reason}}).").arg("reason", &e).en())?;
+    Ok(json!({"ok": true, "name": to, "message": crate::i18n::Msg::new("tools.demos.renamed", "Renamed to {{name}}.").arg("name", &to).en()}))
 }
 
 fn delete(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
@@ -598,7 +598,7 @@ fn delete(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
         return Err(crate::i18n::Msg::new("tools.demos.hltvMayStillBeRecording", "HLTV may still be recording this demo. Stop the server's HLTV first.").en().into());
     }
     crate::safety::before("Demos", &format!("Deleted {name}"), &path);
-    std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("hltv.couldntDeleteIt2", "Couldn't delete it ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("hltv.couldntDeleteWhy", "Couldn't delete it ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.demos.deleted", "Deleted {{name}}.").arg("name", &name).en()}))
 }
 
@@ -628,7 +628,7 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
             return Err(format!("{CUT_SHORT} The game can't play it."));
         }
         if !h.map.is_empty() && crate::maps::safe_arg(&h.map) && super::mapinfo::locate(game, &h.map).is_none() {
-            return Err(crate::i18n::Msg::new("tools.demos.thisDemoWasRecordedOn", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &h.map).en());
+            return Err(crate::i18n::Msg::new("tools.demos.demoRecordedIsntGame", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &h.map).en());
         }
     }
     // a server's demo goes into the player's game folder first (the game plays from there)
@@ -638,15 +638,15 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
         let dest = dest_dir.join(name);
         let same = std::fs::metadata(&dest).ok().zip(std::fs::metadata(&path).ok()).is_some_and(|(a, b)| a.len() == b.len());
         if dest.exists() && !same {
-            return Err(crate::i18n::Msg::new("tools.demos.yourGameAlreadyHasA", "Your game already has a different demo called {{name}}. Rename one of them first.").arg("name", &name).en());
+            return Err(crate::i18n::Msg::new("tools.demos.gameAlreadyDifferentDemo", "Your game already has a different demo called {{name}}. Rename one of them first.").arg("name", &name).en());
         }
         if !same {
             if maybe_recording(&p, &path) {
-                return Err(crate::i18n::Msg::new("tools.demos.hltvIsStillRecordingThis", "HLTV is still recording this demo. Stop the server's HLTV first, or watch an earlier one.").en().into());
+                return Err(crate::i18n::Msg::new("tools.demos.hltvStillRecordingDemo", "HLTV is still recording this demo. Stop the server's HLTV first, or watch an earlier one.").en().into());
             }
             let part = dest.with_file_name(format!("{name}.part"));
-            std::fs::copy(&path, &part).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntCopyTheDemoInto", "Couldn't copy the demo into your game ({{reason}}).").arg("reason", &e).en())?;
-            crate::sys::rename_over(&part, &dest).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntCopyTheDemoInto", "Couldn't copy the demo into your game ({{reason}}).").arg("reason", &e).en())?;
+            std::fs::copy(&path, &part).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntCopyDemoGame", "Couldn't copy the demo into your game ({{reason}}).").arg("reason", &e).en())?;
+            crate::sys::rename_over(&part, &dest).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntCopyDemoGame", "Couldn't copy the demo into your game ({{reason}}).").arg("reason", &e).en())?;
             copied = true;
         }
     }
@@ -656,7 +656,7 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
         // Steam doesn't pass a new launch to a game that's open. When it's hosting a map,
         // its own server's console runs in the same game, so it can be told there.
         if !game.dedicated && game.rcon.send(&command).is_ok() {
-            return Ok(json!({"ok": true, "copied": copied, "message": crate::i18n::Msg::new("tools.demos.switchedTheGameToYour", "Switched the game to your demo.").en()}));
+            return Ok(json!({"ok": true, "copied": copied, "message": crate::i18n::Msg::new("tools.demos.switchedGameDemo", "Switched the game to your demo.").en()}));
         }
         return Ok(json!({"ok": false, "gameOpen": true, "copied": copied, "command": hint,
             "message": crate::i18n::Msg::new("tools.demos.theGameIsOpenAlready", "The game is open already. Open its console (the ~ key) and type: {{command}}").arg("command", &hint).en()}));
@@ -667,7 +667,7 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
     crate::sys::write_atomic(&dir.join(PLAY_CFG), format!("// Written by Loner-Strike to watch a demo\r\n{command}\r\n").as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntPrepareTheGame", "Couldn't prepare the game ({{reason}}).").arg("reason", &e).en())?;
     let appid = if p.game == "czero" { "80" } else { "10" };
     crate::steam::launch(&game.hl, appid, &["-condebug".into(), "-novid".into(), "+exec".into(), PLAY_CFG.into()])?;
-    Ok(json!({"ok": true, "copied": copied, "message": crate::i18n::Msg::new("tools.demos.startingTheGameWithYour", "Starting the game with your demo…").en()}))
+    Ok(json!({"ok": true, "copied": copied, "message": crate::i18n::Msg::new("tools.demos.startingGameDemo", "Starting the game with your demo…").en()}))
 }
 
 /// The recording player's path as a recording the Replay tool reads (gm_simrec's CSV: a
@@ -733,7 +733,7 @@ fn to_replay(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
     let dir = crate::localdata::dir("tools/recordings");
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntMakeTheRecordingsFolder", "Couldn't make the recordings folder ({{reason}}).").arg("reason", &e).en())?;
     let file = replay_file(&dir, name, &h.map).ok_or("This demo's name or map can't be used for a file.")?;
-    crate::sys::write_atomic(&file, replay_csv(&who, &d).as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&file, replay_csv(&who, &d).as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     let id = super::cache::short_hash(&[&file.to_string_lossy()]);
     Ok(json!({"ok": true, "id": id, "map": h.map, "message": crate::i18n::Msg::new("tools.demos.openingThePathInReplay", "Opening the path in Replay…").en()}))
 }

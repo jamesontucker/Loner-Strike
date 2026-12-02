@@ -154,7 +154,7 @@ fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String
     let want = want.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
     let have: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     if want.len() != 64 || want != have || !bytes.starts_with(b"\x7fELF\x02") {
-        return Err(crate::i18n::Msg::new("voice.theAppsCopyOfThe", "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.").en().into());
+        return Err(crate::i18n::Msg::new("voice.appsCopyVoiceProgram", "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.").en().into());
     }
     Ok((have, bytes))
 }
@@ -447,8 +447,8 @@ pub fn start(e: &Entry) -> Result<(), String> {
             std::thread::sleep(Duration::from_secs(2));
         }
         let result = match (up, servers::get(&id)) {
-            (false, _) => Err(crate::i18n::Msg::new("voice.theServerDidntComeUp", "The server didn't come up, so voice wasn't started.").en()),
-            (true, None) => Err(crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en()),
+            (false, _) => Err(crate::i18n::Msg::new("voice.serverDidntComeVoice", "The server didn't come up, so voice wasn't started.").en()),
+            (true, None) => Err(crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()),
             // (turned off, or off and on again, while it waited: not this one's to start)
             (true, Some(_)) if !with_runs(|r| r.owns(&id, waiter)) => return,
             (true, Some(e)) => spawn(&e, &exe),
@@ -488,7 +488,7 @@ fn spawn(e: &Entry, exe: &PathBuf) -> Result<Child, String> {
         end_leftover(e);
     }
     if std::net::UdpSocket::bind(("127.0.0.1", port)).is_err() {
-        return Err(crate::i18n::Msg::new("voice.portOnThisComputerIs", "Port {{port}} on this computer is in use by another program, so voice couldn't start.").arg("port", &port).en());
+        return Err(crate::i18n::Msg::new("voice.portComputerUseAnother", "Port {{port}} on this computer is in use by another program, so voice couldn't start.").arg("port", &port).en());
     }
     let log = std::fs::File::create(e.dir.join(OUT_LOG)).map_err(|err| err.to_string())?;
     sys::command(exe)
@@ -636,7 +636,7 @@ fn start_install() -> Result<(), String> {
     *INSTALL_ERROR.lock().unwrap() = None;
     *PROGRESS.lock().unwrap() = 0.0;
     std::thread::spawn(|| {
-        let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err(crate::i18n::Msg::new("voice.somethingWentWrongInstallingIt", "Something went wrong installing it. Try again.").en().into()));
+        let r = std::panic::catch_unwind(install).unwrap_or_else(|_| Err(crate::i18n::Msg::new("voice.somethingWentWrongInstalling", "Something went wrong installing it. Try again.").en().into()));
         *INSTALL_ERROR.lock().unwrap() = r.err();
         *INSTALLING.lock().unwrap() = None;
     });
@@ -646,7 +646,7 @@ fn start_install() -> Result<(), String> {
 /// The download itself (start_install has marked it as going).
 fn install() -> Result<(), String> {
     let result = (|| {
-        std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeAFolderFor", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
+        std::fs::create_dir_all(dir()).map_err(|err| crate::i18n::Msg::new("voice.couldntMakeFolderModels", "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.").arg("reason", &err).en())?;
         let whole = (MODEL_BYTES + INTENT_BYTES) as f64;
         let speech = MODEL_BYTES as f64 / whole;
         for (url, sha, what, to, from, share) in [
@@ -699,7 +699,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
+    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())
 }
 
 async fn api_status(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {

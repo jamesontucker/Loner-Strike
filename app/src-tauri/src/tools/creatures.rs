@@ -1394,9 +1394,9 @@ pub fn write(old: &str, types: &[Creature]) -> Result<String, String> {
             Some(r) if r.t.fingerprint() == t.fingerprint() => {}
             Some(r) => {
                 let k = KEYS.iter().find(|k| r.t.get(k) != t.get(k)).copied().unwrap_or("?");
-                return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldComeOut", "Not saved: {{name}} would come out different in the game ({{setting}}: {{got}} instead of {{wanted}}). The file may have something the Studio doesn't understand there.").arg("name", &t.name).arg("setting", &k).arg("got", &(r.t.get(k))).arg("wanted", &(t.get(k))).en());
+                return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldCome", "Not saved: {{name}} would come out different in the game ({{setting}}: {{got}} instead of {{wanted}}). The file may have something the Studio doesn't understand there.").arg("name", &t.name).arg("setting", &k).arg("got", &(r.t.get(k))).arg("wanted", &(t.get(k))).en());
             }
-            None => return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldntBeIn", "Not saved: {{name}} wouldn't be in the game (too many types?).").arg("name", &t.name).en()),
+            None => return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldntGame", "Not saved: {{name}} wouldn't be in the game (too many types?).").arg("name", &t.name).en()),
         }
     }
     Ok(text)
@@ -2209,7 +2209,7 @@ pub fn waves_status(f: &Files) -> Result<Value, String> {
     let sets = parse_waves(text.as_deref().unwrap_or(""));
     let types = wave_type_names(f)?;
     Ok(json!({"file": WAVES_REL, "exists": text.is_some(), "sets": sets, "defaults": {"laststand": laststand_default()}, "types": types,
-              "modes": [{"id": "laststand", "name": "Last Stand", "reads": true, "note": crate::i18n::Msg::new("tools.creatures.lastStandReadsLaststandAt", "Last Stand reads [laststand] at map start (types it names are loaded for that map).").en()}]}))
+              "modes": [{"id": "laststand", "name": "Last Stand", "reads": true, "note": crate::i18n::Msg::new("tools.creatures.lastStandReadsLaststand", "Last Stand reads [laststand] at map start (types it names are loaded for that map).").en()}]}))
 }
 
 /// The types a wave can name: the game's and creatures.ini's, and the round table's types the
@@ -2370,7 +2370,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         None => {
             let st = g.rcon.send("status").map_err(live_error)?;
             let map = current_map(&st).ok_or("Couldn't tell which map the game is on.")?;
-            let (o, yaw) = spawn_point(g, &map).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntFindASpawnOn", "Couldn't find a spawn on {{map}} to put it at.").arg("map", &map).en())?;
+            let (o, yaw) = spawn_point(g, &map).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntFindSpawnPut", "Couldn't find a spawn on {{map}} to put it at.").arg("map", &map).en())?;
             (o, yaw, "at a Terrorist spawn")
         }
     };
@@ -2388,7 +2388,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         return Err(not_loaded_text(&req.kind, lst.contains("\"lst_waves\" is")));
     }
     if r.contains("unknown type") {
-        return Err(crate::i18n::Msg::new("tools.creatures.theGameDoesntKnowYet", "The game doesn't know {{kind}} yet: save, then Apply to game first.").arg("kind", &req.kind).en());
+        return Err(crate::i18n::Msg::new("tools.creatures.gameDoesntKnowSave", "The game doesn't know {{kind}} yet: save, then Apply to game first.").arg("kind", &req.kind).en());
     }
     if !r.contains("spawned") {
         return Err(if r.is_empty() { "The game didn't say whether it worked.".into() } else { format!("The game said: {r}") });

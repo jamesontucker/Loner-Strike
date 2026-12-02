@@ -177,7 +177,7 @@ pub fn checksum_ok(path: &Path, expected: &str) -> bool {
 /// says it was checked.
 pub fn install_zip(zip: &Path, dir: &Path) -> Result<(), String> {
     if !checksum_ok(zip, SDHLT_SHA256) {
-        return Err(crate::i18n::Msg::new("tools.compile.theSdhltDownloadIsntThe", "The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later.").en().into());
+        return Err(crate::i18n::Msg::new("tools.compile.sdhltDownloadIsntFile", "The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later.").en().into());
     }
     let parent = dir.parent().ok_or(INTERNAL)?;
     let tmp = parent.join(format!(".unpack-{}", std::process::id()));

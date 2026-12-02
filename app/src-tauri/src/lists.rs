@@ -169,7 +169,7 @@ fn each_other(from: &str, members: &[String], f: impl Fn(&Game) -> Result<(), St
         }
     }
     if !failed.is_empty() {
-        return Err(crate::i18n::Msg::new("lists.couldntCopyItTo", "Couldn't copy it to {{servers}}.").arg("servers", &(failed.join(", "))).en());
+        return Err(crate::i18n::Msg::new("lists.couldntCopy", "Couldn't copy it to {{servers}}.").arg("servers", &(failed.join(", "))).en());
     }
     Ok(())
 }

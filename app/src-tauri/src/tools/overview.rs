@@ -1319,7 +1319,7 @@ fn restore(m: &MapFile) -> Result<Value, String> {
         }
     }
     if put_back == 0 {
-        return Err(crate::i18n::Msg::new("tools.overview.theresNoOlderOverviewTo", "There's no older overview to put back.").en().into());
+        return Err(crate::i18n::Msg::new("tools.overview.noOlderOverviewPut", "There's no older overview to put back.").en().into());
     }
     Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.overview.putTheOldOverviewBack", "Put the old overview back.").en()}))
 }

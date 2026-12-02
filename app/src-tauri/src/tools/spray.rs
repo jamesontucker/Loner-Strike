@@ -198,9 +198,9 @@ fn put(app: &Path, game: &str, dir: &Path, bytes: &[u8], lock: bool, backup: boo
     if target.is_file() {
         if backup {
             let b = backup_dir(app);
-            std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepACopyOf", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
+            std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepCopyOld", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
             let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-            std::fs::copy(&target, b.join(format!("{game}-{ms:015}.wad"))).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepACopyOf", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
+            std::fs::copy(&target, b.join(format!("{game}-{ms:015}.wad"))).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntKeepCopyOld", "Couldn't keep a copy of your old spray: {{reason}}").arg("reason", &e).en())?;
             for old in backups(app, game).into_iter().skip(KEEP) {
                 let _ = std::fs::remove_file(old);
             }
@@ -253,26 +253,26 @@ pub fn install(hl: &Path, app: &Path, img: &RgbaImage, choice: &Choice, games: &
     let bytes = wadwrite::write_wad(&spray).map_err(|e| e.to_string())?;
     let dirs: Vec<_> = game_dirs(hl).into_iter().filter(|(g, ..)| games.is_empty() || games.iter().any(|w| w == g)).collect();
     if dirs.is_empty() {
-        return Err(crate::i18n::Msg::new("tools.spray.couldntFindCounterStrikeOr", "Couldn't find Counter-Strike 1.6 or Condition Zero on this computer.").en().into());
+        return Err(crate::i18n::Msg::new("tools.spray.couldntFindCounterStrike", "Couldn't find Counter-Strike 1.6 or Condition Zero on this computer.").en().into());
     }
     let mut done = Vec::new();
     for (g, label, dir) in dirs {
         put(app, g, &dir, &bytes, lock, true)?;
         done.push(label);
     }
-    Ok(json!({"ok": true, "installed": done, "message": crate::i18n::Msg::new("tools.spray.sprayInstalledPressTIn", "Spray installed. Press T in game to spray it.").en()}))
+    Ok(json!({"ok": true, "installed": done, "message": crate::i18n::Msg::new("tools.spray.sprayInstalledPressGame", "Spray installed. Press T in game to spray it.").en()}))
 }
 
 /// Puts the newest kept spray back in one game folder (and forgets that copy, so doing it
 /// again goes one further back).
 pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
     let Some((g, label, dir)) = game_dirs(hl).into_iter().find(|(g, ..)| *g == game) else {
-        return Err(crate::i18n::Msg::new("tools.playercfg.thatGameIsntOnThis", "That game isn't on this computer.").en().into());
+        return Err(crate::i18n::Msg::new("tools.playercfg.gameNotHere", "That game isn't on this computer.").en().into());
     };
     let Some(newest) = backups(app, g).into_iter().next() else {
         return Err(crate::i18n::Msg::new("tools.spray.theresNoEarlierSprayKept", "There's no earlier spray kept for {{label}}.").arg("label", &label).en());
     };
-    let bytes = std::fs::read(&newest).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntReadTheCopyOf", "Couldn't read the copy of your old spray: {{reason}}").arg("reason", &e).en())?;
+    let bytes = std::fs::read(&newest).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntReadCopyOld", "Couldn't read the copy of your old spray: {{reason}}").arg("reason", &e).en())?;
     // the old file as it was, writable too (QA4-T2 F3: a read-only one left behind made picking
     // a spray in the game's Options fail without a word); the copy keeps the old file's mode
     let lock = is_read_only(&newest);
@@ -324,7 +324,7 @@ fn design_id_ok(id: &str) -> bool {
 
 fn design_path(app: &Path, id: &str) -> Result<PathBuf, String> {
     if !design_id_ok(id) {
-        return Err(crate::i18n::Msg::new("tools.spray.thatDesignIsntThereAny", "That design isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.spray.designIsntMore", "That design isn't there any more.").en().into());
     }
     Ok(designs_dir(app).join(format!("{id}.json")))
 }
@@ -385,7 +385,7 @@ pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: 
     let id = match id {
         Some(i) => {
             if !design_path(app, i)?.is_file() {
-                return Err(crate::i18n::Msg::new("tools.spray.thatDesignIsntThereAny2", "That design isn't there any more. Save it as a new one.").en().into());
+                return Err(crate::i18n::Msg::new("tools.spray.designIsntMoreSave", "That design isn't there any more. Save it as a new one.").en().into());
             }
             i.to_string()
         }
@@ -411,7 +411,7 @@ pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: 
     }
     let (_, bytes) = designs_bytes(&dir, Some(&p));
     if bytes + body.len() as u64 > MAX_DESIGNS_BYTES {
-        return Err(crate::i18n::Msg::new("tools.spray.yourSavedDesignsTakeUp", "Your saved designs take up {{maxMb}} MB, the most kept. Delete some first.").arg("maxMb", &(MAX_DESIGNS_BYTES >> 20)).en());
+        return Err(crate::i18n::Msg::new("tools.spray.savedDesignsTakeMb", "Your saved designs take up {{maxMb}} MB, the most kept. Delete some first.").arg("maxMb", &(MAX_DESIGNS_BYTES >> 20)).en());
     }
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntSaveTheDesign", "Couldn't save the design: {{reason}}").arg("reason", &e).en())?;
     let tmp = dir.join(format!("{id}.json.new"));
@@ -425,7 +425,7 @@ pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: 
 
 pub fn delete_design(app: &Path, id: &str) -> Result<Value, String> {
     let p = design_path(app, id)?;
-    std::fs::remove_file(&p).map_err(|_| crate::i18n::Msg::new("tools.spray.thatDesignIsntThereAny", "That design isn't there any more.").en())?;
+    std::fs::remove_file(&p).map_err(|_| crate::i18n::Msg::new("tools.spray.designIsntMore", "That design isn't there any more.").en())?;
     Ok(json!({"ok": true}))
 }
 

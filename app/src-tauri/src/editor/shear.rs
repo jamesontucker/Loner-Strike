@@ -17,7 +17,7 @@ fn unit(i: usize) -> Vec3 {
 /// pivot's). Points on the pivot's plane stay put.
 pub fn shear_affine(axis: usize, along: usize, factor: f64, pivot: Vec3) -> OpResult<Affine> {
     if axis > 2 || along > 2 || axis == along {
-        return Err(crate::i18n::Msg::new("editor.shear.pickAnEdgeOfThe", "Pick an edge of the selection to shear along.").en().into());
+        return Err(crate::i18n::Msg::new("editor.shear.pickEdgeSelectionShear", "Pick an edge of the selection to shear along.").en().into());
     }
     if !factor.is_finite() {
         return Err(crate::i18n::Msg::new("editor.shear.thatShearIsntANumber", "That shear isn't a number.").en().into());

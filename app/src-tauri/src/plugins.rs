@@ -82,11 +82,11 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
     }
     match ext.as_str() {
         "amxx" => {
-            std::fs::copy(file, &out).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyIt", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
+            std::fs::copy(file, &out).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyWhy", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
         }
         "sma" => {
             let src = am.join("scripting").join(format!("{stem}.sma"));
-            std::fs::copy(file, &src).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyIt", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
+            std::fs::copy(file, &src).map_err(|e| crate::i18n::Msg::new("hltv.couldntCopyWhy", "Couldn't copy it ({{reason}}).").arg("reason", &e).en())?;
             let install = install_of(g).ok_or("Couldn't find this game's install to compile with.")?;
             if install.kind == "crossover" && !Path::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine").is_file() {
                 return Err(crate::i18n::Msg::new("plugins.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications, so the plugin can't be compiled. Add its .amxx instead.").en().into());
@@ -120,7 +120,7 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
 pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
     let mut names = load(g);
     if !names.iter().any(|n| n == name) {
-        return Err(crate::i18n::Msg::new("plugins.thatPluginIsntOneYou", "That plugin isn't one you added.").en().into());
+        return Err(crate::i18n::Msg::new("plugins.pluginIsntOneAdded", "That plugin isn't one you added.").en().into());
     }
     names.retain(|n| n != name);
     save(g, &names)?;

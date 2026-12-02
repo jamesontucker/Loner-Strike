@@ -224,7 +224,7 @@ async fn api_load_pack(State(st): State<Shared>, Extension(ed): Extension<Ed>, h
         if std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX) > MAX_PACK {
             return Err(crate::i18n::Msg::new("tools.editor.components.thatComponentFileIsToo", "That component file is too big.").en().into());
         }
-        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntReadIt", "Couldn't read it ({{reason}}).").arg("reason", &e).en())?).to_string();
+        let text = String::from_utf8_lossy(&std::fs::read(&path).map_err(|e| crate::i18n::Msg::new("tools.editor.components.couldntReadWhy", "Couldn't read it ({{reason}}).").arg("reason", &e).en())?).to_string();
         let (ents, bad) = read_pack(&text);
         if ents.is_empty() {
             return Err(crate::i18n::Msg::new("tools.editor.components.thatFileHasNoComponents", "That file has no components the editor can read.").en().into());

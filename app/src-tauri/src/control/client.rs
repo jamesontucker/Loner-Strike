@@ -56,7 +56,7 @@ fn read_all() -> Result<Vec<Shared>, String> {
             serde_json::from_str(&t).map_err(|_| crate::i18n::Msg::new("control.client.yourListOfSharedServers", "Your list of shared servers is damaged.").en())
         }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(vec![]),
-        Err(e) => Err(crate::i18n::Msg::new("control.client.couldntReadYourListOf", "Couldn't read your list of shared servers ({{reason}}).").arg("reason", &e).en()),
+        Err(e) => Err(crate::i18n::Msg::new("control.client.couldntReadListShared", "Couldn't read your list of shared servers ({{reason}}).").arg("reason", &e).en()),
     }
 }
 
@@ -194,7 +194,7 @@ fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqw
         return Ok((format!("https://{bare}{path}"), tunnel_client()?));
     }
     if address.matches(':').count() > 1 || address.starts_with('[') {
-        return Err(crate::i18n::Msg::new("control.client.ipvAddressesArentUsedFor", "IPv6 addresses aren't used for sharing yet.").en().into());
+        return Err(crate::i18n::Msg::new("control.client.ipvAddressesArentUsed", "IPv6 addresses aren't used for sharing yet.").en().into());
     }
     let hostport = if address.contains(':') { address.to_string() } else { format!("{address}:{port}") };
     Ok((format!("https://{hostport}"), client(fingerprint)?))
@@ -224,7 +224,7 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
                 last = format!("Couldn't reach the owner's Loner-Strike at {a}. It has to be open, and reachable from here.");
                 continue;
             }
-            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAt", "The owner's Loner-Strike at {{address}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("address", &a).en()),
+            Err(_) => return Err(crate::i18n::Msg::new("control.client.ownersLonerStrikeDidnt", "The owner's Loner-Strike at {{address}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("address", &a).en()),
         };
         if let Some(e) = v["error"].as_str() {
             return Err(e.to_string());
@@ -260,7 +260,7 @@ pub fn leave(id: &str) -> Result<(), String> {
     let n = all.len();
     all.retain(|s| s.id != id);
     if all.len() == n {
-        return Err(crate::i18n::Msg::new("control.client.thatSharedServerIsntIn", "That shared server isn't in your list.").en().into());
+        return Err(crate::i18n::Msg::new("control.client.sharedServerIsntList", "That shared server isn't in your list.").en().into());
     }
     save(&all)
 }
@@ -301,7 +301,7 @@ pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option
                 continue;
             }
             Err(e) if e.is_connect() => continue,
-            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeFor", "The owner's Loner-Strike for {{name}} didn't answer in time.").arg("name", &s.name).en()),
+            Err(_) => return Err(crate::i18n::Msg::new("control.client.ownersLonerStrikeDidntAnswer", "The owner's Loner-Strike for {{name}} didn't answer in time.").arg("name", &s.name).en()),
         }
     }
     Err(last)
@@ -312,7 +312,7 @@ pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option
 /// mention of the local id swapped for the owner's id for it.
 pub async fn forward(local_id: String, method: axum::http::Method, path_and_query: String, headers: HeaderMap, body: Body) -> Response {
     let Some(s) = get(&local_id) else {
-        return (StatusCode::NOT_FOUND, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.thatSharedServerIsntIn2", "That shared server isn't in your list any more.").en()}))).into_response();
+        return (StatusCode::NOT_FOUND, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.sharedServerIsntListMore", "That shared server isn't in your list any more.").en()}))).into_response();
     };
     if method != axum::http::Method::GET && method != axum::http::Method::POST {
         return (StatusCode::METHOD_NOT_ALLOWED, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.notAllowed", "Not allowed.").en()}))).into_response();

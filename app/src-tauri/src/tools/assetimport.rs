@@ -226,12 +226,12 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
     let folder = proj.parent().ok_or("That project's folder can't be read.")?;
     let rel = rel.replace('\\', "/");
     if rel.is_empty() || rel.starts_with('/') || rel.split('/').any(|p| p == ".." || p.is_empty() || p.contains(':')) {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntInThe", "That file isn't in the project's folder.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
     }
     let file = folder.join(&rel);
-    let (Ok(real), Ok(real_folder)) = (file.canonicalize(), folder.canonicalize()) else { return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into()) };
+    let (Ok(real), Ok(real_folder)) = (file.canonicalize(), folder.canonicalize()) else { return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into()) };
     if !real.starts_with(&real_folder) || !std::fs::symlink_metadata(&file).is_ok_and(|m| m.is_file()) {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntInThe", "That file isn't in the project's folder.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
     }
     let mut files = Vec::new();
     for f in with_companions(&file) {
@@ -359,7 +359,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
         Ok(x) => x,
         Err(e) => return answer(Err(e)),
     };
-    let Some((ext, _)) = kind_spec(&req.kind) else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.thatIsntAKindOf", "That isn't a kind of file the pickers take.").en().into())) };
+    let Some((ext, _)) = kind_spec(&req.kind) else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en().into())) };
     if req.pick {
         let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en().into())) };
         return blocking(move || {
@@ -406,7 +406,7 @@ struct KindQ {
 
 async fn api_project_files(Query(q): Query<KindQ>) -> Response {
     if kind_spec(&q.kind).is_none() {
-        return answer(Err(crate::i18n::Msg::new("tools.assetimport.thatIsntAKindOf", "That isn't a kind of file the pickers take.").en().into()));
+        return answer(Err(crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en().into()));
     }
     blocking(move || Ok(json!({"files": project_files(&super::editor::recent_projects(), &q.kind)}))).await
 }

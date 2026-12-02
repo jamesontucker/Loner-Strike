@@ -243,7 +243,7 @@ pub fn save_noted(app: &Path, all: &HashMap<String, Noted>) -> Result<(), String
     let p = noted_path(app);
     std::fs::create_dir_all(p.parent().unwrap_or(app)).map_err(|e| e.to_string())?;
     crate::safety::before("Community", "record a credit or permission", &p);
-    crate::sys::write_atomic(&p, &serde_json::to_vec_pretty(all).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
+    crate::sys::write_atomic(&p, &serde_json::to_vec_pretty(all).unwrap_or_default()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
 }
 
 impl Ctx {

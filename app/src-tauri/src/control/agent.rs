@@ -309,7 +309,7 @@ pub fn put_roles_token(e: &Entry, token: &str) -> Result<(), String> {
     remote::write_file(r, &format!("{file}.new"), token.as_bytes())?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && chmod 600 {n} && mv -f {n} {f}", n = shell_quote(&format!("{file}.new")), f = shell_quote(&file)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntSaveTheClaimOn", "Couldn't save the claim on the server ({{details}}).").arg("details", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntSaveClaimServer", "Couldn't save the claim on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -319,7 +319,7 @@ pub fn forget_roles_token(e: &Entry) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or("That server isn't on a Linux machine.")?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && rm -f {}", shell_quote(&format!("{}/roles-token", data_dir(&e.id)))))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntRemoveTheClaimOn", "Couldn't remove the claim on the server ({{details}}).").arg("details", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntRemoveClaimServer", "Couldn't remove the claim on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }

@@ -132,6 +132,27 @@ null when unknown) to the lists `notes`, `warnings`, `errors`. In the panel:
 `serverText(reply, "message")`. Don't compare backend English in the UI; compare the key
 (`state.reason_key === "game.offline"`).
 
+Counts are plural messages, never a suffix added in code (`file{}` with `"s"`):
+
+```rust
+Msg::plural("doctor.filesCopied", "Copied {{count}} file into {{game}}.", "Copied {{count}} files into {{game}}.")
+    .count(n).arg("game", &game).en()
+```
+
+`.count(n)` fills `{{count}}` and picks the English form. server.json gets `key_one` and
+`key_other`; a translation adds the forms its language needs (`_few`, `_many`), and the
+args carry `count` as a number so the panel picks the form.
+
+A variant (on CrossOver, with or without a reason, Mac or Linux) is a message of its own,
+not an English piece passed in as a value: values are names, paths, numbers and outside
+error text. Name placeholders for what they hold (`{{path}}`, `{{port}}`, `{{reason}}`
+for an error's text, `{{details}}` for a program's output), and keys for what the message
+is about (`servers.portInUse`, not the first words of the English).
+
+Setup's notes start with the game's name; they're sent as `setup.noteForGame`
+("{{game}}: {{note}}") with the note's own key in `note_key`/`note_args`, which
+`serverText` translates too (any value with `<name>_key` beside it is translated first).
+
 ### In game (AMX Mod X)
 
 See [notes/I18N-plugins.md](notes/I18N-plugins.md) for the dictionary layout, the helper

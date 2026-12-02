@@ -206,7 +206,7 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     }
     let mut failed = vec![];
     for (i, name) in OUR_PLUGINS.iter().enumerate() {
-        ctx.progress.detail(&crate::i18n::Msg::new("setup.core.compilingOf", "Compiling {{name}} ({{number}} of {{total}})").arg("name", &name).arg("number", &(i + 1)).arg("total", &OUR_PLUGINS.len()).en());
+        ctx.progress.detail(&crate::i18n::Msg::new("setup.core.compiling", "Compiling {{name}} ({{number}} of {{total}})").arg("name", &name).arg("number", &(i + 1)).arg("total", &OUR_PLUGINS.len()).en());
         ctx.progress.fraction(i as f64 / OUR_PLUGINS.len() as f64);
         if !compile_plugin(rec, ctx, &format!("{name}.sma"), name, None)? {
             failed.push(name.to_string());
@@ -364,7 +364,7 @@ pub fn announcer_ini(res: &std::path::Path, which: &str) -> Result<String, Strin
 /// mode's (players download them).
 pub fn quake_sounds(rec: &mut Record, ctx: &Ctx) -> Result<(), String> {
     let dir = ctx.res.join("plugins").join("configs").join("quake");
-    let list: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("sounds.json")).map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesAreIncomplete2", "Loner-Strike's files are incomplete (quake sounds: {{reason}}).").arg("reason", &e).en())?)
+    let list: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("sounds.json")).map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesIncomplete", "Loner-Strike's files are incomplete (quake sounds: {{reason}}).").arg("reason", &e).en())?)
         .map_err(|e| crate::i18n::Msg::new("setup.core.lonerStrikesFilesAreDamaged", "Loner-Strike's files are damaged (quake sounds: {{reason}}).").arg("reason", &e).en())?;
     let tmp = super::TempDir::new()?;
     super::components::fetch_all(rec, ctx, &serde_json::json!({"name": "Quake sounds", "fetch": list["fetch"]}), &tmp)?;
@@ -488,7 +488,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 rec.write(&beside, &text)?;
                 wanted.insert(beside);
                 wanted.insert(dest);
-                ctx.progress.note(&crate::i18n::Msg::new("setup.core.keptYourChangesToThis", "Kept your changes to {{path}}. This version's is beside it as {{path}}.new.").arg("path", &rel).en());
+                ctx.progress.note(&crate::i18n::Msg::new("setup.core.keptChangesVersionsBeside", "Kept your changes to {{path}}. This version's is beside it as {{path}}.new.").arg("path", &rel).en());
                 continue;
             }
             let notes = rec.data.extra.entry(WRITTEN.to_string()).or_insert_with(|| serde_json::json!({}));

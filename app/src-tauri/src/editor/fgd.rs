@@ -121,7 +121,7 @@ fn lex(text: &str) -> Result<Vec<(Tok, usize)>, String> {
             out.push((Tok::Word(s), line));
         }
         if out.len() > 2_000_000 {
-            return Err(crate::i18n::Msg::new("editor.fgd.thatEntityDefinitionFileIs", "That entity definition file is too big.").en().into());
+            return Err(crate::i18n::Msg::new("editor.fgd.entityDefinitionFileToo", "That entity definition file is too big.").en().into());
         }
     }
     Ok(out)
@@ -165,7 +165,7 @@ impl P {
     fn string(&mut self) -> Result<String, String> {
         let mut s = match self.next() {
             Some(Tok::Str(s)) => s,
-            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedSomeTextIn", "Line {{line}}: expected some text in quotes.").arg("line", &self.line()).en()),
+            _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedTextQuotes", "Line {{line}}: expected some text in quotes.").arg("line", &self.line()).en()),
         };
         while self.is('+') {
             self.i += 1;
@@ -252,7 +252,7 @@ fn parse_key(p: &mut P, name: String) -> Result<Key, String> {
                 if p.eat(':') {
                     let _ = p.string();
                 }
-                let bit = v.parse::<u32>().map_err(|_| crate::i18n::Msg::new("editor.fgd.lineAFlagMustBe", "Line {{line}}: a flag must be a number.").arg("line", &p.line()).en())?;
+                let bit = v.parse::<u32>().map_err(|_| crate::i18n::Msg::new("editor.fgd.lineFlagMustNumber", "Line {{line}}: a flag must be a number.").arg("line", &p.line()).en())?;
                 k.flags.push(Flag { bit, label, on });
             } else {
                 if p.eat(':') {
@@ -261,7 +261,7 @@ fn parse_key(p: &mut P, name: String) -> Result<Key, String> {
                 k.choices.push(Choice { value: v, label });
             }
             if p.i > p.t.len() {
-                return Err(crate::i18n::Msg::new("editor.fgd.aListOfChoicesIs", "A list of choices is never closed.").en().into());
+                return Err(crate::i18n::Msg::new("editor.fgd.listChoicesNeverClosed", "A list of choices is never closed.").en().into());
             }
         }
     }

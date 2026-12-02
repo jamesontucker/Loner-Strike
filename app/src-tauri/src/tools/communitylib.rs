@@ -371,7 +371,7 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     let problems = super::studio::graph::validate(&g);
     if super::studio::graph::has_errors(&problems) {
         let first = problems.iter().find(|p| p.level == "error").map(|p| p.message.clone()).unwrap_or_default();
-        return Err(crate::i18n::Msg::new("tools.communitylib.itsGraphHasProblemsThe", "Its graph has problems the Studio won't build ({{problem}}).").arg("problem", &first).en());
+        return Err(crate::i18n::Msg::new("tools.communitylib.graphProblemsStudioWont", "Its graph has problems the Studio won't build ({{problem}}).").arg("problem", &first).en());
     }
     Ok(g)
 }
@@ -481,7 +481,7 @@ pub fn remix(dir: &Path, graphs: &Path, game_dir: Option<&Path>, it: &Installed)
     let src = dir.join(it.key()).join(format!("{}.graph.json", it.mode));
     // [Caps] the same 2 MB a graph may be when it's installed
     let text = crate::caps::read_text(&src, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { "This mode's graph isn't in the library any more. Install it again.".to_string() })?;
-    let mut raw: Value = serde_json::from_str(&text).map_err(|_| crate::i18n::Msg::new("tools.communitylib.thisModesGraphCouldntBe", "This mode's graph couldn't be read.").en())?;
+    let mut raw: Value = serde_json::from_str(&text).map_err(|_| crate::i18n::Msg::new("tools.communitylib.modesGraphCouldntRead", "This mode's graph couldn't be read.").en())?;
     let g0 = super::studio::graph::parse(&text)?;
     let modes = game_dir.map(|d| crate::extras::parse_modes(&crate::sys::read_latin1(&d.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())).unwrap_or_default();
     let id = remix_id(&g0.mode.id, &|c| graphs.join(format!("{c}.graph.json")).exists() || modes.iter().any(|(m, _)| m == c));
@@ -688,7 +688,7 @@ fn drop_everywhere(st: &Shared, key: &str) {
 }
 
 fn server_of(id: &str) -> Result<crate::servers::Entry, String> {
-    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.thatServerIsntSetUp", "That server isn't set up (any more).").en())
+    crate::servers::get(id).filter(|e| e.ready).ok_or_else(|| crate::i18n::Msg::new("tools.communitylib.serverIsntSetMore", "That server isn't set up (any more).").en())
 }
 
 async fn api_server(axum::extract::Path(id): axum::extract::Path<String>) -> Response {
@@ -768,7 +768,7 @@ pub fn needed_by_others(maps_dirs: &[PathBuf], own: &[String]) -> std::collectio
 pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String, Value>, dir: &Path, it: &Installed) -> Result<(), String> {
     let pd = prev_dir(dir, &it.key());
     let _ = std::fs::remove_dir_all(&pd);
-    std::fs::create_dir_all(pd.join("files")).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::create_dir_all(pd.join("files")).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
     if let (Some(root), Some(r)) = (game_root, records.get(&it.gb.to_string())) {
         if it.kind == Kind::Map {
             for f in r["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str()) {
@@ -782,7 +782,7 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
                     if let Some(p) = dst.parent() {
                         let _ = std::fs::create_dir_all(p);
                     }
-                    std::fs::copy(&src, &dst).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
+                    std::fs::copy(&src, &dst).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
                 }
             }
         }
@@ -808,7 +808,7 @@ pub fn keep_previous(game_root: Option<&Path>, records: &serde_json::Map<String,
     }
     // its shared creatures' block as it is (Go back, or an update that fails, puts it back)
     if let Some(b) = game_root.and_then(|root| super::creaturepack::block_text(root, &it.key())) {
-        std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepTheVersionYou", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
+        std::fs::write(pd.join("creatures.block"), b).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
     }
     let rec = records.get(&it.gb.to_string()).cloned().unwrap_or(Value::Null);
     std::fs::write(pd.join("record.json"), serde_json::to_vec(&rec).unwrap_or_default()).map_err(|e| e.to_string())?;
@@ -865,7 +865,7 @@ pub fn restore_previous(game: Option<&crate::game::Game>, st: Option<&Shared>, d
             let g = super::studio::graph::parse(&text)?;
             let r = super::studio::compile(st, g, false)?;
             if r["ok"] != json!(true) {
-                return Err(crate::i18n::Msg::new("tools.communitylib.theEarlierVersionCouldntBe", "The earlier version couldn't be built again.").en().into());
+                return Err(crate::i18n::Msg::new("tools.communitylib.earlierVersionCouldntBuilt", "The earlier version couldn't be built again.").en().into());
             }
         }
     }
@@ -942,7 +942,7 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
         }
         Err(e) => {
             let _ = restore_previous(game.as_deref(), Some(st), &dir, &it.key());
-            Err(crate::i18n::Msg::new("tools.communitylib.theNewVersionCouldntBe", "The new version couldn't be installed ({{reason}}); you still have the one you had.").arg("reason", &e).en())
+            Err(crate::i18n::Msg::new("tools.communitylib.newVersionCouldntInstalled", "The new version couldn't be installed ({{reason}}); you still have the one you had.").arg("reason", &e).en())
         }
     }
 }
@@ -967,7 +967,7 @@ pub fn go_back(st: &Shared, it: &Installed) -> Result<Value, String> {
         mark_servers_stale(&dir, &it.key());
         return Ok(v);
     }
-    Err(crate::i18n::Msg::new("tools.communitylib.theresNoEarlierVersionTo", "There's no earlier version to go back to.").en().into())
+    Err(crate::i18n::Msg::new("tools.communitylib.noEarlierVersionGo", "There's no earlier version to go back to.").en().into())
 }
 
 /// The creator's update notes from GameBanana (newest first): title, version, date, changes.

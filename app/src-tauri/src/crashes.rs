@@ -528,7 +528,7 @@ fn load_alerts() -> Alerts {
 
 fn save_alerts(a: &Alerts) -> Result<(), String> {
     let text = serde_json::to_vec_pretty(a).map_err(|_| crate::i18n::Msg::new("crashes.couldntSaveTheSetting", "Couldn't save the setting.").en())?;
-    crate::sys::write_atomic(&alerts_file(), &text).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveTheSetting2", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
+    crate::sys::write_atomic(&alerts_file(), &text).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveSettingWhy", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
 }
 
 fn alerts_for(id: &str) -> bool {
@@ -644,7 +644,7 @@ struct FreshQ {
 
 /// Only the player's own servers (not ones shared with them: their files aren't here).
 fn own(id: &str) -> Result<Entry, String> {
-    crate::servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
+    crate::servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())
 }
 
 async fn api_crashes(UrlPath(id): UrlPath<String>, q: Option<Query<FreshQ>>) -> (StatusCode, Json<Value>) {

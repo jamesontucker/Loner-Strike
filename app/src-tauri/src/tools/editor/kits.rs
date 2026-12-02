@@ -154,13 +154,13 @@ pub fn parse(text: &str) -> Result<Kit, String> {
     }
     let k: Kit = serde_json::from_value(v).map_err(|e| crate::i18n::Msg::new("tools.editor.kits.itDoesntFollowTheKit", "It doesn't follow the kit format ({{reason}}).").arg("reason", &e).en())?;
     if !name_ok(&k.mode.id, 24, true) || k.mode.id.len() < 2 {
-        return Err(crate::i18n::Msg::new("tools.editor.kits.itsModeIdIsntOf", "Its mode id isn't 2–24 of a-z, 0-9 and _ starting with a letter.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.modeIdIsntZ", "Its mode id isn't 2–24 of a-z, 0-9 and _ starting with a letter.").en().into());
     }
     if k.mode.uid.as_deref().is_some_and(|u| !uid_ok(u)) {
         return Err(crate::i18n::Msg::new("tools.editor.kits.itsModeUidIsntA", "Its mode uid isn't a UUID.").en().into());
     }
     if !plain(&k.mode.name, 40) || k.mode.name.trim().is_empty() || !plain(&k.mode.description, 60) || !plain(&k.notes, 600) {
-        return Err(crate::i18n::Msg::new("tools.editor.kits.itsModeNameDescriptionOr", "Its mode name, description or notes are too long.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.kits.modeNameDescriptionNotes", "Its mode name, description or notes are too long.").en().into());
     }
     if k.markers.len() > 32 || k.components.len() > 32 || k.creatures.len() > 64 {
         return Err(crate::i18n::Msg::new("tools.editor.kits.itHasTooManyMarkers", "It has too many markers, components or creatures.").en().into());
@@ -233,7 +233,7 @@ pub fn load(dir: &Path) -> (Vec<Kit>, Vec<Value>) {
         let md = std::fs::symlink_metadata(&p);
         let r = match md {
             Ok(m) if m.is_file() && m.len() <= MAX_FILE => std::fs::read_to_string(&p).map_err(|_| crate::i18n::Msg::new("tools.editor.kits.itCouldntBeRead", "It couldn't be read.").en()).and_then(|t| parse(&t)),
-            Ok(m) if m.is_file() => Err(crate::i18n::Msg::new("tools.editor.kits.itsTooBigForA", "It's too big for a kit.").en().into()),
+            Ok(m) if m.is_file() => Err(crate::i18n::Msg::new("tools.editor.kits.tooBigKit", "It's too big for a kit.").en().into()),
             _ => Err(crate::i18n::Msg::new("tools.editor.kits.itIsntAPlainFile", "It isn't a plain file.").en().into()),
         };
         match r {

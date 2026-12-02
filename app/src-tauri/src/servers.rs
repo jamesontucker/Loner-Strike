@@ -483,13 +483,13 @@ pub(crate) fn suggest_remote_port(r: &crate::remote::RemoteInfo, all: &[Entry], 
 /// the app doesn't know). The check over SSH is skipped only when `live` is None.
 pub(crate) fn remote_port_free(p: u16, r: &crate::remote::RemoteInfo, all: &[Entry], except: &str, live: Option<&std::collections::BTreeSet<u16>>) -> Result<(), String> {
     if !REMOTE_PORTS.contains(&p) {
-        return Err(crate::i18n::Msg::new("servers.pickAPortFromTo", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
+        return Err(crate::i18n::Msg::new("servers.pickPortHltv", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
     }
     if let Some((_, who)) = machine_ports(r, all, except).into_iter().find(|(u, _)| *u == p) {
-        return Err(crate::i18n::Msg::new("servers.portIsAlreadyUsedOn", "Port {{port}} is already used on this machine by {{who}}. Pick another.").arg("port", &p).arg("who", &who).en());
+        return Err(crate::i18n::Msg::new("servers.portAlreadyUsedMachine", "Port {{port}} is already used on this machine by {{who}}. Pick another.").arg("port", &p).arg("who", &who).en());
     }
     if live.is_some_and(|l| l.contains(&p)) {
-        return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
+        return Err(crate::i18n::Msg::new("hltv.portAlreadyUsedMachine", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
     }
     Ok(())
 }
@@ -515,7 +515,7 @@ pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
         }
     }
     if words.first().is_some_and(|w| !w.starts_with(['-', '+'])) {
-        return Err(crate::i18n::Msg::new("servers.startOptionsBeginWithOr", "Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.").en().into());
+        return Err(crate::i18n::Msg::new("servers.startOptionsBeginLike", "Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.").en().into());
     }
     Ok(words)
 }

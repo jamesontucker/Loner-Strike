@@ -30,13 +30,13 @@ pub fn size(n: u64) -> String {
 pub fn read_file(path: &Path, what: &str, max: u64) -> Result<Vec<u8>, String> {
     let len = std::fs::metadata(path).map_err(|_| crate::i18n::Msg::new("caps.thatCouldntBeOpened", "That {{what}} couldn't be opened.").arg("what", &what).en())?.len();
     if len > max {
-        return Err(crate::i18n::Msg::new("caps.thatIsTooBigThe", "That {{what}} is too big: {{size}} — the most is {{max}}.").arg("what", &what).arg("size", &(size(len))).arg("max", &(size(max))).en());
+        return Err(crate::i18n::Msg::new("caps.fileTooBigSize", "That {{what}} is too big: {{size}} — the most is {{max}}.").arg("what", &what).arg("size", &(size(len))).arg("max", &(size(max))).en());
     }
     let mut out = Vec::with_capacity(len as usize);
     // (take: the file may grow between the check and the read)
     std::fs::File::open(path).and_then(|f| f.take(max + 1).read_to_end(&mut out)).map_err(|_| crate::i18n::Msg::new("caps.thatCouldntBeRead", "That {{what}} couldn't be read.").arg("what", &what).en())?;
     if out.len() as u64 > max {
-        return Err(crate::i18n::Msg::new("caps.thatIsTooBigThe2", "That {{what}} is too big — the most is {{size}}.").arg("what", &what).arg("size", &(size(max))).en());
+        return Err(crate::i18n::Msg::new("caps.fileTooBig", "That {{what}} is too big — the most is {{max}}.").arg("what", &what).arg("max", &(size(max))).en());
     }
     Ok(out)
 }
@@ -51,7 +51,7 @@ pub fn read_up_to(r: impl Read, what: &str, max: u64) -> Result<Vec<u8>, String>
     let mut out = Vec::new();
     r.take(max + 1).read_to_end(&mut out).map_err(|_| crate::i18n::Msg::new("caps.theCouldntBeRead", "The {{what}} couldn't be read.").arg("what", &what).en())?;
     if out.len() as u64 > max {
-        return Err(crate::i18n::Msg::new("caps.theWasTooBigThe", "The {{what}} was too big — the most is {{size}}.").arg("what", &what).arg("size", &(size(max))).en());
+        return Err(crate::i18n::Msg::new("caps.answerTooBig", "The {{what}} was too big — the most is {{max}}.").arg("what", &what).arg("max", &(size(max))).en());
     }
     Ok(out)
 }

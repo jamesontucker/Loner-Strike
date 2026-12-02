@@ -25,7 +25,7 @@ pub fn extrude_face(b: &Brush, face: usize, distance: f64) -> OpResult<Brush> {
     let plane = f.plane().ok_or("That face is broken.")?;
     let poly = brush_polygons(b).into_iter().nth(face).unwrap_or_default();
     if poly.len() < 3 {
-        return Err(crate::i18n::Msg::new("editor.extrude.thatFaceDoesntTouchThe", "That face doesn't touch the brush.").en().into());
+        return Err(crate::i18n::Msg::new("editor.extrude.faceDoesntTouchBrush", "That face doesn't touch the brush.").en().into());
     }
     let d = plane.normal * distance;
     let mut pts: Vec<Vec3> = poly.clone();

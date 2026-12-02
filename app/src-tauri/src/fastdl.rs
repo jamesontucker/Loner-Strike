@@ -584,7 +584,7 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
             return Err(format!("{} changed while it was being copied. Try again.", f.path));
         }
         if let Some(d) = dst.parent() {
-            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeAFolderFor", "Couldn't make a folder for {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeFolderWhy", "Couldn't make a folder for {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;
         }
         std::fs::write(&dst, &data).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;
         copied += 1;

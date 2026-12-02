@@ -103,7 +103,7 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
     let mut names: Vec<String> = n.areas.iter().map(|a| n.place_name(a).to_string()).collect();
     let mut changed = 0;
     for (id, place) in changes {
-        let Some(&i) = idx.get(id) else { return Err(crate::i18n::Msg::new("tools.callouts.theresNoAreaOnThis", "There's no area {{id}} on this nav.").arg("id", &id).en()) };
+        let Some(&i) = idx.get(id) else { return Err(crate::i18n::Msg::new("tools.callouts.noAreaNav", "There's no area {{id}} on this nav.").arg("id", &id).en()) };
         if !place.is_empty() && !valid_place(place) {
             return Err(format!("\"{place}\" can't be a place name: use letters and numbers (and _), starting with a letter, up to 31."));
         }
@@ -119,7 +119,7 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
         }
     }
     if places.len() > MAX_PLACES {
-        return Err(crate::i18n::Msg::new("tools.callouts.thatsPlacesANavCan", "That's {{places}} places; a nav can hold {{max}}.").arg("places", &places.len()).arg("max", &MAX_PLACES).en());
+        return Err(crate::i18n::Msg::new("tools.callouts.thatsPlacesNavHold", "That's {{places}} places; a nav can hold {{max}}.").arg("places", &places.len()).arg("max", &MAX_PLACES).en());
     }
     for (a, x) in n.areas.iter_mut().zip(&names) {
         a.place = if x.is_empty() { 0 } else { places.iter().position(|p| p == x).map(|i| i as u16 + 1).unwrap_or(0) };
@@ -196,7 +196,7 @@ pub fn teach_places(game_dir: &Path, names: &[String], history: bool) -> Result<
     // (under test: never into a real Half-Life install; LS_TEST_GAME points at a copy)
     super::studio::guard_real_game(game_dir).map_err(|_| UNDER_TEST.to_string())?;
     let p = game_dir.join(CHATTER);
-    let Ok(bytes) = std::fs::read(&p) else { return Err(crate::i18n::Msg::new("tools.callouts.theresNoIn", "There's no {{file}} in {{game_dir}}.").arg("file", &CHATTER).arg("game_dir", &game_dir.display()).en()) };
+    let Ok(bytes) = std::fs::read(&p) else { return Err(crate::i18n::Msg::new("tools.callouts.no", "There's no {{file}} in {{game_dir}}.").arg("file", &CHATTER).arg("game_dir", &game_dir.display()).en()) };
     let text: String = bytes.iter().map(|&c| c as char).collect();
     let Some((more, added)) = chatter_additions(&text, names) else { return Ok(Vec::new()) };
     if history {
@@ -606,7 +606,7 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                         format!("Nothing to add: the areas {words} can name have names already.")
                     }
                 } else {
-                    crate::i18n::Msg::plural("tools.callouts.areasNamedLookOverThen", "{{count}} area named from {{words}}. Look them over, then save.", "{{count}} areas named from {{words}}. Look them over, then save.").count(changes.len()).arg("words", &words).en()
+                    crate::i18n::Msg::plural("tools.callouts.areasNamedLookOver", "{{count}} area named from {{words}}. Look them over, then save.", "{{count}} areas named from {{words}}. Look them over, then save.").count(changes.len()).arg("words", &words).en()
                 };
                 Ok(json!({"changes": changes_json(&changes), "message": msg}))
             })

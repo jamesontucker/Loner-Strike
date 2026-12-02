@@ -230,7 +230,7 @@ async fn api_list(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(
 }
 
 fn not_found() -> Response {
-    (StatusCode::NOT_FOUND, Json(json!({"error": crate::i18n::Msg::new("tools.editor.browser.thatFileIsntThereOr", "That file isn't there, or it can't be read.").en()}))).into_response()
+    (StatusCode::NOT_FOUND, Json(json!({"error": crate::i18n::Msg::new("tools.editor.browser.fileIsntCantRead", "That file isn't there, or it can't be read.").en()}))).into_response()
 }
 
 async fn api_sprite_png(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<FileQ>) -> Response {

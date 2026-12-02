@@ -73,7 +73,7 @@ pub fn picture(data: &str) -> Result<RgbaImage, String> {
     let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim().as_bytes()).map_err(|_| crate::i18n::Msg::new("tools.spritemaker.aPictureCouldntBeRead", "A picture couldn't be read.").en())?;
     let mut r = image::ImageReader::new(std::io::Cursor::new(bytes)).with_guessed_format().map_err(|_| crate::i18n::Msg::new("tools.spritemaker.aPictureCouldntBeRead", "A picture couldn't be read.").en())?;
     if r.format().is_none() {
-        return Err(crate::i18n::Msg::new("tools.spritemaker.thatIsntAPictureThe", "That isn't a picture the Sprite maker reads. Use PNG, JPEG, BMP, TGA or WebP.").en().into());
+        return Err(crate::i18n::Msg::new("tools.spritemaker.isntPictureSpriteMaker", "That isn't a picture the Sprite maker reads. Use PNG, JPEG, BMP, TGA or WebP.").en().into());
     }
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(MAX_PICTURE);
@@ -115,7 +115,7 @@ pub fn build(req: &BuildReq) -> Result<Value, String> {
         _ => return Err(crate::i18n::Msg::new("tools.spritemaker.pickARenderFormatNormal", "Pick a render format: normal, additive, index alpha or alpha test.").en().into()),
     };
     if !(0..=4).contains(&req.orientation) {
-        return Err(crate::i18n::Msg::new("tools.spritemaker.pickHowItFacesTo", "Pick how it faces: 0 to 4.").en().into());
+        return Err(crate::i18n::Msg::new("tools.spritemaker.pickHowFaces", "Pick how it faces: 0 to 4.").en().into());
     }
     let fit = match req.fit.as_str() {
         "" | "contain" => Fit::Contain,

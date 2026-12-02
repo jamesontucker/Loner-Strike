@@ -68,7 +68,7 @@ pub fn make_box(a: Vec3, b: Vec3, texture: &str) -> Brush {
 /// whole-unit points; pass 0 to keep them exact).
 pub fn make_cylinder(base: Vec3, radius: f64, height: f64, sides: usize, grid: f64, texture: &str) -> OpResult<Brush> {
     if !(3..=64).contains(&sides) {
-        return Err(crate::i18n::Msg::new("editor.ops.aCylinderNeedsBetweenAnd", "A cylinder needs between 3 and 64 sides.").en().into());
+        return Err(crate::i18n::Msg::new("editor.ops.cylinderNeedsBetweenSides", "A cylinder needs between 3 and 64 sides.").en().into());
     }
     if !(radius > 0.5) || !(height > 0.5) {
         return Err(crate::i18n::Msg::new("editor.ops.theCylinderIsTooSmall", "The cylinder is too small.").en().into());
@@ -174,11 +174,11 @@ pub fn move_face(b: &Brush, face: usize, distance: f64, lock: bool) -> OpResult<
     let moved = out.faces[face].clone();
     let polys = brush_polygons(&out);
     if polys[face].is_empty() {
-        return Err(crate::i18n::Msg::new("editor.ops.theFaceCantGoThat", "The face can't go that far: the brush would turn inside out.").en().into());
+        return Err(crate::i18n::Msg::new("editor.ops.faceCantGoFar", "The face can't go that far: the brush would turn inside out.").en().into());
     }
     drop_unused_faces(&mut out);
     if !out.faces.contains(&moved) {
-        return Err(crate::i18n::Msg::new("editor.ops.theFaceCantGoThat2", "The face can't go that far.").en().into());
+        return Err(crate::i18n::Msg::new("editor.ops.faceCantGoThatFar", "The face can't go that far.").en().into());
     }
     check(out)
 }

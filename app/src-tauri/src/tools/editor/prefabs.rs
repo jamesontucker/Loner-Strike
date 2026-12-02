@@ -87,10 +87,10 @@ pub fn load(dir: &Path, id: &str) -> Result<(MapDocument, PrefabMeta), String> {
         return load(dir, &id_of_uid(dir, u).ok_or("That prefab isn't in your library any more.")?);
     }
     if let Some(b) = id.strip_prefix(BUILTIN) {
-        return prefab::builtins().into_iter().find(|(i, _, _)| *i == b).map(|(_, m, f)| (f, m)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.thatPrefabIsntThereAny", "That prefab isn't there any more.").en());
+        return prefab::builtins().into_iter().find(|(i, _, _)| *i == b).map(|(_, m, f)| (f, m)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en());
     }
     let own = id.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or("That prefab isn't there any more.")?;
-    let map = std::fs::read_to_string(dir.join(format!("{own}.map"))).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thatPrefabIsntThereAny", "That prefab isn't there any more.").en())?;
+    let map = std::fs::read_to_string(dir.join(format!("{own}.map"))).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
     let meta = std::fs::read_to_string(dir.join(format!("{own}.json"))).ok();
     prefab::from_files(&map, meta.as_deref(), own)
 }
@@ -240,11 +240,11 @@ pub fn pending(lib: &Path) -> Vec<Value> {
 /// The player said yes (apply) or no to a waiting update.
 pub fn settle(lib: &Path, uid: &str, apply: bool) -> Result<Value, String> {
     if !crate::editor::doc::valid_uid(uid) {
-        return Err(crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateIsntThereAny", "That update isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.updateIsntMore", "That update isn't there any more.").en().into());
     }
     let d = pending_dir(lib).join(uid);
     if !d.is_dir() {
-        return Err(crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateIsntThereAny", "That update isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.updateIsntMore", "That update isn't there any more.").en().into());
     }
     let r = if apply {
         (|| {
@@ -266,7 +266,7 @@ pub fn settle(lib: &Path, uid: &str, apply: bool) -> Result<Value, String> {
 /// Deletes one of the player's prefabs, and any update waiting for it.
 pub fn delete(lib: &Path, own: &str) -> Result<(), String> {
     if !prefab::valid_id(own) {
-        return Err(crate::i18n::Msg::new("tools.editor.prefabs.thatPrefabIsntThereAny", "That prefab isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en().into());
     }
     let uid = mine(lib).into_iter().find(|(i, _)| i == own).map(|(_, m)| m.uid);
     let mut any = false;
@@ -279,7 +279,7 @@ pub fn delete(lib: &Path, own: &str) -> Result<(), String> {
     if any {
         Ok(())
     } else {
-        Err(crate::i18n::Msg::new("tools.editor.prefabs.thatPrefabIsntThereAny", "That prefab isn't there any more.").en().into())
+        Err(crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en().into())
     }
 }
 

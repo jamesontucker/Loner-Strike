@@ -242,7 +242,7 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     // the game reads a quoted name ("exec") as the command itself, and may read letters
     // outside plain ASCII as spaces: the command has to be a plain word, the line plain text
     if !line.chars().all(|c| c.is_ascii_graphic() || c == ' ') {
-        return Err(crate::i18n::Msg::new("control.rules.onlyPlainLettersNumbersAnd", "Only plain letters, numbers and symbols can be sent.").en().into());
+        return Err(crate::i18n::Msg::new("control.rules.plainLettersNumbersSymbols", "Only plain letters, numbers and symbols can be sent.").en().into());
     }
     let words: Vec<&str> = line.split_whitespace().collect();
     let cmd = words[0].to_ascii_lowercase();
@@ -259,7 +259,7 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     }
     // a setting named in the line (amx_cvar is out already): no keys or passwords either
     if words.iter().skip(1).any(|w| secret_setting(w.trim_matches('"'))) {
-        return Err(crate::i18n::Msg::new("control.rules.passwordsAndKeysStayWith", "Passwords and keys stay with the server's owner.").en().into());
+        return Err(crate::i18n::Msg::new("control.rules.passwordsKeysStayServers", "Passwords and keys stay with the server's owner.").en().into());
     }
     if role == Role::Admin {
         return Ok(());
@@ -282,11 +282,11 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     if let Some(m) = minutes {
         let ok = m.and_then(|m| m.parse::<u64>().ok()).is_some_and(|m| (1..=MOD_BAN_MINUTES).contains(&m));
         if !ok {
-            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanForMinuteTo", "Moderators ban for 1 minute to 7 days (10080 minutes).").en().into());
+            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanMinuteDays", "Moderators ban for 1 minute to 7 days (10080 minutes).").en().into());
         }
         // by SteamID, so the owner's app can tell it isn't the owner, an Admin or a helper
         if mod_target(line).is_none() {
-            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanAndMuteBy", "Moderators ban and mute by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.").en().into());
+            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanMuteSteamid", "Moderators ban and mute by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.").en().into());
         }
     }
     Ok(())

@@ -436,7 +436,7 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
         return Err(format!("{} came with the game, so it needs no download list.", m.name));
     }
     let f = Finder::default();
-    let (ents, _) = read_map_parts(&m.bsp).map_err(|e| crate::i18n::Msg::new("tools.doctor.theMapFileCantBe", "The map file can't be read: {{reason}}").arg("reason", &e).en())?;
+    let (ents, _) = read_map_parts(&m.bsp).map_err(|e| crate::i18n::Msg::new("tools.doctor.mapFileCantRead", "The map file can't be read: {{reason}}").arg("reason", &e).en())?;
     let files = file_checks(&f, &m.hl, &m.game, &m.name, &ents);
     let wanted = res_wanted(&files);
     let path = game_path(&m.hl, &m.game);
@@ -486,7 +486,7 @@ pub fn copy_files(m: &MapFile, asked: &[String]) -> Result<Value, String> {
             continue;
         }
         if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntMakeAFolderFor", "Couldn't make a folder for {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntMakeFolderWhy", "Couldn't make a folder for {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         }
         // [Caps] a map's own files (the biggest WAD in the game is 38 MB; the parsers stop at 256 MB)
         let bytes = crate::caps::read_file(&src, &rel, crate::goldsrc::MAX_WAD).map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntCopy", "Couldn't copy {{path}}: {{reason}}").arg("path", &rel).arg("reason", &e).en())?;

@@ -346,7 +346,7 @@ async fn api_update_install(State(st): State<Shared>, headers: HeaderMap) -> (St
     }
     // restarting would cut a setup or restore off half way
     if crate::setup::current().state == "running" || crate::backup::restoring_any() {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.somethingIsBeingSetUp", "Something is being set up or restored. Wait for it to finish, then update.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.somethingBeingSetRestored", "Something is being set up or restored. Wait for it to finish, then update.").en()})));
     }
     // (an AUR install is updated by its AUR helper)
     if let Some(how) = linux_package_update() {
@@ -450,7 +450,7 @@ async fn api_use_game(State(st): State<Shared>, headers: HeaderMap, Json(req): J
     .await
     .unwrap_or(false);
     if !ok {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.playercfg.thatGameIsntOnThis", "That game isn't on this computer.").en()})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("tools.playercfg.gameNotHere", "That game isn't on this computer.").en()})));
     }
     (StatusCode::OK, Json(json!({"ok": true})))
 }
@@ -690,13 +690,13 @@ async fn api_mode_setting_set(State(st): State<Shared>, headers: HeaderMap, Json
                 return Err(crate::i18n::Msg::new("appApi.thatsTheModeBeingPlayed", "That's the mode being played: change it live instead.").en().into());
             }
             let text = with_cfg_values(&own, &[(req.cvar.to_lowercase(), req.value)]);
-            return crate::remote::put_game_file(&g, &format!("addons/amxmodx/data/gamemodes/mode_{}.cfg", req.mode), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("appApi.couldntSaveTheSettingOn", "Couldn't save the setting on the server ({{reason}}).").arg("reason", &e).en());
+            return crate::remote::put_game_file(&g, &format!("addons/amxmodx/data/gamemodes/mode_{}.cfg", req.mode), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("appApi.couldntSaveSettingServer", "Couldn't save the setting on the server ({{reason}}).").arg("reason", &e).en());
         }
         if current_mode(&g) == req.mode {
             return Err(crate::i18n::Msg::new("appApi.thatsTheModeBeingPlayed", "That's the mode being played: change it live instead.").en().into());
         }
         std::fs::create_dir_all(&g.data).map_err(|e| e.to_string())?;
-        set_cfg_values(&g.data.join(format!("mode_{}.cfg", req.mode)), &[(req.cvar.to_lowercase(), req.value)]).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveTheSetting2", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
+        set_cfg_values(&g.data.join(format!("mode_{}.cfg", req.mode)), &[(req.cvar.to_lowercase(), req.value)]).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveSettingWhy", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
     })
     .await
     .unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.couldntSaveTheSetting", "Couldn't save the setting.").en().into()));
@@ -785,7 +785,7 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     // the computer
     if req.restart {
         if on.is_none() {
-            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeOnThe", "Close Counter-Strike on the computer, then start the game.").en()})));
+            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeComputer", "Close Counter-Strike on the computer, then start the game.").en()})));
         }
         if let Err(e) = tokio::task::spawn_blocking(crate::sys::close_game).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("appApi.couldntCloseTheGame", "Couldn't close the game.").en().into())) {
             return (StatusCode::OK, Json(json!({"error": e})));
@@ -795,7 +795,7 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()})));
     };
     if g.dedicated {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersFromThe", "Start dedicated servers from the Servers tab.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.startDedicatedServersServers", "Start dedicated servers from the Servers tab.").en()})));
     }
     if let Some(n) = req.bots {
         if let Err(e) = save_bots(&g.dir, n) {
@@ -867,10 +867,10 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     if crate::sys::game_running() {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeFirstThen", "Close Counter-Strike first, then try again.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.closeCounterStrikeFirst", "Close Counter-Strike first, then try again.").en()})));
     }
     if crate::setup::current().state == "running" || crate::backup::restoring_any() {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.somethingIsBeingSetUp2", "Something is being set up or restored. Wait for it to finish, then try again.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.somethingBeingSetRestoredWait", "Something is being set up or restored. Wait for it to finish, then try again.").en()})));
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut failed = Vec::new();

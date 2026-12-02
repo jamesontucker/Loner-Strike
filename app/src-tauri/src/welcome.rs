@@ -62,16 +62,16 @@ fn save(data: &Path, req: &Save) -> Result<(), String> {
     }
     let url = req.url.trim();
     if req.style == "url" && !(url.starts_with("http://") || url.starts_with("https://")) {
-        return Err(crate::i18n::Msg::new("welcome.enterAWebAddressThat", "Enter a web address that starts with https://.").en().into());
+        return Err(crate::i18n::Msg::new("welcome.enterWebAddressStarts", "Enter a web address that starts with https://.").en().into());
     }
     if url.len() > 200 || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
         return Err(crate::i18n::Msg::new("welcome.thatWebAddressDoesntLook", "That web address doesn't look right.").en().into());
     }
     if req.html.len() > MAX_HTML {
-        return Err(crate::i18n::Msg::new("welcome.thePageIsBytesAnd", "The page is {{html}} bytes, and the game only shows {{max}}. Trim it, or host it as a web page.").arg("html", &req.html.len()).arg("max", &MAX_HTML).en());
+        return Err(crate::i18n::Msg::new("welcome.pageBytesGameShows", "The page is {{html}} bytes, and the game only shows {{max}}. Trim it, or host it as a web page.").arg("html", &req.html.len()).arg("max", &MAX_HTML).en());
     }
     if req.style == "custom" && req.html.trim().is_empty() {
-        return Err(crate::i18n::Msg::new("welcome.writeThePageFirstOr", "Write the page first, or pick the built-in one.").en().into());
+        return Err(crate::i18n::Msg::new("welcome.writePageFirstPick", "Write the page first, or pick the built-in one.").en().into());
     }
     let w = |name: &str, text: &str| -> Result<(), String> {
         let p = data.join(name);

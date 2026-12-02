@@ -881,7 +881,7 @@ async fn api_person(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     }
     let id = req.id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return bad(crate::i18n::Msg::new("admins.thatIsntASteamidIt", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be used.").en());
+        return bad(crate::i18n::Msg::new("admins.isntSteamidLooksLike", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be used.").en());
     }
     let expires = req.expires.map(|e| e.trim().to_string()).filter(|e| !e.is_empty());
     if expires.as_deref().is_some_and(|e| !valid_date(e)) {
@@ -894,7 +894,7 @@ async fn api_person(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             change(g, |a| {
                 let key = was.unwrap_or_else(|| id.clone());
                 if key != id && a.people.iter().any(|p| p.id == id) {
-                    return Err(crate::i18n::Msg::new("admins.someoneWithThatSteamidIs", "Someone with that SteamID is already on the list.").en().into());
+                    return Err(crate::i18n::Msg::new("admins.someoneSteamidAlreadyList", "Someone with that SteamID is already on the list.").en().into());
                 }
                 match a.people.iter_mut().find(|p| p.id == key) {
                     Some(p) => *p = person,
@@ -934,7 +934,7 @@ async fn api_settings(State(st): State<Shared>, headers: HeaderMap, Json(req): J
     }
     let donate = req.donate.trim().to_string();
     if !donate.is_empty() && !valid_url(&donate) {
-        return bad(crate::i18n::Msg::new("admins.theDonateLinkHasTo", "The donate link has to be a web address starting with https:// (no quotes or spaces).").en());
+        return bad(crate::i18n::Msg::new("admins.donateLinkWebAddress", "The donate link has to be a web address starting with https:// (no quotes or spaces).").en());
     }
     let mut perks = req.perks;
     perks.money = perks.money.min(16000);
@@ -970,7 +970,7 @@ async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<ax
     }
     let id = req.id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return bad(crate::i18n::Msg::new("admins.thatIsntASteamidIt2", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.").en());
+        return bad(crate::i18n::Msg::new("admins.isntSteamidLooksLikeSteam", "That isn't a SteamID. It looks like STEAM_0:1:12345. LAN and bot IDs can't be banned.").en());
     }
     let minutes = req.minutes.min(525_600);
     answer(
@@ -1013,7 +1013,7 @@ async fn api_unban(State(st): State<Shared>, headers: HeaderMap, helper: Option<
     let kind = match req.kind.as_str() {
         "id" if valid_steamid(&value) => "id",
         "ip" if value.parse::<Ipv4Addr>().is_ok() => "ip",
-        _ => return bad(crate::i18n::Msg::new("admins.thatIsntASteamidOr", "That isn't a SteamID or IP address.").en()),
+        _ => return bad(crate::i18n::Msg::new("admins.isntSteamidIpAddress", "That isn't a SteamID or IP address.").en()),
     };
     answer(
         with_game(&st, move |g| {

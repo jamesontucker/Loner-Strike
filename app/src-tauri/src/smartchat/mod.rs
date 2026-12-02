@@ -398,7 +398,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::
         match catalog::model(id) {
             Some(m) if runtime::has_model(m) => {}
             Some(_) => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.downloadThatModelFirst", "Download that model first.").en()}))),
-            None => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.thatModelIsntInThe", "That model isn't in the list.").en()}))),
+            None => return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))),
         }
     }
     edit_settings(|s| {
@@ -424,9 +424,9 @@ async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::serv
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.thatModelIsntInThe", "That model isn't in the list.").en()}))) };
+    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if catalog::runtime().is_none() {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRunOn", "Smarter chat doesn't run on this kind of computer yet.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "Smarter chat doesn't run on this kind of computer yet.").en()})));
     }
     match start_download(m) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),
@@ -438,7 +438,7 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.thatModelIsntInThe", "That model isn't in the list.").en()}))) };
+    let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|d| d.id == m.id && !d.done) {
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.itsStillDownloading", "It's still downloading.").en()})));
     }
@@ -564,7 +564,7 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
         let base = json!({"bot": r.bot, "persona": reply::persona_text(&r.persona), "mood": r.mood});
         let extra = match res {
             Ok(w) => json!({"text": w.text, "action": w.action, "rejected": w.raw, "ms": w.ms}),
-            Err(e) if e == "not ready" => json!({"error": crate::i18n::Msg::new("smartchat.theModelIsntReadyYet", "The model isn't ready yet.").en()}),
+            Err(e) if e == "not ready" => json!({"error": crate::i18n::Msg::new("smartchat.modelIsntReady", "The model isn't ready yet.").en()}),
             Err(e) if e.contains("timed out") || e.contains("timeout") => json!({"error": crate::i18n::Msg::new("smartchat.tooSlowSoAWritten", "Too slow, so a written line would be used.").en()}),
             Err(_) => json!({"error": crate::i18n::Msg::new("smartchat.noAnswerFromTheModel", "No answer from the model.").en()}),
         };

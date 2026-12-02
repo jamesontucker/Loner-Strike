@@ -379,7 +379,7 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     }
     let list: Vec<Entry> = servers::load().into_iter().filter(|e| e.ready).collect();
     if list.is_empty() {
-        return Err(crate::i18n::Msg::new("navs.youHaveNoServersYet", "You have no servers yet.").en().into());
+        return Err(crate::i18n::Msg::new("navs.noServers", "You have no servers yet.").en().into());
     }
     let (mut sent, mut had, mut other, mut failed) = (vec![], vec![], vec![], vec![]);
     for e in list {
@@ -732,10 +732,10 @@ impl LocalLearner {
     fn spawn(&self, args: &[String], log: std::fs::File) -> Result<Child, String> {
         let hlds = servers::hlds_in(&self.dir);
         if !hlds.is_file() {
-            return Err(crate::i18n::Msg::new("navs.theHiddenServersFilesAre", "The hidden server's files are missing.").en().into());
+            return Err(crate::i18n::Msg::new("navs.hiddenServersFilesMissing", "The hidden server's files are missing.").en().into());
         }
         let mut cmd = servers::hlds_command(&self.client.kind, self.client.bottle.as_deref(), &self.dir, servers::game_in_args(args), true)
-            .map_err(|_| crate::i18n::Msg::new("navs.theHiddenServerHasTo", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
+            .map_err(|_| crate::i18n::Msg::new("navs.hiddenServerInsideGames", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
         low_priority(&mut cmd);
         cmd.args(args)
             .current_dir(&self.dir)
@@ -794,16 +794,16 @@ pub(crate) fn bring_bots(game: &Path, gdir: &Path) -> Result<(), String> {
             "Your game's bot brain isn't installed. Open Mods and click Repair, then try again.".into()
         });
     };
-    let bytes = std::fs::read(src_game.join(dll_rel)).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
+    let bytes = std::fs::read(src_game.join(dll_rel)).map_err(|e| crate::i18n::Msg::new("navs.botBrainCouldntRead", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
     let dest = gdir.join(dll_rel);
     if let Some(d) = dest.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
     }
-    std::fs::write(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe2", "The bot brain couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("navs.botBrainCouldntCopied", "The bot brain couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     for name in ["botprofile", "botchatter"] {
         if let Some(p) = find_file(game, name, "db") {
             let file = p.file_name().map(|f| f.to_owned()).unwrap_or_default();
-            std::fs::copy(&p, gdir.join(file)).map_err(|e| crate::i18n::Msg::new("navs.theBotFilesCouldntBe", "The bot files couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
+            std::fs::copy(&p, gdir.join(file)).map_err(|e| crate::i18n::Msg::new("navs.botFilesCouldntCopied", "The bot files couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
         }
     }
     Ok(())
@@ -833,7 +833,7 @@ fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27090..27140)
         .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
-        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortForThe", "No free port for the hidden server.").en())
+        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortHidden", "No free port for the hidden server.").en())
 }
 
 /// New text in a log since `from` (moved on to its end).

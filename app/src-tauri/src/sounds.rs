@@ -276,16 +276,16 @@ pub fn move_track(game: &Path, pool: &str, name: &str, off: bool, to_pool: &str,
         return Ok(());
     }
     if exists_ci(&dest_dir, name) {
-        return Err(crate::i18n::Msg::new("sounds.theresAlreadyATrackWith", "There's already a track with that name there.").en().into());
+        return Err(crate::i18n::Msg::new("sounds.alreadyTrackName", "There's already a track with that name there.").en().into());
     }
     std::fs::create_dir_all(&dest_dir).map_err(|e| e.to_string())?;
-    std::fs::rename(&src, dest_dir.join(name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntMoveIt", "Couldn't move it ({{reason}}).").arg("reason", &e).en())
+    std::fs::rename(&src, dest_dir.join(name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntMoveWhy", "Couldn't move it ({{reason}}).").arg("reason", &e).en())
 }
 
 pub fn remove_track(game: &Path, pool: &str, name: &str, off: bool) -> Result<(), String> {
     let dir = pool_dir(game, pool, off).ok_or("Unknown list.")?;
     let p = find_in(&dir, name).ok_or("That track isn't there any more.")?;
-    std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("sounds.couldntRemoveIt", "Couldn't remove it ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("sounds.couldntRemoveWhy", "Couldn't remove it ({{reason}}).").arg("reason", &e).en())?;
     if off {
         let _ = std::fs::remove_dir(&dir); // only if empty
     }
@@ -664,7 +664,7 @@ fn download(url: &str, out: &Path) -> Result<(), String> {
         }
         got += n as u64;
         if got > MAX_PACK_DOWNLOAD {
-            return Err(crate::i18n::Msg::new("sounds.thatDownloadIsBiggerThan", "That download is bigger than expected, so it was stopped.").en().into());
+            return Err(crate::i18n::Msg::new("sounds.downloadBiggerExpectedStopped", "That download is bigger than expected, so it was stopped.").en().into());
         }
         f.write_all(&buf[..n]).map_err(|e| e.to_string())?;
         job_update(|j| j.got = got);
@@ -675,7 +675,7 @@ fn download(url: &str, out: &Path) -> Result<(), String> {
 fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
     let key = music_key(p.id, &g.dir);
     if g.store.content.for_game(&g.dir).contains_key(&key) {
-        return Err(crate::i18n::Msg::new("sounds.thatPackIsAlreadyIn", "That pack is already in.").en().into());
+        return Err(crate::i18n::Msg::new("sounds.packAlready", "That pack is already in.").en().into());
     }
     let work = crate::localdata::join(&g.app, "cache").join("downloads");
     std::fs::create_dir_all(&work).map_err(|e| e.to_string())?;
@@ -692,7 +692,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
         archive::extract(&dl, &x, 256 * 1024 * 1024)?;
         let (plan, _) = plan_music(&g.dir, p.slug, &x);
         if plan.is_empty() {
-            return Err(crate::i18n::Msg::new("sounds.thereWereNoTracksThe", "There were no tracks the game can play in that download.").en().into());
+            return Err(crate::i18n::Msg::new("sounds.noTracksGamePlay", "There were no tracks the game can play in that download.").en().into());
         }
         job_update(|j| j.message = "Copying tracks".into());
         let _g = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
@@ -720,7 +720,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
 fn remove_music(g: &Game, p: &Pack) -> Result<(), String> {
     let key = music_key(p.id, &g.dir);
     if !g.store.content.for_game(&g.dir).contains_key(&key) {
-        return Err(crate::i18n::Msg::new("sounds.thatPackIsntIn", "That pack isn't in.").en().into());
+        return Err(crate::i18n::Msg::new("sounds.packIsnt", "That pack isn't in.").en().into());
     }
     let _g = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
     let r = g.store.content.uninstall(&key)?;
@@ -914,7 +914,7 @@ async fn api_addon(State(st): State<Shared>, headers: HeaderMap, Json(req): Json
         return forbidden();
     }
     if !["quakesounds", "roundmusic"].contains(&req.id.as_str()) {
-        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("sounds.unknownAddOn", "Unknown add-on.").en()})));
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("sounds.unknownAdd", "Unknown add-on.").en()})));
     }
     let Some(g) = st.game() else { return err(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     match tokio::task::spawn_blocking(move || set_addon(&g, &req.id, req.on)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into())) {
@@ -948,7 +948,7 @@ async fn api_announcer(State(st): State<Shared>, headers: HeaderMap, Json(req): 
         let ini = crate::setup::core::announcer_ini(&res, &req.which)?;
         let data = g.dir.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
-        crate::sys::write_atomic(&data.join("announcer.txt"), req.which.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
+        crate::sys::write_atomic(&data.join("announcer.txt"), req.which.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
         let cfg = g.dir.join("addons/amxmodx/configs/miscstats.ini");
         if cfg.is_file() {
             crate::sys::write_latin1(&cfg, &ini).map_err(|e| crate::i18n::Msg::new("sounds.couldntWriteMiscstatsIni", "Couldn't write miscstats.ini ({{reason}}).").arg("reason", &e).en())?;
@@ -1047,7 +1047,7 @@ async fn api_pack(State(st): State<Shared>, headers: HeaderMap, on: Option<axum:
             }
             let id = MUSIC_JOB.lock().unwrap().as_ref().map(|j| j.id.clone()).unwrap_or_default();
             std::thread::spawn(move || {
-                let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| install_music(&g, p))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("sounds.somethingWentWrongAddingThe", "Something went wrong adding the pack.").en().into()));
+                let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| install_music(&g, p))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("sounds.somethingWentWrongAdding", "Something went wrong adding the pack.").en().into()));
                 job_update(|j| {
                     j.ended = Some(crate::sys::now());
                     match r {

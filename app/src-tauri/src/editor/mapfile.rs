@@ -127,7 +127,7 @@ impl<'a> Lexer<'a> {
                 .filter(|x| x.is_finite())
                 .ok_or_else(|| crate::i18n::Msg::new("editor.mapfile.lineIsntANumber", "Line {{line}}: '{{word}}' isn't a number.").arg("line", &line).arg("word", &w).en()),
             Some((t, line)) => Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedANumberBut", "Line {{line}}: expected a number but found {{found}}.").arg("line", &line).arg("found", &(describe(&t))).en()),
-            None => Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
+            None => Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleBrush", "The file ends in the middle of a brush.").en().into()),
         }
     }
 
@@ -157,7 +157,7 @@ fn parse_face(lx: &mut Lexer) -> Result<Face, String> {
     let (texture, tex_line) = match lx.next()? {
         Some((Tok::Word(w), l)) | Some((Tok::Str(w), l)) => (w, l),
         Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedATextureName", "Line {{line}}: expected a texture name but found {{found}}.").arg("line", &l).arg("found", &(describe(&t))).en()),
-        None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
+        None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleBrush", "The file ends in the middle of a brush.").en().into()),
     };
     let normal = Plane::from_map_points(&points).map(|p| p.normal).unwrap_or(Vec3::Z);
     let align = if matches!(lx.peek()?, Some((Tok::Sym('['), _))) {
@@ -200,7 +200,7 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
                 Some((Tok::Str(k), _)) => match lx.next()? {
                     Some((Tok::Str(v), _)) => ent.keys.push((k, v)),
                     Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineKeyHasNoValue", "Line {{line}}: key \"{{key}}\" has no value (found {{found}}).").arg("line", &l).arg("key", &k).arg("found", &(describe(&t))).en()),
-                    None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe2", "The file ends in the middle of an entity.").en().into()),
+                    None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleEntity", "The file ends in the middle of an entity.").en().into()),
                 },
                 Some((Tok::Sym('{'), _)) => {
                     let mut faces = Vec::new();
@@ -215,14 +215,14 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
                                 return Err(crate::i18n::Msg::new("editor.mapfile.lineIsAQuakeDoom", "Line {{line}}: '{{word}}' is a Quake 3 / Doom 3 feature, not GoldSrc.").arg("line", &l).arg("word", &w).en());
                             }
                             Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInABrush", "Line {{line}}: unexpected {{found}} in a brush.").arg("line", &l).arg("found", &(describe(t))).en()),
-                            None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
+                            None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleBrush", "The file ends in the middle of a brush.").en().into()),
                         }
                     }
                     ent.brushes.push(Brush { faces, entity: None, group: None });
                 }
                 Some((Tok::Sym('}'), _)) => break,
                 Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInAnEntity", "Line {{line}}: unexpected {{found}} in an entity.").arg("line", &l).arg("found", &(describe(&t))).en()),
-                None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe2", "The file ends in the middle of an entity.").en().into()),
+                None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleEntity", "The file ends in the middle of an entity.").en().into()),
             }
         }
         out.push(ent);
@@ -377,7 +377,7 @@ fn write_brush(out: &mut String, n: usize, b: &Brush) -> Result<(), String> {
     for f in &b.faces {
         let t = &f.texture;
         if t.is_empty() || t.chars().any(|c| c.is_whitespace() || matches!(c, '"' | '(' | ')' | '[' | ']')) {
-            return Err(crate::i18n::Msg::new("editor.mapfile.theTextureNameCantBe", "The texture name \"{{texture}}\" can't be written to a .map file.").arg("texture", &t).en());
+            return Err(crate::i18n::Msg::new("editor.mapfile.textureNameCantWritten", "The texture name \"{{texture}}\" can't be written to a .map file.").arg("texture", &t).en());
         }
         for p in &f.points {
             let _ = write!(out, "( {} {} {} ) ", fmt_num(p.x), fmt_num(p.y), fmt_num(p.z));

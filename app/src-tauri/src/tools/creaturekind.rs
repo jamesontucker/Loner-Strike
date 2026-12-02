@@ -55,7 +55,7 @@ fn own_type(ini: &str, name: &str) -> Result<(), String> {
     }
     let (user, _) = cp::split_blocks(ini);
     if !user.lines().any(|l| l.trim().strip_prefix('[').and_then(|r| r.split(']').next()).is_some_and(|s| s.trim().eq_ignore_ascii_case(&n))) {
-        return Err(crate::i18n::Msg::new("tools.creaturekind.theresNoTypeCalledIn", "There's no type called {{count}} in your creatures. Save it in Creature Studio first.").arg("count", &n).en());
+        return Err(crate::i18n::Msg::new("tools.creaturekind.noTypeCalledCreatures", "There's no type called {{count}} in your creatures. Save it in Creature Studio first.").arg("count", &n).en());
     }
     Ok(())
 }
@@ -93,7 +93,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     let title = one_line(&req.publish.title, 80);
     let author = one_line(&req.publish.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err(crate::i18n::Msg::new("tools.community.giveItANameAnd", "Give it a name and say who made it (your GameBanana name).").en().into());
+        return Err(crate::i18n::Msg::new("tools.community.giveNameSayMade", "Give it a name and say who made it (your GameBanana name).").en().into());
     }
     // named under your GameBanana member id ("gb<id>.<type>"): nobody else can publish under it
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
@@ -103,7 +103,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
         return Err(format!("{n} couldn't be packed."));
     }
     let shared = pack.renames.get(&n).cloned().unwrap_or_else(|| pack.types.last().map(|t| t.name.clone()).unwrap_or_default());
-    let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addAPreviewPictureThe", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
+    let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addPreviewPictureD", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&n)).cloned();
     let item = Item {
         kind: Kind::Creature,
@@ -305,7 +305,7 @@ async fn api_remix(State(st): State<Shared>, h: HeaderMap, Json(r): Json<RemixRe
         blocking(move || {
             let g = own_game(&st)?;
             let name = remix(&g.dir, &super::communitylib::lib_dir(), &r.name, Some(r.to.as_str())).map_err(|e| Fail::new(StatusCode::OK, e))?;
-            Ok(json!({"ok": true, "name": name, "message": crate::i18n::Msg::new("tools.creaturekind.madeYourOwnCopyOf", "Made {{name}}, your own copy of {{name2}}. Share it when you've made it yours.").arg("name", &name).arg("name2", &r.name).en()}))
+            Ok(json!({"ok": true, "name": name, "message": crate::i18n::Msg::new("tools.creaturekind.madeOwnCopyShare", "Made {{name}}, your own copy of {{name2}}. Share it when you've made it yours.").arg("name", &name).arg("name2", &r.name).en()}))
         })
         .await,
     )

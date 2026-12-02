@@ -198,7 +198,7 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
     if let Some(s) = sha {
         if !sha256(&tmp).map(|h| h.eq_ignore_ascii_case(s)).unwrap_or(false) {
             let _ = std::fs::remove_file(&tmp);
-            return Err(crate::i18n::Msg::new("setup.fetch.theDownloadOfIsntThe", "The download of {{what}} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later.").arg("what", &what).en());
+            return Err(crate::i18n::Msg::new("setup.fetch.downloadIsntFileLoner", "The download of {{what}} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later.").arg("what", &what).en());
         }
     }
     std::fs::rename(&tmp, &path).map_err(|e| fail(e.to_string()))?;

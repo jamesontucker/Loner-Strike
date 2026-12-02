@@ -1319,7 +1319,7 @@ fn manifest_from(v: Value) -> Result<Manifest, String> {
         return Err(NOT_BACKUP.into());
     }
     if v["version"].as_u64().unwrap_or(0) > VERSION as u64 {
-        return Err(crate::i18n::Msg::new("backup.thatBackupWasMadeBy", "That backup was made by a newer Loner-Strike. Update the app to restore it.").en().into());
+        return Err(crate::i18n::Msg::new("backup.backupMadeNewerLoner", "That backup was made by a newer Loner-Strike. Update the app to restore it.").en().into());
     }
     let m: Manifest = serde_json::from_value(v).map_err(|_| DAMAGED.to_string())?;
     if !["cstrike", "czero"].contains(&m.game.as_str()) || m.files.len() > 500_000 {
@@ -1374,7 +1374,7 @@ fn open_legacy(v: &Value) -> Result<Opened, String> {
 
 pub fn open_backup(path: &Path) -> Result<Opened, String> {
     let mut head = [0u8; 2];
-    let mut f = std::fs::File::open(path).map_err(|e| crate::i18n::Msg::new("backup.couldntOpenIt", "Couldn't open it ({{reason}}).").arg("reason", &e).en())?;
+    let mut f = std::fs::File::open(path).map_err(|e| crate::i18n::Msg::new("backup.couldntOpenWhy", "Couldn't open it ({{reason}}).").arg("reason", &e).en())?;
     let _ = f.read(&mut head);
     if head != *b"PK" {
         if f.metadata().map(|m| m.len() > 20_000_000).unwrap_or(true) {
@@ -1392,7 +1392,7 @@ pub fn open_backup(path: &Path) -> Result<Opened, String> {
         sources.push((String::new(), manifest_from(v)?));
     } else if let Some(top) = read_json(&mut z, "backups.json").filter(|t| t["format"] == MANY) {
         if top["version"].as_u64().unwrap_or(0) > VERSION as u64 {
-            return Err(crate::i18n::Msg::new("backup.thatBackupWasMadeBy", "That backup was made by a newer Loner-Strike. Update the app to restore it.").en().into());
+            return Err(crate::i18n::Msg::new("backup.backupMadeNewerLoner", "That backup was made by a newer Loner-Strike. Update the app to restore it.").en().into());
         }
         for i in 0..top["count"].as_u64().unwrap_or(0).min(200) {
             let prefix = format!("sources/{i}/");
@@ -1427,7 +1427,7 @@ impl Opened {
 
     fn reader(&self) -> Result<Reader<'_>, String> {
         Ok(match &self.backing {
-            Backing::Zip(p) => Reader::Zip(zip::ZipArchive::new(std::fs::File::open(p).map_err(|e| crate::i18n::Msg::new("backup.couldntOpenTheBackupIs", "Couldn't open the backup ({{reason}}). Is it still there?").arg("reason", &e).en())?).map_err(|_| DAMAGED.to_string())?),
+            Backing::Zip(p) => Reader::Zip(zip::ZipArchive::new(std::fs::File::open(p).map_err(|e| crate::i18n::Msg::new("backup.couldntOpenBackupStill", "Couldn't open the backup ({{reason}}). Is it still there?").arg("reason", &e).en())?).map_err(|_| DAMAGED.to_string())?),
             Backing::Legacy(m) => Reader::Legacy(m),
         })
     }
@@ -1767,7 +1767,7 @@ impl Restore {
             }
             _ => {
                 let (saved, local_only) = job.run(&step("rs-safety"), || self.save_first())?;
-                job.note(&crate::i18n::Msg::new("backup.aCopyOfWhatWas", "A copy of what was there before is in {{saved}}. To undo, restore that file (Settings, Backup & restore; its passwords come back too).").arg("saved", &saved.display()).en());
+                job.note(&crate::i18n::Msg::new("backup.copyBeforeUndoRestore", "A copy of what was there before is in {{saved}}. To undo, restore that file (Settings, Backup & restore; its passwords come back too).").arg("saved", &saved.display()).en());
                 if local_only {
                     job.note("The server's machine couldn't be reached, so that copy has this computer's copy of its settings, which may be a little behind the machine's.");
                 }
@@ -1846,7 +1846,7 @@ impl Restore {
             write_kept(&path, p, secrets)?;
             Ok((path, local_only))
         })();
-        r.map_err(|why| crate::i18n::Msg::new("backup.couldntSaveACopyOf", "Couldn't save a copy of what's there first, so nothing was changed: {{reason}}").arg("reason", &why).en())
+        r.map_err(|why| crate::i18n::Msg::new("backup.couldntSaveCopyWhats", "Couldn't save a copy of what's there first, so nothing was changed: {{reason}}").arg("reason", &why).en())
     }
 
     /// The mods: Everything included puts back the files setup lists in the backup's
@@ -1867,7 +1867,7 @@ impl Restore {
         if want {
             let unknown: Vec<String> = self.m.components.iter().filter(|c| !can(c)).cloned().collect();
             if !unknown.is_empty() {
-                job.note(&crate::i18n::Msg::new("backup.notPutBackAsThis", "Not put back, as this version of Loner-Strike can't install them: {{unknown}}.").arg("unknown", &(and_list(&unknown))).en());
+                job.note(&crate::i18n::Msg::new("backup.notPutBackVersion", "Not put back, as this version of Loner-Strike can't install them: {{unknown}}.").arg("unknown", &(and_list(&unknown))).en());
             }
         }
         let theirs = if want && self.full() { self.backup_record(reader)? } else { None };
@@ -1878,15 +1878,15 @@ impl Restore {
             }
             let Merged { missing, base, written: n, refused, failed } = self.merge_mods(job, &mut rec, &theirs, reader)?;
             if !failed.is_empty() {
-                job.note(&crate::i18n::Msg::plural("backup.modFilesCouldnTPut", "{{count}} mod file couldn't be put back, so setup installs its mod again: {{files}}.", "{{count}} mod files couldn't be put back, so setup installs their mods again: {{files}}.").count(failed.len()).arg("files", &failed.iter().take(5).cloned().collect::<Vec<_>>().join("; ")).en());
+                job.note(&crate::i18n::Msg::plural("backup.modFilesCouldntPut", "{{count}} mod file couldn't be put back, so setup installs its mod again: {{files}}.", "{{count}} mod files couldn't be put back, so setup installs their mods again: {{files}}.").count(failed.len()).arg("files", &failed.iter().take(5).cloned().collect::<Vec<_>>().join("; ")).en());
             }
             job.note(&crate::i18n::Msg::plural("backup.modFilesPutBack", "Put back {{count}} mod file from the backup, without downloading.", "Put back {{count}} mod files from the backup, without downloading.").count(n).en());
             if refused > 0 {
-                job.note(&crate::i18n::Msg::plural("backup.modFilesBackupWerenT", "{{count}} mod file in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.", "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.").count(refused).en());
+                job.note(&crate::i18n::Msg::plural("backup.modFilesBackupWerent", "{{count}} mod file in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.", "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.").count(refused).en());
             }
             let (mut redo, cant): (Vec<String>, Vec<String>) = missing.into_iter().partition(|c| can(c));
             if !cant.is_empty() {
-                job.note(&crate::i18n::Msg::new("backup.notPutBackAsThis2", "Not put back, as this version of Loner-Strike can't install them: {{cant}}.").arg("cant", &(and_list(&cant))).en());
+                job.note(&crate::i18n::Msg::new("backup.notPutBackVersionLoner", "Not put back, as this version of Loner-Strike can't install them: {{cant}}.").arg("cant", &(and_list(&cant))).en());
             }
             // mods from an older version of Loner-Strike: this one's fixes and patches
             let older = setup::outdated(&self.res, &setup::record::Record::open(gdir));
@@ -1894,7 +1894,7 @@ impl Restore {
             if !older.is_empty() {
                 let names: Vec<String> = older.iter().map(|c| if c == "core" { "Loner-Strike's own plugins".to_string() } else if c == "foundation" { "the bot brain (ReGameDLL)".to_string() } else { c.clone() }).collect();
                 if self.update_mods {
-                    job.note(&crate::i18n::Msg::new("backup.updatedToThisVersionAs", "Updated to this version, as the backup had older ones: {{names}}.").arg("names", &(and_list(&names))).en());
+                    job.note(&crate::i18n::Msg::new("backup.updatedVersionBackupOlder", "Updated to this version, as the backup had older ones: {{names}}.").arg("names", &(and_list(&names))).en());
                     // setup's own parts come with any install it runs
                     base |= older.iter().any(|c| c == "core" || c == "foundation");
                     for c in older.into_iter().filter(|c| c != "core" && c != "foundation" && can(c)) {
@@ -1903,7 +1903,7 @@ impl Restore {
                         }
                     }
                 } else {
-                    job.note(&crate::i18n::Msg::new("backup.fromAnOlderVersionOf", "From an older version of Loner-Strike, left as they were: {{names}}. Update all on its page brings them up to date.").arg("names", &(and_list(&names))).en());
+                    job.note(&crate::i18n::Msg::new("backup.olderVersionLonerStrike", "From an older version of Loner-Strike, left as they were: {{names}}. Update all on its page brings them up to date.").arg("names", &(and_list(&names))).en());
                 }
             }
             if redo.is_empty() && !base {
@@ -1928,8 +1928,8 @@ impl Restore {
     /// Setup's install record from an Everything included backup, if it has one.
     fn backup_record(&self, reader: &mut Reader) -> Result<Option<setup::record::Data>, String> {
         let Some(it) = self.m.files.iter().find(|i| i.kind == "mod" && i.path.eq_ignore_ascii_case(RECORD)) else { return Ok(None) };
-        let bytes = reader.bytes_up_to(&zip_name(&self.prefix, it), 100_000_000).ok_or_else(|| crate::i18n::Msg::new("backup.theBackupIsMissing2", "The backup is missing {{file}}.").arg("file", &RECORD).en())?;
-        serde_json::from_slice(&bytes).map(Some).map_err(|_| crate::i18n::Msg::new("backup.theInstallRecordInThe", "The install record in the backup is damaged, so the mods couldn't be put back.").en())
+        let bytes = reader.bytes_up_to(&zip_name(&self.prefix, it), 100_000_000).ok_or_else(|| crate::i18n::Msg::new("backup.backupMissing", "The backup is missing {{file}}.").arg("file", &RECORD).en())?;
+        serde_json::from_slice(&bytes).map(Some).map_err(|_| crate::i18n::Msg::new("backup.installRecordBackupDamaged", "The install record in the backup is damaged, so the mods couldn't be put back.").en())
     }
 
     /// See `merge_mods`: the backup's mod files that may be restored, written through this
@@ -2021,10 +2021,10 @@ impl Restore {
             });
         }
         if not_theirs > 0 {
-            notes.push(crate::i18n::Msg::plural("backup.pluginFilesBackupWerenT", "{{count}} plugin file in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.", "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.").count(not_theirs).en());
+            notes.push(crate::i18n::Msg::plural("backup.pluginFilesBackupWerent", "{{count}} plugin file in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.", "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.").count(not_theirs).en());
         }
         if compiled > 0 {
-            notes.push(crate::i18n::Msg::plural("backup.compiledPluginsBackupWerenT", "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.", "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.").count(compiled).en());
+            notes.push(crate::i18n::Msg::plural("backup.compiledPluginsBackupWerent", "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.", "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.").count(compiled).en());
         }
         // the files are in: a server that's there takes the backup's choices (applied to it
         // as it is now, so an edit made meanwhile stays)
@@ -2139,7 +2139,7 @@ impl Restore {
             job.note(&crate::i18n::Msg::new("backup.restored", "Restored: {{done}}.").arg("done", &(and_list(&done))).en());
         }
         if odd > 0 {
-            job.note(&crate::i18n::Msg::plural("backup.filesBackupCouldnTUsed", "{{count}} file in the backup couldn't be used safely, so it was left out.", "{{count}} files in the backup couldn't be used safely, so they were left out.").count(odd).en());
+            job.note(&crate::i18n::Msg::plural("backup.filesBackupCouldntUsed", "{{count}} file in the backup couldn't be used safely, so it was left out.", "{{count}} files in the backup couldn't be used safely, so they were left out.").count(odd).en());
         }
         let skipped: Vec<String> = PARTS.iter().filter(|(p, _)| self.m.parts.iter().any(|x| x == p) && !self.wants(p)).map(|(_, n)| n.to_string()).collect();
         if !skipped.is_empty() {
@@ -2248,7 +2248,7 @@ impl Restore {
             }
             if e.hltv.enabled {
                 if let Err(why) = crate::hltv::remote_apply(&e, true) {
-                    job.note(&crate::i18n::Msg::new("backup.hltvIsntSetUpOn", "HLTV isn't set up on the machine yet: {{reason}}").arg("reason", &why).en());
+                    job.note(&crate::i18n::Msg::new("backup.hltvIsntSetMachine", "HLTV isn't set up on the machine yet: {{reason}}").arg("reason", &why).en());
                 }
             }
             if e.web_status.enabled {
@@ -2439,7 +2439,7 @@ struct ExportReq {
 
 fn sources_of(st: &Shared, ids: &[String]) -> Result<Vec<Source>, String> {
     if ids.is_empty() {
-        return Err(crate::i18n::Msg::new("backup.pickWhatToBackUp", "Pick what to back up.").en().into());
+        return Err(crate::i18n::Msg::new("backup.pickBack", "Pick what to back up.").en().into());
     }
     let mut out: Vec<Source> = Vec::new();
     for id in ids {
@@ -2485,7 +2485,7 @@ async fn api_export(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         // used exactly as typed (spaces too), as restoring does
         let password = req.password.clone();
         if !password.is_empty() && password.chars().count() < 6 {
-            return Err(crate::i18n::Msg::new("backup.pickAPasswordOfAt", "Pick a password of at least 6 characters for the passwords and webhooks.").en().into());
+            return Err(crate::i18n::Msg::new("backup.pickPasswordLeastCharacters", "Pick a password of at least 6 characters for the passwords and webhooks.").en().into());
         }
         let sources = sources_of(&st, &req.sources)?;
         let mut planned = Vec::new();
@@ -2699,7 +2699,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
     let (prefix, m) = opened.sources.get(req.index).cloned().ok_or("That isn't in the backup.")?;
     let parts: Vec<String> = clean_parts(&req.parts).into_iter().filter(|p| m.parts.contains(p)).collect();
     if parts.is_empty() {
-        return Err(crate::i18n::Msg::new("backup.pickAtLeastOnePart2", "Pick at least one part to restore.").en().into());
+        return Err(crate::i18n::Msg::new("backup.pickLeastOnePart", "Pick at least one part to restore.").en().into());
     }
     let mut notes = Vec::new();
     let secrets = match (&m.secrets, req.skip_secrets) {
@@ -2707,7 +2707,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
             // a copy kept on this computer opens with the key saved next to it
             let password = if req.password.is_empty() { opened.key.clone().unwrap_or_default() } else { req.password.clone() };
             if password.is_empty() {
-                return Ok(json!({"error": crate::i18n::Msg::new("backup.thisBackupHasPasswordsAnd", "This backup has passwords and webhooks locked with a password. Type it, or restore without them.").en(), "need_password": true}));
+                return Ok(json!({"error": crate::i18n::Msg::new("backup.backupPasswordsWebhooksLocked", "This backup has passwords and webhooks locked with a password. Type it, or restore without them.").en(), "need_password": true}));
             }
             match unseal(sealed, &password) {
                 Ok(s) => Some(s),
@@ -2736,7 +2736,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
         "server" => {
             let e = servers::get(&req.server).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
             if e.game != m.game {
-                return Err(crate::i18n::Msg::new("backup.thatBackupIsForAnd", "That backup is for {{game}} and {{name}} runs {{game2}}. Pick a server for the same game.").arg("game", &(setup::game_name(&m.game))).arg("name", &e.name).arg("game2", &(setup::game_name(&e.game))).en());
+                return Err(crate::i18n::Msg::new("backup.backupRunsPickServer", "That backup is for {{game}} and {{name}} runs {{game2}}. Pick a server for the same game.").arg("game", &(setup::game_name(&m.game))).arg("name", &e.name).arg("game2", &(setup::game_name(&e.game))).en());
             }
             if e.remote.is_none() && servers::running(&e.id) {
                 return Err(crate::i18n::Msg::new("backup.stopFirstThenRestore", "Stop {{name}} first, then restore.").arg("name", &e.name).en());
@@ -2749,7 +2749,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
             }
             Target::Game(own_install(st, &m.game).ok_or_else(|| format!("{} isn't installed on this computer.", setup::game_name(&m.game)))?)
         }
-        _ => return Err(crate::i18n::Msg::new("backup.pickWhereToRestoreIt", "Pick where to restore it.").en().into()),
+        _ => return Err(crate::i18n::Msg::new("backup.pickWhereRestore", "Pick where to restore it.").en().into()),
     };
     // room for it: what it writes, a copy of what's there, and Valve's server for a new one
     let need = restore_bytes(&m, &parts)?;
@@ -2787,7 +2787,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
     if let Target::Server(e) = &target {
         if let Some(r) = &e.remote {
             match crate::remote::active(r, &e.id) {
-                Err(why) => return Err(crate::i18n::Msg::new("backup.couldntReachToCheckThe", "Couldn't reach {{host}} to check the server is stopped ({{reason}}). Try again when it's back.").arg("host", &r.host).arg("reason", &why).en()),
+                Err(why) => return Err(crate::i18n::Msg::new("backup.couldntReachCheckServer", "Couldn't reach {{host}} to check the server is stopped ({{reason}}). Try again when it's back.").arg("host", &r.host).arg("reason", &why).en()),
                 Ok((true, _)) => return Err(crate::i18n::Msg::new("backup.stopFirstThenRestore", "Stop {{name}} first, then restore.").arg("name", &e.name).en()),
                 Ok(_) => {}
             }

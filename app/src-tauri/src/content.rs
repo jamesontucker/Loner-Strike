@@ -363,7 +363,7 @@ impl Records {
                     }
                     let b = broot.join(&actual);
                     std::fs::create_dir_all(b.parent().unwrap()).map_err(|e| e.to_string())?;
-                    std::fs::copy(&target, &b).map_err(|e| crate::i18n::Msg::new("content.couldntBackUp", "Couldn't back up {{file}} ({{reason}}).").arg("file", &actual).arg("reason", &e).en())?;
+                    std::fs::copy(&target, &b).map_err(|e| crate::i18n::Msg::new("content.couldntBackWhy", "Couldn't back up {{file}} ({{reason}}).").arg("file", &actual).arg("reason", &e).en())?;
                     // and in the app-wide history (safety.rs), so History can put it back later too
                     crate::safety::before("Downloads", &format!("Replaced {actual} with a download"), &target);
                     backup = json!(format!("{}/{actual}", key.replace(':', "-")));

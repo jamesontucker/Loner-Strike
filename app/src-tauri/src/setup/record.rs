@@ -152,7 +152,7 @@ impl Record {
     }
 
     pub fn full(&self, rel: &str) -> Result<PathBuf, String> {
-        inside(&self.game, rel).ok_or_else(|| crate::i18n::Msg::new("setup.record.refusedToWriteOutsideThe", "Refused to write outside the game folder ({{path}}).").arg("path", &rel).en())
+        inside(&self.game, rel).ok_or_else(|| crate::i18n::Msg::new("setup.record.refusedWriteOutsideGame", "Refused to write outside the game folder ({{path}}).").arg("path", &rel).en())
     }
 
     // ---- writing files --------------------------------------------------
@@ -328,7 +328,7 @@ impl Record {
         if failed.is_empty() {
             Ok(())
         } else {
-            Err(crate::i18n::Msg::plural("setup.record.filesCouldnTPutBack", "{{count}} file couldn't be put back (is the game running?): {{files}}", "{{count}} files couldn't be put back (is the game running?): {{files}}").count(failed.len()).arg("files", &failed.iter().take(3).cloned().collect::<Vec<_>>().join("; ")).en())
+            Err(crate::i18n::Msg::plural("setup.record.filesCouldntPutBack", "{{count}} file couldn't be put back (is the game running?): {{files}}", "{{count}} files couldn't be put back (is the game running?): {{files}}").count(failed.len()).arg("files", &failed.iter().take(3).cloned().collect::<Vec<_>>().join("; ")).en())
         }
     }
 }

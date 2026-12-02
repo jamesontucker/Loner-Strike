@@ -108,7 +108,7 @@ pub fn used_textures(doc: &MapDocument) -> BTreeSet<String> {
 /// (WADs are found in the project's folder, then the game's folders).
 pub fn build(project: &Path, hl: &Path, czero: bool, name: &str) -> Result<Source, String> {
     if !project.extension().is_some_and(|e| e.eq_ignore_ascii_case("lsmap")) {
-        return Err(crate::i18n::Msg::new("tools.mapsource.theEditableSourceHasTo", "The editable source has to be a Loner-Strike map project (.lsmap).").en().into());
+        return Err(crate::i18n::Msg::new("tools.mapsource.editableSourceLonerStrike", "The editable source has to be a Loner-Strike map project (.lsmap).").en().into());
     }
     let len = std::fs::metadata(project).map_err(|_| crate::i18n::Msg::new("tools.mapsource.theMapsProjectFileIsnt", "The map's project file isn't there any more. Pick it again.").en())?.len();
     if len > MAX_PROJECT {
@@ -116,7 +116,7 @@ pub fn build(project: &Path, hl: &Path, czero: bool, name: &str) -> Result<Sourc
     }
     let (mut doc, is_project) = super::editor::load_file(project)?;
     if !is_project {
-        return Err(crate::i18n::Msg::new("tools.mapsource.theEditableSourceHasTo", "The editable source has to be a Loner-Strike map project (.lsmap).").en().into());
+        return Err(crate::i18n::Msg::new("tools.mapsource.editableSourceLonerStrike", "The editable source has to be a Loner-Strike map project (.lsmap).").en().into());
     }
     let remix_of = doc.editor.remix_of.clone();
     // the textures: the game's own WADs (by name) are left to the player's game; every other
@@ -141,7 +141,7 @@ pub fn build(project: &Path, hl: &Path, czero: bool, name: &str) -> Result<Sourc
             Some(rec) => {
                 size += rec.len() as u64;
                 if size > MAX_SOURCE_WAD {
-                    return Err(crate::i18n::Msg::new("tools.mapsource.theMapsOwnTexturesAre", "The map's own textures are over 64 MB together, too big to share as source.").en().into());
+                    return Err(crate::i18n::Msg::new("tools.mapsource.mapsOwnTexturesOver", "The map's own textures are over 64 MB together, too big to share as source.").en().into());
                 }
                 lumps.push(wadwrite::Lump { name: t.clone(), kind: wadwrite::TYPE_MIPTEX, data: rec });
                 textures.push(t);
@@ -226,7 +226,7 @@ pub fn read_package(src: &Path) -> Result<(MapDocument, Option<(String, Vec<u8>)
         }
     }
     let Some(project) = project else { return refuse("it has no project (.lsmap).") };
-    let text = std::fs::read_to_string(&project).map_err(|_| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant2", "This map's editable source can't be used: its project isn't text.").en())?;
+    let text = std::fs::read_to_string(&project).map_err(|_| crate::i18n::Msg::new("tools.mapsource.mapsEditableSourceCant", "This map's editable source can't be used: its project isn't text.").en())?;
     let mut doc = MapDocument::from_json(&text).map_err(|e| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant", "This map's editable source can't be used: {{reason}}").arg("reason", &e).en())?;
     // (nothing from the package may point outside: no FGD path, no WAD folder, no UNC share)
     sanitize(&mut doc);
@@ -237,7 +237,7 @@ pub fn read_package(src: &Path) -> Result<(MapDocument, Option<(String, Vec<u8>)
         None => None,
         Some((name, p)) => {
             let bytes = std::fs::read(&p).map_err(|e| e.to_string())?;
-            let lumps = wadwrite::read_lumps(&bytes).map_err(|_| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant3", "This map's editable source can't be used: its texture file is damaged.").en())?;
+            let lumps = wadwrite::read_lumps(&bytes).map_err(|_| crate::i18n::Msg::new("tools.mapsource.mapsEditableSourceCantUsed", "This map's editable source can't be used: its texture file is damaged.").en())?;
             if lumps.iter().any(|l| l.kind != wadwrite::TYPE_MIPTEX) {
                 return refuse("its texture file holds something other than textures.");
             }
@@ -275,7 +275,7 @@ pub fn save_remix(dir: &Path, name: &str, mut doc: MapDocument, wad: Option<(Str
     std::fs::create_dir(&own).map_err(|e| crate::i18n::Msg::new("tools.mapsource.couldntMakeTheRemixFolder", "Couldn't make the remix folder ({{reason}}).").arg("reason", &e).en())?;
     if let Some((wad_name, bytes)) = wad {
         if !safe_file_name(&wad_name) {
-            return Err(crate::i18n::Msg::new("tools.mapsource.theMapsTextureFileHas", "The map's texture file has a name that can't be used.").en().into());
+            return Err(crate::i18n::Msg::new("tools.mapsource.mapsTextureFileName", "The map's texture file has a name that can't be used.").en().into());
         }
         std::fs::write(own.join(&wad_name), &bytes).map_err(|e| crate::i18n::Msg::new("tools.mapsource.couldntSaveTheRemixsTextures", "Couldn't save the remix's textures ({{reason}}).").arg("reason", &e).en())?;
     }

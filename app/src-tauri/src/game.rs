@@ -186,7 +186,7 @@ impl Game {
         // a dedicated server on the game's port isn't the game: don't knock with the wrong password
         if !self.dedicated {
             if let Some(name) = crate::servers::running_on(self.port) {
-                return json!({"online": false, "reason": crate::i18n::Msg::new("game.theServerIsUsingYour", "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.").arg("name", &name).arg("port", &self.port).en()});
+                return json!({"online": false, "reason": crate::i18n::Msg::new("game.serverUsingGamesPort", "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.").arg("name", &name).arg("port", &self.port).en()});
             }
         }
         // on another machine the plugin writes status.json there: it comes back with the

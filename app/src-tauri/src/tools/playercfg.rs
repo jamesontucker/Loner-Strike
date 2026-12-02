@@ -476,7 +476,7 @@ fn game_dir(hl: &Path, game: &str) -> Result<(&'static str, PathBuf), String> {
         .map(|&(g, label)| (label, hl.join(g)))
         .filter(|(_, d)| d.is_dir())
         .map(|(label, d)| (label, d))
-        .ok_or_else(|| crate::i18n::Msg::new("tools.playercfg.thatGameIsntOnThis", "That game isn't on this computer.").en())
+        .ok_or_else(|| crate::i18n::Msg::new("tools.playercfg.gameNotHere", "That game isn't on this computer.").en())
 }
 
 /// Writes userconfig.cfg (the old one backed up first when `backup`).
@@ -485,9 +485,9 @@ fn put(app: &Path, game: &str, dir: &Path, text: &str, backup: bool) -> Result<(
     crate::safety::before("Crosshair & config", if backup { "Saved userconfig.cfg" } else { "Changed userconfig.cfg" }, &target);
     if backup && target.is_file() {
         let b = backup_dir(app);
-        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.playercfg.couldntKeepACopyOf", "Couldn't keep a copy of your old {{file}}: {{reason}}").arg("file", &FILE).arg("reason", &e).en())?;
+        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.playercfg.couldntKeepCopyOld", "Couldn't keep a copy of your old {{file}}: {{reason}}").arg("file", &FILE).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-        std::fs::copy(&target, b.join(format!("{game}-{ms:015}.cfg"))).map_err(|e| crate::i18n::Msg::new("tools.playercfg.couldntKeepACopyOf", "Couldn't keep a copy of your old {{file}}: {{reason}}").arg("file", &FILE).arg("reason", &e).en())?;
+        std::fs::copy(&target, b.join(format!("{game}-{ms:015}.cfg"))).map_err(|e| crate::i18n::Msg::new("tools.playercfg.couldntKeepCopyOld", "Couldn't keep a copy of your old {{file}}: {{reason}}").arg("file", &FILE).arg("reason", &e).en())?;
         for old in backups(app, game).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
@@ -570,19 +570,19 @@ pub fn remove(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
     if text != old {
         put(app, game, &dir, &text, true)?;
     }
-    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.playercfg.tookTheBuildersSettingsOut", "Took the builder's settings out of {{label}}'s {{file}}. Restart the game to go back to its own.").arg("label", &label).arg("file", &FILE).en(), "status": game_status(app, game, label, &dir)}))
+    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.playercfg.tookBuildersSettingsRestart", "Took the builder's settings out of {{label}}'s {{file}}. Restart the game to go back to its own.").arg("label", &label).arg("file", &FILE).en(), "status": game_status(app, game, label, &dir)}))
 }
 
 /// Puts the newest kept copy back (and forgets it, so again goes one further back).
 pub fn restore(hl: &Path, app: &Path, game: &str) -> Result<Value, String> {
     let (label, dir) = game_dir(hl, game)?;
     let Some(newest) = backups(app, game).into_iter().next() else {
-        return Err(crate::i18n::Msg::new("tools.playercfg.theresNoEarlierKeptFor", "There's no earlier {{file}} kept for {{label}}.").arg("file", &FILE).arg("label", &label).en());
+        return Err(crate::i18n::Msg::new("tools.playercfg.noEarlierKept", "There's no earlier {{file}} kept for {{label}}.").arg("file", &FILE).arg("label", &label).en());
     };
     let text = crate::sys::read_latin1(&newest).map_err(|e| crate::i18n::Msg::new("tools.people.couldntReadTheKeptCopy", "Couldn't read the kept copy: {{reason}}").arg("reason", &e).en())?;
     put(app, game, &dir, &text, false)?;
     let _ = std::fs::remove_file(&newest);
-    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.playercfg.yourPreviousIsBackFor", "Your previous {{file}} is back for {{label}}.").arg("file", &FILE).arg("label", &label).en(), "status": game_status(app, game, label, &dir)}))
+    Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.playercfg.previousBack", "Your previous {{file}} is back for {{label}}.").arg("file", &FILE).arg("label", &label).en(), "status": game_status(app, game, label, &dir)}))
 }
 
 // ---- routes ----------------------------------------------------------------------------
@@ -605,7 +605,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 fn folders(st: &Shared) -> Result<(PathBuf, PathBuf), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err(crate::i18n::Msg::new("tools.playercfg.yourOwnGameIsntOn", "Your own game isn't on this computer.").en().into());
+        return Err(crate::i18n::Msg::new("tools.playercfg.ownGameIsntComputer", "Your own game isn't on this computer.").en().into());
     }
     Ok((g.hl.clone(), g.app.clone()))
 }

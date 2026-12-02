@@ -33,7 +33,7 @@ pub fn load_catalog(res: &Path) -> Result<Vec<Value>, String> {
     names.sort();
     for name in names {
         let t = std::fs::read_to_string(parts.join(&name)).map_err(|e| crate::i18n::Msg::new("setup.components.couldntReadTheCatalog", "Couldn't read the catalog ({{name}}: {{reason}}).").arg("name", &name).arg("reason", &e).en())?;
-        let part: Value = serde_json::from_str(&t).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesCatalogIsDamaged2", "Loner-Strike's catalog is damaged ({{name}}: {{reason}}).").arg("name", &name).arg("reason", &e).en())?;
+        let part: Value = serde_json::from_str(&t).map_err(|e| crate::i18n::Msg::new("setup.components.lonerStrikesCatalogDamaged", "Loner-Strike's catalog is damaged ({{name}}: {{reason}}).").arg("name", &name).arg("reason", &e).en())?;
         match comps.iter().position(|c| c["id"] == part["id"]) {
             Some(i) => comps[i] = part,
             None => comps.push(part),

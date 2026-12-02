@@ -706,7 +706,7 @@ fn import_new_model(game_dir: &Path, folder_name: &str, app: &Path, src: &Path, 
     let dest = new_model_dest(&file, m);
     let (target, rel, exists) = content::resolve(game_dir, &dest);
     if exists {
-        return Err(crate::i18n::Msg::new("tools.assets.theGameAlreadyHas", "The game already has {{path}}.").arg("path", &rel).en());
+        return Err(crate::i18n::Msg::new("tools.assets.gameAlready", "The game already has {{path}}.").arg("path", &rel).en());
     }
     let mut copies = vec![(src.to_path_buf(), target.clone(), rel.clone())];
     // its textures file, when they're apart (fooT.mdl next to foo.mdl)
@@ -742,7 +742,7 @@ fn remove_imported(game: &Game, folder_name: &str, rel: &str) -> Result<(), Stri
     let mut list = imported(&game.app);
     let key = format!("{folder_name}/{}", rel.to_lowercase());
     if !list.contains(&key) {
-        return Err(crate::i18n::Msg::new("tools.assets.onlyModelsAddedHereCan", "Only models added here can be removed here. Others are removed in Get more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assets.modelsAddedHereRemoved", "Only models added here can be removed here. Others are removed in Get more.").en().into());
     }
     let base = folder(&game.hl, folder_name).map_err(|f| f.msg)?;
     // the model and its textures file
@@ -752,7 +752,7 @@ fn remove_imported(game: &Game, folder_name: &str, rel: &str) -> Result<(), Stri
         let r = &k[folder_name.len() + 1..];
         if let Ok(p) = inside(&base, r) {
             crate::safety::before("Textures & models", &format!("Removed {r}"), &p);
-            std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntRemoveIt", "Couldn't remove it: {{reason}}").arg("reason", &e).en())?;
+            std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntRemoveWhy", "Couldn't remove it: {{reason}}").arg("reason", &e).en())?;
             // an emptied player folder goes too
             if let Some(d) = p.parent().filter(|d| d.parent().is_some_and(|pp| pp.file_name().is_some_and(|n| n.eq_ignore_ascii_case("player")))) {
                 let _ = std::fs::remove_dir(d);
@@ -1036,7 +1036,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Expo
                     return Ok(json!({"cancelled": true}));
                 };
                 let dest = dest.into_path().map_err(|e| e.to_string())?;
-                std::fs::write(&dest, png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveIt", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
+                std::fs::write(&dest, png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
                 Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{count}}.").arg("count", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
             })
             .await
@@ -1182,7 +1182,7 @@ fn add_own_file(g: &Game, path: &Path, ext: &str) -> Done<Value> {
         let section = match plan.first() {
             Some((_, d)) if d.to_lowercase().starts_with("models/player/") => "players",
             Some(_) => "skins",
-            None => return Err(crate::i18n::Msg::new("tools.assets.theGameHasMoreThan", "The game has more than one {{file}}, so the app can't tell which one to replace.").arg("file", &file).en().into()),
+            None => return Err(crate::i18n::Msg::new("tools.assets.gameMoreOneApp", "The game has more than one {{file}}, so the app can't tell which one to replace.").arg("file", &file).en().into()),
         };
         let job = g.store.start_local_install(section, path).map_err(|e| e.message())?;
         return Ok(json!({"ok": true, "job": job, "message": crate::i18n::Msg::new("tools.assets.addingTheGamesOwnFile", "Adding {{file}}. The game's own file is kept and comes back if you remove it in Get more.").arg("file", &file).en()}));

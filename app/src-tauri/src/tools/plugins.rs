@@ -294,7 +294,7 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let want = shipped_copy(f, name).ok_or("Loner-Strike doesn't ship a version of this file to go back to.")?;
     let path = file_path(g, f, name)?;
     if !path.is_file() {
-        return Err(crate::i18n::Msg::new("tools.plugins.thatFileIsntInYour", "That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.").en().into());
+        return Err(crate::i18n::Msg::new("tools.plugins.fileIsntGameNothing", "That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.").en().into());
     }
     crate::safety::before("Plugin Studio", &format!("Reset {name} to Loner-Strike's version"), &path);
     write_quiet(&path, &want)?;
@@ -371,7 +371,7 @@ pub fn include_files(g: &Game) -> Vec<(String, PathBuf, u64, u64)> {
 /// only if it's one of the include files found (so a name never becomes a path of its own).
 fn file_path(g: &Game, f: Folder, name: &str) -> Result<PathBuf, String> {
     match f {
-        Folder::Include => include_files(g).into_iter().find(|(n, ..)| n == name).map(|(_, p, ..)| p).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.thatIncludeFileIsntThere", "That include file isn't there.").en()),
+        Folder::Include => include_files(g).into_iter().find(|(n, ..)| n == name).map(|(_, p, ..)| p).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.includeFileIsnt", "That include file isn't there.").en()),
         _ => resolve(&folder_dir(g, f), name),
     }
 }
@@ -453,7 +453,7 @@ pub fn read(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let mut v = match path.filter(|p| p.is_file()) {
         None => match APP_INCS.iter().find(|(inc, _)| f == Folder::Include && *inc == name) {
             Some((_, text)) => json!({"name": name, "folder": f.id(), "text": text, "encoding": "utf8"}),
-            None => return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into()),
+            None => return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into()),
         },
         Some(path) => {
             // [Caps] size checked before reading
@@ -480,7 +480,7 @@ fn write_quiet(path: &Path, bytes: &[u8]) -> Result<(), String> {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntMakeTheFolder", "Couldn't make the folder ({{reason}}).").arg("reason", &e).en())?;
     }
     let part = path.with_file_name(format!("{}.part", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
-    std::fs::write(&part, bytes).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(&part, bytes).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     std::fs::rename(&part, path).map_err(|e| {
         let _ = std::fs::remove_file(&part);
         format!("Couldn't save it ({e}).")
@@ -550,10 +550,10 @@ pub fn own_includes(dir: &Path, text: &str) -> Vec<String> {
 pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
     let src = resolve(dir, name)?;
     if !src.is_file() {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     let bytes = crate::caps::read_file(&src, "file", MAX_SOURCE as u64)?;
-    std::fs::write(dest, &bytes).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntSaveItThere", "Couldn't save it there ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(dest, &bytes).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntSaveWhy", "Couldn't save it there ({{reason}}).").arg("reason", &e).en())?;
     let mut saved = vec![dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()];
     let mut kept = Vec::new();
     let to = dest.parent().unwrap_or(Path::new("."));
@@ -564,7 +564,7 @@ pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
             kept.push(inc);
             continue;
         }
-        std::fs::write(&d, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntSaveThere", "Couldn't save {{inc}} there ({{reason}}).").arg("inc", &inc).arg("reason", &e).en())?;
+        std::fs::write(&d, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.includeNotSaved", "Couldn't save {{inc}} there ({{reason}}).").arg("inc", &inc).arg("reason", &e).en())?;
         saved.push(inc);
     }
     let msg = if kept.is_empty() { format!("Saved {}.", saved.join(", ")) } else { format!("Saved {}. Left {} as it was there (a different file of that name).", saved.join(", "), kept.join(", ")) };
@@ -638,7 +638,7 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
             }
         }
         if dir.join(&to).exists() || plan.iter().any(|(_, n)| n.eq_ignore_ascii_case(&to)) {
-            return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled2", "There's already a file called {{file}} in My plugins.").arg("file", &to).en());
+            return Err(crate::i18n::Msg::new("tools.plugins.alreadyFileCalledMy", "There's already a file called {{file}} in My plugins.").arg("file", &to).en());
         }
         plan.push((p.clone(), to));
     }
@@ -669,7 +669,7 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
 pub fn reveal(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     let path = resolve(&folder_dir(g, f), name)?;
     if !path.is_file() {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     #[cfg(target_os = "macos")]
     let r = std::process::Command::new("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
@@ -686,29 +686,29 @@ pub fn delete(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     }
     let path = resolve(&folder_dir(g, f), name)?;
     if !path.is_file() {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     keep_mine(g);
     crate::safety::before("Plugin Studio", &format!("Deleted {name}"), &path);
-    std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("hltv.couldntDeleteIt2", "Couldn't delete it ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("hltv.couldntDeleteWhy", "Couldn't delete it ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"ok": true}))
 }
 
 /// Renames a file in My plugins (the only folder the Studio renames in).
 pub fn rename(g: &Game, f: Folder, from: &str, to: &str) -> Result<Value, String> {
     if f != Folder::Mine {
-        return Err(crate::i18n::Msg::new("tools.plugins.onlyFilesInMyPlugins2", "Only files in My plugins can be renamed here.").en().into());
+        return Err(crate::i18n::Msg::new("tools.plugins.filesMyPluginsRenamed", "Only files in My plugins can be renamed here.").en().into());
     }
     let dir = folder_dir(g, f);
     let (src, dest) = (resolve(&dir, from)?, resolve(&dir, to)?);
     if !src.is_file() {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thatFileIsntThereAny", "That file isn't there any more.").en().into());
+        return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     if from.rsplit('.').next().map(str::to_ascii_lowercase) != to.rsplit('.').next().map(str::to_ascii_lowercase) {
         return Err(crate::i18n::Msg::new("tools.plugins.keepTheSameEndingSma", "Keep the same ending (.sma or .inc).").en().into());
     }
     if dest.exists() && !from.eq_ignore_ascii_case(to) {
-        return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled3", "There's already a file called {{file}}. Pick another name.").arg("file", &to).en());
+        return Err(crate::i18n::Msg::new("tools.plugins.alreadyFileCalledPick", "There's already a file called {{file}}. Pick another name.").arg("file", &to).en());
     }
     keep_mine(g);
     let bytes = crate::caps::read_file(&src, "file", MAX_SOURCE as u64 * 4)?; // [Caps]
@@ -810,7 +810,7 @@ impl Compiled {
         let message = if self.ok {
             if warnings == 0 { "Compiled with no problems.".to_string() } else { crate::i18n::Msg::plural("tools.plugins.compiledWarnings", "Compiled, with {{count}} warning.", "Compiled, with {{count}} warnings.").count(warnings).en() }
         } else if errors > 0 {
-            crate::i18n::Msg::plural("tools.plugins.didnTCompileErrorsFix", "It didn't compile: {{count}} error to fix.", "It didn't compile: {{count}} errors to fix.").count(errors).en()
+            crate::i18n::Msg::plural("tools.plugins.didntCompileErrorsFix", "It didn't compile: {{count}} error to fix.", "It didn't compile: {{count}} errors to fix.").count(errors).en()
         } else {
             format!("It didn't compile. {}", diag::summary(&self.output))
         };
@@ -943,7 +943,7 @@ pub fn install_trial(g: &Game, name: &str, amxx: &Path) -> Result<(), String> {
     let stem = stem(name).to_string();
     let am = amxx_dir(g);
     if !am.join("configs").is_dir() {
-        return Err(crate::i18n::Msg::new("tools.plugins.amxModXIsntInstalled2", "AMX Mod X isn't installed in your game yet. Install the basics (Mods page) first.").en().into());
+        return Err(crate::i18n::Msg::new("tools.plugins.amxModXIsnt", "AMX Mod X isn't installed in your game yet. Install the basics (Mods page) first.").en().into());
     }
     trial_allowed(g, &stem)?;
     let mut names = trying(g);
@@ -969,7 +969,7 @@ pub fn trial_allowed(g: &Game, stem: &str) -> Result<(), String> {
         return Err(format!("{stem} is {whose}, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."));
     }
     if dest.exists() && !trying(g).iter().any(|n| n.eq_ignore_ascii_case(stem)) {
-        return Err(crate::i18n::Msg::new("tools.plugins.yourGameAlreadyHasA", "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("name", &stem).en());
+        return Err(crate::i18n::Msg::new("tools.plugins.gameAlreadyPluginCalled", "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("name", &stem).en());
     }
     Ok(())
 }
@@ -1128,7 +1128,7 @@ struct FileQ {
 }
 
 fn folder_of(s: &str) -> Result<Folder, String> {
-    Folder::parse(s).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.thatFolderIsntOneThe", "That folder isn't one the Plugin Studio uses.").en())
+    Folder::parse(s).ok_or_else(|| crate::i18n::Msg::new("tools.plugins.folderIsntOnePlugin", "That folder isn't one the Plugin Studio uses.").en())
 }
 
 async fn api_read(State(st): State<Shared>, Query(q): Query<FileQ>) -> Response {

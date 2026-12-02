@@ -266,12 +266,12 @@ pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<
     if map.len() > MAX_PREFAB_MAP {
         return Err(crate::i18n::Msg::new("editor.prefab.thatPrefabIsTooBig", "That prefab is too big (over 8 MB).").en().into());
     }
-    let mut frag = mapfile::read_map(map).map_err(|e| crate::i18n::Msg::new("editor.prefab.thatPrefabsMapCouldntBe", "That prefab's .map couldn't be read: {{reason}}").arg("reason", &e).en())?;
+    let mut frag = mapfile::read_map(map).map_err(|e| crate::i18n::Msg::new("editor.prefab.prefabsMapCouldntRead", "That prefab's .map couldn't be read: {{reason}}").arg("reason", &e).en())?;
     if frag.brushes.is_empty() && frag.entities.is_empty() {
         return Err(crate::i18n::Msg::new("editor.history.thatPrefabIsEmpty", "That prefab is empty.").en().into());
     }
     if frag.brushes.len() > 50_000 || frag.entities.len() > 10_000 {
-        return Err(crate::i18n::Msg::new("editor.prefab.thatPrefabIsTooBig2", "That prefab is too big.").en().into());
+        return Err(crate::i18n::Msg::new("editor.prefab.prefabTooBig", "That prefab is too big.").en().into());
     }
     // groups don't come along: placing makes one group of the lot
     frag.groups.clear();
@@ -283,7 +283,7 @@ pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<
     }
     let meta = match json {
         Some(j) => {
-            let m: PrefabMeta = serde_json::from_str(j).map_err(|e| crate::i18n::Msg::new("editor.prefab.thatPrefabsDetailsCouldntBe", "That prefab's details couldn't be read: {{reason}}").arg("reason", &e).en())?;
+            let m: PrefabMeta = serde_json::from_str(j).map_err(|e| crate::i18n::Msg::new("editor.prefab.prefabsDetailsCouldntRead", "That prefab's details couldn't be read: {{reason}}").arg("reason", &e).en())?;
             if m.format > PREFAB_FORMAT {
                 return Err(crate::compat::newer("prefab", Some(&m.saved_by)));
             }

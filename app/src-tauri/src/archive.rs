@@ -30,7 +30,7 @@ pub fn bomb_check(entries: usize, unpacked: u64, packed: u64) -> Result<(), Stri
         return Err(too_many(entries, MAX_ENTRIES));
     }
     if unpacked > RATIO_FROM && unpacked / packed.max(1) > MAX_RATIO {
-        return Err(crate::i18n::Msg::new("archive.thatDownloadUnpacksToFrom", "That download unpacks to {{unpacked}} from a {{packed}} file — far more than real game content packs to, so it wasn't unpacked.").arg("unpacked", &(crate::caps::size(unpacked))).arg("packed", &(crate::caps::size(packed))).en());
+        return Err(crate::i18n::Msg::new("archive.downloadUnpacksFileFar", "That download unpacks to {{unpacked}} from a {{packed}} file — far more than real game content packs to, so it wasn't unpacked.").arg("unpacked", &(crate::caps::size(unpacked))).arg("packed", &(crate::caps::size(packed))).en());
     }
     Ok(())
 }
@@ -489,7 +489,7 @@ fn tree_has_marker(dest: &Path) -> bool {
 fn not_a_zip_package(dest: &Path) -> Result<(), String> {
     if tree_has_marker(dest) {
         clear_dir(dest);
-        return Err(crate::i18n::Msg::new("archive.lonerStrikePackagesComeAs", "Loner-Strike packages come as .zip files; this one isn't, so it wasn't installed.").en().into());
+        return Err(crate::i18n::Msg::new("archive.lonerStrikePackagesCome", "Loner-Strike packages come as .zip files; this one isn't, so it wasn't installed.").en().into());
     }
     Ok(())
 }
@@ -645,7 +645,7 @@ pub fn extract_strict(archive: &Path, dest: &Path, budget: u64) -> Result<(), St
         true => Ok(()),
         false => {
             clear_dir(dest);
-            Err(crate::i18n::Msg::new("archive.lonerStrikeCreationsComeAs", "Loner-Strike creations come as .zip files; this one isn't, so it wasn't installed.").en().into())
+            Err(crate::i18n::Msg::new("archive.lonerStrikeCreationsCome", "Loner-Strike creations come as .zip files; this one isn't, so it wasn't installed.").en().into())
         }
     }
 }
@@ -703,27 +703,27 @@ fn extract_zip_with(archive: &Path, dest: &Path, budget: u64, strict_always: boo
             _ => false,
         });
         if let Some(why) = name_check(stored, renamed, m.name_raw(), &m.name().map(|n| n.to_string()).unwrap_or_default()) {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile2", "This download has a file whose name doesn't add up ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
+            return Err(crate::i18n::Msg::new("archive.downloadFileWhoseName", "This download has a file whose name doesn't add up ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
         }
         let Some(rel) = m.enclosed_name() else {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
+            return Err(crate::i18n::Msg::new("archive.downloadFilePointsOutside", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
         };
         let target = dest.join(&rel);
         if !target.starts_with(dest) || target == dest {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
+            return Err(crate::i18n::Msg::new("archive.downloadFilePointsOutside", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
         }
         let rel_s = rel.to_string_lossy().replace('\\', "/");
         if let Some(why) = rel_s.split('/').find_map(alias_part) {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile4", "This download has a file named so it could land somewhere else ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
+            return Err(crate::i18n::Msg::new("archive.downloadFileNamedCould", "This download has a file named so it could land somewhere else ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
         }
         if !seen.insert(rel_s.to_lowercase()) {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasTwoFiles2", "This download has two files that unpack as {{path}}, so it wasn't installed.").arg("path", &rel_s.to_lowercase()).en());
+            return Err(crate::i18n::Msg::new("archive.downloadTwoFilesUnpack", "This download has two files that unpack as {{path}}, so it wasn't installed.").arg("path", &rel_s.to_lowercase()).en());
         }
         if let Some(d) = target.parent() {
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
         // (each file new: nothing can write over one unpacked before it, or one already there)
-        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.thisDownloadHasTwoFiles3", "This download has two files that unpack as {{file}}, so it wasn't installed.").arg("file", &shown).en())?;
+        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.downloadTwoFilesUnpackWasnt", "This download has two files that unpack as {{file}}, so it wasn't installed.").arg("file", &shown).en())?;
         loop {
             let n = match m.read(&mut buf) {
                 Ok(0) => break,

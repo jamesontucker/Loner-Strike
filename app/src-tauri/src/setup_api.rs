@@ -125,7 +125,7 @@ async fn install(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> Re
         // a server on this computer that's running has its files open (Windows won't
         // let them be replaced, and a server shouldn't change under its players anyway)
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err(crate::i18n::Msg::new("setupApi.stopTheServerFirstThen", "Stop the server first, then try again.").en().into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         let plan = setup::plan_install(install, &list(&req["games"]), &list(&req["components"]), &res, req["repair"].as_bool() == Some(true))?;
         let held = held_server(&plan, &res);
@@ -155,7 +155,7 @@ async fn use_our_brain(State(st): State<Shared>, headers: HeaderMap, raw: Bytes)
             return Err(CLOSE_GAME.into());
         }
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err(crate::i18n::Msg::new("setupApi.stopTheServerFirstThen", "Stop the server first, then try again.").en().into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         setup::use_our_brain(&install, &res, req["game"].as_str().unwrap_or(""))
     })
@@ -199,7 +199,7 @@ async fn uninstall(State(st): State<Shared>, headers: HeaderMap, raw: Bytes) -> 
         // a server on this computer that's running has its files open (Windows won't
         // let them be replaced, and a server shouldn't change under its players anyway)
         if install.dedicated && crate::servers::running_at(&install.hl) {
-            return Err(crate::i18n::Msg::new("setupApi.stopTheServerFirstThen", "Stop the server first, then try again.").en().into());
+            return Err(crate::i18n::Msg::new("setupApi.stopServerFirstTry", "Stop the server first, then try again.").en().into());
         }
         let comps = req.get("components").filter(|c| c.is_array()).map(list);
         let plan = setup::plan_uninstall(install, &list(&req["games"]), comps, &res)?;

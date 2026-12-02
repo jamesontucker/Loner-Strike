@@ -149,7 +149,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
         Ok(listing(&g.data, &g.dir))
     })
     .await
-    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("modevote.couldntSaveTheList2", "Couldn't save the list.").en().into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("modevote.couldntSaveList", "Couldn't save the list.").en().into()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => bad(e),
