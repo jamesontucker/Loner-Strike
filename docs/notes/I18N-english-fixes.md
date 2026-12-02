@@ -1,0 +1,21 @@
+# English issues reported by translators
+- players.ban1h / banForever are fragments inserted into sentences (zh) -> whole sentences.
+- getMore: both mapsDeleted and mapsDeleted_one/_other exist (stale key?).
+- mods.whatAll "Loner-Strike from {{where}}" reads oddly inside "Removed {{what}}".
+- play.notSetUp.or / stillNotOpen are split sentences.
+- Rules/mode setting labels (Fixed, Fill server, Bots can be rude, Spawn protection, Bots answer you, Welcome screen...) aren't in any catalog: they come from backend/config data -> need translation keyed by cvar/id (overlay like studio nodes).
+  -> source: gamemodes.sma settings table (names + "|" value labels), in game as GMS_<CVAR> / GMS_<CVAR>_V in loner_en.txt. App's Rules page shows backend English. Fix: script generates app/ui/src/locales/<lang>/modeSettings.json from loner_<amxx>.txt GMS_* (single source: the game dictionary), UI translates by cvar with English fallback.
+- match:switchAskPlayers_one has no {{count}} (breaks languages where "one" covers 21, 31...): add {{count}} or use a non-count wording.
+- docs/i18n-context/common.md: common:enter is the Enter key's tooltip (note it).
+- getMore:section.sprites.one ("Effects & sprite") / section.gui.one ("HUD & menu") read oddly.
+- common:enter unused?
+- Mods.tsx:126 and Sounds.tsx:253 hard-code "this server"/"your game" as {{where}} values -> separate keys per case.
+- common context note says keep "Get more" English, but it's a sidebar label -> fix the note (translate it).
+- Bot command / voice examples: note that bots understand English commands only (context note).
+- UK spellings slipped past check: "practising" (rules:info.bot_walk), "tick"/"unticked" (backup:pluginCodeNote) -> practicing, check/unchecked; add to us-english-check WORDS.
+- mods:doneRemovedNext "Removed X. It loads on the next map." -> "The change takes effect on the next map."-style.
+- sounds:addedTracks_one says "They play" for one track.
+- friends:lanOnly quotes Who can join options from another namespace (sharing?) -> context note cross-reference.
+- misc.job.minutesLeft uses {{count}} without plural forms.
+- misc.welcome repeats style/placeholder as styles/fields (duplicate keys?).
+- common:charsLeft "{{count}} left" has no noun.
