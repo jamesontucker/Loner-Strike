@@ -68,19 +68,23 @@ CHANGELOG); `strip X content` overlaps at 390 are the sticky top bar over scroll
 
 ## Needs a change elsewhere
 
-Code, not CSS or translations (found with a scan of en-XA for text that didn't get the pseudo
-accents; the rest of that scan was game data: mode names, add-on names, map names, chat phrases):
+Done 2026-12-02 (all 9 languages translated for the new keys):
 
-- `app/ui/src/views/Players.tsx`: hardcoded English: team headers "Terrorists",
-  "Counter-Terrorists", "Spectators" (line 55) and the Show filter "Everyone", "People", "Bots"
-  (line 292; `players:everyone` already exists).
-- `app/ui/src/views/Community.tsx` lines 382-387: the phone layout's stat labels come from
-  `data-label="Kills"`, "Deaths", "HS", "Acc.", "Played" (shown via CSS `attr()`), English in every
-  language. Also `.cm-name` truncates long names with an ellipsis but has no `title`.
-- `app/ui/src/views/Maps.tsx` lines 424-425: the map sheet's "Favorite" and "Hide" buttons.
-- `app/ui/src/views/GetMore.tsx` line 486: `KIND_NAMES` "Sprays", "Effects", "Sounds", "Textures".
-- Dates and times not in the language's format: Admins "Admin bis Jan 1, 2027" (de), Stats
-  "Zaktualizowano 01:46 PM" (pl, 12-hour clock).
-- `PBR_Deathmatch` (Paintball respawn: Elimination / Respawn after 3s) is in gamemodes.sma but
-  not in modeSettings.json, so it shows in English everywhere: add it to the game's lang file the
-  modeSettings namespace is made from.
+- `Players.tsx`: team headers from `players:teamName.*` (the glossary's team names), the Show
+  filter from `players:everyone`, `players:whoPeople`, `players:whoBots`.
+- `Community.tsx`: the phone stat labels use `moderation:statsTab.*` (the desktop column keys);
+  `.cm-name` has a `title` with the full name.
+- `Maps.tsx`: the map sheet's buttons use `maps:addToFavorites` (English now reads "Add to
+  favorites", matching "Remove from favorites" and the star's tooltip) and the new `maps:hide`.
+- `GetMore.tsx` `KIND_NAMES`: Sprays, Sounds, Textures reuse getMore keys, Effects is the new
+  `getMore:effects`.
+- Dates and times: every `toLocaleDateString/TimeString/String` in app pages (Admins, Players,
+  Stats, Backup, HLTV, Share control, Agent settings) goes through `fmtDate`/`fmtNumber` with the
+  app's language. Still left in `views/tools/**` (Tools QA owns it): Replay, studio/VersionHistory,
+  health/HealthCheck, editor/MapEditor, editor/ProjectPanel, editor/BudgetPanel ("en-US"),
+  community/Publish, community/communityApi, spray/StartFrom, common/History, demos/Demos,
+  plugins/Help, assets/Models.
+- `PBR_Deathmatch`: its GMS_* lines were already in every game file and modeSettings.json; the
+  Rules page looked the cvar up as the game sends it (mixed case) while the catalog is lowercase.
+  `Settings.tsx` now lowercases the cvar. It was the only mixed-case cvar; no other setting of
+  gamemodes.sma's table lacks GMS_* keys.

@@ -80,11 +80,13 @@ servers, app pages).
 
 ## Needs a change elsewhere
 
-- styles.css / app shell (app-pages QA): `.strip-meta` in the top strip ("Classic · 8/16 players
-  (6 bots) · 10:00 left") is cut with an ellipsis and no title at 1024 and 390 in every language;
-  at 1024 in ru and en-XA the scoreboard box also covers the end of the map name (DE_DUST2).
-- styles.css / app shell: `.where-text` (the "Server: <name>" bar) is cut without a title at 390
-  in every language.
-- styles.css: the servers.css rules for `.control-route`, `.console-tools` and `.hltv-demos` style
-  components whose base rules live in styles.css; they load with the server page (the only place
-  those components appear). Move them next to their base rules when styles.css is free.
+Done 2026-12-02:
+
+- `.strip-meta` has a `title` with the whole line (mode, players, bots, time left, next map);
+  the idle strip's reason and the uptime too. At 1024 the map column is now at least as wide as
+  the map name (the line under it trims instead of widening it) and the uptime gives way with an
+  ellipsis, so the scoreboard no longer covers DE_DUST2 in ru/en-XA. English at 1024 and 1440 is
+  laid out as before; on phones the score stays beside the map as before.
+- `.where-text` has a `title` with its full text (server name and shared role, your game).
+- The servers.css rules for `.control-route`, `.console-tools` and `.hltv-demos` moved next to
+  their base rules in styles.css.
