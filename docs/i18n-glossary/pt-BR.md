@@ -328,7 +328,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | Make it mine | Tornar meu | |
 | Details (panel) | Detalhes | "Detalhes · Modo" |
 | debugger / debugging | debugger / debug | "Parar o debug" |
-| Quick add: X | Adição rápida: X | node names stay English |
+| Quick add: X | Adição rápida: X | X = the node's title as in studio/nodes.json ("Adição rápida: Ramificação") |
 | canvas | canvas | |
 | History & restore / version | Histórico e restauração / versão | Loner-Strike's default = padrão do Loner-Strike |
 | focus mode | modo foco | |

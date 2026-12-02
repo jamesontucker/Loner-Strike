@@ -389,7 +389,7 @@
     "usedByNodes_one": "Izmanto {{count}} mezgls.",
     "usedByNodes_other": "Izmanto {{count}} mezgli.",
     "startsAt00": "Sākas ar 0 0 0",
-    "drag": "Velc to no kreisās puses uz audekla, lai iegūtu Make; Break, „Iestatīt lauku” un tās masīvi ir mezglu meklēšanā.",
+    "drag": "Velc to no kreisās puses uz audekla, lai iegūtu „Izveidot struktūru”; „Sadalīt struktūru”, „Iestatīt lauku” un tās masīvi ir mezglu meklēšanā.",
     "makeANewOne": {
       "struct": "Izveidot jaunu un izmantot šeit (arī: + pie „Struktūras” panelī „Mans režīms” kreisajā pusē)",
       "enum": "Izveidot jaunu un izmantot šeit (arī: + pie „Uzskaitījumi” panelī „Mans režīms” kreisajā pusē)",

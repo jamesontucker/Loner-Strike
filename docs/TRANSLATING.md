@@ -98,7 +98,8 @@ The Studio's ~660 nodes (titles, help, pins, settings, choices) are a catalog of
 `python3 scripts/i18n-studio-nodes.py` from the node files (run it after the nodes change;
 `--check` says when it's out of date). Translate the values; keep the ids. A node or field a
 language leaves out shows in English. Saved modes and the generated plugin only use ids, so
-a translation never changes what a mode does. Category names are in the studio catalog
+a translation never changes what a mode does. Any other text that names a node (studio,
+toolsCommon: quick add, shortcuts, drop hints) uses the title your nodes.json gives it. Category names are in the studio catalog
 (`studio:palette.category.*`).
 
 ## Quality: translate meaning, then validate twice

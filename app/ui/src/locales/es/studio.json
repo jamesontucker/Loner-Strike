@@ -389,7 +389,7 @@
     "usedByNodes_many": "Lo usan {{count}} nodos.",
     "usedByNodes_other": "Lo usan {{count}} nodos.",
     "startsAt00": "Empieza en 0 0 0",
-    "drag": "Arrástralo desde la izquierda al lienzo para Make; Break, \"Fijar campo\" y sus arrays están en la búsqueda de nodos.",
+    "drag": "Arrástralo desde la izquierda al lienzo para \"Crear struct\"; \"Separar struct\", \"Fijar campo\" y sus arrays están en la búsqueda de nodos.",
     "makeANewOne": {
       "struct": "Crear uno nuevo y usarlo aquí (también: el + junto a Structs en el panel Mi modo a la izquierda)",
       "enum": "Crear uno nuevo y usarlo aquí (también: el + junto a Enums en el panel Mi modo a la izquierda)",

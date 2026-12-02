@@ -385,7 +385,7 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | hint kinds | Кемп-позиція, Снайперська позиція, Точка утримання, Кнопка, Стрибок, Присід, Зона уникнення, Бажаний маршрут | |
 | Mod (Cmd/Ctrl), click, drag | Mod, клік, тягни / перетягнути | "B + click" = B + клік |
 | node / pin / wire / flow | вузол / пін / зв'язок / потік | |
-| event / Custom Event / Event Graph | подія / власна подія / Event Graph | node names (Custom Event, Call, Get, Set) stay English |
+| event / Custom Event / Event Graph | подія / власна подія / Event Graph | node names in studio/toolsCommon text follow the titles in studio/nodes.json («Викликати», «Отримати», «Задати») |
 | Function / Pure Function / Macro | функція / чиста функція / макрос | |
 | variable / local variable | змінна / локальна змінна | |
 | struct / enum / array / map (collection) | структура / перелік / масив / словник | |
@@ -412,8 +412,8 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 
 ### Studio node titles (`studio/nodes.json`)
 
-Node titles are translated now (the "node names stay English" note above is about the `studio`
-namespace's own strings). Keep them short, sentence case, no final period.
+Node titles are translated; any other text that names a node (studio, toolsCommon: quick add,
+shortcuts, drop hints) uses the same title. Keep them short, sentence case, no final period.
 
 - **Events**: a short past statement, passive when something is done to it: Round Started
   «Раунд почався», Round Ended «Раунд завершився», Player Killed «Гравця вбито», Player Spawned

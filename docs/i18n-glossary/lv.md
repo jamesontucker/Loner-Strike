@@ -330,7 +330,7 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | canvas / wire / pin / flow | audekls / vads / pins (pl. pini) / plūsma |
 | Function / Pure Function / Macro | Funkcija / Pure Funkcija / Makro (capitalized as Blueprint names) |
 | Event Graph | Event Graph (graph name stays); "an event graph" = notikumu grafs |
-| Custom Event | pielāgotais notikums (node names Custom Event, Call, Get, Set, Make, Break stay English) |
+| Custom Event | pielāgotais notikums (text naming a node uses its title from studio/nodes.json: Custom Event, Call, Get Row stay English there; Get/Set variable „Nolasīt”/„Iestatīt”, Make/Break struct „Izveidot struktūru”/„Sadalīt struktūru”) |
 | variable / local variable / scope | mainīgais / lokālais mainīgais / tvērums |
 | struct / enum / array / map (collection) | struktūra / uzskaitījums / masīvs / vārdnīca |
 | data table / snippet / library | datu tabula / fragments / bibliotēka (My library = Mana bibliotēka) |
