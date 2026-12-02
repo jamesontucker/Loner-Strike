@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Brak połączenia z aplikacją."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Usługa przeniosła się na port {{port}}. W Cloudflare skieruj hostname na http://localhost:{{port}}.",
+    "theServiceIsUpdated": "Usługa zaktualizowana",
+    "theServiceIsSetUp": "Usługa jest skonfigurowana. Certyfikat HTTPS może potrwać minutę.",
+    "theServiceIsSetUp2": "Usługa jest skonfigurowana",
+    "updatingTheServiceOn": "Aktualizowanie usługi: {{name}}…",
+    "settingUpTheServiceOn": "Konfigurowanie usługi: {{name}}…",
+    "turnOffTheServiceFast": "Wyłączyć usługę? Szybkie pobieranie, wiadomości na Discordzie i Wspólne zarządzanie dla pomocników też przestaną działać.",
+    "turnItOff": "Wyłącz",
+    "theServiceIsOffYour": "Usługa jest wyłączona. Pozostałe zmiany nie są jeszcze zapisane.",
+    "theServiceIsOff": "Usługa jest wyłączona",
+    "turningOffTheServiceOn": "Wyłączanie usługi: {{name}}…",
+    "settingUp": "Konfiguracja",
+    "turningOff": "Wyłączanie",
+    "notAnswering": "Nie odpowiada",
+    "aSmallServiceOnThe": "Mała usługa na serwerze. Sama w sobie wysyła na Discorda, kto gra. Z adresem w twojej domenie daje też graczom szybkie pobieranie, pozwala pomocnikom korzystać ze Wspólnego zarządzania, gdy twój komputer jest wyłączony, i podaje twojej stronie nazwę serwera, mapę i graczy.",
+    "cantReachTheAppShowing": "Brak połączenia z aplikacją. Widać to, co zgłosiła ostatnio.",
+    "service": "Usługa",
+    "itsOffFillInThe": "Jest wyłączona. Uzupełnij ustawienia i naciśnij Zainstaluj.",
+    "runningOnTheServerIt": "Działa na serwerze i wysyła wiadomości na Discorda. Dodaj adres, żeby mieć szybkie pobieranie, Wspólne zarządzanie dla pomocników i swoją stronę.",
+    "game": "Gra",
+    "thePageWorksTheGame": "Strona działa. Serwer gry teraz jej nie odpowiada, więc twoja strona pokazuje go jako offline.",
+    "statusPageAddress": "Adres strony statusu",
+    "visitCounterAddress": "Adres licznika odwiedzin",
+    "fastDownloads": "Szybkie pobieranie",
+    "pasteTheStatusPageAddress": "Wklej adres strony statusu tam, gdzie twoja strona o niego prosi.",
+    "checkedFromThisComputerEvery": "Sprawdzane z tego komputera co 15 sekund.",
+    "turnOff": "Wyłącz",
+    "settings": "Ustawienia",
+    "discord": "Discord",
+    "keepsAMessageInA": "Trzyma na kanale aktualną wiadomość o tym, kto gra, i daje znać, gdy ludzie wchodzą pograć, najwyżej raz na godzinę. Działa bez adresu. {{hookHowto}}",
+    "setAPublicAddressFor": "Najpierw ustaw Adres publiczny serwera w zakładce <TabLink>Kto może dołączyć</TabLink>, żeby wiadomości mówiły, jak dołączyć.",
+    "liveStatusMessage": "Wiadomość statusu na żywo",
+    "theChannelForTheLive": "kanału z wiadomością na żywo",
+    "whenPeopleComeOn": "Gdy ludzie wchodzą",
+    "theChannelPeopleChatIn": "kanału, na którym ludzie piszą",
+    "address": "Adres",
+    "aNameOnADomain": "Nazwa w domenie, którą masz, inna niż ta, z którą łączą się gracze. Zostaw puste, jeśli chcesz tylko wiadomości na Discordzie.",
+    "neededForFastDownloadsShared": "Potrzebny do szybkiego pobierania, Wspólnego zarządzania dla pomocników i twojej strony. Discord go nie potrzebuje.",
+    "howItsReached": "Jak jest dostępna",
+    "itsOwnHttpsCaddy": "Własne HTTPS (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare przekazuje adres do serwera przez tunel, więc nie trzeba otwierać portów.",
+    "theServerAnswersOnIts": "Serwer odpowiada sam, z darmowym certyfikatem HTTPS. Otwiera porty TCP 80 i 443.",
+    "theAppOpensTcp80": "Aplikacja otwiera na maszynie TCP 80 i 443. Jeśli twój dostawca ma własną zaporę (np. Cloud Firewall w Hetznerze), zezwól tam też na TCP 80 i 443. Caddy sam zdobędzie certyfikat, gdy nazwa będzie wskazywać na serwer.",
+    "usingTheCloudflareTunnelAlready": "Używa Cloudflare Tunnel, który już jest na tej maszynie.",
+    "inCloudflareTheTunnelsPublic": "W Cloudflare public hostname tunelu {{domain}} powinien wskazywać na",
+    "theresACloudflareTunnelOn": "Na tej maszynie jest Cloudflare Tunnel, ale nie działa. Uruchom go ponownie przez SSH poleceniem sudo systemctl start cloudflared albo wklej niżej token, żeby zrobić nowy.",
+    "inCloudflareOpenZeroTrust": "W Cloudflare otwórz Zero Trust, potem Networks, potem Tunnels i utwórz tunel typu Cloudflared.",
+    "addAPublicHostnameWith": "Dodaj public hostname: {{domain}}, z usługą",
+    "onTheInstallConnectorPage": "Na stronie Install connector skopiuj token (długi tekst po cloudflared service install) i wklej go tutaj.",
+    "tunnelToken": "Token tunelu",
+    "keptOnThisComputerAnd": "Trzymany na tym komputerze i na serwerze, czytelny tylko dla ich administratorów. Po zapisaniu nie jest już pokazywany.",
+    "saved": "Zapisano",
+    "pasteTheToken": "Wklej token",
+    "playersGetMissingMapsSounds": "Gracze dostają stąd brakujące mapy, dźwięki i modele w kilka sekund, zamiast powoli z gry. Ustawia za ciebie adres pobierania serwera",
+    "playersGetMissingMapsSounds2": "Gracze dostają brakujące mapy, dźwięki i modele w kilka sekund, zamiast powoli z gry. Najpierw wpisz adres wyżej",
+    "sitesThatMayShowIt": "Strony, które mogą go pokazywać (opcjonalnie)",
+    "yourSitesAddressBrowsersOnly": "Adres twojej strony. Przeglądarki pozwolą tylko tym stronom czytać status serwera na żywo. Jeden na linię.",
+    "enterAnAddressAboveFirst": "Najpierw wpisz adres wyżej",
+    "sitesThatMayShowIt2": "Strony, które mogą go pokazywać",
+    "onlyForShowingTheServers": "Tylko do pokazywania nazwy serwera, mapy i graczy na twojej własnej stronie. Zostaw puste, jeśli jej nie masz.",
+    "visitCounterCountsEachVisit": "Licznik odwiedzin<span>Liczy każdą wizytę na twojej stronie. Nie zapisuje adresów i nie ustawia ciasteczek. Wymaga strony wyżej</span>",
+    "visitCounter": "Licznik odwiedzin",
+    "savedTokensAndLinksShow": "Zapisane tokeny i linki widać na komputerze, na którym działa Loner-Strike. Tutaj możesz je zastąpić.",
+    "saveAndUpdate": "Zapisz i zaktualizuj",
+    "install": "Zainstaluj",
+    "updatingTheService": "Aktualizowanie usługi…",
+    "settingUpTheService": "Konfigurowanie usługi…",
+    "unsavedChanges": "Niezapisane zmiany",
+    "settingUpInstalls": "Za pierwszym razem konfiguracja może potrwać minutę lub dwie, bo instaluje się {{name}}.",
+    "playingOn": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}}",
+    "playingOnBots": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{bots}})",
+    "yourAddress": "twój adres",
+    "running": "Działa",
+    "off": "Wyłączona",
+    "turningOffBusy": "Wyłączanie…",
+    "settingUpInstallsService": "Za pierwszym razem konfiguracja może potrwać minutę lub dwie, bo instaluje się usługa.",
+    "dnsRecordAt": "Dodaj rekord DNS dla {{domain}}: typ A, wskazujący na {{ip}}. W Cloudflare użyj szarej chmurki (DNS only) albo pomarańczowej z trybem SSL/TLS ustawionym na Full.",
+    "dnsRecordAtServer": "Dodaj rekord DNS dla {{domain}}: typ A, wskazujący na adres IP serwera. W Cloudflare użyj szarej chmurki (DNS only) albo pomarańczowej z trybem SSL/TLS ustawionym na Full.",
+    "pasteStatusAndCounter": "Wklej adres strony statusu tam, gdzie twoja strona o niego prosi. Adres licznika idzie tam, gdzie prosi o licznik odwiedzin."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Zostanie usunięty przy zapisie",
+    "saved": "Zapisano",
+    "webhookUrlFor": "URL webhooka dla {{what}}",
+    "keep": "Zostaw",
+    "remove": "Usuń"
+  },
+  "secretInput": {
+    "hide": "Ukryj",
+    "show": "Pokaż"
+  },
+  "portNote": {
+    "portIsAlreadyUsedOn": "Port {{usualPort}} jest już zajęty na tej maszynie, więc ten serwer używa portu {{port}}. Wpisz",
+    "inCloudflare": "w Cloudflare."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Dodaj podglądy Cloudflare Pages",
+    "pagesProjectName": "Nazwa projektu Pages",
+    "add": "Dodaj",
+    "cancel": "Anuluj"
+  },
+  "health": {
+    "sharedControl": "Wspólne zarządzanie",
+    "fastDownloads": "Szybkie pobieranie",
+    "discordLiveMessage": "Wiadomość na żywo na Discordzie",
+    "discordPosts": "Posty na Discordzie",
+    "checkingTheRestFromOutside": "Sprawdzanie reszty z zewnątrz…",
+    "working": "Działa",
+    "notWorking": "Nie działa: {{why}}",
+    "checkAgain": "Sprawdź ponownie",
+    "checking": "Sprawdzanie…"
+  },
+  "copyRow": {
+    "copied": "Skopiowano",
+    "couldntCopySelectTheText": "Nie udało się skopiować. Zaznacz tekst ręcznie.",
+    "copy": "Kopiuj"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Trzymany na tym komputerze i na serwerze, czytelny tylko dla ich administratorów. Po zapisaniu nie jest już pokazywany."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Strona, pobieranie i Discord"
+  },
+  "secretShow": {
+    "token": "Pokaż token tunelu",
+    "live": "Pokaż link wiadomości na żywo",
+    "busy": "Pokaż link „Gdy ludzie wchodzą”"
+  },
+  "secretHide": {
+    "token": "Ukryj token tunelu",
+    "live": "Ukryj link wiadomości na żywo",
+    "busy": "Ukryj link „Gdy ludzie wchodzą”"
+  }
+}

@@ -205,3 +205,38 @@ Teach bots maps Naucz boty map · Re-learn Naucz ponownie · announcer spiker ·
 "Wbijaj do mojej gry w {{game}}." · busy labels with a name: "Usuwanie: {{name}}…" (colon form,
 avoids declining names) · "{{where}}" (your game / server name) goes in parentheses: "Tryby gry i
 dodatki ({{where}})". Sample server name: „Piątkowe fragowanie”. gl hf kept.
+
+## Servers, sharing, moderation (settled)
+
+New server Nowy serwer · A Linux server (VPS) Serwer Linux (VPS) · Set it up like Skonfiguruj jak ·
+My game / Start fresh Moja gra / Od zera · This network Ta sieć · On the Loner-Strike server list
+Na liście serwerów Loner-Strike · Public address Adres publiczny · Join password Hasło do serwera ·
+Console password Hasło konsoli · Who finds it Kto go znajdzie · Security and health Bezpieczeństwo i stan ·
+Back up servers Zrób kopię serwerów · Wipe and rebuild Wyczyść i zbuduj od nowa · Keep running after I
+close Loner-Strike Działaj dalej po zamknięciu Loner-Strike · Update Valve's server files Zaktualizuj
+pliki serwera Valve · Valve's server files pliki serwera Valve · bot brain mózg botów · tick rate tickrate ·
+listed / unlisted na liście / poza listą · crash crash (crashe, crashy) · Setting up a Linux server
+Stawianie serwera na Linuksie · Add a shared server Dodaj udostępniony serwer · Shared with you
+Udostępnione tobie · Spectators & demos Widzowie i dema · Rotation & extras Rotacja i dodatki ·
+Website, downloads & Discord Strona, pobieranie i Discord · Fast downloads Szybkie pobieranie ·
+the service (web) usługa · mirror mirror · webhook webhook (URL webhooka) · Cloudflare UI names
+(public hostname, Zero Trust, Networks, Tunnels, DNS only) kept in English · Main rotation Główna
+rotacja · own list własna lista · Random order Losowa kolejność · fill-ins wstawki · Away & ping AFK i ping ·
+Join messages Wiadomości o wejściu · Vote kick / Vote ban Votekick / Voteban · Daily restart Codzienny
+restart · When it empties Gdy pustoszeje.
+People who can run it Kto może nim zarządzać · helper pomocnik · access dostęp, Take away access Odbierz
+dostęp · What people changed Co ludzie zmienili · activity log dziennik zmian · sharing port Port
+udostępniania · share a list (bans/admins) dzielić listę „…” (list name in quotes, avoids declension) ·
+claim / unclaim (server) przejąć / zwolnić · Loner-Strike roles Role Loner-Strike · supporter wspierający,
+supporter VIP VIP dla wspierających · application (to moderate) zgłoszenie na moderatora · link (Steam to
+Discord) połączyć konto · official server oficjalny serwer.
+report zgłoszenie (handled załatwione) · chat log log czatu · swear filter filtr przekleństw · Star it out
+Gwiazdki · Don't send it Nie wysyłaj · mute / unmute wycisz / zdejmij wyciszenie · unban odbanuj · for good
+na zawsze · timed ban ban czasowy · Stats & ranks Statystyki i rangi · Acc. Cel. (celność) · kills (column)
+Fragi · reserved slot zarezerwowany slot · VIP perks bonusy VIP · spawn gear sprzęt na spawnie · defuse kit
+zestaw do rozbrajania · abilities umiejętności · Grappling hook Hak z liną · Double jump Podwójny skok ·
+Save and teleport Zapis i teleport · Chat tag Tag na czacie · VIP & donations VIP i wsparcie · Donate link
+Link do wsparcia · Player history Historia graczy · Admins & VIPs Admini i VIP-y.
+Role names inside sentences: "{{name}} ma teraz rolę: {{role}}" / "Dać {{name}} rolę Admina?" (avoid
+declining a placeholder). `{{thisComputer}}` (servers:here.*) is locative: „tym komputerze”.
+Toasts with a name: "Restartowanie: {{name}}…" (same colon form as above).
