@@ -57,7 +57,7 @@ Latvian UI).
 | headshot | hedšots | |
 | knife / knife round | nazis / nažu raunds | |
 | grenade, HE / flash / smoke | granāta, HE / flešs / smoks | |
-| spawn / respawn | spawns / atdzimšana | spawn protection = spawna aizsardzība |
+| spawn / respawn | spawns / respawns (gen. spawna / respawna); verbs spawnot / respawnot, reflexive spawnoties / respawnoties | spawn protection = spawna aizsardzība; respawn point = respawna punkts. Never „atdzimšana” or „atdzīvināt” for respawn: atdzīvināt is only the knockdown revive (Last Stand, Quick revive, Revive time) |
 | buy / buy menu / buy time | pirkt / pirkšanas izvēlne / pirkšanas laiks | |
 | money / start money | nauda / sākuma nauda | |
 | friendly fire | uguns pa savējiem | |
@@ -100,7 +100,7 @@ Latvian UI).
 | report | sūdzība | |
 | preset | sagatave | |
 | plugin | spraudnis | |
-| nav | nav fails | |
+| nav | nav fails | never bare "nav" (reads as "isn't"): "Botu nav fails", "Trūkst botu nav faila", "Vēl bez nav faila"; nav area = zona ("Zona {{id}}", "nav faila zonas") |
 | waypoints | waypointi | other bots' path files |
 | hint (bot) | norāde | |
 | Tools | Rīki | |
@@ -155,7 +155,10 @@ the English labels: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab stay; Space = Atst
 CLDR lv: `_zero` (0, 10-20, 30, 40… and 11-19 endings), `_one` (1, 21, 31… not 11),
 `_other` (2-9, 22-29…, fractions). Write all three. One takes the singular ("21 bots");
 zero and other take the plural nominative ("10 boti", "2 boti"): Latvian accepts it after
-numbers and it keeps sentences simple. Ordinals: `_ordinal_other` only ("katrs {{count}}.
+numbers and it keeps sentences simple. `_zero` is always worded like `_other` (no genitive
+"10 botu", "10 rindu netika importētas"): both validators flagged the genitive drift. A number
+in a string that has no plural key goes after a colon ("Braši: {{brushes}}", "Gatavi faili:
+{{files}}") or uses the genitive after "ne vairāk kā" ("ne vairāk kā {{max}} karšu"). Ordinals: `_ordinal_other` only ("katrs {{count}}.
 vilnis").
 
 ## Settled while translating (app namespaces)
@@ -559,10 +562,10 @@ Part 3 (vec~break … asset~decal):
   Clear „Notīrīt”, Shuffle „Sajaukt”, Sort „Kārtot”, Get „Nolasīt”, Reverse „Apgriezt secību”,
   Slice „Šķēle”. Map (collection) nodes „Vārdnīca: pievienot / noņemt / notīrīt / meklēt /
   satur”, „Vārdnīcas garums / atslēgas / vērtības”, pin Map „Vārdnīca”.
-- Trigger Volume nodes: „Spawnot / Noņemt trigera zonu”, Is Overlapping „Ir zonā”, Begin /
+- Trigger Volume nodes: „Spawnot / Noņemt trigera zonu”, Is Overlapping „Ir trigera zonā” (Is In Zone is „Ir zonā”), Begin /
   End Overlap „Pārklāšanās sākās / beidzās”; pin Volume „Zona” (sound volume „Skaļums”).
 - Others: Reroute „Pārvirze”, On Tick „Katrā tikā” (Delta stays), cooldown „atdzišana”
-  (ability „spēja”, Is Ready „Ir gatavs”), Player Command „Spēlētāja komanda”, Tell Player To
+  (ability „spēja”, Is Ready „Ir gatavs”), Player Command „Spēlētāja konsoles komanda” (Team Of is „Spēlētāja komanda”), Tell Player To
   Bind „Liek spēlētājam piesaistīt”, handle „atsauce”, pitch (sound) „tonis”, Loop
   (checkbox) „Cilpā”, Looping „Atkārtoti”, Set Velocity „Iestatīt ātruma vektoru” (Set Speed
   is „Iestatīt ātrumu”), Push „Pagrūst”, Voice Rules / Override „Balss noteikumi / izņēmums”,
@@ -570,3 +573,56 @@ Part 3 (vec~break … asset~decal):
   Fuse „Iestatīt granātas degli”, Attach To / Detach „Piestiprināt pie / Atvienot”,
   attachment (model) „piestiprinājums”, bone „kauls”, Casting As X „Kā X”, Sin / Cos / Tan
   and Atan2 stay. Half-Life soundtrack track names stay English.
+
+## Settled by validation (2026-12)
+
+Two validators read every string; these are the rules their fixes settled (details in
+`docs/notes/I18N-validation-lv.md`).
+
+- **No gendered forms for the user.** No "pats/paša/pašam", "esi publicējis", "gatavs",
+  "drošs", "pārliecināts", "dzīvam", "miris", "Sveiks" aimed at the player: "manuāli",
+  "tevis izveidotie", "tavi publicētie darbi", "Gatavība jau atzīmēta", "Tiešām?",
+  "Noclip var lietot tikai dzīvi spēlētāji", "Čau, %s". Other players: "spēlētājs" or
+  "uzaicinātais" rather than "viņš" where it's easy.
+- **UI names in sentences are quoted**, also around links: sadaļā „Modi”, cilnē
+  „<TabLink>Stāvoklis</TabLink>” (quotes outside the tag), panelī „Īpašības”, rīkā
+  „Atkārtojums”, „Iestatījumi” › „Palīdzība”. Game and OS menu labels stay English in quotes
+  („Options”, „Find Servers”, „Allow”).
+- **Undeclinable values get a noun:** karti {{map}}, serverim / serverī {{name}}, režīma
+  {{mode}}, mašīnā {{host}}, lietotājam {{discord_name}}, Kartē „{{name}}” ir…; or go after a
+  colon: "Nobanot uz nedēļu: {{player}}?", "Nokopēts: {{what}}", "Ieslēgts: {{name}}".
+- Motion takes the accusative: velc uz karti / audeklu / virsmu, nolaist uz grīdu.
+- rename = pārdēvēt **par**; discard unsaved changes = **Atmest** (Atstāt reads "keep");
+  lock / unlock = bloķēt / atbloķēt; broken (link) = bojāts; made for = paredzēts (no
+  "priekš"); comes with = iekļauts; in a click = ar vienu klikšķi.
+- "Lost track of X" = "Vairs nav zināms, kā veicas ar X" / "Vairs nevar izsekot X" / "X
+  stāvoklis nav zināms" (never "Zaudēta saikne", which reads as a dropped connection).
+- live: status that updates = reāllaika (reāllaika statusa ziņa); the match state = LIVE;
+  "change it live" = maini to tieši spēlē; "tiešraide" only for HLTV broadcasts.
+- back up = veidot rezerves kopiju (never "saglabāt" or "dublēt"); "Rezerves kopija failā".
+- aim = tēmēšana (not "aims"); bursts = sērijas; night vision = nakts redze; trail = taka;
+  resupply = apgāde; mute (noun) = apklusināšana; turret = sargtornis / tornis (never
+  "turete"); grappling hook = āķis; warden = uzraugs; crash = avārija; callouts = kolauti.
+- Tool names are Latvian everywhere: Spraudņu studija, Radību studija, Atkārtojums,
+  „Nav failu labotājs” (always quoted in a sentence).
+- Studio: Projectile = Šāviņš, Trigger Volume = Trigera zona, Sound Loop = Skaņas cilpa,
+  Decal = Decal, Loop (checkbox) = Cilpā, Tick (label) = Tika intervāls, cost = Slodze,
+  label (UI) = Uzraksts, template = veidne (preset = sagatave), Function / Macro capitalized.
+- Studio nodes: no "X uz Y" conversions ("Teksts → skaitlis", "Par tekstu", "Virziens →
+  leņķi"); actions start with the infinitive ("Likt ķīlniekam sekot", "Apturēt ķīlnieku",
+  "Atskaņot cilpā", "Ierakstīt žurnālā", "Izvēlēties nejaušu spēlētāju", "Piecelt",
+  "Reizināt bojājumus", "Apturēt taimeri"); events are subject + participle ("Priekšmets
+  pacelts", "Ierocis nomests"); checks "Ir …" / "Vai seko"; Respawn „Respawnot", Respawn At
+  Point „Respawnot punktā". Pins: multiplier = Reizinātājs (Skaita / Veselības
+  reizinātājs), operation = Darbība, yes/no Open = Atvērts, counts Alive = Dzīvie / Dzīvās,
+  duration = Ilgums (sekundes), the icon's Viewer = Kam redzams, Min. X / Maks. X, In/Out
+  Min/Max = No min. / No maks. / Uz min. / Uz maks., Color override = Krāsa (aizstāj
+  iestatījumu). Ordinals before the noun: 1. pakāpe, 1. līmenis. Bot skill choices agree
+  with „Grūtība": Viegla / Normāla / Grūta / Eksperts.
+- Studio help: bomb site = bumbas punkts, handle = atsauce, tick = tiks, pitch = tonis,
+  falloff = vājināšanās, brush entity = braša entītija, dedicated = dedikētais, plant =
+  nolikt, defuse = atmīnēt, defuse kit icon = Atmīnēšanas komplekts; pin names in a case slot
+  get "pinā"/"pina" in front („par pinā „Daudzums” norādīto vērtību”); "back to normal" =
+  atjaunot / atgriež parasto stāvokli; setting names from `limits.*` are quoted in Latvian.
+- Kept on purpose: machine = mašīna (one reviewer proposed "dators/serveris"; the glossary
+  already settled it), "trase" (bot trace), "atlikt atpakaļ".
