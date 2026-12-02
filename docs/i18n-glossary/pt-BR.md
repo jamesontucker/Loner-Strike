@@ -411,3 +411,20 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | native / forward / stock / include | native / forward / stock / include | kept |
 | decal / skin / props | decal / skin / props | look (skin) = visual |
 | demo cut short | interrompida | demo is feminine (a demo) |
+
+## In game (loner_bp.txt)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| On / Off (settings, toggles) | Ligado / Desligado | GMS_*_V, GM_ON / GM_OFF |
+| T / Terrorists (short) | TR / Os TRs | menus and chat; CT stays CT |
+| USE (key) | USAR | "Segure USAR"; keys E, F, B, Space (Espaço) stay |
+| warden / rebel / freekill / freeday / last request | warden / rebelde / freekill / freeday / last request | Jailbreak slang kept |
+| armory / shopkeeper / shop | arsenal / vendedor / loja | |
+| down / out (Last Stand, BR) | caído / fora | revive = reviver |
+| squad / loot / crate / zone | squad / loot / caixa / zona | |
+| perk / upgrade / Mk II | perk / upgrade / Mk II | |
+| rarity | Comum, Incomum, Raro, Épico, Lendário (C, I, R, E, L) | |
+| compass | N, NE, L, SE, S, SO, O, NO | |
+| meeting / voted out | reunião / expulso na votação | |
+| race place | %dº | RC_PLACE |
