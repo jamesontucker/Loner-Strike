@@ -112,3 +112,38 @@ On testbench_ubuntu: `~/sim/ze2/nav3/` (the 7 shipped ZE maps) and `~/sim/ze2/na
 (script `~/sim/ze2/zelearn.sh`). Copies on the Mac: `~/loner-strike-sim/navpack/ze-relearn-20261201/` (24 files). Worth uploading where they walk further than
 the shipped ones: ze_atix_apocalyptic_dp (teleport destinations), ze_blackmesa_cave, ze_glacial_facility_dp and _1_dp,
 ze_keep_surviving_dp_v2 (a few more areas); HTC_level1/2 learn the same as shipped. The 5 new maps have no shipped navs.
+
+## Round 2 (user decisions: opt-in rescue, general fixes only)
+
+- The rescue is opt-in per map: `gm_ze_rescue_maps` (ze.cfg lists only ze_glacial_facility_dp, whose end is
+  confirmed to kill everywhere). glacial_1 isn't on it: its end room really is spared. Every other map plays by its
+  own end; the brain's `bot_ls_ze_safe` is only a reading now, gm_ze doesn't use it.
+- Learning: the zelearn script set `bot_ls_mapio 1` only in friends.cfg, which ran after the generation started, so
+  the Round 1 navs were learned with teleports-only map I/O (no trains or toggled walls walked through). Fixed
+  (the cvars go into the learning mode's cfg too); every map relearned.
+- (a) spawns not joined: ze_jurassicpark4's spawn is left down a canyon side too steep to stand on, into water. The
+  learner now slides down such slopes to where they level out (floor or water) and links it one way (course
+  learning), and a drop into water costs no fall damage in the paths. Walked to from the spawn: 65 -> 129 areas
+  (the canyon). Beyond the canyon: a func_wall beam (*16, 2720..3296, z -544..-512) across it, 64 above the floor
+  and 32 off it - not passable for a player as far as the traces tell; the rest of the map's nav sits beyond.
+  Also: "hops" out from the spawn (a sill, kerb, low wall or a step-wide gap a jump clears, floor under the way);
+  ze_nuke_v1 +4, ze_safe_base4 400 -> 435. moon_palace: the spawn hall's only ways on are three stair gaps in a
+  barrier at y -1940 whose steps are sheer 64 and 80 units (0 -> 64 -> 144); no player gets up those - something
+  else must open the hall (not found from the entities). safe_base4/nuke: their other parts are 1300+ units away,
+  walled off at every slice traced; how a player gets on wasn't found. These four need a look in game.
+- (b) stairs in scraps: the learner's ground search takes the lowest floor unless the next is half a player
+  higher, so under a tread that floats (a spiral stair) it took the floor beneath and never walked onto the stair.
+  Now (with `bot_ls_nav_drop` set) the floor within a jump of the node's height comes first. ze_HTC_level1:
+  walked to from the spawn 68 -> 228 of 840 areas; the walk now stops at (962 -1262 -267), by a ladder (*32, up to
+  a vent behind a breakable grate, *31) and impassable_door1.
+- `bot_ls_learn_dbg "x1 y1 x2 y2"`: the learner prints why each step out of a node in that box failed (how (b) was
+  found).
+- Not done yet: (c) the grate floor in blackmesa, (d) keep's teleporting pool and vents, (e) boarding atix's moving
+  heli, (f) mario's cloud ride, (g) HTC_level2.
+
+Walked to from the human spawn with the relearned navs (areas, Round 1 -> Round 2): HTC_level1 68 -> 228,
+jurassicpark4 65 -> 129, safe_base4 400 -> 435, nuke 650 -> 653, blackmesa 931 -> 943; unchanged: HTC_level2 246,
+moon_palace 247, keep 1622, atix 1396, mario 1045, glacial 852 of 855, glacial_1 964 of 991. No new sims for wins
+this round (the maps that changed are still cut off before their ends).
+
+Relearned navs, Round 2: `~/loner-strike-sim/navpack/ze-relearn-20261201b/` (all 12; bench `~/sim/ze2/nav6`).
