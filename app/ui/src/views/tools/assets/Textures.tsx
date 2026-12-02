@@ -11,7 +11,7 @@ import { exportPng, mapTextureUrl, pickPicture, previewTexture, saveTexture, use
 import { matches, searchWords } from "../common/search";
 import { useAssetImport } from "../common/AssetImport";
 import { MakeSpriteButton } from "../common/SpriteMaker";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { tr, Trans, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 /** "all", "maps" (textures inside maps) or "folder/name.wad" */
@@ -54,6 +54,7 @@ export function Textures() {
     })) : [],
   });
 
+  const lang = useLang((s) => s.lang);
   const items: Item[] = useMemo(() => {
     if (scope === "maps") {
       const u = usage.data;
@@ -64,7 +65,7 @@ export function Textures() {
       ts.map((t) => ({ name: t.name, width: t.width, height: t.height, url: wadTextureUrl(w.folder, w.name, t.name), where: `${w.folder}/${w.name}`, kind: t.kind, source: { kind: "wad", folder: w.folder, wad: w.name, tex: t.name } as ExportSource }));
     if (scope === "all") return readable.flatMap((w, i) => from(w, all[i]?.data ?? []));
     return one && single.data ? from(one, single.data) : [];
-  }, [scope, usage.data, single.data, one, all, readable]);
+  }, [scope, usage.data, single.data, one, all, readable, lang]);
 
   const found = needle ? items.filter((t) => matches(searchWords(needle), t.name)) : items;
   useEffect(() => setShown(PAGE), [source, needle]);

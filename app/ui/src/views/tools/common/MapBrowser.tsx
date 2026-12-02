@@ -23,7 +23,7 @@ import { get } from "./api";
 import { Empty } from "./index";
 import { matches, searchWords } from "./search";
 import "./ux.css";
-import { tr, type Vars } from "../../../i18n";
+import { tr, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** What /api/tools/maps knows about a map. */
@@ -38,14 +38,14 @@ export type MapBadge = { text: ReactNode; tone?: "ok" | "warn" | "bad" | "info";
 export type MapFilter = { id: string; label: string; test: (m: MapInfo, f: MapFacts | undefined, ctx: { recent: Set<string> }) => boolean };
 
 /** The filters every map browser offers (pass `filters` to change them). */
-export const MAP_FILTERS: MapFilter[] = [
+export const MAP_FILTERS = (): MapFilter[] => ([
   { id: "recent", label: tx("recentlyUsed"), test: (m, _f, c) => c.recent.has(m.name) },
   { id: "nav", label: tx("hasBotNav"), test: (m, f) => !!(f ? f.nav : m.nav) },
   { id: "nonav", label: tx("noNavYet"), test: (m, f) => !(f ? f.nav : m.nav) },
   { id: "overview", label: tx("hasOverview"), test: (m) => m.thumb === "radar" },
   { id: "callouts", label: tx("hasCallouts"), test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
   { id: "problems", label: tx("problemsFound"), test: (m, f) => !!defaultProblem(m, f) },
-];
+]);
 
 /** Missing textures or a nav made for another version of the map. */
 export function defaultProblem(_m: MapInfo, f: MapFacts | undefined): string | null {
@@ -133,7 +133,7 @@ const LIST_H = 44; // list row, px
 const MIN_CARD = 210;
 const GAP = 12;
 
-export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("searchMaps"), action = "Open", filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS, facts: ownFacts, extra, current }: MapBrowserProps) {
+export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("searchMaps"), action = "Open", filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS(), facts: ownFacts, extra, current }: MapBrowserProps) {
   const factsQ = useMapFacts(!ownFacts);
   const facts = ownFacts ?? factsQ.data;
   const factOf = useCallback((m: MapInfo) => facts?.get(m.name.toLowerCase()), [facts]);
@@ -168,6 +168,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       .sort((a, b) => COLLATOR.compare(a.name, b.name));
   }, [all, q, on, kind, filters, factOf, recentSet, bigKinds]);
 
+  const lang = useLang((s) => s.lang);
   const recentRow = useMemo(() => {
     const byName = new Map(all.map((m) => [m.name, m]));
     let list = recent.map((n) => byName.get(n)).filter((m): m is MapInfo => !!m);
@@ -177,7 +178,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       label = tx("playedLately");
     }
     return { list: list.slice(0, 6), label };
-  }, [all, recent]);
+  }, [all, recent, lang]);
 
   const pick = (name: string) => {
     rememberMap(tool, name);
@@ -428,6 +429,7 @@ const Windowed = forwardRef<HTMLDivElement, { items: MapInfo[]; view: "grid" | "
 });
 
 const Card = memo(function Card({ m, i, id, view, tab, here, bits, onPick }: { m: MapInfo; i: number; id: string; view: "grid" | "list"; tab: number; here: boolean; bits: CardBits; onPick: (name: string) => void }) {
+  useLang((s) => s.lang); // (memo'd: a language change wouldn't reach it otherwise)
   return (
     <button
       type="button"

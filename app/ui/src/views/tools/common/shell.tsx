@@ -23,7 +23,7 @@ import type { Vec3 } from "../viewer/coords";
 import { TOOLS } from "../registry";
 import { currentAddress, lastAddress, parseAddress, subscribeAddress } from "./address";
 import "./shell.css";
-import { tr, type Vars } from "../../../i18n";
+import { tr, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** One step of the trail. With an address it's a link; the last one is where you are. */
@@ -308,6 +308,7 @@ function useTrail(): Crumb[] {
   const reported = useShell((s) => s.crumbs[tool] ?? null);
   const replayMap = useTools((s) => (tool === "replay" ? s.map : null));
   const addr = useHere();
+  const lang = useLang((s) => s.lang);
   return useMemo(() => {
     const entry = TOOLS.find((t) => t.id === tool);
     if (!entry) return [{ label: tx("tools") }];
@@ -324,7 +325,7 @@ function useTrail(): Crumb[] {
     const last = trail[trail.length - 1];
     trail[trail.length - 1] = { label: last.label };
     return trail;
-  }, [tool, reported, replayMap, addr]);
+  }, [tool, reported, replayMap, addr, lang]);
 }
 
 const Chevron = () => (

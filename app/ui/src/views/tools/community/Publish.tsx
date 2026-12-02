@@ -82,7 +82,7 @@ function Step({ n, title, note, children, id }: { n: number; title: string; note
 }
 
 type Check = { state: "ok" | "warn" | "bad" | "tip"; title: string; why: string; fix?: { label: string; to: string } };
-const MARK: Record<Check["state"], [string, string]> = { ok: ["✓", "Done"], warn: ["!", tx("worthALook")], bad: ["✕", tx("mustFix")], tip: ["·", "Optional"] };
+const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", "Done"], warn: ["!", tx("worthALook")], bad: ["✕", tx("mustFix")], tip: ["·", "Optional"] });
 
 /** The checks: one line each, with the button that fixes it. */
 function Checks({ rows }: { rows: Check[] }) {
@@ -92,7 +92,7 @@ function Checks({ rows }: { rows: Check[] }) {
       {rows.map((c, i) => (
         // (two checks can share a title: "Requirements" for each file, P5 QA4-G)
         <li key={`${i}:${c.title}`} className={`cm-check ${c.state}`}>
-          <span className="cm-check-mark" role="img" aria-label={MARK[c.state][1]} title={MARK[c.state][1]}>{MARK[c.state][0]}</span>
+          <span className="cm-check-mark" role="img" aria-label={MARK()[c.state][1]} title={MARK()[c.state][1]}>{MARK()[c.state][0]}</span>
           <span className="cm-check-title">{c.title}</span>
           <span className="cm-check-why muted">{c.why}</span>
           {c.fix ? (

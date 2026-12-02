@@ -22,26 +22,26 @@ type Keys = [string, string][];
 const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 const mod = (k: string) => k.replace(/Mod\+/g, MAC ? "⌘" : "Ctrl+");
 
-const EVERYWHERE: Keys = [
+const EVERYWHERE = (): Keys => ([
   ["?", tx("thisListOfKeys")],
   ["/", tx("searchThePageSSearch")],
   ["Esc", tx("closeThisListLetGo")],
   [tx("altAlt"), "Back / forward (the mouse's back and forward buttons too; not in the map editor, where Alt+arrows nudge)"],
   ["Shift+Mod+Enter", tx("focusModeTheToolFills")],
-];
+]);
 
-const VIEW_3D: Keys = [
+const VIEW_3D = (): Keys => ([
   ["O", tx("orbitCameraDragToTurn")],
   ["F", tx("flyCameraClickTheView")],
   ["T", tx("topDownCamera")],
   ["G", tx("goToASpotType")],
   ["B", tx("keepThisCameraAsA")],
   ["P", tx("saveAPictureOfThe2")],
-];
+]);
 
-export const SHORTCUTS: Record<string, Keys> = {
-  map: VIEW_3D,
-  replay: [...VIEW_3D, ["Space", tx("playOrPause")]],
+export const SHORTCUTS = (): Record<string, Keys> => ({
+  map: VIEW_3D(),
+  replay: [...VIEW_3D(), ["Space", tx("playOrPause")]],
   navfix: [
     ["V", tx("selectShiftClickAdds")],
     ["D", "Draw an area (left-drag; snaps to 8 units and the edges next door, Alt: no snapping)"],
@@ -138,7 +138,7 @@ export const SHORTCUTS: Record<string, Keys> = {
     [tx("modZShiftModZ2"), tx("undoRedo")],
     [tx("modSShiftModS"), tx("saveSaveAs")],
   ],
-};
+});
 
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
@@ -179,7 +179,7 @@ export function ToolKeys() {
 
   if (!open) return null;
   const entry = TOOLS.find((t) => t.id === tool);
-  const keys = SHORTCUTS[tool] ?? [];
+  const keys = SHORTCUTS()[tool] ?? [];
   const copyLink = async () => {
     const a = currentAddress();
     if (await copyText(`ls-tools:${a || "overview"}`)) toast(tx("copiedPasteItInGo"));
@@ -190,7 +190,7 @@ export function ToolKeys() {
       <h2><Trans t={tx} k="keys2" vars={{ v1: entry ? ` · ${entry.label}` : "" }} /></h2>
       {keys.length > 0 && <KeyTable keys={keys} />}
       <h3>{tx("onEveryTool")}</h3>
-      <KeyTable keys={EVERYWHERE} />
+      <KeyTable keys={EVERYWHERE()} />
       <div className="row tools-keysheet-foot">
         {tool && (
           <button className="btn small" onClick={() => void copyLink()} title={tx("aLinkToThisTool")}>

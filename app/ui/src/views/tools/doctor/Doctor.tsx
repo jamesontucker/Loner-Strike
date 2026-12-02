@@ -58,14 +58,14 @@ type Tone = "ok" | "warn" | "bad";
 type Group = "files" | "textures" | "res" | "nav" | "overview";
 type Check = { id: string; group: Group; tone: Tone; title: string; detail?: ReactNode; action?: ReactNode; more?: ReactNode; moreOpen?: boolean };
 
-const GROUPS: [Group, string][] = [
+const GROUPS = (): [Group, string][] => ([
   ["files", tx("mapAndFiles")],
   ["textures", tx("texturesAndWads")],
   ["res", "Download list (.res)"],
   ["nav", tx("botsNavPlacesKnowledge")],
   ["overview", tx("overviewRadar")],
-];
-const WORD: Record<Tone, string> = { ok: "Passed", warn: tx("worthALook"), bad: "Problem" };
+]);
+const WORD = (): Record<Tone, string> => ({ ok: "Passed", warn: tx("worthALook"), bad: "Problem" });
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function FileList({ rows }: { rows: FileRow[] }) {
@@ -87,7 +87,7 @@ function FileList({ rows }: { rows: FileRow[] }) {
 function Row({ c }: { c: Check }) {
   return (
     <li className={`doc-line ${c.tone}`}>
-      <span className="doc-mark" role="img" aria-label={WORD[c.tone]} title={WORD[c.tone]}>{c.tone === "ok" ? "✓" : c.tone === "warn" ? "!" : "✕"}</span>
+      <span className="doc-mark" role="img" aria-label={WORD()[c.tone]} title={WORD()[c.tone]}>{c.tone === "ok" ? "✓" : c.tone === "warn" ? "!" : "✕"}</span>
       <div className="doc-text">
         <strong>{c.title}</strong>
         {c.detail && <span className="doc-detail">{c.detail}</span>}
@@ -263,7 +263,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
             {todo > 0 && !unreadable && <Segmented label={tx("show")} values="todo all" labels="Needs a look|All checks" current={view} onPick={(v) => setFilter(v as "all" | "todo")} />}
           </div>
           {learning && <div className="panel"><JobProgress title={tx("teachingBotsTheMap")} onEnd={() => reload()} /></div>}
-          {GROUPS.map(([g, label]) => {
+          {GROUPS().map(([g, label]) => {
             const rows = shownChecks.filter((c) => c.group === g);
             const list = view === "all" ? rows : rows.filter((c) => c.tone !== "ok");
             if (!rows.length) return null;

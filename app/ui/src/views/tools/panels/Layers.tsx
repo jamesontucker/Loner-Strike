@@ -5,30 +5,30 @@ import { LookChoice } from "../viewer/LookChoice";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
-const ROWS: [keyof LayerSet, string, string][] = [
+const ROWS = (): [keyof LayerSet, string, string][] => ([
   ["textures", "Textures", tx("theMapSOwnPictures")],
   ["lighting", "Lighting", tx("theLightAndShadowBaked")],
   ["entities", tx("spawnsItems"), tx("spawnPointsTOrangeCt")],
   ["moving", tx("doorsBreakables"), tx("doorsBreakableGlassAndBoxes")],
   ["triggers", tx("triggersZones"), tx("invisibleAreasBuyZonesBomb")],
-];
+]);
 
-const KNOW: [KnowMode, string][] = [
+const KNOW = (): [KnowMode, string][] => ([
   ["off", "Nothing"],
   ["cover", "Cover"],
   ["sight", tx("whatTheySee")],
   ["bangs", "Wallbangs"],
   ["corners", "Corners"],
   ["angles", tx("anglesTheyWatch")],
-];
-const KNOW_HELP: Record<KnowMode, string> = {
+]);
+const KNOW_HELP = (): Record<KnowMode, string> => ({
   off: "",
   cover: tx("greenAreasAreShelteredRed"),
   sight: tx("areasTintedByHowMuch"),
   bangs: tx("wallsBotsLearnedToShoot"),
   corners: tx("cornersBotsPeekAroundWith"),
   angles: "Pick an area for the angles bots watch from it; brighter = more important.",
-};
+});
 
 export function Layers({ overlays }: { overlays: Overlays }) {
   const layers = useTools((s) => s.layers);
@@ -41,7 +41,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
   return (
     <section className="tools-panel" aria-label={tx("layers")}>
       <h3>{tx("show")}</h3>
-      {ROWS.map(([k, label, info]) => (
+      {ROWS().map(([k, label, info]) => (
         <div className="setting" key={k}>
           <span className="name">
             {label}
@@ -49,7 +49,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
           </span>
           <Switch on={layers[k]} label={label} onChange={(v) => setLayer(k, v)} />
         </div>
-      )).flatMap((row, i) => (ROWS[i][0] === "lighting" && layers.lighting ? [row, <LookChoice key="look" />] : [row]))}
+      )).flatMap((row, i) => (ROWS()[i][0] === "lighting" && layers.lighting ? [row, <LookChoice key="look" />] : [row]))}
       <div className="setting">
         <span className="name">
           {tx("botsNav")}
@@ -79,7 +79,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
               <label className="tools-field">
                 <span>{tx("whatBotsLearned")}</span>
                 <select value={know} onChange={(e) => setKnow(e.target.value as KnowMode)}>
-                  {KNOW.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  {KNOW().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </label>
               {know !== "off" && (
@@ -89,7 +89,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
                   {overlays.know?.warning && <p className="small-note tools-warn">{overlays.know.warning}</p>}
                   {overlays.know && !overlays.know.warning && overlays.know.count !== nav.areas.length && <p className="small-note tools-warn">{tx("knowledgeWasBuiltForA")}</p>}
                   {overlays.know && !overlays.know.done && <p className="small-note muted"><Trans t={tx} k="stillLearningStage" vars={{ stageName: overlays.know.stageName }} /></p>}
-                  <p className="small-note muted">{KNOW_HELP[know]}</p>
+                  <p className="small-note muted">{KNOW_HELP()[know]}</p>
                 </>
               )}
             </>

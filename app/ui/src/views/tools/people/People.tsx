@@ -82,7 +82,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={TRAIT_WORDS.style.label} note={arch.style === "-" ? tx("randomAnyStyleByHow") : STYLE_NOTES[arch.style]} info={TRAIT_WORDS.style.info}>
+        <Row name={TRAIT_WORDS().style.label} note={arch.style === "-" ? tx("randomAnyStyleByHow") : STYLE_NOTES()[arch.style]} info={TRAIT_WORDS().style.info}>
           <select value={arch.style} aria-label={tx("playsLike")} onChange={(e) => onChange({ ...arch, style: e.target.value })}>
             <option value="-">{tx("anyRandom")}</option>
             {catalog.traits.find((t) => t.key === "style")?.values.map((v) => (
@@ -126,9 +126,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
         {catalog.traits
           .filter((t) => t.key !== "style")
           .map((t) => (
-            <Row key={t.key} name={TRAIT_WORDS[t.key]?.label ?? t.key} info={TRAIT_WORDS[t.key]?.info}>
+            <Row key={t.key} name={TRAIT_WORDS()[t.key]?.label ?? t.key} info={TRAIT_WORDS()[t.key]?.info}>
               {t.values.length > 5 ? (
-                <select value={fixed(t.key)} aria-label={TRAIT_WORDS[t.key]?.label ?? t.key} onChange={(e) => setFixed(t.key, e.target.value)}>
+                <select value={fixed(t.key)} aria-label={TRAIT_WORDS()[t.key]?.label ?? t.key} onChange={(e) => setFixed(t.key, e.target.value)}>
                   <option value="">{tx("random")}</option>
                   {t.values.map((v) => (
                     <option key={v} value={v}>
@@ -137,7 +137,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
                   ))}
                 </select>
               ) : (
-                <Segmented label={TRAIT_WORDS[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={["Random", ...t.values.map(word)].join("|")} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
+                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={["Random", ...t.values.map(word)].join("|")} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
               )}
             </Row>
           ))}
@@ -179,7 +179,7 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
         return (
           <div className="panel pp-weight" key={t.key}>
             <h4>
-              {TRAIT_WORDS[t.key]?.label ?? t.key} <Info text={TRAIT_WORDS[t.key]?.info ?? ""} />
+              {TRAIT_WORDS()[t.key]?.label ?? t.key} <Info text={TRAIT_WORDS()[t.key]?.info ?? ""} />
             </h4>
             <ProblemList list={problems.filter((p) => p.where === `weight:${t.key}`)} />
             <div className="pp-bar" aria-hidden="true">
@@ -215,7 +215,7 @@ function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel
         <select value={p.key} aria-label={tx("trait")} onChange={(e) => setAt(i, side, e.target.value, values(e.target.value)[0] ?? "")}>
           {keys.map((k) => (
             <option key={k} value={k}>
-              {k === "hobby" ? tx("hobby") : (TRAIT_WORDS[k]?.label ?? k)}
+              {k === "hobby" ? tx("hobby") : (TRAIT_WORDS()[k]?.label ?? k)}
             </option>
           ))}
         </select>

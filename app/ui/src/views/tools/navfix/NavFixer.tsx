@@ -64,7 +64,7 @@ export default function NavFixer({ maps }: ToolProps) {
 
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
-const KINDS: [string, string][] = [
+const KINDS = (): [string, string][] => ([
   ["unreachable", tx("botsCanTGetThere")],
   ["trap", tx("botsCanTGetBack2")],
   ["falls", tx("onlyByFallingIn")],
@@ -74,17 +74,17 @@ const KINDS: [string, string][] = [
   ["self", tx("brokenLinks")],
   ["duplicate", tx("damagedAreas")],
   ["flat", tx("damagedAreas")],
-];
-const kindLabel = (k: string) => KINDS.find((x) => x[0] === k)?.[1] ?? "Other";
+]);
+const kindLabel = (k: string) => KINDS().find((x) => x[0] === k)?.[1] ?? "Other";
 
-const HINTS: Record<Mode, string> = {
+const HINTS = (): Record<Mode, string> => ({
   select: tx("clickAnAreaToPick"),
   draw: tx("dragOnTheFloorTo"),
   link: tx("clickAnAreaThenThe"),
   hints: tx("clickTheMapToPlace"),
-};
+});
 const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H" };
-const MODE_NAME: Record<Mode, string> = { select: "Select", draw: tx("drawArea"), link: "Link", hints: "Hints" };
+const MODE_NAME = (): Record<Mode, string> => ({ select: "Select", draw: tx("drawArea"), link: "Link", hints: "Hints" });
 
 /** The middle and size of some areas (for F and Look at). */
 function areasBox(st: FixState, ids: Iterable<number>): { at: [number, number, number]; size: number } | null {
@@ -356,8 +356,8 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         <span className="push" />
         <div className="navfix-tools" role="group" aria-label={tx("whatClicksDo")}>
           {(["select", "draw", "link", "hints"] as Mode[]).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} disabled={m !== "select" && !ready} title={`${HINTS[m]} (${MODE_KEY[m]})`} onClick={() => setMode(mode === m && m !== "select" ? "select" : m)}>
-              {MODE_NAME[m]}<kbd>{MODE_KEY[m]}</kbd>
+            <button key={m} type="button" aria-pressed={mode === m} disabled={m !== "select" && !ready} title={`${HINTS()[m]} (${MODE_KEY[m]})`} onClick={() => setMode(mode === m && m !== "select" ? "select" : m)}>
+              {MODE_NAME()[m]}<kbd>{MODE_KEY[m]}</kbd>
             </button>
           ))}
         </div>
@@ -507,8 +507,8 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
   const hover = useTools((s) => s.hover);
   // Fly (a 3D view on screen): the right button looks, so drawing pans with the middle button or Shift+drag
   const hint = fly
-    ? tx("holdRightMouseWasdTo", { replace: HINTS[mode].replace("right-drag pans", "middle-drag pans") })
-    : HINTS[mode];
+    ? tx("holdRightMouseWasdTo", { replace: HINTS()[mode].replace("right-drag pans", "middle-drag pans") })
+    : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">
       <span className="mono">{mode === "link" && linkFrom !== null ? tx("linkingFrom", { linkFrom, v2: oneWay ? tx("oneWay") : "" }) : ""}</span>

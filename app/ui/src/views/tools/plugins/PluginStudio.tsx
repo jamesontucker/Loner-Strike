@@ -27,7 +27,7 @@ type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "rese
 type Busy = "open" | "save" | "compile" | "try" | "stop" | "reset" | "rename" | null;
 type Tab = "problems" | "log" | "output" | "help";
 /** what the action bar says while each runs */
-const WORKING: Record<Exclude<Busy, null>, string> = { open: "Opening…", save: "Saving…", compile: "Compiling…", try: tx("compilingAndLoading"), stop: tx("takingItOut"), reset: "Resetting…", rename: "Renaming…" };
+const WORKING = (): Record<Exclude<Busy, null>, string> => ({ open: "Opening…", save: "Saving…", compile: "Compiling…", try: tx("compilingAndLoading"), stop: tx("takingItOut"), reset: "Resetting…", rename: "Renaming…" });
 
 const keyOf = (folder: FolderId, name: string) => `${folder}/${name}`;
 const stemOf = (name: string) => name.replace(/\.[^.]+$/, "");
@@ -568,15 +568,15 @@ export default function PluginStudio(_: ToolProps) {
       {!wq.isLoading && wq.error && <p className="ps-note"><Trans t={tx} k="suggestionsAndDocsArenT" vars={{ message: (wq.error as Error).message }} /></p>}
       <ActionBar
         dirty={!!key && dirty.has(key)}
-        working={busy ? WORKING[busy] : null}
+        working={busy ? WORKING()[busy] : null}
         where={open ? `${open.folder === "mine" ? "My plugins" : open.folder === "game" ? "game's plugins" : "include files"} / ${open.name}` : undefined}
         info="Saving keeps the version before (History). Compile checks it; Try it in my game puts it in your game and restarts the map. Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles."
         status={open?.readOnly ? <span className="tl-ab-state">{tx("readOnly")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
-        save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING.save } : null}
+        save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING().save } : null}
         actions={[
-          { label: tx("compile"), busyLabel: WORKING.compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkItWithTheCompiler") : data.compilerProblem ?? undefined },
-          { label: tx("tryItInMyGame"), busyLabel: WORKING.try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? tx("thisFileIsReadOnly") : !data.compiler ? data.compilerProblem ?? undefined : tx("compileItPutItIn") },
-          { label: tx("takeItOut"), busyLabel: WORKING.stop, onClick: stop, hidden: !isTrying },
+          { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkItWithTheCompiler") : data.compilerProblem ?? undefined },
+          { label: tx("tryItInMyGame"), busyLabel: WORKING().try, onClick: () => run("try"), disabled: !isSource || !data.compiler || !!open?.readOnly, title: open?.readOnly ? tx("thisFileIsReadOnly") : !data.compiler ? data.compilerProblem ?? undefined : tx("compileItPutItIn") },
+          { label: tx("takeItOut"), busyLabel: WORKING().stop, onClick: stop, hidden: !isTrying },
         ]}
         more={moreActions({
           open,
@@ -597,7 +597,7 @@ export default function PluginStudio(_: ToolProps) {
           <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
           <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
         <p className="ps-share-note muted">
-          Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({SHOW_IN} {tx("underMoreToShareA")}{" "}
+          Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({SHOW_IN()} {tx("underMoreToShareA")}{" "}
           <button type="button" className="link inline" onClick={() => go("tools", "studio")}>
             {tx("gameModeStudio")}
           </button>
@@ -622,7 +622,7 @@ export default function PluginStudio(_: ToolProps) {
 }
 
 /** The action bar's More menu for the open file. */
-const SHOW_IN = navigator.userAgent.includes("Windows") ? tx("showInExplorer") : navigator.userAgent.includes("Mac") ? tx("showInFinder") : tx("showInFolder");
+const SHOW_IN = () => (navigator.userAgent.includes("Windows") ? tx("showInExplorer") : navigator.userAgent.includes("Mac") ? tx("showInFinder") : tx("showInFolder"));
 
 function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void; rename: () => void; remove: () => void; history: () => void; reset: () => void; reveal: () => void }): BarAction[] {
   const o = p.open;
@@ -630,7 +630,7 @@ function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void
   const mine = o.folder === "mine";
   return [
     { label: tx("saveACopyInMy2"), onClick: p.saveCopy, note: tx("yourOwnVersionToChange") },
-    { label: SHOW_IN, onClick: p.reveal, note: "The .sma file, to post it yourself" },
+    { label: SHOW_IN(), onClick: p.reveal, note: "The .sma file, to post it yourself" },
     { label: tx("rename"), onClick: p.rename, hidden: !mine },
     { label: tx("restoreAPreviousVersion"), onClick: p.history, note: tx("earlierSavesOfThisFile"), hidden: o.folder === "include" && !o.reset },
     { label: tx("resetToLonerStrikeS"), onClick: p.reset, danger: true, hidden: !o.reset?.differs, note: o.folder === "game" ? tx("theSourceAndThePlugin") : tx("theCopyInYourGame2") },

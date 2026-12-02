@@ -57,20 +57,20 @@ const WHO = (
   </>
 );
 
-const MARKS: [MarkKind, string][] = [
+const MARKS = (): [MarkKind, string][] => ([
   ["bomb", tx("bombSites")],
   ["rescue", tx("hostageRescue")],
   ["vip", tx("vipEscape")],
   ["buy", tx("buyZones")],
   ["spawns", "Spawns"],
   ["hostages", "Hostages"],
-];
+]);
 
-const STYLES: [Style, string, string][] = [
+const STYLES = (): [Style, string, string][] => ([
   ["game", "Game", tx("likeTheGameTheMap")],
   ["clean", "Clean", tx("cleanColorsByHeightWith")],
   ["simple", "Simple", tx("simpleColorsByHeightOnly")],
-];
+]);
 
 type Show = "ours" | "split" | "installed";
 
@@ -223,7 +223,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
     qc.invalidateQueries({ queryKey: ["tools", "overview", map] });
   };
 
-  const present = MARKS.filter(([k]) => (i.marks[k] ?? 0) > 0);
+  const present = MARKS().filter(([k]) => (i.marks[k] ?? 0) > 0);
   const cut = choice.cut ?? i.heights.cut;
   const mode: Show = hasCurrent ? show : "ours";
 
@@ -260,7 +260,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
           <section className="tools-panel">
             <h3 className="ov-step"><span>1</span> {tx("look")} <Info text={WHO} /></h3>
             <div className="ov-styles" role="group" aria-label={tx("style")}>
-              {STYLES.map(([s, label, help]) => (
+              {STYLES().map(([s, label, help]) => (
                 <button key={s} className="ov-style" aria-pressed={choice.style === s} title={help} onClick={() => set({ style: s })}>
                   <span className="ov-thumb">{thumbs[s].url ? <img src={thumbs[s].url!} alt="" /> : <span className="spinner" aria-hidden="true" />}</span>
                   <span className="ov-style-name">{label}</span>

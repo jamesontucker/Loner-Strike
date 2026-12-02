@@ -90,18 +90,18 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
 }
 
 type Tab = "crosshair" | "keys" | "mouse" | "network" | "video";
-const TABS: [Tab, string][] = [
+const TABS = (): [Tab, string][] => ([
   ["crosshair", "Crosshair"],
   ["keys", "Keys"],
   ["mouse", "Mouse"],
   ["network", "Network"],
   ["video", tx("videoHud")],
-];
+]);
 const TAB_KEY = "ls-tools-playercfg-tab";
 const firstTab = (): Tab => {
   try {
     const t = localStorage.getItem(TAB_KEY) as Tab | null;
-    return t && TABS.some(([id]) => id === t) ? t : "crosshair";
+    return t && TABS().some(([id]) => id === t) ? t : "crosshair";
   } catch {
     return "crosshair";
   }
@@ -143,11 +143,11 @@ export default function PlayerConfig() {
   };
   // arrows, Home and End move between the tabs
   const tabKeys = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
-    const i = TABS.findIndex(([id]) => id === tab);
-    const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+    const i = TABS().findIndex(([id]) => id === tab);
+    const to = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS().length - 1 : null;
     if (to === null) return;
     e.preventDefault();
-    const t = TABS[(to + TABS.length) % TABS.length][0];
+    const t = TABS()[(to + TABS().length) % TABS().length][0];
     pickTab(t);
     document.getElementById(`pc-tab-${t}`)?.focus();
   };
@@ -425,7 +425,7 @@ export default function PlayerConfig() {
 
         <div className="pc-main">
           <div className="pc-tabs" role="tablist" aria-label={tx("settings")}>
-            {TABS.map(([id, label]) => (
+            {TABS().map(([id, label]) => (
               <button key={id} type="button" role="tab" id={`pc-tab-${id}`} aria-selected={tab === id} aria-controls="pc-tabpanel" tabIndex={tab === id ? 0 : -1} className="pc-tab" onClick={() => pickTab(id)} onKeyDown={tabKeys}>
                 {label}
               </button>

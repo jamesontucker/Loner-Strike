@@ -98,7 +98,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
               <li key={m.path}>
                 <button type="button" className={`cs-pick${m.path === first ? " on" : ""}`} onClick={() => pick(m)} title={m.note}>
                   <span>{m.path.replace(/^models\//, "")}</span>
-                  <span className={`cs-kind ${m.kind}`}>{KIND_WORDS[m.kind]}</span>
+                  <span className={`cs-kind ${m.kind}`}>{KIND_WORDS()[m.kind]}</span>
                 </button>
               </li>
             ))}
@@ -110,7 +110,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
       </div>
       {c && (
         <p className="cs-note">
-          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS[c.kind]}</span> {c.note}
+          <span className={`cs-kind ${c.kind}`}>{KIND_WORDS()[c.kind]}</span> {c.note}
           {report?.standIn && tx("yourGameDoesnTHave", { path: report.candidates[report.picked ?? 0]?.path ?? "" })}
         </p>
       )}
@@ -157,7 +157,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
       </span>
     );
   };
-  const w = SOUND_WORDS[i];
+  const w = SOUND_WORDS()[i];
   return (
     <div className="cs-field cs-snd" role="row">
       <div className="cs-label" role="rowheader">

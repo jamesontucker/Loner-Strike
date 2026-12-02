@@ -18,7 +18,7 @@ import type { ToolProps } from "../registry";
 import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, type Area, type CalloutNav, type Change } from "./calloutsApi";
 import { TopDown, type Tool } from "./TopDown";
 import "./callouts.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { tr, Trans, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
 export default function Callouts({ maps }: ToolProps) {
@@ -52,11 +52,11 @@ export default function Callouts({ maps }: ToolProps) {
 type Names = Record<number, string>;
 type Issue = { key: string; tone: "warn" | "bad" | "info"; text: string; areas: number[]; fix?: { label: string; run: () => void } };
 
-const TOOL_HINT: Record<Tool, string> = {
+const TOOL_HINT = (): Record<Tool, string> => ({
   pick: tx("clickToPickShiftAdds"),
   paint: tx("dragOverAreasToGive"),
   erase: tx("dragOverAreasToTake"),
-};
+});
 
 const norm = (n: string) => n.toLowerCase().replace(/[_\s]/g, "");
 
@@ -226,6 +226,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
   };
 
   // ---- checks: two spellings of one place, a place in pieces far apart, one-area places, unnamed areas
+  const lang = useLang((s) => s.lang);
   const issues = useMemo<Issue[]>(() => {
     const out: Issue[] = [];
     const byNorm = new Map<string, string[]>();
@@ -252,7 +253,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     if (unnamed && counts.length) out.push({ key: "unnamed", tone: "info", text: tx("areaWithoutAName", { unnamed, v2: unnamed === 1 ? "" : "s" }), areas: areas.filter((a) => !a.place).map((a) => a.id) });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [areas, counts, unnamed]);
+  }, [areas, counts, unnamed, lang]);
 
   const title = (
     <>
@@ -312,7 +313,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
             {/* the pick count stays while the pointer is over the map (QA4-T2 L8) */}
             <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ count: areas.length, count2: counts.length, v3: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
             <span className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</span>
-            <span className="tools-hint">{TOOL_HINT[tool]}</span>
+            <span className="tools-hint">{TOOL_HINT()[tool]}</span>
           </div>
         </div>
 

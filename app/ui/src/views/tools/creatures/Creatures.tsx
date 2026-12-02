@@ -317,7 +317,7 @@ export default function Creatures() {
               <option value="">{tx("newFromATemplate2")}</option>
               {st.templates.map((x) => (
                 <option key={x.name} value={x.name}>
-                  {TEMPLATE_WORDS[x.name] ?? x.display}
+                  {TEMPLATE_WORDS()[x.name] ?? x.display}
                 </option>
               ))}
             </select>
@@ -454,7 +454,7 @@ export default function Creatures() {
             )}
             {first && (
               <p className="cs-note">
-                <span className={`cs-kind ${first.kind}`}>{KIND_WORDS[first.kind]}</span> {first.path.replace(/^models\//, "")}
+                <span className={`cs-kind ${first.kind}`}>{KIND_WORDS()[first.kind]}</span> {first.path.replace(/^models\//, "")}
               </p>
             )}
             {!placed && !inst && <div className="cs-try">

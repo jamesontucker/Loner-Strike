@@ -37,21 +37,21 @@ function box(f: Frame, x0: number, y0: number, x1: number, y1: number) {
 }
 
 export type Layer = "time" | "deaths" | "kills" | "unvisited";
-const LAYERS: [Layer, string][] = [
+const LAYERS = (): [Layer, string][] => ([
   ["time", tx("whereBotsWent")],
   ["deaths", tx("whereTheyDied")],
   ["kills", tx("whereKillsCameFrom")],
   ["unvisited", tx("whereNobodyWent")],
-];
-const LEGEND: Record<Layer, string> = {
+]);
+const LEGEND = (): Record<Layer, string> => ({
   time: tx("brighterMoreBotTimeSpent"),
   deaths: tx("brighterMoreBotsKilledThere"),
   kills: tx("brighterMoreKillsMadeFrom"),
   unvisited: tx("navAreasNoBotWalked"),
-};
+});
 
 type Pin = { kind: "fall" | "stuck" | "hurt" | "fight"; at: [number, number]; text: string; size: number };
-const PIN_LABEL: Record<Pin["kind"], string> = { fall: "Falls", stuck: "Stuck", hurt: tx("mapKills"), fight: "Fights" };
+const PIN_LABEL = (): Record<Pin["kind"], string> => ({ fall: "Falls", stuck: "Stuck", hurt: tx("mapKills"), fight: "Fights" });
 const PIN_GLYPH: Record<Pin["kind"], string> = { fall: "▼", stuck: "■", hurt: "✕", fight: "●" };
 
 const placeOr = (s: { place: string; at: number[] }) => s.place || `${Math.round(s.at[0])} ${Math.round(s.at[1])}`;
@@ -129,7 +129,7 @@ export function SimMap({ r }: { r: Report }) {
     const p = pt.matrixTransform(m.inverse());
     const [x, y] = toWorld(f, p.x, p.y);
     const near = allPins.find((q) => pins && Math.hypot(q.at[0] - x, q.at[1] - y) < 160);
-    if (near) return setHover(`${PIN_LABEL[near.kind]} · ${near.text}`);
+    if (near) return setHover(`${PIN_LABEL()[near.kind]} · ${near.text}`);
     if (!heat) return setHover(null);
     const cx = Math.floor((x - heat.x0) / heat.cell), cy = Math.floor((y - heat.y0) / heat.cell);
     if (cx < 0 || cy < 0 || cx >= heat.w || cy >= heat.h) return setHover(null);
@@ -144,7 +144,7 @@ export function SimMap({ r }: { r: Report }) {
   return (
     <div className="sim-map">
       <div className="row sim-map-bar">
-        <Segmented label={tx("showOnTheMap")} options={LAYERS} current={layer} onPick={(v) => setLayer(v as Layer)} />
+        <Segmented label={tx("showOnTheMap")} options={LAYERS()} current={layer} onPick={(v) => setLayer(v as Layer)} />
         <label className="sim-map-pins">
           <input type="checkbox" checked={pins} onChange={(e) => setPins(e.target.checked)} /> {tx("problemsAndFights")}
         </label>
@@ -153,7 +153,7 @@ export function SimMap({ r }: { r: Report }) {
         {pic.isPending || (pic.data && !picUrl) ? (
           <Skeleton rows={6} />
         ) : (
-          <PanZoom view={view} onView={setView} label={tx("fromAbove", { map: r.map, toLowerCase: LAYERS.find((l) => l[0] === layer)![1].toLowerCase() })}>
+          <PanZoom view={view} onView={setView} label={tx("fromAbove", { map: r.map, toLowerCase: LAYERS().find((l) => l[0] === layer)![1].toLowerCase() })}>
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="sim-map-svg" onPointerMove={readout} onPointerLeave={() => setHover(null)}>
               {picUrl ? <image href={picUrl} width={W} height={H} /> : <rect width={W} height={H} className="sim-map-blank" />}
               <g className={`sim-heat ${layer}`}>
@@ -189,13 +189,13 @@ export function SimMap({ r }: { r: Report }) {
       </p>
       <div className="sim-map-legend">
         <span className={`sim-swatch ${layer}`} aria-hidden="true" />
-        <span>{LEGEND[layer]}</span>
+        <span>{LEGEND()[layer]}</span>
         {heat && layer !== "unvisited" && <span className="muted"><Trans t={tx} k="squaresOfUnitsPx" vars={{ round: Math.round(heat.cell), round2: Math.round(heat.cell / unit) }} /></span>}
         {pins && (
           <span className="sim-pin-key">
-            {(Object.keys(PIN_LABEL) as Pin["kind"][]).map((k) => (
+            {(Object.keys(PIN_LABEL()) as Pin["kind"][]).map((k) => (
               <span key={k} className={`sim-pin-key-item ${k}`}>
-                <b aria-hidden="true">{PIN_GLYPH[k]}</b> {PIN_LABEL[k]}
+                <b aria-hidden="true">{PIN_GLYPH[k]}</b> {PIN_LABEL()[k]}
               </span>
             ))}
           </span>

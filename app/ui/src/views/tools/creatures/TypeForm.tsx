@@ -230,13 +230,13 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Behavior", BEHAVIOUR_WORDS[t.behaviour]?.label ?? t.behaviour, ["behaviour", "radius", "target", "hates", "friendly", "flee_hp", "flee_home", "respawn", "corpse_time"], (
+      {sec("Behavior", BEHAVIOUR_WORDS()[t.behaviour]?.label ?? t.behaviour, ["behaviour", "radius", "target", "hates", "friendly", "flee_hp", "flee_home", "respawn", "corpse_time"], (
         <>
-          <Field name={tx("does")} note={BEHAVIOUR_WORDS[t.behaviour]?.help} problems={p("behaviour")}>
+          <Field name={tx("does")} note={BEHAVIOUR_WORDS()[t.behaviour]?.help} problems={p("behaviour")}>
             <select value={t.behaviour} aria-label={tx("behavior")} onChange={(e) => set("behaviour", e.target.value)}>
               {limits.behaviours.map((b) => (
                 <option key={b} value={b}>
-                  {BEHAVIOUR_WORDS[b]?.label ?? b}
+                  {BEHAVIOUR_WORDS()[b]?.label ?? b}
                 </option>
               ))}
             </select>
@@ -246,11 +246,11 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               {n("radius", tx("homeRange"), { sliderMax: 2000, step: 25, unit: "u" })}
             </Field>
           )}
-          <Field name={tx("goesFor")} note={TARGET_WORDS[t.target]?.help} problems={p("target")}>
+          <Field name={tx("goesFor")} note={TARGET_WORDS()[t.target]?.help} problems={p("target")}>
             <select value={t.target} aria-label={tx("goesFor")} onChange={(e) => set("target", e.target.value)}>
               {limits.targets.map((x) => (
                 <option key={x} value={x}>
-                  {TARGET_WORDS[x]?.label ?? x}
+                  {TARGET_WORDS()[x]?.label ?? x}
                 </option>
               ))}
             </select>

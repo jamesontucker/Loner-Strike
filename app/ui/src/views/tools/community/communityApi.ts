@@ -174,14 +174,14 @@ export const register = (url: string, file: string) =>
   post<{ ok: boolean; state: MineState; error?: string | null; item: Item; copy: string; studio?: boolean }>(`${base}/register`, { url, file });
 
 export type ReportReason = "broken" | "malware" | "stolen" | "offensive" | "not-loner-strike" | "other";
-export const REPORT_REASONS: { id: ReportReason; label: string }[] = [
+export const REPORT_REASONS = (): { id: ReportReason; label: string }[] => ([
   { id: "broken", label: tx("itDoesnTWorkCrashes") },
   { id: "malware", label: tx("itLooksHarmfulMalwareSomething") },
   { id: "stolen", label: tx("itSSomeoneElseS") },
   { id: "offensive", label: tx("itSOffensiveOrInappropriate") },
   { id: "not-loner-strike", label: tx("itIsnTALoner") },
   { id: "other", label: tx("somethingElse") },
-];
+]);
 export const NOTE_MAX = 500;
 /** Sends a report to the Loner-Strike moderators: the page, a reason and an optional note, nothing about you. */
 export const report = (model: Model, id: number, reason: ReportReason, note: string) => post<{ ok: boolean }>(`${base}/report`, { model, id, reason, note });
@@ -254,13 +254,13 @@ export const KIND_LABEL: Record<Kind, string> = { map: "Map", mode: "Game mode",
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 
-export const BADGE_LABEL: Record<Badge, { label: string; help: string }> = {
+export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> => ({
   featured: { label: "Featured", help: tx("pickedByTheLonerStrike") },
   bots: { label: tx("worksWithBots"), help: tx("shipsWithABotNav") },
   nav: { label: tx("botNav"), help: tx("shipsWithABotNav2") },
   checked: { label: tx("checkedWithBots"), help: tx("aLonerStrikeMapSimulation") },
   data: { label: tx("settingsOnly"), help: tx("aGameModeStudioMode") },
-};
+});
 
 export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { toFixed: (b / (1 << 20)).toFixed(1) }) : tx("kb", { max: Math.max(1, Math.round(b / 1024)) }));
 

@@ -288,7 +288,7 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
     <span className="cm-badges">
       {listed && <span className="tag cm-badge cm-badge-listed" data-testid="cm-checked" title={CHECKED_HELP}>{tx("checked")}</span>}
       {list.map((b) => (
-        <span key={b} className={`tag cm-badge cm-badge-${b}`} title={BADGE_LABEL[b].help}>{BADGE_LABEL[b].label}</span>
+        <span key={b} className={`tag cm-badge cm-badge-${b}`} title={BADGE_LABEL()[b].help}>{BADGE_LABEL()[b].label}</span>
       ))}
       {/* (no negative tag on a page that's only tagged on GameBanana: only the positive Checked) */}
       {trust && (trust.level === "reviewed" || trust.level === "verified" || (trust.level === "unreviewed" && listed)) && (
@@ -658,7 +658,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
     <form className="cm-report" aria-label={tx("reportThisCreation")} onSubmit={(e) => { e.preventDefault(); send(); }}>
       <fieldset>
         <legend>{tx("whatSWrongWithIt")}</legend>
-        {REPORT_REASONS.map((r) => (
+        {REPORT_REASONS().map((r) => (
           <label key={r.id} className="cm-report-reason">
             <input type="radio" name="reason" value={r.id} checked={reason === r.id} onChange={() => setReason(r.id)} />
             {r.label}

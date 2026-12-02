@@ -251,12 +251,12 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
   );
 }
 
-const PHASE: Record<string, string> = {
+const PHASE = (): Record<string, string> => ({
   preparing: tx("gettingTheHiddenServerReady"),
   starting: tx("startingTheServer"),
   playing: tx("botsArePlaying"),
   reading: tx("readingTheRecording"),
-};
+});
 
 function Running({ p }: { p: Progress }) {
   const toast = useToast();
@@ -275,12 +275,12 @@ function Running({ p }: { p: Progress }) {
       <SteamProgress
         value={p.fraction ?? 0}
         title={tx("simulating", { map: run.map, v2: run.modeName || run.mode })}
-        text={run.detail || PHASE[run.phase] || tx("working")}
+        text={run.detail || PHASE()[run.phase] || tx("working")}
         foot={p.left ? tx("aboutLeft", { duration: duration(p.left) }) : tx("almostDone")}
       />
       <div className="row between health-running-foot">
         <span className="muted">
-          <Trans t={tx} k="botsForMinYouCan" vars={{ v1: PHASE[run.phase] ?? "", bots: run.bots, minutes: run.minutes, v4: run.server === FROM_GAME_NAME ? tx("onAHiddenTemporaryServer") : tx("onAHiddenCopyOf", { server: run.server }) }} />
+          <Trans t={tx} k="botsForMinYouCan" vars={{ v1: PHASE()[run.phase] ?? "", bots: run.bots, minutes: run.minutes, v4: run.server === FROM_GAME_NAME ? tx("onAHiddenTemporaryServer") : tx("onAHiddenCopyOf", { server: run.server }) }} />
         </span>
         <BusyButton className="btn" busy={stopping} label={tx("stop")} busyLabel={tx("stopping")} onClick={stop} />
       </div>
@@ -372,7 +372,7 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
   );
 }
 
-const KNOWLEDGE: Record<string, string> = { loaded: "Loaded", rebuilt: tx("didnTFit"), none: tx("notLoaded") };
+const KNOWLEDGE = (): Record<string, string> => ({ loaded: "Loaded", rebuilt: tx("didnTFit"), none: tx("notLoaded") });
 const pct = (v: number | null | undefined) => (v == null ? "—" : `${v.toFixed(v < 10 ? 1 : 0)}%`);
 
 function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
@@ -459,7 +459,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? `of ${r.navAreas} nav areas` : "no nav"} help={tx("howMuchOfTheBots")} />
           <Stat label={tx("neverLeftSpawn")} value={tx("of2", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesInARound")} />
           <Stat label={tx("deathsToTheMap")} value={tx("of3", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
-          <Stat label={tx("mapKnowledge")} value={KNOWLEDGE[r.knowledge] ?? r.knowledge} help={tx("whatTheBotsLearnedAbout")} />
+          <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("whatTheBotsLearnedAbout")} />
           <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
         {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ v1: r.modeName || r.mode }} /></p>}

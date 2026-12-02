@@ -18,19 +18,19 @@ export const buildSprite = (body: Record<string, unknown>) => post<SpriteBuild>(
 const PICTURES = ".png,.jpg,.jpeg,.bmp,.tga,.webp";
 const MAX_FRAMES = 64;
 const SIDES = [8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512];
-const TYPES: [string, string][] = [
+const TYPES = (): [string, string][] => ([
   ["2", tx("alwaysFacesYouParallel")],
   ["0", tx("facesYouStaysUpright")],
   ["1", tx("turnsToYouStaysUpright")],
   ["3", tx("flatAsPlacedOriented")],
   ["4", tx("facesYouKeepsItsRoll")],
-];
-const FORMATS: [string, string, string][] = [
+]);
+const FORMATS = (): [string, string, string][] => ([
   ["normal", "Normal", "Solid colors; clear parts come out black."],
   ["additive", tx("glowAdditive"), tx("addedToWhatSBehind")],
   ["alphatest", tx("seeThroughColor"), "Clear parts are see-through; everything else solid."],
   ["indexalpha", tx("oneColor"), tx("oneColorFadedByEach")],
-];
+]);
 
 type Frame = { name: string; url: string };
 const readUrl = (f: File) =>
@@ -134,7 +134,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
     }
   };
 
-  const fmt = FORMATS.find((f) => f[0] === format)!;
+  const fmt = FORMATS().find((f) => f[0] === format)!;
   return (
     // (an alertdialog: the picker it was opened from stays open behind it, as for its rename question)
     <Sheet className="sheet wide sm-sheet" label={tx("makeASprite")} onClose={onClose} role="alertdialog">
@@ -242,7 +242,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             <label className="sm-field">
               <span>{tx("faces")}</span>
               <select aria-label={tx("howItFacesYou")} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
-                {TYPES.map(([v, l]) => (
+                {TYPES().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
                   </option>
@@ -252,7 +252,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             <label className="sm-field">
               <span>{tx("drawnAs")}</span>
               <select aria-label={tx("howItSDrawn")} value={format} onChange={(e) => setFormat(e.target.value)}>
-                {FORMATS.map(([v, l]) => (
+                {FORMATS().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
                   </option>

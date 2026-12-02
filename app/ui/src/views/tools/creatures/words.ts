@@ -11,27 +11,27 @@ export const CATEGORY_WORDS: Record<string, string> = {
   special: "Special",
 };
 
-export const BEHAVIOUR_WORDS: Record<string, { label: string; help: string }> = {
+export const BEHAVIOUR_WORDS = (): Record<string, { label: string; help: string }> => ({
   idle: { label: tx("standStill"), help: tx("staysWhereItWasPut") },
   wander: { label: tx("wander"), help: tx("walksAroundItsHomeSpot") },
   patrol: { label: tx("patrol"), help: "Walks a route of path_corner points placed in the map; without one it wanders its home range." },
   guard: { label: tx("guard"), help: tx("holdsItsSpotAndOnly") },
   chase: { label: tx("huntHorde"), help: tx("alwaysKnowsWhereTheNearest") },
   flee: { label: tx("keepAway"), help: tx("runsFromPeopleComesBack") },
-};
+});
 
-export const TARGET_WORDS: Record<string, { label: string; help: string }> = {
+export const TARGET_WORDS = (): Record<string, { label: string; help: string }> => ({
   nearest: { label: tx("nearest"), help: tx("goesForWhoeverIsClosest") },
   weakest: { label: tx("weakest"), help: tx("goesForWhoeverHasThe") },
   attacker: { label: tx("lastAttacker"), help: tx("goesForWhoeverHurtIt") },
   random: { label: tx("random"), help: tx("picksSomeoneItCanSee") },
-};
+});
 
 export const HATES_WORDS: Record<string, string> = { all: "Everyone", t: "Terrorists", ct: "Counter-Terrorists" };
 export const BLOOD_WORDS: Record<string, string> = { red: "Red", yellow: "Yellow", none: "None" };
 export const ATTACK_WORDS: Record<string, string> = { none: "None", melee: "Melee", ranged: "Ranged" };
 
-export const SOUND_WORDS = [
+export const SOUND_WORDS = () => ([
   { label: tx("idle"), help: tx("nowAndThenWhileIt") },
   { label: tx("noticesSomeone"), help: tx("whenItSpotsAnEnemy") },
   { label: tx("attacks"), help: tx("asItStartsAnAttack") },
@@ -39,7 +39,7 @@ export const SOUND_WORDS = [
   { label: tx("misses"), help: tx("whenAnAttackMisses") },
   { label: tx("hurt"), help: tx("whenItSHurt") },
   { label: tx("dies"), help: tx("whenItDies") },
-];
+]);
 
 export const ANIM_WORDS = ["Idle", "Walk", "Run", "Attack", "Flinch", "Die"];
 
@@ -51,15 +51,15 @@ export function aggressionWords(a: number): string {
 }
 
 /** Where a model or sound comes from, in words for a badge. */
-export const KIND_WORDS: Record<string, string> = {
+export const KIND_WORDS = (): Record<string, string> => ({
   game: tx("everyoneHasIt"),
   hl: tx("halfLifeSOwn"),
   custom: tx("playersDownloadIt"),
   missing: tx("notInYourGame"),
   bad: tx("notAModelPath"),
-};
+});
 
-export const TEMPLATE_WORDS: Record<string, string> = {
+export const TEMPLATE_WORDS = (): Record<string, string> => ({
   zombie: tx("zombieAverageSlowWanders"),
   runner: tx("runnerFastFragileHunts"),
   brute: tx("bruteToughSlowHitsHard"),
@@ -76,4 +76,4 @@ export const TEMPLATE_WORDS: Record<string, string> = {
   assassin: tx("assassinQuickShootsAndFlanks"),
   soldier: tx("soldierBurstsOfFireTakes"),
   gonarch: tx("gonarchABossToughAnd"),
-};
+});

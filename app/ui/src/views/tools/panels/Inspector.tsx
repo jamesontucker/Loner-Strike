@@ -19,7 +19,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 const LINK_KEYS = new Set(["target", "killtarget", "master", "netname"]);
 
 /** "In this map": what each class is, in words (the classname stays beside it, small). */
-const CLASS_WORDS: Record<string, string> = {
+const CLASS_WORDS = (): Record<string, string> => ({
   info_player_start: tx("ctSpawns"),
   info_player_deathmatch: tx("tSpawns"),
   info_vip_start: tx("vipStart"),
@@ -91,8 +91,8 @@ const CLASS_WORDS: Record<string, string> = {
   game_end: tx("mapEnders"),
   game_score: tx("scoreGivers"),
   weaponbox: tx("droppedWeapons"),
-};
-const classWords = (cls: string) => CLASS_WORDS[cls] ?? cls;
+});
+const classWords = (cls: string) => CLASS_WORDS()[cls] ?? cls;
 
 const nameOf = (e: MapEntity) => e.keys.targetname || (e.origin ? fmtVec(e.origin) : e.model ?? `#${e.index}`);
 
@@ -201,7 +201,7 @@ function EntityList({ entities, onPick }: { entities: MapEntity[]; onPick: (e: M
       m.set(e.classname, [...(m.get(e.classname) ?? []), e]);
     }
     // the ones with words first, by those words; then the rest by classname
-    return [...m.entries()].sort((a, b) => Number(!(a[0] in CLASS_WORDS)) - Number(!(b[0] in CLASS_WORDS)) || classWords(a[0]).localeCompare(classWords(b[0])));
+    return [...m.entries()].sort((a, b) => Number(!(a[0] in CLASS_WORDS())) - Number(!(b[0] in CLASS_WORDS())) || classWords(a[0]).localeCompare(classWords(b[0])));
   }, [entities, q]);
   return (
     <section className="tools-panel" aria-label={tx("entities")}>
@@ -212,7 +212,7 @@ function EntityList({ entities, onPick }: { entities: MapEntity[]; onPick: (e: M
         {groups.map(([cls, list]) => (
           <details key={cls} open={!!q.trim() && groups.length <= 3}>
             <summary>
-              {cls in CLASS_WORDS ? (
+              {cls in CLASS_WORDS() ? (
                 <>
                   {classWords(cls)} <span className="muted">({list.length})</span> <span className="tools-cls mono">{cls}</span>
                 </>

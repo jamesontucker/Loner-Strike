@@ -27,14 +27,14 @@ import { FALLBACK, fontsReady } from "./sysfonts";
 import { TEMPLATES } from "./templates";
 
 /** a template's stand-in words, to be replaced by the player's */
-const PLACEHOLDERS = ["NAME", "YOUR\nTAG", tx("yourTag")];
+const PLACEHOLDERS = () => (["NAME", "YOUR\nTAG", tx("yourTag")]);
 import "./spray.css";
 
-const SIZE_NOTE: Record<Choice["size"], string> = {
+const SIZE_NOTE = (): Record<Choice["size"], string> => ({
   small: tx("aboutTheSizeOfThe"),
   medium: tx("aBitBigger"),
   large: tx("theBiggestTheGameAllows"),
-};
+});
 
 /** Walls to see the spray on: one drawn here, two from the game's own textures (when there). */
 const WALLS: { id: string; label: string; tex?: string }[] = [
@@ -284,7 +284,7 @@ export function SprayMaker() {
     qc.invalidateQueries({ queryKey: ["tools", "spray", "designs"] });
   };
   // the template's own words still there (QA4-T2 UX-L7): ask before installing "NAME"
-  const placeholder = doc.layers.find((l) => l.kind === "text" && PLACEHOLDERS.includes(l.text.trim().toUpperCase()));
+  const placeholder = doc.layers.find((l) => l.kind === "text" && PLACEHOLDERS().includes(l.text.trim().toUpperCase()));
   const install = async () => {
     if (placeholder && placeholder.kind === "text" && !(await ask(tx("yourSprayStillSaysInstall", { replace: placeholder.text.replace(/\n/g, " ") }), { ok: tx("installAnyway") }))) {
       setSelected(placeholder.id);
@@ -422,7 +422,7 @@ export function SprayMaker() {
               <span className="sc-field-name">{tx("size")}</span>
               <div className="sc-field-control">
                 <Segmented label={tx("size")} values="small medium large" labels="Small|Medium|Large" current={choice.size} onPick={(v) => setC({ size: v as Choice["size"] })} />
-                <small className="muted">{SIZE_NOTE[choice.size]}</small>
+                <small className="muted">{SIZE_NOTE()[choice.size]}</small>
               </div>
             </div>
             <div className="sc-field">
