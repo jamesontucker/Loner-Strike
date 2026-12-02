@@ -136,7 +136,7 @@
   },
   "strip": {
     "cantReach": "Нет связи",
-    "notHosting": "Не хостится",
+    "notHosting": "Игра не хостится",
     "notRunning": "Не запущен",
     "players": "Игроков: {{n}}/{{max}}",
     "bots_one": "({{count}} бот)",
@@ -153,10 +153,10 @@
     "rounds": "раунды",
     "kills": "убийства",
     "updating": "Обновление…",
-    "healthTab": "Его вкладка «Состояние»",
-    "updateWaiting": "Ждёт обновление",
+    "healthTab": "Открыть вкладку «Состояние»",
+    "updateWaiting": "Есть обновление",
     "reconnecting": "Переподключение…",
-    "live": "В эфире"
+    "live": "На связи"
   },
   "uptime": {
     "justStarted": "только что запущен",

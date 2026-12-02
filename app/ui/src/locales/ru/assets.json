@@ -62,7 +62,7 @@
   "readingTextures": "Чтение текстур…",
   "readingAnimation": "Чтение анимации",
   "readingModel": "Чтение модели…",
-  "removeAddedBrowserFile": "Удалить {{name}}? Это добавлено через этот браузер, поэтому файл будет удалён из папки игры.",
+  "removeAddedBrowserFile": "Удалить {{name}}? Файл добавлен через этот браузер, поэтому он будет удалён из папки игры.",
   "removeModel": "Удалить эту модель",
   "removed": "{{name}} удалён.",
   "removing": "Удаление…",
@@ -79,7 +79,7 @@
   "seeThroughBlue": "Прозрачная там, где синее",
   "show": "Показать",
   "showMoreLeft": "Показать ещё (осталось {{left}})",
-  "shownBigger": "(увеличено в {{zoom}}×)",
+  "shownBigger": "(увеличено ×{{zoom}})",
   "size": "Размер",
   "skin": "Скин",
   "skinAlt": "Скин {{number}}",
@@ -149,6 +149,6 @@
   "textureCountMatchingMaps_few": "{{count}} текстуры по запросу «{{query}}» в картах",
   "textureCountMatchingMaps_many": "{{count}} текстур по запросу «{{query}}» в картах",
   "textureCountMatchingMaps_other": "{{count}} текстуры по запросу «{{query}}» в картах",
-  "mapsScopeSuffix": " · текстуры, которые карты несут внутри себя",
+  "mapsScopeSuffix": " · текстуры, встроенные в карты",
   "andMore": "и ещё {{count}}"
 }

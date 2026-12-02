@@ -6,12 +6,12 @@
   "adding": "Добавление…",
   "announcer": "Комментатор",
   "appliesNextStart": "Изменения применятся при следующем запуске игры.",
-  "czAlsoPlays_one": "Condition Zero также играет {{count}} трек из папки Counter-Strike 1.6.",
-  "czAlsoPlays_few": "Condition Zero также играет {{count}} трека из папки Counter-Strike 1.6.",
-  "czAlsoPlays_many": "Condition Zero также играет {{count}} треков из папки Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero также играет {{count}} трека из папки Counter-Strike 1.6.",
+  "czAlsoPlays_one": "Condition Zero также воспроизводит {{count}} трек из папки Counter-Strike 1.6.",
+  "czAlsoPlays_few": "Condition Zero также воспроизводит {{count}} трека из папки Counter-Strike 1.6.",
+  "czAlsoPlays_many": "Condition Zero также воспроизводит {{count}} треков из папки Counter-Strike 1.6.",
+  "czAlsoPlays_other": "Condition Zero также воспроизводит {{count}} трека из папки Counter-Strike 1.6.",
   "formats": "Лучше всего mp3. wav должен быть моно, 8 или 16 бит, 11025 или 22050 Гц. Принимаются треки до {{size}}.",
-  "friendsDownload": "Друзья скачивают их при заходе, так что mp3 до {{size}} каждый — и всё быстро.",
+  "friendsDownload": "Друзья скачивают их при заходе, поэтому держи каждый mp3 меньше {{size}} — так загрузка будет быстрой.",
   "getSounds": "Скачать звуки",
   "gettingReady": "Подготовка…",
   "install": "Установить",
@@ -20,7 +20,7 @@
   "moveTo": "Переместить в",
   "music": {
     "add": "Добавить треки",
-    "addingLong": "Добавляю треки…",
+    "addingLong": "Добавление треков…",
     "addonOff": "Дополнение выключено, так что ничего из этого не играет. Включи его выше.",
     "computerOnly": "Добавлять и удалять треки можно на компьютере, где запущен Loner-Strike. Здесь их можно включать, выключать и перемещать.",
     "forBoth": "Играет для любой победившей команды, вперемешку с треками этой команды.",
@@ -30,7 +30,7 @@
     "install": "Установить музыку в конце раунда",
     "installStopped": "Установка остановилась.",
     "installed": "Музыка в конце раунда установлена. Заиграет со следующей карты.",
-    "installingLong": "Устанавливаю музыку в конце раунда…",
+    "installingLong": "Установка музыки в конце раунда…",
     "intro": "Короткий трек для победившей команды в конце каждого раунда. Любой может написать /music в чат, чтобы выключить её для себя.",
     "lostTrack": "Не удалось отследить установку. Проверь в «Модах», закончилась ли она.",
     "noTracks": "Треков пока нет.",
@@ -68,14 +68,14 @@
   "quake": {
     "announcerChanged": "Комментатор сменён. Будет слышен со следующей карты.",
     "announcerNote": "Классические записи или другая запись каждой фразы (обе из Advanced Quake Sounds)",
-    "changingAnnouncer": "Меняю комментатора…",
+    "changingAnnouncer": "Смена комментатора…",
     "takesClassic": "Классические",
     "takesAlt": "Альтернативные записи"
   },
   "quakeIntro": "Голос со старых пабликов: First blood, Headshot, Double kill, Killing spree, Monster kill, Godlike и другие.",
   "quakeNextMap": "Изменение применится со следующей карты.",
-  "quakeSetUp": "Они входят в основу Loner-Strike; установи его, чтобы их получить.",
-  "quakeSetUpServer": "Они входят в основу Loner-Strike; установи его на вкладке «Моды» этого сервера, чтобы их получить.",
+  "quakeSetUp": "Они входят в основу Loner-Strike; установи её, чтобы их получить.",
+  "quakeSetUpServer": "Они входят в основу Loner-Strike; установи её на вкладке «Моды» этого сервера, чтобы их получить.",
   "quakeSounds": "Звуки Quake",
   "remove": "Удалить",
   "removePackAsk": "Удалить {{name}}? {{what}}",
@@ -84,7 +84,7 @@
   "removing": "Удаление…",
   "restartMap": "Рестарт карты",
   "restarting": "Рестарт…",
-  "restartingMap": "Перезапускаю карту…",
+  "restartingMap": "Рестарт карты…",
   "roundEndMusic": "Музыка в конце раунда",
   "sectionsLabel": "Разделы звуков",
   "setUpFirst": "Сначала установи Loner-Strike в свою игру. Потом можно будет добавить музыку в конце раунда.",
@@ -99,14 +99,14 @@
   "tracksOn_other": "Включено {{count}} трека, всего {{size}}.",
   "unreachable": "Не удалось связаться с приложением.",
   "yourSounds": "Твои звуки",
-  "removingName": "Удаляю {{name}}…",
+  "removingName": "Удаление {{name}}…",
   "removed": "Удалено",
   "removedName": "Удалено: {{name}}",
   "stopName": "Остановить {{name}}",
   "playName": "Прослушать {{name}}",
   "offSuffix": " · выкл.",
   "moveName": "Переместить {{name}}",
-  "movingName": "Перемещаю {{name}}…",
+  "movingName": "Перемещение {{name}}…",
   "moved": "Перемещено",
   "nameOn": "{{name}}: вкл.",
   "nameOff": "{{name}}: выкл.",
@@ -114,12 +114,12 @@
   "nextMapNote": "Изменения звуков начнут действовать со следующей карты.",
   "turning": {
     "roundmusic": {
-      "on": "Включаю музыку в конце раунда…",
-      "off": "Выключаю музыку в конце раунда…"
+      "on": "Включение музыки в конце раунда…",
+      "off": "Выключение музыки в конце раунда…"
     },
     "quakesounds": {
-      "on": "Включаю звуки Quake…",
-      "off": "Выключаю звуки Quake…"
+      "on": "Включение звуков Quake…",
+      "off": "Выключение звуков Quake…"
     }
   }
 }

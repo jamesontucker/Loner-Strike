@@ -59,13 +59,13 @@
   "computer": "Только на компьютере",
   "openRecording": "Открыть запись…",
   "openMapSimulator": "Открыть симулятор карт",
-  "opening": "Открываю…",
-  "openingRecording": "Открываю запись…",
+  "opening": "Открытие…",
+  "openingRecording": "Открытие записи…",
   "otherMap": "Другая карта",
   "otherRecording": "Другая запись",
   "pickMapLookInside": "Выбери карту, чтобы заглянуть внутрь",
-  "readingMap": "Читаю карту…",
-  "readingRecording": "Читаю запись…",
+  "readingMap": "Чтение карты…",
+  "readingRecording": "Чтение записи…",
   "recordingNewestFirstClickOne_one": "{{count}} запись, новые сверху. Нажми на запись, чтобы посмотреть.",
   "recordingNewestFirstClickOne_few": "{{count}} записи, новые сверху. Нажми на запись, чтобы посмотреть.",
   "recordingNewestFirstClickOne_many": "{{count}} записей, новые сверху. Нажми на запись, чтобы посмотреть.",
@@ -81,7 +81,7 @@
     },
     "creatures": {
       "label": "Creature Studio",
-      "blurb": "Создавай существ, которых режимы бросают на тебя: зомби, пришельцев, турели и боссов, вместе с их волнами."
+      "blurb": "Создавай существ, которых режимы натравливают на тебя: зомби, пришельцев, турели и боссов, вместе с их волнами."
     },
     "plugins": {
       "label": "Plugin Studio",

@@ -6,9 +6,9 @@
     "d": "{{count}} дн. назад"
   },
   "serverBrowser": {
-    "lookingForGamesOnYour": "Ищем игры в твоей сети…",
+    "lookingForGamesOnYour": "Поиск игр в твоей сети…",
     "askingTheServers": "Опрос серверов…",
-    "joining": "Заходим на {{server}}",
+    "joining": "Подключение к {{server}}",
     "addedToFavorites": "Добавлено в избранное",
     "removedFromFavorites": "Убрано из избранного",
     "addingToFavorites": "Добавление в избранное…",
@@ -25,7 +25,7 @@
     "noReply": "Нет ответа",
     "hideFilters": "Скрыть фильтры",
     "changeFilters": "Фильтры",
-    "lookingOnYourNetwork": "Ищем в твоей сети…",
+    "lookingOnYourNetwork": "Поиск в твоей сети…",
     "removeFromFavorites": "Убрать из избранного",
     "saving": "Сохранение…",
     "serverInfo": "Инфо о сервере",
@@ -41,7 +41,7 @@
     "peopleOfSlots_few": "{{count}} человека из {{slots}} слотов",
     "peopleOfSlots_many": "{{count}} человек из {{slots}} слотов",
     "peopleOfSlots_other": "{{count}} человека из {{slots}} слотов",
-    "joiningBusy": "Заходим на {{server}}…"
+    "joiningBusy": "Подключение к {{server}}…"
   },
   "filterBar": {
     "game": "Игра",
@@ -52,7 +52,7 @@
     "latency": "Пинг",
     "lessThanMs": "Меньше {{ping}} мс",
     "hasPeoplePlaying": "Есть игроки",
-    "serverNotFull": "Сервер не полон",
+    "serverNotFull": "Есть места",
     "noPassword": "Без пароля"
   },
   "serverInfo": {
