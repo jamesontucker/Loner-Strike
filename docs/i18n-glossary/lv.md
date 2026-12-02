@@ -424,3 +424,32 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | Cut short (demo) | Pārtraukts |
 | slots (demo column) | vietas |
 | counts that don't have a plural key in English ("{{count}} areas") | "Zonas: {{count}}" / "Dzēst zonas ({{count}})" |
+
+## Settled while translating (in game, loner_lv.txt)
+
+| English | Latvian |
+|---|---|
+| On / Off (GM_ON/OFF, `_V` toggles) | Iesl. / Izsl. (chat: ^3iesl.^1) |
+| bot navigation / nav (in game) | botu navigācija; never bare "nav" (reads as "isn't") |
+| Fun & effects / Player tools / Admin tools / Quick actions | Izklaide un efekti / Spēlētāju rīki / Admina rīki / Ātrās darbības |
+| Tour of Duty | Tour of Duty (no Latvian CZ) |
+| squad (BR, components) | vienība (Squads of 4 = Vienības pa 4; Duos = Pa divi) |
+| loot (up) | lūtot ("lūtojiet!") |
+| zone closing | zona sarūk |
+| extraction | evakuācija |
+| meeting / voted out | sapulce / izbalsots |
+| perk / upgrade bench | perks (pl. perki) / uzlabošanas galds |
+| mystery box / turret / trap | noslēpumu kaste / tornis (sargtornis) / lamatas |
+| armory / shopkeeper | arsenāls / tirgotājs |
+| down / out (Last Stand) | nokauts (tag NOK) / ārā |
+| overrun | bāze krīt / bāzi ieņēma |
+| Nightmare (difficulty) | Murgs |
+| rarities Common…Legendary | Parasts, Neparasts, Rets, Episks, Leģendārs (tags P N R E L) |
+| compass N NE E SE S SW W NW | Z ZA A DA D DR R ZR |
+| healing items: bandage, medkit, energy drink | pārsējs, aptieciņa, enerģijas dzēriens |
+| Jailbreak: warden / prisoner / guard / rebel / last request | uzraugs / ieslodzītais / sargs / dumpinieks / pēdējā vēlēšanās (LR); freeday, freekill stay |
+| race: lap / checkpoint / place | aplis / kontrolpunkts / vieta (RC_PLACE "%d.") |
+| scrim: ready / half-time / LIVE, gl hf | gatavs / puslaiks / stay |
+| rock the vote / nominate | rock the vote / nominēt |
+| report (GC) | sūdzība; muted = "Tev ir liegts rakstīt čatā" |
+| _1/_N count pairs | one wording for both: "(balsis: %d)" |

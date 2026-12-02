@@ -1,0 +1,1400 @@
+{
+  "bot_quota": {
+    "name": "Botu skaits"
+  },
+  "gm_mappresets": {
+    "name": "Karšu sagataves",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "bot_difficulty": {
+    "name": "Grūtība",
+    "options": {
+      "0": "Viegla",
+      "1": "Normāla",
+      "2": "Grūta",
+      "3": "Eksperts"
+    }
+  },
+  "gm_bot_weapons": {
+    "name": "Botu ieroči",
+    "options": {
+      "0": "Jebkādi",
+      "1": "Pistoles",
+      "2": "Snaiperšautenes",
+      "3": "Naži"
+    }
+  },
+  "bot_chatter": {
+    "name": "Botu runāšana",
+    "options": {
+      "0": "Normāli",
+      "1": "Minimāli",
+      "2": "Radio",
+      "3": "Izsl."
+    }
+  },
+  "bot_join_team": {
+    "name": "Boti pievienojas",
+    "options": {
+      "0": "Jebkur",
+      "1": "Teroristiem",
+      "2": "CT"
+    }
+  },
+  "gm_botstyle": {
+    "name": "Botu stils",
+    "options": {
+      "0": "Oriģināls",
+      "1": "Iesācēju lobijs",
+      "2": "Publiskais serveris",
+      "3": "Jaukts lobijs",
+      "4": "LAN ballīte",
+      "5": "Mačmeikings",
+      "6": "Veterāni",
+      "7": "Vecie vilki",
+      "8": "Pilnā fokusā",
+      "9": "Dievi",
+      "10": "Hakeri"
+    }
+  },
+  "gm_mood": {
+    "name": "Lobija noskaņa",
+    "options": {
+      "0": "Draudzīgs",
+      "1": "Normāls",
+      "2": "Toksisks"
+    }
+  },
+  "gm_hb_reaction": {
+    "name": "Cilvēka reakcijas laiks",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_aim": {
+    "name": "Cilvēcīgs aims un kārtas",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_mistakes": {
+    "name": "Botu kļūdas",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_bhop": {
+    "name": "Pro boti bunnyhopo",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_level": {
+    "name": "Cik atklāti",
+    "options": {
+      "0": "Slēpts",
+      "1": "Jaukts",
+      "2": "Reidžs"
+    }
+  },
+  "gm_hack_wall": {
+    "name": "Wallhack un ESP",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_aim": {
+    "name": "Aimbots",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_trigger": {
+    "name": "Triggerbots",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_spin": {
+    "name": "Spinbots",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_recoil": {
+    "name": "No recoil",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_spread": {
+    "name": "No spread",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_noflash": {
+    "name": "Bez fleša un smoka",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_wallbang": {
+    "name": "Volbengi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_bhop": {
+    "name": "Bhop skripts",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_backtrack": {
+    "name": "Backtrack",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hack_occasional": {
+    "name": "Pa laikam hakeris",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_personality": {
+    "name": "Raksturs",
+    "options": {
+      "0": "Vienkāršs",
+      "1": "Viegls",
+      "2": "Normāls",
+      "3": "Spēcīgs",
+      "4": "Pārspīlēts"
+    }
+  },
+  "gm_hb_hold": {
+    "name": "Boti notur leņķus",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "bot_profile_db": {
+    "name": "Botu sastāvs",
+    "options": {
+      "0": "Klasisks",
+      "1": "Uzlabots (nāk. karte)"
+    }
+  },
+  "bot_stop": {
+    "name": "Sasaldēt botus",
+    "options": {
+      "0": "Nē",
+      "1": "Jā"
+    }
+  },
+  "gm_autodiff": {
+    "name": "Auto grūtība",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl. (boti pielāgojas tavai spēlei)"
+    }
+  },
+  "gm_regulars": {
+    "name": "Botu vārdi",
+    "options": {
+      "0": "Pastāvīgie un klanu tagi",
+      "1": "Klasiskie CZ vārdi"
+    }
+  },
+  "gm_churn": {
+    "name": "Spēlētāji nāk un iet",
+    "options": {
+      "0": "Izsl.",
+      "1": "Pa laikam",
+      "2": "Rosīgs serveris"
+    }
+  },
+  "gm_hb_habits": {
+    "name": "Boti spēlē pēc rakstura",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_tilt": {
+    "name": "Boti tiltē un panikā",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_showoff": {
+    "name": "Boti lielās",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_afk": {
+    "name": "Boti aiziet AFK",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_sprays": {
+    "name": "Boti sprejo logo",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_radio": {
+    "name": "Boti lieto radio",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_hb_disrespect": {
+    "name": "Boti drīkst būt rupji",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_weapons": {
+    "name": "Boti spēlējas ar ieročiem",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_spawn": {
+    "name": "Boti ākstās spawnā",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_flashlight": {
+    "name": "Boti klikšķina lukturīti",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_salute": {
+    "name": "Boti sveicina biedrus",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_look": {
+    "name": "Boti skatās apkārt",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_celebrate": {
+    "name": "Boti svin uzvaras",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_breakables": {
+    "name": "Boti šauj plīstošo",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_drop": {
+    "name": "Boti izmet ieročus",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_bad": {
+    "name": "Iesācēju sliktie ieradumi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_bf_cheeky": {
+    "name": "Nekaunīgi boti",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botchat": {
+    "name": "Botu čats",
+    "options": {
+      "0": "Izsl.",
+      "1": "Pa laikam",
+      "2": "Normāli",
+      "3": "Pļāpīgi"
+    }
+  },
+  "gm_botchat_humans": {
+    "name": "Boti atbild tev",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botchat_deadchat": {
+    "name": "Mirušo botu čats",
+    "options": {
+      "0": "Redz visi",
+      "1": "Tikai mirušie"
+    }
+  },
+  "gm_botchat_stop": {
+    "name": "Boti apstājas rakstīt",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botchat_obey": {
+    "name": "Boti klausa pavēles",
+    "options": {
+      "0": "Reti",
+      "1": "Pa savam",
+      "2": "Lielākoties",
+      "3": "Vienmēr"
+    }
+  },
+  "gm_clans": {
+    "name": "Klani turas kopā",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botjoin": {
+    "name": "Boti nāk pamazām",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botvotes": {
+    "name": "Boti balso par kartēm",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_botping": {
+    "name": "Botiem redzams pings",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_rtv": {
+    "name": "Rock the vote",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_modevote": {
+    "name": "Režīmu balsošana",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_modevote_every": {
+    "name": "Režīma maiņa kartes beigās",
+    "options": {
+      "0": "Izsl.",
+      "1": "Ik pēc 2 kartēm",
+      "2": "Ik pēc 3 kartēm",
+      "3": "Ik pēc 5 kartēm"
+    }
+  },
+  "gm_moderotate": {
+    "name": "Kā mainās režīms",
+    "options": {
+      "0": "Spēlētāji balso",
+      "1": "Nākamā sarakstā",
+      "2": "Nejauša no saraksta"
+    }
+  },
+  "gm_welcome": {
+    "name": "Sveiciena ekrāns",
+    "options": {
+      "0": "Reizi sesijā",
+      "1": "Katrā kartē",
+      "2": "Izsl."
+    }
+  },
+  "gm_atmo_adverts": {
+    "name": "Servera reklāmas",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_atmo_spec": {
+    "name": "Boti pasēž skatītājos",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "wc3_xp_multiplier": {
+    "name": "Līmeņu ātrums",
+    "options": {
+      "0": "Ļoti ātri",
+      "1": "Ātri",
+      "2": "Normāli",
+      "3": "Lēni (oriģināls)"
+    }
+  },
+  "wc3_start_level": {
+    "name": "Sākuma līmenis",
+    "options": {
+      "0": "0",
+      "1": "2",
+      "2": "4",
+      "3": "6"
+    }
+  },
+  "wc3_races": {
+    "name": "Rases",
+    "options": {
+      "0": "Standarta 8",
+      "1": "Plus Chameleon"
+    }
+  },
+  "wc3_ult_cooldown": {
+    "name": "Ultimate atjaunošanās",
+    "options": {
+      "0": "Īsa",
+      "1": "Normāla",
+      "2": "Gara"
+    }
+  },
+  "wc3_bot_buy_item": {
+    "name": "Boti pērk lietas",
+    "options": {
+      "0": "Nekad",
+      "1": "Dažreiz",
+      "2": "Bieži",
+      "3": "Vienmēr"
+    }
+  },
+  "zp_sniper_chance": {
+    "name": "Sniper raundi",
+    "options": {
+      "0": "Bieži",
+      "1": "Dažreiz",
+      "2": "Reti"
+    }
+  },
+  "zp_assassin_enable": {
+    "name": "Assassin raundi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "zp_starting_ammo_packs": {
+    "name": "Sākuma ammo pakas",
+    "options": {
+      "0": "5",
+      "1": "20",
+      "2": "100"
+    }
+  },
+  "hns_hidetime": {
+    "name": "Slēpšanās laiks",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "hns_hiders_flashbangs": {
+    "name": "Slēpēju flešbengi",
+    "options": {
+      "0": "Nav",
+      "1": "Viens",
+      "2": "Divi"
+    }
+  },
+  "hns_semiclip": {
+    "name": "Iet cauri spēlētājiem",
+    "options": {
+      "0": "Izsl.",
+      "1": "Biedriem",
+      "2": "Visiem"
+    }
+  },
+  "pbr_deathmatch": {
+    "name": "Peintbola atdzimšana",
+    "options": {
+      "0": "Izslēgšana",
+      "1": "Atdzimšana pēc 3 s"
+    }
+  },
+  "pbmoves_enabled": {
+    "name": "Sprints (labais klikšķis)",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "kz_hook_prize": {
+    "name": "Āķis pēc finiša",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "deathrun_lifesystem": {
+    "name": "Papildu dzīvības",
+    "options": {
+      "0": "Nav",
+      "1": "Viena",
+      "2": "Divas"
+    }
+  },
+  "lst_waves": {
+    "name": "Viļņi",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "Bezgalīgi"
+    }
+  },
+  "lst_difficulty": {
+    "name": "Viļņu grūtība",
+    "options": {
+      "0": "Viegla",
+      "1": "Normāla",
+      "2": "Grūta",
+      "3": "Murgs"
+    }
+  },
+  "lst_revive": {
+    "name": "Atdzīvināšanas laiks",
+    "options": {
+      "0": "Izsl.",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_squad": {
+    "name": "Vienības",
+    "options": {
+      "0": "Solo",
+      "1": "Pa divi",
+      "2": "Vienības pa 4"
+    }
+  },
+  "br_start": {
+    "name": "Sākumā",
+    "options": {
+      "0": "Nazis",
+      "1": "Nazis un pistole"
+    }
+  },
+  "br_drop": {
+    "name": "Laiks lūtam",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "40 s"
+    }
+  },
+  "br_zone_start": {
+    "name": "Zona sākas pēc",
+    "options": {
+      "0": "20 s",
+      "1": "40 s",
+      "2": "90 s"
+    }
+  },
+  "lst_overrun": {
+    "name": "Bāze krīt pēc",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "25 s",
+      "3": "Nekad"
+    }
+  },
+  "lst_last_chance": {
+    "name": "Botu pēdējā iespēja",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s",
+      "3": "Boti turpina vieni"
+    }
+  },
+  "lst_lives": {
+    "name": "Murga dzīvības",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10"
+    }
+  },
+  "lst_shopkeeper": {
+    "name": "Tirgotājs",
+    "options": {
+      "0": "Barney",
+      "1": "G-Man",
+      "2": "Neviens (nāk. karte)"
+    }
+  },
+  "lst_buy_anywhere": {
+    "name": "Pirkt jebkur",
+    "options": {
+      "0": "Izsl.",
+      "1": "Starp viļņiem"
+    }
+  },
+  "lst_creatures": {
+    "name": "Ienaidnieki",
+    "options": {
+      "0": "Radības (nāk. karte)",
+      "1": "Zombiju boti"
+    }
+  },
+  "deathrun_giveusp": {
+    "name": "Skrējējiem USP",
+    "options": {
+      "0": "Nē",
+      "1": "Jā"
+    }
+  },
+  "dr_bot_traps": {
+    "name": "Bots iedarbina lamatas",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "dr_bot_trap_chance": {
+    "name": "Bota lamatu dedzība",
+    "options": {
+      "0": "Zema",
+      "1": "Normāla",
+      "2": "Augsta"
+    }
+  },
+  "bb_build_time": {
+    "name": "Būvēšanas laiks",
+    "options": {
+      "0": "45 s",
+      "1": "90 s",
+      "2": "145 s"
+    }
+  },
+  "bb_bot_zombie_classes": {
+    "name": "Botu zombiju klases",
+    "options": {
+      "0": "Pamata",
+      "1": "3",
+      "2": "6",
+      "3": "Visas"
+    }
+  },
+  "sj_score": {
+    "name": "Vārti uzvarai",
+    "options": {
+      "0": "5",
+      "1": "10",
+      "2": "15",
+      "3": "25"
+    }
+  },
+  "sj_random": {
+    "name": "Sajaukt komandas",
+    "options": {
+      "0": "Nē",
+      "1": "Jā"
+    }
+  },
+  "sj_bots": {
+    "name": "Boti dzenā bumbu",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "sh_maxpowers": {
+    "name": "Maks. varoņu",
+    "options": {
+      "0": "3",
+      "1": "5",
+      "2": "10",
+      "3": "15"
+    }
+  },
+  "sh_minlevel": {
+    "name": "Sākuma līmenis",
+    "options": {
+      "0": "0",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "sh_maxbinds": {
+    "name": "Varoņi uz taustiņiem",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "sh_bot_powers": {
+    "name": "Boti lieto spējas",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "bot_allow_pistols": {
+    "name": "Boti lieto pistoles",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_shotguns": {
+    "name": "Boti lieto bises",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_sub_machine_guns": {
+    "name": "Boti lieto SMG",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_rifles": {
+    "name": "Boti lieto šautenes",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_machine_guns": {
+    "name": "Boti lieto ložmetējus",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_snipers": {
+    "name": "Boti lieto snaiperšautenes",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_allow_grenades": {
+    "name": "Boti lieto granātas",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "bot_defer_to_human": {
+    "name": "Atstāt mērķi man",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "bot_walk": {
+    "name": "Boti tikai iet",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "bot_allow_rogues": {
+    "name": "Patvaļīgi boti",
+    "options": {
+      "0": "Daži",
+      "1": "Nav"
+    }
+  },
+  "bot_quota_mode": {
+    "name": "Botu skaita režīms",
+    "options": {
+      "0": "Fiksēts",
+      "1": "Aizpildīt serveri",
+      "2": "Uz katru cilvēku"
+    }
+  },
+  "bot_zombie": {
+    "name": "Mierīgi boti",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl. (nekustas un nešauj)"
+    }
+  },
+  "mp_roundtime": {
+    "name": "Raunda laiks",
+    "options": {
+      "0": "1:45",
+      "1": "3:00",
+      "2": "5:00",
+      "3": "6:00",
+      "4": "9:00"
+    }
+  },
+  "mp_freezetime": {
+    "name": "Sasalšanas laiks",
+    "options": {
+      "0": "0 s",
+      "1": "3 s",
+      "2": "6 s",
+      "3": "10 s"
+    }
+  },
+  "mp_buytime": {
+    "name": "Pirkšanas laiks",
+    "options": {
+      "0": "Nav",
+      "1": "0:15",
+      "2": "0:30",
+      "3": "1:30",
+      "4": "3:00",
+      "5": "9:00"
+    }
+  },
+  "mp_startmoney": {
+    "name": "Sākuma nauda",
+    "options": {
+      "0": "$800",
+      "1": "$3000",
+      "2": "$8000",
+      "3": "$16000"
+    }
+  },
+  "mp_friendlyfire": {
+    "name": "Uguns pa savējiem",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "mp_autoteambalance": {
+    "name": "Komandu balanss",
+    "options": {
+      "0": "Auto",
+      "1": "Izsl."
+    }
+  },
+  "mp_limitteams": {
+    "name": "Maks. komandu starpība",
+    "options": {
+      "0": "2 spēlētāji",
+      "1": "1 spēlētājs",
+      "2": "3 spēlētāji",
+      "3": "Bez limita"
+    }
+  },
+  "mp_forcerespawn": {
+    "name": "Atdzimšana",
+    "options": {
+      "0": "Izsl.",
+      "1": "Pēc 1 s",
+      "2": "Pēc 3 s",
+      "3": "Pēc 5 s"
+    }
+  },
+  "mp_respawn_immunitytime": {
+    "name": "Spawna aizsardzība",
+    "options": {
+      "0": "Izsl.",
+      "1": "2 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "mp_timelimit": {
+    "name": "Kartes laika limits",
+    "options": {
+      "0": "Nav",
+      "1": "10 min",
+      "2": "20 min",
+      "3": "30 min",
+      "4": "45 min",
+      "5": "60 min"
+    }
+  },
+  "mp_maxrounds": {
+    "name": "Raundu limits",
+    "options": {
+      "0": "Nav",
+      "1": "10",
+      "2": "16",
+      "3": "30"
+    }
+  },
+  "mp_buy_anywhere": {
+    "name": "Pirkt jebkur",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "mp_round_infinite": {
+    "name": "Bezgalīgi raundi",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "mp_falldamage": {
+    "name": "Kritiena bojājumi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "mp_footsteps": {
+    "name": "Soļi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "mp_free_armor": {
+    "name": "Bezmaksas bruņas",
+    "options": {
+      "0": "Izsl.",
+      "1": "Kevlārs",
+      "2": "Kevlārs + ķivere"
+    }
+  },
+  "mp_auto_reload_weapons": {
+    "name": "Auto pārlāde",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "mp_weapons_allow_map_placed": {
+    "name": "Kartes ieroči",
+    "options": {
+      "0": "Paturēt",
+      "1": "Noņemt"
+    }
+  },
+  "mp_scoreboard_showhealth": {
+    "name": "Dzīvība tabulā",
+    "options": {
+      "0": "Redzama",
+      "1": "Paslēpta"
+    }
+  },
+  "mp_scoreboard_showmoney": {
+    "name": "Nauda tabulā",
+    "options": {
+      "0": "Redzama",
+      "1": "Paslēpta"
+    }
+  },
+  "gm_nobomb": {
+    "name": "Bumbas nolikšana",
+    "options": {
+      "0": "Atļauta",
+      "1": "Izsl."
+    }
+  },
+  "gg_block_objectives": {
+    "name": "Bumba un ķīlnieki",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "mp_c4timer": {
+    "name": "C4 taimeris",
+    "options": {
+      "0": "25 s",
+      "1": "35 s",
+      "2": "45 s"
+    }
+  },
+  "gmdm_random_spawns": {
+    "name": "Spawna punkti",
+    "options": {
+      "0": "Nejauši",
+      "1": "Komandu spawni"
+    }
+  },
+  "gmdm_respawn_delay": {
+    "name": "Atdzimšanas aizture",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gmdm_protect": {
+    "name": "Spawna aizsardzība",
+    "options": {
+      "0": "Izsl.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gmdm_guns": {
+    "name": "Ieroču izvēlne",
+    "options": {
+      "0": "Viss",
+      "1": "Šautenes",
+      "2": "SMG un bises",
+      "3": "Snaiperšautenes",
+      "4": "Tikai pistoles"
+    }
+  },
+  "gmdm_grenade": {
+    "name": "Bezmaksas granāta",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "gg_dm": {
+    "name": "Atdzimšana",
+    "options": {
+      "0": "Uzreiz",
+      "1": "Nākamajā raundā"
+    }
+  },
+  "gg_dm_spawn_random": {
+    "name": "Spawna punkti",
+    "options": {
+      "0": "Nejauši",
+      "1": "Komandu spawni"
+    }
+  },
+  "gg_dm_spawn_delay": {
+    "name": "Atdzimšanas aizture",
+    "options": {
+      "0": "0,5 s",
+      "1": "1,5 s",
+      "2": "3 s",
+      "3": "5 s"
+    }
+  },
+  "gg_dm_sp_time": {
+    "name": "Spawna aizsardzība",
+    "options": {
+      "0": "Izsl.",
+      "1": "2 s",
+      "2": "4 s"
+    }
+  },
+  "gm_gg_order": {
+    "name": "Ieroču secība",
+    "options": {
+      "0": "Klasiska",
+      "1": "Bez bisēm",
+      "2": "Īsa spēle",
+      "3": "Lielie ieroči pirmie",
+      "4": "Pistoles un snaiperi"
+    }
+  },
+  "gg_warmup_timer_setting": {
+    "name": "Iesildīšanās",
+    "options": {
+      "0": "Izsl.",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "gg_ignore_bots": {
+    "name": "Boti var uzvarēt",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "gg_kills_per_lvl": {
+    "name": "Kili uz ieroci",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "gg_kills_botmod": {
+    "name": "Botu kili skaitās",
+    "options": {
+      "0": "Pilnībā",
+      "1": "Uz pusi"
+    }
+  },
+  "gg_turbo": {
+    "name": "Jauns ierocis",
+    "options": {
+      "0": "Uzreiz",
+      "1": "Nākamajā spawnā"
+    }
+  },
+  "gg_knife_pro": {
+    "name": "Nazis nozog līmeni",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "gg_nade_glock": {
+    "name": "Pistole ar granātu",
+    "options": {
+      "0": "Jā",
+      "1": "Nē"
+    }
+  },
+  "zp_deathmatch": {
+    "name": "Atdzimšana",
+    "options": {
+      "0": "Izsl.",
+      "1": "Kā cilvēks",
+      "2": "Kā zombijs",
+      "3": "Nejauši",
+      "4": "Līdzsvaroti"
+    }
+  },
+  "zp_spawn_delay": {
+    "name": "Atdzimšanas aizture",
+    "options": {
+      "0": "2 s",
+      "1": "5 s",
+      "2": "10 s"
+    }
+  },
+  "zp_zombie_health_scale": {
+    "name": "Zombiju dzīvība",
+    "options": {
+      "0": "Puse",
+      "1": "Normāla",
+      "2": "1,5x",
+      "3": "Dubulta"
+    }
+  },
+  "zp_zombie_speed_scale": {
+    "name": "Zombiju ātrums",
+    "options": {
+      "0": "Lēnāks",
+      "1": "Normāls",
+      "2": "Ātrāks",
+      "3": "Daudz ātrāks"
+    }
+  },
+  "zp_zombie_first_hp": {
+    "name": "Pirmā zombija dzīvība",
+    "options": {
+      "0": "Normāla",
+      "1": "Dubulta",
+      "2": "Trīskārša"
+    }
+  },
+  "zp_human_speed": {
+    "name": "Cilvēku ātrums",
+    "options": {
+      "0": "Pēc ieroča",
+      "1": "Normāls",
+      "2": "Ātrs"
+    }
+  },
+  "zp_nvg_give": {
+    "name": "Nakts redzamība",
+    "options": {
+      "0": "Auto iesl.",
+      "1": "Inventārā",
+      "2": "Nav"
+    }
+  },
+  "zp_human_health": {
+    "name": "Cilvēku dzīvība",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "500"
+    }
+  },
+  "gm_zp_specials": {
+    "name": "Īpašie raundi",
+    "options": {
+      "0": "Bieži",
+      "1": "Dažreiz",
+      "2": "Reti"
+    }
+  },
+  "zp_nem_enabled": {
+    "name": "Nemesis raundi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "zp_surv_enabled": {
+    "name": "Survivor raundi",
+    "options": {
+      "0": "Iesl.",
+      "1": "Izsl."
+    }
+  },
+  "gm_weapons": {
+    "name": "Ieroči",
+    "options": {
+      "0": "Visi",
+      "1": "Naži",
+      "2": "Pistoles",
+      "3": "Deagle",
+      "4": "AWP",
+      "5": "Scout",
+      "6": "Granātas"
+    }
+  },
+  "sv_gravity": {
+    "name": "Gravitācija",
+    "options": {
+      "0": "Normāla",
+      "1": "Zema",
+      "2": "Vēl zemāka",
+      "3": "Scoutz & Knivez"
+    }
+  },
+  "sv_airaccelerate": {
+    "name": "Vadība gaisā",
+    "options": {
+      "0": "Normāla",
+      "1": "Surf / bhop"
+    }
+  },
+  "gm_infammo": {
+    "name": "Neierobežota munīcija",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_hsonly": {
+    "name": "Tikai hedšoti",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "zp_lighting": {
+    "name": "Zombiju tumsa",
+    "options": {
+      "0": "Piķa melns",
+      "1": "Ļoti tumšs",
+      "2": "Tumšs",
+      "3": "Krēsla",
+      "4": "Normāls apgaismojums"
+    }
+  },
+  "gm_autobhop": {
+    "name": "Auto bunnyhop",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_tracers": {
+    "name": "Ložu trases",
+    "options": {
+      "0": "Izsl.",
+      "1": "Trases",
+      "2": "Lāzeri"
+    }
+  },
+  "gm_dmgnumbers": {
+    "name": "Bojājumu skaitļi",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "mp_infinite_grenades": {
+    "name": "Bezgalīgas granātas",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_impacts": {
+    "name": "Rādīt ložu trāpījumus",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_nadetrail": {
+    "name": "Granātu sliedes",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_autorespawn": {
+    "name": "Atdzīvināt mani uzreiz",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  },
+  "gm_infmoney": {
+    "name": "Neierobežota nauda",
+    "options": {
+      "0": "Izsl.",
+      "1": "Iesl."
+    }
+  }
+}
