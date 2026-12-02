@@ -523,4 +523,29 @@ nolasīts un izvadīts servera konsolē.”, „Mezgls „T” izvada savu rezul
 „…, izpildās mezgls „T”, un tā rezultāts tiek izvadīts.”
 
 Part 1 = pinTypes + the first 221 nodes (event~round_started … world~set_footsteps); part 2
-starts at world~all_talk.
+starts at world~alltalk.
+
+Part 2 (world~alltalk … marker~for_each, vec~make):
+
+- Kept English (Blueprint names the studio catalog already shows in English: palette
+  „Custom Event: {{name}}”, „Set Timer by {{name}}”, „Switch on {{name}}”, „Timeline mezgls”,
+  tableEditor Get Row/Get Cell): Custom Event, Call Custom Event, Call, Call Pure, Set Timer by
+  Function / Event, Switch on Number / Text / Enum, Timeline, Get Row, Get Cell, Lerp.
+  Built-in enum names Entity Kind, Component Kind stay too (like Who).
+- Blueprint flow: Sequence „Secība”, Do Once „Izpildīt vienreiz”, Do N „Izpildīt N reizes”,
+  Gate „Vārti”, Flip Flop „Pārmaiņus”, For Loop „For cikls”, For Loop with Break „For cikls ar
+  pārtraukšanu”, While Loop „While cikls”, Is Valid? „Ir derīgs?”, Retriggerable Delay
+  „Atjaunojama aizture”, Function Entry „Funkcijas ieeja”, Return Node „Atgriešanas mezgls”,
+  Macro Entry / Exit „Makro ieeja / izeja”, Print String „Izvadīt tekstu”, Equal „Vienāds”.
+- Others: All Talk „Kopīgā balss”, Kick „Izmest”, Notify Admins „Paziņot adminiem”, Spawn Prop
+  „Spawnot rekvizītu” (prop = rekvizīts), Objective Marker „Mērķa marķieris”, Set On Fire
+  „Aizdedzināt”, View From / Return View „Skats no / Atgriezt skatu”, Set Camera „Iestatīt
+  kameru”, As Player / As Creature „Kā spēlētājs / Kā radība”, Make Downed „Notriekt”, Is Downed
+  „Ir notriekts” (downed = notriekts, as palette „Notriektie”; Knocked Down stays „nokautēts”),
+  Bots: X „Boti: …” (Tag „birka”, Goal „mērķis”, Offer „piedāvājums”), Bot Go To / Hold / Follow
+  „Bots iet uz / Bots tur vietu / Bots seko”, Creature Go To / Hold / Resume AI „Radība iet uz /
+  Radība stāv / Radība atsāk MI”, Round Time Up „Raunda laiks beidzies”, Trail „Taka”.
+- Pins: Personality influence „Rakstura ietekme”, Holds „Satur” (type of values), Loop Body
+  „Cikla ķermenis”, Completed „Pabeigts”, Times (multiplier) „Reizinātājs”, Name of an entity /
+  saved value „Nosaukums” (a player's „Vārds”), magazine / spare „aptvere / rezervē”.
+- Part-3 titles used in part 2's help: Play Sound at Location „Atskaņot skaņu vietā”.

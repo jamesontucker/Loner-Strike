@@ -6147,6 +6147,6060 @@
           "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         }
       }
+    },
+    "world~alltalk": {
+      "title": "Kopīgā balss",
+      "help": "Vai visi dzird visu balsis? (sv_alltalk)",
+      "example": "Kad sākas raunds, mezgls „Kopīgā balss” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Kopīgā balss",
+          "help": "Kopīgā balss: jā vai nē."
+        }
+      }
+    },
+    "world~set_alltalk": {
+      "title": "Iestatīt kopīgo balsi",
+      "help": "Vai visi dzird visu balsis? (sv_alltalk)",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt kopīgo balsi”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "v": {
+          "label": "Kopīgā balss",
+          "help": "Kopīgā balss: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Kopīgā balss",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "world~time_limit": {
+      "title": "Laika limits",
+      "help": "Minūtes līdz kartes maiņai (0: nav). (mp_timelimit)",
+      "example": "Kad sākas raunds, mezgls „Laika limits” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Laika limits",
+          "help": "Laika limits: skaitlis."
+        }
+      }
+    },
+    "world~set_time_limit": {
+      "title": "Iestatīt laika limitu",
+      "help": "Minūtes līdz kartes maiņai (0: nav). (mp_timelimit)",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt laika limitu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "v": {
+          "label": "Laika limits",
+          "help": "Laika limits: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Laika limits",
+          "help": "Skaitlis no 0 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Uzvaru limits",
+      "help": "Uzvarēti raundi līdz kartes maiņai (0: nav). (mp_winlimit)",
+      "example": "Kad sākas raunds, mezgls „Uzvaru limits” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Uzvaru limits",
+          "help": "Uzvaru limits: skaitlis."
+        }
+      }
+    },
+    "world~set_win_limit": {
+      "title": "Iestatīt uzvaru limitu",
+      "help": "Uzvarēti raundi līdz kartes maiņai (0: nav). (mp_winlimit)",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt uzvaru limitu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "v": {
+          "label": "Uzvaru limits",
+          "help": "Uzvaru limits: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Uzvaru limits",
+          "help": "Skaitlis no 0 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "world~frag_limit": {
+      "title": "Fragu limits",
+      "help": "Kili līdz kartes maiņai (0: nav). (mp_fraglimit)",
+      "example": "Kad sākas raunds, mezgls „Fragu limits” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Fragu limits",
+          "help": "Fragu limits: skaitlis."
+        }
+      }
+    },
+    "world~set_frag_limit": {
+      "title": "Iestatīt fragu limitu",
+      "help": "Kili līdz kartes maiņai (0: nav). (mp_fraglimit)",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt fragu limitu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "v": {
+          "label": "Fragu limits",
+          "help": "Fragu limits: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Fragu limits",
+          "help": "Skaitlis no 0 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~armor": {
+      "title": "Spēlētāja bruņas",
+      "help": "Spēlētāja bruņu punkti.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja bruņas” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bruņas",
+          "help": "Bruņas: skaitlis."
+        }
+      }
+    },
+    "player~has_helmet": {
+      "title": "Ir ķivere",
+      "help": "Vai spēlētājam ir ķivere?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir ķivere” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ķivere",
+          "help": "Ķivere: jā vai nē."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Ierocis rokās",
+      "help": "Ierocis spēlētāja rokās (ak47, knife...).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ierocis rokās” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ierocis",
+          "help": "Ierocis: teksts."
+        },
+        "weapon": {
+          "label": "Ieroča veids",
+          "help": "Ieroča veids: ierocis (ak47, awp, knife...)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Spēlētāja munīcija",
+      "help": "Lodes rokās esošā ieroča aptverē un rezerves lodes.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja munīcija” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "Aptverē",
+          "help": "Aptverē: skaitlis."
+        },
+        "reserve": {
+          "label": "Rezervē",
+          "help": "Rezervē: skaitlis."
+        }
+      }
+    },
+    "player~has_weapon": {
+      "title": "Ir ierocis",
+      "help": "Vai spēlētājam ir šis ierocis?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir ierocis” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ir",
+          "help": "Ir: jā vai nē."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ierocis",
+          "help": "Izvēlies: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 bise",
+            "xm1014": "XM1014 bise",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE granāta",
+            "flashbang": "Flešs",
+            "smokegrenade": "Smoks"
+          }
+        }
+      }
+    },
+    "player~is_admin": {
+      "title": "Ir admins",
+      "help": "Vai spēlētājs ir admins (lietotnes admini: AMX Mod X kika tiesības)?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir admins” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admins",
+          "help": "Admins: jā vai nē."
+        }
+      }
+    },
+    "player~is_vip": {
+      "title": "Ir VIP",
+      "help": "Vai spēlētājs ir VIP (rezervētā vieta)?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir VIP” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: jā vai nē."
+        }
+      }
+    },
+    "player~ping": {
+      "title": "Pings",
+      "help": "Spēlētāja pings milisekundēs.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Pings” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pings",
+          "help": "Pings: skaitlis."
+        }
+      }
+    },
+    "player~steam_id": {
+      "title": "Steam ID",
+      "help": "Spēlētāja Steam ID (STEAM_0:1:2345): katru reizi tas pats, lai glabātu lietas katram spēlētājam. Botiem un LAN spēlētājiem tā nav (tukšs).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Steam ID” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: teksts."
+        }
+      }
+    },
+    "player~is_spectator": {
+      "title": "Ir skatītājs",
+      "help": "Vai spēlētājs skatās (nav nevienā komandā)?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir skatītājs” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skatītājs",
+          "help": "Skatītājs: jā vai nē."
+        }
+      }
+    },
+    "player~time_connected": {
+      "title": "Laiks serverī",
+      "help": "Sekundes, kopš spēlētājs pievienojās.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Laiks serverī” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis."
+        }
+      }
+    },
+    "player~by_steam": {
+      "title": "Spēlētājs pēc Steam ID",
+      "help": "Pievienotais spēlētājs ar šo Steam ID (STEAM_0:1:2345, kā to dod „Steam ID”) vai neviens; „Atrasts” pasaka, kurš no tiem. Lielie burti un cipars STEAM_0 / STEAM_1 nav svarīgi (tas pats spēlētājs abos gadījumos). Botiem un LAN spēlētājiem nav Steam ID.",
+      "example": "Kad sākas raunds, mezgls „Spēlētājs pēc Steam ID” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: teksts. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        },
+        "found": {
+          "label": "Atrasts",
+          "help": "Atrasts: jā vai nē."
+        }
+      },
+      "params": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~is_supporter": {
+      "title": "Ir atbalstītājs",
+      "help": "Vai spēlētājam ir Loner-Strike atbalstītāja loma (no Loner-Strike Discord, lietotne to sinhronizē: piekļuves karodziņš s)? Nav tas pats, kas „Ir VIP” (rezervētā vieta šajā serverī). Botiem: nē.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir atbalstītājs” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Atbalstītājs",
+          "help": "Atbalstītājs: jā vai nē."
+        }
+      }
+    },
+    "player~by_name": {
+      "title": "Spēlētājs pēc vārda",
+      "help": "Spēlētājs, kura vārdā ir šis teksts (neviens: nav spēlētāja).",
+      "example": "Kad sākas raunds, mezgls „Spēlētājs pēc vārda” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "name": {
+          "label": "Vārds",
+          "help": "Vārds: teksts. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vārdā ir",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~by_index": {
+      "title": "Spēlētājs pēc indeksa",
+      "help": "Spēlētājs šajā vietā (no 1 līdz „Maks. spēlētāju”; neviens, ja tukša).",
+      "example": "Kad sākas raunds, mezgls „Spēlētājs pēc indeksa” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "i": {
+          "label": "Vieta",
+          "help": "Vieta: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Vieta",
+          "help": "Skaitlis no 1 līdz 32. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~gravity": {
+      "title": "Spēlētāja gravitācija",
+      "help": "Spēlētāja paša gravitācija (1 – parasta; to maina „Iestatīt gravitāciju”).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja gravitācija” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gravitācija",
+          "help": "Gravitācija: skaitlis."
+        }
+      }
+    },
+    "player~speed": {
+      "title": "Spēlētāja ātrums",
+      "help": "Spēlētāja pašreizējais maksimālais ātrums (to maina „Iestatīt ātrumu”).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja ātrums” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ātrums",
+          "help": "Ātrums: skaitlis."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Spēlētāja modelis",
+      "help": "Spēlētāja modelis (to maina „Iestatīt modeli”).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja modelis” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Modelis",
+          "help": "Modelis: teksts."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Nolasīt transformāciju",
+      "help": "Kur spēlētājs atrodas, kur skatās (slīpums, pagrieziens), cik ātri kustas un vai ir uz zemes vai pietupies.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Nolasīt transformāciju” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija."
+        },
+        "angles": {
+          "label": "Rotācija",
+          "help": "Rotācija: pozīcija vai virziens (X, Y, Z)."
+        },
+        "vel": {
+          "label": "Ātrums",
+          "help": "Ātrums: pozīcija vai virziens (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Uz zemes",
+          "help": "Uz zemes: jā vai nē."
+        },
+        "duck": {
+          "label": "Pietupies",
+          "help": "Pietupies: jā vai nē."
+        },
+        "transform": {
+          "label": "Transformācija",
+          "help": "Transformācija."
+        }
+      }
+    },
+    "player~set_transform": {
+      "title": "Iestatīt transformāciju",
+      "help": "Pārvieto spēlētāju, pagriež skatu (slīpums, pagrieziens) un iestata ātrumu vienā reizē (nepievienotās daļas paliek, kā ir).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt transformāciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Pēc izvēles."
+        },
+        "angles": {
+          "label": "Rotācija",
+          "help": "Rotācija: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "vel": {
+          "label": "Ātrums",
+          "help": "Ātrums: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "transform": {
+          "label": "Transformācija (atsevišķie pini svarīgāki)",
+          "help": "Transformācija (atsevišķie pini svarīgāki): transformācija (pozīcija, leņķi un mērogs). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "player~set_rotation": {
+      "title": "Iestatīt rotāciju",
+      "help": "Pagriež spēlētāja skatu (slīpums, pagrieziens).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt rotāciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "angles": {
+          "label": "Rotācija",
+          "help": "Rotācija: pozīcija vai virziens (X, Y, Z). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "player~look_at": {
+      "title": "Skatīties uz",
+      "help": "Pagriež spēlētāja skatu pret entītiju vai pozīciju.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Skatīties uz”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "at": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē). Pēc izvēles."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "player~slap": {
+      "title": "Iepļaukāt",
+      "help": "Iepļaukā spēlētāju: nedaudz bojājumu un grūdiens.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iepļaukāt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "dmg": {
+          "label": "Bojājumi",
+          "help": "Bojājumi: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Bojājumi",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~fade": {
+      "title": "Ekrāna iekrāsošana",
+      "help": "Uz dažām sekundēm piepilda spēlētāja ekrānu ar krāsu (balts: apžilbināts).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Ekrāna iekrāsošana”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot „Krāsa” izvēles vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: izvēle „Krāsa”."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Krāsa",
+          "help": "Izvēlies: Balts, Melns, Sarkans, Zaļš.",
+          "choices": {
+            "white": "Balts",
+            "black": "Melns",
+            "red": "Sarkans",
+            "green": "Zaļš"
+          }
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 30."
+        },
+        "alpha": {
+          "label": "Cik spēcīgi (0-255)",
+          "help": "Skaitlis no 0 līdz 255."
+        }
+      }
+    },
+    "player~shake": {
+      "title": "Ekrāna kratīšana",
+      "help": "Sakrata spēlētāja ekrānu.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Ekrāna kratīšana”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "amp": {
+          "label": "Cik stipri (1-16)",
+          "help": "Skaitlis no 1 līdz 16."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 30."
+        }
+      }
+    },
+    "player~godmode": {
+      "title": "Dieva režīms",
+      "help": "Spēlētāju nekas nesavaino (vai atpakaļ uz parasto).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Dieva režīms”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ieslēgts",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "player~noclip": {
+      "title": "Noclip",
+      "help": "Spēlētājs lido cauri sienām (vai atpakaļ uz parasto).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Noclip”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ieslēgts",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "player~render": {
+      "title": "Iestatīt redzamību",
+      "help": "Kā spēlētājs tiek zīmēts: parasti, caurspīdīgs (cik daudz) vai neredzams.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt redzamību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Izskats",
+          "help": "Izvēlies: Parasts, Caurspīdīgs, Neredzams.",
+          "choices": {
+            "normal": "Parasts",
+            "see": "Caurspīdīgs",
+            "invisible": "Neredzams"
+          }
+        },
+        "amount": {
+          "label": "Caurspīdīgums (0-255)",
+          "help": "Skaitlis no 0 līdz 255."
+        }
+      }
+    },
+    "player~set_ammo": {
+      "title": "Iestatīt munīciju",
+      "help": "Iestata rokās esošā ieroča aptveri un rezerves lodes.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt munīciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "clip": {
+          "label": "Aptvere",
+          "help": "Aptvere: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "reserve": {
+          "label": "Rezervē",
+          "help": "Rezervē: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Aptvere",
+          "help": "Skaitlis no 0 līdz 200. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "reserve": {
+          "label": "Rezervē",
+          "help": "Skaitlis no 0 līdz 255. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~give_ammo": {
+      "title": "Iedot munīciju",
+      "help": "Pievieno rezerves lodes rokās esošajam ierocim (mīnuss tās atņem).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iedot munīciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "n": {
+          "label": "Lodes",
+          "help": "Lodes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Lodes",
+          "help": "Skaitlis no -255 līdz 255. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~take_weapon": {
+      "title": "Noņemt ieroci",
+      "help": "Atņem spēlētājam vienu ieroci (pārējie paliek).",
+      "more": "Atņem vienu ieroci; izvēle C4 atņem bumbu (režīmam bez bumbas punktiem to vajag darīt pie „Raunds sācies”: bumbu nevar izslēgt ar iestatījumu).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Noņemt ieroci”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ierocis",
+          "help": "Izvēlies: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 bise",
+            "xm1014": "XM1014 bise",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE granāta",
+            "flashbang": "Flešs",
+            "smokegrenade": "Smoks",
+            "c4": "C4 (bumba)"
+          }
+        }
+      }
+    },
+    "player~switch_weapon": {
+      "title": "Pārslēgties uz ieroci",
+      "help": "Liek spēlētājam paņemt rokās šo ieroci (ja tas viņam ir).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Pārslēgties uz ieroci”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ierocis",
+          "help": "Izvēlies: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 bise",
+            "xm1014": "XM1014 bise",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE granāta",
+            "flashbang": "Flešs",
+            "smokegrenade": "Smoks",
+            "knife": "Nazis"
+          }
+        }
+      }
+    },
+    "player~set_frags": {
+      "title": "Iestatīt kilus",
+      "help": "Iestata spēlētāja kilus rezultātu tabulā.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt kilus”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "n": {
+          "label": "Kili",
+          "help": "Kili: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Kili",
+          "help": "Skaitlis no -1000 līdz 10000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~set_deaths": {
+      "title": "Iestatīt nāves",
+      "help": "Iestata spēlētāja nāves rezultātu tabulā.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt nāves”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "n": {
+          "label": "Nāves",
+          "help": "Nāves: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Nāves",
+          "help": "Skaitlis no 0 līdz 10000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~to_spectators": {
+      "title": "Pārvietot pie skatītājiem",
+      "help": "Izņem spēlētāju no spēles, lai viņš skatītos.",
+      "more": "Pārvieto spēlētāju pie skatītājiem. Lai atgrieztos, viņš atkal izvēlas komandu.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Pārvietot pie skatītājiem”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "player~kick": {
+      "title": "Izmest",
+      "help": "Izmet spēlētāju no servera ar iemeslu. Ja to dara aģents, vispirms pajautā; kopienas režīmi, kas to izmanto, rāda „izmet spēlētājus”. (Bani paliek lietotnes adminu ziņā: izmanto „Paziņot adminiem”.)",
+      "risk": "Izņem spēlētāju no servera. Kopienas režīms ar šo rāda „izmet spēlētājus”, tāpēc izmanto to tikai tad, ja režīmam tas vajadzīgs.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Izmest”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "reason": {
+          "label": "Iemesls",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        }
+      }
+    },
+    "player~mute": {
+      "title": "Apklusināt balsi",
+      "help": "Spēlētāja balss uz dažām sekundēm nav dzirdama (0: līdz kartes beigām).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Apklusināt balsi”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0 līdz 3600."
+        }
+      }
+    },
+    "player~gag": {
+      "title": "Apklusināt čatu",
+      "help": "Spēlētāja čats uz dažām sekundēm netiek rādīts (0: līdz kartes beigām).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Apklusināt čatu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0 līdz 3600."
+        }
+      }
+    },
+    "msg~team_chat": {
+      "title": "Čats komandai",
+      "help": "Čata rinda, ko redz tikai viena komanda.",
+      "example": "Kad sākas raunds, izpildās mezgls „Čats komandai”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "value": {
+          "label": "Vērtība",
+          "help": "Vērtība. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "team": {
+          "label": "Komanda",
+          "help": "Izvēlies: Teroristi, Pretteroristi.",
+          "choices": {
+            "t": "Teroristi",
+            "ct": "Pretteroristi"
+          }
+        },
+        "text": {
+          "label": "Teksts",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        }
+      }
+    },
+    "msg~notify_admins": {
+      "title": "Paziņot adminiem",
+      "help": "Čata rinda, ko redz tikai admini (lietām, ko režīms pats nevar izdarīt, piemēram, banam).",
+      "example": "Kad sākas raunds, izpildās mezgls „Paziņot adminiem”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "value": {
+          "label": "Vērtība",
+          "help": "Vērtība. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Teksts",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        }
+      }
+    },
+    "ent~class": {
+      "title": "Entītijas klase",
+      "help": "Entītijas klase (func_door, ls_creature...).",
+      "example": "Kad sākas raunds, mezgls „Entītijas klase” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klase",
+          "help": "Klase: teksts."
+        }
+      }
+    },
+    "ent~name": {
+      "title": "Entītijas nosaukums",
+      "help": "Entītijas nosaukums (targetname), kā to dod karte.",
+      "example": "Kad sākas raunds, mezgls „Entītijas nosaukums” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nosaukums",
+          "help": "Nosaukums: teksts."
+        }
+      }
+    },
+    "ent~find_all": {
+      "title": "Atrast entītijas",
+      "help": "Visas noteiktas klases vai nosaukuma entītijas kā masīvs (ne vairāk kā 512). Meklē visā kartē: glabā rezultātu mainīgajā, nevis ciklā.",
+      "cost": "Meklē visā kartē. Atrodi vienreiz (raunda sākumā) un glabā sarakstu mainīgajā, nevis meklē atkal un atkal.",
+      "out": {
+        "out": {
+          "label": "Entītijas",
+          "help": "Entītijas: entītiju saraksts (objekti kartē)."
+        }
+      },
+      "params": {
+        "by": {
+          "label": "Pēc",
+          "help": "Izvēlies: Klase, Nosaukums.",
+          "choices": {
+            "class": "Klase",
+            "name": "Nosaukums"
+          }
+        },
+        "name": {
+          "label": "Klase vai nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "ent~spawn_prop": {
+      "title": "Spawnot rekvizītu",
+      "help": "Modelis (models/...mdl, ielādēts kopā ar karti) entītijas vietā; ciets vai ne. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvāka vieta nozīmē „Maks. attālums” robežās; „Pārvietots” pasaka, ka tas tika pārvietots. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tas ir radīts, „Neizdevās”, kad tas padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ļauj mēģināt rezerves variantu, piemēram, citu vietu. Kur: „Pie entītijas” (tās vieta, nobīdīta par „Lokālā nobīde” pa tās pašas priekšu, labo pusi un augšu; tas skatās tāpat kā entītija, ja „Skatīties kā entītija” ir ieslēgts, pagriezts par „Rotācijas nobīde”) vai „Pozīcijā”. „Rotācija (slīpums, pagrieziens, sānsvere)” iestata virzienu tieši; „Ātrums” iekustina to (nekustīgs objekts tad krīt un slīd); „Mērogs” maina modeļu un spraitu izmēru. Sadursme: Nav (var iet cauri), Kaste, tikai spēlētāji, vai Kaste, spēlētāji un lodes: kaste modeļa paša izmērā. Spēles laikā abas kastes aptur arī lodes (dzinējam entītijai nav ciets „tikai spēlētājiem”; karšu redaktorā „tikai spēlētāji” ir neredzams CLIP brašs).",
+      "more": "Novieto modeli pasaulē entītijas vietā. Modelis tiek ielādēts, kad ielādējas karte, tāpēc tam jābūt failam, kas ir serverim un spēlētājiem.",
+      "risk": "Katrs rekvizīts ir entītija; spēlei ir limits (apmēram 900). Noņem rekvizītus, kas vairs nav vajadzīgi.",
+      "example": "Kad sākas raunds, izpildās mezgls „Spawnot rekvizītu”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "at": {
+          "label": "Pie entītijas",
+          "help": "Pie entītijas: entītija (objekts kartē). Pēc izvēles."
+        },
+        "pos": {
+          "label": "Pozīcijā",
+          "help": "Pozīcijā: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "offset": {
+          "label": "Lokālā nobīde (uz priekšu, pa labi, uz augšu)",
+          "help": "Lokālā nobīde (uz priekšu, pa labi, uz augšu): pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "angles": {
+          "label": "Rotācija (slīpums, pagrieziens, sānsvere)",
+          "help": "Rotācija (slīpums, pagrieziens, sānsvere): pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "angles_offset": {
+          "label": "Rotācijas nobīde",
+          "help": "Rotācijas nobīde: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "vel": {
+          "label": "Ātrums",
+          "help": "Ātrums: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "scale": {
+          "label": "Mērogs",
+          "help": "Mērogs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "model": {
+          "label": "Modelis",
+          "help": "Modelis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "out": {
+          "label": "Entītija",
+          "help": "Entītija."
+        },
+        "spawned": {
+          "label": "Nospawnots",
+          "help": "Izpildās gadījumā „Nospawnots”."
+        },
+        "failed": {
+          "label": "Neizdevās",
+          "help": "Izpildās gadījumā „Neizdevās”."
+        },
+        "ok": {
+          "label": "Izdevās",
+          "help": "Izdevās: jā vai nē."
+        },
+        "moved": {
+          "label": "Pārvietots",
+          "help": "Pārvietots: jā vai nē."
+        },
+        "reason": {
+          "label": "Kļūmes iemesls",
+          "help": "Kļūmes iemesls: kāpēc spawns neizdevās (nav, aizņemts, beigušās entītiju vietas...)."
+        }
+      },
+      "params": {
+        "model": {
+          "label": "Modelis",
+          "help": "Izvēlēts no šī režīma paša elementiem. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "solid": {
+          "label": "Ciets",
+          "help": "Ieslēgts vai izslēgts."
+        },
+        "blocked": {
+          "label": "Ja vieta ir aizņemta",
+          "help": "Izvēlies: Vienmēr spawnot, ignorēt sadursmes, Mēģināt tuvāku vietu, bet vienmēr spawnot, Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts, Nespawnot, ja aizņemts, Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm.",
+          "choices": {
+            "force": "Vienmēr spawnot, ignorēt sadursmes",
+            "nearby_always": "Mēģināt tuvāku vietu, bet vienmēr spawnot",
+            "nearby": "Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts",
+            "exact": "Nespawnot, ja aizņemts",
+            "retry": "Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm"
+          }
+        },
+        "max_dist": {
+          "label": "Maks. attālums līdz tuvākai vietai",
+          "help": "Skaitlis no 16 līdz 1024."
+        },
+        "retry_every": {
+          "label": "Mēģināt vēlreiz ik pēc (sekundes)",
+          "help": "Skaitlis no 0,1 līdz 60."
+        },
+        "retry_tries": {
+          "label": "Mēģinājumi (0: kamēr atbrīvojas)",
+          "help": "Skaitlis no 0 līdz 1000."
+        },
+        "copy_rot": {
+          "label": "Skatīties kā entītija",
+          "help": "Ieslēgts vai izslēgts."
+        },
+        "scale": {
+          "label": "Mērogs",
+          "help": "Skaitlis no 0,05 līdz 10. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "collision": {
+          "label": "Sadursme",
+          "help": "Izvēlies: Kā saka „Ciets” (32 vienību kaste), Nav (var iet cauri), Kaste, tikai spēlētāji, Kaste, spēlētāji un lodes.",
+          "choices": {
+            "solid": "Kā saka „Ciets” (32 vienību kaste)",
+            "none": "Nav (var iet cauri)",
+            "box": "Kaste, tikai spēlētāji",
+            "box_bullets": "Kaste, spēlētāji un lodes"
+          }
+        }
+      }
+    },
+    "ent~remove": {
+      "title": "Noņemt entītiju",
+      "help": "Noņem entītiju (nekad spēlētāju).",
+      "risk": "Ja noņem kartes entītijas, kas spēlei vajadzīgas (spawni, bumbas punkti, pirkšanas zonas), raunds var salūzt.",
+      "example": "Kad sākas raunds, izpildās mezgls „Noņemt entītiju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "ent~set_position": {
+      "title": "Iestatīt entītijas pozīciju",
+      "help": "Pārvieto entītiju.",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt entītijas pozīciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "ent~set_angles": {
+      "title": "Iestatīt entītijas rotāciju",
+      "help": "Pagriež entītiju (slīpums, pagrieziens, sānsvere).",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt entītijas rotāciju”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        },
+        "angles": {
+          "label": "Rotācija",
+          "help": "Rotācija: pozīcija vai virziens (X, Y, Z). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "ent~set_visible": {
+      "title": "Iestatīt entītijas redzamību",
+      "help": "Parāda vai paslēpj entītiju.",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt entītijas redzamību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Redzams",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "fx~explosion": {
+      "title": "Sprādziens",
+      "help": "Sprādziens pozīcijā: izskats un skaņa, un bojājumi spēlētājiem rādiusā (0: bez bojājumiem).",
+      "risk": "Ar bojājumiem tas var nogalināt spēlētājus, un tās skaitās nāves no pasaules.",
+      "example": "Kad sākas raunds, izpildās mezgls „Sprādziens”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Vajag vadu."
+        },
+        "dmg": {
+          "label": "Bojājumi",
+          "help": "Cik ļoti tas ievaino tuvumā esošos spēlētājus (0: tikai izskats un skaņa)."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Bojājumi",
+          "help": "Skaitlis no 0 līdz 500. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "radius": {
+          "label": "Rādiuss",
+          "help": "Skaitlis no 16 līdz 2000."
+        }
+      }
+    },
+    "fx~beam": {
+      "title": "Stars",
+      "help": "Gaismas stars no vienas pozīcijas uz citu uz dažām sekundēm.",
+      "example": "Kad sākas raunds, izpildās mezgls „Stars”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "a": {
+          "label": "No",
+          "help": "No: pozīcija vai virziens (X, Y, Z). Vajag vadu."
+        },
+        "b": {
+          "label": "Uz",
+          "help": "Uz: pozīcija vai virziens (X, Y, Z). Vajag vadu."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot „Krāsa” izvēles vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: izvēle „Krāsa”."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Krāsa",
+          "help": "Izvēlies: Sarkans, Zaļš, Zils, Balts, Zelta.",
+          "choices": {
+            "red": "Sarkans",
+            "green": "Zaļš",
+            "blue": "Zils",
+            "white": "Balts",
+            "gold": "Zelta"
+          }
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 25."
+        }
+      }
+    },
+    "fx~sound_at": {
+      "title": "Atskaņot skaņu pozīcijā",
+      "help": "Skaņa (sound/...wav, ielādēta kopā ar karti), kas dzirdama ap pozīciju. To aizstāj „Atskaņot skaņu vietā” (skaļums, augstums, izdzišana); šis joprojām darbojas.",
+      "example": "Kad sākas raunds, izpildās mezgls „Atskaņot skaņu pozīcijā”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Vajag vadu."
+        },
+        "sound": {
+          "label": "Skaņa",
+          "help": "Skaņa. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Skaņa",
+          "help": "Izvēlēts no šī režīma paša elementiem. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "fx~sound_to": {
+      "title": "Atskaņot skaņu spēlētājam",
+      "help": "Skaņa, ko dzird tikai viens spēlētājs (no spēles pašas skaņām). To aizstāj „Atskaņot skaņu 2D” (skaļums, augstums, izdzišana); šis joprojām darbojas.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atskaņot skaņu spēlētājam”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "sound": {
+          "label": "Skaņa",
+          "help": "Skaņa. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Skaņa",
+          "help": "Izvēlēts no šī režīma paša elementiem. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "fx~lights": {
+      "title": "Iestatīt apgaismojumu",
+      "help": "Cik gaiša ir visa karte: parasta, tumša, vistumšākā, gaiša vai mirgojoša.",
+      "more": "Maina visas kartes gaismu visiem, līdz to atkal iestata uz „Parasts” vai mainās karte.",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt apgaismojumu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "style": {
+          "label": "Gaisma",
+          "help": "Izvēlies: Parasts, Tumšs, Vistumšākais, Gaišs, Mirgojošs.",
+          "choices": {
+            "normal": "Parasts",
+            "dark": "Tumšs",
+            "darkest": "Vistumšākais",
+            "bright": "Gaišs",
+            "flicker": "Mirgojošs"
+          }
+        }
+      }
+    },
+    "msg~status_icon": {
+      "title": "Statusa ikona",
+      "help": "Parāda, liek mirgot vai paslēpj vienu no spēles pašas HUD statusa ikonām (pirkšanas zonas ratiņi, C4, atmīnētājs, glābšanas zona...) vienam spēlētājam vai visiem (bez „Spēlētājs”), noteiktā krāsā. Tikai ikonas, kas ir katra spēlētāja spēlē (tās hud.txt): saviem attēliem izmanto „Mērķa marķieris” vai „Rādīt HUD tekstu”. „Līdz nāvei”: tā pazūd, kad spēlētājs nomirst vai iziet.",
+      "example": "Kad sākas raunds, izpildās mezgls „Statusa ikona”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Pēc izvēles."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "icon": {
+          "label": "Ikona",
+          "help": "Izvēlies: Pirkšanas zona (ratiņi), C4, Atmīnētājs, Glābšanas zona, Bēgšanas zona, VIP drošības zona, Hronometrs, Galvaskauss, Mazs C4, Mazs VIP, Ķīlnieks, Dolāra zīme….",
+          "choices": {
+            "buyzone": "Pirkšanas zona (ratiņi)",
+            "c4": "C4",
+            "defuser": "Atmīnētājs",
+            "rescue": "Glābšanas zona",
+            "escape": "Bēgšanas zona",
+            "vipsafety": "VIP drošības zona",
+            "stopwatch": "Hronometrs",
+            "smallskull": "Galvaskauss",
+            "smallc4": "Mazs C4",
+            "smallvip": "Mazs VIP",
+            "hostage": "Ķīlnieks",
+            "dollar": "Dolāra zīme",
+            "cross": "Krusts",
+            "item_healthkit": "Aptieciņa",
+            "item_battery": "Baterija",
+            "item_longjump": "Tālais lēciens",
+            "dmg_poison": "Inde",
+            "dmg_bio": "Bioloģiskais apdraudējums",
+            "dmg_chem": "Ķīmisks",
+            "dmg_drown": "Slīkšana",
+            "dmg_gas": "Gāze",
+            "dmg_cold": "Aukstums",
+            "dmg_heat": "Karstums",
+            "dmg_rad": "Radiācija",
+            "dmg_shock": "Šoks"
+          }
+        },
+        "show": {
+          "label": "Rādīt",
+          "help": "Izvēlies: Ieslēgts, Mirgo, Izslēgts.",
+          "choices": {
+            "on": "Ieslēgts",
+            "flash": "Mirgo",
+            "off": "Izslēgts"
+          }
+        },
+        "r": {
+          "label": "Sarkans",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "g": {
+          "label": "Zaļš",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "b": {
+          "label": "Zils",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "death": {
+          "label": "Līdz nāvei",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "fx~marker": {
+      "title": "Mērķa marķieris",
+      "help": "Spraits, kas lidinās virs entītijas (pievienots pie „Sekot”: spēlētājs, NPC, interaktīvs objekts, komponents; tas seko tam) vai pozīcijā, visiem, vienai komandai vai vienam spēlētājam. Spraits ir viens no spēles spraitiem (sprites/arrow1.spr) vai tavs (sprites/...spr: tas iet kopā ar režīmu kā citi tā faili). Noņem to ar „Noņemt marķieri”; tas pazūd pats, kad tas, kam tas seko, vairs nav.",
+      "example": "Kad sākas raunds, izpildās mezgls „Mērķa marķieris”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "follow": {
+          "label": "Sekot",
+          "help": "Sekot: entītija (objekts kartē)."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Pēc izvēles."
+        },
+        "player": {
+          "label": "Spēlētājs (vienam spēlētājam)",
+          "help": "Spēlētājs (vienam spēlētājam): spēlētājs. Pēc izvēles."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
+        },
+        "sprite": {
+          "label": "Spraits",
+          "help": "Spraits. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "out": {
+          "label": "Marķieris",
+          "help": "Marķieris: mērķa marķieris (mezgla „Mērķa marķieris” rokturis)."
+        }
+      },
+      "params": {
+        "sprite": {
+          "label": "Spraits",
+          "help": "Izvēlēts no šī režīma paša elementiem. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "who": {
+          "label": "Kas redz",
+          "help": "Izvēlies: Visi, Teroristi, Pretteroristi, Pievienotais spēlētājs.",
+          "choices": {
+            "all": "Visi",
+            "t": "Teroristi",
+            "ct": "Pretteroristi",
+            "player": "Pievienotais spēlētājs"
+          }
+        },
+        "height": {
+          "label": "Augstums virs",
+          "help": "Skaitlis no 0 līdz 512."
+        },
+        "scale": {
+          "label": "Lielums",
+          "help": "Skaitlis no 0,05 līdz 5."
+        },
+        "r": {
+          "label": "Sarkans",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "g": {
+          "label": "Zaļš",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "b": {
+          "label": "Zils",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "pulse": {
+          "label": "Pulsēt",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "fx~marker_remove": {
+      "title": "Noņemt marķieri",
+      "help": "Noņem mērķa marķieri (pievienoto vai, ja nav pievienots, visus).",
+      "example": "Kad sākas raunds, izpildās mezgls „Noņemt marķieri”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "marker": {
+          "label": "Marķieris",
+          "help": "Marķieris: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "msg~killfeed": {
+      "title": "Kilu plūsmas rinda",
+      "help": "Rinda kilu plūsmā augšējā labajā stūrī visiem: „Slepkava” (vai neviens: pasaule), ieroča ikona, „Upuris” un hedšota zīme. Tikai plūsma: neviens nemirst, nekas netiek skaitīts („Spēlētājs nogalināts” neizpildās).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Kilu plūsmas rinda”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "killer": {
+          "label": "Slepkava",
+          "help": "Slepkava: spēlētājs. Pēc izvēles."
+        },
+        "victim": {
+          "label": "Upuris",
+          "help": "Upuris: spēlētājs. Vajag vadu."
+        },
+        "hs": {
+          "label": "Hedšots",
+          "help": "Hedšots: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ieroča ikona",
+          "help": "Izvēlies: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1…."
+        },
+        "hs": {
+          "label": "Hedšots",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "fun~burn": {
+      "title": "Aizdedzināt",
+      "help": "Aizdedzina dzīvu spēlētāju uz dažām sekundēm: bojājumi katru sekundi (kils tiek „Aizdedzinātājs”), liesmas uz viņa. Ūdens vai laika beigas to nodzēš; tāpat „Nodzēst uguni”, nāve vai jauns raunds.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Aizdedzināt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "by": {
+          "label": "Aizdedzinātājs",
+          "help": "Aizdedzinātājs: spēlētājs. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 1 līdz 60."
+        },
+        "dps": {
+          "label": "Bojājumi sekundē",
+          "help": "Skaitlis no 0 līdz 100."
+        }
+      }
+    },
+    "fun~extinguish": {
+      "title": "Nodzēst uguni",
+      "help": "Nodzēš spēlētāju, kas aizdedzināts ar „Aizdedzināt”.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Nodzēst uguni”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fun~trail": {
+      "title": "Taka",
+      "help": "Krāsaina taka aiz spēlētāja vai entītijas, kad tas kustas (iesl.), vai nekas (izsl.). Tā atgriežas pēc atdzimšanas un kad viņi atkal sāk kustēties.",
+      "example": "Kad sākas raunds, izpildās mezgls „Taka”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "ent": {
+          "label": "Uz",
+          "help": "Uz: entītija (objekts kartē). Vajag vadu."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ieslēgts",
+          "help": "Ieslēgts vai izslēgts."
+        },
+        "r": {
+          "label": "Sarkans",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "g": {
+          "label": "Zaļš",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "b": {
+          "label": "Zils",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "width": {
+          "label": "Platums",
+          "help": "Skaitlis no 1 līdz 50."
+        },
+        "life": {
+          "label": "Garums (sekundes)",
+          "help": "Skaitlis no 0,1 līdz 25."
+        }
+      }
+    },
+    "fun~burst": {
+      "title": "Efektu uzliesmojums",
+      "help": "Uzliesmojums pozīcijā vai pie entītijas: dzirksteles, dūmi, asinis, salūts, implozija, darvas sprādziens, teleportācijas zibsnis, lavas šļakatas vai krāsains zibsnis. „Skaits” to atkārto (līdz 10); „Krāsa” ir salūtam un zibsnim.",
+      "example": "Kad sākas raunds, izpildās mezgls „Efektu uzliesmojums”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "at": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē)."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Pēc izvēles."
+        },
+        "color": {
+          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Efekts",
+          "help": "Izvēlies: Dzirksteles, Dūmi, Asinis, Salūts, Implozija, Darvas sprādziens, Teleportācijas zibsnis, Lavas šļakatas, Krāsains zibsnis (gaisma).",
+          "choices": {
+            "sparks": "Dzirksteles",
+            "smoke": "Dūmi",
+            "blood": "Asinis",
+            "firework": "Salūts",
+            "implosion": "Implozija",
+            "tar": "Darvas sprādziens",
+            "teleport": "Teleportācijas zibsnis",
+            "lava": "Lavas šļakatas",
+            "flash": "Krāsains zibsnis (gaisma)"
+          }
+        },
+        "count": {
+          "label": "Skaits",
+          "help": "Skaitlis no 1 līdz 10."
+        },
+        "r": {
+          "label": "Sarkans",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "g": {
+          "label": "Zaļš",
+          "help": "Skaitlis no 0 līdz 255."
+        },
+        "b": {
+          "label": "Zils",
+          "help": "Skaitlis no 0 līdz 255."
+        }
+      }
+    },
+    "fun~swap": {
+      "title": "Samainīt vietām",
+      "help": "Divi dzīvi spēlētāji samainās vietām, skatiena virzieniem un ātrumiem. Ne tad, ja kāds no viņiem iestrēgtu sienā („Samainīti” tad ir nē).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Samainīt vietām”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "a": {
+          "label": "Spēlētājs A",
+          "help": "Spēlētājs A: spēlētājs. Vajag vadu."
+        },
+        "b": {
+          "label": "Spēlētājs B",
+          "help": "Spēlētājs B: spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "ok": {
+          "label": "Samainīti",
+          "help": "Samainīti: jā vai nē."
+        }
+      }
+    },
+    "fun~bury": {
+      "title": "Ierakt",
+      "help": "Iegremdē dzīvu spēlētāju grīdā līdz krūtīm; viņš nevar staigāt, bet var skatīties apkārt un šaut. „Izrakt” viņu izdabū ārā (arī nāve un jauns raunds).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Ierakt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fun~unbury": {
+      "title": "Izrakt",
+      "help": "Izdabū ierakto spēlētāju no grīdas, uz tās (nekad sienā).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Izrakt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fun~camera": {
+      "title": "Iestatīt kameru",
+      "help": "Spēlētāja skats: trešā persona (no aizmugures), atpakaļ uz pirmo personu vai otrs no abiem. „Atpakaļ uz pirmo personu pēc nāves/atdzimšanas”: ieslēgts – nāve to beidz; izslēgts – viņš paliek trešajā personā arī pēc nāvēm un atdzimšanām. Iziešana vienmēr to beidz.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt kameru”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "view": {
+          "label": "Skats",
+          "help": "Izvēlies: Trešā persona, Pirmā persona, Pārslēgt.",
+          "choices": {
+            "third": "Trešā persona",
+            "first": "Pirmā persona",
+            "toggle": "Pārslēgt"
+          }
+        },
+        "reset": {
+          "label": "Atpakaļ uz pirmo personu pēc nāves/atdzimšanas",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "fun~is_third": {
+      "title": "Ir trešā persona",
+      "help": "Vai spēlētāja skats ir trešajā personā („Iestatīt kameru”)?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir trešā persona” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Trešā persona",
+          "help": "Trešā persona: jā vai nē."
+        }
+      }
+    },
+    "fun~view_from": {
+      "title": "Skats no",
+      "help": "Kinematogrāfisks skats: izvēlētie spēlētāji (pievienotais, komanda vai visi; katram sava kamera) skatās no pozīcijas un leņķiem vai no entītijas (sekojot tai, „Nobīde virs” tās) dažas sekundes (0: līdz „Atgriezt skatu”). „Skatīties uz”: entītija vai pozīcija, uz ko tā visu laiku vērsta (tās leņķi tiek aprēķināti, aizstājot „Leņķi”). „Pārvietoties uz”: tā aizslīd tur „Pārvietošanās laiks” laikā. „Kadrēt sarunu”: ja „Skatīties uz” ir pievienotais spēlētājs un NPC, kamera nostājas abiem sānis, skatoties uz NPC (mezgliem „Teikt” un „Teikt un izvēlēties”); „Līdz sarunas beigām” atdod skatu, kad saruna beidzas. Nāve, iziešana un jauns raunds atdod skatu paši. „Sasaldēt”: viņi pa to laiku nevar kustēties vai šaut. Kartes pašas trigger_camera joprojām darbojas.",
+      "example": "Kad sākas raunds, izpildās mezgls „Skats no”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Pēc izvēles."
+        },
+        "from": {
+          "label": "No entītijas",
+          "help": "No entītijas: entītija (objekts kartē). Pēc izvēles."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija. Pēc izvēles."
+        },
+        "angles": {
+          "label": "Leņķi",
+          "help": "Leņķi: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "to": {
+          "label": "Pārvietoties uz",
+          "help": "Pārvietoties uz: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "to_angles": {
+          "label": "Pārvietoties uz leņķiem",
+          "help": "Pārvietoties uz leņķiem: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "look": {
+          "label": "Skatīties uz",
+          "help": "Skatīties uz: entītija (objekts kartē). Pēc izvēles."
+        },
+        "look_pos": {
+          "label": "Skatīties uz pozīciju",
+          "help": "Skatīties uz pozīciju: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kas",
+          "help": "Izvēlies: Pievienotais spēlētājs, Teroristi, Pretteroristi, Visi.",
+          "choices": {
+            "player": "Pievienotais spēlētājs",
+            "t": "Teroristi",
+            "ct": "Pretteroristi",
+            "all": "Visi"
+          }
+        },
+        "secs": {
+          "label": "Sekundes (0: līdz „Atgriezt skatu”)",
+          "help": "Skaitlis no 0 līdz 120."
+        },
+        "offset": {
+          "label": "Nobīde virs (no entītijas)",
+          "help": "Skaitlis no -256 līdz 512."
+        },
+        "move": {
+          "label": "Pārvietošanās laiks",
+          "help": "Skaitlis no 0,1 līdz 60."
+        },
+        "freeze": {
+          "label": "Sasaldēt spēlētāju skatīšanās laikā",
+          "help": "Ieslēgts vai izslēgts."
+        },
+        "frame": {
+          "label": "Kadrēt sarunu",
+          "help": "Ieslēgts vai izslēgts."
+        },
+        "talk": {
+          "label": "Līdz sarunas beigām",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "fun~view_return": {
+      "title": "Atgriezt skatu",
+      "help": "Atdod parasto skatu (pirmā vai trešā persona, kā to atstāja „Iestatīt kameru”) pēc „Skats no”: pievienotajam spēlētājam vai visiem, kas skatās.",
+      "example": "Kad sākas raunds, izpildās mezgls „Atgriezt skatu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fun~drunk": {
+      "title": "Piedzēries skats",
+      "help": "Dažas sekundes šūpo spēlētāja skatu, no viegli (1) līdz traki (10); tas beidzas tīri (arī nāvē).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Piedzēries skats”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 1 līdz 60."
+        },
+        "strength": {
+          "label": "Stiprums",
+          "help": "Skaitlis no 1 līdz 10."
+        }
+      }
+    },
+    "cast~player": {
+      "title": "Kā spēlētājs",
+      "help": "Kastēšana: vai šī entītija ir spēlētājs (pievienota vieta 1-32, arī boti)? „Izdevās” ar to kā spēlētāju, citādi „Neizdevās”. Izmanto to, kur entītijas vadam jāiet spēlētāja pinā.",
+      "example": "Kad sākas raunds, izpildās mezgls „Kā spēlētājs”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Izdevās",
+          "help": "Izpildās gadījumā „Izdevās”."
+        },
+        "fail": {
+          "label": "Neizdevās",
+          "help": "Izpildās gadījumā „Neizdevās”."
+        },
+        "out": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      }
+    },
+    "cast~creature": {
+      "title": "Kā radība",
+      "help": "Kastēšana: vai šī entītija ir viena no botu smadzeņu radībām? „Izdevās” ar to kā radību (un tās tipu), citādi „Neizdevās”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Kā radība”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Vajag vadu."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Izdevās",
+          "help": "Izpildās gadījumā „Izdevās”."
+        },
+        "fail": {
+          "label": "Neizdevās",
+          "help": "Izpildās gadījumā „Neizdevās”."
+        },
+        "out": {
+          "label": "Radība",
+          "help": "Radība."
+        },
+        "type": {
+          "label": "Tips",
+          "help": "Tips: teksts."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "Ir NPC",
+      "help": "Kastēšana: vai entītija ir NPC (ls_npc)?",
+      "example": "Kad sākas raunds, mezgls „Ir NPC” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: jā vai nē."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "Ir interaktīvs objekts",
+      "help": "Kastēšana: vai entītija ir interaktīvs objekts (ls_interactable, punkts vai brašs)?",
+      "example": "Kad sākas raunds, mezgls „Ir interaktīvs objekts” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Interaktīvs objekts",
+          "help": "Interaktīvs objekts: jā vai nē."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Entītijas veids",
+      "help": "Kastēšana: kas entītija ir, kā iebūvētais uzskaitījums Entity Kind: Spēlētājs, Bots, Radība, NPC, Interaktīvs objekts, Komponents, Rekvizīts (no „Spawnot rekvizītu”), Kartes entītija vai Nav. Pievieno to pie „Switch on Enum”: viena izeja katram veidam, nekas nav jāraksta.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Veids",
+          "help": "Veids: entītijas veids (spēlētājs, bots, radība, NPC...)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Komponenta veids",
+      "help": "Kastēšana: kāda veida spēles režīma komponents ir entītija, kā iebūvētais uzskaitījums Component Kind (ieņemšanas punkts, veikals, barikāde, durvis ar taimeri...), vai Nav. Pievieno to pie „Switch on Enum”, lai būtu viena izeja katram veidam.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponenta veids",
+          "help": "Komponenta veids."
+        }
+      }
+    },
+    "ent~is_component": {
+      "title": "Ir komponents",
+      "help": "Kastēšana: vai entītija ir spēles režīma komponents (jebkurš vai noteikta veida: ieņemšanas punkts, veikals, barikāde...)?",
+      "example": "Kad sākas raunds, mezgls „Ir komponents” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponents",
+          "help": "Komponents: jā vai nē."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Veids",
+          "help": "Izvēlies: Jebkurš komponents, Ieņemšanas punkts, Evakuācijas zona, Kontrolpunkts, Veikals, Barikāde, Lamatas, Lūta konteiners, Gaisa krava, Krājumu kaste, Perku automāts, Uzlabošanas galds….",
+          "choices": {
+            "any": "Jebkurš komponents",
+            "ls_capture_point": "Ieņemšanas punkts",
+            "ls_extraction_zone": "Evakuācijas zona",
+            "ls_checkpoint": "Kontrolpunkts",
+            "ls_shop": "Veikals",
+            "ls_barricade": "Barikāde",
+            "ls_trigger_trap": "Lamatas",
+            "ls_loot_container": "Lūta konteiners",
+            "ls_supply_drop": "Gaisa krava",
+            "ls_supply_crate": "Krājumu kaste",
+            "ls_perk_machine": "Perku automāts",
+            "ls_upgrade_bench": "Uzlabošanas galds",
+            "ls_mystery_box": "Noslēpumu kaste",
+            "ls_meeting_point": "Tikšanās vieta",
+            "ls_moving_platform": "Kustīga platforma",
+            "ls_timed_door": "Durvis ar taimeri",
+            "ls_wave_spawner": "Viļņu spawneris",
+            "ls_safe_zone": "Drošā zona",
+            "ls_zone_shrinker": "Sarūkoša zona",
+            "ls_damage_zone": "Bojājumu zona",
+            "ls_weapon_spawner": "Ieroču spawneris",
+            "ls_respawn_point": "Atdzimšanas punkts",
+            "ls_player_class": "Spēlētāja klase",
+            "ls_pickup": "Paceļamais",
+            "ls_npc": "NPC",
+            "ls_interactable": "Interaktīvs objekts"
+          }
+        }
+      }
+    },
+    "amx~call": {
+      "title": "Izsaukt spraudņa funkciju",
+      "help": "Izsauc publisku funkciju citā AMX Mod X spraudnī (pēc tā faila, piemēram, gm_components.amxx) ar līdz diviem skaitļiem; „Rezultāts” ir tas, ko tā atgriež. Kopienas režīmi, kas to izmanto, rāda „izsauc citus spraudņus”.",
+      "risk": "Izsauc citu spraudni. Ja šī spraudņa vai funkcijas nav, „Izsaukts” ir nē un nekas nenotiek. Kopienas režīms ar šo rāda „izsauc citus spraudņus”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izsaukt spraudņa funkciju”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "a": {
+          "label": "Arguments 1",
+          "help": "Arguments 1: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "b": {
+          "label": "Arguments 2",
+          "help": "Arguments 2: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: skaitlis."
+        },
+        "ok": {
+          "label": "Izsaukts",
+          "help": "Izsaukts: jā vai nē."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Spraudņa fails",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "func": {
+          "label": "Funkcija",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "args": {
+          "label": "Argumenti",
+          "help": "Izvēlies: Nav, Viens, Divi.",
+          "choices": {
+            "0": "Nav",
+            "1": "Viens",
+            "2": "Divi"
+          }
+        },
+        "a": {
+          "label": "Arguments 1",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "b": {
+          "label": "Arguments 2",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "amx~plugin_running": {
+      "title": "Spraudnis darbojas",
+      "help": "Vai šis AMX Mod X spraudnis ir ielādēts un darbojas?",
+      "example": "Kad sākas raunds, mezgls „Spraudnis darbojas” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Darbojas",
+          "help": "Darbojas: jā vai nē."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Spraudņa fails",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "amx~fire": {
+      "title": "Raidīt pielāgotu notikumu",
+      "help": "Nosūta notikumu ar nosaukumu un diviem skaitļiem, ko var uztvert citi spraudņi (un citi Studijas režīmi ar „Pielāgots notikums saņemts”) (forward ls_studio_event(name[], a, b)).",
+      "example": "Kad sākas raunds, izpildās mezgls „Raidīt pielāgotu notikumu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Notikuma nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "a": {
+          "label": "A",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "b": {
+          "label": "B",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "amx~on_event": {
+      "title": "Pielāgots notikums saņemts",
+      "help": "Izpildās, kad šis režīms vai cits spraudnis raida pielāgotu notikumu ar šo nosaukumu.",
+      "example": "Mezgls „Pielāgots notikums saņemts” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: skaitlis."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: skaitlis."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Notikuma nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "event~player_said": {
+      "title": "Spēlētājs rakstīja",
+      "help": "Izpildās, kad spēlētājs raksta čatā (jebko; „Tikai komandai” – komandas čatā).",
+      "cost": "Izpildās pie katras čata rindas. Dažām pārbaudēm der.",
+      "example": "Mezgls „Spēlētājs rakstīja” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        },
+        "text": {
+          "label": "Teksts",
+          "help": "Teksts."
+        },
+        "team": {
+          "label": "Tikai komandai",
+          "help": "Tikai komandai: jā vai nē."
+        }
+      }
+    },
+    "event~freeze_ended": {
+      "title": "Sasalšanas laiks beidzies",
+      "help": "Izpildās, kad beidzas sasalšanas laiks un spēlētāji var kustēties.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "event~map_ending": {
+      "title": "Karte beidzas",
+      "help": "Izpildās, kad karte beidzas (redzama rezultātu tabula), tieši pirms nākamās kartes.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "event~weapon_fired": {
+      "title": "Spēlētājs šāva",
+      "help": "Izpildās, kad spēlētājs šauj (ne vairāk kā 10 reizes sekundē katram spēlētājam). Bieži: turi plūsmu īsu.",
+      "cost": "Izpildās pie katra šāviena (ne vairāk kā desmit reizes sekundē katram spēlētājam). Turi to, kas seko, nelielu, citādi noslogots serveris palēninās.",
+      "example": "Mezgls „Spēlētājs šāva” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        },
+        "weapon": {
+          "label": "Ierocis",
+          "help": "Ierocis: teksts."
+        }
+      }
+    },
+    "event~reloaded": {
+      "title": "Pārlādēja",
+      "help": "Izpildās, kad spēlētājs sāk pārlādēt.",
+      "example": "Mezgls „Pārlādēja” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        },
+        "weapon": {
+          "label": "Ierocis",
+          "help": "Ierocis: teksts."
+        }
+      }
+    },
+    "event~hostage_rescued": {
+      "title": "Ķīlnieks izglābts",
+      "help": "Izpildās, kad spēlētājs izglābj ķīlnieku.",
+      "example": "Mezgls „Ķīlnieks izglābts” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      }
+    },
+    "event~vip_escaped": {
+      "title": "VIP aizbēdzis",
+      "help": "Izpildās, kad VIP aizbēg.",
+      "example": "Mezgls „VIP aizbēdzis” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      }
+    },
+    "bots~phase": {
+      "title": "Boti: fāze",
+      "help": "Pasaka botiem, kura spēles daļa tā ir: Lūtošana (neviens nav ienaidnieks: viņi apbruņojas un turas atsevišķi), Cīņa vai atpakaļ uz parasto. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: fāze”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "influence": {
+          "label": "Rakstura ietekme",
+          "help": "Rakstura ietekme: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "phase": {
+          "label": "Fāze",
+          "help": "Izvēlies: Lūtošana (nav ienaidnieku), Cīņa, Parasti.",
+          "choices": {
+            "loot": "Lūtošana (nav ienaidnieku)",
+            "fight": "Cīņa",
+            "off": "Parasti"
+          }
+        },
+        "influence": {
+          "label": "Rakstura ietekme (0-100)",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~no_buy": {
+      "title": "Boti: nepirkt",
+      "help": "Boti izlaiž pirkšanu (uzreiz atstāj pirkšanas laiku un ķeras pie režīma) vai atkal pērk.",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: nepirkt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "on": {
+          "label": "Nepirkt",
+          "help": "Nepirkt: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Nepirkt",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~friends": {
+      "title": "Boti: draugi",
+      "help": "Padara divas grupas botiem par draugiem (viņi neuzbruks viens otram un var turēties kopā) vai ne. Birku iestata ar „Boti: birka”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: draugi”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "a_player": {
+          "label": "Spēlētājs A",
+          "help": "Spēlētājs A: spēlētājs. Pēc izvēles."
+        },
+        "b_player": {
+          "label": "Spēlētājs B",
+          "help": "Spēlētājs B: spēlētājs. Pēc izvēles."
+        },
+        "on": {
+          "label": "Draugi",
+          "help": "Draugi: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Grupa A",
+          "help": "Izvēlies: Visi, Pretteroristi, Teroristi, Spēlētājs A (pievienots), Ar birku.",
+          "choices": {
+            "all": "Visi",
+            "ct": "Pretteroristi",
+            "t": "Teroristi",
+            "player": "Spēlētājs A (pievienots)",
+            "tag": "Ar birku"
+          }
+        },
+        "a_tag": {
+          "label": "A birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "b": {
+          "label": "Grupa B",
+          "help": "Izvēlies: Visi, Pretteroristi, Teroristi, Spēlētājs B (pievienots), Ar birku.",
+          "choices": {
+            "all": "Visi",
+            "ct": "Pretteroristi",
+            "t": "Teroristi",
+            "player": "Spēlētājs B (pievienots)",
+            "tag": "Ar birku"
+          }
+        },
+        "b_tag": {
+          "label": "B birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "on": {
+          "label": "Draugi",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~tag": {
+      "title": "Boti: birka",
+      "help": "Iedod spēlētājam birku (vienība, uzdevums), lai citi „Boti” mezgli varētu nosaukt viņus visus uzreiz.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Boti: birka”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "bots~layer": {
+      "title": "Boti: vēlamais līmenis",
+      "help": "Boti meklē lūtu un turas šajā kartes līmenī: apakšā (tuneļi, pagrabi), virspusē vai augstu (jumti, kores); vai atkal pēc savas izvēles. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: vēlamais līmenis”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Pēc izvēles."
+        },
+        "influence": {
+          "label": "Rakstura ietekme",
+          "help": "Rakstura ietekme: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kuri boti",
+          "help": "Izvēlies: Visi boti, Pretteroristu boti, Teroristu boti, Pievienotais bots, Boti ar šo birku.",
+          "choices": {
+            "all": "Visi boti",
+            "ct": "Pretteroristu boti",
+            "t": "Teroristu boti",
+            "player": "Pievienotais bots",
+            "tag": "Boti ar šo birku"
+          }
+        },
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "layer": {
+          "label": "Līmenis",
+          "help": "Izvēlies: Apakšā, Virspusē, Augstu, Pēc savas izvēles.",
+          "choices": {
+            "below": "Apakšā",
+            "surface": "Virspusē",
+            "high": "Augstu",
+            "-": "Pēc savas izvēles"
+          }
+        },
+        "influence": {
+          "label": "Rakstura ietekme (0-100)",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~creature_enemies": {
+      "title": "Boti: cīnīties ar radībām",
+      "help": "Boti uzskata režīma radības par ienaidniekiem (pēc noklusējuma ieslēgts, kur radības uzbrūk) vai ne.",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: cīnīties ar radībām”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "on": {
+          "label": "Cīnīties ar tām",
+          "help": "Cīnīties ar tām: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Cīnīties ar tām",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~goal": {
+      "title": "Boti: mērķis",
+      "help": "Iedod botiem ko darīt pie entītijas: aizstāvēt vai ieņemt to, izmantot (turēt USE), izlūtot to vai aiziet un noturēt tur, ar prioritāti (0-100), dažas sekundes, rādiusā. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: mērķis”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Pēc izvēles."
+        },
+        "at": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē). Vajag vadu."
+        },
+        "prio": {
+          "label": "Prioritāte",
+          "help": "Prioritāte: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "secs": {
+          "label": "Uz (sekundes)",
+          "help": "Uz (sekundes): skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "influence": {
+          "label": "Rakstura ietekme",
+          "help": "Rakstura ietekme: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kuri boti",
+          "help": "Izvēlies: Visi boti, Pretteroristu boti, Teroristu boti, Pievienotais bots, Boti ar šo birku.",
+          "choices": {
+            "all": "Visi boti",
+            "ct": "Pretteroristu boti",
+            "t": "Teroristu boti",
+            "player": "Pievienotais bots",
+            "tag": "Boti ar šo birku"
+          }
+        },
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "kind": {
+          "label": "Mērķis",
+          "help": "Izvēlies: Aizstāvēt, Ieņemt, Izmantot, Izlūtot, Aiziet un noturēt, Medīt (spēlētāju vai radību, lai kur tas ietu).",
+          "choices": {
+            "defend": "Aizstāvēt",
+            "capture": "Ieņemt",
+            "use": "Izmantot",
+            "loot": "Izlūtot",
+            "go_hold": "Aiziet un noturēt",
+            "hunt": "Medīt (spēlētāju vai radību, lai kur tas ietu)"
+          }
+        },
+        "prio": {
+          "label": "Prioritāte",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "secs": {
+          "label": "Uz (sekundes)",
+          "help": "Skaitlis no 1 līdz 3600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "radius": {
+          "label": "Rādiusā (vienības)",
+          "help": "Skaitlis no 8 līdz 4000."
+        },
+        "influence": {
+          "label": "Rakstura ietekme (0-100)",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~goal_clear": {
+      "title": "Boti: notīrīt mērķus",
+      "help": "Atsauc mērķus, kas doti ar „Boti: mērķis” (visus vai viena veida).",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: notīrīt mērķus”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kuri boti",
+          "help": "Izvēlies: Visi boti, Pretteroristu boti, Teroristu boti, Pievienotais bots, Boti ar šo birku.",
+          "choices": {
+            "all": "Visi boti",
+            "ct": "Pretteroristu boti",
+            "t": "Teroristu boti",
+            "player": "Pievienotais bots",
+            "tag": "Boti ar šo birku"
+          }
+        },
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "kind": {
+          "label": "Mērķi",
+          "help": "Izvēlies: Visi, Aizstāvēt, Ieņemt, Izmantot, Lūtot, Aiziet un noturēt.",
+          "choices": {
+            "0": "Visi",
+            "defend": "Aizstāvēt",
+            "capture": "Ieņemt",
+            "use": "Izmantot",
+            "loot": "Lūtot",
+            "go_hold": "Aiziet un noturēt"
+          }
+        }
+      }
+    },
+    "bots~offer": {
+      "title": "Boti: piedāvājums",
+      "help": "Pasaka botiem, ka šeit kaut ko var nopirkt vai izmantot par cenu (perks, uzlabošanas galds, noslēpumu kaste, lamatas, torņa vieta); viņi to izmanto kā cilvēks – kad var atļauties un ir mierīgi. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: piedāvājums”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Pēc izvēles."
+        },
+        "at": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē). Vajag vadu."
+        },
+        "cost": {
+          "label": "Cena",
+          "help": "Cena: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "influence": {
+          "label": "Rakstura ietekme",
+          "help": "Rakstura ietekme: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kuri boti",
+          "help": "Izvēlies: Visi boti, Pretteroristu boti, Teroristu boti, Pievienotais bots, Boti ar šo birku.",
+          "choices": {
+            "all": "Visi boti",
+            "ct": "Pretteroristu boti",
+            "t": "Teroristu boti",
+            "player": "Pievienotais bots",
+            "tag": "Boti ar šo birku"
+          }
+        },
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "kind": {
+          "label": "Ko",
+          "help": "Izvēlies: Perks, Uzlabošanas galds, Noslēpumu kaste, Lamatu slēdzis, Torņa vieta, Interaktīvs objekts (viņi spiež E uz tā), Paceļamais (viņi pāriet tam pāri; „Cena” ir tā svars 0-100, „Secība” 0 – priekšmets, 1 – ierocis, 2 – veselība).",
+          "choices": {
+            "perk": "Perks",
+            "bench": "Uzlabošanas galds",
+            "box": "Noslēpumu kaste",
+            "trap": "Lamatu slēdzis",
+            "turret": "Torņa vieta",
+            "use": "Interaktīvs objekts (viņi spiež E uz tā)",
+            "pickup": "Paceļamais (viņi pāriet tam pāri; „Cena” ir tā svars 0-100, „Secība” 0 – priekšmets, 1 – ierocis, 2 – veselība)"
+          }
+        },
+        "cost": {
+          "label": "Cena",
+          "help": "Skaitlis no 0 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "order": {
+          "label": "Secība (perki: zemākā vispirms)",
+          "help": "Skaitlis no 0 līdz 20."
+        },
+        "influence": {
+          "label": "Rakstura ietekme (0-100)",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bots~offer_clear": {
+      "title": "Boti: atsaukt piedāvājumu",
+      "help": "Atsauc piedāvājumu (tas ir nopirkts vai izlietots) vai visus.",
+      "example": "Kad sākas raunds, izpildās mezgls „Boti: atsaukt piedāvājumu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Pēc izvēles."
+        },
+        "at": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kuri boti",
+          "help": "Izvēlies: Visi boti, Pretteroristu boti, Teroristu boti, Pievienotais bots, Boti ar šo birku.",
+          "choices": {
+            "all": "Visi boti",
+            "ct": "Pretteroristu boti",
+            "t": "Teroristu boti",
+            "player": "Pievienotais bots",
+            "tag": "Boti ar šo birku"
+          }
+        },
+        "tag": {
+          "label": "Birka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "bot~goto": {
+      "title": "Bots iet uz",
+      "help": "Sūta botu uz entītiju ar šo nosaukumu (pa ceļam tas joprojām cīnās) uz dažām sekundēm (0: līdz atbrīvošanai).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Bots iet uz”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Uz entītiju ar nosaukumu",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "secs": {
+          "label": "Uz (sekundes, 0 – līdz atbrīvošanai)",
+          "help": "Skaitlis no 0 līdz 600."
+        }
+      }
+    },
+    "bot~hold": {
+      "title": "Bots tur vietu",
+      "help": "Liek botam dažas sekundes noturēt vietu, kur tas ir.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Bots tur vietu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 1 līdz 600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bot~follow": {
+      "title": "Bots seko",
+      "help": "Liek botam dažas sekundes sekot spēlētājam. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Bots seko”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        },
+        "who": {
+          "label": "Sekot",
+          "help": "Sekot: spēlētājs. Vajag vadu."
+        },
+        "influence": {
+          "label": "Rakstura ietekme",
+          "help": "Rakstura ietekme: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 1 līdz 600."
+        },
+        "influence": {
+          "label": "Rakstura ietekme (0-100)",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "bot~skill": {
+      "title": "Bota daba",
+      "help": "Bota daba, kā to spēlē botu smadzenes: Prasme, Agresivitāte, Komandas darbs un Alkatība (0-100) un spēles stils (rašers, lurkers, piesardzīgs, kemperis...). Cilvēkiem 0 un tukšs.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Bota daba” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Prasme",
+          "help": "Prasme: skaitlis."
+        },
+        "aggression": {
+          "label": "Agresivitāte",
+          "help": "Agresivitāte: skaitlis."
+        },
+        "teamwork": {
+          "label": "Komandas darbs",
+          "help": "Komandas darbs: skaitlis."
+        },
+        "greed": {
+          "label": "Alkatība",
+          "help": "Alkatība: skaitlis."
+        },
+        "style": {
+          "label": "Spēles stils",
+          "help": "Spēles stils: teksts."
+        }
+      }
+    },
+    "bot~trait": {
+      "title": "Bota īpašība",
+      "help": "Vai bots ir drosmīgs, piesardzīgs, komandas spēlētājs, vientuļnieks, alkatīgs, prasmīgs vai iesācējs (kā to redz botu smadzenes)? Cilvēkiem – nepatiess.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Bota īpašība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ir",
+          "help": "Ir: jā vai nē."
+        }
+      },
+      "params": {
+        "trait": {
+          "label": "Īpašība",
+          "help": "Izvēlies: Drosmīgs, Piesardzīgs, Komandas spēlētājs, Vientuļnieks, Alkatīgs, Prasmīgs, Iesācējs.",
+          "choices": {
+            "bold": "Drosmīgs",
+            "cautious": "Piesardzīgs",
+            "team": "Komandas spēlētājs",
+            "loner": "Vientuļnieks",
+            "greedy": "Alkatīgs",
+            "skilled": "Prasmīgs",
+            "novice": "Iesācējs"
+          }
+        }
+      }
+    },
+    "bot~release": {
+      "title": "Atbrīvot botu",
+      "help": "Ļauj botam atkal darīt, ko tas grib.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atbrīvot botu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "bot": {
+          "label": "Bots",
+          "help": "Bots: spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "comp~load_pack": {
+      "title": "Ielādēt karšu paku",
+      "help": "Ielādē cita režīma karšu paku šai kartei (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Kad sākas raunds, izpildās mezgls „Ielādēt karšu paku”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "pack": {
+          "label": "Paka",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "comp~start": {
+      "title": "Palaist komponentu",
+      "help": "Palaiž komponentu, kas gaida palaišanu (zonas sašaurinātājs ar start_delay -1).",
+      "example": "Kad sākas raunds, izpildās mezgls „Palaist komponentu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "comp": {
+          "label": "Komponents",
+          "help": "Komponents: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "comp~stop": {
+      "title": "Apturēt komponentu",
+      "help": "Aptur komponentu.",
+      "example": "Kad sākas raunds, izpildās mezgls „Apturēt komponentu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "comp": {
+          "label": "Komponents",
+          "help": "Komponents: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "comp~barricade_hp": {
+      "title": "Barikādes veselība",
+      "help": "Barikādes pašreizējā veselība.",
+      "example": "Kad sākas raunds, mezgls „Barikādes veselība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "barricade": {
+          "label": "Barikāde",
+          "help": "Barikāde: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Veselība",
+          "help": "Veselība: skaitlis."
+        }
+      }
+    },
+    "comp~zone_stage": {
+      "title": "Zonas posms",
+      "help": "Sarūkošās zonas posms (zona vai tās sašaurinātājs); 0 pirms pirmā.",
+      "example": "Kad sākas raunds, mezgls „Zonas posms” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Posms",
+          "help": "Posms: skaitlis."
+        }
+      }
+    },
+    "comp~zone_next": {
+      "title": "Nākamā zona",
+      "help": "Kad zona nākamreiz kustēsies: sekundes līdz sākumam (vai, kamēr tā sarūk, līdz beigām), tās nākamais rādiuss un vai tā sarūk tagad. Sekundes ir -1, ja nekas nav ieplānots.",
+      "example": "Kad sākas raunds, mezgls „Nākamā zona” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis."
+        },
+        "radius": {
+          "label": "Nākamais rādiuss",
+          "help": "Nākamais rādiuss: skaitlis."
+        },
+        "closing": {
+          "label": "Sarūk",
+          "help": "Sarūk: jā vai nē."
+        }
+      }
+    },
+    "comp~in_zone": {
+      "title": "Ir zonā",
+      "help": "Vai spēlētājs ir zonā?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir zonā” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "zone": {
+          "label": "Zona",
+          "help": "Zona: entītija (objekts kartē). Vajag vadu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Iekšā",
+          "help": "Iekšā: jā vai nē."
+        }
+      }
+    },
+    "comp~respawn_at": {
+      "title": "Atdzīvināt punktā",
+      "help": "Atdzīvina mirušu spēlētāju atdzimšanas punktā (ls_respawn_point) vai pārvieto tur dzīvu.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atdzīvināt punktā”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "comp~drop_call": {
+      "title": "Izsaukt gaisa kravu",
+      "help": "Izsauc gaisa kravu uz entītiju (pievienotu pie „Pie” vai to ar šo nosaukumu).",
+      "example": "Kad sākas raunds, izpildās mezgls „Izsaukt gaisa kravu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "at_ent": {
+          "label": "Pie",
+          "help": "Pie: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "at": {
+          "label": "Pie entītijas ar nosaukumu",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "creature~count": {
+      "title": "Dzīvās radības",
+      "help": "Cik radību ir dzīvas.",
+      "example": "Kad sākas raunds, mezgls „Dzīvās radības” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Dzīvas",
+          "help": "Dzīvas: skaitlis."
+        }
+      }
+    },
+    "event~player_about_hurt": {
+      "title": "Spēlētājs tūlīt tiks ievainots",
+      "help": "Izpildās tieši pirms spēlētājs saņem bojājumus. Bloķē, mērogo vai iestati bojājumus šeit (tie notiek uzreiz pēc šīs plūsmas).",
+      "more": "Izpildās, pirms bojājumi trāpa, tāpēc „Bojājumi” mezgli pēc tā var tos mērogot vai bloķēt.",
+      "cost": "Izpildās pie katra trāpījuma. Turi to, kas seko, nelielu.",
+      "example": "Mezgls „Spēlētājs tūlīt tiks ievainots” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "victim": {
+          "label": "Upuris",
+          "help": "Upuris: spēlētājs."
+        },
+        "attacker": {
+          "label": "Uzbrucējs",
+          "help": "Uzbrucējs: spēlētājs."
+        },
+        "damage": {
+          "label": "Bojājumi",
+          "help": "Bojājumi: skaitlis."
+        },
+        "kind": {
+          "label": "Veids",
+          "help": "Veids: teksts."
+        },
+        "headshot": {
+          "label": "Hedšots",
+          "help": "Hedšots: jā vai nē."
+        },
+        "hitgroup": {
+          "label": "Kur trāpīja",
+          "help": "Kur trāpīja: teksts."
+        },
+        "zone": {
+          "label": "Trāpījuma zona",
+          "help": "Trāpījuma zona: kur trāpījums nonāca (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Bojājumu veids",
+          "help": "Bojājumu veids: bojājumu veids (šāviens, griezums, sprādziens, apdegums, kritiens...)."
+        }
+      }
+    },
+    "dmg~block": {
+      "title": "Bloķēt bojājumus",
+      "help": "Bojājumi nenotiek. Tikai plūsmā „Spēlētājs tūlīt tiks ievainots”.",
+      "example": "Kad spēlētājs tūlīt tiks ievainots, izpildās mezgls „Bloķēt bojājumus”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "dmg~scale": {
+      "title": "Mērogot bojājumus",
+      "help": "Sareizina bojājumus (0,5 tos uz pusi samazina). Tikai plūsmā „Spēlētājs tūlīt tiks ievainots”.",
+      "example": "Kad spēlētājs tūlīt tiks ievainots, izpildās mezgls „Mērogot bojājumus”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "factor": {
+          "label": "Reizinātājs",
+          "help": "Reizinātājs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "factor": {
+          "label": "Reizinātājs",
+          "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "dmg~set": {
+      "title": "Iestatīt bojājumus",
+      "help": "Iestata bojājumus uz šo vērtību. Tikai plūsmā „Spēlētājs tūlīt tiks ievainots”.",
+      "example": "Kad spēlētājs tūlīt tiks ievainots, izpildās mezgls „Iestatīt bojājumus”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "amount": {
+          "label": "Bojājumi",
+          "help": "Bojājumi: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Bojājumi",
+          "help": "Skaitlis no 0 līdz 10000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~no_fall": {
+      "title": "Bez kritiena bojājumiem",
+      "help": "Spēlētājs nesaņem kritiena bojājumus: vienmēr vai tikai nākamajā piezemējumā (izlēciens).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Bez kritiena bojājumiem”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Kad",
+          "help": "Izvēlies: Nākamajā piezemējumā, Vienmēr, Atkal izslēgt.",
+          "choices": {
+            "once": "Nākamajā piezemējumā",
+            "on": "Vienmēr",
+            "off": "Atkal izslēgt"
+          }
+        }
+      }
+    },
+    "player~down": {
+      "title": "Notriekt",
+      "help": "Spēlētājs, kurš tikko nomira, guļ notriekts, kur nokrita: komandas biedrs (vai vienības biedrs), kas dažas sekundes tur uz viņa USE, viņu atdzīvina; ja neviens to neizdara laikā, viņš ir ārā. Boti nāk palīgā.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Notriekt”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Ārā pēc (sekundes)",
+          "help": "Skaitlis no 3 līdz 300."
+        },
+        "hold": {
+          "label": "Turēt USE (sekundes)",
+          "help": "Skaitlis no 1 līdz 20."
+        },
+        "health": {
+          "label": "Veselība pēc atdzīvināšanas",
+          "help": "Skaitlis no 1 līdz 255."
+        }
+      }
+    },
+    "comp~revive_pay": {
+      "title": "Samaksa par atdzīvināšanu",
+      "help": "Nauda par komandas biedra piecelšanu (komponentu notriektie spēlētāji: Last Stand, Battle Royale), vienreiz par notriekšanu, nekad par sevis piecelšanu; arī boti to saņem. 0: izslēgts.",
+      "example": "Kad sākas raunds, izpildās mezgls „Samaksa par atdzīvināšanu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "amount": {
+          "label": "Summa ($)",
+          "help": "Summa ($): skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Summa ($)",
+          "help": "Skaitlis no 0 līdz 16000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "player~is_downed": {
+      "title": "Ir notriekts",
+      "help": "Vai spēlētājs ir notriekts (gaida atdzīvināšanu)?",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir notriekts” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Notriekts",
+          "help": "Notriekts: jā vai nē."
+        }
+      }
+    },
+    "event~player_revived": {
+      "title": "Spēlētājs atdzīvināts",
+      "help": "Izpildās, kad notriekts spēlētājs tiek atdzīvināts.",
+      "example": "Mezgls „Spēlētājs atdzīvināts” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        },
+        "by": {
+          "label": "Atdzīvināja",
+          "help": "Atdzīvināja: spēlētājs."
+        }
+      }
+    },
+    "event~down_timeout": {
+      "title": "Notriektais ārā",
+      "help": "Izpildās, kad neviens laikā neatdzīvināja notriektu spēlētāju.",
+      "example": "Mezgls „Notriektais ārā” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs."
+        }
+      }
+    },
+    "squad~set": {
+      "title": "Iestatīt vienību",
+      "help": "Ieliek spēlētāju vienībā (no 1 līdz 32; 0 – nav). Vienības biedri botiem ir vienā pusē un nevar viens otru ievainot, ja vien nav ieslēgta uguns pa savējiem vienībā.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt vienību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "squad": {
+          "label": "Vienība",
+          "help": "Vienība: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "squad": {
+          "label": "Vienība",
+          "help": "Skaitlis no 0 līdz 32. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "squad~get": {
+      "title": "Spēlētāja vienība",
+      "help": "Vienība, kurā ir spēlētājs (0 – nav).",
+      "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja vienība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vienība",
+          "help": "Vienība: skaitlis."
+        }
+      }
+    },
+    "squad~alive": {
+      "title": "Atlikušās vienības",
+      "help": "Cik vienībās vēl kāds ir dzīvs (dzīvs spēlētājs bez vienības skaitās kā viena).",
+      "example": "Kad sākas raunds, mezgls „Atlikušās vienības” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Vienības",
+          "help": "Vienības: skaitlis."
+        }
+      }
+    },
+    "squad~friendly_fire": {
+      "title": "Uguns pa savējiem vienībā",
+      "help": "Vai vienības biedri var viens otru ievainot.",
+      "example": "Kad sākas raunds, izpildās mezgls „Uguns pa savējiem vienībā”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "on": {
+          "label": "Ieslēgts",
+          "help": "Ieslēgts: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Ieslēgts",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "buy~where": {
+      "title": "Pirkšana",
+      "help": "Kur spēlētāji var pirkt: jebkur, tikai pirkšanas zonās vai nekur.",
+      "example": "Kad sākas raunds, izpildās mezgls „Pirkšana”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Kur",
+          "help": "Izvēlies: Jebkur, Tikai pirkšanas zonās, Nekur (pirkšana izslēgta).",
+          "choices": {
+            "anywhere": "Jebkur",
+            "zones": "Tikai pirkšanas zonās",
+            "nowhere": "Nekur (pirkšana izslēgta)"
+          }
+        }
+      }
+    },
+    "buy~allow": {
+      "title": "Atļaut pirkšanu",
+      "help": "Ļauj spēlētājiem pirkt tikai dažas lietas (vai atkal visu).",
+      "example": "Kad sākas raunds, izpildās mezgls „Atļaut pirkšanu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "allow": {
+          "label": "Ko",
+          "help": "Izvēlies: Visu, Pistoles, bruņas un granātas, Visu, izņemot snaiperšautenes, Visu, izņemot AWP, Visu, izņemot granātas, Visu, izņemot ložmetējus, Tikai bruņas, Neko (spawna pistole paliek).",
+          "choices": {
+            "all": "Visu",
+            "pistols": "Pistoles, bruņas un granātas",
+            "no_snipers": "Visu, izņemot snaiperšautenes",
+            "no_awp": "Visu, izņemot AWP",
+            "no_grenades": "Visu, izņemot granātas",
+            "no_mg": "Visu, izņemot ložmetējus",
+            "armor": "Tikai bruņas",
+            "knife": "Neko (spawna pistole paliek)"
+          }
+        }
+      }
+    },
+    "save~get": {
+      "title": "Saglabātā vērtība",
+      "help": "Skaitlis, kas šim spēlētājam saglabājas starp kartēm, restartiem un avārijām (0, kamēr nav iestatīts). Katram režīmam ir savs fails.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Saglabātā vērtība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vērtība",
+          "help": "Vērtība: skaitlis."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "save~set": {
+      "title": "Saglabāt vērtību",
+      "help": "Saglabā skaitli šim spēlētājam starp kartēm un restartiem.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Saglabāt vērtību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "value": {
+          "label": "Vērtība",
+          "help": "Vērtība: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "value": {
+          "label": "Vērtība",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "save~add": {
+      "title": "Pieskaitīt saglabātajam",
+      "help": "Pieskaita saglabātajam skaitlim (mīnuss atņem).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Pieskaitīt saglabātajam”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "amount": {
+          "label": "Daudzums",
+          "help": "Daudzums: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nosaukums",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "amount": {
+          "label": "Daudzums",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "clock~set": {
+      "title": "Iestatīt raunda pulksteni",
+      "help": "Palaiž režīma paša raunda pulksteni: tik sekundes, redzamas visu raunda taimerī. Kad tas sasniedz 0, izpildās „Raunda laiks beidzies” (kamēr tas darbojas, spēles pašas laika limits ir izslēgts).",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt raunda pulksteni”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 1 līdz 7200. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "clock~add": {
+      "title": "Pievienot raunda laiku",
+      "help": "Pievieno sekundes režīma raunda pulkstenim (mīnuss atņem).",
+      "example": "Kad sākas raunds, izpildās mezgls „Pievienot raunda laiku”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no -7200 līdz 7200. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "clock~pause": {
+      "title": "Pauzēt raunda pulksteni",
+      "help": "Aptur vai atsāk režīma raunda pulksteni.",
+      "example": "Kad sākas raunds, izpildās mezgls „Pauzēt raunda pulksteni”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "do": {
+          "label": "Darīt",
+          "help": "Izvēlies: Pauzēt, Turpināt.",
+          "choices": {
+            "pause": "Pauzēt",
+            "resume": "Turpināt"
+          }
+        }
+      }
+    },
+    "clock~left": {
+      "title": "Atlikušais raunda laiks",
+      "help": "Sekundes, kas atlikušas režīma raunda pulkstenī (0, ja tas nedarbojas).",
+      "example": "Kad sākas raunds, mezgls „Atlikušais raunda laiks” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis."
+        }
+      }
+    },
+    "player~launch": {
+      "title": "Izmest gaisā",
+      "help": "Izmet dzīvu spēlētāju taisni gaisā (ar zemu gravitāciju un „Bez kritiena bojājumiem” – izlēciens no debesīm).",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Izmest gaisā”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "player": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs. Vajag vadu."
+        },
+        "speed": {
+          "label": "Ātrums",
+          "help": "Ātrums: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "speed": {
+          "label": "Ātrums",
+          "help": "Skaitlis no 50 līdz 3000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "event~time_up": {
+      "title": "Raunda laiks beidzies",
+      "help": "Izpildās, kad režīma raunda pulkstenis sasniedz 0.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fn~entry": {
+      "title": "Funkcijas ieeja",
+      "help": "Kur Funkcija sākas. Tās izejas ir Funkcijas ievadi (pievieno tos sadaļā „Īpašības”).",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "fn~return": {
+      "title": "Atgriešanas mezgls",
+      "help": "Beidz Funkciju un atdod tās izejas (pievieno tās sadaļā „Īpašības”).",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      }
+    },
+    "fn~call": {
+      "title": "Call",
+      "help": "Izpilda Funkciju (ar tās pašas grafu), tad turpina ar tās izejām.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Funkcija",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "fn~call_pure": {
+      "title": "Call Pure",
+      "help": "Aprēķina Pure Funkcijas izejas tur, kur tās izmanto (bez plūsmas piniem).",
+      "params": {
+        "func": {
+          "label": "Funkcija",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "macro~entry": {
+      "title": "Makro ieeja",
+      "help": "Kur Makro sākas: tā ievadi (plūsma un vērtības)."
+    },
+    "macro~exit": {
+      "title": "Makro izeja",
+      "help": "Kur Makro beidzas: tā izejas (plūsma un vērtības)."
+    },
+    "macro~use": {
+      "title": "Makro",
+      "help": "Makro grafs, ko šeit iekopē, kad režīms tiek izveidots.",
+      "params": {
+        "macro": {
+          "label": "Makro",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "flow~sequence": {
+      "title": "Secība",
+      "help": "Izpilda katru izeju pēc kārtas, no augšas uz leju.",
+      "more": "Līdz 32 izejām: spied mezglā „+ Pievienot pinu” (vai iestati „Izejas” sadaļā „Īpašības”); mīnuss blakus noņem pēdējo, ja tam nav pievienots vads.",
+      "example": "Kad sākas raunds, izpildās mezgls „Secība”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Tad 0",
+          "help": "Izpildās gadījumā „Tad 0”."
+        },
+        "then1": {
+          "label": "Tad 1",
+          "help": "Izpildās gadījumā „Tad 1”."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Izejas",
+          "help": "Skaitlis no 1 līdz 32."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Izpildīt vienreiz",
+      "help": "Palaiž plūsmu cauri tikai pirmo reizi, līdz „Atiestatīt”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izpildīt vienreiz”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "reset": {
+          "label": "Atiestatīt",
+          "help": "Ļauj tam izpildīties atkal."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Pabeigts",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Sākt aizvērtu",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "flow~do_n": {
+      "title": "Izpildīt N reizes",
+      "help": "Palaiž plūsmu cauri N reizes, līdz „Atiestatīt”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izpildīt N reizes”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "reset": {
+          "label": "Atiestatīt",
+          "help": "Ļauj tam izpildīties atkal."
+        },
+        "n": {
+          "label": "N",
+          "help": "N. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Izeja",
+          "help": "Turpina, kad pabeigts."
+        },
+        "counter": {
+          "label": "Skaitītājs",
+          "help": "Skaitītājs: skaitlis."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "N",
+          "help": "Skaitlis no 1 līdz 10000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "flow~gate": {
+      "title": "Vārti",
+      "help": "Plūsma, kas ienāk pie „Ieiet”, iet cauri tikai tad, kad vārti ir atvērti.",
+      "example": "Kad sākas raunds, izpildās mezgls „Vārti”.",
+      "in": {
+        "exec": {
+          "label": "Ieiet",
+          "help": "Izpilda šo mezglu."
+        },
+        "open": {
+          "label": "Atvērt",
+          "help": "Atver vārtus."
+        },
+        "close": {
+          "label": "Aizvērt",
+          "help": "Aizver vārtus."
+        },
+        "toggle": {
+          "label": "Pārslēgt",
+          "help": "Atver vai aizver vārtus."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Izeja",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Sākt aizvērtu",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "flow~flipflop": {
+      "title": "Pārmaiņus",
+      "help": "Iet uz A, tad B, tad atkal A... „Ir A” pasaka, kuru tikko izdarīja.",
+      "example": "Kad sākas raunds, izpildās mezgls „Pārmaiņus”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "a": {
+          "label": "A",
+          "help": "Izpildās gadījumā „A”."
+        },
+        "b": {
+          "label": "B",
+          "help": "Izpildās gadījumā „B”."
+        },
+        "is_a": {
+          "label": "Ir A",
+          "help": "Ir A: jā vai nē."
+        }
+      }
+    },
+    "flow~for_loop": {
+      "title": "For cikls",
+      "help": "Izpilda „Cikla ķermenis” vienreiz katram skaitlim no „Pirmais” līdz „Pēdējais” (ne vairāk kā 10000 reižu), tad „Pabeigts”.",
+      "cost": "Katrs solis izpilda visu, kas pievienots pie „Ķermenis”. Tūkstošiem soļu vienā reizē var uz brīdi nobremzēt serveri.",
+      "example": "Kad sākas raunds, izpildās mezgls „For cikls”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "first": {
+          "label": "Pirmais",
+          "help": "Pirmais: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "last": {
+          "label": "Pēdējais",
+          "help": "Pēdējais: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Cikla ķermenis",
+          "help": "Izpildās vienreiz katrā solī."
+        },
+        "index": {
+          "label": "Indekss",
+          "help": "Indekss: skaitlis."
+        },
+        "then": {
+          "label": "Pabeigts",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Pirmais",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "last": {
+          "label": "Pēdējais",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "flow~for_loop_break": {
+      "title": "For cikls ar pārtraukšanu",
+      "help": "For cikls, kas apstājas agrāk, kad plūsma ienāk pie „Pārtraukt”.",
+      "example": "Kad sākas raunds, izpildās mezgls „For cikls ar pārtraukšanu”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "break": {
+          "label": "Pārtraukt",
+          "help": "Aptur ciklu."
+        },
+        "first": {
+          "label": "Pirmais",
+          "help": "Pirmais: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "last": {
+          "label": "Pēdējais",
+          "help": "Pēdējais: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Cikla ķermenis",
+          "help": "Izpildās vienreiz katrā solī."
+        },
+        "index": {
+          "label": "Indekss",
+          "help": "Indekss: skaitlis."
+        },
+        "then": {
+          "label": "Pabeigts",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Pirmais",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "last": {
+          "label": "Pēdējais",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "flow~while": {
+      "title": "While cikls",
+      "help": "Izpilda „Cikla ķermenis”, kamēr nosacījums ir patiess (pārbauda katru reizi; ne vairāk kā „Limits” reižu), tad „Pabeigts”.",
+      "more": "Atkārto ķermeni, kamēr nosacījums ir patiess. „Limits” to aptur pēc tik reizēm, lai nosacījums, kas nekad nekļūst nepatiess, nevarētu iesaldēt serveri.",
+      "risk": "Ciklu, kas nekad nebeidzas, aptur „Limits”; panelis „Problēmas” pasaka, kad tā notika.",
+      "example": "Kad sākas raunds, izpildās mezgls „While cikls”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "cond": {
+          "label": "Nosacījums",
+          "help": "Nosacījums: jā vai nē. Vajag vadu."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Cikla ķermenis",
+          "help": "Izpildās vienreiz katrā solī."
+        },
+        "then": {
+          "label": "Pabeigts",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Limits",
+          "help": "Skaitlis no 1 līdz 10000."
+        }
+      }
+    },
+    "flow~for_each_array": {
+      "title": "Katram",
+      "help": "Izpilda „Cikla ķermenis” vienreiz katram masīva elementam („Pārtraukt” beidz agrāk), tad „Pabeigts”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "break": {
+          "label": "Pārtraukt",
+          "help": "Aptur ciklu."
+        },
+        "array": {
+          "label": "Masīvs",
+          "help": "Masīvs: saraksts ar tipu, kas iestatīts laukā „Satur”. Vajag vadu."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Cikla ķermenis",
+          "help": "Izpildās vienreiz katrā solī."
+        },
+        "item": {
+          "label": "Elements",
+          "help": "Elements: tips, kas iestatīts laukā „Satur”."
+        },
+        "index": {
+          "label": "Indekss",
+          "help": "Indekss: skaitlis."
+        },
+        "then": {
+          "label": "Pabeigts",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Satur",
+          "help": "Kāda veida vērtības tas satur."
+        }
+      }
+    },
+    "flow~switch_num": {
+      "title": "Switch on Number",
+      "help": "Iet uz izeju, kuras gadījums ir šis skaitlis (gadījumi atdalīti ar komatiem), vai uz „Noklusējums”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Switch on Number”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Izvēle",
+          "help": "Izvēle: skaitlis. Vajag vadu."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Noklusējums",
+          "help": "Izpildās, ja neviens gadījums neatbilst."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Gadījumi",
+          "help": "Gadījumi, atdalīti ar komatiem; katram ir savs plūsmas pins."
+        }
+      }
+    },
+    "flow~switch_text": {
+      "title": "Switch on Text",
+      "help": "Iet uz izeju, kuras gadījums ir šis teksts (lielie burti nav svarīgi; gadījumi atdalīti ar komatiem), vai uz „Noklusējums”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Switch on Text”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Izvēle",
+          "help": "Izvēle: teksts. Vajag vadu."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Noklusējums",
+          "help": "Izpildās, ja neviens gadījums neatbilst."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Gadījumi",
+          "help": "Gadījumi, atdalīti ar komatiem; katram ir savs plūsmas pins."
+        }
+      }
+    },
+    "flow~switch_enum": {
+      "title": "Switch on Enum",
+      "help": "Iet uz izeju, kas atbilst uzskaitījuma vērtībai.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Izvēle",
+          "help": "Izvēle: uzskaitījuma vērtība. Vajag vadu."
+        }
+      },
+      "params": {
+        "enum": {
+          "label": "Uzskaitījums",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "flow~if_valid": {
+      "title": "Ir derīgs?",
+      "help": "Iet uz „Ir derīgs”, ja entītija ir, citādi uz „Nav derīgs”. Der jebkurš entītijas rokturis: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
+      "example": "Kad sākas raunds, izpildās mezgls „Ir derīgs?”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "in": {
+          "label": "Objekts",
+          "help": "Objekts: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Ir derīgs",
+          "help": "Izpildās, ja tā ir."
+        },
+        "invalid": {
+          "label": "Nav derīgs",
+          "help": "Izpildās, ja tās nav."
+        }
+      }
+    },
+    "timer~retrigger": {
+      "title": "Atjaunojama aizture",
+      "help": "Gaida, tad turpina; ja plūsma ienāk atkal gaidīšanas laikā, gaidīšana sākas no jauna.",
+      "more": "Kā „Aizture”, bet atkārtota izpilde sāk gaidīšanu no jauna, tāpēc „Tad” izpildās, kad viss nomierinājies.",
+      "example": "Kad sākas raunds, izpildās mezgls „Atjaunojama aizture”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "handle": {
+          "label": "Taimeris",
+          "help": "Taimeris."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 3600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "timer~by_function": {
+      "title": "Set Timer by Function",
+      "help": "Izpilda Funkciju (ar tās pašas grafu) pēc dažām sekundēm, atkal un atkal, ja ieslēgts „Atkārtoti”. Tās ievadi neko nesaņem (0, tukšs).",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "handle": {
+          "label": "Taimeris",
+          "help": "Taimeris."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Funkcija",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 3600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "loop": {
+          "label": "Atkārtoti",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "timer~by_event": {
+      "title": "Set Timer by Event",
+      "help": "Izpilda pielāgoto notikumu (bez ievadiem) pēc dažām sekundēm, atkal un atkal, ja ieslēgts „Atkārtoti”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "handle": {
+          "label": "Taimeris",
+          "help": "Taimeris."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Pielāgotais notikums",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 0,1 līdz 3600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "loop": {
+          "label": "Atkārtoti",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "event~custom": {
+      "title": "Custom Event",
+      "help": "Izpildās, kad kaut kas izsauc šo pielāgoto notikumu (Call Custom Event, Set Timer by Event vai karte: ls_event entītija vai info_target ar nosaukumu lsev_<tā nosaukums kartē>, kad tā tiek iedarbināta). Tā ievadi ir tā paša (Mans režīms, Pielāgotie notikumi).",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Pielāgotais notikums",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "event~call": {
+      "title": "Call Custom Event",
+      "help": "Izpilda pielāgoto notikumu tūlīt ar šīm vērtībām (katru tā Custom Event mezglu, grafu secībā).",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Pielāgotais notikums",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "creature~for_each": {
+      "title": "Katrai radībai",
+      "help": "Izpilda „Katru reizi” vienreiz katrai dzīvai radībai (noteikta tipa vai jebkurai), tad „Tad”. Draudzīgās (torņi) netiek iekļautas. Katru reizi visas radības: neliec to plūsmās, kas izpildās katrā kadrā.",
+      "example": "Kad sākas raunds, izpildās mezgls „Katrai radībai”, un tā rezultāts tiek izvadīts.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Katru reizi",
+          "help": "Izpildās vienreiz katram elementam."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē)."
+        },
+        "then": {
+          "label": "Tad",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tips (tukšs: jebkurš)",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "creature~of_type": {
+      "title": "Noteikta tipa radības",
+      "help": "Visas dzīvās noteikta tipa radības (tukšs: jebkura) kā masīvs. Katru reizi iet cauri visām: glabā rezultātu mainīgajā, nevis ciklā.",
+      "out": {
+        "out": {
+          "label": "Radības",
+          "help": "Radības: entītiju saraksts (objekti kartē)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tips (tukšs: jebkurš)",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "creature~nearest": {
+      "title": "Tuvākā radība",
+      "help": "Dzīvā radība, kas ir vistuvāk punktam vai entītijai (spēlētājs, vārti), noteikta tipa vai jebkura; neviena, ja to nav.",
+      "example": "Kad sākas raunds, mezgls „Tuvākā radība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "pos": {
+          "label": "Līdz punktam",
+          "help": "Līdz punktam: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        },
+        "to": {
+          "label": "Līdz entītijai",
+          "help": "Līdz entītijai: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tips (tukšs: jebkurš)",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "creature~type": {
+      "title": "Radības tips",
+      "help": "Radības tips (zombie, runner...); tukšs visam citam.",
+      "example": "Kad sākas raunds, mezgls „Radības tips” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tips",
+          "help": "Tips: teksts."
+        }
+      }
+    },
+    "creature~idle_for": {
+      "title": "Dīkstāves laiks",
+      "help": "Sekundes, cik ilgi radība stāvējusi uz vietas (pārvietojusies mazāk par 32 vienībām). Skaita reizi sekundē.",
+      "example": "Kad sākas raunds, mezgls „Dīkstāves laiks” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sekundes",
+          "help": "Sekundes: skaitlis."
+        }
+      }
+    },
+    "creature~can_see": {
+      "title": "Redz",
+      "help": "Vai no radības acīm līdz spēlētājam vai entītijai ir brīva redzamība?",
+      "example": "Kad sākas raunds, mezgls „Redz” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "what": {
+          "label": "Spēlētājs vai entītija",
+          "help": "Spēlētājs vai entītija: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Redz",
+          "help": "Redz: jā vai nē."
+        }
+      }
+    },
+    "creature~go_to": {
+      "title": "Radība iet uz",
+      "help": "Sūta radību uz vietu: pievienotu entītiju (spēlētājs, marķiera entītija), punktu vai entītiju ar šo nosaukumu. „Sargāt tur”: tā paliek un cīnās tur. „Tad atsākt”: kad nonāk tur, tā atkal medī.",
+      "example": "Kad sākas raunds, izpildās mezgls „Radība iet uz”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "to": {
+          "label": "Līdz entītijai",
+          "help": "Līdz entītijai: entītija (objekts kartē). Pēc izvēles."
+        },
+        "pos": {
+          "label": "Līdz punktam",
+          "help": "Līdz punktam: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vai entītija ar nosaukumu",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        },
+        "then": {
+          "label": "Tad",
+          "help": "Izvēlies: Sargāt tur, Atsākt medības.",
+          "choices": {
+            "guard": "Sargāt tur",
+            "resume": "Atsākt medības"
+          }
+        }
+      }
+    },
+    "creature~attack": {
+      "title": "Radība uzbrūk",
+      "help": "Liek radībai dzīties pakaļ spēlētājam vai entītijai (vārtiem, tornim), līdz tā vairs nav.",
+      "example": "Kad sākas raunds, izpildās mezgls „Radība uzbrūk”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "target": {
+          "label": "Mērķis",
+          "help": "Mērķis: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "creature~hold": {
+      "title": "Radība stāv",
+      "help": "Liek radībai palikt, kur tā ir (tā sargā vietu: joprojām cīnās ar to, kas pienāk tuvu, tad atgriežas), līdz „Radība atsāk MI” vai „Radība iet uz”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Radība stāv”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "creature~resume": {
+      "title": "Radība atsāk MI",
+      "help": "Atdod radību tās pašas MI: ko tās tips dara pats (klejo, patrulē, sargā vai medī), tās spawna vieta kā mājas, bez uzspiesta mērķa. Ar vecākām botu smadzenēm tā tā vietā medī.",
+      "example": "Kad sākas raunds, izpildās mezgls „Radība atsāk MI”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "creature~state": {
+      "title": "Radības stāvoklis",
+      "help": "Ko radība dara tagad: 1 dīkstāve, 2 klejo, 3 patrulē, 4 sargā, 5 dzenas, 6 bēg, 7 uzbrūk, 8 meklē, 9 beigta (0: nav radība). „Nosaukums” dod vārdu (idle ... dead). Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
+      "example": "Kad sākas raunds, mezgls „Radības stāvoklis” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "state": {
+          "label": "Stāvoklis",
+          "help": "Stāvoklis: skaitlis."
+        },
+        "name": {
+          "label": "Nosaukums",
+          "help": "Nosaukums: teksts."
+        }
+      }
+    },
+    "creature~target": {
+      "title": "Radības mērķis",
+      "help": "Kam radība pašlaik dzenas pakaļ: spēlētājam vai citai radībai; neviens, ja nav. Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
+      "example": "Kad sākas raunds, mezgls „Radības mērķis” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Mērķis",
+          "help": "Mērķis: entītija (objekts kartē)."
+        }
+      }
+    },
+    "creature~set_speed": {
+      "title": "Iestatīt radības ātrumu",
+      "help": "Reizina radības parasto iešanas un skriešanas ātrumu (0,2 līdz 3; 1 ir tās pašas), līdz tā mirst. Niknums nāk virsū. Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt radības ātrumu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "mult": {
+          "label": "Reizinātājs",
+          "help": "Reizinātājs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "mult": {
+          "label": "Ātruma reizinātājs",
+          "help": "Skaitlis no 0,2 līdz 3. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "creature~set_tier": {
+      "title": "Iestatīt radības pakāpi",
+      "help": "Padara radību par 0. līdz 3. pakāpes radību (2: dzeltens apvalks, 3: sarkanoranžs un mazliet lielāka), kā to dara spawna atslēga tier; tās veselība saglabā savu daļu. Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt radības pakāpi”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "tier": {
+          "label": "Pakāpe",
+          "help": "Pakāpe: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "tier": {
+          "label": "Pakāpe",
+          "help": "Skaitlis no 0 līdz 3. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "creature~flee_to": {
+      "title": "Radība bēg uz",
+      "help": "Liek radībai aizbēgt uz vietu (pievienotu entītiju, punktu vai entītiju ar šo nosaukumu).",
+      "example": "Kad sākas raunds, izpildās mezgls „Radība bēg uz”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "to": {
+          "label": "Līdz entītijai",
+          "help": "Līdz entītijai: entītija (objekts kartē). Pēc izvēles."
+        },
+        "pos": {
+          "label": "Līdz punktam",
+          "help": "Līdz punktam: pozīcija vai virziens (X, Y, Z). Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Vai entītija ar nosaukumu",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "creature~set_health": {
+      "title": "Iestatīt radības veselību",
+      "help": "Iestata radības veselību (un tās pilno veselību, lai tā nebūtu pārsniegta).",
+      "example": "Kad sākas raunds, izpildās mezgls „Iestatīt radības veselību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        },
+        "hp": {
+          "label": "Veselība",
+          "help": "Veselība: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "hp": {
+          "label": "Veselība",
+          "help": "Skaitlis no 1 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "creature~remove": {
+      "title": "Noņemt radību",
+      "help": "Noņem radību. Nogalināt: tā mirst (izpildās „Radība nogalināta”, viļņi to ieskaita; nevienam nemaksā). Noņemt klusi: tā pazūd, nekas neizpildās.",
+      "example": "Kad sākas raunds, izpildās mezgls „Noņemt radību”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "how": {
+          "label": "Kā",
+          "help": "Izvēlies: Nogalināt (skaitās kā nāve), Noņemt klusi.",
+          "choices": {
+            "kill": "Nogalināt (skaitās kā nāve)",
+            "remove": "Noņemt klusi"
+          }
+        }
+      }
+    },
+    "creature~on_idle": {
+      "title": "Radība dīkstāvē",
+      "help": "Izpildās, kad radība tik sekundes stāvējusi uz vietas (un, ja prasīts, neredz nevienu spēlētāju): aizsūti to kaut kur ar „Radība iet uz”. Izpildās atkal pēc tikpat sekundēm, ja tā joprojām iestrēgusi.",
+      "example": "Mezgls „Radība dīkstāvē” izvada savu rezultātu servera konsolē.",
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        },
+        "creature": {
+          "label": "Radība",
+          "help": "Radība: entītija (objekts kartē)."
+        },
+        "secs": {
+          "label": "Dīkstāvē",
+          "help": "Dīkstāvē: skaitlis."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundes",
+          "help": "Skaitlis no 2 līdz 600."
+        },
+        "unseen": {
+          "label": "Tikai tad, ja neviens spēlētājs nav redzams",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "table~get_row": {
+      "title": "Get Row",
+      "help": "Atrod rindu, kuras atslēga ir šī (tabulas atslēgas kolonnā), un dod katru tās šūnu. „Atrasts” ir nē, ja nevienai rindai nav šīs atslēgas (šūnas tad ir 0, nē vai tukšas).",
+      "more": "Datu tabulas (Mans režīms > Datu tabulas) ir vērtību režģi, ko tu ieraksti vai ielīmē no izklājlapas: ieroču saraksts, cenas, viļņi. Get Row atrod rindu, kuras atslēgas kolonnā ir šī vērtība, un dod katru tās šūnu kā pinu.",
+      "in": {
+        "key": {
+          "label": "Atslēga",
+          "help": "Vērtība, ko meklēt atslēgas kolonnā."
+        }
+      },
+      "out": {
+        "found": {
+          "label": "Atrasts",
+          "help": "Jā, ja kādai rindai ir šī atslēga."
+        },
+        "row": {
+          "label": "Rinda",
+          "help": "Rindas numurs (no 0) vai -1, ja nevienai nav šīs atslēgas."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "table~get_cell": {
+      "title": "Get Cell",
+      "help": "Viena šūna: rindas kolonna (rindas skaita no 0). Aiz beigām: 0, nē vai tukšs.",
+      "more": "Nolasa vienu šūnu. Rindas skaita no 0, tāpēc pirmā rinda ir 0; rinda aiz beigām dod 0, nē vai tukšu tekstu.",
+      "in": {
+        "row": {
+          "label": "Rinda",
+          "help": "Rinda: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vērtība",
+          "help": "Vērtība."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "column": {
+          "label": "Kolonna",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "row": {
+          "label": "Rinda",
+          "help": "Skaitlis no 0 līdz 255. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "table~for_each": {
+      "title": "Katrai rindai",
+      "help": "Izpilda „Katru reizi” vienreiz katrai tabulas rindai pēc kārtas ar tās rindas šūnām; tad „Tad”.",
+      "more": "Izpilda „Katru reizi” katrai rindai pēc kārtas ar tās rindas šūnām kā piniem (un „Rinda” – tās numurs). „Tad” izpildās vienreiz pēc pēdējās.",
+      "cost": "Tabulā ir ne vairāk kā 256 rindas, un vienas nolasīšana maksā gandrīz neko: spraudnis glabā tabulas kā fiksētus sarakstus.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Katru reizi",
+          "help": "Izpildās vienreiz katram elementam."
+        },
+        "row": {
+          "label": "Rinda",
+          "help": "Rinda: skaitlis."
+        },
+        "key": {
+          "label": "Atslēga",
+          "help": "Atslēga: jebkura vērtība."
+        },
+        "then": {
+          "label": "Tad",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "table~find": {
+      "title": "Atrast rindas",
+      "help": "Rindas (kā rindu numuri), kurās kolonnā ir šī vērtība, pēc kārtas. Katrai izmanto Get Cell.",
+      "more": "Katra rinda (kā rindu numuri, pēc kārtas), kurā izvēlētajā kolonnā ir šī vērtība. Nolasi to šūnas ar Get Cell vai ej tām cauri ar „Katram”.",
+      "in": {
+        "value": {
+          "label": "Vērtība",
+          "help": "Vērtība. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rindas",
+          "help": "Rindas: jebkura vērtība."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "column": {
+          "label": "Kolonna",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "table~count": {
+      "title": "Rindu skaits",
+      "help": "Cik rindu ir tabulā.",
+      "out": {
+        "out": {
+          "label": "Rindas",
+          "help": "Rindas: skaitlis."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "table~keys": {
+      "title": "Rindu atslēgas",
+      "help": "Tabulas atslēgas (tās atslēgas kolonna) rindu secībā.",
+      "out": {
+        "out": {
+          "label": "Atslēgas",
+          "help": "Atslēgas: jebkura vērtība."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabula",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "timeline~play": {
+      "title": "Timeline",
+      "help": "Atskaņo laika līniju (Mans režīms, Laika līnijas): vērtības, kas mainās laikā (skaitlis, pozīcija, krāsa), un notikumi noteiktos brīžos. „Atjaunināt” izpildās katrā tikšķī, kamēr tā spēlē; „Pabeigts” – beigās. Funkcijā ar ievadu „Spēlētājs” katram spēlētājam ir sava. Dubultklikšķis, lai rediģētu tās celiņus.",
+      "more": "Katrs atslēgkadrs nosaka, kā celiņš iet līdz nākamajam: Linear, Constant (pakāpiens), Ease In, Ease Out, Ease In-Out vai Custom, kur tu velc atslēgkadra pieskaru rokturus, lai veidotu līkni (Alt velk vienu pusi; Auto tangents tos atliek atpakaļ). Spraudnis aprēķina līknes ar dažām reizināšanām tikšķī, bez tabulām.",
+      "cost": "Laika līnija Funkcijā ar ievadu „Spēlētājs” izpildās katram spēlētājam: līdz 32 kopijām, katra tikšķ 20 reizes sekundē ar noklusējuma „Tikšķis”.",
+      "in": {
+        "exec": {
+          "label": "Atskaņot",
+          "help": "Izpilda šo mezglu."
+        },
+        "play_start": {
+          "label": "Atskaņot no sākuma",
+          "help": "Izpilda „Atskaņot no sākuma”."
+        },
+        "stop": {
+          "label": "Apturēt",
+          "help": "Izpilda „Apturēt”."
+        },
+        "reverse": {
+          "label": "Atpakaļgaitā",
+          "help": "Izpilda „Atpakaļgaitā”."
+        },
+        "reverse_end": {
+          "label": "Atpakaļgaitā no beigām",
+          "help": "Izpilda „Atpakaļgaitā no beigām”."
+        },
+        "set_time": {
+          "label": "Iestatīt jaunu laiku",
+          "help": "Izpilda „Iestatīt jaunu laiku”."
+        },
+        "new_time": {
+          "label": "Jaunais laiks",
+          "help": "Jaunais laiks: skaitlis."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Atjaunināt",
+          "help": "Izpildās gadījumā „Atjaunināt”."
+        },
+        "finished": {
+          "label": "Pabeigts",
+          "help": "Izpildās gadījumā „Pabeigts”."
+        },
+        "forward": {
+          "label": "Uz priekšu",
+          "help": "Uz priekšu: jā vai nē."
+        },
+        "time": {
+          "label": "Laiks",
+          "help": "Laiks: skaitlis."
+        }
+      },
+      "params": {
+        "timeline": {
+          "label": "Timeline",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "timer~clear": {
+      "title": "Notīrīt taimeri",
+      "help": "Aptur taimeri („Aizture”, „Atkārtot”, „Atpakaļskaitīšana” vai Set Timer rokturi).",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "handle": {
+          "label": "Taimeris",
+          "help": "Taimeris. Vajag vadu."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      }
+    },
+    "timer~is_active": {
+      "title": "Ir taimeris aktīvs",
+      "help": "Vai taimeris gaida izpildi?",
+      "in": {
+        "handle": {
+          "label": "Taimeris",
+          "help": "Taimeris. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aktīvs",
+          "help": "Aktīvs: jā vai nē."
+        }
+      }
+    },
+    "debug~print": {
+      "title": "Izvadīt tekstu",
+      "help": "Izvada tekstu (un pievienoto vērtību) servera konsolē un Studijas izvadē, un, ja gribi, arī čatā.",
+      "more": "Ieraksta rindu servera konsolē (un čatā, ja vien „Arī čatā” nav izslēgts). Noder, kamēr būvē: testa palaišanas žurnāls rāda šīs rindas.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izvadīt tekstu”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        },
+        "value": {
+          "label": "Vērtība",
+          "help": "Vērtība. Pēc izvēles."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Teksts",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        },
+        "chat": {
+          "label": "Arī čatā",
+          "help": "Ieslēgts vai izslēgts."
+        }
+      }
+    },
+    "logic~equal": {
+      "title": "Vienāds",
+      "help": "Vai abas vērtības ir vienādas (vai atšķirīgas)?",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: tips, kas iestatīts laukā „Satur”. Vajag vadu."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: tips, kas iestatīts laukā „Satur”. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: jā vai nē."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Satur",
+          "help": "Kāda veida vērtības tas satur."
+        },
+        "op": {
+          "label": "Ir",
+          "help": "Izvēlies: vienāds, nav vienāds.",
+          "choices": {
+            "eq": "vienāds",
+            "ne": "nav vienāds"
+          }
+        }
+      }
+    },
+    "logic~select": {
+      "title": "Izvēlēties",
+      "help": "Izvēlas A, ja nosacījums ir patiess, citādi B.",
+      "in": {
+        "cond": {
+          "label": "Izvēlēties A",
+          "help": "Izvēlēties A: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: tips, kas iestatīts laukā „Satur”. Pēc izvēles."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: tips, kas iestatīts laukā „Satur”. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: tips, kas iestatīts laukā „Satur”."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Satur",
+          "help": "Kāda veida vērtības tas satur."
+        },
+        "cond": {
+          "label": "Izvēlēties A",
+          "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "cond~is_valid": {
+      "title": "Ir derīgs",
+      "help": "Vai entītija ir? Der jebkurš entītijas rokturis: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
+      "example": "Kad sākas raunds, mezgls „Ir derīgs” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Objekts",
+          "help": "Objekts: entītija (objekts kartē). Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Derīgs",
+          "help": "Derīgs: jā vai nē."
+        }
+      }
+    },
+    "player~is_player": {
+      "title": "Ir spēlētājs",
+      "help": "Vai entītija ir spēlētājs (vai bots) spēlē?",
+      "example": "Kad sākas raunds, mezgls „Ir spēlētājs” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spēlētājs",
+          "help": "Spēlētājs: jā vai nē."
+        }
+      }
+    },
+    "creature~is": {
+      "title": "Ir radība",
+      "help": "Vai entītija ir viena no botu smadzeņu radībām?",
+      "example": "Kad sākas raunds, mezgls „Ir radība” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Entītija",
+          "help": "Entītija. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Radība",
+          "help": "Radība: jā vai nē."
+        }
+      }
+    },
+    "math~fn": {
+      "title": "Matemātiska funkcija",
+      "help": "Absolūtā vērtība, noapaļošana, kvadrātsakne un citas; „Atmest daļu” atmet daļskaitli virzienā uz nulli (-2,7 kļūst par -2, kur „Noapaļot uz leju” dod -3).",
+      "example": "Kad sākas raunds, mezgls „Matemātiska funkcija” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Ieeja",
+          "help": "Ieeja: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: skaitlis."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Ieeja",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "op": {
+          "label": "Darīt",
+          "help": "Izvēlies: Absolūtā (bez mīnusa), Noapaļot, Noapaļot uz leju, Noapaļot uz augšu, Kvadrātsakne, Mīnuss, Zīme (-1, 0, 1), Atmest daļu (uz nulli).",
+          "choices": {
+            "abs": "Absolūtā (bez mīnusa)",
+            "round": "Noapaļot",
+            "floor": "Noapaļot uz leju",
+            "ceil": "Noapaļot uz augšu",
+            "sqrt": "Kvadrātsakne",
+            "neg": "Mīnuss",
+            "sign": "Zīme (-1, 0, 1)",
+            "trunc": "Atmest daļu (uz nulli)"
+          }
+        }
+      }
+    },
+    "math~clamp": {
+      "title": "Ierobežot",
+      "help": "Notur skaitli starp „Min.” un „Maks.”.",
+      "example": "Kad sākas raunds, mezgls „Ierobežot” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Vērtība",
+          "help": "Vērtība: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "min": {
+          "label": "Min.",
+          "help": "Min.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "max": {
+          "label": "Maks.",
+          "help": "Maks.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: skaitlis."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Vērtība",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "min": {
+          "label": "Min.",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "max": {
+          "label": "Maks.",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "math~lerp": {
+      "title": "Lerp",
+      "help": "Skaitlis starp A un B: „Alfa” 0 ir A, 1 ir B, 0,5 – pa vidu.",
+      "example": "Kad sākas raunds, mezgls „Lerp” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Alfa: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rezultāts",
+          "help": "Rezultāts: skaitlis."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "b": {
+          "label": "B",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Skaitlis no -100 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "math~in_range": {
+      "title": "Diapazonā",
+      "help": "Vai skaitlis ir no „Min.” līdz „Maks.”?",
+      "example": "Kad sākas raunds, mezgls „Diapazonā” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Vērtība",
+          "help": "Vērtība: skaitlis. Vajag vadu."
+        },
+        "min": {
+          "label": "Min.",
+          "help": "Min.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "max": {
+          "label": "Maks.",
+          "help": "Maks.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Diapazonā",
+          "help": "Diapazonā: jā vai nē."
+        }
+      },
+      "params": {
+        "min": {
+          "label": "Min.",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "max": {
+          "label": "Maks.",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "math~number": {
+      "title": "Skaitlis",
+      "help": "Skaitlis.",
+      "example": "Kad sākas raunds, mezgls „Skaitlis” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Skaitlis",
+          "help": "Skaitlis."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Skaitlis",
+          "help": "Skaitlis no -100000 līdz 100000."
+        }
+      }
+    },
+    "text~literal": {
+      "title": "Teksts",
+      "help": "Teksts.",
+      "example": "Kad sākas raunds, mezgls „Teksts” tiek nolasīts un izvadīts servera konsolē.",
+      "out": {
+        "out": {
+          "label": "Teksts",
+          "help": "Teksts."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Teksts",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        }
+      }
+    },
+    "text~append": {
+      "title": "Pievienot galā",
+      "help": "B uzreiz aiz A (ja vajag atstarpi, pieliec to B).",
+      "example": "Kad sākas raunds, mezgls „Pievienot galā” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: teksts. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: teksts. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Teksts",
+          "help": "Teksts."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "b": {
+          "label": "B",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "text~format": {
+      "title": "Formatēt tekstu",
+      "help": "Teksts, kurā [0] [1] [2] [3] aizstāti ar pievienotajām vērtībām.",
+      "example": "Kad sākas raunds, mezgls „Formatēt tekstu” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0]: jebkura vērtība. Pēc izvēles."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1]: jebkura vērtība. Pēc izvēles."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2]: jebkura vērtība. Pēc izvēles."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3]: jebkura vērtība. Pēc izvēles."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Teksts",
+          "help": "Teksts."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Formāts",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes."
+        }
+      }
+    },
+    "text~contains": {
+      "title": "Satur tekstu",
+      "help": "Vai B ir kaut kur A (lielie burti nav svarīgi)?",
+      "example": "Kad sākas raunds, mezgls „Satur tekstu” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Teksts",
+          "help": "Teksts. Vajag vadu."
+        },
+        "b": {
+          "label": "Meklēt",
+          "help": "Meklēt: teksts. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Satur",
+          "help": "Satur: jā vai nē."
+        }
+      },
+      "params": {
+        "b": {
+          "label": "Meklēt",
+          "help": "Teksts: burti, cipari, atstarpes un vienkāršas pieturzīmes. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "text~length": {
+      "title": "Teksta garums",
+      "help": "Cik rakstzīmju ir tekstā.",
+      "example": "Kad sākas raunds, mezgls „Teksta garums” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Teksts",
+          "help": "Teksts. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Garums",
+          "help": "Garums: skaitlis."
+        }
+      }
+    },
+    "text~to_number": {
+      "title": "Teksts uz skaitli",
+      "help": "Tekstā ierakstītais skaitlis (0, ja tāda nav).",
+      "example": "Kad sākas raunds, mezgls „Teksts uz skaitli” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "a": {
+          "label": "Teksts",
+          "help": "Teksts. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Skaitlis",
+          "help": "Skaitlis."
+        }
+      }
+    },
+    "text~from": {
+      "title": "Uz tekstu",
+      "help": "Vērtība kā teksts: skaitlis, spēlētāja vārds, vektors, uzskaitījuma nosaukums...",
+      "in": {
+        "a": {
+          "label": "Vērtība",
+          "help": "Vērtība: tips, kas iestatīts laukā „Satur”. Vajag vadu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Teksts",
+          "help": "Teksts."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Satur",
+          "help": "Kāda veida vērtības tas satur."
+        }
+      }
+    },
+    "marker~find": {
+      "title": "Atrast marķieri",
+      "help": "Kartes šāda veida marķieris (1., 2.... kartes secībā; ceļa punkti to secībā), kur tas atrodas un vai kartē tāds ir.",
+      "in": {
+        "n": {
+          "label": "Kurš",
+          "help": "Kurš: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Marķieris",
+          "help": "Marķieris: entītija (objekts kartē)."
+        },
+        "pos": {
+          "label": "Pozīcija",
+          "help": "Pozīcija."
+        },
+        "found": {
+          "label": "Atrasts",
+          "help": "Atrasts: jā vai nē."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marķieris",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        },
+        "n": {
+          "label": "Kurš (1., 2....)",
+          "help": "Skaitlis no 1 līdz 128. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
+    },
+    "marker~count": {
+      "title": "Marķieru skaits",
+      "help": "Cik šāda veida marķieru ir kartē.",
+      "out": {
+        "out": {
+          "label": "Skaits",
+          "help": "Skaits: skaitlis."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marķieris",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "marker~get": {
+      "title": "Marķiera atslēga",
+      "help": "Atslēga, ko karte iestatījusi marķierim (komplekta noklusējums, ja karte to izlaida), kā teksts un kā skaitlis.",
+      "example": "Kad sākas raunds, mezgls „Marķiera atslēga” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "in": {
+          "label": "Marķieris",
+          "help": "Marķieris: entītija (objekts kartē). Vajag vadu."
+        }
+      },
+      "out": {
+        "text": {
+          "label": "Teksts",
+          "help": "Teksts."
+        },
+        "num": {
+          "label": "Skaitlis",
+          "help": "Skaitlis."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Atslēga",
+          "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
+        }
+      }
+    },
+    "marker~for_each": {
+      "title": "Katram marķierim",
+      "help": "Izpilda „Katru reizi” vienreiz katram šāda veida marķierim (ceļa punkti pēc kārtas), tad „Tad”.",
+      "in": {
+        "exec": {
+          "help": "Izpilda šo mezglu."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Katru reizi",
+          "help": "Izpildās vienreiz katram elementam."
+        },
+        "entity": {
+          "label": "Marķieris",
+          "help": "Marķieris: entītija (objekts kartē)."
+        },
+        "index": {
+          "label": "Numurs (no 1)",
+          "help": "Numurs (no 1): skaitlis."
+        },
+        "then": {
+          "label": "Tad",
+          "help": "Turpina, kad pabeigts."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Marķieris",
+          "help": "Izvēlēts no šī režīma paša elementiem."
+        }
+      }
+    },
+    "vec~make": {
+      "title": "Izveidot vektoru",
+      "help": "Pozīcija vai virziens no X, Y un Z.",
+      "example": "Kad sākas raunds, mezgls „Izveidot vektoru” tiek nolasīts un izvadīts servera konsolē.",
+      "in": {
+        "x": {
+          "label": "X",
+          "help": "X: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vektors",
+          "help": "Vektors: pozīcija vai virziens (X, Y, Z)."
+        }
+      },
+      "params": {
+        "x": {
+          "label": "X",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
+        }
+      }
     }
   }
 }
