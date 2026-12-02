@@ -30,7 +30,7 @@ pub fn size(n: u64) -> String {
 pub fn read_file(path: &Path, what: &str, max: u64) -> Result<Vec<u8>, String> {
     let len = std::fs::metadata(path).map_err(|_| crate::i18n::Msg::new("caps.thatCouldntBeOpened", "That {{what}} couldn't be opened.").arg("what", &what).en())?.len();
     if len > max {
-        return Err(crate::i18n::Msg::new("caps.thatIsTooBigThe", "That {{what}} is too big: {{size}} — the most is {{size2}}.").arg("what", &what).arg("size", &(size(len))).arg("size2", &(size(max))).en());
+        return Err(crate::i18n::Msg::new("caps.thatIsTooBigThe", "That {{what}} is too big: {{size}} — the most is {{max}}.").arg("what", &what).arg("size", &(size(len))).arg("max", &(size(max))).en());
     }
     let mut out = Vec::with_capacity(len as usize);
     // (take: the file may grow between the check and the read)
@@ -82,7 +82,7 @@ pub fn decode_picture(bytes: &[u8], format: Option<image::ImageFormat>, max_side
         probe.into_dimensions().map_err(|_| crate::i18n::Msg::new("caps.thatPictureLooksDamaged", "That picture looks damaged.").en())?
     };
     if w > max_side || h > max_side {
-        return Err(crate::i18n::Msg::new("caps.thatPictureIsTooBig", "That picture is too big: {{value}}×{{value2}} — the most is {{max_side}}×{{max_side}}.").arg("value", &w).arg("value2", &h).arg("max_side", &max_side).en());
+        return Err(crate::i18n::Msg::new("caps.thatPictureIsTooBig", "That picture is too big: {{width}}×{{height}} — the most is {{max}}×{{max}}.").arg("width", &w).arg("height", &h).arg("max", &max_side).en());
     }
     let mut limits = image::Limits::default();
     limits.max_image_width = Some(max_side);

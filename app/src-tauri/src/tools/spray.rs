@@ -64,7 +64,7 @@ fn picked<T>(f: impl FnOnce(&Picked) -> T) -> Option<T> {
 pub fn load_picture(path: &Path) -> Result<RgbaImage, String> {
     let size = std::fs::metadata(path).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?.len();
     if size > MAX_FILE {
-        return Err(crate::i18n::Msg::new("tools.spray.thatPictureIsTooBig", "That picture is too big ({{size}} MB). Pick one under {{value}} MB.").arg("size", &(size >> 20)).arg("value", &(MAX_FILE >> 20)).en());
+        return Err(crate::i18n::Msg::new("tools.spray.thatPictureIsTooBig", "That picture is too big ({{size}} MB). Pick one under {{maxMb}} MB.").arg("size", &(size >> 20)).arg("maxMb", &(MAX_FILE >> 20)).en());
     }
     let mut r = image::ImageReader::open(path).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?.with_guessed_format().map_err(|e| crate::i18n::Msg::new("tools.spray.couldntOpenThatFile", "Couldn't open that file: {{reason}}").arg("reason", &e).en())?;
     let mut limits = image::Limits::default();
@@ -411,7 +411,7 @@ pub fn save_design(app: &Path, id: Option<&str>, name: &str, doc: Value, thumb: 
     }
     let (_, bytes) = designs_bytes(&dir, Some(&p));
     if bytes + body.len() as u64 > MAX_DESIGNS_BYTES {
-        return Err(crate::i18n::Msg::new("tools.spray.yourSavedDesignsTakeUp", "Your saved designs take up {{value}} MB, the most kept. Delete some first.").arg("value", &(MAX_DESIGNS_BYTES >> 20)).en());
+        return Err(crate::i18n::Msg::new("tools.spray.yourSavedDesignsTakeUp", "Your saved designs take up {{maxMb}} MB, the most kept. Delete some first.").arg("maxMb", &(MAX_DESIGNS_BYTES >> 20)).en());
     }
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.spray.couldntSaveTheDesign", "Couldn't save the design: {{reason}}").arg("reason", &e).en())?;
     let tmp = dir.join(format!("{id}.json.new"));

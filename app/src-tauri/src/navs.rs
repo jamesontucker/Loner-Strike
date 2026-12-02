@@ -465,7 +465,7 @@ fn has_nav(hl: &Path, name: &str) -> bool {
 pub fn summary(learned: &[String], failed: &[(String, String)], skipped: &[(String, String)], stopped: bool, asked: usize) -> String {
     let mut parts = Vec::new();
     if stopped {
-        parts.push(format!("Stopped. Bots learned {} of {asked} map{}.", learned.len(), if asked == 1 { "" } else { "s" }));
+        parts.push(crate::i18n::Msg::plural("navs.stoppedBotsLearnedMaps", "Stopped. Bots learned {{learned}} of {{count}} map.", "Stopped. Bots learned {{learned}} of {{count}} maps.").count(asked).arg("learned", &learned.len()).en());
     } else if !learned.is_empty() {
         parts.push(format!("Bots learned {}. Servers get {} with the next sync.", names(learned), if learned.len() == 1 { "it" } else { "them" }));
     }
@@ -875,7 +875,7 @@ impl Learner for LocalLearner {
                 bring_bots(&self.client.hl.join(g), &gdir)?;
             }
             if !has_bot_profile(&gdir) {
-                return Err(crate::i18n::Msg::new("navs.valvesServerForCameWithout", "Valve's server for {{value}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.").arg("value", &(setup::game_name(g))).en());
+                return Err(crate::i18n::Msg::new("navs.valvesServerForCameWithout", "Valve's server for {{game}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.").arg("game", &(setup::game_name(g))).en());
             }
             std::fs::write(gdir.join("server.cfg"), LEARN_CFG).map_err(|e| e.to_string())?;
             // ReGameDLL lets bots into a CS 1.6 dedicated server only with bot_enable 1 when the

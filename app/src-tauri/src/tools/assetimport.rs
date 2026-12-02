@@ -375,7 +375,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
                 let n = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                 total += std::fs::metadata(&f).map(|m| m.len() as usize).unwrap_or(usize::MAX);
                 if total > MAX_TOTAL {
-                    return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{value}} MB.").arg("value", &(MAX_TOTAL >> 20)).en());
+                    return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{maxMb}} MB.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
                 }
                 files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
             }
@@ -392,7 +392,7 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
             files.push((f.name.clone(), decode(&f.name, &f.data)?));
         }
         if files.iter().map(|f| f.1.len()).sum::<usize>() > MAX_TOTAL {
-            return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{value}} MB.").arg("value", &(MAX_TOTAL >> 20)).en());
+            return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{maxMb}} MB.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
         }
         import_with(&hl, &game, &req.kind, files, &req.rename, req.sound)
     })

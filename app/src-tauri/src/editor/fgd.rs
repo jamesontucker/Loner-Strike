@@ -158,7 +158,7 @@ impl P {
         if self.eat(c) {
             Ok(())
         } else {
-            Err(crate::i18n::Msg::new("editor.fgd.lineExpected", "Line {{line}}: expected \"{{value}}\".").arg("line", &self.line()).arg("value", &c).en())
+            Err(crate::i18n::Msg::new("editor.fgd.lineExpected", "Line {{line}}: expected \"{{expected}}\".").arg("line", &self.line()).arg("expected", &c).en())
         }
     }
     /// A string, with `"a" + "b"` joined.

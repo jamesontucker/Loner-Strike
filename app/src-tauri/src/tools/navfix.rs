@@ -492,7 +492,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             let (ia, ib) = (d.pos(*a)?, d.pos(*b).ok());
             let back = *both && a != b && ib.is_some_and(|ib| links_to(&d.areas[ib], *a));
             if !links_to(&d.areas[ia], *b) && !back {
-                return Err(crate::i18n::Msg::new("tools.navfix.areasAndArentLinked", "Areas {{value}} and {{value2}} aren't linked.").arg("value", &a).arg("value2", &b).en());
+                return Err(crate::i18n::Msg::new("tools.navfix.areasAndArentLinked", "Areas {{first}} and {{second}} aren't linked.").arg("first", &a).arg("second", &b).en());
             }
             for c in Arc::make_mut(&mut d.areas[ia]).conns.iter_mut() {
                 c.retain(|i| i != b);

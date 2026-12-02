@@ -114,8 +114,8 @@ impl<'a> Lexer<'a> {
     fn expect_sym(&mut self, c: char) -> Result<(), String> {
         match self.next()? {
             Some((Tok::Sym(x), _)) if x == c => Ok(()),
-            Some((t, line)) => Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedButFound", "Line {{line}}: expected '{{value}}' but found {{value2}}.").arg("line", &line).arg("value", &c).arg("value2", &(describe(&t))).en()),
-            None => Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsEarlyExpected", "The file ends early (expected '{{value}}').").arg("value", &c).en()),
+            Some((t, line)) => Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedButFound", "Line {{line}}: expected '{{expected}}' but found {{found}}.").arg("line", &line).arg("expected", &c).arg("found", &(describe(&t))).en()),
+            None => Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsEarlyExpected", "The file ends early (expected '{{expected}}').").arg("expected", &c).en()),
         }
     }
 
@@ -125,8 +125,8 @@ impl<'a> Lexer<'a> {
                 .parse::<f64>()
                 .ok()
                 .filter(|x| x.is_finite())
-                .ok_or_else(|| crate::i18n::Msg::new("editor.mapfile.lineIsntANumber", "Line {{line}}: '{{value}}' isn't a number.").arg("line", &line).arg("value", &w).en()),
-            Some((t, line)) => Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedANumberBut", "Line {{line}}: expected a number but found {{value}}.").arg("line", &line).arg("value", &(describe(&t))).en()),
+                .ok_or_else(|| crate::i18n::Msg::new("editor.mapfile.lineIsntANumber", "Line {{line}}: '{{word}}' isn't a number.").arg("line", &line).arg("word", &w).en()),
+            Some((t, line)) => Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedANumberBut", "Line {{line}}: expected a number but found {{found}}.").arg("line", &line).arg("found", &(describe(&t))).en()),
             None => Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
         }
     }
@@ -156,7 +156,7 @@ fn parse_face(lx: &mut Lexer) -> Result<Face, String> {
     let points = [lx.point()?, lx.point()?, lx.point()?];
     let (texture, tex_line) = match lx.next()? {
         Some((Tok::Word(w), l)) | Some((Tok::Str(w), l)) => (w, l),
-        Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedATextureName", "Line {{value}}: expected a texture name but found {{value2}}.").arg("value", &l).arg("value2", &(describe(&t))).en()),
+        Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineExpectedATextureName", "Line {{line}}: expected a texture name but found {{found}}.").arg("line", &l).arg("found", &(describe(&t))).en()),
         None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
     };
     let normal = Plane::from_map_points(&points).map(|p| p.normal).unwrap_or(Vec3::Z);
@@ -199,7 +199,7 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
             match lx.next()? {
                 Some((Tok::Str(k), _)) => match lx.next()? {
                     Some((Tok::Str(v), _)) => ent.keys.push((k, v)),
-                    Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineKeyHasNoValue", "Line {{value}}: key \"{{value2}}\" has no value (found {{value3}}).").arg("value", &l).arg("value2", &k).arg("value3", &(describe(&t))).en()),
+                    Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineKeyHasNoValue", "Line {{line}}: key \"{{key}}\" has no value (found {{found}}).").arg("line", &l).arg("key", &k).arg("found", &(describe(&t))).en()),
                     None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe2", "The file ends in the middle of an entity.").en().into()),
                 },
                 Some((Tok::Sym('{'), _)) => {
@@ -212,16 +212,16 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
                             }
                             Some((Tok::Sym('('), _)) => faces.push(parse_face(&mut lx)?),
                             Some((Tok::Word(w), l)) if w.starts_with("patchDef") || w.starts_with("brushDef") => {
-                                return Err(crate::i18n::Msg::new("editor.mapfile.lineIsAQuakeDoom", "Line {{value}}: '{{value2}}' is a Quake 3 / Doom 3 feature, not GoldSrc.").arg("value", &l).arg("value2", &w).en());
+                                return Err(crate::i18n::Msg::new("editor.mapfile.lineIsAQuakeDoom", "Line {{line}}: '{{word}}' is a Quake 3 / Doom 3 feature, not GoldSrc.").arg("line", &l).arg("word", &w).en());
                             }
-                            Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInABrush", "Line {{value}}: unexpected {{value2}} in a brush.").arg("value", &l).arg("value2", &(describe(t))).en()),
+                            Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInABrush", "Line {{line}}: unexpected {{found}} in a brush.").arg("line", &l).arg("found", &(describe(t))).en()),
                             None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe", "The file ends in the middle of a brush.").en().into()),
                         }
                     }
                     ent.brushes.push(Brush { faces, entity: None, group: None });
                 }
                 Some((Tok::Sym('}'), _)) => break,
-                Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInAnEntity", "Line {{value}}: unexpected {{value2}} in an entity.").arg("value", &l).arg("value2", &(describe(&t))).en()),
+                Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInAnEntity", "Line {{line}}: unexpected {{found}} in an entity.").arg("line", &l).arg("found", &(describe(&t))).en()),
                 None => return Err(crate::i18n::Msg::new("editor.mapfile.theFileEndsInThe2", "The file ends in the middle of an entity.").en().into()),
             }
         }
@@ -377,7 +377,7 @@ fn write_brush(out: &mut String, n: usize, b: &Brush) -> Result<(), String> {
     for f in &b.faces {
         let t = &f.texture;
         if t.is_empty() || t.chars().any(|c| c.is_whitespace() || matches!(c, '"' | '(' | ')' | '[' | ']')) {
-            return Err(crate::i18n::Msg::new("editor.mapfile.theTextureNameCantBe", "The texture name \"{{value}}\" can't be written to a .map file.").arg("value", &t).en());
+            return Err(crate::i18n::Msg::new("editor.mapfile.theTextureNameCantBe", "The texture name \"{{texture}}\" can't be written to a .map file.").arg("texture", &t).en());
         }
         for p in &f.points {
             let _ = write!(out, "( {} {} {} ) ", fmt_num(p.x), fmt_num(p.y), fmt_num(p.z));

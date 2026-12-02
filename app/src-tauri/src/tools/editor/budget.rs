@@ -72,7 +72,7 @@ fn geometry_contributors(d: &MapDocument, fix: &str) -> Value {
     let mut rows: Vec<(u64, Value)> = Vec::new();
     for (e, (c, bs)) in by_ent {
         let class = d.entities.get(&EntityId(e)).map(|x| x.classname().to_string()).unwrap_or_default();
-        rows.push((c, json!({"label": format!("{class} #{e} ({} brush{})", bs.len(), if bs.len() == 1 { "" } else { "es" }), "entities": [e], "brushes": bs, "cost": c})));
+        rows.push((c, json!({"label": crate::i18n::Msg::plural("tools.editor.budget.brushes", "{{class}} #{{entity}} ({{count}} brush)", "{{class}} #{{entity}} ({{count}} brushes)").count(bs.len()).arg("class", &class).arg("entity", &e).en(), "entities": [e], "brushes": bs, "cost": c})));
     }
     for (b, c) in world {
         rows.push((c, json!({"label": format!("world brush #{b}"), "brushes": [b], "entities": [], "cost": c})));
@@ -144,7 +144,7 @@ pub fn live(d: &MapDocument) -> Vec<Value> {
         },
         {
             let mut v = bar("live_textures", "Different textures", tex.len() as u64, MAX_TEXTURES, "each texture a face uses, counted once");
-            v["contributors"] = json!({"fix": "Replace rarely used textures with ones already in the map (Edit > Find and replace).", "rows": trows.iter().take(15).map(|(t, n)| json!({"label": format!("{t} on {n} face{}", if *n == 1 { "" } else { "s" }), "texture": t, "share": if faces > 0 { (*n as f64 / faces as f64 * 1000.0).round() / 10.0 } else { 0.0 }, "entities": [], "brushes": [], "cost": n})).collect::<Vec<_>>()});
+            v["contributors"] = json!({"fix": "Replace rarely used textures with ones already in the map (Edit > Find and replace).", "rows": trows.iter().take(15).map(|(t, n)| json!({"label": crate::i18n::Msg::plural("tools.editor.budget.faces", "{{texture}} on {{count}} face", "{{texture}} on {{count}} faces").count(*n).arg("texture", &t).en(), "texture": t, "share": if faces > 0 { (*n as f64 / faces as f64 * 1000.0).round() / 10.0 } else { 0.0 }, "entities": [], "brushes": [], "cost": n})).collect::<Vec<_>>()});
             v
         },
     ];

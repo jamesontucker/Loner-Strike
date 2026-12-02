@@ -371,7 +371,7 @@ pub fn mode_graph(src: &Path) -> Result<super::studio::graph::Graph, String> {
     let problems = super::studio::graph::validate(&g);
     if super::studio::graph::has_errors(&problems) {
         let first = problems.iter().find(|p| p.level == "error").map(|p| p.message.clone()).unwrap_or_default();
-        return Err(crate::i18n::Msg::new("tools.communitylib.itsGraphHasProblemsThe", "Its graph has problems the Studio won't build ({{first}}).").arg("first", &first).en());
+        return Err(crate::i18n::Msg::new("tools.communitylib.itsGraphHasProblemsThe", "Its graph has problems the Studio won't build ({{problem}}).").arg("problem", &first).en());
     }
     Ok(g)
 }
@@ -432,7 +432,7 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
             }
             let r = other?;
             let first = r["problems"].as_array().and_then(|p| p.iter().find(|x| x["level"] == "error")).and_then(|x| x["message"].as_str()).unwrap_or("the compiler stopped");
-            return Err(crate::i18n::Msg::new("tools.communitylib.theModeCouldntBeBuilt", "The mode couldn't be built on this computer ({{first}}).").arg("first", &first).en());
+            return Err(crate::i18n::Msg::new("tools.communitylib.theModeCouldntBeBuilt", "The mode couldn't be built on this computer ({{reason}}).").arg("reason", &first).en());
         }
     };
     let _ = r;

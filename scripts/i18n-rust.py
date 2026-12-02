@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Collect the app's translatable messages (Msg::new("key", "English") in app/src-tauri/src)
+"""Collect the app's translatable messages (Msg::new("key", "English") and
+Msg::plural("key", "one", "other") in app/src-tauri/src)
 into the panel's English catalog, app/ui/src/locales/en/server.json (docs/TRANSLATING.md).
 
   python3 scripts/i18n-rust.py           # rewrite server.json
@@ -17,6 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "app", "src-tauri", "src")
 OUT = os.path.join(ROOT, "app", "ui", "src", "locales", "en", "server.json")
 CALL = re.compile(r'Msg::new\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)', re.S)
+# Msg::plural("key", "one form", "other form"): key_one and key_other
+PLURAL = re.compile(r'Msg::plural\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)', re.S)
 
 
 def unescape(s):
@@ -32,8 +35,11 @@ def collect():
                 continue
             path = os.path.join(d, f)
             text = open(path, encoding="utf-8").read()
-            for m in CALL.finditer(text):
-                key, en = m.group(1), unescape(m.group(2))
+            found_here = [(m, m.group(1), unescape(m.group(2))) for m in CALL.finditer(text)]
+            for m in PLURAL.finditer(text):
+                found_here.append((m, m.group(1) + "_one", unescape(m.group(2))))
+                found_here.append((m, m.group(1) + "_other", unescape(m.group(3))))
+            for m, key, en in found_here:
                 where = f"{os.path.relpath(path, ROOT)}:{text.count(chr(10), 0, m.start()) + 1}"
                 if key in found and found[key][0] != en:
                     problems.append(f"{where}: {key} already has other text ({found[key][1]})")

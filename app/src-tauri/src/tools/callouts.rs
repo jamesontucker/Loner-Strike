@@ -528,7 +528,7 @@ pub fn save(m: &MapFile, seen: &str, changes: &[(u32, String)]) -> Result<Value,
     }
     let bytes = write_checked(&before, &after)?;
     let backed = save_file(&p, &bytes).map_err(|e| crate::i18n::Msg::new("tools.callouts.theNavCouldntBeSaved", "The nav couldn't be saved in the maps folder ({{reason}}).").arg("reason", &e).en())?;
-    let mut msg = format!("Saved {changed} area name{}.", if changed == 1 { "" } else { "s" });
+    let mut msg = crate::i18n::Msg::plural("tools.callouts.savedAreaNames", "Saved {{count}} area name.", "Saved {{count}} area names.").count(changed).en();
     if before.version < nav::NAV_VERSION {
         msg.push_str(&format!(" The nav was an old version ({}); it's saved as version 5, which the game reads.", before.version));
     }
@@ -606,7 +606,7 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                         format!("Nothing to add: the areas {words} can name have names already.")
                     }
                 } else {
-                    format!("{} area{} named from {words}. Look them over, then save.", changes.len(), if changes.len() == 1 { "" } else { "s" })
+                    crate::i18n::Msg::plural("tools.callouts.areasNamedLookOverThen", "{{count}} area named from {{words}}. Look them over, then save.", "{{count}} areas named from {{words}}. Look them over, then save.").count(changes.len()).arg("words", &words).en()
                 };
                 Ok(json!({"changes": changes_json(&changes), "message": msg}))
             })

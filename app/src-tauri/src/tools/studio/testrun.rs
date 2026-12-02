@@ -561,7 +561,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
         problems.push(json!({"level": "error", "node": node, "message": msg}));
     }
     if !runtime.is_empty() {
-        summary.push(format!("{} run-time error{} in the mode.", runtime.len(), if runtime.len() == 1 { "" } else { "s" }));
+        summary.push(crate::i18n::Msg::plural("tools.studio.testrun.runTimeErrorsMode", "{{count}} run-time error in the mode.", "{{count}} run-time errors in the mode.").count(runtime.len()).en());
     }
     for (node, m) in &node_errors {
         warn = true;

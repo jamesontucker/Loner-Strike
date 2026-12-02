@@ -126,7 +126,7 @@ fn need(path: std::path::PathBuf, what: &str) -> Result<std::path::PathBuf, Stri
     if path.is_file() {
         Ok(path)
     } else {
-        Err(crate::i18n::Msg::new("setup.foundation.theDownloadIsMissingA", "The {{what}} download is missing a file Loner-Strike needs ({{value}}).").arg("what", &what).arg("value", &path.file_name().unwrap_or_default().to_string_lossy()).en())
+        Err(crate::i18n::Msg::new("setup.foundation.theDownloadIsMissingA", "The {{what}} download is missing a file Loner-Strike needs ({{file}}).").arg("what", &what).arg("file", &path.file_name().unwrap_or_default().to_string_lossy()).en())
     }
 }
 

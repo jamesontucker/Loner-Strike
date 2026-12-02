@@ -526,7 +526,7 @@ impl Pack {
             let b = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
             total += b.len() as u64;
             if total > limit {
-                return Err(crate::i18n::Msg::new("tools.creaturepack.theCreaturesModelsAndSounds", "The creatures' models and sounds are over {{limit}} MB.").arg("limit", &(limit >> 20)).en());
+                return Err(crate::i18n::Msg::new("tools.creaturepack.theCreaturesModelsAndSounds", "The creatures' models and sounds are over {{maxMb}} MB.").arg("maxMb", &(limit >> 20)).en());
             }
             out.push((rel.clone(), b));
         }
@@ -858,7 +858,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         if let Some(f) = t.strip_prefix("; files:") {
             for w in f.split_whitespace() {
                 if !safe_rel(w) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesACreature", "The download names a creature file it can't use ({{value}}).").arg("value", &w).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesACreature", "The download names a creature file it can't use ({{file}}).").arg("file", &w).en());
                 }
                 if !p.files.iter().any(|x| x.eq_ignore_ascii_case(w)) {
                     p.files.push(w.to_string());
@@ -878,7 +878,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         if let Some(f) = t.strip_prefix("; npc:") {
             for w in f.split_whitespace() {
                 if !safe_rel(w) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesAnNpc", "The download names an NPC file it can't use ({{value}}).").arg("value", &w).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadNamesAnNpc", "The download names an NPC file it can't use ({{file}}).").arg("file", &w).en());
                 }
                 if !p.npc.iter().any(|x| x.eq_ignore_ascii_case(w)) {
                     p.npc.push(w.to_ascii_lowercase());
@@ -911,7 +911,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // (only the keys by their own names: no aliases, and no `ls =` or `sounds =`, which
                 // carry paths in their own formats)
                 if !(low == "base" || creatures::KEYS.contains(&low.as_str())) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas", "The download's creature list has a setting the game doesn't know ({{value}}).").arg("value", &k).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas", "The download's creature list has a setting the game doesn't know ({{setting}}).").arg("setting", &k).en());
                 }
                 if v.chars().any(|c| c.is_control()) || v.len() > 480 {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas2", "The download's creature list has a value the game can't read.").en().into());
@@ -920,16 +920,16 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                 // and sounds under sound/
                 let file_key = low == "model" || low.starts_with("snd_");
                 if v.contains("..") || v.contains('\\') || v.contains(':') {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{value}}).").arg("value", &v).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                 }
                 if !file_key && low != "name" && v.contains('/') {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas3", "The download's creature list has a value the game can't read ({{value}}).").arg("value", &k).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreatureListHas3", "The download's creature list has a value the game can't read ({{setting}}).").arg("setting", &k).en());
                 }
                 if file_key {
                     let model = low == "model";
                     let ok = v.split([' ', '|']).filter(|w| !w.is_empty()).all(|w| file_token(&w.to_ascii_lowercase(), model));
                     if !ok {
-                        return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{value}}).").arg("value", &v).en());
+                        return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                     }
                     let refs = p.refs.entry(cur.clone().unwrap_or_default()).or_default();
                     for w in v.split([' ', '|']).filter(|w| !w.is_empty()) {
@@ -938,7 +938,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
                     }
                 }
                 if low == "base" && !is_builtin(&v) && !p.types.contains(&v.to_ascii_lowercase()) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload2", "A creature in the download is based on {{value}}, which it doesn't bring.").arg("value", &v).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload2", "A creature in the download is based on {{base}}, which it doesn't bring.").arg("base", &v).en());
                 }
                 p.body.push_str(&format!("{k} = {v}\n"));
                 if let Some(last) = p.sections.last_mut() {
@@ -952,14 +952,14 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
         let low = f.to_ascii_lowercase();
         let users: Vec<&String> = p.refs.iter().filter(|(_, r)| r.iter().any(|x| *x == low)).map(|(t, _)| t).collect();
         if users.is_empty() {
-            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadListsAFile", "The download lists a file none of its creatures use ({{value}}).").arg("value", &f).en());
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadListsAFile", "The download lists a file none of its creatures use ({{file}}).").arg("file", &f).en());
         }
         let at_home = users.iter().any(|t| {
             let ns = t.split('.').next().unwrap_or("");
             low.starts_with(&format!("models/{ns}/")) || low.starts_with(&format!("sound/{ns}/"))
         });
         if !at_home {
-            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsFileIsntIn", "The download's file {{value}} isn't in its creature maker's own folder.").arg("value", &f).en());
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsFileIsntIn", "The download's file {{file}} isn't in its creature maker's own folder.").arg("file", &f).en());
         }
     }
     if p.types.is_empty() && p.npc.is_empty() {
@@ -1153,7 +1153,7 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     // never the game's own files
     let game = game_dir.file_name().map(|g| g.to_string_lossy().to_string()).unwrap_or_default();
     if let Some(f) = p.files.iter().chain(p.npc.iter()).find(|f| super::doctor::is_stock(f, &game)) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsOneOf", "The download brings {{value}}, one of the game's own files, so it wasn't installed.").arg("value", &f).en());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsOneOf", "The download brings {{file}}, one of the game's own files, so it wasn't installed.").arg("file", &f).en());
     }
     Ok(p)
 }
@@ -1229,7 +1229,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
         owner.is_empty() || low.starts_with(&format!("models/{owner}/")) || low.starts_with(&format!("sound/{owner}/"))
     };
     if let Some(f) = p.files.iter().find(|f| !in_owner(f)) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{value}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("value", &f).en());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("file", &f).en());
     }
     let own_files: Vec<String> = p.files.iter().filter(|f| in_owner(f) && p.refs.iter().any(|(t, r)| is_own(t) && r.iter().any(|x| x.eq_ignore_ascii_case(f)))).cloned().collect();
     // NPC-editor: NPC files, each in the uploader's own folders and named by the package's own
@@ -1238,12 +1238,12 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
         return Err(crate::i18n::Msg::new("tools.creaturepack.couldntTellWhoUploadedThis", "Couldn't tell who uploaded this download, so its NPC files weren't added.").en().into());
     }
     if let Some(f) = p.npc.iter().find(|f| !in_owner(f)) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{value}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("value", &f).en());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichIsnt", "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.").arg("file", &f).en());
     }
     if let (Some(s), Some(_)) = (src, publisher) {
         let named = npc_refs_in(s);
         if let Some(f) = p.npc.iter().find(|f| !named.contains(&f.to_ascii_lowercase())) {
-            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichNone", "The download brings {{value}}, which none of its NPCs use, so it wasn't installed.").arg("value", &f).en());
+            return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadBringsWhichNone", "The download brings {{file}}, which none of its NPCs use, so it wasn't installed.").arg("file", &f).en());
         }
     }
     let own_npc: Vec<String> = p.npc.iter().filter(|f| !own_files.iter().any(|x| x.eq_ignore_ascii_case(f))).cloned().collect();

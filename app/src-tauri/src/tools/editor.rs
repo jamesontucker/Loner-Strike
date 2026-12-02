@@ -1182,7 +1182,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let ts = bids(&targets);
             need_brushes(d, &[BrushId(cutter)])?;
             let n = history::cmd_carve(d, h, BrushId(cutter), &ts)?;
-            note = Some(if n == 0 { "Nothing to carve: the brush doesn't overlap any others.".into() } else { format!("Carved {n} brush{}.", if n == 1 { "" } else { "es" }) });
+            note = Some(if n == 0 { "Nothing to carve: the brush doesn't overlap any others.".into() } else { crate::i18n::Msg::plural("tools.editor.carvedBrushes", "Carved {{count}} brush.", "Carved {{count}} brushes.").count(n).en() });
         }
         Cmd::Merge { brushes } => {
             let bs = bids(&brushes);

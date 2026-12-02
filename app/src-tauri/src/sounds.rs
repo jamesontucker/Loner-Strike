@@ -325,7 +325,7 @@ pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<Str
         let stem = shown.rsplit_once('.').map(|(s, _)| s).unwrap_or(&shown);
         let name = unique_name(game, pool, &safe_track_name(stem, kind), &added);
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-        crate::content::replace_with(f, &dir.join(&name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntCopy", "Couldn't copy {{shown}} ({{reason}}).").arg("shown", &shown).arg("reason", &e).en())?;
+        crate::content::replace_with(f, &dir.join(&name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntCopy", "Couldn't copy {{file}} ({{reason}}).").arg("file", &shown).arg("reason", &e).en())?;
         if meta.len() > GOOD_TRACK {
             notes.push(format!("{name} is {}. Under 1 MB a track keeps joining quick for friends.", mb(meta.len())));
         }

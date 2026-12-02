@@ -138,7 +138,7 @@ pub fn hidden_issue(scan: &Scan, h: &Hidden) -> Option<Issue> {
         face: Some(f),
         at: Some(at(polygon_center(&b.polys[f]))),
         hint: Some("NULL isn't drawn or lit, so faces against walls, floors or the void cost nothing.".into()),
-        ..issue(Level::Info, "hidden-faces", format!("{n} face{} nobody can see{void} aren't NULL.{saving}", if n == 1 { "" } else { "s" }))
+        ..issue(Level::Info, "hidden-faces", crate::i18n::Msg::plural("editor.checks.surfaces.facesNobodyCanSeeAren", "{{count}} face nobody can see{{void}} aren't NULL.{{saving}}", "{{count}} faces nobody can see{{void}} aren't NULL.{{saving}}").count(n).arg("void", &void).arg("saving", &saving).en())
     })
 }
 

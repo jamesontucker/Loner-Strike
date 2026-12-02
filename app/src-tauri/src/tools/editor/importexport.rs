@@ -195,7 +195,7 @@ pub fn import_into(root: &Path, game: &str, files: Vec<Incoming>, place: &dyn Fn
         }
     }
     let n = imported.len();
-    let mut msg = vec![format!("Imported {n} file{}.", if n == 1 { "" } else { "s" })];
+    let mut msg = vec![crate::i18n::Msg::plural("tools.editor.importexport.importedFiles", "Imported {{count}} file.", "Imported {{count}} files.").count(n).en()];
     if !renamed.is_empty() {
         msg.push(format!("{} under a new name.", renamed.len()));
     }
@@ -328,7 +328,7 @@ async fn api_import(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: H
             let bytes = base64::engine::general_purpose::STANDARD.decode(f.data.as_bytes()).map_err(|_| format!("{} couldn't be read.", f.name))?;
             total += bytes.len();
             if total > MAX_TOTAL {
-                return Err(crate::i18n::Msg::new("tools.editor.importexport.thatsMoreThanMbIn", "That's more than {{value}} MB in one go. Import fewer files at once.").arg("value", &(MAX_TOTAL >> 20)).en());
+                return Err(crate::i18n::Msg::new("tools.editor.importexport.thatsMoreThanMbIn", "That's more than {{maxMb}} MB in one go. Import fewer files at once.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
             }
             // a sound in another format (or a WAV the engine doesn't play well) becomes a WAV
             match crate::tools::soundconv::prepare(&f.name, bytes, req.sound) {

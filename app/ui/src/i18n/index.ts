@@ -266,21 +266,30 @@ export function Trans({ t, k, vars, components = {} }: { t: T; k: string; vars?:
  * app/src-tauri/src/i18n.rs). The key is looked up in the "server" namespace; the English
  * text is the fallback, so a message without a key (or a translation) still shows.
  */
-export function serverText(r: { [k: string]: unknown } | null | undefined, field = "error"): string {
-  if (!r) return "";
+export function serverText(reply: object | null | undefined, field = "error"): string {
+  if (!reply) return "";
+  const r = reply as Record<string, unknown>;
   const en = typeof r[field] === "string" ? (r[field] as string) : "";
   const key = r[`${field}_key`];
   if (typeof key !== "string" || !key) return en;
-  const args = (r[`${field}_args`] ?? undefined) as Vars | undefined;
+  const raw = (r[`${field}_args`] ?? undefined) as Record<string, unknown> | undefined;
   const lang = useLang.getState().lang;
-  if (lang === SOURCE) return en || tr(`server:${key}`, args);
+  if (lang === SOURCE) return en || tr(`server:${key}`, raw as Vars | undefined);
+  // a value that's a message itself (setup's notes: "{{game}}: {{note}}") carries its own
+  // key: <name>_key / <name>_args beside it
+  const args: Vars = {};
+  for (const [k, v] of Object.entries(raw ?? {})) {
+    if (k.endsWith("_key") || k.endsWith("_args")) continue;
+    args[k] = typeof raw?.[`${k}_key`] === "string" ? serverText({ m: v, m_key: raw[`${k}_key`], m_args: raw[`${k}_args`] }, "m") : (v as Vars[string]);
+  }
   const s = lookup(lang, "server", key, args);
   return s === `server:${key}` ? en : fill(s, args);
 }
 
 /** A list of messages from the app (`notes`, `warnings`, `errors`), each in the current
  *  language when the reply has its key (`notes_keys` / `notes_args`, one per item). */
-export function serverList(r: { [k: string]: unknown } | null | undefined, field = "notes"): string[] {
+export function serverList(reply: object | null | undefined, field = "notes"): string[] {
+  const r = reply as Record<string, unknown> | null | undefined;
   const items = r && Array.isArray(r[field]) ? (r[field] as unknown[]) : [];
   const keys = (r?.[`${field}_keys`] ?? []) as (string | null)[];
   const args = (r?.[`${field}_args`] ?? []) as (Vars | null)[];

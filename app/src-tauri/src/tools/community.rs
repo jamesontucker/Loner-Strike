@@ -1529,7 +1529,7 @@ fn fetch_unpacked(file: i64, fname: &str, md5: &str, limit: u64, bare_map: bool)
     let mut bytes = Vec::new();
     r.take(limit + 1).read_to_end(&mut bytes).map_err(|_| crate::i18n::Msg::new("tools.community.theDownloadWasCutOff", "The download was cut off. Try again.").en())?;
     if bytes.len() as u64 > limit {
-        return Err(crate::i18n::Msg::new("tools.community.thatDownloadIsOverMb", "That download is over {{limit}} MB.").arg("limit", &(limit >> 20)).en());
+        return Err(crate::i18n::Msg::new("tools.community.thatDownloadIsOverMb", "That download is over {{maxMb}} MB.").arg("maxMb", &(limit >> 20)).en());
     }
     if md5.len() == 32 && md5_hex(&bytes) != md5 {
         return Err(crate::i18n::Msg::new("tools.community.theDownloadDoesntMatchThe", "The download doesn't match the file GameBanana lists. Try again.").en().into());
@@ -1871,17 +1871,21 @@ pub fn decode_shot(s: &Shot) -> Result<(Vec<u8>, &'static str), String> {
     let data = s.data.split_once(";base64,").map(|x| x.1).unwrap_or(&s.data);
     // (each message names the screenshot: P5, QA4-G F3)
     let which = shot_name(&s.name);
+    let title = which.trim().trim_matches('"').to_string();
+    // the message with the screenshot's name, or without one when it has none
+    let say = |named: crate::i18n::Msg, plain: crate::i18n::Msg| if title.is_empty() { plain.en() } else { named.arg("name", &title).en() };
+    use crate::i18n::Msg;
     if data.len() > MAX_SHOT * 4 / 3 + 8 {
-        return Err(crate::i18n::Msg::new("tools.community.theScreenshotIsOverMb", "The screenshot{{which}} is over 8 MB.").arg("which", &which).en());
+        return Err(say(Msg::new("tools.community.shotTooBigNamed", "The screenshot \"{{name}}\" is over 8 MB."), Msg::new("tools.community.shotTooBig", "The screenshot is over 8 MB.")));
     }
-    let b = base64::engine::general_purpose::STANDARD.decode(data.trim()).map_err(|_| crate::i18n::Msg::new("tools.community.theScreenshotCouldntBeRead", "The screenshot{{which}} couldn't be read.").arg("which", &which).en())?;
+    let b = base64::engine::general_purpose::STANDARD.decode(data.trim()).map_err(|_| say(Msg::new("tools.community.shotUnreadableNamed", "The screenshot \"{{name}}\" couldn't be read."), Msg::new("tools.community.shotUnreadable", "The screenshot couldn't be read.")))?;
     let ext = match image::guess_format(&b) {
         Ok(image::ImageFormat::Png) => "png",
         Ok(image::ImageFormat::Jpeg) => "jpg",
-        _ => return Err(crate::i18n::Msg::new("tools.community.theScreenshotIsntAPng", "The screenshot{{which}} isn't a PNG or JPEG picture.").arg("which", &which).en()),
+        _ => return Err(say(Msg::new("tools.community.shotNotPictureNamed", "The screenshot \"{{name}}\" isn't a PNG or JPEG picture."), Msg::new("tools.community.shotNotPicture", "The screenshot isn't a PNG or JPEG picture."))),
     };
     // a picture that says it's one but isn't is refused too; [Caps] by pixels as well
-    crate::caps::decode_picture(&b, None, crate::caps::MAX_PICTURE_SIDE).map_err(|e| if e.contains("too big") { e.replacen("That picture", &format!("The screenshot{which}"), 1) } else { format!("The screenshot{which} is damaged.") })?;
+    crate::caps::decode_picture(&b, None, crate::caps::MAX_PICTURE_SIDE).map_err(|e| if e.contains("too big") { e.replacen("That picture", &format!("The screenshot{which}"), 1) } else { say(Msg::new("tools.community.shotDamagedNamed", "The screenshot \"{{name}}\" is damaged."), Msg::new("tools.community.shotDamaged", "The screenshot is damaged.")) })?;
     Ok((b, ext))
 }
 
@@ -2116,7 +2120,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
             let mut w = r.warnings.clone();
             // (the editable source: textures it uses that no texture file here has)
             if let Some(s) = source.as_ref().filter(|s| !s.missing.is_empty()) {
-                w.push(format!("The editable source uses {} texture{} that aren't in any texture file here ({}): a remix shows {} as a checkerboard.", s.missing.len(), if s.missing.len() == 1 { "" } else { "s" }, s.missing.iter().take(5).cloned().collect::<Vec<_>>().join(", "), if s.missing.len() == 1 { "it" } else { "them" }));
+                w.push(crate::i18n::Msg::plural("tools.community.editableSourceUsesTexturesAren", "The editable source uses {{count}} texture that aren't in any texture file here ({{textures}}): a remix shows it as a checkerboard.", "The editable source uses {{count}} textures that aren't in any texture file here ({{textures}}): a remix shows them as a checkerboard.").count(s.missing.len()).arg("textures", &s.missing.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en());
             }
             w
         },

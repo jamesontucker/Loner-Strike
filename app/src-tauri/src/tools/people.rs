@@ -834,7 +834,7 @@ fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{value}}: {{reason}}").arg("value", &p.display()).arg("reason", &e).en()),
+        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
 

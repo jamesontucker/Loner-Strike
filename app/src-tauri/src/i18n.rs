@@ -7,6 +7,11 @@
 //! values, falling back to the English text when a language doesn't have it yet.
 //!
 //!   Msg::new("phone.portBusy", "Another program is using port {{port}}.").arg("port", PHONE_PORT)
+//!   Msg::plural("doctor.copied", "Copied {{count}} file.", "Copied {{count}} files.").count(n)
+//!
+//! A plural message has its English one and other forms; the key goes to server.json as
+//! `key_one` / `key_other` (translators add the forms their language needs, `_few`,
+//! `_many`...), `count` goes in the args as a number, and the panel picks the form.
 //!
 //! The key and the English text are both string literals right in the call, so
 //! `scripts/i18n-rust.py` can collect them into the English server.json (`--check` in CI-like
@@ -29,12 +34,26 @@ use std::sync::OnceLock;
 pub struct Msg {
     key: &'static str,
     template: &'static str,
+    /// a plural message's English for a count of 1 (`template` is the other form)
+    one: Option<&'static str>,
+    count: Option<i64>,
     args: Vec<(&'static str, String)>,
 }
 
 impl Msg {
     pub const fn new(key: &'static str, en: &'static str) -> Self {
-        Msg { key, template: en, args: Vec::new() }
+        Msg { key, template: en, one: None, count: None, args: Vec::new() }
+    }
+    /// A message with a count: English for one and for more (or none). Give the count with
+    /// `.count(n)`; it fills {{count}}.
+    pub const fn plural(key: &'static str, one: &'static str, other: &'static str) -> Self {
+        Msg { key, template: other, one: Some(one), count: None, args: Vec::new() }
+    }
+    /// The count of a plural message ({{count}}, and which form).
+    pub fn count(mut self, n: impl TryInto<i64> + fmt::Display + Copy) -> Self {
+        self.args.push(("count", n.to_string()));
+        self.count = n.try_into().ok();
+        self
     }
     /// A value for a {{name}} placeholder.
     pub fn arg(mut self, name: &'static str, value: impl fmt::Display) -> Self {
@@ -43,14 +62,17 @@ impl Msg {
     }
     /// The English text with the values filled in.
     pub fn en(&self) -> String {
-        let mut s = self.template.to_string();
+        let mut s = match (self.one, self.count) {
+            (Some(one), Some(1)) => one.to_string(),
+            _ => self.template.to_string(),
+        };
         for (k, v) in &self.args {
             s = s.replace(&format!("{{{{{k}}}}}"), v);
         }
         s
     }
     fn args_json(&self) -> Value {
-        Value::Object(self.args.iter().map(|(k, v)| (k.to_string(), Value::String(v.clone()))).collect::<Map<_, _>>())
+        Value::Object(self.args.iter().map(|(k, v)| (k.to_string(), arg_value(k, v))).collect::<Map<_, _>>())
     }
     /// `{"error": English, "error_key": key, "error_args": {...}}`
     pub fn error_json(&self) -> Value {
@@ -78,6 +100,14 @@ impl fmt::Display for Msg {
 impl From<Msg> for String {
     fn from(m: Msg) -> String {
         m.en()
+    }
+}
+
+/// An argument as JSON: `count` as a number (the panel picks plural forms by it), the rest text.
+fn arg_value(name: &str, v: &str) -> Value {
+    match (name, v.parse::<i64>()) {
+        ("count", Ok(n)) => json!(n),
+        _ => Value::String(v.to_string()),
     }
 }
 
@@ -110,6 +140,7 @@ fn templates() -> &'static [Template] {
         }
         walk(&serde_json::from_str(CATALOG).unwrap_or(Value::Null), "", &mut flat);
         let ph = Regex::new(r"\{\{(\w+)\}\}").unwrap();
+        let plural = Regex::new(r"_(zero|one|two|few|many|other)$").unwrap();
         let mut out: Vec<Template> = flat
             .into_iter()
             .filter_map(|(key, en)| {
@@ -132,6 +163,8 @@ fn templates() -> &'static [Template] {
                 pat += &regex::escape(lit);
                 pat += "$";
                 let letters = ph.replace_all(&en, "").chars().filter(|c| c.is_alphabetic()).count();
+                // a plural message's forms (key_one, key_other) are one key to the panel
+                let key = plural.replace(&key, "").into_owned();
                 // a template that's mostly placeholders would match anything
                 (letters >= 8).then(|| Regex::new(&pat).ok().map(|re| Template { key, hint, letters, re, names })).flatten()
             })
@@ -146,15 +179,27 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
     if !text.contains(' ') {
         return None;
     }
-    let t = templates().iter().find(|t| text.contains(t.hint.as_str()) && t.re.is_match(text))?;
+    let Some(t) = templates().iter().find(|t| text.contains(t.hint.as_str()) && t.re.is_match(text)) else {
+        return for_game(text);
+    };
     let c = t.re.captures(text)?;
     let mut args = Map::new();
     for (i, n) in t.names.iter().enumerate() {
         if let Some(m) = c.get(i + 1) {
-            args.entry(n.clone()).or_insert_with(|| Value::String(m.as_str().to_string()));
+            args.entry(n.clone()).or_insert_with(|| arg_value(n, m.as_str()));
         }
     }
     Some((t.key.as_str(), Value::Object(args)))
+}
+
+/// Setup's notes start with the game they're about ("Condition Zero: Kept your changes
+/// to ..."): the note's own key and values go in `note_key` / `note_args`, inside
+/// `setup.noteForGame` ("{{game}}: {{note}}"), and the panel translates both.
+fn for_game(text: &str) -> Option<(&'static str, Value)> {
+    // (a game's name can have ": " in it: "Counter-Strike: Condition Zero")
+    let (game, note) = crate::setup::GAMES.iter().find_map(|(_, name)| Some((*name, text.strip_prefix(name)?.strip_prefix(": ")?)))?;
+    let (key, args) = recognize(note)?;
+    Some(("setup.noteForGame", json!({"game": game, "note": note, "note_key": key, "note_args": args})))
 }
 
 /// Adds the keys of the messages in a reply (see the top of this file). true if it did.
@@ -224,6 +269,35 @@ mod tests {
         let mut w = Msg::new("t.k", "Wait for setup to finish first.").error_json();
         assert!(!annotate(&mut w));
         assert_eq!(w["error_key"], "t.k");
+    }
+
+    #[test]
+    fn plural_forms() {
+        let m = |n: usize| Msg::plural("t.copied", "Copied {{count}} file.", "Copied {{count}} files.").count(n);
+        assert_eq!(m(1).en(), "Copied 1 file.");
+        assert_eq!(m(3).en(), "Copied 3 files.");
+        assert_eq!(m(0).en(), "Copied 0 files.");
+        let v = m(3).error_json();
+        assert_eq!(v["error_key"], "t.copied");
+        assert_eq!(v["error_args"]["count"], 3);
+        // from English text: the base key (the forms are key_one / key_other), count a number
+        for (n, text) in [(1, "Copied 1 file into cstrike."), (4, "Copied 4 files into cstrike.")] {
+            let mut r = json!({"message": text});
+            assert!(annotate(&mut r));
+            assert_eq!(r["message_key"], "tools.doctor.filesCopied");
+            assert_eq!(r["message_args"]["count"], n);
+            assert_eq!(r["message_args"]["game"], "cstrike");
+        }
+    }
+
+    #[test]
+    fn setup_notes_for_a_game() {
+        let text = format!("{}: Wait for setup to finish first.", crate::setup::game_name("czero"));
+        let mut r = json!({"notes": [text]});
+        assert!(annotate(&mut r));
+        assert_eq!(r["notes_keys"][0], "setup.noteForGame");
+        assert_eq!(r["notes_args"][0]["game"], crate::setup::game_name("czero"));
+        assert_eq!(r["notes_args"][0]["note_key"], "prefs.setupRunning");
     }
 
     #[test]

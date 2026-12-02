@@ -327,7 +327,7 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
                 let n = b.hints.len();
                 let mut v = answer(&p, b.hints, vec![], wrote);
                 v["saved"] = json!(true);
-                v["message"] = json!(if wrote { format!("Saved {n} hint{} for {name}.", if n == 1 { "" } else { "s" }) } else { format!("No hints left: {name} plays as it does without them.") });
+                v["message"] = json!(if wrote { crate::i18n::Msg::plural("tools.hints.savedHints", "Saved {{count}} hint for {{name}}.", "Saved {{count}} hints for {{name}}.").count(n).arg("name", &name).en() } else { format!("No hints left: {name} plays as it does without them.") });
                 Ok(v)
             })
             .await

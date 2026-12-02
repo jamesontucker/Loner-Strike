@@ -780,7 +780,11 @@ pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
     match code {
         0 => Ok(()),
         _ if !failed.is_empty() => Err(failed),
-        _ if on => Err(crate::i18n::Msg::new("webstatus.couldntSetUpTheStatus", "Couldn't set up the status page on the server{{detail}}.").arg("detail", &(if last.is_empty() { String::new() } else { format!(" ({last})") })).en()),
+        _ if on => Err(if last.is_empty() {
+            crate::i18n::Msg::new("webstatus.setUpFailed", "Couldn't set up the status page on the server.").en()
+        } else {
+            crate::i18n::Msg::new("webstatus.setUpFailedWhy", "Couldn't set up the status page on the server ({{reason}}).").arg("reason", &last).en()
+        }),
         _ => Err(crate::i18n::Msg::new("webstatus.couldntTurnTheStatusPage", "Couldn't turn the status page off on the server.").en().into()),
     }
 }

@@ -137,7 +137,11 @@ pub fn compile_plugin(rec: &mut Record, ctx: &Ctx, src_rel: &str, out_name: &str
         crate::diagnostics::log_error(&format!("compile {src_rel}"), &tail);
     }
     if crashed(&Some((false, all.clone(), String::new()))) {
-        ctx.progress.note(&crate::i18n::Msg::new("setup.core.couldntCompileTheCompilerCrashed", "Couldn't compile {{path}}: the compiler crashed{{detail}}. Run full setup again to try it once more.").arg("path", &src_rel).arg("detail", &(if install_is_crossover(ctx) { " (this happens now and then under CrossOver)" } else { "" })).en());
+        ctx.progress.note(&if install_is_crossover(ctx) {
+            crate::i18n::Msg::new("setup.core.compilerCrashedCrossover", "Couldn't compile {{path}}: the compiler crashed (this happens now and then under CrossOver). Run full setup again to try it once more.").arg("path", &src_rel).en()
+        } else {
+            crate::i18n::Msg::new("setup.core.compilerCrashed", "Couldn't compile {{path}}: the compiler crashed. Run full setup again to try it once more.").arg("path", &src_rel).en()
+        });
         return Ok(false);
     }
     if !all.contains("Done.") {
@@ -202,7 +206,7 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
     }
     let mut failed = vec![];
     for (i, name) in OUR_PLUGINS.iter().enumerate() {
-        ctx.progress.detail(&crate::i18n::Msg::new("setup.core.compilingOf", "Compiling {{name}} ({{value}} of {{value2}})").arg("name", &name).arg("value", &(i + 1)).arg("value2", &OUR_PLUGINS.len()).en());
+        ctx.progress.detail(&crate::i18n::Msg::new("setup.core.compilingOf", "Compiling {{name}} ({{number}} of {{total}})").arg("name", &name).arg("number", &(i + 1)).arg("total", &OUR_PLUGINS.len()).en());
         ctx.progress.fraction(i as f64 / OUR_PLUGINS.len() as f64);
         if !compile_plugin(rec, ctx, &format!("{name}.sma"), name, None)? {
             failed.push(name.to_string());

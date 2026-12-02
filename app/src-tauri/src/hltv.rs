@@ -156,7 +156,7 @@ fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("hltv.pickAnHltvPortFrom", "Pick an HLTV port from 1024 to 65000.").en().into());
     }
     if RESERVED.contains(&p) {
-        return Err(crate::i18n::Msg::new("hltv.portIsUsedByThe", "Port {{value}} is used by the game itself. Pick another HLTV port.").arg("value", &p).en());
+        return Err(crate::i18n::Msg::new("hltv.portIsUsedByThe", "Port {{port}} is used by the game itself. Pick another HLTV port.").arg("port", &p).en());
     }
     if p == me.port {
         return Err(crate::i18n::Msg::new("hltv.hltvNeedsAPortOf", "HLTV needs a port of its own, not the server's.").en().into());
@@ -165,7 +165,7 @@ fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
         return Err(format!("\"{}\" uses port {p}. Pick another HLTV port.", o.name));
     }
     if let Some(o) = all.iter().find(|o| o.id != me.id && o.hltv.enabled && port_of(o) == p) {
-        return Err(crate::i18n::Msg::new("hltv.hltvOnUsesPortPick", "HLTV on \"{{name}}\" uses port {{value}}. Pick another one.").arg("name", &o.name).arg("value", &p).en());
+        return Err(crate::i18n::Msg::new("hltv.hltvOnUsesPortPick", "HLTV on \"{{name}}\" uses port {{port}}. Pick another one.").arg("name", &o.name).arg("port", &p).en());
     }
     Ok(())
 }
@@ -744,7 +744,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             // turned on, or on another port: nothing else may listen on it there now
             let p = port_of(&Entry { hltv: s.clone(), ..e.clone() });
             if s.enabled && (!e.hltv.enabled || port_of(&e) != p) && crate::remote::listening(r)?.0.contains(&p) {
-                return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by another program. Pick another.").arg("value", &p).en());
+                return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
             }
             if changed || s.enabled {
                 remote_apply(&Entry { hltv: s.clone(), ..e.clone() }, s.enabled)?;
@@ -811,7 +811,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 }
                 let (code, out) = crate::remote::exec(r, &format!("rm -f -- \"$HOME/\"{}", crate::remote::shell_quote(&path)))?;
                 if code != 0 {
-                    return Err(crate::i18n::Msg::new("hltv.couldntDeleteIt", "Couldn't delete it ({{output}}).").arg("output", &out.trim()).en());
+                    return Err(crate::i18n::Msg::new("hltv.couldntDeleteIt", "Couldn't delete it ({{details}}).").arg("details", &out.trim()).en());
                 }
                 Ok(json!({"ok": true}))
             }

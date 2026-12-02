@@ -84,7 +84,7 @@ fn copy_remote(r: &crate::remote::RemoteInfo, id: &str, name: &str, src: &Path, 
     write_file(r, &new, &data)?;
     let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("hlmodels.couldntPutMdlInPlace", "Couldn't put {{name}}.mdl in place ({{output}}).").arg("name", &name).arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("hlmodels.couldntPutMdlInPlace", "Couldn't put {{name}}.mdl in place ({{details}}).").arg("name", &name).arg("details", &out.trim()).en());
     }
     Ok(true)
 }

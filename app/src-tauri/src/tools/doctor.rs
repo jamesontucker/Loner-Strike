@@ -450,7 +450,7 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
     let mut msg = if listed == 0 {
         format!("Saved {}.res. The map only uses files every player has, so the list is empty.", m.name)
     } else {
-        format!("Saved {}.res: players joining get {listed} file{} with the map.", m.name, if listed == 1 { "" } else { "s" })
+        crate::i18n::Msg::plural("tools.doctor.savedResPlayersJoiningGet", "Saved {{name}}.res: players joining get {{count}} file with the map.", "Saved {{name}}.res: players joining get {{count}} files with the map.").count(listed).arg("name", &m.name).en()
     };
     if dropped > 0 {
         msg.push_str(&format!(" Left out {dropped} line{} for files that aren't on this computer.", if dropped == 1 { "" } else { "s" }));
@@ -498,7 +498,7 @@ pub fn copy_files(m: &MapFile, asked: &[String]) -> Result<Value, String> {
     }
     let n = copied.len();
     Ok(json!({"ok": true, "copied": copied, "skipped": skipped,
-              "message": crate::i18n::Msg::new("tools.doctor.copiedFileInto", "Copied {{count}} file{{value}} into {{game}}.").arg("count", &n).arg("value", &(if n == 1 { "" } else { "s" })).arg("game", &m.game).en()}))
+              "message": crate::i18n::Msg::plural("tools.doctor.filesCopied", "Copied {{count}} file into {{game}}.", "Copied {{count}} files into {{game}}.").count(n).arg("game", &m.game).en()}))
 }
 
 // ---- routes -----------------------------------------------------------------------------

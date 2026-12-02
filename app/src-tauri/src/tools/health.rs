@@ -1130,7 +1130,7 @@ fn write(p: &Path, text: &str) -> Result<(), String> {
     if let Some(d) = p.parent() {
         let _ = std::fs::create_dir_all(d);
     }
-    std::fs::write(p, text).map_err(|e| crate::i18n::Msg::new("tools.health.couldntWriteTheHiddenServers", "Couldn't write the hidden server's {{value}} ({{reason}}).").arg("value", &p.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
+    std::fs::write(p, text).map_err(|e| crate::i18n::Msg::new("tools.health.couldntWriteTheHiddenServers", "Couldn't write the hidden server's {{file}} ({{reason}}).").arg("file", &p.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
 }
 
 /// `key "value"` set in a cfg's text (replaced where it is, else added).
@@ -1194,7 +1194,11 @@ fn ensure_recorder(install: &crate::steam::Install, am: &Path, server: &str) -> 
     if !all.contains("Done.") || !out.is_file() {
         crate::diagnostics::log_error("health check: compile gm_simrec", &cut(&all, 3000));
         let errors: Vec<&str> = all.lines().filter(|l| l.to_lowercase().contains("error")).take(3).collect();
-        return Err(crate::i18n::Msg::new("tools.health.theRecorderCouldntBeBuilt", "The recorder couldn't be built: {{errors}}").arg("errors", &(if errors.is_empty() { "the compiler gave no reason.".to_string() } else { errors.join(" / ") })).en());
+        return Err(if errors.is_empty() {
+            crate::i18n::Msg::new("tools.health.recorderNoReason", "The recorder couldn't be built: the compiler gave no reason.").en()
+        } else {
+            crate::i18n::Msg::new("tools.health.recorderNotBuilt", "The recorder couldn't be built: {{errors}}").arg("errors", &errors.join(" / ")).en()
+        });
     }
     let _ = std::fs::write(stamp, hash);
     Ok(())

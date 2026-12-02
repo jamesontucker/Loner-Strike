@@ -171,7 +171,7 @@ fn send_program(r: &RemoteInfo, bin: &str, sha: &str, bytes: &[u8]) -> Result<()
     let n = shell_quote(&new);
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && [ \"$(sha256sum {n} | cut -c1-64)\" = {} ] && chmod 755 {n} && mv -f {n} {q}", shell_quote(sha)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("voice.theVoiceProgramDidntArrive", "The voice program didn't arrive whole on the server ({{output}}). Try again.").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("voice.theVoiceProgramDidntArrive", "The voice program didn't arrive whole on the server ({{details}}). Try again.").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -304,7 +304,11 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     })?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("voice.couldntVoiceOnTheServer", "Couldn't {{off}} voice on the server ({{last}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("off", &(if on { "set up" } else { "turn off" })).arg("last", &last).en());
+        return Err(if on {
+            crate::i18n::Msg::new("voice.setUpFailed", "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("reason", &last).en()
+        } else {
+            crate::i18n::Msg::new("voice.turnOffFailed", "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("reason", &last).en()
+        });
     }
     Ok(())
 }

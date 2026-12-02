@@ -78,7 +78,7 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
     let mine = load(g);
     let out = am.join("plugins").join(format!("{stem}.amxx"));
     if out.exists() && !mine.contains(&stem) {
-        return Err(crate::i18n::Msg::new("plugins.theresAlreadyAPluginCalled", "There's already a plugin called {{stem}}.amxx that you didn't add here. Rename yours to add it.").arg("stem", &stem).en());
+        return Err(crate::i18n::Msg::new("plugins.theresAlreadyAPluginCalled", "There's already a plugin called {{name}}.amxx that you didn't add here. Rename yours to add it.").arg("name", &stem).en());
     }
     match ext.as_str() {
         "amxx" => {
@@ -100,7 +100,11 @@ pub fn add(g: &crate::game::Game, file: &Path) -> Result<String, String> {
             }
             if !all.contains("Done.") || !out.is_file() {
                 let errors: Vec<&str> = all.lines().filter(|l| l.to_lowercase().contains("error")).take(4).collect();
-                return Err(crate::i18n::Msg::new("plugins.itDidntCompile", "It didn't compile: {{errors}}").arg("errors", &(if errors.is_empty() { "the compiler gave no reason".into() } else { errors.join(" / ") })).en());
+                return Err(if errors.is_empty() {
+                    crate::i18n::Msg::new("plugins.didntCompileNoReason", "It didn't compile: the compiler gave no reason").en()
+                } else {
+                    crate::i18n::Msg::new("plugins.didntCompile", "It didn't compile: {{errors}}").arg("errors", &errors.join(" / ")).en()
+                });
             }
         }
         _ => return Err(crate::i18n::Msg::new("plugins.pickAnAmxModX", "Pick an AMX Mod X plugin: a .amxx file, or its .sma source.").en().into()),

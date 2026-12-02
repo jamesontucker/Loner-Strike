@@ -35,24 +35,28 @@
     "theUpdateDidntInstall": "The update didn't install ({{reason}})."
   },
   "archive": {
-    "couldntFullyUnpackTheDownload": "Couldn't fully unpack the download ({{reason}}).{{hint}}",
     "couldntRunTheUnpacker": "Couldn't run the unpacker ({{reason}}).",
     "lonerStrikeCreationsComeAs": "Loner-Strike creations come as .zip files; this one isn't, so it wasn't installed.",
     "lonerStrikePackagesComeAs": "Loner-Strike packages come as .zip files; this one isn't, so it wasn't installed.",
     "thatDownloadUnpacksToFrom": "That download unpacks to {{unpacked}} from a {{packed}} file — far more than real game content packs to, so it wasn't unpacked.",
     "thisDownloadHasAFile": "This download has a file named so it could land somewhere else ({{path}}), so it wasn't installed.",
-    "thisDownloadHasAFile2": "This download has a file whose name doesn't add up ({{shown}}: {{reason}}), so it wasn't installed.",
-    "thisDownloadHasAFile3": "This download has a file that points outside it ({{shown}}), so it wasn't installed.",
-    "thisDownloadHasAFile4": "This download has a file named so it could land somewhere else ({{shown}}: {{reason}}), so it wasn't installed.",
+    "thisDownloadHasAFile2": "This download has a file whose name doesn't add up ({{file}}: {{reason}}), so it wasn't installed.",
+    "thisDownloadHasAFile3": "This download has a file that points outside it ({{file}}), so it wasn't installed.",
+    "thisDownloadHasAFile4": "This download has a file named so it could land somewhere else ({{file}}: {{reason}}), so it wasn't installed.",
     "thisDownloadHasTwoFiles": "This download has two files that unpack as the same one, so it wasn't installed.",
     "thisDownloadHasTwoFiles2": "This download has two files that unpack as {{path}}, so it wasn't installed.",
-    "thisDownloadHasTwoFiles3": "This download has two files that unpack as {{shown}}, so it wasn't installed."
+    "thisDownloadHasTwoFiles3": "This download has two files that unpack as {{file}}, so it wasn't installed.",
+    "unpackFailed": "Couldn't fully unpack the download ({{reason}}).",
+    "unpackFailedLinux": "Couldn't fully unpack the download ({{reason}}). Installing unar or 7zip (7zz) from your system's packages lets Loner-Strike open it.",
+    "unpackFailedMac": "Couldn't fully unpack the download ({{reason}}). Installing 7-Zip (brew install sevenzip) lets Loner-Strike open it."
   },
   "backup": {
     "aCopyOfWhatWas": "A copy of what was there before is in {{saved}}. To undo, restore that file (Settings, Backup & restore; its passwords come back too).",
-    "couldntDownloadAgain": "Couldn't download again: {{failed}}.",
+    "compiledPluginsBackupWerenT_one": "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.",
+    "compiledPluginsBackupWerenT_other": "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.",
+    "couldntDownloadAgain": "Couldn't download again: {{names}}.",
     "couldntLockThePasswords": "Couldn't lock the passwords.",
-    "couldntMake": "Couldn't make {{value}} ({{reason}}).",
+    "couldntMake": "Couldn't make {{path}} ({{reason}}).",
     "couldntOpenIt": "Couldn't open it ({{reason}}).",
     "couldntOpenTheBackupIs": "Couldn't open the backup ({{reason}}). Is it still there?",
     "couldntPack": "Couldn't pack {{it}} ({{reason}}).",
@@ -60,12 +64,20 @@
     "couldntReachToReadS": "Couldn't reach {{host}} to read {{name}}'s settings. Try again when it's back.",
     "couldntRead": "Couldn't read {{key}} ({{reason}}).",
     "couldntSaveACopyOf": "Couldn't save a copy of what's there first, so nothing was changed: {{reason}}",
-    "couldntSetUpTheService": "Couldn't set up the service ({{failed}}).",
+    "couldntSetUpTheService": "Couldn't set up the service ({{reason}}).",
     "couldntUpdatePluginsIni": "Couldn't update plugins.ini ({{reason}}).",
     "couldntWrite": "Couldn't write {{path}} ({{reason}}).",
     "couldntWriteIfTheServer": "Couldn't write {{name}} ({{reason}}). If the server or game is running, stop it and try again.",
     "counterStrikeIsOpenClose": "Counter-Strike is open. Close it, then try again: the game's files can't change while it's running.",
     "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications. It's needed to run and build servers on a Mac.",
+    "filesBackupCouldnTUsed_one": "{{count}} file in the backup couldn't be used safely, so it was left out.",
+    "filesBackupCouldnTUsed_other": "{{count}} files in the backup couldn't be used safely, so they were left out.",
+    "filesNotRestoredMore_one": "{{count}} file couldn't be restored: {{files}}; and more.",
+    "filesNotRestoredMore_other": "{{count}} files couldn't be restored: {{files}}; and more.",
+    "filesNotRestored_one": "{{count}} file couldn't be restored: {{files}}.",
+    "filesNotRestored_other": "{{count}} files couldn't be restored: {{files}}.",
+    "files_one": "{{part}} ({{count}} file)",
+    "files_other": "{{part}} ({{count}} files)",
     "fromAnOlderVersionOf": "From an older version of Loner-Strike, left as they were: {{names}}. Update all on its page brings them up to date.",
     "hltvIsntSetUpOn": "HLTV isn't set up on the machine yet: {{reason}}",
     "itSharedSomeListsAdmins": "It shared some lists (admins, bans...) with other servers. {{game}} isn't the game the app is using now, so it wasn't added back: switch to it and set that up again in Admins if you want.",
@@ -73,6 +85,14 @@
     "leftOutAsYouChose": "Left out as you chose: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Loner-Strike's install record here is damaged, so the mods couldn't be put back.",
     "lookingUpOnGamebanana": "Looking up {{name}} on GameBanana",
+    "mapsDownloadsGamebananaDownloadingAgain_one": "{{count}} map and download from GameBanana are downloading again in the background (Maps and Get more show them).",
+    "mapsDownloadsGamebananaDownloadingAgain_other": "{{count}} maps and downloads from GameBanana are downloading again in the background (Maps and Get more show them).",
+    "modFilesBackupWerenT_one": "{{count}} mod file in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.",
+    "modFilesBackupWerenT_other": "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.",
+    "modFilesCouldnTPut_one": "{{count}} mod file couldn't be put back, so setup installs its mod again: {{files}}.",
+    "modFilesCouldnTPut_other": "{{count}} mod files couldn't be put back, so setup installs their mods again: {{files}}.",
+    "modFilesPutBack_one": "Put back {{count}} mod file from the backup, without downloading.",
+    "modFilesPutBack_other": "Put back {{count}} mod files from the backup, without downloading.",
     "notAvailable": "Not available.",
     "notPutBackAsThis": "Not put back, as this version of Loner-Strike can't install them: {{unknown}}.",
     "notPutBackAsThis2": "Not put back, as this version of Loner-Strike can't install them: {{cant}}.",
@@ -81,9 +101,11 @@
     "pickAtLeastOnePart2": "Pick at least one part to restore.",
     "pickWhatToBackUp": "Pick what to back up.",
     "pickWhereToRestoreIt": "Pick where to restore it.",
-    "putBackModFileFrom": "Put back {{count}} mod file{{value}} from the backup, without downloading.",
+    "pluginFilesBackupWerenT_one": "{{count}} plugin file in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.",
+    "pluginFilesBackupWerenT_other": "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.",
     "restored": "Restored: {{done}}.",
-    "setupInstallsFromItsOwn": "Setup installs {{redo}} from its own checked downloads (the program files a backup never brings).",
+    "setupInstallsLs": "Setup installs Loner-Strike from its own checked downloads (the program files a backup never brings).",
+    "setupInstallsParts": "Setup installs {{names}} from its own checked downloads (the program files a backup never brings).",
     "somethingElseIsBeingSet": "Something else is being set up. Wait for it to finish, then restore.",
     "stopFirstThenRestore": "Stop {{name}} first, then restore.",
     "thatBackupIsForAnd": "That backup is for {{game}} and {{name}} runs {{game2}}. Pick a server for the same game.",
@@ -107,18 +129,18 @@
     "passwordsCanUseLettersNumbers": "Passwords can use letters, numbers, - and _ (up to 24).",
     "thatIsntAServerAddress": "That isn't a server address.",
     "theServerDidntAnswer": "The server didn't answer.",
-    "thisServerRunsWhichIsnt": "This server runs {{detail}}, which isn't installed here.",
+    "thisServerRunsWhichIsnt": "This server runs {{game}}, which isn't installed here.",
     "typeAnAddressLikePlay": "Type an address like play.example.com or 1.2.3.4:27015.",
     "unknownTab": "Unknown tab."
   },
   "caps": {
     "thatCouldntBeOpened": "That {{what}} couldn't be opened.",
     "thatCouldntBeRead": "That {{what}} couldn't be read.",
-    "thatIsTooBigThe": "That {{what}} is too big: {{size}} — the most is {{size2}}.",
+    "thatIsTooBigThe": "That {{what}} is too big: {{size}} — the most is {{max}}.",
     "thatIsTooBigThe2": "That {{what}} is too big — the most is {{size}}.",
     "thatIsntAPictureLoner": "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.",
     "thatPictureCouldntBeRead": "That picture couldn't be read.",
-    "thatPictureIsTooBig": "That picture is too big: {{value}}×{{value2}} — the most is {{max_side}}×{{max_side}}.",
+    "thatPictureIsTooBig": "That picture is too big: {{width}}×{{height}} — the most is {{max}}×{{max}}.",
     "thatPictureLooksDamaged": "That picture looks damaged.",
     "theCouldntBeRead": "The {{what}} couldn't be read.",
     "theWasTooBigThe": "The {{what}} was too big — the most is {{size}}."
@@ -155,16 +177,16 @@
     "theServerDidntListIts": "The server didn't list its commands. Try again in a moment."
   },
   "content": {
-    "couldntBackUp": "Couldn't back up {{actual}} ({{reason}}).",
-    "couldntWrite": "Couldn't write {{actual}} ({{reason}})."
+    "couldntBackUp": "Couldn't back up {{file}} ({{reason}}).",
+    "couldntWrite": "Couldn't write {{file}} ({{reason}})."
   },
   "control": {
     "agent": {
-      "couldntMakeSharedControlsFolder": "Couldn't make shared control's folder on the server ({{output}}).",
-      "couldntRemoveTheClaimOn": "Couldn't remove the claim on the server ({{output}}).",
-      "couldntSaveSharedControlsSettings": "Couldn't save shared control's settings on the server ({{output}}).",
-      "couldntSaveTheClaimOn": "Couldn't save the claim on the server ({{output}}).",
-      "couldntSetUpSharedControl": "Couldn't set up shared control on the server ({{last}}).",
+      "couldntMakeSharedControlsFolder": "Couldn't make shared control's folder on the server ({{details}}).",
+      "couldntRemoveTheClaimOn": "Couldn't remove the claim on the server ({{details}}).",
+      "couldntSaveSharedControlsSettings": "Couldn't save shared control's settings on the server ({{details}}).",
+      "couldntSaveTheClaimOn": "Couldn't save the claim on the server ({{details}}).",
+      "couldntSetUpSharedControl": "Couldn't set up shared control on the server ({{reason}}).",
       "thatIsntAClaimToken": "That isn't a claim token.",
       "theAppsCopyOfLs": "The app's copy of ls-control doesn't match its checksum. Reinstalling the app should fix it."
     },
@@ -179,7 +201,7 @@
       "thatSharedServerIsntIn2": "That shared server isn't in your list any more.",
       "thatsTooBigToSend": "That's too big to send.",
       "theOwnersLonerStrikeAnswered": "The owner's Loner-Strike answered strangely. Try again.",
-      "theOwnersLonerStrikeAt": "The owner's Loner-Strike at {{value}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.",
+      "theOwnersLonerStrikeAt": "The owner's Loner-Strike at {{address}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.",
       "theOwnersLonerStrikeFor": "The owner's Loner-Strike for {{name}} didn't answer in time.",
       "yourListOfSharedServers": "Your list of shared servers is damaged."
     },
@@ -196,7 +218,7 @@
     }
   },
   "crashes": {
-    "couldntReadTheServersCrash": "Couldn't read the server's crash files ({{output}}).",
+    "couldntReadTheServersCrash": "Couldn't read the server's crash files ({{details}}).",
     "couldntSaveTheSetting": "Couldn't save the setting.",
     "couldntSaveTheSetting2": "Couldn't save the setting ({{reason}}).",
     "linkThisServersDiscordChannel": "Link this server's Discord channel in Website, downloads & Discord.",
@@ -234,6 +256,18 @@
         "thatProblemCantBeFixed": "That problem can't be fixed here.",
         "thatSpotIsOutsideThe": "That spot is outside the map."
       },
+      "surfaces": {
+        "facesNobodyCanSeeAren_one": "{{count}} face nobody can see{{void}} aren't NULL.{{saving}}",
+        "facesNobodyCanSeeAren_other": "{{count}} faces nobody can see{{void}} aren't NULL.{{saving}}"
+      },
+      "textureIsnTAnyMap_one": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brush).",
+      "textureIsnTAnyMap_other": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brushes).",
+      "things": {
+        "onlySpawnsAboutMoreUsual_one": "Only {{count}} {{team}} spawn ({{classname}}); about 10 or more is usual.",
+        "onlySpawnsAboutMoreUsual_other": "Only {{count}} {{team}} spawns ({{classname}}); about 10 or more is usual.",
+        "spawnsOutsideEveryBuyZone_one": "{{count}} {{team}} spawn is outside every {{team}} buy zone.",
+        "spawnsOutsideEveryBuyZone_other": "{{count}} {{team}} spawns are outside every {{team}} buy zone."
+      },
       "views": {
         "theCompiledMapsLeavesCant": "The compiled map's leaves can't be read."
       }
@@ -254,7 +288,7 @@
       "aListOfChoicesIs": "A list of choices is never closed.",
       "lineAFlagMustBe": "Line {{line}}: a flag must be a number.",
       "lineAQuoteIsNever": "Line {{start}}: a quote is never closed.",
-      "lineExpected": "Line {{line}}: expected \"{{value}}\".",
+      "lineExpected": "Line {{line}}: expected \"{{expected}}\".",
       "lineExpectedAClassName": "Line {{line}}: expected a class name.",
       "lineExpectedAClassType": "Line {{line}}: expected a class type after @.",
       "lineExpectedAKeyName": "Line {{line}}: expected a key name.",
@@ -281,18 +315,18 @@
     },
     "mapfile": {
       "lineAQuoteIsNever": "Line {{line}}: a quote is never closed.",
-      "lineExpectedANumberBut": "Line {{line}}: expected a number but found {{value}}.",
-      "lineExpectedATextureName": "Line {{value}}: expected a texture name but found {{value2}}.",
-      "lineExpectedButFound": "Line {{line}}: expected '{{value}}' but found {{value2}}.",
-      "lineIsAQuakeDoom": "Line {{value}}: '{{value2}}' is a Quake 3 / Doom 3 feature, not GoldSrc.",
-      "lineIsntANumber": "Line {{line}}: '{{value}}' isn't a number.",
-      "lineKeyHasNoValue": "Line {{value}}: key \"{{value2}}\" has no value (found {{value3}}).",
-      "lineUnexpectedInABrush": "Line {{value}}: unexpected {{value2}} in a brush.",
-      "lineUnexpectedInAnEntity": "Line {{value}}: unexpected {{value2}} in an entity.",
-      "theFileEndsEarlyExpected": "The file ends early (expected '{{value}}').",
+      "lineExpectedANumberBut": "Line {{line}}: expected a number but found {{found}}.",
+      "lineExpectedATextureName": "Line {{line}}: expected a texture name but found {{found}}.",
+      "lineExpectedButFound": "Line {{line}}: expected '{{expected}}' but found {{found}}.",
+      "lineIsAQuakeDoom": "Line {{line}}: '{{word}}' is a Quake 3 / Doom 3 feature, not GoldSrc.",
+      "lineIsntANumber": "Line {{line}}: '{{word}}' isn't a number.",
+      "lineKeyHasNoValue": "Line {{line}}: key \"{{key}}\" has no value (found {{found}}).",
+      "lineUnexpectedInABrush": "Line {{line}}: unexpected {{found}} in a brush.",
+      "lineUnexpectedInAnEntity": "Line {{line}}: unexpected {{found}} in an entity.",
+      "theFileEndsEarlyExpected": "The file ends early (expected '{{expected}}').",
       "theFileEndsInThe": "The file ends in the middle of a brush.",
       "theFileEndsInThe2": "The file ends in the middle of an entity.",
-      "theTextureNameCantBe": "The texture name \"{{value}}\" can't be written to a .map file.",
+      "theTextureNameCantBe": "The texture name \"{{texture}}\" can't be written to a .map file.",
       "thisMapFileHasNo": "This .map file has no entities.",
       "thisMapFileIsToo": "This .map file is too big to open."
     },
@@ -322,26 +356,32 @@
       "theThumbnailIsntAPng": "The thumbnail isn't a PNG picture under 1 MB."
     },
     "rmf": {
-      "thisFileHasABroken": "This {{what}} file has a broken number at byte {{at}}.",
-      "thisFileHasAnImpossible": "This {{what}} file has an impossible {{what2}} count ({{count}}) at byte {{at}}.",
-      "thisFileHasAnImpossible2": "This {{what}} file has an impossible text length at byte {{at}}.",
-      "thisIsntAHammerRmf": "This isn't a Hammer .rmf file this editor knows (version {{ver}}).",
+      "brushesCouldnTReadClosed_one": "{{count}} brush couldn't be read as a closed shape and was left out.",
+      "brushesCouldnTReadClosed_other": "{{count}} brushes couldn't be read as a closed shape and were left out.",
+      "curvedSurfacesJCK_one": "{{count}} curved surface (J.A.C.K. patches) can't be used in GoldSrc maps and was left out.",
+      "curvedSurfacesJCK_other": "{{count}} curved surfaces (J.A.C.K. patches) can't be used in GoldSrc maps and were left out.",
+      "pathsBecamePathCornerPath_one": "{{count}} path became path_corner/path_track entities linked by target.",
+      "pathsBecamePathCornerPath_other": "{{count}} paths became path_corner/path_track entities linked by target.",
+      "thisFileHasABroken": "This {{format}} file has a broken number at byte {{byte}}.",
+      "thisFileHasAnImpossible": "This {{format}} file has an impossible {{part}} count ({{count}}) at byte {{byte}}.",
+      "thisFileHasAnImpossible2": "This {{format}} file has an impossible text length at byte {{byte}}.",
+      "thisIsntAHammerRmf": "This isn't a Hammer .rmf file this editor knows (version {{version}}).",
       "thisIsntAHammerRmf2": "This isn't a Hammer .rmf file (no RMF mark).",
       "thisIsntAJA": "This isn't a J.A.C.K. .jmf file (no JHMF mark).",
-      "thisJmfFileHasGroups": "This .jmf file has {{value}} groups (more than {{max}}). It may be damaged.",
+      "thisJmfFileHasGroups": "This .jmf file has {{count}} groups (more than {{max}}). It may be damaged.",
       "thisJmfFileHasToo": "This .jmf file has too many entities.",
-      "thisJmfFileIsVersion": "This .jmf file is version {{ver}}; this editor reads versions 121 and 122.",
-      "thisJmfFileListsVisgroups": "This .jmf file lists {{value}} visgroups. It may be damaged.",
+      "thisJmfFileIsVersion": "This .jmf file is version {{version}}; this editor reads versions 121 and 122.",
+      "thisJmfFileListsVisgroups": "This .jmf file lists {{count}} visgroups. It may be damaged.",
       "thisRmfFileDoesntStart": "This .rmf file doesn't start with the world.",
       "thisRmfFileHasA": "This .rmf file has a brush with things inside it, which Hammer never writes.",
-      "thisRmfFileHasA2": "This .rmf file has a {{value}} inside an entity, which this editor can't read.",
+      "thisRmfFileHasA2": "This .rmf file has a {{kind}} inside an entity, which this editor can't read.",
       "thisRmfFileHasA3": "This .rmf file has a brush with things inside it.",
       "thisRmfFileHasA4": "This .rmf file has a {{kind}}, which this editor can't read.",
       "thisRmfFileHasA5": "This .rmf file has a {{other}}, which this editor can't read.",
       "thisRmfFileHasGroups": "This .rmf file has groups inside groups more than {{max}} deep, which no editor writes. It may be damaged.",
       "thisRmfFileHasMore": "This .rmf file has more than {{max}} groups. It may be damaged.",
       "thisRmfFileListsVisgroups": "This .rmf file lists {{count}} visgroups. It may be damaged.",
-      "thisRmfFileListsVisgroups2": "This .rmf file lists {{value}} visgroups. It may be damaged."
+      "thisRmfFileListsVisgroups2": "This .rmf file lists {{count}} visgroups. It may be damaged."
     },
     "shapes": {
       "aPieceOfTheRing": "A piece of the ring came out flat: make it bigger or use fewer pieces.",
@@ -377,7 +417,7 @@
   "extras": {
     "couldntCopy": "Couldn't copy {{path}} ({{reason}}).",
     "couldntMakeAFolderThere": "Couldn't make a folder there ({{reason}}).",
-    "couldntWrite": "Couldn't write {{value}} ({{reason}}).",
+    "couldntWrite": "Couldn't write {{file}} ({{reason}}).",
     "couldntWriteExtrasCfg": "Couldn't write extras.cfg ({{reason}}).",
     "couldntWriteTheChatMessages": "Couldn't write the chat messages ({{reason}}).",
     "keepAtLeastOneMap": "Keep at least one map in the rotation.",
@@ -394,8 +434,8 @@
     "unknownGameMode": "Unknown game mode."
   },
   "fastdl": {
-    "couldntMake": "Couldn't make {{output}} ({{reason}}).",
-    "couldntMakeAFolderFor": "Couldn't make a folder for {{value}} ({{reason}}).",
+    "couldntMake": "Couldn't make {{path}} ({{reason}}).",
+    "couldntMakeAFolderFor": "Couldn't make a folder for {{file}} ({{reason}}).",
     "couldntOpenTheGameFolder": "Couldn't open the game folder ({{reason}}).",
     "couldntRead": "Couldn't read {{path}} ({{reason}}).",
     "couldntReadTheServersFiles": "Couldn't read the server's files on that machine (it needs python3, which Loner-Strike's setup installs).",
@@ -410,14 +450,20 @@
     "theGameIsRunningBut": "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair.",
     "theServerIsUsingYour": "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game."
   },
+  "gamebanana": {
+    "installedFilesReplacingOriginalsCome_one": "Installed {{name}} ({{count}} file, replacing {{replaced}}; the originals come back if you remove it).",
+    "installedFilesReplacingOriginalsCome_other": "Installed {{name}} ({{count}} files, replacing {{replaced}}; the originals come back if you remove it).",
+    "installedFiles_one": "Installed {{name}} ({{count}} file).",
+    "installedFiles_other": "Installed {{name}} ({{count}} files)."
+  },
   "hlmodels": {
-    "couldntPutMdlInPlace": "Couldn't put {{name}}.mdl in place ({{output}}).",
+    "couldntPutMdlInPlace": "Couldn't put {{name}}.mdl in place ({{details}}).",
     "couldntReadMdl": "Couldn't read {{name}}.mdl ({{reason}})."
   },
   "hltv": {
     "allowAtLeastOneSpectator": "Allow at least one spectator, or turn on recording.",
     "couldntCopyIt": "Couldn't copy it ({{reason}}).",
-    "couldntDeleteIt": "Couldn't delete it ({{output}}).",
+    "couldntDeleteIt": "Couldn't delete it ({{details}}).",
     "couldntDeleteIt2": "Couldn't delete it ({{reason}}).",
     "couldntOpenTheFolder": "Couldn't open the folder ({{reason}}).",
     "couldntSetUpHltvOn": "Couldn't set up HLTV on the server.",
@@ -427,14 +473,14 @@
     "hltvIsStillRecordingThat": "HLTV is still recording that demo. Stop HLTV first.",
     "hltvIsntInThisServers": "HLTV isn't in this server's files. Stop the server and press Update in Overview, Maintenance, then try again.",
     "hltvNeedsAPortOf": "HLTV needs a port of its own, not the server's.",
-    "hltvOnUsesPortPick": "HLTV on \"{{name}}\" uses port {{value}}. Pick another one.",
+    "hltvOnUsesPortPick": "HLTV on \"{{name}}\" uses port {{port}}. Pick another one.",
     "hltvTakesAtMostSpectators": "HLTV takes at most 255 spectators.",
     "onALinuxServerHltv": "On a Linux server HLTV uses a port from 27015 to 27020 that the server doesn't (27020 if the server is on {{port}}).",
     "pickADelayFromTo": "Pick a delay from 0 to 600 seconds.",
     "pickAnHltvPortFrom": "Pick an HLTV port from 1024 to 65000.",
-    "portIsAlreadyUsedOn": "Port {{value}} is already used on this machine by another program. Pick another.",
+    "portIsAlreadyUsedOn": "Port {{port}} is already used on this machine by another program. Pick another.",
     "portIsInUseBy": "Port {{port}} is in use by another program. Pick another HLTV port.",
-    "portIsUsedByThe": "Port {{value}} is used by the game itself. Pick another HLTV port.",
+    "portIsUsedByThe": "Port {{port}} is used by the game itself. Pick another HLTV port.",
     "startTheServerFirstHltv": "Start the server first. HLTV starts with it.",
     "theDemosAreOnThe": "The demos are on the server. Use Copy to my game to copy one to your game.",
     "theServerDidntComeUp": "The server didn't come up, so HLTV wasn't started.",
@@ -443,7 +489,7 @@
     "useUpToLettersNumbers": "Use up to 32 letters, numbers, dots, dashes or underscores for the spectator password."
   },
   "lists": {
-    "couldntCopyItTo": "Couldn't copy it to {{failed}}.",
+    "couldntCopyItTo": "Couldn't copy it to {{servers}}.",
     "oneOfThoseServersIsnt": "One of those servers isn't there any more, or isn't set up yet.",
     "pickWhichListToShare": "Pick which list to share.",
     "unknownList": "Unknown list."
@@ -452,6 +498,12 @@
     "noMapsAreBeingCopied": "No maps are being copied right now.",
     "pickAServerThatsSet": "Pick a server that's set up.",
     "pickTheMapsToCopy": "Pick the maps to copy."
+  },
+  "mcp": {
+    "studio_tools": {
+      "aiAgentWantsWritePlace_one": "An AI agent wants to write {{count}} place name into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?",
+      "aiAgentWantsWritePlace_other": "An AI agent wants to write {{count}} place names into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?"
+    }
   },
   "modevote": {
     "couldntReadTheList": "Couldn't read the list.",
@@ -466,6 +518,8 @@
     "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.",
     "noFreePortForThe": "No free port for the hidden server.",
     "setUpTheGameFirst": "Set up the game first.",
+    "stoppedBotsLearnedMaps_one": "Stopped. Bots learned {{learned}} of {{count}} map.",
+    "stoppedBotsLearnedMaps_other": "Stopped. Bots learned {{learned}} of {{count}} maps.",
     "theBotBrainCouldntBe": "The bot brain couldn't be read ({{reason}}).",
     "theBotBrainCouldntBe2": "The bot brain couldn't be copied ({{reason}}).",
     "theBotFilesCouldntBe": "The bot files couldn't be copied ({{reason}}).",
@@ -473,7 +527,7 @@
     "theHiddenServerHasTo": "The hidden server has to be inside the game's CrossOver bottle.",
     "theHiddenServersFilesAre": "The hidden server's files are missing.",
     "theHiddenServersStartFile": "The hidden server's start file couldn't be written ({{reason}}).",
-    "valvesServerForCameWithout": "Valve's server for {{value}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.",
+    "valvesServerForCameWithout": "Valve's server for {{game}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.",
     "youHaveNoServersYet": "You have no servers yet."
   },
   "panelApi": {
@@ -486,11 +540,12 @@
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X isn't installed here yet. Install the basics first.",
     "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications, so the plugin can't be compiled. Add its .amxx instead.",
-    "itDidntCompile": "It didn't compile: {{errors}}",
+    "didntCompile": "It didn't compile: {{errors}}",
+    "didntCompileNoReason": "It didn't compile: the compiler gave no reason",
     "pickAnAmxModX": "Pick an AMX Mod X plugin: a .amxx file, or its .sma source.",
     "renameTheFileToUse": "Rename the file to use only letters, numbers, - and _ first.",
     "thatPluginIsntOneYou": "That plugin isn't one you added.",
-    "theresAlreadyAPluginCalled": "There's already a plugin called {{stem}}.amxx that you didn't add here. Rename yours to add it."
+    "theresAlreadyAPluginCalled": "There's already a plugin called {{name}}.amxx that you didn't add here. Rename yours to add it."
   },
   "prefs": {
     "badAddress": "That address can't be opened.",
@@ -506,13 +561,13 @@
     "couldntConnectToCheckThe": "Couldn't connect to {{host}} ({{reason}}). Check the machine is running.",
     "couldntFind": "Couldn't find {{host}}.",
     "couldntFindCheckTheAddress": "Couldn't find {{host}}. Check the address.",
-    "couldntKeepACopyOf": "Couldn't keep a copy of the fixed Ham Sandwich ({{output}}).",
-    "couldntMakeTheServersFolder": "Couldn't make the server's folder for {{path}} ({{output}}).",
-    "couldntPutTheFixedHam": "Couldn't put the fixed Ham Sandwich in place ({{output}}).",
+    "couldntKeepACopyOf": "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).",
+    "couldntMakeTheServersFolder": "Couldn't make the server's folder for {{path}} ({{details}}).",
+    "couldntPutTheFixedHam": "Couldn't put the fixed Ham Sandwich in place ({{details}}).",
     "couldntReachOnPortCheck": "Couldn't reach {{host}} on port {{ssh_port}}. Check the machine is running and SSH (TCP 22) is open.",
-    "couldntReadTheServers": "Couldn't read the server's {{path}} ({{output}}).",
-    "couldntReadTheServersFiles": "Couldn't read the server's files ({{output}}).",
-    "couldntRemoveItFromThe": "Couldn't remove it from the server ({{output}}).",
+    "couldntReadTheServers": "Couldn't read the server's {{path}} ({{details}}).",
+    "couldntReadTheServersFiles": "Couldn't read the server's files ({{details}}).",
+    "couldntRemoveItFromThe": "Couldn't remove it from the server ({{details}}).",
     "couldntSave": "Couldn't save {{path}} ({{reason}}).",
     "couldntSeeWhichPortsAre": "Couldn't see which ports are in use on the machine.",
     "couldntSend": "Couldn't send {{name}} ({{reason}}).",
@@ -520,8 +575,8 @@
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
     "theKeyFileIsntThere": "The key file {{key}} isn't there.",
-    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{output}}).",
-    "theServerDidnt": "The server didn't {{action}} ({{output}}).",
+    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}}).",
+    "theServerDidnt": "The server didn't {{action}} ({{details}}).",
     "theServerDidntAcceptThe": "The server didn't accept the key."
   },
   "roles": {
@@ -559,7 +614,7 @@
     "couldntReadTheServerList": "Couldn't read the server list ({{reason}}). Try again in a moment.",
     "couldntWriteFriendsCfg": "Couldn't write friends.cfg ({{reason}}).",
     "pickAPortFromTo": "Pick a port from 27015 to 27019 (27020 is for HLTV).",
-    "portIsAlreadyUsedOn": "Port {{value}} is already used on this machine by {{who}}. Pick another.",
+    "portIsAlreadyUsedOn": "Port {{port}} is already used on this machine by {{who}}. Pick another.",
     "startOptionsBeginWithOr": "Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.",
     "thatsTooManyStartOptions": "That's too many start options."
   },
@@ -572,10 +627,11 @@
       "lonerStrikesFilesAreIncomplete": "Loner-Strike's files are incomplete ({{vendor}} is missing). Reinstalling the app should fix it."
     },
     "core": {
-      "compilingOf": "Compiling {{name}} ({{value}} of {{value2}})",
+      "compilerCrashed": "Couldn't compile {{path}}: the compiler crashed. Run full setup again to try it once more.",
+      "compilerCrashedCrossover": "Couldn't compile {{path}}: the compiler crashed (this happens now and then under CrossOver). Run full setup again to try it once more.",
+      "compilingOf": "Compiling {{name}} ({{number}} of {{total}})",
       "couldntCompile": "Couldn't compile {{path}}: {{reason}}",
       "couldntCompileCrossoverIsntInstalled": "Couldn't compile {{path}}: CrossOver isn't installed in Applications.",
-      "couldntCompileTheCompilerCrashed": "Couldn't compile {{path}}: the compiler crashed{{detail}}. Run full setup again to try it once more.",
       "couldntCompileTheCompilerDidnt": "Couldn't compile {{path}}: the compiler didn't run or took too long.",
       "couldntCopyTheModeMap": "Couldn't copy the mode map kit {{name}} ({{reason}}).",
       "couldntReadFromLonerStrikes": "Couldn't read {{path}} from Loner-Strike's files ({{reason}}).",
@@ -589,18 +645,23 @@
     "fetch": {
       "couldntMakeTheDownloadFolder": "Couldn't make the download folder {{cache}} ({{reason}}).",
       "downloading": "Downloading {{what}}",
-      "downloadingMb": "Downloading {{what}} ({{got}} MB)",
-      "downloadingOfMb": "Downloading {{what}} ({{got}} of {{size}} MB)",
+      "downloadingMb": "Downloading {{what}} ({{done}} MB)",
+      "downloadingOfMb": "Downloading {{what}} ({{done}} of {{size}} MB)",
       "downloadingTryingAgain": "Downloading {{what}} (trying again)",
       "theDownloadOfIsntThe": "The download of {{what}} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later."
     },
     "foundation": {
-      "theDownloadIsMissingA": "The {{what}} download is missing a file Loner-Strike needs ({{value}}).",
+      "theDownloadIsMissingA": "The {{what}} download is missing a file Loner-Strike needs ({{file}}).",
       "unpacking": "Unpacking {{what}}"
     },
+    "noteForGame": "{{game}}: {{note}}",
     "record": {
+      "filesCouldnTPutBack_one": "{{count}} file couldn't be put back (is the game running?): {{files}}",
+      "filesCouldnTPutBack_other": "{{count}} files couldn't be put back (is the game running?): {{files}}",
       "refusedToWriteOutsideThe": "Refused to write outside the game folder ({{path}})."
-    }
+    },
+    "removedMapDownloads_one": "Removed {{count}} map download",
+    "removedMapDownloads_other": "Removed {{count}} map downloads"
   },
   "setupApi": {
     "couldntLookForTheGame": "Couldn't look for the game.",
@@ -634,7 +695,7 @@
   },
   "sounds": {
     "anotherPackIsStillBeing": "Another pack is still being added. Try again in a moment.",
-    "couldntCopy": "Couldn't copy {{shown}} ({{reason}}).",
+    "couldntCopy": "Couldn't copy {{file}} ({{reason}}).",
     "couldntMoveIt": "Couldn't move it ({{reason}}).",
     "couldntReachTheServersMachine": "Couldn't reach the server's machine to switch it ({{reason}}).",
     "couldntRemoveIt": "Couldn't remove it ({{reason}}).",
@@ -660,7 +721,7 @@
       "thatFileIsntInThe": "That file isn't in the project's folder.",
       "thatFileIsntThereAny": "That file isn't there any more.",
       "thatIsntAKindOf": "That isn't a kind of file the pickers take.",
-      "thatsMoreThanMb": "That's more than {{value}} MB.",
+      "thatsMoreThanMb": "That's more than {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "The file picker isn't available.",
       "theGameHasItsOwn": "The game has its own file called {{count}}. Pick another name.",
       "thisPickerTakes": "This picker takes {{kind}}.",
@@ -691,7 +752,11 @@
       "unknownLog": "Unknown log."
     },
     "callouts": {
+      "areasNamedLookOverThen_one": "{{count}} area named from {{words}}. Look them over, then save.",
+      "areasNamedLookOverThen_other": "{{count}} areas named from {{words}}. Look them over, then save.",
       "nothingToSaveTheNames": "Nothing to save: the names are the same.",
+      "savedAreaNames_one": "Saved {{count}} area name.",
+      "savedAreaNames_other": "Saved {{count}} area names.",
       "thatsPlacesANavCan": "That's {{places}} places; a nav can hold {{max}}.",
       "theNavCouldntBeSaved": "The nav couldn't be saved in the maps folder ({{reason}}).",
       "theNewNavDidntCome": "The new nav didn't come back the same. Nothing was saved.",
@@ -712,6 +777,8 @@
       "couldntSaveTheScreenshots": "Couldn't save the screenshots ({{reason}}).",
       "couldntWrite": "Couldn't write {{name}} ({{reason}}).",
       "couldntWriteThePackage": "Couldn't write the package ({{reason}}).",
+      "editableSourceUsesTexturesAren_one": "The editable source uses {{count}} texture that aren't in any texture file here ({{textures}}): a remix shows it as a checkerboard.",
+      "editableSourceUsesTexturesAren_other": "The editable source uses {{count}} textures that aren't in any texture file here ({{textures}}): a remix shows them as a checkerboard.",
       "gamebananaDidntSendTheFile": "GameBanana didn't send the file. Try again in a minute.",
       "gamebananaIsStillCheckingThe": "GameBanana is still checking the page's file. Try again in a few minutes.",
       "gamebananaSentSomethingTheApp": "GameBanana sent something the app couldn't read. Try again in a minute.",
@@ -729,7 +796,15 @@
       "pickTheMapsProjectFor": "Pick the map's project for its editable source (or turn that off).",
       "pickWhatsWrongWithIt": "Pick what's wrong with it.",
       "sayWhoMadeItYour": "Say who made it (your GameBanana name).",
-      "thatDownloadIsOverMb": "That download is over {{limit}} MB.",
+      "shotDamaged": "The screenshot is damaged.",
+      "shotDamagedNamed": "The screenshot \"{{name}}\" is damaged.",
+      "shotNotPicture": "The screenshot isn't a PNG or JPEG picture.",
+      "shotNotPictureNamed": "The screenshot \"{{name}}\" isn't a PNG or JPEG picture.",
+      "shotTooBig": "The screenshot is over 8 MB.",
+      "shotTooBigNamed": "The screenshot \"{{name}}\" is over 8 MB.",
+      "shotUnreadable": "The screenshot couldn't be read.",
+      "shotUnreadableNamed": "The screenshot \"{{name}}\" couldn't be read.",
+      "thatDownloadIsOverMb": "That download is over {{maxMb}} MB.",
       "thatFileIsntSomethingThe": "That file isn't something the app can install here (it wants a zip).",
       "thatIsntAGamebananaPage": "That isn't a GameBanana page.",
       "thatIsntOneOfYour": "That isn't one of your Game Mode Studio modes.",
@@ -744,9 +819,6 @@
       "theGraphHasProblemsFix": "The graph has problems. Fix them in Game Mode Studio first.",
       "thePackageHasTheSame": "The package has the same file more than once ({{clashed}}). Ask its maker to package it again.",
       "thePackageWouldBeOver": "The package would be over 1 GB.",
-      "theScreenshotCouldntBeRead": "The screenshot{{which}} couldn't be read.",
-      "theScreenshotIsOverMb": "The screenshot{{which}} is over 8 MB.",
-      "theScreenshotIsntAPng": "The screenshot{{which}} isn't a PNG or JPEG picture.",
       "thisMapWasSharedWithout": "This map was shared without its editable source, so it can't be remixed.",
       "thisPageDoesntCarryThe": "This page doesn't carry the Loner-Strike tag, so it isn't installed from here. Use Get more instead."
     },
@@ -765,14 +837,14 @@
       "gamebananasAnswerWasCutOff": "GameBanana's answer was cut off.",
       "itHasMoreThanOne": "It has more than one Game Mode Studio graph; a mode package carries one.",
       "itsGraphCouldntBeRead": "Its graph couldn't be read.",
-      "itsGraphHasProblemsThe": "Its graph has problems the Studio won't build ({{first}}).",
+      "itsGraphHasProblemsThe": "Its graph has problems the Studio won't build ({{problem}}).",
       "itsGraphIsTooBig": "Its graph is too big to be a graph.",
       "onlyGameModeStudioModes": "Only Game Mode Studio modes can be remixed.",
       "thatIsntInstalledFromCommunity": "That isn't installed from Community (any more).",
       "thatServerIsntSetUp": "That server isn't set up (any more).",
       "theEarlierVersionCouldntBe": "The earlier version couldn't be built again.",
       "theEarlierVersionsGraphIsnt": "The earlier version's graph isn't kept.",
-      "theModeCouldntBeBuilt": "The mode couldn't be built on this computer ({{first}}).",
+      "theModeCouldntBeBuilt": "The mode couldn't be built on this computer ({{reason}}).",
       "theNewVersionCouldntBe": "The new version couldn't be installed ({{reason}}); you still have the one you had.",
       "theresNoEarlierVersionTo": "There's no earlier version to go back to.",
       "theresNoGameModeStudio": "There's no Game Mode Studio graph in it.",
@@ -785,7 +857,7 @@
       "couldntPutSdhltInPlace": "Couldn't put SDHLT in place ({{reason}}).",
       "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications. The compiler runs through it, like the game.",
       "thatAreaIsTooSmall": "That area is too small or too far out to compile.",
-      "theMapCompilerNeedsA": "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{value}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.",
+      "theMapCompilerNeedsA": "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.",
       "theSdhltDownloadIsMissing": "The SDHLT download is missing some of its programs, so it wasn't used.",
       "theSdhltDownloadIsntThe": "The SDHLT download isn't the file Loner-Strike was tested with, so it wasn't used. Try again later."
     },
@@ -797,8 +869,8 @@
       "theresNoTypeCalledIn": "There's no type called {{count}} in your creatures. Save it in Creature Studio first."
     },
     "creaturepack": {
-      "aCreatureInTheDownload": "A creature in the download names a file it can't use ({{value}}).",
-      "aCreatureInTheDownload2": "A creature in the download is based on {{value}}, which it doesn't bring.",
+      "aCreatureInTheDownload": "A creature in the download names a file it can't use ({{file}}).",
+      "aCreatureInTheDownload2": "A creature in the download is based on {{base}}, which it doesn't bring.",
       "couldntReadCreaturesIni": "Couldn't read creatures.ini ({{reason}}).",
       "couldntSaveCreaturesIni": "Couldn't save creatures.ini ({{reason}}).",
       "couldntTellWhoUploadedThis": "Couldn't tell who uploaded this download, so its NPC files weren't added.",
@@ -807,22 +879,22 @@
       "thatIsntAPackageId": "That isn't a package id.",
       "thatMapFileIsntA": "That map file isn't a Half-Life map.",
       "theCreatureListInThis": "The creature list in this download is too big.",
-      "theCreaturesModelsAndSounds": "The creatures' models and sounds are over {{limit}} MB.",
+      "theCreaturesModelsAndSounds": "The creatures' models and sounds are over {{maxMb}} MB.",
       "theDownloadBringsMoreThan": "The download brings more than 64 NPC files.",
       "theDownloadBringsMoreThan2": "The download brings more than 32 creature types.",
-      "theDownloadBringsOneOf": "The download brings {{value}}, one of the game's own files, so it wasn't installed.",
-      "theDownloadBringsWhichIsnt": "The download brings {{value}}, which isn't in its uploader's own folder, so it wasn't installed.",
-      "theDownloadBringsWhichNone": "The download brings {{value}}, which none of its NPCs use, so it wasn't installed.",
+      "theDownloadBringsOneOf": "The download brings {{file}}, one of the game's own files, so it wasn't installed.",
+      "theDownloadBringsWhichIsnt": "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.",
+      "theDownloadBringsWhichNone": "The download brings {{file}}, which none of its NPCs use, so it wasn't installed.",
       "theDownloadChangesTheBuilt": "The download changes the built-in creature {{count}}, so it wasn't installed.",
-      "theDownloadListsAFile": "The download lists a file none of its creatures use ({{value}}).",
-      "theDownloadNamesACreature": "The download names a creature file it can't use ({{value}}).",
-      "theDownloadNamesAnNpc": "The download names an NPC file it can't use ({{value}}).",
-      "theDownloadsCreatureListHas": "The download's creature list has a setting the game doesn't know ({{value}}).",
+      "theDownloadListsAFile": "The download lists a file none of its creatures use ({{file}}).",
+      "theDownloadNamesACreature": "The download names a creature file it can't use ({{file}}).",
+      "theDownloadNamesAnNpc": "The download names an NPC file it can't use ({{file}}).",
+      "theDownloadsCreatureListHas": "The download's creature list has a setting the game doesn't know ({{setting}}).",
       "theDownloadsCreatureListHas2": "The download's creature list has a value the game can't read.",
-      "theDownloadsCreatureListHas3": "The download's creature list has a value the game can't read ({{value}}).",
+      "theDownloadsCreatureListHas3": "The download's creature list has a value the game can't read ({{setting}}).",
       "theDownloadsCreatureListIs": "The download's creature list is empty.",
       "theDownloadsCreaturesArentNamed": "The download's creatures aren't named for who made them: {{reason}}",
-      "theDownloadsFileIsntIn": "The download's file {{value}} isn't in its creature maker's own folder.",
+      "theDownloadsFileIsntIn": "The download's file {{file}} isn't in its creature maker's own folder.",
       "theKeptCreatureListCouldnt": "The kept creature list couldn't be read.",
       "theresAlreadyACreatureType": "There's already a creature type called {{count}} there, so it wasn't added.",
       "theresAlreadyATypeCalled": "There's already a type called {{new_name}}.",
@@ -831,13 +903,13 @@
     "creatures": {
       "aIsInTheGame": "A {{kind}} is in the game {{where}}.",
       "couldntFindASpawnOn": "Couldn't find a spawn on {{map}} to put it at.",
-      "couldntRead": "Couldn't read {{value}}: {{reason}}",
+      "couldntRead": "Couldn't read {{path}}: {{reason}}",
       "couldntSave": "Couldn't save {{file}}: {{reason}}",
       "lastStandReadsLaststandAt": "Last Stand reads [laststand] at map start (types it names are loaded for that map).",
       "notAModelPath": "Not a model path.",
       "notInYourGamesFolders": "Not in your game's folders.",
       "notSaved": "Not saved: {{text}}",
-      "notSavedWouldComeOut": "Not saved: {{name}} would come out different in the game ({{value}}: {{value2}} instead of {{value3}}). The file may have something the Studio doesn't understand there.",
+      "notSavedWouldComeOut": "Not saved: {{name}} would come out different in the game ({{setting}}: {{got}} instead of {{wanted}}). The file may have something the Studio doesn't understand there.",
       "notSavedWouldntBeIn": "Not saved: {{name}} wouldn't be in the game (too many types?).",
       "thatIsntACreatureTypes": "That isn't a creature type's name.",
       "thatIsntAModeId": "That isn't a mode id.",
@@ -847,6 +919,10 @@
       "tooManyModels": "Too many models."
     },
     "creaturesend": {
+      "removedFromServers_one": "Removed from {{count}} server. They use it from their next map.",
+      "removedFromServers_other": "Removed from {{count}} servers. They use it from their next map.",
+      "sentToServers_one": "Sent to {{count}} server. They use it from their next map.",
+      "sentToServers_other": "Sent to {{count}} servers. They use it from their next map.",
       "thatServerIsntInYour": "That server isn't in your list any more."
     },
     "credits": {
@@ -866,36 +942,57 @@
       "itsListOfPartsIs2": "Its list of parts is damaged.",
       "itsTooShortToBe": "It's too short to be a demo.",
       "openingThePathInReplay": "Opening the path in Replay…",
-      "renamedTo": "Renamed to {{to}}.",
+      "renamedTo": "Renamed to {{name}}.",
       "startingTheGameWithYour": "Starting the game with your demo…",
       "switchedTheGameToYour": "Switched the game to your demo.",
       "theGameCantBeTold": "The game can't be told to play a demo with letters like that in its name. Rename it first (for example to {{name}}).",
-      "theGameIsOpenAlready": "The game is open already. Open its console (the ~ key) and type: {{hint}}",
-      "theresAlreadyADemoCalled": "There's already a demo called {{to}}.",
+      "theGameIsOpenAlready": "The game is open already. Open its console (the ~ key) and type: {{command}}",
+      "theresAlreadyADemoCalled": "There's already a demo called {{name}}.",
       "thisDemoHasNoPlayer": "This demo has no player walking around in it (an HLTV demo follows a camera, not a player).",
       "thisDemoIsTooBig": "This demo is too big to look inside.",
-      "thisDemoWasRecordedOn": "This demo was recorded on {{value}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.",
+      "thisDemoWasRecordedOn": "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.",
       "yourGameAlreadyHasA": "Your game already has a different demo called {{name}}. Rename one of them first."
     },
     "doctor": {
-      "copiedFileInto": "Copied {{count}} file{{value}} into {{game}}.",
       "couldntCopy": "Couldn't copy {{path}}: {{reason}}",
       "couldntMakeAFolderFor": "Couldn't make a folder for {{path}} ({{reason}}).",
+      "filesCopied_one": "Copied {{count}} file into {{game}}.",
+      "filesCopied_other": "Copied {{count}} files into {{game}}.",
       "itIsntAMapKnowledge": "It isn't a map knowledge file the bots can read.",
       "nothingNeededCopyingThoseFiles": "Nothing needed copying: those files are where the game looks already, or aren't on this computer.",
+      "savedResPlayersJoiningGet_one": "Saved {{name}}.res: players joining get {{count}} file with the map.",
+      "savedResPlayersJoiningGet_other": "Saved {{name}}.res: players joining get {{count}} files with the map.",
       "theFileCouldntBeSaved": "The file couldn't be saved in the maps folder ({{reason}}).",
       "theMapFileCantBe": "The map file can't be read: {{reason}}"
     },
     "editor": {
       "aTextureScaleCantBe": "A texture scale can't be 0.",
       "assets": {
-        "couldntMake": "Couldn't make {{parent}} ({{reason}})."
+        "copiedFilesIntoGameS_one": "Copied {{count}} file into the game's download folder.",
+        "copiedFilesIntoGameS_other": "Copied {{count}} files into the game's download folder.",
+        "copiedFilesNextProject_one": "Copied {{count}} file next to the project.",
+        "copiedFilesNextProject_other": "Copied {{count}} files next to the project.",
+        "couldntMake": "Couldn't make {{parent}} ({{reason}}).",
+        "foundAllIntoGame_one": "Found all {{count}} missing file and copied them into the game.",
+        "foundAllIntoGame_other": "Found all {{count}} missing files and copied them into the game.",
+        "foundAllNextToProject_one": "Found all {{count}} missing file and copied them next to the project.",
+        "foundAllNextToProject_other": "Found all {{count}} missing files and copied them next to the project.",
+        "soundsMissing_one": "{{count}} sound it uses is missing (they won't play).",
+        "soundsMissing_other": "{{count}} sounds it uses are missing (they won't play)."
       },
       "browser": {
         "mpSPlayOnlyThrough": "MP3s play only through the music commands (mp3 play), not ambient_generic or entity sounds.",
         "thatFileIsntThereOr": "That file isn't there, or it can't be read.",
         "thatSpriteCantBeRead": "That sprite can't be read ({{reason}})."
       },
+      "budget": {
+        "brushes_one": "{{class}} #{{entity}} ({{count}} brush)",
+        "brushes_other": "{{class}} #{{entity}} ({{count}} brushes)",
+        "faces_one": "{{texture}} on {{count}} face",
+        "faces_other": "{{texture}} on {{count}} faces"
+      },
+      "carvedBrushes_one": "Carved {{count}} brush.",
+      "carvedBrushes_other": "Carved {{count}} brushes.",
       "components": {
         "couldntMakeTheComponentsFolder": "Couldn't make the components folder ({{reason}}).",
         "couldntReadIt": "Couldn't read it ({{reason}}).",
@@ -909,15 +1006,21 @@
         "aFileStaysWithIts": "A file stays with its kind: models in models/, sprites in sprites/, sounds in sound/.",
         "couldntMake": "Couldn't make {{path}} ({{reason}}).",
         "keepTheFilesTypeIts": "Keep the file's type (its ending): .mdl, .spr, .wav or .wad.",
+        "mapStillUsesPlacesDelete_one": "The map still uses {{file}} ({{count}} place). Delete it anyway?",
+        "mapStillUsesPlacesDelete_other": "The map still uses {{file}} ({{count}} places). Delete it anyway?",
+        "otherProjectsFolderMayUse_one": "{{count}} other project in this folder may use it too; only the open one was updated.",
+        "otherProjectsFolderMayUse_other": "{{count}} other projects in this folder may use it too; only the open one was updated.",
         "thatOneIsYoursAlready": "That one is yours already.",
         "thatsWhereItIsAlready": "That's where it is already.",
-        "theGameHasItsOwn": "The game has its own {{to}}: pick another name.",
-        "theresAAlreadyPickAnother": "There's a {{value}} already. Pick another name."
+        "theGameHasItsOwn": "The game has its own {{file}}: pick another name.",
+        "theresAAlreadyPickAnother": "There's a {{name}} already. Pick another name."
       },
       "importexport": {
         "importAtMostFilesAt": "Import at most {{max}} files at once.",
+        "importedFiles_one": "Imported {{count}} file.",
+        "importedFiles_other": "Imported {{count}} files.",
         "saveTheProjectFirstImported": "Save the project first: imported files go in its folder. Or put them in the game with Tools › Add your own.",
-        "thatsMoreThanMbIn": "That's more than {{value}} MB in one go. Import fewer files at once."
+        "thatsMoreThanMbIn": "That's more than {{maxMb}} MB in one go. Import fewer files at once."
       },
       "keysAndValuesCantBe": "Keys and values can't be empty, very long or contain quotes.",
       "kits": {
@@ -945,11 +1048,12 @@
       "prefabs": {
         "couldntKeepTheUpdate": "Couldn't keep the update ({{reason}}).",
         "couldntMakeThePrefabFolder": "Couldn't make the prefab folder ({{reason}}).",
+        "noneUsable": "There's no prefab (.map) in it the editor can use.",
+        "noneUsableWhy": "There's no prefab (.map) in it the editor can use ({{reason}}).",
         "thatPrefabIsntThereAny": "That prefab isn't there any more.",
         "thatUpdateCantBeChecked": "That update can't be checked.",
         "thatUpdateCouldntBeRead": "That update couldn't be read.",
         "thatUpdateIsntThereAny": "That update isn't there any more.",
-        "theresNoPrefabMapIn": "There's no prefab (.map) in it the editor can use{{reason}}.",
         "yourPrefabLibraryIsFull": "Your prefab library is full (2000). Delete some first."
       },
       "selection": {
@@ -971,7 +1075,11 @@
       "thatsTooManyFacesAt": "That's too many faces at once.",
       "theBoxIsTooThin": "The box is too thin: drag out a bigger one.",
       "theClipboardDoesntHoldMap": "The clipboard doesn't hold map pieces. Copy some brushes or entities first.",
-      "theIsOutOfRange": "The {{what}} is out of range."
+      "theIsOutOfRange": "The {{what}} is out of range.",
+      "workspace": {
+        "replacedPlaces_one": "Replaced {{count}} place.",
+        "replacedPlaces_other": "Replaced {{count}} places."
+      }
     },
     "health": {
       "aSimulationIsAlreadyRunning": "A simulation is already running. Wait for it, or stop it first.",
@@ -981,8 +1089,10 @@
       "couldntMakeTheHiddenServers": "Couldn't make the hidden server's folders ({{reason}}).",
       "couldntMakeTheHiddenServers2": "Couldn't make the hidden server's maps folder ({{reason}}).",
       "couldntSaveTheReport": "Couldn't save the report ({{reason}}).",
-      "couldntWriteTheHiddenServers": "Couldn't write the hidden server's {{value}} ({{reason}}).",
+      "couldntWriteTheHiddenServers": "Couldn't write the hidden server's {{file}} ({{reason}}).",
       "lonerStrikesOwnFilesCouldnt": "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.",
+      "recorderNoReason": "The recorder couldn't be built: the compiler gave no reason.",
+      "recorderNotBuilt": "The recorder couldn't be built: {{errors}}",
       "thatIsntAReport": "That isn't a report.",
       "thatReportCouldntBeRead": "That report couldn't be read.",
       "thatReportIsntHereAny": "That report isn't here any more.",
@@ -990,7 +1100,6 @@
       "theHiddenServersSetupWas": "The hidden server's setup was replaced by another setup job. Try again.",
       "theMapCouldntBeCopied": "The map couldn't be copied ({{reason}}).",
       "theMapsNavCouldntBe": "The map's nav couldn't be copied ({{reason}}).",
-      "theRecorderCouldntBeBuilt": "The recorder couldn't be built: {{errors}}",
       "theresNoSimulationRunning": "There's no simulation running."
     },
     "hints": {
@@ -998,6 +1107,8 @@
       "couldntMakeTheMapsFolder": "Couldn't make the maps folder ({{reason}}).",
       "couldntRemoveTheHintsFile": "Couldn't remove the hints file ({{reason}}).",
       "couldntSaveTheHints": "Couldn't save the hints ({{reason}}).",
+      "savedHints_one": "Saved {{count}} hint for {{name}}.",
+      "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",
       "thatIsntALonerStrike": "That isn't a Loner-Strike hints file."
     },
@@ -1017,7 +1128,7 @@
     },
     "navfix": {
       "anOldFileInThe": "An old file in the hidden server's folder couldn't be cleared.",
-      "areasAndArentLinked": "Areas {{value}} and {{value2}} aren't linked.",
+      "areasAndArentLinked": "Areas {{first}} and {{second}} aren't linked.",
       "pickTheAreasFirst": "Pick the areas first.",
       "pickTheAreasToDelete": "Pick the areas to delete first.",
       "pickTwoDifferentAreasTo": "Pick two different areas to link.",
@@ -1071,16 +1182,22 @@
     "plugins": {
       "amxModXIsntInstalled": "AMX Mod X isn't installed in your game yet. Install the basics first.",
       "amxModXIsntInstalled2": "AMX Mod X isn't installed in your game yet. Install the basics (Mods page) first.",
-      "couldntAdd": "Couldn't add {{to}} ({{reason}}).",
+      "compiledWarnings_one": "Compiled, with {{count}} warning.",
+      "compiledWarnings_other": "Compiled, with {{count}} warnings.",
+      "compilerStopped": "The compiler stopped part way through. Try again.",
+      "compilerStoppedCrossover": "The compiler stopped part way through (this happens now and then under CrossOver). Try again.",
+      "couldntAdd": "Couldn't add {{file}} ({{reason}}).",
       "couldntMakeMyPlugins": "Couldn't make My plugins ({{reason}}).",
       "couldntMakeTheBuildFolder": "Couldn't make the build folder ({{reason}}).",
       "couldntMakeTheFolder": "Couldn't make the folder ({{reason}}).",
-      "couldntRead": "Couldn't read {{value}} ({{reason}}).",
+      "couldntRead": "Couldn't read {{path}} ({{reason}}).",
       "couldntReadTheCompiledPlugin": "Couldn't read the compiled plugin ({{reason}}).",
       "couldntRemoveTheOldName": "Couldn't remove the old name ({{reason}}).",
       "couldntSaveItThere": "Couldn't save it there ({{reason}}).",
       "couldntSaveThere": "Couldn't save {{inc}} there ({{reason}}).",
       "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications, so plugins can't be compiled on this Mac.",
+      "didnTCompileErrorsFix_one": "It didn't compile: {{count}} error to fix.",
+      "didnTCompileErrorsFix_other": "It didn't compile: {{count}} errors to fix.",
       "keepTheSameEndingSma": "Keep the same ending (.sma or .inc).",
       "onlyFilesInMyPlugins": "Only files in My plugins can be deleted here.",
       "onlyFilesInMyPlugins2": "Only files in My plugins can be renamed here.",
@@ -1093,13 +1210,12 @@
       "thatIsntAPluginSource": "That isn't a plugin source file.",
       "thatPluginIsntOneYoure": "That plugin isn't one you're trying.",
       "thatsTooBigToSave": "That's too big to save (over 2 MB).",
-      "theCompilerStoppedPartWay": "The compiler stopped part way through{{detail}}. Try again.",
       "thePluginStudioOnlyTries": "The Plugin Studio only tries plugins in your own game on this computer.",
       "theSaveDialogIsntAvailable": "The save dialog isn't available.",
       "theresAlreadyAFileCalled": "There's already a file called {{name}}. Pick another name.",
-      "theresAlreadyAFileCalled2": "There's already a file called {{to}} in My plugins.",
-      "theresAlreadyAFileCalled3": "There's already a file called {{to}}. Pick another name.",
-      "yourGameAlreadyHasA": "Your game already has a plugin called {{stem}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.",
+      "theresAlreadyAFileCalled2": "There's already a file called {{file}} in My plugins.",
+      "theresAlreadyAFileCalled3": "There's already a file called {{file}}. Pick another name.",
+      "yourGameAlreadyHasA": "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.",
       "yourGameHasNoAmx": "Your game has no AMX Mod X compiler yet. Install the basics (Mods page) first."
     },
     "replay": {
@@ -1125,13 +1241,13 @@
       "thatDesignIsntThereAny": "That design isn't there any more.",
       "thatDesignIsntThereAny2": "That design isn't there any more. Save it as a new one.",
       "thatDesignsFileIsDamaged": "That design's file is damaged.",
-      "thatPictureIsTooBig": "That picture is too big ({{size}} MB). Pick one under {{value}} MB.",
+      "thatPictureIsTooBig": "That picture is too big ({{size}} MB). Pick one under {{maxMb}} MB.",
       "theDrawnSprayIsToo": "The drawn spray is too big.",
       "theDrawnSprayWasDamaged": "The drawn spray was damaged.",
       "theresNoEarlierSprayKept": "There's no earlier spray kept for {{label}}.",
       "thisDesignIsTooBig": "This design is too big to save ({{body}} MB). Use smaller pictures.",
       "yourPreviousSprayIsBack": "Your previous spray is back in {{label}}.",
-      "yourSavedDesignsTakeUp": "Your saved designs take up {{value}} MB, the most kept. Delete some first."
+      "yourSavedDesignsTakeUp": "Your saved designs take up {{maxMb}} MB, the most kept. Delete some first."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Couldn't read that font.",
@@ -1153,6 +1269,10 @@
         "textUpToLettersDigits": "Text: up to 60 letters, digits, spaces and plain punctuation.",
         "thatIsntANumberUp": "That isn't a number (up to 100000).",
         "yesOrNoOnly": "Yes or no only."
+      },
+      "graph": {
+        "timelineRunsUpUpdatesSecond_one": "This Timeline runs {{rate}}: up to {{updates}} updates a second, each running {{count}} node. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone.",
+        "timelineRunsUpUpdatesSecond_other": "This Timeline runs {{rate}}: up to {{updates}} updates a second, each running {{count}} nodes. Raise its Tick (0.2 s still looks smooth), keep Update short, or play one Timeline for everyone."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Couldn't keep the version history ({{reason}})."
@@ -1176,6 +1296,8 @@
         "theDataTablesHaveCells": "The data tables have {{cells}} cells together; the most a mode can hold is {{max}}. Split the data, or keep fewer rows."
       },
       "testrun": {
+        "runTimeErrorsMode_one": "{{count}} run-time error in the mode.",
+        "runTimeErrorsMode_other": "{{count}} run-time errors in the mode.",
         "theHiddenServerDidntCome": "The hidden server didn't come up in time."
       }
     },
@@ -1184,7 +1306,7 @@
       "thatIsntAWaypointFile": "That isn't a waypoint file this reads (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).",
       "thatWaypointFileHasNo": "That waypoint file has no waypoints, or is damaged.",
       "thatWaypointFileIsCut": "That waypoint file is cut short.",
-      "thatWaypointFileIsVersion": "That waypoint file is version {{ver}}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127).",
+      "thatWaypointFileIsVersion": "That waypoint file is version {{version}}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127).",
       "thatYapbFileIsntA": "That YaPB file isn't a graph (it may be a practice or vis file).",
       "theEBotWaypointFile": "The E-Bot waypoint file is cut short or damaged.",
       "theWaypointFileIsCut": "The waypoint file is cut short.",
@@ -1195,26 +1317,28 @@
     "couldntDeleteTheModelsStop": "Couldn't delete the models ({{reason}}). Stop any server using voice and try again.",
     "couldntMakeAFolderFor": "Couldn't make a folder for the models ({{reason}}). Check there's free disk space and try again.",
     "couldntSave": "Couldn't save {{what}} ({{reason}}).",
-    "couldntVoiceOnTheServer": "Couldn't {{off}} voice on the server ({{last}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "installBotVoiceCommandsFirst": "Install bot voice commands first, from this tab.",
     "itsBeingInstalledAlready": "It's being installed already.",
     "portOnThisComputerIs": "Port {{port}} on this computer is in use by another program, so voice couldn't start.",
+    "setUpFailed": "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "somethingWentWrongInstallingIt": "Something went wrong installing it. Try again.",
     "theAppsCopyOfThe": "The app's copy of the voice program doesn't match its checksum. Reinstalling the app should fix it.",
     "theServerDidntComeUp": "The server didn't come up, so voice wasn't started.",
-    "theVoiceProgramDidntArrive": "The voice program didn't arrive whole on the server ({{output}}). Try again.",
+    "theVoiceProgramDidntArrive": "The voice program didn't arrive whole on the server ({{details}}). Try again.",
+    "turnOffFailed": "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "voiceDidntStartTryTurning": "Voice didn't start ({{reason}}). Try turning it off and on again, or Remove and install it again.",
     "voiceOnALinuxServer": "Voice on a Linux server is set up from its page."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Couldn't save the Discord link ({{reason}}).",
     "couldntSaveTheToken": "Couldn't save the token ({{reason}}).",
-    "couldntSetUpTheStatus": "Couldn't set up the status page on the server{{detail}}.",
     "couldntTurnTheStatusPage": "Couldn't turn the status page off on the server.",
     "discordAnsweredHttpDiscordMay": "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes",
     "discordSaysThisWebhookWas": "Discord says this webhook was deleted. Make a new one and paste it here",
     "enterAtMostSites": "Enter at most {{max}} sites.",
     "fastDownloadsNeedAnAddress": "Fast downloads need an address, like files.example.com. Players' games download from it.",
+    "setUpFailed": "Couldn't set up the status page on the server.",
+    "setUpFailedWhy": "Couldn't set up the status page on the server ({{reason}}).",
     "showingTheStatusOnYour": "Showing the status on your website needs an address, like status.example.com.",
     "thatDoesntLookLikeA": "That doesn't look like a tunnel token. Copy it from the tunnel's Install connector page in Cloudflare: the long text after cloudflared service install.",
     "theVisitCounterCountsVisits": "The visit counter counts visits to your website. Enter your site under Sites that may show it, like https://example.com.",

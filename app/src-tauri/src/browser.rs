@@ -427,7 +427,7 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
         let install = crate::servers::client(&st).ok_or("Couldn't find the game to join with.")?;
         let game = if req.game == "czero" { "czero" } else { "cstrike" };
         if !install.games.iter().any(|g| g == game) {
-            return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{detail}}, which isn't installed here.").arg("detail", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
+            return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{game}}, which isn't installed here.").arg("game", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
         }
         remember(&address);
         if crate::sys::game_running() {

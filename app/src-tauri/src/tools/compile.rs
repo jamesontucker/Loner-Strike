@@ -456,7 +456,7 @@ fn linux_glibc_ok() -> Result<(), String> {
     if glibc_at_least(&v, 2, 29) {
         Ok(())
     } else {
-        Err(crate::i18n::Msg::new("tools.compile.theMapCompilerNeedsA", "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{value}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.").arg("value", &v).en())
+        Err(crate::i18n::Msg::new("tools.compile.theMapCompilerNeedsA", "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.").arg("version", &v).en())
     }
 }
 

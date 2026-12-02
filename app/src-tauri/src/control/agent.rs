@@ -231,7 +231,7 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
         }
     })?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntSetUpSharedControl", "Couldn't set up shared control on the server ({{last}}).").arg("last", &last).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntSetUpSharedControl", "Couldn't set up shared control on the server ({{reason}}).").arg("reason", &last).en());
     }
     Ok(())
 }
@@ -257,7 +257,7 @@ fn send_program(r: &RemoteInfo, sha: &str, bytes: &[u8]) -> Result<(), String> {
 fn write_config(r: &RemoteInfo, e: &Entry) -> Result<(), String> {
     let (code, out) = remote::exec(r, &format!("install -d -m 700 \"$HOME/loner-strike/control\" \"$HOME/{}\"", data_dir(&e.id)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntMakeSharedControlsFolder", "Couldn't make shared control's folder on the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntMakeSharedControlsFolder", "Couldn't make shared control's folder on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     let text = serde_json::to_string_pretty(&config(e)).unwrap_or_default();
     // beside it, then renamed over it: the service never reads half a file
@@ -265,7 +265,7 @@ fn write_config(r: &RemoteInfo, e: &Entry) -> Result<(), String> {
     remote::write_file(r, &format!("{file}.new"), text.as_bytes())?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && mv -f {} {}", shell_quote(&format!("{file}.new")), shell_quote(&file)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntSaveSharedControlsSettings", "Couldn't save shared control's settings on the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntSaveSharedControlsSettings", "Couldn't save shared control's settings on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -303,13 +303,13 @@ pub fn put_roles_token(e: &Entry, token: &str) -> Result<(), String> {
     }
     let (code, out) = remote::exec(r, &format!("install -d -m 700 \"$HOME/loner-strike/control\" \"$HOME/{}\"", data_dir(&e.id)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntMakeSharedControlsFolder", "Couldn't make shared control's folder on the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntMakeSharedControlsFolder", "Couldn't make shared control's folder on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     let file = format!("{}/roles-token", data_dir(&e.id));
     remote::write_file(r, &format!("{file}.new"), token.as_bytes())?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && chmod 600 {n} && mv -f {n} {f}", n = shell_quote(&format!("{file}.new")), f = shell_quote(&file)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntSaveTheClaimOn", "Couldn't save the claim on the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntSaveTheClaimOn", "Couldn't save the claim on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -319,7 +319,7 @@ pub fn forget_roles_token(e: &Entry) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or("That server isn't on a Linux machine.")?;
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && rm -f {}", shell_quote(&format!("{}/roles-token", data_dir(&e.id)))))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("control.agent.couldntRemoveTheClaimOn", "Couldn't remove the claim on the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("control.agent.couldntRemoveTheClaimOn", "Couldn't remove the claim on the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }

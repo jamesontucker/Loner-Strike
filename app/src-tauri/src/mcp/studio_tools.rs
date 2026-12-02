@@ -920,7 +920,7 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             let m = map_arg(a)?;
             let changes = a["changes"].as_array().filter(|c| !c.is_empty()).ok_or_else(|| err("changes is a list of {id, place}."))?.clone();
             let now = get(ctx, &format!("/api/tools/callouts/{m}")).await?;
-            ask(ctx, format!("An AI agent wants to write {} place name{} into {m}'s nav (the bots' map). The old nav is kept in History. Allow it?", changes.len(), if changes.len() == 1 { "" } else { "s" })).await?;
+            ask(ctx, crate::i18n::Msg::plural("mcp.studio_tools.aiAgentWantsWritePlace", "An AI agent wants to write {{count}} place name into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?", "An AI agent wants to write {{count}} place names into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?").count(changes.len()).arg("map", &m).en()).await?;
             post(ctx, &format!("/api/tools/callouts/{m}"), json!({"stamp": now["stamp"], "changes": changes})).await
         }
         .await,

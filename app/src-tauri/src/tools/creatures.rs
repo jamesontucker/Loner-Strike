@@ -1394,7 +1394,7 @@ pub fn write(old: &str, types: &[Creature]) -> Result<String, String> {
             Some(r) if r.t.fingerprint() == t.fingerprint() => {}
             Some(r) => {
                 let k = KEYS.iter().find(|k| r.t.get(k) != t.get(k)).copied().unwrap_or("?");
-                return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldComeOut", "Not saved: {{name}} would come out different in the game ({{value}}: {{value2}} instead of {{value3}}). The file may have something the Studio doesn't understand there.").arg("name", &t.name).arg("value", &k).arg("value2", &(r.t.get(k))).arg("value3", &(t.get(k))).en());
+                return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldComeOut", "Not saved: {{name}} would come out different in the game ({{setting}}: {{got}} instead of {{wanted}}). The file may have something the Studio doesn't understand there.").arg("name", &t.name).arg("setting", &k).arg("got", &(r.t.get(k))).arg("wanted", &(t.get(k))).en());
             }
             None => return Err(crate::i18n::Msg::new("tools.creatures.notSavedWouldntBeIn", "Not saved: {{name}} wouldn't be in the game (too many types?).").arg("name", &t.name).en()),
         }
@@ -2052,7 +2052,7 @@ fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
-        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{value}}: {{reason}}").arg("value", &p.display()).arg("reason", &e).en()),
+        Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
 

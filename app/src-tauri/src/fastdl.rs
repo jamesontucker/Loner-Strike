@@ -557,7 +557,7 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
     let (files, needs_cz) = collect_all(g, game)?;
     let dir = stage_dir(id);
     let out = dir.join("files");
-    std::fs::create_dir_all(&out).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMake", "Couldn't make {{output}} ({{reason}}).").arg("output", &out.display()).arg("reason", &e).en())?;
+    std::fs::create_dir_all(&out).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMake", "Couldn't make {{path}} ({{reason}}).").arg("path", &out.display()).arg("reason", &e).en())?;
     let before: BTreeMap<String, String> = read_manifest(&dir.join("manifest.json")).map(|m| m.files.into_iter().map(|f| (f.path, f.sha256)).collect()).unwrap_or_default();
     let (mut copied, mut bytes) = (0usize, 0u64);
     for f in &files {
@@ -584,9 +584,9 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
             return Err(format!("{} changed while it was being copied. Try again.", f.path));
         }
         if let Some(d) = dst.parent() {
-            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeAFolderFor", "Couldn't make a folder for {{value}} ({{reason}}).").arg("value", &f.path).arg("reason", &e).en())?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeAFolderFor", "Couldn't make a folder for {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;
         }
-        std::fs::write(&dst, &data).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{value}} ({{reason}}).").arg("value", &f.path).arg("reason", &e).en())?;
+        std::fs::write(&dst, &data).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;
         copied += 1;
     }
     // files the server doesn't have any more leave the folder (the script deletes them from

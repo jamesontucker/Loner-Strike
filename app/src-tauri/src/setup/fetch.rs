@@ -172,10 +172,10 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
                 last_shown = got;
                 let mb = |b: u64| b as f64 / 1_048_576.0;
                 if size > 0 {
-                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingOfMb", "Downloading {{what}} ({{got}} of {{size}} MB)").arg("what", &what).arg("got", format!("{:.1}", mb(got))).arg("size", format!("{:.1}", mb(size))).en());
+                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingOfMb", "Downloading {{what}} ({{done}} of {{size}} MB)").arg("what", &what).arg("done", format!("{:.1}", mb(got))).arg("size", format!("{:.1}", mb(size))).en());
                     p.fraction(got as f64 / size as f64);
                 } else {
-                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingMb", "Downloading {{what}} ({{got}} MB)").arg("what", &what).arg("got", format!("{:.1}", mb(got))).en());
+                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingMb", "Downloading {{what}} ({{done}} MB)").arg("what", &what).arg("done", format!("{:.1}", mb(got))).en());
                 }
             }
         };

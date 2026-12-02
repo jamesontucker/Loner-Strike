@@ -638,18 +638,18 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
             }
         }
         if dir.join(&to).exists() || plan.iter().any(|(_, n)| n.eq_ignore_ascii_case(&to)) {
-            return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled2", "There's already a file called {{to}} in My plugins.").arg("to", &to).en());
+            return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled2", "There's already a file called {{file}} in My plugins.").arg("file", &to).en());
         }
         plan.push((p.clone(), to));
     }
     std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntMakeMyPlugins", "Couldn't make My plugins ({{reason}}).").arg("reason", &e).en())?;
     let mut done = Vec::new();
     for (p, to) in &plan {
-        let b = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntRead", "Couldn't read {{value}} ({{reason}}).").arg("value", &p.display()).arg("reason", &e).en())?;
+        let b = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &p.display()).arg("reason", &e).en())?;
         let dest = dir.join(to);
         // (create_new: a file that turned up meanwhile is never overwritten)
-        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&dest).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{to}} ({{reason}}).").arg("to", &to).arg("reason", &e).en())?;
-        std::io::Write::write_all(&mut f, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{to}} ({{reason}}).").arg("to", &to).arg("reason", &e).en())?;
+        let mut f = std::fs::OpenOptions::new().write(true).create_new(true).open(&dest).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{file}} ({{reason}}).").arg("file", &to).arg("reason", &e).en())?;
+        std::io::Write::write_all(&mut f, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntAdd", "Couldn't add {{file}} ({{reason}}).").arg("file", &to).arg("reason", &e).en())?;
         done.push(to.clone());
     }
     let first = done.iter().find(|n| n.to_ascii_lowercase().ends_with(".sma")).or(done.first()).cloned();
@@ -708,7 +708,7 @@ pub fn rename(g: &Game, f: Folder, from: &str, to: &str) -> Result<Value, String
         return Err(crate::i18n::Msg::new("tools.plugins.keepTheSameEndingSma", "Keep the same ending (.sma or .inc).").en().into());
     }
     if dest.exists() && !from.eq_ignore_ascii_case(to) {
-        return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled3", "There's already a file called {{to}}. Pick another name.").arg("to", &to).en());
+        return Err(crate::i18n::Msg::new("tools.plugins.theresAlreadyAFileCalled3", "There's already a file called {{file}}. Pick another name.").arg("file", &to).en());
     }
     keep_mine(g);
     let bytes = crate::caps::read_file(&src, "file", MAX_SOURCE as u64 * 4)?; // [Caps]
@@ -808,9 +808,9 @@ impl Compiled {
         let warnings = self.diagnostics.len() - errors;
         let size = std::fs::metadata(&self.amxx).map(|m| m.len()).unwrap_or(0);
         let message = if self.ok {
-            if warnings == 0 { "Compiled with no problems.".to_string() } else { format!("Compiled, with {warnings} warning{}.", if warnings == 1 { "" } else { "s" }) }
+            if warnings == 0 { "Compiled with no problems.".to_string() } else { crate::i18n::Msg::plural("tools.plugins.compiledWarnings", "Compiled, with {{count}} warning.", "Compiled, with {{count}} warnings.").count(warnings).en() }
         } else if errors > 0 {
-            format!("It didn't compile: {errors} error{} to fix.", if errors == 1 { "" } else { "s" })
+            crate::i18n::Msg::plural("tools.plugins.didnTCompileErrorsFix", "It didn't compile: {{count}} error to fix.", "It didn't compile: {{count}} errors to fix.").count(errors).en()
         } else {
             format!("It didn't compile. {}", diag::summary(&self.output))
         };
@@ -847,7 +847,11 @@ pub fn run_compiler(exe: &Path, install: &crate::steam::Install, src: &Path, out
     }
     if crashed(&Some(output.clone())) {
         crate::diagnostics::log_error("plugin studio: compile", &output);
-        return Err(crate::i18n::Msg::new("tools.plugins.theCompilerStoppedPartWay", "The compiler stopped part way through{{detail}}. Try again.").arg("detail", &(if install.kind == "crossover" { " (this happens now and then under CrossOver)" } else { "" })).en());
+        return Err(if install.kind == "crossover" {
+            crate::i18n::Msg::new("tools.plugins.compilerStoppedCrossover", "The compiler stopped part way through (this happens now and then under CrossOver). Try again.").en()
+        } else {
+            crate::i18n::Msg::new("tools.plugins.compilerStopped", "The compiler stopped part way through. Try again.").en()
+        });
     }
     let name = src.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let diagnostics = diag::parse(&output, &name);
@@ -965,7 +969,7 @@ pub fn trial_allowed(g: &Game, stem: &str) -> Result<(), String> {
         return Err(format!("{stem} is {whose}, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."));
     }
     if dest.exists() && !trying(g).iter().any(|n| n.eq_ignore_ascii_case(stem)) {
-        return Err(crate::i18n::Msg::new("tools.plugins.yourGameAlreadyHasA", "Your game already has a plugin called {{stem}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("stem", &stem).en());
+        return Err(crate::i18n::Msg::new("tools.plugins.yourGameAlreadyHasA", "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("name", &stem).en());
     }
     Ok(())
 }

@@ -368,8 +368,10 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
         }
     }
     if got.prefabs.is_empty() && got.waiting.is_empty() {
-        let why = got.skipped.first().cloned().map(|s| format!(" ({s})")).unwrap_or_default();
-        return Err(crate::i18n::Msg::new("tools.editor.prefabs.theresNoPrefabMapIn", "There's no prefab (.map) in it the editor can use{{reason}}.").arg("reason", &why).en());
+        return Err(match got.skipped.first() {
+            Some(why) => crate::i18n::Msg::new("tools.editor.prefabs.noneUsableWhy", "There's no prefab (.map) in it the editor can use ({{reason}}).").arg("reason", why).en(),
+            None => crate::i18n::Msg::new("tools.editor.prefabs.noneUsable", "There's no prefab (.map) in it the editor can use.").en(),
+        });
     }
     Ok(got)
 }

@@ -437,7 +437,7 @@ pub fn import(name: &str, b: &[u8]) -> Result<Imported, String> {
         } else if (5..=7).contains(&ver) {
             (if ebot { Flavor::Ebot } else { Flavor::Podbot }, if ebot { "E-Bot waypoints" } else { "PODBot / SyPB waypoints" }, ver, author, map, read_pod_nodes(body, n, ver)?)
         } else {
-            return Err(crate::i18n::Msg::new("tools.waypoints.thatWaypointFileIsVersion", "That waypoint file is version {{ver}}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127).").arg("ver", &ver).en());
+            return Err(crate::i18n::Msg::new("tools.waypoints.thatWaypointFileIsVersion", "That waypoint file is version {{version}}, which this doesn't read (PODBot/SyPB 5-7, E-Bot 125-127).").arg("version", &ver).en());
         }
     } else {
         return Err(crate::i18n::Msg::new("tools.waypoints.thatIsntAWaypointFile", "That isn't a waypoint file this reads (YaPB .graph, PODBot / SyPB .pwf, E-Bot .ewp).").en().into());

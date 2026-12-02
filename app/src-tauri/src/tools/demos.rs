@@ -585,11 +585,11 @@ fn rename(places: &[Place], at: &str, name: &str, to: &str) -> Result<Value, Str
     let dest = path.with_file_name(&to);
     // a different file of that name (not just this one in other letter case)
     if dest.exists() && !to.eq_ignore_ascii_case(name) {
-        return Err(crate::i18n::Msg::new("tools.demos.theresAlreadyADemoCalled", "There's already a demo called {{to}}.").arg("to", &to).en());
+        return Err(crate::i18n::Msg::new("tools.demos.theresAlreadyADemoCalled", "There's already a demo called {{name}}.").arg("name", &to).en());
     }
     crate::safety::before("Demos", &format!("Renamed {name} to {to}"), &path);
     std::fs::rename(&path, &dest).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntRenameIt", "Couldn't rename it ({{reason}}).").arg("reason", &e).en())?;
-    Ok(json!({"ok": true, "name": to, "message": crate::i18n::Msg::new("tools.demos.renamedTo", "Renamed to {{to}}.").arg("to", &to).en()}))
+    Ok(json!({"ok": true, "name": to, "message": crate::i18n::Msg::new("tools.demos.renamedTo", "Renamed to {{name}}.").arg("name", &to).en()}))
 }
 
 fn delete(places: &[Place], at: &str, name: &str) -> Result<Value, String> {
@@ -628,7 +628,7 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
             return Err(format!("{CUT_SHORT} The game can't play it."));
         }
         if !h.map.is_empty() && crate::maps::safe_arg(&h.map) && super::mapinfo::locate(game, &h.map).is_none() {
-            return Err(crate::i18n::Msg::new("tools.demos.thisDemoWasRecordedOn", "This demo was recorded on {{value}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("value", &h.map).en());
+            return Err(crate::i18n::Msg::new("tools.demos.thisDemoWasRecordedOn", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &h.map).en());
         }
     }
     // a server's demo goes into the player's game folder first (the game plays from there)
@@ -659,7 +659,7 @@ fn play(places: &[Place], game: &crate::game::Game, at: &str, name: &str) -> Res
             return Ok(json!({"ok": true, "copied": copied, "message": crate::i18n::Msg::new("tools.demos.switchedTheGameToYour", "Switched the game to your demo.").en()}));
         }
         return Ok(json!({"ok": false, "gameOpen": true, "copied": copied, "command": hint,
-            "message": crate::i18n::Msg::new("tools.demos.theGameIsOpenAlready", "The game is open already. Open its console (the ~ key) and type: {{hint}}").arg("hint", &hint).en()}));
+            "message": crate::i18n::Msg::new("tools.demos.theGameIsOpenAlready", "The game is open already. Open its console (the ~ key) and type: {{command}}").arg("command", &hint).en()}));
     }
     // started through a cfg, so names with - survive (see playable_name); -novid so the intro
     // video doesn't run over the demo

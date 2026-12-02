@@ -224,7 +224,7 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
                 last = format!("Couldn't reach the owner's Loner-Strike at {a}. It has to be open, and reachable from here.");
                 continue;
             }
-            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAt", "The owner's Loner-Strike at {{value}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("value", &a).en()),
+            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAt", "The owner's Loner-Strike at {{address}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("address", &a).en()),
         };
         if let Some(e) = v["error"].as_str() {
             return Err(e.to_string());

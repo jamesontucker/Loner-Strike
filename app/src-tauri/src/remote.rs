@@ -1366,7 +1366,7 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
     // on the quick connection: Start and Stop don't wait for an upload to finish
     let (code, out) = exec_quick_for(r, &format!("sudo systemctl {action} {}", unit(id)), 90)?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.theServerDidnt", "The server didn't {{action}} ({{output}}).").arg("action", &action).arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.theServerDidnt", "The server didn't {{action}} ({{details}}).").arg("action", &action).arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -1395,7 +1395,7 @@ pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
         ),
     )?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntRemoveItFromThe", "Couldn't remove it from the server ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.couldntRemoveItFromThe", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }
@@ -1558,7 +1558,7 @@ pub fn cat_files(r: &RemoteInfo, dir: &str, rels: &[&str]) -> Result<Vec<Option<
     );
     let (code, out) = exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.couldntReadTheServersFiles", "Couldn't read the server's files ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(split_cat(&out, rels.len()))
 }
@@ -1597,7 +1597,7 @@ pub fn put_game_file(g: &crate::game::Game, rel: &str, data: &[u8]) -> Result<()
         if let Some((parent, _)) = path.rsplit_once('/') {
             let (code, out) = exec_quick(r, &format!("mkdir -p {}", shell_quote(parent)))?;
             if code != 0 {
-                return Err(crate::i18n::Msg::new("remote.couldntMakeTheServersFolder", "Couldn't make the server's folder for {{path}} ({{output}}).").arg("path", &rel).arg("output", &out.trim()).en());
+                return Err(crate::i18n::Msg::new("remote.couldntMakeTheServersFolder", "Couldn't make the server's folder for {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
             }
         }
         write_file(r, &path, data)?;
@@ -1621,7 +1621,7 @@ pub fn take_log(g: &crate::game::Game, rel: &str) -> Result<(), String> {
     let cmd = format!("cd {} 2>/dev/null || exit 0; [ -e {t} ] || mv {f} {t} 2>/dev/null || exit 0; cat {t} && rm -f {t}", shell_quote(dir));
     let (code, out) = exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{output}}).").arg("path", &rel).arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.couldntReadTheServers", "Couldn't read the server's {{path}} ({{details}}).").arg("path", &rel).arg("details", &out.trim()).en());
     }
     if out.is_empty() {
         return Ok(());
@@ -1652,7 +1652,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
         write_file(r, &format!("{keep}.new"), HAM_LINUX)?;
         let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {keep}.new {keep}"))?;
         if code != 0 {
-            return Err(crate::i18n::Msg::new("remote.couldntKeepACopyOf", "Couldn't keep a copy of the fixed Ham Sandwich ({{output}}).").arg("output", &out.trim()).en());
+            return Err(crate::i18n::Msg::new("remote.couldntKeepACopyOf", "Couldn't keep a copy of the fixed Ham Sandwich ({{details}}).").arg("details", &out.trim()).en());
         }
     }
     let rel = format!("{}/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so", server_dir(id));
@@ -1666,7 +1666,7 @@ pub fn ensure_ham(r: &RemoteInfo, id: &str, game: &str) -> Result<bool, String> 
     write_file(r, &new, HAM_LINUX)?;
     let (code, out) = exec_quick(r, &format!("cd \"$HOME\" && mv -f {} {q}", shell_quote(&new)))?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.couldntPutTheFixedHam", "Couldn't put the fixed Ham Sandwich in place ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.couldntPutTheFixedHam", "Couldn't put the fixed Ham Sandwich in place ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(true)
 }
@@ -1718,7 +1718,7 @@ pub fn logs_now(r: &RemoteInfo, id: &str, game: &str) -> Result<(), String> {
     // (as the servers' own user, the one the app logs in as: never root)
     let (code, out) = exec(r, "/usr/local/sbin/lonerstrike-logs")?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.theLogUpkeepDidntRun", "The log upkeep didn't run ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("remote.theLogUpkeepDidntRun", "The log upkeep didn't run ({{details}}).").arg("details", &out.trim()).en());
     }
     Ok(())
 }

@@ -436,7 +436,7 @@ pub fn write_rotation(path: &Path, data: &Path, maps: &[String], main: bool) -> 
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    std::fs::write(path, text).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{value}} ({{reason}}).").arg("value", &path.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
+    std::fs::write(path, text).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{file}} ({{reason}}).").arg("file", &path.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
 }
 
 /// A rotation file's new text: one map a line, in the line endings the old one had. For the

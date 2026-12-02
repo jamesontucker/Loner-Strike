@@ -268,14 +268,13 @@ pub fn extract(archive: &Path, dest: &Path, budget: u64) -> Result<(), String> {
     let why = why_src.trim().lines().last().unwrap_or("unknown error").to_string();
     let why = if why.is_empty() { "unknown error".to_string() } else { why };
     // the Mac and Windows builds bring their own 7-Zip; a dev build may not have one
-    let hint = if unar.is_none() && sz.is_none() && cfg!(target_os = "macos") {
-        " Installing 7-Zip (brew install sevenzip) lets Loner-Strike open it."
+    Err(if unar.is_none() && sz.is_none() && cfg!(target_os = "macos") {
+        crate::i18n::Msg::new("archive.unpackFailedMac", "Couldn't fully unpack the download ({{reason}}). Installing 7-Zip (brew install sevenzip) lets Loner-Strike open it.").arg("reason", &why).en()
     } else if unar.is_none() && cfg!(target_os = "linux") {
-        " Installing unar or 7zip (7zz) from your system's packages lets Loner-Strike open it."
+        crate::i18n::Msg::new("archive.unpackFailedLinux", "Couldn't fully unpack the download ({{reason}}). Installing unar or 7zip (7zz) from your system's packages lets Loner-Strike open it.").arg("reason", &why).en()
     } else {
-        ""
-    };
-    Err(crate::i18n::Msg::new("archive.couldntFullyUnpackTheDownload", "Couldn't fully unpack the download ({{reason}}).{{hint}}").arg("reason", &why).arg("hint", &hint).en())
+        crate::i18n::Msg::new("archive.unpackFailed", "Couldn't fully unpack the download ({{reason}}).").arg("reason", &why).en()
+    })
 }
 
 /// (total size, has links, readable) from `tar -tvf` output. Anything we can't
@@ -704,18 +703,18 @@ fn extract_zip_with(archive: &Path, dest: &Path, budget: u64, strict_always: boo
             _ => false,
         });
         if let Some(why) = name_check(stored, renamed, m.name_raw(), &m.name().map(|n| n.to_string()).unwrap_or_default()) {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile2", "This download has a file whose name doesn't add up ({{shown}}: {{reason}}), so it wasn't installed.").arg("shown", &shown).arg("reason", &why).en());
+            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile2", "This download has a file whose name doesn't add up ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
         }
         let Some(rel) = m.enclosed_name() else {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{shown}}), so it wasn't installed.").arg("shown", &shown).en());
+            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
         };
         let target = dest.join(&rel);
         if !target.starts_with(dest) || target == dest {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{shown}}), so it wasn't installed.").arg("shown", &shown).en());
+            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile3", "This download has a file that points outside it ({{file}}), so it wasn't installed.").arg("file", &shown).en());
         }
         let rel_s = rel.to_string_lossy().replace('\\', "/");
         if let Some(why) = rel_s.split('/').find_map(alias_part) {
-            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile4", "This download has a file named so it could land somewhere else ({{shown}}: {{reason}}), so it wasn't installed.").arg("shown", &shown).arg("reason", &why).en());
+            return Err(crate::i18n::Msg::new("archive.thisDownloadHasAFile4", "This download has a file named so it could land somewhere else ({{file}}: {{reason}}), so it wasn't installed.").arg("file", &shown).arg("reason", &why).en());
         }
         if !seen.insert(rel_s.to_lowercase()) {
             return Err(crate::i18n::Msg::new("archive.thisDownloadHasTwoFiles2", "This download has two files that unpack as {{path}}, so it wasn't installed.").arg("path", &rel_s.to_lowercase()).en());
@@ -724,7 +723,7 @@ fn extract_zip_with(archive: &Path, dest: &Path, budget: u64, strict_always: boo
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
         // (each file new: nothing can write over one unpacked before it, or one already there)
-        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.thisDownloadHasTwoFiles3", "This download has two files that unpack as {{shown}}, so it wasn't installed.").arg("shown", &shown).en())?;
+        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.thisDownloadHasTwoFiles3", "This download has two files that unpack as {{file}}, so it wasn't installed.").arg("file", &shown).en())?;
         loop {
             let n = match m.read(&mut buf) {
                 Ok(0) => break,

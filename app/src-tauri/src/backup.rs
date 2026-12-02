@@ -1441,7 +1441,7 @@ fn write_stream(src: &mut dyn Read, dest: &Path, size: u64) -> Result<u64, Strin
         return Err(DAMAGED.into());
     }
     if let Some(d) = dest.parent() {
-        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("backup.couldntMake", "Couldn't make {{value}} ({{reason}}).").arg("value", &d.display()).arg("reason", &e).en())?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("backup.couldntMake", "Couldn't make {{path}} ({{reason}}).").arg("path", &d.display()).arg("reason", &e).en())?;
     }
     let tmp = dest.with_file_name(format!("{name}.lsrestore"));
     // one byte more than it should be tells a longer file from the right one
@@ -1803,7 +1803,7 @@ impl Restore {
                         }
                     })?;
                     if code != 0 {
-                        return Err(crate::i18n::Msg::new("backup.couldntSetUpTheService", "Couldn't set up the service ({{failed}}).").arg("failed", &failed).en());
+                        return Err(crate::i18n::Msg::new("backup.couldntSetUpTheService", "Couldn't set up the service ({{reason}}).").arg("reason", &failed).en());
                     }
                     crate::remote::systemctl(&r, &e.id, "start")
                 })?;
@@ -1878,11 +1878,11 @@ impl Restore {
             }
             let Merged { missing, base, written: n, refused, failed } = self.merge_mods(job, &mut rec, &theirs, reader)?;
             if !failed.is_empty() {
-                job.note(&format!("{} mod file{} couldn't be put back, so setup installs {} again: {}.", failed.len(), if failed.len() == 1 { "" } else { "s" }, if failed.len() == 1 { "its mod" } else { "their mods" }, failed.iter().take(5).cloned().collect::<Vec<_>>().join("; ")));
+                job.note(&crate::i18n::Msg::plural("backup.modFilesCouldnTPut", "{{count}} mod file couldn't be put back, so setup installs its mod again: {{files}}.", "{{count}} mod files couldn't be put back, so setup installs their mods again: {{files}}.").count(failed.len()).arg("files", &failed.iter().take(5).cloned().collect::<Vec<_>>().join("; ")).en());
             }
-            job.note(&crate::i18n::Msg::new("backup.putBackModFileFrom", "Put back {{count}} mod file{{value}} from the backup, without downloading.").arg("count", &n).arg("value", &(if n == 1 { "" } else { "s" })).en());
+            job.note(&crate::i18n::Msg::plural("backup.modFilesPutBack", "Put back {{count}} mod file from the backup, without downloading.", "Put back {{count}} mod files from the backup, without downloading.").count(n).en());
             if refused > 0 {
-                job.note(&format!("{refused} mod file{} in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.", if refused == 1 { "" } else { "s" }));
+                job.note(&crate::i18n::Msg::plural("backup.modFilesBackupWerenT", "{{count}} mod file in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.", "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.").count(refused).en());
             }
             let (mut redo, cant): (Vec<String>, Vec<String>) = missing.into_iter().partition(|c| can(c));
             if !cant.is_empty() {
@@ -1909,7 +1909,11 @@ impl Restore {
             if redo.is_empty() && !base {
                 return Ok(None);
             }
-            job.note(&crate::i18n::Msg::new("backup.setupInstallsFromItsOwn", "Setup installs {{redo}} from its own checked downloads (the program files a backup never brings).").arg("redo", &(if redo.is_empty() { "Loner-Strike".to_string() } else { and_list(&redo) })).en());
+            job.note(&if redo.is_empty() {
+                crate::i18n::Msg::new("backup.setupInstallsLs", "Setup installs Loner-Strike from its own checked downloads (the program files a backup never brings).").en()
+            } else {
+                crate::i18n::Msg::new("backup.setupInstallsParts", "Setup installs {{names}} from its own checked downloads (the program files a backup never brings).").arg("names", &and_list(&redo)).en()
+            });
             return setup::plan_install(self.install(), &[g.clone()], &redo, &self.res, true).map(Some);
         }
         let have = setup::record::Record::open(gdir).component_ids();
@@ -2010,13 +2014,17 @@ impl Restore {
         }
         if !failed.is_empty() {
             let shown: Vec<String> = failed.iter().take(5).cloned().collect();
-            notes.push(format!("{} file{} couldn't be restored: {}{}.", failed.len(), if failed.len() == 1 { "" } else { "s" }, shown.join("; "), if failed.len() > 5 { "; and more" } else { "" }));
+            notes.push(if failed.len() > 5 {
+                crate::i18n::Msg::plural("backup.filesNotRestoredMore", "{{count}} file couldn't be restored: {{files}}; and more.", "{{count}} files couldn't be restored: {{files}}; and more.").count(failed.len()).arg("files", &shown.join("; ")).en()
+            } else {
+                crate::i18n::Msg::plural("backup.filesNotRestored", "{{count}} file couldn't be restored: {{files}}.", "{{count}} files couldn't be restored: {{files}}.").count(failed.len()).arg("files", &shown.join("; ")).en()
+            });
         }
         if not_theirs > 0 {
-            notes.push(format!("{not_theirs} plugin file{} in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.", if not_theirs == 1 { "" } else { "s" }));
+            notes.push(crate::i18n::Msg::plural("backup.pluginFilesBackupWerenT", "{{count}} plugin file in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.", "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.").count(not_theirs).en());
         }
         if compiled > 0 {
-            notes.push(format!("{compiled} compiled plugin{} from the backup {} restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.", if compiled == 1 { "" } else { "s" }, if compiled == 1 { "wasn't" } else { "weren't" }));
+            notes.push(crate::i18n::Msg::plural("backup.compiledPluginsBackupWerenT", "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.", "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.").count(compiled).en());
         }
         // the files are in: a server that's there takes the backup's choices (applied to it
         // as it is now, so an edit made meanwhile stays)
@@ -2126,12 +2134,12 @@ impl Restore {
         if self.full() && self.wants("content") {
             self.restore_records(gdir, entry.as_ref());
         }
-        let done: Vec<String> = counts.iter().map(|(p, n)| format!("{} ({n} file{})", part_name(p), if *n == 1 { "" } else { "s" })).collect();
+        let done: Vec<String> = counts.iter().map(|(p, n)| crate::i18n::Msg::plural("backup.files", "{{part}} ({{count}} file)", "{{part}} ({{count}} files)").count(*n).arg("part", &part_name(p)).en()).collect();
         if !done.is_empty() {
             job.note(&crate::i18n::Msg::new("backup.restored", "Restored: {{done}}.").arg("done", &(and_list(&done))).en());
         }
         if odd > 0 {
-            job.note(&format!("{odd} file{} in the backup couldn't be used safely, so {} left out.", if odd == 1 { "" } else { "s" }, if odd == 1 { "it was" } else { "they were" }));
+            job.note(&crate::i18n::Msg::plural("backup.filesBackupCouldnTUsed", "{{count}} file in the backup couldn't be used safely, so it was left out.", "{{count}} files in the backup couldn't be used safely, so they were left out.").count(odd).en());
         }
         let skipped: Vec<String> = PARTS.iter().filter(|(p, _)| self.m.parts.iter().any(|x| x == p) && !self.wants(p)).map(|(_, n)| n.to_string()).collect();
         if !skipped.is_empty() {
@@ -2366,10 +2374,10 @@ fn queue_downloads(job: &Job, g: &Game, maps: &[MapItem]) {
         }
     }
     if queued > 0 {
-        job.note(&format!("{queued} map{} and download{} from GameBanana are downloading again in the background (Maps and Get more show them).", if queued == 1 { "" } else { "s" }, if queued == 1 { "" } else { "s" }));
+        job.note(&crate::i18n::Msg::plural("backup.mapsDownloadsGamebananaDownloadingAgain", "{{count}} map and download from GameBanana are downloading again in the background (Maps and Get more show them).", "{{count}} maps and downloads from GameBanana are downloading again in the background (Maps and Get more show them).").count(queued).en());
     }
     if !failed.is_empty() {
-        job.note(&crate::i18n::Msg::new("backup.couldntDownloadAgain", "Couldn't download again: {{failed}}.").arg("failed", &(and_list(&failed))).en());
+        job.note(&crate::i18n::Msg::new("backup.couldntDownloadAgain", "Couldn't download again: {{names}}.").arg("names", &(and_list(&failed))).en());
     }
 }
 

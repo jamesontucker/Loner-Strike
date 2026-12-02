@@ -486,10 +486,10 @@ pub(crate) fn remote_port_free(p: u16, r: &crate::remote::RemoteInfo, all: &[Ent
         return Err(crate::i18n::Msg::new("servers.pickAPortFromTo", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
     }
     if let Some((_, who)) = machine_ports(r, all, except).into_iter().find(|(u, _)| *u == p) {
-        return Err(crate::i18n::Msg::new("servers.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by {{who}}. Pick another.").arg("value", &p).arg("who", &who).en());
+        return Err(crate::i18n::Msg::new("servers.portIsAlreadyUsedOn", "Port {{port}} is already used on this machine by {{who}}. Pick another.").arg("port", &p).arg("who", &who).en());
     }
     if live.is_some_and(|l| l.contains(&p)) {
-        return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by another program. Pick another.").arg("value", &p).en());
+        return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
     }
     Ok(())
 }

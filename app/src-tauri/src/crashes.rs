@@ -122,7 +122,7 @@ fn read_remote(r: &crate::remote::RemoteInfo, id: &str, game: &str) -> Result<Ra
     );
     let (code, out) = crate::remote::exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("crashes.couldntReadTheServersCrash", "Couldn't read the server's crash files ({{output}}).").arg("output", &out.trim()).en());
+        return Err(crate::i18n::Msg::new("crashes.couldntReadTheServersCrash", "Couldn't read the server's crash files ({{details}}).").arg("details", &out.trim()).en());
     }
     let mut ham = None;
     let mut list: Vec<(u64, String)> = vec![];
