@@ -147,3 +147,38 @@ moon_palace 247, keep 1622, atix 1396, mario 1045, glacial 852 of 855, glacial_1
 this round (the maps that changed are still cut off before their ends).
 
 Relearned navs, Round 2: `~/loner-strike-sim/navpack/ze-relearn-20261201b/` (all 12; bench `~/sim/ze2/nav6`).
+
+## Round 3: (c)-(g) and the "how do players get through" questions
+
+New tools (brain): `bot_ls_fire_log 1` (every name the map fires, by what, when), `ls_mode ze flood <x y z> [max]`
+(where a player's body gets from the spawns: player hull, steps, crouch-jumps to 56, drops to 250 and into water at
+any depth, crouching, ladders, teleports, every door/breakable/toggled wall counted open; and which of it has no
+nav), `ls_mode ze groundh` (the ground under a player's hull: player clips count).
+
+- (c) and the general fix behind it: the nav learner (ZE learning, `bot_ls_nav_drop` set) now seeds where that body
+  flood reaches and its own walk didn't, linked from the spot it was reached from (both ways when the way back is a
+  move too). Walked to from the human spawn, Round 2 -> Round 3: blackmesa 943 -> 1902 of 1934 (the grate and the
+  pool section are on the nav now), jurassicpark4 129 -> 1292 of 1673, safe_base4 435 -> 942 of 1604, nuke 653 ->
+  673. Sims on the new navs (12 bots): blackmesa 0/7 then 0/6 (the humans now press its doors and lab doors and get
+  to about (-100 1000 964), most caught ~90 s in), jurassicpark4 0/6 (they get to about (2320 150 -988)).
+- (d) keep_surviving: the body flood from the spawn stays on the spawn level (box z -1132..-1076, x >= -1100): the
+  vents level (z -1950), the teleporting pool (z -1600) and the escape room (z -1320) are not reachable by walking,
+  jumping or a drop a player survives from anywhere on it, every door and breakable counted open. Nothing fires on
+  its own in the first 90 s (fire log).
+- (g) HTC_level2: the body flood stops where the nav does (x -900, the elevator shaft). The shaft's lift isn't in
+  the map; its call buttons (-1075 -1266 -527) and (-913 -1296 -863) have no target; the door at the shaft's top
+  floor is `impassable_door1`, which nothing opens. Nothing fires on its own.
+- moon_palace: the body flood stays in the spawn hall too (box x -1519..-535, y -3804..-2052): the barrier's three
+  stair gaps are sheer 64 and 80-unit steps, beyond a crouch-jump (56); no clip ramp over them (hull trace); nothing
+  fires in the first 90 s (no timed opening: the hall's only chain, `seqstart`, is set off by a trigger *past* the
+  barrier).
+- safe_base4: the body gets further than the old nav (to y 1775, z -268; the relearned nav follows it: 942 areas)
+  but not to the end region (y 3138); nuke_v1: the body stops at y 1600 like the nav (the end at y 3488 is past the
+  escape train, `train_nuke`, button *39). jurassicpark4's canyon beam: the body gets past it (the whole map is
+  reached) - it was the learner, fixed by the body seeds.
+- (e) atix's moving heli, (f) mario's cloud ride (and nuke's train as the way to the end): not done yet.
+- Merged ls24 (Jailbreak door/ladder/vent changes) into ls-ze2: builds, glacial on it 1 win in 4 rounds (nav6),
+  door holds and presses behave as before.
+
+Relearned navs, Round 3: `~/loner-strike-sim/navpack/ze-relearn-20261202/` - 10 maps relearned with the body seeds
+(the two glacial files are the 20261201b ones, unchanged).
