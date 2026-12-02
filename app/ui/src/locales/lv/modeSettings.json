@@ -76,7 +76,7 @@
     }
   },
   "gm_hb_aim": {
-    "name": "Cilvēcīgs aims un kārtas",
+    "name": "Cilvēcīga tēmēšana un sērijas",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -90,7 +90,7 @@
     }
   },
   "gm_hb_bhop": {
-    "name": "Pro boti bunnyhopo",
+    "name": "Pro botu bunnyhop",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -242,7 +242,7 @@
     }
   },
   "gm_hb_tilt": {
-    "name": "Boti tiltē un panikā",
+    "name": "Boti tiltē un krīt panikā",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -326,7 +326,7 @@
     }
   },
   "gm_bf_breakables": {
-    "name": "Boti šauj plīstošo",
+    "name": "Boti šauj plīstošus objektus",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Boti apstājas rakstīt",
+    "name": "Boti apstājas, lai rakstītu",
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
@@ -474,7 +474,7 @@
     }
   },
   "wc3_xp_multiplier": {
-    "name": "Līmeņu ātrums",
+    "name": "Līmeņu celšanas ātrums",
     "options": {
       "0": "Ļoti ātri",
       "1": "Ātri",
@@ -564,10 +564,10 @@
     }
   },
   "pbr_deathmatch": {
-    "name": "Peintbola atdzimšana",
+    "name": "Peintbola respawns",
     "options": {
-      "0": "Izslēgšana",
-      "1": "Atdzimšana pēc 3 s"
+      "0": "Bez respawna",
+      "1": "Respawns pēc 3 s"
     }
   },
   "pbmoves_enabled": {
@@ -635,7 +635,7 @@
     }
   },
   "br_drop": {
-    "name": "Laiks lūtam",
+    "name": "Lūtošanas laiks",
     "options": {
       "0": "10 s",
       "1": "20 s",
@@ -761,7 +761,7 @@
     }
   },
   "sh_maxpowers": {
-    "name": "Maks. varoņu",
+    "name": "Maks. varoņi",
     "options": {
       "0": "3",
       "1": "5",
@@ -941,7 +941,7 @@
     }
   },
   "mp_forcerespawn": {
-    "name": "Atdzimšana",
+    "name": "Respawns",
     "options": {
       "0": "Izsl.",
       "1": "Pēc 1 s",
@@ -1072,7 +1072,7 @@
     }
   },
   "gmdm_respawn_delay": {
-    "name": "Atdzimšanas aizture",
+    "name": "Respawna aizture",
     "options": {
       "0": "0,5 s",
       "1": "1,5 s",
@@ -1106,7 +1106,7 @@
     }
   },
   "gg_dm": {
-    "name": "Atdzimšana",
+    "name": "Respawns",
     "options": {
       "0": "Uzreiz",
       "1": "Nākamajā raundā"
@@ -1120,7 +1120,7 @@
     }
   },
   "gg_dm_spawn_delay": {
-    "name": "Atdzimšanas aizture",
+    "name": "Respawna aizture",
     "options": {
       "0": "0,5 s",
       "1": "1,5 s",
@@ -1199,7 +1199,7 @@
     }
   },
   "zp_deathmatch": {
-    "name": "Atdzimšana",
+    "name": "Respawns",
     "options": {
       "0": "Izsl.",
       "1": "Kā cilvēks",
@@ -1209,7 +1209,7 @@
     }
   },
   "zp_spawn_delay": {
-    "name": "Atdzimšanas aizture",
+    "name": "Respawna aizture",
     "options": {
       "0": "2 s",
       "1": "5 s",
@@ -1251,7 +1251,7 @@
     }
   },
   "zp_nvg_give": {
-    "name": "Nakts redzamība",
+    "name": "Nakts redze",
     "options": {
       "0": "Auto iesl.",
       "1": "Inventārā",
@@ -1377,14 +1377,14 @@
     }
   },
   "gm_nadetrail": {
-    "name": "Granātu sliedes",
+    "name": "Granātu takas",
     "options": {
       "0": "Izsl.",
       "1": "Iesl."
     }
   },
   "gm_autorespawn": {
-    "name": "Atdzīvināt mani uzreiz",
+    "name": "Respawnot mani uzreiz",
     "options": {
       "0": "Izsl.",
       "1": "Iesl."
