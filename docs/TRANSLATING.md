@@ -34,7 +34,9 @@ What the work on the system left to convert, and the plumbing notes, are in
 2. **In game.** Copy `loner_en.txt` to `loner_<code>.txt` in the same folder, change the
    `[en]` line to `[<code>]` and translate the text after each `=`. UTF-8 without a byte
    order mark. Players get it when their game's `lang` setting is that code (setinfo lang),
-   with `amx_client_languages 1` (AMX Mod X's default).
+   with `amx_client_languages 1` (AMX Mod X's default). When the player picked a language
+   in the app (not Automatic), Play starts the game with `+setinfo lang <code>` so the
+   in-game text follows the app; Automatic leaves the game's own setting alone.
 
 3. Run `python3 scripts/i18n-check.py <lang>`: it shows how much is translated and fails
    on a text whose placeholders differ from English's.
