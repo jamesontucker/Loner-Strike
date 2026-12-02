@@ -52,7 +52,7 @@ export function ReferenceLink({ page, what }: { page: string; what: string }) {
   return (
     <a className="btn small docs-link" href={`https://lonerstrike.com/reference/${page}`} target="_blank" rel="noreferrer" title={tr("misc:docs.reference", { what })}>
       <BookIcon />
-      Reference
+      {tr("misc:docs.referenceLabel")}
     </a>
   );
 }
@@ -61,7 +61,7 @@ export function DocsLink({ to, what, small = true }: { to: string; what: string;
   return (
     <a className={`btn${small ? " small" : ""} docs-link`} href={`${DOCS_URL}#${encodeURIComponent(to)}`} target="_blank" rel="noreferrer" title={tr("misc:docs.docs", { what })}>
       <ExternalIcon />
-      Docs
+      {tr("misc:docs.docsLabel")}
     </a>
   );
 }

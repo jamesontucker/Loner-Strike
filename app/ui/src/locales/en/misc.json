@@ -117,7 +117,9 @@
   },
   "docs": {
     "reference": "Open the reference: {{what}}, in your browser",
-    "docs": "Open the docs about {{what}} in your browser"
+    "docs": "Open the docs about {{what}} in your browser",
+    "referenceLabel": "Reference",
+    "docsLabel": "Docs"
   },
   "discord": {
     "title": "Opens the Loner-Strike Discord in your browser",
