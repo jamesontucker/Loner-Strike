@@ -97,7 +97,7 @@ function pinLabel(type: string, id: string, dir: "in" | "out"): { label: string;
   const d = nodeDef(type);
   const p = (dir === "in" ? d?.inputs : d?.outputs)?.find((x) => x.id === id);
   const t = p?.type ?? "any";
-  const kind = t === "exec" ? "Flow" : (PIN_TYPES[t]?.label ?? t.replace(/^\$\w$/, "Matches its setting").replace(/<\$\w(,\$\w)?>/, ""));
+  const kind = t === "exec" ? "Flow" : (PIN_TYPES[t]?.label ?? t.replace(/^\$\w$/, tr("studio:nodeHelp.matchesItsSetting")).replace(/<\$\w(,\$\w)?>/, ""));
   return { label: p?.label || (t === "exec" ? (dir === "in" ? "Run" : "Then") : id), color: typeColor(t), kind };
 }
 

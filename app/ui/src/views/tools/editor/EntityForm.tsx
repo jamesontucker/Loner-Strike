@@ -33,18 +33,18 @@ import { keyItems, propItems } from "./inspectMenus";
 import { tr } from "../../../i18n";
 
 const KEY_HELP: Record<string, string> = {
-  targetname: "This entity's name, so others can set it off.",
-  target: "The name of what this sets off.",
-  killtarget: "The name of what this removes.",
+  get targetname() { return tr("editor:entityForm.thisEntitysNameSoOthers"); },
+  get target() { return tr("editor:entityForm.theNameOfWhatThis"); },
+  get killtarget() { return tr("editor:entityForm.theNameOfWhatThis2"); },
   angle: "Which way it faces (0 = east, 90 = north).",
-  _light: "Color and brightness (red green blue brightness).",
-  rendercolor: "Tint color (red green blue).",
-  renderamt: "How see-through (0-255).",
+  get _light() { return tr("editor:entityForm.colorAndBrightnessRedGreen"); },
+  get rendercolor() { return tr("editor:entityForm.tintColorRedGreenBlue"); },
+  get renderamt() { return tr("editor:entityForm.howSeeThrough0255"); },
   rendermode: "0 normal, 1 color, 2 texture, 4 solid, 5 additive.",
-  spawnflags: "Options as a number (each tick adds up).",
+  get spawnflags() { return tr("editor:entityForm.optionsAsANumberEach"); },
   get message() { return tr("editor:entityForm.textOrSoundFile"); },
-  wait: "Seconds before it can be set off again.",
-  speed: "How fast it moves.",
+  get wait() { return tr("editor:entityForm.secondsBeforeItCanBe"); },
+  get speed() { return tr("editor:entityForm.howFastItMoves"); },
   health: "How much damage it takes before breaking (0 = unbreakable).",
   pitch: "How steep the sun shines (negative = from above).",
 };
@@ -194,7 +194,7 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
     );
   }
   const reset = value != null && (
-    <button type="button" className="btn small icon" title={def.default ? tr("editor:entityForm.backToTheDefault", { default: def.default }) : "Remove this key"} aria-label={`Reset ${def.label}`} onClick={() => setKey(e, def.name, "")}>
+    <button type="button" className="btn small icon" title={def.default ? tr("editor:entityForm.backToTheDefault", { default: def.default }) : tr("editor:entityForm.removeThisKey")} aria-label={`Reset ${def.label}`} onClick={() => setKey(e, def.name, "")}>
       ×
     </button>
   );
@@ -420,7 +420,7 @@ export function EntityForm({ e }: { e: DocEntity }) {
       )}
       {def && (
         <button type="button" className="linklike small-note" onClick={() => setShowRaw(!showRaw)} aria-expanded={showRaw}>
-          {showRaw ? "Hide the raw keys" : "Show the raw keys"}
+          {showRaw ? tr("editor:entityForm.hideTheRawKeys") : tr("editor:entityForm.showTheRawKeys")}
         </button>
       )}
       {def && showRaw && (

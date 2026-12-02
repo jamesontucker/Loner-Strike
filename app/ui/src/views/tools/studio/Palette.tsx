@@ -60,7 +60,7 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
   }
   for (const m of g.macros ?? []) {
     if (m.id === tab) continue;
-    add("macro.use", m.name, "Use this mode's Macro (copied in when the mode is made).", "Macros", { macro: m.id });
+    add("macro.use", m.name, tr("studio:palette.useThisModesMacroCopied"), "Macros", { macro: m.id });
   }
   for (const t of g.timelines ?? []) {
     add("timeline.play", `Timeline: ${t.name}`, tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
@@ -252,7 +252,7 @@ export function Palette({
         <input
           className="st-palette-search"
           autoFocus
-          placeholder={wire ? tr("studio:palette.nodesForThisWire", { type: typeLabel(graph, wire.type) }) : "Search all actions…"}
+          placeholder={wire ? tr("studio:palette.nodesForThisWire", { type: typeLabel(graph, wire.type) }) : tr("studio:palette.searchAllActions")}
           value={q}
           onChange={(e) => (setQ(e.target.value), setCur(null))}
           onKeyDown={(e) => {
@@ -312,7 +312,7 @@ export function Palette({
                 <span className="st-palette-title">{r.it.title}</span>
                 <span className="st-palette-help">{r.it.help}</span>
               </button>
-              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? "Take out of Favorites" : "Add to Favorites"} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : `Add ${r.it.title} to Favorites`}>
+              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites2") : tr("studio:palette.addToFavorites")} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : `Add ${r.it.title} to Favorites`}>
                 {favs.includes(itemKey(r.it)) ? "★" : "☆"}
               </button>
             </div>

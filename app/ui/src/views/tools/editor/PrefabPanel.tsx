@@ -104,7 +104,7 @@ export function PrefabPanel() {
     <div className="p4-prefabs">
       <input className="p4-search" type="search" placeholder={tr("editor:prefabPanel.searchPrefabs")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:prefabPanel.searchPrefabs")} />
       <div className="p4-actions">
-        <button type="button" className="btn small primary" disabled={!hasSel} title={hasSel ? "Save the picked brushes and entities as a prefab" : "Pick some brushes or entities first"} onClick={() => setSaving(true)}>
+        <button type="button" className="btn small primary" disabled={!hasSel} title={hasSel ? tr("editor:prefabPanel.saveThePickedBrushesAnd") : tr("editor:prefabPanel.pickSomeBrushesOrEntities")} onClick={() => setSaving(true)}>
           {tr("editor:prefabPanel.saveWhatsPicked")}
         </button>
         <BusyButton className="btn small" busy={busy === "Adding…"} label={tr("editor:prefabPanel.addFromAFile")} busyLabel={tr("editor:prefabPanel.adding")} onClick={() => void doImport()} />
@@ -167,7 +167,7 @@ export function PrefabPanel() {
               <option value="file">{tr("editor:prefabPanel.fromAFile")}</option>
             </select>
           </h4>
-          {mine.length === 0 && <p className="small-note muted">{q ? "None of yours match." : "Pick some brushes and entities, then Save what's picked. Prefabs from Tools > Community land here too."}</p>}
+          {mine.length === 0 && <p className="small-note muted">{q ? tr("editor:prefabPanel.noneOfYoursMatch") : "Pick some brushes and entities, then Save what's picked. Prefabs from Tools > Community land here too."}</p>}
           <ul className="p4-rows">
             {mine.map((p) => (
               <Row key={p.id} p={p} rev={rev} onShare={() => void share(p)} onEdit={() => setEditing(p)} onDelete={() => void remove(p)} />
@@ -219,7 +219,7 @@ function Row({ p, rev, onShare, onEdit, onDelete }: { p: Prefab; rev: number; on
         <button type="button" className="btn small" title={tr("editor:prefabPanel.thenClickOnTheMap")} onClick={() => useP4.getState().set({ placing: { id: p.id, name: p.name, size: p.size }, turn: 0 })}>
           {tr("editor:prefabPanel.place")}
         </button>
-        <RowMenu name={p.name} items={[["Share as a package…", onShare], ...(onEdit ? [["Rename and tags…", onEdit] as [string, () => void]] : []), ...(onDelete ? [["Delete…", onDelete] as [string, () => void]] : [])]} />
+        <RowMenu name={p.name} items={[[tr("editor:prefabPanel.shareAsAPackage"), onShare], ...(onEdit ? [[tr("editor:prefabPanel.renameAndTags"), onEdit] as [string, () => void]] : []), ...(onDelete ? [["Delete…", onDelete] as [string, () => void]] : [])]} />
       </span>
     </li>
   );
@@ -277,7 +277,7 @@ function EditDialog({ p, onSaved, onClose }: { p: Prefab; onSaved: () => void; o
   const [desc, setDesc] = useState(p.description);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const nameError = name.trim() ? null : "Give it a name.";
+  const nameError = name.trim() ? null : tr("editor:prefabPanel.giveItAName");
   const save = async () => {
     if (nameError) return;
     setBusy(true);
@@ -336,7 +336,7 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
       useEditor.getState().select(keep);
     };
   }, []);
-  const nameError = touched && !name.trim() ? "Give it a name." : null;
+  const nameError = touched && !name.trim() ? tr("editor:prefabPanel.giveItAName") : null;
   // P5: a name you already use asks: replace that prefab, or keep both (this one gets "Name 2")
   const same = taken.find((p) => p.name.trim().toLowerCase() === name.trim().toLowerCase());
   const [clash, setClash] = useState<"replace" | "both">("both");
@@ -362,7 +362,7 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
   };
   const what = `${ids.brushes.length} brush${ids.brushes.length === 1 ? "" : "es"}${ids.entities.length ? `, ${ids.entities.length} entit${ids.entities.length === 1 ? "y" : "ies"}` : ""}`;
   return (
-    <EditorDialog title={tr("editor:prefabPanel.saveAsAPrefab")} subtitle={`What's picked: ${what}`} onClose={onClose} error={error} primary={{ label: same && clash === "replace" ? "Replace prefab" : "Save prefab", onClick: () => void save(), busy, get busyLabel() { return tr("editor:prefabPanel.saving"); } }} footerNote="Kept in your prefab library, for any map.">
+    <EditorDialog title={tr("editor:prefabPanel.saveAsAPrefab")} subtitle={`What's picked: ${what}`} onClose={onClose} error={error} primary={{ label: same && clash === "replace" ? "Replace prefab" : "Save prefab", onClick: () => void save(), busy, get busyLabel() { return tr("editor:prefabPanel.saving"); } }} footerNote={tr("editor:prefabPanel.keptInYourPrefabLibrary")}>
       <div className="ed-thumb-pick">
         {thumb ? <img src={thumb} alt={tr("editor:prefabPanel.thePrefabsPicture")} /> : <div className="p4-nothumb">{tr("editor:prefabPanel.aPictureIsDrawnFrom")}</div>}
         <DialogSection>

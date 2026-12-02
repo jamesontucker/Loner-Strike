@@ -28,7 +28,7 @@ export function Dialogs() {
 function checkNum(text: string, lo: number, hi: number, what: string, optional = false): string | null {
   if (!text.trim()) return optional ? null : `Type ${what}.`;
   const n = Number(text);
-  if (!Number.isFinite(n)) return "That isn't a number.";
+  if (!Number.isFinite(n)) return tr("editor:dialogs.thatIsntANumber");
   if (n < lo || n > hi) return `Between ${lo} and ${hi}.`;
   return null;
 }
@@ -97,9 +97,9 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
   return (
     <EditorDialog
       title={tr("editor:dialogs.pasteSpecial")}
-      subtitle="Copies of what's picked, each one moved and turned from the one before. One undo takes them all back."
+      subtitle={tr("editor:dialogs.copiesOfWhatsPickedEach")}
       onClose={onClose}
-      error={none ? "Pick something first." : error}
+      error={none ? tr("editor:dialogs.pickSomethingFirst") : error}
       primary={{ label: `Make ${n} cop${n === 1 ? "y" : "ies"}`, onClick: () => void go(), busy, get busyLabel() { return tr("editor:dialogs.copying"); }, disabled: none || bad }}
     >
       <DialogSection title={tr("editor:dialogs.quickStart")}>
@@ -113,7 +113,7 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
       <DialogSection title={tr("editor:dialogs.eachCopy")}>
         <Field label={tr("editor:dialogs.copies")} error={copiesError}>{(id) => <input id={id} type="number" min={1} max={256} value={copies} onChange={(e) => setCopies(e.target.value)} />}</Field>
         <Vec label={tr("editor:dialogs.movedBy")} value={offset} onChange={setOffset} step={grid} />
-        <Vec label={tr("editor:dialogs.turnedBy")} value={turn} onChange={setTurn} step={15} help="Turns round the middle of what's picked. Z turns it like a compass; turn and move together for a spiral staircase." />
+        <Vec label={tr("editor:dialogs.turnedBy")} value={turn} onChange={setTurn} step={15} help={tr("editor:dialogs.turnsRoundTheMiddleOf")} />
       </DialogSection>
     </EditorDialog>
   );
@@ -153,7 +153,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
     pitch: checkNum(sunPitch, -90, 90, "a height"),
     angle: checkNum(sunAngle, 0, 360, "an angle"),
     bomb: checkNum(bomb, 0, 4096, "a radius", true),
-    sky: sky.trim() && !/^[A-Za-z0-9_-]{1,32}$/.test(sky.trim()) ? "Letters, numbers, _ and - only." : null,
+    sky: sky.trim() && !/^[A-Za-z0-9_-]{1,32}$/.test(sky.trim()) ? tr("editor:dialogs.lettersNumbersAndOnly") : null,
   };
   const bad = Object.values(errors).some(Boolean);
   const save = async () => {
@@ -197,7 +197,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       error={error}
       primary={{ get label() { return tr("editor:dialogs.saveProperties"); }, onClick: () => void save(), busy, get busyLabel() { return tr("editor:dialogs.saving"); }, disabled: bad }}
-      footerNote={bad ? "Fix the fields in red first." : "One undo step per change."}
+      footerNote={bad ? tr("editor:dialogs.fixTheFieldsInRed") : tr("editor:dialogs.oneUndoStepPerChange")}
     >
       <DialogSection title={tr("editor:dialogs.world")} cols={2}>
         <Field label={tr("editor:dialogs.title")} hint={tr("editor:dialogs.shownWhileTheMapLoads")}>{(id) => <input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="de_mymap" />}</Field>
@@ -220,7 +220,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
           {(id) => <input id={id} type="number" min={0} max={255} value={light} onChange={(e) => setLight(e.target.value)} placeholder="0" />}
         </Field>
       </DialogSection>
-      <DialogSection title={sun ? "Sun" : "Sun (none yet: one is added)"} cols={2}>
+      <DialogSection title={sun ? "Sun" : tr("editor:dialogs.sunNoneYetOneIs")} cols={2}>
         <Field label={tr("editor:dialogs.color")}>{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.brightness")} error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.heightPitch")} hint={tr("editor:dialogs.n90ShinesStraightDown30")} error={errors.pitch}>
@@ -395,11 +395,11 @@ function FgdChoice() {
     const d = useEditor.getState().doc;
     if (d && r.editor) useEditor.setState({ doc: { ...d, editor: r.editor, dirty: r.dirty ?? d.dirty, revision: r.revision ?? d.revision } });
     await reloadFgd();
-    setMsg(r.classes != null ? { text: tr("editor:dialogs.readEntityClassesFromIt", { classes: r.classes }) } : { text: "Back to ours only." });
+    setMsg(r.classes != null ? { text: tr("editor:dialogs.readEntityClassesFromIt", { classes: r.classes }) } : { get text() { return tr("editor:dialogs.backToOursOnly"); } });
   };
   return (
     <DialogSection title={<>{tr("editor:dialogs.entityDefinitions")} <Info text={tr("editor:dialogs.theEntityClassesKeysAnd")} /></>}>
-      <p className="small-note">{info?.source ?? "Loner-Strike entity definitions"}</p>
+      <p className="small-note">{info?.source ?? tr("editor:dialogs.lonerStrikeEntityDefinitions")}</p>
       {info?.error && (
         <p className="small-note ed-field-error" role="alert">
           {file} couldn't be read: {info.error}
@@ -407,7 +407,7 @@ function FgdChoice() {
       )}
       {msg && <p className={`small-note${msg.bad ? " ed-field-error" : " muted"}`} role="status">{msg.text}</p>}
       <div className="ed-inline">
-        <BusyButton className="btn small" busy={busy} label={file ? "Choose another FGD…" : "Add your own FGD…"} busyLabel={tr("editor:dialogs.reading")} onClick={() => { setBusy(true); setMsg(null); void pickFgd().then(done); }} />
+        <BusyButton className="btn small" busy={busy} label={file ? tr("editor:dialogs.chooseAnotherFgd") : tr("editor:dialogs.addYourOwnFgd")} busyLabel={tr("editor:dialogs.reading")} onClick={() => { setBusy(true); setMsg(null); void pickFgd().then(done); }} />
         {file && (
           <button type="button" className="btn small" disabled={busy} onClick={() => { setBusy(true); setMsg(null); void clearFgd().then(done); }}>
             {tr("editor:dialogs.useOursOnly")}

@@ -28,7 +28,7 @@ export function LibraryPanel({ start }: { start?: "components" | "kits" }) {
       </div>
       {placing && (
         <p className="banner p4-placing" role="status">
-          Click on the map to place {placing.name}. {placing.component ? "" : "R turns it, "}Shift keeps placing, Esc stops.
+          Click on the map to place {placing.name}. {placing.component ? "" : tr("editor:libraryPanel.rTurnsIt")}Shift keeps placing, Esc stops.
         </p>
       )}
       {part === "kits" ? <KitPanel /> : <ComponentPanel />}

@@ -16,26 +16,26 @@ import { tr } from "../../../i18n";
 export const withStop = (t: string) => (t.endsWith("…") ? t : `${t}.`);
 
 export function fullText(state: string, stale: boolean): string {
-  if (state === "running") return "Full check: compiling…";
-  if (state === "none") return "Full check: needs compiling";
-  if (stale) return "Full check: needs compiling (edited since the last compile)";
-  if (state === "ok") return "Full check: compiled, no problems";
-  if (state === "warn") return "Full check: compiled with warnings";
-  if (state === "error") return "Full check: the compiler found errors";
-  return "Full check: the compiler couldn't run";
+  if (state === "running") return tr("studio:results.fullCheckCompiling");
+  if (state === "none") return tr("studio:results.fullCheckNeedsCompiling");
+  if (stale) return tr("studio:results.fullCheckNeedsCompilingEdited");
+  if (state === "ok") return tr("studio:results.fullCheckCompiledNoProblems");
+  if (state === "warn") return tr("studio:results.fullCheckCompiledWithWarnings");
+  if (state === "error") return tr("studio:results.fullCheckTheCompilerFound");
+  return tr("studio:results.fullCheckTheCompilerCouldnt");
 }
 
 /** "Tested ✓ 2 min ago" and the like, for the toolbar. */
 export function testText(run: TestRunState | null, stale: boolean, now: number): string {
-  if (!run) return "Not test-run yet";
-  if (run.phase === "running") return "Test run going…";
-  if (run.phase === "stopped") return "Test run canceled";
+  if (!run) return tr("studio:results.notTestRunYet");
+  if (run.phase === "running") return tr("studio:results.testRunGoing");
+  if (run.phase === "stopped") return tr("studio:results.testRunCanceled");
   if (run.phase === "failed") return `Test run couldn't finish: ${run.error ?? "it stopped"}`;
   const v = run.result?.verdict;
   const end = run.steps.length ? run.steps[run.steps.length - 1].at : run.started;
   const mins = Math.max(0, Math.round((now - end) / 60000));
   const ago = mins < 1 ? "just now" : tr("studio:results.minAgo", { mins });
-  const what = v === "pass" ? "Tested \u2713" : v === "warn" ? "Tested with warnings" : "Test run failed";
+  const what = v === "pass" ? "Tested \u2713" : v === "warn" ? tr("studio:results.testedWithWarnings") : tr("studio:results.testRunFailed");
   return `${what} ${ago}${stale ? " (edited since)" : ""}`;
 }
 
@@ -84,7 +84,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
       {run.phase === "done" && r && (
         <>
           <p className={`st-test-verdict ${r.verdict}`} data-testid="studio-test-verdict" data-verdict={r.verdict}>
-            {r.verdict === "pass" ? "Passed" : r.verdict === "warn" ? "Passed with warnings" : "Failed"}
+            {r.verdict === "pass" ? "Passed" : r.verdict === "warn" ? tr("studio:results.passedWithWarnings") : "Failed"}
           </p>
           <ul className="st-test-summary">
             {r.summary.map((l, i) => (
@@ -138,7 +138,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
               void navigator.clipboard?.writeText(r.log).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1500)));
             }}
           >
-            {copied ? "Copied" : "Copy the log"}
+            {copied ? "Copied" : tr("studio:results.copyTheLog")}
           </button>
         </>
       )}
@@ -190,7 +190,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
   const items: { p: Problem; from: "quick" | "full" }[] = [...problems.map((p) => ({ p, from: "quick" as const })), ...full.problems.map((p) => ({ p, from: "full" as const }))];
   const errors = items.filter((x) => x.p.level === "error").length;
   const quickErrors = problems.filter((p) => p.level === "error").length;
-  const quick = problems.length === 0 ? "Quick check: no problems" : `Quick check: ${quickErrors ? `${quickErrors} error${quickErrors > 1 ? "s" : ""}` : ""}${quickErrors && problems.length > quickErrors ? ", " : ""}${problems.length > quickErrors ? `${problems.length - quickErrors} warning${problems.length - quickErrors > 1 ? "s" : ""}` : ""}`;
+  const quick = problems.length === 0 ? tr("studio:results.quickCheckNoProblems") : `Quick check: ${quickErrors ? `${quickErrors} error${quickErrors > 1 ? "s" : ""}` : ""}${quickErrors && problems.length > quickErrors ? ", " : ""}${problems.length > quickErrors ? `${problems.length - quickErrors} warning${problems.length - quickErrors > 1 ? "s" : ""}` : ""}`;
   return (
     <section className={`st-results${open ? "" : " closed"}`} aria-label={tr("studio:results.results")}>
       <div className="st-results-tabs" role="tablist">
@@ -217,7 +217,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
           {items.map(({ p, from }, i) => (
             <li key={i} className={`${p.level}${from === "full" && stale ? " stale" : ""}`}>
               <span className="st-results-level">{p.level === "error" ? "Error" : "Warning"}</span>
-              <span className="st-results-from" title={from === "quick" ? "Found by the quick check (updated as you edit)" : stale ? "Found by the last full check (Compile), before your latest edits" : "Found by the full check (Compile: the real compiler)"}>
+              <span className="st-results-from" title={from === "quick" ? tr("studio:results.foundByTheQuickCheck") : stale ? tr("studio:results.foundByTheLastFull") : tr("studio:results.foundByTheFullCheck")}>
                 {from === "quick" ? "Quick check" : "Full check"}
               </span>
               {p.node ? (
@@ -240,7 +240,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
             const n = graph.nodes.find((x) => x.id === id);
             return n ? nodeTitle(graph, n) : id;
           }} />}
-      {open && tab === "output" && <pre className="st-results-out">{output ?? "Nothing compiled yet in this session."}</pre>}
+      {open && tab === "output" && <pre className="st-results-out">{output ?? tr("studio:results.nothingCompiledYetInThis")}</pre>}
     </section>
   );
 }

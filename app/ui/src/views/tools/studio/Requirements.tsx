@@ -25,7 +25,7 @@ export type Report = {
 };
 
 // ("loner": a map Loner-Strike ships, as every player has it: QA4-B)
-const SOURCE: Record<MapReq["source"], string> = { base: "Base game", loner: "Comes with Loner-Strike", community: "Community", local: "Only on this computer" };
+const SOURCE: Record<MapReq["source"], string> = { base: "Base game", get loner() { return tr("studio:requirements.comesWithLonerStrike"); }, community: "Community", get local() { return tr("studio:requirements.onlyOnThisComputer"); } };
 
 /** "https://gamebanana.com/mods/12345" or "12345" as a page link. */
 export function parseLink(text: string): Link | null {
@@ -201,7 +201,7 @@ export function Requirements({ id }: { id: string }) {
         {[
           (r.known.components ?? []).length ? `Components: ${(r.known.components ?? []).map((c) => c.classname).join(", ")}` : "",
           r.known.creatures.length ? `Creatures: ${r.known.creatures.join(", ")}` : "",
-          r.known.brain ? "Loner-Strike's bot brain (for its creatures)" : "",
+          r.known.brain ? tr("studio:requirements.lonerStrikesBotBrainFor") : "",
         ]
           .filter(Boolean)
           .join(" · ") || "Nothing else."}

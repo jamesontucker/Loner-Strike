@@ -26,7 +26,7 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       <button
         type="button"
         className="btn small icon p5-sound-btn"
-        title={state === "missing" ? "That sound isn't in the game's folders" : state === "playing" ? `Pause ${name}` : `Play ${name}`}
+        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsntInThe") : state === "playing" ? `Pause ${name}` : `Play ${name}`}
         aria-label={state === "playing" ? `Pause ${name}` : `Play ${name}`}
         aria-pressed={state === "playing"}
         data-state={state}

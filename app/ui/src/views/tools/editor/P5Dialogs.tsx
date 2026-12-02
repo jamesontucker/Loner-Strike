@@ -119,7 +119,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
           <label className="editor-check">
             <input type="checkbox" checked={mcase} onChange={(e) => setCase(e.target.checked)} /> Match upper/lower case
           </label>
-          <label className="editor-check" title={hasSel ? "" : "Pick something first"}>
+          <label className="editor-check" title={hasSel ? "" : tr("editor:p5Dialogs.pickSomethingFirst2")}>
             <input type="checkbox" checked={inSel && hasSel} disabled={!hasSel} onChange={(e) => setInSel(e.target.checked)} /> {tr("editor:p5Dialogs.onlyInWhatsPicked")}
           </label>
         </div>
@@ -309,12 +309,12 @@ function Transform({ onClose }: { onClose: () => void }) {
 /** Compiler numbers: entity 0 is the world (its brushes in id order), then entities in id order. */
 export function byMapNumber(entity: number, brush: number | null): { brushes: number[]; entities: number[] } | string {
   const doc = useEditor.getState().doc;
-  if (!doc) return "No map is open.";
+  if (!doc) return tr("editor:p5Dialogs.noMapIsOpen");
   const ents = [...doc.entities].sort((a, b) => a.id - b.id);
   const brushesOf = (eid: number | null) => doc.brushes.filter((b) => b.entity === eid).sort((a, b) => a.id - b.id);
   if (entity === 0) {
     const list = brushesOf(null);
-    if (brush == null) return "Entity 0 is the world: give a brush number too.";
+    if (brush == null) return tr("editor:p5Dialogs.entity0IsTheWorld");
     const b = list[brush];
     return b ? { brushes: [b.id], entities: [] } : `The world has ${list.length} brushes (0 to ${list.length - 1}).`;
   }
@@ -363,7 +363,7 @@ function GoTo({ onClose }: { onClose: () => void }) {
       </div>
       <div className="ed-form">
         <label>
-          {mode === "map" ? "Entity, brush (e.g. “Entity 0, Brush 12” or “3 1”)" : "Brush or entity number (e.g. “12” or “entity 4”)"}
+          {mode === "map" ? tr("editor:p5Dialogs.entityBrushEGEntity") : tr("editor:p5Dialogs.brushOrEntityNumberE")}
           <input
             autoFocus
             value={text}
@@ -372,7 +372,7 @@ function GoTo({ onClose }: { onClose: () => void }) {
               setErr(null);
             }}
             onKeyDown={(e) => e.key === "Enter" && go()}
-            placeholder={mode === "map" ? "Entity 0, Brush 12" : "12"}
+            placeholder={mode === "map" ? tr("editor:p5Dialogs.entity0Brush12") : "12"}
           />
         </label>
         {err && <p className="small-note ed-err">{err}</p>}
@@ -556,7 +556,7 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
             </datalist>
           </label>
           <p className="small-note muted">
-            {fgdClass ? `${fgdClass.description} (${fgdClass.kind === "solid" ? "brush entity: the picked brushes become it" : "point entity: picked point entities change type, keeping their keys"}).` : "Point entities keep their place and keys; brushes are tied to a brush entity."}
+            {fgdClass ? `${fgdClass.description} (${fgdClass.kind === "solid" ? "brush entity: the picked brushes become it" : "point entity: picked point entities change type, keeping their keys"}).` : tr("editor:p5Dialogs.pointEntitiesKeepTheirPlace")}
             {fgdClass?.kind !== "solid" && brushThings > 0 && " Picked brushes are left as they are."}
           </p>
         </div>
@@ -621,7 +621,7 @@ function MapInfo({ onClose }: { onClose: () => void }) {
     ["Brushes", `${doc.brushes.length} (${world} world, ${doc.brushes.length - world} in brush entities)`],
     ["Faces", faces],
     ["Entities", `${ents.length} (${ents.length - solid} point, ${solid} brush)`],
-    ["Kinds of entity", classes.size],
+    [tr("editor:p5Dialogs.kindsOfEntity"), classes.size],
     ["Textures used", tex.size],
     ["Texture files", doc.world.wads.join(", ") || "none"],
     ["Groups", doc.groups.length],

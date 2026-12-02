@@ -142,10 +142,10 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
         {!connected && (
           <span className="st-muted">
             {waited < 20
-              ? "Starting the game and loading the map; this connects when the mode is running."
+              ? tr("studio:debugPanel.startingTheGameAndLoading")
               : waited < 90
-                ? "Still starting: the first start (Steam, CrossOver, the map) can take a minute."
-                : "Nothing yet: check the game's window (an error, or the main menu?). Stop debugging to give up."}
+                ? tr("studio:debugPanel.stillStartingTheFirstStart")
+                : tr("studio:debugPanel.nothingYetCheckTheGames")}
           </span>
         )}
         <span className="st-grow" />

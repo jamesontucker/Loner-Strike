@@ -118,7 +118,7 @@ export function FaceSheet() {
                 if (!eyedrop && s.tool !== "texture") s.set({ tool: "texture" });
               }}
             >
-              {eyedrop ? "Click a face…" : "Pick up"}
+              {eyedrop ? tr("editor:faceSheet.clickAFace") : "Pick up"}
             </button>
           </div>
         </div>

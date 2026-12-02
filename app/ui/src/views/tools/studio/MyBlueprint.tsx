@@ -109,7 +109,7 @@ function SaveToLibrary({ partId, onDone, toast }: { partId: string; onDone: () =
             {tr("studio:myBlueprint.cancel")}
           </button>
           <button type="button" className="btn primary" disabled={!name.trim() || busy} onClick={() => void save()}>
-            {busy ? "Saving…" : fromItem ? "Save a new version" : "Save"}
+            {busy ? "Saving…" : fromItem ? tr("studio:myBlueprint.saveANewVersion") : "Save"}
           </button>
         </div>
       </div>
@@ -415,7 +415,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       onClick={() => selectPart(id)}
       onDoubleClick={() => openable && openTab(id)}
       {...itemKeys(id, name)}
-      title={openable ? tr("studio:myBlueprint.doubleClickToOpenIts", { fn: dragHint("fn") }) : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? "Drag onto the canvas" : undefined}
+      title={openable ? tr("studio:myBlueprint.doubleClickToOpenIts", { fn: dragHint("fn") }) : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? tr("studio:myBlueprint.dragOntoTheCanvas") : undefined}
     >
       <span className={`st-mb-dot ${dot}`} /> {name}
       {note && <span className="st-muted st-mb-note">{note}</span>}
@@ -434,7 +434,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   const saveSelection = async () => {
     const ids = useStudio.getState().selected;
     if (!ids.length) return toast(tr("studio:myBlueprint.selectTheNodesToKeep"), true);
-    const name = await askText("What's the snippet called?", { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.mySnippet"); }, max: 40 }, { ok: "Save snippet" });
+    const name = await askText(tr("studio:myBlueprint.whatsTheSnippetCalled"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.mySnippet"); }, max: 40 }, { ok: "Save snippet" });
     if (!name?.trim()) return;
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40);
     const snippet = makeSnippet(graph, ids, clean || "My snippet");
@@ -455,7 +455,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         title={tr("studio:myBlueprint.graphs")}
         count={1 + (graph.eventGraphs ?? []).length}
         onAdd={async () => {
-          const name = await askText("What's the new event graph called?", { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.rounds"); }, max: 30 }, { ok: "Add graph" });
+          const name = await askText(tr("studio:myBlueprint.whatsTheNewEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.rounds"); }, max: 30 }, { ok: "Add graph" });
           if (name === null || name === undefined) return;
           const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 30);
           const r = addEventGraph(useStudio.getState().graph ?? graph, clean || undefined);
@@ -465,7 +465,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           await afterSheetBack();
           openTab(r.id);
         }}
-        addTitle="Add an event graph (to organize: Rounds, Shop, Bots...)"
+        addTitle={tr("studio:myBlueprint.addAnEventGraphTo")}
       >
         <button type="button" className={`st-mb-item${tab === "" ? " open" : ""}`} onClick={() => openTab("")} title={tr("studio:myBlueprint.theFirstEventGraph")}>
           <span className="st-mb-dot ev" /> {tr("studio:myBlueprint.eventGraph")}
@@ -481,7 +481,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                 {
                   get label() { return tr("studio:myBlueprint.rename"); },
                   run: async () => {
-                    const name = await askText("Rename the event graph", { get label() { return tr("studio:myBlueprint.name"); }, placeholder: e.name, max: 30 }, { ok: "Rename" });
+                    const name = await askText(tr("studio:myBlueprint.renameTheEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, placeholder: e.name, max: 30 }, { ok: "Rename" });
                     const clean = [...(name ?? "").trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 30);
                     if (clean) edit((g) => renameEventGraph(g, e.id, clean));
                   },
@@ -514,7 +514,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           useStudio.getState().setRenameNew(r.id);
           openTab(r.id);
         }}
-        addTitle="Add a Function (its own graph)"
+        addTitle={tr("studio:myBlueprint.addAFunctionItsOwn")}
       >
         {functions.length + funcs.length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.piecesYouCallFromSeveral")}</p>}
         {functions.map((f) => partItem(f.id, f.name, "fn", `fn:${f.id}`, f.pure ? "pure" : "", true))}
@@ -543,7 +543,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
             selectVar(r.id);
             useStudio.getState().setRenameNew(r.id);
           }}
-          addTitle="Add a local variable"
+          addTitle={tr("studio:myBlueprint.addALocalVariable")}
         >
           {!tabFn.locals?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.valuesOnlyThisFunctionSees")}</p>}
           {(tabFn.locals ?? []).map((v) => varItem(v, true))}
@@ -558,7 +558,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           selectVar(r.id);
           useStudio.getState().setRenameNew(r.id);
         }}
-        addTitle="Add a variable"
+        addTitle={tr("studio:myBlueprint.addAVariable")}
       >
         {graph.variables.length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.valuesTheModeKeeps")}</p>}
         {graph.variables.map((v) => varItem(v))}
@@ -574,7 +574,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           selectPart(r.id);
           useStudio.getState().setRenameNew(r.id);
         }}
-        addTitle="Add a Custom Event (call it from anywhere, a timer or the map)"
+        addTitle={tr("studio:myBlueprint.addACustomEventCall")}
         open={(graph.customEvents ?? []).length > 0}
       >
         {(graph.customEvents ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.yourOwnEventsCallThem")}</p>}
@@ -585,7 +585,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           </button>
         ))}
       </Section>
-      <Section title={tr("studio:myBlueprint.events")} count={events.length} onAdd={() => api?.search("Events")} addTitle="Add an event">
+      <Section title={tr("studio:myBlueprint.events")} count={events.length} onAdd={() => api?.search("Events")} addTitle={tr("studio:myBlueprint.addAnEvent")}>
         {events.length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.nothingStartsThisModeYet")}</p>}
         {events.map((n) => (
           <button key={n.id} type="button" className={`st-mb-item${selected.includes(n.id) ? " on" : ""}`} onClick={() => api?.focus(n.id)} {...itemKeys(n.id, label(n.id))} title={dragHint("event")} {...dragAs(`event:${n.id}`)}>
@@ -608,7 +608,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           useStudio.getState().setRenameNew(r.id);
           openTab(r.id);
         }}
-        addTitle="Add a Macro"
+        addTitle={tr("studio:myBlueprint.addAMacro")}
         open={macros.length > 0}
       >
         {macros.length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.piecesCopiedInWhereTheyre")}</p>}
@@ -623,7 +623,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           useStudio.getState().setRenameNew(r.id);
           setTimeout(() => openTab(r.id), 0);
         }}
-        addTitle="Add a Timeline (values over time, events at set moments)"
+        addTitle={tr("studio:myBlueprint.addATimelineValuesOver")}
         open={(graph.timelines ?? []).length > 0}
       >
         {(graph.timelines ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.valuesThatChangeOverTime")}</p>}
@@ -643,7 +643,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           edit(() => r.graph);
           setTimeout(() => openTableEditor(r.id), 0);
         }}
-        addTitle="Add a data table (rows of values: a gun list, prices, waves)"
+        addTitle={tr("studio:myBlueprint.addADataTableRows")}
         open={(graph.dataTables ?? []).length > 0}
       >
         {(graph.dataTables ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.rowsOfValuesToLook")}</p>}
@@ -663,7 +663,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           useStudio.getState().setRenameNew(r.id);
           selectPart(r.id);
         }}
-        addTitle="Add a struct"
+        addTitle={tr("studio:myBlueprint.addAStruct")}
         open={!!graph.structs?.length}
       >
         {!graph.structs?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.recordsOfNamedValuesA")}</p>}
@@ -678,7 +678,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           useStudio.getState().setRenameNew(r.id);
           selectPart(r.id);
         }}
-        addTitle="Add an enum"
+        addTitle={tr("studio:myBlueprint.addAnEnum")}
         open={!!graph.enums?.length}
       >
         {!graph.enums?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.namedChoicesClassScoutTank")}</p>}
@@ -692,7 +692,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           edit(() => r.graph);
           selectPart(`mk:${r.id}`);
         }}
-        addTitle="Add a map marker"
+        addTitle={tr("studio:myBlueprint.addAMapMarker")}
         open={!!graph.markers?.length}
       >
         {!graph.markers?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.whatAMapForThis")}</p>}

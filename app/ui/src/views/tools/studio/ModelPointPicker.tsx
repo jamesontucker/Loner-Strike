@@ -13,7 +13,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     setPts(null);
     getJson<Points>(`/api/tools/studio/model-points?model=${encodeURIComponent(model || "models/player.mdl")}`)
       .then((p) => live && setPts(p))
-      .catch(() => live && setPts({ error: "Couldn't read the model's list." }));
+      .catch(() => live && setPts({ get error() { return tr("studio:modelPointPicker.couldntReadTheModelsList"); } }));
     return () => {
       live = false;
     };
@@ -31,7 +31,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     return (
       <>
         <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label={tr("studio:modelPointPicker.bone")}>
-          <option value="">{list.length ? (cur && !list.includes(cur) ? tr("studio:modelPointPicker.notInThisModel", { cur }) : "Pick a bone…") : pts.error ?? "This model has no bones"}</option>
+          <option value="">{list.length ? (cur && !list.includes(cur) ? tr("studio:modelPointPicker.notInThisModel", { cur }) : tr("studio:modelPointPicker.pickABone")) : pts.error ?? tr("studio:modelPointPicker.thisModelHasNoBones")}</option>
           {list.map((b) => (
             <option key={b} value={b}>
               {b}
@@ -46,7 +46,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
   const cur = Number(value) || 0;
   return (
     <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label={tr("studio:modelPointPicker.attachment")}>
-      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? `Attachment ${cur}` : "This model has no attachments")}</option>}
+      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? `Attachment ${cur}` : tr("studio:modelPointPicker.thisModelHasNoAttachments"))}</option>}
       {atts.map((a) => (
         <option key={a.index} value={String(a.index)}>
           {`Attachment ${a.index}${a.name ? `: ${a.name}` : ""}${a.bone ? ` (on ${a.bone})` : ""}`}

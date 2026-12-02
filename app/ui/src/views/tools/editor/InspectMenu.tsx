@@ -4,6 +4,7 @@
 import { useEffect, type MouseEvent as RMouseEvent } from "react";
 import { create } from "zustand";
 import { showKey } from "./Shortcuts";
+import { tr } from "../../../i18n";
 
 export type MenuItem = { label: string; run: () => void; disabled?: boolean; keys?: string; tip?: string } | null;
 type Open = { x: number; y: number; items: MenuItem[]; label?: string };
@@ -33,7 +34,7 @@ export function InspectMenu() {
   if (!at) return null;
   return (
     <div className="ed-ctx-back" onClick={close} onContextMenu={(e) => (e.preventDefault(), close())}>
-      <ul className="ed-ctx" role="menu" aria-label={at.label ?? "Copy and paste"} style={{ left: Math.min(at.x, window.innerWidth - 260), top: Math.min(at.y, window.innerHeight - 40 - at.items.length * 28) }} onClick={(e) => e.stopPropagation()}>
+      <ul className="ed-ctx" role="menu" aria-label={at.label ?? tr("editor:inspectMenu.copyAndPaste")} style={{ left: Math.min(at.x, window.innerWidth - 260), top: Math.min(at.y, window.innerHeight - 40 - at.items.length * 28) }} onClick={(e) => e.stopPropagation()}>
         {at.items.map((it, i) =>
           it === null ? (
             <li key={`s${i}`} className="sep" role="separator" />

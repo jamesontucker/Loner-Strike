@@ -69,7 +69,7 @@ const SECTIONS: { id: Section; label: string }[] = [
   { id: "prefab", get label() { return tr("editor:contentBrowser.prefabs"); } },
   { id: "gamebanana", label: "GameBanana" },
 ];
-const SOURCE_LABEL: Record<string, string> = { game: "The game's own", downloaded: "Downloaded", community: "Community", mine: "Yours (next to the project)", other: "Other files in the game" };
+const SOURCE_LABEL: Record<string, string> = { get game() { return tr("editor:contentBrowser.theGamesOwn"); }, downloaded: "Downloaded", community: "Community", get mine() { return tr("editor:contentBrowser.yoursNextToTheProject"); }, get other() { return tr("editor:contentBrowser.otherFilesInTheGame"); } };
 
 const pref = (k: string, f: string) => {
   try {
@@ -268,7 +268,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       let r = await importFiles(data);
       if (r.taken?.length && !r.error && !r.needProject) {
         const names = r.taken.map((t) => `${t.path} (as ${t.suggest})`).join(", ");
-        if (await askRename(`${r.taken.length === 1 ? "This file is" : "These files are"} in the project already: ${names}. Import under the new name${r.taken.length === 1 ? "" : "s"}? Nothing there is replaced.`)) {
+        if (await askRename(`${r.taken.length === 1 ? tr("editor:contentBrowser.thisFileIs") : tr("editor:contentBrowser.theseFilesAre")} in the project already: ${names}. Import under the new name${r.taken.length === 1 ? "" : "s"}? Nothing there is replaced.`)) {
           const again = await importFiles(data.filter((d) => r.taken!.some((t) => t.name === d.name)).map((d) => ({ ...d, rename: true })));
           r = { ...r, imported: [...(r.imported ?? []), ...(again.imported ?? [])], renamed: [...(r.renamed ?? []), ...(again.renamed ?? [])], refused: [...(r.refused ?? []), ...(again.refused ?? [])], taken: again.taken ?? [] };
         }
@@ -280,7 +280,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       setImporting(false);
     }
   };
-  const askRename = (text: string) => ask(text, { ok: "Import under new names" });
+  const askRename = (text: string) => ask(text, { get ok() { return tr("editor:contentBrowser.importUnderNewNames"); } });
 
   // Parity A: move, rename, delete your own files; the map's references follow in one undo step
   const fileName = (p: string) => p.slice(p.lastIndexOf("/") + 1);
@@ -527,7 +527,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             ) : !list.game ? (
               <p className="small-note muted">{tr("editor:contentBrowser.setUpTheGameOn", { section })}</p>
             ) : !shown.length ? (
-              <p className="small-note muted">{source === "favorites" ? "No favorites yet: right-click a file, Add to favorites." : source === "recent" ? "Nothing used yet: what you place or choose shows here." : q ? "Nothing matches." : "Nothing here."}</p>
+              <p className="small-note muted">{source === "favorites" ? tr("editor:contentBrowser.noFavoritesYetRightClick") : source === "recent" ? tr("editor:contentBrowser.nothingUsedYetWhatYou") : q ? "Nothing matches." : "Nothing here."}</p>
             ) : (
               <div ref={grid} className="p5-cb-grid" role="listbox" aria-label={`${section}s`} style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${size + 8}px, 1fr))` }}>
                 {shown.map((a) => (
@@ -586,7 +586,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
           </li>
           <li role="none">
             <button type="button" role="menuitem" onClick={() => (toggleFavorite(menu.a), setMenu(null))}>
-              {favorites.includes(assetKey(menu.a)) ? "Remove from favorites" : "Add to favorites"}
+              {favorites.includes(assetKey(menu.a)) ? tr("editor:contentBrowser.removeFromFavorites") : tr("editor:contentBrowser.addToFavorites")}
             </button>
           </li>
           <li role="none">
@@ -628,7 +628,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
           )}
           <li role="none">
             <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void showInFolder(a).then((r) => r.error && setSummary({ error: r.error })); }}>
-              {/Win/i.test(navigator.platform) ? "Show in Explorer" : "Show in Finder"}
+              {/Win/i.test(navigator.platform) ? tr("editor:contentBrowser.showInExplorer") : tr("editor:contentBrowser.showInFinder")}
             </button>
           </li>
           <li role="none">
@@ -667,7 +667,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     };
   }, [a]);
   const badge = verdictBadge(c?.verdict);
-  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? "you" : c?.source === "stock" ? "Valve (the game's own)" : "not known");
+  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? "you" : c?.source === "stock" ? tr("editor:contentBrowser.valveTheGamesOwn") : "not known");
   const go = async () => {
     setBusy(true);
     setErr(null);
@@ -695,7 +695,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
       {err && <p className="small-note compile-bad">{err}</p>}
       <div className="row">
         <button type="button" className="btn small primary" disabled={busy} onClick={() => void go()}>
-          {busy ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.exporting")}</> : "Choose a folder and export"}
+          {busy ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.exporting")}</> : tr("editor:contentBrowser.chooseAFolderAndExport")}
         </button>
         <button type="button" className="btn small" onClick={onClose}>{tr("editor:contentBrowser.cancel")}</button>
       </div>
@@ -712,7 +712,7 @@ function Uses({ a, onClose }: { a: AssetItem; onClose: () => void }) {
     <div className="p5-cb-uses" role="dialog" aria-label={tr("editor:contentBrowser.usesOf", { name: a.name })}>
       <div className="row">
         <strong>
-          {ents.length ? `${ents.length} entit${ents.length === 1 ? "y uses" : "ies use"}` : "Nothing in the map uses"} {a.name}
+          {ents.length ? `${ents.length} entit${ents.length === 1 ? "y uses" : "ies use"}` : tr("editor:contentBrowser.nothingInTheMapUses")} {a.name}
         </strong>
         <span className="push" />
         {ents.length > 1 && (

@@ -80,7 +80,7 @@ function ValueField({ type, value, onChange, graph }: { type: GVariable["type"];
   // assets (X-fx): a file variable starts as the file picked (or none)
   if (isAssetType(type) || type === "decal") return <AssetDefaultField kind={type} value={typeof value === "string" ? value : ""} onChange={onChange} />;
   if (type === "color") return <ColorField value={value} onChange={onChange} label={tr("studio:inspector.startValue")} />;
-  if (type !== "bool" && type !== "text") return <em className="st-muted">{/^(array|map)</.test(type) ? "Starts empty" : type === "vector" ? "Starts at 0 0 0" : type.startsWith("struct:") ? "Starts with every field empty" : "Starts as nothing"}</em>;
+  if (type !== "bool" && type !== "text") return <em className="st-muted">{/^(array|map)</.test(type) ? "Starts empty" : type === "vector" ? tr("studio:inspector.startsAt000") : type.startsWith("struct:") ? tr("studio:inspector.startsWithEveryFieldEmpty") : tr("studio:inspector.startsAsNothing")}</em>;
   if (type === "bool")
     return (
       <select className="st-field" value={value === true ? "1" : "0"} onChange={(e) => onChange(e.target.value === "1")}>
@@ -105,7 +105,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
   // (a picker of the mode's own parts gets a New button: it makes one, picks it on this node and
   // opens it to fill in; the same + is next to its section in the My mode panel on the left)
   const withNew = (select: ReactNode, what: "struct" | "enum" | "table" | "function") => {
-    const label = { struct: "New struct…", enum: "New enum…", table: "New data table…", function: "New Function…" }[what];
+    const label = { struct: "New struct…", enum: "New enum…", get table() { return tr("studio:inspector.newDataTable"); }, function: "New Function…" }[what];
     const make = () => {
       const { edit, selectPart, setRenameNew, openTab } = useStudio.getState();
       let id = "";
@@ -128,18 +128,18 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
       </span>
     );
   };
-  if (p.kind === "fn") return withNew(pick((graph.functions ?? []).filter((f) => !!f.pure === (node.type === "fn.call_pure") && f.id !== node.graph).map((f) => [f.id, f.name]), "No Functions yet: New Function…, or + next to Functions on the left"), "function");
-  if (p.kind === "table") return withNew(pick((graph.dataTables ?? []).map((t) => [t.id, t.name]), "No data tables yet: New data table…, or + next to Data tables on the left"), "table");
+  if (p.kind === "fn") return withNew(pick((graph.functions ?? []).filter((f) => !!f.pure === (node.type === "fn.call_pure") && f.id !== node.graph).map((f) => [f.id, f.name]), tr("studio:inspector.noFunctionsYetNewFunction")), "function");
+  if (p.kind === "table") return withNew(pick((graph.dataTables ?? []).map((t) => [t.id, t.name]), tr("studio:inspector.noDataTablesYetNew")), "table");
   if (p.kind === "column") {
     const t = graph.dataTables?.find((x) => x.id === node.params.table);
-    return t ? pick(t.columns.map((c) => [c.id, c.name]), "This table has no columns") : <em className="st-muted">{tr("studio:inspector.pickATableFirst")}</em>;
+    return t ? pick(t.columns.map((c) => [c.id, c.name]), tr("studio:inspector.thisTableHasNoColumns")) : <em className="st-muted">{tr("studio:inspector.pickATableFirst")}</em>;
   }
-  if (p.kind === "tline") return pick((graph.timelines ?? []).map((t) => [t.id, t.name]), "No Timelines yet: the + next to Timelines, in the My mode panel on the left");
-  if (p.kind === "cevent") return pick((graph.customEvents ?? []).filter((c) => node.type !== "timer.by_event" || c.inputs.length === 0).map((c) => [c.id, c.name]), node.type === "timer.by_event" ? "No Custom Event without inputs yet: the + next to Custom events, in the My mode panel on the left" : "No Custom Events yet: the + next to Custom events, in the My mode panel on the left");
-  if (p.kind === "macro") return pick((graph.macros ?? []).filter((m) => m.id !== node.graph).map((m) => [m.id, m.name]), "No Macros yet: the + next to Macros, in the My mode panel on the left");
-  if (p.kind === "struct") return withNew(pick(allStructs(graph).map((x) => [x.id, x.name]), "No structs yet: New struct…, or + next to Structs on the left"), "struct");
-  if (p.kind === "enum") return withNew(pick(allEnums(graph).map((x) => [x.id, x.name]), "No enums yet: New enum…, or + next to Enums on the left"), "enum");
-  if (p.kind === "marker") return pick((graph.markers ?? []).map((x) => [x.id, x.label]), "No map markers yet: the + next to Map markers, in the My mode panel on the left");
+  if (p.kind === "tline") return pick((graph.timelines ?? []).map((t) => [t.id, t.name]), tr("studio:inspector.noTimelinesYetTheNext"));
+  if (p.kind === "cevent") return pick((graph.customEvents ?? []).filter((c) => node.type !== "timer.by_event" || c.inputs.length === 0).map((c) => [c.id, c.name]), node.type === "timer.by_event" ? tr("studio:inspector.noCustomEventWithoutInputs") : tr("studio:inspector.noCustomEventsYetThe"));
+  if (p.kind === "macro") return pick((graph.macros ?? []).filter((m) => m.id !== node.graph).map((m) => [m.id, m.name]), tr("studio:inspector.noMacrosYetTheNext"));
+  if (p.kind === "struct") return withNew(pick(allStructs(graph).map((x) => [x.id, x.name]), tr("studio:inspector.noStructsYetNewStruct")), "struct");
+  if (p.kind === "enum") return withNew(pick(allEnums(graph).map((x) => [x.id, x.name]), tr("studio:inspector.noEnumsYetNewEnum")), "enum");
+  if (p.kind === "marker") return pick((graph.markers ?? []).map((x) => [x.id, x.label]), tr("studio:inspector.noMapMarkersYetThe"));
   if (p.kind === "type") return <TypePicker graph={graph} value={itemTypeOk(graph, String(value), true) ? String(value) : "number"} onChange={onChange} containers={false} structs={!node.type.startsWith("map.")} label={p.label} />;
   if (p.kind === "field") {
     const st = allStructs(graph).find((x) => `struct:${x.id}` === nodeVar?.type);
@@ -163,7 +163,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     const list = nodes.filter((n) => (p.kind === "func" ? n.type === "func.define" : ["timer.delay", "timer.repeat", "timer.countdown"].includes(n.type)));
     return (
       <select className="st-field" value={String(value)} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{list.length ? "Pick one…" : p.kind === "func" ? "Add a Function node first" : "Add a timer first"}</option>
+        <option value="">{list.length ? "Pick one…" : p.kind === "func" ? tr("studio:inspector.addAFunctionNodeFirst") : tr("studio:inspector.addATimerFirst")}</option>
         {list.map((n) => (
           <option key={n.id} value={n.id}>
             {p.kind === "func" ? String(n.params.name ?? n.id) : `${nodeDef(n.type)?.title ?? n.type} (${n.id})`}
@@ -273,7 +273,7 @@ function ModeSettings() {
           </li>
         ))}
       </ul>
-      <button type="button" className="btn small" disabled={list.length >= 32 || !choices.length} title={list.length >= 32 ? "A mode has at most 32 game settings." : !choices.length ? "Every setting is already in the list." : undefined} onClick={() => put([...list, { cvar: choices[0][0], value: 1 }])}>
+      <button type="button" className="btn small" disabled={list.length >= 32 || !choices.length} title={list.length >= 32 ? tr("studio:inspector.aModeHasAtMost") : !choices.length ? tr("studio:inspector.everySettingIsAlreadyIn") : undefined} onClick={() => put([...list, { cvar: choices[0][0], value: 1 }])}>
         {tr("studio:inspector.addASetting")}
       </button>
     </>
@@ -306,7 +306,7 @@ function VariableDetails({ id }: { id: string }) {
           <>
             <label className="st-side-field">
               <span>{tr("studio:inspector.oneFor")}</span>
-              <select className="st-field" value={v.scope} disabled={complex} title={complex ? "Arrays, maps and structs are kept for the whole mode" : undefined} onChange={(e) => edit((g) => updateVariable(g, v.id, { scope: e.target.value as GVariable["scope"] }))}>
+              <select className="st-field" value={v.scope} disabled={complex} title={complex ? tr("studio:inspector.arraysMapsAndStructsAre") : undefined} onChange={(e) => edit((g) => updateVariable(g, v.id, { scope: e.target.value as GVariable["scope"] }))}>
                 <option value="mode">{tr("studio:inspector.theWholeMode")}</option>
                 <option value="player">{tr("studio:inspector.eachPlayerResetWhenThey")}</option>
                 <option value="team">{tr("studio:inspector.eachTeam")}</option>
@@ -461,14 +461,14 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
               <li key={k} className="st-var">
                 <div className="st-var-row">
                   <TextField value={v} max={30} allowed={LABEL_CHARS} onChange={(x) => edit((g) => updateEnum(g, id, { values: en.values.map((y, j) => (j === k ? x : y)) }))} />
-                  <button type="button" className="btn small" aria-label={`Remove ${v}`} disabled={en.values.length <= 1} title={en.values.length <= 1 ? "An enum needs at least one value." : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
+                  <button type="button" className="btn small" aria-label={`Remove ${v}`} disabled={en.values.length <= 1} title={en.values.length <= 1 ? tr("studio:inspector.anEnumNeedsAtLeast") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
                     ×
                   </button>
                 </div>
               </li>
             ))}
           </ul>
-          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? "An enum has at most 32 values." : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, `Value ${en.values.length + 1}`] }))}>
+          <button type="button" className="btn small" disabled={en.values.length >= 32} title={en.values.length >= 32 ? tr("studio:inspector.anEnumHasAtMost") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: [...en.values, `Value ${en.values.length + 1}`] }))}>
             {tr("studio:inspector.addValue")}
           </button>
         </>
@@ -591,7 +591,7 @@ function MarkerDetails({ id }: { id: string }) {
         </label>
         {m.type === "area" && (
           <label className="st-side-field">
-            <span>{m.radius != null ? "Radius" : "Box (x y z)"}</span>
+            <span>{m.radius != null ? "Radius" : tr("studio:inspector.boxXYZ")}</span>
             {m.radius != null ? (
               <NumberField value={m.radius} min={1} max={16384} onChange={(radius) => set({ radius })} />
             ) : (
@@ -602,12 +602,12 @@ function MarkerDetails({ id }: { id: string }) {
               </span>
             )}
             <button type="button" className="btn small" onClick={() => set(m.radius != null ? { radius: undefined, size: [256, 256, 128] } : { radius: 256, size: undefined })}>
-              {m.radius != null ? "Use a box" : "Use a circle"}
+              {m.radius != null ? tr("studio:inspector.useABox") : tr("studio:inspector.useACircle")}
             </button>
           </label>
         )}
         <label className="st-side-field">
-          <span>{m.type === "path" ? "Paths: at least" : "At least"}</span>
+          <span>{m.type === "path" ? tr("studio:inspector.pathsAtLeast") : "At least"}</span>
           <NumberField value={m.min} min={0} max={64} onChange={(min) => set({ min: Math.round(min), max: m.max != null && m.max < min ? Math.round(min) || 1 : m.max })} />
         </label>
         <label className="st-side-field">
@@ -636,7 +636,7 @@ function MarkerDetails({ id }: { id: string }) {
           <MarkerKeyRow key={i} k={k} onChange={(x) => setKey(i, x)} onRemove={() => set({ keys: keys.filter((_, j) => j !== i) })} />
         ))}
       </ul>
-      <button type="button" className="btn small" disabled={keys.length >= 8} title={keys.length >= 8 ? "At most 8 keys." : undefined} onClick={() => {
+      <button type="button" className="btn small" disabled={keys.length >= 8} title={keys.length >= 8 ? tr("studio:inspector.atMost8Keys") : undefined} onClick={() => {
         let n = keys.length + 1;
         while (keys.some((k) => k.name === `key_${n}`)) n++;
         set({ keys: [...keys, { name: `key_${n}`, type: "number", default: 0, help: "" }] });
@@ -709,7 +709,7 @@ function TimelineDetails({ id }: { id: string }) {
       <h3 className="st-side-title">{tl.name}</h3>
       <p className="st-side-help">
         {tl.length} s{tl.loop ? ", looping" : ""}
-        {tl.autoplay ? ", plays at each round's start" : ""}. {plays ? `${plays} Timeline node${plays === 1 ? "" : "s"} play${plays === 1 ? "s" : ""} it.` : "No Timeline node plays it yet: find Timeline: " + tl.name + " in the node search."}
+        {tl.autoplay ? ", plays at each round's start" : ""}. {plays ? `${plays} Timeline node${plays === 1 ? "" : "s"} play${plays === 1 ? "s" : ""} it.` : tr("studio:inspector.noTimelineNodePlaysIt") + tl.name + " in the node search."}
       </p>
       <h4 className="st-side-sub">{tr("studio:inspector.tracks")}</h4>
       {tl.tracks.length ? (
@@ -763,7 +763,7 @@ export function Inspector() {
         <p className="st-side-kicker">Details · {def.category}</p>
         <h3 className="st-side-title">{nodeTitle(graph, node)}</h3>
         <p className="st-side-help">{def.help}</p>
-        {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? "Needs the game mode components (gm_components) on the server; without them this does nothing and Playtest says so." : "Needs Loner-Strike's bot brain with creatures; without it this does nothing and Playtest says so."}</p>}
+        {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? "Needs the game mode components (gm_components) on the server; without them this does nothing and Playtest says so." : tr("studio:inspector.needsLonerStrikesBotBrain")}</p>}
         {orphanValues(node).length > 0 && (
           <div className="st-side-fields" aria-label={tr("studio:inspector.removedSettings")}>
             {orphanValues(node).map((k) => (
@@ -929,7 +929,7 @@ function CustomEventDetails({ id }: { id: string }) {
           {tr("studio:inspector.inTheMapAn")} <code>ls_event</code> {tr("studio:inspector.entityWithEvent")} <code>{mapName(c.name)}</code>{tr("studio:inspector.orAn")} <code>info_target</code> named <code>lsev_{mapName(c.name)}</code>; trigger it (a trigger_multiple or button targeting it). Player is who set it off; numbers and texts come from the entity's keys a and b.
         </p>
       )}
-      <p className="st-muted">{uses.length ? `Used by ${uses.length} node${uses.length === 1 ? "" : "s"}.` : "Not used yet."}</p>
+      <p className="st-muted">{uses.length ? `Used by ${uses.length} node${uses.length === 1 ? "" : "s"}.` : tr("studio:inspector.notUsedYet")}</p>
       <button type="button" className="btn danger small" onClick={() => void drop()}>
         {tr("studio:inspector.removeThisCustomEvent")}
       </button>

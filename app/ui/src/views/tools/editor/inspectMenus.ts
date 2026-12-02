@@ -35,7 +35,7 @@ export function keyItems(key: string, value: string): MenuItem[] {
   const n = useEditor.getState().sel.entities.length;
   return [
     { label: `Copy ${key}`, run: () => copyValue(key, value), tip: value ? `"${value}"` : "(empty)" },
-    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, n }) : tr("editor:inspectMenus.pasteInto", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? `"${c.value}" (from ${c.key})` : "Copy a value first" },
+    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, n }) : tr("editor:inspectMenus.pasteInto", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? `"${c.value}" (from ${c.key})` : tr("editor:inspectMenus.copyAValueFirst") },
     null,
     ...propItems(),
   ];

@@ -66,8 +66,8 @@ function FoldButton() {
       type="button"
       className="ed-dock-more ed-dock-fold"
       aria-expanded={!folded}
-      aria-label={folded ? "Open the bottom panels" : "Fold the bottom panels"}
-      title={folded ? "Open the bottom panels" : "Fold the bottom panels to their tabs (the views get the room)"}
+      aria-label={folded ? tr("editor:dock.openTheBottomPanels") : tr("editor:dock.foldTheBottomPanels")}
+      title={folded ? tr("editor:dock.openTheBottomPanels") : tr("editor:dock.foldTheBottomPanelsTo")}
       onClick={() => useDock.getState().set({ bottomFolded: !folded })}
     >
       {folded ? "▴" : "▾"}
@@ -257,7 +257,7 @@ function PanelMenu({ id, from, onDone, anchor }: { id: string; from: AreaId | "f
   return createPortal(
     <ul className="ed-ctx ed-dock-ctx" ref={ref} role="menu" aria-label={tr("editor:dock.panelOptions")} style={pos}>
       {from !== "float" && item("Float", () => floatPanel(id))}
-      {item("Open in its own window", () => popOut(id))}
+      {item(tr("editor:dock.openInItsOwnWindow"), () => popOut(id))}
       {AREAS.filter((a) => a.id !== from).map((a) => item(`Dock: ${a.label}`, () => dockTo(id, a.id)))}
       {item("Close (View > Panels opens it again)", () => closePanel(id))}
     </ul>,
@@ -363,7 +363,7 @@ export function DockDropZones() {
   }, [dragging]);
   if (!dragging || !main) return null;
   const drop = d?.drop ?? null;
-  const label: Record<AreaKey, string> = { left: "Dock left", right: "Dock right", right2: "Dock right, lower", bottom: "Dock at the bottom" };
+  const label: Record<AreaKey, string> = { left: "Dock left", right: "Dock right", get right2() { return tr("editor:dock.dockRightLower"); }, get bottom() { return tr("editor:dock.dockAtTheBottom"); } };
   const p = panelById(dragging);
   return (
     <div className="ed-dock-zones" aria-hidden="true">

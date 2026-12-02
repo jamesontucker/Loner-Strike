@@ -50,9 +50,9 @@ const PREFS = "ls.studio.playtest";
 
 /** Ready-made modes to start from (shipped laid out). */
 const TEMPLATES = [
-  { id: "rifle", get label() { return tr("studio:studioPage.rifleReward"); }, blurb: "Every kill earns the killer a rifle.", raw: rifleRaw },
-  { id: "laststand", get label() { return tr("studio:studioPage.lastStand"); }, blurb: "Everyone defends against creature waves; between waves, money and a shop.", raw: lastStandRaw },
-  { id: "royale", get label() { return tr("studio:studioPage.battleRoyale"); }, blurb: "Everyone for themselves, a shrinking zone, loot; last one standing wins.", raw: royaleRaw },
+  { id: "rifle", get label() { return tr("studio:studioPage.rifleReward"); }, get blurb() { return tr("studio:studioPage.everyKillEarnsTheKiller"); }, raw: rifleRaw },
+  { id: "laststand", get label() { return tr("studio:studioPage.lastStand"); }, get blurb() { return tr("studio:studioPage.everyoneDefendsAgainstCreatureWaves"); }, raw: lastStandRaw },
+  { id: "royale", get label() { return tr("studio:studioPage.battleRoyale"); }, get blurb() { return tr("studio:studioPage.everyoneForThemselvesAShrinking"); }, raw: royaleRaw },
 ];
 
 type Prefs = { map: string; bots: number; compileOnSave: boolean };
@@ -297,7 +297,7 @@ function Studio({ maps }: ToolProps) {
   }, [bpKey, bpsOff, playing]);
 
   const openId = async (id: string, fromAddress = false, tabId = "") => {
-    if (!fromAddress && dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat"), { ok: "Open without saving", danger: true }))) return;
+    if (!fromAddress && dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat"), { get ok() { return tr("studio:studioPage.openWithoutSaving"); }, danger: true }))) return;
     try {
       const r = await api.openGraph(id);
       const p = parseGraph(r.graph);
@@ -314,8 +314,8 @@ function Studio({ maps }: ToolProps) {
 
   /** A new mode, from a template or example if given (`named`: no question, e.g. the tour's). */
   const newGraph = async (template?: { label: string; raw: string }, named?: string) => {
-    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat2"), { ok: "Start a new one", danger: true }))) return;
-    const name = named ?? (await askText("What's the mode called?", { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? "My mode", max: 40 }, { ok: "Create" }));
+    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat2"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
+    const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? "My mode", max: 40 }, { ok: "Create" }));
     if (name == null) return;
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || "My mode";
     const id = idFrom(clean, new Set((list ?? []).map((g) => g.id)));
@@ -326,7 +326,7 @@ function Studio({ maps }: ToolProps) {
       g = { ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: clean } };
     } else g = emptyGraph(id, clean);
     // saved straight away: a new mode isn't "unsaved changes"
-    const r = await busy("studio-save", "Saving the graph…", () => api.saveGraph(g));
+    const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
     if (r.error) return toast(r.error, true);
     st.open(g, true);
     void refreshList();
@@ -348,12 +348,12 @@ function Studio({ maps }: ToolProps) {
   const makeMine = async () => {
     const g = useStudio.getState().graph;
     if (!g) return;
-    const name = await askText("What's your copy called?", { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? "My mode", max: 40 }, { ok: "Make it mine" });
+    const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? "My mode", max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
     if (name == null) return;
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || "My mode";
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
-    const r = await busy("studio-save", "Saving your copy…", () => api.saveGraph(mine));
+    const r = await busy("studio-save", tr("studio:studioPage.savingYourCopy"), () => api.saveGraph(mine));
     if (r.error) return toast(r.error, true);
     st.edit(() => mine);
     useStudio.getState().markSaved();
@@ -390,7 +390,7 @@ function Studio({ maps }: ToolProps) {
   const save = async (checkAfter = true): Promise<boolean> => {
     const g = useStudio.getState().graph;
     if (!g) return false;
-    const r = await busy("studio-save", "Saving the graph…", () => api.saveGraph(g));
+    const r = await busy("studio-save", tr("studio:studioPage.savingTheGraph"), () => api.saveGraph(g));
     if (r.error) {
       toast(r.error, true);
       return false;
@@ -416,7 +416,7 @@ function Studio({ maps }: ToolProps) {
     if (run.phase !== "running" && was === "running") {
       s0.showResults("testrun");
       const verdict = run.result?.verdict;
-      if (run.phase === "done") toast(verdict === "pass" ? "Test run passed." : verdict === "warn" ? "Test run passed with warnings (Results, below)." : "Test run failed (Results, below).", verdict === "fail");
+      if (run.phase === "done") toast(verdict === "pass" ? tr("studio:studioPage.testRunPassed") : verdict === "warn" ? tr("studio:studioPage.testRunPassedWithWarnings") : tr("studio:studioPage.testRunFailedResultsBelow"), verdict === "fail");
     }
   }, [toast]);
   useEffect(() => {
@@ -444,7 +444,7 @@ function Studio({ maps }: ToolProps) {
       return;
     }
     const key = checkKey(g);
-    const r = await busy("studio-test", "Starting the test run…", () => api.startTestRun(g));
+    const r = await busy("studio-test", tr("studio:studioPage.startingTheTestRun"), () => api.startTestRun(g));
     if (r.error) return toast(r.error, true);
     useStudio.getState().setTestRun({ mode: g.mode.id, phase: "running", steps: [{ get label() { return tr("studio:studioPage.gettingReady"); }, at: Date.now() }], started: Date.now() }, key);
     useStudio.getState().showResults("testrun");
@@ -481,7 +481,7 @@ function Studio({ maps }: ToolProps) {
       s1.showResults("problems");
       const first = found.find((p) => p.level === "error" && p.node);
       if (first?.node && !quiet) focusRef.current(first.node);
-    } else if (!quiet) toast(state === "ok" ? `Compiled: no problems${r.secs ? ` (${r.secs} s)` : ""}.` : "Compiled with warnings (Problems, below).");
+    } else if (!quiet) toast(state === "ok" ? `Compiled: no problems${r.secs ? ` (${r.secs} s)` : ""}.` : tr("studio:studioPage.compiledWithWarningsProblemsBelow"));
   };
 
   const run = async <T,>(label: string, f: () => Promise<T>) => {
@@ -502,7 +502,7 @@ function Studio({ maps }: ToolProps) {
     if (r.problems) st.setProblems(r.problems);
     if (!r.ok) {
       const first = r.problems?.find((p) => p.level === "error");
-      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : "Not compiled: the compiler said no.", true);
+      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : tr("studio:studioPage.notCompiledTheCompilerSaid"), true);
       if (first?.node) focusRef.current(first.node);
       return false;
     }
@@ -510,7 +510,7 @@ function Studio({ maps }: ToolProps) {
   };
 
   const install = () =>
-    run("Compiling and installing…", async () => {
+    run(tr("studio:studioPage.compilingAndInstalling"), async () => {
       const g = useStudio.getState().graph;
       if (!g || !(await save(false))) return;
       const r = await api.compile(g, false);
@@ -523,38 +523,38 @@ function Studio({ maps }: ToolProps) {
   // and starting the game under CrossOver can take a while); Cancel stops before the next step
   const cancelled = useRef(false);
   const playtest = () =>
-    run("Starting the Playtest…", async () => {
+    run(tr("studio:studioPage.startingThePlaytest"), async () => {
       cancelled.current = false;
       const g = useStudio.getState().graph;
       if (!g) return;
       setStep("Saving");
       if (!(await save(false)) || cancelled.current) return;
-      setStep("Compiling (the first time takes longer)");
+      setStep(tr("studio:studioPage.compilingTheFirstTimeTakes"));
       const r = await api.playtest(g, activeBreakpoints(g, useStudio.getState().bpsOff));
       if (r.output) st.setOutput(r.output);
       if (!showCompile(r) || cancelled.current) return;
       // (installed under another short id when another mode in the game has this one)
       const mode = r.installedAs ?? g.mode.id;
-      setStep("Checking the game");
+      setStep(tr("studio:studioPage.checkingTheGame"));
       const state = await api.gameState();
       if (cancelled.current) return;
       if (state.game_open) {
         // the open game switches to the mode with a map change: much quicker than a restart
-        if (await ask(`The game is open. Switch it to \u201c${g.mode.name}\u201d on ${prefs.map} now? (A map change; the bots stay as they are.)`, { ok: "Switch the open game" })) {
-          setStep("Switching the open game");
+        if (await ask(`The game is open. Switch it to \u201c${g.mode.name}\u201d on ${prefs.map} now? (A map change; the bots stay as they are.)`, { get ok() { return tr("studio:studioPage.switchTheOpenGame"); } })) {
+          setStep(tr("studio:studioPage.switchingTheOpenGame"));
           const sw = await api.switchOpenGame(mode, prefs.map);
           if (!sw.error) {
             st.startPlaying(mode);
             toast(tr("studio:studioPage.switchingToNodesLightUp", { map: prefs.map }));
             return;
           }
-          if (!(await ask(tr("studio:studioPage.closeTheGameAndStart", { error: sw.error }), { ok: "Restart and playtest" }))) return;
+          if (!(await ask(tr("studio:studioPage.closeTheGameAndStart", { error: sw.error }), { get ok() { return tr("studio:studioPage.restartAndPlaytest"); } }))) return;
         } else return;
-        setStep("Restarting the game");
+        setStep(tr("studio:studioPage.restartingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode, restart: true });
         if (l.error) return void toast(l.error, true);
       } else {
-        setStep("Starting the game");
+        setStep(tr("studio:studioPage.startingTheGame"));
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode });
         if (l.error) return void toast(l.error, true);
       }
@@ -572,7 +572,7 @@ function Studio({ maps }: ToolProps) {
   }, [step]);
 
   const showCode = () =>
-    run("Making the code…", async () => {
+    run(tr("studio:studioPage.makingTheCode"), async () => {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.generate(g, false);
@@ -582,11 +582,11 @@ function Studio({ maps }: ToolProps) {
     });
 
   const openCode = () =>
-    run("Opening the code…", async () => {
+    run(tr("studio:studioPage.openingTheCode"), async () => {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.openAsCode(g);
-      if (r.error || !r.name) return toast(r.error ?? "Fix the problems on the nodes first.", true);
+      if (r.error || !r.name) return toast(r.error ?? tr("studio:studioPage.fixTheProblemsOnThe"), true);
       setCode(null);
       go("tools", `plugins:${r.folder}/${r.name}`);
     });
@@ -820,7 +820,7 @@ function Studio({ maps }: ToolProps) {
           savePrefs(p);
         }}
       />
-      {narrow ? "Compile on save" : "on save"}
+      {narrow ? tr("studio:studioPage.compileOnSave") : "on save"}
     </label>
   );
   const mapPick = (
@@ -856,7 +856,7 @@ function Studio({ maps }: ToolProps) {
           type="button"
           className="btn"
           onClick={async () => {
-            if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat4"), { ok: "Close without saving", danger: true }))) return;
+            if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat4"), { get ok() { return tr("studio:studioPage.closeWithoutSaving"); }, danger: true }))) return;
             st.close();
             void refreshList();
           }}
@@ -922,7 +922,7 @@ function Studio({ maps }: ToolProps) {
             </button>
           </>
         ) : (
-          <button type="button" className="btn primary st-playtest" data-testid="studio-playtest" onClick={() => void playtest()} disabled={!!working || errors > 0} title={errors > 0 ? "Fix the problems first (Results, below)" : "Compile with the debugger, then start the game in this mode with bots"}>
+          <button type="button" className="btn primary st-playtest" data-testid="studio-playtest" onClick={() => void playtest()} disabled={!!working || errors > 0} title={errors > 0 ? tr("studio:studioPage.fixTheProblemsFirstResults") : tr("studio:studioPage.compileWithTheDebuggerThen")}>
             {tr("studio:studioPage.playtest")}
           </button>
         )}
@@ -1016,7 +1016,7 @@ function Studio({ maps }: ToolProps) {
         errors={errors}
         working={working}
         where="in your Game Mode Studio folder"
-        info="Saving keeps the graph. Install compiles it into a plugin and adds it to the game's modes (the Play page and the in-game menu list it); Playtest does that with the debugger and starts the game."
+        info={tr("studio:studioPage.savingKeepsTheGraphInstall")}
         save={{ onClick: () => save() }}
         undo={saved ? () => st.edit(() => saved) : null}
         actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAddItTo"); } }]}

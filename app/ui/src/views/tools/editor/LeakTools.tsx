@@ -125,7 +125,7 @@ export function LeakBar() {
     <div className="p5-leakbar" role="alert" aria-label={tr("editor:leakTools.theMapLeaks")}>
       <strong>{tr("editor:leakTools.theMapLeaks2")}</strong>
       <span className="p5-leakbar-text">
-        {info?.start ? tr("editor:leakTools.theRedLineRunsFrom", { classname: info.start.classname }) : "The red line runs from an entity to the gap."}{" "}
+        {info?.start ? tr("editor:leakTools.theRedLineRunsFrom", { classname: info.start.classname }) : tr("editor:leakTools.theRedLineRunsFrom2")}{" "}
         {near.length ? `The gap is next to brush #${near[0].brush}${near.length > 1 ? ` (and ${near.slice(1).map((n) => `#${n.brush}`).join(", ")})` : ""}.` : ""}
         {ents.length ? tr("editor:leakTools.isThereTooBrushEntities", { classname: ents[0].classname }) : ""}
         {info?.from === "file" && info.pointfile ? ` (From ${info.pointfile}.)` : ""}

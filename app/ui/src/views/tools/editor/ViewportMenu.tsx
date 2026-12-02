@@ -10,6 +10,7 @@ import { openInspectMenuAt, type MenuItem } from "./InspectMenu";
 import { useP5 } from "./p5store";
 import { keysOf } from "./Shortcuts";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 type RightHit = { kind: "brush" | "entity"; id: number } | null;
 let lastHit: { at: number; hit: RightHit } = { at: 0, hit: null };
@@ -83,7 +84,7 @@ export function useViewportMenu() {
       const s = useEditor.getState();
       if (s.tool === "texture" || s.dialog || useP5.getState().dialog) return;
       pickHit(lastHit.at >= p.t ? lastHit.hit : null);
-      openInspectMenuAt(p.x, p.y, items(), "Edit what's picked");
+      openInspectMenuAt(p.x, p.y, items(), tr("editor:viewportMenu.editWhatsPicked"));
     };
     const cancel = () => {
       press = null;

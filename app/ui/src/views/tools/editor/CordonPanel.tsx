@@ -34,14 +34,14 @@ export function CordonPanel({ disabled }: { disabled?: boolean }) {
   const summary = !c.boxes.length ? "Whole map" : `${on ? "Only inside" : "Off:"} ${c.boxes.length === 1 ? "1 box" : `${c.boxes.length} boxes`}, ${c.seal === "black" ? "black" : "sky"} seal${c.keepLights ? ", lights kept" : ""}`;
   return (
     <div className="p4-cordon-line">
-      <label className="ed-check" title={c.boxes.length ? "Compile only what's inside the boxes (faster). Everything outside is dimmed in the view." : "Add a box first"}>
+      <label className="ed-check" title={c.boxes.length ? tr("editor:cordonPanel.compileOnlyWhatsInsideThe") : tr("editor:cordonPanel.addABoxFirst")}>
         <input type="checkbox" checked={on} disabled={disabled || !c.boxes.length} onChange={(e) => void setCordon({ on: e.target.checked })} />
         <span className="ed-ellipsis" title={summary}>
           Cordon: {summary}
         </span>
       </label>
       <span className="p4-actions">
-        <button type="button" className="btn small" disabled={disabled || !hasSel} title={hasSel ? "Compile only a box round what's picked" : "Pick something first"} onClick={() => { const b = fromSelection(); if (b) void setCordon({ boxes: [b], on: true }); }}>
+        <button type="button" className="btn small" disabled={disabled || !hasSel} title={hasSel ? tr("editor:cordonPanel.compileOnlyABoxRound") : tr("editor:cordonPanel.pickSomethingFirst")} onClick={() => { const b = fromSelection(); if (b) void setCordon({ boxes: [b], on: true }); }}>
           {tr("editor:cordonPanel.boxRoundWhatsPicked")}
         </button>
         <button type="button" className="btn small" disabled={disabled} onClick={() => setOpen(true)}>
@@ -72,7 +72,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
   return (
     <EditorDialog
       title={tr("editor:cordonPanel.cordon")}
-      subtitle="Compile only part of the map: what's inside the boxes, sealed off. Kept with the project."
+      subtitle={tr("editor:cordonPanel.compileOnlyPartOfThe")}
       onClose={onClose}
       closeLabel="Done"
       error={msg}

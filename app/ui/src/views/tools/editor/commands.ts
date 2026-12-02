@@ -71,7 +71,7 @@ export function selectIds(ids: Ids, add = false) {
   const cur = s.sel;
   s.select(add ? { brushes: [...new Set([...cur.brushes, ...brushes])], entities: [...new Set([...cur.entities, ...ents])], face: null } : { brushes, entities: [...ents], face: null });
   const n = brushes.length + ents.size;
-  s.notify(n ? `Picked ${n} thing${n === 1 ? "" : "s"}.` : "Nothing like that found.");
+  s.notify(n ? `Picked ${n} thing${n === 1 ? "" : "s"}.` : tr("editor:commands.nothingLikeThatFound"));
 }
 
 /** Frames what's picked in every view (else the whole map). */
@@ -204,7 +204,7 @@ export async function importOther() {
     if (r.cancelled) return;
     await S().load();
     const notes = r.notes ?? [];
-    S().notify(notes.length ? `Imported. ${notes.join(" ")}` : "Imported. Save it to make a project.");
+    S().notify(notes.length ? `Imported. ${notes.join(" ")}` : tr("editor:commands.importedSaveItToMake"));
   } finally {
     useEditor.setState({ fileBusy: null });
   }
@@ -246,8 +246,8 @@ export function commands(): Command[] {
     { id: "file.props", get label() { return tr("editor:commands.mapProperties"); }, menu: "File", get hint() { return tr("editor:commands.skyWadsSunAndRules"); }, run: () => S().set({ dialog: "props" }) },
 
     // Edit
-    { id: "edit.undo", get label() { return tr("editor:commands.undo"); }, menu: "Edit", hint: s.doc?.undo ? `Undo ${s.doc.undo}` : undefined, when: () => !!S().doc?.undo, needs: "Nothing to undo.", run: () => void S().undo(), fly: true },
-    { id: "edit.redo", get label() { return tr("editor:commands.redo"); }, menu: "Edit", hint: s.doc?.redo ? `Redo ${s.doc.redo}` : undefined, when: () => !!S().doc?.redo, needs: "Nothing to redo.", run: () => void S().redo(), fly: true },
+    { id: "edit.undo", get label() { return tr("editor:commands.undo"); }, menu: "Edit", hint: s.doc?.undo ? `Undo ${s.doc.undo}` : undefined, when: () => !!S().doc?.undo, get needs() { return tr("editor:commands.nothingToUndo"); }, run: () => void S().undo(), fly: true },
+    { id: "edit.redo", get label() { return tr("editor:commands.redo"); }, menu: "Edit", hint: s.doc?.redo ? `Redo ${s.doc.redo}` : undefined, when: () => !!S().doc?.redo, get needs() { return tr("editor:commands.nothingToRedo"); }, run: () => void S().redo(), fly: true },
     { id: "edit.history", get label() { return tr("editor:commands.undoHistory"); }, menu: "Edit", get hint() { return tr("editor:commands.clickAStepToGo"); }, run: () => openTab("history") },
     { id: "edit.cut", get label() { return tr("editor:commands.cut"); }, menu: "Edit", sep: true, when: hasSel, needs: tr("editor:commands.toCutIt", { PICK }), run: () => void copySelection(true) },
     { id: "edit.copy", get label() { return tr("editor:commands.copy"); }, menu: "Edit", when: hasSel, needs: tr("editor:commands.toCopyIt", { PICK }), run: () => void copySelection(false) },
@@ -264,7 +264,7 @@ export function commands(): Command[] {
       sep: true,
       get hint() { return tr("editor:commands.toThePickedFacesOr"); },
       when: () => hasSel() || !!S().sel.face,
-      needs: "Pick a brush or a face first to apply the texture.",
+      get needs() { return tr("editor:commands.pickABrushOrA"); },
       run: () => {
         const s = S();
         const faces = s.sel.faces?.length ? s.sel.faces : s.sel.face ? [s.sel.face] : [];
@@ -273,10 +273,10 @@ export function commands(): Command[] {
       },
     },
     // Unreal habits (the Inspector's Copy / Paste, End drops to the floor)
-    { id: "edit.copyProps", get label() { return tr("editor:commands.copyProperties"); }, menu: "Edit", sep: true, get hint() { return tr("editor:commands.thePickedEntitysKeysNot"); }, when: () => S().sel.entities.length > 0, needs: "Pick an entity first to copy its properties.", run: () => copyProps() },
-    { id: "edit.pasteProps", get label() { return tr("editor:commands.pasteProperties"); }, menu: "Edit", get hint() { return tr("editor:commands.ontoEveryPickedEntityKeys"); }, when: () => S().sel.entities.length > 0 && clipNow()?.kind === "props", needs: "Copy an entity's properties first, then pick the entities to paste them onto.", run: () => void pasteProps() },
+    { id: "edit.copyProps", get label() { return tr("editor:commands.copyProperties"); }, menu: "Edit", sep: true, get hint() { return tr("editor:commands.thePickedEntitysKeysNot"); }, when: () => S().sel.entities.length > 0, get needs() { return tr("editor:commands.pickAnEntityFirstTo"); }, run: () => copyProps() },
+    { id: "edit.pasteProps", get label() { return tr("editor:commands.pasteProperties"); }, menu: "Edit", get hint() { return tr("editor:commands.ontoEveryPickedEntityKeys"); }, when: () => S().sel.entities.length > 0 && clipNow()?.kind === "props", get needs() { return tr("editor:commands.copyAnEntitysPropertiesFirst"); }, run: () => void pasteProps() },
     { id: "edit.copyTransform", get label() { return tr("editor:commands.copyTransform"); }, menu: "Edit", get hint() { return tr("editor:commands.locationRotationSizeAndScale"); }, when: hasSel, needs: tr("editor:commands.toCopyItsTransform", { PICK }), run: () => copyTransform() },
-    { id: "edit.pasteTransform", get label() { return tr("editor:commands.pasteTransform"); }, menu: "Edit", get hint() { return tr("editor:commands.ontoWhatsPickedItsMiddle"); }, when: () => canPasteTransform(), needs: "Copy a transform first, then pick what gets it.", run: () => void pasteTransform() },
+    { id: "edit.pasteTransform", get label() { return tr("editor:commands.pasteTransform"); }, menu: "Edit", get hint() { return tr("editor:commands.ontoWhatsPickedItsMiddle"); }, when: () => canPasteTransform(), get needs() { return tr("editor:commands.copyATransformFirstThen"); }, run: () => void pasteTransform() },
     { id: "edit.dropToFloor", get label() { return tr("editor:commands.dropToTheFloor"); }, menu: "Edit", get hint() { return tr("editor:commands.downOntoTheBrushBelow"); }, when: hasSel, needs: tr("editor:commands.toDropItToThe", { PICK }), run: () => void dropToFloor() },
     { id: "edit.find", get label() { return tr("editor:commands.findAndReplace"); }, menu: "Edit", sep: true, get hint() { return tr("editor:commands.texturesClassnamesKeysAndValues"); }, run: () => useP5.getState().set({ dialog: "find" }) },
 
@@ -289,7 +289,7 @@ export function commands(): Command[] {
       get label() { return tr("editor:commands.ungroup"); },
       menu: "Brush",
       when: () => ungroupTarget() != null,
-      needs: "Pick something in a group first to ungroup it.",
+      get needs() { return tr("editor:commands.pickSomethingInAGroup"); },
       run: () => {
         const g = ungroupTarget();
         if (g != null) void S().cmd({ op: "ungroup", group: g });
@@ -312,8 +312,8 @@ export function commands(): Command[] {
       },
     },
     { id: "edit.hollow", get label() { return tr("editor:commands.hollow"); }, menu: "Brush", sep: true, when: brushSel, needs: tr("editor:commands.toHollowIt", { PICK_BRUSH }), run: () => void S().cmd({ op: "hollow", brushes: selectionIds().brushes, thickness: S().thickness }) },
-    { id: "edit.carve", get label() { return tr("editor:commands.carve"); }, menu: "Brush", get hint() { return tr("editor:commands.cutThisBrushOutOf"); }, when: () => selectionIds().brushes.length === 1, needs: "Pick one brush first: Carve cuts it out of what it overlaps.", run: () => void S().cmd({ op: "carve", cutter: selectionIds().brushes[0], targets: [...S().brushes.keys()] }) },
-    { id: "edit.merge", get label() { return tr("editor:commands.merge"); }, menu: "Brush", when: () => selectionIds().brushes.length > 1, needs: "Pick two or more brushes first to merge them.", run: () => void S().cmd({ op: "merge", brushes: selectionIds().brushes }) },
+    { id: "edit.carve", get label() { return tr("editor:commands.carve"); }, menu: "Brush", get hint() { return tr("editor:commands.cutThisBrushOutOf"); }, when: () => selectionIds().brushes.length === 1, get needs() { return tr("editor:commands.pickOneBrushFirstCarve"); }, run: () => void S().cmd({ op: "carve", cutter: selectionIds().brushes[0], targets: [...S().brushes.keys()] }) },
+    { id: "edit.merge", get label() { return tr("editor:commands.merge"); }, menu: "Brush", when: () => selectionIds().brushes.length > 1, get needs() { return tr("editor:commands.pickTwoOrMoreBrushes"); }, run: () => void S().cmd({ op: "merge", brushes: selectionIds().brushes }) },
     { id: "edit.snap", get label() { return tr("editor:commands.snapToGrid"); }, menu: "Brush", when: brushSel, needs: tr("editor:commands.toSnapItToThe", { PICK_BRUSH }), run: () => void S().cmd({ op: "snap", brushes: selectionIds().brushes, grid: S().grid }) },
     ...[0, 1, 2].map((a): Command => ({ id: `edit.mirror${AX[a]}`, label: `Flip along ${AX[a]}`, menu: "Brush", sep: a === 0, when: hasSel, needs: tr("editor:commands.toFlipIt", { PICK }), run: () => mirror(a) })),
     ...[0, 1, 2].map((a): Command => ({ id: `edit.turn${AX[a]}`, label: `Turn 90° around ${AX[a]}`, menu: "Brush", when: hasSel, needs: tr("editor:commands.toTurnIt", { PICK }), run: () => turn(a, 90) })),
@@ -324,17 +324,17 @@ export function commands(): Command[] {
         menu: "Brush",
         hidden: true,
         when: () => selectionIds().brushes.length + S().sel.entities.length > 1,
-        needs: "Pick two or more things first to line them up.",
+        get needs() { return tr("editor:commands.pickTwoOrMoreThings"); },
         run: () => void align(a, edge),
       })),
     ),
-    ...[0, 1, 2].map((a): Command => ({ id: `edit.distribute${AX[a]}`, label: `Spread out evenly along ${AX[a]}`, menu: "Brush", hidden: true, when: () => selectionIds().brushes.length + S().sel.entities.length > 2, needs: "Pick three or more things first to spread them out.", run: () => void distribute(a) })),
+    ...[0, 1, 2].map((a): Command => ({ id: `edit.distribute${AX[a]}`, label: `Spread out evenly along ${AX[a]}`, menu: "Brush", hidden: true, when: () => selectionIds().brushes.length + S().sel.entities.length > 2, get needs() { return tr("editor:commands.pickThreeOrMoreThings"); }, run: () => void distribute(a) })),
 
     // Select
     { id: "sel.all", get label() { return tr("editor:commands.selectAll"); }, menu: "Select", run: selectAll },
     { id: "sel.none", get label() { return tr("editor:commands.selectNone"); }, menu: "Select", run: () => S().select(EMPTY_SEL) },
     { id: "sel.invert", get label() { return tr("editor:commands.invertSelection"); }, menu: "Select", run: invert },
-    { id: "sel.texture", get label() { return tr("editor:commands.selectSameTexture"); }, menu: "Select", sep: true, get hint() { return tr("editor:commands.everythingWithThePickedBrushs"); }, when: () => hasSel() || !!S().sel.face, needs: "Pick a brush or a face first to find others with its texture.", run: () => void similar({ by: "texture" }) },
+    { id: "sel.texture", get label() { return tr("editor:commands.selectSameTexture"); }, menu: "Select", sep: true, get hint() { return tr("editor:commands.everythingWithThePickedBrushs"); }, when: () => hasSel() || !!S().sel.face, get needs() { return tr("editor:commands.pickABrushOrA2"); }, run: () => void similar({ by: "texture" }) },
     { id: "sel.class", get label() { return tr("editor:commands.selectSameType"); }, menu: "Select", get hint() { return tr("editor:commands.everyEntityOfThePicked"); }, when: hasSel, needs: tr("editor:commands.toFindOthersOfIts", { PICK }), run: () => void similar({ by: "class" }) },
     {
       id: "sel.value",
@@ -342,7 +342,7 @@ export function commands(): Command[] {
       menu: "Select",
       get hint() { return tr("editor:commands.entitiesSharingThePickedOnes"); },
       when: () => S().sel.entities.length > 0,
-      needs: "Pick an entity first to find others with its name.",
+      get needs() { return tr("editor:commands.pickAnEntityFirstTo2"); },
       run: () => void similar({ by: "value", key: "targetname" }),
     },
     { id: "sel.touching", get label() { return tr("editor:commands.selectTouching"); }, menu: "Select", sep: true, get hint() { return tr("editor:commands.thingsWhoseBoxTouchesThe"); }, when: hasSel, needs: tr("editor:commands.toFindWhatTouchesIt", { PICK }), run: () => void touching(false) },
@@ -355,7 +355,7 @@ export function commands(): Command[] {
     { id: "sel.hideTriggers", get label() { return tr("editor:commands.hideTriggersAndZones"); }, menu: "Select", get hint() { return tr("editor:commands.triggerBuyZonesBombSites"); }, run: () => hideKind("trigger") },
     { id: "sel.hideWorld", get label() { return tr("editor:commands.hideWorldBrushes"); }, menu: "Select", run: () => hideKind("world") },
     { id: "sel.lock", get label() { return tr("editor:commands.lock"); }, menu: "Select", get hint() { return tr("editor:commands.cantBePickedUntilUnlocked"); }, when: hasSel, needs: tr("editor:commands.toLockIt", { PICK }), run: () => lockSelection(true) },
-    { id: "sel.unlockAll", get label() { return tr("editor:commands.unlockEverything"); }, menu: "Select", when: () => useP5.getState().locked.brushes.size + useP5.getState().locked.entities.size > 0, needs: "Nothing is locked.", run: () => lockSelection(false) },
+    { id: "sel.unlockAll", get label() { return tr("editor:commands.unlockEverything"); }, menu: "Select", when: () => useP5.getState().locked.brushes.size + useP5.getState().locked.entities.size > 0, get needs() { return tr("editor:commands.nothingIsLocked"); }, run: () => lockSelection(false) },
     { id: "sel.groups", get label() { return tr("editor:commands.clicksPickWholeGroups"); }, menu: "Select", sep: true, run: () => S().set({ selectMode: "groups" }) },
     { id: "sel.objects", get label() { return tr("editor:commands.clicksPickSingleObjects"); }, menu: "Select", run: () => S().set({ selectMode: "objects" }) },
 
@@ -385,7 +385,7 @@ export function commands(): Command[] {
     { id: "view.style.missing", get label() { return tr("editor:commands.showMissingTextures"); }, menu: "View", get hint() { return tr("editor:commands.texturesThatCantBeFound"); }, run: () => setPaneMode(usePanes.getState().active, "missing") },
 
     // View > Panels and layouts
-    ...DOCK_PANELS.map((p, i): Command => ({ id: `panel.${p.id}`, label: `Panel: ${p.title}`, menu: "View", sep: i === 0, hint: p.subtitle ? tr("editor:commands.showsItWhereverItsDocked", { subtitle: p.subtitle }) : "Show it (wherever it's docked or floating)", run: () => showPanel(p.id) })),
+    ...DOCK_PANELS.map((p, i): Command => ({ id: `panel.${p.id}`, label: `Panel: ${p.title}`, menu: "View", sep: i === 0, hint: p.subtitle ? tr("editor:commands.showsItWhereverItsDocked", { subtitle: p.subtitle }) : tr("editor:commands.showItWhereverItsDocked"), run: () => showPanel(p.id) })),
     ...(Object.keys(DOCK_PRESETS) as DockPresetId[]).map((id, i): Command => ({ id: `dock.${id}`, label: `Panel layout: ${DOCK_PRESETS[id].label}`, menu: "View", sep: i === 0, hint: DOCK_PRESETS[id].tip, run: () => applyDockPreset(id) })),
     { id: "dock.reset", get label() { return tr("editor:commands.resetThePanelLayout"); }, menu: "View", run: () => applyDockPreset("default") },
 
@@ -403,9 +403,9 @@ export function commands(): Command[] {
     { id: "view.io", label: "I/O: what triggers what", menu: "View", get hint() { return tr("editor:commands.targetsMultiManagersMastersAnd"); }, run: () => showPanel("io") },
     { id: "map.publish", get label() { return tr("editor:commands.publish"); }, menu: "Map", hint: "A package to share this map in Tools > Community (compile it into the game first)", run: publishMap },
     { id: "map.playtest", get label() { return tr("editor:commands.playtest"); }, menu: "Map", get hint() { return tr("editor:commands.compilePutItInThe"); }, run: playtestNow },
-    { id: "map.goToLeak", get label() { return tr("editor:commands.goToLeak"); }, menu: "Map", get hint() { return tr("editor:commands.flyAlongTheLeakLine"); }, when: () => !!useLeak.getState().points, needs: "No leak line yet: compile first, or load a pointfile (Map menu).", run: () => goToLeak() },
+    { id: "map.goToLeak", get label() { return tr("editor:commands.goToLeak"); }, menu: "Map", get hint() { return tr("editor:commands.flyAlongTheLeakLine"); }, when: () => !!useLeak.getState().points, get needs() { return tr("editor:commands.noLeakLineYetCompile"); }, run: () => goToLeak() },
     { id: "map.loadPointfile", get label() { return tr("editor:commands.loadPointfile"); }, menu: "Map", get hint() { return tr("editor:commands.aLeakLineLinOr"); }, run: () => void loadLeakFile() },
-    { id: "map.leakLine", get label() { return tr("editor:commands.showOrHideTheLeak"); }, menu: "Map", when: () => !!useLeak.getState().points, needs: "No leak line yet: compile first, or load a pointfile (Map menu).", run: () => useLeak.getState().toggle() },
+    { id: "map.leakLine", get label() { return tr("editor:commands.showOrHideTheLeak"); }, menu: "Map", when: () => !!useLeak.getState().points, get needs() { return tr("editor:commands.noLeakLineYetCompile"); }, run: () => useLeak.getState().toggle() },
     { id: "map.compile", get label() { return tr("editor:commands.compileAndPlay"); }, menu: "Map", get hint() { return tr("editor:commands.compileWithSdhltShowThe"); }, run: () => openTab("compile") },
     { id: "map.outline", get label() { return tr("editor:commands.outline"); }, menu: "Map", sep: true, get hint() { return tr("editor:commands.everythingInTheMapAs"); }, run: () => openTab("outline") },
     { id: "map.textures", get label() { return tr("editor:commands.textures"); }, menu: "Map", run: () => openTab("textures") },

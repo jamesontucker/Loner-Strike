@@ -39,7 +39,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const set = async (i: number) => {
     const vp = rf.getViewport();
     setOpen(false);
-    const name = await askText(`Name bookmark ${i + 1}`, { get label() { return tr("studio:bookmarksMenu.name"); }, placeholder: `Bookmark ${i + 1}`, max: 30 }, { ok: "Keep this view" });
+    const name = await askText(`Name bookmark ${i + 1}`, { get label() { return tr("studio:bookmarksMenu.name"); }, placeholder: `Bookmark ${i + 1}`, max: 30 }, { get ok() { return tr("studio:bookmarksMenu.keepThisView"); } });
     if (name === null) return;
     const next = [...list];
     next[i] = { tab: useStudio.getState().tab, x: vp.x, y: vp.y, zoom: vp.zoom, name: name.trim().slice(0, 30) || `Bookmark ${i + 1}` };

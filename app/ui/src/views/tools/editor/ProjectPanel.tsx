@@ -27,9 +27,9 @@ function when(t: number | null) {
 }
 
 const GROUP_NOTE: Record<string, string> = {
-  Project: "The project and files beside it",
-  Backups: "Kept each time you save over the project (last 10)",
-  Compiled: "What the compiler made last time",
+  get Project() { return tr("editor:projectPanel.theProjectAndFilesBeside"); },
+  get Backups() { return tr("editor:projectPanel.keptEachTimeYouSave"); },
+  get Compiled() { return tr("editor:projectPanel.whatTheCompilerMadeLast"); },
   "In the game": "What Playtest and the other tools put in the game folder",
   "Texture files": "The WADs this map names",
   "Sounds, models and sky": "Files the map's entities and sky use",
@@ -133,7 +133,7 @@ export function ProjectPanel() {
       <div className="ed-project-head">
         <strong>{info.name}</strong>
         <span className="muted small-note">
-          {info.folder ? info.folder : "Not saved yet"} · compiles as <span className="mono">{info.map}.bsp</span>
+          {info.folder ? info.folder : tr("editor:projectPanel.notSavedYet")} · compiles as <span className="mono">{info.map}.bsp</span>
         </span>
       </div>
       {(() => {
@@ -158,7 +158,7 @@ export function ProjectPanel() {
         <p className="banner ed-project-missing" role="status">
           {missing.length} file{missing.length === 1 ? " this map uses is" : "s this map uses are"} missing on this computer.{" "}
           <button type="button" className="linklike" onClick={() => setOnlyMissing(!onlyMissing)}>
-            {onlyMissing ? "Show all files" : "Show which"}
+            {onlyMissing ? tr("editor:projectPanel.showAllFiles") : "Show which"}
           </button>
         </p>
       )}
@@ -169,7 +169,7 @@ export function ProjectPanel() {
               ? `${info.assets.missing} model, sprite, sound or sky file${info.assets.missing === 1 ? " isn't" : "s aren't"} on this computer. A missing model or sprite stops the server loading the map, so Playtest waits for those; a missing sound just doesn't play. Find them in a folder you pick, put them beside the project, or change the entities.`
               : info.assets.toGame > 0
                 ? `${info.assets.toGame} file${info.assets.toGame === 1 ? " the map uses is" : "s the map uses are"} beside the map but not in the game yet. Playtest copies ${info.assets.toGame === 1 ? "it" : "them"} into the game's download folder.`
-                : "Every model, sprite and sound the map uses is in the game."}
+                : tr("editor:projectPanel.everyModelSpriteAndSound")}
           </p>
           <div className="row wrap">
             {info.assets.missing > 0 && (
@@ -190,17 +190,17 @@ export function ProjectPanel() {
                   }
                 }}
               >
-                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.looking")}</> : "Find missing files…"}
+                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.looking")}</> : tr("editor:projectPanel.findMissingFiles")}
               </button>
             )}
             {info.assets.toGame > 0 && (
               <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("game")} title={tr("editor:projectPanel.intoTheGamesDownloadFolder")}>
-                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : "Copy into the game"}
+                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : tr("editor:projectPanel.copyIntoTheGame")}
               </button>
             )}
             {info.project && info.assets.assets.some((a) => a.status !== "missing" && !a.stock && !a.inProject) && (
               <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("project")} title={tr("editor:projectPanel.soTheProjectFolderHolds")}>
-                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : "Copy next to the project"}
+                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : tr("editor:projectPanel.copyNextToTheProject")}
               </button>
             )}
           </div>
@@ -277,7 +277,7 @@ export function ProjectPanel() {
                     type="button"
                     className="linklike"
                     disabled={!f.found}
-                    title={f.found ? undefined : "This file isn't there any more (moved or deleted)"}
+                    title={f.found ? undefined : tr("editor:projectPanel.thisFileIsntThereAny")}
                     onClick={async () => {
                       const d = useEditor.getState().doc;
                       if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeaveThem2", { name: d.name, name2: f.name }), { ok: "Leave them", danger: true }))) return;

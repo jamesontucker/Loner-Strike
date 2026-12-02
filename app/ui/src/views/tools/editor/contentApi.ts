@@ -33,7 +33,7 @@ export function assetList(kind: AssetKind, fresh = false): Promise<AssetList> {
   if (!p) {
     p = fetch(`${E}/list?kind=${kind}`, { headers: { "X-Panel": "1" } })
       .then((r) => r.json() as Promise<AssetList>)
-      .catch(() => ({ items: [], downloads: [], game: false, error: "The list couldn't be read." }) as AssetList);
+      .catch(() => ({ items: [], downloads: [], game: false, get error() { return tr("editor:contentApi.theListCouldntBeRead"); } }) as AssetList);
     lists.set(kind, p);
     void p.then((r) => r.error && lists.delete(kind));
   }
@@ -62,7 +62,7 @@ export type ImportSummary = {
 const postJson = <T,>(url: string, body: unknown) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify(body) })
     .then((r) => r.json() as Promise<T>)
-    .catch(() => ({ error: "Couldn't reach the app. Try again." }) as T);
+    .catch(() => ({ get error() { return tr("editor:contentApi.couldntReachTheAppTry"); } }) as T);
 // (sounds go with how to convert them: tools/soundconv.rs)
 export const importFiles = (files: { name: string; data: string; rename?: boolean }[]) => postJson<ImportSummary>(`${E}/import`, { files, sound: soundOptions() });
 export const showInFolder = (a: { folder: string; path: string }) => postJson<{ ok?: boolean; error?: string }>(`${E}/reveal`, { folder: a.folder, path: a.path });

@@ -60,7 +60,7 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
     useStudio.getState().edit((g) => (pick === "replace" ? replaceRefs(g, ref, to) : pick === "nodes" ? removeWithNodes(g, ref) : removeKeepNodes(g, ref)));
     close(true);
   };
-  const what = ref.kind === "var" ? "Get, Set and Add nodes" : ref.kind === "fn" ? "calls" : "Call nodes, timers and its Custom Event nodes";
+  const what = ref.kind === "var" ? tr("studio:deleteDialog.getSetAndAddNodes") : ref.kind === "fn" ? "calls" : tr("studio:deleteDialog.callNodesTimersAndIts");
   return (
     <Sheet label={tr("studio:deleteDialog.deleteThe", { noun })} onClose={() => close(false)}>
       <form
@@ -123,7 +123,7 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
             {tr("studio:deleteDialog.cancel")}
           </button>
           <button type="submit" className="btn primary danger" data-testid="studio-delete-go">
-            {choice === "replace" && to ? "Replace and delete" : "Delete"}
+            {choice === "replace" && to ? tr("studio:deleteDialog.replaceAndDelete") : "Delete"}
           </button>
         </div>
       </form>

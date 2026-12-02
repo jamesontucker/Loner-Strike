@@ -215,7 +215,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
         ))}
       </div>
       <div className="p5-xf-row" onContextMenu={(ev) => openInspectMenu(ev, transformItems("rotation"))}>
-        <span className="p5-xf-label" title={point ? "Its angles: roll round X, pitch round Y, yaw round Z (0 faces east)" : "Turn it round each axis by this many degrees (about its middle); drag a letter to turn it live"}>
+        <span className="p5-xf-label" title={point ? tr("editor:inspectParts.itsAnglesRollRoundX") : tr("editor:inspectParts.turnItRoundEachAxis")}>
           {point ? "Rotation" : "Turn by"}
         </span>
         {[0, 1, 2].map((i) => (
@@ -286,7 +286,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
           <label className="editor-check" title={tr("editor:inspectParts.texturesStayPutOnThe")}>
             <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:inspectParts.textureLock")}
           </label>
-          <label className="editor-check" title={lock ? "On: stretching a brush stretches its textures with it. Off: they keep their size and repeat" : "Works with texture lock on"}>
+          <label className="editor-check" title={lock ? tr("editor:inspectParts.onStretchingABrushStretches") : tr("editor:inspectParts.worksWithTextureLockOn")}>
             <input type="checkbox" disabled={!lock} checked={lock && scaleLock} onChange={(e) => s.set({ scaleLock: e.target.checked })} /> {tr("editor:inspectParts.scaleLock")}
           </label>
         </div>
@@ -426,7 +426,7 @@ export function FaceFacts() {
       </dd>
       <dt>{tr("editor:inspectParts.alignment")}</dt>
       <dd title={tr("editor:inspectParts.worldProjectedFromTheNearest")}>
-        {kind === "both" ? "World (and face: it's square to an axis)" : kind === "world" ? "World" : kind === "face" ? "Face" : kind === "mixed" ? "Mixed" : "Custom (turned or skewed)"}
+        {kind === "both" ? tr("editor:inspectParts.worldAndFaceItsSquare") : kind === "world" ? "World" : kind === "face" ? "Face" : kind === "mixed" ? "Mixed" : tr("editor:inspectParts.customTurnedOrSkewed")}
       </dd>
     </dl>
   );

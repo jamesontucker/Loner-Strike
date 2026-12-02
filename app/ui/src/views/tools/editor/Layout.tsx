@@ -37,7 +37,7 @@ function NavHint() {
   const preset = useNav((s) => s.preset);
   const seen = useNav((s) => s.hintDone);
   if (seen) return null;
-  const text = preset === "unreal" ? "Hold right mouse + WASD to fly · Alt+drag to orbit · F to frame" : preset === "hammer" ? "Hold left mouse + WASD to fly · Z for mouse-look · right-drag to move" : "Drag to orbit · right-drag to pan · scroll to zoom · F to fly";
+  const text = preset === "unreal" ? tr("editor:layout.holdRightMouseWasdTo") : preset === "hammer" ? tr("editor:layout.holdLeftMouseWasdTo") : tr("editor:layout.dragToOrbitRightDrag");
   return (
     <div className="ed-nav-hint" role="note">
       {text}
@@ -70,7 +70,7 @@ function NavHud({ slot }: { slot: number }) {
   return (
     <div className="ed-nav-hud" aria-live="polite">
       Speed {speed + 1} <span className="muted">· {Math.round(SPEEDS[speed] * scale)} u/s</span>
-      {looking && <span className="muted"> · {preset === "hammer" ? (held ? "let go to stop" : released ? "click or press a move key to look around · Z or Esc to stop" : "Z or Esc to stop") : "scroll: speed"}</span>}
+      {looking && <span className="muted"> · {preset === "hammer" ? (held ? "let go to stop" : released ? "click or press a move key to look around · Z or Esc to stop" : tr("editor:layout.zOrEscToStop")) : "scroll: speed"}</span>}
     </div>
   );
 }
@@ -211,7 +211,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 </select>
                 <PaneLegend mode={modeFor(modes?.[i], views[i])} />
                 {n > 1 && (
-                <button type="button" className="ed-pane-max" title={max === i ? "Put the panes back (Shift+Space)" : "Fill the space with this pane (Shift+Space)"} aria-label={max === i ? "Restore" : "Maximize"} onClick={() => toggleMaximise(i)}>
+                <button type="button" className="ed-pane-max" title={max === i ? tr("editor:layout.putThePanesBackShift") : tr("editor:layout.fillTheSpaceWithThis")} aria-label={max === i ? "Restore" : "Maximize"} onClick={() => toggleMaximise(i)}>
                   {max === i ? "▣" : "□"}
                 </button>
                 )}

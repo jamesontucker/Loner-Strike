@@ -44,7 +44,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     setBusy(tr("studio:versionHistory.readingTheVersionFrom", { at: when(v.at) }));
     const r = await get<{ graph?: unknown; error?: string }>(`/api/tools/studio/history/${encodeURIComponent(id)}/${v.n}`).catch((e: Error) => ({ error: e.message }) as { graph?: unknown; error?: string });
     setBusy(null);
-    if (!r.graph) return toast(r.error ?? "Couldn't read that version.", true);
+    if (!r.graph) return toast(r.error ?? tr("studio:versionHistory.couldntReadThatVersion"), true);
     const p = parseGraph(r.graph);
     if ("error" in p) return toast(p.error, true);
     const c = compareGraphs(graph, p.graph);
@@ -55,7 +55,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     if (!pick) return;
     // what's there now is kept first (it becomes the newest version)
     if (graph !== saved) {
-      setBusy("Saving what's there now…");
+      setBusy(tr("studio:versionHistory.savingWhatsThereNow"));
       const r = await api.saveGraph(graph).catch((e: Error) => ({ error: e.message }));
       if (r && "error" in r && r.error) {
         setBusy(null);

@@ -106,7 +106,7 @@ export function ComponentPanel() {
       <fieldset className="p4-cordon p4-pack">
         <legend>{tr("editor:componentPanel.componentFileTryAMode")}</legend>
         <p className="small-note muted">
-          {count ? `${count} component${count === 1 ? "" : "s"} in this map.` : "No components in this map yet."} A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on).
+          {count ? `${count} component${count === 1 ? "" : "s"} in this map.` : tr("editor:componentPanel.noComponentsInThisMap")} A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on).
         </p>
         <div className="editor-row wrap">
           <label className="editor-field compile-inline">

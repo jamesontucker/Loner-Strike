@@ -295,7 +295,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
                   </span>
                 ))}
                 <button type="button" className="btn small" aria-pressed={grab === c.id} onClick={() => setGrab(grab === c.id ? null : c.id)}>
-                  {grab === c.id ? "Press a key… (Esc: stop)" : "Add key"}
+                  {grab === c.id ? tr("editor:commandPalette.pressAKeyEscStop") : "Add key"}
                 </button>
                 {st.mine[c.id] && (
                   <button type="button" className="linklike small-note" title={tr("editor:commandPalette.backToTheKeySets")} onClick={() => st.setMine(c.id, null)}>

@@ -47,11 +47,11 @@ export function paramSummary(def: NodeDef, n: GNode, wired: (pin: string) => boo
       if (p.kind === "choice") return p.choices?.find(([k]) => k === v)?.[1] ?? String(v);
       if (p.kind === "number") return `${p.label}: ${v}`;
       if (p.kind === "bool") return `${p.label}: ${v ? "yes" : "no"}`;
-      if (p.kind === "var") return vars.find((x) => x.id === v)?.name ?? "(pick a variable)";
+      if (p.kind === "var") return vars.find((x) => x.id === v)?.name ?? tr("studio:nodes.pickAVariable");
       if (p.kind === "path" || p.kind === "model" || p.kind === "sprite" || p.kind === "sound" || p.kind === "visual") return v ? String(v).replace(/^.*\//, "") : "";
       if (p.kind === "name" || p.kind === "entname") return v ? `${p.label.replace(/^.*named$/i, "at")} ${String(v)}` : "";
       if (p.kind === "keys" || p.kind === "kvpath") return v ? String(v) : "";
-      if (p.kind === "marker") return g?.markers?.find((m) => m.id === v)?.label ?? "(pick a marker)";
+      if (p.kind === "marker") return g?.markers?.find((m) => m.id === v)?.label ?? tr("studio:nodes.pickAMarker");
       if (p.kind === "varvalue") return v === "" ? "" : `= ${typeof v === "boolean" ? (v ? "yes" : "no") : String(v)}`;
       return `“${String(v)}”`;
     })
@@ -132,7 +132,7 @@ function Pin({ pin, side, color, wired, problem, watch, value }: { pin: PinDef; 
   const exec = pin.type === "exec";
   const shape = container(pin.type)?.kind;
   return (
-    <div className={`st-pin st-pin-${side}${problem ? " bad" : ""}${watch ? " watched" : ""}${pin.orphan ? " st-pin-orphan" : ""}`} title={pin.orphan ? "This pin was removed in an update. Re-wire or delete it." : (problem ?? watch)}>
+    <div className={`st-pin st-pin-${side}${problem ? " bad" : ""}${watch ? " watched" : ""}${pin.orphan ? " st-pin-orphan" : ""}`} title={pin.orphan ? tr("studio:nodes.thisPinWasRemovedIn") : (problem ?? watch)}>
       <Handle
         type={side === "in" ? "target" : "source"}
         position={side === "in" ? Position.Left : Position.Right}
@@ -244,7 +244,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
         <button
           type="button"
           className={`st-bp${n.breakpoint ? " on" : ""}${bpsOff ? " off" : ""}`}
-          title={n.breakpoint ? "Breakpoint: the world pauses here (click to remove)" : "Add a breakpoint (F9)"}
+          title={n.breakpoint ? tr("studio:nodes.breakpointTheWorldPausesHere") : tr("studio:nodes.addABreakpointF9")}
           aria-label={tr("studio:nodes.breakpoint")}
           onClick={(e) => {
             e.stopPropagation();

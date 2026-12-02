@@ -83,7 +83,7 @@ export function IOPanel() {
               ["chain", "Picked chain"],
             ] as const
           ).map(([id, l]) => (
-            <button key={id} type="button" aria-pressed={filter === id} disabled={id === "chain" && picked == null} title={id === "chain" ? "What the picked entity sets off down the line, and what leads to it" : undefined} onClick={() => setFilter(id)}>
+            <button key={id} type="button" aria-pressed={filter === id} disabled={id === "chain" && picked == null} title={id === "chain" ? tr("editor:iOPanel.whatThePickedEntitySets") : undefined} onClick={() => setFilter(id)}>
               {l}
             </button>
           ))}

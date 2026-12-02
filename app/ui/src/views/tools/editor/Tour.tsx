@@ -148,7 +148,7 @@ function Steps() {
       </ol>
       {!t.folded && <span className="p5-tour-next">{all ? "That's a map. Save it (File > Save) to keep it as a project." : next?.text}</span>}
       <span className="p5-tour-actions">
-        <button type="button" className="btn small icon" aria-label={t.folded ? "Show the next step" : "Hide the next step"} title={t.folded ? "Show what to do next" : "Just the ticks"} onClick={() => t.set({ folded: !t.folded })}>
+        <button type="button" className="btn small icon" aria-label={t.folded ? tr("editor:tour.showTheNextStep") : tr("editor:tour.hideTheNextStep")} title={t.folded ? tr("editor:tour.showWhatToDoNext") : tr("editor:tour.justTheTicks")} onClick={() => t.set({ folded: !t.folded })}>
           {t.folded ? "▸" : "◂"}
         </button>
         <button type="button" className="btn small icon" aria-label={tr("editor:tour.closeTheTour")} title="Close (Help > First map tour brings it back)" onClick={() => finish()}>

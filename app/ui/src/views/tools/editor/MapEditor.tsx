@@ -177,7 +177,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
             <ul>
               {recent.map((f) => (
                 <li key={f.index}>
-                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? `Open ${f.name}` : "Not there any more"} onClick={() => onPick(f.index)}>
+                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? `Open ${f.name}` : tr("editor:mapEditor.notThereAnyMore")} onClick={() => onPick(f.index)}>
                     {f.name}
                   </button>{" "}
                   <span className="muted small-note">
@@ -286,14 +286,14 @@ function Status() {
   const navPreset = useNavPreset((n) => n.preset); // P5: the hint follows the navigation preset
   const camHint =
     view !== "3d"
-      ? "Drag on empty space to box-pick. Right-drag to pan, scroll to zoom."
+      ? tr("editor:mapEditor.dragOnEmptySpaceTo")
       : navPreset === "unreal"
         ? "Hold right mouse to look, WASD/QE to fly, scroll for speed. Alt+drag orbits, middle-drag pans. F: frame."
         : navPreset === "hammer"
-          ? "Hold left + WASD to fly, Z: mouse-look. Right-drag moves, middle-drag pans."
+          ? tr("editor:mapEditor.holdLeftWasdToFly")
           : camera === "fly"
-            ? "Fly: WASD to move, Esc lets go of the mouse. F: orbit."
-            : "Drag to turn, right-drag to pan, scroll to zoom. F: fly.";
+            ? tr("editor:mapEditor.flyWasdToMoveEsc")
+            : tr("editor:mapEditor.dragToTurnRightDrag");
   return (
     <div className="tools-status">
       <span className="mono">

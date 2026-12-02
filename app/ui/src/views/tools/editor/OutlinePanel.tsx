@@ -47,12 +47,12 @@ const P: Record<string, string> = {
   solid: "M2 2h12v12H2zm2 2v8h8V4z",
   light: "M8 1a4.5 4.5 0 0 1 2.6 8.2V11H5.4V9.2A4.5 4.5 0 0 1 8 1zM5.5 12h5v1.2h-5zm1 2h3v1h-3z",
   spawn: "M8 1.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM4.5 7.5h7l-1 4H9.6L9 15H7l-.6-3.5H5.5z",
-  point: "M8 1a5 5 0 0 1 5 5c0 3.8-5 9-5 9S3 9.8 3 6a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  get point() { return tr("editor:outlinePanel.m81a5500"); },
   sound: "M2 6h3l4-3v10L5 10H2zm9 .5a2.5 2.5 0 0 1 0 3l.8.8a3.6 3.6 0 0 0 0-4.6zm1.7-1.7a5 5 0 0 1 0 6.4l.8.8a6.1 6.1 0 0 0 0-8z",
-  trigger: "M2 2h12v12H2zm1.5 1.5v9h9v-9z M5 5h6v6H5z",
+  get trigger() { return tr("editor:outlinePanel.m22h12v12h2zm1515v9h9v"); },
   eye: "M8 3.5c3.4 0 6 3 7 4.5-1 1.5-3.6 4.5-7 4.5S2 9.5 1 8c1-1.5 3.6-4.5 7-4.5zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
   eyeOff: "M2.3 1.3l12.4 12.4-1 1-2.3-2.3A7.6 7.6 0 0 1 8 12.5C4.6 12.5 2 9.5 1 8a12 12 0 0 1 3-3.2L1.3 2.3zM8 3.5c3.4 0 6 3 7 4.5a12 12 0 0 1-2.2 2.5L10.4 8.1A2.5 2.5 0 0 0 7.9 5.6L6.4 4.1A7 7 0 0 1 8 3.5z",
-  lock: "M5 7V5a3 3 0 0 1 6 0v2h1v7H4V7zm1.5 0h3V5a1.5 1.5 0 0 0-3 0z",
+  get lock() { return tr("editor:outlinePanel.m57v5a3300"); },
   // NPC-editor: a person with a speech bubble (ls_npc), a pointing hand (ls_interactable)
   npc: "M5.5 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM2 13.5c0-2.2 1.6-4 3.5-4s3.5 1.8 3.5 4zM9 1.5h5.5v4H12l-1.5 1.5V5.5H9z",
   use: "M6 1.5a1 1 0 0 1 1 1V7l.5-.2V5.5a1 1 0 0 1 2 0v1.6l.5-.1a1 1 0 0 1 1.5.9v.4l.3-.1a1 1 0 0 1 1.2 1V12c0 1.7-1.3 3-3 3H8.3a3 3 0 0 1-2.4-1.2L3 10a1 1 0 0 1 1.5-1.3L5 9.2V2.5a1 1 0 0 1 1-1z",
@@ -332,7 +332,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       const k = r.key.slice(2);
       const isOpen = open[k] ?? true;
       return (
-        <div key={r.key} className={`ed-ol-head${dragOver === r.key ? " drop" : ""}`} {...(r.dropToTop ? dropOn(r.key, null) : {})} title={r.dropToTop ? "Drop things here to take them out of their folder" : undefined}>
+        <div key={r.key} className={`ed-ol-head${dragOver === r.key ? " drop" : ""}`} {...(r.dropToTop ? dropOn(r.key, null) : {})} title={r.dropToTop ? tr("editor:outlinePanel.dropThingsHereToTake") : undefined}>
           <button type="button" className="ed-ol-twist" aria-expanded={isOpen} aria-label={`${isOpen ? "Fold" : "Unfold"} ${r.label}`} onClick={() => setOpen((o) => ({ ...o, [k]: !isOpen }))}>
             {isOpen ? "▾" : "▸"}
           </button>
@@ -412,10 +412,10 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         <span className="ed-ol-tex muted">{tex}</span>
         {r.kind !== "brush" || !r.inEntity ? (
           <span className="ed-ol-toggles">
-            <button type="button" className={`ed-ol-eye${hid ? " off" : ""}`} title={hid ? "Hidden: show it" : "Hide it in the views"} aria-label={hid ? "Show" : "Hide"} aria-pressed={hid} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleHide(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
+            <button type="button" className={`ed-ol-eye${hid ? " off" : ""}`} title={hid ? tr("editor:outlinePanel.hiddenShowIt") : tr("editor:outlinePanel.hideItInTheViews")} aria-label={hid ? "Show" : "Hide"} aria-pressed={hid} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleHide(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
               <Icon d={hid ? "eyeOff" : "eye"} />
             </button>
-            <button type="button" className={`ed-ol-lock${lck ? " on" : ""}`} title={lck ? "Locked (can't be picked in the views): unlock" : "Lock (can't be picked in the views)"} aria-label={lck ? "Unlock" : "Lock"} aria-pressed={lck} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleLock(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
+            <button type="button" className={`ed-ol-lock${lck ? " on" : ""}`} title={lck ? tr("editor:outlinePanel.lockedCantBePickedIn") : tr("editor:outlinePanel.lockCantBePickedIn")} aria-label={lck ? "Unlock" : "Lock"} aria-pressed={lck} onClick={(ev) => (ev.stopPropagation(), live.current!.toggleLock(r))} onDoubleClick={(ev) => ev.stopPropagation()}>
               <Icon d={lck ? "lock" : "unlock"} />
             </button>
           </span>
@@ -435,20 +435,20 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     return [
       ["Frame", () => look(r)],
       r.kind === "group" || r.kind === "entity" ? ["Rename… (F2)", () => setRenaming(r.key)] : undefined,
-      ["Select same type", () => void cmd2({ op: "similar", ...ids, similar: { by: "class" } }).then((x) => x.select && selectIds(x.select))],
+      [tr("editor:outlinePanel.selectSameType"), () => void cmd2({ op: "similar", ...ids, similar: { by: "class" } }).then((x) => x.select && selectIds(x.select))],
       null,
       ["Duplicate", () => void duplicateWith([s.grid, s.grid, 0])],
       ["Delete", () => deleteSelection()],
       null,
       [hiddenOf(r) ? "Show" : "Hide", () => toggleHide(r)],
-      ["Hide everything else", () => isolateSelection()],
-      ["Hide what's picked", () => hideSelection()],
+      [tr("editor:outlinePanel.hideEverythingElse"), () => isolateSelection()],
+      [tr("editor:outlinePanel.hideWhatsPicked"), () => hideSelection()],
       [lockedOf(r) ? "Unlock" : "Lock", () => toggleLock(r)],
       null,
-      ["New folder from what's picked", () => void s.cmd({ op: "group", name: `Folder ${groups.length + 1}`, brushes: s.sel.brushes, entities: s.sel.entities })],
+      [tr("editor:outlinePanel.newFolderFromWhatsPicked"), () => void s.cmd({ op: "group", name: `Folder ${groups.length + 1}`, brushes: s.sel.brushes, entities: s.sel.entities })],
       ...groups.slice(0, 12).map((g): [string, () => void] => [tr("editor:outlinePanel.moveTo", { name: g.name }), () => void cmd2({ op: "move_to_group", group: g.id, brushes: s.sel.brushes, entities: s.sel.entities, groups: r.kind === "group" ? [r.g.id] : [] })]),
-      r.kind !== "group" && (r.kind === "entity" ? r.e.group != null : r.kind === "brush" && r.b.group != null) ? ["Take out of its folder", () => void cmd2({ op: "move_to_group", group: null, brushes: s.sel.brushes, entities: s.sel.entities, groups: [] })] : undefined,
-      r.kind === "group" ? ["Ungroup (keep what's in it)", () => void s.cmd({ op: "ungroup", group: r.g.id })] : undefined,
+      r.kind !== "group" && (r.kind === "entity" ? r.e.group != null : r.kind === "brush" && r.b.group != null) ? [tr("editor:outlinePanel.takeOutOfItsFolder"), () => void cmd2({ op: "move_to_group", group: null, brushes: s.sel.brushes, entities: s.sel.entities, groups: [] })] : undefined,
+      r.kind === "group" ? [tr("editor:outlinePanel.ungroupKeepWhatsInIt"), () => void s.cmd({ op: "ungroup", group: r.g.id })] : undefined,
     ];
   };
 

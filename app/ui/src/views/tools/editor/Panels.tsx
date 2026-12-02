@@ -147,18 +147,18 @@ export function ToolOptions() {
         </select>
       </label>
       <span className={`editor-snap${s.alt !== !!s.snapOff ? " off" : ""}`} title={tr("editor:panels.clickToTurnGridSnapping")} role="button" tabIndex={0} onClick={() => s.set({ snapOff: !s.snapOff })} style={{ cursor: "pointer" }}>
-        {s.alt !== !!s.snapOff ? (s.alt ? "Snap off (Alt)" : "Snap off") : "Snap on"}
+        {s.alt !== !!s.snapOff ? (s.alt ? tr("editor:panels.snapOffAlt") : "Snap off") : "Snap on"}
       </span>
       <label className="editor-check" title={tr("editor:panels.texturesStayPutOnThe")}>
         <input type="checkbox" checked={s.textureLock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:panels.textureLock")}
       </label>
-      <label className="editor-check" title={s.textureLock ? "On: stretching a brush stretches its textures with it. Off: they keep their size and repeat (Hammer's texture scale lock)" : "Works with texture lock on"}>
+      <label className="editor-check" title={s.textureLock ? tr("editor:panels.onStretchingABrushStretches") : tr("editor:panels.worksWithTextureLockOn")}>
         <input type="checkbox" disabled={!s.textureLock} checked={s.textureLock && s.scaleLock} onChange={(e) => s.set({ scaleLock: e.target.checked })} /> {tr("editor:panels.scaleLock")}
       </label>
       {picking && (
         <div className="seg" role="group" aria-label={tr("editor:panels.whatAClickPicks")}>
           {(["groups", "objects", "solids"] as const).map((k) => (
-            <button key={k} type="button" aria-pressed={s.selectMode === k} title={k === "groups" ? "Clicking something in a group picks the whole group" : k === "objects" ? "Clicking picks just that brush or entity, even in a group" : "Clicking picks single brushes, even inside a brush entity (Hammer's “Solids”)"} onClick={() => s.set({ selectMode: k })}>
+            <button key={k} type="button" aria-pressed={s.selectMode === k} title={k === "groups" ? tr("editor:panels.clickingSomethingInAGroup") : k === "objects" ? tr("editor:panels.clickingPicksJustThatBrush") : tr("editor:panels.clickingPicksSingleBrushesEven")} onClick={() => s.set({ selectMode: k })}>
               {k === "groups" ? "Pick groups" : k === "objects" ? "Pick objects" : "Pick brushes"}
             </button>
           ))}
@@ -166,7 +166,7 @@ export function ToolOptions() {
       )}
       {(picking || s.tool === "texture") && <MarqueeOptions texture={s.tool === "texture"} />}
       {s.tool === "vertex" && <VertexActions /> /* Parity A: merge corners, how to split */}
-      {s.tool === "vertex" && <span className="muted">{s.verts.length ? `${s.verts.length} corner${s.verts.length === 1 ? "" : "s"} picked. Arrows nudge, Page Up/Down move up and down.` : "Pick a brush, then click or drag its corners, edges (blue) or faces (purple)."}</span>}
+      {s.tool === "vertex" && <span className="muted">{s.verts.length ? `${s.verts.length} corner${s.verts.length === 1 ? "" : "s"} picked. Arrows nudge, Page Up/Down move up and down.` : tr("editor:panels.pickABrushThenClick")}</span>}
       {s.tool === "shape" && (
         <div className="seg" role="group" aria-label={tr("editor:panels.shape")}>
           {SHAPES.map((x) => (
@@ -183,7 +183,7 @@ export function ToolOptions() {
         </label>
       )}
       {s.tool === "shape" && s.shape !== "wedge" && (
-        <label title={s.shape === "sphere" ? "Facets round the middle (4-32)" : s.shape === "arch" || s.shape === "torus" ? "How many pieces (3-64)" : "Sides (3-64)"}>
+        <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle4") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces364") : "Sides (3-64)"}>
           {s.shape === "arch" || s.shape === "torus" ? "Pieces" : "Sides"}
           <input type="number" min={s.shape === "sphere" ? 4 : 3} max={s.shape === "sphere" ? 32 : 64} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, s.shape === "sphere" ? 4 : 3, s.shape === "sphere" ? 32 : 64, 12)) })} />
         </label>
@@ -194,7 +194,7 @@ export function ToolOptions() {
             Arc°
             <input type="number" min={1} max={360} value={s.archArc} onChange={(e) => s.set({ archArc: num(e.target.value, 1, 360, 180) })} />
           </label>
-          <label title={s.shape === "torus" ? "How wide the ring's tube is" : "How thick the arch's wall is"}>
+          <label title={s.shape === "torus" ? tr("editor:panels.howWideTheRingsTube") : tr("editor:panels.howThickTheArchsWall")}>
             {s.shape === "torus" ? "Tube width" : "Wall"}
             <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
           </label>
@@ -235,7 +235,7 @@ export function ToolOptions() {
       {s.tool === "hint" && <span className="muted editor-option-note">{tr("editor:panels.mapHintsForTheBots")}</span>}
       {s.tool === "measure" && (
         <span className="mono">
-          {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : "Drag from one point to another."}
+          {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : tr("editor:panels.dragFromOnePointTo")}
         </span>
       )}
       {s.tool === "clip" && (
@@ -243,22 +243,22 @@ export function ToolOptions() {
           <span className="muted">
             {!clip?.points
               ? s.sel.brushes.length + s.sel.entities.length === 0
-                ? "Pick a brush first, then click two points."
-                : "Click the first point."
+                ? tr("editor:panels.pickABrushFirstThen")
+                : tr("editor:panels.clickTheFirstPoint")
               : clip.points === 1
-                ? "Click the second point (the cut follows the cursor)."
+                ? tr("editor:panels.clickTheSecondPointThe")
                 : clip.points === 2 && (clip.max ?? 2) > 2
-                  ? "Cut placed straight up. Click a third point to tilt it, or Cut."
+                  ? tr("editor:panels.cutPlacedStraightUpClick")
                   : "Cut placed."}
           </span>
           <div className="seg" role="group" aria-label={tr("editor:panels.whichSideStaysTab")}>
             {(["both", "back", "front"] as const).map((k) => (
               <button key={k} type="button" aria-pressed={clip?.keep === k} title={tr("editor:panels.tabSwitches")} onClick={() => s.setClipKeep?.(k)}>
-                {k === "both" ? "Keep both" : k === "back" ? "Keep behind" : "Keep in front"}
+                {k === "both" ? "Keep both" : k === "back" ? "Keep behind" : tr("editor:panels.keepInFront")}
               </button>
             ))}
           </div>
-          <button type="button" className="btn small primary" disabled={(clip?.points ?? 0) < 2} title={(clip?.points ?? 0) < 2 ? "Click two points in a 2D view first: the cut goes along that line" : undefined} onClick={() => s.doClip?.()}>
+          <button type="button" className="btn small primary" disabled={(clip?.points ?? 0) < 2} title={(clip?.points ?? 0) < 2 ? tr("editor:panels.clickTwoPointsInA") : undefined} onClick={() => s.doClip?.()}>
             {tr("editor:panels.cut")}
           </button>
         </>
@@ -325,12 +325,12 @@ function SelectionPanel() {
               {tr("editor:panels.wallThickness")}
               <input type="number" min={1} max={256} value={thickness} onChange={(e) => s.set({ thickness: Math.max(1, Math.min(256, Number(e.target.value) || 8)) })} />
             </label>
-            <button type="button" className="btn small" data-cmd="edit.hollow" data-tip="Make it a room: walls of this thickness around an empty middle" title={tr("editor:panels.makeItARoomWalls")} onClick={() => void s.cmd({ op: "hollow", brushes: ids.brushes, thickness })}>
+            <button type="button" className="btn small" data-cmd="edit.hollow" data-tip={tr("editor:panels.makeItARoomWalls")} title={tr("editor:panels.makeItARoomWalls")} onClick={() => void s.cmd({ op: "hollow", brushes: ids.brushes, thickness })}>
               {tr("editor:panels.hollow")}
             </button>
           </div>
           <div className="editor-row wrap">
-            <button type="button" className="btn small" disabled={n < 2} data-cmd="edit.merge" title={n < 2 ? "Pick two or more brushes first" : "One brush around all the picked ones"} onClick={() => void s.cmd({ op: "merge", brushes: ids.brushes })}>
+            <button type="button" className="btn small" disabled={n < 2} data-cmd="edit.merge" title={n < 2 ? tr("editor:panels.pickTwoOrMoreBrushes") : tr("editor:panels.oneBrushAroundAllThe")} onClick={() => void s.cmd({ op: "merge", brushes: ids.brushes })}>
               {tr("editor:panels.merge")}
             </button>
             <button
@@ -338,7 +338,7 @@ function SelectionPanel() {
               className="btn small"
               disabled={n !== 1}
               data-cmd="edit.carve"
-              title={n !== 1 ? "Pick exactly one brush: its shape is cut out of the others" : "Cut this brush's shape out of every brush it overlaps (makes many pieces)"}
+              title={n !== 1 ? tr("editor:panels.pickExactlyOneBrushIts") : tr("editor:panels.cutThisBrushsShapeOut")}
               onClick={() => void s.cmd({ op: "carve", cutter: ids.brushes[0], targets: [...useEditor.getState().brushes.keys()] })}
             >
               {tr("editor:panels.carve")}
@@ -346,10 +346,10 @@ function SelectionPanel() {
             <button type="button" className="btn small" data-cmd="edit.snap" title={tr("editor:panels.putEveryCornerOnThe", { grid })} onClick={() => void s.cmd({ op: "snap", brushes: ids.brushes, grid })}>
               {tr("editor:panels.snapToGrid")}
             </button>
-            <button type="button" className="btn small" data-cmd="edit.duplicate" data-tip="A copy, one grid step over" title={tr("editor:panels.aCopyOneGridStep")} onClick={() => duplicate()}>
+            <button type="button" className="btn small" data-cmd="edit.duplicate" data-tip={tr("editor:panels.aCopyOneGridStep")} title={tr("editor:panels.aCopyOneGridStep")} onClick={() => duplicate()}>
               {tr("editor:panels.duplicate")}
             </button>
-            <button type="button" className="btn small" data-cmd="edit.pasteSpecial" data-tip="Several copies, each moved and turned from the last" title={tr("editor:panels.severalCopiesEachMovedAnd")} onClick={() => s.set({ dialog: "paste" })}>
+            <button type="button" className="btn small" data-cmd="edit.pasteSpecial" data-tip={tr("editor:panels.severalCopiesEachMovedAnd")} title={tr("editor:panels.severalCopiesEachMovedAnd")} onClick={() => s.set({ dialog: "paste" })}>
               {tr("editor:panels.pasteSpecial")}
             </button>
           </div>
@@ -421,10 +421,10 @@ function SelectionPanel() {
             {tr("editor:panels.frame")}
           </button>
         )}
-        <button type="button" className="btn small" data-cmd="sel.hide" data-tip="Hide what's picked for now (Show everything brings it back)" title={tr("editor:panels.hideWhatsPickedForNow")} onClick={() => hideSelection()}>
+        <button type="button" className="btn small" data-cmd="sel.hide" data-tip={tr("editor:panels.hideWhatsPickedForNow2")} title={tr("editor:panels.hideWhatsPickedForNow")} onClick={() => hideSelection()}>
           {tr("editor:panels.hide")}
         </button>
-        <button type="button" className="btn small" data-cmd="sel.isolate" data-tip="Hide everything else" title={tr("editor:panels.hideEverythingElse")} onClick={() => isolateSelection()}>
+        <button type="button" className="btn small" data-cmd="sel.isolate" data-tip={tr("editor:panels.hideEverythingElse")} title={tr("editor:panels.hideEverythingElse")} onClick={() => isolateSelection()}>
           {tr("editor:panels.isolate")}
         </button>
         <button type="button" className="btn small danger" data-cmd="edit.delete" title={tr("editor:panels.deleteWhatsPicked")} onClick={() => deleteSelection()}>
@@ -702,7 +702,7 @@ export function Visibility() { // P5: exported for the outliner
           type="button"
           className="btn small"
           disabled={!has}
-          title={has ? "A named group of what's picked that you can hide and show in one click" : "Pick some brushes or entities first"}
+          title={has ? tr("editor:panels.aNamedGroupOfWhats") : tr("editor:panels.pickSomeBrushesOrEntities")}
           onClick={() => {
             const ids = selectionIds();
             save([...groups, { name: `Visgroup ${groups.length + 1}`, brushes: ids.brushes, entities: ids.entities }]);

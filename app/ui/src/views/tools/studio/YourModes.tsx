@@ -13,7 +13,7 @@ export const FIND_ABOVE = 6;
 export function edited(secs: number, now = Date.now()): string {
   if (!secs) return "";
   const s = Math.max(0, Math.round(now / 1000 - secs));
-  if (s < 60) return "Edited just now";
+  if (s < 60) return tr("studio:yourModes.editedJustNow");
   if (s < 3600) return `Edited ${Math.round(s / 60)} minute${Math.round(s / 60) === 1 ? "" : "s"} ago`;
   if (s < 86400) return `Edited ${Math.round(s / 3600)} hour${Math.round(s / 3600) === 1 ? "" : "s"} ago`;
   const d = Math.floor(s / 86400);
@@ -63,7 +63,7 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
             <li key={g.id} className="st-mode-card">
               <button type="button" className="st-graph-open" disabled={g.damaged} onClick={() => onOpen(g)} aria-label={`Open ${g.name}`}>
                 <strong>{g.name}</strong>
-                <span className="st-muted st-mode-what">{g.damaged ? "This file is damaged." : g.description || `${g.nodes ?? 0} nodes`}</span>
+                <span className="st-muted st-mode-what">{g.damaged ? tr("studio:yourModes.thisFileIsDamaged") : g.description || `${g.nodes ?? 0} nodes`}</span>
                 <span className="st-mode-foot">
                   <span className="st-muted">{edited(g.modified)}</span>
                   {g.installed && <span className="st-tag">{tr("studio:yourModes.installed")}</span>}

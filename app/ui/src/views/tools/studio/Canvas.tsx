@@ -484,7 +484,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       const r = collapse(g, useStudio.getState().selected, kind, useStudio.getState().tab);
       if ("error" in r) return toast(r.error, true);
       edit(() => r.graph);
-      toast(kind === "function" ? "Made a Function: its graph is open in a tab." : "Made a Macro: its graph is open in a tab.");
+      toast(kind === "function" ? tr("studio:canvas.madeAFunctionItsGraph") : tr("studio:canvas.madeAMacroItsGraph"));
       openTab(r.id);
       useStudio.getState().selectPart(r.id);
     },
@@ -829,9 +829,9 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             const ok = promotable(st.graph, ref, dir);
             cm.open(e, "Pin", [
               {
-                label: inFn ? "Promote to Local Variable" : "Promote to Variable",
+                label: inFn ? tr("studio:canvas.promoteToLocalVariable") : tr("studio:canvas.promoteToVariable"),
                 disabled: !ok,
-                help: ok ? (dir === "in" ? "A new variable, read into this pin" : "A new variable, set from this pin") : "Flow pins and pins of any type can't be variables",
+                help: ok ? (dir === "in" ? tr("studio:canvas.aNewVariableReadInto") : tr("studio:canvas.aNewVariableSetFrom")) : tr("studio:canvas.flowPinsAndPinsOf"),
                 run: () => {
                   const r = promoteToVariable(useStudio.getState().graph!, ref, dir);
                   if ("error" in r) return toast(r.error, true);
@@ -846,8 +846,8 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                 const wires = st.graph!.edges.filter((w) => (dir === "in" ? w.to.node === n.id && w.to.pin === pinId : w.from.node === n.id && w.from.pin === pinId));
                 const others = [...new Set(wires.map((w) => (dir === "in" ? w.from.node : w.to.node)))];
                 return [
-                  { label: wires.length > 1 ? `Break ${wires.length} links` : "Break link", disabled: !wires.length, help: wires.length ? "Takes this pin's wires off" : "Nothing is wired here", danger: true, run: () => edit((g) => remove(g, wires.map((w) => w.id))) },
-                  { label: others.length > 1 ? tr("studio:canvas.selectTheLinkedNodes", { othersCount: others.length }) : "Select the linked node", disabled: !others.length, run: () => select(others) },
+                  { label: wires.length > 1 ? `Break ${wires.length} links` : "Break link", disabled: !wires.length, help: wires.length ? tr("studio:canvas.takesThisPinsWiresOff") : tr("studio:canvas.nothingIsWiredHere"), danger: true, run: () => edit((g) => remove(g, wires.map((w) => w.id))) },
+                  { label: others.length > 1 ? tr("studio:canvas.selectTheLinkedNodes", { othersCount: others.length }) : tr("studio:canvas.selectTheLinkedNode"), disabled: !others.length, run: () => select(others) },
                 ];
               })(),
             ]);
@@ -871,8 +871,8 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                   { get label() { return tr("studio:canvas.alignBottomEdges"); }, run: lineUp("bottom") },
                   { get label() { return tr("studio:canvas.alignCentersAcross"); }, run: lineUp("center") },
                   { get label() { return tr("studio:canvas.alignMiddlesDown"); }, run: lineUp("middle") },
-                  { get label() { return tr("studio:canvas.spaceEvenlyAcross"); }, disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(true) },
-                  { get label() { return tr("studio:canvas.spaceEvenlyDown"); }, disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(false) },
+                  { get label() { return tr("studio:canvas.spaceEvenlyAcross"); }, disabled: many < 3, help: many < 3 ? tr("studio:canvas.pick3OrMoreNodes") : undefined, run: spread(true) },
+                  { get label() { return tr("studio:canvas.spaceEvenlyDown"); }, disabled: many < 3, help: many < 3 ? tr("studio:canvas.pick3OrMoreNodes") : undefined, run: spread(false) },
                   { get label() { return tr("studio:canvas.straightenWires"); }, keys: "Q", run: straighten },
                   "-",
                 ]
@@ -886,7 +886,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             ...(typeof target === "string" && target ? [{ get label() { return tr("studio:canvas.openItsGraph"); }, run: () => openTab(target) }, "-" as const] : []),
             { label: many > 1 ? `Duplicate ${many} nodes` : "Duplicate", keys: `${MOD}D`, run: duplicateSelected },
             { get label() { return tr("studio:canvas.commentAround"); }, keys: "C", run: commentAround },
-            { label: n?.breakpoint ? "Remove the breakpoint" : "Breakpoint here", keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
+            { label: n?.breakpoint ? tr("studio:canvas.removeTheBreakpoint") : "Breakpoint here", keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
             "-",
             { label: many > 1 ? `Delete ${many} nodes` : "Delete", keys: "Del", danger: true, run: removeSelected },
           ]);

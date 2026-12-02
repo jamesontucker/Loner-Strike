@@ -39,17 +39,17 @@ export const useStudioTour = create<TourState>((set) => ({ ...read(), step: -1, 
 export type TourStep = { at?: string; title: string; text: string };
 
 export const TOUR_STEPS: TourStep[] = [
-  { get title() { return tr("studio:tour.welcomeToTheGameMode"); }, text: "This is Infection, one of the example modes. A mode is made of nodes: when something happens (a round starts, a player dies), check things and do things. Let's look around. It takes about a minute." },
-  { at: ".st-canvas", get title() { return tr("studio:tour.theCanvas"); }, text: "Each box is a node and the wires carry the flow (white) and values (colored by type) between them. Square pins hold files, a letter on a pin says what kind of thing it is (C a creature), and an Entity wire dropped on a Creature pin offers the cast (As Creature). Drag to move, scroll to zoom, drag empty space to pan. The colored boxes are notes that explain each part." },
-  { at: ".st-canvas", get title() { return tr("studio:tour.addingNodes"); }, text: "Right-click empty space, press Space, or drag a wire out of a pin and let go: the node list opens, and you can search it. Dropping a wire only lists nodes that fit. Shortcuts: hold B (Branch), S (Sequence), D (Delay) or F (For Each Player) and click empty space." },
-  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, text: "The mode's own pieces: its variables (Infection Started, here), Functions (Infect: what makes a zombie), graphs and snippets. Drag any of them onto the canvas: a variable with Ctrl (⌘) held drops a Get, with Alt (⌥) a Set. Double-click a Function to open its graph." },
-  { at: ".st-side", get title() { return tr("studio:tour.details"); }, text: "Pick a node to see and change its settings here. The mode's name, description and game settings are here when nothing is picked." },
-  { at: ".st-results", get title() { return tr("studio:tour.problems"); }, text: "The quick check runs as you edit and lists anything that won't work, like a node nothing runs or a missing wire. Click a problem to jump to its node." },
-  { at: "[data-testid=studio-compile]", get title() { return tr("studio:tour.compile"); }, text: "Runs the real compiler on the mode, without installing it or starting the game. The icon beside it turns green when it's good." },
-  { at: "[data-testid=studio-test]", get title() { return tr("studio:tour.testRun"); }, text: "Plays the mode on a hidden server with bots for about two minutes and reports what happened: errors tied to their nodes, how heavy it is, and which nodes never ran. Your game isn't touched." },
-  { at: "[data-testid=studio-playtest]", get title() { return tr("studio:tour.playtest"); }, text: "Starts the game in this mode with bots, with the debugger on: nodes light up as they run, and you can set breakpoints. Pick the map and the number of bots beside it." },
-  { at: ".tl-actionbar", get title() { return tr("studio:tour.saveAndInstall"); }, text: "Save keeps the graph. Install compiles it and adds it to the game's modes, so it's on the Play page and in the in-game menu." },
-  { at: "[data-testid=studio-help-menu]", get title() { return tr("studio:tour.help"); }, text: "Node help explains every node, with an example you can drop in (or press F1 on a picked node). This tour is in here too. Have fun making modes!" },
+  { get title() { return tr("studio:tour.welcomeToTheGameMode"); }, get text() { return tr("studio:tour.thisIsInfectionOneOf"); } },
+  { at: ".st-canvas", get title() { return tr("studio:tour.theCanvas"); }, get text() { return tr("studio:tour.eachBoxIsANode"); } },
+  { at: ".st-canvas", get title() { return tr("studio:tour.addingNodes"); }, get text() { return tr("studio:tour.rightClickEmptySpacePress"); } },
+  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, get text() { return tr("studio:tour.theModesOwnPiecesIts"); } },
+  { at: ".st-side", get title() { return tr("studio:tour.details"); }, get text() { return tr("studio:tour.pickANodeToSee"); } },
+  { at: ".st-results", get title() { return tr("studio:tour.problems"); }, get text() { return tr("studio:tour.theQuickCheckRunsAs"); } },
+  { at: "[data-testid=studio-compile]", get title() { return tr("studio:tour.compile"); }, get text() { return tr("studio:tour.runsTheRealCompilerOn"); } },
+  { at: "[data-testid=studio-test]", get title() { return tr("studio:tour.testRun"); }, get text() { return tr("studio:tour.playsTheModeOnA"); } },
+  { at: "[data-testid=studio-playtest]", get title() { return tr("studio:tour.playtest"); }, get text() { return tr("studio:tour.startsTheGameInThis"); } },
+  { at: ".tl-actionbar", get title() { return tr("studio:tour.saveAndInstall"); }, get text() { return tr("studio:tour.saveKeepsTheGraphInstall"); } },
+  { at: "[data-testid=studio-help-menu]", get title() { return tr("studio:tour.help"); }, get text() { return tr("studio:tour.nodeHelpExplainsEveryNode"); } },
 ];
 
 /** "?" › Take the Studio tour, and the offer's Start. */
@@ -175,7 +175,7 @@ export function StudioTour() {
         <p>{s.text}</p>
         <div className="st-tour-actions">
           <button type="button" className="btn small" onClick={() => finish()}>
-            {last ? "Close" : "Skip the tour"}
+            {last ? "Close" : tr("studio:tour.skipTheTour")}
           </button>
           <span className="st-grow" />
           {step > 0 && (

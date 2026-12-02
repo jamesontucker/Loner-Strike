@@ -94,7 +94,7 @@ export function MenuBar() {
           </div>
         ))}
         {doc && (
-          <span className="ed-bar-name" title={doc.saved ? "Saved as a project" : "Not saved yet"}>
+          <span className="ed-bar-name" title={doc.saved ? tr("editor:menuBar.savedAsAProject") : tr("editor:menuBar.notSavedYet")}>
             <span className="map-title">{doc.name}</span>
             {doc.dirty && <span className="editor-dirty" aria-label={tr("editor:menuBar.unsavedChanges")} title={tr("editor:menuBar.unsavedChanges")} />}
             <span className="tag tools-beta">{tr("editor:menuBar.beta")}</span>

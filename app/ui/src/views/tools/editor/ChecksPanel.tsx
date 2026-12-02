@@ -29,7 +29,7 @@ const GROUPS: [string, string[]][] = [
   ["Performance", ["heavy-view"]],
 ];
 const GROUP_OF = new Map(GROUPS.flatMap(([g, codes]) => codes.map((c) => [c, g] as const)));
-const groupOf = (i: Issue) => GROUP_OF.get(i.code) ?? (i.code.startsWith("kit-") ? "Gameplay" : "Files and modes");
+const groupOf = (i: Issue) => GROUP_OF.get(i.code) ?? (i.code.startsWith("kit-") ? "Gameplay" : tr("editor:checksPanel.filesAndModes"));
 
 export const FIX_LABEL: Record<string, string> = {
   "delete-brush": "Delete the brush",
@@ -134,7 +134,7 @@ export function ChecksPanel() {
   const shown = checks.issues.map((i, n) => [i, n] as const).filter(([i]) => filter === "all" || i.level === filter);
   const groups = new Map<string, (readonly [Issue, number])[]>();
   for (const row of shown) groups.set(groupOf(row[0]), [...(groups.get(groupOf(row[0])) ?? []), row]);
-  const order = [...GROUPS.map(([g]) => g), "Files and modes"];
+  const order = [...GROUPS.map(([g]) => g), tr("editor:checksPanel.filesAndModes")];
 
   return (
     <section className="tools-panel editor-checks ck" aria-label={tr("editor:checksPanel.checks")}>
