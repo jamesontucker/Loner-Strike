@@ -111,6 +111,14 @@ export function systemLanguage(): string {
 }
 const resolve = (pick: string) => (pick !== "auto" && LANGUAGES[pick] ? pick : systemLanguage());
 
+/** The game's `lang` setting for Play, as AMX Mod X's code: only when the player picked a
+ *  language here (Automatic leaves the game's own setting alone). */
+export function gameLanguage(): string | undefined {
+  const pick = savedLanguage();
+  if (pick === "auto" || pick === PSEUDO || !LANGUAGES[pick]) return undefined;
+  return (LANGUAGES[pick].amxx ?? pick.split("-")[0]).toLowerCase();
+}
+
 type LangState = { lang: string; pick: string };
 export const useLang = create<LangState>(() => ({ lang: SOURCE, pick: "auto" }));
 

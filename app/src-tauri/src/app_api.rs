@@ -510,6 +510,10 @@ struct LaunchReq {
     mode: Option<String>,
     #[serde(default)]
     settings: std::collections::HashMap<String, String>,
+    /// the language the player picked in the app (not Automatic), as AMX Mod X's code: the
+    /// game's `lang` setting, so our plugins' text follows the app (docs/TRANSLATING.md)
+    #[serde(default)]
+    lang: Option<String>,
 }
 
 /// The settings the Start a game screen offers: cvar, saved for every mode (global.cfg)
@@ -812,6 +816,9 @@ async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axu
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];
+    if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
+        game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);
+    }
     // The server starts from a one-shot file the Game Mode Menu empties once it's up, not
     // from +map: changing the resolution reloads the engine in the same process and runs the
     // command line again, and a second server start there crashes (Metamod keeps the game

@@ -13,7 +13,7 @@ import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, use
 import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
-import { tr, Trans, useT } from "../i18n";
+import { gameLanguage, tr, Trans, useT } from "../i18n";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -111,7 +111,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   });
   const opts = optsQ.data && Array.isArray(optsQ.data.modes) ? optsQ.data : null;
   const launchMenu = () => run(key("open"), async () => {
-    const r = await postJson<LaunchReply>("/api/app/launch", { menu: true }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
+    const r = await postJson<LaunchReply>("/api/app/launch", { menu: true, lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
     if (r.error) toast(r.error, true);
     else {
       toast(tr("play:launch.opening", { game }));
@@ -129,7 +129,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
     const fresh = Object.fromEntries(Object.entries(DEFAULTS).filter(([k]) => !changed[k] && mode?.settings[k] == null));
     const start = mode ? { mode: mode.id, settings: { ...fresh, ...changed } } : {};
     return run(key("launch"), async () => {
-      const r = await postJson<LaunchReply>("/api/app/launch", { ...(map ? { map } : {}), ...(bots !== undefined ? { bots } : {}), ...start, ...(restart ? { restart: true } : {}) }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
+      const r = await postJson<LaunchReply>("/api/app/launch", { ...(map ? { map } : {}), ...(bots !== undefined ? { bots } : {}), ...start, ...(restart ? { restart: true } : {}), lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
       if (r.error) {
         endLaunch(tk);
         toast(r.error, true);

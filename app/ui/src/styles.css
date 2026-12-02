@@ -1220,6 +1220,14 @@ a.btn.primary { color: var(--signal-ink); }
 
 /* ---- setup: the Radio button sits top right (see .setup-radio) -------------------- */
 .setup-card { position: relative; }
+/* setup's first screen: the language, before anything else */
+.setup-lang { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; color: var(--bone-dim); }
+.setup-lang select { min-width: 200px; }
+.setup-lang { flex-wrap: wrap; }
+.setup-lang .stack-tight { display: contents; }
+.setup-lang .small-note { flex-basis: 100%; max-width: none; margin: 0; font-size: 13px; }
+/* the name stays in the Counter-Strike font in every language (only English letters) */
+.setup-pane h1.brand-name { font-family: var(--stencil); }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .setup-steps { padding-right: 0; padding-top: 30px; } }
 
 /* ---- server extras: map rotation, chat messages, kickers, fast downloads -------------- */
