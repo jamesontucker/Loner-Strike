@@ -72,7 +72,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
             <span className="muted small-note">
               {" "}
               {i.kind === "map" ? (i.maps.length ? i.maps.join(", ") : "map") : tx("mode", { mode: i.mode })}
-              {i.author ? tx("by2", { author: i.author }) : ""}
+              {i.author ? tx("byAlt", { author: i.author }) : ""}
             </span>
           </span>
         </label>
@@ -87,7 +87,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
       <div className="section-head">
         <div className="section-title"><h2>{tx("communityContent")}</h2></div>
         <p>
-          <Trans t={tx} k="mapsAndGameModeStudio2" vars={{ name: server.name, uploaded: q.data.server.remote ? tx("uploaded") : "" }} />
+          <Trans t={tx} k="mapsGameModeStudioAlt" vars={{ name: server.name, uploaded: q.data.server.remote ? tx("uploaded") : "" }} />
         </p>
       </div>
       {copying && (

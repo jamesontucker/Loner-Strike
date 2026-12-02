@@ -47,7 +47,7 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
         <RegisterForm file="" onDone={onDone} />
       </details>
       <Step n={1} title={tx("publishing")}>
-        <Segmented label={tx("publish3")} values="map mode prefab" labels={[tx("whatMap"), tx("whatMode"), tx("whatPrefab")].join("|")} current={what} onPick={(v) => setWhat(v as What)} />
+        <Segmented label={tx("whatPublish")} values="map mode prefab" labels={[tx("whatMap"), tx("whatMode"), tx("whatPrefab")].join("|")} current={what} onPick={(v) => setWhat(v as What)} />
         {what === "map" && (
           <>
             <p className="muted small-note">{tx("mapMadeCheckedPacked")}</p>
@@ -82,7 +82,7 @@ function Step({ n, title, note, children, id }: { n: number; title: string; note
 }
 
 type Check = { state: "ok" | "warn" | "bad" | "tip"; title: string; why: string; fix?: { label: string; to: string } };
-const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", tx("done2")], warn: ["!", tx("worthLook")], bad: ["✕", tx("mustFix")], tip: ["·", tx("optional")] });
+const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", tx("doneAlt")], warn: ["!", tx("worthLook")], bad: ["✕", tx("mustFix")], tip: ["·", tx("optional")] });
 
 /** The checks: one line each, with the button that fixes it. */
 function Checks({ rows }: { rows: Check[] }) {
@@ -140,7 +140,7 @@ function Details({ title, setTitle, author, setAuthor, summary, setSummary, abou
         <input className="search" value={author} maxLength={40} onChange={(e) => setAuthor(e.target.value)} placeholder={tx("gamebananaName")} />
       </label>
       <label className="cm-field cm-span2">
-        <span>{tx("about2")}</span>
+        <span>{tx("aboutAlt")}</span>
         <textarea className="search" value={summary} maxLength={400} rows={3} onChange={(e) => setSummary(e.target.value)} placeholder={about} />
       </label>
     </div>
@@ -393,7 +393,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   }, [q.data]);
 
   const head = <Head title={map} kind="Map" onBack={onBack} busy={q.isFetching} onRecheck={() => q.refetch()} />;
-  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checking2", { map })} /></div>;
+  if (q.isPending) return <div className="cm-pub">{head}<Loading text={tx("checkingAlt", { map })} /></div>;
   if (q.isError) return <div className="cm-pub">{head}<LoadError text={errorText(q.error, tx("couldntCheckMap"))} onRetry={() => q.refetch()} /></div>;
   const r = q.data.ready;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
@@ -445,7 +445,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
         {ask && origin && <MadeIt origin={origin} maker={otherMaker} mine={mine} setMine={setMine} allowed={allowed} setAllowed={setAllowed} />}
         <Checks rows={mapChecks(map, r, theirs ? otherMaker : null)} />
         <p className="muted small-note cm-ships">
-          <Trans t={tx} k="inThePackageTheMap" vars={{ nav: r.map.nav ? tx("botNav2") : "", knowledge: r.map.lsv ? tx("botMapKnowledge2") : "", files: r.files.length ? tx("fileUses", { count: r.files.length }) : "" }} />
+          <Trans t={tx} k="inThePackageTheMap" vars={{ nav: r.map.nav ? tx("botNavAlt") : "", knowledge: r.map.lsv ? tx("botMapKnowledgeAlt") : "", files: r.files.length ? tx("fileUses", { count: r.files.length }) : "" }} />
         </p>
       </Step>
       <Step n={2} title={tx("details")}>
@@ -455,12 +455,12 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       <Step n={3} title={tx("gameModesMade")} note={tx("pickedMapsOwnMade")}>
         {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">{tx("noModesFoundGame")}</p>}
       </Step>
-      <Step n={4} title={tx("screenshots")} note={tx("pngJpeg8Mb2")}>
+      <Step n={4} title={tx("screenshots")} note={tx("pngJpegUpMb")}>
         <div className="cm-shots">
           {shots.map((s, i) => (
             <figure key={i}>
               <img src={s.data} alt={s.name} />
-              <button type="button" className="btn small" onClick={() => setShots(shots.filter((_, j) => j !== i))} aria-label={tx("remove2", { name: s.name })}>{tx("remove")}</button>
+              <button type="button" className="btn small" onClick={() => setShots(shots.filter((_, j) => j !== i))} aria-label={tx("removeAlt", { name: s.name })}>{tx("remove")}</button>
             </figure>
           ))}
           {shots.length < MAX_SHOTS && (
@@ -484,7 +484,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
         ) : ask && mine === null ? (
           <p className="muted small-note">{tx("mapUsesGamesOwn")}</p>
         ) : (
-          <p className="muted small-note">{tx("mapUsesGamesOwn2")}</p>
+          <p className="muted small-note">{tx("mapOnlyUsesGames")}</p>
         )}
       </Step>
       <Step n={6} title={tx("editableSource")} note={tx("optionalOthersOpenMap")}>
@@ -517,7 +517,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const play = useQuery({ queryKey: ["tools", "community", "playtest-shots"], queryFn: () => getJson<{ shots?: (Shot & { map: string; at: number })[]; hint?: string; error?: string }>("/api/tools/community/playtest-shots"), staleTime: 10_000 });
   const tags = [
     ...(q.data?.requirements?.known?.creatures?.length ? ["Creatures"] : []),
-    ...(bots && bots !== "none" ? [tx("bots2")] : []),
+    ...(bots && bots !== "none" ? [tx("botsAlt")] : []),
     ...(q.data?.requirements?.maps?.length ? [tx("mapCount", { count: q.data.requirements.maps.length })] : []),
   ];
   useEffect(() => {
@@ -564,10 +564,10 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const r = q.data;
   const blocked = r.blockers.length > 0;
   const checks: Check[] = blocked
-    ? r.blockers.map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudio2"), to: `studio:${id}` } }))
+    ? r.blockers.map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } }))
     : [{ state: "ok", title: tx("graph"), why: tx("passesStudiosChecksNodes", { nodes: r.nodes }) }];
   // (MCP: the mode's requirements: what players may not have)
-  for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: tx("requirements"), why: w, fix: { label: tx("openStudio2"), to: `studio:${id}` } });
+  for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: tx("requirements"), why: w, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } });
   // what players need beyond the game: the package and its page say so (QA4-G F6)
   const nd = r.requirements?.needs;
   if (nd && (nd.componentsPlugin || nd.creatures.length || nd.features.length)) {
@@ -615,7 +615,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
           {picked.filter((p) => !(play.data?.shots ?? []).some((x) => x.name === p.name)).map((p) => (
             <figure key={p.name}>
               <img src={p.data} alt={p.name} />
-              <button type="button" className="btn small" onClick={() => togglePick(p)} aria-label={tx("remove2", { name: p.name })}>{tx("remove")}</button>
+              <button type="button" className="btn small" onClick={() => togglePick(p)} aria-label={tx("removeAlt", { name: p.name })}>{tx("remove")}</button>
             </figure>
           ))}
           {picked.length + (useCover ? 1 : 0) < MAX_SHOTS && (
@@ -692,7 +692,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("prefab2"), why: tx("brushesPlainMapGoldsrc", { brushes: r.brushes, part: r.entities ? tx("entities", { entities: r.entities }) : "" }) },
+          { state: "ok", title: tx("prefabAlt"), why: tx("brushesPlainMapGoldsrc", { brushes: r.brushes, part: r.entities ? tx("entities", { entities: r.entities }) : "" }) },
           r.credits.length
             ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length }) }
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
@@ -775,7 +775,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("creature2"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
+          { state: "ok", title: tx("creatureAlt"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
           ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
@@ -784,7 +784,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
         <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
         <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />
       </Step>
-      <Step n={3} title={tx("picture3")} note={tx("turnGoodAngleTake")}>
+      <Step n={3} title={tx("pictureNote")} note={tx("turnGoodAngleTake")}>
         <div className="cm-creature-shot">
           <div ref={view} className="cm-creature-view">
             {look.data?.model ? (
@@ -798,8 +798,8 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
             )}
           </div>
           <div className="cm-creature-pic">
-            {picture ? <img src={picture} alt={tx("picture4", { name })} /> : <p className="muted small-note">{tx("noPictureYet")}</p>}
-            <button type="button" className="btn small" disabled={!look.data?.model} onClick={snap}>{picture ? tx("takeAgain") : tx("takePicture2")}</button>
+            {picture ? <img src={picture} alt={tx("pictureLabel", { name })} /> : <p className="muted small-note">{tx("noPictureYet")}</p>}
+            <button type="button" className="btn small" disabled={!look.data?.model} onClick={snap}>{picture ? tx("takeAgain") : tx("takePictureAlt")}</button>
           </div>
         </div>
       </Step>
@@ -862,13 +862,13 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
   };
   return (
     <>
-      <Step n={1} title={tx("packageReady")} note={tx("files3", { file: pkg.file, size: sizeText(pkg.size), contentsCount: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { screenshotsCount: pkg.screenshots.length }) : "" })}>
+      <Step n={1} title={tx("packageReady")} note={tx("filesNote", { file: pkg.file, size: sizeText(pkg.size), contentsCount: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { screenshotsCount: pkg.screenshots.length }) : "" })}>
         {pkg.warnings.map((w) => <p key={w} className="cm-line warn">{w}</p>)}
-        <div className="row"><button className="btn" onClick={show}>{tx("showFolder2")}</button></div>
+        <div className="row"><button className="btn" onClick={show}>{tx("showFolderAlt")}</button></div>
       </Step>
       <Step n={2} title={tx("uploadGamebanana")} note={tx("signFirst")}>
         <ol className="cm-checklist" aria-label={tx("gettingCommunity")}>
-          <li>{tx("upload")} <b>{form.file}</b> {tx("unchanged")} <b>{form.game}</b> {tx("section")}{form.category}{tx("screenshots2")}</li>
+          <li>{tx("upload")} <b>{form.file}</b> {tx("unchanged")} <b>{form.game}</b> {tx("section")}{form.category}{tx("screenshotsAlt")}</li>
           <li>{tx("gamebananas")} <b>{tx("technical")}</b> {tx("tabUnder")} <b>{tx("tags")}</b>{tx("add")} <b>{tx("customTag")}</b> {tx("value")} <b>{form.tag.value}</b> {tx("titleStayEmptyPress")} <b>+</b> {tx("saveCopyValueBelow")}</li>
           <li><Trans t={tx} k="pasteTheAuthorsCreditsCopy" components={{ b: <b /> }} /></li>
           <li><Trans t={tx} k="waitForGamebananaSFile" components={{ b: <b /> }} /></li>
@@ -880,7 +880,7 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
           <CopyRow label={tx("customTagValue")} value={form.tag.value} />
           {form.authors && form.authors.length > 0 && <CopyRow label={tx("creditsGamebananasAuthorsModule")} value={form.authors.join("\n")} long />}
         </div>
-        <p className="muted small-note">{tx("gamebananasTechnicalTabUnder2")} <code>{form.tag.value}</code> {tx("titleStayEmptyPress2")}</p>
+        <p className="muted small-note">{tx("gamebananasTechnicalTabUnderAlt")} <code>{form.tag.value}</code> {tx("titleCanStayEmpty")}</p>
       </Step>
       <Step n={3} title={tx("addCommunity")} note={tx("pastePagesLinkOnce")}>
         <RegisterForm file={pkg.file} onDone={onDone} />
@@ -921,7 +921,7 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
     <>
         <form className="cm-register" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://gamebanana.com/mods/…" aria-label={tx("gamebananaLink")} aria-describedby="cm-needs" />
-          <p className="muted small-note" id="cm-needs">{tx("needsCounterStrike1")}</p>
+          <p className="muted small-note" id="cm-needs">{tx("needsCounterStrikeSection")}</p>
           <label className="check-row cm-agree">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
             <span><Trans t={tx} k="iHaveTheRightTo" components={{ a: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" /> }} /></span>
@@ -938,7 +938,7 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
         {studio && (
           <div className="cm-result" role="status">
             <p className="cm-line warn" data-testid="register-result">{tx("pluginModesCantShared")}</p>
-            <button className="btn primary" onClick={() => useNav.getState().go("tools", "studio")}>{tx("openGameModeStudio2")}</button>
+            <button className="btn primary" onClick={() => useNav.getState().go("tools", "studio")}>{tx("openGameModeStudioAlt")}</button>
           </div>
         )}
         {result && (

@@ -180,7 +180,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSelected(s);
   };
   const rename = async (place: string) => {
-    const to = await askText(tx("renameArea", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: tx("rename2") });
+    const to = await askText(tx("renameArea", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: tx("renameAlt") });
     if (to === null || !to || to === place) return;
     if (!validPlace(to)) return toast(tx("useLettersNumbersStarting"), true);
     setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, tx("historyRename", { from: place, to }));
@@ -207,7 +207,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       push(next, from === "marks" ? tx("historyFromMarks") : from === "usual" ? tx("historyUsual") : tx("historyOtherNav"));
       showAreas(c.map((x) => x.id));
     }
-    toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, names: kept === 1 ? tx("name3") : tx("names"), count: kept }) : ""));
+    toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, names: kept === 1 ? tx("nameAlt") : tx("names"), count: kept }) : ""));
   };
 
   const save = async () => {
@@ -290,7 +290,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
         <span className="push" />
         <Segmented label={tx("dragging")} values="pick paint erase" labels={[tx("toolPick"), tx("toolPaint"), tx("toolErase")].join("|")} current={tool} onPick={(v) => setTool(v as Tool)} />
         <button className="btn" onClick={undo} disabled={at === 0} title={at ? tx("undoModZ", { what: history[at].what }) : tx("nothingUndo")}>{tx("undo")}</button>
-        <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? tx("redo", { what: history[at + 1].what }) : tx("nothingRedo")}>{tx("redo2")}</button>
+        <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? tx("redo", { what: history[at + 1].what }) : tx("nothingRedo")}>{tx("redoAlt")}</button>
       </div>
       {locked && <Banner><Trans t={tx} k="theGameHasLoadedYou" vars={{ map }} /></Banner>}
       {nav.matchesMap === false && <Banner>{tx("navMadeAnotherVersion")}</Banner>}
@@ -341,13 +341,13 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
               )}
             </form>
             {trimmed && !nameOk && <p className="co-bad small-note">{tx("lettersNumbersStartingLetter")}</p>}
-            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? tx("saidRadio") : tx("chat2")}: “{spoken(trimmed)}”</p>}
+            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? tx("saidRadio") : tx("chatOnly")}: “{spoken(trimmed)}”</p>}
             {known.length > 0 && (
               <details className="co-known">
                 <summary>{tx("namesBotsKnow")}</summary>
                 <div className="chips">
                   {known.slice(0, 80).map((n) => (
-                    <button key={n} className="chip" aria-pressed={trimmed === n} title={voice.has(n) ? tx("botsSayRadio2") : tx("botChatKnows")} onClick={() => setName(n)}>{n}</button>
+                    <button key={n} className="chip" aria-pressed={trimmed === n} title={voice.has(n) ? tx("botsSayRadioAlt") : tx("botChatKnows")} onClick={() => setName(n)}>{n}</button>
                   ))}
                 </div>
               </details>
@@ -368,10 +368,10 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
                     <button className="co-place" aria-pressed={trimmed === p} onClick={(e) => pickPlace(p, e.shiftKey)} title={tx("pickAreasPaintShift")}>
                       <span className="co-swatch" style={{ background: colours.get(p) }} />
                       <span className="co-place-name">{p}</span>
-                      {voice.has(p) && <span className="co-voice" role="img" aria-label={tx("radioVoiceLine")} title={tx("botsSayRadio2")}>🔊</span>}
+                      {voice.has(p) && <span className="co-voice" role="img" aria-label={tx("radioVoiceLine")} title={tx("botsSayRadioAlt")}>🔊</span>}
                       <span className="muted small-note push">{n}</span>
                     </button>
-                    <button className="btn small" onClick={() => rename(p)} aria-label={tx("rename", { p })} title={tx("rename", { p })}>{tx("rename2")}</button>
+                    <button className="btn small" onClick={() => rename(p)} aria-label={tx("rename", { p })} title={tx("rename", { p })}>{tx("renameAlt")}</button>
                   </li>
                 ))}
               </ul>

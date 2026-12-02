@@ -73,7 +73,7 @@ export function AssetField({ kind, value, onChange, allowed, max = 64, className
         {tx("choose")}
       </button>
       {open && (
-        <div className="ai-pop panel" role="dialog" aria-label={tx("choose2", { word: WORD[kind] })}>
+        <div className="ai-pop panel" role="dialog" aria-label={tx("chooseAlt", { word: WORD[kind] })}>
           <ImportZone imp={imp}>
             <input className="search" type="search" autoFocus placeholder={tx("searchS", { word: WORD[kind] })} value={q} aria-label={tx("searchS", { word: WORD[kind] })} onChange={(e) => setQ(e.target.value)} />
             <ImportBar kind={kind} imp={imp} onRefresh={rescan} refreshing={fetching} />

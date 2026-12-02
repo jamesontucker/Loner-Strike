@@ -65,8 +65,8 @@ export default function NavFixer({ maps }: ToolProps) {
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
 const KINDS = (): [string, string][] => ([
-  ["unreachable", tx("botsCantGet2")],
-  ["trap", tx("botsCantGetBack2")],
+  ["unreachable", tx("botsCantGetThere")],
+  ["trap", tx("botsCantGetBackAlt")],
   ["falls", tx("falling")],
   ["ladder", tx("ladders")],
   ["cramped", tx("noRoomStand")],
@@ -453,7 +453,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                 <ReachPanel st={st} colourBy={colourBy} setColourBy={setColourBy} links={links} setLinks={setLinks} onShow={showReach} />
                 {mode !== "select" && mode !== "hints" && (
                   <section className="tools-panel navfix-mode">
-                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawArea2")} <Info text={mode === "link" ? tx("clickAreaLinkOne") : tx("dragBoxFloorPlayers")} /></h3>
+                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawAreaAlt")} <Info text={mode === "link" ? tx("clickAreaLinkOne") : tx("dragBoxFloorPlayers")} /></h3>
                     {mode === "link" ? (
                       <>
                         <p className="small-note">{linkFrom === null ? tx("clickAreaLink") : tx("areaClickAreaLeads", { linkFrom })}</p>
@@ -511,7 +511,7 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
     : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linking2", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</span>
+      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linkingAlt", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</span>
       <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
       <span className="tools-hint">{hint}</span>
     </div>
@@ -530,13 +530,13 @@ function ModeChip({ mode, linkFrom, oneWay, setOneWay, onDone, fly }: { mode: Mo
           : mode === "hints"
             ? tx("likeWaypointsTopNav")
             : linkFrom === null
-            ? tx("clickAreaLink2")
-            : tx("clickAreaLeads2", { linkFrom })}
+            ? tx("clickAreaLinkAlt")
+            : tx("clickAreaLeadsAlt", { linkFrom })}
       </span>
       {mode === "link" && (
         <span className="seg navfix-chip-seg" role="group" aria-label={tx("linkDirection")}>
           <button type="button" aria-pressed={!oneWay} onClick={() => setOneWay(false)} title={tx("botsWalkBothWays")}>{tx("bothWays")}</button>
-          <button type="button" aria-pressed={oneWay} onClick={() => setOneWay(true)} title={tx("dropBotsCantClimb2")}>{tx("oneWay2")}</button>
+          <button type="button" aria-pressed={oneWay} onClick={() => setOneWay(true)} title={tx("dropBotsCantClimbAlt")}>{tx("oneWayAlt")}</button>
         </span>
       )}
       <button type="button" className="btn small" onClick={onDone} title={tx("backSelectEsc")}><Trans t={tx} k="doneEsc" components={{ kbd: <kbd /> }} /></button>
@@ -567,7 +567,7 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
     const there = !!a?.conns.flat().includes(area);
     const back = !!st.nav.areas[st.nav.index.get(area) ?? -1]?.conns.flat().includes(linkFrom);
     const one = oneWay || shift;
-    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, arrow: one ? "→" : "↔", area, direction: one ? tx("oneWayDrop2") : tx("bothWays2") });
+    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, arrow: one ? "→" : "↔", area, direction: one ? tx("oneWayDropAlt") : tx("bothWaysAlt") });
     tone = one ? "out" : "link";
   }
   const host = document.querySelector(".navfix-canvas")?.getBoundingClientRect();
@@ -624,7 +624,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
   };
   return (
     <section className="tools-panel">
-      <h3>{one ? tx("area", { id: one.id }) : tx("areas2", { count: areas.length })}</h3>
+      <h3>{one ? tx("area", { id: one.id }) : tx("areasAlt", { count: areas.length })}</h3>
       {one && <AreaFacts st={st} a={one} busy={busy} edit={edit} />}
       <h4>{tx("botsMove")}</h4>
       <div className="navfix-attrs">
@@ -696,7 +696,7 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
         <ul className="tools-links navfix-links">
           {out.map((l) => (
             <li key={`${l.id}-${l.d}`}>
-              <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : tx("oneWay3")})</span></span>
+              <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : tx("oneWayNote")})</span></span>
               <button className="btn small" disabled={busy} title={tx("removeLinkBothWays")} onClick={() => void edit(tx("busy.unlinking"), { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
             </li>
           ))}
@@ -820,8 +820,8 @@ function ReachPanel({ st, colourBy, setColourBy, links, setLinks, onShow }: { st
         <Segmented label={tx("links")} values="picked all" labels={[tx("linksPicked"), tx("linksAll")].join("|")} current={links} onPick={(v) => setLinks(v as LinkShow)} />
       </div>
       <p className="navfix-legend small-note" aria-label={tx("linkColors")}>
-        <span><i style={{ background: LINK.both }} />{tx("bothWays3")}</span>
-        <span><i style={{ background: LINK.out }} />{tx("oneWay4")}</span>
+        <span><i style={{ background: LINK.both }} />{tx("bothWaysNote")}</span>
+        <span><i style={{ background: LINK.out }} />{tx("oneWayOut")}</span>
         <span><i style={{ background: LINK.into }} />{tx("drop")}</span>
       </p>
     </section>

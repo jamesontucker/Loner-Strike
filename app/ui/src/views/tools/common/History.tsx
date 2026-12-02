@@ -107,7 +107,7 @@ export function sizeText(n: number): string {
   if (n < 1024 * 1024) return tx("kb", { toFixed: (n / 1024).toFixed(n < 10240 ? 1 : 0) });
   // a round limit like 2,000,000,000 bytes reads as "2 GB", not "1907.3 MB" (QA4-CORE)
   if (n >= 1e9 && n % 1e8 === 0) return tx("gb", { n: +(n / 1e9).toFixed(1) });
-  if (n >= 1024 ** 3) return tx("gb2", { toFixed: (n / 1024 ** 3).toFixed(1) });
+  if (n >= 1024 ** 3) return tx("gbAlt", { toFixed: (n / 1024 ** 3).toFixed(1) });
   return tx("mb", { toFixed: (n / 1024 / 1024).toFixed(1) });
 }
 
@@ -253,8 +253,8 @@ function useSafetyActions(refresh: () => void) {
     window.dispatchEvent(new CustomEvent("ls-files-restored"));
   };
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
-    const what = v.existed ? tx("putBackWayBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
-    if (!(await ask(`${what} ${KEPT_NOTE()}`, { ok: v.existed ? tx("restore") : tx("remove2") }))) return;
+    const what = v.existed ? tx("putBackWayWas", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntThereBefore", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
+    if (!(await ask(`${what} ${KEPT_NOTE()}`, { ok: v.existed ? tx("restore") : tx("removeAlt") }))) return;
     await run("Restoring…", async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };
   const defaults = async (files: SafetyFile[]) => {
@@ -278,7 +278,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
     <details className="hist-file" open={open}>
       <summary>
         <span className="hist-name">{f.name}</span>
-        {!f.exists && <span className="tag hist-gone">{tx("notNow2")}</span>}
+        {!f.exists && <span className="tag hist-gone">{tx("notThereNow")}</span>}
         {f.changed && f.default === "shipped" && <span className="tag">{tx("changedLonerStrikesDefault")}</span>}
         {f.changed && f.default === "original" && <span className="tag">{tx("changed")}</span>}
         <span className="muted hist-count"><Trans t={tx} k="earlierVersion" vars={{ count: f.versions.length }} /></span>
@@ -307,7 +307,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
               <div className="row nowrap hist-buttons">
                 {v.existed && v.text && (f.text ?? true) && (
                   <button className="btn small" onClick={() => setCompare(v)} aria-label={tx("compareVersionNow", { whenText: whenText(v.time) })}>
-                    {tx("compare2")}
+                    {tx("compareAlt")}
                   </button>
                 )}
                 <button className="btn small" disabled={!!actions.working || !v.kept} title={v.kept ? undefined : tx("versionTooBigKeep")} onClick={() => actions.restore(f, v)} aria-label={tx("restoreVersion", { whenText: whenText(v.time) })}>

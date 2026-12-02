@@ -29,7 +29,7 @@ export const PRESETS = (): Preset[] => ([
   },
   {
     id: "classic",
-    label: tx("classic2004"),
+    label: tx("classic"),
     note: tx("likePub2004Medium"),
     values: { crosshair: "1", cl_crosshair_color: "50 250 50", cl_crosshair_size: "medium", cl_crosshair_translucent: "1", cl_dynamiccrosshair: "1", rate: "25000", cl_updaterate: "30", cl_cmdrate: "30", ex_interp: "0.1", fps_max: "100", hud_fastswitch: "0", zoom_sensitivity_ratio: "1.2" },
   },
@@ -75,7 +75,7 @@ export const ACTIONS = (): ActionGroup[] => ([
     title: tx("buying"),
     actions: [
       { id: "buymenu", label: tx("buyMenu"), note: "" },
-      { id: "buy_rifle", label: tx("buyTeamsRifle"), note: tx("ak47TerroristM4a1") },
+      { id: "buy_rifle", label: tx("buyTeamsRifle"), note: tx("akTerroristMCounter") },
       { id: "buy_awp", label: tx("buyAwp"), note: "" },
       { id: "buy_deagle", label: tx("buyDesertEagle"), note: "" },
       { id: "buy_armor", label: tx("buyArmorHelmet"), note: "" },
@@ -135,9 +135,9 @@ export function keyLabel(k: string): string {
 /** Plain words for a command already on a key (from config.cfg), for "replaces …". */
 const COMMAND_WORDS = (): Record<string, string> => ({
   "+forward": tx("walkForward"), "+back": tx("walkBack"), "+moveleft": tx("stepLeft"), "+moveright": tx("stepRight"), "+jump": "jump", "+duck": "duck", "+attack": "shoot", "+attack2": tx("secondFire"),
-  "+reload": "reload", "+use": "use", "+speed": tx("walkQuietly"), "+showscores": "scores", "+voicerecord": tx("pushTalk2"), "drop": tx("dropWeapon2"), "lastinv": tx("lastWeapon2"), "buy": tx("buyMenu2"),
+  "+reload": "reload", "+use": "use", "+speed": tx("walkQuietly"), "+showscores": "scores", "+voicerecord": tx("pushTalkAlt"), "drop": tx("dropWeaponAlt"), "lastinv": tx("lastWeaponAlt"), "buy": tx("buyMenuAlt"),
   "buyequip": tx("equipmentMenu"), "buyammo1": tx("buyAmmo"), "buyammo2": tx("buyPistolAmmo"), "chooseteam": tx("chooseTeam"), "messagemode": "chat", "messagemode2": tx("teamChat"), "impulse 100": "flashlight",
   "impulse 201": "spray", "radio1": "radio", "radio2": "radio", "radio3": "radio", "nightvision": tx("nightVision"), "autobuy": tx("autoBuy"), "rebuy": "rebuy", "invprev": tx("previousWeapon"),
-  "invnext": tx("nextWeapon"), "slot1": tx("weapon1"), "slot2": tx("weapon2"), "slot3": "knife", "slot4": "grenades", "slot5": "bomb", "toggleconsole": tx("console"), "snapshot": "screenshot",
+  "invnext": tx("nextWeapon"), "slot1": tx("weapon"), "slot2": tx("weaponAlt"), "slot3": "knife", "slot4": "grenades", "slot5": "bomb", "toggleconsole": tx("console"), "snapshot": "screenshot",
 });
 export const commandWords = (c: string) => COMMAND_WORDS()[c.toLowerCase()] ?? c;

@@ -313,7 +313,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
             <Row name={tx("biggestSide")} note={preview ? tx("comes", { width: preview.width, height: preview.height }) : undefined}>
               <Segmented values={SIZES.join(" ")} labels={SIZES.join("|")} current={size} onPick={setSize} label={tx("biggestSide")} />
             </Row>
-            <Row name={tx("save2")} note={tx("wadMadeNewOne")}>
+            <Row name={tx("saveAlt")} note={tx("wadMadeNewOne")}>
               <span className="row nowrap"><input className="search" aria-label={tx("wadSave")} value={wad} maxLength={40} onChange={(e) => setWad(e.target.value)} spellCheck={false} /><span className="muted">.wad</span></span>
             </Row>
           </Rows>

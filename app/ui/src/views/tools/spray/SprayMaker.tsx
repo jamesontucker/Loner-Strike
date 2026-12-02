@@ -271,7 +271,7 @@ export function SprayMaker() {
       h.reset(doc);
       // fonts it was made with that this computer doesn't have: say so once
       const missing = await fontsReady(doc);
-      if (missing.length) toast(tx("installedComputerPickAnother", { map: missing.map((f) => `“${f}”`).join(", "), part: missing.length > 1 ? tx("arent") : tx("isnt"), part2: missing.length > 1 ? tx("wordsShow") : tx("wordsShow2"), fALLBACK: FALLBACK }));
+      if (missing.length) toast(tx("installedComputerPickAnother", { map: missing.map((f) => `“${f}”`).join(", "), part: missing.length > 1 ? tx("arent") : tx("isnt"), part2: missing.length > 1 ? tx("wordsShow") : tx("wordsShowAlt"), fALLBACK: FALLBACK }));
       setSelected(null);
       setDesign({ id: d.id, name: (r as { name: string }).name || d.name, saved: doc });
     });
@@ -335,7 +335,7 @@ export function SprayMaker() {
           <span className="sr-only">{tx("designName")}</span>
           <input className="search" value={design.name} maxLength={60} aria-label={tx("designName")} onChange={(e) => setDesign((d) => ({ ...d, name: e.target.value }))} />
         </label>
-        <span className="muted sc-bar-note">{design.id ? (dirty ? tx("changedSinceSaved") : tx("saved2")) : tx("notSavedYet")}</span>
+        <span className="muted sc-bar-note">{design.id ? (dirty ? tx("changedSinceSaved") : tx("savedAlt")) : tx("notSavedYet")}</span>
         <span className="push" />
         {/* focused first: WebKit doesn't focus a clicked button, and the sheet gives focus back to it */}
         <button type="button" className="btn" onClick={(e) => (e.currentTarget.focus(), setOpening(true))}>
@@ -388,7 +388,7 @@ export function SprayMaker() {
           <Info text={tx("sprayGameDrawShrunk")} />
           {preview && (
             <span className="sc-facts">
-              <span className="tag"><Trans t={tx} k="inGame2" vars={{ width: preview.width, height: preview.height }} /></span>
+              <span className="tag"><Trans t={tx} k="gameAlt" vars={{ width: preview.width, height: preview.height }} /></span>
               <span className="tag">{preview.colour ? tx("colors", { count: preview.colours }) : tx("oneColor")}</span>
             </span>
           )}
@@ -427,11 +427,11 @@ export function SprayMaker() {
             </div>
             <div className="sc-field">
               <span className="sc-field-name">
-                {tx("colors2")}
+                {tx("colorsAlt")}
                 <Info text={tx("fullColorKeepsDesigns")} />
               </span>
               <div className="sc-field-control">
-                <Segmented label={tx("colors2")} values="colour mono" labels={[tx("lookFull"), tx("lookMono")].join("|")} current={choice.look} onPick={(v) => setC({ look: v as Choice["look"] })} />
+                <Segmented label={tx("colorsAlt")} values="colour mono" labels={[tx("lookFull"), tx("lookMono")].join("|")} current={choice.look} onPick={(v) => setC({ look: v as Choice["look"] })} />
               </div>
             </div>
             {choice.look === "mono" ? (
@@ -488,7 +488,7 @@ export function SprayMaker() {
           {games.map((g) => (
             <div className="spray-now-game" key={g.game}>
               <div className="spray-wall small">
-                {g.current && !g.current.error ? <img className="spray-img" src={(g.current as SprayImage).png} alt={tx("spray2", { label: g.label })} /> : <span className="muted">{g.current?.error ? tx("cantRead") : tx("noneYet")}</span>}
+                {g.current && !g.current.error ? <img className="spray-img" src={(g.current as SprayImage).png} alt={tx("sprayAlt", { label: g.label })} /> : <span className="muted">{g.current?.error ? tx("cantRead") : tx("noneYet")}</span>}
               </div>
               <div>
                 <strong>{g.label}</strong>

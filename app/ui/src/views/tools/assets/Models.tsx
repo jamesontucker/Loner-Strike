@@ -180,7 +180,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
             {skins > 1 && (
               <Row name={tx("skin")} note={tx("looks", { skins })}>
                 <select value={skin} onChange={(e) => setSkin(Number(e.target.value))} aria-label={tx("skin")}>
-                  {Array.from({ length: skins }, (_, i) => <option key={i} value={i}><Trans t={tx} k="skin2" vars={{ number: i + 1 }} /></option>)}
+                  {Array.from({ length: skins }, (_, i) => <option key={i} value={i}><Trans t={tx} k="skinAlt" vars={{ number: i + 1 }} /></option>)}
                 </select>
               </Row>
             )}

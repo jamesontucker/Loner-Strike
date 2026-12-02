@@ -91,8 +91,8 @@ export function CreaturePicker({
           }}
         />
         {names && (
-          <select className="creature-picker-add" value="" aria-label={list ? (label ? tx("addType2", { label }) : tx("addType")) : label ? tx("pick", { label }) : tx("pickType")} onChange={(e) => pick(e.target.value)}>
-            <option value="">{list ? tx("add") : tx("pick2")}</option>
+          <select className="creature-picker-add" value="" aria-label={list ? (label ? tx("addTypeAlt", { label }) : tx("addType")) : label ? tx("pick", { label }) : tx("pickType")} onChange={(e) => pick(e.target.value)}>
+            <option value="">{list ? tx("add") : tx("pickAlt")}</option>
             <Groups n={names} />
           </select>
         )}

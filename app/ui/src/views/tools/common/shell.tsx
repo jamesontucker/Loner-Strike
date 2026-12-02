@@ -321,7 +321,7 @@ function useTrail(): Crumb[] {
     if (reported) trail.push(...reported);
     else {
       const a = parseAddress(addr);
-      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recording2", { replayMap }) : tx("recording")) : a.map });
+      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recordingAlt", { replayMap }) : tx("recording")) : a.map });
     }
     // the last one is where you are, not a link
     const last = trail[trail.length - 1];
@@ -349,7 +349,7 @@ export function Breadcrumbs() {
   if (trail.length < 2) return null;
   const up = [...trail].reverse().find((c) => c.address)?.address ?? null;
   return (
-    <nav className="tools-crumbs" aria-label={tx("tools2")}>
+    <nav className="tools-crumbs" aria-label={tx("whereTools")}>
       <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY: backKey() })} aria-label={tx("back")} onClick={() => goBack(up, ask)}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />

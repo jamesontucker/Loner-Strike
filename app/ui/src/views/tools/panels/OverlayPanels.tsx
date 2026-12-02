@@ -47,7 +47,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
         <dt>{tx("moves")}</dt>
         <dd>{moves.length ? moves.join(", ") : "walk"}</dd>
         <dt>{tx("group")}</dt>
-        <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffRest2")}</span>}</dd>
+        <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffRestAlt")}</span>}</dd>
         <dt>{tx("hidingSpots")}</dt>
         <dd>{a.hiding.length}</dd>
         {knowOk && knowFacts(know, index).map(([k, v]) => (
@@ -116,7 +116,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
             {row.why ? (
               <div className="tools-key">
                 <dt>{tx("why")}</dt>
-                <dd>{String(row.why)}{Number(row.why_ago) ? <span className="muted"> {" "}<Trans t={tx} k="sAgo2" vars={{ round: Math.round(Number(row.why_ago)) }} /></span> : null}</dd>
+                <dd>{String(row.why)}{Number(row.why_ago) ? <span className="muted"> {" "}<Trans t={tx} k="sAgoAlt" vars={{ round: Math.round(Number(row.why_ago)) }} /></span> : null}</dd>
               </div>
             ) : null}
             {row.look ? (

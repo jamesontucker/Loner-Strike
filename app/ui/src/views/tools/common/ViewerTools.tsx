@@ -153,7 +153,7 @@ export function ViewerTools({ map }: { map: string }) {
       const name = `${map}-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")}.png`;
       // the app saves it where you choose; a browser (development) downloads it
       const r = await post<{ ok?: boolean; cancelled?: boolean; message?: string }>(`/api/tools/screenshot?name=${encodeURIComponent(name)}`, await blobToBase64(blob));
-      if (r.ok) toast(r.message ?? tx("saved2"));
+      if (r.ok) toast(r.message ?? tx("savedAlt"));
       else if (!r.cancelled) {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -193,9 +193,9 @@ export function ViewerTools({ map }: { map: string }) {
   }, []);
 
   return (
-    <section className="tools-panel tools-goto" aria-label={tx("go2")}>
+    <section className="tools-panel tools-goto" aria-label={tx("goAlt")}>
       <h3>
-        {tx("go2")} <Info text={tx("typeXYZ")} />
+        {tx("goAlt")} <Info text={tx("typeXYZ")} />
       </h3>
       <form
         className="row tools-goto-row"
@@ -255,10 +255,10 @@ export function ViewerTools({ map }: { map: string }) {
                   if (name !== null) rename(i, name.trim());
                 }}
               >
-                {tx("rename2")}
+                {tx("renameAlt")}
               </button>
               <button className="link inline muted" aria-label={tx("forget", { name: b.name })} onClick={() => removeBookmark(i)}>
-                {tx("forget2")}
+                {tx("forgetAlt")}
               </button>
             </li>
           ))}

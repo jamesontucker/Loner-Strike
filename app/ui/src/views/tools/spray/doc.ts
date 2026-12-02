@@ -107,7 +107,7 @@ const base = (doc: Doc, name: string): Base => {
   return { id: newId(), name, x: s.w / 2, y: s.h / 2, rot: 0, scale: 1, flipX: false, flipY: false, opacity: 1, hidden: false, locked: false };
 };
 
-export function textLayer(doc: Doc, text = tx("name2"), over: Partial<TextLayer> = {}): TextLayer {
+export function textLayer(doc: Doc, text = tx("nameAlt"), over: Partial<TextLayer> = {}): TextLayer {
   return { ...base(doc, "Words"), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
 }
 

@@ -243,7 +243,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        <BusyButton className="btn" busy={q.isFetching && !busy} label={tx("checkAgain")} busyLabel={tx("checking2")} onClick={() => reload()} />
+        <BusyButton className="btn" busy={q.isFetching && !busy} label={tx("checkAgain")} busyLabel={tx("checkingAlt")} onClick={() => reload()} />
       </div>
       {locked && <Banner><Trans t={tx} k="theGameHasLoadedChange" vars={{ map }} /></Banner>}
 
@@ -321,7 +321,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       <ActionBar
         dirty={false}
         working={busy === "all" ? tx("fixing") : busy === "copy" ? tx("copying") : busy === "res" ? tx("saving") : busy === "learn" ? tx("starting") : null}
-        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("look", { todo }) : tx("allGood2")}</span>}
+        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("look", { todo }) : tx("allGoodAlt")}</span>}
         where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
         info={tx("safeFixesInfo")}
         save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: tx("fixing"), onClick: fixAll, disabled: off } : null}

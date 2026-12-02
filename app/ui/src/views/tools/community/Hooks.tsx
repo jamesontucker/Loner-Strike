@@ -87,7 +87,7 @@ export function OwnModes() {
   return (
     <section>
       <div className="section-head">
-        <div className="section-title"><h3>{tx("gameModeStudioModes2")}</h3></div>
+        <div className="section-title"><h3>{tx("gameModeStudioModesAlt")}</h3></div>
         <p>{tx("modesMadeRemixesCommunity")}</p>
       </div>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>

@@ -37,8 +37,8 @@ export const SOUND_WORDS = () => ([
   { label: tx("attacks"), help: tx("startsAttack") },
   { label: tx("hits"), help: tx("attackLands") },
   { label: tx("misses"), help: tx("attackMisses") },
-  { label: tx("hurt"), help: tx("hurt2") },
-  { label: tx("dies"), help: tx("dies2") },
+  { label: tx("hurt"), help: tx("whenHurt") },
+  { label: tx("dies"), help: tx("whenDies") },
 ]);
 
 export const ANIM_WORDS = () => ([tx("idle"), tx("walk"), tx("run"), tx("attack"), tx("flinch"), tx("die")]);
@@ -52,7 +52,7 @@ export function aggressionWords(a: number): string {
 
 /** Where a model or sound comes from, in words for a badge. */
 export const KIND_WORDS = (): Record<string, string> => ({
-  game: tx("everyone2"),
+  game: tx("everyoneHas"),
   hl: tx("halfLifesOwn"),
   custom: tx("playersDownload"),
   missing: tx("notGame"),

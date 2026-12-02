@@ -88,7 +88,7 @@ export const SHORTCUTS = (): Record<string, Keys> => ({
     ["C", tx("commentAroundSelection")],
     ["Q", tx("straightenLineSelectedNodes")],
     ["F9", tx("breakpointSelectedNode")],
-    [tx("modBF7"), tx("compileFullCheckReal")],
+    [tx("modBF"), tx("compileFullCheckReal")],
     ["F5", tx("playtest")],
     [tx("modW"), tx("closeGraphTab")],
     [tx("ctrlTabCtrlShift"), tx("nextPreviousGraphTab")],
@@ -96,7 +96,7 @@ export const SHORTCUTS = (): Record<string, Keys> => ({
     [tx("doubleClickWire"), tx("addReroutePoint")],
     [tx("doubleClickCallMacro"), tx("openGraph")],
     ["F1", tx("nodeHelpSelectedNode")],
-    [tx("shiftMod19"), tx("keepViewBookmarkJump")],
+    [tx("shiftModMod"), tx("keepViewBookmarkJump")],
     [tx("esc"), tx("closeMenuDropChoice")],
     // quick add: hold the key and click empty space
     [tx("bClick"), tx("quickAddBranch")],
@@ -125,8 +125,8 @@ export const SHORTCUTS = (): Record<string, Keys> => ({
     ["T", tx("texturePaintSlideTurn")],
     ["M", tx("measure")],
     ["F", tx("flyOrbit3dView")],
-    [tx("shift14"), tx("n3dTopFrontSide")],
-    [tx("n19Ctrl1"), tx("goKeepCamera")],
+    [tx("shift"), tx("n3dTopFrontSide")],
+    [tx("ctrl"), tx("goKeepCamera")],
     ["[ ]", tx("smallerBiggerGrid")],
     [tx("alt"), tx("holdIgnoreGrid")],
     [tx("arrowsPgupPgdn"), tx("nudgeOneGridStep")],
@@ -136,7 +136,7 @@ export const SHORTCUTS = (): Record<string, Keys> => ({
     [tx("hShiftHU"), tx("hideHideRestShow")],
     [tx("mod"), tx("pickEverything")],
     [tx("delete"), tx("deleteWhatsPicked")],
-    [tx("modZShiftMod2"), tx("undoRedo")],
+    [tx("modZShiftModAlt"), tx("undoRedo")],
     [tx("modSShiftMod"), tx("saveSave")],
   ],
 });
@@ -188,14 +188,14 @@ export function ToolKeys() {
   };
   return (
     <Sheet label={tx("keys")} onClose={() => setOpen(false)} className="sheet tools-keysheet">
-      <h2><Trans t={tx} k="keys2" vars={{ entry: entry ? ` · ${entry.label}` : "" }} /></h2>
+      <h2><Trans t={tx} k="keysAlt" vars={{ entry: entry ? ` · ${entry.label}` : "" }} /></h2>
       {keys.length > 0 && <KeyTable keys={keys} />}
-      <h3>{tx("tool2")}</h3>
+      <h3>{tx("everyTool")}</h3>
       <KeyTable keys={EVERYWHERE()} />
       <div className="row tools-keysheet-foot">
         {tool && (
           <button className="btn small" onClick={() => void copyLink()} title={tx("linkToolMapSpot")}>
-            {tx("copyLink2")}
+            {tx("copyLinkHere")}
           </button>
         )}
         <span className="push" />

@@ -346,13 +346,13 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
       />
       {h && hover && (
         <div className="co-tip" style={{ left: Math.min(hover.x + 14, size.w - 180), top: hover.y + 14 }}>
-          {h.place || <span className="muted">{tx("noName2")}</span>}
+          {h.place || <span className="muted">{tx("noNameAlt")}</span>}
           <span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: h.id, round: Math.round(h.z) }} /></span>
         </div>
       )}
       <div className="co-zoom">
         <button className="btn small" onClick={() => zoom(1.3)} aria-label={tx("zoom")}>+</button>
-        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label={tx("zoom2")}>−</button>
+        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label={tx("zoomOut")}>−</button>
         <button className="btn small" onClick={fit}>{tx("fit")}</button>
       </div>
     </div>

@@ -85,7 +85,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
   const sheet: ReactNode = files && (
     <Sheet className="sheet tl-reset" label={tx("resetLonerStrikesDefault")} onClose={() => setFiles(null)}>
       <div className="sheet-body">
-        <h2>{tx("resetLonerStrikesDefault2")}</h2>
+        <h2>{tx("resetLonerStrikesDefaultAlt")}</h2>
         <p>
           {files.length === 1 ? tx("fileChanges") : tx("filesChange", { count: files.length })}
         </p>
@@ -118,5 +118,5 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
     </Sheet>
   );
 
-  return { open, sheet, working, available: match.length > 0, label: opts.label ?? tx("resetLonerStrikesDefault3") };
+  return { open, sheet, working, available: match.length > 0, label: opts.label ?? tx("resetLonerStrikesDefaultNote") };
 }

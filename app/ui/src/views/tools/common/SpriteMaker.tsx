@@ -137,9 +137,9 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
   const fmt = FORMATS().find((f) => f[0] === format)!;
   return (
     // (an alertdialog: the picker it was opened from stays open behind it, as for its rename question)
-    <Sheet className="sheet wide sm-sheet" label={tx("makeSprite2")} onClose={onClose} role="alertdialog">
+    <Sheet className="sheet wide sm-sheet" label={tx("makeSpriteAlt")} onClose={onClose} role="alertdialog">
       <div className="sheet-body sm">
-        <h2>{tx("makeSprite2")}</h2>
+        <h2>{tx("makeSpriteAlt")}</h2>
         <p className="muted">{tx("onePictureSeveralFrames")}</p>
         <div className="sm-grid">
           <div className="sm-left">
@@ -179,7 +179,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               {built?.preview?.length ? (
                 <img src={built.preview[Math.min(shown, built.preview.length - 1)]} alt={tx("spriteGameDraws")} style={{ width: Math.min(256, built.width! * 2), imageRendering: "pixelated" }} />
               ) : (
-                <span className="muted">{built?.error ?? (frames.length ? (sizeBad ? tx("sizeMustMultiple8") : tx("makingPreview")) : tx("noPicturesYet"))}</span>
+                <span className="muted">{built?.error ?? (frames.length ? (sizeBad ? tx("sizeMustMultiple") : tx("makingPreview")) : tx("noPicturesYet"))}</span>
               )}
               {building && frames.length > 0 && <span className="spinner sm-busy" aria-label={tx("updatingPreview")} />}
             </div>
@@ -231,7 +231,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               {(["x", "y", "w", "h"] as const).map((k) => (
                 <label key={k} className="sm-crop-row">
                   <span>{{ x: tx("left"), y: tx("top"), w: "Width", h: "Height" }[k]}</span>
-                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { side: { x: tx("left2"), y: tx("top2"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
+                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { side: { x: tx("leftAlt"), y: tx("topAlt"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
                   <span className="muted">{crop[k]}%</span>
                 </label>
               ))}
@@ -241,7 +241,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             </details>
             <label className="sm-field">
               <span>{tx("faces")}</span>
-              <select aria-label={tx("faces2")} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
+              <select aria-label={tx("howFaces")} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
                 {TYPES().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -251,7 +251,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             </label>
             <label className="sm-field">
               <span>{tx("drawn")}</span>
-              <select aria-label={tx("drawn2")} value={format} onChange={(e) => setFormat(e.target.value)}>
+              <select aria-label={tx("howDrawn")} value={format} onChange={(e) => setFormat(e.target.value)}>
                 {FORMATS().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -289,7 +289,7 @@ export function MakeSpriteButton({ onMade, className = "btn small" }: { onMade: 
   return (
     <>
       <button type="button" className={className} onClick={() => setOpen(true)} title={tx("makeSpritePictures")}>
-        {tx("makeSprite3")}
+        {tx("makeSpriteNote")}
       </button>
       {open && <SpriteMaker onClose={() => setOpen(false)} onMade={onMade} />}
     </>

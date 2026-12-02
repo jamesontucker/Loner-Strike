@@ -155,7 +155,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
         </label>
       </div>
       <div className="hints-row">
-        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title={tx("clickGoes2")}>
+        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title={tx("thenClickWhereGoes")}>
           {s.armed === "move" ? tx("clickGoes") : tx("move")}
         </button>
         {info.faces && (
@@ -174,11 +174,11 @@ function Picked({ i, h }: { i: number; h: Hint }) {
 
 function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: number; onKeep: (replace: boolean) => void; onClose: () => void }) {
   return (
-    <Sheet label={tx("importWaypoints2")} onClose={onClose}>
+    <Sheet label={tx("importWaypointsAlt")} onClose={onClose}>
       <div className="hints-import">
         <h3>{tx("waypointsHints")}</h3>
         <p className="small-note">
-          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("by2", { author: got.author }) : "", nodes: got.nodes }} />
+          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("byAlt", { author: got.author }) : "", nodes: got.nodes }} />
         </p>
         {got.hints.length ? (
           <ul className="hints-import-list">
@@ -196,7 +196,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
           <p>{tx("nothingTurnsHintNo")}</p>
         )}
         <details>
-          <summary>{tx("left3")}</summary>
+          <summary>{tx("leftOut")}</summary>
           <ul className="small-note">
             {got.skipped.map((t) => (
               <li key={t}>{t}</li>

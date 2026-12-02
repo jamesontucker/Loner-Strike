@@ -160,7 +160,7 @@ export default function Creatures() {
     // copies are numbered, so the list doesn't hold look-alikes
     const shownBase = (from.display || from.name).replace(/ \(copy( \d+)?\)$/, "");
     let display = tx("copy", { shownBase });
-    for (let n = 2; types.some((x) => x.display === display); n++) display = tx("copy2", { shownBase, n });
+    for (let n = 2; types.some((x) => x.display === display); n++) display = tx("copyAlt", { shownBase, n });
     const c: Creature = { ...clone(plain(from)), name: clean, display, base: isBuiltin(from.name) ? from.name : from.base };
     setTypes([...types, c]);
     setSel(types.length);
@@ -232,7 +232,7 @@ export default function Creatures() {
     : tx("checkingGame");
   const liveType = t && live.data?.types?.find((x) => x.name === t.name);
   const canSpawn = !!t && !!live.data?.creatures && !dirty && savedNames.includes(t.name);
-  const spawnWhy = !live.data?.creatures ? liveText : dirty ? tx("saveApplyFirst") : !t || !savedNames.includes(t.name) ? tx("saveFirst2") : liveType && !liveType.precached ? tx("mapDidntLoadType") : "";
+  const spawnWhy = !live.data?.creatures ? liveText : dirty ? tx("saveApplyFirst") : !t || !savedNames.includes(t.name) ? tx("saveFirstAlt") : liveType && !liveType.precached ? tx("mapDidntLoadType") : "";
 
   const report = placed || inst ? look.data?.report : (checked?.models ?? look.data?.report);
   const pick = (i: number) => {
@@ -314,7 +314,7 @@ export default function Creatures() {
               {filtered.length === 0 && <li className="muted cs-none">{tx("noTypeMatches")}</li>}
             </ul>
             <select className="cs-new" value="" aria-label={tx("newTemplate")} onChange={(e) => void addFrom(e.target.value)}>
-              <option value="">{tx("newTemplate2")}</option>
+              <option value="">{tx("newTemplateAlt")}</option>
               {st.templates.map((x) => (
                 <option key={x.name} value={x.name}>
                   {TEMPLATE_WORDS()[x.name] ?? x.display}
@@ -333,7 +333,7 @@ export default function Creatures() {
                   type="button"
                   className="btn small"
                   disabled={dirty || !savedNames.includes(t.name)}
-                  title={dirty || !savedNames.includes(t.name) ? tx("saveFirst3") : tx("shareCommunityPackedUnder")}
+                  title={dirty || !savedNames.includes(t.name) ? tx("saveFirstNote") : tx("shareCommunityPackedUnder")}
                   onClick={() => useNav.getState().go("tools", `community:publish:creature:${t.name}`)}
                 >
                   {tx("share")}
@@ -368,7 +368,7 @@ export default function Creatures() {
                           <strong>{x.label ?? x.name}</strong>
                           {x.display && <span className="muted">{x.display}</span>}
                         </span>
-                        <span className="cs-tag">{tx("community2")}</span>
+                        <span className="cs-tag">{tx("communityAlt")}</span>
                       </button>
                     </li>
                   ))}
@@ -443,7 +443,7 @@ export default function Creatures() {
                       shellOver={as === "2" ? LOOKS.tier2 : as === "3" ? LOOKS.tier3 : as === "rage" ? LOOKS.enraged : null}
                       animScale={as === "rage" ? t!.enrage_anim : 1}
                     />
-                    <Segmented label={tx("show")} values="1 2 3 rage" labels={tx("tier1Tier2", { rage: t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
+                    <Segmented label={tx("show")} values="1 2 3 rage" labels={tx("tierTierTier", { rage: t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
                   </>
                 )}
               </Suspense>
@@ -508,7 +508,7 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
       </p>
       {onEditType && (
         <p className="cs-note">
-          {tx("plays2")} <strong>{p.type}</strong> {tx("typeHealthAttackModel")}{" "}
+          {tx("playsAlt")} <strong>{p.type}</strong> {tx("typeHealthAttackModel")}{" "}
           <button type="button" className="btn small" onClick={onEditType}>
             {tx("editType")}
           </button>
@@ -547,7 +547,7 @@ function UsedBy({ name }: { name: string }) {
   const list = q.data?.usedBy?.[name] ?? [];
   return (
     <p className="cs-note cs-usedby" aria-label={tx("used")}>
-      <strong>{tx("used2")}</strong>{" "}
+      <strong>{tx("usedAlt")}</strong>{" "}
       {q.isPending ? (
         <span className="muted">
           <span className="spinner" aria-hidden="true" /> {tx("looking")}

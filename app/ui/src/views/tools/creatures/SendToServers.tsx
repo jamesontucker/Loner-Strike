@@ -70,14 +70,14 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                 <label key={s.id} className="tl-check">
                   <input type="checkbox" checked={picked.includes(s.id)} onChange={() => setPicked(toggle(picked, s.id))} /> {s.name}
                   {s.remote && <span className="muted"> {tx("anotherComputerUploaded")}</span>}
-                  {!s.sameGame && <span className="muted"> ({s.game === "czero" ? tx("conditionZero") : tx("cs16")})</span>}
+                  {!s.sameGame && <span className="muted"> ({s.game === "czero" ? tx("conditionZero") : tx("cs")})</span>}
                 </label>
               ))}
             </fieldset>
             <fieldset>
               <legend>{tx("types")}</legend>
               {own.length === 0 ? (
-                <p className="muted">{tx("makeTypeOwnFirst2")}</p>
+                <p className="muted">{tx("makeTypeOwnFirstAlt")}</p>
               ) : (
                 own.map((n) => (
                   <label key={n} className="tl-check">
@@ -95,7 +95,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
           </button>
         </div>
         {summary && (
-          <ul className="cs-send-summary" aria-label={tx("sent2")}>
+          <ul className="cs-send-summary" aria-label={tx("whatWasSent")}>
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
@@ -120,7 +120,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                       <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={tx("update")} busyLabel={tx("updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
                     {t.state === "missing" && (
-                      <BusyButton className="btn small" busy={busy === `add:${s.id}:${t.name}`} disabled={!!busy} label={tx("add2")} busyLabel={tx("adding")} onClick={() => void run(`add:${s.id}:${t.name}`, [s.id], [t.name], [])} />
+                      <BusyButton className="btn small" busy={busy === `add:${s.id}:${t.name}`} disabled={!!busy} label={tx("addAlt")} busyLabel={tx("adding")} onClick={() => void run(`add:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
                     {(s.limits?.length ?? 0) > 0 && (t.state === "current" || t.state === "changed") && s.limits!.every((m) => m.types.includes(t.name)) && <span className="cs-tag">{tx("lists")}</span>}
                     {(t.state === "current" || t.state === "changed" || t.state === "gone") && (

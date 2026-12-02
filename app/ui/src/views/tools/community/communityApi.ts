@@ -250,7 +250,7 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map2"), mode: tx("gameMode2"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map"), mode: tx("gameModeAlt"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 

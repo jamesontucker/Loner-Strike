@@ -18,9 +18,9 @@ const keyOf = (model: Model, id: number) => `${model === "Spray" ? "spray" : "mo
 function where(it: Installed): string {
   switch (it.kind) {
     case "map":
-      return it.maps.length ? tx("maps2", { join: it.maps.join(", ") }) : tx("maps3");
+      return it.maps.length ? tx("mapsAlt", { join: it.maps.join(", ") }) : tx("mapsNote");
     case "mode":
-      return it.mode ? tx("modes4", { mode: it.mode }) : tx("modes3");
+      return it.mode ? tx("modesLabel", { mode: it.mode }) : tx("modesNote");
     case "prefab":
       return `In the map editor's prefab library${it.prefabs.length > 1 ? ` (${it.prefabs.length} prefabs)` : ""}`;
     case "spray":
@@ -91,19 +91,19 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
         {!sure ? (
           <button className="btn" disabled={working !== null} onClick={() => setSure(true)}>{tx("remove")}</button>
         ) : (
-          <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("remove3")}>
-            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, files: it.kind === "map" ? tx("files2") : "" }} /></>}</span>
+          <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("removeNote")}>
+            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, files: it.kind === "map" ? tx("filesAlt") : "" }} /></>}</span>
             <BusyButton className="btn danger" busy={working === "Removing…"} busyLabel={tx("removing")} label={tx("remove")} onClick={remove} />
             <button className="btn" onClick={() => setSure(false)}>{tx("keep")}</button>
           </span>
         )}
       </div>
       {it.update && notes && (
-        <div className="cm-confirm" role="dialog" aria-label={tx("update2", { name: it.name })}>
+        <div className="cm-confirm" role="dialog" aria-label={tx("updateAlt", { name: it.name })}>
           <UpdateNotes model={it.model} id={it.gb} />
           <p className="muted small-note">{tx("versionKeptUntilNew")}</p>
           <div className="row">
-            <BusyButton className="btn primary" busy={working === "Updating…"} busyLabel={tx("updating")} label={tx("update3")} onClick={upd} />
+            <BusyButton className="btn primary" busy={working === "Updating…"} busyLabel={tx("updating")} label={tx("updateNote")} onClick={upd} />
             <button className="btn" onClick={() => setNotes(false)}>{tx("notNow")}</button>
           </div>
         </div>
@@ -123,7 +123,7 @@ function UpdateNotes({ model, id }: { model: Model; id: number }) {
     <div className="cm-notes">
       {q.data.notes.slice(0, 3).map((n, i) => (
         <div key={i}>
-          <strong>{n.title || tx("update3")}</strong>{n.version ? ` · ${n.version}` : ""}<span className="muted small-note"> · {ago(n.date)}</span>
+          <strong>{n.title || tx("updateNote")}</strong>{n.version ? ` · ${n.version}` : ""}<span className="muted small-note"> · {ago(n.date)}</span>
           {n.changes.length > 0 && (
             <ul className="cm-facts">
               {n.changes.map((c, j) => <li key={j}>{c.cat ? <span className="muted">{c.cat}: </span> : null}{c.text}</li>)}
@@ -175,20 +175,20 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
         <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures")].join("|")} current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
           {tx("installedCount", { count: q.data.items.length })}{updates ? tx("updatesAvailable", { count: updates }) : ""}
-          {q.data.waiting ? tx("waitingNextMapChange2", { waiting: q.data.waiting }) : ""}
+          {q.data.waiting ? tx("waitingNextMapChangeAlt", { waiting: q.data.waiting }) : ""}
         </span>
         {updates > 1 && <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("updating")} label={tx("updateAll")} onClick={all} />}
       </div>
       {items.length === 0 ? (
-        <Empty plain title={tx("none2")} text={tx("pickAllSeeEverything")} />
+        <Empty plain title={tx("noneThese")} text={tx("pickAllSeeEverything")} />
       ) : (
         <ul className="cm-lib" aria-label={tx("installedCommunity")}>
           {items.map((it) => (
             <li key={it.key} className="panel cm-lib-row">
               <div className="cm-lib-main">
-                <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openPage2")}>{it.name}</button>
+                <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openPageAlt")}>{it.name}</button>
                 <span className="muted small-note">
-                  <Trans t={tx} k="installed2" vars={{ kind: KIND_LABEL()[it.kind], author: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
+                  <Trans t={tx} k="installedAlt" vars={{ kind: KIND_LABEL()[it.kind], author: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
                 </span>
                 <span className="small-note">{where(it)}</span>
                 {it.update && <span className="tag cm-badge cm-badge-update">{tx("updateAvailable")}</span>}

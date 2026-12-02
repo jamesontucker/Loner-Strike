@@ -147,11 +147,11 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
     const found = report?.groups[gi]?.files.find((x) => x.file === f)?.found;
     return (
       <span key={`${gi}-${f}-${fi}`} className={`cs-chip${found === false ? " missing" : ""}`} title={found === false ? tx("notGamesFolders", { f }) : f}>
-        <button type="button" className="cs-chip-btn" aria-label={tx("play2", { f })} onClick={() => playSound(f)}>
+        <button type="button" className="cs-chip-btn" aria-label={tx("playAlt", { f })} onClick={() => playSound(f)}>
           ▶
         </button>
         <span className="cs-chip-name">{f.replace(/\.wav$/i, "")}</span>
-        <button type="button" className="cs-chip-btn" aria-label={tx("remove2", { f })} onClick={() => remove(gi, fi)}>
+        <button type="button" className="cs-chip-btn" aria-label={tx("removeAlt", { f })} onClick={() => remove(gi, fi)}>
           ×
         </button>
       </span>
@@ -180,7 +180,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
               <ul className="cs-pop-list">
                 {hits.map((s) => (
                   <li key={s.file} className="cs-pop-sound">
-                    <button type="button" className="cs-chip-btn" aria-label={tx("play3", { file: s.file })} onClick={() => playSound(s.file)}>
+                    <button type="button" className="cs-chip-btn" aria-label={tx("playNote", { file: s.file })} onClick={() => playSound(s.file)}>
                       ▶
                     </button>
                     <button type="button" className={`cs-pick${groups[0].includes(s.file) ? " on" : ""}`} onClick={() => add(s.file)}>

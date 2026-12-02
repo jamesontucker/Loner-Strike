@@ -28,7 +28,7 @@ function nameProblem(n: string, names: string[]): string | null {
   if (n.includes('"')) return tx("noQuotesGameCouldnt");
   if (/^[;#]/.test(n)) return tx("nameStartsBad");
   if (new TextEncoder().encode(n).length >= 32) return tx("keepUnder32Characters");
-  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYears19502039");
+  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYearsGameSkips");
   if (names.includes(n)) return tx("nameAlreadyList");
   return null;
 }
@@ -84,7 +84,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
         </Row>
         <Row name={TRAIT_WORDS().style.label} note={arch.style === "-" ? tx("randomStyleCommon") : STYLE_NOTES()[arch.style]} info={TRAIT_WORDS().style.info}>
           <select value={arch.style} aria-label={tx("playsLike")} onChange={(e) => onChange({ ...arch, style: e.target.value })}>
-            <option value="-">{tx("random2")}</option>
+            <option value="-">{tx("anyRandom")}</option>
             {catalog.traits.find((t) => t.key === "style")?.values.map((v) => (
               <option key={v} value={v}>
                 {word(v)}
@@ -103,7 +103,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
         </Row>
         <Row name={tx("group")} note={tx("groupListedUnderFile")}>
           {newGroup ? (
-            <input className="search" autoFocus placeholder={tx("newGroup2")} aria-label={tx("newGroup")} onBlur={(e) => {
+            <input className="search" autoFocus placeholder={tx("newGroupAlt")} aria-label={tx("newGroup")} onBlur={(e) => {
               setNewGroup(false);
               if (e.target.value.trim()) onChange({ ...arch, group: `; ---- ${e.target.value.trim()}` });
             }} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
@@ -114,7 +114,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
                   {groupLabel(g)}
                 </option>
               ))}
-              <option value={"\u0000new"}>{tx("newGroup3")}</option>
+              <option value={"\u0000new"}>{tx("newGroupNote")}</option>
             </select>
           )}
         </Row>
@@ -396,7 +396,7 @@ export default function People() {
     });
   const putBack = async () => {
     if (!(await ask(tx("putBackPeopleIni"), { ok: tx("putBack") }))) return;
-    await run("Putting back…", async () => after(await restorePeople(), tx("putBack2")));
+    await run("Putting back…", async () => after(await restorePeople(), tx("putBackAlt")));
   };
 
   const whoOf = (n: string) => who.find((w) => w.name === n);
@@ -510,7 +510,7 @@ export default function People() {
                           <button type="button" className="btn small" onClick={() => setRenaming({ from: n, to: n })}>
                             {tx("rename")}
                           </button>
-                          <button type="button" className="btn small" aria-label={tx("remove2", { n })} onClick={() => removeName(n)}>
+                          <button type="button" className="btn small" aria-label={tx("removeAlt", { n })} onClick={() => removeName(n)}>
                             {tx("remove")}
                           </button>
                         </span>
@@ -523,7 +523,7 @@ export default function People() {
             {names.length > 0 && nameMatches.length === PAGE && <p className="muted"><Trans t={tx} k="showingTheFirstSearchTo" vars={{ PAGE }} /></p>}
           </div>
           <div className="panel">
-            <h3>{tx("name2")}</h3>
+            <h3>{tx("whoHasWhichName")}</h3>
             <p className="muted pp-hint">{tx("botProfileKeepsName")}</p>
             {st.regulars.length === 0 ? (
               <p className="muted">{tx("noBotRegularName")}</p>

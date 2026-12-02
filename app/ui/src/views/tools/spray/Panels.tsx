@@ -57,7 +57,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
   );
 }
 
-const KIND_WORD = (): Record<Layer["kind"], string> => ({ image: tx("picture2"), text: tx("words"), shape: tx("sticker") });
+const KIND_WORD = (): Record<Layer["kind"], string> => ({ image: tx("pictureAlt"), text: tx("words"), shape: tx("sticker") });
 
 function Icon({ d }: { d: string }) {
   return (
@@ -102,10 +102,10 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
                 {l.kind === "text" ? (l as TextLayer).text.split("\n")[0] || l.name : l.name}
                 <small className="muted">{KIND_WORD()[l.kind]}</small>
               </span>
-              <button type="button" className="sc-icon-btn" aria-pressed={l.hidden} aria-label={l.hidden ? tx("show", { name: l.name }) : tx("hide", { name: l.name })} title={l.hidden ? tx("show2") : tx("hide2")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { hidden: !l.hidden }))}>
+              <button type="button" className="sc-icon-btn" aria-pressed={l.hidden} aria-label={l.hidden ? tx("show", { name: l.name }) : tx("hide", { name: l.name })} title={l.hidden ? tx("showAlt") : tx("hideAlt")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { hidden: !l.hidden }))}>
                 <Icon d={l.hidden ? EYE_OFF : EYE} />
               </button>
-              <button type="button" className="sc-icon-btn" aria-pressed={l.locked} aria-label={l.locked ? tx("unlock", { name: l.name }) : tx("lock", { name: l.name })} title={l.locked ? tx("unlock2") : tx("lock2")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { locked: !l.locked }))}>
+              <button type="button" className="sc-icon-btn" aria-pressed={l.locked} aria-label={l.locked ? tx("unlock", { name: l.name }) : tx("lock", { name: l.name })} title={l.locked ? tx("unlockAlt") : tx("lockAlt")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { locked: !l.locked }))}>
                 <Icon d={l.locked ? LOCK : UNLOCK} />
               </button>
             </li>
@@ -263,7 +263,7 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
         </Field>
       </Section>
 
-      <Section title={layer.kind === "text" ? tx("lettering") : layer.kind === "shape" ? tx("sticker") : tx("picture2")}>
+      <Section title={layer.kind === "text" ? tx("lettering") : layer.kind === "shape" ? tx("sticker") : tx("pictureAlt")}>
         {layer.kind === "text" && <TextFields l={layer} set={set} />}
         {layer.kind === "shape" && <ShapeFields l={layer} set={set} />}
         {layer.kind === "image" && <ImageFields l={layer} set={set} onReplace={onReplacePicture} />}
@@ -275,7 +275,7 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
 function TextFields({ l, set }: { l: TextLayer; set: (v: Partial<TextLayer>, key?: string) => void }) {
   return (
     <>
-      <Field name={tx("font2")}>
+      <Field name={tx("fontAlt")}>
         <span className="sc-inline sc-grow">
           <FontPicker value={l.font} onPick={(font) => set({ font })} />
           <Colour label={tx("wordsColor")} value={l.colour} onChange={(c) => set({ colour: c }, "colour")} />
@@ -342,7 +342,7 @@ function ShapeFields({ l, set }: { l: ShapeLayer; set: (v: Partial<ShapeLayer>, 
 function ImageFields({ l, set, onReplace }: { l: ImageLayer; set: (v: Partial<ImageLayer>, key?: string) => void; onReplace: () => void }) {
   return (
     <>
-      <Field name={tx("picture2")}>
+      <Field name={tx("pictureAlt")}>
         <button type="button" className="btn small" onClick={onReplace}>
           {tx("replace")}
         </button>
@@ -350,9 +350,9 @@ function ImageFields({ l, set, onReplace }: { l: ImageLayer; set: (v: Partial<Im
       <Field name={tx("clearBackground")} info={tx("makesColorPicturesTop")}>
         <Switch on={l.keyOut} onChange={(v) => set({ keyOut: v })} label={tx("clearBackground")} />
       </Field>
-      <Field name={tx("color2")}>
+      <Field name={tx("colorAlt")}>
         <span className="sc-inline sc-grow">
-          <Slider label={tx("color2")} value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
+          <Slider label={tx("colorAlt")} value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
           <Colour label={tx("color")} value={l.tint} onChange={(c) => set({ tint: c }, "tintc")} />
         </span>
       </Field>

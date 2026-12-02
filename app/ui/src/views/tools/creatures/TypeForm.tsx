@@ -83,7 +83,7 @@ function Section({ title, hint, open, onToggle, problems, children }: { title: s
       <summary>
         <span className="cs-section-title">{title}</span>
         {hint && !open && <span className="muted cs-section-hint">{hint}</span>}
-        {problems > 0 && <span className="cs-dot err" title={tx("somethingFix2")} />}
+        {problems > 0 && <span className="cs-dot err" title={tx("somethingFixHere")} />}
       </summary>
       <div className="cs-fields">{children}</div>
     </details>
@@ -137,7 +137,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             <Segmented label={tx("kind")} values={limits.categories.join(" ")} labels={limits.categories.map((c) => CATEGORY_WORDS()[c] ?? c).join("|")} current={t.category} onPick={(v) => set("category", v)} />
           </Field>
           {t.base && (
-            <Field name={tx("starts2")} note={tx("dontSetComesType")} problems={[]}>
+            <Field name={tx("startsAlt")} note={tx("dontSetComesType")} problems={[]}>
               <code>{t.base}</code>
             </Field>
           )}
@@ -166,7 +166,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
 
       {sec("healthSpeed", t.moves ? tx("hint.healthRuns", { hp: t.hp, speed: t.speed }) : tx("hint.healthStill", { hp: t.hp }), ["hp", "moves", "speed", "walk_speed"], (
         <>
-          <Field name={tx("health")} note={tx("player100")} problems={p("hp")}>
+          <Field name={tx("health")} note={tx("playerHas")} problems={p("hp")}>
             {n("hp", "Health", { sliderMax: 5000, step: 5 })}
           </Field>
           <Field name={tx("moves")} note={t.moves ? tx("walksRuns") : tx("staysPutTurret")} problems={p("moves")}>
@@ -174,7 +174,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           </Field>
           {t.moves && (
             <>
-              <Field name={tx("runningSpeed")} note={look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns250")} problems={p("speed")}>
+              <Field name={tx("runningSpeed")} note={look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns")} problems={p("speed")}>
                 {n("speed", tx("runningSpeed"), { sliderMax: 600, unit: "u/s" })}
               </Field>
               <Field name={tx("walkingSpeed")} note={tx("nobodyGo")} problems={p("walk_speed")}>
@@ -209,7 +209,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           </Field>
           {t.attack !== "none" && (
             <>
-              <Field name={tx("damage2")} note={tx("perHitShot")} problems={p("damage")}>
+              <Field name={tx("damageAlt")} note={tx("perHitShot")} problems={p("damage")}>
                 {n("damage", "Damage", { sliderMax: 150 })}
               </Field>
               <Field name={tx("reach")} note={ranged ? tx("farShoots") : tx("closeMust")} problems={p("attack_range")}>
@@ -283,7 +283,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
 
       {sec("tiersEnrage", t.enrage_below > 0 ? tx("hint.enragedBelow", { percent: Math.round(t.enrage_below * 100) }) : tx("hint.neverEnraged"), ["enrage_below", "enrage_speed", "enrage_damage", "enrage_anim", "tier2_skin", "tier2_body", "tier2_hp", "tier3_skin", "tier3_body", "tier3_hp"], (
         <>
-          <Field name={tx("enragedHurt")} note={t.enrage_below > 0 ? tx("belowHealthDeepRoar", { round: Math.round(t.enrage_below * 100) }) : tx("neverHeavies40")} problems={p("enrage_below")}>
+          <Field name={tx("enragedHurt")} note={t.enrage_below > 0 ? tx("belowHealthDeepRoar", { round: Math.round(t.enrage_below * 100) }) : tx("neverHeavies")} problems={p("enrage_below")}>
             <Num value={Math.round(t.enrage_below * 100)} onChange={(v) => set("enrage_below", v / 100)} min={0} max={95} unit="%" label={tx("enragedHurt")} />
           </Field>
           {t.enrage_below > 0 && (
@@ -312,7 +312,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
                   <input className="search cs-numbox" type="number" min={-1} max={255} value={t[`tier${tier}_body`]} aria-label={tx("tierBody", { tier })} onChange={(e) => set(`tier${tier}_body`, Number(e.target.value))} />
                 </label>
                 <label className="cs-inline">
-                  {tx("health2")}
+                  {tx("healthAlt")}
                   <input className="search cs-numbox" type="number" min={0.1} max={20} step={0.1} value={t[`tier${tier}_hp`]} aria-label={tx("tierHealthTimes", { tier })} onChange={(e) => set(`tier${tier}_hp`, Number(e.target.value))} />
                 </label>
               </span>
@@ -328,7 +328,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           <Field name={tx("money")} note={tx("whoeverKillsLastStand")} problems={p("money")}>
             {n("money", "Money", { sliderMax: 3000, step: 50, unit: "$" })}
           </Field>
-          <Field name={tx("score")} note={tx("lsCreatureFrags1")} problems={p("frags")}>
+          <Field name={tx("score")} note={tx("onlyLsCreatureFrags")} problems={p("frags")}>
             {n("frags", "Score", { sliderMax: 20 })}
           </Field>
         </>

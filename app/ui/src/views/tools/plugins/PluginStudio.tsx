@@ -204,7 +204,7 @@ export default function PluginStudio(_: ToolProps) {
           tx("theresAlreadyMyPlugins", { name: f.name }),
           { label: tx("newName"), value: f.name.slice(0, -4) + "_2" + ext, max: 64 },
           {
-            ok: tx("import2"),
+            ok: tx("importAlt"),
             check: (v) => {
               const n = v.trim().toLowerCase().endsWith(ext.toLowerCase()) ? v.trim() : v.trim() + ext;
               if (windowsReserved(n)) return RESERVED_NAME();
@@ -332,7 +332,7 @@ export default function PluginStudio(_: ToolProps) {
     const plugin = o.folder === "game";
     const ok = await confirm(
       tx("putBackLonerStrikes", { name: o.name, part: plugin ? tx("amxxGameRebuiltToo", { stemOf: stemOf(o.name) }) : "" }),
-      { ok: tx("reset2"), danger: true },
+      { ok: tx("resetAlt"), danger: true },
     );
     if (!ok) return;
     setBusy("reset");
@@ -357,10 +357,10 @@ export default function PluginStudio(_: ToolProps) {
     const ext = o.name.split(".").pop()?.toLowerCase() ?? "sma";
     let stem = "";
     const to = await askText(
-      tx("rename3", { name: o.name }),
+      tx("renameAlt", { name: o.name }),
       { label: tx("newName"), placeholder: stemOf(o.name), max: 60, value: stemOf(o.name) },
       {
-        ok: tx("rename2"),
+        ok: tx("renameNote"),
         busy: tx("renaming"),
         check: async (typed) => {
           const s = stemOf(typed);
@@ -412,7 +412,7 @@ export default function PluginStudio(_: ToolProps) {
   };
 
   const remove = async (name: string) => {
-    if (!(await confirm(tx("deleteMyPluginsCant", { name }), { ok: tx("delete3"), danger: true }))) return;
+    if (!(await confirm(tx("deleteMyPluginsCant", { name }), { ok: tx("deleteNote"), danger: true }))) return;
     const r = await deleteFile("mine", name);
     if (r.error) return toast(r.error, true);
     const k = keyOf("mine", name);
@@ -436,7 +436,7 @@ export default function PluginStudio(_: ToolProps) {
         <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label={tx("pluginFiles")}>
           <div className="ps-files-head">
             <button className="btn small primary" onClick={() => setCreating((c) => !c)} aria-expanded={creating}>
-              {tx("newPlugin2")}
+              {tx("newPluginAlt")}
             </button>
             <button className="btn small" onClick={() => refresh()} title={tx("lookNewFiles")}>
               {tx("refresh")}
@@ -495,7 +495,7 @@ export default function PluginStudio(_: ToolProps) {
               <span className="ps-readonly-actions">
                 {open.folder !== "include" || open.name.endsWith(".inc") ? (
                   <button className="btn small" onClick={saveCopy} disabled={!!busy}>
-                    {tx("saveCopyMyPlugins2")}
+                    {tx("saveCopyMyPluginsAlt")}
                   </button>
                 ) : null}
                 {open.reset?.differs && <BusyButton className="btn small" busy={busy === "reset"} label={tx("resetLonerStrikesVersion")} busyLabel={tx("resetting")} disabled={!!busy} onClick={reset} />}
@@ -628,12 +628,12 @@ function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void
   if (!o) return [];
   const mine = o.folder === "mine";
   return [
-    { label: tx("saveCopyMyPlugins2"), onClick: p.saveCopy, note: tx("ownVersionChangeTry") },
+    { label: tx("saveCopyMyPluginsAlt"), onClick: p.saveCopy, note: tx("ownVersionChangeTry") },
     { label: SHOW_IN(), onClick: p.reveal, note: tx("smaFilePostYourself") },
     { label: tx("rename"), onClick: p.rename, hidden: !mine },
     { label: tx("restorePreviousVersion"), onClick: p.history, note: tx("earlierSavesFileCompare"), hidden: o.folder === "include" && !o.reset },
     { label: tx("resetLonerStrikesVersion"), onClick: p.reset, danger: true, hidden: !o.reset?.differs, note: o.folder === "game" ? tx("sourcePluginGame") : tx("copyGamesIncludeFolder") },
-    { label: tx("delete2"), onClick: p.remove, danger: true, hidden: !mine },
+    { label: tx("deleteAlt"), onClick: p.remove, danger: true, hidden: !mine },
   ];
 }
 
@@ -664,7 +664,7 @@ function FolderList(p: {
       </button>
       {shown && (
         <>
-          {p.files.length > 12 && <input className="search ps-filter" placeholder={tx("filter")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("filter2", { label: p.label })} />}
+          {p.files.length > 12 && <input className="search ps-filter" placeholder={tx("filter")} value={filter} onChange={(e) => setFilter(e.target.value)} aria-label={tx("filterAlt", { label: p.label })} />}
           {p.files.length === 0 && <p className="muted ps-folder-empty">{p.empty}</p>}
           {p.hidden > 0 && (
             <p className="muted ps-folder-empty" title={p.path}>
@@ -674,10 +674,10 @@ function FolderList(p: {
           <ul className="ps-file-list">
             {list.map(({ name: n, readOnly, changed }) => (
               <li key={n} className={n === p.current ? "on" : undefined}>
-                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? tx("read2", { n, changed: changed ? tx("changedLonerStrikesVersion") : "" }) : n}>
+                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? tx("readOnly", { n, changed: changed ? tx("changedLonerStrikesVersion") : "" }) : n}>
                   <span className="ps-file-name">{n}</span>
                   {p.dirty(n) && <span className="ps-dirty" role="img" aria-label={tx("notSaved")} />}
-                  {changed && <span className="ps-changed" role="img" aria-label={tx("changedLonerStrikesVersion2")} title={tx("changedLonerStrikesVersion2")}>●</span>}
+                  {changed && <span className="ps-changed" role="img" aria-label={tx("changedLonerStrikesVersionAlt")} title={tx("changedLonerStrikesVersionAlt")}>●</span>}
                   {readOnly && <span className="ps-ro" role="img" aria-label={tx("read")}>🔒</span>}
                   {p.tried(n) && <span className="ps-live" title={tx("game")} aria-label={tx("game")} />}
                 </button>
@@ -763,7 +763,7 @@ function Problems({ diags, errors, compiled, onGo }: { diags: Diag[]; errors: nu
       {diags.map((d, i) => (
         <li key={i} className={d.severity === "warning" ? "warn" : "bad"}>
           <button className="ps-problem" onClick={() => d.inSource && onGo(d)} disabled={!d.inSource}>
-            <span className="ps-problem-where">{d.inSource ? tx("line", { line: d.line }) : tx("line2", { file: d.file, line: d.line })}</span>
+            <span className="ps-problem-where">{d.inSource ? tx("line", { line: d.line }) : tx("lineAlt", { file: d.file, line: d.line })}</span>
             <span className="ps-problem-kind">{d.severity === "warning" ? tx("warning") : tx("error")}</span>
             <span className="ps-problem-text">
               {d.plain || d.message}

@@ -254,7 +254,7 @@ function palette(model: monaco.editor.ITextModel, range: monaco.Range, slash: bo
     const name = model.uri.path.split("/").pop()?.replace(/\.[^.]+$/, "") || "my_plugin";
     out.push({ label: { label: tx("template", { pre, label: t.label }), description: "whole plugin" }, kind: K.File, detail: t.blurb, insertText: t.text(name), filterText: `${pre}template ${t.label}`, range, sortText: `0${t.id}` });
   }
-  if (cmdIds.newPlugin) out.push({ label: { label: tx("newPlugin", { pre }), description: "from a template" }, kind: K.File, detail: tx("makeNewPluginMy"), insertText: "", filterText: `${pre}new plugin template`, range, sortText: "2new", command: { id: cmdIds.newPlugin, title: tx("newPlugin2") } });
+  if (cmdIds.newPlugin) out.push({ label: { label: tx("newPlugin", { pre }), description: "from a template" }, kind: K.File, detail: tx("makeNewPluginMy"), insertText: "", filterText: `${pre}new plugin template`, range, sortText: "2new", command: { id: cmdIds.newPlugin, title: tx("newPluginAlt") } });
   if (cmdIds.docs) out.push({ label: { label: `${pre}docs`, description: "search every function" }, kind: K.Reference, detail: tx("searchDocsNativeForward"), insertText: "", filterText: `${pre}docs help search`, range, sortText: "2docs", command: { id: cmdIds.docs, title: tx("docs") } });
   return out;
 }

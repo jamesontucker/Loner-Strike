@@ -85,7 +85,7 @@ export default function Community({ maps }: ToolProps) {
   // each tab and creation has its own address, so Back and the crumbs step between them
   const shown = tab === "browse" && open ? open : null;
   const item = useQuery({ queryKey: ["tools", "community", "item", shown?.model, shown?.id], queryFn: ({ signal }) => details(shown!.model, shown!.id, signal), retry: false, enabled: !!shown });
-  const tabCrumb: Record<Tab, Crumb> = { browse: { label: tx("browse"), address: "community" }, installed: { label: tx("installed3"), address: "community:installed" }, publish: { label: tx("publish2"), address: "community:publish" }, yours: { label: tx("yours"), address: "community:yours" } };
+  const tabCrumb: Record<Tab, Crumb> = { browse: { label: tx("browse"), address: "community" }, installed: { label: tx("installedNote"), address: "community:installed" }, publish: { label: tx("publishAlt"), address: "community:publish" }, yours: { label: tx("yours"), address: "community:yours" } };
   useReportAddress(
     "community",
     shown ? `community:${shown.model === "Mod" ? "mod" : "spray"}:${shown.id}` : tab === "publish" ? `community:publish${publishMap ? `:${publishMap}` : ""}` : tab === "yours" ? "community:yours" : tab === "installed" ? "community:installed" : null,
@@ -98,7 +98,7 @@ export default function Community({ maps }: ToolProps) {
   return (
     <div className="cm stack-tight">
       <div className="cm-tabs">
-        <Segmented label={tx("community2")} values="browse installed publish yours" labels={[tx("tabBrowse"), tx("tabInstalled"), tx("tabPublish"), tx("tabYours")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("communityAlt")} values="browse installed publish yours" labels={[tx("tabBrowse"), tx("tabInstalled"), tx("tabPublish"), tx("tabYours")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
       {tab === "browse" && !open && <DiscordButton note={tx("showOffMadeFind")} />}
       {tab === "browse" && (open ? <CreationPage model={open.model} id={open.id} onBack={() => setOpen(null)} /> : <BrowseList kind={kind} setKind={setKind} onOpen={(e) => setOpen({ model: e.model, id: e.id })} />)}
@@ -171,7 +171,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
         )}
         <label className="cm-checkonly">
           <input type="checkbox" checked={checkedOnly} onChange={(e) => setCheckedOnly(e.target.checked)} />
-          <span title={CHECKED_HELP()}>{tx("checked2")}</span>
+          <span title={CHECKED_HELP()}>{tx("checkedOnly")}</span>
         </label>
         <BusyButton className="btn" busy={list.isFetching} label={tx("refresh")} busyLabel={tx("loading")} onClick={again} />
       </div>
@@ -267,7 +267,7 @@ function ModeNeeds({ needs }: { needs: Needs }) {
       {needs.brain && <BrainNeedsList b={needs.brain} />}
       {needs.content.length > 0 && (
         <>
-          <h4>{needs.brain && needsSomething(needs.brain) ? tx("needs2") : tx("needs")}</h4>
+          <h4>{needs.brain && needsSomething(needs.brain) ? tx("alsoNeeds") : tx("needs")}</h4>
           <ul>
             {needs.content.map((c) => (
               <li key={c.path}>
@@ -322,7 +322,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
-        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike16") }} /></span>}
+        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
     </button>
@@ -492,7 +492,7 @@ function Creation({ d }: { d: Details }) {
             {d.images.length > 1 && (
               <div className="cm-thumbs" role="group" aria-label={tx("pictures")}>
                 {d.images.map((u, i) => (
-                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={tx("picture2", { number: i + 1 })}>
+                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={tx("pictureAlt", { number: i + 1 })}>
                     <img src={u} alt="" referrerPolicy="no-referrer" />
                   </button>
                 ))}
@@ -540,7 +540,7 @@ function Creation({ d }: { d: Details }) {
             </div>
           ) : done && map ? (
             <div className="stack-tight">
-              <p className="cm-ok">{already && stage.state !== "done" ? tx("game2", { map }) : tx("installedReadyPlay")}</p>
+              <p className="cm-ok">{already && stage.state !== "done" ? tx("gameAlt", { map }) : tx("installedReadyPlay")}</p>
               <div className="row cm-play">
                 <button className="btn primary" onClick={() => play()}>{tx("playBots")}</button>
                 {playable.map((m) => (
@@ -548,19 +548,19 @@ function Creation({ d }: { d: Details }) {
                 ))}
               </div>
               {wanted.length > playable.length && modes.data && (
-                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), modes: wanted.length - playable.length === 1 ? tx("mode3") : tx("modes5"), count: wanted.length - playable.length }} /></p>
+                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), modes: wanted.length - playable.length === 1 ? tx("modeAlt") : tx("thoseModes"), count: wanted.length - playable.length }} /></p>
               )}
             </div>
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
             <div className="stack-tight">
-              <p className="cm-ok">{stage.state === "done" ? tx("builtComputerAddedModes") : tx("modes2")}</p>
+              <p className="cm-ok">{stage.state === "done" ? tx("builtComputerAddedModes") : tx("modesAlt")}</p>
               <div className="row cm-play">
                 <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>{tx("playBots")}</button>
               </div>
             </div>
           ) : (stage.state === "done" && stage.creatures) || (d.kind === "creature" && d.installed && stage.state !== "done") ? (
             <div className="stack-tight" data-testid="cm-creature-done">
-              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedCreatures") : tx("creatures2")}</p>
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedCreatures") : tx("creaturesAlt")}</p>
               <div className="row">
                 <button className="btn primary" onClick={() => useNav.getState().go("tools", "creatures")}>{tx("openCreatureStudio")}</button>
                 <RemixCreatureButton name={(stage.state === "done" ? stage.creatures?.[stage.creatures.length - 1] : undefined) ?? d.item?.creatures?.[d.item.creatures.length - 1]?.name ?? ""} title={d.name} />
@@ -577,7 +577,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("mode2") : d.kind === "creature" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>

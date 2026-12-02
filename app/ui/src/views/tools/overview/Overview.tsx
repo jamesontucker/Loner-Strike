@@ -117,7 +117,7 @@ function Picture({ pic, alt, view, onView, tag }: { pic: ReturnType<typeof usePi
       {pic.error && <p className="ov-msg">{pic.error}</p>}
       {!pic.url && !pic.error && <Loading className="ov-msg" text={tx("drawing")} />}
       {tag && <span className="ov-tag">{tag}</span>}
-      {pic.drawing && pic.url && <span className="spinner ov-busy" aria-label={tx("drawing2")} />}
+      {pic.drawing && pic.url && <span className="spinner ov-busy" aria-label={tx("drawingAlt")} />}
     </div>
   );
 }
@@ -244,8 +244,8 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             {mode !== "ours" && <Picture pic={installed} alt={tx("overviewNow", { map })} view={view} onView={setView} tag={mode === "split" ? tx("installedNow") : undefined} />}
             </div>
             <div className="ov-zoom" role="group" aria-label={tx("zoom")}>
-              <button className="btn small" aria-label={tx("zoom2")} title={tx("zoom3")} onClick={() => setView((v) => zoomCentre(v, 1.4))}>+</button>
-              <button className="btn small" aria-label={tx("zoom4")} title={tx("zoom5")} disabled={view.s <= 1} onClick={() => setView((v) => zoomCentre(v, 1 / 1.4))}>−</button>
+              <button className="btn small" aria-label={tx("zoomAlt")} title={tx("zoomNote")} onClick={() => setView((v) => zoomCentre(v, 1.4))}>+</button>
+              <button className="btn small" aria-label={tx("zoomOut")} title={tx("zoomOutAlt")} disabled={view.s <= 1} onClick={() => setView((v) => zoomCentre(v, 1 / 1.4))}>−</button>
               <button className="btn small" title={tx("fit0DoubleClick")} disabled={view.s === 1} onClick={() => setView(FIT)}>{tx("fit")}</button>
             </div>
           </div>
@@ -315,7 +315,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             </div>
             {!i.stock && (
               <div className="tools-field">
-                <span>{tx("sendPlayers2")} <Info text={tx("addsResPlayersJoining", { map })} /></span>
+                <span>{tx("sendPlayersAlt")} <Info text={tx("addsResPlayersJoining", { map })} /></span>
                 <Switch on={res} onChange={setRes} label={tx("sendPlayers")} />
               </div>
             )}
@@ -331,14 +331,14 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             ) : (
               i.current && !i.current.ours && <p className="small-note muted">{tx("oldFilesKeptBak")}</p>
             )}
-            {i.backups && !done && <p className="small-note muted">{tx("putOldOverviewBack2")}</p>}
+            {i.backups && !done && <p className="small-note muted">{tx("putOldOverviewBackAlt")}</p>}
           </section>
         </aside>
       </div>
       <ActionBar
         dirty={!done}
         working={busy === "install" ? tx("installing") : busy === "restore" ? tx("puttingBack") : null}
-        status={busy ? undefined : done ? <span className="tl-ab-state saved">{tx("installed2")}</span> : <span className="tl-ab-state">{i.current ? tx("notInstalledGameStill") : tx("notInstalledYet")}</span>}
+        status={busy ? undefined : done ? <span className="tl-ab-state saved">{tx("installedAlt")}</span> : <span className="tl-ab-state">{i.current ? tx("notInstalledGameStill") : tx("notInstalledYet")}</span>}
         where={tx("writesFiles", { game: i.game, map, format })}
         info={tx("gameReadsOverviewMap")}
         save={{ label: i.current ? tx("installReplacingOldOne") : tx("installOverview"), busyLabel: tx("installing"), onClick: install, disabled: busy !== null || !!ours.error }}

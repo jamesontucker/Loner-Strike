@@ -69,7 +69,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
         <form className="cm-credit-form" onSubmit={(e) => { e.preventDefault(); save(); }}>
           {a.source === "unknown" ? (
             <>
-              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder={tx("made3")} aria-label={tx("made3")} />
+              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder={tx("whoMade")} aria-label={tx("whoMade")} />
               <input value={page} maxLength={200} onChange={(e) => setPage(e.target.value)} placeholder={tx("gamebananaPageOptional")} aria-label={tx("page")} />
             </>
           ) : (

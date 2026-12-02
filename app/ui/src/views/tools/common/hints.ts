@@ -214,7 +214,7 @@ export const useHints = create<HintsState>((set, get) => ({
     try {
       const r = await saveHints(map, hints);
       if (get().map === map) set({ file: r.file, savedJson: JSON.stringify(hints), busy: null });
-      return r.message ?? tx("saved2");
+      return r.message ?? tx("savedAlt");
     } catch (e) {
       set({ busy: null });
       throw e;

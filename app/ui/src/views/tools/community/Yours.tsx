@@ -43,7 +43,7 @@ function UnlistControl({ m }: { m: Mine }) {
       if (r.state === "needs-proof") return setProof(r);
       setProof(null);
       setListed(r.state === "listed");
-      toast(r.state === "unlisted" ? tx("unlisted", { name: m.item.name, note: r.note ?? "" }) : tx("listAgain2", { name: m.item.name, note: r.note ?? "" }));
+      toast(r.state === "unlisted" ? tx("unlisted", { name: m.item.name, note: r.note ?? "" }) : tx("listAgainAlt", { name: m.item.name, note: r.note ?? "" }));
     } finally {
       setBusy(false);
     }
@@ -55,7 +55,7 @@ function UnlistControl({ m }: { m: Mine }) {
         <div className="small-note">
           <p>
             {proof.how} <code>{proof.code}</code>{" "}
-            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? tx("copied") : tx("couldntCopy2"))}>{tx("copy")}</button>
+            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? tx("copied") : tx("couldntCopyAlt"))}>{tx("copy")}</button>
           </p>
           {proof.note && <p className="muted">{proof.note}</p>}
         </div>

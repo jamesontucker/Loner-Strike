@@ -218,7 +218,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
               </Row>
             )}
             <Row name={tx("long")} note={tx("longerRunsFindRarer")}>
-              <Segmented label={tx("long")} values={MINUTES.join(" ")} labels={MINUTES.map((m) => tx("min2", { m })).join("|")} current={minutes} onPick={setMinutes} />
+              <Segmented label={tx("long")} values={MINUTES.join(" ")} labels={MINUTES.map((m) => tx("minAlt", { m })).join("|")} current={minutes} onPick={setMinutes} />
             </Row>
             <Row name={tx("bots")}>
               <Segmented label={tx("bots")} values={BOTS.join(" ")} labels={BOTS.join("|")} current={bots} onPick={setBots} />
@@ -422,7 +422,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
               {r.map} <Verdict v={r.verdict} />
             </h3>
             <p className="muted">
-              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, botsWanted: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModes2", { server: r.server })) : "" }} />
+              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, botsWanted: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
             </p>
           </div>
           <div className="row">
@@ -442,7 +442,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
 
       <div className="panel">
-        <h3>{tx("map2")}</h3>
+        <h3>{tx("mapAlt")}</h3>
         <SimMap r={r} />
       </div>
 
@@ -457,8 +457,8 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           <Stat label={tx("stuck")} value={pct(r.stuckPct)} note={tx("botTime")} help={tx("tryingMoveWalkingKeys")} />
           <Stat label={tx("standingStill")} value={pct(r.stillPct)} note={tx("noEnemySight")} help={tx("normalHoldingAngleWaiting")} />
           <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? tx("navAreas", { navAreas: r.navAreas }) : tx("noNav")} help={tx("muchBotsNavWalked")} />
-          <Stat label={tx("neverLeftSpawn")} value={tx("of2", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesRound")} />
-          <Stat label={tx("deathsMap")} value={tx("of3", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
+          <Stat label={tx("neverLeftSpawn")} value={tx("ofAlt", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesRound")} />
+          <Stat label={tx("deathsMap")} value={tx("ofNote", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
           <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("botsLearnedAboutMaps")} />
           <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
@@ -518,7 +518,7 @@ function RoundsPanel({ r }: { r: Report }) {
       )}
       <div className="health-stats sim-round-stats">
         {decided > 0 && <Stat label={tx("roundsWon")} value={tx("tCt", { t, ct })} note={tx("terrorists", { round: Math.round((100 * t) / decided) })} help={tx("botsBothSidesBig")} />}
-        <Stat label={tx("killsSide")} value={tx("tCt2", { tk, ctk })} note={tx("enemiesKilled")} />
+        <Stat label={tx("killsSide")} value={tx("tCtAlt", { tk, ctk })} note={tx("enemiesKilled")} />
         {secs.length > 0 && <Stat label={tx("roundLength")} value={duration(mid)} note={tx("middle", { secsCount: secs.length, duration: duration(secs[0]), duration2: duration(max) })} help={tx("endFreezeTimeRounds")} />}
       </div>
       {secs.length > 1 && (

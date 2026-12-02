@@ -81,7 +81,7 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
         {waiting ? tx("pressKey") : value ? keyLabel(value) : tx("chooseKey")}
       </button>
       {value && !waiting && (
-        <button type="button" className="btn small ghost" aria-label={tx("takeKeyOff", { label })} title={tx("takeKeyOff2")} onClick={onClear}>
+        <button type="button" className="btn small ghost" aria-label={tx("takeKeyOff", { label })} title={tx("takeKeyOffAlt")} onClick={onClear}>
           ×
         </button>
       )}
@@ -219,7 +219,7 @@ export default function PlayerConfig() {
   };
   const putBack = async () => {
     if (!(await ask(tx("putBackUserconfigCfg", { label: game.label }), { ok: tx("putBack") }))) return;
-    await run("Putting back…", async () => after(await restoreCfg(game.game), tx("putBack2")));
+    await run("Putting back…", async () => after(await restoreCfg(game.game), tx("putBackAlt")));
   };
 
   const keyRow = (a: (ReturnType<typeof ALL_ACTIONS>)[number]) => {
@@ -377,13 +377,13 @@ export default function PlayerConfig() {
 
       <div className="pc-layout">
         <aside className="pc-side">
-          <section className="panel pc-stage" aria-label={tx("crosshair2")}>
+          <section className="panel pc-stage" aria-label={tx("crosshairAlt")}>
             <div className="pc-stage-head">
-              <h3>{tx("crosshair2")}</h3>
+              <h3>{tx("crosshairAlt")}</h3>
               <Info text={tx("drawnPixelPixelScreen")} />
               {games.length > 1 && (
                 <span className="pc-game">
-                  <Segmented label={tx("game")} values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : tx("cs16")))} current={game.game} onPick={(v) => (dirty ? ask(tx("switchGameChangesHavent"), { ok: tx("switch") }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
+                  <Segmented label={tx("game")} values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : tx("cs")))} current={game.game} onPick={(v) => (dirty ? ask(tx("switchGameChangesHavent"), { ok: tx("switch") }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
                 </span>
               )}
             </div>

@@ -193,7 +193,7 @@ public menu_picked(id, menu, item)
   {
     id: "timer",
     label: tx("timer"),
-    blurb: tx("somethingMinuteOnce5"),
+    blurb: tx("somethingEveryMinuteOnce"),
     text: (n) => `${head(n, "timers")}
 #define TASK_WELCOME 1000
 

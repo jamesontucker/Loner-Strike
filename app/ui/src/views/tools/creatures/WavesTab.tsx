@@ -16,7 +16,7 @@ const COLOURS = ["#c9b458", "#8c9a6a", "#d9774b", "#7aa6c2", "#b07cc6", "#6fbf8e
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 function rowLabel(r: WaveRow) {
-  return r.to == null ? tx("waveAfter", { from: r.from }) : r.to === r.from ? tx("wave", { from: r.from }) : tx("waves3", { from: r.from, to: r.to });
+  return r.to == null ? tx("waveAfter", { from: r.from }) : r.to === r.from ? tx("wave", { from: r.from }) : tx("wavesAlt", { from: r.from, to: r.to });
 }
 
 /** Problems a person can fix here (the server checks again on save). */
@@ -31,7 +31,7 @@ function localProblems(w: WaveSet, types: string[]): string[] {
     for (const [t, n] of r.mix) if (n > 0 && !types.includes(t)) out.push(tx("theresNoTypeCalled", { rowLabel: rowLabel(r), t }));
   });
   if (!w.rows.length) out.push(tx("addLeastOneWave"));
-  if (w.boss && !types.includes(w.boss)) out.push(tx("theresNoTypeCalled2", { boss: w.boss }));
+  if (w.boss && !types.includes(w.boss)) out.push(tx("theresNoTypeCalledAlt", { boss: w.boss }));
   return out;
 }
 
@@ -91,7 +91,7 @@ export function WavesTab() {
   const modeName = info?.name ?? w.mode;
   const reset = () =>
     run("Resetting…", async () => {
-      if (!(await ask(tx("goBackSOwn", { modeName }), { ok: tx("reset2") }))) return;
+      if (!(await ask(tx("goBackSOwn", { modeName }), { ok: tx("resetAlt") }))) return;
       const r = await resetWaves(w.mode);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("reset"));
@@ -189,7 +189,7 @@ export function WavesTab() {
 
       <div className="panel cs-wave-table-wrap">
         <h4 className="cs-sub">
-          {tx("mix2")} <Info text={tx("enemyWaveBringsOne")} />
+          {tx("mixAlt")} <Info text={tx("enemyWaveBringsOne")} />
         </h4>
         <div className="cs-wave-table" role="table" aria-label={tx("waveMixes")}>
           <div className="cs-wave-head" role="row" style={{ gridTemplateColumns: `minmax(150px, 1.2fr) repeat(${cols.length}, minmax(64px, 90px)) minmax(120px, 1fr) minmax(200px, auto) 36px` }}>
@@ -202,7 +202,7 @@ export function WavesTab() {
             ))}
             <span role="columnheader">{tx("mix")}</span>
             <span role="columnheader">
-              {tx("waves2")} <Info text={tx("huntFleeWavesDefault")} />
+              {tx("theseWaves")} <Info text={tx("huntFleeWavesDefault")} />
             </span>
             <span />
           </div>
@@ -211,14 +211,14 @@ export function WavesTab() {
             return (
               <div key={i} className="cs-wave-row" role="row" style={{ gridTemplateColumns: `minmax(150px, 1.2fr) repeat(${cols.length}, minmax(64px, 90px)) minmax(120px, 1fr) minmax(200px, auto) 36px` }}>
                 <span className="cs-wave-range" role="cell">
-                  <input className="search cs-numbox" type="number" min={1} value={r.from} aria-label={tx("wave2")} onChange={(e) => setRow(i, { ...r, from: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                  <input className="search cs-numbox" type="number" min={1} value={r.from} aria-label={tx("waveAlt")} onChange={(e) => setRow(i, { ...r, from: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
                   {r.to == null ? (
                     <button type="button" className="btn small" title={tx("makeLineEndWave")} onClick={() => setRow(i, { ...r, to: r.from })}>
                       {tx("after")}
                     </button>
                   ) : (
                     <>
-                      {tx("rangeTo")} <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("wave3")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                      {tx("rangeTo")} <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("waveNote")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
                       <button type="button" className="btn small" title={tx("lineGoesWaveAfter")} onClick={() => setRow(i, { ...r, to: null })}>
                         +
                       </button>
@@ -237,13 +237,13 @@ export function WavesTab() {
                     <option value="1">{tx("hunt")}</option>
                     <option value="0">{tx("ownAggression")}</option>
                   </select>
-                  <select value={r.flee ?? ""} aria-label={tx("fleeBadlyHurt2", { rowLabel: rowLabel(r) })} onChange={(e) => setRow(i, { ...r, flee: e.target.value || null })}>
+                  <select value={r.flee ?? ""} aria-label={tx("fleeWhenBadlyHurt", { rowLabel: rowLabel(r) })} onChange={(e) => setRow(i, { ...r, flee: e.target.value || null })}>
                     <option value="">{tx("fleeDefault")}</option>
                     <option value="never">{tx("neverFlee")}</option>
                     <option value="own">{tx("creaturesOwn")}</option>
                   </select>
                 </span>
-                <button type="button" className="btn small" aria-label={tx("remove3", { rowLabel: rowLabel(r) })} disabled={w.rows.length <= 1} title={w.rows.length <= 1 ? tx("waveNeedsLeastOne") : undefined} onClick={() => setW({ ...w, rows: w.rows.filter((_, j) => j !== i) })}>
+                <button type="button" className="btn small" aria-label={tx("removeNote", { rowLabel: rowLabel(r) })} disabled={w.rows.length <= 1} title={w.rows.length <= 1 ? tx("waveNeedsLeastOne") : undefined} onClick={() => setW({ ...w, rows: w.rows.filter((_, j) => j !== i) })}>
                   ×
                 </button>
               </div>

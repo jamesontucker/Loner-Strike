@@ -22,7 +22,7 @@
   "callouts": "Callouts",
   "checkAgain": "Check again",
   "checking": "Checking {{map}}…",
-  "checking2": "Checking…",
+  "checkingAlt": "Checking…",
   "checks": "Checks",
   "checksPassedMapEverything": "{{count}} checks passed: this map has everything it needs",
   "copy": "Copy {{plural}}",
@@ -139,7 +139,7 @@
   "onlyIn": "only in {{folder}}",
   "notComputer": "not on this computer",
   "cantRead": " · can't be read: {{error}}",
-  "allGood2": "✓ All good",
+  "allGoodAlt": "✓ All good",
   "textureFilesMissing_one": "{{count}} texture file missing",
   "textureFilesMissing_other": "{{count}} texture files missing",
   "count": {

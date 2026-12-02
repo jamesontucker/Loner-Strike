@@ -260,12 +260,12 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
               {tx("allTypes")}
             </button>
             {kinds.big.map(([k, c]) => (
-              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={tx("maps2", { c })}>
+              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={tx("mapsAlt", { c })}>
                 {k}_
               </button>
             ))}
             {kinds.other > 0 && (
-              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={tx("maps3", { other: kinds.other })}>
+              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={tx("mapsNote", { other: kinds.other })}>
                 {tx("other")}
               </button>
             )}
@@ -295,7 +295,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       {shown.length ? (
         <Windowed ref={grid} items={shown} view={view} current={current} onPick={pick} render={(m) => ({ facts: factOf(m), badges: badges?.(m, factOf(m)) ?? [], problem: problem(m, factOf(m)), action: actionOf(m) })} />
       ) : (
-        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), filters: on.length || kind ? tx("filters2") : "" }) : tx("noMapsFilters")}>
+        <Empty plain text={q.trim() ? tx("noMapsMatchAlt", { trim: q.trim(), filters: on.length || kind ? tx("theseFilters") : "" }) : tx("noMapsFilters")}>
           <button type="button" className="btn" onClick={() => (setQ(""), setOn([]), setKind(""))}>
             {tx("showAllMaps")}
           </button>
@@ -414,7 +414,7 @@ const Windowed = forwardRef<HTMLDivElement, { items: MapInfo[]; view: "grid" | "
       ref={setRefs}
       className={`tl-mb-win ${view}`}
       role="listbox"
-      aria-label={tx("maps4")}
+      aria-label={tx("mapsLabel")}
       style={{ height: rows * rowH }}
       onKeyDown={keys}
     >

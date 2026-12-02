@@ -180,7 +180,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
           <>
             <line x1={top[0]} y1={top[1]} x2={knob[0]} y2={knob[1]} strokeWidth={1.5 * k} />
             <circle data-handle="rotate" className="sc-knob" cx={knob[0]} cy={knob[1]} r={6.5 * k} strokeWidth={1.5 * k}>
-              <title>{tx("dragTurnSnaps15")}</title>
+              <title>{tx("dragTurnSnapsAlt")}</title>
             </circle>
             {corners.map((p, i) => (
               <rect key={i} data-handle="scale" className="sc-handle" x={p[0] - hs / 2} y={p[1] - hs / 2} width={hs} height={hs} strokeWidth={1.5 * k}>
