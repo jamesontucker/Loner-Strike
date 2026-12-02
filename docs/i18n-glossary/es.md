@@ -388,3 +388,32 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | Promote to Variable / Collapse to Function | Promover a variable / Contraer en Función | |
 | Context Sensitive | Sensible al contexto | |
 | map makers | mapeadores | |
+
+## Tools: nav fixer, map doctor/simulator, crosshair, Plugin Studio (navfix, doctor, health, playercfg, plugins, assets, callouts, overview, demos)
+
+| English | es | Notes |
+|---|---|---|
+| area (nav) | área | "nav" is masculine: el nav |
+| link / link areas / unlink (nav) | conexión / Conectar áreas / Desconectar | |
+| both ways / one way / drop | en ambos sentidos / un solo sentido / caída | |
+| reach check | revisión de alcance | |
+| floor (ground) / floor (story) | piso | |
+| snap (to grid/floor) | ajustar / ajuste | "Alt: sin ajuste" |
+| Del key / middle / right (mouse button) | Supr / botón central / botón derecho | |
+| check passed / Passed (badge) | superada(s) / Superada | "3 problemas · 2 advertencias · 10 superadas" |
+| Fix all safe / safe fix | Arreglar lo seguro / arreglo seguro | |
+| download list (.res) | lista de descargas (.res) | |
+| simulation / run (one simulation) | simulación | |
+| get stuck / fights | trabarse / combates | "Trabados" |
+| bot-minute | bot-minuto | |
+| hurt area / crusher | zona de daño / aplastador | |
+| crosshair / sensitivity / duck | mira / sensibilidad / agacharse | |
+| Take out / Put back (a file's lines, an old file) | Quitar / Restaurar | |
+| quick switch / net graph / rate | quick switch / net graph / rate | |
+| template / include file / game log / debug mode | plantilla / include / log del juego / modo debug | My plugins = Mis plugins |
+| native, forward, stock | native, forward, stock | kept |
+| decal / props / skin / looks (skins) | decal / props / skin / aspectos | |
+| brush (Callouts paint tool) | pincel | not the map-editor brush |
+| Zoom in / Zoom out | Acercar / Alejar | |
+| roof / marks / outline walls | techo / marcas / contornear paredes | Radar maker options |
+| cut short (demo) | cortada | demo is feminine: la demo |
