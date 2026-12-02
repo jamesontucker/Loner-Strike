@@ -15,10 +15,10 @@
   },
   "ban": "Bannen",
   "banFor": {
-    "hour": "Bann für 1 Stunde",
-    "day": "Bann für 1 Tag",
-    "week": "Bann für 1 Woche",
-    "forever": "Bann für immer"
+    "hour": "1 Stunde bannen",
+    "day": "1 Tag bannen",
+    "week": "1 Woche bannen",
+    "forever": "Für immer bannen"
   },
   "banAsk": {
     "hour": "{{name}} für 1 Stunde bannen? Er wird sofort gekickt. {{more}}",
@@ -48,13 +48,13 @@
     "team": "Team von {{name}} wird gewechselt…",
     "weapon": "{{name}} bekommt eine Waffe…",
     "bring": "{{name}} wird hergeholt…",
-    "goTo": "Gehe zu {{name}}…",
+    "goTo": "Teleport zu {{name}}…",
     "freeze": "{{name}} wird eingefroren…",
     "unfreeze": "{{name}} wird aufgetaut…",
     "slap": "{{name}} wird geslappt…",
     "slay": "{{name}} wird geslayt…",
     "kick": "{{name}} wird gekickt…",
-    "send": "Sende an {{name}}…"
+    "send": "Wird an {{name}} gesendet…"
   },
   "everyone": "Alle",
   "feed": "Feed",
@@ -71,8 +71,8 @@
   "info": "Info",
   "join": {
     "ct": "Zu den Counter-Terroristen",
-    "joiningCT": "Wechsle zu den Counter-Terroristen…",
-    "joiningT": "Wechsle zu den Terroristen…",
+    "joiningCT": "Du wechselst zu den Counter-Terroristen…",
+    "joiningT": "Du wechselst zu den Terroristen…",
     "spectating": "Du wirst zu den Zuschauern verschoben…",
     "t": "Zu den Terroristen"
   },
@@ -110,7 +110,7 @@
   "name": "Name",
   "noSteamId": {
     "bot": "Bots haben keine SteamID, also können sie nicht gebannt, gemutet oder mit einer Rolle versehen werden.",
-    "lan": "Keine SteamID (erscheint als STEAM_ID_LAN), also kann er nicht gebannt, gemutet oder mit einer Rolle versehen werden. Spieler, die über Steam joinen, haben eine."
+    "lan": "Keine SteamID (wird als STEAM_ID_LAN angezeigt), also kann man diesen Spieler nicht bannen, muten oder ihm eine Rolle geben. Spieler, die über Steam joinen, haben eine."
   },
   "noVisits": "Keine früheren Besuche gespeichert.",
   "nobodyYet": "Noch niemand",
@@ -118,7 +118,7 @@
   "players": "Spieler",
   "removeRole": "Rolle entfernen",
   "removeRoleAsk": "{{name}} die Rolle {{role}} wegnehmen? Er wird wieder ein normaler Spieler.",
-  "removing": "Entfernt…",
+  "removing": "Wird entfernt…",
   "respawning": "Respawnt…",
   "roleAdmin": "Admin",
   "roleIs": "{{role}}.",
@@ -130,12 +130,12 @@
   "rolesLoadFailed": "Rollen konnten nicht geladen werden. Öffne Admins, um es nochmal zu versuchen.",
   "rolesNotSetUp": "Loner-Strike ist für dieses Spiel noch nicht eingerichtet, also bewirken Rollen nichts.",
   "saveFailed": "Konnte das nicht speichern. Versuch es nochmal.",
-  "saving": "Speichern…",
+  "saving": "Speichert…",
   "seen_one": "{{count}}-mal gesehen, zuerst am {{date}}.",
   "seen_other": "{{count}}-mal gesehen, zuerst am {{date}}.",
   "selectNote": "Wähle jemanden für God Mode, Waffen und Teleport. Kicken, Bannen, Rollen und der Rest sind unter … in seiner Zeile.",
   "sending": "Sendet…",
-  "show": "Zeigen",
+  "show": "Anzeigen",
   "slapping": "Slappt…",
   "slaying": "Slayt…",
   "spectate": "Zuschauen",
@@ -186,5 +186,5 @@
     "headshot": "Headshot",
     "team": "(Team)"
   },
-  "reportsUnder": "Meldungen, das Chat-Log und Banns findest du unter <tab>Moderation</tab>."
+  "reportsUnder": "Meldungen, den Chatlog und Banns findest du unter <tab>Moderation</tab>."
 }

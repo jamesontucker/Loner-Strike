@@ -40,7 +40,7 @@
     "downloadFilePointsOutside": "Dieser Download enthält eine Datei, die nach außerhalb zeigt ({{file}}), deshalb wurde er nicht installiert.",
     "downloadFileWhoseName": "Dieser Download enthält eine Datei mit einem unstimmigen Namen ({{file}}: {{reason}}), deshalb wurde er nicht installiert.",
     "downloadTwoFilesUnpack": "Dieser Download enthält zwei Dateien, die beide als {{path}} entpackt würden, deshalb wurde er nicht installiert.",
-    "downloadUnpacksFileFar": "Dieser Download würde aus einer {{packed}} großen Datei {{unpacked}} entpacken – weit mehr als echte Spielinhalte, deshalb wurde er nicht entpackt.",
+    "downloadUnpacksFileFar": "Dieser Download würde aus einer {{packed}} großen Datei {{unpacked}} entpacken – weit mehr als bei echten Spielinhalten, deshalb wurde er nicht entpackt.",
     "lonerStrikeCreationsCome": "Loner-Strike-Kreationen kommen als .zip-Dateien; diese ist keine, deshalb wurde sie nicht installiert.",
     "lonerStrikePackagesCome": "Loner-Strike-Pakete kommen als .zip-Dateien; dieses ist keine, deshalb wurde es nicht installiert.",
     "thisDownloadHasAFile": "Dieser Download enthält eine Datei, deren Name sie woanders landen lassen könnte ({{path}}), deshalb wurde er nicht installiert.",
@@ -52,13 +52,13 @@
   "backup": {
     "backupMadeNewerLoner": "Dieses Backup stammt von einem neueren Loner-Strike. Aktualisiere die App, um es wiederherzustellen.",
     "backupMissing": "Im Backup fehlt {{file}}.",
-    "backupPasswordsWebhooksLocked": "Die Passwörter und Webhooks in diesem Backup sind mit einem Passwort gesperrt. Gib es ein oder stell ohne sie wieder her.",
+    "backupPasswordsWebhooksLocked": "Die Passwörter und Webhooks in diesem Backup sind mit einem Passwort verschlüsselt. Gib es ein oder stell ohne sie wieder her.",
     "backupRunsPickServer": "Dieses Backup ist für {{game}}, aber {{name}} läuft mit {{game2}}. Wähl einen Server für dasselbe Spiel.",
     "compiledPluginsBackupWerent_one": "{{count}} kompiliertes Plugin aus dem Backup wurde wie gewünscht nicht wiederhergestellt. Sein Quellcode (.sma) ist wieder da, falls er im Backup war: kompilier es auf der Seite „Mods“ neu.",
     "compiledPluginsBackupWerent_other": "{{count}} kompilierte Plugins aus dem Backup wurden wie gewünscht nicht wiederhergestellt. Ihr Quellcode (.sma) ist wieder da, falls er im Backup war: kompilier sie auf der Seite „Mods“ neu.",
     "copyBeforeUndoRestore": "Eine Kopie des vorherigen Stands liegt in {{saved}}. Zum Rückgängigmachen stell diese Datei wieder her (Einstellungen, Backup & Wiederherstellen; ihre Passwörter kommen auch zurück).",
     "couldntDownloadAgain": "Konnte nicht erneut herunterladen: {{names}}.",
-    "couldntLockThePasswords": "Konnte die Passwörter nicht sperren.",
+    "couldntLockThePasswords": "Konnte die Passwörter nicht verschlüsseln.",
     "couldntMake": "Konnte {{path}} nicht anlegen ({{reason}}).",
     "couldntOpenBackupStill": "Konnte das Backup nicht öffnen ({{reason}}). Ist es noch da?",
     "couldntOpenWhy": "Konnte es nicht öffnen ({{reason}}).",
@@ -71,7 +71,7 @@
     "couldntUpdatePluginsIni": "Konnte plugins.ini nicht aktualisieren ({{reason}}).",
     "couldntWrite": "Konnte {{path}} nicht schreiben ({{reason}}).",
     "couldntWriteIfTheServer": "Konnte {{name}} nicht schreiben ({{reason}}). Falls der Server oder das Spiel läuft, stopp es und versuch es nochmal.",
-    "counterStrikeIsOpenClose": "Counter-Strike ist offen. Schließ es und versuch es dann nochmal: die Dateien des Spiels können sich nicht ändern, solange es läuft.",
+    "counterStrikeIsOpenClose": "Counter-Strike ist offen. Schließ es und versuch es dann nochmal: Die Spieldateien lassen sich nicht ändern, solange es läuft.",
     "crossoverIsntInstalledInApplications": "CrossOver ist nicht unter „Programme“ installiert. Auf dem Mac wird es gebraucht, um Server zu betreiben und aufzubauen.",
     "filesBackupCouldntUsed_one": "{{count}} Datei im Backup ließ sich nicht sicher verwenden und wurde ausgelassen.",
     "filesBackupCouldntUsed_other": "{{count}} Dateien im Backup ließen sich nicht sicher verwenden und wurden ausgelassen.",
@@ -86,7 +86,7 @@
     "itSharedSomeListsAdmins": "Er hat einige Listen (Admins, Banns…) mit anderen Servern geteilt. {{game}} ist nicht das Spiel, das die App gerade nutzt, deshalb wurde das nicht wiederhergestellt: wechsle dorthin und richte es bei Bedarf in „Admins“ neu ein.",
     "leftOutAsYouChose": "Wie gewünscht ausgelassen: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Die Installationsliste von Loner-Strike hier ist beschädigt, deshalb konnten die Mods nicht zurückgespielt werden.",
-    "lookingUpOnGamebanana": "Suche {{name}} auf GameBanana",
+    "lookingUpOnGamebanana": "Sucht {{name}} auf GameBanana",
     "mapsDownloadsGamebananaDownloadingAgain_one": "{{count}} Map oder Download von GameBanana wird im Hintergrund neu heruntergeladen („Maps“ und „Mehr holen“ zeigen den Fortschritt).",
     "mapsDownloadsGamebananaDownloadingAgain_other": "{{count}} Maps und Downloads von GameBanana werden im Hintergrund neu heruntergeladen („Maps“ und „Mehr holen“ zeigen den Fortschritt).",
     "modFilesBackupWerent_one": "{{count}} Mod-Datei im Backup wurde nicht verwendet: Programmdateien und alles, was nicht in der Installationsliste steht, kommen immer nur vom Setup.",
@@ -108,12 +108,12 @@
     "restored": "Wiederhergestellt: {{done}}.",
     "setupInstallsLs": "Das Setup installiert Loner-Strike aus seinen eigenen geprüften Downloads (Programmdateien bringt ein Backup nie mit).",
     "setupInstallsParts": "Das Setup installiert {{names}} aus seinen eigenen geprüften Downloads (Programmdateien bringt ein Backup nie mit).",
-    "sharedListsNotHere": "Er hat einige Listen (Admins, Banns...) mit anderen Servern geteilt, aber mit keinem hier, deshalb behält er seine eigenen. Richte das Teilen bei Bedarf in „Admins“ neu ein.",
+    "sharedListsNotHere": "Er hat einige Listen (Admins, Banns…) mit anderen Servern geteilt, aber mit keinem hier, deshalb behält er seine eigenen. Richte das Teilen bei Bedarf in „Admins“ neu ein.",
     "somethingElseIsBeingSet": "Gerade wird etwas anderes eingerichtet. Warte, bis es fertig ist, und stell dann wieder her.",
     "stopFirstThenRestore": "Stopp zuerst {{name}} und stell dann wieder her.",
     "thatsBeingRestoredAlready": "Das wird schon wiederhergestellt.",
     "theBackupIsMissing": "Im Backup fehlt {{name}}.",
-    "thePasswordsInThisBackup": "Die Passwörter in diesem Backup wurden von einem neueren Loner-Strike gesperrt. Aktualisiere die App oder stell ohne sie wieder her.",
+    "thePasswordsInThisBackup": "Die Passwörter in diesem Backup wurden von einem neueren Loner-Strike verschlüsselt. Aktualisiere die App oder stell ohne sie wieder her.",
     "thereIsntEnoughFreeSpace": "Für diese Wiederherstellung ist nicht genug Platz frei: sie braucht etwa {{want}}, auf dem Laufwerk sind {{free}} frei. Schaff etwas Platz und versuch es dann nochmal.",
     "updatedVersionBackupOlder": "Auf diese Version aktualisiert, weil das Backup ältere hatte: {{names}}.",
     "websiteDownloadsDiscordIsntSet": "„Website, Downloads & Discord“ ist auf der Maschine noch nicht eingerichtet: {{reason}}"
@@ -156,7 +156,7 @@
       "nav": "Nav",
       "picture": "Bild",
       "prefabInfo": "Prefab-Info",
-      "savedNav": "gespeicherte Nav",
+      "savedNav": "Gespeicherte Nav",
       "serverList": "Serverliste",
       "sound": "Sound",
       "sprite": "Sprite",
@@ -164,7 +164,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Ein Mute kann höchstens ein Jahr dauern. Wähl für länger „bis entfernt“.",
+    "aMuteCanLastA": "Ein Mute kann höchstens ein Jahr dauern. Wähl für länger „bis zur Aufhebung“.",
     "couldntDeleteTheStatsFile": "Konnte die Statistikdatei nicht löschen ({{reason}}).",
     "couldntReadTheChatLog": "Konnte den Chatlog nicht vom Server lesen ({{reason}}).",
     "couldntReadTheMutes": "Konnte die Mutes nicht lesen ({{reason}}).",
@@ -176,8 +176,8 @@
     "isntSteamidLooksLike": "Das ist keine SteamID. Eine sieht so aus: STEAM_0:1:12345. Bots und LAN-Spieler kann man von hier aus nicht muten.",
     "keepTheListToWords": "Höchstens {{max}} Wörter in der Liste.",
     "pickChatVoiceOrBoth": "Wähl Chat, Voice oder beides.",
-    "startTheServerToReset": "Starte den Server, um seine Statistik zurückzusetzen: er leert sie selbst beim Mapwechsel.",
-    "statsClearWhenTheMap": "Die Statistik wird beim Mapwechsel geleert.",
+    "startTheServerToReset": "Starte den Server, um seine Statistik zurückzusetzen: er leert sie selbst beim Map-Wechsel.",
+    "statsClearWhenTheMap": "Die Statistik wird beim Map-Wechsel geleert.",
     "statsCleared": "Statistik geleert.",
     "unknownAction": "Unbekannte Aktion.",
     "wordCantStart": "Ein Wort darf nicht mit ; beginnen."
@@ -243,7 +243,7 @@
     "serverIsntMore": "Diesen Server gibt es nicht mehr.",
     "thatDidntFinish": "Das wurde nicht fertig.",
     "theCheckDidntFinish": "Die Prüfung wurde nicht fertig.",
-    "thisServerRunsAHam": "Dieser Server nutzt ein Ham-Sandwich-Modul, das nicht die reparierte Version von Loner-Strike ist. Das offizielle Modul greift beim Mapwechsel auf freigegebenen Speicher zu, und Server stürzen daran ab."
+    "thisServerRunsAHam": "Dieser Server nutzt ein Ham-Sandwich-Modul, das nicht die reparierte Version von Loner-Strike ist. Das offizielle Modul greift beim Map-Wechsel auf freigegebenen Speicher zu, und Server stürzen daran ab."
   },
   "editor": {
     "bulk": {
@@ -364,7 +364,7 @@
       "faceCantGoFar": "So weit kann das Face nicht: der Brush würde sich umstülpen.",
       "faceCantGoThatFar": "So weit kann das Face nicht.",
       "hollowingLeftNothing": "Nach dem Aushöhlen ist nichts übrig.",
-      "pickAtLeastTwoBrushes": "Wähl mindestens zwei Brushes zum Zusammenführen aus.",
+      "pickAtLeastTwoBrushes": "Wähl mindestens zwei Brushes zum Verschmelzen aus.",
       "roundingBentTheCylinder": "Das Runden hat den Zylinder verbogen.",
       "roundingMergedTwoCorners": "Das Runden hat zwei Ecken zusammengelegt.",
       "snappingToTheGridBreaks": "Das Einrasten am {{grid}}-Grid macht diesen Brush kaputt: {{reason}}",
@@ -396,7 +396,7 @@
       "rmfFileBrushThingsInside": "Diese .rmf-Datei hat einen Brush mit Objekten darin.",
       "rmfFileEditorCant": "Diese .rmf-Datei enthält {{kind}}, das dieser Editor nicht lesen kann.",
       "rmfFileEditorCantRead": "Diese .rmf-Datei enthält {{other}}, das dieser Editor nicht lesen kann.",
-      "rmfFileInsideEntity": "Diese .rmf-Datei enthält {{kind}} in einem Entity, das dieser Editor nicht lesen kann.",
+      "rmfFileInsideEntity": "Diese .rmf-Datei enthält in einem Entity ein {{kind}}, das dieser Editor nicht lesen kann.",
       "rmfFileListsVisgroups": "Diese .rmf-Datei führt {{count}} Visgroups auf. Sie ist eventuell beschädigt.",
       "thisFileHasABroken": "Diese {{format}}-Datei hat bei Byte {{byte}} eine kaputte Zahl.",
       "thisFileHasAnImpossible": "Diese {{format}}-Datei hat bei Byte {{byte}} eine unmögliche Anzahl ({{count}}).",
@@ -406,7 +406,7 @@
       "thisJmfFileHasToo": "Diese .jmf-Datei hat zu viele Entities.",
       "thisJmfFileIsVersion": "Diese .jmf-Datei hat Version {{version}}; dieser Editor liest die Versionen 121 und 122.",
       "thisJmfFileListsVisgroups": "Diese .jmf-Datei führt {{count}} Visgroups auf. Sie ist eventuell beschädigt.",
-      "thisRmfFileDoesntStart": "Diese .rmf-Datei beginnt nicht mit der Welt.",
+      "thisRmfFileDoesntStart": "Diese .rmf-Datei beginnt nicht mit der World.",
       "thisRmfFileHasGroups": "Diese .rmf-Datei hat Gruppen in Gruppen, mehr als {{max}} Ebenen tief, was kein Editor schreibt. Sie ist eventuell beschädigt.",
       "thisRmfFileHasMore": "Diese .rmf-Datei hat mehr als {{max}} Gruppen. Sie ist eventuell beschädigt.",
       "thisRmfFileListsVisgroups": "Diese .rmf-Datei führt {{count}} Visgroups auf. Sie ist eventuell beschädigt."
@@ -433,11 +433,11 @@
     "shear": {
       "pickEdgeSelectionShear": "Wähl eine Kante der Auswahl, entlang der geschert wird.",
       "thatShearIsntANumber": "Diese Scherung ist keine Zahl.",
-      "thatsTooSteepToShear": "Das ist zu steil zum Scheren (mehr als {{max}} Einheiten entlang pro Einheit quer). Scher weniger oder dreh stattdessen den Brush."
+      "thatsTooSteepToShear": "Das ist zu steil zum Scheren (mehr als {{max}} Units entlang pro Unit quer). Scher weniger oder dreh stattdessen den Brush."
     },
     "vertex": {
       "pickSomeCornersFirst": "Wähl zuerst ein paar Ecken aus.",
-      "pickTwoOrMoreCorners": "Wähl zwei oder mehr Ecken zum Zusammenführen aus.",
+      "pickTwoOrMoreCorners": "Wähl zwei oder mehr Ecken zum Verschmelzen aus.",
       "thatMoveIsntANumber": "Diese Verschiebung ist keine Zahl.",
       "theresACornerThereAlready": "Dort ist schon eine Ecke."
     }
@@ -529,8 +529,8 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_one": "Ein KI-Agent möchte {{count}} Ortsnamen in die Nav von {{map}} schreiben (die Karte der Bots). Die alte Nav bleibt im Verlauf. Erlauben?",
-      "aiAgentWantsWritePlace_other": "Ein KI-Agent möchte {{count}} Ortsnamen in die Nav von {{map}} schreiben (die Karte der Bots). Die alte Nav bleibt im Verlauf. Erlauben?"
+      "aiAgentWantsWritePlace_one": "Ein KI-Agent möchte {{count}} Ortsnamen in die Nav von {{map}} schreiben (das Wegenetz der Bots). Die alte Nav bleibt im Verlauf. Erlauben?",
+      "aiAgentWantsWritePlace_other": "Ein KI-Agent möchte {{count}} Ortsnamen in die Nav von {{map}} schreiben (das Wegenetz der Bots). Die alte Nav bleibt im Verlauf. Erlauben?"
     }
   },
   "modevote": {
@@ -607,7 +607,7 @@
     "serverDidntStop": "Der Server hat nicht gestoppt ({{details}}).",
     "sshDidntStart": "SSH ist nicht gestartet ({{reason}}).",
     "thatsAPuttyKeyPpk": "Das ist ein PuTTY-Schlüssel (.ppk). Exportier ihn in PuTTYgen als OpenSSH-Schlüssel (Conversions, dann Export OpenSSH key) und wähl diesen.",
-    "theConnectionToKeptStalling": "Die Verbindung zu {{host}} hing beim Senden der Dateien immer wieder ({{reason}}). Die Strecke zwischen deinem Internet und dem Server hat vielleicht Probleme: versuch es später nochmal.",
+    "theConnectionToKeptStalling": "Die Verbindung zu {{host}} hing beim Senden der Dateien immer wieder ({{reason}}). Irgendwo zwischen deinem Anschluss und dem Server hakt es vielleicht: versuch es später nochmal.",
     "theLogUpkeepDidntRun": "Die Log-Pflege ist nicht gelaufen ({{details}})."
   },
   "roles": {
@@ -686,7 +686,7 @@
       "theDownloadIsMissingA": "Im Download von {{what}} fehlt eine Datei, die Loner-Strike braucht ({{file}}).",
       "unpacking": "Entpacke {{what}}"
     },
-    "leftOutOfModeList": "Aus der Modusliste genommen, bis ihre Plugins gebaut sind: {{modes}}.",
+    "leftOutOfModeList": "Aus der Modusliste genommen, bis sich ihre Plugins kompilieren lassen: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "record": {
       "filesCouldntPutBack_one": "{{count}} Datei konnte nicht zurückgespielt werden (läuft das Spiel?): {{files}}",
@@ -722,7 +722,7 @@
       "downloadIsntFileLoner": "Der Download von {{what}} ist nicht die Datei, die Loner-Strike erwartet (sie hat sich an der Quelle geändert), deshalb wurde er nicht behalten.",
       "llamaCppDownloadMissing": "Im Download von llama.cpp fehlt llama-server."
     },
-    "smarterChatDoesntRun": "Smarter Chat läuft auf dieser Art Computer noch nicht.",
+    "smarterChatDoesntRun": "Smarter Chat läuft auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
     "typeSomethingFirst": "Gib zuerst etwas ein."
   },
@@ -752,7 +752,7 @@
       "couldntReadTheFile": "Konnte die Datei nicht lesen ({{reason}}).",
       "fileIsntMore": "Diese Datei ist nicht mehr da.",
       "fileIsntProjectsFolder": "Diese Datei ist nicht im Ordner des Projekts.",
-      "isntKindFilePickers": "Diese Art Datei nehmen die Auswahlfelder nicht.",
+      "isntKindFilePickers": "Diesen Dateityp nehmen die Auswahlfelder nicht an.",
       "nothingToImport": "Nichts zu importieren.",
       "pickerTakesModel": "Dieses Auswahlfeld nimmt ein Model (.mdl).",
       "pickerTakesSound": "Dieses Auswahlfeld nimmt einen Sound (.wav).",
@@ -787,12 +787,12 @@
       "unknownLog": "Unbekanntes Log."
     },
     "callouts": {
-      "namedFromCstrikeNav_one": "{{count}} Area nach dem Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann.",
-      "namedFromCstrikeNav_other": "{{count}} Areas nach dem Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann.",
-      "namedFromCzeroNav_one": "{{count}} Area nach dem Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
-      "namedFromCzeroNav_other": "{{count}} Areas nach dem Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
-      "namedFromMarks_one": "{{count}} Area nach den Bombspots, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
-      "namedFromMarks_other": "{{count}} Areas nach den Bombspots, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCstrikeNav_one": "{{count}} Area nach der Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCstrikeNav_other": "{{count}} Areas nach der Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCzeroNav_one": "{{count}} Area nach der Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCzeroNav_other": "{{count}} Areas nach der Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
+      "namedFromMarks_one": "{{count}} Area nach den Bombenplätzen, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromMarks_other": "{{count}} Areas nach den Bombenplätzen, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
       "namedFromUsual_one": "{{count}} Area nach den üblichen Callouts dieser Map benannt. Sieh sie dir an und speichere dann.",
       "namedFromUsual_other": "{{count}} Areas nach den üblichen Callouts dieser Map benannt. Sieh sie dir an und speichere dann.",
       "no": "In {{game_dir}} gibt es keine {{file}}.",
@@ -865,7 +865,7 @@
     },
     "communitylib": {
       "couldntCopyToTheServer": "Konnte {{name}} nicht auf den Server kopieren ({{reason}}).",
-      "couldntKeepTheGraph": "Konnte den Graph nicht behalten ({{reason}}).",
+      "couldntKeepTheGraph": "Konnte den Graphen nicht behalten ({{reason}}).",
       "couldntKeepVersionWhy": "Konnte deine aktuelle Version nicht behalten ({{reason}}).",
       "couldntNoteTheCredit": "Konnte die Credits nicht vermerken ({{reason}}).",
       "couldntNoteTheEarlierVersion": "Konnte die frühere Version nicht vermerken ({{reason}}).",
@@ -874,13 +874,13 @@
       "couldntReachGamebanana": "Konnte GameBanana nicht erreichen.",
       "couldntSaveTheChoice": "Konnte die Auswahl nicht speichern ({{reason}}).",
       "couldntSaveYourCopy": "Konnte deine Kopie nicht speichern ({{reason}}).",
-      "earlierVersionCouldntBuilt": "Die frühere Version ließ sich nicht neu bauen.",
+      "earlierVersionCouldntBuilt": "Die frühere Version ließ sich nicht neu kompilieren.",
       "gamebananaSentSomethingTheApp": "GameBanana hat etwas geschickt, das die App nicht lesen konnte.",
       "gamebananasAnswerWasCutOff": "Die Antwort von GameBanana wurde abgeschnitten.",
-      "graphProblemsStudioWont": "Sein Graph hat Probleme, mit denen das Studio ihn nicht baut ({{problem}}).",
+      "graphProblemsStudioWont": "Sein Graph hat Probleme, wegen denen das Studio ihn nicht kompiliert ({{problem}}).",
       "itHasMoreThanOne": "Es enthält mehr als einen Game-Mode-Studio-Graph; ein Modus-Paket enthält einen.",
       "itsGraphCouldntBeRead": "Sein Graph ließ sich nicht lesen.",
-      "itsGraphIsTooBig": "Sein Graph ist zu groß für einen Graph.",
+      "itsGraphIsTooBig": "Sein Graph ist zu groß für einen Graphen.",
       "modesGraphCouldntRead": "Der Graph dieses Modus ließ sich nicht lesen.",
       "newVersionCouldntInstalled": "Die neue Version ließ sich nicht installieren ({{reason}}); du hast noch die bisherige.",
       "noEarlierVersionGo": "Es gibt keine frühere Version, zu der du zurückkannst.",
@@ -888,7 +888,7 @@
       "serverIsntSetMore": "Dieser Server ist nicht (mehr) eingerichtet.",
       "thatIsntInstalledFromCommunity": "Das ist nicht (mehr) aus der Community installiert.",
       "theEarlierVersionsGraphIsnt": "Der Graph der früheren Version wurde nicht aufbewahrt.",
-      "theModeCouldntBeBuilt": "Der Modus ließ sich auf diesem Computer nicht bauen ({{reason}}).",
+      "theModeCouldntBeBuilt": "Der Modus ließ sich auf diesem Computer nicht kompilieren ({{reason}}).",
       "theresNoGameModeStudio": "Darin ist kein Game-Mode-Studio-Graph.",
       "thisServerHasNoGame": "Dieser Server hat noch kein Spielmodus-Menü. Richte es zuerst ein („Mods“)."
     },
@@ -984,9 +984,9 @@
       "itIsntAHalfLife": "Das ist keine Half-Life-Demo.",
       "listPartsCutShort": "Ihre Teileliste ist abgeschnitten.",
       "listPartsDamaged": "Ihre Teileliste ist beschädigt.",
-      "openingThePathInReplay": "Öffne den Pfad im Replay…",
+      "openingThePathInReplay": "Öffnet den Pfad im Replay…",
       "renamed": "Umbenannt in {{name}}.",
-      "startingGameDemo": "Starte das Spiel mit deiner Demo…",
+      "startingGameDemo": "Startet das Spiel mit deiner Demo…",
       "switchedGameDemo": "Das Spiel ist zu deiner Demo gewechselt.",
       "theGameCantBeTold": "Das Spiel kann keine Demo mit solchen Zeichen im Namen abspielen. Benenn sie zuerst um (zum Beispiel in {{name}}).",
       "theGameIsOpenAlready": "Das Spiel ist schon offen. Öffne seine Konsole (die Taste ~) und gib ein: {{command}}",
@@ -1034,7 +1034,7 @@
         "edictsWhat": "Entities, die im Spiel leben (Lichter ohne Namen und func_detail fallen beim Kompilieren weg), plus 32 Spieler",
         "entitiesFix": "Weniger Entities oder kürzere Keys.",
         "entitiesName": "Entities",
-        "entitiesWhat": "jede Entity der Map, die Welt eingeschlossen",
+        "entitiesWhat": "jedes Entity der Map, die World eingeschlossen",
         "faces_one": "{{texture}} auf {{count}} Face",
         "faces_other": "{{texture}} auf {{count}} Faces",
         "fromLastCompile": "vom letzten Kompilieren",
@@ -1042,19 +1042,19 @@
         "lightingFix": "Größere Texturskalierung auf großen Faces (weniger Lightmap-Samples); NULL oder SKY auf Faces, die niemand sieht.",
         "liveEdictsFix": "Weniger lebende Entities: Lichter ohne Namen, func_detail und func_group zählen nicht; env_sprite, cycler_sprite und ambient_generic zählen jeweils.",
         "liveEntitiesFix": "Lichter ohne Namen fallen beim Kompilieren weg; nutze weniger info_- und env_-Helfer oder einen multi_manager für viele Ziele.",
-        "liveModelsFix": "Fasse func_walls, die sich nie bewegen oder ändern, zu einem zusammen (oder mach sie zu func_detail); jede Tür, jeder Trigger und jedes Zerbrechliche ist ein Model.",
+        "liveModelsFix": "Fasse func_walls, die sich nie bewegen oder ändern, zu einem zusammen (oder mach sie zu func_detail); jede Tür, jeder Trigger und jedes Breakable ist ein Model.",
         "liveTexturesFix": "Ersetze selten benutzte Texturen durch welche, die schon in der Map sind (Bearbeiten > Suchen und ersetzen).",
         "modelsFix": "Fasse func_walls, die sich nie bewegen oder ändern, zu einem zusammen oder mach sie zu func_detail.",
         "modelsName": "Brush-Entities (Models)",
         "modelsWhat": "jedes Brush-Entity ist ein Model, dazu die Welt (func_detail und func_group nicht)",
-        "texinfoFix": "Weniger verschiedene Texturausrichtungen: Am Raster ausrichten und gleiche Skalierung auf passenden Faces.",
+        "texinfoFix": "Weniger verschiedene Texturausrichtungen: „Am Grid einrasten“ und gleiche Skalierung auf passenden Faces.",
         "texturesFix": "Weniger verschiedene Texturen oder kleinere; keine großen WADs per wadinclude einbinden.",
         "texturesName": "Verschiedene Texturen",
         "texturesWhat": "jede Textur, die ein Face nutzt, einmal gezählt",
-        "worldBrush": "Welt-Brush #{{brush}}"
+        "worldBrush": "World-Brush #{{brush}}"
       },
-      "carvedBrushes_one": "{{count}} Brush ausgeschnitten.",
-      "carvedBrushes_other": "{{count}} Brushes ausgeschnitten.",
+      "carvedBrushes_one": "{{count}} Brush gecarvt.",
+      "carvedBrushes_other": "{{count}} Brushes gecarvt.",
       "components": {
         "couldntMakeTheComponentsFolder": "Konnte den Komponenten-Ordner nicht anlegen ({{reason}}).",
         "couldntReadWhy": "Konnte es nicht lesen ({{reason}}).",
@@ -1075,7 +1075,7 @@
         "thatOneIsYoursAlready": "Das gehört schon dir.",
         "thatsWhereItIsAlready": "Da liegt es schon.",
         "theGameHasItsOwn": "Das Spiel hat eine eigene {{file}}: wähl einen anderen Namen.",
-        "theresAAlreadyPickAnother": "Es gibt schon {{name}}. Wähl einen anderen Namen."
+        "theresAAlreadyPickAnother": "{{name}} gibt es schon. Wähl einen anderen Namen."
       },
       "importexport": {
         "importMostFilesOnce": "Importier höchstens {{max}} Dateien auf einmal.",
@@ -1215,7 +1215,7 @@
       "pickTheAreasToDelete": "Wähl zuerst die Areas zum Löschen aus.",
       "pickTwoDifferentAreas": "Wähl zwei verschiedene Areas zum Verbinden aus.",
       "placeNamesCanUseLetters": "Ortsnamen dürfen Buchstaben, Ziffern, _ - und . enthalten (keine Leerzeichen), bis zu 63 Zeichen. Das Spiel zeigt sie auf dem Radar an, etwa BombsiteA oder Long.",
-      "thatAreaIsTooSmall": "Diese Area ist zu klein: zeichne sie in jede Richtung mindestens eine Einheit breit.",
+      "thatAreaIsTooSmall": "Diese Area ist zu klein: zeichne sie in jede Richtung mindestens eine Unit breit.",
       "thatsOutsideTheMap": "Das liegt außerhalb der Map.",
       "theHiddenServersFilesCouldnt": "Die Dateien des versteckten Servers ließen sich nicht ändern ({{reason}}).",
       "theKnowledgeCameOutDamaged": "Das erzeugte Wissen ist beschädigt ({{reason}}).",
@@ -1225,12 +1225,12 @@
       "yourGameHasADifferent": "Dein Spiel hat eine andere Server-DLL als das Bot-Brain von Loner-Strike, deshalb kann es kein Map-Wissen erzeugen. Öffne „Mods“, klick auf „Reparieren“ und versuch es dann nochmal."
     },
     "overview": {
-      "couldntMakeTheOverviewsFolder": "Konnte den Overview-Ordner nicht anlegen ({{reason}}).",
+      "couldntMakeTheOverviewsFolder": "Konnte den Ordner für Übersichten nicht anlegen ({{reason}}).",
       "couldntPutBack": "Konnte {{name}}.{{ext}} nicht zurückspielen ({{reason}}).",
-      "couldntSaveTheOverviewFile": "Konnte die Overview-Datei nicht speichern ({{reason}}).",
+      "couldntSaveTheOverviewFile": "Konnte die Übersichtsdatei nicht speichern ({{reason}}).",
       "couldntSaveThePicture": "Konnte das Bild nicht speichern ({{reason}}).",
-      "noOlderOverviewPut": "Es gibt keine ältere Overview zum Zurückspielen.",
-      "putTheOldOverviewBack": "Die alte Overview wurde zurückgespielt."
+      "noOlderOverviewPut": "Es gibt keine ältere Übersicht zum Zurückspielen.",
+      "putTheOldOverviewBack": "Die alte Übersicht wurde zurückgespielt."
     },
     "people": {
       "couldntKeepCopyWhy": "Konnte keine Kopie von {{file}} behalten: {{reason}}",
@@ -1310,7 +1310,7 @@
       "aLinkIsAGamebanana": "Ein Link ist eine Mod- oder Spray-Seite auf GameBanana.",
       "atMostRecommendedMaps": "Höchstens {{max}} empfohlene Maps.",
       "couldntSaveTheRequirements": "Konnte die Voraussetzungen nicht speichern ({{reason}}).",
-      "noGraphId": "Es gibt keinen Graph mit dieser ID.",
+      "noGraphId": "Es gibt keinen Graphen mit dieser ID.",
       "thatsTooManyLinks": "Das sind zu viele Links."
     },
     "spray": {

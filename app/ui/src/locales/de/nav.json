@@ -51,7 +51,7 @@
     "unsaved": "Spiel wechseln, ohne deine Änderungen zu speichern?",
     "ok": "Wechseln",
     "whileOpen": "Zu {{game}} wechseln? Das offene Spiel läuft weiter, aber die App zeigt {{game}}, bis du zurückwechselst.",
-    "busy": "Wechsle zu {{game}}…"
+    "busy": "Wechselt zu {{game}}…"
   },
   "leave": {
     "unsaved": "Verlassen, ohne deine Änderungen zu speichern?",
@@ -61,7 +61,7 @@
     "checkFailed": "Suche nach Updates fehlgeschlagen.",
     "outInstall": "Loner-Strike {{version}} ist da. Installier es in den Einstellungen.",
     "latest": "Du hast die neueste Version.",
-    "checking": "Suche nach Updates…",
+    "checking": "Sucht nach Updates…",
     "didntInstall": "Das Update wurde nicht installiert.",
     "installedRestarting": "Installiert. Startet neu…",
     "installingVersion": "Loner-Strike {{version}} wird installiert…",
@@ -69,11 +69,11 @@
     "details": "Details",
     "install": "Installieren",
     "restarting": "Startet neu…",
-    "installing": "Installiert…",
+    "installing": "Wird installiert…",
     "hide": "Bis zum nächsten Update ausblenden"
   },
   "attention": {
-    "servers": "{{n}} zum Ansehen: Server mit wartenden Updates, die nicht antworten, abgestürzt sind, nicht fertig eingerichtet sind oder auf einen Neustart warten",
+    "servers": "{{n}} zum Ansehen: Server, die auf ein Update warten, nicht antworten, abgestürzt oder nicht fertig eingerichtet sind oder auf einen Neustart warten",
     "mods": "{{n}} zum Aktualisieren: Teile von Loner-Strike mit wartenden Updates",
     "community": "{{n}} zum Lesen: Spielermeldungen, die sich noch niemand angesehen hat",
     "settings": "{{n}} Update für Loner-Strike"
@@ -146,8 +146,8 @@
     "scoreKillsByTeam": "Kills pro Team: T {{t}}, CT {{ct}}",
     "rounds": "Runden",
     "kills": "Kills",
-    "updating": "Aktualisiert…",
-    "healthTab": "Sein Zustand-Tab",
+    "updating": "Wird aktualisiert…",
+    "healthTab": "Sein Tab „Zustand“",
     "updateWaiting": "Update wartet",
     "reconnecting": "Verbindet neu…",
     "live": "Live"
@@ -166,9 +166,9 @@
     "yourGame": "Dein Spiel"
   },
   "waiting": {
-    "gameOpenComputer": "Das geht in einem Spiel, das du hostest. {{game}} ist offen, hostet aber kein Spiel: Starte eins über „Neues Spiel“ im Spielmenü, oder wähle eins unter Spielen, dann startet Loner-Strike es neu.",
-    "gameOpenPhone": "Das geht in einem Spiel, das du hostest. {{game}} ist offen, hostet aber kein Spiel: Starte eins über „Neues Spiel“ im Spielmenü, oder schließ es am Computer und starte eins unter Spielen.",
-    "start": "Das geht in einem Spiel, das du hostest. Starte eins unter Spielen, dann füllt sich diese Seite.",
+    "gameOpenComputer": "Das geht in einem Spiel, das du hostest. {{game}} ist offen, hostet aber kein Spiel: Starte eins über „Neues Spiel“ im Spielmenü, oder wähle eins unter „Spielen“, dann startet Loner-Strike es neu.",
+    "gameOpenPhone": "Das geht in einem Spiel, das du hostest. {{game}} ist offen, hostet aber kein Spiel: Starte eins über „Neues Spiel“ im Spielmenü, oder schließ es am Computer und starte eins unter „Spielen“.",
+    "start": "Das geht in einem Spiel, das du hostest. Starte eins unter „Spielen“, dann füllt sich diese Seite.",
     "goToPlay": "Zu Spielen",
     "startGame": "Spiel starten",
     "notSetUp": "Loner-Strike ist in diesem Spiel noch nicht eingerichtet, also gibt es hier nichts zu steuern.",

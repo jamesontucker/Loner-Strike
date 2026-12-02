@@ -2,7 +2,7 @@
   "modes": {
     "show": "Modi anzeigen",
     "playingNow": "Läuft gerade",
-    "note": "Jeder Modus merkt sich seine eigenen Einstellungen. Jede Karte zeigt, wie gut Bots ihn <nowrap>spielen.</nowrap>",
+    "note": "Jeder Modus merkt sich seine eigenen Einstellungen. Jede Kachel zeigt, wie gut Bots ihn <nowrap>spielen.</nowrap>",
     "getMore": "Mehr Modi holen",
     "pick": "Wähle einen Modus",
     "community": "Mehr Modi aus der Community →"
@@ -37,13 +37,13 @@
     "text": "Loner-Strike hat Counter-Strike 1.6 oder Condition Zero auf diesem Computer nicht gefunden.",
     "lookAgain": "Erneut suchen",
     "looking": "Sucht…",
-    "lookingFor": "Suche nach dem Spiel…",
+    "lookingFor": "Sucht das Spiel…",
     "chooseFolder": "Spielordner auswählen"
   },
   "start": {
     "title": "Spiel starten",
     "openOnComputer": "{{game}} ist am Computer offen. Starte dort ein Spiel über „Neues Spiel“, oder schließ es und starte eins hier.",
-    "openNotHosting": "{{game}} ist offen, hostet aber kein Spiel. Wähle hier alles aus, dann startet Loner-Strike es neu in dein Spiel, oder starte eins über „Neues Spiel“ im Spielmenü.",
+    "openNotHosting": "{{game}} ist offen, hostet aber kein Spiel. Wähle hier alles aus, dann startet Loner-Strike es mit deinem Spiel neu, oder starte eins über „Neues Spiel“ im Spielmenü.",
     "intro": "Wähle einen Modus, eine Map und die Bots. Loner-Strike startet das Spiel und verbindet sich von selbst.",
     "openMods": "Mods öffnen",
     "stuck": "Verbindet immer noch nicht? Reparier es unter Mods.",
@@ -73,7 +73,7 @@
     "bots": "Bots",
     "botsInfo": "Wie viele Bots mitspielen. Jeder belegt einen Slot, also lass Platz für Freunde.",
     "difficulty": "Bot-Schwierigkeit",
-    "difficultyInfo": "Wie schlau die Bots sind: wie aufmerksam, ihre Taktik, wie sie als Team laufen. Aim und Reaktion kommen vom Bot-Stil. „Schwer“ passt zu den meisten Bot-Stilen.",
+    "difficultyInfo": "Wie schlau die Bots sind: wie aufmerksam, ihre Taktik, wie sie als Team zusammenspielen. Aim und Reaktion kommen vom Bot-Stil. „Schwer“ passt zu den meisten Bot-Stilen.",
     "level": {
       "easy": "Leicht",
       "normal": "Normal",
@@ -89,8 +89,8 @@
   },
   "live": {
     "changingMap": "Map wird zu {{map}} gewechselt…",
-    "switching": "Wechsle zu {{mode}}…",
-    "switchingOn": "Wechsle zu {{mode}} auf {{map}}…",
+    "switching": "Wechselt zu {{mode}}…",
+    "switchingOn": "Wechselt zu {{mode}} auf {{map}}…",
     "presets": "Presets",
     "presetsNote": "Ein Klick setzt den Modus, seine Einstellungen und die Bots.",
     "presetAsk": "„{{name}}“ spielen? Das setzt die Einstellungen dieses Modus auf das Preset zurück.",
@@ -124,7 +124,7 @@
     "keepOtherMode": "{{map}} behalten (für einen anderen Modus gebaut)",
     "keepMayNotSuit": "{{map}} behalten (passt evtl. nicht zu diesem Modus)",
     "whichMaps": "Welche Maps",
-    "finding": "Suche Maps für diesen Modus…",
+    "finding": "Maps für diesen Modus werden gesucht…",
     "noneForMode": "Keine Map scheint für diesen Modus gemacht zu sein, also hier alle Maps.",
     "noMatch": "Keine Map passt hier zu „{{q}}“.",
     "changeTo": "Zu {{map}} wechseln",

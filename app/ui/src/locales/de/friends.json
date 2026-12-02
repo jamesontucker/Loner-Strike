@@ -28,8 +28,8 @@
     }
   },
   "busy": {
-    "connect": "Verbinde mit playit.gg…",
-    "disconnect": "Trenne von playit.gg…",
+    "connect": "Verbindet mit playit.gg…",
+    "disconnect": "Trennt die Verbindung zu playit.gg…",
     "cancel": "Bricht ab…",
     "start": "Teilen startet…",
     "stop": "Teilen wird gestoppt…",
@@ -43,9 +43,9 @@
     "hamachi": "Hamachi ist ein älteres virtuelles LAN, das viele noch für Spiele nutzen. Alle treten deinem Netzwerk mit seiner ID und seinem Passwort bei; kostenlose Netzwerke fassen 5 Leute."
   },
   "invite": {
-    "join": "Komm in mein {{game}}-Spiel.",
+    "join": "Komm in mein Spiel ({{game}}).",
     "joinNamed": "Komm in mein {{game}}-Spiel „{{name}}“.",
-    "lanTab": "Öffne im Spiel Server suchen, dann LAN, und tritt bei. Oder öffne die Konsole (~) und tippe:",
+    "lanTab": "Öffne im Spiel „Server suchen“, dann „LAN“, und joine. Oder öffne die Konsole (~) und tippe:",
     "browser": "Füg das in die Adressleiste deines Browsers ein, dann öffnet Steam das Spiel und joint:",
     "console": "Oder öffne im Spiel die Konsole (~) und tippe:",
     "password": "Passwort: {{pw}}",
@@ -56,14 +56,14 @@
   "noAddress": "Die Netzwerkadresse dieses Computers wurde nicht gefunden.",
   "which": {
     "title": "Dein Spiel oder ein dedizierter Server",
-    "yours": "Freunde joinen dem Spiel, das du gerade spielst: Dein Spiel ist der Server. Wenn du rausgehst, das Spiel wechselst oder dein Spiel abstürzt, fliegen alle raus.",
+    "yours": "Freunde joinen dein Spiel, das du gerade spielst: Dein Spiel ist der Server. Wenn du rausgehst, das Spiel wechselst oder dein Spiel abstürzt, fliegen alle raus.",
     "dedicated": "Für eine größere Gruppe oder einen ganzen Abend starte einen dedizierten Server: Er läuft von selbst weiter, auf diesem Computer oder einer gemieteten Maschine, während du spielst wie alle anderen.",
     "make": "Dedizierten Server erstellen",
     "which": "Was soll ich nehmen?"
   },
   "changeFailed": "Teilen konnte nicht geändert werden. Versuch es nochmal.",
   "unreachable": "Die App ist nicht erreichbar.",
-  "opening": "Bitte deinen Router, den Port zu öffnen…",
+  "opening": "Bittet deinen Router, den Port zu öffnen…",
   "closing": "Port auf deinem Router wird geschlossen…",
   "titleServer": "Wer joinen darf",
   "title": "Mit Freunden spielen",
@@ -80,7 +80,7 @@
     "zerotierHint": "Erstell ein kostenloses Netzwerk auf my.zerotier.com, tritt ihm in der ZeroTier-App mit seiner Network ID bei und schick Freunden die ID. Bestätige sie in der Mitgliederliste des Netzwerks, wenn sie beitreten.",
     "radminMac": "Radmin VPN läuft nur unter Windows, also geht es nicht von einem Mac aus.",
     "radminHint": "Wähle in Radmin VPN im Menü Netzwerk die Option Netzwerk erstellen, gib ihm einen Namen und ein Passwort und schick beides deinen Freunden, damit sie beitreten können.",
-    "hamachiFree": "Der kostenlose Plan erlaubt 5 Leute pro Netzwerk.",
+    "hamachiFree": "Der kostenlose Tarif erlaubt 5 Leute pro Netzwerk.",
     "hamachiHint": "Erstell in Hamachi ein neues Netzwerk mit ID und Passwort und schick beides deinen Freunden, damit sie beitreten können."
   },
   "lan": {
@@ -103,11 +103,11 @@
     "stop": "Stoppen",
     "stopping": "Stoppt…",
     "start": "Starten",
-    "asking": "Frage deinen Router…",
+    "asking": "Fragt deinen Router…",
     "shared": "Deine Internetverbindung teilt ihre Adresse mit anderen Kunden (üblich bei Mobilfunk und manchen Glasfaseranbietern), also können Freunde dich nicht direkt erreichen. Nimm stattdessen playit.gg.",
     "send": "Schick Freunden deine Adresse",
-    "sendNoteWho": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Beitrittspasswort unter Wer joinen darf.",
-    "sendNoteServer": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Beitrittspasswort unter Dein Server."
+    "sendNoteWho": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Join-Passwort unter „Wer joinen darf“.",
+    "sendNoteServer": "Das ist die Internetadresse deines Zuhauses, also teil sie nur mit Freunden. Setz ein Join-Passwort unter „Dein Server“."
   },
   "playit": {
     "account": "Kostenloses playit.gg-Konto erstellen",
@@ -122,8 +122,8 @@
     "connecting": "Verbindet…",
     "approve": "Öffne playit.gg, um diesen Computer zu bestätigen",
     "comeBack": ", und komm dann zurück.",
-    "waitingApprove": "Warte auf deine Bestätigung…",
-    "waitingPage": "Warte, bis die Seite sich öffnet…",
+    "waitingApprove": "Wartet auf deine Bestätigung…",
+    "waitingPage": "Wartet, bis sich die Seite öffnet…",
     "cancel": "Abbrechen",
     "canceling": "Bricht ab…",
     "connectBtn": "Mit playit.gg verbinden",
@@ -162,13 +162,13 @@
     "name": "Servername",
     "nameInfo": "Erscheint im Serverbrowser und im Scoreboard.",
     "namePlaceholder": "Etwa Freitagabend-Frags",
-    "pw": "Beitrittspasswort",
+    "pw": "Join-Passwort",
     "pwInfo": "Jeder, der joint, braucht es, egal wie er sich verbindet. Die Einladung enthält es.",
     "pwPlaceholder": "Kein Passwort",
-    "makeOne": "Erstellen",
+    "makeOne": "Generieren",
     "pwNote": "Buchstaben, Zahlen, - und _. Leer lassen, um jeden mit der Adresse reinzulassen.",
     "save": "Speichern",
-    "saving": "Speichern…"
+    "saving": "Speichert…"
   },
   "vps": {
     "note": "{{name}} läuft auf {{host}}, also verbinden sich Freunde direkt damit. Sie brauchen Counter-Strike auf Steam.",
@@ -181,7 +181,7 @@
   "copyMessage": "Nachricht kopieren",
   "note": "Sie brauchen Counter-Strike auf Steam. Wähle, wie sie sich verbinden.",
   "noteServer": "Freunde joinen {{name}}. Sie brauchen Counter-Strike auf Steam. Wähle, wie sie sich verbinden.",
-  "lanOnly": "Dieser Server lässt nur Leute aus deinem Netzwerk rein. Um das hier zu nutzen, wähle unter Wer joinen darf Jeder mit der Adresse oder In Steam gelistet und speichere.",
+  "lanOnly": "Dieser Server lässt nur Leute aus deinem Netzwerk rein. Um das hier zu nutzen, wähle unter „Wer joinen darf“ die Option „Jeder mit der Adresse“ oder „In Steam gelistet“ und speichere.",
   "how": "Wie Freunde sich verbinden",
   "cantGetIn": "Freunde kommen nicht rein? <link>Was du prüfen kannst</link>.",
   "startGame": "Starte das Spiel, dann können Freunde joinen",

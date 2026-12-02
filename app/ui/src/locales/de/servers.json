@@ -45,14 +45,14 @@
     "tryAgain": "Erneut versuchen",
     "troubleshooting": "Fehlerbehebung",
     "moreFixesInAllServers": "Mehr Lösungen: unter Alle Server „Linux-Server einrichten“ öffnen, dann Fehlerbehebung.",
-    "checkingBusy": "Prüfe {{host}}…"
+    "checkingBusy": "Prüft {{host}}…"
   },
   "servers": {
     "wipeAndRebuild": "Neu aufsetzen",
     "stopTheServer": "Server stoppen",
     "tryingAgainItCarriesOn": "Neuer Versuch. Es geht dort weiter, wo es stehen geblieben ist.",
     "rebuildingOnItTakes5": "Wird auf {{host}} neu aufgesetzt. Das dauert 5 bis 15 Minuten.",
-    "joining": "Joine {{name}}…",
+    "joining": "Verbindung zu {{name}}…",
     "updatingServers": "Server werden aktualisiert…",
     "servers": "Server",
     "optionalDedicatedServersThatRun": "Optional: dedizierte Server, die laufen, ohne dass dein Spiel offen ist – für Freunde oder alle. Jeder hat eigene Modi, Maps, Admins und ein eigenes Passwort, getrennt von deinem Spiel. {{RUNS_WHILE}}",
@@ -70,7 +70,7 @@
     "serverRemoved": "{{name}} entfernt",
     "serverDeleted": "{{name}} gelöscht",
     "updateAllNow": "Alle jetzt aktualisieren",
-    "updating": "Aktualisiert…",
+    "updating": "Wird aktualisiert…",
     "on": "auf {{serverHost}}",
     "at": "unter {{serverAddress}}",
     "port": "Port {{port}}",
@@ -82,10 +82,10 @@
     "tryAgain": "Erneut versuchen",
     "tryingAgain": "Neuer Versuch…",
     "open": "Öffnen",
-    "wiping": "Wird gelöscht…",
+    "wiping": "Wird neu aufgesetzt…",
     "remove": "Entfernen",
     "delete": "Löschen",
-    "removing": "Entfernt…",
+    "removing": "Wird entfernt…",
     "deleting": "Löscht…",
     "join": "Joinen",
     "joinOnTheComputer": "Am Computer joinen",
@@ -101,14 +101,14 @@
     "settingUpALinuxServer": "Linux-Server einrichten",
     "stepByStepFromRenting": "Schritt für Schritt, von der gemieteten Maschine bis zum ersten Spiel",
     "settingUpALinuxServer2": "Linux-Server einrichten",
-    "joiningBusy": "Joint…"
+    "joiningBusy": "Verbindet…"
   },
   "lockedFor": {
     "adminsOnly": "Nur Admins",
     "ownerOnly": "Nur Besitzer"
   },
   "sharedCard": {
-    "starting": "Starte {{name}}…",
+    "starting": "{{name}} startet…",
     "stopped": "{{name}} gestoppt",
     "restarting": "{{name}} startet neu…",
     "takeOffYourListTo": "{{name}} von deiner Liste nehmen? Um ihn zurückzubekommen, bräuchtest du eine neue Einladung vom Besitzer.",
@@ -150,7 +150,7 @@
     "startTheServer": "Server starten",
     "tryAgain": "Erneut versuchen",
     "yourServer": "dein Server",
-    "itsPlayingClassicNowPicking": "{{safemode}}. Er spielt gerade Classic; wählst du einen Modus, verschwindet das.",
+    "itsPlayingClassicNowPicking": "{{safemode}}. Gerade läuft Classic; wählst du einen Modus, verschwindet das.",
     "itsLonerStrikeUpdatesAre": "Seine Loner-Strike-Updates warten, bis sie dran sind: Gerade laufen die eines anderen Servers.",
     "whatYouCanDo": "Was du tun kannst",
     "newFilesAndStartOptions": "Neue Dateien und Startoptionen sind gespeichert. Sie gelten nach einem Neustart.",
@@ -159,11 +159,11 @@
     "restartNow": "Jetzt neu starten",
     "theServersSettingsWillBe": "Die Einstellungen des Servers werden vor seinem nächsten Start auf die Maschine übertragen.",
     "thatStoppedTheBarShows": "Das wurde abgebrochen. Die Leiste zeigt, warum.",
-    "checkingWhetherTheServerIs": "Prüfe, ob der Server läuft…",
+    "checkingWhetherTheServerIs": "Prüft, ob der Server läuft…",
     "thisNeedsTheServerRunning": "Dafür muss der Server laufen, und {{host}} antwortet nicht.",
     "thisNeedsTheServerRunning2": "Dafür muss der Server laufen. Der Besitzer oder ein Admin startet ihn.",
     "thisNeedsTheServerRunning3": "Dafür muss der Server laufen.",
-    "connectingToTheServer": "Verbinde mit dem Server…",
+    "connectingToTheServer": "Verbindet mit dem Server…",
     "theServerIsntAnsweringYet": "Der Server antwortet noch nicht.",
     "openTheConsole": "Konsole öffnen",
     "onlyTheServersOwnerUses": "Das nutzt nur der Besitzer des Servers.",
@@ -175,7 +175,7 @@
     "rules": "Regeln",
     "funEffects": "Fun & Effekte",
     "modsCopiedTo": "Mods auf {{name}} kopiert",
-    "startingIn": "Starte {{name}} in {{mode}}…",
+    "startingIn": "{{name}} startet in {{mode}}…",
     "itsOwnersLonerStrike": "das Loner-Strike seines Besitzers",
     "playingAskStop_one": "{{count}} Person spielt auf {{name}}. Stoppen? Sie fliegt raus.",
     "playingAskStop_other": "{{count}} Leute spielen auf {{name}}. Stoppen? Sie fliegen raus.",
@@ -218,8 +218,8 @@
     "keepRunningAfterIClose2": "Weiterlaufen, wenn ich Loner-Strike schließe",
     "advanced": "Erweitert",
     "port": "Port",
-    "thePortPlayersConnectTo": "Der Port, zu dem Spieler verbinden: 27015 bis 27019 auf einem Linux-Server (27020 ist für HLTV). Öffne ihn auch in der Firewall deines Anbieters.",
-    "eachServerNeedsItsOwn": "Jeder Server braucht seinen eigenen Port, ab 27016. Ändere ihn nur, wenn etwas anderes ihn nutzt, und öffne den neuen Port an deinem Router, wenn Freunde direkt verbinden.",
+    "thePortPlayersConnectTo": "Der Port, über den sich Spieler verbinden: 27015 bis 27019 auf einem Linux-Server (27020 ist für HLTV). Öffne ihn auch in der Firewall deines Anbieters.",
+    "eachServerNeedsItsOwn": "Jeder Server braucht seinen eigenen Port, ab 27016. Ändere ihn nur, wenn etwas anderes ihn nutzt, und öffne den neuen Port an deinem Router, wenn Freunde sich direkt verbinden.",
     "listenAddress": "Listen-Adresse",
     "leaveEmptyToAnswerOn": "Leer lassen, um in jedem Netzwerk zu antworten, mit dem dieser Computer verbunden ist. Trag eine seiner Adressen ein, um nur dieses Netzwerk zu nutzen.",
     "leaveEmptyToAnswerOnRemote": "Leer lassen, um in jedem Netzwerk zu antworten, mit dem der Computer verbunden ist, auf dem Loner-Strike läuft. Trag eine seiner Adressen ein, um nur dieses Netzwerk zu nutzen.",
@@ -237,16 +237,16 @@
     "saveChanges": "Änderungen speichern",
     "unsavedChanges": "Ungespeicherte Änderungen",
     "giveTheServerAName": "Gib dem Server einen Namen.",
-    "visibilityChange": "{{visibility}}. Ändern kannst du das, das Passwort und die Adresse unter <TabLink>Wer joinen darf</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, mit Join-Passwort. Ändern kannst du das, das Passwort und die Adresse unter <TabLink>Wer joinen darf</TabLink>."
+    "visibilityChange": "{{visibility}}. Sichtbarkeit, Passwort und Adresse änderst du unter <TabLink>Wer joinen darf</TabLink>.",
+    "visibilityPasswordChange": "{{visibility}}, mit Join-Passwort. Sichtbarkeit, Passwort und Adresse änderst du unter <TabLink>Wer joinen darf</TabLink>."
   },
   "joinSettings": {
     "savedButIsntOnThe": "Gespeichert, aber {{server}} ist noch nicht in der Serverliste: {{error}}",
     "savedIsOnTheLoner": "Gespeichert. {{name}} ist in der Loner-Strike-Serverliste.",
     "savedRestartTheServerTo": "Gespeichert. Starte den Server neu, damit die neue Einstellung gilt.",
     "saved": "Gespeichert",
-    "savingAndUploadingTo": "Speichern und Hochladen auf {{name}}…",
-    "saving": "Speichere {{name}}…",
+    "savingAndUploadingTo": "Speichert und lädt auf {{name}} hoch…",
+    "saving": "{{name}} wird gespeichert…",
     "joinSettings": "Join-Einstellungen",
     "whoFindsIt": "Wer ihn findet",
     "joinPassword": "Join-Passwort",
@@ -257,10 +257,10 @@
     "publicAddress": "Öffentliche Adresse",
     "playExampleCom": "play.example.com",
     "optional": "Optional.",
-    "onTheLonerStrikeServer": "In der Loner-Strike-Serverliste<span>Erscheint unter Server suchen in Loner-Strike, damit andere Spieler mit einem Klick joinen. Er muss aus dem Internet erreichbar sein</span>",
+    "onTheLonerStrikeServer": "In der Loner-Strike-Serverliste<span>Erscheint unter „Server suchen“ in Loner-Strike, damit andere Spieler mit einem Klick joinen. Er muss aus dem Internet erreichbar sein</span>",
     "onTheLonerStrikeServer2": "In der Loner-Strike-Serverliste",
     "save": "Speichern",
-    "savingAndUploading": "Speichern und Hochladen…",
+    "savingAndUploading": "Speichert und lädt hoch…",
     "unsavedChanges": "Ungespeicherte Änderungen"
   },
   "healthTab": {
@@ -271,7 +271,7 @@
   "updates": {
     "itUpdatesByItselfWhen": "Er aktualisiert sich von selbst, wenn niemand spielt",
     "itUpdatesOnlyWhenYou": "Er aktualisiert sich nur, wenn du „Jetzt aktualisieren“ drückst",
-    "saving": "Speichern…",
+    "saving": "Speichert…",
     "updates": "Updates",
     "itsLonerStrikePluginsAnd": "Seine Loner-Strike-Plugins und das Bot-Brain sind aktuell.",
     "updateByItselfWhenNobodys": "Von selbst aktualisieren, wenn niemand spielt<span>Nach einem Loner-Strike-Update bekommt dieser Server seine neuen Plugins und das Bot-Brain, sobald er leer ist (Bots zählen nicht). Aus: nur, wenn du „Jetzt aktualisieren“ drückst</span>",
@@ -282,9 +282,9 @@
     "update": "Aktualisieren"
   },
   "consolePassword": {
-    "gettingSConsolePassword": "Hole das Konsolenpasswort von {{name}}…",
+    "gettingSConsolePassword": "Konsolenpasswort von {{name}} wird geladen…",
     "consolePasswordChanged": "Konsolenpasswort geändert",
-    "changingSConsolePassword": "Ändere das Konsolenpasswort von {{name}}…",
+    "changingSConsolePassword": "Konsolenpasswort von {{name}} wird geändert…",
     "consolePassword": "Konsolenpasswort",
     "theRconPasswordForRunning": "Das RCON-Passwort, um den Server mit Tools wie HLSW zu steuern. Die App setzt ein zufälliges und nutzt es selbst; eine Änderung gilt sofort.",
     "makeARandomOne": "Zufälliges erzeugen",
@@ -299,7 +299,7 @@
   },
   "copyMods": {
     "alreadyHasEverythingHas": "{{server}} hat schon alles, was {{source}} hat.",
-    "copyingModsTo": "Kopiere Mods auf {{name}}…",
+    "copyingModsTo": "Mods werden auf {{name}} kopiert…",
     "copyModsFromAnotherServer": "Mods von einem anderen Server kopieren",
     "installsTheModesAndAdd": "Installiert die Modi und Add-ons, die ein anderer Server hat und dieser nicht. Auf diesem Server wird nichts entfernt, und seine Einstellungen bleiben.",
     "newModsLoadAfterA": " Neue Mods laden nach einem Neustart.",
@@ -308,8 +308,8 @@
     "toAdd_other": "{{count}} hinzuzufügen",
     "nothingToAdd": "Nichts hinzuzufügen",
     "copyMods": "Mods kopieren",
-    "copying_one": "Kopiere {{count}} Mod von {{server}}…",
-    "copying_other": "Kopiere {{count}} Mods von {{server}}…"
+    "copying_one": "{{count}} Mod wird von {{server}} kopiert…",
+    "copying_other": "{{count}} Mods werden von {{server}} kopiert…"
   },
   "backupPanel": {
     "backup": "Backup",
@@ -317,7 +317,7 @@
     "backUpThisServer": "Diesen Server sichern"
   },
   "securityPanel": {
-    "thisCopyOfLonerStrike": "Dieses Loner-Strike kann das noch nicht prüfen. Starte es neu und prüf dann erneut.",
+    "thisCopyOfLonerStrike": "Diese Loner-Strike-Version kann das noch nicht prüfen. Starte Loner-Strike neu und prüf dann erneut.",
     "restartTheMachine": "Maschine neu starten",
     "cleanUpLogsNow": "Logs jetzt aufräumen",
     "turnOffPasswordLogins": "Passwort-Logins abschalten",
@@ -329,15 +329,15 @@
     "turnOffSshPasswordLogins": "SSH-Logins per Passwort abschalten? Loner-Strike und alle mit deinem Schlüssel kommen weiter rein. Wenn du dich selbst mal mit Passwort auf dieser Maschine einloggst, richte vorher einen Schlüssel ein.",
     "isRestarting": "{{host}} startet neu.",
     "restartingTheMachine": "Maschine startet neu…",
-    "cleaningUpLogs": "Räume Logs auf…",
-    "fixingItOnTheMachine": "Behebe es auf der Maschine…",
+    "cleaningUpLogs": "Logs werden aufgeräumt…",
+    "fixingItOnTheMachine": "Wird auf der Maschine behoben…",
     "securityAndHealth": "Sicherheit und Zustand",
     "checkAgain": "Erneut prüfen",
     "isRestartingItsCheckedAgain": "{{host}} startet neu. In zwei Minuten wird erneut geprüft, oder klick auf Erneut prüfen, sobald sie wieder da ist.",
-    "checkingTheMachine": "Prüfe die Maschine…",
+    "checkingTheMachine": "Prüft die Maschine…",
     "everythingLonerStrikeChecksLooks": "Alles, was Loner-Strike prüft, sieht gut aus.",
     "good": "Gut",
-    "needsALook": "Ansehen",
+    "needsALook": "Bitte prüfen",
     "cleaningUp": "Räumt auf…",
     "fixing": "Behebt…",
     "needLook_one": "{{count}} Sache solltest du dir ansehen.",
@@ -348,7 +348,7 @@
     "itsLonerStrikeUpdatesAre": "Seine Loner-Strike-Updates laufen gerade.",
     "reinstallLonerStrikeAndIts": "Loner-Strike und seine Mods neu installieren",
     "reinstall": "Neu installieren",
-    "reinstalling": "Installiert neu…",
+    "reinstalling": "Wird neu installiert…",
     "tryRepairInTheMods": "Versuch zuerst Reparieren im Tab <TabLink>Mods</TabLink>. Löscht alles in seinem Ordner auf {{host}} (Einstellungen, Admins, Banns, Statistik und hinzugefügte Maps) und richtet ihn neu ein wie beim Erstellen. Für einen Server, der nicht startet oder richtig kaputt ist. Dauert 5 bis 15 Minuten.",
     "removeFromLonerStrike": "Aus Loner-Strike entfernen",
     "deleteTheServer": "Server löschen",
@@ -361,7 +361,7 @@
     "stopToReinstall": "Stopp zuerst den Server, um ihn neu zu installieren.",
     "reinstallsExtra_one": "Installiert Metamod-P, AMX Mod X, ReGameDLL und den {{count}} zusätzlichen Modus samt Add-ons darauf neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben.",
     "reinstallsExtra_other": "Installiert Metamod-P, AMX Mod X, ReGameDLL und die {{count}} zusätzlichen Modi samt Add-ons darauf neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben.",
-    "reinstallsBuiltIn": "Installiert Metamod-P, AMX Mod X, ReGameDLL und die integrierten Modi neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben."
+    "reinstallsBuiltIn": "Installiert Metamod-P, AMX Mod X, ReGameDLL und die eingebauten Modi neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben."
   },
   "console": {
     "consoleCopied": "Konsole kopiert.",
@@ -373,7 +373,7 @@
     "clearsWhatsShownHereThe": "Leert die Anzeige hier; das Log des Servers bleibt",
     "cantReadTheConsoleRight": "Die Konsole kann gerade nicht gelesen werden.",
     "clearedNewLinesShowUp": "Geleert. Neue Zeilen erscheinen hier.",
-    "waitingForTheServersConsole": "Warte auf die Konsole des Servers…",
+    "waitingForTheServersConsole": "Wartet auf die Konsole des Servers…",
     "nothingYetStartTheServer": "Noch nichts. Starte den Server, um seine Konsole zu sehen.",
     "cantReadTheConsoleRight2": "Die Konsole kann gerade nicht gelesen werden. Das sind die letzten Zeilen, die sie gezeigt hat.",
     "mostCommandsWorkSentOne": "Die meisten Befehle gehen, einer nach dem anderen. Passwörter, Schlüssel, das Ausführen von Dateien, Admins und Plugins bleiben beim Besitzer.",
@@ -392,14 +392,14 @@
     "closeWithoutMakingTheServer": "Schließen, ohne den Server zu erstellen? Was du hier eingegeben hast, geht verloren.",
     "closeWithoutMakingIt": "Ohne Erstellen schließen",
     "couldntCheckTheServer": "Der Server konnte nicht geprüft werden.",
-    "connectingTo": "Verbinde mit {{host}}…",
+    "connectingTo": "Verbindet mit {{host}}…",
     "sameModesSettingsAdminsAnd": "Gleiche Modi, Einstellungen, Admins und Maps wie dein eigenes Spiel",
     "copyThisServersSetup": "Setup dieses Servers kopieren",
-    "theBasicsClassicDeathmatchKnife": "Die Grundlagen: Classic, Deathmatch, Knife, Surf und die anderen integrierten Modi",
+    "theBasicsClassicDeathmatchKnife": "Die Grundlagen: Classic, Deathmatch, Knife, Surf und die anderen eingebauten Modi",
     "settingUpOnItTakes": "Wird auf {{host}} eingerichtet. Das dauert 5 bis 15 Minuten. Lass Loner-Strike offen, bis es fertig ist.",
     "settingUpTheServerIt": "Server wird eingerichtet. Das dauert ein paar Minuten. Lass Loner-Strike offen, bis es fertig ist.",
-    "startingTheSetupOn": "Starte die Einrichtung auf {{host}}…",
-    "startingTheServerSetup": "Starte die Einrichtung des Servers…",
+    "startingTheSetupOn": "Einrichtung auf {{host}} wird gestartet…",
+    "startingTheServerSetup": "Einrichtung des Servers wird gestartet…",
     "checkTheMachineFirst": "Prüf zuerst die Maschine.",
     "thisMachineCantRunThe": "Diese Maschine kann den Server nicht betreiben.",
     "pickAFreePort": "Wähl einen freien Port.",
@@ -432,7 +432,7 @@
     "matchesWhatThisComputersSsh": "Stimmt mit dem überein, was SSH auf diesem Computer für {{host}} gespeichert hat.",
     "firstTimeFingerprint": "Dieser Computer sieht {{host}} zum ersten Mal. Um sicherzugehen, dass es deine ist, vergleich mit dem, was die Maschine bei <code>{{command}}</code> anzeigt (die Web-Konsole deines Anbieters kann das ausführen): Eine dieser Zeilen sollte übereinstimmen.",
     "port": "Port",
-    "thePortPlayersConnectTo": "Der Port, zu dem Spieler verbinden. Jeder Server auf einer Maschine braucht seinen eigenen, von 27015 bis 27019 (27020 ist für HLTV). Das Setup prüft, ob er auf der Maschine frei ist, bevor es etwas ändert.",
+    "thePortPlayersConnectTo": "Der Port, über den sich Spieler verbinden. Jeder Server auf einer Maschine braucht seinen eigenen, von 27015 bis 27019 (27020 ist für HLTV). Das Setup prüft, ob er auf der Maschine frei ist, bevor es etwas ändert.",
     "usedOnThisMachine": "Belegt auf dieser Maschine: {{ports}}.",
     "nothingElseOfYoursRuns": "Sonst läuft nichts von dir auf dieser Maschine, also der übliche 27015.",
     "pickAFreePortFrom": " Wähl einen freien Port von 27015 bis 27019.",
@@ -488,9 +488,9 @@
     "letTheRightPeopleIn": "Die Richtigen reinlassen",
     "thisNetworkOnlyYourWi": "Dieses Netzwerk: nur dein WLAN oder LAN. Jeder mit der Adresse: Freunde, denen du sie schickst. In Steam gelistet: alle, und die Adresse des Servers ist öffentlich sichtbar (bei einem Server auf deinem PC ist das deine Heimadresse).",
     "friendsOutsideYourNetworkNeed": "Freunde außerhalb deines Netzwerks brauchen einen Weg rein: Leite den UDP-Port des Servers an deinem Router weiter oder spielt alle über ein virtuelles LAN (ZeroTier, Radmin VPN, Tailscale). Siehe den Tab Wer joinen darf des Servers.",
-    "onWindowsAllowLonerStrike": "Lass unter Windows Loner-Strike und den Server durch die Firewall, wenn gefragt wird, sonst kann niemand verbinden. Auf Abbrechen geklickt? Windows-Sicherheit › Zugriff von App durch Firewall zulassen › hlds.exe: Privat und Öffentlich anhaken.",
+    "onWindowsAllowLonerStrike": "Lass unter Windows Loner-Strike und den Server durch die Firewall, wenn gefragt wird, sonst kann sich niemand verbinden. Auf Abbrechen geklickt? Windows-Sicherheit › Zugriff von App durch Firewall zulassen › hlds.exe: Privat und Öffentlich anhaken.",
     "shareTheWorkSharedControl": "Die Arbeit teilen (Geteilte Kontrolle)",
-    "inviteOnlyPeopleYouTrust": "Lade nur Leute ein, denen du vertraust, und fang sie als Moderatoren an: Kicken, Muten, kurze Banns und Map wechseln reichen an den meisten Abenden.",
+    "inviteOnlyPeopleYouTrust": "Lade nur Leute ein, denen du vertraust, und lass sie als Moderatoren anfangen: Kicken, Muten, kurze Banns und Map-Wechsel reichen an den meisten Abenden.",
     "makeSomeoneAnAdminWhen": "Mach jemanden zum Admin, wenn er Einstellungen, Modi, Maps und Neustarts ändern muss. Wer joinen darf, Passwörter, die Maschine und das Löschen bleiben bei dir.",
     "lookAtWhatPeopleChanged": "Schau ab und zu unter Was Leute geändert haben nach; Rückgängig stellt Einstellungen zurück und hebt Banns auf. Entzieh den Zugriff, sobald jemand nicht mehr hilft, und ändere das Join-Passwort, wenn er draußen bleiben soll.",
     "friendsReachYourAppOn": "Freunde erreichen deine App über einen TCP-Port (27030, wenn du ihn nicht änderst): Öffne ihn mit dem Button an deinem Router oder nutz ein virtuelles LAN. Deine App muss dafür offen sein. Bei einem Linux-Server erreichen Helfer den Server direkt unter seiner Adresse (Website, Downloads & Discord), dein Computer darf also aus sein.",
@@ -523,7 +523,7 @@
     "copied": "Kopiert."
   },
   "crashPanel": {
-    "thisCopyOfLonerStrike": "Dieses Loner-Strike kann Abstürze noch nicht lesen. Starte es neu und prüf dann erneut.",
+    "thisCopyOfLonerStrike": "Diese Loner-Strike-Version kann Abstürze noch nicht lesen. Starte Loner-Strike neu und prüf dann erneut.",
     "newCrashesWillBePosted": "Neue Abstürze werden im Discord-Kanal des Servers gepostet.",
     "crashesWontBePostedTo": "Abstürze werden nicht auf Discord gepostet.",
     "linkedNowTurnOnPost": "Verknüpft. Schalte jetzt „Abstürze auf Discord posten“ ein.",
@@ -531,8 +531,8 @@
     "crashes": "Abstürze",
     "crashTracking": "Absturzüberwachung",
     "checkAgain": "Erneut prüfen",
-    "readingTheCrashFilesOn": "Lese die Absturzdateien auf {{host}}…",
-    "readingTheServersCrashFiles": "Lese die Absturzdateien des Servers…",
+    "readingTheCrashFilesOn": "Absturzdateien auf {{host}} werden gelesen…",
+    "readingTheServersCrashFiles": "Absturzdateien des Servers werden gelesen…",
     "noCrashesRecorded": "Keine Abstürze aufgezeichnet.",
     "showTheNewest10": "Die neuesten 10 zeigen",
     "showAll_one": "Alle {{count}} zeigen",
@@ -553,10 +553,10 @@
   "fastdlMirror": {
     "fastDownloadsAreOff": "Schnelle Downloads sind aus",
     "savedPlayersDownloadFromThe": "Gespeichert. Ab der nächsten Map laden Spieler vom Mirror.",
-    "turningTheMirrorOff": "Schalte den Mirror ab…",
-    "pointingTheServerAtThe": "Stelle den Server auf den Mirror um…",
-    "collectingTheServersCustomFiles": "Sammle die eigenen Dateien des Servers…",
-    "checkingTheMirrorAgainstThe": "Vergleiche den Mirror mit dem Server…",
+    "turningTheMirrorOff": "Schaltet den Mirror ab…",
+    "pointingTheServerAtThe": "Stellt den Server auf den Mirror um…",
+    "collectingTheServersCustomFiles": "Sammelt die eigenen Dateien des Servers…",
+    "checkingTheMirrorAgainstThe": "Vergleicht den Mirror mit dem Server…",
     "copied": "Kopiert",
     "couldntCopySelectTheText": "Kopieren fehlgeschlagen. Markier stattdessen den Text.",
     "lonerStrikesMirror": "Loner-Strikes Mirror",
@@ -587,7 +587,7 @@
     "justStarted": "gerade gestartet"
   },
   "crashText": {
-    "lastMarks": "letzte Marken:",
+    "lastMarks": "letzte Markierungen:",
     "lastLogLines": "letzte Log-Zeilen:"
   },
   "game": {
@@ -611,7 +611,7 @@
     "stopped": "Gestoppt"
   },
   "failedOnComputer": {
-    "tryingAgainRebuildingAndDeleting": "Erneut versuchen, neu aufsetzen und löschen geht auf dem Computer, auf dem Loner-Strike läuft."
+    "tryingAgainRebuildingAndDeleting": "Erneut versuchen, Neu aufsetzen und Löschen gehen nur auf dem Computer, auf dem Loner-Strike läuft."
   },
   "runsWhile": {
     "aServerOnThisComputer": "Ein Server auf diesem Computer läuft, solange Loner-Strike offen ist, oder auch nach dem Beenden, wenn du im Tab Übersicht „Weiterlaufen, wenn ich Loner-Strike schließe“ einschaltest."
@@ -623,15 +623,15 @@
     "thisNetworkOnlyPeopleOn": "Dieses Netzwerk: nur Leute in deinem WLAN. Jeder mit der Adresse: Freunde joinen mit der Adresse, die du ihnen schickst, Fremde finden ihn nicht. In Steam gelistet: Jeder findet ihn im Tab Internet."
   },
   "actionLabel": {
-    "settingUp": "Richte {{name}} ein…",
-    "starting": "Starte {{name}}…",
-    "stopping": "Stoppe {{name}}…",
-    "restarting": "Neustart von {{name}}…",
-    "joining": "Joine {{name}}…",
-    "rebuilding": "Neuaufbau von {{name}}…",
-    "deleting": "Lösche {{name}}…",
-    "updating": "Aktualisiere {{name}}…",
-    "working": "Bearbeite {{name}}…"
+    "settingUp": "{{name}} wird eingerichtet…",
+    "starting": "{{name}} startet…",
+    "stopping": "{{name}} wird gestoppt…",
+    "restarting": "{{name}} startet neu…",
+    "joining": "Verbindung zu {{name}}…",
+    "rebuilding": "{{name}} wird neu aufgesetzt…",
+    "deleting": "{{name}} wird gelöscht…",
+    "updating": "{{name}} wird aktualisiert…",
+    "working": "Arbeitet an {{name}}…"
   },
   "tabs": {
     "overview": "Übersicht",
@@ -669,7 +669,7 @@
     "anOldWindowsPcOr": "Ein alter Windows-PC oder Laptop, der an bleibt. Installier darauf Loner-Strike und Steam mit Counter-Strike und erstell dort den Server.",
     "leaveItOnAndOpen": "Lass ihn an und öffne den UDP-Port des Servers an deinem Router (27016 für den ersten Server), oder nutz Direkt.",
     "oracleCloudsAlwaysFreeTier": "Oracle Clouds „Always Free“-Angebot enthält zwei kleine AMD-Server, genug für etwa 10 Spieler mit ein paar Bots. Nimm den AMD-Server: Die kostenlosen Arm-Server können das Spiel nicht ausführen. AWS und Azure geben 12 Monate lang einen kleinen Server gratis. Googles kostenloses Angebot erlaubt zu wenig Traffic.",
-    "signUpACardIs": "Registrier dich (eine Karte wird gebraucht), erstell einen AMD-Ubuntu-Server mit öffentlicher IP, öffne die UDP-Ports 27015-27020 in seiner Firewall und füg ihn dann hier hinzu: Neuer Server, Ein Linux-Server (VPS).",
+    "signUpACardIs": "Registrier dich (eine Kreditkarte ist nötig), erstell einen AMD-Ubuntu-Server mit öffentlicher IP, öffne die UDP-Ports 27015–27020 in seiner Firewall und füg ihn dann hier hinzu: Neuer Server, Ein Linux-Server (VPS).",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner, DigitalOcean, Vultr und OVH gehen alle; OVH hat DDoS-Schutz inklusive. Nimm einen Tarif mit IPv4-Adresse und x86-CPU (AMD oder Intel), nicht Arm.",
     "buyAnUbuntuPlanOpen": "Buch einen Ubuntu-Tarif, öffne die UDP-Ports 27015-27020 in seiner Firewall und füg ihn dann hier hinzu: Neuer Server, Ein Linux-Server (VPS).",
     "thisComputer": "Dieser Computer",
@@ -683,7 +683,7 @@
     "inDiscordOpenTheChannels": "Öffne in Discord die Einstellungen des Kanals (Kanal bearbeiten), dann Integrationen, dann Webhooks. Erstell einen neuen Webhook und drück Webhook-URL kopieren."
   },
   "busy": {
-    "wiping": "Lösche {{name}}…",
+    "wiping": "{{name}} wird neu aufgesetzt…",
     "wrongArch": "Diese Maschine ist {{arch}}. Der Counter-Strike-Server läuft nur auf x86-Maschinen (AMD oder Intel)."
   },
   "upMin": "läuft seit {{min}} Min.",

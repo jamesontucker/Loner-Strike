@@ -2,7 +2,7 @@
   "botNote": {
     "great": "Bots spielen das gut",
     "ok": "Bots sind mittelmäßig",
-    "weak": "Am besten mit Freund",
+    "weak": "Am besten zu zweit",
     "none": "Solo, keine Bots"
   },
   "botRatingInfo": "Wie gut Bots jeden Modus spielen. Manche Modi sind für Menschen gemacht, dort sind Bots schwach oder fehlen ganz.",
@@ -23,7 +23,7 @@
     "0": "Die originalen Bots des Spiels, unverändert: roboterhaft und berechenbar",
     "4": "Neue Spieler: reagieren langsam, sprayen und treffen oft daneben",
     "1": "Ein typischer Public-Server: ein paar starke Spieler, die meisten Durchschnitt, einige schlecht",
-    "8": "Jeder anders, von neu bis sehr gut. Ein Stammspieler behält sein Level",
+    "8": "Jeder anders, vom Neuling bis zum Profi. Ein Stammspieler behält sein Level",
     "9": "Freunde auf einer LAN: jedes Level, viel Gelaber, und sie spielen zusammen",
     "2": "Solide Spieler, die als Team spielen",
     "3": "Erfahren: schnell, präzise, kurze Salven",

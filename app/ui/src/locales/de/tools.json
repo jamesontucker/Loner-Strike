@@ -89,11 +89,11 @@
     },
     "navfix": {
       "label": "Nav-Fixer",
-      "blurb": "Bestimme, wo Bots laufen können: verpasste Balken und Kanten ergänzen, Areas verbinden, Drops markieren."
+      "blurb": "Korrigiere, wo Bots laufen können: verpasste Balken und Kanten ergänzen, Areas verbinden, Drops markieren."
     },
     "callouts": {
       "label": "Callouts",
-      "blurb": "Benenne Orte auf einer Map, damit Bots sagen, wo sie sind, und verstehen, wo du meinst."
+      "blurb": "Benenne Orte auf einer Map, damit Bots sagen, wo sie sind, und verstehen, welchen Ort du meinst."
     },
     "radar": {
       "label": "Radar-Maker",
@@ -105,7 +105,7 @@
     },
     "people": {
       "label": "Bot-Leute",
-      "blurb": "Bestimme, wer die Bots sind: Typen von Leuten, wie sie spielen und reden, und die Namen der Stammspieler."
+      "blurb": "Bestimme, wer die Bots sind: Arten von Leuten, wie sie spielen und reden, und die Namen der Stammspieler."
     },
     "spray": {
       "label": "Spray-Maker",
@@ -117,7 +117,7 @@
     },
     "replay": {
       "label": "Replay",
-      "blurb": "Sieh dir ein aufgenommenes Bot-Match an: wohin jeder Bot ging, warum, und wo er fiel."
+      "blurb": "Sieh dir ein aufgenommenes Bot-Match an: wohin jeder Bot gelaufen ist, warum und wo er runtergefallen ist."
     },
     "demos": {
       "label": "Demos",
@@ -129,7 +129,7 @@
     },
     "community": {
       "label": "Community",
-      "blurb": "Finde Maps, Modi und mehr, gemacht mit Loner-Strike, und probier sie mit einem Klick aus; veröffentliche deine eigenen."
+      "blurb": "Finde mit Loner-Strike gemachte Maps, Modi und mehr und probier sie mit einem Klick aus; veröffentliche deine eigenen."
     }
   },
   "replaysComeMapSimulator": "Replays kommen aus dem Map-Simulator: Bots spielen eine Map und du siehst, wohin sie gingen.",
@@ -142,8 +142,8 @@
   "mapIsntComputer": "Diese Map ist nicht auf diesem Computer",
   "n3dViewStopped": "Die 3D-Ansicht ist stehen geblieben",
   "fileIsntGame": "Die Datei {{wads}} ist nicht in deinem Spiel.",
-  "texturesMissingList_one": "{{count}} Textur fehlt: {{list}}{{more}}. Sie erscheint als magenta Schachbrett.",
-  "texturesMissingList_other": "{{count}} Texturen fehlen: {{list}}{{more}}. Sie erscheinen als magenta Schachbrett.",
+  "texturesMissingList_one": "{{count}} Textur fehlt: {{list}}{{more}}. Sie erscheint als magentafarbenes Schachbrettmuster.",
+  "texturesMissingList_other": "{{count}} Texturen fehlen: {{list}}{{more}}. Sie erscheinen als magentafarbenes Schachbrettmuster.",
   "testRoomNoNav": "Der Testraum hat keine Nav.",
   "testRoomNoKnowledge": "Der Testraum hat kein Map-Wissen.",
   "filesArentGame": "Diese Dateien sind nicht in deinem Spiel: {{list}}.",
@@ -152,13 +152,13 @@
   "recordingGetMapOpen": "Diese Aufnahme ist von {{map}}. Hol dir die Map und öffne die Aufnahme dann erneut.",
   "tools": "Tools",
   "toolsWorkComputerRunning": "Tools laufen auf dem Computer, auf dem Loner-Strike läuft.",
-  "wasdMoveShiftFaster": "WASD bewegen · Umschalt schneller · Klick wählt aus · Esc loslassen",
+  "wasdMoveShiftFaster": "WASD bewegen · Umschalt schneller · Klick wählt aus · Esc gibt die Maus frei",
   "cameraGameUnitsX": "Wo die Kamera ist, in Spiel-Units (x y z), und wohin sie blickt",
   "botThoughts": " · mit Bot-Gedanken",
   "computersGraphicsStoppedDrawing": "Die Grafik deines Computers zeichnet die Map nicht mehr. Das kann nach dem Ruhezustand oder einem Treiber-Update passieren.",
   "systemCantShow3d": "Dein System kann kein 3D anzeigen",
   "lonerStrikeCouldntStart": "Loner-Strike konnte auf diesem Computer kein 3D starten. Ein System- oder Grafiktreiber-Update behebt das meistens.",
-  "dragTurnRightDrag": "Ziehen dreht · Rechts ziehen bewegt · Scrollen zoomt · Klick wählt aus",
+  "dragTurnRightDrag": "Ziehen dreht · Rechtsklick-Ziehen bewegt · Scrollen zoomt · Klick wählt aus",
   "clickViewLookAround": "Klick in die Ansicht, um dich umzusehen",
   "dragMoveScrollZoom": "Ziehen bewegt · Scrollen zoomt · Klick wählt aus",
   "unknownMap": "unbekannte Map",

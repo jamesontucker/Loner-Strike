@@ -23,7 +23,7 @@
   "counterTerrorists": "Counter-Terroristen",
   "ctsPicking": "Die CTs haben die Messerrunde gewonnen und wählen eine Seite",
   "draw": "Unentschieden",
-  "ending": "Beendet…",
+  "ending": "Wird beendet…",
   "goAhead": "Los",
   "history": {
     "none": "Noch keine beendeten Matches. Ergebnisse erscheinen hier, wenn ein Match endet.",
@@ -59,7 +59,7 @@
   "pauseEnded": "Pause beendet",
   "pauseLeft_one": "Noch {{count}} Sekunde, bis jeder sie beenden kann",
   "pauseLeft_other": "Noch {{count}} Sekunden, bis jeder sie beenden kann",
-  "pausing": "Pausiert…",
+  "pausing": "Wird pausiert…",
   "pickingSides": "Seitenwahl",
   "restart": {
     "ask": "Match ab 0 - 0 neu starten?",
@@ -73,7 +73,7 @@
     "botsNote": "An: Bots spielen nach deinen Bot-Einstellungen (Anzahl sowie Fest, Server auffüllen oder Pro Mensch), wie in jedem anderen Modus, und gelten immer als bereit. Aus: nur Menschen. Greift sofort.",
     "kept": "Deine Einstellungen hier bleiben bis dahin erhalten.",
     "knifeNote": "Nur Messer vor dem Match. Die Gewinner stimmen ab, ob sie bleiben oder die Seite wechseln.",
-    "lengthNote": "Wer zuerst 16 hat (MR15) oder zuerst 13 (MR12). Zur Halbzeit tauschen die Teams die Seiten.",
+    "lengthNote": "Wer zuerst 16 Runden holt (MR15) oder zuerst 13 (MR12). Zur Halbzeit tauschen die Teams die Seiten.",
     "mr12": "MR12, 24 Runden",
     "note": "Das gilt ab dem nächsten Match. Rundenzeit, Startgeld, Freezetime und Friendly Fire sind die eigenen Einstellungen des Modus, wie in jedem anderen Modus: zu Beginn $800, 1:45 und Friendly Fire an.",
     "overtimeNote": "Bei Gleichstand: Blöcke von 6 Runden mit $10,000, wer zuerst 4 hat, gewinnt. Aus: Gleichstand ist ein Unentschieden.",
@@ -99,7 +99,7 @@
   "stopping": "Stoppt…",
   "switch": {
     "ask": "Zum Match-Modus wechseln? Die Map startet neu.",
-    "busy": "Wechsle zum Match-Modus…",
+    "busy": "Wechselt zum Match-Modus…",
     "button": "Zum Match-Modus wechseln",
     "confirm": "Wechseln und neu starten",
     "done": "Wechsle zum Match-Modus. Die Map lädt neu."
@@ -118,7 +118,7 @@
   "roundSecondHalf": "Runde {{round}} von {{max}}, zweite Hälfte",
   "roundOvertime": "Runde {{round}} von {{max}}, Overtime",
   "scoreLabel": "CT {{ct}}, T {{t}}",
-  "watching": "Schauen zu: {{names}}",
+  "watching": "Zuschauer: {{names}}",
   "dateOvertime": "{{date}}, Overtime",
   "teamCaptain": "Team {{name}}",
   "teamNumber": "Team {{n}}"

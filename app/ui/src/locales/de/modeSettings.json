@@ -231,7 +231,7 @@
     "options": {
       "0": "Aus",
       "1": "Ab und zu",
-      "2": "Voller Server"
+      "2": "Viel Betrieb"
     }
   },
   "gm_hb_habits": {
@@ -284,7 +284,7 @@
     }
   },
   "gm_bf_weapons": {
-    "name": "Bots spielen mit Waffen",
+    "name": "Bots spielen an ihren Waffen herum",
     "options": {
       "0": "An",
       "1": "Aus"
@@ -298,7 +298,7 @@
     }
   },
   "gm_bf_flashlight": {
-    "name": "Bots klicken Taschenlampe",
+    "name": "Bots spielen mit der Taschenlampe",
     "options": {
       "0": "An",
       "1": "Aus"
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Bots halten zum Tippen an",
+    "name": "Bots bleiben zum Tippen stehen",
     "options": {
       "0": "An",
       "1": "Aus"
@@ -492,7 +492,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rassen",
+    "name": "Völker",
     "options": {
       "0": "Standard 8",
       "1": "Plus Chameleon"
@@ -850,7 +850,7 @@
     }
   },
   "bot_walk": {
-    "name": "Bots gehen nur",
+    "name": "Bots rennen nie",
     "options": {
       "0": "Aus",
       "1": "An"
@@ -1032,18 +1032,18 @@
     "name": "Leben im Scoreboard",
     "options": {
       "0": "Sichtbar",
-      "1": "Versteckt"
+      "1": "Ausgeblendet"
     }
   },
   "mp_scoreboard_showmoney": {
     "name": "Geld im Scoreboard",
     "options": {
       "0": "Sichtbar",
-      "1": "Versteckt"
+      "1": "Ausgeblendet"
     }
   },
   "gm_nobomb": {
-    "name": "Bombe legen",
+    "name": "Bombenlegen",
     "options": {
       "0": "Erlaubt",
       "1": "Aus"
@@ -1317,7 +1317,7 @@
     }
   },
   "gm_infammo": {
-    "name": "Unendlich Munition",
+    "name": "Unendliche Munition",
     "options": {
       "0": "Aus",
       "1": "An"
@@ -1363,7 +1363,7 @@
     }
   },
   "mp_infinite_grenades": {
-    "name": "Unendlich Granaten",
+    "name": "Unendliche Granaten",
     "options": {
       "0": "Aus",
       "1": "An"
@@ -1391,7 +1391,7 @@
     }
   },
   "gm_infmoney": {
-    "name": "Unendlich Geld",
+    "name": "Unendliches Geld",
     "options": {
       "0": "Aus",
       "1": "An"

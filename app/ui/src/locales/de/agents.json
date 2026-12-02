@@ -8,7 +8,7 @@
     "title": "Änderungen erlauben"
   },
   "clear": "Leeren",
-  "clearing": "Leert…",
+  "clearing": "Wird geleert…",
   "connect": {
     "note": "Aus, solange du es nicht einschaltest. Agenten können nur schauen, bis du auch Änderungen erlaubst.",
     "title": "KI-Agenten verbinden lassen"
@@ -22,7 +22,7 @@
   "intro": "Lass Coding-Agenten wie Claude Code die Tools (Beta) von Loner-Strike nutzen: Maps lesen, sie auf Bot-Tauglichkeit prüfen, im Map-Editor bauen, Navs reparieren, deine Server betreiben. Nur Programme auf diesem Computer mit dem Token können sich verbinden.",
   "limits": {
     "secrets": "Passwörter, Tokens und Schlüssel werden Agenten nie gezeigt.",
-    "text": "Agenten können, was du in der App kannst, nach denselben Regeln der Seiten. Du wirst hier zuerst gefragt, bevor etwas gelöscht, entfernt, gekickt oder gebannt wird, ein Server mit Spielern gestoppt wird, dein Spiel geschlossen wird oder etwas öffentlich oder online geht. Das hier bleibt allein deins:",
+    "text": "Agenten können alles, was du in der App kannst, nach denselben Regeln wie auf den Seiten. Du wirst hier zuerst gefragt, bevor etwas gelöscht, entfernt, gekickt oder gebannt wird, ein Server mit Spielern gestoppt wird, dein Spiel geschlossen wird oder etwas öffentlich oder online geht. Das bleibt allein dir vorbehalten:",
     "title": "Was Agenten nicht können"
   },
   "loadFailed": "Diese Einstellung konnte nicht geladen werden.",
@@ -30,14 +30,14 @@
     "note": "Seit dem Start von Loner-Strike, neueste zuerst.",
     "title": "Was Agenten getan haben"
   },
-  "making": "Erstellt…",
+  "making": "Wird erstellt…",
   "notAllowed": "Nicht erlaubt",
   "nothingYet": "Noch nichts.",
   "saving": "Einstellung wird gespeichert…",
   "setup": {
     "agent": "Dein Agent",
     "http": "Für Agenten, die keine Programme starten können, oder wenn du HTTP bevorzugst. Adresse und Token stehen im Setup: Behalte unten denselben Token über Neustarts hinweg, oder kopiere ihn nach jedem Neustart erneut.",
-    "movingPort": "Wechsle auf den neuen Port…",
+    "movingPort": "Wechselt auf den neuen Port…",
     "note": "Einmal einrichten. Das übliche Setup startet die Bridge von Loner-Strike, die die App selbst findet, also funktioniert es auch nach Neustarts.",
     "port": "Port für KI-Agenten",
     "portRange": "Wähle einen Port von 1024 bis 65535.",
@@ -54,7 +54,7 @@
     "portLabel": "Port",
     "tokenLabel": "Token:",
     "hide": "Verbergen",
-    "show": "Zeigen"
+    "show": "Anzeigen"
   },
   "turningOff": "KI-Agenten werden ausgeschaltet…",
   "turningOn": "KI-Agenten werden eingeschaltet…",

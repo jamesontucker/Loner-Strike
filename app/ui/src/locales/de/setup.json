@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Spiel Counter-Strike wie 2004,<br/>allein oder mit den Freunden, die du nicht hast.",
-    "intro": "Setup fügt Bots hinzu, die wie Menschen spielen, 22 klassische Community-Modi, Last Stand und Battle Royale. Diese App baut außerdem Maps und Spielmodi. Alles, was sie ändert, wird gesichert und lässt sich wieder entfernen.",
+    "intro": "Das Setup bringt Bots, die wie Menschen spielen, 22 klassische Community-Modi, Last Stand und Battle Royale. Mit der App baust du außerdem eigene Maps und Spielmodi. Alles, was sie ändert, wird gesichert und lässt sich wieder entfernen.",
     "closeGame": "Schließ Counter-Strike, bevor du anfängst.",
     "start": "Einrichten",
     "close": "Schließen",
@@ -48,7 +48,7 @@
     "basicsNote": "Die Grundlagen sind immer dabei: {{basics}}. Du kannst später alles unter Mods hinzufügen oder entfernen.",
     "selected": "<b>{{count}}</b> von {{total}} ausgewählt",
     "selectAll": "Alle auswählen",
-    "clear": "Leeren",
+    "clear": "Auswahl aufheben",
     "addon": "Add-on",
     "mode": "Spielmodus"
   },
@@ -79,7 +79,7 @@
     "tryAgain": "Erneut versuchen",
     "close": "Schließen",
     "stopped": "Setup angehalten",
-    "installing": "Installiert",
+    "installing": "Wird installiert",
     "keepOpen": "Lass Loner-Strike offen und Counter-Strike geschlossen, bis das fertig ist.",
     "progressTitle": "Loner-Strike wird installiert…",
     "gettingReady": "Wird vorbereitet…",
@@ -99,7 +99,7 @@
     "phone": "Steuer alles von hier oder vom Handy (siehe Am Handy nutzen in den Einstellungen).",
     "gamesKey": "Spiele",
     "games": "Zwei Spiele: Wechsle oben mit den Buttons CS 1.6 und CZ zwischen ihnen.",
-    "failedCompiles": "Diese ließen sich nicht kompilieren und laden deshalb nicht: {{list}}. Starte das komplette Setup in den Einstellungen erneut, um es nochmal zu versuchen. Klappt es weiterhin nicht, nutze Diagnose kopieren unter Einstellungen, Hilfe.",
+    "failedCompiles": "Diese ließen sich nicht kompilieren und laden deshalb nicht: {{list}}. Starte das komplette Setup in den Einstellungen erneut, um es nochmal zu versuchen. Klappt es weiterhin nicht, nutze „Diagnose kopieren“ unter Einstellungen, Hilfe.",
     "start": "Losspielen",
     "opening": "Öffnet…",
     "links": "Finde Mitspieler auf <discord>unserem Discord</discord> und Neuigkeiten auf <site>lonerstrike.com</site>."
@@ -110,10 +110,10 @@
     "done": "Fertig.",
     "replacing": "Server-Code wird ersetzt…",
     "label": "{{game}}: Server-Code",
-    "title": "{{game}}: Die Bots haben nicht das Gehirn von Loner-Strike.",
-    "text": "Dieses Spiel hatte schon ein anderes ReGameDLL (den Server-Code), also hat das Setup es behalten. Die Bots spielen auf die alte Art, bis es durch das von Loner-Strike ersetzt wird. Das aktuelle wird vorher gesichert.",
-    "use": "Loner-Strikes nutzen",
-    "busy": "Ersetzt…"
+    "title": "{{game}}: Die Bots bekommen nicht das Bot-Brain von Loner-Strike.",
+    "text": "Dieses Spiel hatte schon eine andere ReGameDLL (den Server-Code), also hat das Setup sie behalten. Die Bots spielen auf die alte Art, bis sie durch die von Loner-Strike ersetzt wird. Die aktuelle wird vorher gesichert.",
+    "use": "Das von Loner-Strike nutzen",
+    "busy": "Wird ersetzt…"
   },
   "nav": {
     "back": "Zurück",
@@ -123,7 +123,7 @@
   "noGame": {
     "pickerFailed": "Die Ordnerauswahl konnte nicht geöffnet werden.",
     "unreachable": "Die App ist nicht erreichbar.",
-    "found": "Gefunden. Suche erneut…",
+    "found": "Gefunden. Sucht erneut…",
     "title": "Kein Spiel gefunden",
     "nativeMac": "Du hast die Mac-Version von Half-Life, auf der keine Mods laufen. Installiere die Windows-Version von Steam in CrossOver, installiere dort Counter-Strike 1.6 oder Condition Zero und klick dann auf Erneut suchen (<how>so geht's</how>). Mit Parallels nutzt du die Windows-Version von Loner-Strike in Windows.",
     "needsMac": "Loner-Strike braucht Counter-Strike 1.6 oder Condition Zero von Steam, installiert über Steam in CrossOver (oder mit Parallels die Windows-Version von Loner-Strike in Windows). Installiere eins und klick dann auf Erneut suchen (<how>so geht's</how>).",
@@ -131,7 +131,7 @@
     "lookAgain": "Erneut suchen",
     "looking": "Sucht…",
     "choose": "Spielordner auswählen",
-    "choosing": "Wählt…",
+    "choosing": "Auswahl…",
     "continue": "Trotzdem weiter",
     "hintMac": "Du hast es schon in CrossOver, in einer Bottle oder einem Ordner, den Loner-Strike nicht gefunden hat? Wähle diesen Half-Life-Ordner: den mit cstrike oder czero darin.",
     "hint": "An einem ungewöhnlichen Ort installiert, etwa in einer anderen Steam-Bibliothek oder auf einem anderen Laufwerk? Wähle den Half-Life-Ordner: den mit cstrike oder czero darin."

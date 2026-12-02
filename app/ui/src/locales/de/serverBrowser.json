@@ -6,15 +6,15 @@
     "d": "vor {{count}} T."
   },
   "serverBrowser": {
-    "lookingForGamesOnYour": "Suche Spiele in deinem Netzwerk…",
-    "askingTheServers": "Frage die Server ab…",
-    "joining": "Joine {{server}}",
+    "lookingForGamesOnYour": "Sucht Spiele in deinem Netzwerk…",
+    "askingTheServers": "Server werden abgefragt…",
+    "joining": "Verbindung zu {{server}}",
     "addedToFavorites": "Zu Favoriten hinzugefügt",
     "removedFromFavorites": "Aus Favoriten entfernt",
-    "addingToFavorites": "Füge zu Favoriten hinzu…",
-    "removingFromFavorites": "Entferne aus Favoriten…",
+    "addingToFavorites": "Wird zu Favoriten hinzugefügt…",
+    "removingFromFavorites": "Wird aus Favoriten entfernt…",
     "findServers": "Server suchen",
-    "findServersIsOnThe": "Server suchen gibt es auf dem Computer, wo das Spiel ist.",
+    "findServersIsOnThe": "„Server suchen“ gibt es nur am Computer, auf dem das Spiel läuft.",
     "serversOtherLonerStrikePlayers": "Server, die andere Loner-Strike-Spieler teilen, deine Favoriten und die, auf denen du gespielt hast, sowie Spiele in deinem eigenen Netzwerk. Doppelklick auf einen Server zum Joinen.",
     "serverLists": "Serverlisten",
     "password": "Passwort",
@@ -25,9 +25,9 @@
     "noReply": "Keine Antwort",
     "hideFilters": "Filter ausblenden",
     "changeFilters": "Filter ändern",
-    "lookingOnYourNetwork": "Suche in deinem Netzwerk…",
+    "lookingOnYourNetwork": "Sucht in deinem Netzwerk…",
     "removeFromFavorites": "Aus Favoriten entfernen",
-    "saving": "Speichern…",
+    "saving": "Speichert…",
     "serverInfo": "Server-Info",
     "refreshAll": "Alle aktualisieren",
     "join": "Joinen",
@@ -39,7 +39,7 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{count}} Person von {{slots}} Slots",
     "peopleOfSlots_other": "{{count}} Leute von {{slots}} Slots",
-    "joiningBusy": "Joine {{server}}…"
+    "joiningBusy": "Verbindung zu {{server}}…"
   },
   "filterBar": {
     "game": "Spiel",
@@ -55,7 +55,7 @@
   },
   "serverInfo": {
     "couldntReachTheApp": "Die App ist nicht erreichbar.",
-    "askingTheServer": "Frage den Server ab…",
+    "askingTheServer": "Server wird abgefragt…",
     "serverInfo": "Server-Info: {{server}}",
     "address": "Adresse",
     "game": "Spiel",
@@ -73,9 +73,9 @@
     "nobodysOnRightNow": "Gerade ist niemand drauf.",
     "password": "Passwort",
     "join": "Joinen",
-    "joining": "Joint…",
+    "joining": "Verbindet…",
     "refresh": "Aktualisieren",
-    "refreshing": "Aktualisiert…",
+    "refreshing": "Wird aktualisiert…",
     "close": "Schließen"
   },
   "addServer": {

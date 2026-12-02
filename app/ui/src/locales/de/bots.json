@@ -27,7 +27,7 @@
   "kicking": "Kickt…",
   "kickAsk": "Alle Bots kicken? Sie bleiben weg, bis du neue hinzufügst.",
   "kickingAll": "Alle Bots werden gekickt…",
-  "killInfo": "Alle töten tötet nur die Bots, und nächste Runde sind sie wieder da. Alle kicken wirft alle Bots raus, bis du neue hinzufügst.",
+  "killInfo": "„Alle töten“ tötet nur die Bots, nächste Runde sind sie wieder da. „Alle kicken“ wirft alle Bots raus, bis du neue hinzufügst.",
   "resetTitle": "Bot- und Fun-Einstellungen zurücksetzen",
   "resetNote": "Jede Bot- und Fun-Einstellung, die alle Modi teilen, geht auf Standard zurück. Die Bot-Anzahl bleibt.",
   "personality": {
@@ -59,14 +59,14 @@
     "loadFailed": "Smarter Chat konnte nicht geladen werden. Versuch es gleich nochmal.",
     "loading": "Lädt…",
     "unsupported": "Smarter Chat läuft auf dieser Art von Computer noch nicht.",
-    "lostDownload": "Download nicht mehr nachverfolgbar. Schau in einer Minute wieder vorbei.",
+    "lostDownload": "Der Download lässt sich nicht mehr verfolgen. Schau in einer Minute nochmal nach.",
     "downloaded": "{{name}} heruntergeladen",
     "downloading": "{{name}} wird heruntergeladen…",
     "removeAsk": "{{name}} entfernen? Das gibt {{size}} frei. Du kannst es später wieder herunterladen.",
     "remove": "Entfernen",
     "removed": "{{name}} entfernt",
     "removing": "{{name}} wird entfernt…",
-    "removingShort": "Entfernt…",
+    "removingShort": "Wird entfernt…",
     "use": "Smarter Chat nutzen",
     "useNote": "Bots nutzen das Modell unten, wenn du ein Spiel hostest.",
     "downloadFirst": "Lade zuerst ein Modell herunter.",
@@ -74,7 +74,7 @@
     "turningOff": "Smarter Chat wird ausgeschaltet…",
     "tryIt": "Ausprobieren",
     "models": "Modelle",
-    "switching": "Wechsle zu {{name}}…",
+    "switching": "Wechselt zu {{name}}…",
     "inUse": "Aktiv",
     "modelPage": "Modellseite",
     "download": "Herunterladen",
@@ -101,5 +101,5 @@
   "learningSent": "Bots lernen {{map}}. Das Spiel hängt vielleicht kurz, dann startet die Map neu.",
   "learningBatch_one": "Bots lernen {{map}}… noch {{count}} Map.",
   "learningBatch_other": "Bots lernen {{map}}… noch {{count}} Maps.",
-  "saving": "Speichern…"
+  "saving": "Speichert…"
 }
