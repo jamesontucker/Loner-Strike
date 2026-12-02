@@ -86,6 +86,17 @@ stock ls_utf8_trim(s[])
 		s[i] = 0
 }
 
+/* A key's text for a player (or LANG_SERVER), unformatted: for a word or name passed as a %s
+ * value (several in one call are fine: each call returns its own copy).
+ *   client_print(id, print_center, "%s: %s", ls_t(id, "CP_PERK_TOUGH"), why) */
+stock ls_t(id, const key[])
+{
+	new out[192];
+	if (!ls_lookup(out, charsmax(out), key, id))
+		copy(out, charsmax(out), key);
+	return out;
+}
+
 /* A key's text for a player (or LANG_SERVER), formatted with the arguments after it.
  * For the times a plugin builds its own string first (prefixes, server echoes).
  * AMX Mod X 1.10 itself falls back from the player's language to the server's
