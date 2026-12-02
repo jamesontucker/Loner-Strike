@@ -114,32 +114,38 @@ match it.
 
 ## Converted / left
 
-Converted: gamemodes.sma: every menu (titles, items, back/next/close), chat notices (gm_print),
-HUD lines (round summary, nav batch, bots learning), the reload notes, setting names and value
-labels. Left English on purpose: server console, logs, the app's event text (server language),
-cvar values.
+Helpers (ls_lang.inc): `ls_tell(id, color, tagkey, key, ...)` a tagged chat line, each player in
+their language (id 0: everyone); `#KEY#` inside a value is translated per player (`ls_expand`),
+for words passed around as values (a reason, an order, a direction); gm_components' toasts expand
+`#KEY#` too, so a mode can pass `"#MY_KEY#"` to `ls_toast`. Menus shown to several players are
+made per player (scrim's side vote, extras' vote kick/ban).
 
-Still from data, not the dictionary: mode names and descriptions (modes.ini), add-on names and
-descriptions (addons), preset names (presets.ini), help.txt (MOTD). These need per-language
-copies of those files (or name keys in the dictionary) later.
+The dictionary has no comment syntax: AMX Mod X 1.10 logs "Invalid multi-lingual line" for every
+`;`, `//` or `#` line (checked on the bench), so the files are only `[xx]` and `KEY = text`. Notes
+for translators live here: `RC_PLACE` is how a race place is written (`%d.` and the like); `-`
+keeps English 1st, 2nd, 3rd. Empty values count as missing.
 
-Other plugins of ours, not converted yet (rough count of player-facing calls):
+Converted (1,120 keys in loner_en.txt), all compiled with AMX Mod X 1.10.0.5487:
+- gamemodes.sma (GM_, GMS_): menus, chat notices, HUD, setting names and labels.
+- gm_community (GC_), gm_deathmatch (DM_), gm_race (RC_), gm_scrim (SC_), gm_vip (VP_),
+  gm_jail (JB_), gm_extras (EX_), gm_ze (ZE_), gm_botchat's own notices (BC_): all player text.
+- gm_pubserver (PB_): chat, nominations, replies. Left: the three map/mode vote menus are one
+  menu shown to everyone (vote counting by menu id): need a menu per player like extras' vote;
+  the /welcome MOTD page (HTML) is English.
+- gm_laststand (LST_): chat, toasts, the wave line of the HUD, grenade prints. Left: the right
+  HUD block (team list "DOWN/out", gates), the shop's items and reasons (they're component
+  config strings), the shopkeeper's greetings.
+- gm_battleroyale (BR_): toasts, chat, end screen, supply drop directions. Left: the phase text in
+  the match HUD (`ls_match_hud_text` is one text for everyone) and the kill feed (`ls_feed`).
+- gm_components (CP_): its menus, center prints, HUD hints (hud_add) and toasts. Left (about 60
+  strings): texts built once for everyone (point taken, zone warnings, extraction, meetings, the
+  BR match HUD and kill feed, squad lobby), the gear panel, perk names and descriptions, shop
+  reasons, healing item names. They need the same per-player treatment (build the text inside a
+  per-player loop, or pass `#KEY#`).
 
-| Plugin | Calls |
-|---|---|
-| gm_components.sma | ~90 (Studio components' messages: shared with generated plugins, do with the Studio) |
-| gm_pubserver.sma | ~60 |
-| gm_extras.sma | ~45 |
-| gm_vip.sma | ~35 |
-| gm_jail.sma | ~20 |
-| gm_community.sma | ~17 |
-| gm_laststand.sma | ~17 |
-| gm_battleroyale.sma | ~7 |
-| gm_deathmatch.sma | ~7 |
-| gm_botchat.sma | ~6 (its own notices; bot lines are below) |
-| gm_race.sma | ~5 |
-| gm_scrim.sma | ~4 |
-| gm_atmosphere.sma | ~1 (and its adverts file) |
+Not ours to translate: gm_atmosphere's adverts (the host's own text in a config file), the
+admin-written welcome/advert templates in gm_extras, mode/add-on/preset names from configs,
+help.txt. Bot hints, logs, the server console and the app's events stay English.
 
 Third-party mods (Zombie Plague, GunGame, WC3, Superhero...) ship their own dictionaries; leave them.
 

@@ -1,7 +1,3 @@
-; Loner-Strike's in-game text, US English (the source language).
-; One file per language: loner_<code>.txt with a [<code>] section, UTF-8 (docs/TRANSLATING.md).
-; Keep %s / %d and their order, \y \r \d \w (menu colors) and ^n (new line). ; starts a comment.
-
 [en]
 GM_LEARN_TIMER_PAUSED = Map timer paused while the bots learn this map.
 GM_LEARN_DONE = Bots finished learning the map. Map timer restarted: %d minutes.
@@ -255,7 +251,6 @@ GM_NOTE_ROTATION = The mode rotation picked %s
 GM_NOTE_VOTED = Players voted for %s
 GM_NOTE_PLAIN = %s.
 
-; Settings in the Game Mode Menu: GMS_<cvar> is the name, GMS_<cvar>_V the values' labels (| between)
 GMS_BOT_QUOTA = Bot count
 GMS_GM_MAPPRESETS = Map presets
 GMS_GM_MAPPRESETS_V = Off|On
@@ -618,7 +613,6 @@ GMS_GM_AUTORESPAWN_V = Off|On
 GMS_GM_INFMONEY = Unlimited money
 GMS_GM_INFMONEY_V = Off|On
 
-; gm_community.sma (GC_): mutes, the word filter, /report
 GC_TAG = Server
 GC_TALK_AGAIN = You can talk again.
 GC_MUTED_CHAT = You're muted from chat.
@@ -642,7 +636,6 @@ GC_REPORT_SENT = Thanks. Your report about ^3%s^1 was sent to the server's admin
 GC_REPORT_TAG = Report
 GC_REPORT_ADMIN = %s reported ^3%s^1: %s
 
-; gm_deathmatch.sma (DM_): the gun menus (gun names stay as they are)
 DM_TAG = Deathmatch
 DM_MENU_ON_RESPAWN = The gun menu opens when you respawn.
 DM_CHOOSE_GUN = \yChoose your gun
@@ -653,7 +646,6 @@ DM_MENU_NEXT = Next page
 DM_MENU_CLOSE = Close
 DM_CHOOSE_PISTOL = \yChoose your pistol
 
-; gm_race.sma (RC_). RC_PLACE: how a place is written, "%d." or the like; "-" keeps English 1st, 2nd, 3rd
 RC_TAG = Race
 RC_LAP_OF = Lap %d of %d
 RC_FINISHED = %s finished %s (%s)
@@ -666,7 +658,6 @@ RC_NO_COURSE = No course on this map yet.
 RC_STAND_DONE = %d. %s - finished (%s)
 RC_STAND = %d. %s - lap %d, checkpoint %d/%d
 
-; gm_scrim.sma (SC_): the match (ready-up, knife round, pauses, scores)
 SC_TAG = Match
 SC_HOST = The host
 SC_THE_CTS = The CTs
@@ -736,7 +727,6 @@ SC_STAY_T = Stay T
 SC_SWITCH_T = Switch to T
 SC_SWITCH_CT = Switch to CT
 
-; gm_vip.sma (VP_): VIP perks, supporters, /vip
 VP_TAG = Server
 VP_NOCLIP_WAS_SWITCHED_OFF = Noclip was switched off by the host.
 VP_GOD_MODE_WAS_SWITCHED = God mode was switched off by the host.
@@ -771,7 +761,6 @@ VP_YOU_RE_A_VIP = You're a VIP. Thanks for the support!
 VP_YOU_SUPPORT_LONER_STRIKE = You support Loner-Strike: thank you!
 VP_SAY_DONATE_TO_SUPPORT = Say ^3/donate^1 to support the server.
 
-; gm_vip.sma (VP_): ability names and the /vip lists
 VP_AB_GEAR = Spawn gear
 VP_AB_HOOK = The grappling hook
 VP_AB_JUMP = Double jump
@@ -791,7 +780,6 @@ VP_MINE_TP = /save and /tp
 VP_MINE_HOOK = the hook (bind a key to +hook)
 VP_SLOT_KEPT = That slot is kept for supporters.
 
-; gm_jail.sma (JB_): Jailbreak (orders, rebels, last requests, the warden menu)
 JB_TAG = Jailbreak
 JB_DUEL_KNIFE = Knife
 JB_DUEL_DEAGLE = Deagle
@@ -861,7 +849,6 @@ JB_HUD_OPEN = %s  |  Warden: %s^nOrder: %s^nCells: open
 JB_HUD_SHUT = %s  |  Warden: %s^nOrder: %s^nCells: shut
 JB_HUD_REBELS = Rebels: %s
 
-; gm_extras.sma (EX_): server extras (AFK, ping, vote kick/ban, /link, restarts)
 EX_LONER_STRIKE_THIS_SERVER = ^4[Loner-Strike]^1 This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at ^4lonerstrike.com
 EX_LONER_STRIKE_LINKING_NEEDS = ^4[Loner-Strike]^1 Linking needs a Steam account the server can see (yours shows as %s).
 EX_LONER_STRIKE_WAIT_A = ^4[Loner-Strike]^1 Wait a few seconds before asking again.
@@ -894,7 +881,6 @@ EX_THE_VOTE_PASSED_OF = The vote passed (%d of %d). ^3%s^1 is banned for %d minu
 EX_THE_VOTE_PASSED_BUT = The vote passed, but ^3%s^1 left already.
 EX_THE_VOTE_PASSED_OF_2 = The vote passed (%d of %d). ^3%s^1 was kicked.
 
-; gm_extras.sma (EX_), more: votes, kick reasons, restart warnings
 EX_VOTE_BAN_TITLE = \yBan %s for %d minutes?
 EX_VOTE_KICK_TITLE = \yKick %s?
 EX_YES = Yes
@@ -915,12 +901,10 @@ EX_RESTART_NOW = The server is restarting now. Rejoin in a minute.
 EX_RESTART_1 = The server restarts in 1 minute.
 EX_RESTART_IN = The server restarts in %d minutes.
 
-; gm_extras.sma (EX_), the vote menu and the link code in the console
 EX_VOTE_BAN_WHO = \yVote to ban who?
 EX_VOTE_KICK_WHO = \yVote to kick who?
 EX_LINK_CONSOLE = ^n[Loner-Strike] Your link code is %s^n[Loner-Strike] In the Loner-Strike Discord type:  /link %s^n[Loner-Strike] (It works for 10 minutes.)^n
 
-; gm_pubserver.sma (PB_): rock the vote, map and mode votes, nominations
 PB_TAG = Server
 PB_MODE_VOTING_IS_TURNED = Mode voting is turned off.
 PB_ROCK_THE_VOTE_IS = Rock the vote is turned off.
@@ -959,7 +943,6 @@ PB_THERE_S_NO_MAP = There's no map to play %s on, so nothing changes.
 PB_SWITCHING_TO_ON_IN = Switching to ^4%s^1 on ^4%s^1 in 5 seconds.
 PB_AN_ADMIN_STARTED_A = An admin started a mode vote.
 
-; gm_pubserver.sma (PB_), more
 PB_RTV_MODE_VOTE = %s^1 rocked the vote. Starting a mode vote...
 PB_RTV_MAP_VOTE = %s^1 rocked the vote. Starting a map vote...
 PB_RTV_WANTS_MODE = %s^1 wants a different mode or map (%d of %d). Say ^4%s^1 to agree.
@@ -977,12 +960,10 @@ PB_REPLY_MATCH = Not during a match.
 PB_REPLY_RUNNING = A vote is already running.
 PB_REPLY_CHANGING = The map is about to change.
 
-; gm_botchat.sma (BC_): its notices (not what bots say: botchat*.ini)
 BC_LEARNING = * The bots are learning this map, so they may wander for a few minutes.
 BC_KICKVOTE_PASSED = Vote to kick %s: passed (%d of %d voted yes)
 BC_KICKVOTE_FAILED = Vote to kick %s: failed (%d of %d voted yes)
 
-; gm_laststand.sma (LST_): Last Stand (LS_TAG is the shared [Server] tag)
 LS_TAG = Server
 LST_LAST_STAND_HOLD_THE = Last Stand: hold the base! First wave in %d seconds
 LST_OVERRUN_FALL_BACK_TO = Overrun! Fall back to the middle!
@@ -1037,7 +1018,6 @@ LST_HUD_DOWN = DOWN - %d s to be revived
 LST_HUD_ARMORY = Armory  -  B: weapons   USE at the counter: supplies
 LST_HUD_WAITING = Last Stand starts when a player joins the Counter-Terrorists
 
-; gm_battleroyale.sma (BR_): Battle Royale
 BR_BATTLE_ROYALE_LOOT_UP = Battle Royale: loot up! Fighting starts in %d seconds
 BR_FIGHT_LEFT = Fight! %d left
 BR_A_NEW_BOT_JOINS = A new bot joins from the next game.
@@ -1058,10 +1038,8 @@ BR_DIR_BEHIND = behind you
 BR_DIR_LEFT = to your left
 BR_DIR_RIGHT = to your right
 
-; gm_ze.sma (ZE_): Zombie Escape
 ZE_INFECTION_IN = The infection starts in %d
 
-; gm_components.sma (CP_): the components' own words (menus, center prints, the gear panel)
 CP_POINT_CONTESTED = Point%s contested!
 CP_POINT_IS_LOCKED_FOR = Point%s is locked for %d s
 CP_TAKING_POINT = Taking point%s: %d%%
@@ -1144,7 +1122,6 @@ CP_YOUR_TURRET_RAN_OUT = Your turret ran out
 CP_PRESS_E_TO_TALK = Press E to talk to %s
 CP_WALK_AWAY = Walk away
 
-; gm_components.sma (CP_), more
 CP_YOU_RE_NEXT_SPAWN = You're %s from your next spawn.
 CP_MK_UPGRADED = %s Mk %s!
 CP_MK_SUPER = %s - %s (Mk II, %d rounds)!
@@ -1157,7 +1134,6 @@ CP_TURRET_OUT_N = You have %d turrets out already
 CP_CREATURE_LEFT_1 = %d creature left - the nearest %d m %s
 CP_CREATURE_LEFT_N = %d creatures left - the nearest %d m %s
 
-; gm_components.sma (CP_): toasts (#KEY# texts in toasts are translated per player)
 CP_ZONE_CLOSING_NOW = The zone is closing!
 CP_SUPPLY_DROP = Supply drop incoming!
 CP_NOBODY_VOTED_OUT = Nobody was voted out
