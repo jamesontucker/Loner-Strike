@@ -368,3 +368,44 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | map hints (bots) | підказки мапи | |
 | mode kit / marker | набір режиму / маркер | |
 | units | юніти, short "юн." | u/s stays |
+
+### Tools, Game Mode Studio (`tools`, `toolsCommon`, `studio`, `panels`, `viewer`)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Tool names | Редактор мап, Game Mode Studio, Creature Studio, Plugin Studio, Лікар мап, Симулятор мап, Nav-фіксер, Колаути, Конструктор радара, Приціл і конфіг, Особистості ботів, Конструктор спреїв, Переглядач мап, Реплей, Демо, Текстури й моделі, Спільнота | `tools:registry.*.label`; studios stay English |
+| Tools groups | Створення, Інструменти для мап, Під себе, Перегляд і аналіз, Поділитися | |
+| On the computer only | Лише на комп'ютері | badge |
+| recording (Replay) / bot thoughts / trace | запис / думки ботів / трасування | |
+| History & restore / version | Історія й відновлення / версія | |
+| Loner-Strike's default | стандартне Loner-Strike | "Reset to…" = Скинути до стандартного Loner-Strike |
+| focus mode | режим фокусу | button: Фокус |
+| spot / Go to / bookmark | місце / Перейти / закладка | |
+| frame (sprite) / frame (camera verb) | кадр / показати | "Frame everything" = Показати все |
+| hint kinds | Кемп-позиція, Снайперська позиція, Точка утримання, Кнопка, Стрибок, Присід, Зона уникнення, Бажаний маршрут | |
+| Mod (Cmd/Ctrl), click, drag | Mod, клік, тягни / перетягнути | "B + click" = B + клік |
+| node / pin / wire / flow | вузол / пін / зв'язок / потік | |
+| event / Custom Event / Event Graph | подія / власна подія / Event Graph | node names (Custom Event, Call, Get, Set) stay English |
+| Function / Pure Function / Macro | функція / чиста функція / макрос | |
+| variable / local variable | змінна / локальна змінна | |
+| struct / enum / array / map (collection) | структура / перелік / масив / словник | |
+| data table / Timeline / track / key (keyframe) | таблиця даних / Timeline / доріжка / ключ | Tick, Loop, Use Last Keyframe, Ease In/Out stay |
+| snippet / library / My library / Starter library | фрагмент / бібліотека / Моя бібліотека / Стартова бібліотека | |
+| reroute point / comment / breakpoint | точка перенаправлення / коментар / точка зупинки | |
+| canvas / minimap | полотно / мінімапа | |
+| Promote to (Local) Variable | Перетворити на (локальну) змінну | |
+| Collapse to Function / Macro | Згорнути у функцію / в макрос | |
+| Context Sensitive | Залежно від контексту | |
+| casting | каст | |
+| Quick check / Full check | Швидка перевірка / Повна перевірка | |
+| Compile / Test run / Playtest / Install | Компілювати / Тестовий запуск (button: Тест) / Плейтест / Встановити | |
+| debugger / debugging | налагоджувач / налагодження | |
+| Make it mine | Зробити своїм | |
+| My mode (panel) / Details (panel) | Мій режим / Деталі | |
+| game setting (host-changeable) | параметр гри / параметр | |
+| map marker / map kit / map advice | маркер мапи / набір режиму для мап / поради для мап | |
+| map maker | мапмейкер | |
+| bone / attachment (model) | кістка / точка кріплення | |
+| Layers (viewer) / heat map / island | Шари / теплова мапа / острів | |
+| cover / wallbangs / corners / angles they watch | укриття / прострели / кути / кути, які пасуть | |
+| hp | HP | |
