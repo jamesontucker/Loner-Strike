@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { SectionHead } from "../ui";
 
 // What people can say to the bots (gm_botchat), its own section on the Bots page. Kept in
@@ -17,13 +18,13 @@ export function BotCommands() {
     <section className="bot-commands">
       <SectionHead
         docs="talking-to-bots"
-        title="What you can tell the bots"
-        note="Any wording close to these works, in team chat, with Bots answer you on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers."
+        title={tr("misc:botCommands.title")}
+        note={tr("misc:botCommands.note")}
       />
       <dl>
         {GROUPS.map(([group, lines]) => (
           <div key={group}>
-            <dt>{group}</dt>
+            <dt>{tr(`misc:botCommands.group.${group}`)}</dt>
             <dd>{lines.join(", ")}</dd>
           </div>
         ))}

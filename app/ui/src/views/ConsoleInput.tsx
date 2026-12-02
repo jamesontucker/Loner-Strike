@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { postJson } from "../api";
 
@@ -209,7 +210,7 @@ export function ConsoleInput({ serverId, running, value, onChange }: { serverId:
       <input
         ref={input}
         className="search grow"
-        placeholder="A server command, like status or changelevel de_inferno"
+        placeholder={tr("misc:console.placeholder")}
         value={value}
         onChange={(e) => change(e.target.value)}
         onKeyDown={key}
@@ -224,7 +225,7 @@ export function ConsoleInput({ serverId, running, value, onChange }: { serverId:
         autoComplete="off"
         autoCapitalize="off"
         role="combobox"
-        aria-label="Server command"
+        aria-label={tr("misc:console.label")}
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
@@ -232,7 +233,7 @@ export function ConsoleInput({ serverId, running, value, onChange }: { serverId:
         aria-describedby={focusItem ? `${listId}-hint` : undefined}
       />
       {open && (
-        <div className="console-suggest" id={listId} role="listbox" aria-label="Suggestions" ref={list}>
+        <div className="console-suggest" id={listId} role="listbox" aria-label={tr("misc:console.suggestions")} ref={list}>
           {shown.map((h, i) => (
             <button
               key={h.n}
@@ -248,7 +249,7 @@ export function ConsoleInput({ serverId, running, value, onChange }: { serverId:
             >
               <span className="cs-name">{h.n}</span>
               <span className="cs-what">{h.a ?? ""}{h.a && h.d ? "  " : ""}{h.d ? <span className="muted">{h.d}</span> : null}</span>
-              <span className="cs-from">{h.s ? h.s.replace(/\.amxx$/, "") : h.k === "cvar" ? "setting" : ""}</span>
+              <span className="cs-from">{h.s ? h.s.replace(/\.amxx$/, "") : h.k === "cvar" ? tr("misc:console.setting") : ""}</span>
             </button>
           ))}
         </div>

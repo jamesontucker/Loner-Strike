@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 // P5: a small link from a page or panel to its section of the docs (lonerstrike.com/docs#<id>),
 // the same everywhere: "Docs" with an external-link icon opens it in the browser.
 
@@ -49,7 +50,7 @@ const BookIcon = () => (
 /** "Reference": the same button as Docs, to a tool's page of the generated reference. */
 export function ReferenceLink({ page, what }: { page: string; what: string }) {
   return (
-    <a className="btn small docs-link" href={`https://lonerstrike.com/reference/${page}`} target="_blank" rel="noreferrer" title={`Open the reference: ${what}, in your browser`}>
+    <a className="btn small docs-link" href={`https://lonerstrike.com/reference/${page}`} target="_blank" rel="noreferrer" title={tr("misc:docs.reference", { what })}>
       <BookIcon />
       Reference
     </a>
@@ -58,7 +59,7 @@ export function ReferenceLink({ page, what }: { page: string; what: string }) {
 
 export function DocsLink({ to, what, small = true }: { to: string; what: string; small?: boolean }) {
   return (
-    <a className={`btn${small ? " small" : ""} docs-link`} href={`${DOCS_URL}#${encodeURIComponent(to)}`} target="_blank" rel="noreferrer" title={`Open the docs about ${what} in your browser`}>
+    <a className={`btn${small ? " small" : ""} docs-link`} href={`${DOCS_URL}#${encodeURIComponent(to)}`} target="_blank" rel="noreferrer" title={tr("misc:docs.docs", { what })}>
       <ExternalIcon />
       Docs
     </a>

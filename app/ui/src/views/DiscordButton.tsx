@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 // "Join the Loner-Strike Discord": the permanent invite (the same one Settings, setup and the
 // macOS Help menu use), opened in the system browser like the app's other external links.
 // Shown on Find servers and Tools > Community.
@@ -18,9 +19,9 @@ function Glyph({ size = 18 }: { size?: number }) {
 /** A button-sized link; `note` adds a short line beside it (the card form). */
 export function DiscordButton({ note }: { note?: string }) {
   const link = (
-    <a className="btn discord-btn" href={DISCORD_URL} target="_blank" rel="noreferrer" title="Opens the Loner-Strike Discord in your browser" style={{ display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", textDecoration: "none" }}>
+    <a className="btn discord-btn" href={DISCORD_URL} target="_blank" rel="noreferrer" title={tr("misc:discord.title")} style={{ display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", textDecoration: "none" }}>
       <Glyph />
-      Join the Loner-Strike Discord
+      {tr("misc:discord.join")}
     </a>
   );
   if (!note) return link;

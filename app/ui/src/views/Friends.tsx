@@ -427,7 +427,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
               <div className="address">{address}</div>
               {full && st && st.bots === 0 && (
                 <div className="banner">
-                  <div>{server ? <Trans t={tr} k="friends:fullServer" components={{ tab: <TabLink tab="overview" /> }} /> : F("fullGame")}</div>
+                  <div>{server ? <Trans t={tr} k="friends:fullServer" components={{ tab: <TabLink tab="overview">{""}</TabLink> }} /> : F("fullGame")}</div>
                 </div>
               )}
               {full && st && st.bots > 0 && (

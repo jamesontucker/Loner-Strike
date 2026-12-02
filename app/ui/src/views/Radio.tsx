@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { create } from "zustand";
+import { tr } from "../i18n";
 
 /** Internet radio, the site's little Winamp in the corner. Never autoplays: the stream is only
  *  requested on play, and stop drops the connection. Station, volume and whether it's open are
@@ -102,7 +103,9 @@ async function nowPlaying(s: Station, signal: AbortSignal): Promise<string> {
   const main = sources.find((x: { listenurl?: string }) => x.listenurl?.endsWith(s.mount ?? "/stream")) ?? sources[0];
   return String(main?.title ?? "").trim();
 }
-const FAILED = "This station isn't answering. Try another.";
+const failed = () => tr("misc:radio.failed");
+/** A station's description in the current language (by its place in the list). */
+const desc = (i: number) => tr(`misc:radio.desc.${i}`);
 
 const keep = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -139,7 +142,7 @@ export const openRadio = () => useRadioStore.setState({ open: true });
 export function RadioButton() {
   const { open, on, label, toggle } = useRadioStore();
   return (
-    <button type="button" id="radio-button" className={`radio-toggle${on ? " on" : ""}`} aria-expanded={open} aria-controls="radio" onClick={toggle} title={on ? label : "Radio"}>
+    <button type="button" id="radio-button" className={`radio-toggle${on ? " on" : ""}`} aria-expanded={open} aria-controls="radio" onClick={toggle} title={on ? label : tr("misc:radio.title")}>
       <i aria-hidden="true" />Radio
     </button>
   );
@@ -234,7 +237,7 @@ export function Radio() {
     keep.set("ls-radio-station", String(next));
     set("stopped");
     setSeconds(0);
-    setAnnounce(`${STATIONS[next].name}, ${STATIONS[next].desc.toLowerCase()}`);
+    setAnnounce(`${STATIONS[next].name}, ${desc(next).toLowerCase()}`);
     if (wasOn) play(next);
   };
   // picking one from the list plays it, even when the radio was stopped
@@ -324,7 +327,7 @@ export function Radio() {
   }, [state, station]);
 
   // Title marquee: scrolls only when it doesn't fit, and never with reduced motion
-  const title = state === "error" ? FAILED : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${station.desc}`;
+  const title = state === "error" ? failed() : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${desc(at)}`;
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
     const box = titleRef.current;
@@ -340,7 +343,7 @@ export function Radio() {
   };
   // the button's light and tooltip follow what's playing
   useEffect(() => {
-    useRadioStore.setState({ on: state === "playing" || state === "connecting", label: state === "playing" ? `Playing ${station.name}` : "" });
+    useRadioStore.setState({ on: state === "playing" || state === "connecting", label: state === "playing" ? tr("misc:radio.playing", { name: station.name }) : "" });
   }, [state, station]);
   // opening moves focus to Play; Escape or a click elsewhere closes it again
   useEffect(() => {
@@ -366,10 +369,10 @@ export function Radio() {
 
   if (!open) return <p className="sr-only" aria-live="polite">{announce}</p>;
   return (
-    <section ref={panel} id="radio" className="radio" aria-label="Radio" style={anchor ? { top: anchor.top, right: anchor.right } : undefined}>
+    <section ref={panel} id="radio" className="radio" aria-label={tr("misc:radio.title")} style={anchor ? { top: anchor.top, right: anchor.right } : undefined}>
       <div className="radio-bar">
-        <span>Loner-Strike radio</span>
-        <button type="button" onClick={close} aria-label="Close radio">
+        <span>{tr("misc:radio.heading")}</span>
+        <button type="button" onClick={close} aria-label={tr("misc:radio.close")}>
           <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6h8v2H0z" /></svg>
         </button>
       </div>
@@ -381,28 +384,28 @@ export function Radio() {
         <canvas ref={canvas} className="radio-vis" width={74} height={22} aria-hidden="true" />
         <div className="radio-info">
           <span>MP3</span>
-          <span>{{ stopped: "Stopped", connecting: "Connecting…", playing: "Playing", error: "Stopped" }[state]}</span>
+          <span>{tr(`misc:radio.state.${state}`)}</span>
           <b className={state === "playing" ? "" : "off"}>Live</b>
         </div>
       </div>
       <div className="radio-controls">
-        <button type="button" onClick={() => tune(-1)} aria-label="Previous station">
+        <button type="button" onClick={() => tune(-1)} aria-label={tr("misc:radio.prev")}>
           <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M0 0h2v10H0zM12 0v10L3 5z" /></svg>
         </button>
-        <button ref={playRef} type="button" onClick={() => play()} aria-label="Play">
+        <button ref={playRef} type="button" onClick={() => play()} aria-label={tr("misc:radio.play")}>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>
         </button>
-        <button type="button" onClick={stop} aria-label="Stop">
+        <button type="button" onClick={stop} aria-label={tr("misc:radio.stop")}>
           <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h9v9H0z" /></svg>
         </button>
-        <button type="button" onClick={() => tune(1)} aria-label="Next station">
+        <button type="button" onClick={() => tune(1)} aria-label={tr("misc:radio.next")}>
           <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M10 0h2v10h-2zM0 0v10l9-5z" /></svg>
         </button>
-        <button type="button" onClick={shuffle} aria-label="Random station" title="Random station">
+        <button type="button" onClick={shuffle} aria-label={tr("misc:radio.random")} title={tr("misc:radio.random")}>
           <svg width="13" height="10" viewBox="0 0 13 10" aria-hidden="true"><path d="M0 7h2.2L6.4 2H10V0l3 2.5L10 5V3.2H7L2.8 8.2H0zM0 1.8h2.8l1.6 1.9-.8.9L2.2 3H0zM7 6.8h3V5l3 2.5L10 10V8H6.4L5 6.3l.8-.9z" /></svg>
         </button>
-        <input type="range" min={0} max={100} value={vol} onChange={(e) => setVol(Number(e.target.value))} aria-label="Volume" style={{ "--fill": `${vol}%` } as React.CSSProperties} />
-        <button type="button" onClick={() => setList((l) => !l)} aria-label="Stations" aria-expanded={list} aria-controls="radio-list" title="Stations">
+        <input type="range" min={0} max={100} value={vol} onChange={(e) => setVol(Number(e.target.value))} aria-label={tr("misc:radio.volume")} style={{ "--fill": `${vol}%` } as React.CSSProperties} />
+        <button type="button" onClick={() => setList((l) => !l)} aria-label={tr("misc:radio.stations")} aria-expanded={list} aria-controls="radio-list" title={tr("misc:radio.stations")}>
           <svg width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M0 0h2v2H0zM3 0h8v2H3zM0 4h2v2H0zM3 4h8v2H3zM0 8h2v2H0zM3 8h8v2H3z" /></svg>
         </button>
       </div>
@@ -411,8 +414,8 @@ export function Radio() {
           {STATIONS.map((s, i) => (
             <li key={s.name}>
               <button type="button" aria-current={i === at ? "true" : undefined} onClick={() => pick(i)}>
-                <span>{i + 1}. {s.name}{s.chill && <em className="radio-tag">Chill</em>}</span>
-                <small>{s.desc}</small>
+                <span>{i + 1}. {s.name}{s.chill && <em className="radio-tag">{tr("misc:radio.chill")}</em>}</span>
+                <small>{desc(i)}</small>
               </button>
             </li>
           ))}
@@ -420,7 +423,7 @@ export function Radio() {
       )}
       <p className="radio-credit">
         <a href={station.site} target="_blank" rel="noreferrer">{station.credit}</a>
-        {station.soma && <a href="https://somafm.com/support/" target="_blank" rel="noreferrer">Support SomaFM</a>}
+        {station.soma && <a href="https://somafm.com/support/" target="_blank" rel="noreferrer">{tr("misc:radio.support")}</a>}
       </p>
       <p className="sr-only" aria-live="polite">{announce}</p>
     </section>

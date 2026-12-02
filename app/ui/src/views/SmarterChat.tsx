@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
+import { tr } from "../i18n";
 
 type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
 type Download = { id: string; percent: number; done: boolean; error: string | null } | null;
@@ -27,11 +28,11 @@ function useSmartChat(fast: boolean) {
 const size = (b: number) => (b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`);
 
 function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok" | "err" } {
-  if (s.state === "failed") return { text: `Not working. ${s.reason ?? ""} Bots use their written lines.`, tone: "err" };
-  if (s.state === "ready") return { text: s.trial && !enabled ? "Ready for trying it out." : "Ready. Bots write their own replies.", tone: "ok" };
-  if (s.state === "starting") return { text: "Starting…", tone: "" };
-  if (s.state === "waiting") return { text: "On. It starts when you host a game.", tone: "" };
-  return { text: "Off", tone: "" };
+  if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
+  if (s.state === "ready") return { text: s.trial && !enabled ? tr("bots:smartChat.readyTrial") : tr("bots:smartChat.ready"), tone: "ok" };
+  if (s.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "" };
+  if (s.state === "waiting") return { text: tr("bots:smartChat.waiting"), tone: "" };
+  return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
 /** Smarter chat is hidden for the first release; true brings it back (Bots page, and the
@@ -49,11 +50,11 @@ export function SmarterChat() {
 
   const head = (
     <SectionHead
-      title="Smarter chat"
+      title={tr("bots:smartChat.title")}
       note={
         <>
           <span className="tag">Experimental</span> Bots answer you in their own words.
-          <Info text="When you talk to the bots, a small model on this computer writes their replies, and the short back-and-forths between them. Kills, round wins and other game events still use the written lines. When you ask a bot to do something, the model can also pick an action from a short list, checked the same way as a typed request. Nothing leaves your computer. If the model is slow or writes something odd, the bot uses a written line instead." />
+          <Info text={tr("bots:smartChat.info")} />
         </>
       }
     />
@@ -62,7 +63,7 @@ export function SmarterChat() {
     return (
       <section>
         {head}
-        <p className="muted">{q.isError ? "Couldn't load Smarter chat. Try again in a moment." : "Loading…"}</p>
+        <p className="muted">{q.isError ? tr("bots:smartChat.loadFailed") : tr("bots:smartChat.loading")}</p>
       </section>
     );
   }
@@ -70,7 +71,7 @@ export function SmarterChat() {
     return (
       <section>
         {head}
-        <p className="muted">Smarter chat doesn't run on this kind of computer yet.</p>
+        <p className="muted">{tr("bots:smartChat.unsupported")}</p>
       </section>
     );
   }
@@ -99,24 +100,24 @@ export function SmarterChat() {
           info = await getJsonAt<ScInfo>("/api/smartchat", null);
           misses = 0;
         } catch {
-          if (++misses >= 10) return toast("Lost track of the download. Check back in a minute.", true);
+          if (++misses >= 10) return toast(tr("bots:smartChat.lostDownload"), true);
           continue;
         }
         queryClient.setQueryData(KEY, info);
         const x = info.download;
         if (!x || x.id !== m.id) return;
-        if (x.done) return x.error ? toast(x.error, true) : toast(`Downloaded ${m.name}`);
+        if (x.done) return x.error ? toast(x.error, true) : toast(tr("bots:smartChat.downloaded", { name: m.name }));
       }
-    }, `Downloading ${m.name}…`);
+    }, tr("bots:smartChat.downloading", { name: m.name }));
 
   const remove = async (m: Model) => {
-    if (!(await ask(`Remove ${m.name}? It frees ${size(m.size)}. You can download it again later.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("bots:smartChat.removeAsk", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.remove"), danger: true }))) return;
     act(`smartchat:rm:${m.id}`, async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/remove", { id: m.id });
       if (r.error) toast(r.error, true);
-      else toast(`Removed ${m.name}`);
+      else toast(tr("bots:smartChat.removed", { name: m.name }));
       await reload();
-    }, `Removing ${m.name}…`);
+    }, tr("bots:smartChat.removing", { name: m.name }));
   };
 
   return (
@@ -125,10 +126,10 @@ export function SmarterChat() {
       <div className="panel stack-tight">
         <div className="row between setting-line toggle">
           <div>
-            <b>Use Smarter chat</b>
-            <p className="muted">{have.length ? "Bots use the model below when you host a game." : "Download a model first."}</p>
+            <b>{tr("bots:smartChat.use")}</b>
+            <p className="muted">{have.length ? tr("bots:smartChat.useNote") : tr("bots:smartChat.downloadFirst")}</p>
           </div>
-          <Switch on={d.enabled} label="Use Smarter chat" disabled={!have.length || busy("smartchat:on")} onChange={(v) => set({ enabled: v }, "smartchat:on", v ? "Turning on Smarter chat…" : "Turning off Smarter chat…")} />
+          <Switch on={d.enabled} label={tr("bots:smartChat.use")} disabled={!have.length || busy("smartchat:on")} onChange={(v) => set({ enabled: v }, "smartchat:on", v ? tr("bots:smartChat.turningOn") : tr("bots:smartChat.turningOff"))} />
         </div>
         <div className="row between setting-line">
           <p className={`sc-status ${status.tone}`} aria-live="polite">
@@ -136,10 +137,10 @@ export function SmarterChat() {
             {status.text}
           </p>
           <button className="btn" disabled={!have.length} onClick={() => setTrying(true)}>
-            Try it
+            {tr("bots:smartChat.tryIt")}
           </button>
         </div>
-        <ul className="sc-models" aria-label="Models">
+        <ul className="sc-models" aria-label={tr("bots:smartChat.models")}>
           {d.models.map((m) => {
             const mine = dl && dl.id === m.id && !dl.done;
             const chosen = d.model === m.id && m.downloaded;
@@ -151,16 +152,16 @@ export function SmarterChat() {
                     name="smartchat-model"
                     checked={chosen}
                     disabled={!m.downloaded || busy("smartchat:model")}
-                    onChange={() => set({ model: m.id }, "smartchat:model", `Switching to ${m.name}…`)}
+                    onChange={() => set({ model: m.id }, "smartchat:model", tr("bots:smartChat.switching", { name: m.name }))}
                   />
                   <span>
                     <b>{m.name}</b> <span className="muted">{size(m.size)} · {m.speed}</span>
-                    {chosen && <span className="tag sc-using">In use</span>}
+                    {chosen && <span className="tag sc-using">{tr("bots:smartChat.inUse")}</span>}
                     <span className="sc-good">{m.good_at}</span>
                     <small className="sc-credit">
                       {m.credit}{" "}
                       <a href={m.page} target="_blank" rel="noreferrer">
-                        Model page
+                        {tr("bots:smartChat.modelPage")}
                       </a>
                     </small>
                   </span>
@@ -168,14 +169,14 @@ export function SmarterChat() {
                 <div className="row sc-actions">
                   {m.downloaded ? (
                     // (removing a model is done at the computer)
-                    ON_THIS_COMPUTER && <BusyButton className="btn danger small" busy={busy(`smartchat:rm:${m.id}`)} label="Remove" busyLabel="Removing…" onClick={() => remove(m)} />
+                    ON_THIS_COMPUTER && <BusyButton className="btn danger small" busy={busy(`smartchat:rm:${m.id}`)} label={tr("bots:smartChat.remove")} busyLabel={tr("bots:smartChat.removingShort")} onClick={() => remove(m)} />
                   ) : (
                     <BusyButton
                       className="btn small"
                       busy={!!mine}
                       disabled={anyBusy}
-                      label="Download"
-                      busyLabel={`Downloading… ${mine ? dl!.percent : 0}%`}
+                      label={tr("bots:smartChat.download")}
+                      busyLabel={tr("bots:smartChat.downloadingPct", { pct: mine ? dl!.percent : 0 })}
                       onClick={() => download(m)}
                     />
                   )}
@@ -184,7 +185,7 @@ export function SmarterChat() {
             );
           })}
         </ul>
-        {!ON_THIS_COMPUTER && have.length > 0 && <p className="muted small-note">To remove a model, use the computer running Loner-Strike.</p>}
+        {!ON_THIS_COMPUTER && have.length > 0 && <p className="muted small-note">{tr("bots:smartChat.removeOnComputer")}</p>}
       </div>
       {trying && <TryIt info={d} onClose={() => setTrying(false)} />}
     </section>
@@ -241,7 +242,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
       if (r.error) toast(r.error, true);
       else setReplies(r.replies ?? []);
     } catch {
-      toast("Couldn't reach the app. Try again.", true);
+      toast(tr("bots:smartChat.unreachable"), true);
     } finally {
       setAsking(false);
       field.current?.focus();
@@ -249,10 +250,10 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
   };
 
   return (
-    <Sheet className="sheet wide" label="Try Smarter chat" onClose={onClose}>
+    <Sheet className="sheet wide" label={tr("bots:smartChat.tryTitle")} onClose={onClose}>
       <div className="sheet-body stack-tight">
-        <h2>Try Smarter chat</h2>
-        <p className="muted">Say something the way you would in game. Three bots with different personalities answer.</p>
+        <h2>{tr("bots:smartChat.tryTitle")}</h2>
+        <p className="muted">{tr("bots:smartChat.tryNote")}</p>
         {have.length > 1 && (
           <label className="row">
             Model
@@ -267,13 +268,13 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
         )}
         <p className={`sc-status ${failed ? "err" : ready ? "ok" : ""}`} aria-live="polite">
           {failed ? (
-            `Not working. ${s.reason ?? ""}`
+            tr("bots:smartChat.notWorkingShort", { reason: s.reason ?? "" })
           ) : ready ? (
-            "Ready"
+            tr("bots:smartChat.readyShort")
           ) : (
             <>
               <span className="spinner" aria-hidden="true" />
-              Loading the model…
+              {tr("bots:smartChat.loadingModel")}
             </>
           )}
         </p>
@@ -289,12 +290,12 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
             className="search full"
             maxLength={120}
             placeholder="are u a bot"
-            aria-label="Your message"
+            aria-label={tr("bots:smartChat.yourMessage")}
             value={text}
             onChange={(e) => setText(e.target.value)}
             autoFocus
           />
-          <BusyButton type="submit" className="btn primary" busy={asking} disabled={!ready || !text.trim()} label="Send" busyLabel="Asking…" />
+          <BusyButton type="submit" className="btn primary" busy={asking} disabled={!ready || !text.trim()} label={tr("bots:smartChat.send")} busyLabel={tr("bots:smartChat.asking")} />
         </form>
         {replies && (
           <div className="sc-replies">
@@ -310,8 +311,8 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
                   <p className="sc-line">{r.text}</p>
                 ) : (
                   <p className="muted">
-                    {r.error ?? "Nothing usable, so a written line would be used."}
-                    {r.rejected && <small className="sc-rejected">It wrote: {r.rejected}</small>}
+                    {r.error ?? tr("bots:smartChat.nothingUsable")}
+                    {r.rejected && <small className="sc-rejected">{tr("bots:smartChat.itWrote", { text: r.rejected })}</small>}
                   </p>
                 )}
                 {r.ms != null && <small className="muted">{(r.ms / 1000).toFixed(1)} s</small>}

@@ -1,3 +1,4 @@
+import { tr } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { clock, usePoll, useStable } from "../api";
 import { reloadServers, useSetupJob } from "../queries";
@@ -18,11 +19,11 @@ function transferOf(step?: Step): Transfer | null {
 }
 /** "Uploading 280 MB of 970 MB, 4 MB/s, about 3 min left" */
 function transferText(label: string, t: Transfer) {
-  const verb = /^download/i.test(label) ? "Downloading" : /^copy/i.test(label) ? "Copying" : "Uploading";
-  const parts = [`${verb} ${bytes(Math.min(t.sent, t.total))} of ${bytes(t.total)}`];
+  const verb = /^download/i.test(label) ? "downloading" : /^copy/i.test(label) ? "copying" : "uploading";
+  const parts = [tr(`misc:job.${verb}`, { done: bytes(Math.min(t.sent, t.total)), total: bytes(t.total) })];
   if (t.rate && t.rate > 0) parts.push(`${bytes(t.rate)}/s`);
   const left = t.left ?? (t.rate && t.rate > 0 ? (t.total - t.sent) / t.rate : undefined);
-  if (left !== undefined && isFinite(left) && left >= 0 && t.sent < t.total) parts.push(left < 60 ? "less than a minute left" : `about ${Math.round(left / 60)} min left`);
+  if (left !== undefined && isFinite(left) && left >= 0 && t.sent < t.total) parts.push(left < 60 ? tr("misc:job.underMinute") : tr("misc:job.minutesLeft", { count: Math.round(left / 60) }));
   return parts.join(", ");
 }
 
@@ -110,17 +111,17 @@ export function JobProgress({ onEnd: onEndProp, onClose, onRetry, title, long, s
   }
   // what's moving, under the bar: the bytes when known, else a word that it's still going
   const uploading = !!now && /^upload/i.test(now.label);
-  const under = transfer && now ? transferText(now.label, transfer) : uploading && !now?.detail ? "Big batches take a few minutes." : "";
+  const under = transfer && now ? transferText(now.label, transfer) : uploading && !now?.detail ? tr("misc:job.bigBatches") : "";
   const foot = failed
     ? ""
-    : [steps.length > 1 && n > 0 ? `Step ${n} of ${steps.length}` : "", `${clock(elapsed)} so far`, long ? "usually 5 to 15 minutes" : ""].filter(Boolean).join(" · ");
-  const name = title ?? (job?.kind === "server" ? "Setting up the server…" : "Installing…");
+    : [steps.length > 1 && n > 0 ? tr("misc:job.step", { n, total: steps.length }) : "", tr("misc:job.soFar", { time: clock(elapsed) }), long ? tr("misc:job.usually") : ""].filter(Boolean).join(" · ");
+  const name = title ?? (job?.kind === "server" ? tr("misc:job.settingUp") : tr("misc:job.installing"));
   return (
     <div className="job-progress">
       <SteamProgress
         value={value}
-        title={unbuilt ? `${name.replace(/…$/, "")}: finished, but not everything built` : failed ? `Stopped: ${name.charAt(0).toLowerCase()}${name.slice(1).replace(/…$/, "")}` : name}
-        text={unbuilt ? `These didn't build, so they won't load: ${job!.failed_compiles!.join(", ")}.${why ? ` ${why}` : ""} Try again; if it keeps failing, use Copy diagnostics under Settings, Help.` : lost ? "Lost track of it. The app stopped answering; check the server's page to see if it finished." : job?.state === "error" ? job.error : now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : "Getting ready…"}
+        title={unbuilt ? tr("misc:job.unbuiltTitle", { name: name.replace(/…$/, "") }) : failed ? tr("misc:job.stopped", { name: `${name.charAt(0).toLowerCase()}${name.slice(1).replace(/…$/, "")}` }) : name}
+        text={unbuilt ? `${tr("misc:job.unbuilt", { names: job!.failed_compiles!.join(", ") })}${why ? ` ${why}` : ""} ${tr("misc:job.unbuiltRetry")}` : lost ? tr("misc:job.lost") : job?.state === "error" ? job.error : now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tr("misc:job.gettingReady")}
         error={failed}
         foot={foot}
       />
@@ -132,8 +133,8 @@ export function JobProgress({ onEnd: onEndProp, onClose, onRetry, title, long, s
       )}
       {failed && (onRetry || onClose) && (
         <div className="row">
-          {onRetry && <button className="btn primary" onClick={onRetry}>Try again</button>}
-          {onClose && <button className="btn" onClick={onClose}>Close</button>}
+          {onRetry && <button className="btn primary" onClick={onRetry}>{tr("misc:job.retry")}</button>}
+          {onClose && <button className="btn" onClick={onClose}>{tr("misc:job.close")}</button>}
         </div>
       )}
     </div>
@@ -174,11 +175,11 @@ export function UpdateProgress({ restarts, phase, job: jobId }: { restarts?: boo
     value = Math.max(base, base + (Math.max(base, end) - base) * Math.min(1, transfer.sent / transfer.total));
   }
   const n = now ? steps.indexOf(now) + 1 : 0;
-  const what = now ? `${now.label}${steps.length > 1 ? ` (step ${n} of ${steps.length})` : ""}` : (PHASE[phase ?? ""] ?? "working on it");
+  const what = now ? `${now.label}${steps.length > 1 ? ` ${tr("misc:job.stepParen", { n, total: steps.length })}` : ""}` : (phase && phase in PHASE ? tr(`misc:job.phase.${phase}`) : tr("misc:job.phase.working"));
   return (
     <p className="muted small-note update-progress" role="status">
       <span className="spinner" aria-hidden="true" />
-      Putting in Loner-Strike's updates: {what}{job ? ` · ${Math.round(value * 100)}%` : ""}…{restarts ? " It starts again when they're in." : ""}
+      {tr("misc:job.updates", { what })}{job ? ` · ${Math.round(value * 100)}%` : ""}…{restarts ? ` ${tr("misc:job.restarts")}` : ""}
     </p>
   );
 }
