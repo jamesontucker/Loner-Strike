@@ -93,6 +93,7 @@ native botchat_say_now(id, const section[], other, bool:team)
 #define TASK_WARDEN 7402
 #define TASK_BAL    7403
 #define TASK_SPOTS  7404
+#define TASK_DOORS  7405
 #define TASK_EQUIP  7420	// + id
 
 #define T_TEAM  1
@@ -999,6 +1000,7 @@ public ev_new_round()
 	g_RaceN = 0
 	restore_ff()
 	remove_task(TASK_WARDEN)
+	remove_task(TASK_DOORS)
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
 		g_Rebel[id] = false
@@ -1429,7 +1431,8 @@ open_cells(by, how)
 	g_Forcing = false
 	// (the doors themselves, for a map whose button didn't move them all - a moment later: a
 	// manager's delays first)
-	set_task(g_CellBtnN ? 3.0 : 0.1, "task_doors")
+	remove_task(TASK_DOORS)
+	set_task(g_CellBtnN ? 3.0 : 0.1, "task_doors", TASK_DOORS)
 	cells_opened(how, by)
 }
 
@@ -1442,6 +1445,10 @@ cells_opened(how, by)
 	g_OpenAt = get_gametime()
 	jlog("cells_open how %s by %d t %.1f", OPEN_ID[how], by, g_OpenAt - g_RoundStart)
 	say_all("The cells are ^4open^1.")
+	// (every cell door, a moment later: jb_temple's upper cells have a button of their own, and a
+	// warden's press opened only the lower ones - their prisoners shut in, "not following")
+	if (!task_exists(TASK_DOORS))
+		set_task(3.0, "task_doors", TASK_DOORS)
 	if (g_Order == O_CELLS)
 	{
 		if (g_Freeday)
@@ -1495,8 +1502,10 @@ make_rebel(id, const why[])
 	g_RebelAt[id] = get_gametime()
 	copy(g_RebelWhy[id], charsmax(g_RebelWhy[]), why)
 	say_all("^3%n^1 is a ^3rebel^1 (%s).", id, why)
-	jlog("rebel %d bot %d why %s plan %s t %.1f traits %s", id, is_user_bot(id) != 0, why, PLAN_ID[g_Plan[id]],
-		get_gametime() - g_RoundStart, g_Persona[id])
+	new Float:at[3]
+	pev(id, pev_origin, at)
+	jlog("rebel %d bot %d why %s plan %s t %.1f traits %s at %.0f %.0f %.0f", id, is_user_bot(id) != 0, why, PLAN_ID[g_Plan[id]],
+		get_gametime() - g_RoundStart, g_Persona[id], at[0], at[1], at[2])
 	// a glow: everyone sees who it is
 	set_user_rendering(id, kRenderFxGlowShell, 200, 30, 30, kRenderNormal, 12)
 	if (is_user_bot(id))
