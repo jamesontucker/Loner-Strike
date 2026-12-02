@@ -327,3 +327,33 @@ Brain ls-ze2 `db28a4f`, `7a1785c` (sims on v58/v59, 12 bots, 15 min a run):
   - safe 0: the boosts on its route still fail (400 tries, 1 climb), humans caught at (-500 -1100) and (1200 -300).
     Its last "train" is a gate that drops 64 units 20 s after the call button, and the end's hurt comes at 25 s.
 - No new navs this round. Servers A and B restored (0 extra files).
+
+## Round 11: the ways on, read from the map
+
+Brain ls-ze2 `b1fdf23` (sims on v64-v66, 15 min a run):
+
+- blackmesa: the BSP has no lift, push or teleport near the balcony. The map's way up is the stairs at x -2000
+  (y -300 to -550), then the walkway at y -1150 (z 1120-1152) and a short stair onto the balcony's south end. The nav
+  already had all of it. But it also had about two dozen links straight up the 350-unit wall under the balcony
+  (290 such links on the map), and the paths took those. The ladder at (-660 -670) only serves the channel below.
+  The blast wall `wbw` (trigger-only) goes off from a trigger on the balcony. General fixes: links up more than a
+  boost, where a player's hull still has more than 132 to climb, are cut at load. Links through a trigger-only
+  breakable or func_wall_toggle count as no way while it stands. Result: the humans take the stairs and the
+  balcony, then go south and east. Best progress went from about 6,250 to 14,200 of the 17,500-unit route.
+  Next blocker: the 8x8 ladder at (3126 -1066), z 720-1188; a human sat on it, at its foot and halfway up.
+- moon_palace: the 134-unit ledge isn't the way. A standing base plus a crouch-jump gives about 130 (72 + 58), so
+  +128 is right. The way on is the portal at (-1024 3264), a trigger_teleport 84 units above the floor (you jump
+  into it). It lands at (2688 -2688), the far side, and the walk goes north from there to the escape. Map I/O read
+  the portal as a trap, because the far side's stair of 30-unit steps wasn't linked. General fixes: hops are now
+  looked for from teleport landings too, with a player's hull setting the floor heights, and teleports are worked
+  out again after. Result: 2173 of 2179 areas walked to; in a sim the humans teleport, reach the escape and press
+  `finalseq` (356 s, 364 s). They still lose: `corruption` is a 99999-damage box over the whole map. It goes off
+  37 s after the press, when the escape train is only about 900 units along its 1,472-unit run, still inside the
+  box. So, like glacial_dp, the end kills everyone. That makes it a candidate for `gm_ze_rescue_maps` (a decision
+  for the user).
+- safe_base4: the boosts were failing in the climb itself. The base crouched the whole way to the foot, crawling
+  at about 40 u/s, and the blocks are 128 up, which needs the base standing. Fix: the base runs upright and crouches
+  at the foot. For a ledge above 94 it stands up under the climber once the climber is on, and the climber waits
+  for that before jumping. Climbs went from 1 in 400 tries to 13 in 196. The humans now die further on, around
+  (-690 -110). 0 wins.
+- No hand edits needed. No new navs (a blackmesa relearn came out the same as the shipped one). Servers restored.
