@@ -231,3 +231,33 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | map vote / vote kick / vote ban | votação de mapa / votekick / voteban | |
 | away (AFK) players | jogadores AFK | |
 | Back up | Fazer backup | |
+
+## Backend messages and tools (server namespace)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| Couldn't X ({{reason}}) | Não foi possível X ({{reason}}) | reason stays English in the parenthesis |
+| write (a file) | gravar | read = ler; make (folder) = criar |
+| put back | recolocar | |
+| reset (settings / list) | redefinir | reset stats = zerar as estatísticas |
+| locked with a password | protegido por senha | |
+| install record | registro de instalação | |
+| hidden server | servidor oculto | |
+| (server) didn't come up | não subiu | |
+| crash (verb) | crashar | "o compilador crashou" |
+| source (.sma) | código-fonte | |
+| editable source (map) | arquivo-fonte editável | |
+| remix | remix | "fazer remix" / "ganhar remix" |
+| screenshot | captura de tela | |
+| file picker | seletor de arquivos | save dialog = janela de salvar |
+| creature / Creature Studio | criatura / Creature Studio | |
+| graph (Studio) / node | grafo / node | Timeline, Tick, Update stay |
+| brush, face, entity, key, classname | brush, face, entidade, key, classname | mapping terms |
+| texture, grid, prefab, visgroup, WAD | textura, grid, prefab, visgroup, WAD | |
+| corner / vertex | vértice | |
+| shear / hollow / carve | shear / hollow / recortar | |
+| area (nav) / place name | área / nome de lugar | |
+| nav fixer / map knowledge | corretor de nav / conhecimento do mapa | |
+| status page / visit counter | página de status / contador de visitas | |
+| My plugins | Meus plugins | Plugin Studio folder |
+| Backups & defaults | Backups e padrões | settings section |
