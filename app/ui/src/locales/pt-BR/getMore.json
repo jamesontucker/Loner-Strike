@@ -31,6 +31,7 @@
   "map": "Mapa",
   "maps": "Mapas",
   "mapsDeletedUnknown": "Os mapas dele são excluídos.",
+  "mapsDeleted_zero": "Os mapas dele são excluídos.",
   "mapsDeleted_one": "O mapa dele é excluído.",
   "mapsDeleted_many": "Os mapas dele são excluídos.",
   "mapsDeleted_other": "Os mapas dele são excluídos.",

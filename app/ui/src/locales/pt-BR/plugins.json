@@ -62,6 +62,7 @@
   "note": "Aviso: {{n}}",
   "nothingCalledTryFewer": "Nada com esse nome. Tente menos palavras, ou parte de um nome.",
   "nothingYetMakeOne": "Nada aqui ainda. Crie um com Novo plugin.",
+  "nothingList_zero": " ({{join}}: nada neles para listar.)",
   "nothingList_one": " ({{join}}: nada nele para listar.)",
   "nothingList_many": " ({{join}}: nada neles para listar.)",
   "nothingList_other": " ({{join}}: nada neles para listar.)",

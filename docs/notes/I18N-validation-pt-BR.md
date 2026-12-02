@@ -118,3 +118,9 @@ começar antes de as celas abrirem").
 Checks: i18n-check pt-BR no PROBLEM, 100% (app, nodes, game); i18n-langcheck pt-BR 74 hits, all
 existing "same as English" names (none from these changes); i18n-studio-nodes --check passes. No
 GMS_* keys changed.
+
+## Zero counts (after the delta review)
+
+In Brazilian Portuguese the CLDR "one" form covers 0 and 1, so a `_one` text without the
+number ("o único arquivo…", "Jogo:") would also show for 0. Every such key (34) got a `_zero`
+form equal to its `_other` text; the app picks `_zero` when the count is 0.

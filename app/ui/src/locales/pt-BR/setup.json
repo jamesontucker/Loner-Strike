@@ -54,6 +54,7 @@
   },
   "review": {
     "title": "Pronto para instalar",
+    "game_zero": "Jogos:",
     "game_one": "Jogo:",
     "game_many": "Jogos:",
     "game_other": "Jogos:",

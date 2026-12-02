@@ -211,6 +211,7 @@
   "plaster": "Reboco",
   "sandstone": "Arenito",
   "crate": "Caixote",
+  "fontsNotInstalled_zero": "{{fonts}} não estão instaladas neste computador, então esses textos aparecem em {{fallback}}. Escolha outras fontes em Letras, ou instale-as.",
   "fontsNotInstalled_one": "{{fonts}} não está instalada neste computador, então o texto dela aparece em {{fallback}}. Escolha outra fonte em Letras, ou instale-a.",
   "fontsNotInstalled_many": "{{fonts}} não estão instaladas neste computador, então esses textos aparecem em {{fallback}}. Escolha outras fontes em Letras, ou instale-as.",
   "fontsNotInstalled_other": "{{fonts}} não estão instaladas neste computador, então esses textos aparecem em {{fallback}}. Escolha outras fontes em Letras, ou instale-as.",

@@ -55,6 +55,7 @@
     "missing_one": "{{count}} mapa da lista não está instalado. Remova antes de salvar.",
     "missing_other": "{{count}} mapas da lista não estão instalados. Remova antes de salvar.",
     "missing_many": "{{count}} mapas da lista não estão instalados. Remova antes de salvar.",
+    "removeMissing_zero": "Remover os {{count}} que não estão instalados",
     "removeMissing_one": "Remover o mapa que não está instalado",
     "removeMissing_other": "Remover os {{count}} que não estão instalados",
     "removeMissing_many": "Remover os {{count}} que não estão instalados",

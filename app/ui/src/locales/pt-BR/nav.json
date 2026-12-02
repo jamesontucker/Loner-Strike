@@ -136,6 +136,7 @@
     "cantReach": "Sem resposta",
     "notHosting": "Não hospedando",
     "notRunning": "Parado",
+    "players_zero": "{{n}}/{{max}} jogadores",
     "players_one": "{{n}}/{{max}} jogador",
     "players_many": "{{n}}/{{max}} jogadores",
     "players_other": "{{n}}/{{max}} jogadores",
