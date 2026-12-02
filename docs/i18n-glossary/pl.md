@@ -436,3 +436,21 @@ zwykła interpunkcja.”, „Wybierane z elementów tego trybu.”, „Uruchamia
 (X, Y, Z).”. Examples: „„T” wypisuje w konsoli serwera to, co zwraca.” / „Gdy runda się zaczyna, uruchamia się
 „T”.” / „Gdy gracz się spawnuje, …” / „…, wynik „T” trafia do konsoli serwera.” / „…, uruchamia się „T”, a jego
 wynik trafia do konsoli serwera.”
+
+Part 2 (world~alltalk … vec~make), settled: getters „X Of” = „X gracza” („Pancerz gracza”, „Amunicja gracza”); lookups
+„Gracz wg Steam ID / nicku / slotu”; bot nodes „Boty: faza / cel / oferta / tag…” and „Bot: idź do / śledź”; creature
+orders „Stwór: idź do / atakuj / stój / wróć do AI / uciekaj do”; Blueprint flow: Sequence „Sekwencja”, Do Once „Zrób
+raz”, Do N „Zrób N razy”, Gate „Bramka”, Flip Flop kept, For Loop „Pętla For” (with Break „z przerwaniem”), While Loop
+„Pętla While”, For Each „Dla każdego”, Switch on Number/Text/Enum „Switch wg liczby / tekstu / enuma”, Retriggerable
+Delay „Opóźnienie z restartem”, Set Timer by Function/Event „Ustaw timer przez Funkcję / zdarzenie”, Call Custom Event
+„Wywołaj Custom Event”, Fire Custom Event „Wyślij Custom Event”, On Custom Event „Custom Event odebrany”, Function Entry
+„Wejście Funkcji”, Return Node „Node zwrotu”, Call / Call Pure „Wywołaj / Wywołaj Pure”, Macro Entry/Exit „Wejście /
+Wyjście Makra”, Print String „Wypisz tekst”, Equal „Równe”, Clamp „Ogranicz”, Lerp kept, Make Vector „Utwórz wektor”.
+Casting nodes: help starts „Rzutowanie: …”; As Player / As Creature „Jako gracz / Jako stwór”. Objective Marker
+„Znacznik celu”, Remove Marker „Usuń znacznik”, Spawn Prop „Zespawnuj prop”, View From „Widok z kamery”, Return View
+„Przywróć widok”, Set Camera „Ustaw kamerę”, Make Downed „Ustaw jako powalonego”, Is Downed „Czy powalony”, Zone Stage
+(getter) „Aktualny etap strefy”. Pins: Loop Body „Ciało pętli”, Completed „Zakończono”, First/Last „Pierwsza/Ostatnia”,
+Selection „Wybór”, Default „Domyślnie”, Cases „Przypadki”, Holds „Przechowuje”, Is Valid / Is Not Valid „Prawidłowy /
+Nieprawidłowy”, Personality influence „Wpływ osobowości”, Looping „Zapętlony”, Timeline pins Odtwórz, Odtwórz od
+początku, Stop, Wstecz, Wstecz od końca, Ustaw nowy czas, Aktualizacja, Zakończony. Inputs that run a named pin:
+„Uruchamia: X.” Part-3 title used in part 2: Play Sound at Location „Odtwórz dźwięk w lokacji”.

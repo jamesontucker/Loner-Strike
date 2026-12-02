@@ -6147,6 +6147,6060 @@
           "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         }
       }
+    },
+    "world~alltalk": {
+      "title": "All talk",
+      "help": "Czy wszyscy słyszą głos wszystkich? (sv_alltalk)",
+      "example": "Gdy runda się zaczyna, wynik „All talk” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "All talk",
+          "help": "All talk: tak lub nie."
+        }
+      }
+    },
+    "world~set_alltalk": {
+      "title": "Ustaw all talk",
+      "help": "Czy wszyscy słyszą głos wszystkich? (sv_alltalk)",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw all talk”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "v": {
+          "label": "All talk",
+          "help": "All talk: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "All talk",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "world~time_limit": {
+      "title": "Limit czasu",
+      "help": "Ile minut do zmiany mapy (0: bez limitu). (mp_timelimit)",
+      "example": "Gdy runda się zaczyna, wynik „Limit czasu” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Limit czasu",
+          "help": "Limit czasu: liczba."
+        }
+      }
+    },
+    "world~set_time_limit": {
+      "title": "Ustaw limit czasu",
+      "help": "Ile minut do zmiany mapy (0: bez limitu). (mp_timelimit)",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw limit czasu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "v": {
+          "label": "Limit czasu",
+          "help": "Limit czasu: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limit czasu",
+          "help": "Liczba od 0 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Limit wygranych",
+      "help": "Ile wygranych rund do zmiany mapy (0: bez limitu). (mp_winlimit)",
+      "example": "Gdy runda się zaczyna, wynik „Limit wygranych” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Limit wygranych",
+          "help": "Limit wygranych: liczba."
+        }
+      }
+    },
+    "world~set_win_limit": {
+      "title": "Ustaw limit wygranych",
+      "help": "Ile wygranych rund do zmiany mapy (0: bez limitu). (mp_winlimit)",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw limit wygranych”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "v": {
+          "label": "Limit wygranych",
+          "help": "Limit wygranych: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limit wygranych",
+          "help": "Liczba od 0 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "world~frag_limit": {
+      "title": "Limit fragów",
+      "help": "Ile fragów do zmiany mapy (0: bez limitu). (mp_fraglimit)",
+      "example": "Gdy runda się zaczyna, wynik „Limit fragów” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Limit fragów",
+          "help": "Limit fragów: liczba."
+        }
+      }
+    },
+    "world~set_frag_limit": {
+      "title": "Ustaw limit fragów",
+      "help": "Ile fragów do zmiany mapy (0: bez limitu). (mp_fraglimit)",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw limit fragów”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "v": {
+          "label": "Limit fragów",
+          "help": "Limit fragów: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Limit fragów",
+          "help": "Liczba od 0 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~armor": {
+      "title": "Pancerz gracza",
+      "help": "Punkty pancerza gracza.",
+      "example": "Gdy gracz się spawnuje, wynik „Pancerz gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pancerz",
+          "help": "Pancerz: liczba."
+        }
+      }
+    },
+    "player~has_helmet": {
+      "title": "Czy ma hełm",
+      "help": "Czy gracz ma hełm?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy ma hełm” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hełm",
+          "help": "Hełm: tak lub nie."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Broń w ręku",
+      "help": "Broń w rękach gracza (ak47, knife...).",
+      "example": "Gdy gracz się spawnuje, wynik „Broń w ręku” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        },
+        "weapon": {
+          "label": "Rodzaj broni",
+          "help": "Rodzaj broni: broń (ak47, awp, knife...)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Amunicja gracza",
+      "help": "Naboje w magazynku trzymanej broni i zapasowe.",
+      "example": "Gdy gracz się spawnuje, wynik „Amunicja gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "W magazynku",
+          "help": "W magazynku: liczba."
+        },
+        "reserve": {
+          "label": "Zapas",
+          "help": "Zapas: liczba."
+        }
+      }
+    },
+    "player~has_weapon": {
+      "title": "Czy ma broń",
+      "help": "Czy gracz ma przy sobie tę broń?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy ma broń” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ma ją",
+          "help": "Ma ją: tak lub nie."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Wybierz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Shotgun M3",
+            "xm1014": "Shotgun XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granat HE",
+            "flashbang": "Flash",
+            "smokegrenade": "Smoke"
+          }
+        }
+      }
+    },
+    "player~is_admin": {
+      "title": "Czy admin",
+      "help": "Czy gracz jest adminem (admini aplikacji: prawa kick w AMX Mod X)?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy admin” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admin",
+          "help": "Admin: tak lub nie."
+        }
+      }
+    },
+    "player~is_vip": {
+      "title": "Czy VIP",
+      "help": "Czy gracz jest VIP-em (zarezerwowany slot)?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy VIP” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: tak lub nie."
+        }
+      }
+    },
+    "player~ping": {
+      "title": "Ping",
+      "help": "Ping gracza w milisekundach.",
+      "example": "Gdy gracz się spawnuje, wynik „Ping” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ping",
+          "help": "Ping: liczba."
+        }
+      }
+    },
+    "player~steam_id": {
+      "title": "Steam ID",
+      "help": "Steam ID gracza (STEAM_0:1:2345): przy każdej wizycie to samo, więc nadaje się do zapamiętywania rzeczy dla gracza. Boty i gracze z LAN-u go nie mają (puste).",
+      "example": "Gdy gracz się spawnuje, wynik „Steam ID” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: tekst."
+        }
+      }
+    },
+    "player~is_spectator": {
+      "title": "Czy widz",
+      "help": "Czy gracz ogląda (nie jest w żadnej drużynie)?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy widz” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Widz",
+          "help": "Widz: tak lub nie."
+        }
+      }
+    },
+    "player~time_connected": {
+      "title": "Czas na serwerze",
+      "help": "Sekundy od wejścia gracza na serwer.",
+      "example": "Gdy gracz się spawnuje, wynik „Czas na serwerze” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba."
+        }
+      }
+    },
+    "player~by_steam": {
+      "title": "Gracz wg Steam ID",
+      "help": "Podłączony gracz z tym Steam ID (STEAM_0:1:2345, tak jak podaje je „Steam ID”) albo nikt; Znaleziono mówi, który przypadek. Wielkość liter i cyfra STEAM_0 / STEAM_1 nie mają znaczenia (to ten sam gracz). Boty i gracze z LAN-u nie mają Steam ID.",
+      "example": "Gdy runda się zaczyna, wynik „Gracz wg Steam ID” trafia do konsoli serwera.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "found": {
+          "label": "Znaleziono",
+          "help": "Znaleziono: tak lub nie."
+        }
+      },
+      "params": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~is_supporter": {
+      "title": "Czy wspierający",
+      "help": "Czy gracz ma rolę wspierającego Loner-Strike (z Discorda Loner-Strike, synchronizowaną przez aplikację: flaga dostępu s)? To nie to samo co „Czy VIP” (zarezerwowany slot na tym serwerze). Boty: nie.",
+      "example": "Gdy gracz się spawnuje, wynik „Czy wspierający” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wspierający",
+          "help": "Wspierający: tak lub nie."
+        }
+      }
+    },
+    "player~by_name": {
+      "title": "Gracz wg nicku",
+      "help": "Gracz, którego nick zawiera ten tekst (brak: nie ma takiego gracza).",
+      "example": "Gdy runda się zaczyna, wynik „Gracz wg nicku” trafia do konsoli serwera.",
+      "in": {
+        "name": {
+          "label": "Nick",
+          "help": "Nick: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nick zawiera",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~by_index": {
+      "title": "Gracz wg slotu",
+      "help": "Gracz na tym slocie (od 1 do „Maks. graczy”; brak, gdy slot jest pusty).",
+      "example": "Gdy runda się zaczyna, wynik „Gracz wg slotu” trafia do konsoli serwera.",
+      "in": {
+        "i": {
+          "label": "Slot",
+          "help": "Slot: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Slot",
+          "help": "Liczba od 1 do 32. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~gravity": {
+      "title": "Grawitacja gracza",
+      "help": "Własna grawitacja gracza (1 to normalna; zmienia ją „Ustaw grawitację”).",
+      "example": "Gdy gracz się spawnuje, wynik „Grawitacja gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Grawitacja",
+          "help": "Grawitacja: liczba."
+        }
+      }
+    },
+    "player~speed": {
+      "title": "Prędkość gracza",
+      "help": "Aktualna maks. prędkość gracza (zmienia ją „Ustaw prędkość”).",
+      "example": "Gdy gracz się spawnuje, wynik „Prędkość gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Prędkość",
+          "help": "Prędkość: liczba."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Model gracza",
+      "help": "Model gracza (zmienia go „Ustaw model”).",
+      "example": "Gdy gracz się spawnuje, wynik „Model gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Model",
+          "help": "Model: tekst."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Pobierz transformację",
+      "help": "Gdzie jest gracz, gdzie patrzy (pitch, yaw), jak szybko się porusza i czy stoi na ziemi albo kuca.",
+      "example": "Gdy gracz się spawnuje, wynik „Pobierz transformację” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        },
+        "angles": {
+          "label": "Obrót",
+          "help": "Obrót: pozycja lub kierunek (X, Y, Z)."
+        },
+        "vel": {
+          "label": "Prędkość",
+          "help": "Prędkość: pozycja lub kierunek (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Na ziemi",
+          "help": "Na ziemi: tak lub nie."
+        },
+        "duck": {
+          "label": "Kuca",
+          "help": "Kuca: tak lub nie."
+        },
+        "transform": {
+          "label": "Transformacja",
+          "help": "Transformacja."
+        }
+      }
+    },
+    "player~set_transform": {
+      "title": "Ustaw transformację",
+      "help": "Przenosi gracza, obraca jego widok (pitch, yaw) i ustawia prędkość za jednym razem (niepodłączone części się nie zmieniają).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw transformację”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        },
+        "angles": {
+          "label": "Obrót",
+          "help": "Obrót: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "vel": {
+          "label": "Prędkość",
+          "help": "Prędkość: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "transform": {
+          "label": "Transformacja (osobne piny mają pierwszeństwo)",
+          "help": "Transformacja (osobne piny mają pierwszeństwo): transformacja (pozycja, kąty i skala). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "player~set_rotation": {
+      "title": "Ustaw obrót",
+      "help": "Obraca widok gracza (pitch, yaw).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw obrót”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "angles": {
+          "label": "Obrót",
+          "help": "Obrót: pozycja lub kierunek (X, Y, Z). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "player~look_at": {
+      "title": "Patrz na",
+      "help": "Obraca widok gracza w stronę encji albo pozycji.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Patrz na”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "at": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie). Opcjonalne."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "player~slap": {
+      "title": "Uderz",
+      "help": "Uderza gracza: trochę obrażeń i odepchnięcie.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Uderz”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "dmg": {
+          "label": "Obrażenia",
+          "help": "Obrażenia: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Obrażenia",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~fade": {
+      "title": "Zabarwienie ekranu",
+      "help": "Wypełnia ekran gracza kolorem na kilka sekund (biały: oślepienie).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zabarwienie ekranu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast wyboru Kolor: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: wybór Kolor."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Kolor",
+          "help": "Wybierz: Biały, Czarny, Czerwony, Zielony.",
+          "choices": {
+            "white": "Biały",
+            "black": "Czarny",
+            "red": "Czerwony",
+            "green": "Zielony"
+          }
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 30."
+        },
+        "alpha": {
+          "label": "Siła (0-255)",
+          "help": "Liczba od 0 do 255."
+        }
+      }
+    },
+    "player~shake": {
+      "title": "Wstrząs ekranu",
+      "help": "Trzęsie ekranem gracza.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Wstrząs ekranu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "amp": {
+          "label": "Siła (1-16)",
+          "help": "Liczba od 1 do 16."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 30."
+        }
+      }
+    },
+    "player~godmode": {
+      "title": "God mode",
+      "help": "Nic nie rani gracza (albo powrót do normy).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „God mode”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Wł.",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "player~noclip": {
+      "title": "Noclip",
+      "help": "Gracz lata przez ściany (albo powrót do normy).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Noclip”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Wł.",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "player~render": {
+      "title": "Ustaw widoczność",
+      "help": "Jak gracz jest rysowany: normalnie, półprzezroczysty (w jakim stopniu) albo niewidzialny.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw widoczność”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Wygląd",
+          "help": "Wybierz: Normalny, Półprzezroczysty, Niewidzialny.",
+          "choices": {
+            "normal": "Normalny",
+            "see": "Półprzezroczysty",
+            "invisible": "Niewidzialny"
+          }
+        },
+        "amount": {
+          "label": "Stopień przezroczystości (0-255)",
+          "help": "Liczba od 0 do 255."
+        }
+      }
+    },
+    "player~set_ammo": {
+      "title": "Ustaw amunicję",
+      "help": "Ustawia magazynek i zapasowe naboje trzymanej broni.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw amunicję”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "clip": {
+          "label": "Magazynek",
+          "help": "Magazynek: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "reserve": {
+          "label": "Zapas",
+          "help": "Zapas: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Magazynek",
+          "help": "Liczba od 0 do 200. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "reserve": {
+          "label": "Zapas",
+          "help": "Liczba od 0 do 255. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~give_ammo": {
+      "title": "Daj amunicję",
+      "help": "Dodaje zapasowe naboje do trzymanej broni (minus je zabiera).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Daj amunicję”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "n": {
+          "label": "Naboje",
+          "help": "Naboje: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Naboje",
+          "help": "Liczba od -255 do 255. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~take_weapon": {
+      "title": "Zabierz broń",
+      "help": "Zabiera graczowi jedną broń (reszta zostaje).",
+      "more": "Zabiera jedną broń; wybór C4 zabiera bombę (tryb bez bombsite'ów powinien to robić przy „Runda rozpoczęta”: bomby nie da się wyłączyć ustawieniem).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zabierz broń”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Wybierz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Shotgun M3",
+            "xm1014": "Shotgun XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granat HE",
+            "flashbang": "Flash",
+            "smokegrenade": "Smoke",
+            "c4": "C4 (bomba)"
+          }
+        }
+      }
+    },
+    "player~switch_weapon": {
+      "title": "Przełącz na broń",
+      "help": "Gracz wyciąga tę broń (jeśli ją ma).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Przełącz na broń”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Broń",
+          "help": "Wybierz: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "Shotgun M3",
+            "xm1014": "Shotgun XM1014",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "Granat HE",
+            "flashbang": "Flash",
+            "smokegrenade": "Smoke",
+            "knife": "Nóż"
+          }
+        }
+      }
+    },
+    "player~set_frags": {
+      "title": "Ustaw fragi",
+      "help": "Ustawia fragi gracza w tabeli wyników.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw fragi”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "n": {
+          "label": "Fragi",
+          "help": "Fragi: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Fragi",
+          "help": "Liczba od -1000 do 10000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~set_deaths": {
+      "title": "Ustaw zgony",
+      "help": "Ustawia zgony gracza w tabeli wyników.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw zgony”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "n": {
+          "label": "Zgony",
+          "help": "Zgony: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Zgony",
+          "help": "Liczba od 0 do 10000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~to_spectators": {
+      "title": "Przenieś do widzów",
+      "help": "Przenosi gracza z gry do oglądania.",
+      "more": "Przenosi gracza do widzów. Żeby wrócić, musi znowu wybrać drużynę.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Przenieś do widzów”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "player~kick": {
+      "title": "Wyrzuć",
+      "help": "Wyrzuca gracza z serwera z podanym powodem. Gdy robi to agent, najpierw pyta; tryby społeczności, które go używają, mają oznaczenie „wyrzuca graczy”. (Bany zostają przy adminach aplikacji: użyj „Powiadom adminów”.)",
+      "risk": "Zabiera gracza z serwera. Tryb społeczności z tym nodem ma oznaczenie „wyrzuca graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "reason": {
+          "label": "Powód",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        }
+      }
+    },
+    "player~mute": {
+      "title": "Wycisz głos",
+      "help": "Głosu gracza nie słychać przez kilka sekund (0: do końca mapy).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Wycisz głos”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0 do 3600."
+        }
+      }
+    },
+    "player~gag": {
+      "title": "Zablokuj czat",
+      "help": "Czat gracza nie jest pokazywany przez kilka sekund (0: do końca mapy).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zablokuj czat”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0 do 3600."
+        }
+      }
+    },
+    "msg~team_chat": {
+      "title": "Czat do drużyny",
+      "help": "Linia czatu, którą widzi tylko jedna drużyna.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Czat do drużyny”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "team": {
+          "label": "Drużyna",
+          "help": "Wybierz: Terroryści, Antyterroryści.",
+          "choices": {
+            "t": "Terroryści",
+            "ct": "Antyterroryści"
+          }
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        }
+      }
+    },
+    "msg~notify_admins": {
+      "title": "Powiadom adminów",
+      "help": "Linia czatu, którą widzą tylko admini (do rzeczy, których tryb nie zrobi sam, np. bana).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Powiadom adminów”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        }
+      }
+    },
+    "ent~class": {
+      "title": "Klasa encji",
+      "help": "Klasa encji (func_door, ls_creature...).",
+      "example": "Gdy runda się zaczyna, wynik „Klasa encji” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klasa",
+          "help": "Klasa: tekst."
+        }
+      }
+    },
+    "ent~name": {
+      "title": "Nazwa encji",
+      "help": "Nazwa encji (targetname) nadana na mapie.",
+      "example": "Gdy runda się zaczyna, wynik „Nazwa encji” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nick",
+          "help": "Nick: tekst."
+        }
+      }
+    },
+    "ent~find_all": {
+      "title": "Znajdź encje",
+      "help": "Wszystkie encje danej klasy albo o danej nazwie, jako tablica (najwyżej 512). Przeszukuje całą mapę: trzymaj wynik w zmiennej, zamiast szukać w pętli.",
+      "cost": "Przeszukuje całą mapę. Szukaj raz (na starcie rundy) i trzymaj listę w zmiennej, zamiast szukać w kółko.",
+      "out": {
+        "out": {
+          "label": "Encje",
+          "help": "Encje: lista encji (obiektów na mapie)."
+        }
+      },
+      "params": {
+        "by": {
+          "label": "Przez",
+          "help": "Wybierz: Klasa, Nazwa.",
+          "choices": {
+            "class": "Klasa",
+            "name": "Nazwa"
+          }
+        },
+        "name": {
+          "label": "Klasa lub nazwa",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "ent~spawn_prop": {
+      "title": "Zespawnuj prop",
+      "help": "Model (models/...mdl, wczytywany z mapą) w miejscu encji; solidny albo nie. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia go w ruch (nieruchoma rzecz potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów. Kolizja: Brak (można przejść), Bryła, tylko gracze albo Bryła, gracze i pociski: bryła wielkości samego modelu. W grze obie bryły zatrzymują też pociski (silnik nie ma dla encji solidności tylko dla graczy; w edytorze map „tylko gracze” to niewidzialny brush CLIP).",
+      "more": "Stawia model w świecie w miejscu encji. Model wczytuje się razem z mapą, więc musi to być plik, który mają serwer i gracze.",
+      "risk": "Każdy prop to encja; gra ma limit (około 900). Usuwaj propy, których już nie potrzebujesz.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj prop”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "at": {
+          "label": "Przy encji",
+          "help": "Przy encji: encja (obiekt na mapie). Opcjonalne."
+        },
+        "pos": {
+          "label": "Na pozycji",
+          "help": "Na pozycji: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "offset": {
+          "label": "Lokalne przesunięcie (przód, prawo, góra)",
+          "help": "Lokalne przesunięcie (przód, prawo, góra): pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "angles": {
+          "label": "Obrót (pitch, yaw, roll)",
+          "help": "Obrót (pitch, yaw, roll): pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "angles_offset": {
+          "label": "Obrót dodatkowy",
+          "help": "Obrót dodatkowy: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "vel": {
+          "label": "Prędkość",
+          "help": "Prędkość: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "scale": {
+          "label": "Skala",
+          "help": "Skala: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "model": {
+          "label": "Model",
+          "help": "Model. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "out": {
+          "label": "Encja",
+          "help": "Encja."
+        },
+        "spawned": {
+          "label": "Zespawnowany",
+          "help": "Uruchamia się przy: Zespawnowany."
+        },
+        "failed": {
+          "label": "Nieudany",
+          "help": "Uruchamia się przy: Nieudany."
+        },
+        "ok": {
+          "label": "Sukces",
+          "help": "Sukces: tak lub nie."
+        },
+        "moved": {
+          "label": "Przesunięty",
+          "help": "Przesunięty: tak lub nie."
+        },
+        "reason": {
+          "label": "Powód porażki",
+          "help": "Powód porażki: czemu spawn się nie udał (none, blocked, out of entity slots...)."
+        }
+      },
+      "params": {
+        "model": {
+          "label": "Model",
+          "help": "Wybierane z elementów tego trybu. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "solid": {
+          "label": "Solidny",
+          "help": "Wł. albo wył."
+        },
+        "blocked": {
+          "label": "Gdy miejsce jest zajęte",
+          "help": "Wybierz: Zawsze spawnuj, ignoruj kolizje, Spróbuj obok, ale zawsze spawnuj, Spróbuj obok, nie spawnuj, jeśli dalej zajęte, Nie spawnuj, gdy zajęte, Ponawiaj co N sekund, do M prób.",
+          "choices": {
+            "force": "Zawsze spawnuj, ignoruj kolizje",
+            "nearby_always": "Spróbuj obok, ale zawsze spawnuj",
+            "nearby": "Spróbuj obok, nie spawnuj, jeśli dalej zajęte",
+            "exact": "Nie spawnuj, gdy zajęte",
+            "retry": "Ponawiaj co N sekund, do M prób"
+          }
+        },
+        "max_dist": {
+          "label": "Maks. odległość dla miejsca obok",
+          "help": "Liczba od 16 do 1024."
+        },
+        "retry_every": {
+          "label": "Ponawiaj co (sekundy)",
+          "help": "Liczba od 0,1 do 60."
+        },
+        "retry_tries": {
+          "label": "Liczba prób (0: aż będzie wolne)",
+          "help": "Liczba od 0 do 1000."
+        },
+        "copy_rot": {
+          "label": "Obróć jak encja",
+          "help": "Wł. albo wył."
+        },
+        "scale": {
+          "label": "Skala",
+          "help": "Liczba od 0,05 do 10. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "collision": {
+          "label": "Kolizja",
+          "help": "Wybierz: Jak mówi Solidny (bryła 32 jednostek), Brak (można przejść), Bryła, tylko gracze, Bryła, gracze i pociski.",
+          "choices": {
+            "solid": "Jak mówi Solidny (bryła 32 jednostek)",
+            "none": "Brak (można przejść)",
+            "box": "Bryła, tylko gracze",
+            "box_bullets": "Bryła, gracze i pociski"
+          }
+        }
+      }
+    },
+    "ent~remove": {
+      "title": "Usuń encję",
+      "help": "Usuwa encję (nigdy gracza).",
+      "risk": "Usunięcie encji mapy, których gra potrzebuje (spawny, bombsite'y, strefy zakupów), może zepsuć rundę.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Usuń encję”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "ent~set_position": {
+      "title": "Ustaw pozycję encji",
+      "help": "Przesuwa encję.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw pozycję encji”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "ent~set_angles": {
+      "title": "Ustaw obrót encji",
+      "help": "Obraca encję (pitch, yaw, roll).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw obrót encji”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        },
+        "angles": {
+          "label": "Obrót",
+          "help": "Obrót: pozycja lub kierunek (X, Y, Z). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "ent~set_visible": {
+      "title": "Ustaw widoczność encji",
+      "help": "Pokazuje albo ukrywa encję.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw widoczność encji”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Widoczna",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "fx~explosion": {
+      "title": "Eksplozja",
+      "help": "Eksplozja w danej pozycji: wygląd i dźwięk oraz obrażenia dla graczy w promieniu (0: bez obrażeń).",
+      "risk": "Z obrażeniami może zabijać graczy, a takie zgony liczą się jako śmierć od świata.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Eksplozja”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Wymaga kabla."
+        },
+        "dmg": {
+          "label": "Obrażenia",
+          "help": "Jak mocno rani graczy w pobliżu (0: tylko wygląd i dźwięk)."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Obrażenia",
+          "help": "Liczba od 0 do 500. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "radius": {
+          "label": "Promień",
+          "help": "Liczba od 16 do 2000."
+        }
+      }
+    },
+    "fx~beam": {
+      "title": "Wiązka",
+      "help": "Promień światła z jednej pozycji do drugiej na kilka sekund.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wiązka”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "a": {
+          "label": "Od",
+          "help": "Od: pozycja lub kierunek (X, Y, Z). Wymaga kabla."
+        },
+        "b": {
+          "label": "Do",
+          "help": "Do: pozycja lub kierunek (X, Y, Z). Wymaga kabla."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast wyboru Kolor: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: wybór Kolor."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Kolor",
+          "help": "Wybierz: Czerwony, Zielony, Niebieski, Biały, Złoty.",
+          "choices": {
+            "red": "Czerwony",
+            "green": "Zielony",
+            "blue": "Niebieski",
+            "white": "Biały",
+            "gold": "Złoty"
+          }
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 25."
+        }
+      }
+    },
+    "fx~sound_at": {
+      "title": "Odtwórz dźwięk w miejscu",
+      "help": "Dźwięk (sound/...wav, wczytywany z mapą) słyszalny wokół pozycji. Zastąpiony przez „Odtwórz dźwięk w lokacji” (głośność, wysokość, zanikanie); ten dalej działa.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk w miejscu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Wymaga kabla."
+        },
+        "sound": {
+          "label": "Dźwięk",
+          "help": "Dźwięk. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Dźwięk",
+          "help": "Wybierane z elementów tego trybu. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "fx~sound_to": {
+      "title": "Odtwórz dźwięk graczowi",
+      "help": "Dźwięk, który słyszy tylko jeden gracz (z dźwięków samej gry). Zastąpiony przez „Odtwórz dźwięk 2D” (głośność, wysokość, zanikanie); ten dalej działa.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Odtwórz dźwięk graczowi”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "sound": {
+          "label": "Dźwięk",
+          "help": "Dźwięk. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Dźwięk",
+          "help": "Wybierane z elementów tego trybu. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "fx~lights": {
+      "title": "Ustaw styl światła",
+      "help": "Jak jasna jest cała mapa: normalnie, ciemno, najciemniej, jasno albo migotanie.",
+      "more": "Zmienia światło całej mapy dla wszystkich, dopóki nie wrócisz do Normalne albo mapa się nie zmieni.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw styl światła”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "style": {
+          "label": "Światło",
+          "help": "Wybierz: Normalne, Ciemne, Najciemniejsze, Jasne, Migotanie.",
+          "choices": {
+            "normal": "Normalne",
+            "dark": "Ciemne",
+            "darkest": "Najciemniejsze",
+            "bright": "Jasne",
+            "flicker": "Migotanie"
+          }
+        }
+      }
+    },
+    "msg~status_icon": {
+      "title": "Ikona statusu",
+      "help": "Pokazuje, miga albo ukrywa jedną z ikon statusu HUD samej gry (wózek strefy zakupów, C4, zestaw do rozbrajania, strefa ratunku...) jednemu graczowi albo wszystkim (bez Gracza), w kolorze. Tylko ikony, które ma gra każdego gracza (jej hud.txt): na własne obrazki użyj „Znacznik celu” albo „Pokaż tekst w HUD”. Do śmierci: znika, gdy gracz zginie albo wyjdzie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ikona statusu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Opcjonalne."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast ustawień Czerwony, Zielony i Niebieski: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: ustawienia Czerwony, Zielony i Niebieski."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "icon": {
+          "label": "Ikona",
+          "help": "Wybierz: Strefa zakupów (wózek), C4, Zestaw do rozbrajania, Strefa ratunku, Strefa ucieczki, Strefa ewakuacji VIP-a, Stoper, Czaszka, Małe C4, Mały VIP, Zakładnik, Znak dolara….",
+          "choices": {
+            "buyzone": "Strefa zakupów (wózek)",
+            "c4": "C4",
+            "defuser": "Rozbrajający",
+            "rescue": "Strefa ratunku",
+            "escape": "Strefa ucieczki",
+            "vipsafety": "Strefa ewakuacji VIP-a",
+            "stopwatch": "Stoper",
+            "smallskull": "Czaszka",
+            "smallc4": "Małe C4",
+            "smallvip": "Mały VIP",
+            "hostage": "Zakładnik",
+            "dollar": "Znak dolara",
+            "cross": "Krzyż",
+            "item_healthkit": "Apteczka",
+            "item_battery": "Bateria",
+            "item_longjump": "Długi skok",
+            "dmg_poison": "Trucizna",
+            "dmg_bio": "Zagrożenie biologiczne",
+            "dmg_chem": "Chemikalia",
+            "dmg_drown": "Tonięcie",
+            "dmg_gas": "Gaz",
+            "dmg_cold": "Zimno",
+            "dmg_heat": "Gorąco",
+            "dmg_rad": "Promieniowanie",
+            "dmg_shock": "Porażenie"
+          }
+        },
+        "show": {
+          "label": "Pokaż",
+          "help": "Wybierz: Wł., Miga, Wył.",
+          "choices": {
+            "on": "Wł.",
+            "flash": "Miga",
+            "off": "Wył."
+          }
+        },
+        "r": {
+          "label": "Czerwony",
+          "help": "Liczba od 0 do 255."
+        },
+        "g": {
+          "label": "Zielony",
+          "help": "Liczba od 0 do 255."
+        },
+        "b": {
+          "label": "Niebieski",
+          "help": "Liczba od 0 do 255."
+        },
+        "death": {
+          "label": "Do śmierci",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "fx~marker": {
+      "title": "Znacznik celu",
+      "help": "Sprite unoszący się nad encją (podłączoną do Śledź: gracz, NPC, obiekt interaktywny, komponent; podąża za nią) albo w pozycji, dla wszystkich, jednej drużyny albo jednego gracza. Sprite to jeden z sprite'ów gry (sprites/arrow1.spr) albo twój własny (sprites/...spr: idzie razem z trybem, jak jego inne pliki). Usuń go nodem „Usuń znacznik”; znika sam, gdy to, za czym podąża, zniknie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Znacznik celu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "follow": {
+          "label": "Śledź",
+          "help": "Śledź: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        },
+        "player": {
+          "label": "Gracz (dla jednego gracza)",
+          "help": "Gracz (dla jednego gracza): gracz. Opcjonalne."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast ustawień Czerwony, Zielony i Niebieski: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: ustawienia Czerwony, Zielony i Niebieski."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "Sprite. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "out": {
+          "label": "Znacznik",
+          "help": "Znacznik: znacznik celu (uchwyt Znacznika celu)."
+        }
+      },
+      "params": {
+        "sprite": {
+          "label": "Sprite",
+          "help": "Wybierane z elementów tego trybu. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "who": {
+          "label": "Kto widzi",
+          "help": "Wybierz: Wszyscy, Terroryści, Antyterroryści, Podłączony gracz.",
+          "choices": {
+            "all": "Wszyscy",
+            "t": "Terroryści",
+            "ct": "Antyterroryści",
+            "player": "Podłączony gracz"
+          }
+        },
+        "height": {
+          "label": "Wysokość nad",
+          "help": "Liczba od 0 do 512."
+        },
+        "scale": {
+          "label": "Rozmiar",
+          "help": "Liczba od 0,05 do 5."
+        },
+        "r": {
+          "label": "Czerwony",
+          "help": "Liczba od 0 do 255."
+        },
+        "g": {
+          "label": "Zielony",
+          "help": "Liczba od 0 do 255."
+        },
+        "b": {
+          "label": "Niebieski",
+          "help": "Liczba od 0 do 255."
+        },
+        "pulse": {
+          "label": "Pulsowanie",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "fx~marker_remove": {
+      "title": "Usuń znacznik",
+      "help": "Usuwa znacznik celu (ten podłączony albo, bez kabla, wszystkie).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Usuń znacznik”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "marker": {
+          "label": "Znacznik",
+          "help": "Znacznik: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "msg~killfeed": {
+      "title": "Linia killfeedu",
+      "help": "Linia w killfeedzie w prawym górnym rogu dla wszystkich: Zabójca (albo nikt: świat), ikona broni, Ofiara i znak headshota. Tylko feed: nikt nie ginie, nic się nie liczy („Gracz zabity” się nie uruchamia).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Linia killfeedu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "killer": {
+          "label": "Zabójca",
+          "help": "Zabójca: gracz. Opcjonalne."
+        },
+        "victim": {
+          "label": "Ofiara",
+          "help": "Ofiara: gracz. Wymaga kabla."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ikona broni",
+          "help": "Wybierz: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1…."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "fun~burn": {
+      "title": "Podpal",
+      "help": "Podpala żywego gracza na kilka sekund: obrażenia co sekundę (frag dostaje Podpalił), płomienie na nim. Gaśnie w wodzie albo gdy czas minie; gasi go też „Ugaś ogień”, śmierć albo nowa runda.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Podpal”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "by": {
+          "label": "Podpalił",
+          "help": "Podpalił: gracz. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 1 do 60."
+        },
+        "dps": {
+          "label": "Obrażenia na sekundę",
+          "help": "Liczba od 0 do 100."
+        }
+      }
+    },
+    "fun~extinguish": {
+      "title": "Ugaś ogień",
+      "help": "Gasi gracza podpalonego przez „Podpal”.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ugaś ogień”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fun~trail": {
+      "title": "Smuga",
+      "help": "Kolorowa smuga za graczem albo encją, gdy się porusza (wł.) albo brak (wył.). Wraca po respawnie i gdy znowu zaczną się ruszać.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Smuga”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "ent": {
+          "label": "Na czym",
+          "help": "Na czym: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast ustawień Czerwony, Zielony i Niebieski: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: ustawienia Czerwony, Zielony i Niebieski."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Wł.",
+          "help": "Wł. albo wył."
+        },
+        "r": {
+          "label": "Czerwony",
+          "help": "Liczba od 0 do 255."
+        },
+        "g": {
+          "label": "Zielony",
+          "help": "Liczba od 0 do 255."
+        },
+        "b": {
+          "label": "Niebieski",
+          "help": "Liczba od 0 do 255."
+        },
+        "width": {
+          "label": "Szerokość",
+          "help": "Liczba od 1 do 50."
+        },
+        "life": {
+          "label": "Długość (sekundy)",
+          "help": "Liczba od 0,1 do 25."
+        }
+      }
+    },
+    "fun~burst": {
+      "title": "Wybuch efektu",
+      "help": "Wybuch w pozycji albo przy encji: iskry, dym, krew, fajerwerk, implozja, wybuch smoły, błysk teleportu, rozbryzg lawy albo kolorowy błysk. Liczba powtarza go (do 10); Kolor dotyczy fajerwerku i błysku.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wybuch efektu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "at": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        },
+        "color": {
+          "label": "Kolor (ważniejszy niż ustawienie)",
+          "help": "Kolor zamiast ustawień Czerwony, Zielony i Niebieski: podłącz node „Kolor” (wybierz go jego próbnikiem), „Utwórz kolor” albo zmienną typu Kolor. Bez kabla: ustawienia Czerwony, Zielony i Niebieski."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Efekt",
+          "help": "Wybierz: Iskry, Dym, Krew, Fajerwerk, Implozja, Wybuch smoły, Błysk teleportu, Rozbryzg lawy, Kolorowy błysk (światło).",
+          "choices": {
+            "sparks": "Iskry",
+            "smoke": "Dym",
+            "blood": "Krew",
+            "firework": "Fajerwerk",
+            "implosion": "Implozja",
+            "tar": "Wybuch smoły",
+            "teleport": "Błysk teleportu",
+            "lava": "Rozbryzg lawy",
+            "flash": "Kolorowy błysk (światło)"
+          }
+        },
+        "count": {
+          "label": "Liczba",
+          "help": "Liczba od 1 do 10."
+        },
+        "r": {
+          "label": "Czerwony",
+          "help": "Liczba od 0 do 255."
+        },
+        "g": {
+          "label": "Zielony",
+          "help": "Liczba od 0 do 255."
+        },
+        "b": {
+          "label": "Niebieski",
+          "help": "Liczba od 0 do 255."
+        }
+      }
+    },
+    "fun~swap": {
+      "title": "Zamień miejscami",
+      "help": "Dwóch żywych graczy zamienia się miejscami, kierunkiem patrzenia i prędkością. Nie wtedy, gdy któryś utknąłby w ścianie (Zamienieni ma wtedy wartość Nie).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zamień miejscami”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "a": {
+          "label": "Gracz A",
+          "help": "Gracz A: gracz. Wymaga kabla."
+        },
+        "b": {
+          "label": "Gracz B",
+          "help": "Gracz B: gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "ok": {
+          "label": "Zamienieni",
+          "help": "Zamienieni: tak lub nie."
+        }
+      }
+    },
+    "fun~bury": {
+      "title": "Zakop",
+      "help": "Wkopuje żywego gracza w podłogę po pierś; nie może chodzić, ale może się rozglądać i strzelać. „Odkop” go wyciąga (śmierć i nowa runda też).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zakop”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fun~unbury": {
+      "title": "Odkop",
+      "help": "Wyciąga zakopanego gracza z podłogi na nią (nigdy w ścianę).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Odkop”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fun~camera": {
+      "title": "Ustaw kamerę",
+      "help": "Widok gracza: z trzeciej osoby (zza pleców), z powrotem z pierwszej osoby albo przełączenie między nimi. Powrót do pierwszej osoby po śmierci/respawnie: wł. – śmierć to kończy; wył. – zostaje w trzeciej osobie przez śmierci i respawny. Wyjście z serwera zawsze to kończy.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw kamerę”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "view": {
+          "label": "Widok",
+          "help": "Wybierz: Trzecia osoba, Pierwsza osoba, Przełącz.",
+          "choices": {
+            "third": "Trzecia osoba",
+            "first": "Pierwsza osoba",
+            "toggle": "Przełącz"
+          }
+        },
+        "reset": {
+          "label": "Powrót do pierwszej osoby po śmierci/respawnie",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "fun~is_third": {
+      "title": "Czy trzecia osoba",
+      "help": "Czy gracz ma widok z trzeciej osoby („Ustaw kamerę”)?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy trzecia osoba” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Trzecia osoba",
+          "help": "Trzecia osoba: tak lub nie."
+        }
+      }
+    },
+    "fun~view_from": {
+      "title": "Widok z kamery",
+      "help": "Widok filmowy: wybrani gracze (podłączony, drużyna albo wszyscy; każdy dostaje własną kamerę) patrzą z pozycji pod danymi kątami albo z encji (podążając za nią, Przesunięcie w górę nad nią) przez kilka sekund (0: do „Przywróć widok”). Patrz na: encja albo pozycja, na którą kamera cały czas celuje (kąty liczy sama, zamiast Kątów). Przesuń do: kamera płynnie tam jedzie przez Czas ruchu. Kadruj rozmowę: gdy w Patrz na jest NPC, a gracz jest podłączony, kamera staje z boku obu, patrząc na NPC (do „Powiedz i wybierz”); Do końca rozmowy oddaje widok, gdy rozmowa się skończy. Śmierć, wyjście i nowa runda same oddają widok. Zamroź: w tym czasie nie mogą się ruszać ani strzelać. Własny trigger_camera mapy dalej działa.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Widok z kamery”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Opcjonalne."
+        },
+        "from": {
+          "label": "Z encji",
+          "help": "Z encji: encja (obiekt na mapie). Opcjonalne."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja. Opcjonalne."
+        },
+        "angles": {
+          "label": "Kąty",
+          "help": "Kąty: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "to": {
+          "label": "Przesuń do",
+          "help": "Przesuń do: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "to_angles": {
+          "label": "Przesuń do kątów",
+          "help": "Przesuń do kątów: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "look": {
+          "label": "Patrz na",
+          "help": "Patrz na: encja (obiekt na mapie). Opcjonalne."
+        },
+        "look_pos": {
+          "label": "Patrz na pozycję",
+          "help": "Patrz na pozycję: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kto",
+          "help": "Wybierz: Podłączony gracz, Terroryści, Antyterroryści, Wszyscy.",
+          "choices": {
+            "player": "Podłączony gracz",
+            "t": "Terroryści",
+            "ct": "Antyterroryści",
+            "all": "Wszyscy"
+          }
+        },
+        "secs": {
+          "label": "Sekundy (0: do „Przywróć widok”)",
+          "help": "Liczba od 0 do 120."
+        },
+        "offset": {
+          "label": "Przesunięcie w górę (od encji)",
+          "help": "Liczba od -256 do 512."
+        },
+        "move": {
+          "label": "Czas ruchu",
+          "help": "Liczba od 0,1 do 60."
+        },
+        "freeze": {
+          "label": "Zamroź gracza podczas oglądania",
+          "help": "Wł. albo wył."
+        },
+        "frame": {
+          "label": "Kadruj rozmowę",
+          "help": "Wł. albo wył."
+        },
+        "talk": {
+          "label": "Do końca rozmowy",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "fun~view_return": {
+      "title": "Przywróć widok",
+      "help": "Oddaje normalny widok (z pierwszej albo trzeciej osoby, jak zostawiło go „Ustaw kamerę”) po „Widok z kamery”: podłączonemu graczowi albo wszystkim oglądającym.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Przywróć widok”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fun~drunk": {
+      "title": "Pijany widok",
+      "help": "Kołysze widokiem gracza przez kilka sekund, od delikatnie (1) do szaleńczo (10); kończy się czysto (także po śmierci).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Pijany widok”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 1 do 60."
+        },
+        "strength": {
+          "label": "Siła",
+          "help": "Liczba od 1 do 10."
+        }
+      }
+    },
+    "cast~player": {
+      "title": "Jako gracz",
+      "help": "Rzutowanie: czy ta encja to gracz (podłączony slot 1-32, boty też)? Sukces z nią jako Graczem, inaczej Nieudany. Użyj tam, gdzie kabel Encji ma iść do pinu Gracza.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Jako gracz”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Sukces",
+          "help": "Uruchamia się przy: Sukces."
+        },
+        "fail": {
+          "label": "Nieudany",
+          "help": "Uruchamia się przy: Nieudany."
+        },
+        "out": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "cast~creature": {
+      "title": "Jako stwór",
+      "help": "Rzutowanie: czy ta encja to jeden ze stworów mózgu botów? Sukces z nią jako Stworem (i jego typem), inaczej Nieudany.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Jako stwór”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Wymaga kabla."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Sukces",
+          "help": "Uruchamia się przy: Sukces."
+        },
+        "fail": {
+          "label": "Nieudany",
+          "help": "Uruchamia się przy: Nieudany."
+        },
+        "out": {
+          "label": "Stwór",
+          "help": "Stwór."
+        },
+        "type": {
+          "label": "Typ",
+          "help": "Typ: tekst."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "Czy NPC",
+      "help": "Rzutowanie: czy encja to NPC (ls_npc)?",
+      "example": "Gdy runda się zaczyna, wynik „Czy NPC” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: tak lub nie."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "Czy obiekt interaktywny",
+      "help": "Rzutowanie: czy encja to obiekt interaktywny (ls_interactable, punkt albo brush)?",
+      "example": "Gdy runda się zaczyna, wynik „Czy obiekt interaktywny” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Obiekt interaktywny",
+          "help": "Obiekt interaktywny: tak lub nie."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Rodzaj encji",
+      "help": "Rzutowanie: czym jest encja, jako wbudowany enum Rodzaj encji: Gracz, Bot, Stwór, NPC, Obiekt interaktywny, Komponent, Prop (z „Zespawnuj prop”), Encja mapy albo Brak. Podłącz do „Switch wg enuma”: jedno wyjście na rodzaj, nic do wpisywania.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rodzaj",
+          "help": "Rodzaj: rodzaj encji (gracz, bot, stwór, NPC...)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Rodzaj komponentu",
+      "help": "Rzutowanie: jakim rodzajem komponentu trybu gry jest encja, jako wbudowany enum Rodzaj komponentu (punkt przejęcia, sklep, barykada, drzwi czasowe...), albo Brak. Podłącz do „Switch wg enuma”, żeby mieć jedno wyjście na rodzaj.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rodzaj komponentu",
+          "help": "Rodzaj komponentu."
+        }
+      }
+    },
+    "ent~is_component": {
+      "title": "Czy komponent",
+      "help": "Rzutowanie: czy encja to komponent trybu gry (dowolny albo danego rodzaju: punkt przejęcia, sklep, barykada...)?",
+      "example": "Gdy runda się zaczyna, wynik „Czy komponent” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Komponent",
+          "help": "Komponent: tak lub nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Rodzaj",
+          "help": "Wybierz: Dowolny komponent, Punkt przejęcia, Strefa ewakuacji, Checkpoint, Sklep, Barykada, Pułapka, Skrzynka z lootem, Zrzut zaopatrzenia, Skrzynka z zaopatrzeniem, Maszyna z perkami, Stół ulepszeń….",
+          "choices": {
+            "any": "Dowolny komponent",
+            "ls_capture_point": "Punkt przejęcia",
+            "ls_extraction_zone": "Strefa ewakuacji",
+            "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Sklep",
+            "ls_barricade": "Barykada",
+            "ls_trigger_trap": "Pułapka",
+            "ls_loot_container": "Skrzynka z lootem",
+            "ls_supply_drop": "Zrzut zaopatrzenia",
+            "ls_supply_crate": "Skrzynka z zaopatrzeniem",
+            "ls_perk_machine": "Maszyna z perkami",
+            "ls_upgrade_bench": "Stół ulepszeń",
+            "ls_mystery_box": "Mystery box",
+            "ls_meeting_point": "Miejsce zebrania",
+            "ls_moving_platform": "Ruchoma platforma",
+            "ls_timed_door": "Drzwi czasowe",
+            "ls_wave_spawner": "Spawner fal",
+            "ls_safe_zone": "Bezpieczna strefa",
+            "ls_zone_shrinker": "Zmniejszająca się strefa",
+            "ls_damage_zone": "Strefa obrażeń",
+            "ls_weapon_spawner": "Spawner broni",
+            "ls_respawn_point": "Punkt respawnu",
+            "ls_player_class": "Klasa gracza",
+            "ls_pickup": "Znajdźka",
+            "ls_npc": "NPC",
+            "ls_interactable": "Obiekt interaktywny"
+          }
+        }
+      }
+    },
+    "amx~call": {
+      "title": "Wywołaj funkcję pluginu",
+      "help": "Wywołuje publiczną funkcję w innym pluginie AMX Mod X (po pliku, np. gm_components.amxx) z maks. dwiema liczbami; Wynik to to, co zwraca. Tryby społeczności, które go używają, mają oznaczenie „wywołuje inne pluginy”.",
+      "risk": "Wywołuje inny plugin. Jeśli tego pluginu albo funkcji nie ma, OK ma wartość Nie i nic się nie dzieje. Tryb społeczności z tym nodem ma oznaczenie „wywołuje inne pluginy”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wywołaj funkcję pluginu”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "a": {
+          "label": "Argument 1",
+          "help": "Argument 1: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "b": {
+          "label": "Argument 2",
+          "help": "Argument 2: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: liczba."
+        },
+        "ok": {
+          "label": "Wywołano",
+          "help": "Wywołano: tak lub nie."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Plik pluginu",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "func": {
+          "label": "Funkcja",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "args": {
+          "label": "Argumenty",
+          "help": "Wybierz: Brak, Jeden, Dwa.",
+          "choices": {
+            "0": "Brak",
+            "1": "Jeden",
+            "2": "Dwa"
+          }
+        },
+        "a": {
+          "label": "Argument 1",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "b": {
+          "label": "Argument 2",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "amx~plugin_running": {
+      "title": "Czy plugin działa",
+      "help": "Czy ten plugin AMX Mod X jest wczytany i działa?",
+      "example": "Gdy runda się zaczyna, wynik „Czy plugin działa” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Działa",
+          "help": "Działa: tak lub nie."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Plik pluginu",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "amx~fire": {
+      "title": "Wyślij Custom Event",
+      "help": "Wysyła zdarzenie z nazwą i dwiema liczbami, którego mogą nasłuchiwać inne pluginy (i inne tryby ze Studia, przez „Custom Event odebrany”) (forward ls_studio_event(name[], a, b)).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wyślij Custom Event”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa zdarzenia",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "a": {
+          "label": "A",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "b": {
+          "label": "B",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "amx~on_event": {
+      "title": "Custom Event odebrany",
+      "help": "Uruchamia się, gdy ten tryb albo inny plugin wyśle Custom Event o tej nazwie.",
+      "example": "„Custom Event odebrany” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: liczba."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: liczba."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nazwa zdarzenia",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "event~player_said": {
+      "title": "Gracz napisał",
+      "help": "Uruchamia się, gdy gracz pisze na czacie (cokolwiek; Tylko drużyna dla czatu drużynowego).",
+      "cost": "Uruchamia się przy każdej linii czatu. W porządku dla kilku sprawdzeń.",
+      "example": "„Gracz napisał” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst."
+        },
+        "team": {
+          "label": "Tylko drużyna",
+          "help": "Tylko drużyna: tak lub nie."
+        }
+      }
+    },
+    "event~freeze_ended": {
+      "title": "Freezetime zakończony",
+      "help": "Uruchamia się, gdy kończy się freezetime i gracze mogą się ruszać.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "event~map_ending": {
+      "title": "Mapa się kończy",
+      "help": "Uruchamia się, gdy mapa się kończy (widać tabelę wyników), tuż przed następną mapą.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "event~weapon_fired": {
+      "title": "Gracz strzelił",
+      "help": "Uruchamia się, gdy gracz strzela (najwyżej 10 razy na sekundę na gracza). Często: trzymaj przepływ krótki.",
+      "cost": "Uruchamia się przy każdym strzale (najwyżej dziesięć razy na sekundę na gracza). To, co po nim następuje, trzymaj małe, inaczej zapchany serwer zwolni.",
+      "example": "„Gracz strzelił” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        }
+      }
+    },
+    "event~reloaded": {
+      "title": "Gracz przeładował",
+      "help": "Uruchamia się, gdy gracz zaczyna przeładowywać.",
+      "example": "„Gracz przeładował” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "weapon": {
+          "label": "Broń",
+          "help": "Broń: tekst."
+        }
+      }
+    },
+    "event~hostage_rescued": {
+      "title": "Zakładnik uratowany",
+      "help": "Uruchamia się, gdy gracz uratuje zakładnika.",
+      "example": "„Zakładnik uratowany” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "event~vip_escaped": {
+      "title": "VIP uciekł",
+      "help": "Uruchamia się, gdy VIP ucieknie.",
+      "example": "„VIP uciekł” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "bots~phase": {
+      "title": "Boty: faza",
+      "help": "Mówi botom, jaka to faza gry: Loot (nikt nie jest wrogiem: zbierają sprzęt i trzymają się z dala od siebie), Walka albo powrót do normy. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: faza”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "influence": {
+          "label": "Wpływ osobowości",
+          "help": "Wpływ osobowości: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "phase": {
+          "label": "Faza",
+          "help": "Wybierz: Loot (bez wrogów), Walka, Normalna.",
+          "choices": {
+            "loot": "Loot (bez wrogów)",
+            "fight": "Walka",
+            "off": "Normalna"
+          }
+        },
+        "influence": {
+          "label": "Wpływ osobowości (0-100)",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~no_buy": {
+      "title": "Boty: nie kupuj",
+      "help": "Boty pomijają kupowanie (od razu kończą czas zakupów i zajmują się trybem) albo znowu kupują.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: nie kupuj”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "on": {
+          "label": "Nie kupuj",
+          "help": "Nie kupuj: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Nie kupuj",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~friends": {
+      "title": "Boty: sojusznicy",
+      "help": "Sprawia, że dla botów dwie grupy są sojusznikami (nie atakują się nawzajem i mogą trzymać się razem) albo nie. Tag nadaje „Boty: tag”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: sojusznicy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "a_player": {
+          "label": "Gracz A",
+          "help": "Gracz A: gracz. Opcjonalne."
+        },
+        "b_player": {
+          "label": "Gracz B",
+          "help": "Gracz B: gracz. Opcjonalne."
+        },
+        "on": {
+          "label": "Sojusznicy",
+          "help": "Sojusznicy: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Grupa A",
+          "help": "Wybierz: Wszyscy, Antyterroryści, Terroryści, Gracz A (podłączony), Z tagiem.",
+          "choices": {
+            "all": "Wszyscy",
+            "ct": "Antyterroryści",
+            "t": "Terroryści",
+            "player": "Gracz A (podłączony)",
+            "tag": "Z tagiem"
+          }
+        },
+        "a_tag": {
+          "label": "Tag A",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "b": {
+          "label": "Grupa B",
+          "help": "Wybierz: Wszyscy, Antyterroryści, Terroryści, Gracz B (podłączony), Z tagiem.",
+          "choices": {
+            "all": "Wszyscy",
+            "ct": "Antyterroryści",
+            "t": "Terroryści",
+            "player": "Gracz B (podłączony)",
+            "tag": "Z tagiem"
+          }
+        },
+        "b_tag": {
+          "label": "Tag B",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "on": {
+          "label": "Sojusznicy",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~tag": {
+      "title": "Boty: tag",
+      "help": "Daje graczowi tag (squad, zadanie), żeby inne nody „Boty: …” mogły wskazać ich wszystkich naraz.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Boty: tag”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "bots~layer": {
+      "title": "Boty: preferowana warstwa",
+      "help": "Boty szukają lootu i trzymają się tej warstwy mapy: dołem (tunele, piwnice), na powierzchni albo górą (dachy, grzbiety); albo znowu według własnego wyboru. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: preferowana warstwa”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: gracz. Opcjonalne."
+        },
+        "influence": {
+          "label": "Wpływ osobowości",
+          "help": "Wpływ osobowości: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Które boty",
+          "help": "Wybierz: Wszystkie boty, Boty CT, Boty TT, Podłączony bot, Boty z tym tagiem.",
+          "choices": {
+            "all": "Wszystkie boty",
+            "ct": "Boty CT",
+            "t": "Boty TT",
+            "player": "Podłączony bot",
+            "tag": "Boty z tym tagiem"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "layer": {
+          "label": "Warstwa",
+          "help": "Wybierz: Dołem, Powierzchnia, Górą, Według własnego wyboru.",
+          "choices": {
+            "below": "Dołem",
+            "surface": "Powierzchnia",
+            "high": "Górą",
+            "-": "Według własnego wyboru"
+          }
+        },
+        "influence": {
+          "label": "Wpływ osobowości (0-100)",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~creature_enemies": {
+      "title": "Boty: walcz ze stworami",
+      "help": "Boty traktują stwory trybu jako wrogów (domyślnie wł. tam, gdzie stwory atakują) albo nie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: walcz ze stworami”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "on": {
+          "label": "Walcz z nimi",
+          "help": "Walcz z nimi: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Walcz z nimi",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~goal": {
+      "title": "Boty: cel",
+      "help": "Daje botom coś do zrobienia przy encji: bronić jej albo ją przejąć, użyć jej (trzymać USE), zlootować ją albo pójść tam i trzymać pozycję, z priorytetem (0-100), przez kilka sekund, w promieniu. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: cel”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: gracz. Opcjonalne."
+        },
+        "at": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "prio": {
+          "label": "Priorytet",
+          "help": "Priorytet: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "secs": {
+          "label": "Przez (sekundy)",
+          "help": "Przez (sekundy): liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "influence": {
+          "label": "Wpływ osobowości",
+          "help": "Wpływ osobowości: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Które boty",
+          "help": "Wybierz: Wszystkie boty, Boty CT, Boty TT, Podłączony bot, Boty z tym tagiem.",
+          "choices": {
+            "all": "Wszystkie boty",
+            "ct": "Boty CT",
+            "t": "Boty TT",
+            "player": "Podłączony bot",
+            "tag": "Boty z tym tagiem"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "kind": {
+          "label": "Cel",
+          "help": "Wybierz: Broń tego, Przejmij to, Użyj tego, Zlootuj to, Idź i trzymaj tam pozycję, Poluj na to (gracz albo stwór, gdziekolwiek pójdzie).",
+          "choices": {
+            "defend": "Broń tego",
+            "capture": "Przejmij to",
+            "use": "Użyj tego",
+            "loot": "Zlootuj to",
+            "go_hold": "Idź i trzymaj tam pozycję",
+            "hunt": "Poluj na to (gracz albo stwór, gdziekolwiek pójdzie)"
+          }
+        },
+        "prio": {
+          "label": "Priorytet",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "secs": {
+          "label": "Przez (sekundy)",
+          "help": "Liczba od 1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "radius": {
+          "label": "W promieniu (jednostki)",
+          "help": "Liczba od 8 do 4000."
+        },
+        "influence": {
+          "label": "Wpływ osobowości (0-100)",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~goal_clear": {
+      "title": "Boty: wyczyść cele",
+      "help": "Cofa cele dane przez „Boty: cel” (wszystkie albo jednego rodzaju).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: wyczyść cele”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: gracz. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Które boty",
+          "help": "Wybierz: Wszystkie boty, Boty CT, Boty TT, Podłączony bot, Boty z tym tagiem.",
+          "choices": {
+            "all": "Wszystkie boty",
+            "ct": "Boty CT",
+            "t": "Boty TT",
+            "player": "Podłączony bot",
+            "tag": "Boty z tym tagiem"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "kind": {
+          "label": "Cele",
+          "help": "Wybierz: Wszystkie, Obrona, Przejęcie, Użycie, Loot, Idź i trzymaj.",
+          "choices": {
+            "0": "Wszystkie",
+            "defend": "Obrona",
+            "capture": "Przejęcie",
+            "use": "Użycie",
+            "loot": "Loot",
+            "go_hold": "Idź i trzymaj"
+          }
+        }
+      }
+    },
+    "bots~offer": {
+      "title": "Boty: oferta",
+      "help": "Mówi botom, że coś tutaj można kupić albo użyć za cenę (perk, stół ulepszeń, mystery box, pułapka, miejsce na działko); biorą to jak człowiek, gdy ich stać i jest spokojnie. Wpływ osobowości: 0 – słuchają dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill każdego bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: oferta”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: gracz. Opcjonalne."
+        },
+        "at": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "cost": {
+          "label": "Cena",
+          "help": "Cena: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "influence": {
+          "label": "Wpływ osobowości",
+          "help": "Wpływ osobowości: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Które boty",
+          "help": "Wybierz: Wszystkie boty, Boty CT, Boty TT, Podłączony bot, Boty z tym tagiem.",
+          "choices": {
+            "all": "Wszystkie boty",
+            "ct": "Boty CT",
+            "t": "Boty TT",
+            "player": "Podłączony bot",
+            "tag": "Boty z tym tagiem"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "kind": {
+          "label": "Co",
+          "help": "Wybierz: Perk, Stół ulepszeń, Mystery box, Przełącznik pułapki, Miejsce na działko, Obiekt interaktywny (wciskają na nim E), Znajdźka (przechodzą po niej; Cena to jej waga 0-100, Kolejność 0 przedmiot, 1 broń, 2 HP).",
+          "choices": {
+            "perk": "Perk",
+            "bench": "Stół ulepszeń",
+            "box": "Mystery box",
+            "trap": "Przełącznik pułapki",
+            "turret": "Miejsce na działko",
+            "use": "Obiekt interaktywny (wciskają na nim E)",
+            "pickup": "Znajdźka (przechodzą po niej; Cena to jej waga 0-100, Kolejność 0 przedmiot, 1 broń, 2 HP)"
+          }
+        },
+        "cost": {
+          "label": "Cena",
+          "help": "Liczba od 0 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "order": {
+          "label": "Kolejność (perki: od najniższej)",
+          "help": "Liczba od 0 do 20."
+        },
+        "influence": {
+          "label": "Wpływ osobowości (0-100)",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bots~offer_clear": {
+      "title": "Boty: wyczyść ofertę",
+      "help": "Cofa ofertę (kupiona albo zużyta) albo wszystkie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Boty: wyczyść ofertę”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: gracz. Opcjonalne."
+        },
+        "at": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Które boty",
+          "help": "Wybierz: Wszystkie boty, Boty CT, Boty TT, Podłączony bot, Boty z tym tagiem.",
+          "choices": {
+            "all": "Wszystkie boty",
+            "ct": "Boty CT",
+            "t": "Boty TT",
+            "player": "Podłączony bot",
+            "tag": "Boty z tym tagiem"
+          }
+        },
+        "tag": {
+          "label": "Tag",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "bot~goto": {
+      "title": "Bot: idź do",
+      "help": "Wysyła bota do encji o tej nazwie (po drodze dalej walczy) na kilka sekund (0: do uwolnienia).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Bot: idź do”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Do encji o nazwie",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "secs": {
+          "label": "Przez (sekundy, 0 do uwolnienia)",
+          "help": "Liczba od 0 do 600."
+        }
+      }
+    },
+    "bot~hold": {
+      "title": "Bot: trzymaj pozycję",
+      "help": "Bot trzyma pozycję tam, gdzie stoi, przez kilka sekund.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Bot: trzymaj pozycję”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 1 do 600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bot~follow": {
+      "title": "Bot: śledź",
+      "help": "Bot śledzi gracza przez kilka sekund. Wpływ osobowości: 0 – słucha dokładnie; 50 – jak zwykle; 100 – decyduje osobowość i skill bota (ostrożny może odmówić ryzykownego zadania, powolny zacznie później).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Bot: śledź”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        },
+        "who": {
+          "label": "Śledź",
+          "help": "Śledź: gracz. Wymaga kabla."
+        },
+        "influence": {
+          "label": "Wpływ osobowości",
+          "help": "Wpływ osobowości: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 1 do 600."
+        },
+        "influence": {
+          "label": "Wpływ osobowości (0-100)",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "bot~skill": {
+      "title": "Natura bota",
+      "help": "Natura bota, tak jak gra nim mózg botów: Skill, Agresja, Gra zespołowa i Chciwość (0-100) oraz styl gry (rusher, lurker, ostrożny, kamper...). Ludzie dają 0 i pusty tekst.",
+      "example": "Gdy gracz się spawnuje, wynik „Natura bota” trafia do konsoli serwera.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Skill",
+          "help": "Skill: liczba."
+        },
+        "aggression": {
+          "label": "Agresja",
+          "help": "Agresja: liczba."
+        },
+        "teamwork": {
+          "label": "Gra zespołowa",
+          "help": "Gra zespołowa: liczba."
+        },
+        "greed": {
+          "label": "Chciwość",
+          "help": "Chciwość: liczba."
+        },
+        "style": {
+          "label": "Styl gry",
+          "help": "Styl gry: tekst."
+        }
+      }
+    },
+    "bot~trait": {
+      "title": "Cecha bota",
+      "help": "Czy bot jest śmiały, ostrożny, drużynowy, samotnik, chciwy, wprawny czy nowicjusz (tak jak widzi to mózg botów)? Dla ludzi Fałsz.",
+      "example": "Gdy gracz się spawnuje, wynik „Cecha bota” trafia do konsoli serwera.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ma ją",
+          "help": "Ma ją: tak lub nie."
+        }
+      },
+      "params": {
+        "trait": {
+          "label": "Cecha",
+          "help": "Wybierz: Śmiały, Ostrożny, Drużynowy, Samotnik, Chciwy, Wprawny, Nowicjusz.",
+          "choices": {
+            "bold": "Śmiały",
+            "cautious": "Ostrożny",
+            "team": "Drużynowy",
+            "loner": "Samotnik",
+            "greedy": "Chciwy",
+            "skilled": "Wprawny",
+            "novice": "Nowicjusz"
+          }
+        }
+      }
+    },
+    "bot~release": {
+      "title": "Uwolnij bota",
+      "help": "Bot znowu robi, co chce.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Uwolnij bota”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "comp~load_pack": {
+      "title": "Wczytaj paczkę mapy",
+      "help": "Wczytuje paczkę mapy innego trybu dla tej mapy (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wczytaj paczkę mapy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "pack": {
+          "label": "Paczka",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "comp~start": {
+      "title": "Uruchom komponent",
+      "help": "Uruchamia komponent, który czeka na start (zmniejszacz strefy ze start_delay -1).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komponent”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "comp": {
+          "label": "Komponent",
+          "help": "Komponent: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "comp~stop": {
+      "title": "Zatrzymaj komponent",
+      "help": "Zatrzymuje komponent.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zatrzymaj komponent”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "comp": {
+          "label": "Komponent",
+          "help": "Komponent: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "comp~barricade_hp": {
+      "title": "HP barykady",
+      "help": "Aktualne HP barykady.",
+      "example": "Gdy runda się zaczyna, wynik „HP barykady” trafia do konsoli serwera.",
+      "in": {
+        "barricade": {
+          "label": "Barykada",
+          "help": "Barykada: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "HP",
+          "help": "HP: liczba."
+        }
+      }
+    },
+    "comp~zone_stage": {
+      "title": "Aktualny etap strefy",
+      "help": "Etap zmniejszającej się strefy (strefy albo jej zmniejszacza); 0 przed pierwszym.",
+      "example": "Gdy runda się zaczyna, wynik „Aktualny etap strefy” trafia do konsoli serwera.",
+      "in": {
+        "zone": {
+          "label": "Strefa",
+          "help": "Strefa: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Etap",
+          "help": "Etap: liczba."
+        }
+      }
+    },
+    "comp~zone_next": {
+      "title": "Następny ruch strefy",
+      "help": "Kiedy strefa ruszy następnym razem: sekundy do startu (albo, gdy się zamyka, do końca), jej następny promień i czy właśnie się zamyka. Sekundy to -1, gdy nic nie jest zaplanowane.",
+      "example": "Gdy runda się zaczyna, wynik „Następny ruch strefy” trafia do konsoli serwera.",
+      "in": {
+        "zone": {
+          "label": "Strefa",
+          "help": "Strefa: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba."
+        },
+        "radius": {
+          "label": "Następny promień",
+          "help": "Następny promień: liczba."
+        },
+        "closing": {
+          "label": "Zamyka się",
+          "help": "Zamyka się: tak lub nie."
+        }
+      }
+    },
+    "comp~in_zone": {
+      "title": "Czy w strefie",
+      "help": "Czy gracz jest w strefie?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy w strefie” trafia do konsoli serwera.",
+      "in": {
+        "zone": {
+          "label": "Strefa",
+          "help": "Strefa: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "W środku",
+          "help": "W środku: tak lub nie."
+        }
+      }
+    },
+    "comp~respawn_at": {
+      "title": "Respawn w punkcie",
+      "help": "Przywraca martwego gracza w punkcie respawnu (ls_respawn_point) albo przenosi tam żywego.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Respawn w punkcie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "comp~drop_call": {
+      "title": "Wezwij zrzut",
+      "help": "Wzywa zrzut zaopatrzenia na encję (podłączoną do Przy albo tę o podanej nazwie).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wezwij zrzut”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "at_ent": {
+          "label": "Przy",
+          "help": "Przy: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "at": {
+          "label": "Przy encji o nazwie",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "creature~count": {
+      "title": "Żywe stwory",
+      "help": "Ile stworów żyje.",
+      "example": "Gdy runda się zaczyna, wynik „Żywe stwory” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Żyje",
+          "help": "Żyje: liczba."
+        }
+      }
+    },
+    "event~player_about_hurt": {
+      "title": "Gracz zaraz oberwie",
+      "help": "Uruchamia się tuż przed tym, jak gracz oberwie. Tutaj zablokuj, przeskaluj albo ustaw obrażenia (zadawane są zaraz po tym przepływie).",
+      "more": "Uruchamia się, zanim obrażenia wejdą, więc nody obrażeń po nim mogą je przeskalować albo zablokować.",
+      "cost": "Uruchamia się przy każdym trafieniu. To, co po nim następuje, trzymaj małe.",
+      "example": "„Gracz zaraz oberwie” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "victim": {
+          "label": "Ofiara",
+          "help": "Ofiara: gracz."
+        },
+        "attacker": {
+          "label": "Atakujący",
+          "help": "Atakujący: gracz."
+        },
+        "damage": {
+          "label": "Obrażenia",
+          "help": "Obrażenia: liczba."
+        },
+        "kind": {
+          "label": "Rodzaj",
+          "help": "Rodzaj: tekst."
+        },
+        "headshot": {
+          "label": "Headshot",
+          "help": "Headshot: tak lub nie."
+        },
+        "hitgroup": {
+          "label": "Gdzie trafiony",
+          "help": "Gdzie trafiony: tekst."
+        },
+        "zone": {
+          "label": "Strefa trafienia",
+          "help": "Strefa trafienia: gdzie trafiło (head, chest, stomach...)."
+        },
+        "dmg_kind": {
+          "label": "Rodzaj obrażeń",
+          "help": "Rodzaj obrażeń: rodzaj obrażeń (strzał, cięcie, wybuch, ogień, upadek...)."
+        }
+      }
+    },
+    "dmg~block": {
+      "title": "Zablokuj obrażenia",
+      "help": "Obrażenia nie zostają zadane. Tylko w przepływie „Gracz zaraz oberwie”.",
+      "example": "Gdy gracz zaraz oberwie, uruchamia się „Zablokuj obrażenia”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "dmg~scale": {
+      "title": "Skaluj obrażenia",
+      "help": "Mnoży obrażenia (0,5 je połowi). Tylko w przepływie „Gracz zaraz oberwie”.",
+      "example": "Gdy gracz zaraz oberwie, uruchamia się „Skaluj obrażenia”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "factor": {
+          "label": "Razy",
+          "help": "Razy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "factor": {
+          "label": "Razy",
+          "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "dmg~set": {
+      "title": "Ustaw obrażenia",
+      "help": "Ustawia obrażenia na tę wartość. Tylko w przepływie „Gracz zaraz oberwie”.",
+      "example": "Gdy gracz zaraz oberwie, uruchamia się „Ustaw obrażenia”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "amount": {
+          "label": "Obrażenia",
+          "help": "Obrażenia: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Obrażenia",
+          "help": "Liczba od 0 do 10000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~no_fall": {
+      "title": "Bez obrażeń od upadku",
+      "help": "Gracz nie dostaje obrażeń od upadku: zawsze albo tylko przy następnym lądowaniu (zrzut).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Bez obrażeń od upadku”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Kiedy",
+          "help": "Wybierz: Następne lądowanie, Zawsze, Znowu wył.",
+          "choices": {
+            "once": "Następne lądowanie",
+            "on": "Zawsze",
+            "off": "Znowu wył."
+          }
+        }
+      }
+    },
+    "player~down": {
+      "title": "Ustaw jako powalonego",
+      "help": "Gracz, który właśnie zginął, leży powalony tam, gdzie upadł: kolega z drużyny (albo squadu) trzymający na nim USE przez kilka sekund go podnosi; jeśli nikt nie zdąży, gracz odpada. Boty przychodzą pomóc.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw jako powalonego”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Odpada po (sekundy)",
+          "help": "Liczba od 3 do 300."
+        },
+        "hold": {
+          "label": "Trzymanie USE (sekundy)",
+          "help": "Liczba od 1 do 20."
+        },
+        "health": {
+          "label": "HP po podniesieniu",
+          "help": "Liczba od 1 do 255."
+        }
+      }
+    },
+    "comp~revive_pay": {
+      "title": "Nagroda za podniesienie",
+      "help": "Kasa za podniesienie kolegi z drużyny (powaleni gracze z komponentów: Last Stand, Battle Royale), raz na powalenie, nigdy za podniesienie się samemu; boty też ją dostają. 0: wył.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Nagroda za podniesienie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "amount": {
+          "label": "Kwota ($)",
+          "help": "Kwota ($): liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Kwota ($)",
+          "help": "Liczba od 0 do 16000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "player~is_downed": {
+      "title": "Czy powalony",
+      "help": "Czy gracz jest powalony (czeka na podniesienie)?",
+      "example": "Gdy gracz się spawnuje, wynik „Czy powalony” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Powalony",
+          "help": "Powalony: tak lub nie."
+        }
+      }
+    },
+    "event~player_revived": {
+      "title": "Gracz podniesiony",
+      "help": "Uruchamia się, gdy powalony gracz zostanie podniesiony.",
+      "example": "„Gracz podniesiony” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        },
+        "by": {
+          "label": "Podniósł",
+          "help": "Podniósł: gracz."
+        }
+      }
+    },
+    "event~down_timeout": {
+      "title": "Powalony odpadł",
+      "help": "Uruchamia się, gdy nikt nie zdążył podnieść powalonego gracza.",
+      "example": "„Powalony odpadł” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz."
+        }
+      }
+    },
+    "squad~set": {
+      "title": "Ustaw squad",
+      "help": "Wrzuca gracza do squadu (od 1 do 32; 0 – bez squadu). Członkowie squadu są dla botów po jednej stronie i nie mogą się ranić, chyba że friendly fire w squadzie jest wł.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw squad”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "squad": {
+          "label": "Squad",
+          "help": "Squad: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "squad": {
+          "label": "Squad",
+          "help": "Liczba od 0 do 32. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "squad~get": {
+      "title": "Squad gracza",
+      "help": "Squad, w którym jest gracz (0 – żaden).",
+      "example": "Gdy gracz się spawnuje, wynik „Squad gracza” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Squad",
+          "help": "Squad: liczba."
+        }
+      }
+    },
+    "squad~alive": {
+      "title": "Pozostałe squady",
+      "help": "Ile squadów ma jeszcze kogoś żywego (żywy gracz bez squadu liczy się jako jeden).",
+      "example": "Gdy runda się zaczyna, wynik „Pozostałe squady” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Squady",
+          "help": "Squady: liczba."
+        }
+      }
+    },
+    "squad~friendly_fire": {
+      "title": "Friendly fire w squadzie",
+      "help": "Czy członkowie squadu mogą się ranić.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Friendly fire w squadzie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "on": {
+          "label": "Wł.",
+          "help": "Wł.: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Wł.",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "buy~where": {
+      "title": "Kupowanie",
+      "help": "Gdzie gracze mogą kupować: wszędzie, tylko w strefach zakupów albo nigdzie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Kupowanie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Gdzie",
+          "help": "Wybierz: Wszędzie, Tylko w strefach zakupów, Nigdzie (kupowanie wył.).",
+          "choices": {
+            "anywhere": "Wszędzie",
+            "zones": "Tylko w strefach zakupów",
+            "nowhere": "Nigdzie (kupowanie wył.)"
+          }
+        }
+      }
+    },
+    "buy~allow": {
+      "title": "Zezwól na kupowanie",
+      "help": "Pozwala graczom kupować tylko niektóre rzeczy (albo znowu wszystko).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zezwól na kupowanie”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "allow": {
+          "label": "Co",
+          "help": "Wybierz: Wszystko, Pistolety, pancerz i granaty, Wszystko oprócz snajperek, Wszystko oprócz AWP, Wszystko oprócz granatów, Wszystko oprócz karabinów maszynowych, Tylko pancerz, Zupełnie nic (pistolet ze spawnu zostaje).",
+          "choices": {
+            "all": "Wszystko",
+            "pistols": "Pistolety, pancerz i granaty",
+            "no_snipers": "Wszystko oprócz snajperek",
+            "no_awp": "Wszystko oprócz AWP",
+            "no_grenades": "Wszystko oprócz granatów",
+            "no_mg": "Wszystko oprócz karabinów maszynowych",
+            "armor": "Tylko pancerz",
+            "knife": "Zupełnie nic (pistolet ze spawnu zostaje)"
+          }
+        }
+      }
+    },
+    "save~get": {
+      "title": "Zapisana wartość",
+      "help": "Liczba zapamiętana dla tego gracza między mapami, restartami i crashami (0, dopóki nie ustawiona). Każdy tryb ma własny plik.",
+      "example": "Gdy gracz się spawnuje, wynik „Zapisana wartość” trafia do konsoli serwera.",
+      "in": {
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wartość",
+          "help": "Wartość: liczba."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nick",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "save~set": {
+      "title": "Zapisz wartość",
+      "help": "Zapamiętuje liczbę dla tego gracza między mapami i restartami.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zapisz wartość”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nick",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "save~add": {
+      "title": "Dodaj do zapisanej",
+      "help": "Dodaje do zapisanej liczby (minus odejmuje).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Dodaj do zapisanej”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "amount": {
+          "label": "Ilość",
+          "help": "Ilość: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Nick",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "amount": {
+          "label": "Ilość",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "clock~set": {
+      "title": "Ustaw zegar rundy",
+      "help": "Uruchamia własny zegar rundy trybu: tyle sekund, pokazywane na timerze rundy u wszystkich. Gdy dojdzie do 0, uruchamia się „Czas rundy minął” (limit czasu samej gry jest wtedy wyłączony).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw zegar rundy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 1 do 7200. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "clock~add": {
+      "title": "Dodaj czas rundy",
+      "help": "Dodaje sekundy do zegara rundy trybu (minus odejmuje).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Dodaj czas rundy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od -7200 do 7200. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "clock~pause": {
+      "title": "Wstrzymaj zegar rundy",
+      "help": "Zatrzymuje albo wznawia zegar rundy trybu.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wstrzymaj zegar rundy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "do": {
+          "label": "Wykonaj",
+          "help": "Wybierz: Pauza, Wznów.",
+          "choices": {
+            "pause": "Pauza",
+            "resume": "Wznów"
+          }
+        }
+      }
+    },
+    "clock~left": {
+      "title": "Pozostały czas rundy",
+      "help": "Sekundy pozostałe na zegarze rundy trybu (0, gdy nie działa).",
+      "example": "Gdy runda się zaczyna, wynik „Pozostały czas rundy” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba."
+        }
+      }
+    },
+    "player~launch": {
+      "title": "Wyrzuć w górę",
+      "help": "Wyrzuca żywego gracza prosto w górę (z niską grawitacją i „Bez obrażeń od upadku” to zrzut z nieba).",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć w górę”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "player": {
+          "label": "Gracz",
+          "help": "Gracz. Wymaga kabla."
+        },
+        "speed": {
+          "label": "Prędkość",
+          "help": "Prędkość: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "speed": {
+          "label": "Prędkość",
+          "help": "Liczba od 50 do 3000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "event~time_up": {
+      "title": "Czas rundy minął",
+      "help": "Uruchamia się, gdy zegar rundy trybu dojdzie do 0.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fn~entry": {
+      "title": "Wejście Funkcji",
+      "help": "Tu zaczyna się Funkcja. Jej wyjścia to wejścia Funkcji (dodaj je w Szczegółach).",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "fn~return": {
+      "title": "Node zwrotu",
+      "help": "Kończy Funkcję i oddaje jej wyjścia (dodaj je w Szczegółach).",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      }
+    },
+    "fn~call": {
+      "title": "Wywołaj",
+      "help": "Uruchamia Funkcję (z własnym grafem), potem idzie dalej z jej wyjściami.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Funkcja",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "fn~call_pure": {
+      "title": "Wywołaj Pure",
+      "help": "Wylicza wyjścia Funkcji Pure tam, gdzie są używane (bez pinów przepływu).",
+      "params": {
+        "func": {
+          "label": "Funkcja",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "macro~entry": {
+      "title": "Wejście Makra",
+      "help": "Tu zaczyna się Makro: jego wejścia (przepływ i wartości)."
+    },
+    "macro~exit": {
+      "title": "Wyjście Makra",
+      "help": "Tu kończy się Makro: jego wyjścia (przepływ i wartości)."
+    },
+    "macro~use": {
+      "title": "Makro",
+      "help": "Graf Makra, wklejany tutaj, gdy tryb jest budowany.",
+      "params": {
+        "macro": {
+          "label": "Makro",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "flow~sequence": {
+      "title": "Sekwencja",
+      "help": "Uruchamia po kolei każde wyjście, od góry do dołu.",
+      "more": "Do 32 wyjść: kliknij + Dodaj pin na nodzie (albo ustaw Wyjścia w Szczegółach); minus obok usuwa ostatnie, gdy nic do niego nie jest podłączone.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Sekwencja”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Potem 0",
+          "help": "Uruchamia się przy: Potem 0."
+        },
+        "then1": {
+          "label": "Potem 1",
+          "help": "Uruchamia się przy: Potem 1."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Wyjścia",
+          "help": "Liczba od 1 do 32."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Zrób raz",
+      "help": "Przepuszcza przepływ tylko za pierwszym razem, aż do Resetu.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zrób raz”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "reset": {
+          "label": "Reset",
+          "help": "Pozwala uruchomić go znowu."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Zakończono",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Na start zamknięte",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "flow~do_n": {
+      "title": "Zrób N razy",
+      "help": "Przepuszcza przepływ N razy, aż do Resetu.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zrób N razy”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "reset": {
+          "label": "Reset",
+          "help": "Pozwala uruchomić go znowu."
+        },
+        "n": {
+          "label": "N",
+          "help": "N. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Wyjście",
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "counter": {
+          "label": "Licznik",
+          "help": "Licznik: liczba."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "N",
+          "help": "Liczba od 1 do 10000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "flow~gate": {
+      "title": "Bramka",
+      "help": "Przepływ wchodzący do Wejdź przechodzi dalej tylko wtedy, gdy bramka jest otwarta.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Bramka”.",
+      "in": {
+        "exec": {
+          "label": "Wejdź",
+          "help": "Uruchamia ten node."
+        },
+        "open": {
+          "label": "Otwarty",
+          "help": "Otwiera bramkę."
+        },
+        "close": {
+          "label": "Zamknij",
+          "help": "Zamyka bramkę."
+        },
+        "toggle": {
+          "label": "Przełącz",
+          "help": "Otwiera albo zamyka bramkę."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Wyjście",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Na start zamknięte",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "flow~flipflop": {
+      "title": "Flip Flop",
+      "help": "Idzie do A, potem do B, potem znowu do A... Czy A mówi, gdzie poszło przed chwilą.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Flip Flop”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "a": {
+          "label": "A",
+          "help": "Uruchamia się przy: A."
+        },
+        "b": {
+          "label": "B",
+          "help": "Uruchamia się przy: B."
+        },
+        "is_a": {
+          "label": "Czy A",
+          "help": "Czy A: tak lub nie."
+        }
+      }
+    },
+    "flow~for_loop": {
+      "title": "Pętla For",
+      "help": "Uruchamia Ciało pętli raz dla każdej liczby od Pierwsza do Ostatnia (najwyżej 10000 razy), potem Zakończono.",
+      "cost": "Każdy krok uruchamia wszystko, co jest podłączone do Ciała. Tysiące kroków naraz mogą na chwilę przyciąć serwer.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "first": {
+          "label": "Pierwsza",
+          "help": "Pierwsza: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "last": {
+          "label": "Ostatnia",
+          "help": "Ostatnia: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Ciało pętli",
+          "help": "Uruchamia się raz przy każdym kroku."
+        },
+        "index": {
+          "label": "Indeks",
+          "help": "Indeks: liczba."
+        },
+        "then": {
+          "label": "Zakończono",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Pierwsza",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "last": {
+          "label": "Ostatnia",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "flow~for_loop_break": {
+      "title": "Pętla For z przerwaniem",
+      "help": "„Pętla For”, która kończy się wcześniej, gdy przepływ wejdzie do Przerwij.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For z przerwaniem”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "break": {
+          "label": "Przerwij",
+          "help": "Zatrzymuje pętlę."
+        },
+        "first": {
+          "label": "Pierwsza",
+          "help": "Pierwsza: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "last": {
+          "label": "Ostatnia",
+          "help": "Ostatnia: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Ciało pętli",
+          "help": "Uruchamia się raz przy każdym kroku."
+        },
+        "index": {
+          "label": "Indeks",
+          "help": "Indeks: liczba."
+        },
+        "then": {
+          "label": "Zakończono",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "Pierwsza",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "last": {
+          "label": "Ostatnia",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "flow~while": {
+      "title": "Pętla While",
+      "help": "Uruchamia Ciało pętli, dopóki warunek jest prawdziwy (sprawdzany za każdym razem; najwyżej Limit razy), potem Zakończono.",
+      "more": "Powtarza Ciało, dopóki warunek jest prawdziwy. Limit zatrzymuje ją po tylu razach, więc warunek, który nigdy nie zrobi się fałszywy, nie zamrozi serwera.",
+      "risk": "Pętlę bez końca zatrzymuje Limit; panel Problemy mówi, kiedy to się stało.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Pętla While”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "cond": {
+          "label": "Warunek",
+          "help": "Warunek: tak lub nie. Wymaga kabla."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Ciało pętli",
+          "help": "Uruchamia się raz przy każdym kroku."
+        },
+        "then": {
+          "label": "Zakończono",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Limit",
+          "help": "Liczba od 1 do 10000."
+        }
+      }
+    },
+    "flow~for_each_array": {
+      "title": "Dla każdego",
+      "help": "Uruchamia Ciało pętli raz dla każdego elementu tablicy (Przerwij kończy wcześniej), potem Zakończono.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "break": {
+          "label": "Przerwij",
+          "help": "Zatrzymuje pętlę."
+        },
+        "array": {
+          "label": "Tablica",
+          "help": "Tablica: lista typu ustawionego w Przechowuje. Wymaga kabla."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Ciało pętli",
+          "help": "Uruchamia się raz przy każdym kroku."
+        },
+        "item": {
+          "label": "Przedmiot",
+          "help": "Przedmiot: typ ustawiony w Przechowuje."
+        },
+        "index": {
+          "label": "Indeks",
+          "help": "Indeks: liczba."
+        },
+        "then": {
+          "label": "Zakończono",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Przechowuje",
+          "help": "Jakiego rodzaju wartości przechowuje."
+        }
+      }
+    },
+    "flow~switch_num": {
+      "title": "Switch wg liczby",
+      "help": "Idzie do wyjścia, którego przypadek to ta liczba (przypadki rozdzielone przecinkami), albo do Domyślnie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Switch wg liczby”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Wybór",
+          "help": "Wybór: liczba. Wymaga kabla."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Domyślnie",
+          "help": "Uruchamia się, gdy żaden przypadek nie pasuje."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Przypadki",
+          "help": "Przypadki rozdzielone przecinkami; każdy dostaje własny pin przepływu."
+        }
+      }
+    },
+    "flow~switch_text": {
+      "title": "Switch wg tekstu",
+      "help": "Idzie do wyjścia, którego przypadek to ten tekst (wielkość liter nie ma znaczenia; przypadki rozdzielone przecinkami), albo do Domyślnie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Switch wg tekstu”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Wybór",
+          "help": "Wybór: tekst. Wymaga kabla."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Domyślnie",
+          "help": "Uruchamia się, gdy żaden przypadek nie pasuje."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Przypadki",
+          "help": "Przypadki rozdzielone przecinkami; każdy dostaje własny pin przepływu."
+        }
+      }
+    },
+    "flow~switch_enum": {
+      "title": "Switch wg enuma",
+      "help": "Idzie do wyjścia dla wartości enuma.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Wybór",
+          "help": "Wybór: wartość enuma. Wymaga kabla."
+        }
+      },
+      "params": {
+        "enum": {
+          "label": "Enum",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "flow~if_valid": {
+      "title": "Czy prawidłowy",
+      "help": "Idzie do Prawidłowy, gdy encja istnieje, inaczej do Nieprawidłowy. Działa każdy uchwyt encji: gracz albo bot, prop, stwór, NPC, obiekt interaktywny, komponent, zespawnowana encja albo broń (Encja z noda spawnującego), encja mapy. Usunięta nie jest prawidłowa.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Czy prawidłowy”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "in": {
+          "label": "Obiekt",
+          "help": "Obiekt: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Prawidłowy",
+          "help": "Uruchamia się, gdy istnieje."
+        },
+        "invalid": {
+          "label": "Nieprawidłowy",
+          "help": "Uruchamia się, gdy nie istnieje."
+        }
+      }
+    },
+    "timer~retrigger": {
+      "title": "Opóźnienie z restartem",
+      "help": "Czeka, potem idzie dalej; przepływ, który wejdzie ponownie w trakcie czekania, zaczyna czekanie od nowa.",
+      "more": "Jak „Opóźnienie”, ale ponowne uruchomienie zaczyna czekanie od nowa, więc Potem uruchamia się, gdy zrobi się cicho.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Opóźnienie z restartem”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "Timer."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "timer~by_function": {
+      "title": "Ustaw timer przez Funkcję",
+      "help": "Uruchamia Funkcję (z własnym grafem) po kilku sekundach, w kółko, jeśli Zapętlony. Jej wejścia nic nie dostają (0, puste).",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "Timer."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Funkcja",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "loop": {
+          "label": "Zapętlony",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "timer~by_event": {
+      "title": "Ustaw timer przez zdarzenie",
+      "help": "Uruchamia Custom Event (bez wejść) po kilku sekundach, w kółko, jeśli Zapętlony.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "Timer."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom Event",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 0,1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "loop": {
+          "label": "Zapętlony",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "event~custom": {
+      "title": "Custom Event",
+      "help": "Uruchamia się, gdy coś wywoła ten Custom Event („Wywołaj Custom Event”, „Ustaw timer przez zdarzenie” albo mapa: encja ls_event albo info_target o nazwie lsev_<jego nazwa na mapie>, gdy zostanie odpalona). Jego wejścia są jego własne (Mój tryb, Custom Eventy).",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom Event",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "event~call": {
+      "title": "Wywołaj Custom Event",
+      "help": "Uruchamia Custom Event teraz, z tymi wartościami (każdy jego node Custom Event, w kolejności grafów).",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom Event",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "creature~for_each": {
+      "title": "Dla każdego stwora",
+      "help": "Uruchamia Za każdym razem raz dla każdego żywego stwora (danego typu albo dowolnego), potem Potem. Przyjazne (działka) są pomijane. Za każdym uruchomieniem przechodzi przez wszystkie stwory: nie wstawiaj go do przepływów co klatkę.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdego stwora”, a jego wynik trafia do konsoli serwera.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Za każdym razem",
+          "help": "Uruchamia się raz dla każdego elementu."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie)."
+        },
+        "then": {
+          "label": "Potem",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Typ (pusty: dowolny)",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "creature~of_type": {
+      "title": "Stwory typu",
+      "help": "Wszystkie żywe stwory danego typu (pusty: dowolny), jako tablica. Za każdym razem przegląda wszystkie: trzymaj wynik w zmiennej, zamiast wywoływać w pętli.",
+      "out": {
+        "out": {
+          "label": "Stwory",
+          "help": "Stwory: lista encji (obiektów na mapie)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Typ (pusty: dowolny)",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "creature~nearest": {
+      "title": "Najbliższy stwór",
+      "help": "Żywy stwór najbliżej punktu albo encji (gracza, bramy), danego typu albo dowolny; nikt, jeśli ich nie ma.",
+      "example": "Gdy runda się zaczyna, wynik „Najbliższy stwór” trafia do konsoli serwera.",
+      "in": {
+        "pos": {
+          "label": "Do punktu",
+          "help": "Do punktu: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        },
+        "to": {
+          "label": "Do encji",
+          "help": "Do encji: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Typ (pusty: dowolny)",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "creature~type": {
+      "title": "Typ stwora",
+      "help": "Typ stwora (zombie, runner...); pusty dla wszystkiego innego.",
+      "example": "Gdy runda się zaczyna, wynik „Typ stwora” trafia do konsoli serwera.",
+      "in": {
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Typ",
+          "help": "Typ: tekst."
+        }
+      }
+    },
+    "creature~idle_for": {
+      "title": "Bezczynny przez",
+      "help": "Ile sekund stwór stoi w miejscu (przesunął się o mniej niż 32 jednostki). Liczone raz na sekundę.",
+      "example": "Gdy runda się zaczyna, wynik „Bezczynny przez” trafia do konsoli serwera.",
+      "in": {
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sekundy",
+          "help": "Sekundy: liczba."
+        }
+      }
+    },
+    "creature~can_see": {
+      "title": "Czy widzi",
+      "help": "Czy z oczu stwora jest czysta linia do gracza albo encji?",
+      "example": "Gdy runda się zaczyna, wynik „Czy widzi” trafia do konsoli serwera.",
+      "in": {
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "what": {
+          "label": "Gracz lub encja",
+          "help": "Gracz lub encja: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Widzi",
+          "help": "Widzi: tak lub nie."
+        }
+      }
+    },
+    "creature~go_to": {
+      "title": "Stwór: idź do",
+      "help": "Wysyła stwora w miejsce: podłączona encja (gracz, encja znacznika), punkt albo encja o tej nazwie. Pilnuj tam: zostaje i tam walczy. Potem wróć: po dotarciu wraca do polowania.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Stwór: idź do”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "to": {
+          "label": "Do encji",
+          "help": "Do encji: encja (obiekt na mapie). Opcjonalne."
+        },
+        "pos": {
+          "label": "Do punktu",
+          "help": "Do punktu: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Albo encja o nazwie",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        },
+        "then": {
+          "label": "Potem",
+          "help": "Wybierz: Pilnuj tam, Wróć do polowania.",
+          "choices": {
+            "guard": "Pilnuj tam",
+            "resume": "Wróć do polowania"
+          }
+        }
+      }
+    },
+    "creature~attack": {
+      "title": "Stwór: atakuj",
+      "help": "Stwór idzie na gracza albo encję (bramę, działko), dopóki ta nie zniknie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Stwór: atakuj”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "target": {
+          "label": "Cel",
+          "help": "Cel: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "creature~hold": {
+      "title": "Stwór: stój",
+      "help": "Stwór zostaje tam, gdzie jest (pilnuje miejsca: dalej walczy z tym, co się zbliży, potem wraca), aż do „Stwór: wróć do AI” albo „Stwór: idź do”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Stwór: stój”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "creature~resume": {
+      "title": "Stwór: wróć do AI",
+      "help": "Oddaje stwora jego własnemu AI: robi to, co jego typ robi sam (wałęsa się, patroluje, pilnuje albo poluje), miejsce spawnu to jego dom, bez wymuszonego celu. Ze starszym mózgiem botów zamiast tego poluje.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Stwór: wróć do AI”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "creature~state": {
+      "title": "Stan stwora",
+      "help": "Co stwór teraz robi: 1 bezczynny, 2 wałęsa się, 3 patroluje, 4 pilnuje, 5 goni, 6 ucieka, 7 atakuje, 8 szuka, 9 martwy (0: to nie stwór). Nazwa daje słowo (idle ... dead). Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
+      "example": "Gdy runda się zaczyna, wynik „Stan stwora” trafia do konsoli serwera.",
+      "in": {
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "state": {
+          "label": "Stan",
+          "help": "Stan: liczba."
+        },
+        "name": {
+          "label": "Nick",
+          "help": "Nick: tekst."
+        }
+      }
+    },
+    "creature~target": {
+      "title": "Cel stwora",
+      "help": "Na kogo stwór teraz poluje: gracz albo inny stwór; nikt, gdy brak. Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
+      "example": "Gdy runda się zaczyna, wynik „Cel stwora” trafia do konsoli serwera.",
+      "in": {
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Cel",
+          "help": "Cel: encja (obiekt na mapie)."
+        }
+      }
+    },
+    "creature~set_speed": {
+      "title": "Ustaw prędkość stwora",
+      "help": "Mnoży normalną prędkość chodu i biegu stwora (0,2 do 3; 1 to jego własna), aż zginie. Wściekłość dokłada się do tego. Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw prędkość stwora”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "mult": {
+          "label": "Razy",
+          "help": "Razy: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "mult": {
+          "label": "Razy jego prędkość",
+          "help": "Liczba od 0,2 do 3. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "creature~set_tier": {
+      "title": "Ustaw tier stwora",
+      "help": "Ustawia stworowi tier od 0 do 3 (2: żółta skorupa, 3: czerwono-pomarańczowa i trochę większy), tak jak klucz spawnu tier; jego HP zachowuje swoją proporcję. Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw tier stwora”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "tier": {
+          "label": "Tier",
+          "help": "Tier: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "tier": {
+          "label": "Tier",
+          "help": "Liczba od 0 do 3. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "creature~flee_to": {
+      "title": "Stwór: uciekaj do",
+      "help": "Stwór ucieka w miejsce (podłączona encja, punkt albo encja o tej nazwie).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Stwór: uciekaj do”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "to": {
+          "label": "Do encji",
+          "help": "Do encji: encja (obiekt na mapie). Opcjonalne."
+        },
+        "pos": {
+          "label": "Do punktu",
+          "help": "Do punktu: pozycja lub kierunek (X, Y, Z). Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Albo encja o nazwie",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "creature~set_health": {
+      "title": "Ustaw HP stwora",
+      "help": "Ustawia HP stwora (i jego pełne HP, żeby nie było ponad).",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw HP stwora”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        },
+        "hp": {
+          "label": "HP",
+          "help": "HP: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "hp": {
+          "label": "HP",
+          "help": "Liczba od 1 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "creature~remove": {
+      "title": "Usuń stwora",
+      "help": "Zabiera stwora. Zabij: ginie (uruchamia się „Stwór zabity”, fale go liczą; nikt nie dostaje kasy). Usuń po cichu: znika, nic się nie uruchamia.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Usuń stwora”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "how": {
+          "label": "Jak",
+          "help": "Wybierz: Zabij (liczy się jako śmierć), Usuń po cichu.",
+          "choices": {
+            "kill": "Zabij (liczy się jako śmierć)",
+            "remove": "Usuń po cichu"
+          }
+        }
+      }
+    },
+    "creature~on_idle": {
+      "title": "Stwór bezczynny",
+      "help": "Uruchamia się, gdy stwór stoi w miejscu tyle sekund (i, jeśli tak ustawisz, nie widzi żadnego gracza): wyślij go gdzieś przez „Stwór: idź do”. Uruchamia się znowu po tylu samych sekundach, jeśli dalej utknął.",
+      "example": "„Stwór bezczynny” wypisuje w konsoli serwera to, co zwraca.",
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        },
+        "creature": {
+          "label": "Stwór",
+          "help": "Stwór: encja (obiekt na mapie)."
+        },
+        "secs": {
+          "label": "Bezczynny przez",
+          "help": "Bezczynny przez: liczba."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Sekundy",
+          "help": "Liczba od 2 do 600."
+        },
+        "unseen": {
+          "label": "Tylko gdy nie widać żadnego gracza",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "table~get_row": {
+      "title": "Odczytaj wiersz",
+      "help": "Znajduje wiersz z tym kluczem (w kolumnie kluczy tabeli) i podaje każdą jego komórkę. Znaleziono ma wartość Nie, gdy żaden wiersz nie ma tego klucza (komórki są wtedy 0, Nie albo puste).",
+      "more": "Tabele danych (Mój tryb > Tabele danych) to siatki wartości wpisanych albo wklejonych z arkusza: lista broni, ceny, fale. „Odczytaj wiersz” znajduje wiersz, którego kolumna kluczy ma tę wartość, i podaje każdą jego komórkę jako pin.",
+      "in": {
+        "key": {
+          "label": "Klucz",
+          "help": "Wartość do szukania w kolumnie kluczy."
+        }
+      },
+      "out": {
+        "found": {
+          "label": "Znaleziono",
+          "help": "Tak, gdy jakiś wiersz ma ten klucz."
+        },
+        "row": {
+          "label": "Wiersz",
+          "help": "Numer wiersza (od 0) albo -1, gdy żaden nie ma tego klucza."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "table~get_cell": {
+      "title": "Odczytaj komórkę",
+      "help": "Jedna komórka: kolumna danego wiersza (wiersze liczone od 0). Poza końcem: 0, Nie albo pusto.",
+      "more": "Odczytuje jedną komórkę. Wiersze liczą się od 0, więc pierwszy wiersz to 0; wiersz poza końcem daje 0, Nie albo pusty tekst.",
+      "in": {
+        "row": {
+          "label": "Wiersz",
+          "help": "Wiersz: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wartość",
+          "help": "Wartość."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "column": {
+          "label": "Kolumna",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "row": {
+          "label": "Wiersz",
+          "help": "Liczba od 0 do 255. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "table~for_each": {
+      "title": "Dla każdego wiersza",
+      "help": "Uruchamia Za każdym razem raz dla każdego wiersza tabeli, po kolei, z komórkami tego wiersza; potem Potem.",
+      "more": "Uruchamia Za każdym razem dla każdego wiersza po kolei, z komórkami tego wiersza jako pinami (i Wiersz, jego numer). Potem uruchamia się raz po ostatnim.",
+      "cost": "Tabela ma najwyżej 256 wierszy, a odczyt jednego nic prawie nie kosztuje: plugin trzyma tabele jako stałe listy.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Za każdym razem",
+          "help": "Uruchamia się raz dla każdego elementu."
+        },
+        "row": {
+          "label": "Wiersz",
+          "help": "Wiersz: liczba."
+        },
+        "key": {
+          "label": "Klucz",
+          "help": "Klucz: dowolna wartość."
+        },
+        "then": {
+          "label": "Potem",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "table~find": {
+      "title": "Znajdź wiersze",
+      "help": "Wiersze (jako numery wierszy), w których kolumna ma tę wartość, po kolei. Na każdym użyj „Odczytaj komórkę”.",
+      "more": "Każdy wiersz (jako numery wierszy, po kolei), w którym wybrana kolumna ma tę wartość. Odczytaj ich komórki przez „Odczytaj komórkę” albo przejdź po nich pętlą „Dla każdego”.",
+      "in": {
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wiersze",
+          "help": "Wiersze: dowolna wartość."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "column": {
+          "label": "Kolumna",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "table~count": {
+      "title": "Liczba wierszy",
+      "help": "Ile wierszy ma tabela.",
+      "out": {
+        "out": {
+          "label": "Wiersze",
+          "help": "Wiersze: liczba."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "table~keys": {
+      "title": "Klucze wierszy",
+      "help": "Klucze tabeli (jej kolumna kluczy), w kolejności wierszy.",
+      "out": {
+        "out": {
+          "label": "Klucze",
+          "help": "Klucze: dowolna wartość."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tabela",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "timeline~play": {
+      "title": "Timeline",
+      "help": "Odtwarza Timeline (Mój tryb, Timeline'y): wartości, które zmieniają się w czasie (liczba, pozycja, kolor) i zdarzenia w ustalonych momentach. Aktualizacja uruchamia się co tick, gdy gra; Zakończony na końcu. W Funkcji z wejściem Gracz każdy gracz ma własny. Kliknij dwukrotnie, żeby edytować jego ścieżki.",
+      "more": "Każdy klucz mówi, jak ścieżka przechodzi do następnego: Liniowo, Stała (skok), Ease In, Ease Out, Ease In-Out albo Własna, gdzie przeciągasz uchwyty stycznych klucza, żeby ukształtować krzywą (Alt przeciąga jedną stronę; Automatyczne styczne je przywracają). Plugin wylicza krzywe kilkoma mnożeniami na tick, bez tabel.",
+      "cost": "Timeline w Funkcji z wejściem Gracz działa raz na gracza: do 32 kopii, każda tyka 20 razy na sekundę przy domyślnym Ticku.",
+      "in": {
+        "exec": {
+          "label": "Odtwórz",
+          "help": "Uruchamia ten node."
+        },
+        "play_start": {
+          "label": "Odtwórz od początku",
+          "help": "Uruchamia: Odtwórz od początku."
+        },
+        "stop": {
+          "label": "Stop",
+          "help": "Uruchamia: Stop."
+        },
+        "reverse": {
+          "label": "Wstecz",
+          "help": "Uruchamia: Wstecz."
+        },
+        "reverse_end": {
+          "label": "Wstecz od końca",
+          "help": "Uruchamia: Wstecz od końca."
+        },
+        "set_time": {
+          "label": "Ustaw nowy czas",
+          "help": "Uruchamia: Ustaw nowy czas."
+        },
+        "new_time": {
+          "label": "Nowy czas",
+          "help": "Nowy czas: liczba."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Aktualizacja",
+          "help": "Uruchamia się przy: Aktualizacja."
+        },
+        "finished": {
+          "label": "Zakończony",
+          "help": "Uruchamia się przy: Zakończony."
+        },
+        "forward": {
+          "label": "Do przodu",
+          "help": "Do przodu: tak lub nie."
+        },
+        "time": {
+          "label": "Czas",
+          "help": "Czas: liczba."
+        }
+      },
+      "params": {
+        "timeline": {
+          "label": "Timeline",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "timer~clear": {
+      "title": "Wyczyść timer",
+      "help": "Zatrzymuje timer (uchwyt z „Opóźnienie”, „Powtarzaj”, „Odliczanie” albo „Ustaw timer przez …”).",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "handle": {
+          "label": "Timer",
+          "help": "Timer. Wymaga kabla."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      }
+    },
+    "timer~is_active": {
+      "title": "Czy timer aktywny",
+      "help": "Czy timer czeka na uruchomienie?",
+      "in": {
+        "handle": {
+          "label": "Timer",
+          "help": "Timer. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aktywny",
+          "help": "Aktywny: tak lub nie."
+        }
+      }
+    },
+    "debug~print": {
+      "title": "Wypisz tekst",
+      "help": "Wypisuje tekst (i podłączoną wartość) w konsoli serwera i w oknie wyjścia Studia, a jeśli chcesz, także na czacie.",
+      "more": "Zapisuje linię w konsoli serwera (i na czacie, chyba że Czat jest wył.). Przydatne podczas budowania: log testu na botach pokazuje te linie.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wypisz tekst”.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        },
+        "value": {
+          "label": "Wartość",
+          "help": "Wartość. Opcjonalne."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        },
+        "chat": {
+          "label": "Też na czacie",
+          "help": "Wł. albo wył."
+        }
+      }
+    },
+    "logic~equal": {
+      "title": "Równe",
+      "help": "Czy obie wartości są takie same (albo różne)?",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: typ ustawiony w Przechowuje. Wymaga kabla."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: typ ustawiony w Przechowuje. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: tak lub nie."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Przechowuje",
+          "help": "Jakiego rodzaju wartości przechowuje."
+        },
+        "op": {
+          "label": "Jest",
+          "help": "Wybierz: równe, różne.",
+          "choices": {
+            "eq": "równe",
+            "ne": "różne"
+          }
+        }
+      }
+    },
+    "logic~select": {
+      "title": "Wybór",
+      "help": "Wybiera A, gdy warunek jest prawdziwy, inaczej B.",
+      "in": {
+        "cond": {
+          "label": "Wybierz A",
+          "help": "Wybierz A: tak lub nie. Zostaw puste, aby użyć ustawienia."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: typ ustawiony w Przechowuje. Opcjonalne."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: typ ustawiony w Przechowuje. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: typ ustawiony w Przechowuje."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Przechowuje",
+          "help": "Jakiego rodzaju wartości przechowuje."
+        },
+        "cond": {
+          "label": "Wybierz A",
+          "help": "Wł. albo wył. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "cond~is_valid": {
+      "title": "Prawidłowy",
+      "help": "Czy encja istnieje? Działa każdy uchwyt encji: gracz albo bot, prop, stwór, NPC, obiekt interaktywny, komponent, zespawnowana encja albo broń (Encja z noda spawnującego), encja mapy. Usunięta nie jest prawidłowa.",
+      "example": "Gdy runda się zaczyna, wynik „Prawidłowy” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Obiekt",
+          "help": "Obiekt: encja (obiekt na mapie). Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Prawidłowy",
+          "help": "Prawidłowy: tak lub nie."
+        }
+      }
+    },
+    "player~is_player": {
+      "title": "Czy gracz",
+      "help": "Czy encja to gracz (albo bot) w grze?",
+      "example": "Gdy runda się zaczyna, wynik „Czy gracz” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Gracz",
+          "help": "Gracz: tak lub nie."
+        }
+      }
+    },
+    "creature~is": {
+      "title": "Czy stwór",
+      "help": "Czy encja to jeden ze stworów mózgu botów?",
+      "example": "Gdy runda się zaczyna, wynik „Czy stwór” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Encja",
+          "help": "Encja. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Stwór",
+          "help": "Stwór: tak lub nie."
+        }
+      }
+    },
+    "math~fn": {
+      "title": "Funkcja matematyczna",
+      "help": "Wartość bezwzględna, zaokrąglanie, pierwiastek i więcej; Obetnij odrzuca część ułamkową w stronę zera (-2,7 daje -2, a Zaokrąglij w dół daje -3).",
+      "example": "Gdy runda się zaczyna, wynik „Funkcja matematyczna” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Wejście",
+          "help": "Wejście: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: liczba."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Wejście",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "op": {
+          "label": "Wykonaj",
+          "help": "Wybierz: Wartość bezwzględna (bez minusa), Zaokrąglij, Zaokrąglij w dół, Zaokrąglij w górę, Pierwiastek kwadratowy, Minus, Znak (-1, 0, 1), Obetnij (w stronę zera).",
+          "choices": {
+            "abs": "Wartość bezwzględna (bez minusa)",
+            "round": "Zaokrąglij",
+            "floor": "Zaokrąglij w dół",
+            "ceil": "Zaokrąglij w górę",
+            "sqrt": "Pierwiastek kwadratowy",
+            "neg": "Minus",
+            "sign": "Znak (-1, 0, 1)",
+            "trunc": "Obetnij (w stronę zera)"
+          }
+        }
+      }
+    },
+    "math~clamp": {
+      "title": "Ogranicz",
+      "help": "Trzyma liczbę między Min a Max.",
+      "example": "Gdy runda się zaczyna, wynik „Ogranicz” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Wartość",
+          "help": "Wartość: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "min": {
+          "label": "Min",
+          "help": "Min: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Max: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: liczba."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Wartość",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "min": {
+          "label": "Min",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "math~lerp": {
+      "title": "Lerp",
+      "help": "Liczba między A a B: Alfa 0 to A, 1 to B, 0,5 to połowa drogi.",
+      "example": "Gdy runda się zaczyna, wynik „Lerp” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Alfa: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wynik",
+          "help": "Wynik: liczba."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "b": {
+          "label": "B",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Liczba od -100 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "math~in_range": {
+      "title": "W zakresie",
+      "help": "Czy liczba jest od Min do Max?",
+      "example": "Gdy runda się zaczyna, wynik „W zakresie” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Wartość",
+          "help": "Wartość: liczba. Wymaga kabla."
+        },
+        "min": {
+          "label": "Min",
+          "help": "Min: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Max: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "W zakresie",
+          "help": "W zakresie: tak lub nie."
+        }
+      },
+      "params": {
+        "min": {
+          "label": "Min",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "math~number": {
+      "title": "Liczba",
+      "help": "Liczba.",
+      "example": "Gdy runda się zaczyna, wynik „Liczba” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Liczba",
+          "help": "Liczba."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Liczba",
+          "help": "Liczba od -100000 do 100000."
+        }
+      }
+    },
+    "text~literal": {
+      "title": "Tekst",
+      "help": "Trochę tekstu.",
+      "example": "Gdy runda się zaczyna, wynik „Tekst” trafia do konsoli serwera.",
+      "out": {
+        "out": {
+          "label": "Tekst",
+          "help": "Tekst."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Tekst",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        }
+      }
+    },
+    "text~append": {
+      "title": "Dołącz",
+      "help": "B zaraz po A (jeśli chcesz spację, dodaj ją w B).",
+      "example": "Gdy runda się zaczyna, wynik „Dołącz” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: tekst. Zostaw puste, aby użyć ustawienia."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tekst",
+          "help": "Tekst."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "b": {
+          "label": "B",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "text~format": {
+      "title": "Formatuj tekst",
+      "help": "Tekst, w którym [0] [1] [2] [3] są zastąpione podłączonymi wartościami.",
+      "example": "Gdy runda się zaczyna, wynik „Formatuj tekst” trafia do konsoli serwera.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0]: dowolna wartość. Opcjonalne."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1]: dowolna wartość. Opcjonalne."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2]: dowolna wartość. Opcjonalne."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3]: dowolna wartość. Opcjonalne."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tekst",
+          "help": "Tekst."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Format",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
+        }
+      }
+    },
+    "text~contains": {
+      "title": "Zawiera tekst",
+      "help": "Czy B jest gdzieś w A (wielkość liter nie ma znaczenia)?",
+      "example": "Gdy runda się zaczyna, wynik „Zawiera tekst” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Tekst",
+          "help": "Tekst. Wymaga kabla."
+        },
+        "b": {
+          "label": "Szukaj",
+          "help": "Szukaj: tekst. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zawiera",
+          "help": "Zawiera: tak lub nie."
+        }
+      },
+      "params": {
+        "b": {
+          "label": "Szukaj",
+          "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "text~length": {
+      "title": "Długość tekstu",
+      "help": "Ile znaków ma tekst.",
+      "example": "Gdy runda się zaczyna, wynik „Długość tekstu” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Tekst",
+          "help": "Tekst. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Długość",
+          "help": "Długość: liczba."
+        }
+      }
+    },
+    "text~to_number": {
+      "title": "Tekst na liczbę",
+      "help": "Liczba zapisana w tekście (0, jeśli jej nie ma).",
+      "example": "Gdy runda się zaczyna, wynik „Tekst na liczbę” trafia do konsoli serwera.",
+      "in": {
+        "a": {
+          "label": "Tekst",
+          "help": "Tekst. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Liczba",
+          "help": "Liczba."
+        }
+      }
+    },
+    "text~from": {
+      "title": "Na tekst",
+      "help": "Wartość jako tekst: liczba, nick gracza, wektor, nazwa wartości enuma...",
+      "in": {
+        "a": {
+          "label": "Wartość",
+          "help": "Wartość: typ ustawiony w Przechowuje. Wymaga kabla."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tekst",
+          "help": "Tekst."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "Przechowuje",
+          "help": "Jakiego rodzaju wartości przechowuje."
+        }
+      }
+    },
+    "marker~find": {
+      "title": "Znajdź znacznik",
+      "help": "Znacznik mapy tego rodzaju (1., 2.... w kolejności na mapie; punkty ścieżki w ich kolejności), gdzie jest i czy mapa go ma.",
+      "in": {
+        "n": {
+          "label": "Które",
+          "help": "Które: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Znacznik",
+          "help": "Znacznik: encja (obiekt na mapie)."
+        },
+        "pos": {
+          "label": "Pozycja",
+          "help": "Pozycja."
+        },
+        "found": {
+          "label": "Znaleziono",
+          "help": "Znaleziono: tak lub nie."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Znacznik",
+          "help": "Wybierane z elementów tego trybu."
+        },
+        "n": {
+          "label": "Który (1., 2....)",
+          "help": "Liczba od 1 do 128. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
+    },
+    "marker~count": {
+      "title": "Liczba znaczników",
+      "help": "Ile znaczników tego rodzaju ma mapa.",
+      "out": {
+        "out": {
+          "label": "Liczba",
+          "help": "Liczba: liczba."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Znacznik",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "marker~get": {
+      "title": "Klucz znacznika",
+      "help": "Klucz, który mapa ustawiła na znaczniku (domyślny z zestawu, gdy mapa go pominęła), jako tekst i jako liczba.",
+      "example": "Gdy runda się zaczyna, wynik „Klucz znacznika” trafia do konsoli serwera.",
+      "in": {
+        "in": {
+          "label": "Znacznik",
+          "help": "Znacznik: encja (obiekt na mapie). Wymaga kabla."
+        }
+      },
+      "out": {
+        "text": {
+          "label": "Tekst",
+          "help": "Tekst."
+        },
+        "num": {
+          "label": "Liczba",
+          "help": "Liczba."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Klucz",
+          "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
+        }
+      }
+    },
+    "marker~for_each": {
+      "title": "Dla każdego znacznika",
+      "help": "Uruchamia Za każdym razem raz dla każdego znacznika tego rodzaju (punkty ścieżki po kolei), potem Potem.",
+      "in": {
+        "exec": {
+          "help": "Uruchamia ten node."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Za każdym razem",
+          "help": "Uruchamia się raz dla każdego elementu."
+        },
+        "entity": {
+          "label": "Znacznik",
+          "help": "Znacznik: encja (obiekt na mapie)."
+        },
+        "index": {
+          "label": "Numer (od 1)",
+          "help": "Numer (od 1): liczba."
+        },
+        "then": {
+          "label": "Potem",
+          "help": "Idzie dalej, gdy skończy."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "Znacznik",
+          "help": "Wybierane z elementów tego trybu."
+        }
+      }
+    },
+    "vec~make": {
+      "title": "Utwórz wektor",
+      "help": "Pozycja albo kierunek z X, Y i Z.",
+      "example": "Gdy runda się zaczyna, wynik „Utwórz wektor” trafia do konsoli serwera.",
+      "in": {
+        "x": {
+          "label": "X",
+          "help": "X: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y: liczba. Zostaw puste, aby użyć ustawienia."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z: liczba. Zostaw puste, aby użyć ustawienia."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Wektor",
+          "help": "Wektor: pozycja lub kierunek (X, Y, Z)."
+        }
+      },
+      "params": {
+        "x": {
+          "label": "X",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Liczba od -100000 do 100000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
+        }
+      }
     }
   }
 }
