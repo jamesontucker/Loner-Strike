@@ -14,10 +14,10 @@
 	  - the zombies win once every human is infected, or when the round time runs out (the humans
 	    still out are lost);
 	  - zombies don't buy extra items (ZP's menu shows them none);
-	  - a map whose end kills everywhere (made for a server plugin that rescues the humans there:
-	    ze_glacial_facility's "copter" isn't in the map): the bot brain reads that from the map
-	    (bot_ls_ze_safe 0) and the humans within gm_ze_rescue units of whoever set the end off are
-	    the ones rescued - the end's hurt passes them by. 0 turns it off.
+	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
+	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
+	    humans within gm_ze_rescue units of whoever set the end off are rescued - the end's hurt
+	    passes them by. Any other map plays by its own end, as it always did.
 	Rounds are ended here, by ReGameDLL's endround: ze.cfg turns off the game's own team
 	extermination check (mp_round_infinite f), which would end the round the moment a lone
 	zombie fell, before it came back.
@@ -26,7 +26,8 @@
 	(gm_zpbots tells it who is a zombie).
 
 	Cvars: gm_ze 1, gm_ze_first_per 8, gm_ze_zombie_health 5000, gm_ze_knockback 2.0 (ze.cfg 2.5),
-	gm_ze_rescue 900, gm_ze_debug 0
+	gm_ze_rescue 900, gm_ze_rescue_maps "" (map names, space-separated; ze.cfg lists the confirmed ones),
+	gm_ze_debug 0
 */
 
 #include <amxmodx>
@@ -63,7 +64,7 @@ new bool:g_brain
 new g_hud
 new g_train[64], Float:g_trainSpeed[64], g_trains
 new bool:g_saved[33]
-new g_pRescue, g_pSafe, bool:g_rescue, Float:g_endAt[3], Float:g_pressAt[3], Float:g_pressTime = -999.0
+new g_pRescue, g_pRescueMaps, bool:g_rescue, Float:g_endAt[3], Float:g_pressAt[3], Float:g_pressTime = -999.0
 
 // ZP cvars ze.cfg changes that ZP's own config doesn't set: back to ZP's defaults when the mode
 // ends, so the next Zombie Plague mode plays as it always did
@@ -98,6 +99,7 @@ public plugin_init()
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
+	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
 	register_cvar("gm_ze_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
 
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
@@ -119,7 +121,6 @@ public plugin_cfg()
 	g_pDelay = get_cvar_pointer("zp_gamemode_delay")
 	g_pRoundTime = get_cvar_pointer("mp_roundtime")
 	g_pFirstMult = get_cvar_pointer("zp_zombie_first_hp_multiplier")
-	g_pSafe = get_cvar_pointer("bot_ls_ze_safe")
 	new ver = get_cvar_pointer("ls_mode_ver")
 	g_brain = ver && get_pcvar_num(ver) >= 5
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
@@ -160,6 +161,23 @@ dbg(const fmt[], any:...)
 	new line[192]
 	vformat(line, charsmax(line), fmt, 2)
 	log_amx("%s", line)
+}
+
+// this map is one whose end is confirmed to kill everywhere (gm_ze_rescue_maps)
+bool:rescue_map()
+{
+	new list[256], map[64], word[64], pos = 0
+	get_pcvar_string(g_pRescueMaps, list, charsmax(list))
+	get_mapname(map, charsmax(map))
+	while (pos < strlen(list))
+	{
+		pos = argparse(list, pos, word, charsmax(word))
+		if (pos < 0)
+			break
+		if (equali(word, map))
+			return true
+	}
+	return false
 }
 
 /* ---- the round ---- */
@@ -336,7 +354,7 @@ public fw_hurt_use_post(ent, caller, activator, use_type, Float:value)
 	pev(ent, pev_targetname, name, charsmax(name))
 	// (an end that kills everywhere: the humans by whoever set it off are rescued)
 	g_rescue = false
-	if (g_pSafe && get_pcvar_num(g_pSafe) == 0 && get_pcvar_float(g_pRescue) > 0.0)
+	if (rescue_map() && get_pcvar_float(g_pRescue) > 0.0)
 	{
 		// (whoever set it off: the activator the map's chain passed along, else the last press or trigger walked
 		// into - a minute or two before, the end's countdown)
