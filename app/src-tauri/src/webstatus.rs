@@ -987,8 +987,8 @@ fn health(e: &Entry) -> Value {
             // a GET only reads the webhook: nothing is posted
             let r = match http.get(&url).timeout(Duration::from_secs(6)).send() {
                 Ok(r) if r.status().is_success() => Ok(()),
-                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysWebhookDeleted", "Discord says this webhook was deleted. Make a new one and paste it here").en()),
-                Ok(r) => Err(crate::i18n::Msg::new("webstatus.discordAnsweredHttpDiscordMay", "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes").arg("status", &r.status().as_u16()).en()),
+                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysWebhookDeleted", "Discord says this webhook was deleted. Make a new one and paste it here.").en()),
+                Ok(r) => Err(crate::i18n::Msg::new("webstatus.discordAnsweredHttpDiscordMay", "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes.").arg("status", &r.status().as_u16()).en()),
                 // (never the error itself: it carries the webhook's address, token and all)
                 Err(err) => Err(if err.is_timeout() { "Discord didn't answer in time. Check again in a few minutes".to_string() } else { "couldn't reach Discord from this computer. Check your internet connection, then check again".to_string() }),
             };

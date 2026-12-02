@@ -40,7 +40,6 @@
     "downloadFilePointsOutside": "В этой загрузке есть файл, указывающий за её пределы ({{file}}), поэтому она не установлена.",
     "downloadFileWhoseName": "В этой загрузке есть файл со странным именем ({{file}}: {{reason}}), поэтому она не установлена.",
     "downloadTwoFilesUnpack": "В этой загрузке два файла распаковываются как {{path}}, поэтому она не установлена.",
-    "downloadTwoFilesUnpackWasnt": "В этой загрузке два файла распаковываются как {{file}}, поэтому она не установлена.",
     "downloadUnpacksFileFar": "Эта загрузка распаковывается в {{unpacked}} из файла размером {{packed}} — гораздо больше, чем бывает у настоящего игрового контента, поэтому она не распакована.",
     "lonerStrikeCreationsCome": "Работы для Loner-Strike распространяются в .zip; эта — нет, поэтому она не установлена.",
     "lonerStrikePackagesCome": "Пакеты Loner-Strike распространяются в .zip; этот — нет, поэтому он не установлен.",
@@ -95,7 +94,6 @@
     "hltvIsntSetMachine": "HLTV на машине ещё не настроен: {{reason}}",
     "installRecordBackupDamaged": "Список установленного в резервной копии повреждён, поэтому моды вернуть не удалось.",
     "itSharedSomeListsAdmins": "У него были общие списки (админы, баны...) с другими серверами. {{game}} — не та игра, с которой сейчас работает приложение, поэтому они не добавлены обратно: переключись на неё и настрой это заново в разделе «Админы», если нужно.",
-    "itSharedWithOtherServers": "У него были общие {{names}} с другими серверами, но ни с одним из здешних, поэтому у него остаются свои. Настрой общий доступ заново в разделе «Админы», если нужно.",
     "leftOutAsYouChose": "Пропущено, как ты и выбрал: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Список установленного Loner-Strike здесь повреждён, поэтому моды вернуть не удалось.",
     "lookingUpOnGamebanana": "Поиск {{name}} на GameBanana",
@@ -116,8 +114,7 @@
     "modFilesPutBack_many": "Возвращено {{count}} файлов модов из резервной копии, без скачивания.",
     "modFilesPutBack_other": "Возвращено {{count}} файла модов из резервной копии, без скачивания.",
     "notAvailable": "Недоступно.",
-    "notPutBackVersion": "Не возвращено, потому что эта версия Loner-Strike не умеет их устанавливать: {{unknown}}.",
-    "notPutBackVersionLoner": "Не возвращено, потому что эта версия Loner-Strike не умеет их устанавливать: {{cant}}.",
+    "notPutBackVersion": "Не возвращено, потому что эта версия Loner-Strike не умеет их устанавливать: {{names}}.",
     "olderVersionLonerStrike": "Из старой версии Loner-Strike, оставлены как были: {{names}}. «Обновить все» на их странице обновит их.",
     "pickAtLeastOnePart": "Выбери хотя бы одну часть для резервной копии.",
     "pickBack": "Выбери, что сохранить в резервную копию.",
@@ -138,7 +135,8 @@
     "thePasswordsInThisBackup": "Пароли в этой резервной копии защищены более новой версией Loner-Strike. Обнови приложение или восстанови без них.",
     "thereIsntEnoughFreeSpace": "Не хватает места для восстановления: нужно около {{want}}, а на диске свободно {{free}}. Освободи место и попробуй ещё раз.",
     "updatedVersionBackupOlder": "Обновлено до этой версии, потому что в резервной копии были старые: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "«Сайт, загрузки и Discord» на машине ещё не настроен: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "«Сайт, загрузки и Discord» на машине ещё не настроен: {{reason}}",
+    "sharedListsNotHere": "У него были общие списки (админы, баны...) с другими серверами, но ни с одним из здешних, поэтому у него остаются свои. Настрой общий доступ заново в разделе «Админы», если нужно."
   },
   "browser": {
     "couldntReachLonerStrike": "Нет связи со списком серверов Loner-Strike.",
@@ -445,7 +443,7 @@
       "rmfFileInsideEntity": "В этом .rmf-файле есть {{kind}} внутри энтити, а этот редактор такое не читает.",
       "rmfFileListsVisgroups": "В этом .rmf-файле указано visgroup: {{count}}. Возможно, он повреждён.",
       "thisFileHasABroken": "В этом файле {{format}} сломанное число на байте {{byte}}.",
-      "thisFileHasAnImpossible": "В этом файле {{format}} невозможное количество ({{part}}: {{count}}) на байте {{byte}}.",
+      "thisFileHasAnImpossible": "В этом файле {{format}} невозможное количество ({{count}}) на байте {{byte}}.",
       "thisIsntAHammerRmf": "Этот .rmf-файл Hammer редактору незнаком (версия {{version}}).",
       "thisIsntAJA": "Это не .jmf-файл J.A.C.K. (нет метки JHMF).",
       "thisJmfFileHasGroups": "В этом .jmf-файле групп: {{count}} (больше {{max}}). Возможно, он повреждён.",
@@ -561,7 +559,7 @@
     "portUseAnotherProgram": "Порт {{port}} занят другой программой. Выбери другой порт для HLTV.",
     "portUsedGameItself": "Порт {{port}} занят самой игрой. Выбери другой порт для HLTV.",
     "serverDidntComeHltv": "Сервер не поднялся, поэтому HLTV не запущен.",
-    "serversFolderDoesntHltv": "В папке этого сервера нет HLTV. Чтобы он появился, обнови серверные файлы Valve в «Обзор», в разделе «Обслуживание».",
+    "serversFolderDoesntHltv": "В папке этого сервера нет HLTV. Чтобы он появился, обнови серверные файлы Valve на вкладке сервера «Состояние».",
     "startTheServerFirstHltv": "Сначала запусти сервер. HLTV запускается вместе с ним.",
     "turnHltvOnFirst": "Сначала включи HLTV.",
     "useUpToLettersNumbers": "Для пароля зрителей используй до 32 букв, цифр, точек, дефисов или подчёркиваний."
@@ -699,9 +697,10 @@
     "couldntReadTheServerList": "Не удалось прочитать список серверов ({{reason}}). Попробуй ещё раз чуть позже.",
     "couldntWriteFriendsCfg": "Не удалось записать friends.cfg ({{reason}}).",
     "pickPortHltv": "Выбери порт от 27015 до 27019 (27020 — для HLTV).",
-    "portAlreadyUsedMachine": "Порт {{port}} на этой машине уже занят: {{who}}. Выбери другой.",
     "startOptionsBeginLike": "Параметры запуска начинаются с - или +, например -pingboost 2. Игровые настройки (гравитация, время раунда) задаются в меню режимов: сервер выставляет их заново на каждой карте.",
-    "thatsTooManyStartOptions": "Слишком много параметров запуска."
+    "thatsTooManyStartOptions": "Слишком много параметров запуска.",
+    "portUsedByServer": "Порт {{port}} на этой машине уже занят сервером «{{server}}». Выбери другой.",
+    "portUsedByHltv": "Порт {{port}} на этой машине уже занят HLTV сервера «{{server}}». Выбери другой."
   },
   "setup": {
     "components": {
@@ -750,7 +749,8 @@
     "removedMapDownloads_one": "Удалена {{count}} скачанная карта",
     "removedMapDownloads_few": "Удалено {{count}} скачанные карты",
     "removedMapDownloads_many": "Удалено {{count}} скачанных карт",
-    "removedMapDownloads_other": "Удалено {{count}} скачанной карты"
+    "removedMapDownloads_other": "Удалено {{count}} скачанной карты",
+    "leftOutOfModeList": "Не включены в список режимов, пока их плагины не соберутся: {{modes}}."
   },
   "setupApi": {
     "couldntLookForTheGame": "Не удалось поискать игру.",
@@ -813,9 +813,11 @@
       "thatsMoreThanMb": "Это больше {{maxMb}} МБ.",
       "theFilePickerIsntAvailable": "Выбор файлов недоступен.",
       "theGameHasItsOwn": "В игре уже есть свой файл {{file}}. Выбери другое имя.",
-      "thisPickerTakes": "Здесь можно выбрать только: {{kind}}.",
       "thisServerIsOnAnother": "Этот сервер на другом компьютере: добавляй файлы на нём.",
-      "tooManyFilesAtOnce": "Слишком много файлов за раз."
+      "tooManyFilesAtOnce": "Слишком много файлов за раз.",
+      "pickerTakesModel": "Здесь можно выбрать только модель (.mdl).",
+      "pickerTakesSprite": "Здесь можно выбрать только спрайт (.spr).",
+      "pickerTakesSound": "Здесь можно выбрать только звук (.wav)."
     },
     "assets": {
       "added": "Добавлено: {{path}}.",
@@ -841,10 +843,6 @@
       "unknownLog": "Неизвестный лог."
     },
     "callouts": {
-      "areasNamedLookOver_one": "{{count}} область названа ({{words}}). Проверь и сохрани.",
-      "areasNamedLookOver_few": "{{count}} области названы ({{words}}). Проверь их и сохрани.",
-      "areasNamedLookOver_many": "{{count}} областей названы ({{words}}). Проверь их и сохрани.",
-      "areasNamedLookOver_other": "{{count}} области названы ({{words}}). Проверь их и сохрани.",
       "no": "В {{game_dir}} нет {{file}}.",
       "noAreaNav": "В этом nav нет области {{id}}.",
       "nothingToSaveTheNames": "Нечего сохранять: названия не изменились.",
@@ -855,7 +853,23 @@
       "thatsPlacesNavHold": "Мест получается {{places}}, а nav вмещает {{max}}.",
       "theNavCouldntBeSaved": "Не удалось сохранить nav в папку карт ({{reason}}).",
       "theNewNavDidntCome": "Новый nav при проверке прочитался не таким же. Ничего не сохранено.",
-      "theNewNavDidntRead": "Новый nav не прочитался при проверке ({{reason}}). Ничего не сохранено."
+      "theNewNavDidntRead": "Новый nav не прочитался при проверке ({{reason}}). Ничего не сохранено.",
+      "namedFromUsual_one": "{{count}} область названа по обычным позициям этой карты. Проверь и сохрани.",
+      "namedFromUsual_few": "{{count}} области названы по обычным позициям этой карты. Проверь их и сохрани.",
+      "namedFromUsual_many": "{{count}} областей названы по обычным позициям этой карты. Проверь их и сохрани.",
+      "namedFromUsual_other": "{{count}} области названы по обычным позициям этой карты. Проверь их и сохрани.",
+      "namedFromMarks_one": "{{count}} область названа по бомбсайтам, спавнам и зонам карты. Проверь и сохрани.",
+      "namedFromMarks_few": "{{count}} области названы по бомбсайтам, спавнам и зонам карты. Проверь их и сохрани.",
+      "namedFromMarks_many": "{{count}} областей названы по бомбсайтам, спавнам и зонам карты. Проверь их и сохрани.",
+      "namedFromMarks_other": "{{count}} области названы по бомбсайтам, спавнам и зонам карты. Проверь их и сохрани.",
+      "namedFromCzeroNav_one": "{{count}} область названа по nav-файлу этой карты из Condition Zero. Проверь и сохрани.",
+      "namedFromCzeroNav_few": "{{count}} области названы по nav-файлу этой карты из Condition Zero. Проверь их и сохрани.",
+      "namedFromCzeroNav_many": "{{count}} областей названы по nav-файлу этой карты из Condition Zero. Проверь их и сохрани.",
+      "namedFromCzeroNav_other": "{{count}} области названы по nav-файлу этой карты из Condition Zero. Проверь их и сохрани.",
+      "namedFromCstrikeNav_one": "{{count}} область названа по nav-файлу этой карты из CS 1.6. Проверь и сохрани.",
+      "namedFromCstrikeNav_few": "{{count}} области названы по nav-файлу этой карты из CS 1.6. Проверь их и сохрани.",
+      "namedFromCstrikeNav_many": "{{count}} областей названы по nav-файлу этой карты из CS 1.6. Проверь их и сохрани.",
+      "namedFromCstrikeNav_other": "{{count}} области названы по nav-файлу этой карты из CS 1.6. Проверь их и сохрани."
     },
     "community": {
       "atMostScreenshots": "Не больше {{max}} скриншотов.",
@@ -996,7 +1010,6 @@
       "youAlreadyHaveACreature": "У тебя уже есть тип существ {{name}}, поэтому тип из загрузки не добавлен. Переименуй свой в Creature Studio, чтобы использовать его."
     },
     "creatures": {
-      "aIsInTheGame": "{{kind}} появился в игре ({{where}}).",
       "couldntFindSpawnPut": "На {{map}} не нашлось спавна, чтобы его туда поставить.",
       "couldntRead": "Не удалось прочитать {{path}}: {{reason}}",
       "couldntSave": "Не удалось сохранить {{file}}: {{reason}}",
@@ -1011,7 +1024,9 @@
       "thatIsntAModeId": "Это не id режима.",
       "theGameReadYourCreature": "Игра заново прочитала твои типы существ. Новые модели и звуки появятся со следующей карты.",
       "thisServerIsOnAnother": "Этот сервер на другом компьютере: редактируй его существ там.",
-      "tooManyModels": "Слишком много моделей."
+      "tooManyModels": "Слишком много моделей.",
+      "spawnedWhereLooking": "{{kind}} появился в игре там, куда ты смотришь.",
+      "spawnedAtSpawn": "{{kind}} появился в игре на спавне террористов."
     },
     "creaturesend": {
       "removedFromServers_one": "Удалено с {{count}} сервера. Изменения вступят в силу со следующей карты.",
@@ -1424,17 +1439,21 @@
         "yesNo": "Только да или нет."
       },
       "graph": {
-        "timelineRunsUpUpdatesSecond_one": "Этот Timeline работает так ({{rate}}): до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineRunsUpUpdatesSecond_few": "Этот Timeline работает так ({{rate}}): до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineRunsUpUpdatesSecond_many": "Этот Timeline работает так ({{rate}}): до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
-        "timelineRunsUpUpdatesSecond_other": "Этот Timeline работает так ({{rate}}): до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех."
+        "timelineTooBusy_one": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelineTooBusy_few": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelineTooBusy_many": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelineTooBusy_other": "Этот Timeline делает {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelinePerPlayerTooBusy_one": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нода. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelinePerPlayerTooBusy_few": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelinePerPlayerTooBusy_many": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} нод. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех.",
+        "timelinePerPlayerTooBusy_other": "Этот Timeline работает отдельно для каждого игрока (до 32 копий), по {{rate}} обновлений в секунду у каждой: до {{updates}} обновлений в секунду, в каждом выполняется {{count}} ноды. Увеличь его Tick (0,2 с всё ещё выглядит плавно), сделай Update короче или запускай один Timeline на всех."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Не удалось сохранить историю версий ({{reason}})."
       },
       "kit": {
         "couldntKeepTheModesMap": "Не удалось сохранить набор карт режима ({{reason}}).",
-        "modeMapKitIsnt": "Этот набор карт режима приложение использовать не может: поля маркера.",
+        "modeMapKitIsnt": "Этот набор карт режима приложение использовать не может: поля маркера не читаются.",
         "thatModeMapKitIsnt": "Этот набор карт режима приложение использовать не может: {{reason}}."
       },
       "modelpoints": {
@@ -1490,8 +1509,8 @@
     "couldntSaveTheDiscordLink": "Не удалось сохранить привязку Discord ({{reason}}).",
     "couldntSaveTheToken": "Не удалось сохранить токен ({{reason}}).",
     "couldntTurnTheStatusPage": "Не удалось выключить страницу статуса на сервере.",
-    "discordAnsweredHttpDiscordMay": "Discord ответил HTTP {{status}}. Возможно, у Discord проблемы: проверь ещё раз через несколько минут",
-    "discordSaysWebhookDeleted": "Discord сообщает, что этот вебхук удалён. Создай новый и вставь его сюда",
+    "discordAnsweredHttpDiscordMay": "Discord ответил HTTP {{status}}. Возможно, у Discord проблемы: проверь ещё раз через несколько минут.",
+    "discordSaysWebhookDeleted": "Discord сообщает, что этот вебхук удалён. Создай новый и вставь его сюда.",
     "enterAtMostSites": "Укажи не больше {{max}} сайтов.",
     "fastDownloadsNeedAnAddress": "Быстрым загрузкам нужен адрес, например files.example.com. С него будут качать игры игроков.",
     "nothingSetPasteDiscord": "Пока нечего настраивать. Вставь вебхук Discord или укажи адрес для быстрых загрузок или своего сайта.",

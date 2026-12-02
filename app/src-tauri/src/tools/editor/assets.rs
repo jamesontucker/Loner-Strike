@@ -441,7 +441,7 @@ pub fn missing_note(assets: &[Asset]) -> Option<String> {
         if !t.is_empty() {
             t.push(' ');
         }
-        t.push_str(&crate::i18n::Msg::plural("tools.editor.assets.soundsMissing", "{{count}} sound it uses is missing (they won't play).", "{{count}} sounds it uses are missing (they won't play).").count(sounds).en());
+        t.push_str(&crate::i18n::Msg::plural("tools.editor.assets.soundsMissing", "{{count}} sound it uses is missing (it won't play).", "{{count}} sounds it uses are missing (they won't play).").count(sounds).en());
     }
     if sky {
         t.push_str(if t.is_empty() { "Its sky's pictures are missing (the sky will be black)." } else { " Its sky's pictures are missing (black sky)." });
@@ -506,9 +506,9 @@ pub fn find_in(assets: &[Asset], places: &Places, folder: &Path, project_dir: Op
     let msg = match (found.len(), still.len()) {
         (0, _) => format!("None of the missing files are in {}.", folder.display()),
         (n, 0) => if places.hl.is_some() {
-            crate::i18n::Msg::plural("tools.editor.assets.foundAllIntoGame", "Found all {{count}} missing file and copied them into the game.", "Found all {{count}} missing files and copied them into the game.").count(n).en()
+            crate::i18n::Msg::plural("tools.editor.assets.foundAllIntoGame", "Found the {{count}} missing file and copied it into the game.", "Found all {{count}} missing files and copied them into the game.").count(n).en()
         } else {
-            crate::i18n::Msg::plural("tools.editor.assets.foundAllNextToProject", "Found all {{count}} missing file and copied them next to the project.", "Found all {{count}} missing files and copied them next to the project.").count(n).en()
+            crate::i18n::Msg::plural("tools.editor.assets.foundAllNextToProject", "Found the {{count}} missing file and copied it next to the project.", "Found all {{count}} missing files and copied them next to the project.").count(n).en()
         },
         (n, m) => format!("Found {n} and copied them; {m} still missing: {}.", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")),
     };

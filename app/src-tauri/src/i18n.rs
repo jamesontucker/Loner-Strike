@@ -208,6 +208,14 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
     for (i, n) in t.names.iter().enumerate() {
         if let Some(m) = c.get(i + 1) {
             args.entry(n.clone()).or_insert_with(|| arg_value(n, m.as_str()));
+            // a message inside a message ("Not saved: {{text}}" with a check's text): its own
+            // key beside it, which the panel translates first
+            if n == "text" {
+                if let Some((k, a)) = recognize(m.as_str()) {
+                    args.insert("text_key".into(), json!(k));
+                    args.insert("text_args".into(), a);
+                }
+            }
         }
     }
     if let Some(k) = args.get("what").and_then(|w| w.as_str()).and_then(|w| words().get(w)) {

@@ -40,7 +40,6 @@
     "downloadFilePointsOutside": "这个下载里有文件指向包外（{{file}}），所以没有安装。",
     "downloadFileWhoseName": "这个下载里有文件的名字不对劲（{{file}}: {{reason}}），所以没有安装。",
     "downloadTwoFilesUnpack": "这个下载里有两个文件都会解压成 {{path}}，所以没有安装。",
-    "downloadTwoFilesUnpackWasnt": "这个下载里有两个文件都会解压成 {{file}}，所以没有安装。",
     "downloadUnpacksFileFar": "这个下载是 {{packed}} 的文件，解压后却有 {{unpacked}}，远超正常游戏内容的大小，所以没有解压。",
     "lonerStrikeCreationsCome": "Loner-Strike 作品都是 .zip 文件；这个不是，所以没有安装。",
     "lonerStrikePackagesCome": "Loner-Strike 的包都是 .zip 文件；这个不是，所以没有安装。",
@@ -80,7 +79,6 @@
     "hltvIsntSetMachine": "机器上还没有设置好 HLTV：{{reason}}",
     "installRecordBackupDamaged": "备份里的安装记录已损坏，所以无法放回模组。",
     "itSharedSomeListsAdmins": "它曾和其他服务器共享一些列表（管理员、封禁…）。{{game}} 不是应用现在使用的游戏，所以没有加回来：如有需要，切换到该游戏后在“管理员”里重新设置。",
-    "itSharedWithOtherServers": "它曾和其他服务器共享 {{names}}，但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。",
     "leftOutAsYouChose": "按你的选择略过：{{skipped}}。",
     "lonerStrikesInstallRecordHere": "这里的 Loner-Strike 安装记录已损坏，所以无法放回模组。",
     "lookingUpOnGamebanana": "正在 GameBanana 上查找 {{name}}",
@@ -89,8 +87,7 @@
     "modFilesCouldntPut_other": "{{count}} 个模组文件无法放回，所以安装程序会重新安装这些模组：{{files}}。",
     "modFilesPutBack_other": "已从备份放回 {{count}} 个模组文件，无需下载。",
     "notAvailable": "不可用。",
-    "notPutBackVersion": "没有放回，因为这个版本的 Loner-Strike 无法安装它们：{{unknown}}。",
-    "notPutBackVersionLoner": "没有放回，因为这个版本的 Loner-Strike 无法安装它们：{{cant}}。",
+    "notPutBackVersion": "没有放回，因为这个版本的 Loner-Strike 无法安装它们：{{names}}。",
     "olderVersionLonerStrike": "来自旧版 Loner-Strike，保持原样：{{names}}。在它们的页面点“全部更新”即可更新到最新。",
     "pickAtLeastOnePart": "至少选一项来备份。",
     "pickBack": "选择要备份的内容。",
@@ -108,7 +105,8 @@
     "thePasswordsInThisBackup": "这个备份里的密码是用更新版本的 Loner-Strike 锁住的。请更新应用，或者不带密码恢复。",
     "thereIsntEnoughFreeSpace": "空间不足，无法恢复：大约需要 {{want}}，磁盘只剩 {{free}}。腾出空间后再试。",
     "updatedVersionBackupOlder": "备份里的版本较旧，已更新到当前版本：{{names}}。",
-    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}"
+    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}",
+    "sharedListsNotHere": "它曾和其他服务器共享一些列表（管理员、封禁……），但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。"
   },
   "browser": {
     "couldntReachLonerStrike": "无法连接 Loner-Strike 服务器列表。",
@@ -379,7 +377,7 @@
       "rmfFileInsideEntity": "这个 .rmf 文件的实体里有 {{kind}}，这个编辑器读不了。",
       "rmfFileListsVisgroups": "这个 .rmf 文件列出了 {{count}} 个可见组。它可能已损坏。",
       "thisFileHasABroken": "这个 {{format}} 文件在第 {{byte}} 字节处有一个坏掉的数字。",
-      "thisFileHasAnImpossible": "这个 {{format}} 文件在第 {{byte}} 字节处的 {{part}} 数量（{{count}}）不可能成立。",
+      "thisFileHasAnImpossible": "这个 {{format}} 文件在第 {{byte}} 字节处的数量（{{count}}）不可能成立。",
       "thisIsntAHammerRmf": "这不是这个编辑器认识的 Hammer .rmf 文件（版本 {{version}}）。",
       "thisIsntAJA": "这不是 J.A.C.K. 的 .jmf 文件（没有 JHMF 标记）。",
       "thisJmfFileHasGroups": "这个 .jmf 文件有 {{count}} 个组（超过 {{max}}）。它可能已损坏。",
@@ -489,7 +487,7 @@
     "portUseAnotherProgram": "端口 {{port}} 被其他程序占用。请换一个 HLTV 端口。",
     "portUsedGameItself": "端口 {{port}} 被游戏本身占用。请换一个 HLTV 端口。",
     "serverDidntComeHltv": "服务器没有启动起来，所以 HLTV 没有启动。",
-    "serversFolderDoesntHltv": "这个服务器的文件夹里没有 HLTV。在“概览”的“维护”里更新 Valve 的服务器文件即可获得。",
+    "serversFolderDoesntHltv": "这个服务器的文件夹里没有 HLTV。在服务器的“运行状况”标签里更新 Valve 的服务器文件即可获得。",
     "startTheServerFirstHltv": "先启动服务器。HLTV 会跟着它一起启动。",
     "turnHltvOnFirst": "先打开 HLTV。",
     "useUpToLettersNumbers": "观战密码最多 32 个字母、数字、点、短横线或下划线。"
@@ -621,9 +619,10 @@
     "couldntReadTheServerList": "无法读取服务器列表（{{reason}}）。稍后再试。",
     "couldntWriteFriendsCfg": "无法写入 friends.cfg（{{reason}}）。",
     "pickPortHltv": "端口请选 27015 到 27019（27020 留给 HLTV）。",
-    "portAlreadyUsedMachine": "端口 {{port}} 已被这台机器上的 {{who}} 占用。请换一个。",
     "startOptionsBeginLike": "启动参数以 - 或 + 开头，例如 -pingboost 2。游戏设置（重力、回合时间）应该放在模式菜单里：服务器每张地图都会重新设置它们。",
-    "thatsTooManyStartOptions": "启动参数太多了。"
+    "thatsTooManyStartOptions": "启动参数太多了。",
+    "portUsedByServer": "端口 {{port}} 已被这台机器上的“{{server}}”占用。请换一个。",
+    "portUsedByHltv": "端口 {{port}} 已被这台机器上“{{server}}”的 HLTV 占用。请换一个。"
   },
   "setup": {
     "components": {
@@ -666,7 +665,8 @@
       "filesCouldntPutBack_other": "{{count}} 个文件无法放回（游戏是不是在运行？）：{{files}}",
       "refusedWriteOutsideGame": "拒绝写入游戏文件夹以外的位置（{{path}}）。"
     },
-    "removedMapDownloads_other": "已移除 {{count}} 个地图下载"
+    "removedMapDownloads_other": "已移除 {{count}} 个地图下载",
+    "leftOutOfModeList": "插件编译成功前不会出现在模式列表里：{{modes}}。"
   },
   "setupApi": {
     "couldntLookForTheGame": "无法查找游戏。",
@@ -729,9 +729,11 @@
       "thatsMoreThanMb": "超过了 {{maxMb}} MB。",
       "theFilePickerIsntAvailable": "文件选择器不可用。",
       "theGameHasItsOwn": "游戏自己有一个叫 {{file}} 的文件。请换个名字。",
-      "thisPickerTakes": "这个选择器接受 {{kind}}。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边给它添加文件。",
-      "tooManyFilesAtOnce": "一次的文件太多了。"
+      "tooManyFilesAtOnce": "一次的文件太多了。",
+      "pickerTakesModel": "这个选择器只接受模型（.mdl）。",
+      "pickerTakesSprite": "这个选择器只接受 Sprite（.spr）。",
+      "pickerTakesSound": "这个选择器只接受声音（.wav）。"
     },
     "assets": {
       "added": "已添加 {{path}}。",
@@ -757,7 +759,6 @@
       "unknownLog": "未知的日志。"
     },
     "callouts": {
-      "areasNamedLookOver_other": "已根据 {{words}} 给 {{count}} 个区域命名。检查一遍再保存。",
       "no": "{{game_dir}} 里没有 {{file}}。",
       "noAreaNav": "这个导航文件里没有区域 {{id}}。",
       "nothingToSaveTheNames": "没有要保存的：名称都一样。",
@@ -765,7 +766,11 @@
       "thatsPlacesNavHold": "这是 {{places}} 个地点；一个导航文件最多容纳 {{max}} 个。",
       "theNavCouldntBeSaved": "无法把导航文件保存到 maps 文件夹（{{reason}}）。",
       "theNewNavDidntCome": "新导航文件读回来不一致。什么都没保存。",
-      "theNewNavDidntRead": "新导航文件读不回来（{{reason}}）。什么都没保存。"
+      "theNewNavDidntRead": "新导航文件读不回来（{{reason}}）。什么都没保存。",
+      "namedFromUsual_other": "已根据这张地图常用的报点名给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromMarks_other": "已根据地图的炸弹点、出生点和区域给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromCzeroNav_other": "已根据Condition Zero 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromCstrikeNav_other": "已根据CS 1.6 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。"
     },
     "community": {
       "atMostScreenshots": "最多 {{max}} 张截图。",
@@ -903,7 +908,6 @@
       "youAlreadyHaveACreature": "你已经有叫 {{name}} 的生物类型了，所以没有添加这个下载里的。要用它，请在 Creature Studio 里把你的改个名。"
     },
     "creatures": {
-      "aIsInTheGame": "{{kind}} 已出现在游戏里（{{where}}）。",
       "couldntFindSpawnPut": "在 {{map}} 上找不到可以放它的出生点。",
       "couldntRead": "无法读取 {{path}}：{{reason}}",
       "couldntSave": "无法保存 {{file}}：{{reason}}",
@@ -918,7 +922,9 @@
       "thatIsntAModeId": "这不是模式 ID。",
       "theGameReadYourCreature": "游戏已重新读取你的生物类型。新的模型和声音要等下一张地图。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边编辑它的生物。",
-      "tooManyModels": "模型太多了。"
+      "tooManyModels": "模型太多了。",
+      "spawnedWhereLooking": "{{kind}} 已出现在游戏里你看着的地方。",
+      "spawnedAtSpawn": "{{kind}} 已出现在游戏里的一个 T 出生点。"
     },
     "creaturesend": {
       "removedFromServers_other": "已从 {{count}} 个服务器移除。它们从下一张地图起生效。",
@@ -1274,14 +1280,15 @@
         "yesNo": "只能是“是”或“否”。"
       },
       "graph": {
-        "timelineRunsUpUpdatesSecond_other": "这个 Timeline 的运行频率：{{rate}}。每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。"
+        "timelineTooBusy_other": "这个 Timeline 每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。",
+        "timelinePerPlayerTooBusy_other": "这个 Timeline 每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。"
       },
       "history": {
         "couldntKeepTheVersionHistory": "无法保留版本历史（{{reason}}）。"
       },
       "kit": {
         "couldntKeepTheModesMap": "无法保留模式的地图套件（{{reason}}）。",
-        "modeMapKitIsnt": "这个模式地图套件这个应用用不了：标记的字段有问题。",
+        "modeMapKitIsnt": "这个模式地图套件这个应用用不了：标记的字段读不出来。",
         "thatModeMapKitIsnt": "这个模式地图套件这个应用用不了：{{reason}}。"
       },
       "modelpoints": {
@@ -1334,8 +1341,8 @@
     "couldntSaveTheDiscordLink": "无法保存 Discord 关联（{{reason}}）。",
     "couldntSaveTheToken": "无法保存令牌（{{reason}}）。",
     "couldntTurnTheStatusPage": "无法关闭服务器上的状态页。",
-    "discordAnsweredHttpDiscordMay": "Discord 返回了 HTTP {{status}}。Discord 可能出了问题：过几分钟再检查",
-    "discordSaysWebhookDeleted": "Discord 说这个 Webhook 已被删除。新建一个并粘贴到这里",
+    "discordAnsweredHttpDiscordMay": "Discord 返回了 HTTP {{status}}。Discord 可能出了问题：过几分钟再检查。",
+    "discordSaysWebhookDeleted": "Discord 说这个 Webhook 已被删除。新建一个并粘贴到这里。",
     "enterAtMostSites": "最多输入 {{max}} 个网站。",
     "fastDownloadsNeedAnAddress": "快速下载需要一个地址，例如 files.example.com。玩家的游戏会从那里下载。",
     "nothingSetPasteDiscord": "还没有要设置的。粘贴一个 Discord Webhook，或者输入快速下载或你网站的地址。",

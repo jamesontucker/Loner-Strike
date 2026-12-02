@@ -1867,7 +1867,7 @@ impl Restore {
         if want {
             let unknown: Vec<String> = self.m.components.iter().filter(|c| !can(c)).cloned().collect();
             if !unknown.is_empty() {
-                job.note(&crate::i18n::Msg::new("backup.notPutBackVersion", "Not put back, as this version of Loner-Strike can't install them: {{unknown}}.").arg("unknown", &(and_list(&unknown))).en());
+                job.note(&crate::i18n::Msg::new("backup.notPutBackVersion", "Not put back, as this version of Loner-Strike can't install them: {{names}}.").arg("names", &unknown.join(", ")).en());
             }
         }
         let theirs = if want && self.full() { self.backup_record(reader)? } else { None };
@@ -1882,11 +1882,11 @@ impl Restore {
             }
             job.note(&crate::i18n::Msg::plural("backup.modFilesPutBack", "Put back {{count}} mod file from the backup, without downloading.", "Put back {{count}} mod files from the backup, without downloading.").count(n).en());
             if refused > 0 {
-                job.note(&crate::i18n::Msg::plural("backup.modFilesBackupWerent", "{{count}} mod file in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.", "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.").count(refused).en());
+                job.note(&crate::i18n::Msg::plural("backup.modFilesBackupWerent", "{{count}} mod file in the backup wasn't used: program files, and anything setup's record doesn't list, only ever come from setup.", "{{count}} mod files in the backup weren't used: program files, and anything setup's record doesn't list, only ever come from setup.").count(refused).en());
             }
             let (mut redo, cant): (Vec<String>, Vec<String>) = missing.into_iter().partition(|c| can(c));
             if !cant.is_empty() {
-                job.note(&crate::i18n::Msg::new("backup.notPutBackVersionLoner", "Not put back, as this version of Loner-Strike can't install them: {{cant}}.").arg("cant", &(and_list(&cant))).en());
+                job.note(&crate::i18n::Msg::new("backup.notPutBackVersion", "Not put back, as this version of Loner-Strike can't install them: {{names}}.").arg("names", &cant.join(", ")).en());
             }
             // mods from an older version of Loner-Strike: this one's fixes and patches
             let older = setup::outdated(&self.res, &setup::record::Record::open(gdir));
@@ -2021,7 +2021,7 @@ impl Restore {
             });
         }
         if not_theirs > 0 {
-            notes.push(crate::i18n::Msg::plural("backup.pluginFilesBackupWerent", "{{count}} plugin file in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.", "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.").count(not_theirs).en());
+            notes.push(crate::i18n::Msg::plural("backup.pluginFilesBackupWerent", "{{count}} plugin file in the backup wasn't restored: the backup doesn't list it as your own, or it's Loner-Strike's.", "{{count}} plugin files in the backup weren't restored: the backup doesn't list them as your own, or they're Loner-Strike's.").count(not_theirs).en());
         }
         if compiled > 0 {
             notes.push(crate::i18n::Msg::plural("backup.compiledPluginsBackupWerent", "{{count}} compiled plugin from the backup wasn't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.", "{{count}} compiled plugins from the backup weren't restored, as you chose. Their source (.sma) is back if it was in the backup: build them again on the Mods page.").count(compiled).en());
@@ -2230,8 +2230,7 @@ impl Restore {
             if r.not_current {
                 job.note(&crate::i18n::Msg::new("backup.itSharedSomeListsAdmins", "It shared some lists (admins, bans...) with other servers. {{game}} isn't the game the app is using now, so it wasn't added back: switch to it and set that up again in Admins if you want.").arg("game", &(setup::game_name(self.game()))).en());
             } else if !r.skipped.is_empty() {
-                let names: Vec<String> = r.skipped.iter().map(|l| crate::lists::LISTS.iter().find(|(id, _)| id == l).map(|(_, n)| n.to_string()).unwrap_or_else(|| l.clone())).collect();
-                job.note(&crate::i18n::Msg::new("backup.itSharedWithOtherServers", "It shared {{names}} with other servers, but not with any here, so it keeps its own. Set up sharing again in Admins if you want.").arg("names", &(and_list(&names).to_lowercase())).en());
+                job.note(&crate::i18n::Msg::new("backup.sharedListsNotHere", "It shared some lists (admins, bans...) with other servers, but not with any here, so it keeps its own. Set up sharing again in Admins if you want.").en());
             }
         }
         if let Some(e) = self.entry_now().filter(|e| e.remote.is_some()) {

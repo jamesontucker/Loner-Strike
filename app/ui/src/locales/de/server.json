@@ -40,7 +40,6 @@
     "downloadFilePointsOutside": "Dieser Download enthält eine Datei, die nach außerhalb zeigt ({{file}}), deshalb wurde er nicht installiert.",
     "downloadFileWhoseName": "Dieser Download enthält eine Datei mit einem unstimmigen Namen ({{file}}: {{reason}}), deshalb wurde er nicht installiert.",
     "downloadTwoFilesUnpack": "Dieser Download enthält zwei Dateien, die beide als {{path}} entpackt würden, deshalb wurde er nicht installiert.",
-    "downloadTwoFilesUnpackWasnt": "Dieser Download enthält zwei Dateien, die beide als {{file}} entpackt würden, deshalb wurde er nicht installiert.",
     "downloadUnpacksFileFar": "Dieser Download würde aus einer {{packed}} großen Datei {{unpacked}} entpacken – weit mehr als echte Spielinhalte, deshalb wurde er nicht entpackt.",
     "lonerStrikeCreationsCome": "Loner-Strike-Kreationen kommen als .zip-Dateien; diese ist keine, deshalb wurde sie nicht installiert.",
     "lonerStrikePackagesCome": "Loner-Strike-Pakete kommen als .zip-Dateien; dieses ist keine, deshalb wurde es nicht installiert.",
@@ -85,7 +84,6 @@
     "hltvIsntSetMachine": "HLTV ist auf der Maschine noch nicht eingerichtet: {{reason}}",
     "installRecordBackupDamaged": "Die Installationsliste im Backup ist beschädigt, deshalb konnten die Mods nicht zurückgespielt werden.",
     "itSharedSomeListsAdmins": "Er hat einige Listen (Admins, Banns…) mit anderen Servern geteilt. {{game}} ist nicht das Spiel, das die App gerade nutzt, deshalb wurde das nicht wiederhergestellt: wechsle dorthin und richte es bei Bedarf in „Admins“ neu ein.",
-    "itSharedWithOtherServers": "Er hat {{names}} mit anderen Servern geteilt, aber mit keinem hier, deshalb behält er seine eigenen. Richte das Teilen bei Bedarf in „Admins“ neu ein.",
     "leftOutAsYouChose": "Wie gewünscht ausgelassen: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Die Installationsliste von Loner-Strike hier ist beschädigt, deshalb konnten die Mods nicht zurückgespielt werden.",
     "lookingUpOnGamebanana": "Suche {{name}} auf GameBanana",
@@ -98,8 +96,7 @@
     "modFilesPutBack_one": "{{count}} Mod-Datei aus dem Backup zurückgespielt, ohne Download.",
     "modFilesPutBack_other": "{{count}} Mod-Dateien aus dem Backup zurückgespielt, ohne Download.",
     "notAvailable": "Nicht verfügbar.",
-    "notPutBackVersion": "Nicht zurückgespielt, weil diese Version von Loner-Strike sie nicht installieren kann: {{unknown}}.",
-    "notPutBackVersionLoner": "Nicht zurückgespielt, weil diese Version von Loner-Strike sie nicht installieren kann: {{cant}}.",
+    "notPutBackVersion": "Nicht zurückgespielt, weil diese Version von Loner-Strike sie nicht installieren kann: {{names}}.",
     "olderVersionLonerStrike": "Von einer älteren Loner-Strike-Version, unverändert gelassen: {{names}}. „Alle aktualisieren“ auf ihrer Seite bringt sie auf den neuesten Stand.",
     "pickAtLeastOnePart": "Wähl mindestens einen Teil für das Backup.",
     "pickBack": "Wähl aus, was gesichert werden soll.",
@@ -118,7 +115,8 @@
     "thePasswordsInThisBackup": "Die Passwörter in diesem Backup wurden von einem neueren Loner-Strike gesperrt. Aktualisiere die App oder stell ohne sie wieder her.",
     "thereIsntEnoughFreeSpace": "Für diese Wiederherstellung ist nicht genug Platz frei: sie braucht etwa {{want}}, auf dem Laufwerk sind {{free}} frei. Schaff etwas Platz und versuch es dann nochmal.",
     "updatedVersionBackupOlder": "Auf diese Version aktualisiert, weil das Backup ältere hatte: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "„Website, Downloads & Discord“ ist auf der Maschine noch nicht eingerichtet: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "„Website, Downloads & Discord“ ist auf der Maschine noch nicht eingerichtet: {{reason}}",
+    "sharedListsNotHere": "Er hat einige Listen (Admins, Banns...) mit anderen Servern geteilt, aber mit keinem hier, deshalb behält er seine eigenen. Richte das Teilen bei Bedarf in „Admins“ neu ein."
   },
   "browser": {
     "couldntReachLonerStrike": "Konnte die Loner-Strike-Serverliste nicht erreichen.",
@@ -401,7 +399,7 @@
       "rmfFileInsideEntity": "Diese .rmf-Datei enthält {{kind}} in einem Entity, das dieser Editor nicht lesen kann.",
       "rmfFileListsVisgroups": "Diese .rmf-Datei führt {{count}} Visgroups auf. Sie ist eventuell beschädigt.",
       "thisFileHasABroken": "Diese {{format}}-Datei hat bei Byte {{byte}} eine kaputte Zahl.",
-      "thisFileHasAnImpossible": "Diese {{format}}-Datei hat bei Byte {{byte}} eine unmögliche Anzahl {{part}} ({{count}}).",
+      "thisFileHasAnImpossible": "Diese {{format}}-Datei hat bei Byte {{byte}} eine unmögliche Anzahl ({{count}}).",
       "thisIsntAHammerRmf": "Das ist keine Hammer-.rmf-Datei, die dieser Editor kennt (Version {{version}}).",
       "thisIsntAJA": "Das ist keine J.A.C.K.-.jmf-Datei (keine JHMF-Kennung).",
       "thisJmfFileHasGroups": "Diese .jmf-Datei hat {{count}} Gruppen (mehr als {{max}}). Sie ist eventuell beschädigt.",
@@ -513,7 +511,7 @@
     "portUseAnotherProgram": "Port {{port}} wird von einem anderen Programm genutzt. Wähl einen anderen HLTV-Port.",
     "portUsedGameItself": "Port {{port}} wird vom Spiel selbst genutzt. Wähl einen anderen HLTV-Port.",
     "serverDidntComeHltv": "Der Server ist nicht hochgefahren, deshalb wurde HLTV nicht gestartet.",
-    "serversFolderDoesntHltv": "Im Ordner dieses Servers fehlt HLTV. Aktualisiere Valves Serverdateien unter „Übersicht“, „Wartung“, um es zu bekommen.",
+    "serversFolderDoesntHltv": "Im Ordner dieses Servers fehlt HLTV. Um es zu bekommen, aktualisiere Valves Serverdateien im Tab „Zustand“ des Servers.",
     "startTheServerFirstHltv": "Starte zuerst den Server. HLTV startet mit ihm.",
     "turnHltvOnFirst": "Schalte zuerst HLTV ein.",
     "useUpToLettersNumbers": "Nimm für das Zuschauerpasswort bis zu 32 Buchstaben, Ziffern, Punkte, Bindestriche oder Unterstriche."
@@ -647,9 +645,10 @@
     "couldntReadTheServerList": "Konnte die Serverliste nicht lesen ({{reason}}). Versuch es gleich nochmal.",
     "couldntWriteFriendsCfg": "Konnte friends.cfg nicht schreiben ({{reason}}).",
     "pickPortHltv": "Wähl einen Port von 27015 bis 27019 (27020 ist für HLTV).",
-    "portAlreadyUsedMachine": "Port {{port}} wird auf dieser Maschine schon von {{who}} genutzt. Wähl einen anderen.",
     "startOptionsBeginLike": "Startoptionen beginnen mit - oder +, etwa -pingboost 2. Spieleinstellungen (Schwerkraft, Rundenzeit) gehören ins Spielmodus-Menü: der Server setzt sie auf jeder Map neu.",
-    "thatsTooManyStartOptions": "Das sind zu viele Startoptionen."
+    "thatsTooManyStartOptions": "Das sind zu viele Startoptionen.",
+    "portUsedByServer": "Port {{port}} wird auf dieser Maschine schon von „{{server}}“ genutzt. Wähl einen anderen.",
+    "portUsedByHltv": "Port {{port}} wird auf dieser Maschine schon von HLTV auf „{{server}}“ genutzt. Wähl einen anderen."
   },
   "setup": {
     "components": {
@@ -694,7 +693,8 @@
       "refusedWriteOutsideGame": "Schreiben außerhalb des Spielordners verweigert ({{path}})."
     },
     "removedMapDownloads_one": "{{count}} Map-Download entfernt",
-    "removedMapDownloads_other": "{{count}} Map-Downloads entfernt"
+    "removedMapDownloads_other": "{{count}} Map-Downloads entfernt",
+    "leftOutOfModeList": "Aus der Modusliste genommen, bis ihre Plugins gebaut sind: {{modes}}."
   },
   "setupApi": {
     "couldntLookForTheGame": "Konnte nicht nach dem Spiel suchen.",
@@ -757,9 +757,11 @@
       "thatsMoreThanMb": "Das sind mehr als {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "Die Dateiauswahl ist nicht verfügbar.",
       "theGameHasItsOwn": "Das Spiel hat eine eigene Datei namens {{file}}. Wähl einen anderen Namen.",
-      "thisPickerTakes": "Dieses Auswahlfeld nimmt {{kind}}.",
       "thisServerIsOnAnother": "Dieser Server ist auf einem anderen Computer: füg die Dateien dort hinzu.",
-      "tooManyFilesAtOnce": "Zu viele Dateien auf einmal."
+      "tooManyFilesAtOnce": "Zu viele Dateien auf einmal.",
+      "pickerTakesModel": "Dieses Auswahlfeld nimmt ein Model (.mdl).",
+      "pickerTakesSprite": "Dieses Auswahlfeld nimmt ein Sprite (.spr).",
+      "pickerTakesSound": "Dieses Auswahlfeld nimmt einen Sound (.wav)."
     },
     "assets": {
       "added": "{{path}} hinzugefügt.",
@@ -785,8 +787,6 @@
       "unknownLog": "Unbekanntes Log."
     },
     "callouts": {
-      "areasNamedLookOver_one": "{{count}} Area nach {{words}} benannt. Sieh sie dir an und speichere dann.",
-      "areasNamedLookOver_other": "{{count}} Areas nach {{words}} benannt. Sieh sie dir an und speichere dann.",
       "no": "In {{game_dir}} gibt es keine {{file}}.",
       "noAreaNav": "In dieser Nav gibt es keine Area {{id}}.",
       "nothingToSaveTheNames": "Nichts zu speichern: die Namen sind gleich.",
@@ -795,7 +795,15 @@
       "thatsPlacesNavHold": "Das sind {{places}} Orte; eine Nav fasst höchstens {{max}}.",
       "theNavCouldntBeSaved": "Die Nav ließ sich nicht im Maps-Ordner speichern ({{reason}}).",
       "theNewNavDidntCome": "Die neue Nav kam nicht identisch zurück. Es wurde nichts gespeichert.",
-      "theNewNavDidntRead": "Die neue Nav ließ sich nicht zurücklesen ({{reason}}). Es wurde nichts gespeichert."
+      "theNewNavDidntRead": "Die neue Nav ließ sich nicht zurücklesen ({{reason}}). Es wurde nichts gespeichert.",
+      "namedFromUsual_one": "{{count}} Area nach den üblichen Callouts dieser Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromUsual_other": "{{count}} Areas nach den üblichen Callouts dieser Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromMarks_one": "{{count}} Area nach den Bombspots, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromMarks_other": "{{count}} Areas nach den Bombspots, Spawns und Zonen der Map benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCzeroNav_one": "{{count}} Area nach dem Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCzeroNav_other": "{{count}} Areas nach dem Nav dieser Map aus Condition Zero benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCstrikeNav_one": "{{count}} Area nach dem Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann.",
+      "namedFromCstrikeNav_other": "{{count}} Areas nach dem Nav dieser Map aus CS 1.6 benannt. Sieh sie dir an und speichere dann."
     },
     "community": {
       "atMostScreenshots": "Höchstens {{max}} Screenshots.",
@@ -934,7 +942,6 @@
       "youAlreadyHaveACreature": "Du hast schon einen Kreaturentyp namens {{name}}, deshalb wird der aus diesem Download nicht hinzugefügt. Benenn deinen im Creature Studio um, um ihn zu nutzen."
     },
     "creatures": {
-      "aIsInTheGame": "{{kind}} ist jetzt im Spiel ({{where}}).",
       "couldntFindSpawnPut": "Konnte auf {{map}} keinen Spawn finden, um es dort hinzustellen.",
       "couldntRead": "Konnte {{path}} nicht lesen: {{reason}}",
       "couldntSave": "Konnte {{file}} nicht speichern: {{reason}}",
@@ -949,7 +956,9 @@
       "thatIsntAModeId": "Das ist keine Modus-ID.",
       "theGameReadYourCreature": "Das Spiel hat deine Kreaturentypen neu eingelesen. Neue Models und Sounds kommen ab der nächsten Map.",
       "thisServerIsOnAnother": "Dieser Server ist auf einem anderen Computer: bearbeite seine Kreaturen dort.",
-      "tooManyModels": "Zu viele Models."
+      "tooManyModels": "Zu viele Models.",
+      "spawnedWhereLooking": "{{kind}} ist jetzt im Spiel, da wo du hinschaust.",
+      "spawnedAtSpawn": "{{kind}} ist jetzt im Spiel, an einem Terroristen-Spawn."
     },
     "creaturesend": {
       "removedFromServers_one": "Von {{count}} Server entfernt. Er übernimmt es ab der nächsten Map.",
@@ -1324,15 +1333,17 @@
         "yesNo": "Nur Ja oder Nein."
       },
       "graph": {
-        "timelineRunsUpUpdatesSecond_one": "Diese Timeline läuft {{rate}}: bis zu {{updates}} Updates pro Sekunde, die jeweils {{count}} Node ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab.",
-        "timelineRunsUpUpdatesSecond_other": "Diese Timeline läuft {{rate}}: bis zu {{updates}} Updates pro Sekunde, die jeweils {{count}} Nodes ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab."
+        "timelineTooBusy_one": "Diese Timeline läuft mit {{updates}} Updates pro Sekunde, die jeweils {{count}} Node ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab.",
+        "timelineTooBusy_other": "Diese Timeline läuft mit {{updates}} Updates pro Sekunde, die jeweils {{count}} Nodes ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab.",
+        "timelinePerPlayerTooBusy_one": "Diese Timeline läuft einmal pro Spieler (bis zu 32 Kopien), je {{rate}} Updates pro Sekunde: bis zu {{updates}} Updates pro Sekunde, die jeweils {{count}} Node ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab.",
+        "timelinePerPlayerTooBusy_other": "Diese Timeline läuft einmal pro Spieler (bis zu 32 Kopien), je {{rate}} Updates pro Sekunde: bis zu {{updates}} Updates pro Sekunde, die jeweils {{count}} Nodes ausführen. Erhöhe ihren Tick (0,2 s sieht noch flüssig aus), halte Update kurz oder spiel eine Timeline für alle ab."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Konnte den Versionsverlauf nicht behalten ({{reason}})."
       },
       "kit": {
         "couldntKeepTheModesMap": "Konnte das Map-Kit des Modus nicht behalten ({{reason}}).",
-        "modeMapKitIsnt": "Dieses Map-Kit für einen Modus kann diese App nicht nutzen: die Felder eines Markers.",
+        "modeMapKitIsnt": "Dieses Map-Kit für einen Modus kann diese App nicht nutzen: Die Felder eines Markers lassen sich nicht lesen.",
         "thatModeMapKitIsnt": "Dieses Map-Kit für einen Modus kann diese App nicht nutzen: {{reason}}."
       },
       "modelpoints": {
@@ -1386,8 +1397,8 @@
     "couldntSaveTheDiscordLink": "Konnte die Discord-Verknüpfung nicht speichern ({{reason}}).",
     "couldntSaveTheToken": "Konnte das Token nicht speichern ({{reason}}).",
     "couldntTurnTheStatusPage": "Konnte die Statusseite auf dem Server nicht ausschalten.",
-    "discordAnsweredHttpDiscordMay": "Discord hat mit HTTP {{status}} geantwortet. Discord hat vielleicht Probleme: prüf es in ein paar Minuten nochmal",
-    "discordSaysWebhookDeleted": "Laut Discord wurde dieser Webhook gelöscht. Erstell einen neuen und füg ihn hier ein",
+    "discordAnsweredHttpDiscordMay": "Discord hat mit HTTP {{status}} geantwortet. Discord hat vielleicht Probleme: prüf es in ein paar Minuten nochmal.",
+    "discordSaysWebhookDeleted": "Laut Discord wurde dieser Webhook gelöscht. Erstell einen neuen und füg ihn hier ein.",
     "enterAtMostSites": "Gib höchstens {{max}} Websites ein.",
     "fastDownloadsNeedAnAddress": "Schnelle Downloads brauchen eine Adresse wie files.example.com. Die Spiele der Spieler laden von dort herunter.",
     "nothingSetPasteDiscord": "Noch nichts einzurichten. Füg einen Discord-Webhook ein oder gib eine Adresse für schnelle Downloads oder deine Website ein.",

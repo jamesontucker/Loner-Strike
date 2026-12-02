@@ -606,7 +606,14 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                         format!("Nothing to add: the areas {words} can name have names already.")
                     }
                 } else {
-                    crate::i18n::Msg::plural("tools.callouts.areasNamedLookOver", "{{count}} area named from {{words}}. Look them over, then save.", "{{count}} areas named from {{words}}. Look them over, then save.").count(changes.len()).arg("words", &words).en()
+                    // (one message per source: no English piece passed in)
+                    let named = match (from.as_str(), words) {
+                        ("usual", _) => crate::i18n::Msg::plural("tools.callouts.namedFromUsual", "{{count}} area named from the usual callouts for this map. Look it over, then save.", "{{count}} areas named from the usual callouts for this map. Look them over, then save."),
+                        ("marks", _) => crate::i18n::Msg::plural("tools.callouts.namedFromMarks", "{{count}} area named from the map's bomb sites, spawns and zones. Look it over, then save.", "{{count}} areas named from the map's bomb sites, spawns and zones. Look them over, then save."),
+                        (_, w) if w.starts_with("Condition Zero") => crate::i18n::Msg::plural("tools.callouts.namedFromCzeroNav", "{{count}} area named from Condition Zero's nav of this map. Look it over, then save.", "{{count}} areas named from Condition Zero's nav of this map. Look them over, then save."),
+                        _ => crate::i18n::Msg::plural("tools.callouts.namedFromCstrikeNav", "{{count}} area named from CS 1.6's nav of this map. Look it over, then save.", "{{count}} areas named from CS 1.6's nav of this map. Look them over, then save."),
+                    };
+                    named.count(changes.len()).en()
                 };
                 Ok(json!({"changes": changes_json(&changes), "message": msg}))
             })

@@ -54,7 +54,12 @@ pub fn game_place(kind: &str, name: &str) -> Result<(String, &'static str), Stri
     let (want_ext, dir) = kind_spec(kind).ok_or("That isn't a kind of file the pickers take.")?;
     let (rel, ext) = place_for(name)?;
     if ext != want_ext {
-        return Err(crate::i18n::Msg::new("tools.assetimport.thisPickerTakes", "This picker takes {{kind}}.").arg("kind", &(kind_words(kind))).en());
+        return Err(match kind {
+            "model" => crate::i18n::Msg::new("tools.assetimport.pickerTakesModel", "This picker takes a model (.mdl)."),
+            "sprite" => crate::i18n::Msg::new("tools.assetimport.pickerTakesSprite", "This picker takes a sprite (.spr)."),
+            _ => crate::i18n::Msg::new("tools.assetimport.pickerTakesSound", "This picker takes a sound (.wav)."),
+        }
+        .en());
     }
     let file = rel.rsplit('/').next().unwrap_or(&rel);
     Ok((format!("{dir}{file}"), ext))

@@ -2365,13 +2365,14 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         return Err(crate::i18n::Msg::new("tools.creatures.thatIsntACreatureTypes", "That isn't a creature type's name.").en().into());
     }
     let aim = g.rcon.send("gm_aim").ok().and_then(|r| parse_aim(&r));
-    let (at, yaw, where_) = match aim {
-        Some((o, yaw)) => (o, yaw + 180.0, "where you're looking"),
+    // looking: put where the player looks (else at a Terrorist spawn)
+    let (at, yaw, looking) = match aim {
+        Some((o, yaw)) => (o, yaw + 180.0, true),
         None => {
             let st = g.rcon.send("status").map_err(live_error)?;
             let map = current_map(&st).ok_or("Couldn't tell which map the game is on.")?;
             let (o, yaw) = spawn_point(g, &map).ok_or_else(|| crate::i18n::Msg::new("tools.creatures.couldntFindSpawnPut", "Couldn't find a spawn on {{map}} to put it at.").arg("map", &map).en())?;
-            (o, yaw, "at a Terrorist spawn")
+            (o, yaw, false)
         }
     };
     let mut line = format!("ls_creature spawn {} {} {} {} {}", req.kind, fmt_num(at[0]), fmt_num(at[1]), fmt_num(at[2]), fmt_num(yaw.rem_euclid(360.0)));
@@ -2393,7 +2394,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
     if !r.contains("spawned") {
         return Err(if r.is_empty() { "The game didn't say whether it worked.".into() } else { format!("The game said: {r}") });
     }
-    Ok(json!({"ok": true, "reply": r, "at": at, "message": crate::i18n::Msg::new("tools.creatures.aIsInTheGame", "A {{kind}} is in the game {{where}}.").arg("kind", &req.kind).arg("where", &where_).en()}))
+    Ok(json!({"ok": true, "reply": r, "at": at, "message": if looking { crate::i18n::Msg::new("tools.creatures.spawnedWhereLooking", "A {{kind}} is in the game where you're looking.") } else { crate::i18n::Msg::new("tools.creatures.spawnedAtSpawn", "A {{kind}} is in the game at a Terrorist spawn.") }.arg("kind", &req.kind).en()}))
 }
 
 /// The brain's answer for a type the map didn't load ("type 'x' wasn't precached when the map

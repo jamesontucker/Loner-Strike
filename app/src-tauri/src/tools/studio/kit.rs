@@ -166,7 +166,7 @@ pub fn check_kit(v: &Value) -> Result<(), String> {
         if !["diamond", "box", "sphere", "cylinder", "line"].contains(&shape) {
             return bad("a marker's shape");
         }
-        markers.push(serde_json::from_value::<MarkerDef>(as_def).map_err(|_| crate::i18n::Msg::new("tools.studio.kit.modeMapKitIsnt", "That mode map kit isn't one this app can use: a marker's fields.").en())?);
+        markers.push(serde_json::from_value::<MarkerDef>(as_def).map_err(|_| crate::i18n::Msg::new("tools.studio.kit.modeMapKitIsnt", "That mode map kit isn't one this app can use: a marker's fields can't be read.").en())?);
     }
     let map = v.get("map").cloned().unwrap_or(json!({}));
     let players = map.get("players").cloned().unwrap_or(json!({}));

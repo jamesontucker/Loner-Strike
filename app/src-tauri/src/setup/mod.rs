@@ -648,7 +648,7 @@ fn install_game_with(job: &Job, plan: &InstallPlan, ctx: &Ctx, g: &str, rec: &mu
     }
     if !unbuilt.is_empty() {
         let names: Vec<&str> = unbuilt.iter().map(|(_, n)| n.as_str()).collect();
-        ctx.progress.note(&format!("Left out of the mode list until their plugins build: {}.", names.join(", ")));
+        ctx.progress.note(&crate::i18n::Msg::new("setup.leftOutOfModeList", "Left out of the mode list until their plugins build: {{modes}}.").arg("modes", &names.join(", ")).en());
     }
     run_step(job, &format!("{g}/core-configs"), || core::configs(rec, ctx, &modes, &addons))?;
     run_step(job, &format!("{g}/core-quake"), || core::quake_sounds(rec, ctx))?;

@@ -40,7 +40,6 @@
     "downloadFilePointsOutside": "Bu indirmede kendi dışını gösteren bir dosya var ({{file}}), bu yüzden kurulmadı.",
     "downloadFileWhoseName": "Bu indirmede adı tutarsız bir dosya var ({{file}}: {{reason}}), bu yüzden kurulmadı.",
     "downloadTwoFilesUnpack": "Bu indirmede aynı yere ({{path}}) açılan iki dosya var, bu yüzden kurulmadı.",
-    "downloadTwoFilesUnpackWasnt": "Bu indirmede aynı yere ({{file}}) açılan iki dosya var, bu yüzden kurulmadı.",
     "downloadUnpacksFileFar": "Bu indirme {{packed}} boyutundaki dosyadan {{unpacked}} olarak açılıyor; gerçek oyun içeriğinden çok daha fazla, bu yüzden açılmadı.",
     "lonerStrikeCreationsCome": "Loner-Strike yapımları .zip dosyası olarak gelir; bu öyle değil, bu yüzden kurulmadı.",
     "lonerStrikePackagesCome": "Loner-Strike paketleri .zip dosyası olarak gelir; bu öyle değil, bu yüzden kurulmadı.",
@@ -80,7 +79,6 @@
     "hltvIsntSetMachine": "HLTV bu makinede henüz kurulmadı: {{reason}}",
     "installRecordBackupDamaged": "Yedekteki kurulum kaydı bozuk, bu yüzden modlar geri konamadı.",
     "itSharedSomeListsAdmins": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu. {{game}} şu an uygulamanın kullandığı oyun değil, bu yüzden geri eklenmedi: istersen o oyuna geç ve Adminler'de yeniden ayarla.",
-    "itSharedWithOtherServers": "{{names}} listelerini başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı Adminler'de yeniden ayarla.",
     "leftOutAsYouChose": "Seçtiğin gibi dışarıda bırakıldı: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Loner-Strike'ın buradaki kurulum kaydı bozuk, bu yüzden modlar geri konamadı.",
     "lookingUpOnGamebanana": "GameBanana'da aranıyor: {{name}}",
@@ -89,8 +87,7 @@
     "modFilesCouldntPut_other": "{{count}} mod dosyası geri konamadı, bu yüzden kurulum o modları yeniden kuruyor: {{files}}.",
     "modFilesPutBack_other": "Yedekten {{count}} mod dosyası indirmeden geri kondu.",
     "notAvailable": "Mevcut değil.",
-    "notPutBackVersion": "Loner-Strike'ın bu sürümü kuramadığı için geri konmadı: {{unknown}}.",
-    "notPutBackVersionLoner": "Loner-Strike'ın bu sürümü kuramadığı için geri konmadı: {{cant}}.",
+    "notPutBackVersion": "Loner-Strike'ın bu sürümü kuramadığı için geri konmadı: {{names}}.",
     "olderVersionLonerStrike": "Loner-Strike'ın eski bir sürümünden, oldukları gibi bırakıldı: {{names}}. Kendi sayfasındaki Tümünü güncelle onları güncel hale getirir.",
     "pickAtLeastOnePart": "Yedeklenecek en az bir kısım seç.",
     "pickBack": "Neyin yedekleneceğini seç.",
@@ -108,7 +105,8 @@
     "thePasswordsInThisBackup": "Bu yedekteki şifreler daha yeni bir Loner-Strike ile kilitlenmiş. Uygulamayı güncelle ya da onlarsız geri yükle.",
     "thereIsntEnoughFreeSpace": "Bu geri yükleme için yeterli boş alan yok: yaklaşık {{want}} gerekiyor, diskte {{free}} boş. Biraz yer aç, sonra tekrar dene.",
     "updatedVersionBackupOlder": "Yedekte eski sürümleri olduğu için bu sürüme güncellendi: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}"
+    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}",
+    "sharedListsNotHere": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı Adminler'de yeniden ayarla."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike sunucu listesine ulaşılamadı.",
@@ -379,7 +377,7 @@
       "rmfFileInsideEntity": "Bu .rmf dosyasında bir entity içinde bu editörün okuyamadığı bir öğe var: {{kind}}.",
       "rmfFileListsVisgroups": "Bu .rmf dosyası {{count}} visgroup listeliyor. Bozuk olabilir.",
       "thisFileHasABroken": "Bu {{format}} dosyasında {{byte}}. baytta bozuk bir sayı var.",
-      "thisFileHasAnImpossible": "Bu {{format}} dosyasında {{byte}}. baytta imkânsız bir sayı var ({{part}}: {{count}}).",
+      "thisFileHasAnImpossible": "Bu {{format}} dosyasında {{byte}}. baytta imkânsız bir sayı var ({{count}}).",
       "thisIsntAHammerRmf": "Bu, editörün tanıdığı bir Hammer .rmf dosyası değil (sürüm {{version}}).",
       "thisIsntAJA": "Bu bir J.A.C.K. .jmf dosyası değil (JHMF işareti yok).",
       "thisJmfFileHasGroups": "Bu .jmf dosyasında {{count}} grup var ({{max}} sınırından fazla). Bozuk olabilir.",
@@ -489,7 +487,7 @@
     "portUseAnotherProgram": "{{port}} portu başka bir program tarafından kullanılıyor. Başka bir HLTV portu seç.",
     "portUsedGameItself": "{{port}} portunu oyunun kendisi kullanıyor. Başka bir HLTV portu seç.",
     "serverDidntComeHltv": "Sunucu açılmadı, bu yüzden HLTV başlatılmadı.",
-    "serversFolderDoesntHltv": "Bu sunucunun klasöründe HLTV yok. Almak için Genel bakış'ta, Bakım altında Valve'ın sunucu dosyalarını güncelle.",
+    "serversFolderDoesntHltv": "Bu sunucunun klasöründe HLTV yok. Almak için sunucunun Sağlık sekmesinde Valve'ın sunucu dosyalarını güncelle.",
     "startTheServerFirstHltv": "Önce sunucuyu başlat. HLTV onunla birlikte başlar.",
     "turnHltvOnFirst": "Önce HLTV'yi aç.",
     "useUpToLettersNumbers": "İzleyici şifresi için en fazla 32 harf, rakam, nokta, tire ya da alt çizgi kullan."
@@ -621,9 +619,10 @@
     "couldntReadTheServerList": "Sunucu listesi okunamadı ({{reason}}). Birazdan tekrar dene.",
     "couldntWriteFriendsCfg": "friends.cfg yazılamadı ({{reason}}).",
     "pickPortHltv": "27015 ile 27019 arası bir port seç (27020 HLTV için).",
-    "portAlreadyUsedMachine": "{{port}} portu bu makinede zaten şunun tarafından kullanılıyor: {{who}}. Başka bir port seç.",
     "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Game Mode Menu'ye aittir: sunucu onları her haritada yeniden ayarlar.",
-    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var."
+    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var.",
+    "portUsedByServer": "{{port}} portu bu makinede zaten \"{{server}}\" tarafından kullanılıyor. Başka bir port seç.",
+    "portUsedByHltv": "{{port}} portu bu makinede zaten \"{{server}}\" sunucusunun HLTV'si tarafından kullanılıyor. Başka bir port seç."
   },
   "setup": {
     "components": {
@@ -666,7 +665,8 @@
       "filesCouldntPutBack_other": "{{count}} dosya geri konamadı (oyun açık mı?): {{files}}",
       "refusedWriteOutsideGame": "Oyun klasörünün dışına yazma reddedildi ({{path}})."
     },
-    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı"
+    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı",
+    "leftOutOfModeList": "Pluginleri derlenene kadar mod listesinin dışında: {{modes}}."
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyun aranamadı.",
@@ -729,9 +729,11 @@
       "thatsMoreThanMb": "Bu {{maxMb}} MB'tan büyük.",
       "theFilePickerIsntAvailable": "Dosya seçici kullanılamıyor.",
       "theGameHasItsOwn": "Oyunun {{file}} adlı kendi dosyası var. Başka bir ad seç.",
-      "thisPickerTakes": "Bu seçici şunu alır: {{kind}}.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: dosyaları ona oradan ekle.",
-      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya."
+      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya.",
+      "pickerTakesModel": "Bu seçici yalnızca model (.mdl) alır.",
+      "pickerTakesSprite": "Bu seçici yalnızca sprite (.spr) alır.",
+      "pickerTakesSound": "Bu seçici yalnızca ses (.wav) alır."
     },
     "assets": {
       "added": "Eklendi: {{path}}.",
@@ -757,7 +759,6 @@
       "unknownLog": "Bilinmeyen log."
     },
     "callouts": {
-      "areasNamedLookOver_other": "{{words}} kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
       "no": "{{game_dir}} içinde {{file}} yok.",
       "noAreaNav": "Bu nav'da {{id}} numaralı alan yok.",
       "nothingToSaveTheNames": "Kaydedilecek bir şey yok: adlar aynı.",
@@ -765,7 +766,11 @@
       "thatsPlacesNavHold": "Bu {{places}} bölge adı demek; bir nav en fazla {{max}} tane tutabilir.",
       "theNavCouldntBeSaved": "Nav, maps klasörüne kaydedilemedi ({{reason}}).",
       "theNewNavDidntCome": "Yeni nav aynı şekilde geri okunmadı. Hiçbir şey kaydedilmedi.",
-      "theNewNavDidntRead": "Yeni nav geri okunamadı ({{reason}}). Hiçbir şey kaydedilmedi."
+      "theNewNavDidntRead": "Yeni nav geri okunamadı ({{reason}}). Hiçbir şey kaydedilmedi.",
+      "namedFromUsual_other": "Bu haritanın bilinen callout'ları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromMarks_other": "Haritanın bomba bölgeleri, spawn'ları ve alanları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromCzeroNav_other": "Condition Zero'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromCstrikeNav_other": "CS 1.6'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet."
     },
     "community": {
       "atMostScreenshots": "En fazla {{max}} ekran görüntüsü.",
@@ -903,7 +908,6 @@
       "youAlreadyHaveACreature": "Zaten {{name}} adlı bir yaratık türün var, bu yüzden bu indirmedeki eklenmedi. Bunu kullanmak için seninkini Creature Studio'da yeniden adlandır."
     },
     "creatures": {
-      "aIsInTheGame": "{{kind}} oyuna kondu: {{where}}.",
       "couldntFindSpawnPut": "{{map}} haritasında koyulacak bir spawn noktası bulunamadı.",
       "couldntRead": "{{path}} okunamadı: {{reason}}",
       "couldntSave": "{{file}} kaydedilemedi: {{reason}}",
@@ -918,7 +922,9 @@
       "thatIsntAModeId": "Bu bir mod id'si değil.",
       "theGameReadYourCreature": "Oyun yaratık türlerini yeniden okudu. Yeni modeller ve sesler sonraki haritayı bekler.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: yaratıklarını orada düzenle.",
-      "tooManyModels": "Çok fazla model var."
+      "tooManyModels": "Çok fazla model var.",
+      "spawnedWhereLooking": "{{kind}} oyuna kondu: baktığın yere.",
+      "spawnedAtSpawn": "{{kind}} oyuna kondu: bir Terörist spawn noktasına."
     },
     "creaturesend": {
       "removedFromServers_other": "{{count}} sunucudan kaldırıldı. Sonraki haritalarından itibaren kullanmazlar.",
@@ -1274,14 +1280,15 @@
         "yesNo": "Yalnızca evet ya da hayır."
       },
       "graph": {
-        "timelineRunsUpUpdatesSecond_other": "Bu Timeline şöyle çalışıyor: {{rate}}. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
+        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
+        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Sürüm geçmişi saklanamadı ({{reason}})."
       },
       "kit": {
         "couldntKeepTheModesMap": "Modun harita kiti saklanamadı ({{reason}}).",
-        "modeMapKitIsnt": "Bu mod harita kiti bu uygulamanın kullanabileceği bir kit değil: bir işaretin alanları.",
+        "modeMapKitIsnt": "Bu mod harita kiti bu uygulamanın kullanabileceği bir kit değil: bir işaretin alanları okunamıyor.",
         "thatModeMapKitIsnt": "Bu mod harita kiti bu uygulamanın kullanabileceği bir kit değil: {{reason}}."
       },
       "modelpoints": {
@@ -1334,8 +1341,8 @@
     "couldntSaveTheDiscordLink": "Discord linki kaydedilemedi ({{reason}}).",
     "couldntSaveTheToken": "Token kaydedilemedi ({{reason}}).",
     "couldntTurnTheStatusPage": "Durum sayfası sunucuda kapatılamadı.",
-    "discordAnsweredHttpDiscordMay": "Discord HTTP {{status}} cevabı verdi. Discord'da sorun olabilir: birkaç dakika sonra tekrar kontrol et",
-    "discordSaysWebhookDeleted": "Discord bu webhook'un silindiğini söylüyor. Yenisini oluştur ve buraya yapıştır",
+    "discordAnsweredHttpDiscordMay": "Discord HTTP {{status}} cevabı verdi. Discord'da sorun olabilir: birkaç dakika sonra tekrar kontrol et.",
+    "discordSaysWebhookDeleted": "Discord bu webhook'un silindiğini söylüyor. Yenisini oluştur ve buraya yapıştır.",
     "enterAtMostSites": "En fazla {{max}} site gir.",
     "fastDownloadsNeedAnAddress": "Hızlı indirme için files.example.com gibi bir adres gerekiyor. Oyuncuların oyunları oradan indirir.",
     "nothingSetPasteDiscord": "Henüz kurulacak bir şey yok. Bir Discord webhook'u yapıştır ya da hızlı indirme veya siten için bir adres gir.",

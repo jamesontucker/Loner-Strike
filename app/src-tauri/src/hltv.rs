@@ -127,8 +127,8 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
     // HLTV already, so this one takes the highest port no server there uses
     if let (true, None, Some(r)) = (s.enabled, s.port, &me.remote) {
         let used = crate::servers::machine_ports(r, all, &me.id);
-        if used.iter().any(|(u, _)| *u == REMOTE_PORT) {
-            s.port = (27015..=REMOTE_PORT).rev().find(|p| *p != me.port && !used.iter().any(|(u, _)| u == p));
+        if used.iter().any(|(u, _, _)| *u == REMOTE_PORT) {
+            s.port = (27015..=REMOTE_PORT).rev().find(|p| *p != me.port && !used.iter().any(|(u, _, _)| u == p));
         }
     }
     if s.enabled {
@@ -324,7 +324,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
         return remote_apply(e, true);
     }
     if !exe(e).is_file() {
-        return Err(crate::i18n::Msg::new("hltv.serversFolderDoesntHltv", "This server's folder doesn't have HLTV. Update Valve's server files in Overview, under Maintenance, to get it.").en().into());
+        return Err(crate::i18n::Msg::new("hltv.serversFolderDoesntHltv", "This server's folder doesn't have HLTV. To get it, update Valve's server files on the server's Health tab.").en().into());
     }
     let id = e.id.clone();
     let gen = with_runs(|r| {

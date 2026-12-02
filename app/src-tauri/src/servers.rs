@@ -459,13 +459,14 @@ pub(crate) fn on_machine<'a>(r: &'a crate::remote::RemoteInfo, all: &'a [Entry],
     all.iter().filter(move |o| o.id != except && o.remote.as_ref().is_some_and(|x| crate::remote::same_machine(x, r)))
 }
 
-/// The game and HLTV ports the app's servers use on that machine: (port, what uses it).
-pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Vec<(u16, String)> {
+/// The game and HLTV ports the app's servers use on that machine: (port, the server's name,
+/// whether it's that server's HLTV).
+pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Vec<(u16, String, bool)> {
     let mut out = Vec::new();
     for o in on_machine(r, all, except) {
-        out.push((o.port, format!("\"{}\"", o.name)));
+        out.push((o.port, o.name.clone(), false));
         if o.hltv.enabled {
-            out.push((crate::hltv::port_of(o), format!("HLTV on \"{}\"", o.name)));
+            out.push((crate::hltv::port_of(o), o.name.clone(), true));
         }
     }
     out.sort();
@@ -475,7 +476,7 @@ pub(crate) fn machine_ports(r: &crate::remote::RemoteInfo, all: &[Entry], except
 /// The first game port no saved server on that machine uses (27015 on a machine of its own).
 pub(crate) fn suggest_remote_port(r: &crate::remote::RemoteInfo, all: &[Entry], except: &str) -> Option<u16> {
     let used = machine_ports(r, all, except);
-    REMOTE_PORTS.clone().find(|p| !used.iter().any(|(u, _)| u == p))
+    REMOTE_PORTS.clone().find(|p| !used.iter().any(|(u, _, _)| u == p))
 }
 
 /// A game port is free for a server on that machine: in the range, not one the app's other
@@ -485,8 +486,13 @@ pub(crate) fn remote_port_free(p: u16, r: &crate::remote::RemoteInfo, all: &[Ent
     if !REMOTE_PORTS.contains(&p) {
         return Err(crate::i18n::Msg::new("servers.pickPortHltv", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
     }
-    if let Some((_, who)) = machine_ports(r, all, except).into_iter().find(|(u, _)| *u == p) {
-        return Err(crate::i18n::Msg::new("servers.portAlreadyUsedMachine", "Port {{port}} is already used on this machine by {{who}}. Pick another.").arg("port", &p).arg("who", &who).en());
+    if let Some((_, server, hltv)) = machine_ports(r, all, except).into_iter().find(|(u, _, _)| *u == p) {
+        let msg = if hltv {
+            crate::i18n::Msg::new("servers.portUsedByHltv", "Port {{port}} is already used on this machine by HLTV on “{{server}}”. Pick another.")
+        } else {
+            crate::i18n::Msg::new("servers.portUsedByServer", "Port {{port}} is already used on this machine by “{{server}}”. Pick another.")
+        };
+        return Err(msg.arg("port", &p).arg("server", &server).en());
     }
     if live.is_some_and(|l| l.contains(&p)) {
         return Err(crate::i18n::Msg::new("hltv.portAlreadyUsedMachine", "Port {{port}} is already used on this machine by another program. Pick another.").arg("port", &p).en());
@@ -3389,7 +3395,7 @@ async fn api_probe_remote(headers: HeaderMap, Json(req): Json<NewRemote>) -> (St
         let mut me = info.clone();
         me.host_key = Some(fingerprint.clone());
         let all = load();
-        let used: Vec<Value> = machine_ports(&me, &all, "").into_iter().map(|(p, who)| json!({"port": p, "by": who})).collect();
+        let used: Vec<Value> = machine_ports(&me, &all, "").into_iter().map(|(p, by, hltv)| json!({"port": p, "by": by, "hltv": hltv})).collect();
         Ok(json!({"ok": true, "fingerprint": fingerprint, "known": known, "arch": arch, "x86": arch == "x86_64",
                   "port": suggest_remote_port(&me, &all, ""), "used": used}))
     })
@@ -4661,7 +4667,7 @@ mod tests {
         // the same machine by its host name: 27015 is taken, so 27016
         let named = r("play.lonerstrike.com", "SHA256:box");
         assert_eq!(suggest_remote_port(&named, &[at.clone()], ""), Some(27016));
-        assert_eq!(remote_port_free(27015, &named, &[at.clone()], "", None).unwrap_err(), "Port 27015 is already used on this machine by \"Alone Together\". Pick another.");
+        assert_eq!(remote_port_free(27015, &named, &[at.clone()], "", None).unwrap_err(), "Port 27015 is already used on this machine by “Alone Together”. Pick another.");
         assert!(remote_port_free(27016, &named, &[at.clone()], "", None).is_ok());
         // what listens there now counts too
         let live: std::collections::BTreeSet<u16> = [27016].into();
@@ -4669,7 +4675,7 @@ mod tests {
         assert!(remote_port_free(27020, &named, &[], "", None).is_err(), "27020 is HLTV's");
         // its HLTV port counts; another machine is free; a machine full of servers has none
         at.hltv.enabled = true;
-        assert!(machine_ports(&named, &[at.clone()], "").contains(&(27020, "HLTV on \"Alone Together\"".into())));
+        assert!(machine_ports(&named, &[at.clone()], "").contains(&(27020, "Alone Together".into(), true)));
         assert_eq!(suggest_remote_port(&r("203.0.113.9", "SHA256:other"), &[at.clone()], ""), Some(27015));
         let full: Vec<Entry> = (0..5).map(|i| on_box(&format!("s{i}"), "S", 27015 + i, "178.156.241.180", "SHA256:box")).collect();
         assert_eq!(suggest_remote_port(&named, &full, ""), None);

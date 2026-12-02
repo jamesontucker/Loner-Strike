@@ -723,7 +723,7 @@ fn extract_zip_with(archive: &Path, dest: &Path, budget: u64, strict_always: boo
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
         // (each file new: nothing can write over one unpacked before it, or one already there)
-        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.downloadTwoFilesUnpackWasnt", "This download has two files that unpack as {{file}}, so it wasn't installed.").arg("file", &shown).en())?;
+        let mut out = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|_| crate::i18n::Msg::new("archive.downloadTwoFilesUnpack", "This download has two files that unpack as {{path}}, so it wasn't installed.").arg("path", &shown).en())?;
         loop {
             let n = match m.read(&mut buf) {
                 Ok(0) => break,

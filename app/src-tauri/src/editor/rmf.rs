@@ -80,10 +80,11 @@ impl<'a> R<'a> {
     fn vec(&mut self) -> Res<Vec3> {
         Ok(Vec3 { x: self.f32()?, y: self.f32()?, z: self.f32()? })
     }
-    fn count(&mut self, what: &str) -> Res<usize> {
+    /// A count read from the file (`_what`: which, for reading the code).
+    fn count(&mut self, _what: &str) -> Res<usize> {
         let n = self.i32()?;
         if n < 0 || n as usize > MAX_COUNT || n as usize > self.b.len() {
-            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasAnImpossible", "This {{format}} file has an impossible {{part}} count ({{count}}) at byte {{byte}}.").arg("format", &self.what).arg("part", &what).arg("count", &n).arg("byte", &(self.at - 4)).en());
+            return Err(crate::i18n::Msg::new("editor.rmf.thisFileHasAnImpossible", "This {{format}} file has an impossible count ({{count}}) at byte {{byte}}.").arg("format", &self.what).arg("count", &n).arg("byte", &(self.at - 4)).en());
         }
         Ok(n as usize)
     }

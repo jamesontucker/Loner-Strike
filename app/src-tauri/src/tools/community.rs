@@ -2120,7 +2120,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
             let mut w = r.warnings.clone();
             // (the editable source: textures it uses that no texture file here has)
             if let Some(s) = source.as_ref().filter(|s| !s.missing.is_empty()) {
-                w.push(crate::i18n::Msg::plural("tools.community.editableSourceUsesTexturesAren", "The editable source uses {{count}} texture that aren't in any texture file here ({{textures}}): a remix shows it as a checkerboard.", "The editable source uses {{count}} textures that aren't in any texture file here ({{textures}}): a remix shows them as a checkerboard.").count(s.missing.len()).arg("textures", &s.missing.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en());
+                w.push(crate::i18n::Msg::plural("tools.community.editableSourceUsesTexturesAren", "The editable source uses {{count}} texture that isn't in any texture file here ({{textures}}): a remix shows it as a checkerboard.", "The editable source uses {{count}} textures that aren't in any texture file here ({{textures}}): a remix shows them as a checkerboard.").count(s.missing.len()).arg("textures", &s.missing.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en());
             }
             w
         },
