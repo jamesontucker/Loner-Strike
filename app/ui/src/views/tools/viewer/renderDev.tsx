@@ -12,6 +12,7 @@ import { useLookMode } from "./look";
 import { Scene } from "./Scene";
 import { useModelMeshes } from "./World";
 import { tr, Trans, type Vars } from "../../../i18n";
+import { startDevLanguage } from "../dev/devI18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
 const q = new URLSearchParams(location.search);
@@ -46,8 +47,8 @@ function View() {
   return <Scene bundle={mesh.data!} meshes={meshes} entities={ents.data!} map={map} overlays={none} onLost={() => location.reload()} />;
 }
 
-createRoot(document.getElementById("root")!).render(
+void startDevLanguage().finally(() => createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={new QueryClient()}>
     <View />
   </QueryClientProvider>,
-);
+));
