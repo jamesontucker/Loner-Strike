@@ -1456,7 +1456,8 @@ assert [c[:2] for c in calls] == [("PATCH", "https://live/messages/42")], calls
 st.info = dict(st.info, players=11)
 calls.clear(); d.tick(1120.0)
 said = [c for c in calls if c[1] == "https://busy"]
-assert len(said) == 1 and said[0][2]["content"].startswith("2 people are playing on **de_dust2**"), calls
+assert len(said) == 1 and said[0][2]["embeds"][0]["description"].startswith("**2 people** are playing **de_dust2** right now, with 9 bots."), calls
+assert said[0][2]["embeds"][0]["title"] == "Pub" and [f["name"] for f in said[0][2]["embeds"][0]["fields"]] == ["Players", "Join"], calls
 assert "**2 people** and 9 bots" in calls[0][2]["embeds"][0]["description"]
 st.info = dict(st.info, players=9); d.tick(1180.0); st.info = dict(st.info, players=10)
 calls.clear(); d.tick(1240.0)

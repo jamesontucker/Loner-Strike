@@ -34,7 +34,10 @@
 	                                             the area's extent (its corners' lowest and highest z)
 	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
 	                                             is botnav_area's exits)
-	  botnav_flood(slot, Float:origin[3])        walking distance from origin to every area (slots 0, 1)
+	  botnav_flood(slot, Float:origin[3], ladders = 0)
+	                                             walking distance from origin to every area (slots 0, 1);
+	                                             ladders 1: up and down the map's ladders too (the
+	                                             brain climbs them; the .nav has no links for them)
 	  Float:botnav_flood_dist(slot, area)        -1.0 when unreachable
 	  botnav_farthest(slot, Float:out[3])        area farthest from the flood origin
 	  botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts)
@@ -132,6 +135,13 @@ new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint i
 
 new g_MaxPlayers, g_pGravity
 
+// The map's ladders: the areas at a ladder's foot joined to those at its top (both ways), for floods
+// that ask for them - a control room up a ladder (the .nav file keeps no ladder links: the brain
+// builds them from func_ladder at load)
+#define MAX_LADLINKS 512
+new g_LadA[MAX_LADLINKS], g_LadB[MAX_LADLINKS], Float:g_LadCost[MAX_LADLINKS], g_LadN
+new bool:g_OnLad[MAX_AREAS]
+
 public plugin_init()
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
@@ -147,6 +157,7 @@ public plugin_cfg()
 {
 	load_mesh()
 	mark_deadly()
+	link_ladders()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
 
@@ -179,7 +190,10 @@ public plugin_natives()
 public ev_newround()
 {
 	if (!g_Loaded)
+	{
 		load_mesh()
+		link_ladders()
+	}
 }
 
 public client_disconnected(id)
@@ -707,7 +721,74 @@ astar(s, g, &bool:reached)
 	return best
 }
 
-flood(slot, s)
+// Each func_ladder: the areas beside it (within 40 units, a clear line to it) whose floor is at its
+// foot, and those whose floor is at its top, at least a jump higher
+link_ladders()
+{
+	g_LadN = 0
+	arrayset(g_OnLad, false, MAX_AREAS)
+	if (!g_Loaded)
+		return
+	new ent = -1, Float:mn[3], Float:mx[3], ladders
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_ladder")) > 0)
+	{
+		pev(ent, pev_absmin, mn)
+		pev(ent, pev_absmax, mx)
+		new Float:lx = (mn[0] + mx[0]) * 0.5, Float:ly = (mn[1] + mx[1]) * 0.5
+		new foot[8], nf, top[8], nt
+		new Float:fzv[8]
+		for (new a = 0; a < g_Areas; a++)
+		{
+			new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - mx[0], mn[0] - g_AX1[a]))
+			new Float:dy = floatmax(0.0, floatmax(g_AY0[a] - mx[1], mn[1] - g_AY1[a]))
+			if (dx > 40.0 || dy > 40.0)
+				continue
+			new Float:p[3], Float:q[3]
+			p[0] = floatclamp(lx, g_AX0[a], g_AX1[a])
+			p[1] = floatclamp(ly, g_AY0[a], g_AY1[a])
+			p[2] = area_z(a, p[0], p[1])
+			new bool:isFoot = p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
+			new bool:isTop = p[2] > mx[2] - 48.0 && p[2] < mx[2] + 40.0
+			if (!isFoot && !isTop)
+				continue
+			// (on the ladder's side of the wall it's on)
+			p[2] += 36.0
+			q[0] = lx; q[1] = ly; q[2] = floatclamp(p[2], mn[2] + 8.0, mx[2] - 8.0)
+			new Float:frac
+			engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, frac)
+			if (frac < 1.0)
+				continue
+			if (isFoot && nf < sizeof foot)
+			{
+				fzv[nf] = p[2] - 36.0
+				foot[nf++] = a
+			}
+			else if (isTop && nt < sizeof top)
+				top[nt++] = a
+		}
+		new bool:any
+		for (new i = 0; i < nf; i++)
+			for (new j = 0; j < nt; j++)
+			{
+				if (g_ACz[top[j]] - fzv[i] < 60.0 || g_LadN >= MAX_LADLINKS)
+					continue
+				g_LadA[g_LadN] = foot[i]
+				g_LadB[g_LadN] = top[j]
+				g_LadCost[g_LadN] = (mx[2] - mn[2]) * 1.5 + 50.0
+				g_OnLad[foot[i]] = true
+				g_OnLad[top[j]] = true
+				g_LadN++
+				any = true
+			}
+		if (any)
+			ladders++
+	}
+	if (g_LadN)
+		log_amx("Bot navigation: %d ladders join %d pairs of areas (for floods that climb)", ladders, g_LadN)
+}
+
+flood(slot, s, bool:ladders = false)
 {
 	for (new a = 0; a < g_Areas; a++)
 		g_Flood[slot][a] = -1.0
@@ -730,6 +811,20 @@ flood(slot, s)
 			if (b < 0 || g_DoneAt[b] == g_Search)
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
+			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
+				continue
+			g_SeenAt[b] = g_Search
+			g_Cost[b] = cost
+			heap_push(b, cost)
+		}
+		if (!ladders || !g_OnLad[a])
+			continue
+		for (new l = 0; l < g_LadN; l++)
+		{
+			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
+			if (b < 0 || g_DoneAt[b] == g_Search)
+				continue
+			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
 				continue
 			g_SeenAt[b] = g_Search
@@ -1501,7 +1596,7 @@ public n_flood(plugin, params)
 	new Float:pos[3]
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
-	return s < 0 ? 0 : flood(slot, s)
+	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0)
 }
 
 public Float:n_flood_dist(plugin, params)
