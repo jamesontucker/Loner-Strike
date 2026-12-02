@@ -222,7 +222,7 @@
 .st-count.bad { background: var(--st-bad); color: #111; }
 .st-count.warn { background: var(--st-warn); color: #111; }
 .st-results-list { list-style: none; margin: 0; padding: 4px 8px; overflow-y: auto; font-size: 13px; display: grid; gap: 3px; }
-.st-results-level { display: inline-block; min-width: 58px; font-size: 11px; text-transform: uppercase; color: var(--st-warn); }
+.st-results-level { display: inline-block; min-width: 58px; box-sizing: border-box; padding-inline-end: 6px; font-size: 11px; text-transform: uppercase; color: var(--st-warn); }
 .st-results-list li.error .st-results-level { color: var(--st-bad); }
 .st-results-out { margin: 0; padding: 6px 8px; overflow: auto; font-size: 12px; color: #ccc; white-space: pre-wrap; }
 .st-find { position: relative; }
@@ -298,7 +298,7 @@
 .st-side-field > .btn { justify-self: start; }
 .st-mk-key-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 4px; align-items: center; }
 .st-num-row > .st-field-num { flex: 1 1 0; width: auto; }
-.st-results-from { display: inline-block; min-width: 82px; font-size: 11px; color: var(--st-muted, #999); }
+.st-results-from { display: inline-block; min-width: 82px; box-sizing: border-box; padding-inline-end: 6px; font-size: 11px; color: var(--st-muted, #999); }
 .st-results-list li.stale { opacity: 0.6; }
 .st-results-status { list-style: none; }
 /* Compile: the button, its status icon (gray stale, green ok, yellow warnings, red errors) */

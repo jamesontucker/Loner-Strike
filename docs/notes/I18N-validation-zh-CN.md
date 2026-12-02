@@ -99,3 +99,8 @@ pass. modeSettings.json was regenerated from loner_cn.txt (only zh-CN's output c
 - FlatHandles.tsx passes "Ctrl" / "⌘" with no "+" into `flatHandles.size`; zh-CN adds the "+"
   in the string.
 - store.ts strips the trailing "…" when building `store.queued`, so translations can't rely on it.
+
+## QA
+
+- Spray maker › layers: `spray:aa` "汉字 Aa" → "汉字": the text layer's glyph sample wrapped in its
+  28 px box and was cut (tools visual QA, I18N-QA-tools.md).

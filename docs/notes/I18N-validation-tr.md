@@ -133,3 +133,8 @@ Added or changed:
 
 None found. Neither review nor the sweep turned up a string that the code builds from pieces or
 leaves out of the catalog for Turkish.
+
+## QA
+
+- Spray maker › layers: `spray:aa` "Aa Şğ" → "Şğ": the text layer's glyph sample wrapped in its
+  28 px box and was cut (tools visual QA, I18N-QA-tools.md).
