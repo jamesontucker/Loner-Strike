@@ -336,6 +336,75 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | cover / wallbangs / corners | укрытия / прострелы / углы | |
 | recording (Replay) | запись | |
 
+### Studio node titles (studio/nodes.json)
+
+Node titles are translated (not left English), short, sentence case. In running text a
+node, pin or choice is named in «ёлочках» as translated: «Затем», «Каждый раз», «Да».
+
+- **Events**: short past-tense statement, avoiding gendered verbs where possible: Round
+  Started «Раунд начался», Round Ended «Раунд окончен», Player Killed «Игрок убит», Player
+  Spawned «Игрок возродился», Player Joined/Left «Игрок зашёл/вышел», Player Hurt «Игрок
+  ранен», Bomb Planted «Бомба заложена», Point Captured «Точка захвачена», Wave Started
+  «Волна началась», Creature Killed «Существо убито», Knocked Down «Нокдаун», Got Up
+  «Поднялся», Chat Command «Команда в чате», Map Started «Карта запущена», New Round «Новый
+  раунд».
+- **Actions**: infinitive: Set X «Задать X» (Set Health «Задать здоровье», Set Variable
+  «Задать переменную», Set Setting «Задать настройку»), Give X «Выдать X», Spawn X / Create X
+  / Make X «Создать X», Remove X «Убрать X», Find X «Найти X», Start/Stop «Начать/Остановить»,
+  Add To Variable «Прибавить к переменной», Call Function «Вызвать функцию».
+- **Getters**: a noun: Health Of «Здоровье игрока», Team Of «Команда игрока», Money Of
+  «Деньги игрока», Name Of «Ник игрока», Score Of «Фраги игрока», Get Variable «Получить
+  переменную», Get Setting «Получить настройку». World getters = the setting name (Gravity
+  «Гравитация», Round Time «Время раунда»); their setters «Задать …».
+- **Questions** end with «?»: Is Alive «Игрок жив?», Is Bot «Это бот?», Is Team «Игрок в
+  команде?», Has Perk «Есть перк?», Is Knocked Down «Лежит?», Text Is «Текст совпадает?»,
+  Is Freeze Time «Время заморозки?», Is Valid «Существует?».
+- **Blueprint nodes**: Branch «Ветвление», Compare «Сравнить», And / Or «И / Или», Not «Не»,
+  Math «Математика», Random Number «Случайное число», Delay «Задержка», Repeat «Повтор»,
+  Countdown «Отсчёт», Function «Функция», For Each Player «Для каждого игрока», For Each
+  Entity «Для каждой энтити», For Each Creature «Для каждого существа», Arrays > For Each
+  «Массивы → Для каждого», Pick Random Player/Entity «Случайный игрок/энтити», Select
+  «Выбор», Get Transform «Получить трансформ», Get Entity Transform «Получить трансформ
+  энтити», Make Color «Создать цвет», Color (node) «Цвет».
+- Named in part 1's help, to use as titles in parts 2-3: Switch To Weapon «Взять оружие»,
+  Remove Weapon «Убрать оружие», Play Sound 2D «Проиграть звук 2D», Kill Feed Line «Строка
+  килл-фида», Player About To Be Hurt «Игрок вот-вот получит урон», Players In Radius
+  «Игроки в радиусе», Find Entities «Найти энтити», Entities In Radius «Энтити в радиусе».
+- **Pins**: Then «Затем» · True / False «Да» / «Нет» (Yes/No type is «Да/Нет») · Each (loop
+  body and Repeat tick) «Каждый раз» · Break «Прервать» · Index «Индекс» · Done «Готово» ·
+  Found «Найден» · None (nothing found) «Никого» (players) / «Ничего» (entities) · Result
+  «Результат» · Value «Значение» · Condition «Условие» · Who «Кто» · Only these «Только эти» ·
+  Spawned / Failed «Создано» / «Не удалось» · Success «Успех» · Moved «Сдвинут» · Failure
+  reason «Причина неудачи» · At entity / At position «У энтити» / «В точке» · Velocity
+  «Вектор скорости» (Speed «Скорость») · Direction «Направление» · Scale «Масштаб» · Rotation
+  «Поворот» · Hit Position «Точка попадания» · Attacker «Атакующий» · Victim «Жертва» ·
+  Killer «Убийца» · On Hit / On Expired «При попадании» / «По истечении».
+- **Stock help phrases**: "Runs this node." «Запускает эту ноду.» · "Goes on when it's
+  done." «Идёт дальше, когда всё сделано.» · "Runs on X." «Срабатывает при исходе «X».» ·
+  "Leave it empty to use the setting." «Пусто — берётся значение из настроек ноды.» · "A wire
+  into the pin of the same name is used instead." «Если к одноимённому пину подключён
+  провод, берётся значение с него.» · "Needs a wire." «Нужен провод.» · "Optional."
+  «Необязательно.» · "On or off." «Вкл. или выкл.» · "A number from 0.1 to 60." «Число от 0,1
+  до 60.» (decimal comma) · "Pick one: a, b." «Выбери: a; b.» · "<Label>: a number / yes or
+  no / text / an entity (a thing in the map) / a position or direction (X, Y, Z)" «<Метка>:
+  число / да или нет / текст / энтити (объект на карте) / позиция или направление (X, Y,
+  Z)» · "A name, as the map or the game knows it (…)" «Имя, как его знает карта или игра
+  (…)». Examples: «Когда начинается раунд, срабатывает «X».», «Когда игрок возрождается,
+  значение «X» читается и выводится в консоль сервера.», ««X» выводит в консоль сервера
+  всё, что передаёт.»
+- **Spawn collision choices** (Unreal names stay in parentheses in help): Always spawn
+  «Создать всегда, игнорируя столкновения» · Try a nearby spot, but always spawn «Найти место
+  рядом, но создать всегда» · …don't spawn if still blocked «Найти место рядом, не создавать,
+  если занято» · Don't spawn if blocked «Не создавать, если занято» · Retry «Повторять каждые
+  N секунд, до M попыток». Failure reason values (Blocked, Out of entity slots…) stay English.
+- **Mode words**: capture point «точка захвата» · safe / shrinking / damage zone «безопасная
+  / сужающаяся зона / зона урона» · loot container «ящик с лутом» · supply drop «груз с
+  припасами» · extraction point «точка эвакуации» · knocked down «нокдаун», «лежит», get up
+  «поднять» · bleed out «истечь кровью» · pickup «бонус» · healing items «лечилки» · interactable
+  «интерактивный объект» · projectile «снаряд» · hitgroup «хитгруппа» · turret kit «набор
+  турели» · round table «таблица раундов» · pack round «раунд стаи» · Match HUD «HUD матча» ·
+  modifier «модификатор», multiplier «множитель» · role «роль».
+
 ## Community, Creature Studio, spray maker, bot people (community, creatures, spray, people)
 
 | English | Russian | Note |
