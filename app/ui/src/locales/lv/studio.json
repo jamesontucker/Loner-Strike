@@ -81,9 +81,9 @@
     "bookmarkSet": "{{number}}. grāmatzīme iestatīta ({{mod}}{{number}} atgriež šeit).",
     "noBookmark": "{{number}}. grāmatzīmes vēl nav: {{mod}}Shift+{{number}} patur skatu.",
     "start": {
-      "roundStarted": "Round Started",
-      "playerKilled": "Player Killed",
-      "playerSpawned": "Player Spawned"
+      "roundStarted": "Raunds sācies",
+      "playerKilled": "Spēlētājs nogalināts",
+      "playerSpawned": "Spēlētājs spawnojies"
     },
     "thatCantGo": "To nevar likt uz audekla.",
     "selectWhatFeeds": "Atlasīt, kas to padod",
@@ -340,11 +340,11 @@
     "usedByGetSet_other": "Izmanto {{count}} mezgli. Velc to no kreisās puses uz audekla, lai iegūtu Get vai Set.",
     "libraryNewer": "Tavā bibliotēkā ir jaunāks „{{name}}” (versija {{version}}; šī kopija ir versija {{current}}).",
     "markerHelp_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
-    "markerHelp_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu Find Marker.",
-    "markerHelp_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
+    "markerHelp_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
+    "markerHelp_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "markerHelpPath_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
-    "markerHelpPath_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu Find Marker.",
-    "markerHelpPath_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
+    "markerHelpPath_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
+    "markerHelpPath_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "seconds": "{{seconds}} s",
     "looping": "cikliski",
     "autoplays": "atskaņojas katra raunda sākumā",
@@ -389,7 +389,7 @@
     "usedByNodes_one": "Izmanto {{count}} mezgls.",
     "usedByNodes_other": "Izmanto {{count}} mezgli.",
     "startsAt00": "Sākas ar 0 0 0",
-    "drag": "Velc to no kreisās puses uz audekla, lai iegūtu Make; Break, Set Field un tās masīvi ir mezglu meklēšanā.",
+    "drag": "Velc to no kreisās puses uz audekla, lai iegūtu Make; Break, „Iestatīt lauku” un tās masīvi ir mezglu meklēšanā.",
     "makeANewOne": {
       "struct": "Izveidot jaunu un izmantot šeit (arī: + pie „Struktūras” panelī „Mans režīms” kreisajā pusē)",
       "enum": "Izveidot jaunu un izmantot šeit (arī: + pie „Uzskaitījumi” panelī „Mans režīms” kreisajā pusē)",
@@ -554,7 +554,7 @@
     "clickOrDrag": "{{description}} (noklikšķini vai ievelc to)",
     "addAnEventGraph": "Pievienot notikumu grafu (lai sakārtotu: Raundi, Veikals, Boti...)",
     "comesWithTheApp": "{{description}} · nāk kopā ar lietotni (dubultklikšķis vai ievelc to)",
-    "findMarker": "Velc uz audekla, lai iegūtu Find Marker"
+    "findMarker": "Velc uz audekla, lai iegūtu mezglu „Atrast marķieri”"
   },
   "nodeHelp": {
     "nodeHelp": "Mezglu palīdzība",
@@ -607,7 +607,7 @@
     "collapseToFunction": "Sakļaut Funkcijā",
     "collapseToMacro": "Sakļaut Makro",
     "playsItsTracksValuesEvery": "Atskaņo {{name}}: tās celiņu vērtības katrā tikā, tās notikumus to brīžos.",
-    "runsAfterSomeSecondsAgain": "Izpilda {{name}} pēc dažām sekundēm (atkal un atkal, ja ieslēgts Looping).",
+    "runsAfterSomeSecondsAgain": "Izpilda {{name}} pēc dažām sekundēm (atkal un atkal, ja ieslēgts „Atkārtoti”).",
     "aFromItsFields": "{{name}} no tā laukiem.",
     "nodesForThisWire": "Mezgli šim {{type}} vadam…",
     "takeOutOfFavorites": "Izņemt {{title}} no izlases",
@@ -629,7 +629,7 @@
     "switch": "Switch on {{name}}",
     "goesToTheOutput": "Iet uz izvadu vērtībai {{name}}.",
     "runsNowWithThese": "Izpilda {{name}} tagad ar šīm vērtībām.",
-    "selectedNodesBecome": "Atlasītie mezgli kļūst par Makro (vairākas plūsmas iekšā un ārā, Delay atļauts).",
+    "selectedNodesBecome": "Atlasītie mezgli kļūst par Makro (vairākas plūsmas iekšā un ārā, „Aizture” atļauta).",
     "outOfFavorites": "Izņemt no izlases",
     "titleToFavorites": "Pievienot {{title}} izlasei",
     "category": {
@@ -1038,8 +1038,8 @@
     "playtest": "Testēšana",
     "saveAndInstall": "Saglabāt un instalēt",
     "help": "Palīdzība",
-    "eachBoxIsANode": "Katra kaste ir mezgls, un vadi nes starp tiem plūsmu (balti) un vērtības (iekrāsotas pēc tipa). Kvadrātveida pini satur failus, burts uz pina pasaka, kas tā ir par lietu (C – radība), un Entity vads, nomests uz Creature pina, piedāvā kastēšanu (As Creature). Velc, lai pārvietotu, ritini, lai tuvinātu, velc tukšā vietā, lai pārvietotu skatu. Krāsainās kastes ir piezīmes, kas izskaidro katru daļu.",
-    "rightClickEmptySpacePress": "Labais klikšķis tukšā vietā, Atstarpe vai izvelc vadu no pina un atlaid: atveras mezglu saraksts, un tajā var meklēt. Nometot vadu, sarakstā ir tikai mezgli, kas der. Īsinājumi: turi B (Branch), S (Sequence), D (Delay) vai F (For Each Player) un noklikšķini tukšā vietā.",
+    "eachBoxIsANode": "Katra kaste ir mezgls, un vadi nes starp tiem plūsmu (balti) un vērtības (iekrāsotas pēc tipa). Kvadrātveida pini satur failus, burts uz pina pasaka, kas tā ir par lietu (C – radība), un entītijas vads, nomests uz radības pina, piedāvā kastēšanu („Kā radība”). Velc, lai pārvietotu, ritini, lai tuvinātu, velc tukšā vietā, lai pārvietotu skatu. Krāsainās kastes ir piezīmes, kas izskaidro katru daļu.",
+    "rightClickEmptySpacePress": "Labais klikšķis tukšā vietā, Atstarpe vai izvelc vadu no pina un atlaid: atveras mezglu saraksts, un tajā var meklēt. Nometot vadu, sarakstā ir tikai mezgli, kas der. Īsinājumi: turi B („Zarošanās”), S („Secība”), D („Aizture”) vai F („Katram spēlētājam”) un noklikšķini tukšā vietā.",
     "pickANodeToSee": "Atlasi mezglu, lai redzētu un mainītu tā iestatījumus šeit. Kad nekas nav atlasīts, šeit ir režīma nosaukums, apraksts un spēles iestatījumi.",
     "saveKeepsTheGraphInstall": "„Saglabāt” patur grafu. „Instalēt” to nokompilē un pievieno spēles režīmiem, lai tas būtu lapā „Spēlēt” un spēles izvēlnē.",
     "nodeHelpExplainsEveryNode": "Mezglu palīdzība izskaidro katru mezglu ar piemēru, ko var ievietot (vai spied F1 uz atlasīta mezgla). Arī šis ceļvedis ir tur. Lai jautri taisīt režīmus!",

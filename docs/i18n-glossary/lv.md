@@ -549,3 +549,24 @@ Part 2 (world~alltalk … marker~for_each, vec~make):
   „Cikla ķermenis”, Completed „Pabeigts”, Times (multiplier) „Reizinātājs”, Name of an entity /
   saved value „Nosaukums” (a player's „Vārds”), magazine / spare „aptvere / rezervē”.
 - Part-3 titles used in part 2's help: Play Sound at Location „Atskaņot skaņu vietā”.
+
+Part 3 (vec~break … asset~decal):
+
+- Struct / Color / Vector pairs: Make X „Izveidot X”, Break X „Sadalīt X” („Sadalīt vektoru /
+  struktūru / krāsu”), Set Field „Iestatīt lauku”. (Palette „Make {{name}}” / „Break {{name}}”
+  and variable Get/Set drops are hard-coded English in the app: studio.json keeps them.)
+- Arrays: item „elements”, Add „Pievienot”, Insert „Ievietot”, Remove Item „Noņemt elementu”,
+  Clear „Notīrīt”, Shuffle „Sajaukt”, Sort „Kārtot”, Get „Nolasīt”, Reverse „Apgriezt secību”,
+  Slice „Šķēle”. Map (collection) nodes „Vārdnīca: pievienot / noņemt / notīrīt / meklēt /
+  satur”, „Vārdnīcas garums / atslēgas / vērtības”, pin Map „Vārdnīca”.
+- Trigger Volume nodes: „Spawnot / Noņemt trigera zonu”, Is Overlapping „Ir zonā”, Begin /
+  End Overlap „Pārklāšanās sākās / beidzās”; pin Volume „Zona” (sound volume „Skaļums”).
+- Others: Reroute „Pārvirze”, On Tick „Katrā tikā” (Delta stays), cooldown „atdzišana”
+  (ability „spēja”, Is Ready „Ir gatavs”), Player Command „Spēlētāja komanda”, Tell Player To
+  Bind „Liek spēlētājam piesaistīt”, handle „atsauce”, pitch (sound) „tonis”, Loop
+  (checkbox) „Cilpā”, Looping „Atkārtoti”, Set Velocity „Iestatīt ātruma vektoru” (Set Speed
+  is „Iestatīt ātrumu”), Push „Pagrūst”, Voice Rules / Override „Balss noteikumi / izņēmums”,
+  NPC Move To / Follow Path / Stop „NPC iet uz / NPC seko ceļam / NPC apstāties”, Set Grenade
+  Fuse „Iestatīt granātas degli”, Attach To / Detach „Piestiprināt pie / Atvienot”,
+  attachment (model) „piestiprinājums”, bone „kauls”, Casting As X „Kā X”, Sin / Cos / Tan
+  and Atan2 stay. Half-Life soundtrack track names stay English.
