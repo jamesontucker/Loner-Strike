@@ -526,3 +526,21 @@ text a node, pin, setting or choice is named in straight double quotes as transl
   novo tempo / Atualizar / Terminou" · Casting help starts "Casting:" · enum type names
   (Entity Kind, Component Kind) stay English.
 - **Part 3 titles fixed by part 2's help**: Play Sound at Location "Tocar som no local".
+- **Part 3 titles** (nodes 443-662): Break X "Separar X" (Separar vetor/struct/cor), Make X
+  "Criar X", arrays: Add/Insert/Get/Clear/Length/Find/Contains "Adicionar / Inserir / Obter /
+  Limpar / Tamanho / Procurar / Contém?", maps (collection): "Map: adicionar / remover / limpar /
+  procurar / contém? / tamanho / chaves / valores" (pin "Map", keys "Chaves"), Set Velocity
+  "Definir velocidade (impulso)" (Set Speed is "Definir velocidade"), Spawn Trigger Volume "Criar
+  trigger volume", Begin/End Overlap "Começou a sobrepor" / "Parou de sobrepor", Player Command
+  "Comando do jogador", Tell Player To Bind "Pedir bind ao jogador", cooldown "cooldown", Is Ready
+  "Está pronto?", On Tick "A cada tick", Deal Damage "Causar dano", Push "Empurrar", Attach To /
+  Detach "Prender em" / "Soltar", Play Sound on Entity "Tocar som na entidade", Loop Sound "Som em
+  loop", Stop Sound "Parar som", Players/Entities In Radius "Jogadores/Entidades no raio", Nearest
+  X "X mais próximo(a)", casts As X "Como X", Dot/Cross Product "Produto escalar/vetorial" (pins
+  "A·B", "A×B").
+- **Part 3 terms**: sound pitch "tom" (angle Pitch stays "Pitch") · clip (magazine) "pente",
+  spare/reserve ammo "munição extra" · recoil "recuo", fire rate "cadência de tiro" · hull "hull"
+  · render mode / skin / body "render mode / skin / body" · Limits settings ("Loop sounds at once",
+  "Top Players places"...) stay English, group named "Limits" (setting limits aren't translated) ·
+  radio lines and announcer words stay English (the sounds are), "Announcer:" = "Locutor:" ·
+  Half-Life soundtrack track names stay English.
