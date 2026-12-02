@@ -81,16 +81,17 @@ on the same screens: no change apart from animated spinners and the 3D view):
    in its 28 px box and was cut. Shortened to "汉字" and "Şğ" (noted in the two languages'
    validation notes).
 
+7. Every language, also English, at 1024: the viewer status bars (Radar maker, Map editor,
+   Callouts, Nav fixer) cut their middle text with an ellipsis and no tooltip. Code round: the
+   middle text is a ClipText (common/ClipText.tsx), which shows its full text as the tooltip
+   only while it is cut (English layout unchanged); the editor's "N picked · size" has it too.
+
 Open:
 
 - en-XA only (pseudo text runs longer than any language): Radar maker and Nav fixer rows keep
   English's grid (fix 1 is scoped to other languages), so the pseudo label is squeezed; Demos'
   Size column cuts "[1.4 MB ·]"; Callouts' status line ("36 areas · 2 places") is cut at 1024. No
   real language hits these.
-- Every language, also English, at 1024: the viewer status bars (Radar maker, Map editor) cut
-  their middle text ("Writes Sideways (Auto)…", "3 picked · 256 × 428 × 200") with an ellipsis
-  and no tooltip; the hint next to them takes the room. Same as English, so not a translation
-  issue; a title on those spans would help (code, not CSS).
 - Long editor menu items (View › "Next drawing style for the active pane", Select › "Go to brush
   or entity number…") and Studio's My mode section headings (ru "Таблицы данных", pt-BR, es, lv
   at 1024) wrap to two lines. They stay readable and aligned; left as is.
@@ -100,9 +101,41 @@ Open:
 Seen while looking, not layout (untranslated English in the Tools code; for whoever owns the
 code, listed under "Needs a change elsewhere").
 
+## Code round (done)
+
+The leftovers listed here were fixed in views/tools (each new key in all 9 languages):
+
+- English that ignored the language: Demos' table headers and "x ago" times (now
+  common/when.ts: Intl.RelativeTimeFormat and fmtDate in the app's language, not the system's);
+  the History button on every tool page; the editor's Checks tab, Inspect heading, Checks filters,
+  dialog Cancel/Close/Done, Map information › Size, view names (3D, Top, Front, Side, and
+  "… view" in the menu, palette and cheat sheet), Content browser folders, Justify buttons,
+  Transform tabs, hover readouts (Turn/Scale/Slide/Move), shape names, mode kit marker keys,
+  prefab/project toasts; the Studio's "N nodes" (plural) and the example modes' names and blurbs
+  (display only: ids and saved names still come from the English), tour buttons and step count,
+  Favorites, table column types, graph edit errors, table and CSV messages, the debugger's log,
+  pin/variable messages, attachment names; Creature Studio's field names, move buttons and "used
+  by" kinds; Map doctor's Check button and file kinds; Map simulator's "Problems"; compass
+  directions; crosshair swatch names; spray default layer names; Map browser's Open.
+- Busy labels: run("Saving…") and friends now use the translated text, so the action bar's
+  status and the buttons' spinners show (and match) in every language (People, Crosshair &
+  config, waves, hints, Community, Creature Studio, Spray maker).
+- Every toLocale*/en-US date and number in views/tools is fmtDate/fmtNumber (History, Replay,
+  Map simulator, Studio versions, editor autosave/project/budget, Community, Spray maker).
+- History's tool filter goes back to the backend's English tool names (the i18n pass had
+  translated them, so History found nothing outside English); the names are shown translated.
+- tools-dev.html, editor-dev.html and render-dev.html start the language runtime like main.tsx
+  (dev/devI18n.tsx; ?lang=de picks a language for the page); tools-dev's group names are
+  translated.
+
+Left in English on purpose: the Plugin Studio's code templates, snippets and AMX Mod X guide
+links (they describe English-only docs and Pawn code), the Studio's built-in enum values and
+the default names of new Functions/Structs/Enums/pins/comments (saved into the graph and used
+as identifiers), and the backend's change reasons in History (Rust).
+
 ## Needs a change elsewhere
 
-Code (views/tools, outside the CSS this round may change):
+All fixed in the code round above. As found (views/tools, outside the CSS this round may change):
 
 - Demos (demos/Demos.tsx): the table headers "Length", "Recorded", "Size" are literal English
   (`head("seconds", "Length", …)`); the keys demos:length / recorded / size exist. The relative
