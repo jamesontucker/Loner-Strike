@@ -349,7 +349,7 @@ export function Sounds({ target }: { target: string }) {
                     </div>
                     {ON_THIS_COMPUTER && !isSharedId(target) && <BusyButton busy={isBusy(key(`add:${p.id}`))} label={tt("music.add")} busyLabel={tt("adding")} onClick={() => add(p.id)} />}
                   </div>
-                  {p.over && <p className="err-text small-note">{tt("overLimit", { on: p.on, limit: m.limit })}</p>}
+                  {p.over && <p className="err-text small-note">{tt("overLimit", { count: p.on, limit: m.limit })}</p>}
                   {p.tracks.length === 0 ? (
                     <p className="muted small-note">{tt("music.noTracks")}</p>
                   ) : (

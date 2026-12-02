@@ -124,7 +124,7 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
         <span className="health-row-map">
           <strong>{r.map}</strong>
           <span className="muted">
-            <Trans t={tx} k="botsMin" vars={{ mode: r.modeName || r.mode, bots: r.bots, minutes: r.minutes, when: when(r.when) }} />
+            <Trans t={tx} k="botsMin" vars={{ mode: r.modeName || r.mode, count: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
         <span className="health-row-head">{r.headline}</span>
@@ -281,7 +281,7 @@ function Running({ p }: { p: Progress }) {
       />
       <div className="row between health-running-foot">
         <span className="muted">
-          <Trans t={tx} k="botsForMinYouCan" vars={{ phase: PHASE()[run.phase] ?? "", bots: run.bots, minutes: run.minutes, server: run.server === FROM_GAME_NAME ? tx("hiddenTemporaryServerMade") : tx("hiddenCopy", { server: run.server }) }} />
+          <Trans t={tx} k="botsForMinYouCan" vars={{ phase: PHASE()[run.phase] ?? "", count: run.bots, minutes: run.minutes, server: run.server === FROM_GAME_NAME ? tx("hiddenTemporaryServerMade") : tx("hiddenCopy", { server: run.server }) }} />
         </span>
         <BusyButton className="btn" busy={stopping} label={tx("stop")} busyLabel={tx("stopping")} onClick={stop} />
       </div>
@@ -423,7 +423,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
               {r.map} <Verdict v={r.verdict} />
             </h3>
             <p className="muted">
-              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, botsWanted: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
+              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, count: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
             </p>
           </div>
           <div className="row">

@@ -565,7 +565,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const blocked = r.blockers.length > 0;
   const checks: Check[] = blocked
     ? r.blockers.map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } }))
-    : [{ state: "ok", title: tx("graph"), why: tx("passesStudiosChecksNodes", { nodes: r.nodes }) }];
+    : [{ state: "ok", title: tx("graph"), why: tx("passesStudiosChecksNodes", { count: r.nodes }) }];
   // (MCP: the mode's requirements: what players may not have)
   for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: tx("requirements"), why: w, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } });
   // what players need beyond the game: the package and its page say so (QA4-G F6)
@@ -692,7 +692,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("prefabAlt"), why: tx("brushesPlainMapGoldsrc", { brushes: r.brushes, part: r.entities ? tx("entities", { entities: r.entities }) : "" }) },
+          { state: "ok", title: tx("prefabAlt"), why: tx("brushesPlainMapGoldsrc", { count: r.brushes, part: r.entities ? tx("entities", { count: r.entities }) : "" }) },
           r.credits.length
             ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length }) }
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },

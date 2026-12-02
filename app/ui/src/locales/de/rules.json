@@ -108,7 +108,8 @@
   "editingNote": "Für {{mode}} gespeichert: gilt beim nächsten Start. Die mit „Jeder Modus“ markierten teilen sich alle Modi, und sie ändern sich sofort.",
   "settingsFor": "Einstellungen für",
   "playingNow": "{{mode}} (läuft gerade)",
-  "filter": "{{count}} Einstellungen filtern, etwa {{example}}",
+  "filter_one": "{{count}} Einstellung filtern, etwa {{example}}",
+  "filter_other": "{{count}} Einstellungen filtern, etwa {{example}}",
   "filterLabel": "Einstellungen filtern",
   "filterExamples": {
     "1": "„Schwierigkeit“ oder „Waffen“",

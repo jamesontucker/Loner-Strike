@@ -63,7 +63,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
       {prep?.ok && (
         <div className="stack-tight">
           <p className="small-note">
-            {prep.files ? (prep.removed ? tr("servers:fastdlMirror.readyRemoved", { files: prep.files, mb: prep.mb, copied: prep.copied, removed: prep.removed }) : tr("servers:fastdlMirror.ready", { files: prep.files, mb: prep.mb, copied: prep.copied })) : tr("servers:fastdlMirror.theresNoCustomContentEverything")}{tr("servers:fastdlMirror.uploadThemInTerminalFrom")}
+            {prep.files ? (prep.removed ? tr("servers:fastdlMirror.readyRemoved", { count: prep.files, mb: prep.mb, copied: prep.copied, removed: prep.removed }) : tr("servers:fastdlMirror.ready", { count: prep.files, mb: prep.mb, copied: prep.copied })) : tr("servers:fastdlMirror.theresNoCustomContentEverything")}{tr("servers:fastdlMirror.uploadThemInTerminalFrom")}
           </p>
           {!!prep.needs_czero?.length && (
             <p className="small-note">
@@ -83,7 +83,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
       {check && (
         <div className="stack-tight">
           {check.ok ? (
-            <p className="small-note">{check.extra ? tr("servers:fastdlMirror.allMatchExtra", { files: check.files, checked: check.checked, extra: check.extra }) : tr("servers:fastdlMirror.allMatch", { files: check.files, checked: check.checked })}</p>
+            <p className="small-note">{check.extra ? tr("servers:fastdlMirror.allMatchExtra", { count: check.files, checked: check.checked, extra: check.extra }) : tr("servers:fastdlMirror.allMatch", { count: check.files, checked: check.checked })}</p>
           ) : (
             <>
               <p className="small-note err-text">{tr("servers:fastdlMirror.toFix", { count: (check.problems ?? []).length })}</p>

@@ -43,7 +43,9 @@
   "onNextMap": "{{name}} ieslēgts. Izmaiņas – nākamreiz, kad sāksies karte.",
   "onRestart": "{{name}} ieslēgts. Izmaiņas – pēc kartes restarta.",
   "openOnGamebanana": "Atvērt GameBanana",
-  "overLimit": "Ieslēgti treki: {{on}}; spēle katrā kartē nejauši izvēlas {{limit}} no tiem.",
+  "overLimit_zero": "Ieslēgti {{count}} treki; spēle katrā kartē nejauši izvēlas {{limit}} no tiem.",
+  "overLimit_one": "Ieslēgts {{count}} treks; spēle katrā kartē nejauši izvēlas {{limit}} no tiem.",
+  "overLimit_other": "Ieslēgti {{count}} treki; spēle katrā kartē nejauši izvēlas {{limit}} no tiem.",
   "own": {
     "none": "Vēl nav. Iegūsti dažas no GameBanana ar pogu augstāk.",
     "note": "Skaņas, ko ieguvi no GameBanana. Tās aizstāj spēles skaņas, un, noņemot kādu, oriģinālās atgriežas.",

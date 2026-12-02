@@ -132,7 +132,7 @@
     "cantReach": "无法连接",
     "notHosting": "未开服",
     "notRunning": "未运行",
-    "players": "{{n}}/{{max}} 名玩家",
+    "players_other": "{{n}}/{{max}} 名玩家",
     "bots_other": "（{{count}} 个机器人）",
     "left": "剩余 {{time}}",
     "next": "下一张 {{map}}",

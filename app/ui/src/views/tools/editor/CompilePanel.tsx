@@ -749,7 +749,7 @@ export function CompilePanel() {
       </label>
       {status.cores != null && (
         <p className="small-note muted">
-          {allCores ? tr("editor:compilePanel.usesAllCores", { cores: status.cores }) : tr("editor:compilePanel.usesSomeCores", { threads: status.threads ?? Math.max(1, status.cores - 2), cores: status.cores })}
+          {allCores ? tr("editor:compilePanel.usesAllCores", { count: status.cores }) : tr("editor:compilePanel.usesSomeCores", { threads: status.threads ?? Math.max(1, status.cores - 2), count: status.cores })}
         </p>
       )}
 
@@ -855,7 +855,7 @@ export function CompilePanel() {
                     <div className="small-note muted compile-step-note">
                       {ptAsked === "skip" ? tr("editor:compilePanel.skipping") : ptAsked === "stop" ? tr("editor:compilePanel.stopping") : teachDetail || tr("editor:compilePanel.gettingAHiddenServerReady")}
                       {". "}
-                      {brushCount >= BIG_MAP ? tr("editor:compilePanel.bigMapsLikeThisOne", { brushes: fmtNumber(brushCount) }) : tr("editor:compilePanel.usuallyAFewMinutesBigger")}
+                      {brushCount >= BIG_MAP ? tr("editor:compilePanel.bigMapsLikeThisOne", { count: brushCount, brushes: fmtNumber(brushCount) }) : tr("editor:compilePanel.usuallyAFewMinutesBigger")}
                     </div>
                   )}
                   {x.note && x.state !== "running" && <div className="small-note muted compile-step-note">{x.note}</div>}

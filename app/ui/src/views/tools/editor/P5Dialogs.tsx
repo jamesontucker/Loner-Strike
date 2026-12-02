@@ -570,7 +570,7 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
           )}
           {prefabs?.length === 0 && <p className="small-note">{tr("editor:p5Dialogs.noPrefabsYetSaveSome")}</p>}
           {prefabs?.map((p) => (
-            <button key={p.id} type="button" className="ed-prefab-card" aria-pressed={pick === p.id} onClick={() => setPick(p.id)} title={tr("editor:p5Dialogs.brushesEntities", { brushes: p.brushes, entities: p.entities })}>
+            <button key={p.id} type="button" className="ed-prefab-card" aria-pressed={pick === p.id} onClick={() => setPick(p.id)} title={tr("editor:p5Dialogs.brushesEntities", { brushes: tr("editor:count.brushes", { count: p.brushes }), entities: tr("editor:count.entities", { count: p.entities }) })}>
               <img src={p.thumb} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
               <span>{p.name}</span>
             </button>

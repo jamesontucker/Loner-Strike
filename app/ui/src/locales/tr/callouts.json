@@ -4,7 +4,7 @@
   "areaRenamed_other": "{{count}} alan yeniden adlandırıldı · {{file}}",
   "areaWithoutName_other": "{{unnamed}} alanın adı yok",
   "areaNamedYourselfKept_other": " Kendin adlandırdığın {{count}} alan adını korudu.",
-  "areasPlaces": "{{count}} alan · {{count2}} bölge{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Bot sohbeti biliyor",
   "botsSayRadioAlt": "Botlar telsizde söylüyor",
   "botsSayNamesRadio": "Botlar bu adları telsizde söyler (\"düşman Long'da görüldü\"), bot sohbeti ve sesli komutlar da anlar. Sadece bot nav'ı olan haritalar listelenir: harita doktoru diğerlerini botlara öğretebilir.",
@@ -28,7 +28,7 @@
   "radioVoiceLine": "telsiz sesi var",
   "highestFloorShown": "Gösterilen en üst kat",
   "chatOnly": "Sadece sohbette",
-  "spotsFarApart": "{{p}}, birbirinden uzak {{count}} yerde",
+  "spotsFarApart_other": "{{p}}, birbirinden uzak {{count}} yerde",
   "done": "Bitti.",
   "lettersNumbersStartingLetter": "Harf ve rakam (ve _), harfle başlayan, en fazla 31 karakter.",
   "lowestFloorShown": "Gösterilen en alt kat",
@@ -109,5 +109,9 @@
   "historyUse": "{{others}} yerine {{keep}} kullan",
   "toolPick": "Seç",
   "toolPaint": "Boya",
-  "toolErase": "Sil"
+  "toolErase": "Sil",
+  "count": {
+    "areas_other": "{{count}} alan",
+    "places_other": "{{count}} bölge"
+  }
 }

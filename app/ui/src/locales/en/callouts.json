@@ -7,7 +7,7 @@
   "areaWithoutName_other": "{{unnamed}} areas without a name",
   "areaNamedYourselfKept_one": " {{count}} area you named yourself kept its name.",
   "areaNamedYourselfKept_other": " {{count}} areas you named yourself kept their names.",
-  "areasPlaces": "{{count}} areas · {{count2}} places{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Bot chat knows it",
   "botsSayRadioAlt": "Bots say it on the radio",
   "botsSayNamesRadio": "Bots say these names on the radio (\"enemy spotted at Long\"), and bot chat and voice commands understand them. Only maps with a bot nav are listed: the map doctor can teach bots the others.",
@@ -31,7 +31,8 @@
   "radioVoiceLine": "has a radio voice line",
   "highestFloorShown": "Highest floor shown",
   "chatOnly": "In chat only",
-  "spotsFarApart": "{{p}} is in {{count}} spots far apart",
+  "spotsFarApart_one": "{{p}} is in {{count}} spot far apart",
+  "spotsFarApart_other": "{{p}} is in {{count}} spots far apart",
   "done": "Done.",
   "lettersNumbersStartingLetter": "Letters and numbers (and _), starting with a letter, up to 31.",
   "lowestFloorShown": "Lowest floor shown",
@@ -118,5 +119,11 @@
   "historyUse": "use {{keep}} for {{others}}",
   "toolPick": "Pick",
   "toolPaint": "Paint",
-  "toolErase": "Erase"
+  "toolErase": "Erase",
+  "count": {
+    "areas_one": "{{count}} area",
+    "areas_other": "{{count}} areas",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places"
+  }
 }

@@ -867,7 +867,7 @@ function FastDownloads({ d, saveSettings }: { d: Data; saveSettings: SaveSetting
     const r = await postJson<Done>("/api/extras/export").catch((): Done => ({ error: tr("serverExtras:serverExtras.couldntReachTheApp") }));
     if (r.error) return toast(serverText({ ...r }), true);
     if (r.cancelled) return;
-    toast(r.files ? tr("serverExtras:fastDownloads.copiedFilesMbUploadThat", { files: r.files, mb: r.mb }) : tr("serverExtras:fastDownloads.theresNoCustomContentTo"));
+    toast(r.files ? tr("serverExtras:fastDownloads.copiedFilesMbUploadThat", { count: r.files, mb: r.mb }) : tr("serverExtras:fastDownloads.theresNoCustomContentTo"));
   }, tr("serverExtras:fastDownloads.copyingFilesForYourWeb"));
   return (
     <section>

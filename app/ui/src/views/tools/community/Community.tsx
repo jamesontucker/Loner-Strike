@@ -666,7 +666,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
         ))}
       </fieldset>
       <label className="cm-report-note">
-        <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ left: NOTE_MAX - note.length }} /></span>
+        <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ count: NOTE_MAX - note.length }} /></span>
         <textarea rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       <p className="muted small-note">{tx("pageReasonNoteSent")}</p>
@@ -712,7 +712,7 @@ function BotFacts({ d }: { d: Details }) {
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { count: h.falls }) : "", stuckPct: fmtNumber(h.stuckPct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, count: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { count: h.falls }) : "", stuckPct: fmtNumber(h.stuckPct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>

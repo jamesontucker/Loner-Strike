@@ -507,7 +507,7 @@ function MapPanel() {
       <h3>{tr("editor:panels.mapSettings")}</h3>
       <p className="small-note muted">
         {/* (entities without the world, as the status bar and Map information count them) */}
-        {tr("editor:panels.mapStats", { brushes: doc.stats.brushes, entities: doc.stats.point_entities + doc.stats.brush_entities, textures: doc.stats.textures })}
+        {tr("editor:panels.mapStats", { brushes: tr("editor:count.brushes", { count: doc.stats.brushes }), entities: tr("editor:count.entities", { count: doc.stats.point_entities + doc.stats.brush_entities }), textures: tr("editor:count.textures", { count: doc.stats.textures }) })}
       </p>
       <div className="editor-row wrap">
         <button type="button" className="btn small" onClick={() => s.set({ dialog: "props" })}>

@@ -108,7 +108,7 @@
   "editingNote": "{{mode}} için kaydedilir: mod bir sonraki başlatılışında kullanılır. \"Tüm modlar\" işaretli olanlar bütün modlarda ortaktır ve hemen değişir.",
   "settingsFor": "Ayarlar:",
   "playingNow": "{{mode}} (şu an oynanıyor)",
-  "filter": "{{count}} ayarı filtrele, mesela {{example}}",
+  "filter_other": "{{count}} ayarı filtrele, mesela {{example}}",
   "filterLabel": "Ayarları filtrele",
   "filterExamples": {
     "1": "\"zorluk\" veya \"silah\"",

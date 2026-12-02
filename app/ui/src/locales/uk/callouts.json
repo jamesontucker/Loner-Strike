@@ -13,7 +13,7 @@
   "areaNamedYourselfKept_few": " {{count}} зони, які ти назвав сам, зберегли свої назви.",
   "areaNamedYourselfKept_many": " {{count}} зон, які ти назвав сам, зберегли свої назви.",
   "areaNamedYourselfKept_other": " {{count}} зони, які ти назвав сам, зберегли свої назви.",
-  "areasPlaces": "Зони: {{count}} · місця: {{count2}}{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Чат ботів знає",
   "botsSayRadioAlt": "Боти кажуть по радіо",
   "botsSayNamesRadio": "Боти кажуть ці назви по радіо («enemy spotted at Long»), а чат ботів і голосові команди їх розуміють. Тут лише мапи з nav-файлом ботів: Лікар мап може навчити ботів інших.",
@@ -139,5 +139,15 @@
   "historyUse": "використати {{keep}} замість {{others}}",
   "toolPick": "Виділити",
   "toolPaint": "Малювати",
-  "toolErase": "Стерти"
+  "toolErase": "Стерти",
+  "count": {
+    "areas_one": "{{count}} зона",
+    "areas_few": "{{count}} зони",
+    "areas_many": "{{count}} зон",
+    "areas_other": "{{count}} зони",
+    "places_one": "{{count}} місце",
+    "places_few": "{{count}} місця",
+    "places_many": "{{count}} місць",
+    "places_other": "{{count}} місця"
+  }
 }

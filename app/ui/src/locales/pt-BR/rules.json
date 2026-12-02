@@ -108,7 +108,9 @@
   "editingNote": "Salvo para {{mode}}: usado na próxima vez que ele iniciar. As marcadas com \"Todos os modos\" são compartilhadas por todos os modos e mudam na hora.",
   "settingsFor": "Configurações para",
   "playingNow": "{{mode}} (jogando agora)",
-  "filter": "Filtrar {{count}} configurações, como {{example}}",
+  "filter_one": "Filtrar {{count}} configuração, como {{example}}",
+  "filter_many": "Filtrar {{count}} configurações, como {{example}}",
+  "filter_other": "Filtrar {{count}} configurações, como {{example}}",
   "filterLabel": "Filtrar configurações",
   "filterExamples": {
     "1": "\"dificuldade\" ou \"armas\"",

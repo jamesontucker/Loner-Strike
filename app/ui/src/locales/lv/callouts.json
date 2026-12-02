@@ -10,7 +10,7 @@
   "areaNamedYourselfKept_zero": " Tevis nosauktās zonas ({{count}}) saglabāja savus nosaukumus.",
   "areaNamedYourselfKept_one": " Tevis nosauktā zona ({{count}}) saglabāja savu nosaukumu.",
   "areaNamedYourselfKept_other": " Tevis nosauktās zonas ({{count}}) saglabāja savus nosaukumus.",
-  "areasPlaces": "Zonas: {{count}} · vietas: {{count2}}{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Botu čats to zina",
   "botsSayRadioAlt": "Boti to saka pa radio",
   "botsSayNamesRadio": "Boti saka šos nosaukumus pa radio („enemy spotted at Long”), un botu čats un balss komandas tos saprot. Sarakstā ir tikai kartes ar botu nav failu: pārējās botiem var iemācīt Karšu ārsts.",
@@ -34,7 +34,9 @@
   "radioVoiceLine": "ir radio balss ieraksts",
   "highestFloorShown": "Augstākais rādītais stāvs",
   "chatOnly": "Tikai čatā",
-  "spotsFarApart": "{{p}} atrodas {{count}} vietās tālu viena no otras",
+  "spotsFarApart_zero": "{{p}} atrodas {{count}} vietās tālu viena no otras",
+  "spotsFarApart_one": "{{p}} atrodas {{count}} vietā tālu no pārējām",
+  "spotsFarApart_other": "{{p}} atrodas {{count}} vietās tālu viena no otras",
   "done": "Gatavs.",
   "lettersNumbersStartingLetter": "Burti un cipari (un _), sākot ar burtu, līdz 31.",
   "lowestFloorShown": "Zemākais rādītais stāvs",
@@ -127,5 +129,13 @@
   "historyUse": "{{keep}} lietošana arī {{others}} vietā",
   "toolPick": "Atlasīt",
   "toolPaint": "Krāsot",
-  "toolErase": "Dzēst"
+  "toolErase": "Dzēst",
+  "count": {
+    "areas_zero": "{{count}} zonas",
+    "areas_one": "{{count}} zona",
+    "areas_other": "{{count}} zonas",
+    "places_zero": "{{count}} vietas",
+    "places_one": "{{count}} vieta",
+    "places_other": "{{count}} vietas"
+  }
 }

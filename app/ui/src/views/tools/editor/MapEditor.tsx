@@ -318,7 +318,7 @@ function Status() {
           <span role="status" aria-live="polite"><BusyLabel busy label={tr("editor:mapEditor.working")} /></span>
         ) : (
           // P5: the map's own entities (stats.entities also counts worldspawn, for the game's limit)
-          stats && tr(autosaved ? "editor:mapEditor.statsAutosaved" : "editor:mapEditor.stats", { brushes: stats.brushes, entities: stats.point_entities + stats.brush_entities, time: autosaved })
+          stats && tr(autosaved ? "editor:mapEditor.statsAutosaved" : "editor:mapEditor.stats", { brushes: tr("editor:count.brushes", { count: stats.brushes }), entities: tr("editor:count.entities", { count: stats.point_entities + stats.brush_entities }), time: autosaved })
         )}
       </span>
     </div>

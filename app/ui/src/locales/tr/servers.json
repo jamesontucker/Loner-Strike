@@ -562,11 +562,11 @@
     "toFix_other": "Düzeltilecek: {{count}}",
     "andMore_other": "…ve {{count}} tane daha.",
     "cloudflareCache": "Cloudflare önbelleği: {{status}}.",
-    "ready": "{{files}} dosya ({{mb}} MB) hazır, {{copied}} tanesi az önce kopyalandı.",
-    "readyRemoved": "{{files}} dosya ({{mb}} MB) hazır, {{copied}} tanesi az önce kopyalandı, {{removed}} tanesi sunucudan kalktı.",
+    "ready_other": "{{count}} dosya ({{mb}} MB) hazır, {{copied}} tanesi az önce kopyalandı.",
+    "readyRemoved_other": "{{count}} dosya ({{mb}} MB) hazır, {{copied}} tanesi az önce kopyalandı, {{removed}} tanesi sunucudan kalktı.",
     "needsCzero_other": "Condition Zero dosyaları gerekiyor: {{count}} harita ({{maps}}). Mirror'da Valve'ın kendi dosyaları hiç olmaz, bu yüzden CS 1.6 oyuncuları bunlarda eksik texture görür.",
-    "allMatch": "{{files}} dosyanın hepsi sunucuyla eşleşiyor ve oyunun beklediği gibi iniyor ({{checked}} kontrol edildi).",
-    "allMatchExtra": "{{files}} dosyanın hepsi sunucuyla eşleşiyor ve oyunun beklediği gibi iniyor ({{checked}} kontrol edildi, mirror'da {{extra}} fazla)."
+    "allMatch_other": "{{count}} dosyanın hepsi sunucuyla eşleşiyor ve oyunun beklediği gibi iniyor ({{checked}} kontrol edildi).",
+    "allMatchExtra_other": "{{count}} dosyanın hepsi sunucuyla eşleşiyor ve oyunun beklediği gibi iniyor ({{checked}} kontrol edildi, mirror'da {{extra}} fazla)."
   },
   "wholeNumber": "{{what}}: {{min}} ile {{max}} arasında bir tam sayı.",
   "uptime": {

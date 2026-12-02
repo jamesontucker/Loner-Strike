@@ -575,12 +575,16 @@
     "andMore_one": "…and {{count}} more.",
     "andMore_other": "…and {{count}} more.",
     "cloudflareCache": "Cloudflare cache: {{status}}.",
-    "ready": "{{files}} files ({{mb}} MB) ready, {{copied}} copied just now.",
-    "readyRemoved": "{{files}} files ({{mb}} MB) ready, {{copied}} copied just now, {{removed}} gone from the server.",
+    "ready_one": "{{count}} file ({{mb}} MB) ready, {{copied}} copied just now.",
+    "ready_other": "{{count}} files ({{mb}} MB) ready, {{copied}} copied just now.",
+    "readyRemoved_one": "{{count}} file ({{mb}} MB) ready, {{copied}} copied just now, {{removed}} gone from the server.",
+    "readyRemoved_other": "{{count}} files ({{mb}} MB) ready, {{copied}} copied just now, {{removed}} gone from the server.",
     "needsCzero_one": "Needs Condition Zero files: {{count}} map ({{maps}}). The mirror never has Valve's own files, so CS 1.6 players see missing textures on those.",
     "needsCzero_other": "Needs Condition Zero files: {{count}} maps ({{maps}}). The mirror never has Valve's own files, so CS 1.6 players see missing textures on those.",
-    "allMatch": "All {{files}} files match the server and download as the game expects ({{checked}} checked).",
-    "allMatchExtra": "All {{files}} files match the server and download as the game expects ({{checked}} checked, {{extra}} extra on the mirror)."
+    "allMatch_one": "The {{count}} file matches the server and downloads as the game expects ({{checked}} checked).",
+    "allMatch_other": "All {{count}} files match the server and download as the game expects ({{checked}} checked).",
+    "allMatchExtra_one": "The {{count}} file matches the server and downloads as the game expects ({{checked}} checked, {{extra}} extra on the mirror).",
+    "allMatchExtra_other": "All {{count}} files match the server and download as the game expects ({{checked}} checked, {{extra}} extra on the mirror)."
   },
   "wholeNumber": "{{what}}: a whole number from {{min}} to {{max}}.",
   "uptime": {

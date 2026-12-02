@@ -4,7 +4,7 @@
   "areaRenamed_other": "已重命名 {{count}} 个区域 · {{file}}",
   "areaWithoutName_other": "{{unnamed}} 个区域没有名字",
   "areaNamedYourselfKept_other": "有 {{count}} 个你自己命名的区域保留了原来的名字。",
-  "areasPlaces": "{{count}} 个区域 · {{count2}} 个地点{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "机器人聊天能识别",
   "botsSayRadioAlt": "机器人会在无线电里说",
   "botsSayNamesRadio": "机器人会在无线电里说这些名字（“enemy spotted at Long”），机器人聊天和语音指令也能听懂。只列出有机器人导航的地图：其他地图可以在地图诊断里让机器人学习。",
@@ -28,7 +28,7 @@
   "radioVoiceLine": "有无线电语音",
   "highestFloorShown": "显示的最高楼层",
   "chatOnly": "仅聊天",
-  "spotsFarApart": "{{p}} 分布在 {{count}} 个相距很远的位置",
+  "spotsFarApart_other": "{{p}} 分布在 {{count}} 个相距很远的位置",
   "done": "完成。",
   "lettersNumbersStartingLetter": "字母和数字（及 _），以字母开头，最多 31 个。",
   "lowestFloorShown": "显示的最低楼层",
@@ -109,5 +109,9 @@
   "historyUse": "{{others}} 统一用 {{keep}}",
   "toolPick": "选择",
   "toolPaint": "涂刷",
-  "toolErase": "擦除"
+  "toolErase": "擦除",
+  "count": {
+    "areas_other": "{{count}} 个区域",
+    "places_other": "{{count}} 个地点"
+  }
 }

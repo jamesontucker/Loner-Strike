@@ -13,7 +13,7 @@
   "areaNamedYourselfKept_few": " {{count}} области, которые ты назвал сам, сохранили свои названия.",
   "areaNamedYourselfKept_many": " {{count}} областей, которые ты назвал сам, сохранили свои названия.",
   "areaNamedYourselfKept_other": " {{count}} области, которые ты назвал сам, сохранили свои названия.",
-  "areasPlaces": "Областей: {{count}} · мест: {{count2}}{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Понятно чату ботов",
   "botsSayRadioAlt": "Боты говорят по рации",
   "botsSayNamesRadio": "Боты называют эти места по рации («враг замечен на Long»), а чат ботов и голосовые команды их понимают. В списке только карты с nav для ботов: «Доктор карт» может обучить ботов остальным.",
@@ -139,5 +139,15 @@
   "historyUse": "{{keep}} вместо {{others}}",
   "toolPick": "Выбор",
   "toolPaint": "Кисть",
-  "toolErase": "Ластик"
+  "toolErase": "Ластик",
+  "count": {
+    "areas_one": "{{count}} область",
+    "areas_few": "{{count}} области",
+    "areas_many": "{{count}} областей",
+    "areas_other": "{{count}} области",
+    "places_one": "{{count}} место",
+    "places_few": "{{count}} места",
+    "places_many": "{{count}} мест",
+    "places_other": "{{count}} места"
+  }
 }

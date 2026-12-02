@@ -575,12 +575,16 @@
     "andMore_one": "…und {{count}} weitere.",
     "andMore_other": "…und {{count}} weitere.",
     "cloudflareCache": "Cloudflare-Cache: {{status}}.",
-    "ready": "{{files}} Dateien ({{mb}} MB) bereit, {{copied}} gerade kopiert.",
-    "readyRemoved": "{{files}} Dateien ({{mb}} MB) bereit, {{copied}} gerade kopiert, {{removed}} nicht mehr auf dem Server.",
+    "ready_one": "{{count}} Datei ({{mb}} MB) bereit, {{copied}} gerade kopiert.",
+    "ready_other": "{{count}} Dateien ({{mb}} MB) bereit, {{copied}} gerade kopiert.",
+    "readyRemoved_one": "{{count}} Datei ({{mb}} MB) bereit, {{copied}} gerade kopiert, {{removed}} nicht mehr auf dem Server.",
+    "readyRemoved_other": "{{count}} Dateien ({{mb}} MB) bereit, {{copied}} gerade kopiert, {{removed}} nicht mehr auf dem Server.",
     "needsCzero_one": "Braucht Condition-Zero-Dateien: {{count}} Map ({{maps}}). Der Mirror hat nie Valves eigene Dateien, also sehen CS-1.6-Spieler dort fehlende Texturen.",
     "needsCzero_other": "Braucht Condition-Zero-Dateien: {{count}} Maps ({{maps}}). Der Mirror hat nie Valves eigene Dateien, also sehen CS-1.6-Spieler dort fehlende Texturen.",
-    "allMatch": "Alle {{files}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft).",
-    "allMatchExtra": "Alle {{files}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror)."
+    "allMatch_one": "Die {{count}} Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft).",
+    "allMatch_other": "Alle {{count}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft).",
+    "allMatchExtra_one": "Die {{count}} Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror).",
+    "allMatchExtra_other": "Alle {{count}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror)."
   },
   "wholeNumber": "{{what}}: eine ganze Zahl von {{min}} bis {{max}}.",
   "uptime": {

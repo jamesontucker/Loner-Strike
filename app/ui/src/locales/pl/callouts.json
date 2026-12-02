@@ -13,7 +13,7 @@
   "areaNamedYourselfKept_few": " Obszary nazwane przez ciebie ({{count}}) zachowały swoje nazwy.",
   "areaNamedYourselfKept_many": " Obszary nazwane przez ciebie ({{count}}) zachowały swoje nazwy.",
   "areaNamedYourselfKept_other": " Obszary nazwane przez ciebie ({{count}}) zachowały swoje nazwy.",
-  "areasPlaces": "Obszary: {{count}} · miejsca: {{count2}}{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Czat botów to zna",
   "botsSayRadioAlt": "Boty mówią to przez radio",
   "botsSayNamesRadio": "Boty mówią te nazwy przez radio („enemy spotted at Long”), a czat botów i komendy głosowe je rozumieją. Na liście są tylko mapy z navem dla botów: Doktor map może nauczyć boty pozostałych.",
@@ -37,7 +37,10 @@
   "radioVoiceLine": "ma kwestię w radiu",
   "highestFloorShown": "Najwyższe pokazane piętro",
   "chatOnly": "Tylko na czacie",
-  "spotsFarApart": "{{p}} jest w {{count}} odległych od siebie miejscach",
+  "spotsFarApart_one": "{{p}} jest w {{count}} odległym miejscu",
+  "spotsFarApart_few": "{{p}} jest w {{count}} odległych od siebie miejscach",
+  "spotsFarApart_many": "{{p}} jest w {{count}} odległych od siebie miejscach",
+  "spotsFarApart_other": "{{p}} jest w {{count}} odległych od siebie miejscach",
   "done": "Gotowe.",
   "lettersNumbersStartingLetter": "Litery i cyfry (oraz _), na początku litera, do 31 znaków.",
   "lowestFloorShown": "Najniższe pokazane piętro",
@@ -136,5 +139,15 @@
   "historyUse": "{{keep}} zamiast {{others}}",
   "toolPick": "Zaznacz",
   "toolPaint": "Maluj",
-  "toolErase": "Gumka"
+  "toolErase": "Gumka",
+  "count": {
+    "areas_one": "{{count}} obszar",
+    "areas_few": "{{count}} obszary",
+    "areas_many": "{{count}} obszarów",
+    "areas_other": "{{count}} obszaru",
+    "places_one": "{{count}} miejsce",
+    "places_few": "{{count}} miejsca",
+    "places_many": "{{count}} miejsc",
+    "places_other": "{{count}} miejsca"
+  }
 }

@@ -41,7 +41,8 @@
   "onNextMap": "{{name}} on. It changes the next time a map starts.",
   "onRestart": "{{name}} on. It changes after a map restart.",
   "openOnGamebanana": "Open on GameBanana",
-  "overLimit": "{{on}} tracks are on; the game uses a random {{limit}} of them each map.",
+  "overLimit_one": "{{count}} track is on; the game uses a random {{limit}} of them each map.",
+  "overLimit_other": "{{count}} tracks are on; the game uses a random {{limit}} of them each map.",
   "own": {
     "none": "None yet. Get some from GameBanana with the button above.",
     "note": "Sounds you got from GameBanana. They replace the game's own, and removing one puts them back.",

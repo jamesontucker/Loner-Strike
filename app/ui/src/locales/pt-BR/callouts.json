@@ -10,7 +10,7 @@
   "areaNamedYourselfKept_one": " {{count}} área que você mesmo nomeou manteve o nome dela.",
   "areaNamedYourselfKept_many": " {{count}} áreas que você mesmo nomeou mantiveram os nomes delas.",
   "areaNamedYourselfKept_other": " {{count}} áreas que você mesmo nomeou mantiveram os nomes delas.",
-  "areasPlaces": "{{count}} áreas · {{count2}} lugares{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "O chat dos bots conhece",
   "botsSayRadioAlt": "Os bots falam no rádio",
   "botsSayNamesRadio": "Os bots falam esses nomes no rádio (\"inimigo avistado no Long\"), e o chat dos bots e os comandos de voz os entendem. Só aparecem mapas com nav de bot: o Doutor de mapas pode ensinar os outros aos bots.",
@@ -34,7 +34,9 @@
   "radioVoiceLine": "tem fala no rádio",
   "highestFloorShown": "Andar mais alto mostrado",
   "chatOnly": "Só no chat",
-  "spotsFarApart": "{{p}} está em {{count}} pontos distantes entre si",
+  "spotsFarApart_one": "{{p}} está em {{count}} ponto distante",
+  "spotsFarApart_many": "{{p}} está em {{count}} pontos distantes entre si",
+  "spotsFarApart_other": "{{p}} está em {{count}} pontos distantes entre si",
   "done": "Pronto.",
   "lettersNumbersStartingLetter": "Letras e números (e _), começando com uma letra, até 31.",
   "lowestFloorShown": "Andar mais baixo mostrado",
@@ -127,5 +129,13 @@
   "historyUse": "usar {{keep}} para {{others}}",
   "toolPick": "Selecionar",
   "toolPaint": "Pintar",
-  "toolErase": "Apagar"
+  "toolErase": "Apagar",
+  "count": {
+    "areas_one": "{{count}} área",
+    "areas_many": "{{count}} áreas",
+    "areas_other": "{{count}} áreas",
+    "places_one": "{{count}} lugar",
+    "places_many": "{{count}} lugares",
+    "places_other": "{{count}} lugares"
+  }
 }

@@ -145,7 +145,7 @@
     "askOneOriginalGone": "{{name}}, Loner-Strike'ın varsayılanına döndürülsün mü? Loner-Strike'ın araçları oluşturmadan önce yoktu, o yüzden kaldırılır. Dosyanın şu anki hali geçmişinde saklanır, yani bunu geri alabilirsin.",
     "askOneOriginal": "{{name}}, Loner-Strike'ın varsayılanına döndürülsün mü? Bu, Loner-Strike'ın araçları ilk değiştirmeden önceki hali. Dosyanın şu anki hali geçmişinde saklanır, yani bunu geri alabilirsin.",
     "askOneShipped": "{{name}}, Loner-Strike'ın varsayılanına döndürülsün mü? Bu, Loner-Strike'ın onu dağıttığı hali. Dosyanın şu anki hali geçmişinde saklanır, yani bunu geri alabilirsin.",
-    "askMany": "Bu {{count}} dosya Loner-Strike'ın varsayılanlarına döndürülsün mü? {{names}}. Her birinin şu anki hali geçmişinde saklanır, yani bunu geri alabilirsin.",
+    "askMany_other": "Bu {{count}} dosya Loner-Strike'ın varsayılanlarına döndürülsün mü? {{names}}. Her birinin şu anki hali geçmişinde saklanır, yani bunu geri alabilirsin.",
     "restoreDefault": "Varsayılana dön",
     "restoreDefaults": "Varsayılanlara dön",
     "askAll": "Değişen {{count}} dosyanın hepsi Loner-Strike'ın varsayılanlarına döndürülsün mü? Burada listelenen her bot kişisi dosyası, ayar, plugin listesi, harita dosyası ve mod ayarı. Her birinin şu anki hali geçmişinde saklanır.",

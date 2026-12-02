@@ -132,7 +132,7 @@
     "cantReach": "Ulaşılamıyor",
     "notHosting": "Sunucu açık değil",
     "notRunning": "Çalışmıyor",
-    "players": "{{n}}/{{max}} oyuncu",
+    "players_other": "{{n}}/{{max}} oyuncu",
     "bots_other": "({{count}} bot)",
     "left": "{{time}} kaldı",
     "next": "sıradaki: {{map}}",

@@ -1,7 +1,7 @@
 {
   "allGood": "Her şey yolunda",
   "allPassed": "Hepsi geçti.",
-  "allTexturesFound": "{{total}} texture'ın hepsi bulundu",
+  "allTexturesFound_other": "{{count}} texture'ın hepsi bulundu",
   "all_other": "{{label}}: {{count}} tanenin hepsi var",
   "allWadFiles": "{{count}} WAD dosyasının hepsi var",
   "botKnowledgeCantRead": "Bot bilgisi okunamıyor",
@@ -78,7 +78,7 @@
   "noPlacesNamed": "Adı verilmiş bölge yok",
   "nothingNeedsLook": "Bakılması gereken bir şey yok.",
   "nothingFix": "Düzeltilecek bir şey yok.",
-  "areasBotsUseRadio": "{{areas}} alanın {{namedAreas}} tanesi. Botlar bunları telsizde ve sohbette kullanır.",
+  "areasBotsUseRadio_other": "{{count}} alanın {{namedAreas}} tanesi. Botlar bunları telsizde ve sohbette kullanır.",
   "checksPassed_other": "{{count}} kontrolün {{ok}} tanesi geçti",
   "notGameLooks": "{{label}}: {{count2}} tanenin {{count}} tanesi oyunun baktığı yerde değil",
   "wadFilesNotGame": "{{count2}} WAD dosyasının {{count}} tanesi oyunun baktığı yerde değil",

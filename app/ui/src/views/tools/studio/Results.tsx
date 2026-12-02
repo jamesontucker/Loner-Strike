@@ -110,7 +110,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           )}
           {r.cost && (
             <p className="st-muted">
-              {tr("studio:results.serverCost")}{" "}{r.cost.baseline && r.cost.mode ? tr("studio:results.framesASecondAndCpu", { fps: Math.round(r.cost.mode.fps), cpu: Math.round(r.cost.mode.cpu), baseFps: Math.round(r.cost.baseline.fps), baseCpu: Math.round(r.cost.baseline.cpu) }) : ""}
+              {tr("studio:results.serverCost")}{" "}{r.cost.baseline && r.cost.mode ? tr("studio:results.framesASecondAndCpu", { count: Math.round(r.cost.mode.fps), cpu: Math.round(r.cost.mode.cpu), baseFps: Math.round(r.cost.baseline.fps), baseCpu: Math.round(r.cost.baseline.cpu) }) : ""}
               {r.cost.nodeRunsPerSec ?? 0} {tr("studio:results.nodeRunsASecond")}
             </p>
           )}

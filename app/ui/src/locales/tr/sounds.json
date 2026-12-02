@@ -39,7 +39,7 @@
   "onNextMap": "{{name}} açık. Bir sonraki harita başlayınca değişir.",
   "onRestart": "{{name}} açık. Harita restart'ından sonra değişir.",
   "openOnGamebanana": "GameBanana'da aç",
-  "overLimit": "{{on}} parça açık; oyun her haritada bunlardan rastgele {{limit}} tanesini kullanır.",
+  "overLimit_other": "{{count}} parça açık; oyun her haritada bunlardan rastgele {{limit}} tanesini kullanır.",
   "own": {
     "none": "Henüz yok. Yukarıdaki düğmeyle GameBanana'dan al.",
     "note": "GameBanana'dan aldığın sesler. Oyunun kendi seslerinin yerine geçerler, birini kaldırınca eskileri geri gelir.",

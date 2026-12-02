@@ -108,7 +108,9 @@
   "editingNote": "Saglabāts režīmam {{mode}}: tiks izmantots nākamreiz, kad tas sāksies. Iestatījumi ar atzīmi „Visi režīmi” ir kopīgi visiem režīmiem un mainās uzreiz.",
   "settingsFor": "Iestatījumi režīmam",
   "playingNow": "{{mode}} (pašlaik spēlē)",
-  "filter": "Filtrēt {{count}} iestatījumus, piemēram, {{example}}",
+  "filter_zero": "Filtrēt {{count}} iestatījumus, piemēram, {{example}}",
+  "filter_one": "Filtrēt {{count}} iestatījumu, piemēram, {{example}}",
+  "filter_other": "Filtrēt {{count}} iestatījumus, piemēram, {{example}}",
   "filterLabel": "Filtrēt iestatījumus",
   "filterExamples": {
     "1": "„grūtība” vai „ieroči”",

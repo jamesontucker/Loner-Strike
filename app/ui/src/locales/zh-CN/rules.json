@@ -108,7 +108,7 @@
   "editingNote": "为 {{mode}} 保存：下次启动时使用。标有“所有模式”的设置所有模式共用，并且立即生效。",
   "settingsFor": "适用模式",
   "playingNow": "{{mode}}（正在玩）",
-  "filter": "在 {{count}} 个设置中筛选，比如{{example}}",
+  "filter_other": "在 {{count}} 个设置中筛选，比如{{example}}",
   "filterLabel": "筛选设置",
   "filterExamples": {
     "1": "“难度”或“武器”",

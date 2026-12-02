@@ -1,7 +1,7 @@
 {
   "allGood": "一切正常",
   "allPassed": "全部通过。",
-  "allTexturesFound": "全部 {{total}} 个纹理都找到了",
+  "allTexturesFound_other": "全部 {{count}} 个纹理都找到了",
   "all_other": "{{label}}：全部 {{count}} 个都在",
   "allWadFiles": "全部 {{count}} 个 WAD 文件都在",
   "botKnowledgeCantRead": "无法读取机器人地图知识",
@@ -78,7 +78,7 @@
   "noPlacesNamed": "没有命名地点",
   "nothingNeedsLook": "没有需要关注的。",
   "nothingFix": "没有要修复的。",
-  "areasBotsUseRadio": "{{areas}} 个区域中的 {{namedAreas}} 个。机器人会在无线电和聊天里用这些名字。",
+  "areasBotsUseRadio_other": "{{count}} 个区域中的 {{namedAreas}} 个。机器人会在无线电和聊天里用这些名字。",
   "checksPassed_other": "{{count}} 项检查中通过 {{ok}} 项",
   "notGameLooks": "{{label}}：{{count2}} 个中有 {{count}} 个不在游戏查找的位置",
   "wadFilesNotGame": "{{count2}} 个 WAD 文件中有 {{count}} 个不在游戏查找的位置",

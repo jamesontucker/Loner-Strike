@@ -108,7 +108,8 @@
   "editingNote": "Saved for {{mode}}: used the next time it starts. Ones marked \"Every mode\" are shared by all modes and change straight away.",
   "settingsFor": "Settings for",
   "playingNow": "{{mode}} (playing now)",
-  "filter": "Filter {{count}} settings, like {{example}}",
+  "filter_one": "Filter {{count}} setting, like {{example}}",
+  "filter_other": "Filter {{count}} settings, like {{example}}",
   "filterLabel": "Filter settings",
   "filterExamples": {
     "1": "\"difficulty\" or \"weapons\"",

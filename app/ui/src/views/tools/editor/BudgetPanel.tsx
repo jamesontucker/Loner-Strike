@@ -148,7 +148,7 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
         </span>
         <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${serverText(b, "name")}: ${Math.round(b.pct)}%`}>
           <span className="p5-bud-fill" style={{ width: `${Math.min(100, b.pct)}%` }} />
-          {b.reserve ? <span className="p5-bud-reserve" style={{ width: `${(b.reserve / b.max) * 100}%` }} title={tr("editor:budgetPanel.slotsTheCreatureGuardKeeps", { reserve: b.reserve })} /> : null}
+          {b.reserve ? <span className="p5-bud-reserve" style={{ width: `${(b.reserve / b.max) * 100}%` }} title={tr("editor:budgetPanel.slotsTheCreatureGuardKeeps", { count: b.reserve })} /> : null}
         </span>
         <span className="p5-bud-pct mono">{Math.round(b.pct)}%</span>
       </button>

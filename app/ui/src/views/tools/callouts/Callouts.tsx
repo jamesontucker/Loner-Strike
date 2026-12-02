@@ -311,7 +311,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </div>
           <div className="tools-status">
             {/* the pick count stays while the pointer is over the map (QA4-T2 L8) */}
-            <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ count: areas.length, count2: counts.length, picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
+            <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ areas: tx("count.areas", { count: areas.length }), places: tx("count.places", { count: counts.length }), picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
             <span className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</span>
             <span className="tools-hint">{TOOL_HINT()[tool]}</span>
           </div>

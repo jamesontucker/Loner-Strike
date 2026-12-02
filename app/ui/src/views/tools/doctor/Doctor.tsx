@@ -379,7 +379,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
 
   // ---- textures
   add(r.textures.missing.length === 0
-    ? { id: "tex", group: "textures", tone: "ok", title: tx("allTexturesFound", { total: r.textures.total }), detail: r.textures.embedded ? tx("builtMap", { embedded: r.textures.embedded }) : undefined }
+    ? { id: "tex", group: "textures", tone: "ok", title: tx("allTexturesFound", { count: r.textures.total }), detail: r.textures.embedded ? tx("builtMap", { embedded: r.textures.embedded }) : undefined }
     : {
         id: "tex-missing",
         group: "textures",
@@ -416,7 +416,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
     if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("navAnotherVersionMap"), detail: (r.nav.namedAreas ? tx("botsMayWalkWallsNamed") : tx("botsMayWalkWalls")) });
     else add({ id: "nav-ok", group: "nav", tone: "ok", title: tx("botsNav", { count: r.nav.areas ?? 0 }) });
     add(r.nav.places
-      ? { id: "places", group: "nav", tone: "ok", title: tx("named", { count: r.nav.places }), detail: tx("areasBotsUseRadio", { namedAreas: r.nav.namedAreas, areas: r.nav.areas }) }
+      ? { id: "places", group: "nav", tone: "ok", title: tx("named", { count: r.nav.places }), detail: tx("areasBotsUseRadio", { namedAreas: r.nav.namedAreas, count: r.nav.areas }) }
       : { id: "places", group: "nav", tone: "warn", title: tx("noPlacesNamed"), detail: tx("botsCantSayEnemy") });
     if (!r.lsv.exists) add({ id: "lsv", group: "nav", tone: "ok", title: tx("botKnowledgeMadeFirst"), detail: tx("botsWorkSightlinesCover") });
     else if (r.lsv.error) add({ id: "lsv", group: "nav", tone: "warn", title: tx("botKnowledgeCantRead"), detail: tx("botsMakeNewOne", { error: r.lsv.error }) });

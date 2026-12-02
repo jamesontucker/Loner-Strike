@@ -562,11 +562,11 @@
     "toFix_other": "有 {{count}} 个要修复：",
     "andMore_other": "…还有 {{count}} 个。",
     "cloudflareCache": "Cloudflare 缓存：{{status}}。",
-    "ready": "{{files}} 个文件（{{mb}} MB）已就绪，刚刚复制了 {{copied}} 个。",
-    "readyRemoved": "{{files}} 个文件（{{mb}} MB）已就绪，刚刚复制了 {{copied}} 个，有 {{removed}} 个已从服务器上消失。",
+    "ready_other": "{{count}} 个文件（{{mb}} MB）已就绪，刚刚复制了 {{copied}} 个。",
+    "readyRemoved_other": "{{count}} 个文件（{{mb}} MB）已就绪，刚刚复制了 {{copied}} 个，有 {{removed}} 个已从服务器上消失。",
     "needsCzero_other": "需要 Condition Zero 的文件：{{count}} 张地图（{{maps}}）。镜像从不放 Valve 自己的文件，所以 CS 1.6 玩家在这些地图上会看到材质缺失。",
-    "allMatch": "全部 {{files}} 个文件都和服务器一致，下载方式也符合游戏要求（已检查 {{checked}} 个）。",
-    "allMatchExtra": "全部 {{files}} 个文件都和服务器一致，下载方式也符合游戏要求（已检查 {{checked}} 个，镜像上多出 {{extra}} 个）。"
+    "allMatch_other": "全部 {{count}} 个文件都和服务器一致，下载方式也符合游戏要求（已检查 {{checked}} 个）。",
+    "allMatchExtra_other": "全部 {{count}} 个文件都和服务器一致，下载方式也符合游戏要求（已检查 {{checked}} 个，镜像上多出 {{extra}} 个）。"
   },
   "wholeNumber": "{{what}}：{{min}} 到 {{max}} 之间的整数。",
   "uptime": {

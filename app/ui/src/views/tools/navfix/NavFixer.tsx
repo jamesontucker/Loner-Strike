@@ -862,7 +862,7 @@ function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; 
           />
           <p className="small-note muted navfix-row">
             {!st.rebuild.can && st.rebuild.why ? st.rebuild.why : tx("takes", { about: st.rebuild.about })}
-            <Info text={tx("hiddenServerComputerLoads", { about: st.rebuild.about, areasCount: st.nav.areas.length })} />
+            <Info text={tx("hiddenServerComputerLoads", { about: st.rebuild.about, count: st.nav.areas.length })} />
           </p>
         </>
       )}

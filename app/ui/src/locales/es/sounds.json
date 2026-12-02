@@ -43,7 +43,9 @@
   "onNextMap": "{{name}} activado. Cambia la próxima vez que empiece un mapa.",
   "onRestart": "{{name}} activado. Cambia al reiniciar el mapa.",
   "openOnGamebanana": "Abrir en GameBanana",
-  "overLimit": "Hay {{on}} temas activados; el juego usa {{limit}} al azar en cada mapa.",
+  "overLimit_one": "Hay {{count}} tema activado; el juego usa {{limit}} al azar en cada mapa.",
+  "overLimit_many": "Hay {{count}} temas activados; el juego usa {{limit}} al azar en cada mapa.",
+  "overLimit_other": "Hay {{count}} temas activados; el juego usa {{limit}} al azar en cada mapa.",
   "own": {
     "none": "Ninguno todavía. Consigue algunos de GameBanana con el botón de arriba.",
     "note": "Sonidos que conseguiste en GameBanana. Reemplazan los del juego, y al quitar uno vuelven los originales.",

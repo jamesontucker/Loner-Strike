@@ -179,7 +179,7 @@
     "savedItsUsedFromThe": "Kaydedildi. Sonraki haritadan itibaren kullanılır.",
     "fastDownloadsAreOff": "Hızlı indirme kapalı",
     "savingTheFastDownloadAddress": "Hızlı indirme adresi kaydediliyor…",
-    "copiedFilesMbUploadThat": "{{files}} dosya kopyalandı ({{mb}} MB). O klasörün içeriğini web sunucuna yükle.",
+    "copiedFilesMbUploadThat_other": "{{count}} dosya kopyalandı ({{mb}} MB). O klasörün içeriğini web sunucuna yükle.",
     "theresNoCustomContentTo": "Kopyalanacak özel içerik yok: buradaki her şey oyunla birlikte geliyor.",
     "copyingFilesForYourWeb": "Web sunucun için dosyalar kopyalanıyor…",
     "fastDownloads": "Hızlı indirme",

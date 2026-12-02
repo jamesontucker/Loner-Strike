@@ -66,7 +66,7 @@
   },
   "originalUpdated": "Orijinali güncellendi",
   "otherGameMaps": "{{game}} haritaları",
-  "packOf": "({{count}} haritalık paket)",
+  "packOf_other": "({{count}} haritalık paket)",
   "pickBelow": "Aşağıdan haritaları seç, sonra başlat.",
   "picked_other": "{{count}} harita seçildi.",
   "randomMap": "Rastgele harita",

@@ -45,7 +45,10 @@
   "onNextMap": "{{name}}: wł. Zmieni się przy starcie następnej mapy.",
   "onRestart": "{{name}}: wł. Zmieni się po restarcie mapy.",
   "openOnGamebanana": "Otwórz na GameBanana",
-  "overLimit": "Włączone utwory: {{on}}; gra losuje z nich {{limit}} na każdą mapę.",
+  "overLimit_one": "Włączony jest {{count}} utwór; gra losuje z nich {{limit}} na każdą mapę.",
+  "overLimit_few": "Włączone są {{count}} utwory; gra losuje z nich {{limit}} na każdą mapę.",
+  "overLimit_many": "Włączonych jest {{count}} utworów; gra losuje z nich {{limit}} na każdą mapę.",
+  "overLimit_other": "Włączone utwory: {{count}}; gra losuje z nich {{limit}} na każdą mapę.",
   "own": {
     "none": "Jeszcze nic. Pobierz coś z GameBanana przyciskiem powyżej.",
     "note": "Dźwięki pobrane z GameBanana. Zastępują dźwięki gry, a usunięcie przywraca oryginalne.",

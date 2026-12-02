@@ -145,7 +145,7 @@
     "askOneOriginalGone": "把 {{name}} 恢复为 Loner-Strike 的默认？在 Loner-Strike 的工具生成它之前它并不存在，所以会被移除。它现在的样子会保存在历史里，可以撤销。",
     "askOneOriginal": "把 {{name}} 恢复为 Loner-Strike 的默认？也就是 Loner-Strike 的工具第一次改动它之前的样子。它现在的样子会保存在历史里，可以撤销。",
     "askOneShipped": "把 {{name}} 恢复为 Loner-Strike 的默认？也就是 Loner-Strike 发布时的样子。它现在的样子会保存在历史里，可以撤销。",
-    "askMany": "把这 {{count}} 个文件恢复为 Loner-Strike 的默认？{{names}}。每个文件现在的样子都会保存在历史里，可以撤销。",
+    "askMany_other": "把这 {{count}} 个文件恢复为 Loner-Strike 的默认？{{names}}。每个文件现在的样子都会保存在历史里，可以撤销。",
     "restoreDefault": "恢复默认",
     "restoreDefaults": "全部恢复默认",
     "askAll": "把全部 {{count}} 个改动过的文件恢复为 Loner-Strike 的默认？包括这里列出的每个机器人玩家文件、设置、插件列表、地图文件和模式设置。每个文件现在的样子都会保存在历史里。",

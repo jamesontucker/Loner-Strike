@@ -39,7 +39,7 @@
   "onNextMap": "{{name}} 已开启，下次地图开始时生效。",
   "onRestart": "{{name}} 已开启，重启地图后生效。",
   "openOnGamebanana": "在 GameBanana 上打开",
-  "overLimit": "开启了 {{on}} 首曲目；每张地图游戏会从中随机用 {{limit}} 首。",
+  "overLimit_other": "开启了 {{count}} 首曲目；每张地图游戏会从中随机用 {{limit}} 首。",
   "own": {
     "none": "还没有。用上面的按钮从 GameBanana 获取一些。",
     "note": "你从 GameBanana 获取的声音。它们会替换游戏自带的声音，移除后会恢复。",

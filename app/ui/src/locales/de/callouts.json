@@ -7,7 +7,7 @@
   "areaWithoutName_other": "{{unnamed}} Areas ohne Namen",
   "areaNamedYourselfKept_one": " {{count}} Area, die du selbst benannt hast, hat ihren Namen behalten.",
   "areaNamedYourselfKept_other": " {{count}} Areas, die du selbst benannt hast, haben ihre Namen behalten.",
-  "areasPlaces": "{{count}} Areas · {{count2}} Orte{{picked}}",
+  "areasPlaces": "{{areas}} · {{places}}{{picked}}",
   "botChatKnows": "Bot-Chat kennt ihn",
   "botsSayRadioAlt": "Bots sagen ihn im Funk",
   "botsSayNamesRadio": "Bots sagen diese Namen im Funk („enemy spotted at Long“), und Bot-Chat und Sprachbefehle verstehen sie. Nur Maps mit Bot-Nav stehen in der Liste: Der Map-Doktor kann Bots die anderen beibringen.",
@@ -31,7 +31,8 @@
   "radioVoiceLine": "hat eine Funk-Sprachzeile",
   "highestFloorShown": "Höchstes gezeigtes Stockwerk",
   "chatOnly": "Nur im Chat",
-  "spotsFarApart": "{{p}} liegt an {{count}} weit auseinanderliegenden Stellen",
+  "spotsFarApart_one": "{{p}} liegt an {{count}} weit entfernten Stelle",
+  "spotsFarApart_other": "{{p}} liegt an {{count}} weit auseinanderliegenden Stellen",
   "done": "Fertig.",
   "lettersNumbersStartingLetter": "Buchstaben und Zahlen (und _), mit einem Buchstaben am Anfang, höchstens 31.",
   "lowestFloorShown": "Niedrigstes gezeigtes Stockwerk",
@@ -118,5 +119,11 @@
   "historyUse": "{{keep}} für {{others}} verwenden",
   "toolPick": "Auswählen",
   "toolPaint": "Malen",
-  "toolErase": "Radieren"
+  "toolErase": "Radieren",
+  "count": {
+    "areas_one": "{{count}} Area",
+    "areas_other": "{{count}} Areas",
+    "places_one": "{{count}} Ort",
+    "places_other": "{{count}} Orte"
+  }
 }

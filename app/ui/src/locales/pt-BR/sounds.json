@@ -43,7 +43,9 @@
   "onNextMap": "{{name}} ligado. Muda na próxima vez que um mapa começar.",
   "onRestart": "{{name}} ligado. Muda depois de reiniciar o mapa.",
   "openOnGamebanana": "Abrir no GameBanana",
-  "overLimit": "{{on}} faixas estão ligadas; o jogo usa {{limit}} delas aleatórias a cada mapa.",
+  "overLimit_one": "{{count}} faixa está ligada; o jogo usa {{limit}} delas aleatórias a cada mapa.",
+  "overLimit_many": "{{count}} faixas estão ligadas; o jogo usa {{limit}} delas aleatórias a cada mapa.",
+  "overLimit_other": "{{count}} faixas estão ligadas; o jogo usa {{limit}} delas aleatórias a cada mapa.",
   "own": {
     "none": "Nenhum ainda. Baixe alguns do GameBanana com o botão acima.",
     "note": "Sons que você baixou do GameBanana. Eles substituem os do jogo, e remover um devolve os originais.",

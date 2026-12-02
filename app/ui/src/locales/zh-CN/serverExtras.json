@@ -179,7 +179,7 @@
     "savedItsUsedFromThe": "已保存，从下一张地图开始使用。",
     "fastDownloadsAreOff": "快速下载已关闭",
     "savingTheFastDownloadAddress": "正在保存快速下载地址…",
-    "copiedFilesMbUploadThat": "已复制 {{files}} 个文件（{{mb}} MB）。把那个文件夹里的内容上传到你的网页服务器。",
+    "copiedFilesMbUploadThat_other": "已复制 {{count}} 个文件（{{mb}} MB）。把那个文件夹里的内容上传到你的网页服务器。",
     "theresNoCustomContentTo": "没有要复制的自定义内容：这里的一切都是游戏自带的。",
     "copyingFilesForYourWeb": "正在为你的网页服务器复制文件…",
     "fastDownloads": "快速下载",

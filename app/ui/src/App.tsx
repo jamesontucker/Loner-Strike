@@ -949,7 +949,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
           <div className="strip-meta">
             {mode} ·{" "}
             <button type="button" className="strip-link" title={t("section.players")} onClick={() => openPage("players")}>
-              {t("strip.players", { n: st.humans + st.bots, max: st.maxplayers })}
+              {t("strip.players", { n: st.humans + st.bots, max: st.maxplayers, count: st.maxplayers })}
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}

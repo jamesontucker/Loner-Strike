@@ -108,7 +108,10 @@
   "editingNote": "Zapisane dla trybu {{mode}}: użyte przy jego następnym starcie. Te oznaczone „Każdy tryb” są wspólne dla wszystkich trybów i zmieniają się od razu.",
   "settingsFor": "Ustawienia dla",
   "playingNow": "{{mode}} (teraz grany)",
-  "filter": "Filtruj ustawienia ({{count}}), np. {{example}}",
+  "filter_one": "Filtruj {{count}} ustawienie, np. {{example}}",
+  "filter_few": "Filtruj {{count}} ustawienia, np. {{example}}",
+  "filter_many": "Filtruj {{count}} ustawień, np. {{example}}",
+  "filter_other": "Filtruj ustawienia ({{count}}), np. {{example}}",
   "filterLabel": "Filtruj ustawienia",
   "filterExamples": {
     "1": "„poziom” albo „bronie”",
