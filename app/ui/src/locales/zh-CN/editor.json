@@ -2017,7 +2017,19 @@
     "queued": "当前：{{now}}，接下来：{{next}}",
     "exported": "已导出 {{file}}。可以在任何 GoldSrc 地图编译器中打开。",
     "theMap": ".map 文件",
-    "opening": "正在打开"
+    "task": {
+      "new": "新建地图",
+      "open": "打开",
+      "import": "导入",
+      "save": "保存",
+      "export": "导出",
+      "recover": "恢复"
+    },
+    "saved": "已保存 {{file}}",
+    "savedNoName": "已保存",
+    "imported": "已导入。{{notes}}",
+    "undid": "已撤销：{{what}}",
+    "redid": "已重做：{{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "无法读取地图的形状。",

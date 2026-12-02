@@ -2127,7 +2127,19 @@
     "queued": "Vispirms: {{now}}. Tūlīt pēc tam: {{next}}.",
     "exported": "Eksportēts: {{file}}. Atver to jebkurā GoldSrc karšu kompilatorā.",
     "theMap": ".map fails",
-    "opening": "Atver to"
+    "task": {
+      "new": "Jaunas kartes sākšana",
+      "open": "Atvēršana",
+      "import": "Importēšana",
+      "save": "Saglabāšana",
+      "export": "Eksportēšana",
+      "recover": "Atgūšana"
+    },
+    "saved": "Saglabāts: {{file}}",
+    "savedNoName": "Saglabāts",
+    "imported": "Importēts. {{notes}}",
+    "undid": "Atsaukts: {{what}}",
+    "redid": "Atkārtots: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "Neizdevās nolasīt kartes formas.",

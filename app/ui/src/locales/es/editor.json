@@ -2124,10 +2124,22 @@
       "export": "Exportando…",
       "recover": "Recuperando…"
     },
-    "queued": "Primero {{now}}. {{next}} justo después.",
+    "queued": "Primero: {{now}}. Justo después: {{next}}.",
     "exported": "Se exportó {{file}}. Ábrelo en cualquier compilador de mapas GoldSrc.",
     "theMap": "el .map",
-    "opening": "Abriéndolo"
+    "task": {
+      "new": "Crear un mapa nuevo",
+      "open": "Abrir",
+      "import": "Importar",
+      "save": "Guardar",
+      "export": "Exportar",
+      "recover": "Recuperar"
+    },
+    "saved": "Guardado: {{file}}",
+    "savedNoName": "Guardado",
+    "imported": "Importado. {{notes}}",
+    "undid": "Deshecho: {{what}}",
+    "redid": "Rehecho: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "No se pudieron leer las formas del mapa.",

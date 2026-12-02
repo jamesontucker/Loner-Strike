@@ -2072,7 +2072,19 @@
     "queued": "Zuerst {{now}}, gleich danach {{next}}.",
     "exported": "{{file}} exportiert. Öffne sie in einem beliebigen GoldSrc-Map-Compiler.",
     "theMap": "die .map",
-    "opening": "Öffnen"
+    "task": {
+      "new": "Neue Map anlegen",
+      "open": "Öffnen",
+      "import": "Importieren",
+      "save": "Speichern",
+      "export": "Exportieren",
+      "recover": "Wiederherstellen"
+    },
+    "saved": "{{file}} gespeichert",
+    "savedNoName": "Gespeichert",
+    "imported": "Importiert. {{notes}}",
+    "undid": "Rückgängig: {{what}}",
+    "redid": "Wiederholt: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "Konnte die Formen der Map nicht lesen.",

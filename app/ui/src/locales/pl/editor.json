@@ -2179,10 +2179,22 @@
       "export": "Eksportowanie…",
       "recover": "Odzyskiwanie…"
     },
-    "queued": "Najpierw: {{now}} Zaraz potem: {{next}}",
+    "queued": "Najpierw: {{now}}. Zaraz potem: {{next}}.",
     "exported": "Wyeksportowano {{file}}. Otwórz go w dowolnym kompilatorze map GoldSrc.",
     "theMap": "plik .map",
-    "opening": "Otwieranie"
+    "task": {
+      "new": "Tworzenie nowej mapy",
+      "open": "Otwieranie",
+      "import": "Importowanie",
+      "save": "Zapisywanie",
+      "export": "Eksportowanie",
+      "recover": "Odzyskiwanie"
+    },
+    "saved": "Zapisano: {{file}}",
+    "savedNoName": "Zapisano",
+    "imported": "Zaimportowano. {{notes}}",
+    "undid": "Cofnięto: {{what}}",
+    "redid": "Ponowiono: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "Nie udało się odczytać kształtów mapy.",

@@ -2017,7 +2017,19 @@
     "queued": "Önce: {{now}}. Hemen ardından: {{next}}.",
     "exported": "{{file}} dışa aktarıldı. Herhangi bir GoldSrc harita derleyicisinde aç.",
     "theMap": ".map dosyası",
-    "opening": "Açılıyor"
+    "task": {
+      "new": "Yeni harita başlatma",
+      "open": "Açma",
+      "import": "İçe aktarma",
+      "save": "Kaydetme",
+      "export": "Dışa aktarma",
+      "recover": "Kurtarma"
+    },
+    "saved": "{{file}} kaydedildi",
+    "savedNoName": "Kaydedildi",
+    "imported": "İçe aktarıldı. {{notes}}",
+    "undid": "Geri alındı: {{what}}",
+    "redid": "Yinelendi: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "Haritanın şekilleri okunamadı.",

@@ -2127,7 +2127,19 @@
     "queued": "{{now}} primeiro. {{next}} logo depois.",
     "exported": "{{file}} exportado. Abra em qualquer compilador de mapas GoldSrc.",
     "theMap": "o .map",
-    "opening": "Abrindo"
+    "task": {
+      "new": "Criar um mapa novo",
+      "open": "Abrir",
+      "import": "Importar",
+      "save": "Salvar",
+      "export": "Exportar",
+      "recover": "Recuperar"
+    },
+    "saved": "Salvo: {{file}}",
+    "savedNoName": "Salvo",
+    "imported": "Importado. {{notes}}",
+    "undid": "Desfeito: {{what}}",
+    "redid": "Refeito: {{what}}"
   },
   "editorApi": {
     "shapesUnreadable": "Não foi possível ler as formas do mapa.",
