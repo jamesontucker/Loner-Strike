@@ -340,3 +340,51 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | mode kit / component / marker | kit de modo / componente / marcador | |
 | mouse, right-drag, scroll | mouse, arrastre derecho, rueda | |
 | on / off in menu toggles | sí / no | "Snap to grid on / off" = Ajuste a la cuadrícula sí / no |
+
+## Tools (tools, toolsCommon, panels, viewer namespaces)
+
+| English | es | Notes |
+|---|---|---|
+| Map editor / Map doctor / Map simulator / Map viewer | Editor de mapas / Doctor de mapas / Simulador de mapas / Visor de mapas | tool names |
+| Nav fixer / Radar maker / Spray maker | Reparador de nav / Creador de radar / Creador de sprays | tool names |
+| Callouts (tool) | Calls | "Has callouts" = Tiene calls |
+| Crosshair & config / Bot people | Mira y config / Personas de los bots | tool names |
+| Textures & models / Replay / Demos / Community | Texturas y modelos / Replay / Demos / Comunidad | |
+| Game Mode Studio, Creature Studio, Plugin Studio | kept | "studios" lowercase in running text |
+| recording (Replay) | grabación | |
+| bot thoughts / trace | pensamientos de los bots / traza | |
+| History & restore / version | Historial y restauración / versión | "Loner-Strike's default" = lo predeterminado de Loner-Strike |
+| focus mode | modo enfoque | Focus = Enfoque |
+| spot / Go to / link | punto / Ir a / enlace | |
+| bookmark (camera / canvas view) | marcador | |
+| frame (sprite) / frame (camera, verb) | cuadro / encuadrar | |
+| hint kinds | Punto de campeo, Punto de sniper, Punto de defensa, Botón, Salto, Agacharse, Zona a evitar, Ruta preferida | "hints" kept |
+| layers / heat map / hiding spot / cover | capas / mapa de calor / escondite / cobertura | |
+| island / one-way link (nav) | isla, aislada / conexión de un solo sentido | |
+| Orbit / Fly / Top-down (camera) | Órbita / Volar / Desde arriba | |
+| units (game units) | unidades | |
+| click / right-drag / scroll (in key cells) | clic / arrastre derecho / rueda | |
+
+## Game Mode Studio (studio namespace)
+
+| English | es | Notes |
+|---|---|---|
+| node / pin / wire / flow | nodo / pin (pines) / cable / flujo | |
+| canvas | lienzo | |
+| Event Graph / event graph | Event Graph (the named graph) / grafo de eventos | |
+| Function / Pure Function / Macro | Función / Función pura / Macro | capitalized as Blueprint names |
+| Custom Event | Evento personalizado | node names (Custom Event, Call, Get, Set) stay English |
+| variable / local variable / struct / enum / array / map (collection) | variable / variable local / struct / enum / array / map | "Map de {{key}} a {{type}}" keeps "map" apart from game maps |
+| data table / Timeline / track / key (keyframe) | tabla de datos / Timeline / pista / clave | |
+| snippet / library / My library / Starter library | snippet / biblioteca / Mi biblioteca / Biblioteca inicial | |
+| My mode (panel) / Details | Mi modo / Detalles | |
+| reroute point / comment | punto de desvío / comentario | |
+| breakpoint / debugger | breakpoint / depurador | |
+| Quick check / Full check | Revisión rápida / Revisión completa | |
+| Compile / Test run / Playtest / Install | Compilar / Ensayo / Probar (noun: prueba) / Instalar | |
+| Make it mine | Hacerlo mío | |
+| map marker / map kit / map advice | marcador de mapa / kit de mapas / consejos de mapa | |
+| game setting / mode setting | opción / opción del modo | "Game settings" (inspector) = Opciones del modo |
+| Promote to Variable / Collapse to Function | Promover a variable / Contraer en Función | |
+| Context Sensitive | Sensible al contexto | |
+| map makers | mapeadores | |
