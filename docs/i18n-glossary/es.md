@@ -311,3 +311,32 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | status page | página de estado | |
 | run (a command/program) | ejecutar | servers/programs "corren" |
 | crashed (compiler) | crasheó | |
+
+## Map editor (editor namespace)
+
+| English | es | Notes |
+|---|---|---|
+| pick / what's picked | seleccionar / la selección | "Pick something first" = Primero selecciona algo |
+| point entity / brush entity | entidad puntual / entidad de brush | "world brushes" = brushes del mundo |
+| key / value (entity) | clave / valor | keyboard key = tecla; "key set" = juego de teclas |
+| set off / sets off / set off by | activar / Activa / Activada por | "what triggers what" = qué activa qué |
+| compile / playtest / publish | Compilar / Probar / Publicar | noun: compilación, prueba |
+| leak / leak line / pointfile | leak / línea del leak / pointfile | "the map leaks" = el mapa tiene un leak |
+| Budget (engine limits panel) | Límites | precache kept |
+| Checks (panel) | Revisiones | levels: Problema / Advertencia / Nota |
+| Inspect / Outline / History (panels) | Inspector / Esquema / Historial | |
+| Content browser / drawer | Explorador de contenido / Cajón de contenido | "Mine" = Míos |
+| cordon / seal | Cordon / sellado | sky / black seal = sellado de cielo / negro |
+| frame (camera) | encuadrar | |
+| pane / dock / float | vista / acoplar / flotar | |
+| view names Top / Front / Side | Superior / Frontal / Lateral | |
+| tools Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Seleccionar, Mover, Rotar, Escalar, Vértice, Caja, Corte, Entidad, Textura, Medir, Hint | |
+| hollow / carve / merge / tie to entity / move to world | Vaciar / Tallar / Unir / Vincular a entidad / Pasar al mundo | |
+| flip / turn / snap | espejar / girar / ajustar (a la cuadrícula) | snap on/off = Con ajuste / Sin ajuste |
+| texture lock / scale lock | bloqueo de textura / bloqueo de escala | |
+| shift / scale / fit / justify (texture) | desplazar / escala / ajustar / justificar | across / down = horizontal / vertical |
+| roll / pitch / yaw | roll / pitch / yaw | kept, as in 3D tools |
+| wireframe / textured / flat | alambre / texturizado / plano | |
+| mode kit / component / marker | kit de modo / componente / marcador | |
+| mouse, right-drag, scroll | mouse, arrastre derecho, rueda | |
+| on / off in menu toggles | sí / no | "Snap to grid on / off" = Ajuste a la cuadrícula sí / no |
