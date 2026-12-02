@@ -105,7 +105,7 @@ stock ls_lang(out[], len, id, const key[], any:...)
  * Latvian's ā č ē, 3 in Chinese, Japanese or Korean: a line that fits in English can be cut
  * short in those. This splits at a space (or between letters, never inside one), at most
  * 180 bytes with the prefix. Use a text buffer big enough for the whole line (384+). */
-stock ls_chat(id, const prefix[], const text[], color = print_team_default)
+stock ls_chat_split(id, const prefix[], const text[], color = print_team_default)
 {
 	new n = strlen(text), start = 0
 	new room = 180 - strlen(prefix) - 8
@@ -144,7 +144,7 @@ stock ls_chat(id, const prefix[], const text[], color = print_team_default)
 }
 
 /* A dictionary line in chat, each player in their own language, with a green [tag] (also a
- * key; "" for none), split like ls_chat. id 0: every person (bots skipped).
+ * key; "" for none), split like ls_chat_split. id 0: every person (bots skipped).
  *   ls_tell(id, print_team_red, "GC_TAG", "GC_MUTED_FOR", left)
  * Values are formatted the same for everyone: a value that needs translating too goes
  * in its own key (a sentence per case), or the caller loops over players itself. */
@@ -162,6 +162,6 @@ stock ls_tell(id, color, const tagkey[], const key[], any:...)
 		tag[0] = 0
 		if (tagkey[0] && !ls_lookup(tag, charsmax(tag), tagkey, p))
 			copy(tag, charsmax(tag), tagkey)
-		ls_chat(p, tag, text, color)
+		ls_chat_split(p, tag, text, color)
 	}
 }

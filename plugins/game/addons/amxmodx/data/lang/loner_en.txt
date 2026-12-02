@@ -617,3 +617,51 @@ GMS_GM_AUTORESPAWN = Respawn me instantly
 GMS_GM_AUTORESPAWN_V = Off|On
 GMS_GM_INFMONEY = Unlimited money
 GMS_GM_INFMONEY_V = Off|On
+
+; gm_community.sma (GC_): mutes, the word filter, /report
+GC_TAG = Server
+GC_TALK_AGAIN = You can talk again.
+GC_MUTED_CHAT = You're muted from chat.
+GC_MUTED_VOICE = You're muted from voice chat.
+GC_MUTED_BOTH = You're muted from chat and voice.
+GC_MUTED_CHAT_MIN = You're muted from chat for ^3one more minute^1.
+GC_MUTED_VOICE_MIN = You're muted from voice chat for ^3one more minute^1.
+GC_MUTED_BOTH_MIN = You're muted from chat and voice for ^3one more minute^1.
+GC_MUTED_CHAT_MINS = You're muted from chat for ^3%d more minutes^1.
+GC_MUTED_VOICE_MINS = You're muted from voice chat for ^3%d more minutes^1.
+GC_MUTED_BOTH_MINS = You're muted from chat and voice for ^3%d more minutes^1.
+GC_MUTE_OVER = Your mute ran out. You can talk again.
+GC_FILTERED = Your message wasn't sent: it had a word this server doesn't allow.
+GC_REPORTS_OFF = Reports are off on this server.
+GC_REPORT_HOW = Say ^3/report <name> <what happened>^1, like /report Bob wallhacking.
+GC_REPORT_WAIT = You can send one report a minute. Try again shortly.
+GC_REPORT_NOBODY = Nobody here is called ^3%s^1.
+GC_REPORT_MANY = More than one player matches ^3%s^1. Type more of the name.
+GC_REPORT_BOT = That's a bot. Bots can't be reported.
+GC_REPORT_SENT = Thanks. Your report about ^3%s^1 was sent to the server's admins.
+GC_REPORT_TAG = Report
+GC_REPORT_ADMIN = %s reported ^3%s^1: %s
+
+; gm_deathmatch.sma (DM_): the gun menus (gun names stay as they are)
+DM_TAG = Deathmatch
+DM_MENU_ON_RESPAWN = The gun menu opens when you respawn.
+DM_CHOOSE_GUN = \yChoose your gun
+DM_SAME_AS_LAST = Same as last time \d(%s + %s)
+DM_SAME_EVERY_TIME = Same every time \d(say /guns to change)
+DM_MENU_PREV = Previous page
+DM_MENU_NEXT = Next page
+DM_MENU_CLOSE = Close
+DM_CHOOSE_PISTOL = \yChoose your pistol
+
+; gm_race.sma (RC_). RC_PLACE: how a place is written, "%d." or the like; "-" keeps English 1st, 2nd, 3rd
+RC_TAG = Race
+RC_LAP_OF = Lap %d of %d
+RC_FINISHED = %s finished %s (%s)
+RC_PLACE = -
+RC_WINS = %s wins the race!
+RC_HUD_LAPS = Lap %d/%d  Checkpoint %d/%d^nPlace %d of %d
+RC_HUD = Checkpoint %d/%d^nPlace %d of %d
+RC_HUD_FINISHED = Finished %s  %s
+RC_NO_COURSE = No course on this map yet.
+RC_STAND_DONE = %d. %s - finished (%s)
+RC_STAND = %d. %s - lap %d, checkpoint %d/%d

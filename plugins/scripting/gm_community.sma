@@ -33,6 +33,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
 #include <fakemeta>
@@ -133,6 +134,7 @@ public native_filter(const name[], index, trap)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pFilter    = register_cvar("gm_filter", "1")
 	g_pChatlog   = register_cvar("gm_chatlog", "1")
@@ -355,29 +357,28 @@ apply_gag(id, bool:tell)
 		if (g_Muted[id])
 			tell_muted(id)
 		else if (was)
-			client_print_color(id, print_team_default, "%s You can talk again.", TAG)
+			ls_tell(id, print_team_default, "GC_TAG", "GC_TALK_AGAIN")
 	}
 }
 
 tell_muted(id)
 {
-	new what[24]
+	// GC_MUTED_CHAT, GC_MUTED_VOICE, GC_MUTED_BOTH (+ _MIN one more minute, _MINS %d more)
+	new key[24]
 	switch (g_Muted[id] & (GAG_CHAT | GAG_VOICE))
 	{
-		case GAG_CHAT: copy(what, charsmax(what), "from chat")
-		case GAG_VOICE: copy(what, charsmax(what), "from voice chat")
-		default: copy(what, charsmax(what), "from chat and voice")
+		case GAG_CHAT: copy(key, charsmax(key), "GC_MUTED_CHAT")
+		case GAG_VOICE: copy(key, charsmax(key), "GC_MUTED_VOICE")
+		default: copy(key, charsmax(key), "GC_MUTED_BOTH")
 	}
 	if (g_MutedUntil[id])
 	{
 		new left = max(1, (g_MutedUntil[id] - get_systime() + 59) / 60)
-		if (left == 1)
-			client_print_color(id, print_team_red, "%s You're muted %s for ^3one more minute^1.", TAG, what)
-		else
-			client_print_color(id, print_team_red, "%s You're muted %s for ^3%d more minutes^1.", TAG, what, left)
+		add(key, charsmax(key), left == 1 ? "_MIN" : "_MINS")
+		ls_tell(id, print_team_red, "GC_TAG", key, left)
 	}
 	else
-		client_print_color(id, print_team_red, "%s You're muted %s.", TAG, what)
+		ls_tell(id, print_team_red, "GC_TAG", key)
 }
 
 load_gags(bool:tell = false)
@@ -448,7 +449,7 @@ public task_expire()
 			g_MutedUntil[id] = 0
 			g_LocalMute[id] = false
 			if (is_user_connected(id))
-				client_print_color(id, print_team_default, "%s Your mute ran out. You can talk again.", TAG)
+				ls_tell(id, print_team_default, "GC_TAG", "GC_MUTE_OVER")
 		}
 	}
 }
@@ -696,7 +697,7 @@ on_say(id, bool:team)
 		if (get_pcvar_num(g_pFilter) == 2)
 		{
 			copy(status, charsmax(status), "blocked")
-			client_print_color(id, print_team_red, "%s Your message wasn't sent: it had a word this server doesn't allow.", TAG)
+			ls_tell(id, print_team_red, "GC_TAG", "GC_FILTERED")
 		}
 		else
 			copy(status, charsmax(status), "filtered")
@@ -776,7 +777,7 @@ cmd_report(id, const args[])
 {
 	if (!get_pcvar_num(g_pReport))
 	{
-		client_print_color(id, print_team_default, "%s Reports are off on this server.", TAG)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORTS_OFF")
 		return
 	}
 	new who[32], reason[128], rest[160]
@@ -785,13 +786,13 @@ cmd_report(id, const args[])
 	strtok2(rest, who, charsmax(who), reason, charsmax(reason), ' ', TRIM_FULL)
 	if (!who[0])
 	{
-		client_print_color(id, print_team_default, "%s Say ^3/report <name> <what happened>^1, like /report Bob wallhacking.", TAG)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_HOW")
 		return
 	}
 	new Float:now = get_gametime()
 	if (g_LastReport[id] > 0.0 && now - g_LastReport[id] < 60.0)
 	{
-		client_print_color(id, print_team_default, "%s You can send one report a minute. Try again shortly.", TAG)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_WAIT")
 		return
 	}
 
@@ -817,17 +818,17 @@ cmd_report(id, const args[])
 	}
 	if (!matches)
 	{
-		client_print_color(id, print_team_default, "%s Nobody here is called ^3%s^1.", TAG, who)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_NOBODY", who)
 		return
 	}
 	if (matches > 1)
 	{
-		client_print_color(id, print_team_default, "%s More than one player matches ^3%s^1. Type more of the name.", TAG, who)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_MANY", who)
 		return
 	}
 	if (is_user_bot(target))
 	{
-		client_print_color(id, print_team_default, "%s That's a bot. Bots can't be reported.", TAG)
+		ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_BOT")
 		return
 	}
 	g_LastReport[id] = now
@@ -848,11 +849,11 @@ cmd_report(id, const args[])
 		fprintf(f, "%d^t%s^t%s^t%s^t%s^t%s^t%s^n", get_systime(), g_Auth[id], rname, g_Auth[target], tname, map, reason)
 		fclose(f)
 	}
-	client_print_color(id, print_team_default, "%s Thanks. Your report about ^3%s^1 was sent to the server's admins.", TAG, tname)
+	ls_tell(id, print_team_default, "GC_TAG", "GC_REPORT_SENT", tname)
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (p != id && g_Human[p] && is_user_connected(p) && (get_user_flags(p) & ADMIN_CHAT) && !listen_host(p))
-			client_print_color(p, print_team_red, "^4[Report]^1 %s reported ^3%s^1: %s", rname, tname, reason)
+			ls_tell(p, print_team_red, "GC_REPORT_TAG", "GC_REPORT_ADMIN", rname, tname, reason)
 	}
 }
 

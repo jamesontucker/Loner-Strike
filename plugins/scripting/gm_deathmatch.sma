@@ -13,6 +13,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
 #include <fun>
@@ -128,6 +129,7 @@ public fw_spawn_entity(ent)
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	unregister_forward(FM_Spawn, g_FwSpawn)
 
@@ -619,7 +621,7 @@ public cmd_guns(id)
 	if (is_user_alive(id))
 		show_primary_menu(id)
 	else
-		client_print(id, print_chat, "[Deathmatch] The gun menu opens when you respawn.")
+		client_print(id, print_chat, "[%L] %L", id, "DM_TAG", id, "DM_MENU_ON_RESPAWN")
 	return PLUGIN_HANDLED
 }
 
@@ -631,12 +633,12 @@ show_primary_menu(id)
 		show_secondary_menu(id)
 		return
 	}
-	new menu = menu_create("\yChoose your gun", "primary_handler")
+	new menu = menu_create(fmt("%L", id, "DM_CHOOSE_GUN"), "primary_handler")
 	new info[4]
 	if (g_Primary[id] >= 0 && g_Secondary[id] >= 0 && primary_allowed(g_Primary[id]))
 	{
-		menu_additem(menu, fmt("Same as last time \d(%s + %s)", PRIMARY[g_Primary[id]][1], SECONDARY[g_Secondary[id]][1]), "L")
-		menu_additem(menu, "Same every time \d(say /guns to change)", "A")
+		menu_additem(menu, fmt("%L", id, "DM_SAME_AS_LAST", PRIMARY[g_Primary[id]][1], SECONDARY[g_Secondary[id]][1]), "L")
+		menu_additem(menu, fmt("%L", id, "DM_SAME_EVERY_TIME"), "A")
 	}
 	for (new i = 0; i < sizeof PRIMARY; i++)
 	{
@@ -645,9 +647,9 @@ show_primary_menu(id)
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, PRIMARY[i][1], info)
 	}
-	menu_setprop(menu, MPROP_BACKNAME, "Previous page")
-	menu_setprop(menu, MPROP_NEXTNAME, "Next page")
-	menu_setprop(menu, MPROP_EXITNAME, "Close")
+	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "DM_MENU_PREV"))
+	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "DM_MENU_NEXT"))
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "DM_MENU_CLOSE"))
 	menu_display(id, menu)
 }
 
@@ -676,14 +678,14 @@ public primary_handler(id, menu, item)
 
 show_secondary_menu(id)
 {
-	new menu = menu_create("\yChoose your pistol", "secondary_handler")
+	new menu = menu_create(fmt("%L", id, "DM_CHOOSE_PISTOL"), "secondary_handler")
 	new info[4]
 	for (new i = 0; i < sizeof SECONDARY; i++)
 	{
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, SECONDARY[i][1], info)
 	}
-	menu_setprop(menu, MPROP_EXITNAME, "Close")
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "DM_MENU_CLOSE"))
 	menu_display(id, menu)
 }
 

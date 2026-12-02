@@ -2773,7 +2773,7 @@ gm_chat(id, const text[])
 	new prefix[48]
 	lang_tmpl(id, "GM_PREFIX", prefix, charsmax(prefix))
 	// (long lines in other languages go over two chat lines: ls_lang.inc)
-	ls_chat(id, prefix, text)
+	ls_chat_split(id, prefix, text)
 }
 
 // the console (so the control panel sees the result of the commands it sends) and the app's events

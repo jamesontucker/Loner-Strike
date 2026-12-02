@@ -15,7 +15,7 @@ Working notes for the in-game side of translation (the app side is docs/TRANSLAT
   `register_dictionary` takes a name relative to data/lang, returns -1 when another plugin
   already registered it, and merges keys per language. `ls_lang()` formats a key for one
   player; `ls_tell()` sends a tagged chat line to one player or everyone, each in their own
-  language; `ls_chat()` splits a long chat line; `ls_lookup()` is LookupLangKey that never ends
+  language; `ls_chat_split()` splits a long chat line; `ls_lookup()` is LookupLangKey that never ends
   inside a letter.
   setup/core.rs copies it with the other includes.
 - Per player: `%L` with the player's id (or `LANG_PLAYER` with id 0: AMX Mod X formats it once per
@@ -49,7 +49,7 @@ AMX Mod X builds, not on the wire).
 - Fallback: a key missing in ua and in the server's language (lv) gave the English text;
   a key missing everywhere gave "ML_NOTFOUND: KEY". No fix needed beyond using English as source.
 - Chat: the game cuts a chat message at about 190 bytes, which is ~85 Cyrillic letters or ~55
-  Chinese ones with the [tag]. `ls_chat()` (used by gamemodes' notices and `ls_tell()`) splits a
+  Chinese ones with the [tag]. `ls_chat_split()` (used by gamemodes' notices and `ls_tell()`) splits a
   long line at a space into two or three chat lines (checked: every piece valid UTF-8, <= 180 bytes).
 - Menus: the client keeps 512 bytes of a menu. A Cyrillic menu page takes about twice the
   bytes of the English one, so long titles plus 7 items can get cut at the bottom: keep menu
@@ -110,7 +110,7 @@ match it.
   Cyrillic and Latvian diacritics expected to work; CJK depends on the system font.
 - Menus (show_menu / newmenus) and HUD text (show_hudmessage) draw with the HUD font; non-Latin
   may show boxes. See the client checklist above.
-- Long chat lines are split (ls_chat); menus are capped at 512 bytes per page by the client.
+- Long chat lines are split (ls_chat_split); menus are capped at 512 bytes per page by the client.
 
 ## Converted / left
 

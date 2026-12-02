@@ -21,6 +21,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <fakemeta>
 #include <hamsandwich>
 
@@ -51,6 +52,7 @@ new g_hud
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_race", "1")
 	g_pLaps = register_cvar("gm_race_laps", "3")
@@ -211,7 +213,7 @@ public task_tick()
 				if (g_lap[id] >= g_laps)
 					finish(id)
 				else
-					client_print(id, print_center, "Lap %d of %d", g_lap[id] + 1, g_laps)
+					client_print(id, print_center, "%L", id, "RC_LAP_OF", g_lap[id] + 1, g_laps)
 			}
 		}
 		if (g_place[id])
@@ -229,9 +231,14 @@ finish(id)
 	new name[32], t[16]
 	get_user_name(id, name, charsmax(name))
 	fmt_time(g_time[id], t, charsmax(t))
-	new ps[8]
-	place_str(g_place[id], ps, charsmax(ps))
-	client_print(0, print_chat, "[Race] %s finished %s (%s)", name, ps, t)
+	new ps[16]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		place_str(p, g_place[id], ps, charsmax(ps))
+		client_print(p, print_chat, "[%L] %L", p, "RC_TAG", p, "RC_FINISHED", name, ps, t)
+	}
 	new frags = g_place[id] == 1 ? 3 : g_place[id] == 2 ? 2 : 1
 	set_pev(id, pev_frags, float(pev(id, pev_frags) + frags))
 	dbg("race: %s finished %d (%s)", name, g_place[id], t)
@@ -264,7 +271,7 @@ end_race(const why[])
 		new name[32]
 		get_user_name(first, name, charsmax(name))
 		set_hudmessage(255, 220, 60, -1.0, 0.25, 0, 0.0, 5.0, 0.1, 0.5, -1)
-		ShowSyncHudMsg(0, g_hud, "%s wins the race!", name)
+		ShowSyncHudMsg(0, g_hud, "%L", LANG_PLAYER, "RC_WINS", name)
 		server_cmd("endround %s", get_user_team(first) == 1 ? "T" : "CT")
 	}
 	else
@@ -307,15 +314,15 @@ public task_hud()
 		set_hudmessage(120, 200, 255, 0.02, 0.2, 0, 0.0, 0.6, 0.0, 0.0, -1)
 		if (g_place[id])
 		{
-			new t[16], ps[8]
+			new t[16], ps[16]
 			fmt_time(g_time[id], t, charsmax(t))
-			place_str(g_place[id], ps, charsmax(ps))
-			ShowSyncHudMsg(id, g_hud, "Finished %s  %s", ps, t)
+			place_str(id, g_place[id], ps, charsmax(ps))
+			ShowSyncHudMsg(id, g_hud, "%L", id, "RC_HUD_FINISHED", ps, t)
 		}
 		else if (g_laps > 1)
-			ShowSyncHudMsg(id, g_hud, "Lap %d/%d  Checkpoint %d/%d^nPlace %d of %d", g_lap[id] + 1, g_laps, g_next[id], g_cps, place_of(id), alive)
+			ShowSyncHudMsg(id, g_hud, "%L", id, "RC_HUD_LAPS", g_lap[id] + 1, g_laps, g_next[id], g_cps, place_of(id), alive)
 		else
-			ShowSyncHudMsg(id, g_hud, "Checkpoint %d/%d^nPlace %d of %d", g_next[id], g_cps, place_of(id), alive)
+			ShowSyncHudMsg(id, g_hud, "%L", id, "RC_HUD", g_next[id], g_cps, place_of(id), alive)
 	}
 }
 
@@ -323,7 +330,7 @@ public cmd_race(id)
 {
 	if (!g_cps)
 	{
-		client_print(id, print_chat, "[Race] No course on this map yet.")
+		client_print(id, print_chat, "[%L] %L", id, "RC_TAG", id, "RC_NO_COURSE")
 		return PLUGIN_CONTINUE
 	}
 	new order[32], n = 0
@@ -347,10 +354,10 @@ public cmd_race(id)
 		{
 			new t[16]
 			fmt_time(g_time[order[i]], t, charsmax(t))
-			client_print(id, print_chat, "[Race] %d. %s - finished (%s)", i + 1, name, t)
+			client_print(id, print_chat, "[%L] %L", id, "RC_TAG", id, "RC_STAND_DONE", i + 1, name, t)
 		}
 		else
-			client_print(id, print_chat, "[Race] %d. %s - lap %d, checkpoint %d/%d", i + 1, name, g_lap[order[i]] + 1, g_next[order[i]], g_cps)
+			client_print(id, print_chat, "[%L] %L", id, "RC_TAG", id, "RC_STAND", i + 1, name, g_lap[order[i]] + 1, g_next[order[i]], g_cps)
 	}
 	return PLUGIN_CONTINUE
 }
@@ -362,8 +369,15 @@ fmt_time(Float:secs, out[], len)
 	formatex(out, len, "%d:%s%.1f", m, s < 10.0 ? "0" : "", s)
 }
 
-place_str(n, out[], len)
+// 1st, 2nd... for a player: a language with its own way sets RC_PLACE ("%d." etc.)
+place_str(id, n, out[], len)
 {
+	new f[16]
+	if (ls_lookup(f, charsmax(f), "RC_PLACE", id) && f[0] && !equal(f, "-"))
+	{
+		formatex(out, len, f, n)
+		return
+	}
 	new s[3]
 	if (n % 100 >= 11 && n % 100 <= 13)
 		copy(s, charsmax(s), "th")
