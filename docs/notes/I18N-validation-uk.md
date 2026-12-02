@@ -89,3 +89,29 @@ fun, G-Man, the при-calques and other calques, `_one` and `_many` rules.
 `i18n-langcheck.py uk`: 64 hits, the same keys as before the changes.
 `i18n-studio-nodes.py --check` and `i18n-game-to-app.py --check` both pass. modeSettings.json was
 regenerated from loner_ua.txt.
+
+## Delta review (2026-12-02)
+
+Two reviews (A: 19 rows, B: 19) of the 480 keys added or reworded after the main pass; 28 distinct
+findings once the overlaps are merged.
+
+- **Applied: 28.** Both-high first: JB_RULES_2 («удар по охоронцю», «вхід в арсенал чи пультову»; the
+  old wording read as the guard hitting). Picks: B's «Використовує всі ядра ({{count}})» and «Усі
+  текстури знайдено ({{count}})» for the `_one` forms (A's kept a doubled or awkward count); B's
+  «нічого з такою назвою немає»; B's «виходить за межі власної гри» for the risk texts; kick.risk
+  says «позначено» like the other risk texts (A), not B's «показує».
+- **Rejected: 0.**
+
+Patterns swept across all of uk:
+- Jailbreak warden calls to all prisoners are plural now (SIMON_*, PLAIN_*, SIMON_LAST_*, REACT_*),
+  not only JB_SIMON_START; «або тебе вб'ють» → «інакше» (JB_WARN, JB_WARN_HUD, JB_ZONE_HUD).
+- «змінює більше, ніж власну гру» → «виходить за межі власної гри» (also community modeMoreOwnGame).
+- «займе» → «триватиме» (navfix takes, hiddenServerComputerLoads all forms); «од.» → «юн.»; «карта» (map)
+  → «мапа»; «показують «…»» → «позначено «…»» in node risk/help (amx~call too).
+- `_one` forms read for 21, 31: no «усі/цей» before the count and no pronoun pointing back at the
+  counted noun in the next clause: 33 strings (backup, servers, editor, doctor, navfix, toolsCommon,
+  creatures, plugins, serverExtras, sounds, studio, and 17 backend messages in server.json: hidden
+  faces, callouts named, rmf skipped, restore notes). No «один/одна» wording found.
+
+Checks: i18n-check uk 100%, no PROBLEM lines; i18n-langcheck uk 68 hits, none from these keys;
+i18n-studio-nodes --check passes. No GMS_* keys changed.

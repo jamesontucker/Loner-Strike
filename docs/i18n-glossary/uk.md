@@ -602,7 +602,7 @@ Part 3 (nodes 443-662) settled:
 | freeday / freekill / rebel | фрідей / фрікіл / бунтар | |
 | last request (LR) | останнє бажання | /lr stays |
 | kill on sight (KOS) / out (of a game) / warning | вбивати на місці (HUD «Вбивати: …») / вибуває / попередження | Jailbreak round 3; reasons stay masculine past like the older ones |
-| the games: Simon Says / red light, green light / last to react / hide and seek | «Саймон каже» / червоне світло, зелене світло / хто останній — вибуває / хованки | commands: присядь, встань, стрибай |
+| the games: Simon Says / red light, green light / last to react / hide and seek | «Саймон каже» / червоне світло, зелене світло / хто останній — вибуває / хованки | warden calls to all prisoners are plural: присядьте, встаньте, стрибайте, «виконуйте» (delta review) |
 | warday / hide and seek day / special day | день війни / день хованок / особливий день | |
 | duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | постріл за постріл / кидок пістолета / без прицілу / вишибали (HE) / російська рулетка / забіг | |
 | armory / control room / vent / restricted area (Jailbreak) | арсенал / пультова / вентиляція / заборонена зона | |
@@ -655,3 +655,8 @@ Two reviewers read every string; these decisions came out of it (see `docs/notes
 | other calques to avoid | «вираховують» → визначають; «виглядає» (seems) → схоже; «нічого показати» → нема чого показати; «займе N хвилин» → триватиме; «живить» (wires) → передає дані; «схлопнулася» → виродилася; «слідує налаштуванням» → береться з налаштувань; «кемпінг» → кемп | |
 | `_one` forms | keep {{count}}: «Зміниться {{count}} файл» | `_one` also covers 21, 31… |
 | `_many` predicates | neuter singular: «5 оновлень готово / доступно» | |
+| "does more than its own game" (risk badges) | виходить за межі власної гри | delta review; never «змінює більше, ніж власну гру» |
+| "Do X, or (else) …" | …, інакше … | «або» reads as a choice |
+| GO! (race start) | ВПЕРЕД! | |
+| Marks (kit field) | Маркер | the map-marker noun |
+| `_one` follow-up sentences | no pronoun back to the counted noun («Переглянь, потім збережи», «такі грані») and no «усі/цей» before {{count}} | 21 зона ≠ «вона» |

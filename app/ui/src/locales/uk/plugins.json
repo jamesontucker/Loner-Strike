@@ -84,7 +84,7 @@
   "refresh": "Оновити",
   "rename": "Перейменувати…",
   "renameAlt": "Перейменувати {{name}} на:",
-  "renameToUseLettersNumbers_one": "Приховано {{count}} файл: перейменуй його, щоб у назві були лише літери, цифри, - і _.",
+  "renameToUseLettersNumbers_one": "Приховано {{count}} файл: перейменуй, щоб у назві були лише літери, цифри, - і _.",
   "renameToUseLettersNumbers_few": "Приховано {{count}} файли: перейменуй їх, щоб у назвах були лише літери, цифри, - і _.",
   "renameToUseLettersNumbers_many": "Приховано {{count}} файлів: перейменуй їх, щоб у назвах були лише літери, цифри, - і _.",
   "renameToUseLettersNumbers_other": "Приховано {{count}} файлу: перейменуй їх, щоб у назвах були лише літери, цифри, - і _.",

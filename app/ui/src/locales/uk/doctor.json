@@ -1,7 +1,7 @@
 {
   "allGood": "Усе гаразд",
   "allPassed": "Усе пройдено.",
-  "allTexturesFound_one": "Знайдено {{count}} текстуру з {{count}}",
+  "allTexturesFound_one": "Усі текстури знайдено ({{count}})",
   "allTexturesFound_few": "Знайдено всі {{count}} текстури",
   "allTexturesFound_many": "Знайдено всі {{count}} текстур",
   "allTexturesFound_other": "Усі текстури знайдено ({{count}})",
@@ -122,7 +122,7 @@
   "computer_few": "{{count}} файлів немає на цьому комп'ютері",
   "computer_many": "{{count}} файлів немає на цьому комп'ютері",
   "computer_other": "{{count}} файлу немає на цьому комп'ютері",
-  "onThisComputerGettingThe_one": "{{count}} файлу немає на цьому комп'ютері. Зазвичай його приносить повторне завантаження мапи {{source}}.",
+  "onThisComputerGettingThe_one": "{{count}} файлу немає на цьому комп'ютері. Зазвичай відсутнє повертає повторне завантаження мапи {{source}}.",
   "onThisComputerGettingThe_few": "{{count}} файлів немає на цьому комп'ютері. Зазвичай їх приносить повторне завантаження мапи {{source}}.",
   "onThisComputerGettingThe_many": "{{count}} файлів немає на цьому комп'ютері. Зазвичай їх приносить повторне завантаження мапи {{source}}.",
   "onThisComputerGettingThe_other": "{{count}} файлу немає на цьому комп'ютері. Зазвичай їх приносить повторне завантаження мапи {{source}}.",
