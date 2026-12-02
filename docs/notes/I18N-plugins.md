@@ -14,21 +14,54 @@ Working notes for the in-game side of translation (the app side is docs/TRANSLAT
   `loner_*.txt` in `<amxx_datadir>/lang` (open_dir), so adding a language is adding a file.
   `register_dictionary` takes a name relative to data/lang, returns -1 when another plugin
   already registered it, and merges keys per language. `ls_lang()` formats a key for one
-  player with a fallback to the server's language, then the key.
+  player; `ls_tell()` sends a tagged chat line to one player or everyone, each in their own
+  language; `ls_chat()` splits a long chat line; `ls_lookup()` is LookupLangKey that never ends
+  inside a letter.
   setup/core.rs copies it with the other includes.
 - Per player: `%L` with the player's id (or `LANG_PLAYER` with id 0: AMX Mod X formats it once per
   receiving player). AMX Mod X takes the language from the client's `setinfo lang` while
   `amx_client_languages` is 1 (its default); otherwise, and for the console, `amx_language`
   (default `en`). Players can pick with `amx_langmenu` (in Admin tools as "Language"; the stock
   multilingual.amxx must be on for players to use /language themselves).
-- Missing keys: `ls_lang()`/gamemodes' `lang_tmpl()` fall back to the server's language, then the
-  key. Plain `%L` with a key missing in a player's language: AMX Mod X 1.10 prints
-  "ML_NOTFOUND: KEY" unless the server language has it (check on a server before relying on it).
-  A partly translated language is fine as long as the server language is `en`.
+- Missing keys: AMX Mod X 1.10 itself falls back player's language -> server's (`amx_language`)
+  -> English, for `%L` and LookupLangKey alike (bench, below). Only a key missing from English
+  too prints "ML_NOTFOUND: KEY". A partly translated language is fine on any server.
 - Keys are prefixed per plugin: `GM_` gamemodes, `GMS_<CVAR>` / `GMS_<CVAR>_V` the Game Mode
   Menu's settings (name; value labels with `|` between, one per value or the English ones stay).
   Keep `%s`/`%d` in order, `\y \r \d \w` menu colors and `^n` new lines.
 - The app's own Play could pass `+setinfo lang <amxx code>` from its language setting (not done).
+- Color codes: `^1` `^3` `^4` (chat colors), `^n` and `^t` in a dictionary become the control
+  characters, so colors can sit in the translated text (`GC_REPORT_SENT`). Menus' `\y \r \d \w`
+  stay as typed and work as in code.
+
+## Bench test (2026-12-01, testbench_ubuntu, AMX Mod X 1.10.0.5487, Linux HLDS)
+
+Server dir `~/sim/I18N` on the bench (copy of C + C-backup.tgz; `src/` has the test plugin
+`ls_i18ntest.sma`, sample dictionaries for ua, lv, cn in its data/lang, `src/compile.sh`).
+A bot got `setinfo lang ua|lv|cn`; a server command formatted keys for it and printed the
+bytes (messages to bots aren't sent, so what a client receives was checked as the strings
+AMX Mod X builds, not on the wire).
+
+- Cyrillic, Latvian and Chinese text come out of the dictionaries byte for byte, per player.
+- `%L` / format() into a too small buffer cut at the start of a letter: safe.
+- LookupLangKey into a too small buffer cut inside a letter (half a Cyrillic letter): fixed
+  with `ls_lookup()` (trims the broken end); gamemodes and ls_lang.inc use it.
+- Fallback: a key missing in ua and in the server's language (lv) gave the English text;
+  a key missing everywhere gave "ML_NOTFOUND: KEY". No fix needed beyond using English as source.
+- Chat: the game cuts a chat message at about 190 bytes, which is ~85 Cyrillic letters or ~55
+  Chinese ones with the [tag]. `ls_chat()` (used by gamemodes' notices and `ls_tell()`) splits a
+  long line at a space into two or three chat lines (checked: every piece valid UTF-8, <= 180 bytes).
+- Menus: the client keeps 512 bytes of a menu. A Cyrillic menu page takes about twice the
+  bytes of the English one, so long titles plus 7 items can get cut at the bottom: keep menu
+  items short in translations, and check full menus once a language is in.
+
+Needs a real client (the user): join a server with `setinfo lang ua` (and lv, cn), then check
+1. chat: `/menu` as a non-admin (GM_MENU_ADMINS_ONLY), a long notice split over two lines,
+   colors (^3 names) in GC_ lines, e.g. `/report nobody`;
+2. a menu (`/menu` as admin): Cyrillic/Latvian titles and items, the \y \r colors, nothing cut;
+3. a HUD message (round summary or Battle Royale's placement) and a center print (Race laps);
+4. CJK in all three: chat (VGUI2) likely shows, the HUD/menu font may show boxes. If it does,
+   CJK stays app-only (TRANSLATING.md).
 
 ## AMX Mod X language codes
 
@@ -74,13 +107,10 @@ match it.
 ## Rendering in game (to check)
 
 - Chat (client_print_color / say text) uses the VGUI2 chat in the Steam HL25 client: UTF-8 shows,
-  Cyrillic and Latvian diacritics expected to work; CJK depends on the system font. Test Cyrillic,
-  Latvian (ā ē ī ū ķ ļ ņ š ž) and one CJK line on a test bench before marking any language reviewed.
+  Cyrillic and Latvian diacritics expected to work; CJK depends on the system font.
 - Menus (show_menu / newmenus) and HUD text (show_hudmessage) draw with the HUD font; non-Latin
-  may show boxes. Same test.
-- Chat lines are capped at ~190 bytes; a Cyrillic letter is 2 bytes, CJK 3. Translations should
-  stay about as long as the English.
-- Menu item and title buffers in gamemodes.sma were widened a bit; very long translations get cut.
+  may show boxes. See the client checklist above.
+- Long chat lines are split (ls_chat); menus are capped at 512 bytes per page by the client.
 
 ## Converted / left
 

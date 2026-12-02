@@ -53,14 +53,115 @@ stock ls_register_dictionaries()
 	close_dir(h)
 }
 
+/* LookupLangKey that never ends inside a letter: AMX Mod X copies the text into the buffer
+ * byte by byte, so a buffer too small for a Cyrillic or CJK translation could end with
+ * half a letter (checked on a server, 2026-12-01). %L and format() already cut at a
+ * letter's start. */
+stock bool:ls_lookup(out[], len, const key[], id)
+{
+	new who = id
+	if (!LookupLangKey(out, len, key, who))
+		return false
+	ls_utf8_trim(out)
+	return true
+}
+
+/* Drops a cut-off letter (an incomplete UTF-8 sequence) at the end of a string. */
+stock ls_utf8_trim(s[])
+{
+	new n = strlen(s)
+	if (!n || !(s[n - 1] & 0x80))
+		return
+	new i = n - 1
+	while (i > 0 && (s[i] & 0xC0) == 0x80)
+		i--
+	new c = s[i] & 0xFF, need = 1
+	if ((c & 0xE0) == 0xC0)
+		need = 2
+	else if ((c & 0xF0) == 0xE0)
+		need = 3
+	else if ((c & 0xF8) == 0xF0)
+		need = 4
+	if (i + need > n)
+		s[i] = 0
+}
+
 /* A key's text for a player (or LANG_SERVER), formatted with the arguments after it.
- * For the times a plugin builds its own string first (prefixes, server echoes). */
+ * For the times a plugin builds its own string first (prefixes, server echoes).
+ * AMX Mod X 1.10 itself falls back from the player's language to the server's
+ * (amx_language) and then to English (checked on a server, 2026-12-01), so a partly
+ * translated language shows English for the rest; only a key missing everywhere prints
+ * "ML_NOTFOUND: KEY" with %L (here: the key). */
 stock ls_lang(out[], len, id, const key[], any:...)
 {
-	new tmpl[256]
-	new who = id, server = LANG_SERVER
-	// not in the player's language yet: the server's, then the key itself
-	if (!LookupLangKey(tmpl, charsmax(tmpl), key, who) && !LookupLangKey(tmpl, charsmax(tmpl), key, server))
+	new tmpl[512]
+	if (!ls_lookup(tmpl, charsmax(tmpl), key, id))
 		copy(tmpl, charsmax(tmpl), key)
 	return vformat(out, len, tmpl, 5)
+}
+
+/* Chat with a green [prefix], split over more lines when it's too long for one. The game
+ * cuts a chat message at about 190 bytes, and a letter is 2 bytes in Cyrillic, Greek or
+ * Latvian's ā č ē, 3 in Chinese, Japanese or Korean: a line that fits in English can be cut
+ * short in those. This splits at a space (or between letters, never inside one), at most
+ * 180 bytes with the prefix. Use a text buffer big enough for the whole line (384+). */
+stock ls_chat(id, const prefix[], const text[], color = print_team_default)
+{
+	new n = strlen(text), start = 0
+	new room = 180 - strlen(prefix) - 8
+	if (room < 40)
+		room = 40
+	new piece[192]
+	while (start < n)
+	{
+		new end = start + room
+		if (end >= n)
+			end = n
+		else
+		{
+			// a space in the last third of the line, else the start of a letter
+			new cut = end
+			while (cut > start + room * 2 / 3 && text[cut] != ' ')
+				cut--
+			if (text[cut] == ' ')
+				end = cut
+			else
+				while (end > start + 1 && (text[end] & 0xC0) == 0x80)
+					end--
+		}
+		new l = end - start
+		if (l > charsmax(piece))
+			l = charsmax(piece)
+		copy(piece, l, text[start])
+		if (prefix[0])
+			client_print_color(id, color, "^4[%s]^1 %s", prefix, piece)
+		else
+			client_print_color(id, color, "^1%s", piece)
+		start = end
+		while (start < n && text[start] == ' ')
+			start++
+	}
+}
+
+/* A dictionary line in chat, each player in their own language, with a green [tag] (also a
+ * key; "" for none), split like ls_chat. id 0: every person (bots skipped).
+ *   ls_tell(id, print_team_red, "GC_TAG", "GC_MUTED_FOR", left)
+ * Values are formatted the same for everyone: a value that needs translating too goes
+ * in its own key (a sentence per case), or the caller loops over players itself. */
+stock ls_tell(id, color, const tagkey[], const key[], any:...)
+{
+	new tag[48], tmpl[384], text[384]
+	new first = id ? id : 1, last = id ? id : MaxClients
+	for (new p = first; p <= last; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
+			copy(tmpl, charsmax(tmpl), key)
+		vformat(text, charsmax(text), tmpl, 5)
+		tag[0] = 0
+		if (tagkey[0] && !ls_lookup(tag, charsmax(tag), tagkey, p))
+			copy(tag, charsmax(tag), tagkey)
+		ls_chat(p, tag, text, color)
+	}
 }

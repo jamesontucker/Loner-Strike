@@ -2706,7 +2706,7 @@ public task_hint(taskid)
 // language; the console and the app's event list get the server's (amx_language).
 gm_print(id, const key[], any:...)
 {
-	new tmpl[192], text[192]
+	new tmpl[384], text[384]
 	if (id)
 	{
 		if (!is_user_connected(id))
@@ -2732,7 +2732,7 @@ gm_print(id, const key[], any:...)
 // gm_print with a setting's name (translated for each player) as its one value
 gm_print_setting(id, const key[], s)
 {
-	new name[48], tmpl[192], text[192], dummy[2]
+	new name[48], tmpl[384], text[384], dummy[2]
 	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p))
@@ -2754,7 +2754,7 @@ gm_print_setting(id, const key[], s)
 // the auto difficulty's note: the difficulty's name in each player's language
 gm_print_diff(const key[], kills, deaths, d)
 {
-	new tmpl[192], text[192]
+	new tmpl[384], text[384]
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || is_user_bot(p))
@@ -2770,16 +2770,17 @@ gm_print_diff(const key[], kills, deaths, d)
 
 gm_chat(id, const text[])
 {
-	new prefix[32]
+	new prefix[48]
 	lang_tmpl(id, "GM_PREFIX", prefix, charsmax(prefix))
-	client_print_color(id, print_team_default, "^4[%s]^1 %s", prefix, text)
+	// (long lines in other languages go over two chat lines: ls_lang.inc)
+	ls_chat(id, prefix, text)
 }
 
 // the console (so the control panel sees the result of the commands it sends) and the app's events
 gm_echo(const text[])
 {
 	server_print("[Game Mode] %s", text)
-	new esc[200]
+	new esc[512]
 	json_escape(text, esc, charsmax(esc))
 	add_event(fmt("^"kind^":^"info^",^"text^":^"%s^"", esc))
 }
@@ -2788,8 +2789,8 @@ gm_echo(const text[])
 // key itself when the player's language doesn't have it
 lang_tmpl(id, const key[], out[], len)
 {
-	new who = id, server = LANG_SERVER
-	if (!LookupLangKey(out, len, key, who) && !LookupLangKey(out, len, key, server))
+	// (AMX Mod X falls back to the server's language, then English, by itself)
+	if (!ls_lookup(out, len, key, id))
 		copy(out, len, key)
 }
 
@@ -2817,12 +2818,12 @@ setting_lang(id, s, const values[], name[], nlen, labels[], llen)
 	strtoupper(up)
 	formatex(key, charsmax(key), "GMS_%s", up)
 	new who = id
-	if (!LookupLangKey(name, nlen, key, who))
+	if (!ls_lookup(name, nlen, key, who))
 		copy(name, nlen, SETTINGS[s][SD_Name])
 	if (!llen || !values[0])
 		return
 	formatex(key, charsmax(key), "GMS_%s_V", up)
-	if (!LookupLangKey(t, charsmax(t), key, who))
+	if (!ls_lookup(t, charsmax(t), key, who))
 		return
 	new bars
 	for (new i = 0; t[i]; i++)
@@ -2846,7 +2847,7 @@ print_reload_note(id, const note[])
 	// (a note from before 1.1.1 is plain English)
 	if (!equal(note, "GM_", 3) || contain(note, "^t") == -1)
 	{
-		new tmpl[192], text[192]
+		new tmpl[384], text[384]
 		lang_tmpl(id, "GM_NOTE_PLAIN", tmpl, charsmax(tmpl))
 		formatex(text, charsmax(text), tmpl, note)
 		gm_chat(id, text)
@@ -2857,10 +2858,10 @@ print_reload_note(id, const note[])
 	strtok2(note, key, charsmax(key), rest, charsmax(rest), '^t')
 	strtok2(rest, a, charsmax(a), rest2, charsmax(rest2), '^t')
 	strtok2(rest2, b, charsmax(b), c, charsmax(c), '^t')
-	new tmpl[192], text[192]
+	new tmpl[384], text[384]
 	lang_tmpl(id, key, tmpl, charsmax(tmpl))
 	formatex(text, charsmax(text), tmpl, a, b, c)
-	new tmpl2[192], text2[192]
+	new tmpl2[384], text2[384]
 	lang_tmpl(id, "GM_NOTE_PLAIN", tmpl2, charsmax(tmpl2))
 	formatex(text2, charsmax(text2), tmpl2, text)
 	gm_chat(id, text2)
