@@ -304,3 +304,19 @@ AWP quick switch AWP 快切 · walk quietly 静步 · quick menu (F4) 快捷菜�
 Plugin Studio: My plugins 我的插件 · Try it in my game 在游戏里试试 · compile 编译 · compiler output 编译输出 ·
 game log 游戏日志 · include file include 文件 · native / forward / stock kept · deprecated 已弃用 · debug mode 调试模式.
 Demos: Watch 观看 · Cut short 未录完 · Recorded in game 游戏中录制.
+
+## In game (added with loner_cn.txt)
+
+Chat tags: Server 服务器 · Game Mode 游戏模式 · Match 比赛 · Host 房主 · Report 举报 · Squads 小队. On / Off 开 / 关 ·
+Game Mode Menu 模式菜单 · Quick actions (F4) 快捷操作 · Player tools 玩家工具 · Admin tools 管理工具 · bot navigation 机器人导航 ·
+save a spot / teleport 存点 / 传送 · peaceful bots 和平机器人 · gl hf / LIVE / MR15 kept. Race: lap 圈 · checkpoint 检查点 ·
+place 第 %d 名. Jailbreak 越狱: warden 狱长 · prisoner 囚犯 · guard 狱警 · rebel 叛乱者 · freeday 自由日 · freekill 乱杀 ·
+last request 最后请求（LR） · cells 牢房 / 牢门 · the ring 擂台 · duel 决斗. Last Stand 坚守到底: wave 第 %d 波 · armory 军械库 ·
+barricade 路障 · down / out 倒地 / 出局 · revive 救起 · overrun 失守 · Double pay 双倍赏金 · One-hit kills 一击必杀 · Airstrike 空袭 ·
+Full resupply 全员补给 · Sentry turret 哨戒炮塔 · Nightmare 噩梦 · shopkeeper 商人. Battle Royale 大逃杀: zone 安全区 / 圈 ·
+loot up 搜刮 · crate 箱子 · supply drop 空投 · knocked down 击倒 · squad 小队 · Solo / Duos / Squads of 4 单人 / 双人 / 四人小队.
+Components: point 据点 · extraction 撤离点 · meeting 会议 · voted out 被投出局 · perk 技能 (Tough 坚韧 · Quick hands 快手 ·
+Double tap 双击 · Quick revive 快速复苏 · Light feet 轻盈步伐) · upgrade bench 升级台 · mystery box 神秘箱 · trap 陷阱 ·
+rarity 普通 / 优秀 / 稀有 / 史诗 / 传说 (tags 普 优 稀 史 传) · bandage 绷带 · medkit 医疗包 · energy drink 能量饮料 ·
+vest / helmet 防弹衣 / 头盔 · compass 北 东北 东 东南 南 西南 西 西北. Cheats: triggerbot 自动扳机 · spinbot 陀螺挂 ·
+no recoil 无后座 · no spread 无扩散 · bhop script 连跳脚本 · backtrack 回溯（Backtrack）.
