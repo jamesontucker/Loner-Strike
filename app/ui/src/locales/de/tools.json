@@ -63,7 +63,7 @@
     },
     "studio": {
       "label": "Game Mode Studio",
-      "blurb": "Bau einen Spielmodus aus Nodes und Wires, dann teste ihn mit Bots und sieh ihm beim Laufen zu."
+      "blurb": "Bau einen Spielmodus aus Nodes und Verbindungen, dann teste ihn mit Bots und sieh ihm beim Laufen zu."
     },
     "creatures": {
       "label": "Creature Studio",
