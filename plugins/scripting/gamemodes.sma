@@ -28,6 +28,7 @@
 #include <fun>
 #include <fakemeta>
 #include <hamsandwich>
+#include <ls_lang>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -259,47 +260,47 @@ new const BOT_COUNTS[] = { 0, 1, 2, 3, 4, 5, 7, 9, 11, 13, 15, 19, 23, 31 }
 
 new const GIVE_WEAPONS[][][] =
 {
-	{ "weapon_ak47",      "AK-47" },
-	{ "weapon_m4a1",      "M4A1" },
-	{ "weapon_awp",       "AWP" },
-	{ "weapon_deagle",    "Desert Eagle" },
-	{ "weapon_scout",     "Scout" },
-	{ "weapon_m249",      "M249" },
-	{ "weapon_mp5navy",   "MP5" },
-	{ "weapon_p90",       "P90" },
-	{ "weapon_xm1014",    "Auto shotgun" },
-	{ "weapon_sg552",     "SG-552" },
-	{ "weapon_aug",       "AUG" },
-	{ "weapon_g3sg1",     "G3SG1 auto-sniper" },
-	{ "weapon_elite",     "Dual Elites" },
-	{ "nades",            "Grenade pack" },
-	{ "armor",            "Kevlar + helmet" }
+	{ "weapon_ak47",      "GM_GIVE_AK47" },
+	{ "weapon_m4a1",      "GM_GIVE_M4A1" },
+	{ "weapon_awp",       "GM_GIVE_AWP" },
+	{ "weapon_deagle",    "GM_GIVE_DEAGLE" },
+	{ "weapon_scout",     "GM_GIVE_SCOUT" },
+	{ "weapon_m249",      "GM_GIVE_M249" },
+	{ "weapon_mp5navy",   "GM_GIVE_MP5NAVY" },
+	{ "weapon_p90",       "GM_GIVE_P90" },
+	{ "weapon_xm1014",    "GM_GIVE_XM1014" },
+	{ "weapon_sg552",     "GM_GIVE_SG552" },
+	{ "weapon_aug",       "GM_GIVE_AUG" },
+	{ "weapon_g3sg1",     "GM_GIVE_G3SG1" },
+	{ "weapon_elite",     "GM_GIVE_ELITE" },
+	{ "nades",            "GM_GIVE_NADES" },
+	{ "armor",            "GM_GIVE_ARMOR" }
 }
 
 new const ADMIN_MENUS[][][] =
 {
-	{ "amx_kickmenu",        "Kick players" },
-	{ "amx_banmenu",         "Ban players" },
-	{ "amx_slapmenu",        "Slap / slay players" },
-	{ "amx_teammenu",        "Move players to a team" },
-	{ "amx_clcmdmenu",       "Client commands" },
-	{ "amx_votemapmenu",     "Start a map vote" },
-	{ "gm_votemode",         "Start a mode vote" },
-	{ "amx_restmenu",        "Weapon restrictions" },
-	{ "amx_statscfgmenu",    "Stats & announcements" },
-	{ "amx_cvarmenu",        "Server cvars" },
-	{ "amx_plugincvarmenu",  "Plugin cvars" },
-	{ "amx_plugincmdmenu",   "Plugin commands" },
-	{ "amx_pausecfgmenu",    "Pause / unpause plugins" },
-	{ "amx_cmdmenu",         "Command menu" },
-	{ "amx_cfgmenu",         "Config menu" },
-	{ "amx_speechmenu",      "Speech menu" },
-	{ "amx_langmenu",        "Language" },
-	{ "amxmodmenu",          "Full AMX Mod X menu" }
+	{ "amx_kickmenu",        "GM_ADMIN_AMX_KICKMENU" },
+	{ "amx_banmenu",         "GM_ADMIN_AMX_BANMENU" },
+	{ "amx_slapmenu",        "GM_ADMIN_AMX_SLAPMENU" },
+	{ "amx_teammenu",        "GM_ADMIN_AMX_TEAMMENU" },
+	{ "amx_clcmdmenu",       "GM_ADMIN_AMX_CLCMDMENU" },
+	{ "amx_votemapmenu",     "GM_ADMIN_AMX_VOTEMAPMENU" },
+	{ "gm_votemode",         "GM_ADMIN_GM_VOTEMODE" },
+	{ "amx_restmenu",        "GM_ADMIN_AMX_RESTMENU" },
+	{ "amx_statscfgmenu",    "GM_ADMIN_AMX_STATSCFGMENU" },
+	{ "amx_cvarmenu",        "GM_ADMIN_AMX_CVARMENU" },
+	{ "amx_plugincvarmenu",  "GM_ADMIN_AMX_PLUGINCVARMENU" },
+	{ "amx_plugincmdmenu",   "GM_ADMIN_AMX_PLUGINCMDMENU" },
+	{ "amx_pausecfgmenu",    "GM_ADMIN_AMX_PAUSECFGMENU" },
+	{ "amx_cmdmenu",         "GM_ADMIN_AMX_CMDMENU" },
+	{ "amx_cfgmenu",         "GM_ADMIN_AMX_CFGMENU" },
+	{ "amx_speechmenu",      "GM_ADMIN_AMX_SPEECHMENU" },
+	{ "amx_langmenu",        "GM_ADMIN_AMX_LANGMENU" },
+	{ "amxmodmenu",          "GM_ADMIN_AMXMODMENU" }
 }
 
 enum { MC_DE, MC_CS, MC_OBJ, MC_SURF, MC_FUN, MC_OTHER, MC_COUNT }
-new const MAPCAT_NAMES[MC_COUNT][] = { "Bomb defusal (de_)", "Hostage rescue (cs_)", "Other objectives (as_, es_)", "Surf", "Arena & fun", "Everything else" }
+new const MAPCAT_KEYS[MC_COUNT][] = { "GM_MAPCAT_0", "GM_MAPCAT_1", "GM_MAPCAT_2", "GM_MAPCAT_3", "GM_MAPCAT_4", "GM_MAPCAT_5" }
 
 new bool:g_BotHams
 new bool:g_Paused
@@ -376,6 +377,7 @@ new bool:g_NextByRotation         // ... picked by the mode rotation, not a vote
 new Float:g_MapsAt = -100.0       // when g_Maps was last read from the maps folders
 new g_pBotPlay                    // gm_botplay: how bots play together on this map (botplay.ini)
 new g_ReloadNote[96]
+new g_ReloadNoteFile[160]   // the same note for reloadnote.txt: its key, then its values, tab-separated
 #define MODEL_SLOTS 511
 #define MODEL_SLACK 4                // a map's own studio models (env_model, cyclers) and rounding
 // Base Builder's count before it has been measured on this server (Loner-Strike's plugins,
@@ -414,6 +416,8 @@ new g_EvSeq
 
 public plugin_precache()
 {
+	// every language's words (data/lang/loner_*.txt), before anything prints
+	ls_register_dictionaries()
 	register_forward(FM_PrecacheModel, "fw_precache_model_post", 1)
 	g_BeamSpr = precache_model("sprites/laserbeam.spr")
 	safe_mode_guard()
@@ -1251,7 +1255,7 @@ check_map_presets()
 		}
 		if (!premode[0])
 			write_data_line("premode.txt", g_ModeId[g_Cur])
-		formatex(g_ReloadNote, charsmax(g_ReloadNote), "Map preset: %s", g_ModeName[target])
+		set_reload_note("GM_NOTE_MAP_PRESET", g_ModeName[target])
 	}
 	else
 	{
@@ -1261,13 +1265,13 @@ check_map_presets()
 		target = find_mode(premode)
 		if (target < 0 || target == g_Cur)
 			return
-		formatex(g_ReloadNote, charsmax(g_ReloadNote), "Back to %s", g_ModeName[target])
+		set_reload_note("GM_NOTE_BACK_TO", g_ModeName[target])
 	}
 
 	write_mode_plugins(target)
 	g_Cur = target
 	g_Reloading = true
-	write_data_line("reloadnote.txt", g_ReloadNote)
+	write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	log_amx("%s - reloading %s", g_ReloadNote, map)
 }
 
@@ -1538,8 +1542,8 @@ fall_back_safe()
 	copy(wasname, charsmax(wasname), was >= 0 ? g_ModeName[was] : g_SafeFrom)
 	formatex(note, charsmax(note), "%s was turned off after it stopped the server twice while starting; fix it or switch back to it", wasname)
 	write_data_line("safemode.txt", note)
-	formatex(g_ReloadNote, charsmax(g_ReloadNote), "%s stopped the server twice while starting: Classic", wasname)
-	write_data_line("reloadnote.txt", g_ReloadNote)
+	set_reload_note("GM_NOTE_SAFE_MODE", wasname)
+	write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	g_SafeWriting = true
 	write_mode_plugins(target)
 	g_SafeWriting = false
@@ -1564,11 +1568,11 @@ fall_back_from_nofit()
 		return
 	new was = find_mode(g_NoFitMode), wasname[48]
 	copy(wasname, charsmax(wasname), was >= 0 ? g_ModeName[was] : "that mode")
-	formatex(g_ReloadNote, charsmax(g_ReloadNote), "%s has too many models for %s: %s", map, wasname, g_ModeName[target])
+	set_reload_note("GM_NOTE_TOO_MANY_MODELS", map, wasname, g_ModeName[target])
 	write_mode_plugins(target)
 	g_Cur = target
 	g_Reloading = true
-	write_data_line("reloadnote.txt", g_ReloadNote)
+	write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	log_amx("%s - reloading %s", g_ReloadNote, map)
 }
 
@@ -1696,7 +1700,7 @@ learn_guard_start()
 	set_cvar_float("mp_timelimit", 0.0)
 	set_task(5.0, "task_learn_guard", TASK_LEARNGUARD, _, _, "b")
 	if (g_LearnTimelimit > 0.0)
-		gm_print(0, "Map timer paused while the bots learn this map.")
+		gm_print(0, "GM_LEARN_TIMER_PAUSED")
 }
 
 public task_learn_guard()
@@ -1711,7 +1715,7 @@ public task_learn_guard()
 	if (g_LearnTimelimit > 0.0)
 	{
 		set_cvar_float("mp_timelimit", g_LearnTimelimit + get_gametime() / 60.0)
-		gm_print(0, "Bots finished learning the map. Map timer restarted: %d minutes.", floatround(g_LearnTimelimit))
+		gm_print(0, "GM_LEARN_DONE", floatround(g_LearnTimelimit))
 	}
 }
 
@@ -1763,7 +1767,7 @@ public task_navpoll()
 	if (has_nav(map))
 	{
 		remove_task(TASK_NAVPOLL)
-		gm_print(0, "Bot navigation saved for %s.", map)
+		gm_print(0, "GM_NAV_SAVED", map)
 		if (navbatch_active())
 			set_task(2.0, "task_navbatch")
 		return
@@ -1771,7 +1775,7 @@ public task_navpoll()
 	if (navbatch_active())
 	{
 		set_hudmessage(100, 200, 255, -1.0, 0.15, 0, 0.0, 5.5, 0.0, 0.0, -1)
-		ShowSyncHudMsg(0, g_HudNav, "Preparing bot navigation: %s^n%d maps left - say /gm to stop", map, navqueue_count())
+		ShowSyncHudMsg(0, g_HudNav, "%L", LANG_PLAYER, "GM_HUD_NAVBATCH", map, navqueue_count())
 		if (g_NavPolls > 120) // ~10 minutes without a result: skip this map
 		{
 			remove_task(TASK_NAVPOLL)
@@ -1853,10 +1857,10 @@ public task_navbatch()
 	navqueue_remove(map, next, charsmax(next))
 	if (!next[0])
 	{
-		gm_print(0, "All maps now have bot navigation. Batch finished.")
+		gm_print(0, "GM_NAVBATCH_DONE")
 		return
 	}
-	gm_print(0, "Next map to prepare: %s (%d left)", next, navqueue_count())
+	gm_print(0, "GM_NAVBATCH_NEXT", next, navqueue_count())
 	set_task(3.0, "task_changelevel", 0, next, sizeof next)
 }
 
@@ -1890,7 +1894,7 @@ rebuild_nav_map(const map[])
 	}
 	if (has_nav(map))
 	{
-		gm_print(0, "Couldn't remove the old navigation file for %s.", map)
+		gm_print(0, "GM_NAV_REMOVE_FAILED", map)
 		return
 	}
 
@@ -1900,7 +1904,7 @@ rebuild_nav_map(const map[])
 		fprintf(f, "%s^n", map)
 		fclose(f)
 	}
-	gm_print(0, "Rebuilding bot navigation for %s: the map restarts, then bots learn it.", map)
+	gm_print(0, "GM_NAV_REBUILDING", map)
 	new data[32]
 	copy(data, charsmax(data), map)
 	set_task(1.5, "task_changelevel", 0, data, sizeof data)
@@ -1926,10 +1930,10 @@ start_navbatch(id)
 	if (!count)
 	{
 		delete_file(path)
-		gm_print(id, "Every map already has bot navigation.")
+		gm_print(id, "GM_NAVBATCH_NONE")
 		return
 	}
-	gm_print(0, "Preparing bot navigation for %d maps. This takes a few minutes per map.", count)
+	gm_print(0, "GM_NAVBATCH_START", count)
 	set_task(1.0, "task_navbatch")
 }
 
@@ -2674,42 +2678,192 @@ public task_hint(taskid)
 		return
 	if (g_Career)
 	{
-		gm_print(id, "Tour of Duty match - game modes are paused. F3 still opens effects and add-ons.")
+		gm_print(id, "GM_HINT_CAREER")
 		return
 	}
-	new note[96]
+	new note[160]
 	read_data_line("reloadnote.txt", note, charsmax(note))
 	if (note[0])
 	{
 		write_data_line("reloadnote.txt", "")
-		gm_print(id, "%s.", note)
+		print_reload_note(id, note)
 	}
 	// the menus are for admins (and the host): everyone else just hears what's on
 	if (g_CrashMap[0] && is_owner(id))
-		gm_print(id, "Last session ended unexpectedly on %s. F3 shows what you can do about it.", g_CrashMap)
+		gm_print(id, "GM_HINT_CRASH", g_CrashMap)
 	if (can_match(id))
-		gm_print(id, "Now playing %s. F3 opens the menu, F4 quick actions.", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_ADMIN", g_ModeName[g_Cur])
 	else if (can_quick(id))
-		gm_print(id, "Now playing %s. F4 has quick actions.", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_QUICK", g_ModeName[g_Cur])
 	else
-		gm_print(id, "Now playing %s.", g_ModeName[g_Cur])
+		gm_print(id, "GM_HINT_PLAYER", g_ModeName[g_Cur])
 }
 
 // Green "[Game Mode]" prefix in chat. Also echoed to the server console so the
 // control panel sees the result of the commands it sends.
-gm_print(id, const msg[], any:...)
+//
+// key is a dictionary key (data/lang/loner_*.txt): each player reads it in their own
+// language; the console and the app's event list get the server's (amx_language).
+gm_print(id, const key[], any:...)
 {
-	new text[192]
-	vformat(text, charsmax(text), msg, 3)
-	if (id == 0 || is_user_connected(id))
-		client_print_color(id, print_team_default, "^4[Game Mode]^1 %s", text)
-	if (id == 0)
+	new tmpl[192], text[192]
+	if (id)
 	{
-		server_print("[Game Mode] %s", text)
-		new esc[200]
-		json_escape(text, esc, charsmax(esc))
-		add_event(fmt("^"kind^":^"info^",^"text^":^"%s^"", esc))
+		if (!is_user_connected(id))
+			return
+		lang_tmpl(id, key, tmpl, charsmax(tmpl))
+		vformat(text, charsmax(text), tmpl, 3)
+		gm_chat(id, text)
+		return
 	}
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		lang_tmpl(p, key, tmpl, charsmax(tmpl))
+		vformat(text, charsmax(text), tmpl, 3)
+		gm_chat(p, text)
+	}
+	lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
+	vformat(text, charsmax(text), tmpl, 3)
+	gm_echo(text)
+}
+
+// gm_print with a setting's name (translated for each player) as its one value
+gm_print_setting(id, const key[], s)
+{
+	new name[48], tmpl[192], text[192], dummy[2]
+	for (new p = id ? id : 1; p <= (id ? id : MaxClients); p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		setting_lang(p, s, "", name, charsmax(name), dummy, 0)
+		lang_tmpl(p, key, tmpl, charsmax(tmpl))
+		formatex(text, charsmax(text), tmpl, name)
+		gm_chat(p, text)
+	}
+	if (!id)
+	{
+		setting_lang(LANG_SERVER, s, "", name, charsmax(name), dummy, 0)
+		lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
+		formatex(text, charsmax(text), tmpl, name)
+		gm_echo(text)
+	}
+}
+
+// the auto difficulty's note: the difficulty's name in each player's language
+gm_print_diff(const key[], kills, deaths, d)
+{
+	new tmpl[192], text[192]
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		lang_tmpl(p, key, tmpl, charsmax(tmpl))
+		formatex(text, charsmax(text), tmpl, kills, deaths, diff_name(p, d))
+		gm_chat(p, text)
+	}
+	lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
+	formatex(text, charsmax(text), tmpl, kills, deaths, diff_name(LANG_SERVER, d))
+	gm_echo(text)
+}
+
+gm_chat(id, const text[])
+{
+	new prefix[32]
+	lang_tmpl(id, "GM_PREFIX", prefix, charsmax(prefix))
+	client_print_color(id, print_team_default, "^4[%s]^1 %s", prefix, text)
+}
+
+// the console (so the control panel sees the result of the commands it sends) and the app's events
+gm_echo(const text[])
+{
+	server_print("[Game Mode] %s", text)
+	new esc[200]
+	json_escape(text, esc, charsmax(esc))
+	add_event(fmt("^"kind^":^"info^",^"text^":^"%s^"", esc))
+}
+
+// a key's text for a player (or LANG_SERVER), unformatted; the server's language, then the
+// key itself when the player's language doesn't have it
+lang_tmpl(id, const key[], out[], len)
+{
+	new who = id, server = LANG_SERVER
+	if (!LookupLangKey(out, len, key, who) && !LookupLangKey(out, len, key, server))
+		copy(out, len, key)
+}
+
+stock lang_onoff(id, bool:on, const oncol[] = "\y", const offcol[] = "\d")
+{
+	static out[48]
+	formatex(out, charsmax(out), "%s%L", on ? oncol : offcol, id, on ? "GM_ON" : "GM_OFF")
+	return out
+}
+
+stock diff_name(id, d)
+{
+	static out[32]
+	formatex(out, charsmax(out), "%L", id, fmt("GM_DIFF_%d", clamp(d, 0, 3)))
+	return out
+}
+
+// a setting's name and value labels in a player's language (GMS_<CVAR>, GMS_<CVAR>_V in
+// data/lang; the labels there are |-separated). Labels are only swapped when the translation
+// has one per value (values ""/llen 0: just the name).
+setting_lang(id, s, const values[], name[], nlen, labels[], llen)
+{
+	new up[40], key[48], t[192]
+	copy(up, charsmax(up), SETTINGS[s][SD_Cvar])
+	strtoupper(up)
+	formatex(key, charsmax(key), "GMS_%s", up)
+	new who = id
+	if (!LookupLangKey(name, nlen, key, who))
+		copy(name, nlen, SETTINGS[s][SD_Name])
+	if (!llen || !values[0])
+		return
+	formatex(key, charsmax(key), "GMS_%s_V", up)
+	if (!LookupLangKey(t, charsmax(t), key, who))
+		return
+	new bars
+	for (new i = 0; t[i]; i++)
+		if (t[i] == '|')
+			bars++
+	if (bars + 1 == count_tokens(values) || (bars + 1 > count_tokens(values) && equal(SETTINGS[s][SD_Cvar], "bot_profile_db")))
+		copy(labels, llen, t)
+}
+
+// reloadnote.txt: the key and up to three values, tab-separated; g_ReloadNote: the server's text
+set_reload_note(const key[], const a[] = "", const b[] = "", const c[] = "")
+{
+	new tmpl[128]
+	lang_tmpl(LANG_SERVER, key, tmpl, charsmax(tmpl))
+	formatex(g_ReloadNote, charsmax(g_ReloadNote), tmpl, a, b, c)
+	formatex(g_ReloadNoteFile, charsmax(g_ReloadNoteFile), "%s^t%s^t%s^t%s", key, a, b, c)
+}
+
+print_reload_note(id, const note[])
+{
+	// (a note from before 1.1.1 is plain English)
+	if (!equal(note, "GM_", 3) || contain(note, "^t") == -1)
+	{
+		new tmpl[192], text[192]
+		lang_tmpl(id, "GM_NOTE_PLAIN", tmpl, charsmax(tmpl))
+		formatex(text, charsmax(text), tmpl, note)
+		gm_chat(id, text)
+		return
+	}
+	new key[40], a[64], b[64], c[64], rest[160]
+	new rest2[160]
+	strtok2(note, key, charsmax(key), rest, charsmax(rest), '^t')
+	strtok2(rest, a, charsmax(a), rest2, charsmax(rest2), '^t')
+	strtok2(rest2, b, charsmax(b), c, charsmax(c), '^t')
+	new tmpl[192], text[192]
+	lang_tmpl(id, key, tmpl, charsmax(tmpl))
+	formatex(text, charsmax(text), tmpl, a, b, c)
+	new tmpl2[192], text2[192]
+	lang_tmpl(id, "GM_NOTE_PLAIN", tmpl2, charsmax(tmpl2))
+	formatex(text2, charsmax(text2), tmpl2, text)
+	gm_chat(id, text2)
 }
 
 // ---------------------------------------------------------------------------
@@ -2787,11 +2941,11 @@ value_label(const values[], const labels[], const cur[], out[], len)
 }
 
 // Submenus: 8/9 page through the list, 0 goes back to the parent menu.
-menu_nav(menu)
+menu_nav(menu, id)
 {
-	menu_setprop(menu, MPROP_BACKNAME, "Previous page")
-	menu_setprop(menu, MPROP_NEXTNAME, "Next page")
-	menu_setprop(menu, MPROP_EXITNAME, "Back")
+	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "GM_MENU_PREV"))
+	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "GM_MENU_NEXT"))
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_BACK"))
 }
 
 get_info(menu, item, info[], len)
@@ -2828,7 +2982,7 @@ bool:has_access(id)
 {
 	if (can_match(id))
 		return true
-	gm_print(id, can_quick(id) ? "The Game Mode Menu is for admins. F4 has the quick actions you can use." : "You need admin access to use this menu.")
+	gm_print(id, can_quick(id) ? "GM_MENU_ADMINS_ONLY" : "GM_NEED_ADMIN")
 	return false
 }
 
@@ -2844,28 +2998,27 @@ show_main(id)
 	new title[160], map[32]
 	get_mapname(map, charsmax(map))
 	if (g_Career)
-		formatex(title, charsmax(title), "\yGame Mode Menu^n\wTour of Duty: \r%s^n\dGame modes are paused during missions", map)
+		formatex(title, charsmax(title), "%L", id, "GM_MAIN_TITLE_CAREER", map)
 	else
-		formatex(title, charsmax(title), "\yGame Mode Menu^n\wMode: \r%s\w   Map: \r%s%s", g_ModeName[g_Cur], map, has_nav(map) ? "" : " \d(no bot nav)")
+		formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_MAIN_TITLE" : "GM_MAIN_TITLE_NONAV", g_ModeName[g_Cur], map)
 
-	new const diff[][] = { "Easy", "Normal", "Hard", "Expert" }
 	new menu = menu_create(title, "main_handler")
 	new bool:owner = is_owner(id)
 	if (g_CrashMap[0] && !g_Career && owner)
-		menu_additem(menu, fmt("\rLast session crashed on %s", g_CrashMap), "crash")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_CRASH", g_CrashMap), "crash")
 	if (!g_Career)
 	{
 		if (g_PresetCount)
-			menu_additem(menu, "Presets", "presets")
-		menu_additem(menu, fmt("Game mode: \y%s", g_ModeName[g_Cur]), "mode")
-		menu_additem(menu, navbatch_active() ? fmt("Maps: \rnav batch: %d left", navqueue_count()) : "Maps", "maps")
-		menu_additem(menu, fmt("Bots: \y%d \d| \y%s", get_playersnum_ex(GetPlayers_ExcludeHuman), diff[clamp(get_cvar_num("bot_difficulty"), 0, 3)]), "bots")
-		menu_additem(menu, "Match settings", "match")
+			menu_additem(menu, fmt("%L", id, "GM_MAIN_PRESETS"), "presets")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_MODE", g_ModeName[g_Cur]), "mode")
+		menu_additem(menu, navbatch_active() ? fmt("%L", id, "GM_MAIN_MAPS_BATCH", navqueue_count()) : fmt("%L", id, "GM_MAIN_MAPS"), "maps")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_BOTS", get_playersnum_ex(GetPlayers_ExcludeHuman), diff_name(id, get_cvar_num("bot_difficulty"))), "bots")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_MATCH"), "match")
 	}
 	if (owner)
 	{
-		menu_additem(menu, "Fun & effects", "fun")
-		menu_additem(menu, "Player tools", "players")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_FUN"), "fun")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_PLAYERS"), "players")
 	}
 	if (g_AddonCount && owner)
 	{
@@ -2873,14 +3026,14 @@ show_main(id)
 		for (new a = 0; a < g_AddonCount; a++)
 			if (g_AddonOn[a])
 				on++
-		menu_additem(menu, addons_pending() ? "Add-ons: \rrestart map to apply" : fmt("Add-ons: \y%d on", on), "addons")
+		menu_additem(menu, addons_pending() ? fmt("%L", id, "GM_MAIN_ADDONS_PENDING") : fmt("%L", id, "GM_MAIN_ADDONS", on), "addons")
 	}
 	if (owner)
-		menu_additem(menu, "Admin tools", "admin")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_ADMIN"), "admin")
 	if (g_Career)
-		menu_additem(menu, "Help", "help")
+		menu_additem(menu, fmt("%L", id, "GM_MAIN_HELP"), "help")
 	menu_setprop(menu, MPROP_PERPAGE, 0)
-	menu_setprop(menu, MPROP_EXITNAME, "Close")
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_CLOSE"))
 	menu_display(id, menu)
 }
 
@@ -2918,7 +3071,7 @@ public main_handler(id, menu, item)
 	{
 		new path[192]
 		formatex(path, charsmax(path), "%s/gamemodes/help.txt", g_CfgDir)
-		show_motd(id, path, "Game Mode Menu - Help")
+		show_motd(id, path, fmt("%L", id, "GM_HELP_TITLE"))
 	}
 	return PLUGIN_HANDLED
 }
@@ -2929,14 +3082,14 @@ public main_handler(id, menu, item)
 
 show_modes(id)
 {
-	new menu = menu_create("\yGame Mode Menu \d> \yGame mode^n\dThe map reloads to switch", "modes_handler")
+	new menu = menu_create(fmt("%L", id, "GM_MODES_TITLE"), "modes_handler")
 	new text[128], info[8]
 	if (g_ModeCmd[g_Cur][0])
-		menu_additem(menu, fmt("\y%s options", g_ModeName[g_Cur]), "opt")
+		menu_additem(menu, fmt("%L", id, "GM_MODES_OPTIONS", g_ModeName[g_Cur]), "opt")
 	for (new i = 0; i < g_ModeCount; i++)
 	{
 		if (i == g_Cur)
-			formatex(text, charsmax(text), "%s \y(current)", g_ModeName[i])
+			formatex(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", g_ModeName[i])
 		else if (g_ModeDesc[i][0])
 			formatex(text, charsmax(text), "%s \d- %s", g_ModeName[i], g_ModeDesc[i])
 		else
@@ -2944,7 +3097,7 @@ show_modes(id)
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3056,22 +3209,22 @@ show_map_root(id)
 	new title[128], cur[32], path[192]
 	get_mapname(cur, charsmax(cur))
 	if (g_PickMode[id] >= 0)
-		formatex(title, charsmax(title), "\yStart \r%s\y on which map?", g_ModeName[mode])
+		formatex(title, charsmax(title), "%L", id, "GM_MAPS_PICK_TITLE", g_ModeName[mode])
 	else
-		formatex(title, charsmax(title), "\yGame Mode Menu \d> \yMaps^n\d%d maps installed", ArraySize(g_Maps))
+		formatex(title, charsmax(title), "%L", id, "GM_MAPS_TITLE", ArraySize(g_Maps))
 
 	new menu = menu_create(title, "maproot_handler")
-	menu_additem(menu, fmt("%s \d(%s)", g_PickMode[id] >= 0 ? "Current map" : "Restart map", cur), "cur")
-	menu_additem(menu, "Random map", "rnd")
+	menu_additem(menu, fmt("%L", id, g_PickMode[id] >= 0 ? "GM_MAPS_CURRENT" : "GM_MAPS_RESTART", cur), "cur")
+	menu_additem(menu, fmt("%L", id, "GM_MAPS_RANDOM"), "rnd")
 	new favs = list_count("favorites.txt"), hidden = list_count("hidden_maps.txt")
 	if (favs)
-		menu_additem(menu, fmt("Favorites \d(%d)", favs), "c-3")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_FAVORITES", favs), "c-3")
 	if (list_count("recent.txt") > 1)
-		menu_additem(menu, "Recently played", "c-4")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_RECENT"), "c-4")
 
 	formatex(path, charsmax(path), "%s/gamemodes/maps/%s.txt", g_CfgDir, g_ModeId[mode])
 	if (file_exists(path))
-		menu_additem(menu, fmt("%s maps", g_ModeName[mode]), "list")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_MODE", g_ModeName[mode]), "list")
 
 	new counts[MC_COUNT], map[32]
 	for (new i = 0; i < ArraySize(g_Maps); i++)
@@ -3081,18 +3234,18 @@ show_map_root(id)
 	}
 	for (new c = 0; c < MC_COUNT; c++)
 		if (counts[c])
-			menu_additem(menu, fmt("%s \d(%d)", MAPCAT_NAMES[c], counts[c]), fmt("c%d", c))
-	menu_additem(menu, fmt("All maps \d(%d)", ArraySize(g_Maps)), fmt("c%d", MC_COUNT))
+			menu_additem(menu, fmt("%L \d(%d)", id, MAPCAT_KEYS[c], counts[c]), fmt("c%d", c))
+	menu_additem(menu, fmt("%L", id, "GM_MAPS_ALL_COUNT", ArraySize(g_Maps)), fmt("c%d", MC_COUNT))
 
 	if (g_PickMode[id] < 0 && is_owner(id))
 	{
-		menu_additem(menu, list_has("favorites.txt", cur) ? fmt("Remove %s from favorites", cur) : fmt("Add %s to favorites", cur), "fav")
+		menu_additem(menu, fmt("%L", id, list_has("favorites.txt", cur) ? "GM_MAPS_FAV_REMOVE" : "GM_MAPS_FAV_ADD", cur), "fav")
 		if (hidden)
-			menu_additem(menu, fmt("Hidden maps \d(%d)", hidden), "c-5")
-		menu_additem(menu, "Bot navigation tools", "nav")
-		menu_additem(menu, fmt("Map presets: %s \d(surf, scoutz... pick their mode)", presets_enabled() ? "\yOn" : "\rOff"), "preset")
+			menu_additem(menu, fmt("%L", id, "GM_MAPS_HIDDEN", hidden), "c-5")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_NAV"), "nav")
+		menu_additem(menu, fmt("%L", id, "GM_MAPS_PRESETS", lang_onoff(id, presets_enabled(), "\y", "\r")), "preset")
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3176,9 +3329,9 @@ show_map_list(id, page)
 
 	if (cat <= -3)
 	{
-		new const titles[][] = { "\yFavourites", "\yRecently played", "\yHidden maps^n\dPick one to show it again" }
+		new const titles[][] = { "GM_LIST_FAVORITES", "GM_LIST_RECENT", "GM_LIST_HIDDEN" }
 		new const files[][] = { "favorites.txt", "recent.txt", "hidden_maps.txt" }
-		new menu = menu_create(titles[-cat - 3], "maplist_handler")
+		new menu = menu_create(fmt("%L", id, titles[-cat - 3]), "maplist_handler")
 		new Array:list = ArrayCreate(32)
 		list_read(files[-cat - 3], list)
 		for (new i = 0; i < ArraySize(list); i++)
@@ -3190,14 +3343,14 @@ show_map_list(id, page)
 				menu_additem(menu, fmt("%s%s", map, (cat == -5 || has_nav(map)) ? "" : " \r*"), map)
 		}
 		ArrayDestroy(list)
-		menu_nav(menu)
+		menu_nav(menu, id)
 		menu_display(id, menu, page)
 		return
 	}
 	if (cat == -1)
-		formatex(title, charsmax(title), "\y%s maps", g_ModeName[mode])
+		formatex(title, charsmax(title), "%L", id, "GM_LIST_MODE", g_ModeName[mode])
 	else
-		formatex(title, charsmax(title), "\y%s^n\d\r*\d = no bot navigation yet", cat == MC_COUNT ? "All maps" : MAPCAT_NAMES[cat])
+		formatex(title, charsmax(title), "%L", id, cat == MC_COUNT ? "GM_LIST_ALL" : "GM_LIST_CAT", cat == MC_COUNT ? "" : fmt("%L", id, MAPCAT_KEYS[cat]))
 	new menu = menu_create(title, "maplist_handler")
 
 	if (cat == -1)
@@ -3227,11 +3380,13 @@ show_map_list(id, page)
 			ArrayGetString(g_Maps, i, map, charsmax(map))
 			if (cat != MC_COUNT && map_category(map) != cat)
 				continue
-			formatex(text, charsmax(text), "%s%s%s", map, ArrayGetCell(g_MapNav, i) ? "" : " \r*", equali(map, cur) ? " \y(current)" : "")
+			formatex(text, charsmax(text), "%s%s", map, ArrayGetCell(g_MapNav, i) ? "" : " \r*")
+			if (equali(map, cur))
+				format(text, charsmax(text), "%L", id, "GM_MODES_CURRENT", text)
 			menu_additem(menu, text, map)
 		}
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -3251,7 +3406,7 @@ public maplist_handler(id, menu, item)
 	if (g_PickCat[id] == -5)
 	{
 		list_set("hidden_maps.txt", map, false)
-		gm_print(id, "%s is back in the map list.", map)
+		gm_print(id, "GM_MAP_UNHIDDEN", map)
 		show_map_root(id)
 		return PLUGIN_HANDLED
 	}
@@ -3270,7 +3425,7 @@ do_go(mode, const map[])
 	if (!mode_fits_map(mode >= 0 ? mode : g_Cur, map))
 	{
 		new m = mode >= 0 ? mode : g_Cur
-		gm_print(0, "%s has too many models to play %s on it (it needs %d of the engine's %d). Pick another map.", map, g_ModeName[m], map_models_needed(m, map), MODEL_SLOTS)
+		gm_print(0, "GM_MAP_TOO_MANY_MODELS", map, g_ModeName[m], map_models_needed(m, map), MODEL_SLOTS)
 		log_amx("Not switching: %s has too many models for %s (%d of %d slots)", map, g_ModeName[m], map_models_needed(m, map), MODEL_SLOTS)
 		return
 	}
@@ -3281,10 +3436,10 @@ do_go(mode, const map[])
 		write_mode_plugins(mode)
 		write_data_line("lastmap.txt", map)
 		write_data_line("premode.txt", "")
-		gm_print(0, "Switching to %s on %s...", g_ModeName[mode], map)
+		gm_print(0, "GM_SWITCHING_MODE", g_ModeName[mode], map)
 	}
 	else
-		gm_print(0, "Changing map to %s...", map)
+		gm_print(0, "GM_CHANGING_MAP", map)
 	new data[32]
 	copy(data, charsmax(data), map)
 	set_task(1.5, "task_changelevel", 0, data, sizeof data)
@@ -3312,19 +3467,19 @@ show_nav(id)
 		if (!ArrayGetCell(g_MapNav, i))
 			missing++
 
-	formatex(title, charsmax(title), "\yMaps \d> \yBot navigation^n\wThis map: %s^n\d%d of %d maps still need navigation", has_nav(map) ? "\yready" : "\rmissing - bots will stand still", missing, ArraySize(g_Maps))
+	formatex(title, charsmax(title), "%L", id, has_nav(map) ? "GM_NAV_TITLE_READY" : "GM_NAV_TITLE_MISSING", missing, ArraySize(g_Maps))
 	new menu = menu_create(title, "nav_handler")
 	if (!has_nav(map))
-		menu_additem(menu, "Learn this map now \d(builds bot navigation, a few minutes)", "learn")
-	menu_additem(menu, "Analyze this map \d(bot_nav_analyze: hiding & approach spots)", "analyze")
+		menu_additem(menu, fmt("%L", id, "GM_NAV_LEARN"), "learn")
+	menu_additem(menu, fmt("%L", id, "GM_NAV_ANALYZE"), "analyze")
 	if (has_nav(map))
-		menu_additem(menu, "Rebuild navigation \d(bots act strangely, or the game crashed here)", "rebuild")
+		menu_additem(menu, fmt("%L", id, "GM_NAV_REBUILD"), "rebuild")
 	if (navbatch_active())
-		menu_additem(menu, fmt("\rStop preparing all maps \d(%d left)", navqueue_count()), "stop")
+		menu_additem(menu, fmt("%L", id, "GM_NAV_STOP", navqueue_count()), "stop")
 	else if (missing)
-		menu_additem(menu, fmt("Prepare all %d maps \d(leave it running)", missing), "batch")
-	menu_additem(menu, "Show maps without navigation", "list")
-	menu_nav(menu)
+		menu_additem(menu, fmt("%L", id, "GM_NAV_BATCH", missing), "batch")
+	menu_additem(menu, fmt("%L", id, "GM_NAV_LIST"), "list")
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3358,7 +3513,7 @@ do_nav(id, const action[])
 {
 	if (equal(action, "learn"))
 	{
-		gm_print(0, "Learning this map. The game may pause while bots map it out, then the map restarts.")
+		gm_print(0, "GM_NAV_LEARNING")
 		start_learning()
 	}
 	else if (equal(action, "analyze"))
@@ -3368,11 +3523,11 @@ do_nav(id, const action[])
 		if (has_nav(map))
 		{
 			start_analyze()
-			gm_print(0, "Analyzing bot navigation for this map...")
+			gm_print(0, "GM_NAV_ANALYZING")
 		}
 		else
 		{
-			gm_print(0, "This map has no navigation yet - learning it first (analysis runs automatically after).")
+			gm_print(0, "GM_NAV_LEARN_FIRST")
 			start_learning()
 		}
 	}
@@ -3384,13 +3539,13 @@ do_nav(id, const action[])
 	{
 		delete_file(fmt("%s/navqueue.txt", g_DataDir))
 		remove_task(TASK_NAVPOLL)
-		gm_print(0, "Stopped preparing maps.")
+		gm_print(0, "GM_NAVBATCH_STOPPED")
 	}
 }
 
 show_missing_nav(id, page)
 {
-	new menu = menu_create("\yMaps without bot navigation^n\dPick one to load it and learn it", "missingnav_handler")
+	new menu = menu_create(fmt("%L", id, "GM_NAV_MISSING_TITLE"), "missingnav_handler")
 	new map[32]
 	for (new i = 0; i < ArraySize(g_Maps); i++)
 	{
@@ -3399,7 +3554,7 @@ show_missing_nav(id, page)
 		ArrayGetString(g_Maps, i, map, charsmax(map))
 		menu_additem(menu, map, map)
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -3493,24 +3648,28 @@ setting_visible(s, cat)
 
 show_settings(id, cat, page)
 {
-	new const titles[][] = { "", "\yGame Mode Menu \d> \yBots", "\yGame Mode Menu \d> \yMatch settings", "\yGame Mode Menu \d> \yFun & effects" }
-	new title[96]
-	formatex(title, charsmax(title), "%s^n\dSaved for %s", titles[cat], g_Career ? "all modes" : g_ModeName[g_Cur])
+	new const titles[][] = { "", "GM_SET_TITLE_BOTS", "GM_SET_TITLE_MATCH", "GM_SET_TITLE_FUN" }
+	new title[160], head[96]
+	formatex(head, charsmax(head), "%L", id, titles[cat])
+	if (g_Career)
+		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_ALL", head)
+	else
+		formatex(title, charsmax(title), "%L", id, "GM_SET_SAVED_MODE", head, g_ModeName[g_Cur])
 	new menu = menu_create(title, "settings_handler")
-	new text[96], info[16], label[40], cur[40], svals[64], slabels[128]
+	new text[128], info[16], label[48], cur[40], svals[64], slabels[192]
 
 	if (cat == CAT_BOT)
 	{
-		menu_additem(menu, fmt("Bot count: \y%d", get_playersnum_ex(GetPlayers_ExcludeHuman)), "a:count")
-		menu_additem(menu, "Add a Terrorist bot", "a:addt")
-		menu_additem(menu, "Add a CT bot", "a:addct")
-		menu_additem(menu, "Kick all bots", "a:kick")
-		menu_additem(menu, "Kill all bots", "a:kill")
+		menu_additem(menu, fmt("%L", id, "GM_SET_BOTCOUNT", get_playersnum_ex(GetPlayers_ExcludeHuman)), "a:count")
+		menu_additem(menu, fmt("%L", id, "GM_SET_ADD_T"), "a:addt")
+		menu_additem(menu, fmt("%L", id, "GM_SET_ADD_CT"), "a:addct")
+		menu_additem(menu, fmt("%L", id, "GM_SET_KICK_BOTS"), "a:kick")
+		menu_additem(menu, fmt("%L", id, "GM_SET_KILL_BOTS"), "a:kill")
 	}
 	else if (cat == CAT_MATCH)
 	{
-		menu_additem(menu, "Restart round now", "a:restart")
-		menu_additem(menu, "\rReset this mode's settings", "a:reset")
+		menu_additem(menu, fmt("%L", id, "GM_SET_RESTART_NOW"), "a:restart")
+		menu_additem(menu, fmt("%L", id, "GM_SET_RESET"), "a:reset")
 	}
 
 	for (new s = 0; s < sizeof SETTINGS; s++)
@@ -3519,13 +3678,15 @@ show_settings(id, cat, page)
 			continue
 		get_cvar_string(SETTINGS[s][SD_Cvar], cur, charsmax(cur))
 		setting_choices(s, svals, charsmax(svals), slabels, charsmax(slabels))
+		new sname[48]
+		setting_lang(id, s, svals, sname, charsmax(sname), slabels, charsmax(slabels))
 		value_label(svals, slabels, cur, label, charsmax(label))
-		formatex(text, charsmax(text), "%s: \y%s", SETTINGS[s][SD_Name], label)
+		formatex(text, charsmax(text), "%s: \y%s", sname, label)
 		formatex(info, charsmax(info), "%d %d", cat, s)
 		menu_additem(menu, text, info)
 	}
 
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -3589,7 +3750,7 @@ do_match(const action[])
 			if (SETTINGS[s][SD_Scope] == SC_MODE)
 				g_SavedHas[s] = false
 		apply_all(true)
-		gm_print(0, "%s settings reset to defaults.", g_ModeName[g_Cur])
+		gm_print(0, "GM_MODE_RESET", g_ModeName[g_Cur])
 	}
 	else if (equal(action, "resetshared"))
 	{
@@ -3604,7 +3765,7 @@ do_match(const action[])
 		apply_all(false)
 		// difficulty only reaches bots added from now on
 		respawn_bots()
-		gm_print(0, "Bot and fun settings reset to defaults.")
+		gm_print(0, "GM_CAREER_RESET")
 	}
 	else
 		server_cmd("sv_restart 1")
@@ -3643,7 +3804,7 @@ do_set(id, s, const rawval[])
 	{
 		g_LearnTimelimit = str_to_float(val)
 		set_cvar_float("mp_timelimit", 0.0)
-		gm_print(id, "Map time limit saved. It starts once the bots finish learning this map.")
+		gm_print(id, "GM_TIMELIMIT_SAVED")
 		return
 	}
 	if (equal(cvar, "gm_weapons"))
@@ -3653,14 +3814,14 @@ do_set(id, s, const rawval[])
 		new bw[4]
 		get_pcvar_string(g_pBotWeapons, bw, charsmax(bw))
 		set_setting(find_setting("gm_bot_weapons"), bw)
-		gm_print(0, "Weapon preset applies from the next spawn.")
+		gm_print(0, "GM_WEAPONS_NEXT_SPAWN")
 	}
 	else if (equal(cvar, "gm_bot_weapons"))
 		apply_bot_weapons()
 	else if (equal(cvar, "gm_gg_order"))
 	{
 		apply_gg_order(true)
-		gm_print(0, "New weapon order. Restart the map for everyone to start from the first gun.")
+		gm_print(0, "GM_GG_ORDER")
 	}
 	else if (equal(cvar, "gm_zp_specials"))
 		apply_zp_specials()
@@ -3669,18 +3830,18 @@ do_set(id, s, const rawval[])
 		apply_nobomb()
 		if (get_pcvar_num(g_pNoBomb))
 			strip_c4_all()
-		gm_print(0, get_pcvar_num(g_pNoBomb) ? "Bomb planting is off." : "Bomb planting is back on from the next round.")
+		gm_print(0, get_pcvar_num(g_pNoBomb) ? "GM_BOMB_OFF" : "GM_BOMB_ON")
 	}
 	else if (equal(cvar, "mp_weapons_allow_map_placed") || equal(cvar, "mp_round_infinite") || equal(cvar, "mp_free_armor"))
-		gm_print(id, "%s changes from the next round.", SETTINGS[s][SD_Name])
+		gm_print_setting(id, "GM_SET_NEXT_ROUND", s)
 	else if (equal(cvar, "gg_block_objectives"))
-		gm_print(0, "%s changes from the next round.", SETTINGS[s][SD_Name])
+		gm_print_setting(0, "GM_SET_NEXT_ROUND", s)
 	else if (equal(cvar, "zp_", 3) || equal(cvar, "gg_dm_spawn_random") || equal(cvar, "gmdm_guns"))
-		gm_print(id, "%s applies from the next spawn or round.", SETTINGS[s][SD_Name])
+		gm_print_setting(id, "GM_SET_NEXT_SPAWN", s)
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))
-		gm_print(id, "The bot roster changes on the next map.")
+		gm_print(id, "GM_ROSTER_NEXT_MAP")
 	else if (equal(cvar, "gm_botstyle"))
 	{
 		apply_ls_cvars()
@@ -3692,10 +3853,10 @@ do_set(id, s, const rawval[])
 			new r = find_setting("bot_profile_db")
 			set_cvar_string("bot_profile_db", g_SavedHas[r] ? g_SavedVal[r] : "BotProfile.db")
 		}
-		gm_print(0, "Bot aim changes now. Their personalities (how they roam and camp) change on the next map.")
+		gm_print(0, "GM_BOTSTYLE_CHANGED")
 	}
 	else if (equal(cvar, "mp_", 3))
-		gm_print(id, "%s changes take effect next round (Match settings > Restart round).", SETTINGS[s][SD_Name])
+		gm_print_setting(id, "GM_SET_RESTART_ROUND", s)
 }
 
 public task_reshow_bots(id)
@@ -3713,7 +3874,7 @@ respawn_bots()
 		return
 	server_cmd("bot_kick")
 	set_task(0.5, "task_requota", q)
-	gm_print(0, "Re-adding bots with the new difficulty.")
+	gm_print(0, "GM_BOTS_READDING")
 }
 
 public task_requota(q)
@@ -3724,21 +3885,21 @@ public task_requota(q)
 
 show_botcount(id)
 {
-	new menu = menu_create("\yHow many bots?", "botcount_handler")
+	new menu = menu_create(fmt("%L", id, "GM_BOTCOUNT_TITLE"), "botcount_handler")
 	new info[4], limit = MaxClients - 1
 	for (new i = 0; i < sizeof BOT_COUNTS; i++)
 	{
 		if (BOT_COUNTS[i] > limit)
 			break
 		num_to_str(BOT_COUNTS[i], info, charsmax(info))
-		menu_additem(menu, BOT_COUNTS[i] ? info : "None", info)
+		menu_additem(menu, BOT_COUNTS[i] ? info : fmt("%L", id, "GM_BOTCOUNT_NONE"), info)
 	}
 	if (BOT_COUNTS[sizeof BOT_COUNTS - 1] > limit)
 	{
 		num_to_str(limit, info, charsmax(info))
-		menu_additem(menu, fmt("%d (server full)", limit), info)
+		menu_additem(menu, fmt("%L", id, "GM_BOTCOUNT_FULL", limit), info)
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3769,15 +3930,15 @@ public botcount_handler(id, menu, item)
 
 show_players(id)
 {
-	new menu = menu_create("\yGame Mode Menu \d> \yPlayer tools^n\dPick yourself or another player", "players_handler")
+	new menu = menu_create(fmt("%L", id, "GM_PLAYERS_TITLE"), "players_handler")
 	new name[32], text[96], info[8]
 	new players[32], num
 	get_players(players, num)
 
 	get_user_name(id, name, charsmax(name))
-	menu_additem(menu, fmt("\yMe \d(%s)", name), fmt("%d", id))
-	menu_additem(menu, "Everyone: respawn the dead", "all:respawn")
-	menu_additem(menu, "Everyone: heal + armor", "all:heal")
+	menu_additem(menu, fmt("%L", id, "GM_PLAYERS_ME", name), fmt("%d", id))
+	menu_additem(menu, fmt("%L", id, "GM_PLAYERS_ALL_RESPAWN"), "all:respawn")
+	menu_additem(menu, fmt("%L", id, "GM_PLAYERS_ALL_HEAL"), "all:heal")
 	for (new i = 0; i < num; i++)
 	{
 		new p = players[i]
@@ -3785,12 +3946,17 @@ show_players(id)
 			continue
 		get_user_name(p, name, charsmax(name))
 		new CsTeams:team = cs_get_user_team(p)
-		formatex(text, charsmax(text), "%s \d(%s%s%s)", name, team == CS_TEAM_T ? "T" : (team == CS_TEAM_CT ? "CT" : "spec"),
-			is_user_bot(p) ? ", bot" : "", is_user_alive(p) ? "" : ", dead")
+		new tags[64]
+		formatex(tags, charsmax(tags), "%L", id, team == CS_TEAM_T ? "GM_TEAM_T_SHORT" : (team == CS_TEAM_CT ? "GM_TEAM_CT_SHORT" : "GM_TEAM_SPEC_SHORT"))
+		if (is_user_bot(p))
+			format(tags, charsmax(tags), "%s%L", tags, id, "GM_PLAYERS_TAG_BOT")
+		if (!is_user_alive(p))
+			format(tags, charsmax(tags), "%s%L", tags, id, "GM_PLAYERS_TAG_DEAD")
+		formatex(text, charsmax(text), "%s \d(%s)", name, tags)
 		num_to_str(p, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3851,26 +4017,26 @@ show_player_actions(id)
 	}
 	new name[32], title[96]
 	get_user_name(p, name, charsmax(name))
-	formatex(title, charsmax(title), "\y%s^n\dHealth %d  Money $%d", name, is_user_alive(p) ? get_user_health(p) : 0, cs_get_user_money(p))
+	formatex(title, charsmax(title), "%L", id, "GM_PACT_TITLE", name, is_user_alive(p) ? get_user_health(p) : 0, cs_get_user_money(p))
 	new menu = menu_create(title, "pactions_handler")
 
-	menu_additem(menu, fmt("God mode: %s", g_God[p] ? "\yOn" : "\dOff"), "god")
-	menu_additem(menu, fmt("Noclip (fly): %s", g_Noclip[p] ? "\yOn" : "\dOff"), "noclip")
-	menu_additem(menu, "Give a weapon", "give")
-	menu_additem(menu, "Heal + armor", "heal")
-	menu_additem(menu, "Give $16000", "money")
-	menu_additem(menu, is_user_alive(p) ? "Respawn" : "Respawn \y(dead)", "respawn")
-	menu_additem(menu, "Switch team", "team")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_GOD", lang_onoff(id, g_God[p])), "god")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_NOCLIP", lang_onoff(id, g_Noclip[p])), "noclip")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_GIVE"), "give")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_HEAL"), "heal")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_MONEY"), "money")
+	menu_additem(menu, is_user_alive(p) ? fmt("%L", id, "GM_PACT_RESPAWN") : fmt("%L", id, "GM_PACT_RESPAWN_DEAD"), "respawn")
+	menu_additem(menu, fmt("%L", id, "GM_PACT_TEAM"), "team")
 	if (p != id)
 	{
-		menu_additem(menu, "Bring to where I'm looking", "bring")
-		menu_additem(menu, "Teleport me to them", "goto")
-		menu_additem(menu, (pev(p, pev_flags) & FL_FROZEN) ? "Unfreeze" : "Freeze", "freeze")
-		menu_additem(menu, "Slap", "slap")
-		menu_additem(menu, "Slay", "slay")
-		menu_additem(menu, "\rKick", "kick")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_BRING"), "bring")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_GOTO"), "goto")
+		menu_additem(menu, (pev(p, pev_flags) & FL_FROZEN) ? fmt("%L", id, "GM_PACT_UNFREEZE") : fmt("%L", id, "GM_PACT_FREEZE"), "freeze")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_SLAP"), "slap")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_SLAY"), "slay")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_KICK"), "kick")
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -3978,10 +4144,10 @@ public task_reshow_players(id)
 
 show_give(id)
 {
-	new menu = menu_create("\yGive a weapon", "give_handler")
+	new menu = menu_create(fmt("%L", id, "GM_GIVE_TITLE"), "give_handler")
 	for (new i = 0; i < sizeof GIVE_WEAPONS; i++)
-		menu_additem(menu, GIVE_WEAPONS[i][1], GIVE_WEAPONS[i][0])
-	menu_nav(menu)
+		menu_additem(menu, fmt("%L", id, GIVE_WEAPONS[i][1]), GIVE_WEAPONS[i][0])
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -4012,21 +4178,21 @@ public give_handler(id, menu, item)
 
 show_addons(id, page)
 {
-	new menu = menu_create("\yGame Mode Menu \d> \yAdd-ons^n\dWork in every mode. Changes apply on map restart.", "addons_handler")
+	new menu = menu_create(fmt("%L", id, "GM_ADDONS_TITLE"), "addons_handler")
 	new text[128], info[4]
 
 	if (addons_pending())
-		menu_additem(menu, "\rRestart map now to apply", "r")
+		menu_additem(menu, fmt("%L", id, "GM_ADDONS_RESTART"), "r")
 
 	for (new i = 0; i < g_AddonCount; i++)
 	{
-		formatex(text, charsmax(text), "%s: %s%s%s", g_AddonName[i],
-			g_AddonOn[i] ? ((g_AddonOn[i] != g_AddonLoaded[i]) ? "\rOn*" : "\yOn") : ((g_AddonOn[i] != g_AddonLoaded[i]) ? "\rOff*" : "\dOff"),
-			g_AddonDesc[i][0] ? " \d- " : "", g_AddonDesc[i])
+		new bool:changed = g_AddonOn[i] != g_AddonLoaded[i]
+		formatex(text, charsmax(text), "%s: %s%L%s%s%s", g_AddonName[i], changed ? "\r" : (g_AddonOn[i] ? "\y" : "\d"), id, g_AddonOn[i] ? "GM_ON" : "GM_OFF",
+			changed ? "*" : "", g_AddonDesc[i][0] ? " \d- " : "", g_AddonDesc[i])
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
-	menu_nav(menu)
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -4048,7 +4214,7 @@ public addons_handler(id, menu, item)
 	{
 		new map[32]
 		get_mapname(map, charsmax(map))
-		gm_print(0, "Restarting map to apply add-ons...")
+		gm_print(0, "GM_ADDONS_RESTARTING")
 		set_task(1.5, "task_changelevel", 0, map, sizeof map)
 		return PLUGIN_HANDLED
 	}
@@ -4085,11 +4251,11 @@ show_addon_options(id, a, page = 0)
 	if (g_AddonCmd[a][0])
 	{
 		formatex(info, charsmax(info), "o %d", a)
-		menu_additem(menu, "More options...", info)
+		menu_additem(menu, fmt("%L", id, "GM_ADDON_MORE"), info)
 	}
 	formatex(info, charsmax(info), "t %d", a)
-	menu_additem(menu, "\rTurn off", info)
-	menu_nav(menu)
+	menu_additem(menu, fmt("%L", id, "GM_ADDON_TURN_OFF"), info)
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -4140,11 +4306,11 @@ public addon_opt_handler(id, menu, item)
 
 show_admin(id, page)
 {
-	new menu = menu_create("\yGame Mode Menu \d> \yAdmin tools^n\dAMX Mod X menus", "admin_handler")
-	menu_additem(menu, "\yHelp & commands", "help")
+	new menu = menu_create(fmt("%L", id, "GM_ADMIN_TITLE"), "admin_handler")
+	menu_additem(menu, fmt("%L", id, "GM_ADMIN_HELP"), "help")
 	for (new i = 0; i < sizeof ADMIN_MENUS; i++)
-		menu_additem(menu, ADMIN_MENUS[i][1], ADMIN_MENUS[i][0])
-	menu_nav(menu)
+		menu_additem(menu, fmt("%L", id, ADMIN_MENUS[i][1]), ADMIN_MENUS[i][0])
+	menu_nav(menu, id)
 	menu_display(id, menu, page)
 }
 
@@ -4162,7 +4328,7 @@ public admin_handler(id, menu, item)
 	get_info(menu, item, cmd, charsmax(cmd))
 	menu_destroy(menu)
 	if (equal(cmd, "help"))
-		show_motd(id, fmt("%s/gamemodes/help.txt", g_CfgDir), "Game Mode Menu - Help")
+		show_motd(id, fmt("%s/gamemodes/help.txt", g_CfgDir), fmt("%L", id, "GM_HELP_TITLE"))
 	else
 		client_cmd(id, cmd)
 	return PLUGIN_HANDLED
@@ -4447,7 +4613,7 @@ public srv_restartmap()
 	status_stale()
 	new map[32]
 	get_mapname(map, charsmax(map))
-	gm_print(0, "Restarting map...")
+	gm_print(0, "GM_RESTARTING_MAP")
 	set_task(1.0, "task_changelevel", 0, map, sizeof map)
 	return PLUGIN_HANDLED
 }
@@ -4508,11 +4674,11 @@ public srv_do()
 	{
 		new Float:t = get_cvar_float("mp_timelimit")
 		if (t <= 0.0)
-			gm_print(0, "This map has no time limit.")
+			gm_print(0, "GM_NO_TIMELIMIT")
 		else
 		{
 			set_cvar_float("mp_timelimit", t + 10.0)
-			gm_print(0, "Added 10 minutes to the map.")
+			gm_print(0, "GM_ADDED_TIME")
 		}
 	}
 	else if (equal(arg, "endround"))
@@ -4525,13 +4691,13 @@ public srv_do()
 	else if (equal(arg, "money") && host)
 	{
 		cs_set_user_money(host, max(get_cvar_num("mp_maxmoney"), 16000))
-		gm_print(host, "Money topped up.")
+		gm_print(host, "GM_MONEY_TOPPED")
 	}
 	else if (equal(arg, "heal") && host && is_user_alive(host))
 	{
 		set_user_health(host, max(get_user_health(host), 100))
 		cs_set_user_armor(host, 100, CS_ARMOR_VESTHELM)
-		gm_print(host, "Health and armor restored.")
+		gm_print(host, "GM_HEALED")
 	}
 	else if (equal(arg, "demo"))
 	{
@@ -4539,7 +4705,7 @@ public srv_do()
 		// server has no game of its own to record (HLTV records those)
 		if (is_dedicated_server())
 		{
-			gm_print(0, "This is a dedicated server: turn on Record demos in its HLTV settings to record it.")
+			gm_print(0, "GM_DEMO_DEDICATED")
 			return PLUGIN_HANDLED
 		}
 		new mod[16]
@@ -4547,7 +4713,7 @@ public srv_do()
 		if (g_Recording)
 		{
 			server_cmd("stop")
-			gm_print(0, "Demo saved: %s/%s.dem", mod, g_DemoName)
+			gm_print(0, "GM_DEMO_SAVED", mod, g_DemoName)
 		}
 		else
 		{
@@ -4555,7 +4721,7 @@ public srv_do()
 			get_mapname(map, charsmax(map))
 			get_time(fmt("%s_%%Y%%m%%d_%%H%%M", map), g_DemoName, charsmax(g_DemoName))
 			server_cmd("record ^"%s^"", g_DemoName)
-			gm_print(0, "Recording demo %s - press it again to stop.", g_DemoName)
+			gm_print(0, "GM_DEMO_RECORDING", g_DemoName)
 		}
 		g_Recording = !g_Recording
 	}
@@ -4574,7 +4740,7 @@ public srv_announce()
 		return PLUGIN_HANDLED
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 6.0, 0.3, 0.5, -1)
 	show_hudmessage(0, "%s", text)
-	client_print(0, print_chat, "[Host] %s", text)
+	client_print(0, print_chat, "[%L] %s", LANG_PLAYER, "GM_HOST", text)
 	return PLUGIN_HANDLED
 }
 
@@ -4604,7 +4770,7 @@ public srv_team()
 		if (!equali(bj, "any"))
 			set_setting(find_setting("bot_join_team"), "any")
 		server_cmd("sv_restart 1")
-		gm_print(0, "Teams swapped. The round restarts.")
+		gm_print(0, "GM_TEAMS_SWAPPED")
 		return PLUGIN_HANDLED
 	}
 	new host = host_player()
@@ -4614,7 +4780,7 @@ public srv_team()
 	{
 		set_cvar_num("allow_spectators", 1)
 		engclient_cmd(host, "jointeam", "6")
-		gm_print(host, "You're spectating. Use the panel or the team menu (M) to join again.")
+		gm_print(host, "GM_SPECTATING")
 	}
 	else if (equal(arg, "t") || equal(arg, "ct"))
 	{
@@ -4626,7 +4792,7 @@ public srv_team()
 			cs_set_user_team(host, team)
 		}
 		ExecuteHamB(Ham_CS_RoundRespawn, host)
-		gm_print(host, "You're now on the %s side.", team == CS_TEAM_T ? "Terrorist" : "Counter-Terrorist")
+		gm_print(host, team == CS_TEAM_T ? "GM_NOW_T" : "GM_NOW_CT")
 	}
 	return PLUGIN_HANDLED
 }
@@ -4749,13 +4915,13 @@ apply_preset(p)
 {
 	if (g_Career)
 	{
-		gm_print(0, "Presets aren't available during a Tour of Duty match.")
+		gm_print(0, "GM_PRESET_CAREER")
 		return
 	}
 	new mode = g_PresetMode[p][0] ? find_mode(g_PresetMode[p]) : g_Cur
 	if (mode < 0)
 	{
-		gm_print(0, "Preset %s uses a mode that isn't installed (%s).", g_PresetName[p], g_PresetMode[p])
+		gm_print(0, "GM_PRESET_MISSING_MODE", g_PresetName[p], g_PresetMode[p])
 		return
 	}
 	new map[32], cur[32]
@@ -4822,7 +4988,7 @@ apply_preset(p)
 			set_task(1.0, "task_preset_bots", g_PresetBots[p])
 	}
 
-	gm_print(0, "Preset: %s", g_PresetName[p])
+	gm_print(0, "GM_PRESET_APPLIED", g_PresetName[p])
 	formatex(g_LastPreset, charsmax(g_LastPreset), "%s|%s", g_ModeId[mode], g_PresetName[p])
 	write_data_line("lastpreset.txt", g_LastPreset)
 	g_SummaryShown = false
@@ -4876,7 +5042,7 @@ save_preset(const rawname[])
 		get_playersnum_ex(GetPlayers_ExcludeHuman), settings)
 	fclose(f)
 	load_presets()
-	gm_print(0, "Saved preset: %s", name)
+	gm_print(0, "GM_PRESET_SAVED", name)
 }
 
 delete_preset(p)
@@ -4916,24 +5082,24 @@ delete_preset(p)
 	}
 	ArrayDestroy(keep)
 	load_presets()
-	gm_print(0, "Deleted preset: %s", name)
+	gm_print(0, "GM_PRESET_DELETED", name)
 }
 
 show_presets(id)
 {
-	new menu = menu_create("\yGame Mode Menu \d> \yPresets^n\dOne click sets the mode, settings and bots", "presets_handler")
+	new menu = menu_create(fmt("%L", id, "GM_PRESETS_TITLE"), "presets_handler")
 	new text[128], info[8]
 	for (new i = 0; i < g_PresetCount; i++)
 	{
 		if (g_PresetUser[i] && (i == 0 || !g_PresetUser[i - 1]))
-			menu_addtext(menu, "\yYour presets", 0)
+			menu_addtext(menu, fmt("%L", id, "GM_PRESETS_YOURS"), 0)
 		formatex(text, charsmax(text), "%s \d- %s", g_PresetName[i], g_PresetDesc[i])
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, text, info)
 	}
 	if (is_owner(id))
-		menu_additem(menu, "\ySave current setup as a preset...", "save")
-	menu_nav(menu)
+		menu_additem(menu, fmt("%L", id, "GM_PRESETS_SAVE"), "save")
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -4955,7 +5121,7 @@ public presets_handler(id, menu, item)
 
 	if (equal(info, "save"))
 	{
-		gm_print(id, "Type a name for this preset and press Enter.")
+		gm_print(id, "GM_PRESET_TYPE_NAME")
 		client_cmd(id, "messagemode gm_presetname")
 		return PLUGIN_HANDLED
 	}
@@ -4964,9 +5130,9 @@ public presets_handler(id, menu, item)
 	{
 		g_PickPreset[id] = p
 		new m = menu_create(fmt("\y%s^n\d%s", g_PresetName[p], g_PresetDesc[p]), "userpreset_handler")
-		menu_additem(m, "Apply", "a")
-		menu_additem(m, "\rDelete", "d")
-		menu_nav(m)
+		menu_additem(m, fmt("%L", id, "GM_PRESET_APPLY"), "a")
+		menu_additem(m, fmt("%L", id, "GM_PRESET_DELETE"), "d")
+		menu_nav(m, id)
 		menu_display(id, m)
 		return PLUGIN_HANDLED
 	}
@@ -5189,17 +5355,17 @@ do_crash(const action[])
 	else if (equal(action, "hide"))
 	{
 		list_set("hidden_maps.txt", map, true)
-		gm_print(0, "%s is hidden from the map list. Maps > Hidden maps brings it back.", map)
+		gm_print(0, "GM_MAP_HIDDEN", map)
 	}
 }
 
 show_crash(id)
 {
-	new menu = menu_create(fmt("\rLast session ended unexpectedly^n\wMap: \y%s^n\dUsually a broken bot navigation file for that map.", g_CrashMap), "crash_handler")
-	menu_additem(menu, "Load it and rebuild its bot navigation", "rebuild")
-	menu_additem(menu, "Hide it from the map list", "hide")
-	menu_additem(menu, "Dismiss", "dismiss")
-	menu_nav(menu)
+	new menu = menu_create(fmt("%L", id, "GM_CRASH_TITLE", g_CrashMap), "crash_handler")
+	menu_additem(menu, fmt("%L", id, "GM_CRASH_REBUILD"), "rebuild")
+	menu_additem(menu, fmt("%L", id, "GM_CRASH_HIDE"), "hide")
+	menu_additem(menu, fmt("%L", id, "GM_CRASH_DISMISS"), "dismiss")
+	menu_nav(menu, id)
 	menu_display(id, menu)
 }
 
@@ -5265,9 +5431,7 @@ public task_autodiff()
 	new s = find_setting("bot_difficulty"), val[4]
 	num_to_str(diff + step, val, charsmax(val))
 	do_set(0, s, val)
-	new const NAMES[][] = { "Easy", "Normal", "Hard", "Expert" }
-	gm_print(0, step > 0 ? "You're on a roll (%d kills, %d deaths). Bots are now %s." : "Tough going (%d kills, %d deaths). Bots are now %s.",
-		g_DiffKills, g_DiffDeaths, NAMES[diff + step])
+	gm_print_diff(step > 0 ? "GM_AUTODIFF_UP" : "GM_AUTODIFF_DOWN", g_DiffKills, g_DiffDeaths, diff + step)
 	g_DiffKills = g_DiffDeaths = 0
 }
 
@@ -5304,14 +5468,14 @@ save_pos(id)
 	pev(id, pev_origin, g_SavedPos[id])
 	pev(id, pev_v_angle, g_SavedAng[id])
 	g_HasPos[id] = true
-	gm_print(id, "Spot saved.")
+	gm_print(id, "GM_SPOT_SAVED")
 }
 
 load_pos(id)
 {
 	if (!g_HasPos[id])
 	{
-		gm_print(id, "Save a spot first.")
+		gm_print(id, "GM_SPOT_NONE")
 		return
 	}
 	if (!is_user_alive(id))
@@ -5362,47 +5526,47 @@ public cmd_quick(id)
 	if (can_quick(id))
 		show_quick(id)
 	else
-		gm_print(id, "You need admin access to use this menu.")
+		gm_print(id, "GM_NEED_ADMIN")
 	return PLUGIN_HANDLED
 }
 
 show_quick(id)
 {
 	new bool:owner = is_owner(id), bool:admin = can_match(id)
-	new menu = menu_create(admin ? "\yQuick actions^n\dF3 opens the full menu" : "\yQuick actions", "quick_handler")
+	new menu = menu_create(admin ? fmt("%L", id, "GM_QUICK_TITLE_ADMIN") : fmt("%L", id, "GM_QUICK_TITLE"), "quick_handler")
 	if (!g_Career)
 	{
-		menu_additem(menu, "Restart round", "restart")
-		menu_additem(menu, fmt("Bots +1 \d(%d now)", get_playersnum_ex(GetPlayers_ExcludeHuman)), "botup")
-		menu_additem(menu, "Bots -1", "botdown")
-		menu_additem(menu, fmt("Peaceful bots: %s", get_cvar_num("bot_zombie") ? "\yOn" : "\dOff"), "peace")
-		menu_additem(menu, "Start a map vote", "votemap")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_RESTART"), "restart")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_BOTUP", get_playersnum_ex(GetPlayers_ExcludeHuman)), "botup")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_BOTDOWN"), "botdown")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_PEACE", lang_onoff(id, get_cvar_num("bot_zombie") != 0)), "peace")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_VOTEMAP"), "votemap")
 		if (mode_vote_here())
-			menu_additem(menu, "Start a mode vote", "votemode")
+			menu_additem(menu, fmt("%L", id, "GM_QUICK_VOTEMODE"), "votemode")
 	}
 	if (grid_allows(id, "gm_vip_god"))
-		menu_additem(menu, fmt("God mode: %s", g_God[id] ? "\yOn" : "\dOff"), "god")
+		menu_additem(menu, fmt("%L", id, "GM_PACT_GOD", lang_onoff(id, g_God[id])), "god")
 	if (grid_allows(id, "gm_vip_noclip"))
-		menu_additem(menu, fmt("Noclip: %s", g_Noclip[id] ? "\yOn" : "\dOff"), "noclip")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_NOCLIP", lang_onoff(id, g_Noclip[id])), "noclip")
 	if (admin)
-		menu_additem(menu, "Respawn me", "respawn")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_RESPAWN"), "respawn")
 	if (grid_allows(id, "gm_vip_tp"))
 	{
-		menu_additem(menu, g_HasPos[id] ? "Save my spot \d(replaces the saved one)" : "Save my spot", "save")
-		menu_additem(menu, g_HasPos[id] ? "Back to my saved spot" : "\dBack to my saved spot", "load")
+		menu_additem(menu, g_HasPos[id] ? fmt("%L", id, "GM_QUICK_SAVE_REPLACE") : fmt("%L", id, "GM_QUICK_SAVE"), "save")
+		menu_additem(menu, fmt("%s%L", g_HasPos[id] ? "" : "\d", id, "GM_QUICK_LOAD"), "load")
 	}
 	if (owner)
 	{
 		new map[32]
 		get_mapname(map, charsmax(map))
-		menu_additem(menu, list_has("favorites.txt", map) ? fmt("Favorite map: \y%s", map) : fmt("Add %s to favorites", map), "fav")
-		menu_additem(menu, "Heal me", "heal")
+		menu_additem(menu, fmt("%L", id, list_has("favorites.txt", map) ? "GM_QUICK_FAV" : "GM_MAPS_FAV_ADD", map), "fav")
+		menu_additem(menu, fmt("%L", id, "GM_QUICK_HEAL"), "heal")
 		if (!g_Career)
-			menu_additem(menu, "Give me $16000", "money")
+			menu_additem(menu, fmt("%L", id, "GM_QUICK_MONEY"), "money")
 	}
-	menu_setprop(menu, MPROP_BACKNAME, "Previous page")
-	menu_setprop(menu, MPROP_NEXTNAME, "More")
-	menu_setprop(menu, MPROP_EXITNAME, "Close")
+	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "GM_MENU_PREV"))
+	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "GM_MENU_MORE"))
+	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "GM_MENU_CLOSE"))
 	menu_display(id, menu)
 }
 
@@ -5491,7 +5655,7 @@ public quick_handler(id, menu, item)
 		get_mapname(map, charsmax(map))
 		new bool:on = !list_has("favorites.txt", map)
 		list_set("favorites.txt", map, on)
-		gm_print(id, on ? "%s added to your favorite maps." : "%s removed from your favorite maps.", map)
+		gm_print(id, on ? "GM_FAV_ADDED" : "GM_FAV_REMOVED", map)
 	}
 	else if (equal(info, "heal"))    server_cmd("gm_do heal")
 	else if (equal(info, "money"))   server_cmd("gm_do money")
@@ -5535,7 +5699,6 @@ public task_summary()
 {
 	if (g_Career)
 		return
-	new const diff[][] = { "Easy", "Normal", "Hard", "Expert" }
 	new preset[48]
 	get_preset_label(preset, charsmax(preset))
 	new bots = get_playersnum_ex(GetPlayers_ExcludeHuman)
@@ -5546,12 +5709,12 @@ public task_summary()
 		if (!is_user_connected(id) || is_user_bot(id))
 			continue
 		set_hudmessage(233, 227, 207, -1.0, 0.18, 0, 0.0, 5.0, 0.4, 1.0, -1)
+		new keys[24] = "GM_HUD_SUMMARY"
 		if (can_match(id))
-			show_hudmessage(id, "%s%s%s^n%d bots, %s   |   F3 menu   F4 quick actions", g_ModeName[g_Cur], preset[0] ? "  -  " : "", preset, bots, diff[d])
+			copy(keys, charsmax(keys), "GM_HUD_SUMMARY_F3")
 		else if (can_quick(id))
-			show_hudmessage(id, "%s%s%s^n%d bots, %s   |   F4 quick actions", g_ModeName[g_Cur], preset[0] ? "  -  " : "", preset, bots, diff[d])
-		else
-			show_hudmessage(id, "%s%s%s^n%d bots, %s", g_ModeName[g_Cur], preset[0] ? "  -  " : "", preset, bots, diff[d])
+			copy(keys, charsmax(keys), "GM_HUD_SUMMARY_F4")
+		show_hudmessage(id, "%L", id, keys, g_ModeName[g_Cur], preset[0] ? "  -  " : "", preset, bots, diff_name(id, d))
 	}
 }
 
@@ -6000,7 +6163,8 @@ apply_next_mode()
 		// an explicit choice wins over map presets
 		write_data_line("lastmap.txt", g_NextMap)
 		write_data_line("premode.txt", "")
-		write_data_line("reloadnote.txt", fmt(g_NextByRotation ? "The mode rotation picked %s" : "Players voted for %s", g_ModeName[g_NextMode]))
+		set_reload_note(g_NextByRotation ? "GM_NOTE_ROTATION" : "GM_NOTE_VOTED", g_ModeName[g_NextMode])
+		write_data_line("reloadnote.txt", g_ReloadNoteFile)
 	}
 	g_NextMode = -1
 }
@@ -6021,10 +6185,18 @@ public msg_botprogress(msgid, dest, ent)
 		return PLUGIN_HANDLED
 	}
 	get_msg_arg_string(kind == 0 ? 3 : 2, title, charsmax(title))
+	// (g_LearnStep goes to the app in English; the screen shows the player's language)
+	new stepkey[24] = "GM_LEARN_STEP_WALK"
 	if (containi(title, "Hiding") != -1)
+	{
 		copy(g_LearnStep, charsmax(g_LearnStep), "finding hiding spots")
+		copy(stepkey, charsmax(stepkey), "GM_LEARN_STEP_HIDING")
+	}
 	else if (containi(title, "Approach") != -1)
+	{
 		copy(g_LearnStep, charsmax(g_LearnStep), "working out the approaches")
+		copy(stepkey, charsmax(stepkey), "GM_LEARN_STEP_APPROACH")
+	}
 	else
 		copy(g_LearnStep, charsmax(g_LearnStep), "walking the map")
 	g_LearnPct = kind == 0 ? clamp(get_msg_arg_int(2), 0, 100) : 0
@@ -6034,7 +6206,14 @@ public msg_botprogress(msgid, dest, ent)
 	{
 		g_LearnShownAt = now
 		set_hudmessage(233, 210, 120, -1.0, 0.30, 0, 0.0, 1.2, 0.0, 0.1, -1)
-		show_hudmessage(0, "Bots are learning this map: %s, %d%%^nIt's once per map; the game may pause while they work", g_LearnStep, g_LearnPct)
+		for (new p = 1; p <= MaxClients; p++)
+		{
+			if (!is_user_connected(p) || is_user_bot(p))
+				continue
+			new step[64]
+			formatex(step, charsmax(step), "%L", p, stepkey)
+			show_hudmessage(p, "%L", p, "GM_HUD_LEARNING", step, g_LearnPct)
+		}
 	}
 	return PLUGIN_HANDLED
 }
