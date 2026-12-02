@@ -1257,6 +1257,7 @@ CP_COMPASS_S = D
 CP_COMPASS_SW = DR
 CP_COMPASS_W = R
 CP_COMPASS_NW = ZR
+CP_COMPASS_ZONE = X
 CP_SAFE_ZONE_M = Drošā zona: %d m %s
 CP_SAFE_INSIDE_NEXT = Drošībā: arī nākamajā zonā
 CP_NEXT_ZONE_M = Nākamā zona: %d m %s

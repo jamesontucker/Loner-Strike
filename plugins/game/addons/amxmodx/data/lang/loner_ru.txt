@@ -1265,6 +1265,7 @@ CP_COMPASS_S = Ю
 CP_COMPASS_SW = ЮЗ
 CP_COMPASS_W = З
 CP_COMPASS_NW = СЗ
+CP_COMPASS_ZONE = X
 CP_SAFE_ZONE_M = Безопасная зона: %d м %s
 CP_SAFE_INSIDE_NEXT = Безопасно: ты и в следующей зоне
 CP_NEXT_ZONE_M = Следующая зона: %d м %s

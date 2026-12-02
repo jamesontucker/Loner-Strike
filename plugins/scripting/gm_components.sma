@@ -5484,7 +5484,7 @@ new g_w3Kills[33];
 new g_w3Feed[W3_FEED][112];
 #define W3_FEED_SEP 0x1F
 /* the compass points in each person's language (refreshed now and then: a language change shows soon) */
-new g_w3Compass[33][8][8];
+new g_w3Compass[33][9][8]; /* the 8 heading words, then the zone mark (CP_COMPASS_ZONE) */
 new Float:g_w3CompassAt[33];
 new Float:g_w3FeedAt[W3_FEED];
 new g_w3HudText[128];
@@ -8199,10 +8199,15 @@ stock w3_heading_word(Float:b, out[], len, id = 0)
 	{
 		if (get_gametime() - g_w3CompassAt[id] > 10.0 || !g_w3Compass[id][0][0])
 		{
-			static const keys[8][] = { "CP_COMPASS_N", "CP_COMPASS_NE", "CP_COMPASS_E", "CP_COMPASS_SE", "CP_COMPASS_S", "CP_COMPASS_SW", "CP_COMPASS_W", "CP_COMPASS_NW" };
-			for (new i = 0; i < 8; i++)
+			static const keys[9][] = { "CP_COMPASS_N", "CP_COMPASS_NE", "CP_COMPASS_E", "CP_COMPASS_SE", "CP_COMPASS_S", "CP_COMPASS_SW", "CP_COMPASS_W", "CP_COMPASS_NW", "CP_COMPASS_ZONE" };
+			for (new i = 0; i < 9; i++)
 				if (!ls_lookup(g_w3Compass[id][i], charsmax(g_w3Compass[][]), keys[i], id))
-					copy(g_w3Compass[id][i], charsmax(g_w3Compass[][]), names[i]);
+				{
+					if (i < 8)
+						copy(g_w3Compass[id][i], charsmax(g_w3Compass[][]), names[i]);
+					else
+						copy(g_w3Compass[id][i], charsmax(g_w3Compass[][]), "Z");
+				}
 			g_w3CompassAt[id] = get_gametime();
 		}
 		copy(out, len, g_w3Compass[id][k]);
@@ -8298,8 +8303,14 @@ public w3_compass_tick()
 				w3_heading_word(float(a), t, charsmax(t), p);
 			else
 				copy(t, charsmax(t), ".");
+			/* the zone, in the player's language: a mark that isn't one of its compass letters */
 			if (k == zstep && k)
-				copy(t, charsmax(t), "Z");
+			{
+				if (g_w3Compass[p][8][0])
+					copy(t, charsmax(t), g_w3Compass[p][8]);
+				else
+					copy(t, charsmax(t), "Z");
+			}
 			if (!k)
 				n += formatex(strip[n], charsmax(strip) - n, " [%s%s] ", t, zstep == 0 ? "*" : "");
 			else

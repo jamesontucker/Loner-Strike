@@ -1241,6 +1241,7 @@ CP_COMPASS_S = G
 CP_COMPASS_SW = GB
 CP_COMPASS_W = B
 CP_COMPASS_NW = KB
+CP_COMPASS_ZONE = X
 CP_SAFE_ZONE_M = Güvenli bölge: %d m %s
 CP_SAFE_INSIDE_NEXT = Güvendesin: sonraki bölgenin de içindesin
 CP_NEXT_ZONE_M = Sonraki bölge: %d m %s

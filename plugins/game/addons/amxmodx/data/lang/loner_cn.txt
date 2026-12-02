@@ -1241,6 +1241,7 @@ CP_COMPASS_S = 南
 CP_COMPASS_SW = 西南
 CP_COMPASS_W = 西
 CP_COMPASS_NW = 西北
+CP_COMPASS_ZONE = 圈
 CP_SAFE_ZONE_M = 安全区：%d 米 %s
 CP_SAFE_INSIDE_NEXT = 安全：也在下一个圈内
 CP_NEXT_ZONE_M = 下一个圈：%d 米 %s

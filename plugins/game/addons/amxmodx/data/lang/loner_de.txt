@@ -1249,6 +1249,7 @@ CP_COMPASS_S = S
 CP_COMPASS_SW = SW
 CP_COMPASS_W = W
 CP_COMPASS_NW = NW
+CP_COMPASS_ZONE = Z
 CP_SAFE_ZONE_M = Sichere Zone: %d m %s
 CP_SAFE_INSIDE_NEXT = Sicher: auch in der nächsten Zone
 CP_NEXT_ZONE_M = Nächste Zone: %d m %s
