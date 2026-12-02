@@ -13,8 +13,15 @@ German article and plural) and don't force dictionary German where nobody says i
 - **Buttons and menu items: infinitive or noun** („Speichern“, „Abbrechen“, „Map wechseln“),
   as in Windows/macOS/Steam in German. **Instructions in sentences: imperative du**
   („Wähle eine Map“, „Drück F3“).
-- **Busy labels**: noun or infinitive + „…“: „Speichern…“, „Wird geladen…“, „Lädt…“. Prefer
-  the shortest: „Lädt…“, „Startet…“, „Installiert…“.
+- **Busy labels** (text shown while something runs, ending in „…“): third person, never first
+  person („Lese…“, „Kopiere…“, „Starte X…“ read like orders) and never the infinitive
+  („Speichern…“ reads like a menu item): „Lädt…“, „Liest…“, „Prüft…“, „Speichert…“, „Startet…“,
+  „Sucht das Spiel…“, „{{name}} startet…“. Where the third-person form looks like the done state
+  (the same word as the participle: installiert, entfernt, kopiert, aktualisiert, importiert,
+  exportiert, erstellt, kompiliert, ersetzt, beendet, pausiert, repariert, beansprucht…), use
+  „Wird …t…“ / „X wird …t…“: „Wird installiert…“ (not „Installiert…“, which is the done
+  label), „{{map}} wird kopiert…“, „Wird neu installiert…“. Joining: „Verbindet…“ / „Verbindung
+  zu {{name}}…“ (never „Joint…“).
 - German runs ~30% longer than English. On tabs, sidebar items and buttons take the shortest
   common word („Einstellungen“ is fine, but „Mehr“, „Neu laden“, „Fertig“ beat long
   compounds). Avoid nesting compounds of three or more nouns; use a hyphen with English
@@ -24,6 +31,15 @@ German article and plural) and don't force dictionary German where nobody says i
   own money. Times „1:45“. „ß“ and umlauts always written (never ss/ae).
 - Units: KB, MB, GB, ms, Sek., Min., Std. (in compact spots „h“), T. (days, compact: „d“ is
   English; use „T“), kHz, Hz.
+- **Sentences, not English shapes**: a time or date goes before the participle („{{when}}
+  kompiliert“, „gespeichert am {{date}}“, „um {{time}}“; separable verbs close the clause: „läuft
+  {{when}} ab“); „sich verbinden“ (people and apps connect themselves); „Klick auf X“ or „Klick X
+  an“, never bare „Klick X“; no „es“/„sie“ without something to point back to.
+- **UI names inside a sentence go in „…“** (option, button, tab and page names that are more
+  than one word or could be read as normal words): „Wer joinen darf“, „In Steam gelistet“, „Mehr
+  holen“, „Spieler stimmen ab“; inner quotes ‚…‘ („Plätze in ‚Top-Spieler‘“).
+- Menu items and buttons that act are infinitives: „1 Stunde bannen“, „Für immer bannen“.
+- „Lost track of X“: „X lässt sich nicht mehr verfolgen.“
 - Plurals: `_one` and `_other` only („1 Bot“, „2 Bots“). Ordinals: `_ordinal_other` only
   („jede {{count}}. Welle“).
 
@@ -66,15 +82,19 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | waypoint | Waypoint | other bot programs' paths |
 | hint (map tool) | Hinweis | camp/sniper marks for bots |
 | team | Team | |
+| teammate | Teammate, pl. Teammates | app, game and Studio nodes alike |
 | Terrorists / Counter-Terrorists | Terroristen / Counter-Terroristen | short: T / CT (die Ts, die CTs) |
 | frag / kill | Frag / Kill | „Kills“ on scoreboards |
 | headshot | Headshot | |
 | spawn / respawn | Spawn / Respawn, spawnen / respawnen | |
 | spawn protection | Spawnschutz | |
+| knocked down / down (revivable) | niedergeschlagen / am Boden | never „gefallen“ or „niedergestreckt“ (= dead) |
+| fall (falling, fall height) | Sturz, stürzen | „Wo Bots gestürzt sind“ |
+| walk (key) | schleichen; „Bots rennen nie“ | |
 | buy / buy time | kaufen / Kaufzeit | |
 | money | Geld | „$16,000“ stays |
 | bomb / bomb site | Bombe / Bombenplatz | short: A / B |
-| plant / defuse | legen / entschärfen | |
+| plant / defuse | legen / entschärfen | „Bombenlegen ist aus“; Bomb defusal (category) „Bombenentschärfung“; planter „Bombenleger“ |
 | hostage | Geisel | |
 | knife | Messer | |
 | AWP, Scout, Deagle, HE grenade | AWP, Scout, Deagle, HE-Granate | weapon names as the game shows |
@@ -85,6 +105,10 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | eco / clutch | Eco / Clutch | |
 | spray | Spray (logo); sprayen (bullets) | |
 | wallhack, aimbot, spinbot, triggerbot | Wallhack, Aimbot, Spinbot, Triggerbot | |
+| crosshair | Crosshair (das) | never „Fadenkreuz“ |
+| unlimited / infinite (ammo, money) | Unendliche Munition, Unendliches Geld, Unendliche Granaten | inflected |
+| races (Warcraft 3) | Völker (ein Volk) | not „Rassen“ |
+| say (chat command) | „sag /rtv“ (game), „schreib /donate“ | either; never a bare „/respawn sagen“ fragment |
 | hacker (bot style) | Hacker | |
 | lobby | Lobby | players on a server |
 | regular | Stammspieler | |
@@ -94,6 +118,7 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | vote / rock the vote | Abstimmung, Vote / Rock the Vote (rtv) | |
 | nominate | nominieren | |
 | map rotation | Map-Rotation | |
+| map change | Map-Wechsel | always hyphenated |
 | next map | nächste Map | |
 | map restart | Map-Neustart | |
 | time limit | Zeitlimit | |
@@ -146,7 +171,11 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | relay | Relay | |
 | console | Konsole | |
 | favorite | Favorit | |
-| hidden | Ausgeblendet | |
+| hidden | Ausgeblendet | also scoreboard options („Sichtbar / Ausgeblendet“) |
+| built in / comes with Loner-Strike | Eingebaut / In Loner-Strike enthalten | never „Integriert“ |
+| card (tile in a grid) | Kachel | „Titelkarte“ stays for the community cover card |
+| Show (button) | Anzeigen; reveal a file: „Im Ordner zeigen“ | |
+| password locked (backup) | verschlüsselt | |
 | pack | Paket | map pack: Map-Paket |
 | Community | Community | page name |
 | remix | Remix | |
@@ -242,10 +271,10 @@ Mausrad hoch/runter, Ziffernblock.
 | English | German | Note |
 |---|---|---|
 | join (a server) | joinen; button „Joinen“ | „beitreten“ for roles: „Als Moderator beitreten“ |
-| join password / console password | Join-Passwort / Konsolenpasswort | RCON stays |
+| join password / console password | Join-Passwort / Konsolenpasswort | RCON stays; never „Beitrittspasswort“ |
 | Who finds it | Wer ihn findet | |
 | this computer / the computer running Loner-Strike | dieser Computer / der Computer, auf dem Loner-Strike läuft | |
-| Wipe and rebuild | Neu aufsetzen | |
+| Wipe and rebuild | Neu aufsetzen | busy: „{{name}} wird neu aufgesetzt…“ (never „Lösche“) |
 | Reinstall | Neu installieren | |
 | Valve's server files | Valves Serverdateien | |
 | bot brain | Bot-Brain | |
@@ -308,7 +337,9 @@ Mausrad hoch/runter, Ziffernblock.
 | brush, face, entity, classname, key, prefab, visgroup, grid | Brush, Face, Entity (das), Classname, Key, Prefab, Visgroup, Grid | mappers keep English |
 | nav area / place name | Area / Ortsname | |
 | map knowledge | Map-Wissen | |
-| model (3D) / model (AI, speech) | Model / Modell | |
+| model (3D) / model (AI, speech) | Model / Modell | 3D: „Models“, „Model-Slots“; Smarter chat and voice keep „Modelle“ |
+| overview (radar) | Übersicht | never „Overview“ |
+| entity gender | das Entity (app, editor, server.json); the Studio node catalog says die Entity | known split, see notes/I18N-validation-de.md |
 | voice (server voice program) | Voice | |
 | report (simulation) | Bericht | player reports: Meldung |
 
@@ -334,6 +365,12 @@ Mausrad hoch/runter, Ziffernblock.
 | snap (to grid) | einrasten | |
 | hollow / carve / merge / clip | Aushöhlen / Carven / Verschmelzen / Clip | |
 | tie to entity / move to world | An Entity binden / Zur World | |
+| Transform (position, rotation, scale) | Transform (das) | „Transform kopieren“, „Ganzes Transform einfügen“, „das Transform“ |
+| merge (corners, brushes) | verschmelzen | |
+| carve | carven („gecarvt“) | |
+| right-drag / left-drag | Rechtsklick-Ziehen / Linksklick-Ziehen | „rechts ziehen“ reads as drag to the right |
+| Paste special | Mehrfach einfügen | rows and rings of copies |
+| button (map entity, func_button) | Knopf | UI button stays „Button“ |
 | group / ungroup | gruppieren / Gruppierung aufheben | |
 | set off (trigger) | auslösen | Löst aus / Ausgelöst von |
 | key / value (entity) | Key / Wert | keyboard key: Taste |
@@ -341,7 +378,9 @@ Mausrad hoch/runter, Ziffernblock.
 | tools: Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Auswahl, Bewegen, Drehen, Skalieren, Vertex, Box, Clip, Entity, Textur, Messen, Hinweis | |
 | orbit / pan / mouse-look | orbiten / schwenken / Maus-Look | |
 | wireframe / collision | Drahtgitter / Kollision | |
-| unit (map) | Unit, pl. Units | |
+| unit (map) | Unit, pl. Units | never „Einheit“ („32-Unit-Box“) |
+| grid (snap) | Grid | never „Raster“ |
+| bomb site | Bombenplatz | never „Bombspot“ |
 
 ## Tools and Game Mode Studio (tools, toolsCommon, studio, panels, viewer)
 
@@ -359,7 +398,11 @@ Mausrad hoch/runter, Ziffernblock.
 | frame (sprite) / frame (camera, verb) | Frame / ins Bild holen | |
 | map hints: camp spot, sniper spot, hold point, button, jump, duck, avoid zone, preferred route | Camp-Spot, Sniper-Spot, Haltepunkt, Knopf, Sprung, Ducken, Meidezone, bevorzugte Route | |
 | layer (viewer) / heat map / hiding spot / one-way link | Ebene / Heatmap / Versteck / Einbahn-Verbindung | |
-| node / pin / wire | Node (der), Nodes / Pin, Pins / Verbindung | |
+| node / pin / wire | Node (der), Nodes / Pin, Pins / Verbindung | never „Draht“ |
+| Out {{n}} (Multi Gate, pins.outN) | Ausgang {{n}} | „Aus“ reads as Off |
+| graph | der Graph, den/dem Graphen | weak noun |
+| choices (enum, setting) | Optionen | not „Auswahlen“ |
+| key (data table, Map collection) | Schlüssel; Key type „Schlüsseltyp“ | marker keyvalues and Timeline keys stay „Key“ |
 | flow (pins) | Ablauf (Ablauf-Pins) | |
 | reroute point / comment / canvas / minimap | Umleitungspunkt / Kommentar / Canvas (die) / Minimap | |
 | event / Custom Event / Event Graph | Event / Custom Event / Event Graph | Blueprint names stay |
@@ -397,6 +440,9 @@ Mausrad hoch/runter, Ziffernblock.
 | wave / wave mix / lineup / wave spawner | Welle / Wellen-Mix / Aufstellung / Wellen-Spawner | |
 | tier / enraged, enrage | Stufe / Raserei | |
 | pack round | Rudel-Runde | |
+| idle (animation, sound) / run (animation) | Idle / Renn-Animation | not „Leerlauf“, „Rennen“ |
+| play (an animation or sound) | abspielen | |
+| Goes for (target choice) | Ziel | |
 | hunt / guard / patrol / wander / stand still / keep away / flee | Jagen / Bewachen / Patrouillieren / Umherstreifen / Stillstehen / Abstand halten / Fliehen | |
 | home range | Revier | |
 | stand-in (model) / tint | Ersatz (Ersatz-Model) / Färbung | |
@@ -461,7 +507,8 @@ Mausrad hoch/runter, Ziffernblock.
 | squad / squads of 4 | Squad (das) / 4er-Squads, „Squads zu %d“ | |
 | rarity: Common … Legendary | Gewöhnlich, Ungewöhnlich, Selten, Episch, Legendär (G U S E L) | |
 | compass | N, NO, O, SO, S, SW, W, NW | |
-| healing items: bandage, medkit, energy drink | Heilitems: Verband, Medkit, Energydrink | |
+| healing items: bandage, medkit, energy drink | Heilitems: Verband, Medkit, Energydrink | also in Studio choices (never „Medikit“, bare „Drink“) |
+| drop in (BR) | Absprung, abspringen | never „Einspringen“ |
 | upgrade bench / trap / mystery box | Upgrade-Werkbank / Falle / Mystery Box | |
 | meeting / voted out / skip | Meeting / rausgewählt / Überspringen | |
 | report (/report) | Meldung | |
@@ -503,6 +550,13 @@ Node titles are translated and short (they sit in the node header and the add-no
 | Then | Dann |
 | True / False | Ja / Nein („Ja wird zu Nein“) |
 | Each (loop body, Repeat tick) | Jedes Mal |
+| Alive (count) / Planter / Normal (surface) | Lebende / Bombenleger / Normale |
+| By (who did it) / With (replace) / Near / On (entity a trail is on) | Von / Ersatz / In der Nähe von / Ziel |
+| On ground (standing) | Auf dem Boden (am Boden = knocked down) |
+| Falloff (damage) / sound falloff | Abnahme / Hörweite |
+| Amount (blend) | Anteil |
+| Time Connected / Idle For | Verbindungsdauer / Untätig (Sekunden) |
+| tag (label) | das Tag („Keins (das des Spiels)“) |
 | Break / Index / Done / Result / In | Abbrechen / Index / Fertig / Ergebnis / Eingabe |
 | Condition / Value / Who / Only these | Bedingung / Wert / Wer / Nur diese |
 | Found / None (pick random) | Gefunden / Keiner |
