@@ -288,3 +288,26 @@ Mausrad hoch/runter, Ziffernblock.
 | delay (HLTV) / broadcast | Verzögerung / Übertragung | |
 | Find servers tabs | Internet / Favoriten / Verlauf / LAN | |
 | latency (column) | Ping | |
+
+## Backend messages (server.json)
+
+| English | German | Note |
+|---|---|---|
+| Couldn't <do X> ({{reason}}). | Konnte <X> nicht <tun> ({{reason}}). | reason stays English in the parenthesis |
+| … couldn't be read / opened | … ließ sich nicht lesen / öffnen | |
+| hidden server | versteckter Server | bot training / test runs |
+| install record | Installationsliste | setup's list of what it installed |
+| put back (files, mods) | zurückspielen | |
+| Applications (Mac folder) | „Programme“ | |
+| CrossOver bottle | CrossOver-Bottle | |
+| Maintenance (Overview section) | Wartung | |
+| My plugins / Plugin Studio / Creature Studio | „Meine Plugins“ / Plugin Studio / Creature Studio | |
+| creature / NPC | Kreatur / NPC | |
+| editable source (shared map) | bearbeitbarer Quellcode | |
+| mode map kit | Map-Kit (des Modus) | |
+| brush, face, entity, classname, key, prefab, visgroup, grid | Brush, Face, Entity (das), Classname, Key, Prefab, Visgroup, Grid | mappers keep English |
+| nav area / place name | Area / Ortsname | |
+| map knowledge | Map-Wissen | |
+| model (3D) / model (AI, speech) | Model / Modell | |
+| voice (server voice program) | Voice | |
+| report (simulation) | Bericht | player reports: Meldung |
