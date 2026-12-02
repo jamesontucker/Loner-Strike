@@ -1,0 +1,205 @@
+# Russian (ru) glossary
+
+AMX Mod X code `ru`. Written for CS 1.6 / CZ players from Russia and the CIS: the words
+they use on servers and forums (and that the Russian version of the game shows), not
+dictionary Russian.
+
+## Tone
+
+- **«ты», lowercase.** Loner-Strike talks like a teammate, and the Russian CS community
+  speaks «ты» everywhere: server plugins ("Ты убит"), chat, forums, admin menus. «Вы» reads
+  like a bank or a tax form. Same «ты» on the phone panel and in game.
+- **Buttons and menu items: infinitive or noun** («Сохранить», «Отмена», «Удалить карту»),
+  as in Windows/macOS/Steam in Russian. **Instructions in sentences: imperative «ты»**
+  («Выбери карту», «Нажми F3»).
+- **Busy labels**: noun or present participle form with «…»: «Сохранение…», «Загрузка…».
+- Short and plain. Russian runs ~20-30% longer than English: on tabs, sidebar items and
+  buttons prefer the shortest common word («Настройки», «Ещё», «Боты»).
+- Typography: quotes «ёлочки» (inner „лапки“), em dash «—» with spaces, «ё» written
+  (ещё, всё), numbers with a non-breaking space for thousands (16 000 $ in prose; keep
+  "$16,000" where the text shows the game's own money), decimal comma («4,2 МБ»).
+- Units: КБ, МБ, ГБ, мс, с (сек), мин, ч, д (дн.), кГц, Гц.
+- Plurals: `_one` (1, 21: «1 бот»), `_few` (2-4: «2 бота»), `_many` (5-20, 0: «5 ботов»),
+  `_other` (fractions; usually same as `_many`).
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, CS 1.6, CZ, Steam, CrossOver, AMX Mod X,
+Metamod-P, ReGameDLL, GameBanana, Discord, GitHub, YaPB, PODBot, playit.gg, Tailscale,
+ZeroTier, Hamachi, Radmin VPN, map names (de_dust2), commands (`/rtv`, `/ready`, `nominate`),
+cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID.
+
+## Game terms
+
+| English | Russian | Note |
+|---|---|---|
+| game mode / mode | режим (игры) | «мод» only for things you install |
+| mod | мод | installed content (mode or add-on) |
+| add-on | дополнение | extras on top of any mode |
+| map | карта | map names never translated |
+| round | раунд | |
+| match | матч | |
+| Match mode | режим «Матч» | 5v5 scrims |
+| scrim / pick-up game | кланвар / микс | community words |
+| warmup | разминка | |
+| knife round | ножевой раунд | |
+| half-time | смена сторон / половина | «Первая половина», «Вторая половина» |
+| overtime | овертайм | |
+| freeze time | время заморозки | `mp_freezetime`, buying at round start |
+| tactical pause | тактическая пауза | |
+| captain | капитан | |
+| side | сторона | |
+| draw | ничья | |
+| bot | бот | боты, ботов |
+| bot style | стиль ботов | |
+| bot difficulty | сложность ботов | Лёгкая / Нормальная / Сложная / Эксперт |
+| personality | характер | how strongly bot quirks show |
+| tilt | тильт, тильтовать | |
+| teach a map / learn a map | обучить ботов карте / выучить карту | builds the .nav |
+| nav | nav, навигация (.nav) | «nav-файл» |
+| waypoint | вейпоинт | other bot programs' paths |
+| hint (bot hint) | подсказка (для ботов) | |
+| Terrorist / Counter-Terrorist | террорист / спецназовец; команды: Террористы / Спецназ | as the Russian game says; short T / CT |
+| T / CT | T / CT | kept |
+| team | команда | |
+| frag / kill | фраг / убийство | «фраги» on scoreboards |
+| headshot | хедшот | |
+| spawn / respawn | спавн / возрождение (респавн) | «возродить» for the admin action |
+| spawn protection | защита при возрождении | |
+| buy / buy time | закупка, купить | «время закупки» |
+| money | деньги | |
+| knife | нож | |
+| AWP, Scout, Deagle, Kevlar, HE grenade | AWP, Scout, Deagle, кевлар, HE-граната | weapon names as players say them |
+| primaries | основное оружие | |
+| bomb / plant / defuse | бомба / заложить (поставить) / разминировать (дефьюз) | |
+| bombsite | точка (плент) | «точка B» |
+| hostage | заложник | |
+| friendly fire | огонь по своим | |
+| bunnyhop / bhop | банихоп / бхоп | |
+| spray | спрей | logo; also «спрей» for bullets |
+| clutch, eco, rush, camp, lurker | клатч, эко, раш, кемпить, люркер | |
+| teabagging | тибэг | |
+| AFK | AFK | |
+| ping | пинг | |
+| scoreboard | таблица счёта | |
+| clan tag | клан-тег | |
+| pub server | паблик | «паблик-сервер» |
+| lobby | лобби | |
+| regular (returning player/bot) | завсегдатай | |
+| rock the vote | голосование за карту (rtv) | keep `rtv`, `rtm` |
+| nominate | номинировать (предложить) | |
+| vote | голосование, голосовать | |
+| demo | демка (демо-запись) | |
+| callouts | коллауты | short team calls |
+| God mode / Noclip | бессмертие (god mode) / noclip | |
+| wallhack, aimbot, spinbot, triggerbot | вх (wallhack), аимбот, спинбот, триггербот | |
+| hacker (bot style) | читеры | style «Читеры» |
+| closet / rage | скрытный / рейдж | |
+| Zombie Plague, Deathrun, Base Builder, Jailbreak, Surf, Battle Royale | kept in English | community keeps them |
+| Deathmatch, Free for all | Deathmatch (DM), Free for all (FFA) | kept |
+| Classic | Классика | |
+
+## App terms
+
+| English | Russian | Note |
+|---|---|---|
+| app | приложение | |
+| game (your game) | игра (твоя игра) | |
+| server | сервер | |
+| dedicated server | выделенный сервер | |
+| host / hosting | хостить, хост / запуск сервера | «Хостить игру» |
+| machine (rented Linux) | машина (сервер) | «арендованная машина» |
+| player slot | слот | |
+| setup / set up | установка / установить, настроить | «Полная установка» = Run full setup |
+| the basics | основа | always installed |
+| install / reinstall / remove | установить / переустановить / удалить | |
+| Repair | Починить | |
+| build / compile | собрать / компилировать | «не собрался» = didn't build |
+| plugin | плагин | |
+| settings | настройки | |
+| Rules (page) | Правила | match settings |
+| Fun & effects | Фан и эффекты | |
+| admin / moderator / owner / VIP | админ / модератор / владелец / VIP | |
+| role | роль | |
+| ban / kick / mute / slay / slap | бан, забанить / кик, кикнуть / мут, замутить / убить (slay) / шлёпнуть (slap) | admin community words |
+| freeze | заморозить | |
+| spectator | наблюдатель (спектатор) | |
+| report | жалоба | |
+| Moderation | Модерация | |
+| rotation (map) | ротация карт | |
+| next map | следующая карта | «со следующей карты» |
+| map restart | рестарт карты | |
+| Tools | Инструменты | |
+| editor / map editor | редактор / редактор карт | |
+| Game Mode Studio / Studio | Game Mode Studio / Студия | |
+| Game Mode Menu | меню режимов (F3) | |
+| Quick bar | быстрая панель | |
+| preset | пресет | |
+| Play (page/button) | Играть | |
+| Get more | Ещё контент | page name |
+| Community | Сообщество | |
+| backup / restore | резервная копия (бэкап) / восстановить | |
+| defaults | стандартные настройки / по умолчанию | |
+| phone panel / phone access | панель на телефоне / доступ с телефона | |
+| sign out (phones) | отключить | not an account logout |
+| update | обновление, обновить | |
+| skin / player model | скин / модель игрока | |
+| sound pack | звуковой пак | |
+| pack (maps) | пак | |
+| favorite | избранное | |
+| hidden | скрытые | |
+| download | скачать, загрузка | |
+| folder | папка | |
+| token | токен | |
+| port / router / firewall / relay | порт / роутер / брандмауэр / ретранслятор (relay) | |
+| AI agent | ИИ-агент | |
+| model (AI) | модель | |
+| track | трек | |
+| Smarter chat | Умный чат | |
+
+## UI verbs
+
+Save — Сохранить; Cancel — Отмена; Close — Закрыть; Back — Назад; OK — ОК; Try again —
+Повторить; Undo — Отменить; Redo — Повторить (Вернуть); Delete — Удалить; Rename —
+Переименовать; Add — Добавить; Remove — Убрать/Удалить; Copy — Копировать; Open — Открыть;
+Start — Запустить; Stop — Остановить; Restart — Перезапустить; Change — Изменить; Pick —
+Выбрать; Show — Показать; Hide — Скрыть; Search — Поиск; Apply — Применить; Reset —
+Сбросить; Install — Установить; Learn — Выучить; Send — Отправить; Import — Импорт.
+
+## Option labels quoted in the app (keep the game file `loner_ru.txt` the same)
+
+These come from `GMS_*` in `loner_en.txt` and are quoted in `rules`, `match`, `misc`:
+
+| English | Russian |
+|---|---|
+| Fixed / Fill server / Per human (bot_quota_mode) | Фиксированно / Заполнять сервер / На человека |
+| Normal / Minimal / Radio / Off (bot_chatter) | Обычно / Минимум / Радио / Выкл. |
+| Some / None (rogue bots) | Иногда / Нет |
+| Keep / Remove (map weapons) | Оставить / Убрать |
+| Random / Team spawns | Случайно / Спавны команд |
+| Players vote / Next on the list / Random from the list | Голосование игроков / Следующий по списку / Случайный из списка |
+| Friendly / Normal / Toxic (lobby mood) | Дружелюбное / Обычное / Токсичное |
+| Plain / Mild / Normal / Strong / Exaggerated (personality) | Ровный / Мягкий / Обычный / Сильный / Утрированный |
+| Rarely / Their own way / Mostly / Always (obey) | Редко / По-своему / В основном / Всегда |
+| Closet / Mixed / Rage (hack level) | Скрытно / Вперемешку / Рейдж |
+| Bots can be rude | Боты могут грубить |
+| Bots answer you | Боты отвечают тебе |
+| Spawn protection | Защита при возрождении |
+| Welcome screen | Экран приветствия |
+| Modes in the vote | Режимы в голосовании |
+| Anyone with the address / Listed on Steam (Who can join) | Все, у кого есть адрес / В списке Steam |
+
+## Bot styles (games)
+
+Оригинал, Лобби новичков, Паблик, Смешанное лобби, LAN-пати, Матчмейкинг, Олды, Ветераны,
+В потоке (Locked in), Боги, Читеры. Difficulty: Лёгкая, Нормальная, Сложная, Эксперт.
+
+## Page and section names (nav)
+
+Играть, Боты, Правила, Фан (Фан и эффекты), Дополнения, Ротация и прочее, Игроки, Модерация,
+Статистика, Админы, Приветствие, Игра с друзьями, Найти серверы, Карты, Моды, Скины и модели,
+Звуки, Ещё контент, Серверы, Инструменты, Настройки. Settings rows: «С телефона»,
+«Резервная копия и восстановление», «Резервные копии и стандартные версии» (Backups &
+defaults), «Полная установка» (Run full setup), «Починить» (Repair), «Копировать диагностику».
+Game's own menu (Russian CS 1.6): «Новая игра», «Найти серверы», tab «Локальная сеть» (LAN).
+Phones: iOS «Поделиться» → «На экран «Домой»»; Android «Добавить на главный экран».
