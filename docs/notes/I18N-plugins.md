@@ -29,7 +29,7 @@ Working notes for the in-game side of translation (the app side is docs/TRANSLAT
 - Keys are prefixed per plugin: `GM_` gamemodes, `GMS_<CVAR>` / `GMS_<CVAR>_V` the Game Mode
   Menu's settings (name; value labels with `|` between, one per value or the English ones stay).
   Keep `%s`/`%d` in order, `\y \r \d \w` menu colors and `^n` new lines.
-- The app's own Play could pass `+setinfo lang <amxx code>` from its language setting (not done).
+- Play passes `+setinfo lang <amxx code>` when a language was picked in the app (not Automatic).
 - Color codes: `^1` `^3` `^4` (chat colors), `^n` and `^t` in a dictionary become the control
   characters, so colors can sit in the translated text (`GC_REPORT_SENT`). Menus' `\y \r \d \w`
   stay as typed and work as in code.
@@ -114,34 +114,59 @@ match it.
 
 ## Converted / left
 
-Helpers (ls_lang.inc): `ls_tell(id, color, tagkey, key, ...)` a tagged chat line, each player in
-their language (id 0: everyone); `#KEY#` inside a value is translated per player (`ls_expand`),
-for words passed around as values (a reason, an order, a direction); gm_components' toasts expand
-`#KEY#` too, so a mode can pass `"#MY_KEY#"` to `ls_toast`. Menus shown to several players are
-made per player (scrim's side vote, extras' vote kick/ban).
+Helpers (ls_lang.inc):
+- `ls_tell(id, color, tagkey, key, ...)`: a tagged chat line, each player in their language (id 0:
+  everyone), split when long.
+- `ls_t(id, key)`: a key's words for one person as a value (`"%s: %s", ls_t(id, "CP_PK_TOUGH"), why`);
+  several in one call are fine (each returns its own copy; checked on the bench).
+- `#KEY#` inside a value is translated per player (`ls_expand`): for words passed around as values
+  (a reason, an order, a shop item's name, a component's label). gm_components expands them in
+  toasts, shop titles, item names and descriptions, hints, greetings, `ls_shop_why` reasons and
+  labels in its messages (`label_for`).
+- `ls_keyed(out, len, key, a1..a4)` / `ls_unkey(id, text, out, len)`: a key with up to 4 text
+  values packed into one string, for text made once and shown later to several people
+  (`ls_feed`, `ls_match_hud_text`). The dictionary text takes `%s` for every value, numbers too.
+- gm_components `announce_l(id, r, g, b, secs, key, ...)`: a toast with values, per person.
+- Toasts (DHUD) show at most 128 bytes: about 60 Cyrillic letters. Keep those translations short
+  (point taken, wave, zone warnings, meetings).
+- Menus shown to several players are made per player (scrim's side vote, extras' vote kick/ban,
+  Pub server's map, mode and mode-then-map votes; each person's menu is destroyed when the vote ends).
 
 The dictionary has no comment syntax: AMX Mod X 1.10 logs "Invalid multi-lingual line" for every
 `;`, `//` or `#` line (checked on the bench), so the files are only `[xx]` and `KEY = text`. Notes
 for translators live here: `RC_PLACE` is how a race place is written (`%d.` and the like); `-`
-keeps English 1st, 2nd, 3rd. Empty values count as missing.
+keeps English 1st, 2nd, 3rd. Empty values count as missing. `CP_PK_*_D` and similar texts with a
+bare `%` (`+50% max health`) are shown as values, never formatted: keep the `%` as typed there.
 
-Converted (1,120 keys in loner_en.txt), all compiled with AMX Mod X 1.10.0.5487:
+Converted (all compiled with AMX Mod X 1.10.0.5487; 1,318 lines in loner_en.txt):
 - gamemodes.sma (GM_, GMS_): menus, chat notices, HUD, setting names and labels.
 - gm_community (GC_), gm_deathmatch (DM_), gm_race (RC_), gm_scrim (SC_), gm_vip (VP_),
   gm_jail (JB_), gm_extras (EX_), gm_ze (ZE_), gm_botchat's own notices (BC_): all player text.
-- gm_pubserver (PB_): chat, nominations, replies. Left: the three map/mode vote menus are one
-  menu shown to everyone (vote counting by menu id): need a menu per player like extras' vote;
-  the /welcome MOTD page (HTML) is English.
-- gm_laststand (LST_): chat, toasts, the wave line of the HUD, grenade prints. Left: the right
-  HUD block (team list "DOWN/out", gates), the shop's items and reasons (they're component
-  config strings), the shopkeeper's greetings.
-- gm_battleroyale (BR_): toasts, chat, end screen, supply drop directions. Left: the phase text in
-  the match HUD (`ls_match_hud_text` is one text for everyone) and the kill feed (`ls_feed`).
-- gm_components (CP_): its menus, center prints, HUD hints (hud_add) and toasts. Left (about 60
-  strings): texts built once for everyone (point taken, zone warnings, extraction, meetings, the
-  BR match HUD and kill feed, squad lobby), the gear panel, perk names and descriptions, shop
-  reasons, healing item names. They need the same per-player treatment (build the text inside a
-  per-player loop, or pass `#KEY#`).
+- gm_pubserver (PB_): chat, nominations, replies, the map/mode votes (a menu per person) and the
+  built-in /welcome page (the host's own welcome.html / welcome_url.txt / welcome_note.txt stay
+  as written).
+- gm_laststand (LST_): chat, toasts, HUD (wave line, team list, gates), grenade prints, the
+  armory (name, hint, greetings, items and their descriptions, reasons).
+- gm_battleroyale (BR_): toasts, chat, end screen, supply drop directions, the phase text in the
+  match HUD and its kill feed lines.
+- gm_components (CP_): menus, center prints, HUD hints, toasts, and the texts it used to build
+  once for everyone: point taken, zone warnings, waves, extraction, meetings and votes, the match
+  HUD (alive/kills, zone timer, zone lines, compass points, outside-the-zone warning), kill feed,
+  squad lobby and squad list, squad menus, gear panel and rarities, healing items, crate titles,
+  perks (names, effects, tags), upgrade bench, traps, the shop menu and its reasons, keeper lines,
+  NPC defaults. The kill feed keeps kills as their parts and each person reads them in their
+  language; compass words are looked up per person every 10 s (a language change shows within that).
+
+Left (not ours, or data):
+- Component labels and texts a map or mode config writes (a map's own shop items, NPC lines, a
+  mystery box's `name=`): host content, shown as written; a mode can write `#KEY#`s there.
+- Pub server's built-in vote name "Zombie Plague" (a mode name) and the "Condition Zero" fallback
+  title (a game name).
+- Weapon names (`AK47`, ammo types) and compass letters' layout in the strip stay as the game has them.
+- Not checked in a full Battle Royale / Last Stand round on the bench (compiled, and the helpers
+  run on a server: `ls_t`, `ls_keyed`/`ls_unkey`, `#KEY#` items, the new keys in en and a sample ua).
+  A real-client check of the match HUD and Last Stand's right block in Cyrillic is still worth it
+  (HUD messages show about 480 bytes: the team list and gates take about twice the bytes there).
 
 Not ours to translate: gm_atmosphere's adverts (the host's own text in a config file), the
 admin-written welcome/advert templates in gm_extras, mode/add-on/preset names from configs,
