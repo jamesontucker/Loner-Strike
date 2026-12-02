@@ -573,7 +573,7 @@
   "byAlt": " · por {{author}}",
   "creatureBrainVersionOrNewer": "(cerebro de los bots: criaturas versión {{version}} o más nueva)",
   "withModel": "(con su modelo)",
-  "withSounds_one": "(con su {{count}} sonido)",
+  "withSounds_one": "(con su sonido)",
   "withSounds_many": "(con sus {{count}} sonidos)",
   "withSounds_other": "(con sus {{count}} sonidos)",
   "withModelAndSounds_one": "(con su modelo y {{count}} sonido)",
@@ -663,8 +663,8 @@
       "pluginCalls": "llama a otros plugins",
       "kicksPlayers": "puede kickear jugadores"
     },
-    "question": "Este modo hace más que su propio juego: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus comprobaciones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?",
-    "questionDiffers": "Este modo hace más de lo que dice su entrada en la lista: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus comprobaciones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?"
+    "question": "Este modo va más allá de su propio modo de juego: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus revisiones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?",
+    "questionDiffers": "Este modo hace más de lo que dice su entrada en la lista: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus revisiones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?"
   },
   "trust": {
     "pulled": {
@@ -685,7 +685,7 @@
     },
     "settingsRisky": {
       "label": "Solo opciones",
-      "note": "Un modo de Game Mode Studio: sin plugins propios, pero hace más que su propio juego (mira las insignias)."
+      "note": "Un modo de Game Mode Studio: sin plugins propios, pero va más allá de su propio modo de juego (mira las insignias)."
     },
     "plugins": {
       "label": "Plugins",

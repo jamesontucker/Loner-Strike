@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Ejecutar comando del servidor",
-      "help": "Ejecuta un comando de la consola del servidor, como sv_gravity 400 o mp_restartgame 1. Se rechazan los comandos que tocan contraseñas, archivos o plugins, o que cierran el servidor, y va un solo comando por vez (sin ; ). Los modos de la comunidad que lo usan muestran \"Ejecuta comandos del servidor\".",
-      "risk": "Solo se permiten opciones de juego y una lista corta de comandos seguros; todo lo demás se rechaza y \"Se ejecutó\" del nodo da No. Un modo de la comunidad que lo tiene muestra \"Ejecuta comandos del servidor\".",
+      "help": "Ejecuta un comando de la consola del servidor, como sv_gravity 400 o mp_restartgame 1. Se rechazan los comandos que tocan contraseñas, archivos o plugins, o que cierran el servidor, y solo se acepta un comando a la vez (sin ; ). Los modos de la comunidad que lo usan muestran \"Ejecuta comandos del servidor\".",
+      "risk": "Solo se permiten opciones de juego y una lista corta de comandos seguros; todo lo demás se rechaza y \"Se ejecutó\" queda en No. Un modo de la comunidad que lo tiene muestra \"Ejecuta comandos del servidor\".",
       "example": "Cuando empieza una ronda, se ejecuta \"Ejecutar comando del servidor\" y se muestra su resultado.",
       "in": {
         "exec": {

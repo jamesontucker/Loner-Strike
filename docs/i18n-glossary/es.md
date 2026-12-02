@@ -25,7 +25,7 @@ one country.
   form: "recién" alone → "hace un momento" / "acaba de…" ("recién copiados" is fine);
   "de a poco / de a uno" → "poco a poco / de uno en uno / en pasos pequeños"; "a la
   noche" → "por la noche"; "afuera / adentro" → "fuera / dentro"; "prender" (a light) →
-  "encender"; "pararse" (stop / stand) → "detenerse" / "de pie" / "apoyarse"; "seguido"
+  "encender"; "pararse" (stop / stand) → "detenerse" / "levantarse", "de pie" / "apoyarse"; "seguido"
   (often) → "a menudo"; "igual" (anyway) → "de todos modos" / "aun así"; "apenas" (as
   soon as) → "en cuanto"; "cada tanto" → "de vez en cuando"; "andando" → "funcionando";
   "grilla" → "cuadrícula"; "dar vuelta" → "invertir" / "espejar"; "manijas" (editor
@@ -481,12 +481,13 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | prisoner / guard / rebel | preso / guardia / rebelde | freeday, freekill kept |
 | last request (LR) | último deseo | `/lr` kept |
 | kill on sight (KOS) / out / warning | matar a la vista ("se le mata a la vista"; HUD "A matar: …") / queda fuera / aviso | Jailbreak round 3 |
-| Simon Says / red light, green light / last to react / hide and seek | Simon dice / luz roja, luz verde / el último en reaccionar queda fuera / escondidas | commands to all: ¡agáchense!, ¡párense!, ¡salten! |
+| Simon Says / red light, green light / last to react / hide and seek | Simon dice / luz roja, luz verde / el último en reaccionar queda fuera / escondidas | commands to all (always ustedes): ¡agáchense!, ¡levántense!, ¡salten!; "el último en levantarse"; never ¡párense! (= stop in Spain) |
 | warday / hide and seek day / special day | warday (kept) / día de escondidas / día especial | |
 | duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | tiro por tiro / lanzamiento de pistola / sin mira / quemados (HE) / ruleta rusa / carrera | |
-| control room / vent / restricted area (Jailbreak) | sala de control / ventilación / zona prohibida | |
+| control room / vent / restricted area (Jailbreak) | sala de control / rejilla de ventilación ("rompió una rejilla de ventilación") / zona prohibida | |
 | wave / armory / barricade / power-up | oleada / armería / barricada | double pay = paga doble; airstrike = ataque aéreo |
 | down / out (LST, BR) | caído (CAÍDO) / fuera | revive = revivir |
+| Jailbreak rules: freeze on red / moved on red / warden died | quietos con rojo / se movió con luz roja / el Simon murió (… o será freeday) | quotes straight "…" in game too |
 | loot up / crate / squad | lootear / caja / escuadrón | Solo, Dúos, Escuadrones de 4 |
 | supply drop / zone / safe zone | suministros / zona / zona segura | |
 | perk / upgrade bench / turret | perk / banco de mejoras / torreta | Mk II, Mk III kept |
@@ -643,3 +644,14 @@ choice is named in straight double quotes exactly as translated: "Para cada juga
   levantar · keep follow-ups "ligeros" (cost notes) · flood "saturar" · forward/right/up
   "hacia su propio frente, derecha y arriba" · pin names inside a sentence always quoted
   ("Largo" caracteres desde "Inicio").
+
+## Delta review rules (2026-12-02)
+
+- A `_one` form that would read "la 1 textura" drops the number: "la única textura", "su único
+  núcleo", "el hint de aquí", "(con su sonido)".
+- A count placeholder without plural forms of its own goes after a colon: "recién copiados:
+  {{copied}}", "Quedaron fuera: {{count}}", "Rechazadas ({{count}})".
+- A UI name after "luego" needs a verb and quotes: 'y luego haz clic en "Guardar hints"'.
+- "does more than its own game" (risky modes) = "va más allá de su propio modo de juego".
+- Studio checks = "revisiones" (also in risk.question); "a la vez", never "por vez".
+- kit marker kind (kits.marks) = "Marcador".

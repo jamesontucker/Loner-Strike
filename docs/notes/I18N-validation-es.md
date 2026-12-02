@@ -113,3 +113,41 @@ These were added or changed:
 - `server caps.answerTooBig`: {{what}} is already a noun phrase ("lista de servidores"),
   so the string now reads "Demasiado grande ({{what}}): el máximo es {{max}}." This avoids
   writing "La respuesta" around it.
+
+## Delta review (2026-12-02)
+
+Two reviewers read the 480 keys added or reworded after the main review (A: 32 blocks, B: 24,
+mostly overlapping). Applied: 38 distinct fixes, none rejected outright. Picks where they
+differed: stand up = "¡levántense!" / "el último en levantarse" (B; A's "¡de pie!" works too,
+but the imperative matches ¡agáchense! / ¡salten!); navfix areasClickOneToChange "editarla …
+pasa a "Dibujar área"" (B); hiddenServerComputerLoads_one "la única área" (A: drops the number,
+which B's "la 1 área" kept); JB_TAKEOVER "El Simon murió … o será freeday" (B); run_command help
+"solo se acepta un comando a la vez" (A).
+
+Patterns swept across the whole language:
+- «…» back to straight quotes in the new Jailbreak rows (JB_SIMON_START, JB_WHY_FOOLED,
+  JB_GAME_OVER_*, JB_GAME_NONE_OUT, JB_RULES_SIMON); no «» left anywhere in es.
+- "pararse"/"¡párense!" (= stop in Spain) → "levantarse"/"¡levántense!" in all 4 keys; glossary
+  settled.
+- Plural address to all prisoners: JB_SIMON_START "háganlo"; JB_RULES_SIMON "quietos".
+- vent = "rejilla de ventilación" (JB_WHY_VENT, JB_RULES_2, + missing "a" in JB_RULES_2).
+- `_one` with the number after an article: doctor allTexturesFound, editor usesAllCores and
+  pickTheThings, servers allMatch/allMatchExtra/reinstallsExtra, toolsCommon
+  replaceHintsImportedOnes and restoreDefaultsForAll, community withSounds, navfix
+  hiddenServerComputerLoads.
+- Count placeholders with no plural forms of their own moved after a colon: fastdlMirror
+  ready*/readyRemoved* ({{copied}}, {{removed}}), allMatch*_one ({{checked}}), studio
+  tables.didntFit/refused.
+- UI names after "luego" without a verb: toolsCommon addedHintsWaypointsCheck_*,
+  theyreAddedMapsHints; editor prefabPanel.pickSomeBrushesAndEntities; kits.forModeHelp quotes
+  "Cualquier modo".
+- "por vez" → "a la vez"; "Se ejecutó" del nodo da No → queda en No.
+
+Cross-language items: JB_SIMON_START plural (checked the other JB_SIMON_*/JB_PLAIN_*/
+JB_REACT_*/JB_WM_* lines: all ustedes). risk.question and trust.settingsRisky.note: "va más
+allá de su propio modo de juego" (and risk.question/questionDiffers checks = "revisiones").
+kits.marks "Marcador". JB_SPECIAL_LATE now reads as the refusal it is.
+
+Checks: i18n-check es no PROBLEM, 100%; i18n-langcheck es 27 hits, all existing "same as
+English" names (none from these changes); i18n-studio-nodes --check passes. No GMS_* keys
+changed.

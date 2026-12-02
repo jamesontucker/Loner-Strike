@@ -1,7 +1,7 @@
 {
   "allGood": "Todo bien",
   "allPassed": "Todo superado.",
-  "allTexturesFound_one": "Se encontró la {{count}} textura",
+  "allTexturesFound_one": "Se encontró la única textura",
   "allTexturesFound_many": "Se encontraron las {{count}} texturas",
   "allTexturesFound_other": "Se encontraron las {{count}} texturas",
   "all_one": "{{label}}: {{count}}, todo presente",
