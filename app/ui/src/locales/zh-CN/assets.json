@@ -41,7 +41,7 @@
   "makeOwn": "自己做…",
   "makeOwnTexture": "制作你自己的纹理",
   "makingPreview": "正在生成预览…",
-  "mapsWhoseTexturesInclude": "纹理里有同名纹理的地图。地图会从它的 WAD（或它自身）里第一个包含该纹理的地方取用。",
+  "mapsWhoseTexturesInclude": "用到了同名纹理的地图。地图会从它的 WAD（或它自身）里第一个包含该纹理的地方取用。",
   "models": "模型",
   "noModelsFound": "没找到模型。",
   "noPictureYet": "还没有图片",
@@ -95,7 +95,7 @@
   "triangles": "三角面",
   "n15LettersDigits": "最多 15 个字母、数字、_ 或 -",
   "updatingPreview": "正在更新预览",
-  "used": "使用它的地图",
+  "used": "用到它的",
   "wadSave": "要保存到的 WAD",
   "water": "水",
   "whereFrom": "来源",
@@ -117,7 +117,7 @@
   "mapCount_other": "{{count}} 张地图",
   "damagedModel": "无法读取这个模型。文件可能已损坏。",
   "modelCount_other": "{{count}} 个模型",
-  "andMoreSuffix": " 等另外 {{count}} 张",
+  "andMoreSuffix": "，另外还有 {{count}} 张",
   "tabTextures": "纹理",
   "tabModels": "模型",
   "tabGet": "获取更多",
@@ -126,5 +126,5 @@
   "textureCountMatchingAll_other": "所有纹理文件中有 {{count}} 个纹理匹配“{{query}}”",
   "textureCountMatchingMaps_other": "地图中有 {{count}} 个纹理匹配“{{query}}”",
   "mapsScopeSuffix": " · 地图内置的纹理",
-  "andMore": "还有 {{count}} 个"
+  "andMore": "还有 {{count}} 张"
 }

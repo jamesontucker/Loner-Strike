@@ -52,9 +52,9 @@
     "aMachineThatAlreadyRuns": "<b>已经在跑其他游戏服务器的机器。</b>Loner-Strike 会在旁边搭自己的服务器，不动原来的那台，但有些设置是整台机器共用的：会打开自动更新和 fail2ban，而对互联网关闭 RCON 会影响 UDP 27015-27020 上的所有游戏服务器。所以那里的 RCON 保持开放，直到你在安全面板里另作选择（如果你用远程 RCON 管理另一台服务器，比如 HLSW 或网页面板，就保持开放）。",
     "backupsBackUpServersOn": "<b>备份。</b>大改之前，以及平时隔一阵子，用“备份服务器”（在服务器列表上）备份一下。",
     "troubleshooting": "故障排查",
-    "removingIt": "移除",
+    "removingIt": "删除服务器",
     "deleteTheServerHereThat": "在这里删除服务器；这会停止服务并删除它在机器上的文件夹。然后去服务商那里删除机器，就不会继续扣费了。",
-    "theFullGuideIsOn": "完整指南在 ",
+    "theFullGuideIsOn": "完整指南见 ",
     "github": "GitHub",
     "openPortsRule": "应用会在安装时开放机器自己防火墙里的端口。它碰不到服务商的防火墙（security list、security group、firewall group），所以要在那里加一条入站规则：协议 UDP，端口 27015-27020，来源任意（<code>0.0.0.0/0</code>）。保持 SSH（TCP 22）开放；应用的其他操作都靠它。"
   },

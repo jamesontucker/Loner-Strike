@@ -36,7 +36,7 @@
     "alreadySetUp": "已经安装过；选它会更新",
     "foreign": "装了其他模组；Loner-Strike 可以和它们共存",
     "ready": "可以安装",
-    "same": "两个游戏用的是同样的机器人。Condition Zero 多了更多机器人语音和它自己版本的地图。",
+    "same": "两个游戏用的是同样的机器人。Condition Zero 还多了一些机器人语音，以及它自己版本的地图。",
     "mac": "在 Mac 上，Counter-Strike 通过 CrossOver 运行（Windows 版 Steam 装在 CrossOver 容器里），Loner-Strike 就是在那里找到你的游戏的。如果用的是 Parallels，请在 Windows 里使用 Windows 版 Loner-Strike。"
   },
   "content": {
@@ -55,7 +55,7 @@
   "review": {
     "title": "准备安装",
     "game_other": "游戏：",
-    "gamesJoin": "{{first}}和{{second}}",
+    "gamesJoin": "{{first}} 和 {{second}}",
     "mods": "模组：",
     "modsText": "Metamod-P、AMX Mod X 和 ReGameDLL（让模组能运行的组件）",
     "ls": "Loner-Strike：",

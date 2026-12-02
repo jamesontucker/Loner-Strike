@@ -35,7 +35,7 @@
     }
   },
   "lonerStrikeCantFind": "Loner-Strike 还没在你的游戏里找到任何地图。先从“获取更多”或“地图”页面加一些，再回来查看。",
-  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，把游戏变成你的。地图编辑器和各个 Studio 还在 Beta 阶段。",
+  "makeOwnMapsModes": "做你自己的地图和模式，让任何地图都适合机器人，打造属于你的游戏。地图编辑器和各个 Studio 还在 Beta 阶段。",
   "min": "{{round}} 分钟",
   "minS": "{{floor}} 分 {{sec}} 秒",
   "sec": "{{sec}} 秒",
@@ -93,7 +93,7 @@
     },
     "radar": {
       "label": "雷达图制作",
-      "blurb": "制作地图的俯视图：观察者和 HLTV 观众看到的那张从上往下的图，从地图直接画出来。"
+      "blurb": "制作地图的俯视图：观察者和 HLTV 观众看到的那张俯视图，直接根据地图生成。"
     },
     "playercfg": {
       "label": "准星和配置",
@@ -147,7 +147,7 @@
   "recordingGetMapOpen": "这段录像是在 {{map}} 上录的。先获取这张地图，再重新打开录像。",
   "tools": "工具",
   "toolsWorkComputerRunning": "工具在运行 Loner-Strike 的电脑上使用。",
-  "wasdMoveShiftFaster": "WASD 移动 · Shift 加速 · 点击选中 · Esc 取消",
+  "wasdMoveShiftFaster": "WASD 移动 · Shift 加速 · 点击选中 · Esc 释放鼠标",
   "cameraGameUnitsX": "镜头的位置（游戏单位 x y z）和朝向",
   "botThoughts": " · 含机器人思路",
   "computersGraphicsStoppedDrawing": "你电脑的显卡停止绘制地图了。睡眠唤醒或更新驱动后可能会这样。",

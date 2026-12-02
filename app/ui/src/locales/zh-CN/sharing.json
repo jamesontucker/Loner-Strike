@@ -22,8 +22,8 @@
     "liftedABan": "解除了一个封禁",
     "kickedAPlayer": "踢出了一名玩家",
     "unmutedAPlayer": "解除了一名玩家的禁言",
-    "installedADownloadFromGamebanana": "安装了一个 GameBanana 下载",
-    "removedAGamebananaDownload": "移除了一个 GameBanana 下载",
+    "installedADownloadFromGamebanana": "从 GameBanana 安装了一项内容",
+    "removedAGamebananaDownload": "移除了一项 GameBanana 内容",
     "changedTheRotationScheduleOr": "修改了轮换、计划或规则",
     "changedTheWelcomePage": "修改了欢迎页",
     "changedTheSounds": "修改了声音",
@@ -79,7 +79,7 @@
     "changingSRole": "正在修改 {{name}} 的角色…",
     "takeAwaySAccessTo": "取消 {{helper}} 对 {{server}} 的权限？对方的应用会立即无法管理它。",
     "takeAwayAccess": "取消权限",
-    "noLongerHasAccessStopped": "{{helper}} 已没有权限。{{server}} 停止了和你其他服务器共享封禁，所以帮手管理期间的改动只留在它上面；要重新共享，去“管理 › 封禁”里打开。",
+    "noLongerHasAccessStopped": "{{helper}} 已没有权限。{{server}} 停止了和你其他服务器共享封禁，所以帮手管理期间的改动只留在它上面；要重新共享，去“管理 > 封禁”里打开。",
     "noLongerHasAccess": "{{name}} 已没有权限",
     "takingAwaySAccess": "正在取消 {{name}} 的权限…",
     "changeSJoinPasswordToo": "也修改 {{server}} 的加入密码吗？{{helper}} 的游戏里可能还存着旧密码。",
@@ -138,7 +138,7 @@
     "friendsReachThisComputerWhile": "Loner-Strike 开着时朋友才能连到这台电脑。第一次时 Windows 可能会询问是否让 Loner-Strike 通过防火墙：请允许，不然对方的应用连不上。只邀请你信任的人。",
     "makeAnInvite": "生成邀请",
     "making": "生成中…",
-    "sendItToThemHowever": "用你喜欢的方式发给对方。它只能用一次，只给一个人，24 小时内有效。对方在“服务器 › 添加共享服务器”里粘贴。它只在现在显示：如果泄露了，在下面作废它。",
+    "sendItToThemHowever": "用你喜欢的方式发给对方。它只能用一次，只给一个人，24 小时内有效。对方在“服务器 > 添加共享服务器”里粘贴。它只在现在显示：如果泄露了，在下面作废它。",
     "invitesNotUsedYet": "还没用的邀请",
     "madeByRunsOut": "由 {{by}} 生成 · {{until}}过期",
     "canceling": "作废中…",
@@ -164,7 +164,7 @@
     "thatInviteLooksCutOff": "这个邀请好像不完整。请复制整段。",
     "joining": "加入中…",
     "cancel": "取消",
-    "inYourServersAdmin": "{{name}} 已加到你的服务器里。你在那里是管理员。",
+    "inYourServersAdmin": "{{name}} 已添加到你的服务器列表。你在那里是管理员。",
     "inYourServersModerator": "{{name}} 已加到你的服务器里。你在那里是协管。",
     "lsBusy": "LS1.…",
     "youllJoinAdmin": "你将以管理员身份加入 <b>{{server}}</b>。你可以：",
@@ -175,7 +175,7 @@
     "asAnAdminYouCan": "作为管理员，你可以拉协管来帮忙：踢出、封禁（最长 7 天）、禁言和禁麦、换图或重启地图，以及查看控制台和聊天。服主能看到你邀请了谁，也可以移除他们。",
     "makesThemAnInGame": "同时让对方成为这台服务器的游戏内协管，并且其他协管不能封禁、禁言或踢出对方。格式像 STEAM_0:1:12345。",
     "steam0112345": "STEAM_0:1:12345",
-    "itWorksOnceForOne": "它只能用一次，只给一个人，24 小时内有效。对方在“服务器 › 添加共享服务器”里粘贴。如果泄露了，请服主作废它。"
+    "itWorksOnceForOne": "它只能用一次，只给一个人，24 小时内有效。对方在“服务器 > 添加共享服务器”里粘贴。如果泄露了，请服主作废它。"
   },
   "listName": {
     "admins": "管理员和 VIP",
@@ -185,12 +185,12 @@
     "messages": "聊天消息"
   },
   "shareListFor": {
-    "useTheSharedByThis": "使用 {{servers}} 共享的{{label}}？这台的会被替换成它们的。",
+    "useTheSharedByThis": "使用 {{servers}} 共享的“{{label}}”列表？这台服务器的列表会被替换成它们的。",
     "useTheSharedList": "使用共享列表",
-    "sAreReplacedWithThis": "{{server}} 的{{label}}会被替换成这台的。继续吗？",
-    "shareThe": "共享{{label}}",
+    "sAreReplacedWithThis": "{{server}} 的“{{label}}”列表会被替换成这台服务器的。继续吗？",
+    "shareThe": "共享“{{label}}”",
     "shareAcrossServers": "在服务器之间共享",
-    "changesToTheHereAre": "这里对{{label}}的改动会复制到你勾选的服务器，它们的改动也会同步过来。模组、插件和其他设置仍然各自独立。",
+    "changesToTheHereAre": "这里对“{{label}}”列表的改动会复制到你勾选的服务器，它们的改动也会同步过来。模组、插件和其他设置仍然各自独立。",
     "tickTheServersToShare": "勾选要共享的服务器。",
     "sharedBy": "由 {{servers}} 共享。"
   },
@@ -199,14 +199,14 @@
     "hours_other": "{{count}} 小时前"
   },
   "shareList": {
-    "nowShares": "{{name}} 现在共享{{label}}",
-    "sharingWith": "正在和 {{name}} 共享{{label}}…",
-    "keepsOwn": "{{name}} 现在使用自己的{{label}}",
-    "stopping": "正在停止共享{{list}}…",
-    "stoppingWith": "正在停止和 {{name}} 共享{{label}}…",
-    "stopped": "已停止共享{{list}}",
-    "nowSharingWith": "现在和 {{servers}} 共享{{list}}",
-    "sharingBusy": "正在共享{{list}}…"
+    "nowShares": "{{name}} 现在共享“{{label}}”列表",
+    "sharingWith": "正在和 {{name}} 共享“{{label}}”列表…",
+    "keepsOwn": "{{name}} 现在使用自己的“{{label}}”列表",
+    "stopping": "正在停止共享“{{list}}”列表…",
+    "stoppingWith": "正在停止和 {{name}} 共享“{{label}}”列表…",
+    "stopped": "已停止共享“{{list}}”列表",
+    "nowSharingWith": "现在和 {{servers}} 共享“{{list}}”列表",
+    "sharingBusy": "正在共享“{{list}}”列表…"
   },
   "ago": {
     "justNow": "刚刚",

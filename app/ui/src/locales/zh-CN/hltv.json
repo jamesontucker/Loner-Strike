@@ -32,7 +32,7 @@
     "notKnownYet": "暂时不知道",
     "of": "{{spectators}}/{{slots}}",
     "game": "游戏",
-    "followingTheMatchBehind": "正在跟随比赛，延迟 {{delay}}",
+    "followingTheMatchBehind": "正在转播比赛，延迟 {{delay}}",
     "connectingToTheServer": "正在连接服务器…",
     "recording": "录制",
     "startsWithTheNextMap": "从下一张地图开始",
@@ -71,7 +71,7 @@
     "restartingHltv": "正在重启 {{name}} 上的 HLTV…",
     "startingHltvOn": "正在启动 {{name}} 上的 HLTV…",
     "startingBusy": "启动中…",
-    "followingNoDelay": "正在跟随比赛，无延迟"
+    "followingNoDelay": "正在实时转播比赛，无延迟"
   },
   "addresses": {
     "copied": "已复制",
@@ -102,7 +102,7 @@
     "recordingNow": " · 正在录制",
     "copyToMyGame": "复制到我的游戏",
     "copying": "复制中…",
-    "show": "显示",
+    "show": "在文件夹中显示",
     "download": "下载",
     "delete": "删除",
     "copyToMyGamePuts": "“复制到我的游戏”会把 demo 放进你游戏的文件夹。然后在控制台输入 viewdemo 加上它的名字。",

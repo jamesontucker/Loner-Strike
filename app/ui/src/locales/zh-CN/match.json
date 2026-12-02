@@ -66,7 +66,7 @@
     "title": "重开比赛"
   },
   "restartMatch": "重开比赛",
-  "restarting": "重启中…",
+  "restarting": "重开中…",
   "sending": "发送中",
   "settings": {
     "botsNote": "开启：机器人按你的机器人设置参与（数量，以及“固定”“填满服务器”或“每个真人”），和其他所有模式一样，并且总是算作已准备。关闭：只有真人。立即生效。",
@@ -110,7 +110,7 @@
   "unreachable": "无法连接到应用。",
   "won": "胜",
   "live": "进行中",
-  "onMap": "在 {{map}}",
+  "onMap": "地图：{{map}}",
   "readyCount": "{{ready}}/{{needed}} 已准备",
   "roundFirstHalf": "第 {{round}}/{{max}} 回合，上半场",
   "roundSecondHalf": "第 {{round}}/{{max}} 回合，下半场",

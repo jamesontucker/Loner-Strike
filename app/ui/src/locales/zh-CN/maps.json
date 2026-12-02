@@ -16,7 +16,7 @@
     "hiddenNote": "重新显示后才能在它上面开局。",
     "madeByMe": "这张地图是你做的（从 Loner-Strike 编译或发布）",
     "notLearned": "机器人还没学过",
-    "originalUpdated": "你重制的原地图在社区里更新了。打开地图看看改了什么。",
+    "originalUpdated": "你改编的原地图在社区里更新了。打开地图看看改了什么。",
     "sendNav": "立即把机器人学到的这张地图的信息（它的 .nav 文件）发送到你所有的服务器。只发这个文件：没有这张地图的服务器还是需要地图本身。",
     "startServer": "启动服务器才能玩。"
   },
@@ -77,7 +77,7 @@
   "removeFailed": "无法移除。",
   "removeFromFavorites": "取消收藏",
   "removePackAskMore_other": "{{name}} 和另外 {{count}} 张地图（{{list}} 等）一起来自“{{pack}}”。移除它会移除整个下载。继续吗？",
-  "removePackAsk_other": "{{name}} 和另外 {{count}} 张地图（{{list}}）一起来自“{{pack}}”。移除它会移除整个下载。继续吗？",
+  "removePackAsk_other": "{{name}} 和另外 {{count}} 张地图（{{list}}）一起来自“{{pack}}”。移除它会把整个地图包一起移除。继续吗？",
   "removing": "移除中…",
   "saveFailed": "无法保存。",
   "saving": "保存中…",
@@ -102,12 +102,12 @@
     "done": "机器人学会这些地图了。",
     "failed": "机器人没能学会这些地图。",
     "how": "这台电脑上的一个隐藏服务器会逐个加载地图，让一个机器人把整张图走一遍，每张几分钟。它在后台以低优先级运行，不需要打开游戏。机器人学到的东西也会发送到你的服务器。",
-    "lostTrack": "跟丢了机器人学习地图的进度。看看地图列表，确认它们学了哪些。",
+    "lostTrack": "获取不到机器人学习地图的进度了。看看地图列表，确认它们学会了哪些。",
     "nonePicked": "还没选地图。",
     "pickUnknown": "选机器人还不认识的",
     "relearn": "重新学习机器人已经认识的地图",
     "relearnNote": "即使已经认识，机器人也会重新学习选中的地图，替换以前学到的。机器人在某张地图上卡住时很有用。",
-    "start": "开始教学",
+    "start": "开始学习",
     "stopNote": "正在学习的地图会中断。已经学会的地图会保留。",
     "title": "教机器人地图"
   },
@@ -132,7 +132,7 @@
   "removingName": "正在移除 {{name}}…",
   "byAuthor": "作者 {{author}}",
   "notLearnedSuffix": " · 机器人还没学过这张地图。第一次玩时它们会学（几分钟）。",
-  "remixUpdated": "{{original}} 的重制版。原地图已更新。",
+  "remixUpdated": "改编自 {{original}}。原地图已更新。",
   "yourMapStays": "你的地图保持不变。",
   "playName": "玩 {{name}}"
 }

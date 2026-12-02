@@ -106,8 +106,8 @@
     "asking": "正在询问路由器…",
     "shared": "你的网络连接和其他用户共用一个地址（移动网络和部分光纤运营商常见），所以朋友没法直连你。请改用 playit.gg。",
     "send": "把你的地址发给朋友",
-    "sendNoteWho": "这是你家的公网地址，所以只发给朋友。在“谁能加入”里设置进服密码。",
-    "sendNoteServer": "这是你家的公网地址，所以只发给朋友。在“你的服务器”里设置进服密码。"
+    "sendNoteWho": "这是你家的公网地址，所以只发给朋友。在“谁能加入”里设置加入密码。",
+    "sendNoteServer": "这是你家的公网地址，所以只发给朋友。在“你的服务器”里设置加入密码。"
   },
   "playit": {
     "account": "注册一个免费的 playit.gg 账号",
@@ -161,8 +161,8 @@
     "title": "你的服务器",
     "name": "服务器名称",
     "nameInfo": "显示在服务器浏览器和计分板上。",
-    "namePlaceholder": "比如 周五夜战",
-    "pw": "进服密码",
+    "namePlaceholder": "比如：周五夜战",
+    "pw": "加入密码",
     "pwInfo": "不管怎么连接，每个加入的人都需要它。邀请消息里会带上。",
     "pwPlaceholder": "无密码",
     "makeOne": "生成一个",
@@ -175,13 +175,13 @@
     "canJoin": "朋友现在可以加入了",
     "startServer": "启动服务器，朋友就能加入",
     "copyAddress": "复制地址",
-    "firewall": "如果朋友连不上，检查服务商防火墙（安全列表、安全组或防火墙组）里 UDP 端口 {{port}} 是否开放。安装时已在机器本身打开了它，但服务商那边没有。"
+    "firewall": "如果朋友连不上，检查服务商防火墙（security list、security group 或 firewall group）里 UDP 端口 {{port}} 是否开放。安装时已在机器本身开放了它，但服务商那边没有。"
   },
   "sendThis": "把这个发给朋友",
   "copyMessage": "复制消息",
   "note": "他们需要 Steam 上的 Counter-Strike。选择他们的连接方式。",
   "noteServer": "朋友加入 {{name}}。他们需要 Steam 上的 Counter-Strike。选择他们的连接方式。",
-  "lanOnly": "这个服务器只允许你网络里的人进入。要用这个方式，在“谁能加入”里选“任何有地址的人”或“在 Steam 上列出”，然后保存。",
+  "lanOnly": "这个服务器只允许你网络里的人进入。要用这个方式，在“谁能加入”里选“有地址的人”或“在 Steam 上列出”，然后保存。",
   "how": "朋友怎么连接",
   "cantGetIn": "朋友进不来？<link>要检查什么</link>。",
   "startGame": "启动游戏，朋友就能加入",

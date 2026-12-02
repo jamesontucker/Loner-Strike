@@ -3,7 +3,7 @@
     "couldntReachTheApp": "连接不上应用。"
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "复制进度跟丢了。看看服务器的地图，确认哪些已经到了。",
+    "lostTrackOfTheCopy": "获取不到复制进度了。看看服务器上的地图，确认哪些已经复制过去。",
     "copied": "已复制。",
     "couldntCopyThoseMaps": "这些地图复制失败。",
     "stopping": "停止中…"
@@ -51,7 +51,7 @@
     "copyMaps_other": "复制 {{count}} 张地图"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "每张地图第一次玩时玩家都要下载。地图很多时下载会很慢，除非服务器打开了快速下载（轮换和额外 › 快速下载）。"
+    "playersDownloadEachMapThe": "每张地图第一次玩时玩家都要下载。地图很多时下载会很慢，除非服务器打开了快速下载（轮换和额外 > 快速下载）。"
   },
   "cats": {
     "recentlyPlayed": "最近玩过",

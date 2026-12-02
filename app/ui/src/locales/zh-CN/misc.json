@@ -41,7 +41,7 @@
     "infoGame": "由模式作者设置、供服主调整的选项。这个游戏保存自己的值；模式从下一张地图开始使用。管理员也可以在游戏的模式菜单（选项）里找到它们。",
     "saving": "保存中…",
     "resetAll": "全部恢复为模式默认值（已改 {{count}} 项）",
-    "notDefault": "不是模式默认值（{{value}}）",
+    "notDefault": "已改动（模式默认：{{value}}）",
     "backTo": "改回 {{value}}",
     "yes": "是",
     "no": "否",
@@ -65,7 +65,7 @@
     "stopped": "已停止：{{name}}",
     "unbuilt": "这些没有编译成功，所以不会加载：{{names}}。",
     "unbuiltRetry": "请重试；如果一直失败，用“设置 > 帮助”里的“复制诊断信息”。",
-    "lost": "跟丢了进度。应用没有响应了；去服务器页面看看是否完成。",
+    "lost": "获取不到进度了。应用没有响应；去服务器页面看看是否完成。",
     "gettingReady": "准备中…",
     "retry": "重试",
     "close": "关闭",
@@ -93,9 +93,9 @@
       "0": "直到解除"
     },
     "kind": {
-      "chat": "文字",
+      "chat": "打字",
       "voice": "语音",
-      "both": "文字和语音"
+      "both": "打字和语音"
     },
     "mutedFor": "{{name}} 已被禁言 {{time}}",
     "mutedUntil": "{{name}} 已被禁言，直到你解除",
@@ -190,7 +190,7 @@
   },
   "voice": {
     "unreachable": "无法连接到应用。",
-    "lost": "跟丢了下载进度。过一分钟再来看看。",
+    "lost": "获取不到下载进度了。过一分钟再来看看。",
     "installed": "已安装。在下面为这个服务器开启。",
     "stopped": "安装停止了，请重试。",
     "downloadingModels": "正在下载模型…",
@@ -262,7 +262,7 @@
     "removingBot": "正在移除机器人…",
     "restartRound": "重开回合",
     "endRound": "结束回合",
-    "addTime": "加时 10 分钟",
+    "addTime": "延长 10 分钟",
     "modeVote": "发起模式投票",
     "startingVote": "正在发起模式投票…",
     "modeVoteInfo": "大家先投下一个模式，再投它的地图",

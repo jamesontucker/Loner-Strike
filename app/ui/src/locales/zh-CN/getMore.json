@@ -1,6 +1,6 @@
 {
   "addFromAFile": "从文件添加",
-  "addedFromAFile": "从文件添加",
+  "addedFromAFile": "从本地文件添加的",
   "adding": "添加中…",
   "adminsOnly": "仅管理员",
   "all": "全部",
@@ -48,7 +48,7 @@
   "originalsBack": "游戏的原始文件会恢复。",
   "playerModel": "人物模型",
   "playerModels": "人物模型",
-  "precacheNote": "服务器在下次开始地图时，会统计每张地图加载的内容（模型和声音，各最多 512 个）。",
+  "precacheNote": "服务器下次换图时，会统计每张地图加载的内容（模型和声音，各最多 512 个）。",
   "previewFailed": "无法播放预览。",
   "remove": "移除",
   "removeAsk": "移除 {{name}}？{{what}}",
@@ -109,7 +109,7 @@
   "slotsNote": "每个皮肤占一到三个模型位，人物模型占一个。",
   "mapCount_other": "{{count}} 张地图",
   "addedOn": " · 添加于 {{date}}",
-  "nameOn": "{{name}} 已开启",
+  "nameOn": "启用 {{name}}",
   "section": {
     "maps": {
       "name": "地图",

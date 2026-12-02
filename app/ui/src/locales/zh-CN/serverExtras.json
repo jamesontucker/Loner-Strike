@@ -97,14 +97,14 @@
     "count_other": "{{count}} 条消息。"
   },
   "kickers": {
-    "youTheHostNeverAre": "你（主机）永远不会被踢。",
+    "youTheHostNeverAre": "你（房主）永远不会被踢。",
     "awayPing": "挂机和延迟",
     "keepSlotsFreeForPeople": "把位置留给真正在玩的人。机器人永远不会被移走或踢出，有豁免权的人（服主）也不会。{{host}}",
     "awayPlayers": "挂机玩家",
     "someoneWhoDoesntPressA": "一段时间不按键也不动鼠标的人会被移到观察者，然后可能被踢出。",
-    "moveToSpectatorAfter": "移到观察者的时间",
+    "moveToSpectatorAfter": "多久后移到观战",
     "ofDoingNothingWhileAlive": "活着时什么都不做的时长。会先收到警告。",
-    "thenKickAfter": "然后踢出的时间",
+    "thenKickAfter": "再过多久踢出",
     "unlessTheyJoinATeam": "除非他们重新加入队伍。从没选过队伍的人两段时间都要等。",
     "highPing": "高延迟",
     "someoneWhoseConnectionStaysSlow": "网络一直很卡的人会收到警告，然后被踢出。加载地图时和刚加入时不算。",
@@ -206,7 +206,7 @@
   },
   "examples": {
     "joinOurDiscordDiscordGg": "加入我们的 Discord：discord.gg/yourserver",
-    "rulesNoCheatingNoSpawn": "规则：禁止开挂，禁止蹲出生点，友好游戏。",
+    "rulesNoCheatingNoSpawn": "规则：禁止开挂，禁止蹲出生点，文明游戏。",
     "sayRtvToVoteFor": "输入 rtv 投票换图。下一张：{nextmap}",
     "likeTheServerSayDonate": "喜欢这个服？输入 /donate 支持我们继续运营。"
   },
@@ -246,5 +246,5 @@
   },
   "savedUntilThen": "在那之前，你的设置会保存在这里，但游戏不会使用它们。",
   "rotationBack": "{{mode}} 改回使用{{back}}。",
-  "youHostSuffix": "、你（主机）"
+  "youHostSuffix": "、你（房主）"
 }

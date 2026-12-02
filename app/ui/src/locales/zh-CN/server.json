@@ -78,7 +78,7 @@
     "files_other": "{{part}}（{{count}} 个文件）",
     "hltvIsntSetMachine": "机器上还没有设置好 HLTV：{{reason}}",
     "installRecordBackupDamaged": "备份里的安装记录已损坏，所以无法放回模组。",
-    "itSharedSomeListsAdmins": "它曾和其他服务器共享一些列表（管理员、封禁…）。{{game}} 不是应用现在使用的游戏，所以没有加回来：如有需要，切换到该游戏后在“管理员”里重新设置。",
+    "itSharedSomeListsAdmins": "它曾和其他服务器共享一些列表（管理员、封禁等）。{{game}} 不是应用现在使用的游戏，所以没有加回来：如有需要，切换到该游戏后在“管理员”里重新设置。",
     "leftOutAsYouChose": "按你的选择略过：{{skipped}}。",
     "lonerStrikesInstallRecordHere": "这里的 Loner-Strike 安装记录已损坏，所以无法放回模组。",
     "lookingUpOnGamebanana": "正在 GameBanana 上查找 {{name}}",
@@ -98,7 +98,7 @@
     "restored": "已恢复：{{done}}。",
     "setupInstallsLs": "安装程序会从它自己校验过的下载安装 Loner-Strike（备份从不包含程序文件）。",
     "setupInstallsParts": "安装程序会从它自己校验过的下载安装 {{names}}（备份从不包含程序文件）。",
-    "sharedListsNotHere": "它曾和其他服务器共享一些列表（管理员、封禁……），但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。",
+    "sharedListsNotHere": "它曾和其他服务器共享一些列表（管理员、封禁等），但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。",
     "somethingElseIsBeingSet": "有别的东西正在安装。等它完成后再恢复。",
     "stopFirstThenRestore": "先停止 {{name}}，再恢复。",
     "thatsBeingRestoredAlready": "它已经在恢复中了。",
@@ -256,7 +256,7 @@
       "thatNameIsTooLong": "名称太长了（最多 63 个字符）。",
       "thatValueIsTooLong": "值太长了（最多 1023 个字符）。",
       "thatsTooFarToMove": "副本移得太远了。",
-      "thatsTooManyKeys": "一次的键太多了。",
+      "thatsTooManyKeys": "一次改的键太多了。",
       "typeWhatToFindFirst": "先输入要查找的内容。"
     },
     "checks": {
@@ -328,14 +328,14 @@
       "lineAQuoteIsNever": "第 {{line}} 行：有引号没有闭合。",
       "lineExpectedANumberBut": "第 {{line}} 行：应为数字，但找到的是 {{found}}。",
       "lineExpectedATextureName": "第 {{line}} 行：应为纹理名，但找到的是 {{found}}。",
-      "lineExpectedButFound": "第 {{line}} 行：应为 '{{expected}}'，但找到的是 {{found}}。",
-      "lineIsAQuakeDoom": "第 {{line}} 行：'{{word}}' 是 Quake 3 / Doom 3 的功能，GoldSrc 没有。",
-      "lineIsntANumber": "第 {{line}} 行：'{{word}}' 不是数字。",
+      "lineExpectedButFound": "第 {{line}} 行：应为“{{expected}}”，但找到的是 {{found}}。",
+      "lineIsAQuakeDoom": "第 {{line}} 行：“{{word}}”是 Quake 3 / Doom 3 的功能，GoldSrc 没有。",
+      "lineIsntANumber": "第 {{line}} 行：“{{word}}”不是数字。",
       "lineKeyHasNoValue": "第 {{line}} 行：键“{{key}}”没有值（找到的是 {{found}}）。",
       "lineUnexpectedInABrush": "第 {{line}} 行：笔刷里出现了意外的 {{found}}。",
       "lineUnexpectedInAnEntity": "第 {{line}} 行：实体里出现了意外的 {{found}}。",
       "textureNameCantWritten": "纹理名“{{texture}}”无法写入 .map 文件。",
-      "theFileEndsEarlyExpected": "文件提前结束了（应为 '{{expected}}'）。",
+      "theFileEndsEarlyExpected": "文件提前结束了（应为“{{expected}}”）。",
       "thisMapFileHasNo": "这个 .map 文件里没有实体。",
       "thisMapFileIsToo": "这个 .map 文件太大，打不开。"
     },
@@ -348,8 +348,8 @@
       "pickAtLeastTwoBrushes": "至少选两个笔刷才能合并。",
       "roundingBentTheCylinder": "取整让圆柱变形了。",
       "roundingMergedTwoCorners": "取整让两个顶点合并了。",
-      "snappingToTheGridBreaks": "对齐到 {{grid}} 网格会弄坏这个笔刷：{{reason}}",
-      "snappingToTheGridFlattens": "对齐到 {{grid}} 网格会把这个笔刷压扁：{{reason}}",
+      "snappingToTheGridBreaks": "吸附到 {{grid}} 网格会弄坏这个笔刷：{{reason}}",
+      "snappingToTheGridFlattens": "吸附到 {{grid}} 网格会把这个笔刷压扁：{{reason}}",
       "thatWouldFlattenTheBrush": "这样会把笔刷压扁。",
       "theBrushHasABroken": "这个笔刷有一个坏面。",
       "theCylinderIsTooSmall": "圆柱太小了。",
@@ -376,7 +376,7 @@
       "rmfFileEditorCantRead": "这个 .rmf 文件里有 {{other}}，这个编辑器读不了。",
       "rmfFileInsideEntity": "这个 .rmf 文件的实体里有 {{kind}}，这个编辑器读不了。",
       "rmfFileListsVisgroups": "这个 .rmf 文件列出了 {{count}} 个可见组。它可能已损坏。",
-      "thisFileHasABroken": "这个 {{format}} 文件在第 {{byte}} 字节处有一个坏掉的数字。",
+      "thisFileHasABroken": "这个 {{format}} 文件在第 {{byte}} 字节处有一个无效的数字。",
       "thisFileHasAnImpossible": "这个 {{format}} 文件在第 {{byte}} 字节处的数量（{{count}}）不可能成立。",
       "thisIsntAHammerRmf": "这不是这个编辑器认识的 Hammer .rmf 文件（版本 {{version}}）。",
       "thisIsntAJA": "这不是 J.A.C.K. 的 .jmf 文件（没有 JHMF 标记）。",
@@ -444,8 +444,8 @@
     "couldntMakeFolderWhy": "无法为 {{file}} 创建文件夹（{{reason}}）。",
     "couldntOpenTheGameFolder": "无法打开游戏文件夹（{{reason}}）。",
     "couldntRead": "无法读取 {{path}}（{{reason}}）。",
-    "couldntReadTheServersFiles": "无法读取那台机器上的服务器文件（需要 python3，Loner-Strike 的安装会装上它）。",
-    "couldntReadTheServersMaps": "无法读取那台机器上的服务器地图（需要 python3，Loner-Strike 的安装会装上它）。",
+    "couldntReadTheServersFiles": "无法读取那台机器上的服务器文件（需要 python3，Loner-Strike 的安装程序会装上它）。",
+    "couldntReadTheServersMaps": "无法读取那台机器上的服务器地图（需要 python3，Loner-Strike 的安装程序会装上它）。",
     "couldntWriteTheManifest": "无法写入清单（{{reason}}）。",
     "onlyLonerStrikesOwnServers": "只有 Loner-Strike 自己的服务器使用它的镜像。",
     "theServersGameFolderIsnt": "服务器的游戏文件夹不在那台机器上。",
@@ -733,7 +733,7 @@
       "theFilePickerIsntAvailable": "文件选择器不可用。",
       "theGameHasItsOwn": "游戏自己有一个叫 {{file}} 的文件。请换个名字。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边给它添加文件。",
-      "tooManyFilesAtOnce": "一次的文件太多了。"
+      "tooManyFilesAtOnce": "一次选的文件太多了。"
     },
     "assets": {
       "added": "已添加 {{path}}。",
@@ -759,9 +759,9 @@
       "unknownLog": "未知的日志。"
     },
     "callouts": {
-      "namedFromCstrikeNav_other": "已根据CS 1.6 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
-      "namedFromCzeroNav_other": "已根据Condition Zero 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
-      "namedFromMarks_other": "已根据地图的炸弹点、出生点和区域给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromCstrikeNav_other": "已根据 CS 1.6 里这张地图的导航文件给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromCzeroNav_other": "已根据 Condition Zero 里这张地图的导航文件给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromMarks_other": "已根据地图的包点、出生点和各种区域给 {{count}} 个区域命名。检查一遍再保存。",
       "namedFromUsual_other": "已根据这张地图常用的报点名给 {{count}} 个区域命名。检查一遍再保存。",
       "no": "{{game_dir}} 里没有 {{file}}。",
       "noAreaNav": "这个导航文件里没有区域 {{id}}。",
@@ -799,9 +799,9 @@
       "isntOneGameMode": "这不是你在 Game Mode Studio 里做的模式。",
       "itBringsYourOwnCreatures": "它带有你自己的生物：加上你的 GameBanana 个人主页链接，这样它们会署你的名。",
       "keepTheNoteUnderCharacters": "说明请少于 {{max}} 个字符。",
-      "makeThePackageFirstPublish": "先打包（发布），上传，然后粘贴链接。",
+      "makeThePackageFirstPublish": "先在“发布”里打包，上传后再粘贴链接。",
       "noneOfThePagesFiles": "页面上的文件都不是应用打的包。上传那个 zip（不要改动），等 GameBanana 检查完再试。",
-      "onGamebananasTechnicalTabUnder": "在 GameBanana 的 Technical 标签页里，Tags 下添加一个 Custom Tag，值为 {{tag}}（标题可以留空），然后按 + 并保存。然后再试。",
+      "onGamebananasTechnicalTabUnder": "在 GameBanana 的 Technical 标签页里，Tags 下添加一个 Custom Tag，值为 {{tag}}（标题可以留空），按 + 并保存，再回来重试。",
       "onlyOwnPrefabs": "只能发布你自己做的（或添加的）预制件。",
       "pageDoesntCarryLoner": "这个页面没有 Loner-Strike 标签，所以不能从这里安装。请改用“获取更多”。",
       "pasteLinkGamebananaPage": "粘贴你的 GameBanana 页面链接（gamebanana.com/mods/…）。",
@@ -991,21 +991,21 @@
         "entitiesFix": "减少实体，或缩短键值。",
         "entitiesName": "实体",
         "entitiesWhat": "地图里的每个实体，包括世界",
-        "faces_other": "{{texture}}，在 {{count}} 个面上",
+        "faces_other": "{{texture}}（{{count}} 个面）",
         "fromLastCompile": "来自上次编译",
         "geometryFix": "把小细节绑到 func_detail，这样它们不会切碎世界的叶节点；圆形少用几条边；没人看得到的面用 NULL。",
-        "lightingFix": "大面上用更大的贴图缩放（光照贴图采样更少）；没人看得到的面用 NULL 或 SKY。",
+        "lightingFix": "大面上用更大的纹理缩放（光照贴图采样更少）；没人看得到的面用 NULL 或 SKY。",
         "liveEdictsFix": "减少存活的实体：没名字的灯光、func_detail 和 func_group 不算；env_sprite、cycler_sprite 和 ambient_generic 每个都算。",
         "liveEntitiesFix": "没名字的灯光会在编译时去掉；少用 info_ 和 env_ 辅助实体，或用一个 multi_manager 触发多个目标。",
         "liveModelsFix": "把从不移动也不变化的 func_wall 合并成一个（或改成 func_detail）；每扇门、每个触发器和每个可破坏物都是一个模型。",
-        "liveTexturesFix": "把很少用的贴图换成地图里已有的（编辑 > 查找和替换）。",
+        "liveTexturesFix": "把很少用的纹理换成地图里已有的（编辑 > 查找和替换）。",
         "modelsFix": "把从不移动也不变化的 func_wall 合并成一个，或改成 func_detail。",
         "modelsName": "笔刷实体（模型）",
         "modelsWhat": "每个笔刷实体都是一个模型，另加世界（func_detail 和 func_group 不算）",
-        "texinfoFix": "减少不同的贴图对齐方式：对齐网格，相邻的面用相同的缩放。",
-        "texturesFix": "减少不同的贴图，或用更小的贴图；不要 wadinclude 大的 WAD。",
-        "texturesName": "不同的贴图",
-        "texturesWhat": "面用到的每种贴图，只算一次",
+        "texinfoFix": "减少不同的纹理对齐方式：吸附到网格，相邻的面用相同的缩放。",
+        "texturesFix": "减少不同的纹理，或用更小的纹理；不要 wadinclude 大的 WAD。",
+        "texturesName": "不同的纹理",
+        "texturesWhat": "面用到的每种纹理，只算一次",
         "worldBrush": "世界笔刷 #{{brush}}"
       },
       "carvedBrushes_other": "已切割 {{count}} 个笔刷。",
@@ -1032,13 +1032,13 @@
       "importexport": {
         "importMostFilesOnce": "一次最多导入 {{max}} 个文件。",
         "importedFiles_other": "已导入 {{count}} 个文件。",
-        "saveTheProjectFirstImported": "先保存项目：导入的文件会放进它的文件夹。或者用“工具 › 添加自己的”把它们放进游戏。",
+        "saveTheProjectFirstImported": "先保存项目：导入的文件会放进它的文件夹。或者用“工具 > 添加你自己的”把它们放进游戏。",
         "thatsMoreMbOne": "一次超过了 {{maxMb}} MB。每次少导入一些文件。"
       },
       "keyValueTooLong": "键或值太长了。",
       "keysValuesCantEmpty": "键和值不能为空、不能太长，也不能包含引号。",
       "kits": {
-        "aCreatureNameIsntPlain": "有一个生物名不是普通字符。",
+        "aCreatureNameIsntPlain": "有一个生物名包含特殊字符。",
         "componentNotAnLsClassname": "组件“{{classname}}”：不是 ls_ classname，或者 min/max 超出范围。",
         "itCouldntBeRead": "无法读取。",
         "itDoesntFollowTheKit": "不符合套件格式（{{reason}}）。",
@@ -1084,9 +1084,9 @@
       "thatIsntATextureName": "这不是纹理名。",
       "thatIsntAnEntityClass": "这不是实体类名。",
       "thatWadListIsntValid": "这个 WAD 列表无效。",
-      "thatsTooManyBrushes": "一次的笔刷太多了。",
-      "thatsTooManyCorners": "一次的顶点太多了。",
-      "thatsTooManyFaces": "一次的面太多了。",
+      "thatsTooManyBrushes": "一次选的笔刷太多了。",
+      "thatsTooManyCorners": "一次选的顶点太多了。",
+      "thatsTooManyFaces": "一次选的面太多了。",
       "theBoxIsTooThin": "方块太薄了：拖出一个大点的。",
       "theClipboardDoesntHoldMap": "剪贴板里没有地图内容。先复制一些笔刷或实体。",
       "theIsOutOfRange": "{{what}}超出范围。",
@@ -1110,7 +1110,7 @@
     },
     "health": {
       "aSimulationIsAlreadyRunning": "已经有一场模拟在运行。等它结束，或者先停止它。",
-      "botsDontKnowNo": "机器人还不认识 {{name}}：它没有导航文件。先教机器人这张地图（“地图” > “教机器人地图”），再检查。",
+      "botsDontKnowNo": "机器人还不认识 {{name}}：它没有导航文件。先让机器人学习这张地图（“地图” > “让机器人学习”），再检查。",
       "couldntClearTheOldHidden": "无法清理旧的隐藏服务器（{{reason}}）。",
       "couldntCopyIntoTheHidden": "无法把 {{path}} 复制到隐藏服务器（{{reason}}）。",
       "couldntMakeHiddenServers": "无法创建隐藏服务器的 maps 文件夹（{{reason}}）。",
@@ -1156,7 +1156,7 @@
       "areaBiggerMap": "这个区域比任何地图都大。",
       "areasAndArentLinked": "区域 {{first}} 和 {{second}} 没有连接。",
       "editIsntOneNav": "导航修复器不认识这个修改。",
-      "knowledgeCameIsntNav": "生成的知识不属于这个导航文件。请重试。",
+      "knowledgeCameIsntNav": "生成的地图知识不属于这个导航文件。请重试。",
       "navAreasMostFixer": "这个导航文件有 {{max}} 个区域，已经是修复器能生成的上限。",
       "noAreaNavMay": "这个导航文件里没有区域 {{id}}（可能已经被删了）。",
       "oldFileHiddenServers": "无法清理隐藏服务器文件夹里的一个旧文件。",
@@ -1167,8 +1167,8 @@
       "thatAreaIsTooSmall": "这个区域太小了：每个方向至少画 1 个单位宽。",
       "thatsOutsideTheMap": "这在地图外面。",
       "theHiddenServersFilesCouldnt": "无法修改隐藏服务器的文件（{{reason}}）。",
-      "theKnowledgeCameOutDamaged": "生成的知识已损坏（{{reason}}）。",
-      "theKnowledgeCouldntBeBuilt": "无法生成知识：{{reason}}",
+      "theKnowledgeCameOutDamaged": "生成的地图知识已损坏（{{reason}}）。",
+      "theKnowledgeCouldntBeBuilt": "无法生成地图知识：{{reason}}",
       "theNavCouldntBeCopied": "无法复制导航文件（{{reason}}）。",
       "thisNavHasTooMany": "这个导航文件的地点名太多了。",
       "yourGameHasADifferent": "你游戏的服务器 DLL 和 Loner-Strike 的机器人大脑不一样，所以无法生成地图知识。打开“模组”并点“修复”，然后再试。"
@@ -1250,8 +1250,8 @@
     },
     "replay": {
       "couldntReadTheFile": "无法读取文件：{{reason}}",
-      "thisFileIsntARecording": "这个文件不是录制记录（里面没有玩家、击杀或回合）。录制记录是 gm_simrec 写出的 CSV 文件。",
-      "thisTraceFileHasNo": "这个跟踪文件里没有机器人的记录。"
+      "thisFileIsntARecording": "这个文件不是录像（里面没有玩家、击杀或回合）。录像是 gm_simrec 写出的 CSV 文件。",
+      "thisTraceFileHasNo": "这个思路记录文件里没有机器人的记录。"
     },
     "requirements": {
       "aLinkIsAGamebanana": "链接必须是 GameBanana 的 Mod 或 Spray 页面。",
@@ -1309,8 +1309,8 @@
       },
       "kit": {
         "couldntKeepTheModesMap": "无法保留模式的地图套件（{{reason}}）。",
-        "modeMapKitIsnt": "这个模式地图套件这个应用用不了：标记的字段读不出来。",
-        "thatModeMapKitIsnt": "这个模式地图套件这个应用用不了：{{reason}}。"
+        "modeMapKitIsnt": "这个应用用不了这个模式地图套件：有标记的字段读不出来。",
+        "thatModeMapKitIsnt": "这个应用用不了这个模式地图套件：{{reason}}。"
       },
       "modelpoints": {
         "pickAModelFileModels": "请选一个模型文件：models/...mdl。",
@@ -1319,7 +1319,7 @@
       "settings": {
         "setGameComputerFirst": "先在这台电脑上设置好游戏。",
         "thisModeHasNoSetting": "这个模式没有叫 {{take}} 的设置。",
-        "tooManySettingsAtOnce": "一次的设置太多了。"
+        "tooManySettingsAtOnce": "一次改的设置太多了。"
       },
       "tables": {
         "modeMostDataTables": "一个模式最多可以有 {{max}} 个数据表。",

@@ -26,9 +26,9 @@
     "installed": "回合结束音乐已安装，下一张地图开始生效。",
     "installingLong": "正在安装回合结束音乐…",
     "intro": "每回合结束时为获胜方播放一小段音乐。任何人都可以在聊天里输入 /music 给自己关掉。",
-    "lostTrack": "跟丢了安装进度。去“模组”看看是否完成。",
+    "lostTrack": "获取不到安装进度了。去“模组”看看是否装好了。",
     "noTracks": "还没有曲目。",
-    "ownerInstalls": "由服主安装（在他的 Loner-Strike 里的“模组”）。",
+    "ownerInstalls": "由服主在自己的 Loner-Strike 的“模组”里安装。",
     "tooBig": "要下载的东西太多了：朋友加入时要等更久。关掉一些或者用小一点的文件。"
   },
   "musicNotInstalled": "你的游戏里没有安装回合结束音乐",

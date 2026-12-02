@@ -34,6 +34,6 @@
   },
   "botsNote": {
     "waiting": "有人加入时机器人才会加入",
-    "playing": "{{target}} 个中有 {{bots}} 个在玩"
+    "playing": "{{bots}}/{{target}} 个机器人在玩"
   }
 }

@@ -6,8 +6,8 @@
   "all": {
     "heal": "全员回血",
     "healing": "正在给全员回血…",
-    "respawn": "复活死者",
-    "respawning": "正在复活死者…",
+    "respawn": "复活阵亡玩家",
+    "respawning": "正在复活阵亡玩家…",
     "swap": "交换队伍",
     "swapAsk": "把所有人换到对面队伍？回合会重开。",
     "swapping": "正在交换队伍…"
@@ -90,7 +90,7 @@
     "copySteamId": "复制 SteamID",
     "goTo": "传送到对方那",
     "heal": "回血和护甲",
-    "help": "帮助和娱乐",
+    "help": "辅助和娱乐",
     "money": "给 $16,000",
     "team": "换队"
   },
@@ -149,10 +149,10 @@
   "weapon": "武器",
   "weapons": {
     "armor": "防弹衣 + 头盔",
-    "autoShotgun": "连发霰弹枪",
-    "deagle": "沙漠之鹰",
-    "elites": "双持贝瑞塔",
-    "grenades": "投掷物套装"
+    "autoShotgun": "连喷（XM1014）",
+    "deagle": "沙鹰",
+    "elites": "双枪（Dual Elites）",
+    "grenades": "手雷包"
   },
   "you": "你",
   "role": {
@@ -176,12 +176,12 @@
     "bot": "机器人",
     "god": "无敌",
     "noclip": "穿墙",
-    "frozen": "冻结"
+    "frozen": "已冻结"
   },
   "killFeed": {
     "died": "死亡",
     "headshot": "爆头",
-    "team": "（队伍）"
+    "team": "（队内）"
   },
   "reportsUnder": "举报、聊天记录和封禁在<tab>管理</tab>里。"
 }

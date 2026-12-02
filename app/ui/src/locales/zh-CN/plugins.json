@@ -93,7 +93,7 @@
   "saved": "已保存",
   "savedMyPlugins": "已在“我的插件”中保存为 {{file}}",
   "searchFunctionGuidesWriting": "搜索所有函数，以及写插件的教程",
-  "searchFunctionsForwardsConstants": "搜索 {{total}} 个函数、forward 和常量（例如 \"user health\"）",
+  "searchFunctionsForwardsConstants": "搜索 {{total}} 个函数、forward 和常量（例如“user health”）",
   "searchDocs": "搜索文档",
   "searchDocsNativeForward": "搜索文档：所有 native、forward、stock、常量以及教程",
   "showExplorer": "在资源管理器中显示",

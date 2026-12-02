@@ -12,7 +12,7 @@
   },
   "updates": {
     "title": "更新",
-    "available": "版本 {{version}} 可用。",
+    "available": "新版本 {{version}} 已发布。",
     "whatsNew": "更新内容",
     "upToDateSince": "截至上次检查，你已是最新版本。",
     "notChecked": "还没检查过。",
@@ -120,7 +120,7 @@
     "removeAskOther": "从 {{game}} 移除 Loner-Strike 并恢复原始文件？请先关闭游戏。{{other}} 不受影响：如果需要，切换过去在那边也移除。你的设置、管理员和统计数据会保留，以防你再次安装。",
     "removingFrom": "正在从 {{game}} 移除 Loner-Strike，完成后应用会重启。",
     "removingFromBusy": "正在从 {{game}} 移除 Loner-Strike…",
-    "lostTrack": "跟丢了移除进度。去“模组”看看是否完成，然后重启 Loner-Strike。",
+    "lostTrack": "获取不到移除进度了。去“模组”看看是否完成，然后重启 Loner-Strike。",
     "removeFailed": "没能全部移除，什么都没有重启。"
   },
   "backup": {
@@ -134,7 +134,7 @@
     "restoreNote": "把备份文件里的所有内容恢复回来，或者只恢复你选的部分。",
     "daily": "每天备份 Linux 机器上的服务器",
     "dailyNote": "它们的封禁、管理员和设置都存在机器上。Loner-Strike 打开时，会在这里保留每个服务器最近 7 天的副本。不包含密码和 Discord 链接。",
-    "lastBackedUp": "上次备份于{{ago}}（保留 {{count}} 份）",
+    "lastBackedUp": "上次备份：{{ago}}（保留 {{count}} 份）",
     "firstWithinHour": "一小时内进行首次备份",
     "noDaily": "没有每日备份",
     "noServers": "Linux 机器上还没有服务器。",

@@ -331,10 +331,10 @@
     "checkingTheMachine": "正在检查机器…",
     "everythingLonerStrikeChecksLooks": "Loner-Strike 检查的各项都正常。",
     "good": "正常",
-    "needsALook": "需要看一下",
+    "needsALook": "需要关注",
     "cleaningUp": "清理中…",
     "fixing": "修复中…",
-    "needLook_other": "有 {{count}} 项需要看一下。"
+    "needLook_other": "有 {{count}} 项需要关注。"
   },
   "maintenance": {
     "repairOrRemove": "修复或移除",
@@ -429,7 +429,7 @@
     "nothingElseOfYoursRuns": "这台机器上没有你的其他服务器，所以用默认的 27015。",
     "pickAFreePortFrom": "在 27015 到 27019 之间选一个空闲端口。",
     "name": "名称",
-    "likeFridayNightFrags": "例如 周五晚上杀个痛快",
+    "likeFridayNightFrags": "例如：周五晚上杀个痛快",
     "shownInTheServerBrowser": "显示在服务器浏览器和欢迎页上。",
     "game": "游戏",
     "setItUpLike": "初始配置",
@@ -479,16 +479,16 @@
     "letTheRightPeopleIn": "放对的人进来",
     "thisNetworkOnlyYourWi": "本网络：只有你的 Wi-Fi 或局域网。有地址的人：你发了地址的朋友。在 Steam 上列出：任何人都行，而且会公开服务器的地址（如果服务器在你的电脑上，那就是你家的地址）。",
     "friendsOutsideYourNetworkNeed": "你网络外的朋友需要一个进来的方式：在路由器上转发服务器的 UDP 端口，或者大家都用虚拟局域网（ZeroTier、Radmin VPN、Tailscale）。见服务器的“谁能加入”标签。",
-    "onWindowsAllowLonerStrike": "在 Windows 上，防火墙询问时请允许 Loner-Strike 和服务器通过，不然别人连不上。点了取消？Windows 安全中心 › 允许应用通过防火墙 › hlds.exe：勾上“专用”和“公用”。",
+    "onWindowsAllowLonerStrike": "在 Windows 上，防火墙询问时请允许 Loner-Strike 和服务器通过，不然别人连不上。点了取消？Windows 安全中心 > 允许应用通过防火墙 > hlds.exe：勾上“专用”和“公用”。",
     "shareTheWorkSharedControl": "分担工作（共享控制）",
     "inviteOnlyPeopleYouTrust": "只邀请你信任的人，先让他们当协管：踢人、禁言、短期封禁和换图，大部分晚上够用了。",
     "makeSomeoneAnAdminWhen": "需要改设置、模式、地图和重启时，再让人当管理员。谁能加入、密码、机器和删除这些都留在你手里。",
     "lookAtWhatPeopleChanged": "时不时看看“大家改了什么”；撤销能还原设置、解除封禁。有人不再帮忙就马上取消他的权限；如果他不该再进来，就改掉加入密码。",
     "friendsReachYourAppOn": "朋友通过一个 TCP 端口连到你的应用（默认 27030）：用按钮在路由器上开放它，或者用虚拟局域网。你的应用得开着他们才能连。在 Linux 服务器上，帮手直接通过服务器的地址连到服务器本身（网站、下载和 Discord），所以你的电脑可以关着。",
     "keepItRunningSmoothly": "让它运行顺畅",
-    "backUpAServerBefore": "大改之前先备份服务器（运行状况 › 备份这台服务器），并在别处留一份副本。“设置 › 备份和恢复”能一次保存所有东西。",
+    "backUpAServerBefore": "大改之前先备份服务器（运行状况 > 备份这台服务器），并在别处留一份副本。“设置 > 备份和恢复”能一次保存所有东西。",
     "botsCostCpuOnA": "机器人吃 CPU：小机器上少放几个机器人，或者没人玩时不放（空服时机器人也在玩）。",
-    "aDailyRestartKeepsA": "每日重启能让长时间运行的服务器保持清爽（运行状况 › 每日重启）。",
+    "aDailyRestartKeepsA": "每日重启能让长时间运行的服务器保持清爽（运行状况 > 每日重启）。",
     "dontGiveEveryoneAdminA": "别给所有人管理员：几个靠得住、角色合适的人，胜过一群什么权限都有的人。"
   },
   "whereToHost": {
@@ -497,7 +497,7 @@
     "whereToHost2": "在哪里开服",
     "whatYouDo": "你要做的：",
     "howBigAServerYou": "你需要多大的服务器",
-    "theGameUsesOneCore": "游戏只用一个核心，所以单核快比核心多更重要。机器人吃 CPU；满服机器人需要更大的套餐。每个玩家大约用 25 KB/s。磁盘：约 2 GB 加上你的地图。需要公网 IPv4 地址（只有 IPv6 的服务器不行）。共享网页空间跑不了游戏服务器。",
+    "theGameUsesOneCore": "游戏只用一个核心，所以单核快比核心多更重要。机器人吃 CPU；满服机器人需要更大的套餐。每个玩家大约用 25 KB/s。磁盘：约 2 GB 加上你的地图。需要公网 IPv4 地址（只有 IPv6 的服务器不行）。虚拟主机（网站空间）跑不了游戏服务器。",
     "portsUdpServersOnThis": "端口（UDP）：这台电脑或家里电脑上的服务器从 27016 起，因为你自己的游戏用了 27015。Linux 服务器（VPS）用 27015 到 27019，每台服务器一个，27020 给 HLTV。"
   },
   "crashBadge": {
@@ -655,9 +655,9 @@
     "anOldWindowsPcOr": "一台一直开着的旧 Windows 电脑或笔记本。在上面装好 Loner-Strike 和带 Counter-Strike 的 Steam，然后在那里创建服务器。",
     "leaveItOnAndOpen": "让它一直开着，在路由器上开放服务器的 UDP 端口（第一台服务器是 27016），或者用直连。",
     "oracleCloudsAlwaysFreeTier": "Oracle Cloud 的永久免费套餐包含两台小 AMD 服务器，够大约 10 个玩家加几个机器人。选 AMD 的：免费的 Arm 服务器跑不了游戏。AWS 和 Azure 提供 12 个月免费的小服务器。Google 的免费套餐流量太少。",
-    "signUpACardIs": "注册（需要绑卡），创建一台带公网 IP 的 AMD Ubuntu 服务器，在它的防火墙里开放 UDP 端口 27015-27020，然后在这里添加：新建服务器 › Linux 服务器（VPS）。",
+    "signUpACardIs": "注册（需要绑卡），创建一台带公网 IP 的 AMD Ubuntu 服务器，在它的防火墙里开放 UDP 端口 27015-27020，然后在这里添加：新建服务器 > Linux 服务器（VPS）。",
     "hetznerDigitaloceanVultrAndOvh": "Hetzner、DigitalOcean、Vultr 和 OVH 都可以；OVH 自带 DDoS 防护。选带 IPv4 地址和 x86（AMD 或 Intel）CPU 的套餐，不要 Arm。",
-    "buyAnUbuntuPlanOpen": "买一个 Ubuntu 套餐，在它的防火墙里开放 UDP 端口 27015-27020，然后在这里添加：新建服务器 › Linux 服务器（VPS）。",
+    "buyAnUbuntuPlanOpen": "买一个 Ubuntu 套餐，在它的防火墙里开放 UDP 端口 27015-27020，然后在这里添加：新建服务器 > Linux 服务器（VPS）。",
     "thisComputer": "这台电脑",
     "free": "免费",
     "aSparePcAtHome": "家里的闲置电脑",

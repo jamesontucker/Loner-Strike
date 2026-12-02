@@ -24,7 +24,7 @@
     "edit": "编辑",
     "removing": "移除中…",
     "nobodyYetAddYourselfAs": "还没有人。把你自己添加为服主，就能在这台服务器上拥有管理权限。",
-    "nobodyYetAsTheHost": "还没有人。作为主机，你在自己的游戏里已经拥有全部权限。",
+    "nobodyYetAsTheHost": "还没有人。作为房主，你在自己的游戏里已经拥有全部权限。",
     "peopleAreRecognizedByTheir": "按 SteamID 识别玩家。管理员在控制台输入 <b>amxmodmenu</b> 打开管理菜单。VIP 到期后会变回普通玩家。",
     "amxmodmenu": "amxmodmenu",
     "tickTheAbilitiesEachRole": "勾选每个角色在游戏里能用的能力。改动会立即作用到正在运行的游戏。",
@@ -37,7 +37,7 @@
     "kickBanChangeMapsAnd": "踢人、封禁、换图等等。由角色本身决定；管理员在控制台输入 amxmodmenu 打开菜单。",
     "allowInEveryMode": "所有模式都允许",
     "doubleJumpRespawnNoclipAnd": "二段跳、复活、穿墙和无敌模式在 Zombie、Hide and Seek、Deathrun、Kreedz、刀战、Base Builder、Soccer Jam、Paintball 和 Tour of Duty 里通常是关的，因为会破坏游戏。",
-    "aPlayerCountsAsTheir": "玩家按他最高的角色算。机器人永远没有能力。你作为主机，只有在“VIP 和捐助”里打开“你也享有特权”时才算服主。玩家可以在游戏里输入 <b>/vip</b> 查看自己能用什么。",
+    "aPlayerCountsAsTheir": "玩家按他最高的角色算。机器人永远没有能力。你作为房主，只有在“VIP 和捐助”里打开“你也享有特权”时才算服主。玩家可以在游戏里输入 <b>/vip</b> 查看自己能用什么。",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "出生装备给什么，以及大家在哪里能支持你的服务器。",
     "lonerStrikeDoesntTakePayments": "Loner-Strike 不收款。如果你想接受捐助，用 Ko-fi、PayPal、Patreon 之类的建个页面，把链接填在下面，玩家在游戏里输入 <b>/donate</b> 就能看到。有人捐助后，在这里给他 VIP，时长随你。",
@@ -61,7 +61,7 @@
     "chatTags": "聊天标签",
     "aGreenTagInFront": "聊天里名字前面的绿色标签：[VIP]，管理人员显示他们的角色（[MOD]、[ADMIN]、[OWNER]）。",
     "youGetThePerksToo": "你也享有特权",
-    "asTheHostYoureCounted": "作为主机，你在出生装备和上面的能力上算作服主。",
+    "asTheHostYoureCounted": "作为房主，你在出生装备和上面的能力上算作服主。",
     "toKeepThingsFairModes": "为了公平，Zombie、Hide and Seek、Deathrun、Kreedz 和刀战等模式不给出生特权，死亡竞赛和单一武器模式只给防弹衣和拆弹器。改动会立即作用到正在运行的游戏；模式检查在下一张地图进行。",
     "removed": "已移除",
     "saved": "已保存"
@@ -86,7 +86,7 @@
     "noEndDate": "没有结束日期。",
     "note": "备注",
     "onlyForYouToRemember": "只给你自己看，记下他为什么有这个角色。玩家永远看不到。",
-    "likeDonated5OnKo": "例如 在 Ko-fi 捐了 $5",
+    "likeDonated5OnKo": "例如：在 Ko-fi 捐了 $5",
     "save": "保存",
     "cancel": "取消",
     "days_other": "{{count}} 天"
@@ -169,7 +169,7 @@
   "abilities": {
     "theArmorDefuseKitGrenades": "在“VIP 和捐助”里设置的防弹衣、拆弹器、投掷物和金钱。",
     "givenAutomatically": "自动发放",
-    "shootsARopeAndPulls": "射出一根绳子，把人拉到瞄准的地方。",
+    "shootsARopeAndPulls": "射出一根绳子，把自己拉到瞄准的地方。",
     "bindAKeyToHook": "给 +hook 绑一个键",
     "oneMoreJumpInMid": "在空中再跳一次。",
     "pressJumpAgainInThe": "在空中再按一次跳",
@@ -222,7 +222,7 @@
     "saving": "正在保存 {{player}}…",
     "savingThem": "正在保存…",
     "banning": "正在封禁 {{player}}…",
-    "givingRole": "正在给 {{player}} 角色…",
+    "givingRole": "正在给 {{player}} 分配角色…",
     "giveRole": "给 {{player}} 角色"
   },
   "roleUntil": "{{role}}，到 {{date}}",

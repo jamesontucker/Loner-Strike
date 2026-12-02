@@ -48,7 +48,7 @@
     }
   },
   "smartChat": {
-    "notWorking": "没在工作。{{reason}} 机器人会用预写的台词。",
+    "notWorking": "无法运行。{{reason}} 机器人会用预写的台词。",
     "readyTrial": "可以试用了。",
     "ready": "已就绪。机器人会自己写回复。",
     "starting": "启动中…",
@@ -59,7 +59,7 @@
     "loadFailed": "无法加载“更聪明的聊天”，请稍后再试。",
     "loading": "加载中…",
     "unsupported": "“更聪明的聊天”暂时不支持这类电脑。",
-    "lostDownload": "跟丢了下载进度。过一分钟再来看看。",
+    "lostDownload": "获取不到下载进度了。过一分钟再来看看。",
     "downloaded": "已下载 {{name}}",
     "downloading": "正在下载 {{name}}…",
     "removeAsk": "移除 {{name}}？可以释放 {{size}}。以后还可以重新下载。",
@@ -83,7 +83,7 @@
     "unreachable": "无法连接到应用，请重试。",
     "tryTitle": "试试更聪明的聊天",
     "tryNote": "像在游戏里一样说点什么。三个个性不同的机器人会回答。",
-    "notWorkingShort": "没在工作。{{reason}}",
+    "notWorkingShort": "无法运行。{{reason}}",
     "readyShort": "已就绪",
     "loadingModel": "正在加载模型…",
     "yourMessage": "你的消息",
