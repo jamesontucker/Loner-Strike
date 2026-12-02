@@ -1,0 +1,238 @@
+# German (de) glossary
+
+AMX Mod X code `de`. Written for CS 1.6 / CZ players from Germany, Austria and Switzerland:
+the words they use on servers, in clan chats and on forums. German CS players keep a lot of
+English (Map, Round, Spawn, Frag, Clutch, Eco); write those as German nouns (capitalized,
+German article and plural) and don't force dictionary German where nobody says it.
+
+## Tone
+
+- **„du“, lowercase** (du, dein, dich). Loner-Strike talks like a teammate; German gaming
+  apps, Discord, Steam communities and server plugins all say du. Capitalized „Du“ reads like
+  a letter; „Sie“ reads like a bank. Same du on the phone panel and in game.
+- **Buttons and menu items: infinitive or noun** („Speichern“, „Abbrechen“, „Map wechseln“),
+  as in Windows/macOS/Steam in German. **Instructions in sentences: imperative du**
+  („Wähle eine Map“, „Drück F3“).
+- **Busy labels**: noun or infinitive + „…“: „Speichern…“, „Wird geladen…“, „Lädt…“. Prefer
+  the shortest: „Lädt…“, „Startet…“, „Installiert…“.
+- German runs ~30% longer than English. On tabs, sidebar items and buttons take the shortest
+  common word („Einstellungen“ is fine, but „Mehr“, „Neu laden“, „Fertig“ beat long
+  compounds). Avoid nesting compounds of three or more nouns; use a hyphen with English
+  loanwords (Map-Liste, Bot-Stil, Server-Konsole).
+- Typography: quotes „…“ (inner ‚…‘), en dash „–“ with spaces, decimal comma („4,2 MB“),
+  thousands with a dot („16.000 $“) in prose; keep „$16,000“ where the text shows the game's
+  own money. Times „1:45“. „ß“ and umlauts always written (never ss/ae).
+- Units: KB, MB, GB, ms, Sek., Min., Std. (in compact spots „h“), T. (days, compact: „d“ is
+  English; use „T“), kHz, Hz.
+- Plurals: `_one` and `_other` only („1 Bot“, „2 Bots“). Ordinals: `_ordinal_other` only
+  („jede {{count}}. Welle“).
+
+## Names that stay as they are
+
+Loner-Strike, Counter-Strike, Condition Zero, CS 1.6, CZ, Steam, CrossOver, AMX Mod X,
+Metamod-P, ReGameDLL, GameBanana, Discord, GitHub, YaPB, PODBot, playit.gg, Tailscale,
+ZeroTier, Hamachi, Radmin VPN, map names (de_dust2), commands (`/rtv`, `/ready`, `nominate`),
+cvars, file names, key names in `{{...}}`, MR12/MR15, HLTV, RCON, UPnP, SteamID, Quake
+announcer lines (First blood, Headshot, Godlike), mode names players type.
+
+## Game terms
+
+| English | German | Note |
+|---|---|---|
+| game mode / mode | Modus (Spielmodus), pl. Modi | „Mod“ only for things you install |
+| mod | Mod, pl. Mods | installed content |
+| add-on | Add-on, pl. Add-ons | extras on top of any mode |
+| map | Map, die; pl. Maps | never „Karte“; map names never translated |
+| round | Runde | |
+| match | Match, das | |
+| Match mode | Match-Modus | 5v5 scrims |
+| scrim / pick-up game | Scrim / Mix | |
+| warmup | Warmup | |
+| knife round | Messerrunde | |
+| half-time | Halbzeit | |
+| overtime | Overtime | |
+| freeze time | Freezetime | buying time at round start |
+| tactical pause | taktische Pause | |
+| captain | Captain | |
+| side | Seite | |
+| draw | Unentschieden | |
+| bot | Bot, pl. Bots | |
+| bot style | Bot-Stil | |
+| bot difficulty | Bot-Schwierigkeit | Leicht / Normal / Schwer / Experte |
+| personality | Persönlichkeit | how strongly bot quirks show |
+| tilt | tilten, Tilt | |
+| learn a map / teach bots a map | Map lernen / Bots eine Map beibringen | builds the .nav |
+| nav | Nav (Nav-Datei, .nav) | |
+| waypoint | Waypoint | other bot programs' paths |
+| hint (map tool) | Hinweis | camp/sniper marks for bots |
+| team | Team | |
+| Terrorists / Counter-Terrorists | Terroristen / Counter-Terroristen | short: T / CT (die Ts, die CTs) |
+| frag / kill | Frag / Kill | „Kills“ on scoreboards |
+| headshot | Headshot | |
+| spawn / respawn | Spawn / Respawn, spawnen / respawnen | |
+| spawn protection | Spawnschutz | |
+| buy / buy time | kaufen / Kaufzeit | |
+| money | Geld | „$16,000“ stays |
+| bomb / bomb site | Bombe / Bombenplatz | short: A / B |
+| plant / defuse | legen / entschärfen | |
+| hostage | Geisel | |
+| knife | Messer | |
+| AWP, Scout, Deagle, HE grenade | AWP, Scout, Deagle, HE-Granate | weapon names as the game shows |
+| friendly fire | Friendly Fire | |
+| bunnyhop | Bunnyhop, bhop | |
+| camp / camper | campen / Camper | |
+| rush | rushen, Rush | |
+| eco / clutch | Eco / Clutch | |
+| spray | Spray (logo); sprayen (bullets) | |
+| wallhack, aimbot, spinbot, triggerbot | Wallhack, Aimbot, Spinbot, Triggerbot | |
+| hacker (bot style) | Hacker | |
+| lobby | Lobby | players on a server |
+| regular | Stammspieler | |
+| player slot | Slot | |
+| scoreboard | Scoreboard | |
+| spectator | Zuschauer | |
+| vote / rock the vote | Abstimmung, Vote / Rock the Vote (rtv) | |
+| nominate | nominieren | |
+| map rotation | Map-Rotation | |
+| next map | nächste Map | |
+| map restart | Map-Neustart | |
+| time limit | Zeitlimit | |
+| preset | Preset | |
+| callouts | Callouts | |
+| demo | Demo | |
+| God mode / noclip | God Mode / Noclip | |
+| kick / ban | kicken / bannen, Kick / Bann | |
+| mute | muten (stummschalten) | |
+| slay / slap | slayen / slappen | |
+| skin / player model | Skin / Spielermodell (Model) | |
+| HUD | HUD | |
+| texture pack | Texturpaket | |
+| sound pack | Sound-Pack | |
+| round-end music | Rundenend-Musik | |
+| Quake sounds | Quake-Sounds | |
+| Game Mode Menu | Spielmodus-Menü | F3 |
+| Quick bar | Schnellleiste | F4 quick menu: Schnellmenü |
+| Smarter chat | Smarter Chat | |
+
+## App terms
+
+| English | German | Note |
+|---|---|---|
+| app | App | |
+| game | Spiel | |
+| your game / my game | dein Spiel / mein Spiel | |
+| phone / phone panel | Handy | |
+| server / dedicated server | Server / dedizierter Server | |
+| host / hosting | hosten / Hosting, Host | |
+| machine | Maschine (Linux-Rechner) | rented server box |
+| setup / set it up | Einrichtung / einrichten | „Setup“ for the wizard: Setup-Assistent; „Komplettes Setup“ |
+| the basics | die Grundlagen | |
+| Repair | Reparieren | |
+| build / compile | kompilieren | „didn't build“: ließ sich nicht kompilieren |
+| plugin | Plugin | |
+| settings | Einstellungen | |
+| admin / moderator / owner / VIP | Admin / Moderator / Besitzer / VIP | |
+| role | Rolle | |
+| Moderation | Moderation | |
+| backup / restore | Backup / wiederherstellen | |
+| defaults / original | Standard / Original | |
+| Tools | Tools | Tools (Beta) |
+| editor | Editor | |
+| Studio / Game Mode Studio | Studio / Game Mode Studio | |
+| update | Update, aktualisieren | |
+| token | Token | |
+| AI agent | KI-Agent | |
+| port / router / firewall | Port / Router / Firewall | |
+| relay | Relay | |
+| console | Konsole | |
+| favorite | Favorit | |
+| hidden | Ausgeblendet | |
+| pack | Paket | map pack: Map-Paket |
+| Community | Community | page name |
+| remix | Remix | |
+| download | herunterladen, Download | |
+
+## Page names (keep identical everywhere)
+
+| English | German |
+|---|---|
+| Play | Spielen |
+| Bots | Bots |
+| Rules | Regeln |
+| Fun / Fun & effects | Fun / Fun & Effekte |
+| Add-ons | Add-ons |
+| Rotation & extras | Rotation & Extras |
+| Players | Spieler |
+| Moderation | Moderation |
+| Stats | Statistik |
+| Admins | Admins |
+| Welcome page | Willkommensseite |
+| Play with friends | Mit Freunden |
+| Find servers | Server suchen |
+| Maps | Maps |
+| Mods | Mods |
+| Skins & models | Skins & Models |
+| Sounds | Sounds |
+| Get more | Mehr holen |
+| Servers | Server |
+| Tools | Tools |
+| Settings | Einstellungen |
+| Health (server tab) | Zustand |
+| Overview (server tab) | Übersicht |
+
+## UI verbs
+
+| English | German |
+|---|---|
+| Save / Cancel / Close / Back / OK | Speichern / Abbrechen / Schließen / Zurück / OK |
+| Try again / Retry | Erneut versuchen / Nochmal |
+| Undo / Redo | Rückgängig / Wiederholen |
+| Add / Remove / Delete | Hinzufügen / Entfernen / Löschen |
+| Install / Reinstall / Update | Installieren / Neu installieren / Aktualisieren |
+| Start / Restart / Stop | Starten / Neu starten / Stoppen |
+| Switch / Change | Wechseln / Ändern |
+| Copy / Rename / Edit | Kopieren / Umbenennen / Bearbeiten |
+| Search / Show / Hide | Suchen / Anzeigen / Ausblenden |
+| Pick / Choose | Wählen / Auswählen |
+| Look again / Check again | Erneut suchen / Erneut prüfen |
+| Got it / Done | Verstanden / Fertig |
+| Dismiss | Schließen |
+| Forget | Vergessen |
+
+## Keys
+
+Strg, Umschalt, Alt, Entf, Rück (Backspace), Eingabe, Esc, Leertaste, Tab, Einfg, Pos1,
+Ende, Bild auf, Bild ab, Feststell, Pause; Linke/Rechte/Mittlere Maustaste, Maus 4/5,
+Mausrad hoch/runter, Ziffernblock.
+
+## Names the app shows from other places (keep these when you translate them)
+
+| English | German | Where |
+|---|---|---|
+| Find Servers / LAN (game menu) | Server suchen / LAN | the game's own menu |
+| New Game (game menu) | Neues Spiel | the game's own menu |
+| Shared control (server tab) | Geteilte Kontrolle | servers |
+| Anyone with the address / Listed on Steam | Jeder mit der Adresse / In Steam gelistet | servers, Who can join |
+| Who can join / Your server | Wer joinen darf / Dein Server | friends |
+| Player slots | Spieler-Slots | servers |
+| Backup & restore / Backups & defaults | Backup & Wiederherstellen / Backups & Standards | settings |
+| Run full setup / Repair | Komplettes Setup starten / Reparieren | mods, settings |
+| Copy diagnostics | Diagnose kopieren | settings |
+| Use on your phone | Am Handy nutzen | settings |
+
+## Setting option labels (game file `loner_de.txt`, GMS_*; quoted in rules notes)
+
+| English | German |
+|---|---|
+| Fixed / Fill server / Per human (bot_quota_mode) | Fest / Server auffüllen / Pro Mensch |
+| Normal / Minimal / Radio / Off (bot_chatter) | Normal / Minimal / Funk / Aus |
+| Friendly / Normal / Toxic (lobby mood) | Freundlich / Normal / Toxisch |
+| Closet / Mixed / Rage (hack level) | Closet / Gemischt / Rage |
+| Plain / Mild / Normal / Strong / Exaggerated (personality) | Schlicht / Mild / Normal / Stark / Übertrieben |
+| Rarely / Their own way / Mostly / Always (obey) | Selten / Auf ihre Art / Meistens / Immer |
+| Players vote / Next on the list / Random from the list | Spieler stimmen ab / Nächster auf der Liste / Zufällig aus der Liste |
+| Bots can be rude | Bots dürfen pöbeln |
+| Bots answer you | Bots antworten dir |
+| Spawn protection | Spawnschutz |
+| Welcome screen | Willkommensbildschirm |
+| None / Remove / Random | Keine / Entfernen / Zufällig |
