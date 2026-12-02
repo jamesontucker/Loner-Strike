@@ -525,4 +525,24 @@ die Server-Konsole geschrieben.“ / „„T“ schreibt, was er liefert, in die
 „Wenn ein Spieler spawnt, …“ / „…, und sein Ergebnis wird ausgegeben.“
 
 Part 1 = pinTypes + the first 221 nodes (event~round_started … world~set_footsteps); part 2
-starts at world~all_talk.
+starts at world~alltalk.
+
+Part 2 (world~alltalk … vec~make) settled:
+
+- Orders to one bot or creature use a prefix like the „Bots: …“ nodes: „Bot: Gehe zu“, „Bot:
+  Position halten“, „Bot: Folgen“, „Kreatur: Angreifen“, „Kreatur: KI fortsetzen“; values stay
+  nouns („Bot-Natur“, „Kreatur-Zustand“, „Kreatur-Ziel“).
+- Blueprint flow: For Loop „For-Schleife“, For Loop with Break „For-Schleife mit Abbruch“,
+  While Loop „While-Schleife“, Gate / Flip Flop stay, Do Once „Einmal ausführen“, Do N
+  „N-mal ausführen“, Switch on Number/Text/Enum „Switch nach Zahl/Text/Enum“, Is Valid? „Ist
+  gültig?“, Retriggerable Delay „Neu auslösbare Verzögerung“, Set Timer by Function/Event
+  „Timer per Funktion/Event setzen“, Call Custom Event „Custom Event aufrufen“, Fire Custom
+  Event (to other plugins) „Custom Event senden“, Print String „String ausgeben“.
+- Pins: Loop Body „Schleifenkörper“, Completed „Abgeschlossen“, Holds (array type) „Inhalt“
+  („der unter „Inhalt“ gewählte Typ“), Default „Standard“, Cases „Fälle“, Selection „Auswahl“,
+  table Key/Keys „Schlüssel“ (a marker's keyvalue stays „Key“: „Marker-Key“).
+- Objective Marker „Zielmarker“ (as the pin type), Slap „Slappen“, Kick „Kicken“, Mute Voice
+  „Voice muten“, Gag Chat „Chat sperren“, Steam ID „Steam-ID“, Personality influence „Einfluss
+  der Persönlichkeit“, downed „am Boden“ (Make Downed „Zu Boden bringen“), Casting stays.
+- Part-3 titles already used in part 2's help (use these): Play Sound at Location „Sound an
+  Ort abspielen“.
