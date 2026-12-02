@@ -2022,5 +2022,10 @@
     "trigger_hurt": "Hurt zone",
     "trigger_push": "Push zone",
     "trigger_teleport": "Teleport"
+  },
+  "mapNameCheck": {
+    "characters": "Map names can only use letters, numbers, _ and - (up to {{max}}).",
+    "needsLetter": "A map name needs at least one letter or number.",
+    "windowsDevice": "Windows keeps that name for a device (like CON, NUL, AUX or COM1), so the map couldn't be saved. Pick another name."
   }
 }

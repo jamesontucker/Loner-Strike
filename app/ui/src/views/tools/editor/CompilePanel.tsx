@@ -4,7 +4,7 @@
 // its .res, optionally teach bots the map, and start the game on it with bots.
 // Mounted by the editor as a side tab (`<CompilePanel />`); the leak line is drawn by LeakLine.tsx.
 
-import { mapNameProblem } from "./mapName"; // P5
+import { mapNameProblem, mapNameProblemText } from "./mapName"; // P5
 import { goToLeak } from "./LeakTools"; // P5
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BusyButton, SteamProgress, useConfirm, useToast } from "../../../ui";
@@ -272,7 +272,7 @@ export function CompilePanel() {
     const n = (as ?? name).trim();
     const why = mapNameProblem(n);
     if (why) {
-      toast(why, true);
+      toast(mapNameProblemText(why), true);
       return null;
     }
     api.useLeak.getState().set(null);
@@ -712,7 +712,7 @@ export function CompilePanel() {
       <label className={`editor-field${nameBad ? " compile-field-bad" : ""}`}>
         {tr("editor:compilePanel.mapName")}
         <input value={name} maxLength={31} spellCheck={false} placeholder={status.suggestName ?? "my_map"} disabled={running} aria-invalid={nameBad} onChange={(e) => setName(e.target.value.replace(/\s/g, "_"))} />
-        {nameBad && <span className="compile-bad small-note" role="alert">{nameWhy}</span>}
+        {nameBad && <span className="compile-bad small-note" role="alert">{mapNameProblemText(nameWhy)}</span>}
       </label>
 
       <div className="seg compile-presets" role="group" aria-label={tr("editor:compilePanel.quality")}>
