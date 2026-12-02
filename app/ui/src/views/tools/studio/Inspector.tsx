@@ -2,7 +2,7 @@
 // list when nothing is selected).
 
 import { categoryLabel } from "./nodeLang";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ColorField } from "./ColorField";
 import { addTable } from "./tables";
 import { openTableEditor } from "./TableEditor";
@@ -18,7 +18,7 @@ import { insertItem, newerInLibrary } from "./library";
 import { useConfirm } from "../../../ui";
 import { askDelete } from "./DeleteDialog";
 import { useFreshFocus } from "./freshFocus";
-import { tr, Trans } from "../../../i18n";
+import { splitList, tr, Trans } from "../../../i18n";
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures (CP-ui)
 import { AssetField, assetKindOf } from "../common/AssetField"; // T1fix: asset pickers
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
@@ -59,6 +59,31 @@ function TextField({ value, max, allowed, onChange, fresh }: { value: string; ma
       onChange={(e) => {
         const v = e.target.value;
         if (allowed.test(v) && v.length <= max) onChange(v);
+      }}
+    />
+  );
+}
+
+/** A list typed as text (splitList: ASCII or full-width/CJK commas and semicolons). Keeps what's
+ *  typed while editing, so a separator just typed doesn't vanish; follows the value when it
+ *  changes from outside (undo, another selection). */
+const LIST_CHARS = /^[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$，、；]*$/u;
+function ListField({ value, max, onChange }: { value: string[]; max: number; onChange: (v: string[]) => void }) {
+  const joined = value.join(", ");
+  const [text, setText] = useState(joined);
+  useEffect(() => {
+    setText((t) => (splitList(t).join(", ") === joined ? t : joined));
+  }, [joined]);
+  return (
+    <input
+      className="st-field"
+      value={text}
+      maxLength={max}
+      onChange={(e) => {
+        const v = e.target.value;
+        if (!LIST_CHARS.test(v) || v.length > max) return;
+        setText(v);
+        onChange(splitList(v));
       }}
     />
   );
@@ -534,8 +559,8 @@ function MarkerKeyRow({ k, onChange, onRemove }: { k: GMarkerKey; onChange: (k: 
         <label className="st-side-field">
           <span>{tr("studio:inspector.choicesValueLabel")}</span>
           <input className="st-field" defaultValue={choicesText} placeholder={tr("studio:inspector.northNorthSouthSouth")} onBlur={(e) => {
-            const choices = e.target.value.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 16).map((x) => {
-              const [v, l] = x.split("=").map((y) => y.trim());
+            const choices = splitList(e.target.value).slice(0, 16).map((x) => {
+              const [v, l] = x.split(/[=＝]/).map((y) => y.trim());
               return [v.toLowerCase().replace(/[^a-z0-9_]/g, "_").slice(0, 24), (l || v).slice(0, 30)] as [string, string];
             });
             onChange({ ...k, choices, default: choices.some(([v]) => v === k.default) ? k.default : choices[0]?.[0] ?? "" });
@@ -986,12 +1011,11 @@ function SettingFields({ v }: { v: GVariable }) {
           {v.type === "number" && (
             <label className="st-side-field" title={tr("studio:inspector.namedChoicesInstead")}>
               <span>{tr("studio:inspector.choices")}</span>
-              <TextField
-                value={(st.choices ?? []).join(", ")}
+              <ListField
+                value={st.choices ?? []}
                 max={300}
-                allowed={LABEL_CHARS}
-                onChange={(t) => {
-                  const choices = t.split(",").map((c) => c.trim()).filter(Boolean).slice(0, 12);
+                onChange={(l) => {
+                  const choices = l.slice(0, 12);
                   set({ choices: choices.length ? choices : undefined });
                 }}
               />

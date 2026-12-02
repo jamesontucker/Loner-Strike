@@ -18,7 +18,7 @@ import { selectionBounds, useEditor } from "./store";
 import "./p4.css";
 import "./p5.css";
 import { CommunityChip, CommunityLink, communityPrefab, OriginTag, useCommunity, useOrigins } from "../community/chip";
-import { tr } from "../../../i18n";
+import { splitList, tr } from "../../../i18n";
 
 const AUTHOR_KEY = "ls.editor.prefabAuthor";
 
@@ -281,7 +281,7 @@ function EditDialog({ p, onSaved, onClose }: { p: Prefab; onSaved: () => void; o
   const save = async () => {
     if (nameError) return;
     setBusy(true);
-    const r = await api.editPrefab({ id: p.id, name, tags: tags.split(","), description: desc });
+    const r = await api.editPrefab({ id: p.id, name, tags: splitList(tags), description: desc });
     setBusy(false);
     if (r.error) return setError(r.error);
     onSaved();
@@ -352,7 +352,7 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
     }
     // P5: Replace keeps the old prefab's uid (and its place in the library); Keep both makes a new one
     const replace = same && clash === "replace" ? same.id : undefined;
-    const r = await api.savePrefab({ name: saveAs, tags: tags.split(","), author, description: desc, brushes: ids.brushes, entities: ids.entities, thumb, replace });
+    const r = await api.savePrefab({ name: saveAs, tags: splitList(tags), author, description: desc, brushes: ids.brushes, entities: ids.entities, thumb, replace });
     setBusy(false);
     if (r.error) return setError(r.error);
     toast(tr(same && clash === "replace" ? "editor:prefabPanel.replacedPrefab" : "editor:prefabPanel.savedPrefab", { name: r.name }));
