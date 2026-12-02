@@ -494,6 +494,7 @@ public plugin_init()
 	RegisterHam(Ham_Weapon_PrimaryAttack, "weapon_deagle", "fw_deagle_post", 1)
 	RegisterHam(Ham_Weapon_SecondaryAttack, "weapon_scout", "fw_zoom_pre", 0)
 	RegisterHam(Ham_Weapon_SecondaryAttack, "weapon_awp", "fw_zoom_pre", 0)
+	RegisterHam(Ham_TakeDamage, "func_breakable", "fw_break_pre", 0)
 	RegisterHam(Ham_TakeDamage, "func_breakable", "fw_break_post", 1)
 	g_MsgFade = get_user_msgid("ScreenFade")
 
@@ -3647,6 +3648,18 @@ zone_check(Float:now)
 			make_rebel(id, TX[why])
 		}
 	}
+}
+
+// A prisoner bot doing as told doesn't break things (the brain knifes what's in its way, a person
+// wouldn't with KOS on it); one on a plan of its own does
+public fw_break_pre(ent, inflictor, attacker, Float:damage, bits)
+{
+	if (!g_Live || !get_pcvar_num(g_pOn) || !get_pcvar_num(g_pRestricted) || attacker < 1 || attacker > g_MaxPlayers
+		|| !is_user_alive(attacker) || !is_user_bot(attacker) || get_user_team(attacker) != T_TEAM || g_Rebel[attacker])
+		return HAM_IGNORED
+	if (g_PlanSince[attacker] > 0.0 || in_list(ent, g_CellDoor, g_CellDoorN))
+		return HAM_IGNORED
+	return HAM_SUPERCEDE
 }
 
 // Breaking a vent (any breakable but the cells) is KOS

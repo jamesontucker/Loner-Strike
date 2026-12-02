@@ -217,7 +217,9 @@ has a cvar to turn it off (jailbreak.cfg lists them).
   the button is 500+ from every T spawn and 350+ from the cell doors; radius 200); never over the
   cells; the orders' spots inside one are dropped, and prisoner bots' paths go round them (an avoid
   area, cost 8, T bots: a gun plan's goal inside still gets reached). In one: a warning and 5 s (a
-  bot steps out), a second time 3 s. Breaking any breakable but the cells is KOS at once.
+  bot steps out), a second time 3 s. Breaking any breakable but the cells is KOS at once; a prisoner
+  bot doing as told can't break one (the brain knifed vents in its way: 7 of 10 vent KOS in the first
+  measured pass were bots with no plan, 11-16 s into the round) - one on a plan of its own can.
 - **Auto-freedays** (`gm_jb_auto_fd`): the warden dies after the cells open: a guard has
   `gm_jb_takeover` (10) s to take over (a guard bot steps up 40%, show-off +20, cool head -10), else
   a freeday; no orders `gm_jb_order_deadline` (60) s after the cells open: a freeday.
