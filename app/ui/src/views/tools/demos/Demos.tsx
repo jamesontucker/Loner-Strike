@@ -21,7 +21,8 @@ const tx = (k: string, v?: Vars) => tr(k, v, "demos");
 
 const key = (d: Demo) => `${d.at}/${d.name}`;
 const stem = (n: string) => n.replace(/\.dem$/i, "");
-const FOLDER = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "Finder" : tx("theFolder");
+/** the folder word, looked up when shown so it follows the language */
+const folder = () => (typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "Finder" : tx("theFolder"));
 
 function length(s?: number) {
   if (!s || !Number.isFinite(s) || s <= 0) return "";
@@ -346,7 +347,7 @@ function Row({ d, map, on, gameOpen, acts, onPick, onKey }: { d: Demo; map?: Map
           <button type="button" className="dm-act" disabled={off} aria-label={tx("rename", { name: d.name })} title={tx("renameAlt")} onClick={stop(() => acts.rename(d))}>
             {mine === "rename" ? <span className="spinner" /> : <Icon d={PEN} />}
           </button>
-          <button type="button" className="dm-act" disabled={off} aria-label={tx("show", { name: d.name, FOLDER })} title={tx("showAlt", { FOLDER })} onClick={stop(() => acts.reveal(d))}>
+          <button type="button" className="dm-act" disabled={off} aria-label={tx("show", { name: d.name, FOLDER: folder() })} title={tx("showAlt", { FOLDER: folder() })} onClick={stop(() => acts.reveal(d))}>
             {mine === "reveal" ? <span className="spinner" /> : <Icon d={FOLDER_ICON} />}
           </button>
           <button type="button" className="dm-act danger" disabled={off} aria-label={tx("delete", { name: d.name })} title={tx("deleteAlt")} onClick={stop(() => acts.remove(d))}>
@@ -464,7 +465,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
 
       <div className="dm-panel-more">
         <BusyButton className="btn small" busy={mine === "rename"} disabled={off} label={tx("renameAlt")} busyLabel={tx("renaming")} onClick={() => acts.rename(demo)} />
-        <BusyButton className="btn small" busy={mine === "reveal"} disabled={off} label={tx("showAlt", { FOLDER })} busyLabel={tx("opening")} onClick={() => acts.reveal(demo)} />
+        <BusyButton className="btn small" busy={mine === "reveal"} disabled={off} label={tx("showAlt", { FOLDER: folder() })} busyLabel={tx("opening")} onClick={() => acts.reveal(demo)} />
         <BusyButton className="btn small danger" busy={mine === "delete"} disabled={off} label={tx("deleteAlt")} busyLabel={tx("deleting")} onClick={() => acts.remove(demo)} />
       </div>
     </aside>
