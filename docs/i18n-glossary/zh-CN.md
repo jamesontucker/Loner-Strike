@@ -259,9 +259,30 @@ Collapse to Function/Macro 折叠为函数/宏 · Context Sensitive 情境关联
 My library / Starter library 我的库 / 入门库 · My mode 我的模式 · Details 详情 · map marker 地图标记 · map kit 地图套件 ·
 map advice 地图建议 · setting (host-changeable) 设置项 · scope 作用域 · Quick check / Full check 快速检查 / 完整检查 ·
 Compile 编译 · Test run 测试运行 · Playtest 试玩 · Install 安装 · breakpoint 断点 · debugger 调试器 · Make it mine 归我所有 ·
-cast 类型转换 · component 组件 · creature 生物 · Requirements 依赖. Node titles and node names in text (Branch, Delay, Get, Set,
-Call, Make, Break, Find Marker, Round Started...) stay English, since the node catalog shows them in English; example mode names
-(Infection, Rifle Reward, Last Stand, Battle Royale) stay English in the Studio for the same reason.
+cast 类型转换 · component 组件 · creature 生物 · Requirements 依赖. Node titles are translated
+(studio/nodes.json; the catalog shows them once that file exists), short, and quoted “…” when named in running text; pin and
+choice labels named in help text are written as translated (“真”/“假”, “每次”, “然后”). Example mode names (Infection, Rifle
+Reward, Last Stand, Battle Royale) stay English in the Studio.
+
+### Studio node titles and pins (added with studio/nodes.json)
+
+Style: events are a short statement (Round Started 回合开始 · Player Killed 玩家被击杀 · Player Spawned 玩家出生 · Bomb Planted
+C4 已安放 · Wave Started 波次开始); actions a verb (Set X 设置X · Give X 给予X · Spawn X 生成X / 刷出生物 · Remove X 移除X ·
+Find X 查找X · Create X 创建X); getters a noun (Health Of 玩家生命值 · Team Of 玩家队伍 · Money Of 玩家金钱); questions 是否…
+(Is Alive 是否存活 · Is Bot 是否机器人 · Is Valid 是否有效). Blueprint nodes: Branch 分支 · Delay 延迟 · Repeat 重复 ·
+Countdown 倒计时 · Sequence 序列 · Select 选择 · Compare 比较 · And / Or 与 / 或 · Not 非 · Math 数学运算 · Random Number 随机数 ·
+Get / Set Variable 获取变量 / 设置变量 · Function 函数 · Call Function 调用函数 · For Each 遍历 (For Each Player 遍历玩家 ·
+For Each Entity 遍历实体 · For Each Creature 遍历生物) · Get Transform 获取变换 · Make Color 创建颜色.
+Pins: True / False 真 / 假 · Then 然后 · Each 每次 · Break 中断 · Index 索引 · Found 找到 · None 无 · Done 完成 · Result 结果 ·
+Value 值 · Spawned / Failed 已生成 / 失败 · Success 成功 · Failure reason 失败原因 · At entity / At position 位于实体 / 位于坐标 ·
+Who 谁 · Only these 只限这些 · Velocity / Speed 速度 · Scale 缩放 · Hit Position 命中位置. Stock help phrases: "Runs this node."
+运行这个节点。 · "Goes on when it's done." 完成后继续。 · "Leave it empty to use the setting." 留空则使用节点设置。 ·
+"A wire into the pin of the same name is used instead." 若同名引脚接了连线，则改用连线的值。 · "Needs a wire." 必须接连线。 ·
+"Pick one: a, b." 从中选一个：a；b。 · "<Label>: a number / yes or no / an entity (a thing in the map)" {L}：数字 / 是或否 /
+实体（地图里的物体）. Component and mode words: capture point 占领据点 · safe zone / shrinking zone 安全区 / 缩圈区 ·
+loot container 物资箱 · wave spawner 波次刷怪点 · extraction point 撤离点 · knocked down 倒地 / 被击倒 · bleed out 失血死亡 ·
+Get Up 救起 · perk 技能 · modifier 倍率 · interactable 可互动物 · projectile 投射物 · turret (kit) 炮塔（套件） · round table 回合表 ·
+Unreal names in help (Spawn Collision Handling, Always Spawn...) stay English in parentheses.
 
 ## Community, Creature Studio, spray maker, bot people (added with community/creatures/spray/people)
 
