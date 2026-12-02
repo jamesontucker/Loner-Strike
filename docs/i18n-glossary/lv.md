@@ -357,3 +357,35 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | orbit / fly / top-down (camera) | Orbīta / Lidot / No augšas |
 | units (game) | vienības |
 | click / drag / right-drag (shortcut sheet) | klikšķis / vilkt / vilkt ar labo |
+
+## Settled while translating (community, creatures, spray, people)
+
+| English | Latvian |
+|---|---|
+| badge (Community) | nozīmīte |
+| Must fix / Worth a look / Optional | Jāizlabo / Vērts apskatīt / Pēc izvēles |
+| Works with bots / Checked with bots / Featured | Darbojas ar botiem / Pārbaudīts ar botiem / Izcelts |
+| credits (who made it) | autori; "credit X" = norādīt X kā autoru |
+| list again / unlist | Atgriezt sarakstā / Izņemt no saraksta |
+| cover card | vāka kartīte |
+| Try it / Get / Get everything | Izmēģināt / Iegūt / Iegūt visu |
+| Browse / Installed / Publish / Yours (tabs) | Pārlūkot / Instalētie / Publicēt / Tavi |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | stay English |
+| creature type / template / built in | tips / veidne / iebūvēts |
+| wave / wave mix / lineup / weight | vilnis / sastāvs / viļņu saraksts / svars |
+| boss / pack round | bosis / baru raunds |
+| tier / enraged, enrage | pakāpe ("{{tier}}. pakāpe") / saniknots, niknums |
+| aggression / home range / stand-in / tint | agresivitāte / mājas rādiuss / aizvietotājs / tonis |
+| behaviors: stand still, wander, patrol, guard, hunt (horde), keep away, flee | Stāvēt uz vietas, Klejot, Patrulēt, Sargāt, Medīt (bars), Turēties pa gabalu, Bēgt |
+| Half-Life creature names (headcrab, garg, gonarch, vortigaunt, hound, snark) | stay English |
+| spawn (verb, creatures) | spawnot ("Nospawnot", "Spawno…") |
+| a mode's name in a case slot | "režīma {{modeName}}" (genitive of režīms, name undeclined) |
+| spray design / layer / sticker / lettering / words (layer) | dizains / slānis / uzlīme / teksts / teksts |
+| canvas / template (spray) | audekls / veidne |
+| one color / full color (spray) | vienkrāsas / pilnkrāsu |
+| opacity / see-through / read-only | necaurredzamība / caurspīdīgs / tikai lasāms |
+| kind of people (archetype) / trait / value | cilvēku tips / īpašība / vērtība |
+| fixed / random (trait) | fiksēta / nejauši |
+| regular (bot) / passing through / admin wannabe | pastāvīgais / garāmgājējs / grib būt admins |
+| play styles: rusher, roamer, lurker, camper, knifer | rašers, klejotājs, lurkers, kemperis, nažotājs |
+| salty / tilty / chill | vārīties / tiltīgs / mierīgs |
