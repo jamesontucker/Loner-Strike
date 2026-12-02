@@ -41,7 +41,7 @@ export function addFromLibrary(g: Graph, it: LibItem, at: { x: number; y: number
   }
   const added = (k: "enums" | "structs" | "functions" | "macros") => (g2[k]?.length ?? 0) - (g[k]?.length ?? 0);
   const n = added("enums") + added("structs") + added("functions") + added("macros") + (g2.variables.length - g.variables.length);
-  return { graph: g2, message: n ? `Added “${it.name}” from your library (${n} part${n === 1 ? "" : "s"} with what it needs).` : tr("studio:canvas.isAlreadyInThisMode", { name: it.name }) };
+  return { graph: g2, message: n ? tr("studio:canvas.addedFromLibrary", { name: it.name, count: n }) : tr("studio:canvas.isAlreadyInThisMode", { name: it.name }) };
 }
 import { pathPairs } from "./debugState";
 import { structureOf } from "./nodeView";
@@ -182,7 +182,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       edit(() => r.graph);
       if (eventOnly) {
         openTab("");
-        toast(tr("studio:canvas.startsWithAnEventSo", { name: sn.name }));
+        toast(tr("studio:canvas.startsWithAnEvent", { name: sn.name }));
       }
       select(r.ids);
       if (eventOnly) setTimeout(() => void rf.setCenter(where.x + 300, where.y + 150, { zoom: Math.max(rf.getZoom(), 0.8), duration: 300 }), 120);
@@ -419,7 +419,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         const cast = g0 ? castFor(g0, from, to) : undefined;
         if (g0 && cast) {
           const c = canConnect(g0, from, to);
-          toast(`${c.ok ? "" : c.error} Check what it is with ${cast[1]} first (casting).`, true, { label: `Insert ${cast[1]}`, run: () => edit((g) => insertAsPlayer(g, from, to, cast[0])) });
+          toast(`${c.ok ? "" : c.error} ${tr("studio:canvas.castFirst", { node: cast[1] })}`.trim(), true, { label: tr("studio:canvas.insertNode", { node: cast[1] }), run: () => edit((g) => insertAsPlayer(g, from, to, cast[0])) });
         }
         return;
       }
@@ -585,12 +585,12 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           const t = useStudio.getState().tab;
           list[i] = { tab: t, x: vp.x, y: vp.y, zoom: vp.zoom, name: list[i]?.name || `Bookmark ${i + 1}` };
           saveBookmarks(uid, list);
-          toast(`Bookmark ${i + 1} set (${MOD}${i + 1} comes back here).`);
+          toast(tr("studio:canvas.bookmarkSet", { number: i + 1, mod: MOD }));
         } else if (list[i]) {
           const b = list[i]!;
           if (b.tab !== useStudio.getState().tab) openTab(b.tab);
           setTimeout(() => void rf.setViewport({ x: b.x, y: b.y, zoom: b.zoom }, { duration: 250 }), b.tab !== useStudio.getState().tab ? 120 : 0);
-        } else toast(`No bookmark ${i + 1} yet: ${MOD}Shift+${i + 1} keeps the view.`);
+        } else toast(tr("studio:canvas.noBookmark", { number: i + 1, mod: MOD }));
         return;
       }
       // quick-add: hold B, S, D, F... and click empty space (F alone still frames, on release)
@@ -758,7 +758,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           return toast(plan.message);
         }
         if (plan.kind === "add") {
-          if (!knownMake(plan.make)) return toast(tr("studio:canvas.thatCantGoOnThe"), true);
+          if (!knownMake(plan.make)) return toast(tr("studio:canvas.thatCantGo"), true);
           edit((g2) => addNode(g2, plan.make.type, { x: flow.x - 20, y: flow.y - 20 }, home, plan.make.params).graph);
           return;
         }
@@ -831,7 +831,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
               {
                 label: inFn ? tr("studio:canvas.promoteToLocalVariable") : tr("studio:canvas.promoteToVariable"),
                 disabled: !ok,
-                help: ok ? (dir === "in" ? tr("studio:canvas.aNewVariableReadInto") : tr("studio:canvas.aNewVariableSetFrom")) : tr("studio:canvas.flowPinsAndPinsOf"),
+                help: ok ? (dir === "in" ? tr("studio:canvas.aNewVariableRead") : tr("studio:canvas.aNewVariableSet")) : tr("studio:canvas.flowPinsAndPins"),
                 run: () => {
                   const r = promoteToVariable(useStudio.getState().graph!, ref, dir);
                   if ("error" in r) return toast(r.error, true);
@@ -846,8 +846,8 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                 const wires = st.graph!.edges.filter((w) => (dir === "in" ? w.to.node === n.id && w.to.pin === pinId : w.from.node === n.id && w.from.pin === pinId));
                 const others = [...new Set(wires.map((w) => (dir === "in" ? w.from.node : w.to.node)))];
                 return [
-                  { label: wires.length > 1 ? `Break ${wires.length} links` : "Break link", disabled: !wires.length, help: wires.length ? tr("studio:canvas.takesThisPinsWiresOff") : tr("studio:canvas.nothingIsWiredHere"), danger: true, run: () => edit((g) => remove(g, wires.map((w) => w.id))) },
-                  { label: others.length > 1 ? tr("studio:canvas.selectTheLinkedNodes", { othersCount: others.length }) : tr("studio:canvas.selectTheLinkedNode"), disabled: !others.length, run: () => select(others) },
+                  { label: wires.length > 1 ? tr("studio:canvas.breakLinks", { count: wires.length }) : tr("studio:canvas.breakLink"), disabled: !wires.length, help: wires.length ? tr("studio:canvas.takesThisPinsWiresOff") : tr("studio:canvas.nothingIsWiredHere"), danger: true, run: () => edit((g) => remove(g, wires.map((w) => w.id))) },
+                  { label: others.length > 1 ? tr("studio:canvas.selectTheLinkedNodes", { count: others.length }) : tr("studio:canvas.selectTheLinkedNode"), disabled: !others.length, run: () => select(others) },
                 ];
               })(),
             ]);
@@ -879,16 +879,16 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
               : [];
           cm.open(e, nodeDef(n?.type ?? "")?.title ?? "Node", [
             ...tidy,
-            { get label() { return tr("studio:canvas.selectWhatFeedsIt"); }, get help() { return tr("studio:canvas.everythingWiredUpstream"); }, run: pickLinked("up") },
+            { get label() { return tr("studio:canvas.selectWhatFeeds"); }, get help() { return tr("studio:canvas.everythingWiredUpstream"); }, run: pickLinked("up") },
             { get label() { return tr("studio:canvas.selectWhatItFeeds"); }, get help() { return tr("studio:canvas.everythingWiredDownstream"); }, run: pickLinked("down") },
             { get label() { return tr("studio:canvas.selectEverythingLinked"); }, run: pickLinked("all") },
             "-",
             ...(typeof target === "string" && target ? [{ get label() { return tr("studio:canvas.openItsGraph"); }, run: () => openTab(target) }, "-" as const] : []),
-            { label: many > 1 ? `Duplicate ${many} nodes` : "Duplicate", keys: `${MOD}D`, run: duplicateSelected },
+            { label: many > 1 ? tr("studio:canvas.duplicateNodes", { count: many }) : tr("studio:canvas.duplicate"), keys: `${MOD}D`, run: duplicateSelected },
             { get label() { return tr("studio:canvas.commentAround"); }, keys: "C", run: commentAround },
-            { label: n?.breakpoint ? tr("studio:canvas.removeTheBreakpoint") : "Breakpoint here", keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
+            { label: n?.breakpoint ? tr("studio:canvas.removeTheBreakpoint") : tr("studio:canvas.breakpointHere"), keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
             "-",
-            { label: many > 1 ? `Delete ${many} nodes` : "Delete", keys: "Del", danger: true, run: removeSelected },
+            { label: many > 1 ? tr("studio:canvas.deleteNodes", { count: many }) : tr("studio:canvas.delete"), keys: "Del", danger: true, run: removeSelected },
           ]);
         }}
         onEdgeContextMenu={(e, edge) => {
@@ -954,9 +954,9 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           <p>{tr("studio:canvas.aModeRunsWhenSomething")}</p>
           <div className="st-empty-actions">
             {[
-              ["event.round_started", "Round Started"],
-              ["event.player_killed", "Player Killed"],
-              ["event.player_spawned", "Player Spawned"],
+              ["event.round_started", tr("studio:canvas.start.roundStarted")],
+              ["event.player_killed", tr("studio:canvas.start.playerKilled")],
+              ["event.player_spawned", tr("studio:canvas.start.playerSpawned")],
             ].map(([type, label]) => (
               <button
                 key={type}

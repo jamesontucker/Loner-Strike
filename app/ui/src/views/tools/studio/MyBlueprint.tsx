@@ -12,7 +12,7 @@ import { deleteItem, saveItem } from "./libraryApi";
 import { LABEL_CHARS } from "./schema";
 import { Sheet } from "../../../ui";
 import { isMenuKey, useContextMenu, type MenuItem } from "./ContextMenu";
-import { deletePart, duplicatePart, KIND_NAME, partName, partOf, renamePart, usesOf, whereText, type PartRef } from "./parts";
+import { deletePart, duplicatePart, partName, partOf, renamePart, usesOf, whereText, type PartRef } from "./parts";
 import { typeLabel } from "./pins";
 import { saveSnippet, deleteSnippet } from "./snippets";
 import { afterSheetBack, useAskText, useConfirm } from "../../../ui";
@@ -79,7 +79,7 @@ function SaveToLibrary({ partId, onDone, toast }: { partId: string; onDone: () =
       return { ...g, functions: put(g.functions), macros: put(g.macros), structs: put(g.structs), enums: put(g.enums) };
     });
     await useStudio.getState().reloadLibrary();
-    toast(`Kept “${name.trim()}” in your library${(r.version ?? 1) > 1 ? ` (version ${r.version})` : ""}.`);
+    toast((r.version ?? 1) > 1 ? tr("studio:myBlueprint.keptVersion", { name: name.trim(), version: r.version }) : tr("studio:myBlueprint.kept", { name: name.trim() }));
     onDone();
   };
   return (
@@ -109,7 +109,7 @@ function SaveToLibrary({ partId, onDone, toast }: { partId: string; onDone: () =
             {tr("studio:myBlueprint.cancel")}
           </button>
           <button type="button" className="btn primary" disabled={!name.trim() || busy} onClick={() => void save()}>
-            {busy ? "Saving…" : fromItem ? tr("studio:myBlueprint.saveANewVersion") : "Save"}
+            {busy ? tr("studio:myBlueprint.saving") : fromItem ? tr("studio:myBlueprint.saveANewVersion") : tr("studio:myBlueprint.save")}
           </button>
         </div>
       </div>
@@ -148,7 +148,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
   const dropItem = async (it: LibItem) => {
     // (one that ships with the app stays: it can only be added)
     if (it.builtIn) return;
-    if (!(await ask(tr("studio:myBlueprint.deleteFromYourLibraryModes", { name: it.name }), { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tr("studio:myBlueprint.deleteFromYourLibraryModes", { name: it.name }), { ok: tr("studio:myBlueprint.delete"), danger: true }))) return;
     const r = await deleteItem(it.id);
     if (r.error) toast(r.error, true);
     await useStudio.getState().reloadLibrary();
@@ -188,7 +188,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
         else n++;
         await useStudio.getState().reloadLibrary();
       }
-      if (n) toast(`Imported ${n} item${n === 1 ? "" : "s"} into your library.`);
+      if (n) toast(tr("studio:myBlueprint.imported", { count: n }));
     }
     await useStudio.getState().reloadLibrary();
   };
@@ -227,10 +227,10 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
                   }
                 }}
                 onMouseUp={(e) => e.button === 0 && e.currentTarget.focus({ preventScroll: true })}
-                title={`${it.description || it.name} · ${it.builtIn ? "comes with the app" : `version ${it.itemVersion}`} (double-click or drag it in)`}
+                title={tr(it.builtIn ? "studio:myBlueprint.comesWithTheApp" : "studio:myBlueprint.itemTip", { description: it.description || it.name, version: it.itemVersion })}
               >
                 <span className={`st-mb-dot ${it.kind === "function" ? "fn" : it.kind === "macro" ? "mac" : it.kind === "struct" ? "st" : "en"}`} /> {it.name}
-                <span className="st-muted st-mb-note">{it.builtIn ? "built in" : `v${it.itemVersion}`}</span>
+                <span className="st-muted st-mb-note">{it.builtIn ? tr("studio:myBlueprint.built") : `v${it.itemVersion}`}</span>
               </button>
               <button type="button" className="st-mb-add" title={tr("studio:myBlueprint.exportAsAFile")} aria-label={`Export ${it.name}`} onClick={() => exportItem(it)}>
                 ⤓
@@ -282,7 +282,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     const g = now();
     const u = usesOf(g, p);
     const name = partName(g, p);
-    if (!u.nodes.length) return toast(u.others.length ? `“${name}” has no nodes using it; it's in ${u.others.join(", ")}.` : `Nothing uses “${name}” yet.`);
+    if (!u.nodes.length) return toast(u.others.length ? tr("studio:myBlueprint.hasNoNodesUsing", { name, others: u.others.join(", ") }) : tr("studio:myBlueprint.nothingUsesYet", { name }));
     api?.focus(u.nodes[0].id);
     const home = u.nodes[0].graph ?? "";
     useStudio.getState().select(u.nodes.filter((n) => (n.graph ?? "") === home).map((n) => n.id));
@@ -305,16 +305,16 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     const u = usesOf(g, p);
     const used = u.nodes.length + u.others.length;
     const q = used
-      ? `Delete the ${KIND_NAME[p.kind]} “${name}”? It's used by ${whereText(g, u)}; those show a problem until changed.`
-      : `Delete the ${KIND_NAME[p.kind]} “${name}”?${p.kind === "macro" ? " Its graph goes too." : ""}`;
-    if (!(await ask(q, { ok: "Delete", danger: true }))) return;
+      ? tr(`studio:myBlueprint.deleteUsed.${p.kind}`, { name, where: whereText(g, u) })
+      : tr(`studio:myBlueprint.deleteUnused.${p.kind}`, { name });
+    if (!(await ask(q, { ok: tr("studio:myBlueprint.delete"), danger: true }))) return;
     edit((x) => deletePart(x, p));
     selectPart(null);
     selectVar(null);
   };
   const rename = async (p: PartRef) => {
     const g = now();
-    const name = await askText(`Rename the ${KIND_NAME[p.kind]}`, { get label() { return tr("studio:myBlueprint.name"); }, placeholder: partName(g, p), max: 30 }, { ok: "Rename" });
+    const name = await askText(tr(`studio:myBlueprint.renameKind.${p.kind}`), { get label() { return tr("studio:myBlueprint.name"); }, placeholder: partName(g, p), max: 30 }, { ok: tr("studio:myBlueprint.rename3") });
     const clean = [...(name ?? "").trim()].filter((c) => LABEL_CHARS.test(c)).join("").slice(0, 30);
     if (!clean) return;
     edit((x) => renamePart(x, p, clean));
@@ -327,7 +327,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     else selectPart(r.id);
   };
   const dropSnippet = async (s: Snippet) => {
-    if (!(await ask(tr("studio:myBlueprint.deleteYourSnippet", { name: s.name }), { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tr("studio:myBlueprint.deleteYourSnippet", { name: s.name }), { ok: tr("studio:myBlueprint.delete"), danger: true }))) return;
     const r = await deleteSnippet(s.id);
     if (r.error) toast(r.error, true);
     reloadSnippets();
@@ -395,10 +395,10 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       className={`st-mb-item${selectedVar === v.id ? " on" : ""}`}
       onClick={() => selectVar(v.id)}
       {...itemKeys(v.id, v.name)}
-      title={`${typeLabel(graph, v.type)}${local ? ", this Function's own" : ""}. ${dragHint("var")}`}
+      title={`${local ? tr("studio:myBlueprint.typeLocal", { type: typeLabel(graph, v.type) }) : typeLabel(graph, v.type)}. ${dragHint("var")}`}
     >
       <span className={`st-mb-pin${/^array</.test(v.type) ? " arr" : /^map</.test(v.type) ? " map" : ""}`} style={{ background: typeColor(v.type) }} /> {v.name}
-      <span className="st-muted st-mb-note">{v.scope === "player" ? "per player" : v.scope === "team" ? "per team" : ""}</span>
+      <span className="st-muted st-mb-note">{v.scope === "player" ? tr("studio:myBlueprint.perPlayer") : v.scope === "team" ? tr("studio:myBlueprint.perTeam") : ""}</span>
     </button>
   );
   const partItem = (id: string, name: string, dot: string, drag: string | null, note = "", openable = false) => (
@@ -415,7 +415,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       onClick={() => selectPart(id)}
       onDoubleClick={() => openable && openTab(id)}
       {...itemKeys(id, name)}
-      title={openable ? tr("studio:myBlueprint.doubleClickToOpenIts", { fn: dragHint("fn") }) : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? tr("studio:myBlueprint.dragOntoTheCanvas") : undefined}
+      title={openable ? tr("studio:myBlueprint.doubleClickToOpen", { hint: dragHint("fn") }) : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? tr("studio:myBlueprint.dragOntoTheCanvas") : undefined}
     >
       <span className={`st-mb-dot ${dot}`} /> {name}
       {note && <span className="st-muted st-mb-note">{note}</span>}
@@ -434,15 +434,15 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   const saveSelection = async () => {
     const ids = useStudio.getState().selected;
     if (!ids.length) return toast(tr("studio:myBlueprint.selectTheNodesToKeep"), true);
-    const name = await askText(tr("studio:myBlueprint.whatsTheSnippetCalled"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.mySnippet"); }, max: 40 }, { ok: "Save snippet" });
+    const name = await askText(tr("studio:myBlueprint.whatsTheSnippetCalled"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.mySnippet"); }, max: 40 }, { ok: tr("studio:myBlueprint.saveSnippet") });
     if (!name?.trim()) return;
     const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40);
-    const snippet = makeSnippet(graph, ids, clean || "My snippet");
-    if (!snippet) return toast(tr("studio:myBlueprint.nothingToKeepThere"), true);
+    const snippet = makeSnippet(graph, ids, clean || tr("studio:myBlueprint.mySnippet"));
+    if (!snippet) return toast(tr("studio:myBlueprint.nothingToKeep"), true);
     const id = (clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "snippet").replace(/^([^a-z])/, "s_$1").slice(0, 24);
     const r = await saveSnippet(id.length < 2 ? "my_snippet" : id, snippet);
     if (r.error) return toast(r.error, true);
-    toast(tr("studio:myBlueprint.keptInYourSnippets", { clean }));
+    toast(tr("studio:myBlueprint.keptInYourSnippets", { name: clean }));
     reloadSnippets();
   };
 
@@ -455,7 +455,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         title={tr("studio:myBlueprint.graphs")}
         count={1 + (graph.eventGraphs ?? []).length}
         onAdd={async () => {
-          const name = await askText(tr("studio:myBlueprint.whatsTheNewEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.rounds"); }, max: 30 }, { ok: "Add graph" });
+          const name = await askText(tr("studio:myBlueprint.whatsTheNewEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, get placeholder() { return tr("studio:myBlueprint.rounds"); }, max: 30 }, { ok: tr("studio:myBlueprint.addGraph") });
           if (name === null || name === undefined) return;
           const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 30);
           const r = addEventGraph(useStudio.getState().graph ?? graph, clean || undefined);
@@ -465,7 +465,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           await afterSheetBack();
           openTab(r.id);
         }}
-        addTitle={tr("studio:myBlueprint.addAnEventGraphTo")}
+        addTitle={tr("studio:myBlueprint.addAnEventGraph")}
       >
         <button type="button" className={`st-mb-item${tab === "" ? " open" : ""}`} onClick={() => openTab("")} title={tr("studio:myBlueprint.theFirstEventGraph")}>
           <span className="st-mb-dot ev" /> {tr("studio:myBlueprint.eventGraph")}
@@ -481,7 +481,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                 {
                   get label() { return tr("studio:myBlueprint.rename"); },
                   run: async () => {
-                    const name = await askText(tr("studio:myBlueprint.renameTheEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, placeholder: e.name, max: 30 }, { ok: "Rename" });
+                    const name = await askText(tr("studio:myBlueprint.renameTheEventGraph"), { get label() { return tr("studio:myBlueprint.name"); }, placeholder: e.name, max: 30 }, { ok: tr("studio:myBlueprint.rename3") });
                     const clean = [...(name ?? "").trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 30);
                     if (clean) edit((g) => renameEventGraph(g, e.id, clean));
                   },
@@ -491,14 +491,14 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                   danger: true,
                   run: async () => {
                     const n = graph.nodes.filter((x) => x.graph === e.id).length;
-                    if (n && !(await ask(`Delete the “${e.name}” graph? Its ${n} node${n === 1 ? "" : "s"} move onto the Event Graph.`, { ok: "Delete graph", danger: true }))) return;
+                    if (n && !(await ask(tr("studio:myBlueprint.deleteGraphAsk", { name: e.name, count: n }), { ok: tr("studio:myBlueprint.deleteGraph"), danger: true }))) return;
                     if (tab === e.id) openTab("");
                     edit((g) => removeEventGraph(g, e.id));
                   },
                 },
               ])
             }
-            title={tr("studio:myBlueprint.rightClickToRenameOr")}
+            title={tr("studio:myBlueprint.rightClickToRename")}
           >
             <span className="st-mb-dot ev" /> {e.name}
           </button>
@@ -577,11 +577,11 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         addTitle={tr("studio:myBlueprint.addACustomEventCall")}
         open={(graph.customEvents ?? []).length > 0}
       >
-        {(graph.customEvents ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.yourOwnEventsCallThem")}</p>}
+        {(graph.customEvents ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.yourOwnEventsCall")}</p>}
         {(graph.customEvents ?? []).map((c) => (
-          <button key={c.id} type="button" className={`st-mb-item${part === c.id ? " on" : ""}`} onClick={() => selectPart(c.id)} title={`Its inputs and whether the map can fire it. ${dragHint("cevent")}`} {...dragAs(`cevent:${c.id}`)}>
+          <button key={c.id} type="button" className={`st-mb-item${part === c.id ? " on" : ""}`} onClick={() => selectPart(c.id)} title={tr("studio:myBlueprint.inputsAndWhether", { hint: dragHint("cevent") })} {...dragAs(`cevent:${c.id}`)}>
             <span className="st-mb-dot ev" /> {c.name}
-            {c.map && <span className="st-muted st-mb-note">map</span>}
+            {c.map && <span className="st-muted st-mb-note">{tr("studio:myBlueprint.map")}</span>}
           </button>
         ))}
       </Section>
@@ -628,7 +628,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       >
         {(graph.timelines ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.valuesThatChangeOverTime")}</p>}
         {(graph.timelines ?? []).map((t) => (
-          <button key={t.id} type="button" className={`st-mb-item${tab === t.id ? " open" : ""}`} onClick={() => openTab(t.id)} title={`Open its editor. ${dragHint("tline")}`} {...dragAs(`tline:${t.id}`)}>
+          <button key={t.id} type="button" className={`st-mb-item${tab === t.id ? " open" : ""}`} onClick={() => openTab(t.id)} title={tr("studio:myBlueprint.openItsEditor", { hint: dragHint("tline") })} {...dragAs(`tline:${t.id}`)}>
             <span className="st-mb-dot fn" /> {t.name}
             <span className="st-muted st-mb-note">{t.length} s</span>
           </button>
@@ -648,9 +648,9 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       >
         {(graph.dataTables ?? []).length === 0 && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.rowsOfValuesToLook")}</p>}
         {(graph.dataTables ?? []).map((t) => (
-          <button key={t.id} type="button" className="st-mb-item" onClick={() => openTableEditor(t.id)} title={`Open the table. ${dragHint("table")}`} {...dragAs(`table:${t.id}`)}>
+          <button key={t.id} type="button" className="st-mb-item" onClick={() => openTableEditor(t.id)} title={tr("studio:myBlueprint.openTheTable", { hint: dragHint("table") })} {...dragAs(`table:${t.id}`)}>
             <span className="st-mb-dot struct" /> {t.name}
-            <span className="st-muted st-mb-note">{t.rows.length} rows</span>
+            <span className="st-muted st-mb-note">{tr("studio:myBlueprint.nRows", { count: t.rows.length })}</span>
           </button>
         ))}
       </Section>
@@ -666,7 +666,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         addTitle={tr("studio:myBlueprint.addAStruct")}
         open={!!graph.structs?.length}
       >
-        {!graph.structs?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.recordsOfNamedValuesA")}</p>}
+        {!graph.structs?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.recordsOfNamedValues")}</p>}
         {(graph.structs ?? []).map((st) => partItem(st.id, st.name, "st", `make:${st.id}`, `${st.fields.length} fields`))}
       </Section>
       <Section
@@ -695,7 +695,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
         addTitle={tr("studio:myBlueprint.addAMapMarker")}
         open={!!graph.markers?.length}
       >
-        {!graph.markers?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.whatAMapForThis")}</p>}
+        {!graph.markers?.length && <p className="st-muted st-mb-empty">{tr("studio:myBlueprint.whatAMap")}</p>}
         {(graph.markers ?? []).map((m) => (
           <button
             key={m.id}
@@ -708,7 +708,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
             className={`st-mb-item${part === `mk:${m.id}` ? " on" : ""}`}
             onClick={() => selectPart(`mk:${m.id}`)}
             {...itemKeys(`mk:${m.id}`, m.label)}
-            title={tr("studio:myBlueprint.dragOntoTheCanvasFor")}
+            title={tr("studio:myBlueprint.findMarker")}
           >
             <span className="st-mb-dot mk" style={{ background: m.colour || undefined }} /> {m.label}
             <span className="st-muted st-mb-note">{m.type}</span>
@@ -741,10 +741,10 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                     : [{ get label() { return tr("studio:myBlueprint.delete"); }, disabled: true, get help() { return tr("studio:myBlueprint.builtInSnippetsStay"); }, run: () => {} }]),
                 ])
               }
-              title={tr("studio:myBlueprint.clickOrDragItIn", { description: s.description })}
+              title={tr("studio:myBlueprint.clickOrDrag", { description: s.description })}
             >
               <span className="st-mb-dot sn" /> {s.name}
-              {s.mine && <span className="st-muted st-mb-note">yours</span>}
+              {s.mine && <span className="st-muted st-mb-note">{tr("studio:myBlueprint.yours")}</span>}
             </button>
             {s.mine && (
               <button
@@ -760,7 +760,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
           </div>
         ))}
         <button type="button" className="btn small st-mb-save" onClick={() => void saveSelection()}>
-          {tr("studio:myBlueprint.saveTheSelectionAsA")}
+          {tr("studio:myBlueprint.saveTheSelection")}
         </button>
       </Section>
     </aside>

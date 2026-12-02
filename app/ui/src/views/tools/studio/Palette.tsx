@@ -8,7 +8,7 @@ import { pinsOf, typeLabel } from "./pins";
 import type { Graph } from "./schema";
 import type { LibItem } from "./library";
 import { useStudio } from "./store";
-import { tr } from "../../../i18n";
+import { hasText, tr } from "../../../i18n";
 
 export type PaletteAt = {
   /** screen position, relative to the canvas box */
@@ -56,7 +56,7 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
   };
   for (const f of g.functions ?? []) {
     if (f.id === tab) continue;
-    add(f.pure ? "fn.call_pure" : "fn.call", f.name, `Call this mode's Function${f.pure ? " (pure)" : ""}.`, "Functions", { func: f.id });
+    add(f.pure ? "fn.call_pure" : "fn.call", f.name, tr(f.pure ? "studio:palette.callFunctionPure" : "studio:palette.callFunction"), "Functions", { func: f.id });
   }
   for (const m of g.macros ?? []) {
     if (m.id === tab) continue;
@@ -66,17 +66,17 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
     add("timeline.play", `Timeline: ${t.name}`, tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
   }
   for (const c of g.customEvents ?? []) {
-    add("event.custom", `Custom Event: ${c.name}`, tr("studio:palette.runsWhenIsCalledOr", { name: c.name }), "Custom events", { event: c.id });
-    add("event.call", `Call ${c.name}`, `Runs ${c.name} now${c.inputs.length ? " with these values" : ""}.`, "Custom events", { event: c.id });
-    if (!c.inputs.length) add("timer.by_event", tr("studio:palette.setTimerBy", { name: c.name }), tr("studio:palette.runsAfterSomeSecondsAgain", { name: c.name }), "Custom events", { event: c.id });
+    add("event.custom", tr("studio:palette.customEvent", { name: c.name }), tr("studio:palette.runsWhenIsCalled", { name: c.name }), "Custom events", { event: c.id });
+    add("event.call", tr("studio:palette.callEvent", { name: c.name }), tr(c.inputs.length ? "studio:palette.runsNowWithThese" : "studio:palette.runsNow", { name: c.name }), "Custom events", { event: c.id });
+    if (!c.inputs.length) add("timer.by_event", tr("studio:palette.setTimer", { name: c.name }), tr("studio:palette.runsAfterSomeSecondsAgain", { name: c.name }), "Custom events", { event: c.id });
   }
   for (const s of g.structs ?? []) {
     add("struct.make", `Make ${s.name}`, tr("studio:palette.aFromItsFields", { name: s.name }), "Structs", { struct: s.id });
     add("struct.break", `Break ${s.name}`, `A ${s.name}'s fields.`, "Structs", { struct: s.id });
   }
   for (const e of g.enums ?? []) {
-    add("flow.switch_enum", tr("studio:palette.switchOn", { name: e.name }), tr("studio:palette.goesToTheOutputFor", { name: e.name }), "Enums", { enum: e.id });
-    e.values.forEach((v, i) => add("enum.value", `${e.name}: ${v}`, `The ${e.name} value ${v}.`, "Enums", { enum: e.id, value: i }));
+    add("flow.switch_enum", tr("studio:palette.switch", { name: e.name }), tr("studio:palette.goesToTheOutput", { name: e.name }), "Enums", { enum: e.id });
+    e.values.forEach((v, i) => add("enum.value", `${e.name}: ${v}`, tr("studio:palette.enumValue", { name: e.name, value: v }), "Enums", { enum: e.id, value: i }));
   }
   return out;
 }
@@ -110,6 +110,10 @@ function saveList(key: string, v: string[]) {
 export const itemKey = (it: PaletteItem) => (it.lib ? `lib:${it.lib.id}` : `${it.def.type}:${JSON.stringify(it.params ?? {})}`);
 
 /** A big category splits into sub-folders: Events, Values (no flow), Actions. */
+/** a category or sub-folder's name in the current language (the ids stay English: registry data) */
+const catLabel = (c: string) => (hasText(`studio:palette.category.${CAT_KEY[c]}`) ? tr(`studio:palette.category.${CAT_KEY[c]}`) : c);
+const CAT_KEY: Record<string, string> = {"Events": "events", "Conditions": "conditions", "Numbers": "numbers", "Text": "text", "Files": "files", "Variables": "variables", "Flow": "flow", "Functions": "functions", "Macros": "macros", "Arrays": "arrays", "Maps": "maps", "Structs": "structs", "Enums": "enums", "Vectors": "vectors", "Colors": "colors", "Spatial": "spatial", "Timers": "timers", "Round clock": "roundClock", "Players": "players", "Input": "input", "Cooldowns": "cooldowns", "Weapons": "weapons", "Damage": "damage", "Squads": "squads", "Buying": "buying", "Saved": "saved", "Messages": "messages", "Game": "game", "Scoring": "scoring", "Bots": "bots", "Components": "components", "Map markers": "mapMarkers", "Waves": "waves", "Upgrades": "upgrades", "World": "world", "Entities": "entities", "Effects": "effects", "Advanced": "advanced", "Downed": "downed", "Shop": "shop", "NPCs": "npcs", "Battle Royale": "battleRoyale", "Creatures": "creatures", "Data tables": "dataTables", "Projectiles": "projectiles", "HUD & View": "hudView", "Collision": "collision", "Timelines": "timelines", "Custom events": "customEvents", "Starter library": "starterLibrary", "My library": "myLibrary", "Values": "values", "Actions": "actions"};
+
 function subOf(it: PaletteItem, big: boolean): string {
   if (!big) return "";
   if (it.def.event) return "Events";
@@ -192,7 +196,7 @@ export function Palette({
     };
     if (!searching && !at.only) {
       section("fav", "Favorites", favs.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x), true);
-      section("recent", "Recently used", recent.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x).slice(0, 10), true);
+      section("recent", tr("studio:palette.recentlyUsed"), recent.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x).slice(0, 10), true);
     }
     // (searching: folders in the order of their best match; else the usual order)
     const cats: string[] = [];
@@ -202,7 +206,7 @@ export function Palette({
       const items = list.filter((it) => it.category === c);
       const id = `cat:${c}`;
       const open = isOpen(id, openAll);
-      out.push({ kind: "folder", id, label: c, depth: 0, open, count: items.length });
+      out.push({ kind: "folder", id, label: catLabel(c), depth: 0, open, count: items.length });
       if (!open) continue;
       const big = items.length > 24;
       const subs: string[] = [];
@@ -215,7 +219,7 @@ export function Palette({
         }
         const sid = `${id}/${sub}`;
         const sopen = isOpen(sid, openAll);
-        out.push({ kind: "folder", id: sid, label: sub, depth: 1, open: sopen, count: inSub.length });
+        out.push({ kind: "folder", id: sid, label: catLabel(sub), depth: 1, open: sopen, count: inSub.length });
         if (sopen) for (const it of inSub) out.push({ kind: "item", it, depth: 2, i: i++, folder: sid });
       }
     }
@@ -290,7 +294,7 @@ export function Palette({
         )}
       </div>
       <div className="st-palette-list" role="tree">
-        {rows.length === 0 && <div className="st-palette-none">No node matches{wire ? " this wire" : ""}.</div>}
+        {rows.length === 0 && <div className="st-palette-none">{tr("studio:palette.noNodeMatches")}{wire ? tr("studio:palette.wire") : ""}.</div>}
         {rows.map((r, n) =>
           r.kind === "folder" ? (
             <button
@@ -312,7 +316,7 @@ export function Palette({
                 <span className="st-palette-title">{r.it.title}</span>
                 <span className="st-palette-help">{r.it.help}</span>
               </button>
-              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites2") : tr("studio:palette.addToFavorites")} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : `Add ${r.it.title} to Favorites`}>
+              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? tr("studio:palette.outOfFavorites") : tr("studio:palette.addToFavorites")} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : tr("studio:palette.titleToFavorites", { title: r.it.title })}>
                 {favs.includes(itemKey(r.it)) ? "★" : "☆"}
               </button>
             </div>
@@ -331,11 +335,11 @@ export function Palette({
               <>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("function")}>
                   <span className="st-palette-title">{tr("studio:palette.collapseToFunction")}</span>
-                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecomeA")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecome")}</span>
                 </button>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("macro")}>
                   <span className="st-palette-title">{tr("studio:palette.collapseToMacro")}</span>
-                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecomeA2")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.selectedNodesBecome")}</span>
                 </button>
               </>
             )}

@@ -18,7 +18,7 @@ function SpriteThumb({ path }: { path: string }) {
   const [at, setAt] = useState(0);
   useEffect(() => setAt(0), [path]);
   if (at >= FOLDERS.length) return <span className="small-note muted">{tr("studio:assetDefaultField.notFound")}</span>;
-  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={tr("studio:assetDefaultField.firstFrameOf", { path })} onError={() => setAt((a) => a + 1)} />;
+  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={tr("studio:assetDefaultField.firstFrame", { path })} onError={() => setAt((a) => a + 1)} />;
 }
 
 export function AssetDefaultField({ kind, value, onChange, disabled, label }: { kind: AssetType | "decal" | "visual"; value: string; onChange: (v: string) => void; disabled?: boolean; label?: string }) {
@@ -43,7 +43,7 @@ export function AssetDefaultField({ kind, value, onChange, disabled, label }: { 
       <AssetField kind={pick} value={value} max={64} allowed={/^[A-Za-z0-9_\-./]*$/} label={label} onChange={(v) => !disabled && onChange(v)} />
       {value && !ok && (
         <span className="st-warn small-note" role="alert">
-          {pick === "sound" ? "A sound from inside sound/, ending .wav" : pick === "sprite" ? "A sprite: sprites/….spr" : "A model: models/….mdl"}
+          {pick === "sound" ? tr("studio:assetDefaultField.aSoundFromInsideSound") : pick === "sprite" ? tr("studio:assetDefaultField.aSpriteSpritesSpr") : tr("studio:assetDefaultField.aModelModelsMdl")}
         </span>
       )}
       {value && ok && (pick === "sprite" ? <SpriteThumb path={value} /> : <AssetPreview value={value} />)}

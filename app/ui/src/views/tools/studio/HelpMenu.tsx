@@ -42,7 +42,7 @@ export function HelpMenu({ onNodeHelp, onTour, label = "?" }: { onNodeHelp: () =
             {tr("studio:helpMenu.studioGuideOnline")}
           </a>
           <a role="menuitem" className="st-help-menu-link" href="https://lonerstrike.com/docs#studio-why-not" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-            Why won't it compile?
+            {tr("studio:helpMenu.whyWontItCompile")}
           </a>
           {onTour && (
             <button type="button" role="menuitem" onClick={pick(onTour)}>

@@ -34,9 +34,12 @@ export type LangMeta = {
 };
 
 // ---- the files ------------------------------------------------------------------------
-const EN = import.meta.glob<Catalog>("../locales/en/*.json", { eager: true, import: "default" });
-const METAS = import.meta.glob<LangMeta>("../locales/*/_meta.json", { eager: true, import: "default" });
-const LAZY = import.meta.glob<Catalog>(["../locales/*/*.json", "!../locales/en/*.json", "!../locales/*/_meta.json"], { import: "default" });
+// (outside Vite, as in the node tests esbuild bundles, there's no import.meta.glob: no catalogs,
+// so text comes out as its key)
+const none = <T,>(): Record<string, T> => ({});
+const EN = (() => { try { return import.meta.glob<Catalog>("../locales/en/*.json", { eager: true, import: "default" }); } catch { return none<Catalog>(); } })();
+const METAS = (() => { try { return import.meta.glob<LangMeta>("../locales/*/_meta.json", { eager: true, import: "default" }); } catch { return none<LangMeta>(); } })();
+const LAZY = (() => { try { return import.meta.glob<Catalog>(["../locales/*/*.json", "!../locales/en/*.json", "!../locales/*/_meta.json"], { import: "default" }); } catch { return none<() => Promise<Catalog>>(); } })();
 
 const parts = (path: string) => {
   const m = /locales\/([^/]+)\/([^/]+)\.json$/.exec(path);
@@ -53,7 +56,7 @@ export const SOURCE = "en";
 // (layout testing: accented, longer English; listed in development, or with ls.pseudo=1)
 LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)" };
 export const showPseudo = () => {
-  if (import.meta.env.DEV) return true;
+  if (import.meta.env?.DEV) return true;
   try {
     return localStorage.getItem("ls.pseudo") === "1";
   } catch {
@@ -191,7 +194,7 @@ function lookup(lang: string, ns: string, key: string, vars?: Vars): string {
     const s = template(l, ns, key, vars);
     if (s !== undefined && s !== "") return s;
   }
-  if (import.meta.env.DEV && !missing.has(`${ns}:${key}`)) {
+  if (import.meta.env?.DEV && !missing.has(`${ns}:${key}`)) {
     missing.add(`${ns}:${key}`);
     console.warn(`i18n: no English text for ${ns}:${key}`);
   }

@@ -3,6 +3,7 @@
 // variable (or a Function's local), map marker, or an event node.
 
 import { allVariables } from "./pins";
+import { tr } from "../../../i18n";
 import { addMarker, freshPartId, remove, removeGraphPart, removeMarker, removeType, removeVariable, uniqueName, updateEnum, updateFunction, updateMacro, updateMarker, updateStruct, updateVariable } from "./graphOps";
 import { extractItem, insertItem } from "./library";
 import { nodeDef } from "./registry";
@@ -24,7 +25,8 @@ export function partOf(g: Graph, id: string): PartRef | null {
   return null;
 }
 
-export const KIND_NAME: Record<PartKind, string> = { fn: "Function", macro: "Macro", struct: "struct", enum: "enum", var: "variable", marker: "map marker", event: "event" };
+/** a part kind's name, in the current language */
+export const kindName = (k: PartKind) => tr(`studio:parts.kind.${k}`);
 
 export function partName(g: Graph, p: PartRef): string {
   switch (p.kind) {
@@ -73,9 +75,9 @@ export function usesOf(g: Graph, p: PartRef): { nodes: GNode[]; others: string[]
   });
   const others: string[] = [];
   if (typeRef) {
-    for (const v of allVariables(g)) if (hasType(v.type)) others.push(`the variable “${v.name}”`);
-    for (const s of g.structs ?? []) if (s.id !== p.id && s.fields.some((f) => hasType(f.type))) others.push(`the struct “${s.name}”`);
-    for (const f of [...(g.functions ?? []), ...(g.macros ?? [])]) if ([...f.inputs, ...f.outputs].some((m) => hasType(m.type))) others.push(`“${f.name}”'s pins`);
+    for (const v of allVariables(g)) if (hasType(v.type)) others.push(tr("studio:parts.theVariable", { name: v.name }));
+    for (const s of g.structs ?? []) if (s.id !== p.id && s.fields.some((f) => hasType(f.type))) others.push(tr("studio:parts.theStruct", { name: s.name }));
+    for (const f of [...(g.functions ?? []), ...(g.macros ?? [])]) if ([...f.inputs, ...f.outputs].some((m) => hasType(m.type))) others.push(tr("studio:parts.sPins", { name: f.name }));
   }
   return { nodes, others };
 }
@@ -85,10 +87,14 @@ export function whereText(g: Graph, u: { nodes: GNode[]; others: string[] }): st
   const by = new Map<string, number>();
   for (const n of u.nodes) {
     const eg = (g.eventGraphs ?? []).find((e) => e.id === n.graph);
-    const home = !n.graph ? "the Event Graph" : eg ? `the ${eg.name} graph` : [...(g.functions ?? []), ...(g.macros ?? [])].find((x) => x.id === n.graph)?.name ?? "a Function";
+    // where, as "kind|name" (the text is put together below, in the current language)
+    const home = !n.graph ? "event|" : eg ? `graph|${eg.name}` : `fn|${[...(g.functions ?? []), ...(g.macros ?? [])].find((x) => x.id === n.graph)?.name ?? tr("studio:parts.aFunction")}`;
     by.set(home, (by.get(home) ?? 0) + 1);
   }
-  const parts = [...by].map(([home, c], i) => `${c}${i === 0 ? ` node${c === 1 ? "" : "s"}` : ""} ${home.startsWith("the ") ? "on" : "in"} ${home}`);
+  const parts = [...by].map(([home, c], i) => {
+    const [kind, name] = [home.slice(0, home.indexOf("|")), home.slice(home.indexOf("|") + 1)];
+    return tr(`studio:parts.where.${kind}${i === 0 ? "Nodes" : ""}`, { count: c, name });
+  });
   return [...parts, ...u.others].join(", ");
 }
 

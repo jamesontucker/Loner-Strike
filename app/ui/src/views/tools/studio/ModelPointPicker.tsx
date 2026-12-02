@@ -31,14 +31,14 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     return (
       <>
         <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label={tr("studio:modelPointPicker.bone")}>
-          <option value="">{list.length ? (cur && !list.includes(cur) ? tr("studio:modelPointPicker.notInThisModel", { cur }) : tr("studio:modelPointPicker.pickABone")) : pts.error ?? tr("studio:modelPointPicker.thisModelHasNoBones")}</option>
+          <option value="">{list.length ? (cur && !list.includes(cur) ? tr("studio:modelPointPicker.notInThisModel", { point: cur }) : tr("studio:modelPointPicker.pickABone")) : pts.error ?? tr("studio:modelPointPicker.thisModelHasNoBones")}</option>
           {list.map((b) => (
             <option key={b} value={b}>
               {b}
             </option>
           ))}
         </select>
-        {pts.fallback && <p className="st-side-help">{tr("studio:modelPointPicker.theStandardPlayerSkeletonThe")}</p>}
+        {pts.fallback && <p className="st-side-help">{tr("studio:modelPointPicker.theStandardPlayerSkeleton")}</p>}
       </>
     );
   }

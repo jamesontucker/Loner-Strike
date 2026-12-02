@@ -39,15 +39,15 @@ export const useStudioTour = create<TourState>((set) => ({ ...read(), step: -1, 
 export type TourStep = { at?: string; title: string; text: string };
 
 export const TOUR_STEPS: TourStep[] = [
-  { get title() { return tr("studio:tour.welcomeToTheGameMode"); }, get text() { return tr("studio:tour.thisIsInfectionOneOf"); } },
+  { get title() { return tr("studio:tour.welcomeToTheGameMode"); }, get text() { return tr("studio:tour.thisIsInfectionOne"); } },
   { at: ".st-canvas", get title() { return tr("studio:tour.theCanvas"); }, get text() { return tr("studio:tour.eachBoxIsANode"); } },
   { at: ".st-canvas", get title() { return tr("studio:tour.addingNodes"); }, get text() { return tr("studio:tour.rightClickEmptySpacePress"); } },
-  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, get text() { return tr("studio:tour.theModesOwnPiecesIts"); } },
+  { at: ".st-mb", get title() { return tr("studio:tour.myMode"); }, get text() { return tr("studio:tour.theModesOwnPieces"); } },
   { at: ".st-side", get title() { return tr("studio:tour.details"); }, get text() { return tr("studio:tour.pickANodeToSee"); } },
-  { at: ".st-results", get title() { return tr("studio:tour.problems"); }, get text() { return tr("studio:tour.theQuickCheckRunsAs"); } },
-  { at: "[data-testid=studio-compile]", get title() { return tr("studio:tour.compile"); }, get text() { return tr("studio:tour.runsTheRealCompilerOn"); } },
-  { at: "[data-testid=studio-test]", get title() { return tr("studio:tour.testRun"); }, get text() { return tr("studio:tour.playsTheModeOnA"); } },
-  { at: "[data-testid=studio-playtest]", get title() { return tr("studio:tour.playtest"); }, get text() { return tr("studio:tour.startsTheGameInThis"); } },
+  { at: ".st-results", get title() { return tr("studio:tour.problems"); }, get text() { return tr("studio:tour.theQuickCheckRuns"); } },
+  { at: "[data-testid=studio-compile]", get title() { return tr("studio:tour.compile"); }, get text() { return tr("studio:tour.runsTheRealCompiler"); } },
+  { at: "[data-testid=studio-test]", get title() { return tr("studio:tour.testRun"); }, get text() { return tr("studio:tour.playsTheMode"); } },
+  { at: "[data-testid=studio-playtest]", get title() { return tr("studio:tour.playtest"); }, get text() { return tr("studio:tour.startsTheGame"); } },
   { at: ".tl-actionbar", get title() { return tr("studio:tour.saveAndInstall"); }, get text() { return tr("studio:tour.saveKeepsTheGraphInstall"); } },
   { at: "[data-testid=studio-help-menu]", get title() { return tr("studio:tour.help"); }, get text() { return tr("studio:tour.nodeHelpExplainsEveryNode"); } },
 ];
@@ -70,7 +70,7 @@ export function TourOffer({ onStart }: { onStart: () => void }) {
   return (
     <aside className="banner st-tour-offer" role="dialog" aria-label={tr("studio:tour.studioTour")} aria-modal="false" data-testid="studio-tour-offer">
       <span>
-        <strong>{tr("studio:tour.newToTheStudio")}</strong> {tr("studio:tour.aOneMinuteTourOn")}
+        <strong>{tr("studio:tour.newToTheStudio")}</strong> {tr("studio:tour.aOneMinuteTour")}
       </span>
       <span className="st-tour-actions">
         <button type="button" className="btn small primary" onClick={() => (write({ offered: true, never: false }), t.set({ offered: true }), onStart())}>
@@ -83,7 +83,7 @@ export function TourOffer({ onStart }: { onStart: () => void }) {
           {tr("studio:tour.dontShowAgain")}
         </button>
       </span>
-      <span className="st-muted">It's in the ? menu any time.</span>
+      <span className="st-muted">{tr("studio:tour.inHelpMenu")}</span>
     </aside>
   );
 }

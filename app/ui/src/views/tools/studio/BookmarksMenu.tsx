@@ -35,11 +35,11 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
       window.removeEventListener("keydown", esc);
     };
   }, [open, uid]);
-  const tabName = (t: string) => (t ? (graph?.functions?.find((f) => f.id === t)?.name ?? graph?.macros?.find((m) => m.id === t)?.name ?? graph?.eventGraphs?.find((e) => e.id === t)?.name ?? "a graph") : "Event Graph");
+  const tabName = (t: string) => (t ? (graph?.functions?.find((f) => f.id === t)?.name ?? graph?.macros?.find((m) => m.id === t)?.name ?? graph?.eventGraphs?.find((e) => e.id === t)?.name ?? tr("studio:bookmarksMenu.aGraph")) : tr("studio:bookmarksMenu.eventGraph"));
   const set = async (i: number) => {
     const vp = rf.getViewport();
     setOpen(false);
-    const name = await askText(`Name bookmark ${i + 1}`, { get label() { return tr("studio:bookmarksMenu.name"); }, placeholder: `Bookmark ${i + 1}`, max: 30 }, { get ok() { return tr("studio:bookmarksMenu.keepThisView"); } });
+    const name = await askText(tr("studio:bookmarksMenu.nameBookmark", { number: i + 1 }), { get label() { return tr("studio:bookmarksMenu.name"); }, placeholder: tr("studio:bookmarksMenu.bookmarkN", { number: i + 1 }), max: 30 }, { get ok() { return tr("studio:bookmarksMenu.keepThisView"); } });
     if (name === null) return;
     const next = [...list];
     next[i] = { tab: useStudio.getState().tab, x: vp.x, y: vp.y, zoom: vp.zoom, name: name.trim().slice(0, 30) || `Bookmark ${i + 1}` };
@@ -61,7 +61,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const free = list.findIndex((b) => !b);
   return (
     <div className="st-help-menu" ref={box}>
-      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:bookmarksMenu.tidyUpTheMinimapAnd", { MOD })} data-testid="studio-view-menu">
+      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:bookmarksMenu.tidyUpTheMinimap", { mod: MOD })} data-testid="studio-view-menu">
         {tr("studio:bookmarksMenu.view2")}
       </button>
       {open && (
@@ -73,7 +73,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
             {tr("studio:bookmarksMenu.refreshNodes")} <span className="st-muted">{tr("studio:bookmarksMenu.whatAnUpdateChanged")}</span>
           </button>
           <button type="button" role="menuitemcheckbox" aria-checked={minimap} onClick={() => usePanels.getState().set({ minimap: !minimap })}>
-            {minimap ? "✓ " : ""}Show the minimap
+            {minimap ? "✓ " : ""}{tr("studio:bookmarksMenu.showTheMinimap")}
           </button>
           <div className="st-menu-head">{tr("studio:bookmarksMenu.bookmarks")}</div>
           {list.map((b, i) =>
@@ -82,7 +82,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
                 <button type="button" role="menuitem" onClick={() => go(b)}>
                   {b.name} <span className="st-muted">· {tabName(b.tab)}</span> <kbd>{MOD}{i + 1}</kbd>
                 </button>
-                <button type="button" className="st-bookmark-x" aria-label={`Clear bookmark ${i + 1}`} title={tr("studio:bookmarksMenu.clearIt")} onClick={() => clear(i)}>
+                <button type="button" className="st-bookmark-x" aria-label={tr("studio:bookmarksMenu.clearBookmark", { number: i + 1 })} title={tr("studio:bookmarksMenu.clear")} onClick={() => clear(i)}>
                   ×
                 </button>
               </div>
@@ -90,7 +90,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
           )}
           {free >= 0 ? (
             <button type="button" role="menuitem" onClick={() => void set(free)}>
-              {tr("studio:bookmarksMenu.keepThisViewAsA")} <kbd>{MOD}Shift+{free + 1}</kbd>
+              {tr("studio:bookmarksMenu.bookmark")} <kbd>{MOD}Shift+{free + 1}</kbd>
             </button>
           ) : (
             <p className="st-muted st-menu-note">{tr("studio:bookmarksMenu.allNineAreKeptClear")}</p>

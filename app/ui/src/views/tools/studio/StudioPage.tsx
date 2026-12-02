@@ -297,7 +297,7 @@ function Studio({ maps }: ToolProps) {
   }, [bpKey, bpsOff, playing]);
 
   const openId = async (id: string, fromAddress = false, tabId = "") => {
-    if (!fromAddress && dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat"), { get ok() { return tr("studio:studioPage.openWithoutSaving"); }, danger: true }))) return;
+    if (!fromAddress && dirty && !(await ask(tr("studio:studioPage.thisGraphHasChanges"), { get ok() { return tr("studio:studioPage.openWithoutSaving"); }, danger: true }))) return;
     try {
       const r = await api.openGraph(id);
       const p = parseGraph(r.graph);
@@ -314,10 +314,10 @@ function Studio({ maps }: ToolProps) {
 
   /** A new mode, from a template or example if given (`named`: no question, e.g. the tour's). */
   const newGraph = async (template?: { label: string; raw: string }, named?: string) => {
-    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat2"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
-    const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? "My mode", max: 40 }, { ok: "Create" }));
+    if (dirty && !(await ask(tr("studio:studioPage.graphHasChanges"), { get ok() { return tr("studio:studioPage.startANewOne"); }, danger: true }))) return;
+    const name = named ?? (await askText(tr("studio:studioPage.whatsTheModeCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: template?.label ?? tr("studio:studioPage.myMode"), max: 40 }, { ok: tr("studio:studioPage.create") }));
     if (name == null) return;
-    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || "My mode";
+    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || template?.label || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((g) => g.id)));
     let g: Graph;
     if (template) {
@@ -336,7 +336,7 @@ function Studio({ maps }: ToolProps) {
   /** An example opened to look at: not saved (nothing is made in Your modes) until Make it mine
    *  (UX review M10). The tour opens Infection this way. */
   const openExample = async (ex: (typeof EXAMPLES)[number], label = "example") => {
-    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThat3"), { ok: "Open it", danger: true }))) return false;
+    if (dirty && !(await ask(tr("studio:studioPage.thisGraphHasChangesThatArent"), { ok: tr("studio:studioPage.open"), danger: true }))) return false;
     const p = parseGraph(JSON.parse(ex.raw));
     if ("error" in p) return toast(p.error, true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
@@ -348,9 +348,9 @@ function Studio({ maps }: ToolProps) {
   const makeMine = async () => {
     const g = useStudio.getState().graph;
     if (!g) return;
-    const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? "My mode", max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
+    const name = await askText(tr("studio:studioPage.whatsYourCopyCalled"), { get label() { return tr("studio:studioPage.name"); }, placeholder: exampleOpen ?? tr("studio:studioPage.myMode"), max: 40 }, { get ok() { return tr("studio:studioPage.makeItMine"); } });
     if (name == null) return;
-    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || "My mode";
+    const clean = [...name.trim()].filter((c) => /[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(c)).join("").slice(0, 40) || exampleOpen || tr("studio:studioPage.myMode");
     const id = idFrom(clean, new Set((list ?? []).map((x) => x.id)));
     const mine = { ...g, mode: { ...g.mode, id, name: clean } };
     const r = await busy("studio-save", tr("studio:studioPage.savingYourCopy"), () => api.saveGraph(mine));
@@ -359,7 +359,7 @@ function Studio({ maps }: ToolProps) {
     useStudio.getState().markSaved();
     setExampleOpen(null);
     void refreshList();
-    toast(tr("studio:studioPage.isYoursNowItsIn", { clean }));
+    toast(tr("studio:studioPage.isYoursNow", { name: clean }));
   };
   const tour = async () => {
     // the tour points at both side panels
@@ -481,7 +481,7 @@ function Studio({ maps }: ToolProps) {
       s1.showResults("problems");
       const first = found.find((p) => p.level === "error" && p.node);
       if (first?.node && !quiet) focusRef.current(first.node);
-    } else if (!quiet) toast(state === "ok" ? `Compiled: no problems${r.secs ? ` (${r.secs} s)` : ""}.` : tr("studio:studioPage.compiledWithWarningsProblemsBelow"));
+    } else if (!quiet) toast(state === "ok" ? (r.secs ? tr("studio:studioPage.compiledOkSecs", { seconds: r.secs }) : tr("studio:studioPage.compiledOk")) : tr("studio:studioPage.compiledWithWarningsProblemsBelow"));
   };
 
   const run = async <T,>(label: string, f: () => Promise<T>) => {
@@ -515,7 +515,7 @@ function Studio({ maps }: ToolProps) {
       if (!g || !(await save(false))) return;
       const r = await api.compile(g, false);
       if (r.output) st.setOutput(r.output);
-      if (showCompile(r)) toast(tr("studio:studioPage.installedPickItOnThe", { name: g.mode.name }));
+      if (showCompile(r)) toast(tr("studio:studioPage.installedPick", { name: g.mode.name }));
       void refreshList();
     });
 
@@ -527,7 +527,7 @@ function Studio({ maps }: ToolProps) {
       cancelled.current = false;
       const g = useStudio.getState().graph;
       if (!g) return;
-      setStep("Saving");
+      setStep(tr("studio:studioPage.saving"));
       if (!(await save(false)) || cancelled.current) return;
       setStep(tr("studio:studioPage.compilingTheFirstTimeTakes"));
       const r = await api.playtest(g, activeBreakpoints(g, useStudio.getState().bpsOff));
@@ -540,7 +540,7 @@ function Studio({ maps }: ToolProps) {
       if (cancelled.current) return;
       if (state.game_open) {
         // the open game switches to the mode with a map change: much quicker than a restart
-        if (await ask(`The game is open. Switch it to \u201c${g.mode.name}\u201d on ${prefs.map} now? (A map change; the bots stay as they are.)`, { get ok() { return tr("studio:studioPage.switchTheOpenGame"); } })) {
+        if (await ask(tr("studio:studioPage.gameIsOpenSwitch", { name: g.mode.name, map: prefs.map }), { get ok() { return tr("studio:studioPage.switchTheOpenGame"); } })) {
           setStep(tr("studio:studioPage.switchingTheOpenGame"));
           const sw = await api.switchOpenGame(mode, prefs.map);
           if (!sw.error) {
@@ -577,7 +577,7 @@ function Studio({ maps }: ToolProps) {
       if (!g) return;
       const r = await api.generate(g, false);
       if (r.error) toast(r.error, true);
-      else if (!r.source) toast(tr("studio:studioPage.fixTheProblemsOnThe"), true);
+      else if (!r.source) toast(tr("studio:studioPage.fixTheProblems"), true);
       else setCode(r.source);
     });
 
@@ -586,7 +586,7 @@ function Studio({ maps }: ToolProps) {
       const g = useStudio.getState().graph;
       if (!g) return;
       const r = await api.openAsCode(g);
-      if (r.error || !r.name) return toast(r.error ?? tr("studio:studioPage.fixTheProblemsOnThe"), true);
+      if (r.error || !r.name) return toast(r.error ?? tr("studio:studioPage.fixTheProblems"), true);
       setCode(null);
       go("tools", `plugins:${r.folder}/${r.name}`);
     });
@@ -594,7 +594,7 @@ function Studio({ maps }: ToolProps) {
   const removeInstalled = async () => {
     const g = useStudio.getState().graph;
     if (!g) return;
-    if (!(await ask(`Remove the mode \u201c${g.mode.name}\u201d from the game? The graph is kept.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.mode.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.mode.id);
     if (r.error) toast(r.error, true);
     else toast(tr("studio:studioPage.removedFromTheGame"));
@@ -610,14 +610,14 @@ function Studio({ maps }: ToolProps) {
   };
 
   const removeGraph = async (g: api.GraphInfo) => {
-    if (!(await ask(`Delete the graph “${g.name}”?${g.installed ? " The installed mode stays in the game until you remove it." : ""}`, { ok: "Delete", danger: true }))) return;
+    if (!(await ask(g.installed ? tr("studio:studioPage.deleteGraphInstalled", { name: g.name }) : tr("studio:studioPage.deleteGraph", { name: g.name }), { ok: tr("studio:studioPage.delete"), danger: true }))) return;
     const r = await api.deleteGraph(g.id);
     if (r.error) toast(r.error, true);
     void refreshList();
   };
 
   const uninstall = async (g: api.GraphInfo) => {
-    if (!(await ask(tr("studio:studioPage.removeTheModeFromThe", { name: g.name }), { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("studio:studioPage.removeTheMode", { name: g.name }), { ok: tr("studio:studioPage.remove"), danger: true }))) return;
     const r = await api.uninstall(g.id);
     if (r.error) toast(r.error, true);
     else toast(tr("studio:studioPage.removedFromTheGame"));
@@ -726,7 +726,7 @@ function Studio({ maps }: ToolProps) {
         )}
         {returning && yours}
         <h3 className="st-start-head">{tr("studio:studioPage.exampleModes")}</h3>
-        <p className="st-muted">Small, finished modes with notes on every part: open one to see how it's made and play it; Make it mine keeps a copy to change.</p>
+        <p className="st-muted">{tr("studio:studioPage.smallFinishedModesWithNotes")}</p>
         <ul className="st-examples" data-testid="studio-examples">
           {EXAMPLES.map((t) => (
             <li key={t.id}>
@@ -771,12 +771,12 @@ function Studio({ maps }: ToolProps) {
     </button>
   );
   const undoBtn = (
-    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={`Undo (${MODK}Z)`}>
+    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={tr("studio:studioPage.undoKey", { mod: MODK })}>
       {tr("studio:studioPage.undo")}
     </button>
   );
   const redoBtn = (
-    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={`Redo (${MODK}Shift+Z)`}>
+    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={tr("studio:studioPage.redoShiftZ", { mod: MODK })}>
       {tr("studio:studioPage.redo")}
     </button>
   );
@@ -793,7 +793,7 @@ function Studio({ maps }: ToolProps) {
         <span className="spinner" /> {tr("studio:studioPage.testRun")}
       </span>
     ) : (
-      <button type="button" className="btn" data-testid="studio-test" onClick={() => void startTest()} disabled={!!working} title={tr("studio:studioPage.playTheModeOnA")}>
+      <button type="button" className="btn" data-testid="studio-test" onClick={() => void startTest()} disabled={!!working} title={tr("studio:studioPage.playTheMode")}>
         {tr("studio:studioPage.testRun2")}
       </button>
     );
@@ -809,7 +809,7 @@ function Studio({ maps }: ToolProps) {
     </button>
   );
   const onSaveBox = (
-    <label className="st-check-auto" title={tr("studio:studioPage.compileOnSaveCompileIn")}>
+    <label className="st-check-auto" title={tr("studio:studioPage.compileOnSaveCompile")}>
       <input
         type="checkbox"
         aria-label={tr("studio:studioPage.compileOnSave")}
@@ -820,7 +820,7 @@ function Studio({ maps }: ToolProps) {
           savePrefs(p);
         }}
       />
-      {narrow ? tr("studio:studioPage.compileOnSave") : "on save"}
+      {narrow ? tr("studio:studioPage.compileOnSave") : tr("studio:studioPage.save")}
     </label>
   );
   const mapPick = (
@@ -831,7 +831,7 @@ function Studio({ maps }: ToolProps) {
     </select>
   );
   const botsPick = (
-    <label className="st-bots" title={tr("studio:studioPage.howManyBotsJoinA")}>
+    <label className="st-bots" title={tr("studio:studioPage.howManyBotsJoin")}>
       <input
         className="st-field st-field-num"
         type="number"
@@ -845,7 +845,7 @@ function Studio({ maps }: ToolProps) {
           savePrefs({ ...prefs, bots: n });
         }}
       />
-      bots
+      {tr("studio:studioPage.bots2")}
     </label>
   );
   return (
@@ -884,14 +884,14 @@ function Studio({ maps }: ToolProps) {
               <span className="spinner" /> {tr("studio:studioPage.compiling")}
             </span>
           ) : (
-            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompilerOn", { MODK })}>
+            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompiler", { mod: MODK })}>
               {tr("studio:studioPage.compile")}
             </button>
           )}
           {(() => {
             const shown = full.state === "running" ? "running" : fullStale || full.state === "none" ? "none" : full.state;
             const icon = shown === "ok" ? "\u2713" : shown === "warn" ? "!" : shown === "error" || shown === "failed" ? "\u2715" : shown === "running" ? "\u2026" : "\u2013";
-            const text = withStop(fullText(full.state, fullStale) + (full.message ? `: ${full.message}` : "")) + " Click to see Problems.";
+            const text = withStop(fullText(full.state, fullStale) + (full.message ? `: ${full.message}` : "")) + " " + tr("studio:studioPage.clickForProblems");
             return (
               <button type="button" className={`st-check-icon ${shown}`} data-testid="studio-check-icon" data-state={shown} onClick={() => st.showResults("problems")} title={text} aria-label={text}>
                 {icon}
@@ -1015,15 +1015,15 @@ function Studio({ maps }: ToolProps) {
         dirty={dirty}
         errors={errors}
         working={working}
-        where="in your Game Mode Studio folder"
+        where={tr("studio:studioPage.inStudioFolder")}
         info={tr("studio:studioPage.savingKeepsTheGraphInstall")}
         save={{ onClick: () => save() }}
         undo={saved ? () => st.edit(() => saved) : null}
-        actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAddItTo"); } }]}
+        actions={[{ get label() { return tr("studio:studioPage.install"); }, get busyLabel() { return tr("studio:studioPage.compilingAndInstalling"); }, onClick: () => install(), disabled: errors > 0, get title() { return tr("studio:studioPage.compileAndAdd"); } }]}
         more={[
           { get label() { return tr("studio:studioPage.showCode"); }, onClick: () => showCode(), get note() { return tr("studio:studioPage.thePluginThisGraphBecomes"); } },
           { get label() { return tr("studio:studioPage.openInPluginStudio"); }, onClick: () => openCode(), get note() { return tr("studio:studioPage.readOnlySaveACopy"); } },
-          { get label() { return tr("studio:studioPage.removeFromTheGame"); }, danger: true, onClick: () => removeInstalled(), get note() { return tr("studio:studioPage.takesTheModeOutOf"); } },
+          { get label() { return tr("studio:studioPage.removeFromTheGame"); }, danger: true, onClick: () => removeInstalled(), get note() { return tr("studio:studioPage.takesTheModeOut"); } },
         ]}
         reset={false}
       />
@@ -1050,7 +1050,7 @@ function Studio({ maps }: ToolProps) {
                 type="button"
                 className="btn"
                 disabled={!!working}
-                title={tr("studio:studioPage.opensItReadOnlyIn")}
+                title={tr("studio:studioPage.opensItReadOnly")}
                 onClick={() => void openCode()}
               >
                 {tr("studio:studioPage.openInPluginStudio")}

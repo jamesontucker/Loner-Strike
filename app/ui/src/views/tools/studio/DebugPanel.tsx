@@ -79,12 +79,12 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
             }}
           >
             {v?.type === "bool" ? (
-              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v.name })}>
-                <option value="1">yes</option>
+              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValue", { name: v.name })}>
+                <option value="1">{tr("studio:debugPanel.yes")}</option>
                 <option value="0">no</option>
               </select>
             ) : en ? (
-              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v?.name })}>
+              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValue", { name: v?.name })}>
                 {en.values.map((val, i) => (
                   <option key={val} value={i}>
                     {val}
@@ -92,7 +92,7 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
                 ))}
               </select>
             ) : (
-              <input className="st-field" autoFocus type={v?.type === "number" ? "number" : "text"} maxLength={60} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v?.name })} />
+              <input className="st-field" autoFocus type={v?.type === "number" ? "number" : "text"} maxLength={60} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValue", { name: v?.name })} />
             )}
             <button type="submit" className="btn small primary" disabled={busy}>
               {busy ? (
@@ -100,7 +100,7 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
                   <span className="spinner" /> {tr("studio:debugPanel.setting")}
                 </>
               ) : (
-                "Set"
+                tr("studio:debugPanel.set")
               )}
             </button>
             <button type="button" className="btn small" onClick={() => setDraft(null)}>
@@ -117,7 +117,8 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
 /** "You set Score (Bob) to 5" for the log. */
 function setText(ev: { v?: unknown; p?: unknown; value?: unknown }, graph: Graph | null): string {
   const v = graph ? allVariables(graph).find((y) => y.id === ev.v) : undefined;
-  return `You set ${v?.name ?? String(ev.v)} to ${String(ev.value)}${v?.scope === "player" ? ` (player ${String(ev.p)})` : v?.scope === "team" ? ` (${ev.p === 1 ? "T" : "CT"})` : ""}`;
+  const vars = { name: v?.name ?? String(ev.v), value: String(ev.value), player: String(ev.p), team: ev.p === 1 ? "T" : "CT" };
+  return tr(v?.scope === "player" ? "studio:debugPanel.youSetPlayer" : v?.scope === "team" ? "studio:debugPanel.youSetTeam" : "studio:debugPanel.youSet", vars);
 }
 
 export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { onResume: () => void; onBpsOff: (off: boolean) => void; onRefresh: () => void; onStop: () => void; focus: (id: string) => void }) {
@@ -138,7 +139,7 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
     <section className="st-debug" aria-label={tr("studio:debugPanel.playtest")}>
       <div className="st-debug-bar">
         <span className={`st-dot${connected ? " on" : ""}${d.paused ? " paused" : ""}`} />
-        <strong>{d.paused ? "Paused" : connected ? `Playing${d.map ? ` on ${d.map}` : ""}` : tr("studio:debugPanel.waitingForTheGameS", { waited })}</strong>
+        <strong>{d.paused ? tr("studio:debugPanel.paused") : connected ? (d.map ? tr("studio:debugPanel.map", { map: d.map }) : tr("studio:debugPanel.playing")) : tr("studio:debugPanel.waitingForTheGame", { seconds: waited })}</strong>
         {!connected && (
           <span className="st-muted">
             {waited < 20
@@ -156,7 +157,7 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
         <button type="button" className="btn primary" disabled={!d.paused} onClick={onResume}>
           {tr("studio:debugPanel.resume")}
         </button>
-        <button type="button" className="btn" onClick={onStop} title={tr("studio:debugPanel.stopFollowingTheGameThe")}>
+        <button type="button" className="btn" onClick={onStop} title={tr("studio:debugPanel.stopFollowingTheGame")}>
           {tr("studio:debugPanel.stopDebugging")}
         </button>
       </div>
@@ -165,21 +166,21 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
           {d.paused ? (
             <>
               <h4>
-                Paused at{" "}
+                {tr("studio:debugPanel.paused2")}{" "}
                 <button type="button" className="st-link" onClick={() => focus(d.paused!.node)}>
                   {title(d.paused.node)}
                 </button>
               </h4>
-              <p className="st-muted">{tr("studio:debugPanel.everyoneIsFrozenAndThe")}</p>
+              <p className="st-muted">{tr("studio:debugPanel.everyoneIsFrozen")}</p>
               {d.paused.inputs && Object.keys(d.paused.inputs).length > 0 ? <Values values={d.paused.inputs} /> : <p className="st-muted">{tr("studio:debugPanel.thisNodeHasNoInputs")}</p>}
             </>
           ) : (
-            <p className="st-muted">Nodes light up as they run; the wires show the path the last flow took. Add a breakpoint (the dot on a node, or F9) to pause the world there. (A Playtest build records every node it runs: don't judge the mode's speed by it; Install makes the fast build.)</p>
+            <p className="st-muted">{tr("studio:debugPanel.nodesLightUp")}</p>
           )}
         </div>
         <div className="st-debug-col">
           <h4>
-            Live values{" "}
+            {tr("studio:debugPanel.liveValues")}{" "}
             <button type="button" className="st-link" onClick={onRefresh}>
               {tr("studio:debugPanel.refresh")}
             </button>
@@ -187,10 +188,10 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
           {d.vars ? (
             <>
               <div className="st-vars">
-                <span>Round {d.vars.round}</span>
-                <span>{d.vars.phase === "freeze" ? "Freeze time" : d.vars.phase === "ended" ? "Round over" : "Playing"}</span>
+                <span>{tr("studio:debugPanel.round")}{" "}{d.vars.round}</span>
+                <span>{d.vars.phase === "freeze" ? tr("studio:debugPanel.freezeTime") : d.vars.phase === "ended" ? tr("studio:debugPanel.roundOver") : tr("studio:debugPanel.playing")}</span>
                 <span>
-                  {Math.floor(d.vars.timeLeft / 60)}:{String(d.vars.timeLeft % 60).padStart(2, "0")} left
+                  {Math.floor(d.vars.timeLeft / 60)}:{String(d.vars.timeLeft % 60).padStart(2, "0")} {tr("studio:debugPanel.left")}
                 </span>
                 <span>
                   Alive: {d.vars.aliveT} T · {d.vars.aliveCT} CT
@@ -228,7 +229,7 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
               </table>
             </>
           ) : (
-            <p className="st-muted">{tr("studio:debugPanel.shownWhenTheWorldIs")}</p>
+            <p className="st-muted">{tr("studio:debugPanel.shownWhenTheWorld")}</p>
           )}
         </div>
         <div className="st-debug-col st-log">

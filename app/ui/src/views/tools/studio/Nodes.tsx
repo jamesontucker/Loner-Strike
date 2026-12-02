@@ -13,7 +13,7 @@ import type { GNode, GVariable, Graph } from "./schema";
 import { pinsFor, problemsFor, structureOf, watchKey, wiringOf } from "./nodeView";
 import { useMarks } from "./versionOps";
 import { addPin, countOf, countedOf, removePin } from "./pinCountOps";
-import { tr } from "../../../i18n";
+import { useLang, tr } from "../../../i18n";
 
 const CAT_CLASS: Record<string, string> = { Events: "ev", Conditions: "cond", Numbers: "num", Text: "num", Variables: "var", Timers: "timer", Players: "player", Messages: "msg", Scoring: "score", Components: "comp", "Map markers": "comp", Creatures: "creature", Flow: "flow", Arrays: "var", Maps: "var", Structs: "var", Enums: "var", Vectors: "num" };
 
@@ -132,7 +132,7 @@ function Pin({ pin, side, color, wired, problem, watch, value }: { pin: PinDef; 
   const exec = pin.type === "exec";
   const shape = container(pin.type)?.kind;
   return (
-    <div className={`st-pin st-pin-${side}${problem ? " bad" : ""}${watch ? " watched" : ""}${pin.orphan ? " st-pin-orphan" : ""}`} title={pin.orphan ? tr("studio:nodes.thisPinWasRemovedIn") : (problem ?? watch)}>
+    <div className={`st-pin st-pin-${side}${problem ? " bad" : ""}${watch ? " watched" : ""}${pin.orphan ? " st-pin-orphan" : ""}`} title={pin.orphan ? tr("studio:nodes.thisPinWasRemoved") : (problem ?? watch)}>
       <Handle
         type={side === "in" ? "target" : "source"}
         position={side === "in" ? Position.Left : Position.Right}
@@ -154,6 +154,7 @@ function Pin({ pin, side, color, wired, problem, watch, value }: { pin: PinDef; 
 const sameNode = (a: NodeProps, b: NodeProps) => a.id === b.id && a.selected === b.selected;
 
 export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
+  useLang((l) => l.lang); // memo'd: re-render when the language changes
   // (each piece by this node's id, so a drag step or a debugger batch re-renders only the nodes
   // it touches; docs/notes/PerfAudit.md #4, #8)
   const n = useStudio((s) => s.graph?.nodes.find((x) => x.id === id));
@@ -311,7 +312,7 @@ function AddPin({ id }: { id: string }) {
   if (!count) return null;
   return (
     <div className="st-node-addpin nodrag" data-testid="studio-addpin">
-      <button type="button" className="st-addpin" onClick={run(addPin)} disabled={count.n >= count.max} title={tr("studio:nodes.addAPinUpTo", { max: count.max })}>
+      <button type="button" className="st-addpin" onClick={run(addPin)} disabled={count.n >= count.max} title={tr("studio:nodes.addAPinUp", { max: count.max })}>
         {tr("studio:nodes.addPin")}
       </button>
       <button type="button" className="st-addpin st-addpin-x" onClick={run(removePin)} disabled={count.n <= count.min} title={tr("studio:nodes.removeTheLastPinOnly")} aria-label={tr("studio:nodes.removeLastPin")}>
@@ -327,6 +328,7 @@ function AddPin({ id }: { id: string }) {
 }
 
 export const RerouteNode = memo(function RerouteNode({ id, selected }: NodeProps) {
+  useLang((l) => l.lang); // memo'd: re-render when the language changes
   const graph = useStudio((s) => structureOf(s.graph));
   const bad = useStudio((s) => problemsFor(s.problems, id).length > 0);
   if (!graph) return null;
@@ -344,6 +346,7 @@ export const RerouteNode = memo(function RerouteNode({ id, selected }: NodeProps
 let resizeBefore: Graph | null = null;
 
 export const CommentNode = memo(function CommentNode({ id, selected }: NodeProps) {
+  useLang((l) => l.lang); // memo'd: re-render when the language changes
   const c = useStudio((s) => s.graph?.comments.find((x) => x.id === id));
   const live = useStudio((s) => s.live);
   const commit = useStudio((s) => s.commit);

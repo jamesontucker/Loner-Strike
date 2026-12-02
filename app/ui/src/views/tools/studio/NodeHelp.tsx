@@ -14,9 +14,9 @@ import { tr } from "../../../i18n";
 /** Ways to add a node without the list: a quick-add key, or a drag from My mode. */
 export function addTip(type: string): string | null {
   const k = Object.entries(QUICK_ADD).find(([, q]) => q.type === type)?.[0];
-  if (k) return tr("studio:nodeHelp.quickAddHoldAndClick", { toUpperCase: k.toUpperCase() });
+  if (k) return tr("studio:nodeHelp.quickAddHoldAndClick", { key: k.toUpperCase() });
   const from: Record<string, string> = { "var.get": "var", "var.set": "var", "event.call": "cevent", "event.custom": "cevent", "timer.by_event": "cevent", "table.get_row": "table", "table.for_each": "table", "flow.switch_enum": "enum", "enum.value": "enum", "struct.make": "struct", "struct.break": "struct", "timeline.play": "tline" };
-  return from[type] ? `From My mode: ${dragHint(from[type]).replace(/^Drag onto the canvas/, "drag the item onto the canvas")}.` : null;
+  return from[type] ? tr("studio:nodeHelp.fromMyMode", { hint: dragHint(from[type]).replace(/^Drag onto the canvas/, "drag the item onto the canvas") }) : null;
 }
 
 export type HelpPin = { id: string; dir: "in" | "out"; help: string };
@@ -283,10 +283,10 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
             }}
           />
           <p className="st-help-pad st-muted st-help-quick">
-            Quick add: hold a key and click empty space: {quickAddList().map((q) => `${q.key} ${q.title}`).join(" · ")}.
+            {tr("studio:nodeHelp.quickAddHoldAKey")}{" "}{quickAddList().map((q) => `${q.key} ${q.title}`).join(" · ")}.
           </p>
           <div className="st-help-list" ref={list} role="listbox" aria-label={tr("studio:nodeHelp.nodes")}>
-            {found.length === 0 && <div className="st-palette-none">{tr("studio:nodeHelp.noNodeMatchesThat")}</div>}
+            {found.length === 0 && <div className="st-palette-none">{tr("studio:nodeHelp.noNodeMatches")}</div>}
             {(byCat ?? [["", found] as [string, string[]]]).map(([c, ts]) => (
               <div key={c || "found"}>
                 {c && <div className="st-palette-cat">{c}</div>}

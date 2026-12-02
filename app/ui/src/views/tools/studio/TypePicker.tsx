@@ -7,9 +7,9 @@ import { BUILTIN_ENUMS, type Graph } from "./schema";
 import { tr } from "../../../i18n";
 
 const BASE_NAMES: Record<string, string> = {
-  number: "Number", bool: "Yes/No", text: "Text", player: "Player", entity: "Entity", team: "Team", vector: "Vector", timer: "Timer",
-  model: "Model", sprite: "Sprite", sound: "Sound", decal: "Decal", color: "Color",
-  npc: "NPC", creature: "Creature", projectile: "Projectile", volume: "Trigger Volume", objmarker: "Objective Marker", component: "Component", soundloop: "Sound Loop",
+  get number() { return tr("studio:typePicker.type.number"); }, get bool() { return tr("studio:typePicker.type.bool"); }, get text() { return tr("studio:typePicker.type.text"); }, get player() { return tr("studio:typePicker.type.player"); }, get entity() { return tr("studio:typePicker.type.entity"); }, get team() { return tr("studio:typePicker.type.team"); }, get vector() { return tr("studio:typePicker.type.vector"); }, get timer() { return tr("studio:typePicker.type.timer"); },
+  get model() { return tr("studio:typePicker.type.model"); }, get sprite() { return tr("studio:typePicker.type.sprite"); }, get sound() { return tr("studio:typePicker.type.sound"); }, get decal() { return tr("studio:typePicker.type.decal"); }, get color() { return tr("studio:typePicker.type.color"); },
+  get npc() { return tr("studio:typePicker.type.npc"); }, get creature() { return tr("studio:typePicker.type.creature"); }, get projectile() { return tr("studio:typePicker.type.projectile"); }, get volume() { return tr("studio:typePicker.type.volume"); }, get objmarker() { return tr("studio:typePicker.type.objmarker"); }, get component() { return tr("studio:typePicker.type.component"); }, get soundloop() { return tr("studio:typePicker.type.soundloop"); },
 };
 
 /** The type menu in groups (StudioTypes.md): what most modes need first, the game's things, files,
@@ -49,8 +49,8 @@ export function TypePicker({
   const builtinName = (t: string) => BUILTIN_ENUMS.find((e) => `enum:${e.id}` === t)?.name ?? (t === "struct:ls_transform" ? "Transform" : undefined);
   const groups: [string, [string, string][]][] = GROUPS.map(([g, ts]) => [g, ts.filter((t) => (BASE_TYPES as readonly string[]).includes(t) || builtinName(t)).map((t): [string, string] => [t, BASE_NAMES[t] ?? builtinName(t) ?? t])]);
   groups.push(["Mine", [
-    ...(graph.enums ?? []).map((e): [string, string] => [`enum:${e.id}`, `${e.name} (enum)`]),
-    ...(structs && shape !== "map" ? (graph.structs ?? []).map((s): [string, string] => [`struct:${s.id}`, `${s.name} (struct)`]) : []),
+    ...(graph.enums ?? []).map((e): [string, string] => [`enum:${e.id}`, tr("studio:typePicker.enumName", { name: e.name })]),
+    ...(structs && shape !== "map" ? (graph.structs ?? []).map((s): [string, string] => [`struct:${s.id}`, tr("studio:typePicker.structName", { name: s.name })]) : []),
   ]]);
   const items: [string, string][] = groups.flatMap(([, x]) => x);
   return (
@@ -60,8 +60,8 @@ export function TypePicker({
         <select className="st-field" aria-label={tr("studio:typePicker.oneOrMany", { label })} value={shape} onChange={(e) => onChange(make(e.target.value, item, key))}>
           {exec && <option value="exec">{tr("studio:typePicker.flow")}</option>}
           <option value="single">{tr("studio:typePicker.one")}</option>
-          {containers && <option value="array">{tr("studio:typePicker.arrayOf")}</option>}
-          {containers && <option value="map">{tr("studio:typePicker.mapFrom")}</option>}
+          {containers && <option value="array">{tr("studio:typePicker.array")}</option>}
+          {containers && <option value="map">{tr("studio:typePicker.map")}</option>}
         </select>
       )}
       {shape === "map" && (
@@ -79,7 +79,7 @@ export function TypePicker({
       {shape !== "exec" && (
         <select className="st-field" aria-label={label} value={item} onChange={(e) => onChange(make(shape, e.target.value, key))}>
           {groups.filter(([, x]) => x.length).map(([g, x]) => (
-            <optgroup key={g} label={g}>
+            <optgroup key={g} label={tr(`studio:typePicker.group.${g}`)}>
               {x.map(([k, l]) => (
                 <option key={k} value={k}>
                   {l}

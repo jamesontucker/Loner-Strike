@@ -6,6 +6,7 @@
 import { container, nodeDef, PIN_TYPES, type NodeDef, type PinDef, type PinType } from "./registry";
 import { allEnums, allStructs, type GMember, type GNode, type Graph } from "./schema";
 import { tablePins } from "./tables";
+import { tr } from "../../../i18n";
 
 export const BASE_TYPES = [
   "number", "bool", "text", "player", "entity", "team", "vector", "timer",
@@ -33,7 +34,7 @@ export function typeOk(g: Graph, t: string): boolean {
 /** A type's name for people: Number, Array of Players, Loadout... */
 export function typeLabel(g: Graph | null, t: string): string {
   const c = container(t);
-  if (c) return c.kind === "array" ? `Array of ${typeLabel(g, c.item)}` : `Map of ${typeLabel(g, c.key ?? "text")} to ${typeLabel(g, c.item)}`;
+  if (c) return c.kind === "array" ? tr("studio:pins.array", { type: typeLabel(g, c.item) }) : tr("studio:pins.map", { key: typeLabel(g, c.key ?? "text"), type: typeLabel(g, c.item) });
   if (t.startsWith("enum:")) return allEnums(g).find((e) => `enum:${e.id}` === t)?.name ?? "Enum";
   if (t.startsWith("struct:")) return allStructs(g).find((s) => `struct:${s.id}` === t)?.name ?? "Struct";
   return PIN_TYPES[t]?.label ?? t;
@@ -302,7 +303,7 @@ export function nodeTitle(g: Graph, n: GNode): string {
     case "timer.by_event": {
       const c = (g.customEvents ?? []).find((x) => x.id === n.params.event);
       if (!c) return def.title;
-      return n.type === "event.custom" ? `Custom Event: ${c.name}` : n.type === "event.call" ? `Call ${c.name}` : `Set Timer by ${c.name}`;
+      return tr(n.type === "event.custom" ? "studio:palette.customEvent" : n.type === "event.call" ? "studio:palette.callEvent" : "studio:palette.setTimer", { name: c.name });
     }
     case "macro.use":
       return macroOf(g, n.params.macro)?.name ?? "Macro (pick one)";
@@ -317,7 +318,7 @@ export function nodeTitle(g: Graph, n: GNode): string {
     }
     case "flow.switch_enum": {
       const e = enumOf(g, n.params.enum);
-      return e ? `Switch on ${e.name}` : def.title;
+      return e ? tr("studio:pins.switch", { name: e.name }) : def.title;
     }
     case "enum.value": {
       const e = enumOf(g, n.params.enum);

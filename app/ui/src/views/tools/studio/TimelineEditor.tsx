@@ -22,7 +22,7 @@ export { valueAt };
 const HEAD = 170;
 const LANE: Record<GTrack["kind"], number> = { float: 140, vector: 140, color: 44, event: 36 };
 const COMP = ["#e05a4f", "#5fbf6a", "#5a8fe0"];
-const KIND_NAME: Record<GTrack["kind"], string> = { float: "Number", vector: "Position", color: "Color", event: "Event" };
+const kindName = (k: GTrack["kind"]) => tx(`studio:timelineEditor.kind.${k}`);
 
 const comps = (tr: GTrack) => (tr.kind === "vector" ? [0, 1, 2] : tr.kind === "float" ? [undefined] : []);
 
@@ -175,8 +175,8 @@ export function TimelineEditor({ id }: { id: string }) {
     }));
 
   const keyMenu = (e: React.MouseEvent, tr: GTrack, i: number) =>
-    cm.open(e, `${tr.name}: key at ${tr.keys[i].t} s`, [
-      ...EASES.map(([e, label]) => ({ label: `${label}${(tr.keys[i].ease ?? "linear") === e ? " ✓" : ""}`, run: () => setEase(tr.id, i, e) })),
+    cm.open(e, tx("studio:timelineEditor.keyAtS", { name: tr.name, time: tr.keys[i].t }), [
+      ...EASES().map(([e, label]) => ({ label: `${label}${(tr.keys[i].ease ?? "linear") === e ? " ✓" : ""}`, run: () => setEase(tr.id, i, e) })),
       "-",
       { get label() { return tx("studio:timelineEditor.deleteKey"); }, danger: true, run: () => (setTrack(tr.id, (x) => ({ ...x, keys: x.keys.filter((_, j) => j !== i) })), setSel(null)) },
     ]);
@@ -297,7 +297,7 @@ export function TimelineEditor({ id }: { id: string }) {
       {cm.menu}
       <div className="st-tl-bar">
         <label>
-          Name{" "}
+          {tx("studio:timelineEditor.name")}{" "}
           <input
             ref={nameRef}
             className="st-field"
@@ -326,12 +326,12 @@ export function TimelineEditor({ id }: { id: string }) {
           <input type="checkbox" checked={!!tl.useLastKey} onChange={(e) => set((t) => ({ ...t, useLastKey: e.target.checked }))} /> {tx("studio:timelineEditor.useLastKeyframe")}
         </label>
         <label title={tx("studio:timelineEditor.howOftenTheServerWorks")}>
-          Tick{" "}
+          {tx("studio:timelineEditor.tick")}{" "}
           {/* (a graph saved with less than 0.1 s runs at 0.1 s, and shows it: QA4-B) */}
           <select className="st-field" value={Math.max(tl.tick, 0.1)} onChange={(e) => set((t) => ({ ...t, tick: Number(e.target.value) }))} aria-label={tx("studio:timelineEditor.tick")}>
             {[0.1, 0.2, 0.5].map((x) => (
               <option key={x} value={x}>
-                {x} s{x === 0.1 ? " (default, the fastest)" : ""}
+                {x} s{x === 0.1 ? tx("studio:timelineEditor.defaultTheFastest") : ""}
               </option>
             ))}
           </select>
@@ -339,7 +339,7 @@ export function TimelineEditor({ id }: { id: string }) {
         <span className="st-grow" />
         {(["float", "vector", "color", "event"] as const).map((k) => (
           <button key={k} type="button" className="btn small" onClick={() => set((t) => (t.tracks.length >= 8 ? t : { ...t, tracks: [...t.tracks, newTrack(t, k)] }))} disabled={tl.tracks.length >= 8} title={tl.tracks.length >= 8 ? tx("studio:timelineEditor.aTimelineHasAtMost") : undefined}>
-            + {KIND_NAME[k]} track
+            {tx("studio:timelineEditor.addTrack", { kind: kindName(k) })}
           </button>
         ))}
         <button type="button" className="btn small" onClick={fit} title={tx("studio:timelineEditor.fitTheWholeLengthF")}>
@@ -353,7 +353,7 @@ export function TimelineEditor({ id }: { id: string }) {
           title={tx("studio:timelineEditor.deleteThisTimelineTheNodes")}
           onClick={async () => {
             const used = graph.nodes.filter((n) => n.type === "timeline.play" && n.params.timeline === id).length;
-            if (!(await ask(`Remove the Timeline “${tl.name}”?${used ? ` ${used} node${used === 1 ? "" : "s"} play it and show a problem until changed.` : ""}`, { ok: "Remove", danger: true }))) return;
+            if (!(await ask(used ? tx("studio:timelineEditor.removeUsed", { name: tl.name, count: used }) : tx("studio:timelineEditor.removeAsk", { name: tl.name }), { ok: tx("studio:timelineEditor.remove"), danger: true }))) return;
             closeTab(id);
             openTab("");
             edit((g) => removeTimeline(g, id));
@@ -362,14 +362,14 @@ export function TimelineEditor({ id }: { id: string }) {
           {tx("studio:timelineEditor.deleteTimeline")}
         </button>
       </div>
-      {!(selKey && selTrack && sel) && <div className="st-tl-key st-tl-key-hint st-muted">Click a lane to add a key; click a key to change it (right-click: how it goes to the next).</div>}
+      {!(selKey && selTrack && sel) && <div className="st-tl-key st-tl-key-hint st-muted">{tx("studio:timelineEditor.clickALaneToAdd")}</div>}
       {selKey && selTrack && sel && (
         <div className="st-tl-key" data-testid="timeline-key">
           <span>
             {selTrack.name}: key
           </span>
           <label>
-            Time{" "}
+            {tx("studio:timelineEditor.time")}{" "}
             <input className="st-field st-field-num" type="number" min={0} max={tl.length} step={0.01} value={selKey.t} onChange={(e) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, t: Math.min(tl.length, Math.max(0, Number(e.target.value) || 0)) } : k)) }))} aria-label={tx("studio:timelineEditor.keyTime")} />
           </label>
           {selTrack.kind === "float" && (
@@ -393,7 +393,7 @@ export function TimelineEditor({ id }: { id: string }) {
             ))}
           {selTrack.kind === "color" && (
             <label>
-              Color{" "}
+              {tx("studio:timelineEditor.color")}{" "}
               <input
                 type="color"
                 value={`#${[0, 1, 2].map((c) => Math.round(num(selKey.v, c)).toString(16).padStart(2, "0")).join("")}`}
@@ -408,9 +408,9 @@ export function TimelineEditor({ id }: { id: string }) {
           )}
           {selTrack.kind !== "event" && (
             <label>
-              To the next{" "}
+              {tx("studio:timelineEditor.theNext")}{" "}
               <select className="st-field" value={selKey.ease ?? "linear"} onChange={(e) => setEase(selTrack.id, sel.key, e.target.value as Ease)} aria-label={tx("studio:timelineEditor.keyInterpolation")}>
-                {EASES.map(([e, label]) => (
+                {EASES().map(([e, label]) => (
                   <option key={e} value={e}>
                     {label}
                   </option>
@@ -419,7 +419,7 @@ export function TimelineEditor({ id }: { id: string }) {
             </label>
           )}
           {selTrack.kind !== "event" && selTrack.kind !== "color" && (
-            <button type="button" className="btn small" onClick={() => autoTangents(selTrack.id, sel.key)} title={tx("studio:timelineEditor.itsTangentsGoBackTo")} disabled={!("tin" in selKey) && !("tout" in selKey)}>
+            <button type="button" className="btn small" onClick={() => autoTangents(selTrack.id, sel.key)} title={tx("studio:timelineEditor.itsTangentsGoBack")} disabled={!("tin" in selKey) && !("tout" in selKey)}>
               {tx("studio:timelineEditor.autoTangents")}
             </button>
           )}
@@ -451,7 +451,7 @@ export function TimelineEditor({ id }: { id: string }) {
               <div className="st-tl-head" style={{ width: HEAD, height: h }} data-testid="timeline-head">
                 <input className="st-field" value={tr.name} maxLength={30} onChange={(e) => setTrack(tr.id, (x) => ({ ...x, name: e.target.value.slice(0, 30) }))} aria-label={tx("studio:timelineEditor.trackName", { name: tr.name })} />
                 <span className="st-muted">
-                  {KIND_NAME[tr.kind]}
+                  {kindName(tr.kind)}
                   {tr.kind === "vector" && (
                     <>
                       {" "}
@@ -463,7 +463,7 @@ export function TimelineEditor({ id }: { id: string }) {
                     </>
                   )}
                 </span>
-                <button type="button" className="st-tl-x" aria-label={`Remove track ${tr.name}`} title={`Remove the track “${tr.name}” (Undo brings it back)`} onClick={() => (set((t) => ({ ...t, tracks: t.tracks.filter((x) => x.id !== tr.id) })), setSel(null))}>
+                <button type="button" className="st-tl-x" aria-label={tx("studio:timelineEditor.removeTrack", { name: tr.name })} title={tx("studio:timelineEditor.removeTheTrackUndoBrings", { name: tr.name })} onClick={() => (set((t) => ({ ...t, tracks: t.tracks.filter((x) => x.id !== tr.id) })), setSel(null))}>
                   ×
                 </button>
                 {/* the lane's value range, beside it (inside the lane the numbers sat under keys) */}

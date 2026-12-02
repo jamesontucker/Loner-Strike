@@ -30,13 +30,13 @@ export function testText(run: TestRunState | null, stale: boolean, now: number):
   if (!run) return tr("studio:results.notTestRunYet");
   if (run.phase === "running") return tr("studio:results.testRunGoing");
   if (run.phase === "stopped") return tr("studio:results.testRunCanceled");
-  if (run.phase === "failed") return `Test run couldn't finish: ${run.error ?? "it stopped"}`;
+  if (run.phase === "failed") return tr("studio:results.theTestRunCouldntFinish", { error: run.error ?? tr("studio:results.itStopped") });
   const v = run.result?.verdict;
   const end = run.steps.length ? run.steps[run.steps.length - 1].at : run.started;
   const mins = Math.max(0, Math.round((now - end) / 60000));
-  const ago = mins < 1 ? "just now" : tr("studio:results.minAgo", { mins });
-  const what = v === "pass" ? "Tested \u2713" : v === "warn" ? tr("studio:results.testedWithWarnings") : tr("studio:results.testRunFailed");
-  return `${what} ${ago}${stale ? " (edited since)" : ""}`;
+  const ago = mins < 1 ? tr("studio:results.justNow") : tr("studio:results.minAgo", { minutes: mins });
+  const what = v === "pass" ? tr("studio:results.testedOk") : v === "warn" ? tr("studio:results.testedWithWarnings") : tr("studio:results.testRunFailed");
+  return tr(stale ? "studio:results.statusStale" : "studio:results.status", { what, ago });
 }
 
 function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; titleOf: (id: string) => string; onStart?: () => void }) {
@@ -79,12 +79,12 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           {tr("studio:results.cancel")}
         </button>
       )}
-      {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServerWas")}</p>}
+      {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServer")}</p>}
       {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: run.error })}</p>}
       {run.phase === "done" && r && (
         <>
           <p className={`st-test-verdict ${r.verdict}`} data-testid="studio-test-verdict" data-verdict={r.verdict}>
-            {r.verdict === "pass" ? "Passed" : r.verdict === "warn" ? tr("studio:results.passedWithWarnings") : "Failed"}
+            {r.verdict === "pass" ? tr("studio:results.passed") : r.verdict === "warn" ? tr("studio:results.passedWithWarnings") : tr("studio:results.failed")}
           </p>
           <ul className="st-test-summary">
             {r.summary.map((l, i) => (
@@ -95,7 +95,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
             <ul className="st-results-list">
               {r.problems.map((p, i) => (
                 <li key={i} className={p.level}>
-                  <span className="st-results-level">{p.level === "error" ? "Error" : "Warning"}</span>
+                  <span className="st-results-level">{p.level === "error" ? tr("studio:results.error") : tr("studio:results.warning")}</span>
                   {p.node ? (
                     <button type="button" className="st-link" onClick={() => focus(p.node!)}>
                       {titleOf(p.node)}
@@ -110,15 +110,15 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           )}
           {r.cost && (
             <p className="st-muted">
-              Server cost: {r.cost.baseline && r.cost.mode ? `${Math.round(r.cost.mode.fps)} frames a second and ${Math.round(r.cost.mode.cpu)}% CPU with the mode, ${Math.round(r.cost.baseline.fps)} and ${Math.round(r.cost.baseline.cpu)}% without; ` : ""}
-              {r.cost.nodeRunsPerSec ?? 0} node runs a second.
+              {tr("studio:results.serverCost")}{" "}{r.cost.baseline && r.cost.mode ? tr("studio:results.framesASecondAndCpu", { fps: Math.round(r.cost.mode.fps), cpu: Math.round(r.cost.mode.cpu), baseFps: Math.round(r.cost.baseline.fps), baseCpu: Math.round(r.cost.baseline.cpu) }) : ""}
+              {r.cost.nodeRunsPerSec ?? 0} {tr("studio:results.nodeRunsASecond")}
             </p>
           )}
           {!!r.neverRan?.length && (
             <p className="st-muted">
-              {r.neverRan.length} node{r.neverRan.length > 1 ? "s" : ""} never ran during the test (information, not a problem).{" "}
+              {tr("studio:results.neverRan", { count: r.neverRan.length })}{" "}
               <button type="button" className="st-link" onClick={() => setShowNever(!showNever)}>
-                {showNever ? "Hide" : "Show them"}
+                {showNever ? tr("studio:results.hide") : tr("studio:results.them")}
               </button>
               {showNever && (
                 <span className="st-test-never">
@@ -138,14 +138,14 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
               void navigator.clipboard?.writeText(r.log).then(() => (setCopied(true), setTimeout(() => setCopied(false), 1500)));
             }}
           >
-            {copied ? "Copied" : tr("studio:results.copyTheLog")}
+            {copied ? tr("studio:results.copied") : tr("studio:results.copyTheLog")}
           </button>
         </>
       )}
       {run.phase !== "running" && (
         <details>
           <summary className="st-muted">
-            The steps ({run.steps.length}, about {took} s)
+            {tr("studio:results.steps")}{run.steps.length}, about {took} s)
           </summary>
           {steps}
         </details>
@@ -190,12 +190,12 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
   const items: { p: Problem; from: "quick" | "full" }[] = [...problems.map((p) => ({ p, from: "quick" as const })), ...full.problems.map((p) => ({ p, from: "full" as const }))];
   const errors = items.filter((x) => x.p.level === "error").length;
   const quickErrors = problems.filter((p) => p.level === "error").length;
-  const quick = problems.length === 0 ? tr("studio:results.quickCheckNoProblems") : `Quick check: ${quickErrors ? `${quickErrors} error${quickErrors > 1 ? "s" : ""}` : ""}${quickErrors && problems.length > quickErrors ? ", " : ""}${problems.length > quickErrors ? `${problems.length - quickErrors} warning${problems.length - quickErrors > 1 ? "s" : ""}` : ""}`;
+  const quick = problems.length === 0 ? tr("studio:results.quickCheckNoProblems") : tr("studio:results.quickCheckList", { list: [quickErrors ? tr("studio:results.nErrors", { count: quickErrors }) : "", problems.length > quickErrors ? tr("studio:count.warnings", { count: problems.length - quickErrors }) : ""].filter(Boolean).join(", ") });
   return (
     <section className={`st-results${open ? "" : " closed"}`} aria-label={tr("studio:results.results")}>
       <div className="st-results-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "problems"} className={tab === "problems" ? "on" : ""} onClick={() => (setTab("problems"), setOpen(true))}>
-          Problems{" "}
+          {tr("studio:results.problems")}{" "}
           <span className={`st-count${errors ? " bad" : items.length ? " warn" : ""}`}>{items.length}</span>
         </button>
         <button type="button" role="tab" aria-selected={tab === "output"} className={tab === "output" ? "on" : ""} onClick={() => (setTab("output"), setOpen(true))}>
@@ -206,19 +206,19 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
         </button>
         <span className="st-grow" />
         <button type="button" className="st-link" onClick={() => setOpen(!open)}>
-          {open ? "Hide" : "Show"}
+          {open ? tr("studio:results.hide") : tr("studio:results.show")}
         </button>
       </div>
       {open && tab === "problems" && (
         <ul className="st-results-list">
           <li className="st-muted st-results-status" data-testid="studio-check-status">
-            {quick} (updated as you edit). {withStop(fullText(full.state, stale))}
+            {quick} {tr("studio:results.updatedAsYouEdit")}{" "}{withStop(fullText(full.state, stale))}
           </li>
           {items.map(({ p, from }, i) => (
             <li key={i} className={`${p.level}${from === "full" && stale ? " stale" : ""}`}>
-              <span className="st-results-level">{p.level === "error" ? "Error" : "Warning"}</span>
+              <span className="st-results-level">{p.level === "error" ? tr("studio:results.error") : tr("studio:results.warning")}</span>
               <span className="st-results-from" title={from === "quick" ? tr("studio:results.foundByTheQuickCheck") : stale ? tr("studio:results.foundByTheLastFull") : tr("studio:results.foundByTheFullCheck")}>
-                {from === "quick" ? "Quick check" : "Full check"}
+                {from === "quick" ? tr("studio:results.quickCheck") : tr("studio:results.fullCheck")}
               </span>
               {p.node ? (
                 <button type="button" className="st-link" onClick={() => focus(p.node!)}>
@@ -240,7 +240,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
             const n = graph.nodes.find((x) => x.id === id);
             return n ? nodeTitle(graph, n) : id;
           }} />}
-      {open && tab === "output" && <pre className="st-results-out">{output ?? tr("studio:results.nothingCompiledYetInThis")}</pre>}
+      {open && tab === "output" && <pre className="st-results-out">{output ?? tr("studio:results.nothingCompiledYet")}</pre>}
     </section>
   );
 }

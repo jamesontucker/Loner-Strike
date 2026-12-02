@@ -22,7 +22,7 @@ export function TabBar() {
         <span className="st-mb-dot ev" /> {tr("studio:tabBar.eventGraph")}
       </button>
       {(graph.eventGraphs ?? []).map((e) => (
-        <button key={e.id} type="button" role="tab" aria-selected={tab === e.id} className={`st-tab${tab === e.id ? " on" : ""}`} onClick={() => openTab(e.id)} title={tr("studio:tabBar.anEventGraphCompiledWith")}>
+        <button key={e.id} type="button" role="tab" aria-selected={tab === e.id} className={`st-tab${tab === e.id ? " on" : ""}`} onClick={() => openTab(e.id)} title={tr("studio:tabBar.anEventGraphCompiled")}>
           <span className="st-mb-dot ev" /> {e.name}
         </button>
       ))}
@@ -58,7 +58,7 @@ export function TabBar() {
               { get label() { return tr("studio:tabBar.closeAll"); }, run: () => [...tabs].forEach(closeTab) },
             ])
           }
-          title={kindOf(id) === "mac" ? "Macro" : kindOf(id) === "tl" ? "Timeline" : "Function"}
+          title={kindOf(id) === "mac" ? tr("studio:tabBar.macro") : kindOf(id) === "tl" ? tr("studio:tabBar.timeline") : tr("studio:tabBar.function")}
         >
           <span className={`st-mb-dot ${kindOf(id)}`} /> {nameOf(id)}
           <button

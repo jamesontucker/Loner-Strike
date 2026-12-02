@@ -25,7 +25,7 @@ export type Report = {
 };
 
 // ("loner": a map Loner-Strike ships, as every player has it: QA4-B)
-const SOURCE: Record<MapReq["source"], string> = { base: "Base game", get loner() { return tr("studio:requirements.comesWithLonerStrike"); }, community: "Community", get local() { return tr("studio:requirements.onlyOnThisComputer"); } };
+const SOURCE: Record<MapReq["source"], string> = { get base() { return tr("studio:requirements.baseGame"); }, get loner() { return tr("studio:requirements.comesWithLonerStrike"); }, get community() { return tr("studio:requirements.community"); }, get local() { return tr("studio:requirements.onlyOnThisComputer"); } };
 
 /** "https://gamebanana.com/mods/12345" or "12345" as a page link. */
 export function parseLink(text: string): Link | null {
@@ -62,7 +62,7 @@ export function MapPicker({ maps, picked, disabled, onChange }: { maps: MapReq[]
       ) : (
         <p className="muted small-note">{tr("studio:requirements.noneYet")}</p>
       )}
-      <input className="st-field" type="search" placeholder={tr("studio:requirements.addAMapOnThis", { mapsCount: maps.length })} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("studio:requirements.addARecommendedMap")} disabled={disabled} />
+      <input className="st-field" type="search" placeholder={tr("studio:requirements.addAMap", { count: maps.length })} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("studio:requirements.addARecommendedMap")} disabled={disabled} />
       {found.length > 0 && (
         <ul className="st-req-found" role="listbox" aria-label={tr("studio:requirements.mapsFound")}>
           {found.map((m) => (
@@ -82,7 +82,7 @@ export function MapPicker({ maps, picked, disabled, onChange }: { maps: MapReq[]
           ))}
         </ul>
       )}
-      {q.trim() && found.length === 0 && <p className="muted small-note">{tr("studio:requirements.noMapMatchesThat")}</p>}
+      {q.trim() && found.length === 0 && <p className="muted small-note">{tr("studio:requirements.noMapMatches")}</p>}
     </div>
   );
 }
@@ -137,7 +137,7 @@ export function Requirements({ id }: { id: string }) {
       )}
       {error && <p className="err-text small-note">{error}</p>}
       <h4>{tr("studio:requirements.defaultMap")}</h4>
-      <p className="st-side-help">{tr("studio:requirements.theMapAPlaytestAnd")}</p>
+      <p className="st-side-help">{tr("studio:requirements.theMapAPlaytest")}</p>
       <select className="st-field" value={r.defaultMap?.name ?? ""} onChange={(e) => void save({ defaultMap: e.target.value })} disabled={saving} aria-label={tr("studio:requirements.defaultMap")}>
         <option value="">(none)</option>
         {sortMaps(r.installedMaps).map((m) => (
@@ -152,17 +152,17 @@ export function Requirements({ id }: { id: string }) {
       <MapPicker maps={r.installedMaps} picked={r.maps} disabled={saving} onChange={(maps) => void save({ maps })} />
       <h4>{tr("studio:requirements.content")}</h4>
       {r.content.length === 0 ? (
-        <p className="muted small-note">{tr("studio:requirements.theModeUsesOnlyThe")}</p>
+        <p className="muted small-note">{tr("studio:requirements.theModeUsesOnly")}</p>
       ) : (
         <ul className="st-req-content">
           {r.content.map((c) => (
             <li key={c.path}>
-              <code>{c.path}</code> <span className="muted">({c.kind}{c.have ? "" : ", not on this computer"})</span>
+              <code>{c.path}</code> <span className="muted">({c.kind}{c.have ? "" : tr("studio:requirements.notOnThisComputer")})</span>
               <div className="row">
                 {c.link ? (
                   <>
                     <span>
-                      From {c.link.name || `${c.link.model === "Spray" ? "spray" : "page"} ${c.link.id}`}
+                      {tr("studio:requirements.fromItem", { name: c.link.name || tr(c.link.model === "Spray" ? "studio:requirements.sprayN" : "studio:requirements.pageN", { id: c.link.id }) })}
                     </span>
                     <button type="button" className="btn small" disabled={saving} onClick={() => void save({ links: { [c.path]: null } })}>
                       {tr("studio:requirements.removeLink")}
@@ -186,7 +186,7 @@ export function Requirements({ id }: { id: string }) {
                     />
                     {c.suggest && (
                       <button type="button" className="btn small" disabled={saving} onClick={() => void save({ links: { [c.path]: c.suggest } })}>
-                        Use {c.suggest.name || "the installed item"}
+                        {tr("studio:requirements.useItem", { name: c.suggest.name || tr("studio:requirements.installedItem") })}
                       </button>
                     )}
                   </>
@@ -201,17 +201,17 @@ export function Requirements({ id }: { id: string }) {
         {[
           (r.known.components ?? []).length ? `Components: ${(r.known.components ?? []).map((c) => c.classname).join(", ")}` : "",
           r.known.creatures.length ? `Creatures: ${r.known.creatures.join(", ")}` : "",
-          r.known.brain ? tr("studio:requirements.lonerStrikesBotBrainFor") : "",
+          r.known.brain ? tr("studio:requirements.lonerStrikesBotBrain") : "",
         ]
           .filter(Boolean)
-          .join(" · ") || "Nothing else."}
+          .join(" · ") || tr("studio:requirements.nothingElse")}
       </p>
       {r.warnings.map((w) => (
         <p key={w} className="small-note warn">
           {w}
         </p>
       ))}
-      {r.missing.length > 0 && <p className="err-text small-note">{tr("studio:requirements.publishStopsUntilTheseAre", { missing: r.missing.join(", ") })}</p>}
+      {r.missing.length > 0 && <p className="err-text small-note">{tr("studio:requirements.publishStopsUntilThese", { missing: r.missing.join(", ") })}</p>}
     </section>
   );
 }
