@@ -166,7 +166,7 @@ has a cvar to turn it off (jailbreak.cfg lists them).
 - **Warden games that put prisoners out** (`gm_jb_games`): Simon Says (a call every 2-5 s, 3 s to do
   it; with "Simon says" everyone must, without it nobody may; crouch / stand up / jump; nobody out
   after 5-7 calls: "the last one to jump is out"), red light green light (walk to the ring on green;
-  moving faster than 70 u/s 0.9 s after "red" is out; in the ring is safe; the last in, or the
+  walking (90 u/s, two checks half a second apart) from 0.9 s after "red" is out; in the ring is safe; over at a third out; the last in, or the
   furthest off at 75 s, is out), last to react ("get ready", 3.5-7 s, then crouch or jump: the slowest
   is out), hide and seek (guards frozen with a black screen 25 s, then seek 45 s: a guard looking
   your way within 800 units with nothing between finds you), plus race and boxing. Losers are KOS;
@@ -187,7 +187,11 @@ has a cvar to turn it off (jailbreak.cfg lists them).
   floor, boxing 8-12 with 3+, hide and seek 6 + spots/3 + 3 per fake wall on a mesh with 8+ spots;
   a show-off likes Simon, a hothead boxing), never the last game again if there's another, none
   played the previous `gm_jb_game_streak` (3) rounds. It stands in front of the prisoners for Simon
-  and react, at the finish for red light.
+  and react, at the finish for red light. Games 5-9 s apart (half the time a 6-10 s stay or, 1 in 5,
+  a go-to between). The round's last 150 s with 3+ still in: games back to back (3-5 s) and they
+  stop at half out instead of a third - rounds end in a last request, as on a server. With 4 or fewer
+  left (or time short) it leans to the games that surely put one out (react x2, race x1.5, Simon /2,
+  hide and seek /3).
 - **Last requests** (`gm_jb_lr_types`): shot for shot (one round handed over each shot, 12 s a turn),
   gun toss (a deagle with a dud round; drop it - a bot faces the most open of 8 ways and aims near
   45 degrees up, a cool head closer to it; the furthest landing from where it was thrown gets a loaded
@@ -211,14 +215,16 @@ has a cvar to turn it off (jailbreak.cfg lists them).
   from the map: the armory (guns laid out or handed out in bunches of 500: near a CT spawn or 3+
   together; radius members + 120, 150-400) and the control room (the cell button's press spot when
   the button is 500+ from every T spawn and 350+ from the cell doors; radius 200); never over the
-  cells; the orders' spots inside one are dropped. In one: a warning and 5 s (a bot steps out), a
-  second time 1.5 s. Breaking any breakable but the cells is KOS at once.
+  cells; the orders' spots inside one are dropped, and prisoner bots' paths go round them (an avoid
+  area, cost 8, T bots: a gun plan's goal inside still gets reached). In one: a warning and 5 s (a
+  bot steps out), a second time 3 s. Breaking any breakable but the cells is KOS at once.
 - **Auto-freedays** (`gm_jb_auto_fd`): the warden dies after the cells open: a guard has
   `gm_jb_takeover` (10) s to take over (a guard bot steps up 40%, show-off +20, cool head -10), else
   a freeday; no orders `gm_jb_order_deadline` (60) s after the cells open: a freeday.
 - **Special days** (`gm_jb_special`, at most `gm_jb_special_max` 2 a map; a bot warden picks one
   `gm_jb_special_chance` 10% of days from day 2, before the cells open; a person from the menu):
-  warday (cells open, the guards get 10 s, then every prisoner gets a pistol and is KOS) and hide and
+  warday (cells open, the guards fall back to the spot furthest from the cells and hold it; 12 s later
+  every prisoner gets a pistol and is KOS) and hide and
   seek day (60 s to hide, then the guards hunt till the round ends; found is KOS; the last one gets a
   last request).
 - **Text for the dictionaries:** every new player-facing sentence is in one table (`TX[]`, English,

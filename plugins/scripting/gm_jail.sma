@@ -256,7 +256,7 @@ new const DUEL_WEIGHT[3][D_KINDS] = {
 new g_pOn, g_pRatio, g_pWardenWait, g_pAutoOpen, g_pFkLimit, g_pFirstFd, g_pRebels, g_pLr, g_pLrMax, g_pLog
 new g_pPersonality, g_pMood, g_pBuyTime, g_pFF, g_pPosts, g_pTestPlan
 new g_pEscort, g_pGames, g_pStreak, g_pWarn, g_pRestricted, g_pAutoFd, g_pTakeover, g_pDeadline, g_pSpecial
-new g_pSpecialMax, g_pSpecialChance, g_pLrTypes, g_pTestGame, g_pTestLr, g_pTestSpecial
+new g_pSpecialMax, g_pSpecialChance, g_pLrTypes, g_pTestGame, g_pTestLr, g_pTestSpecial, g_pRoundTime
 new g_MsgFade
 new Float:g_GuardLogAt
 
@@ -305,6 +305,7 @@ new bool:g_FFSet, g_FFWas
 new Float:g_LastOrderAt					// the warden's last order (the deadline's freeday)
 new Float:g_TakeoverUntil				// the warden's dead: a guard may take over till then
 new g_Special, g_SpecialN				// today's special day, how many this map
+new Float:g_WarAt[3]					// warday: where the guards fall back to
 
 // ---- the games ----
 new g_GameOn							// the game going on (its order), O_NONE none
@@ -312,6 +313,7 @@ new g_GOut, g_GCmds, g_GStep, Float:g_GNext, Float:g_GCmdAt, g_GAct, bool:g_GSai
 new g_GStart							// obeying prisoners when it began
 new bool:g_GIn[33]						// red light: in the ring
 new bool:g_GLost[33]					// out of this game
+new g_RedMoves[33]						// red light: half seconds seen walking on red
 new Float:g_HideUntil, bool:g_HideSpecial
 new g_GamesToday[O_KINDS], g_GameStreak[O_KINDS], g_LastGame
 new Float:g_DuckAt[33], Float:g_StandAt[33], Float:g_JumpAt[33], g_LastBtn[33]	// presses, for the games
@@ -515,6 +517,7 @@ public plugin_cfg()
 	g_pMood = get_cvar_pointer("gm_mood")
 	g_pBuyTime = get_cvar_pointer("mp_buytime")
 	g_pFF = get_cvar_pointer("mp_friendlyfire")
+	g_pRoundTime = get_cvar_pointer("mp_roundtime")
 	read_map()
 	set_task(0.5, "task_tick", TASK_TICK, _, _, "b")
 	set_task(1.0, "task_hud", TASK_HUD, _, _, "b")
@@ -1357,6 +1360,14 @@ public ev_round_start()
 		jlog("map %s tspawns %d doors %d buttons %d guns %d equips %d vents %d spots %d", map, g_TSpawnN, g_CellDoorN, g_CellBtnN, g_GunsN, g_EquipN, g_VentN, g_SpotN)
 	}
 	jlog("day %d start freeday %d prisoners %d+%dh guards %d+%dh", g_Day, g_Freeday, tb, th, cb, ch)
+	// (prisoner bots walk round the restricted areas - a gun plan's goal inside one still gets there)
+	if (get_pcvar_num(g_pRestricted) && lsbot_api_version())
+		for (new z = 0; z < g_ZoneN; z++)
+		{
+			new tag[24]
+			formatex(tag, charsmax(tag), "jbzone%d", z)
+			lsbot_add_avoid(tag, g_Zone[z], g_ZoneR[z], 8.0, LSB_FOREVER, T_TEAM)
+		}
 	say_all("^4Day %d^1 begins.%s Say ^4/jb^1 for the rules.", g_Day, g_Freeday ? " It's a ^4freeday^1." : "")
 	set_task(floatmax(get_pcvar_float(g_pWardenWait), 1.0), "task_pick_warden", TASK_WARDEN)
 	if (g_Freeday)
@@ -2504,8 +2515,10 @@ duel_tick(Float:now)
 	}
 	if (now > g_DuelEnd)
 	{
-		// too long: the prisoner loses it (a toss's loser, his)
+		// too long: the prisoner loses it (a toss's loser, his; dodgeball: the one hurt more)
 		new loser = g_DuelKind == D_TOSS && g_TossWin ? (g_TossWin == p ? g : p) : p
+		if (g_DuelKind == D_HE && get_user_health(p) > get_user_health(g))
+			loser = g
 		user_kill(loser, 1)
 		end_duel(loser == p ? g : p, "time")
 	}
@@ -2864,6 +2877,20 @@ end_game(bool:announce)
 	}
 }
 
+// The round's last couple of minutes with a crowd still in: games put more out and come quicker -
+// a round ends in a last request as it does on a server
+bool:urgent()
+{
+	new Float:rt = g_pRoundTime ? get_pcvar_float(g_pRoundTime) * 60.0 : 360.0
+	return rt - (get_gametime() - g_RoundStart) < 150.0 && obeying_count() >= 3
+}
+
+// How many out before a game stops
+game_cap(least)
+{
+	return max(least, urgent() ? g_GStart / 2 : g_GStart / 3)
+}
+
 // Over: a stay, and the warden's next order in a little while
 finish_game(Float:now)
 {
@@ -2879,9 +2906,15 @@ finish_game(Float:now)
 	}
 	else
 		set_order(O_STAY, g_Warden, Float:{0.0, 0.0, 0.0})
-	g_NextOrderAt = now + random_float(6.0, 12.0)
-	// (half the time straight on to the next game)
-	if (random_num(0, 1))
+	g_NextOrderAt = now + random_float(5.0, 9.0)
+	// (half the time straight on to the next game; always when time's short)
+	if (urgent())
+	{
+		g_NextOrderAt = now + random_float(3.0, 5.0)
+		if (g_PlanStep % 2 == 0)
+			g_PlanStep++
+	}
+	else if (random_num(0, 1))
 		g_PlanStep++
 }
 
@@ -2979,7 +3012,7 @@ simon_tick(Float:now)
 		g_GCmdAt = 0.0
 		g_GNext = now + random_float(1.5, 3.0)
 		new left = obeying_count()
-		if (left < 2 || g_GOut >= max(2, g_GStart / 3) || g_GStep >= g_GCmds)
+		if (left < 2 || g_GOut >= game_cap(2) || g_GStep >= g_GCmds)
 		{
 			if (!g_GOut && left >= 2)
 				g_GStep = 99
@@ -3212,16 +3245,22 @@ redlight_tick(Float:now)
 		}
 		jlog("redlight %s", g_GGreen ? "green" : "red")
 	}
-	// moving on red, after a moment to stop
+	// moving on red, after a moment to stop: still walking half a second later (a bump from someone
+	// else isn't walking)
 	if (!g_GGreen && g_GCmdAt > 0.0 && now > g_GCmdAt + 0.9)
 		for (new id = 1; id <= g_MaxPlayers; id++)
 		{
 			if (!playing(id) || g_GIn[id])
 				continue
 			pev(id, pev_velocity, v)
-			if (v[0] * v[0] + v[1] * v[1] > 70.0 * 70.0)
+			if (v[0] * v[0] + v[1] * v[1] <= 90.0 * 90.0)
+				g_RedMoves[id] = 0
+			else if (++g_RedMoves[id] >= 2)
 				game_out(id, TX[TX_WHY_RED])
 		}
+	else
+		for (new id = 1; id <= g_MaxPlayers; id++)
+			g_RedMoves[id] = 0
 	new left, far, lastIn, Float:fd = -1.0
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
@@ -3242,7 +3281,7 @@ redlight_tick(Float:now)
 			far = id
 		}
 	}
-	if (!left || now - g_OrderAt > 75.0)
+	if (!left || now - g_OrderAt > 75.0 || g_GOut >= game_cap(2))
 	{
 		if (!g_GOut && (far || (lastIn && g_RaceN >= 2)))
 			game_out(far ? far : lastIn, TX[TX_WHY_RL_LAST])
@@ -3340,7 +3379,7 @@ hide_tick(Float:now)
 			game_out(id, TX[TX_WHY_FOUND])
 		}
 	}
-	if (!g_HideSpecial && (now > g_GNext || g_GOut >= max(1, g_GStart / 3) || !obeying_count()))
+	if (!g_HideSpecial && (now > g_GNext || g_GOut >= game_cap(1) || !obeying_count()))
 		finish_game(now)
 }
 
@@ -3467,8 +3506,23 @@ start_special(kind)
 		big_call(255, 40, 40, "WARDAY")
 		g_Order = O_NONE
 		g_OrderSerial++
-		// (the guards get a few seconds to take their places before the prisoners are armed)
-		set_task(10.0, "task_warday_arm", TASK_DOORS + 1)
+		// (the guards get a few seconds to fall back - the place furthest from the cells - before the
+		// prisoners are armed)
+		new Float:far = -1.0
+		g_WarAt = g_CellAt
+		for (new s = 0; s < g_SpotN; s++)
+		{
+			new Float:d = get_distance_f(g_Spot[s], g_CellAt)
+			if (d > far)
+			{
+				far = d
+				g_WarAt = g_Spot[s]
+			}
+		}
+		for (new g = 1; g <= g_MaxPlayers; g++)
+			if (is_user_alive(g) && is_user_bot(g) && get_user_team(g) == CT_TEAM)
+				lsbot_go_to(g, g_WarAt, 95, 25.0, 300.0)
+		set_task(12.0, "task_warday_arm", TASK_DOORS + 1)
 	}
 	else
 	{
@@ -3546,7 +3600,7 @@ zone_check(Float:now)
 		{
 			g_ZoneIn[id] = now
 			// (the first time a warning and 5 s to get out; after that, a moment)
-			g_ZoneGrace[id] = get_pcvar_num(g_pWarn) && !g_ZoneWarned[id] ? 5.0 : 1.5
+			g_ZoneGrace[id] = get_pcvar_num(g_pWarn) && !g_ZoneWarned[id] ? 5.0 : 3.0
 			if (g_ZoneGrace[id] > 2.0)
 			{
 				g_ZoneWarned[id] = true
@@ -3565,6 +3619,17 @@ zone_check(Float:now)
 					{
 						out[0] = g_Zone[z][0] + dx / len * (g_ZoneR[z] + 90.0)
 						out[1] = g_Zone[z][1] + dy / len * (g_ZoneR[z] + 90.0)
+					}
+					// (off the floor: the nearest of the orders' spots)
+					if (g_Mesh && botnav_area_at(out) < 0)
+					{
+						new Float:bd = 999999.0
+						for (new sp = 0; sp < g_SpotN; sp++)
+							if (get_distance_f(o, g_Spot[sp]) < bd)
+							{
+								bd = get_distance_f(o, g_Spot[sp])
+								out = g_Spot[sp]
+							}
 					}
 					lsbot_freeze(id, 0.0)
 					lsbot_go_to(id, out, 98, 6.0, 60.0)
@@ -3848,7 +3913,13 @@ warden_bot(Float:now)
 		hide_guard(w, now)
 		return
 	}
-	if (g_Freeday || g_DuelOn || g_Special == SD_WAR)
+	if (g_Special == SD_WAR)
+	{
+		if (floatround(now * 2.0) % 10 == 0)
+			lsbot_go_to(w, g_WarAt, 85, 8.0, 350.0)
+		return
+	}
+	if (g_Freeday || g_DuelOn)
 	{
 		// (watches the yard)
 		if (floatround(now * 2.0) % 10 == 0 && g_SpotN)
@@ -3951,6 +4022,8 @@ warden_next(w, Float:now, alive, Float:spot[3])
 		g_NextOrderAt = now + random_float(25.0, 35.0)
 		return
 	}
+	if (step % 2 == 0 && urgent())
+		step = g_PlanStep++
 	if (step % 2 == 1)
 	{
 		new k = pick_game(w, alive)
@@ -3966,16 +4039,16 @@ warden_next(w, Float:now, alive, Float:spot[3])
 		g_NextOrderAt = now + (k ? 90.0 : random_float(20.0, 30.0))
 		return
 	}
-	if (random_num(1, 100) <= 30)
+	if (random_num(1, 100) <= 20)
 	{
 		set_order(O_GOTO, w, spot)
-		g_NextOrderAt = now + random_float(20.0, 30.0)
+		g_NextOrderAt = now + random_float(18.0, 26.0)
 	}
 	else
 	{
 		set_order(O_STAY, w, Float:{0.0, 0.0, 0.0})
 		server_cmd("ls_mode goal_clear %d", w)
-		g_NextOrderAt = now + random_float(8.0, 14.0)
+		g_NextOrderAt = now + random_float(6.0, 10.0)
 	}
 }
 
@@ -4006,6 +4079,14 @@ pick_game(w, alive)
 		}
 		else if (temper == 0)
 			wt[O_SIMON] += 4
+	}
+	// (few left, or time short: the games that surely put one out)
+	if (alive <= 4 || urgent())
+	{
+		wt[O_REACT] *= 2
+		wt[O_RACE] = wt[O_RACE] * 3 / 2
+		wt[O_SIMON] /= 2
+		wt[O_HIDE] /= 3
 	}
 	new most = get_pcvar_num(g_pStreak), others, total
 	for (new k = O_RACE; k < O_KINDS; k++)
@@ -4157,6 +4238,16 @@ guard_bot(id, Float:now)
 	if (g_Order == O_HIDE && game_on())
 	{
 		hide_guard(id, now)
+		return
+	}
+	// warday: they hold the place they fell back to
+	if (g_Special == SD_WAR)
+	{
+		if (now - g_SentAt[id] > 5.0)
+		{
+			g_SentAt[id] = now
+			lsbot_go_to(id, g_WarAt, 80, 8.0, 350.0)
+		}
 		return
 	}
 	// (a few seconds apart: guards don't all move as one; an escort keeps up a little closer)
