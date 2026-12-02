@@ -278,3 +278,33 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | picker (file) | seçici | |
 | design (spray) | tasarım | |
 | claim (token) | sahiplenme (token'ı) | |
+
+## Map editor UI (added with editor)
+
+| English | Turkish | Notes |
+|---|---|---|
+| pick / what's picked | seç / seçilen, seçili | "Önce bir şey seç." |
+| frame (camera) | odakla | "Seçimi odakla" |
+| pane / view | görünüm | Top / Front / Side = Üst / Ön / Yan |
+| dock / float (panel) | yerleştir / yüzdür | |
+| Outline (panel) | Ana hat | |
+| Inspect / Inspector | İncele / Inspector | panel tab "İncele" |
+| Content browser / drawer | İçerik tarayıcısı / İçerik çekmecesi | Mine = Benimkiler |
+| Budget (panel) | Bütçe | Precache kept |
+| Checks (panel) | Kontroller; tab "Kontrol" | Problem/Warning/Note = Sorun/Uyarı/Not |
+| compile / Playtest / Publish | derle / Test et (noun: test) / Yayınla | |
+| leak / leak line | leak / leak çizgisi | pointfile kept |
+| cordon / box / seal | cordon / kutu / kapatma | sky/black seal = gökyüzü/siyah kapatma |
+| key / value (entity) | key / değer | key'i, key'ler |
+| set off (trigger) | tetiklemek | Sets off / Set off by = Tetikledikleri / Tetikleyenler |
+| world brush / point entity / brush entity | world brush / point entity / brush entity | Move to world = World'e taşı |
+| Transform | Dönüşüm | |
+| texture lock / scale lock | texture lock / scale lock | |
+| grid / snap | grid / snap; "Grid'e oturt" for the Snap command | |
+| tool names | Seç, Taşı, Döndür, Ölçek, Köşe (vertex), Kutu, Clip, Entity, Texture, Ölç, İpucu | |
+| shapes | Silindir, Kama, Diken, Küre, Kemer, Koni, Simit | |
+| hollow / carve / merge | Hollow (sentence: içini boşalt) / Oyma (carve), oy / Birleştir | |
+| tie to entity / group / ungroup | Entity'ye bağla / Grupla / Grubu dağıt | |
+| across / down (texture) | yatay / dikey | shift = kaydır, fit = sığdır, justify = yasla |
+| orbit / pan / fly | yörüngede dön / kaydır / uç | scroll = tekerlek |
+| render modes | Texture'lı, Düz, Tel kafes, Çarpışma | |
