@@ -344,6 +344,99 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | see-through / clear (color) | saydam | |
 | click (in key combos) | tık | "B + tık", "Shift+tık" |
 
+### Studio node titles (studio/nodes.json)
+
+Node titles are translated, short, sentence case (only the first word capitalized). In
+running text a node, pin or choice is named in double quotes as translated ("Sonra", "Her
+seferinde", "Evet"); never glue a suffix to the quotes' content when it can be avoided, or
+put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
+
+- **Events**: short past-tense sentence: Round Started "Raunt başladı", Round Ended "Raunt
+  bitti", Player Killed "Oyuncu öldü", Player Spawned "Oyuncu spawn oldu", Player Joined /
+  Left "Oyuncu katıldı / ayrıldı", Player Hurt "Oyuncu hasar aldı", Bomb Planted / Defused /
+  Exploded "Bomba kuruldu / çözüldü / patladı", Player Used "Butona bastı", Player Touched
+  "Tetikleyiciye girdi", Point Captured / Lost "Nokta alındı / kaybedildi", Wave Started
+  "Dalga başladı", Creature Killed "Yaratık öldü", Creature Hurt "Yaratık hasar aldı",
+  Knocked Down "Yere düştü", Got Up "Ayağa kalktı", Bled Out "Kan kaybından öldü", Chat
+  Command "Sohbet komutu", Map Started "Harita başladı", New Round "Yeni raunt", Team Changed
+  "Takım değişti", Projectile Hit "Mermi çarptı".
+- **Actions**: noun + bare imperative, like buttons: Set X "X ayarla" (Set Health "Can
+  ayarla", Set Variable "Değişken ayarla", Set Setting "Ayar değiştir", world setters "Raunt
+  süresi ayarla"), Give X "X ver" (Silah ver, Para ver, Perk ver), Spawn/Create/Make X "X
+  oluştur" (Bileşen oluştur, Yaratık oluştur, Mermi oluştur, Sandık oluştur), Remove X "X'i
+  kaldır" (Mermiyi kaldır), Find X "X bul", Strip Weapons "Silahları al", Add To Variable
+  "Değişkene ekle", Call Function "Fonksiyon çağır", Teleport "Işınla", Respawn "Yeniden
+  doğur", Kill "Öldür", Freeze "Dondur", End Round "Raundu bitir", Restart Round "Raundu
+  yeniden başlat", Change Map "Harita değiştir", Run Server/AMX Command "Sunucu/AMX komutu
+  çalıştır".
+- **Getters**: noun phrase: Health Of "Oyuncunun canı", Team Of "Oyuncunun takımı", Name Of
+  "Oyuncunun adı", Money Of "Oyuncunun parası", Score Of "Oyuncunun skoru", Deaths Of
+  "Oyuncunun ölümleri", Creature Health "Yaratığın canı", Get Variable "Değişkeni al", Get
+  Setting "Ayarı al". World getters = the setting name (Gravity "Yerçekimi", Round Time
+  "Raunt süresi", Friction "Sürtünme", Max Speed "Max hız", C4 Timer "C4 süresi").
+- **Questions** end with "?": Is Alive "Hayatta mı?", Is Bot "Bot mu?", Is Team "Takımda
+  mı?", Is Role "Rolü bu mu?", Has Perk "Perk'ü var mı?", Is Knocked Down "Yerde mi?", Text
+  Is "Metin eşit mi?", Is Freeze Time "Donma süresi mi?", Is Valid "Geçerli mi?".
+- **Blueprint nodes**: Branch "Dallanma", Compare "Karşılaştır", And / Or "Ve / Veya", Not
+  "Değil", Math "Matematik", Random Number "Rastgele sayı", Delay "Gecikme", Repeat
+  "Tekrarla", Countdown "Geri sayım", Stop Timer(s) "Zamanlayıcıyı / Zamanlayıcıları
+  durdur", Function "Fonksiyon", For Each Player / Entity "Her oyuncu için / Her entity
+  için", Pick Random Player / Entity "Rastgele oyuncu / entity seç", Menu "Menü".
+- **Named in part 1's help, use as titles in parts 2-3**: Is Valid "Geçerli mi?", Get
+  Transform "Transform al", Get Entity Transform "Entity transform al", Player About To Be
+  Hurt "Oyuncu hasar almak üzere", Switch To Weapon "Silaha geç", Remove Weapon "Silahı
+  kaldır", Play Sound 2D "2D ses çal", Kill Feed Line "Kill feed satırı", Players In Radius
+  "Yarıçaptaki oyuncular", Find Entities "Entity bul", Entities In Radius "Yarıçaptaki
+  entity'ler", For Each Creature "Her yaratık için", Arrays > For Each "Array'ler > Her biri
+  için", Select "Seç", Make Color "Renk oluştur", Color (node) "Renk".
+- **Pin types**: Flow Akış, Player Oyuncu, Entity Entity, Team Takım, Number Sayı, Yes/No
+  Evet/Hayır, Text Metin, Vector Vektör, Timer Zamanlayıcı, Enum, Struct, Anything Herhangi,
+  Model, Sprite, Sound Ses, Decal, Color Renk, NPC, Creature Yaratık, Projectile Mermi,
+  Trigger Volume Tetikleme alanı, Objective Marker Hedef işareti, Component Bileşen, Sound
+  Loop Ses döngüsü, Variable Değişken.
+- **Pins**: Then "Sonra" · True / False "Evet" / "Hayır" · Each (loop body, Repeat tick)
+  "Her seferinde" · Break "Döngüden çık" · Index "İndeks" · Done "Bitti" · Found "Bulundu" ·
+  None "Yok" · Result "Sonuç" · Value "Değer" · Condition "Koşul" · Who "Kim" · Only these
+  "Sadece bunlar" · In "Giriş" · Spawned / Failed "Oluştu" / "Başarısız" · Success "Başarılı"
+  · Moved "Kaydırıldı" · Failure reason "Hata nedeni" (its values Blocked, Out of entity
+  slots… stay English) · At entity / At position "Entity'de" / "Konumda" · At "Nerede" ·
+  Local offset "Yerel kaydırma (ileri, sağ, yukarı)" · Rotation "Dönüş (pitch, yaw, roll)" ·
+  Rotation offset "Dönüş kaydırması" · Face the way At entity faces "Entity'nin yönüne bak" ·
+  Velocity "Hız vektörü" (Speed "Hız") · Direction "Yön" · Scale "Ölçek" · Hit Position "Vuruş
+  konumu" · Hit zone "Vuruş bölgesi" · Attacker "Saldıran" · Victim "Kurban" · Killer
+  "Öldüren" · Owner "Sahibi" · On Hit / On Expired "Çarpınca" / "Süre bitince" · Times
+  (multiplier) "Çarpan" · Count "Adet" · Kind / Type "Tür".
+- **Stock help phrases**: "Runs this node." "Bu node'u çalıştırır." · "Goes on when it's
+  done." "Bitince devam eder." · "Runs on X." '"X" çıkışında çalışır.' · "Runs when the
+  answer is yes/no." "Cevap evetse/hayırsa çalışır." · "Leave it empty to use the setting."
+  "Boş bırakırsan ayardaki değer kullanılır." · "A wire into the pin of the same name is used
+  instead." "Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır." · "Needs a wire."
+  "Kablo bağlanmalı." · "Optional." "İsteğe bağlı." · "On or off." "Açık veya kapalı." · "A
+  number from 0.1 to 60." "0,1 ile 60 arası bir sayı." (decimal comma, 100.000) · "Pick one:
+  a, b." "Birini seç: a, b." · "<Label>: a number / yes or no / text / a player / an entity
+  (a thing in the map) / a position or direction (X, Y, Z)" "<Etiket>: sayı / evet veya
+  hayır / metin / oyuncu / entity (haritadaki bir nesne) / konum veya yön (X, Y, Z)" · "A
+  name, as the map or the game knows it (…)" "Haritanın veya oyunun bildiği ad (…)". Example
+  captions: 'Raunt başlayınca "X" çalışır.', 'Oyuncu spawn olunca "X" okunur ve sunucu
+  konsoluna yazılır.', '"X" verdiği her şeyi sunucu konsoluna yazar.', '... "X" çalışır ve
+  sonucu konsola yazılır.'
+- **Spawn collision choices** (Unreal names stay in parentheses in help): Always spawn "Her
+  zaman oluştur, çarpışmayı yok say" · Try a nearby spot, but always spawn "Yakında bir yer
+  dene, ama her zaman oluştur" · …don't spawn if still blocked "Yakında bir yer dene, hâlâ
+  doluysa oluşturma" · Don't spawn if blocked "Doluysa oluşturma" · Retry "N saniyede bir, en
+  fazla M kez tekrar dene". If the spot is blocked "Yer doluysa".
+- **Mode words**: capture point "ele geçirme noktası" · safe / shrinking / damage zone
+  "güvenli / daralan / hasar bölgesi" · loot container "loot sandığı" · crate "sandık" ·
+  supply drop "destek paketi" · extraction point "tahliye noktası" · barricade "barikat" ·
+  spawner "spawner" · knocked down "yere düştü / yerde", get up "ayağa kaldır", bleed out
+  "kan kaybından ölmek" · squad "manga" (Studio, to keep it apart from Team "Takım"; matches
+  the palette category "Mangalar") · pickup "bonus" · healing items "iyileştirme eşyaları"
+  (bandaj, medkit, içecek) · interactable "etkileşimli nesne" · prompt "ipucu yazısı" ·
+  projectile "mermi" · hitgroup "hitgroup" · turret / turret kit "taret / taret kiti" · round
+  table "raunt tablosu" · tier "kademe" · perk "perk" (perk'ü, perk'ler) · shop "dükkân" ·
+  mystery box "gizemli kutu" · upgrade bench "geliştirme tezgâhı" · reply / line (NPC
+  dialog) "cevap / replik" · modifier "çarpan" · role "rol".
+
 ## Community, creatures, spray, people (added with community/creatures/spray/people)
 
 | English | Turkish | Notes |
