@@ -1036,3 +1036,24 @@ LST_HUD_LIVES = Lives %d
 LST_HUD_DOWN = DOWN - %d s to be revived
 LST_HUD_ARMORY = Armory  -  B: weapons   USE at the counter: supplies
 LST_HUD_WAITING = Last Stand starts when a player joins the Counter-Terrorists
+
+; gm_battleroyale.sma (BR_): Battle Royale
+BR_BATTLE_ROYALE_LOOT_UP = Battle Royale: loot up! Fighting starts in %d seconds
+BR_FIGHT_LEFT = Fight! %d left
+BR_A_NEW_BOT_JOINS = A new bot joins from the next game.
+BR_NEW_BOTS_JOIN_FROM = %d new bots join from the next game.
+BR_YOU_RE_IN_S = You're in %s's squad: they need you!
+BR_BATTLE_ROYALE_LOOT_CRATES = Battle Royale: loot crates (hold USE) and floor weapons, stay inside the zone, be the last one standing.
+BR_HEALING_ITEMS_SLOT_F = Healing items: slot 5, F or say /heal. USE on a crate where someone fell: what they had. Squads: say /squad.
+BR_SQUADS_OF_YOUR_SQUAD = Squads of %d: your squad mates are on your side (say /br for help).
+BR_WATCHING_FROM_YOUR_SQUAD = Watching %s from your squad.
+BR_SUPPLY_DROP_COMING_DOWN = Supply drop coming down %d m %s.
+BR_NOBODY_SURVIVED = Nobody survived
+BR_WINNER_SQUAD = Winner: %s's squad
+BR_WINNER = Winner: %s (%d kills)
+BR_YOU_PLACED = You placed #%d of %d  -  %d kills
+BR_HUD_WAITING = Battle Royale starts when a player joins
+BR_DIR_AHEAD = ahead of you
+BR_DIR_BEHIND = behind you
+BR_DIR_LEFT = to your left
+BR_DIR_RIGHT = to your right
