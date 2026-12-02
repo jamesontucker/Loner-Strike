@@ -137,7 +137,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
                   ))}
                 </select>
               ) : (
-                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={["Random", ...t.values.map(word)].join("|")} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
+                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={[tx("random"), ...t.values.map(word)]} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
               )}
             </Row>
           ))}
@@ -408,7 +408,7 @@ export default function People() {
         <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights never names" labels={tx("kindsPeopleCommonTraits")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="kinds weights never names" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames")]} current={tab} onPick={(v) => setTab(v as Tab)} />
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 

@@ -190,7 +190,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             )}
             {count > 1 && (
               <label className="sm-fps">
-                {tx("speed")} <input type="range" min={1} max={30} value={fps} aria-label={tx("previewSpeedFramesSecond")} onChange={(e) => setFps(Number(e.target.value))} /> {fps} {tx("second")}
+                {tx("speed")} <input type="range" min={1} max={30} value={fps} aria-label={tx("previewSpeedFramesSecond")} onChange={(e) => setFps(Number(e.target.value))} /> {tx("perSecond", { fps })}
               </label>
             )}
           </div>

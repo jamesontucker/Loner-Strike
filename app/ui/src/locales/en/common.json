@@ -43,7 +43,6 @@
   "historyRestore": "History & restore",
   "import": "Import…",
   "importWaypoints": "Import waypoints…",
-  "importWaypoints2": "Import waypoints",
   "importing": "Importing…",
   "installed": "Installed",
   "keys": "Keys",
@@ -51,7 +50,6 @@
   "loading": "Loading",
   "lookAgain": "Look again",
   "makeSprite": "Make sprite",
-  "makeSprite2": "Make sprite…",
   "mayTakeMinutes": "This may take a few minutes.",
   "more": "More",
   "moreActions": "More actions",
@@ -63,7 +61,6 @@
   "newName": "New name",
   "noPicturesYet": "No pictures yet",
   "noUnsavedChanges": "No unsaved changes",
-  "notSavedYet": "Not saved yet · ",
   "note": "Note",
   "original": "Original",
   "pageFailed": {
@@ -178,6 +175,7 @@
   },
   "listSep": ", ",
   "listLastSep": " and ",
+  "sentenceSep": ". ",
   "charsLeft_one": "{{count}} left",
   "charsLeft_other": "{{count}} left"
 }

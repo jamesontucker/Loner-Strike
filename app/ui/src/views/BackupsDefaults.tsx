@@ -70,7 +70,7 @@ export default function BackupsDefaults() {
             <div className="row between">
               <h4>{tr(`backup:defaults.area.${AREA_ID[area]}`)}</h4>
               {list.length > 1 && (
-                <button className="btn small" disabled={!!working} onClick={() => restore(list, tr("backup:defaults.restoringArea", { area: tr(`backup:defaults.area.${AREA_ID[area]}`).toLowerCase() }))}>
+                <button className="btn small" disabled={!!working} onClick={() => restore(list, tr(`backup:defaults.restoringArea.${AREA_ID[area]}`))}>
                   {tr("backup:defaults.restoreAllN", { count: list.length })}
                 </button>
               )}

@@ -76,15 +76,14 @@
     "updatingTheService": "Updating the service…",
     "settingUpTheService": "Setting up the service…",
     "unsavedChanges": "Unsaved changes",
-    "settingUpCanTakeA": "Setting up can take a minute or two the first time, while it installs",
-    "theService": "the service",
-    "caddy": "Caddy",
+    "settingUpInstalls": "Setting up can take a minute or two the first time, while it installs {{name}}.",
     "playingOn": "{{name}}, {{players}} of {{max_players}} playing on {{map}}",
     "playingOnBots": "{{name}}, {{players}} of {{max_players}} playing on {{map}} ({{bots}} bots)",
     "yourAddress": "your address",
     "running": "Running",
     "off": "Off",
-    "turningOffBusy": "Turning off…"
+    "turningOffBusy": "Turning off…",
+    "settingUpInstallsService": "Setting up can take a minute or two the first time, while it installs the service."
   },
   "hookField": {
     "removedWhenYouSave": "Removed when you save",
@@ -129,6 +128,14 @@
   "title": {
     "websiteDownloadsDiscord": "Website, downloads & Discord"
   },
-  "hideWhat": "Hide {{what}}",
-  "showWhat": "Show {{what}}"
+  "secretShow": {
+    "token": "Show tunnel token",
+    "live": "Show live status message",
+    "busy": "Show when people come on"
+  },
+  "secretHide": {
+    "token": "Hide tunnel token",
+    "live": "Hide live status message",
+    "busy": "Hide when people come on"
+  }
 }

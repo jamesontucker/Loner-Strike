@@ -205,7 +205,7 @@ export function Sounds({ target }: { target: string }) {
     toast(tt(`${on ? "on" : "off"}${r.how === "live" ? "Restart" : "NextMap"}`, { name }));
     if (r.how === "live") setChanged(true);
     load();
-  }, on ? tr("sounds:turningOn", { name: name.toLowerCase() }) : tr("sounds:turningOff", { name: name.toLowerCase() }));
+  }, tr(`sounds:turning.${id}.${on ? "on" : "off"}`));
 
   const setAnnouncer = (which: string) => once(key("announcer"), async () => {
     const r = await postJson<Reply>("/api/sounds/announcer", { which }).catch(failed);
@@ -420,7 +420,7 @@ export function Sounds({ target }: { target: string }) {
         {d.quake.installed && (
           <div className="setting">
             <span className="name">{tr("sounds:announcer")}<span className="note">{tr("sounds:quake.announcerNote")}</span></span>
-            <Segmented values="classic alt" labels={tr("sounds:quake.takes")} current={d.announcer ?? "classic"} label={tr("sounds:announcer")} disabled={isBusy(key("announcer"))} onPick={setAnnouncer} />
+            <Segmented values="classic alt" labels={[tr("sounds:quake.takesClassic"), tr("sounds:quake.takesAlt")]} current={d.announcer ?? "classic"} label={tr("sounds:announcer")} disabled={isBusy(key("announcer"))} onPick={setAnnouncer} />
           </div>
         )}
       </section>

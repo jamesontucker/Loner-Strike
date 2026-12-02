@@ -113,5 +113,48 @@
   "mapCount_one": "{{count}} map",
   "mapCount_other": "{{count}} maps",
   "addedOn": " · added {{date}}",
-  "nameOn": "{{name}} on"
+  "nameOn": "{{name}} on",
+  "section": {
+    "maps": {
+      "name": "Maps",
+      "lower": "maps",
+      "one": "Map"
+    },
+    "skins": {
+      "name": "Weapon skins",
+      "lower": "weapon skins",
+      "one": "Weapon skin"
+    },
+    "players": {
+      "name": "Player models",
+      "lower": "player models",
+      "one": "Player model"
+    },
+    "sounds": {
+      "name": "Sounds",
+      "lower": "sounds",
+      "one": "Sound"
+    },
+    "sprays": {
+      "name": "Sprays",
+      "lower": "sprays",
+      "one": "Spray"
+    },
+    "sprites": {
+      "name": "Effects & sprites",
+      "lower": "effects & sprites",
+      "one": "Effects & sprite"
+    },
+    "gui": {
+      "name": "HUD & menus",
+      "lower": "HUD & menus",
+      "one": "HUD & menu"
+    },
+    "textures": {
+      "name": "Textures",
+      "lower": "textures",
+      "one": "Texture"
+    }
+  },
+  "install": "Install"
 }

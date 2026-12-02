@@ -27,17 +27,12 @@ side, and a recording to watch in Replay. Used by map makers and mode makers tes
   is `usesHiddenCopyServer` or empty.
 - `{{when}}`: a relative or formatted date. `{{duration}}`: an already formatted duration.
 - `min`: `{{min}}` a number. `minS`: `{{floor}}` minutes, `{{sec}}` seconds.
-- `whoWonEachRoundWasn`: `{{reason}}` is `noRoundFinished` (": no round finished") or empty;
-  `{{older}}` is `reportsBeforeVersionModes` or empty.
+- `winsNotRecordedOlder`, `winsNotRecordedNoRounds`: shown instead of the round wins chart.
+- `aboveLayer.*`: the map picture's label for each layer (`{{map}}` a map name). `spotAt`: a spot with no place name, `{{at}}` its coordinates.
 - `of`, `of2`, `of3`: "X of Y" pairs of numbers. `tCt`, `tCt2`, `ct`: numbers per side.
 - `{{placeOr}}`: a place name (callout) or a position. `noBotCame`: `{{round}} {{round2}}` are coordinates.
 - `terrorists`: `{{round}}` is a percentage number.
-- `ctWin_one` / `ctWin_other`: not a real plural: the code passes count 1 for a T win and 2 for
-  a CT win, so `_one` is ", T win" and `_other` ", CT win". If your language's plural rules
-  give 2 another form (`_two`, `_few`: Polish, Ukrainian, Arabic...), add it with the CT text
-  too. Languages with no `_one` form (Chinese, Japanese, Korean...) can't tell them apart:
-  flag this key in your PR.
-- `round`: `{{value}}` round number, `{{part}}` is `ctWin_*` or empty.
+- `roundTime`, `roundTWin`, `roundCtWin`: a round bar's tooltip; `{{round}}` the round number, `{{duration}}` its length. T = Terrorists, CT = Counter-Terrorists.
 - `stuckAll_*`, `hurtAreasCrushersExplosions_*`, `falls2_*`: per-spot counts in the spot lists.
 - `middle`: describes the median round length.
 - `spotHover`: tooltip on the heat map: `{{x}} {{y}}` a square's position, then `{{time}}`

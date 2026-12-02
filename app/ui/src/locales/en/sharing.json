@@ -175,7 +175,7 @@
   },
   "inviteModerator": {
     "inviteAModerator": "Invite a Moderator",
-    "asAnAdminYouCan": "As an Admin you can bring in Moderators to help: {{moderatorCan}}. The owner sees who you invite, and can remove them.",
+    "asAnAdminYouCan": "As an Admin you can bring in Moderators to help: kick, ban (up to 7 days), mute and gag players, change or restart the map, and see the console and chat. The owner sees who you invite, and can remove them.",
     "makesThemAnInGame": "Makes them an in-game Moderator on this server too, and stops other Moderators banning, muting or kicking them. It looks like STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "It works once, for one person, for 24 hours. They paste it in Servers, Add a shared server. If it gets out, ask the owner to cancel it."

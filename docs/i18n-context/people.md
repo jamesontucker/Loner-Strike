@@ -29,7 +29,7 @@ a real server crowd.
 - `showingTheFirstSearchTo`: `{{PAGE}}` a number.
 
 ## Keys
-- `kindsPeopleCommonTraits`: four tab names separated by `|`; keep exactly three `|`.
+- `tabKinds`, `tabWeights`, `tabNever`, `tabNames`: the four tab names.
 - Trait value words (`cold`/`neutral`/`warm`, `humble`/`normal`, `chill`/`tilty`,
   `silent`/`quiet`/`chatty`/`spammer`, `none`/`dry`/`goofy`/`troll`, `kid`/`teen`/`adult`,
   `newbie`/`average`/`good`, `regular`, `passingThrough`, `adminWannabe`, `clanMember`, `oftenAway`):

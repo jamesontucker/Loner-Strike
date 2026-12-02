@@ -168,12 +168,11 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
 }
 
 /** A few words for a personality strength (gm_personality, percent). */
+function strengthId(v: number) {
+  return v <= 0 ? "plain" : v < 100 ? "mild" : v === 100 ? "normal" : v < 200 ? "strong" : "exaggerated";
+}
 function strength(v: number) {
-  if (v <= 0) return tr("bots:personality.plain");
-  if (v < 100) return tr("bots:personality.mild");
-  if (v === 100) return tr("bots:personality.normal");
-  if (v < 200) return tr("bots:personality.strong");
-  return tr("bots:personality.exaggerated");
+  return tr(`bots:personality.${strengthId(v)}`);
 }
 
 /** How strongly the bots' personalities show (gm_personality, 0 to 200 percent). */
@@ -226,7 +225,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           value={value}
           // stays usable while saving, so it keeps focus: a newer value goes after the save
           aria-busy={saving || undefined}
-          aria-valuetext={tr("bots:personality.valueText", { value, strength: strength(value).toLowerCase() })}
+          aria-valuetext={tr(`bots:personality.valueText.${strengthId(value)}`, { value })}
           onChange={(e) => {
             const n = +e.target.value;
             setDraft(n);

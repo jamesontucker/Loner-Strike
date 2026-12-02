@@ -119,5 +119,5 @@
   "roundOvertime": "Round {{round}} of {{max}}, overtime",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Watching: {{names}}",
-  "overtimeSuffix": ", overtime"
+  "dateOvertime": "{{date}}, overtime"
 }

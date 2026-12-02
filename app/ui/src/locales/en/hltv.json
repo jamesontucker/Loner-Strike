@@ -70,7 +70,8 @@
     "stoppingHltv": "Stopping HLTV on {{name}}…",
     "restartingHltv": "Restarting HLTV on {{name}}…",
     "startingHltvOn": "Starting HLTV on {{name}}…",
-    "startingBusy": "Starting…"
+    "startingBusy": "Starting…",
+    "followingNoDelay": "Following the match, none behind"
   },
   "addresses": {
     "copied": "Copied",

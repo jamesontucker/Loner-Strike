@@ -32,7 +32,7 @@ lists (admins, bans...) across several of your own servers. Read by hosts and by
 - `cmdWords.set` / `cmdWords.did`: generic "Set <cvar value>" / "Did <action>".
 - `roleNote.*`, `roleCan.*`: what each role may do; `roleCan.*` are bullet items (start with a verb).
 - `ownerOnly.passwordsAndWebhooksTheMachine`: list of what only the owner can do; fills `{{ownerOnlyNote}}`.
-- `inviteModerator.asAnAdminYouCan`: `{{moderatorCan}}` is `roleNote.kickBanUpTo7` lowercased by code.
+- `inviteModerator.asAnAdminYouCan`: repeats what a Moderator can do (`roleNote.kickBanUpTo7`) inside the sentence; keep the two consistent.
 - `addShared.youllJoin` + server name + `addShared.as` + `anAdmin`/`aModerator` + `youllBeAbleTo`: one sentence
   "You'll join <server> as an Admin. You'll be able to:" built from pieces.
 - `serverReach.helpersConnectToTheServer2` + address + `soThisComputerCanBe`; `serverReach.helpersAppsCantReachIt`

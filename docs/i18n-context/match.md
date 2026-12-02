@@ -27,6 +27,6 @@ restart or stop the match. Readers are players who know competitive CS.
 - `commands.*`: explanations after each chat command in the commands list (lowercase, start mid-sentence).
 - `settings.length` options `mr12`/`mr15`: dropdown items.
 - `readyCount`: `{{ready}}` of `{{needed}}` players ready. `roundFirstHalf` etc.: `{{round}}` current round, `{{max}}` total.
-- `scoreLabel`, `overtimeSuffix`: score text pieces; `overtimeSuffix` starts with ", ".
+- `scoreLabel`: score text. `dateOvertime`: a past match's date (`{{date}}`) when it went to overtime.
 - `restart.knife`: checkbox/option in the restart dialog. `stop.confirm`: confirm button.
 - `missing.*`: tell the user how to add Match mode; Repair, Mods, Run full setup are button/page names.

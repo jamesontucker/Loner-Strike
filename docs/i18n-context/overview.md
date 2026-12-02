@@ -16,7 +16,7 @@ hosts draw one from the map, install it into the game and send it to players.
 
 ## Keys
 - `n2WhatSDrawn`, `n3Install`: numbered step headings; keep `<span>2</span>` / `<span>3</span>`.
-- `navHeight`: two options separated by `|` ("By the nav|By height"); keep one `|` and the order.
+- `byNav`, `height`: the two choices for which roofs to leave out (by the bot nav, or by height).
 - `height`: option label "By height" (color by height), not a measurement.
 - `look`, `style`, `marks`, `show`, `turn`, `zoom`: short labels of the options panel (headings, nouns).
 - `game`, `clean`, `simple`: names of the three drawing styles (short buttons). Their

@@ -443,7 +443,7 @@ export default function Creatures() {
                       shellOver={as === "2" ? LOOKS.tier2 : as === "3" ? LOOKS.tier3 : as === "rage" ? LOOKS.enraged : null}
                       animScale={as === "rage" ? t!.enrage_anim : 1}
                     />
-                    <Segmented label={tx("show")} values="1 2 3 rage" labels={tx("tierTierTier", { rage: t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
+                    <Segmented label={tx("show")} values="1 2 3 rage" labels={[tx("tier", { tier: 1 }), tx("tier", { tier: 2 }), tx("tier", { tier: 3 }), t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff")]} current={as} onPick={(v) => setAs(v as typeof as)} />
                   </>
                 )}
               </Suspense>

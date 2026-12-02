@@ -153,12 +153,17 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
             <ul className="plain-list">
               {saved.sources.map((s) => (
                 <li key={s.name}>
-                  <b>{s.name}</b>: {tr("backup:files", { count: s.files })}
-                  {s.components ? tr("backup:modsCount", { count: s.components }) : ""}
-                  {s.maps ? tr("backup:downloads", { count: s.maps }) : ""}
-                  {s.secrets ? tr("backup:secretsIn") : ""}
-                  {s.passwords_left_out ? tr("backup:pwLeftOut", { count: s.passwords_left_out }) : ""}
-                  {s.odd_names ? tr("backup:oddNames", { count: s.odd_names }) : ""}
+                  <b>{s.name}</b>:{" "}
+                  {[
+                    [
+                      tr("backup:files", { count: s.files }),
+                      s.components ? tr("backup:mods", { count: s.components }) : "",
+                      s.maps ? tr("backup:downloads", { count: s.maps }) : "",
+                      s.secrets ? tr("backup:secretsIn") : "",
+                    ].filter(Boolean).join(tr("common:listSep")),
+                    s.passwords_left_out ? tr("backup:pwLeftOut", { count: s.passwords_left_out }) : "",
+                    s.odd_names ? tr("backup:oddNames", { count: s.odd_names }) : "",
+                  ].filter(Boolean).join(tr("common:sentenceSep"))}
                 </li>
               ))}
             </ul>
@@ -423,11 +428,21 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
             {src && (
               <>
                 <p className="muted">
-                  {src.source === "game" ? tr("backup:ofGame") : tr("backup:ofServer")} · {GAME[src.game]} · {src.content === "full" ? tr("backup:full") : tr("backup:light")} · {bytes(src.bytes)}
-                  {src.components ? tr("backup:modsDot", { count: src.components }) : ""}
-                  {src.maps ? tr("backup:downloadsDot", { count: src.maps }) : ""}
-                  {src.created ? tr("backup:madeOn", { date: made(src.created) }) : ""}
-                  {src.app_version ? tr("backup:withVersion", { version: src.app_version }) : ""}
+                  {[
+                    src.source === "game" ? tr("backup:ofGame") : tr("backup:ofServer"),
+                    GAME[src.game],
+                    src.content === "full" ? tr("backup:full") : tr("backup:light"),
+                    bytes(src.bytes),
+                    src.components ? tr("backup:mods", { count: src.components }) : "",
+                    src.maps ? tr("backup:downloads", { count: src.maps }) : "",
+                    src.created && src.app_version
+                      ? tr("backup:madeOnWith", { date: made(src.created), version: src.app_version })
+                      : src.created
+                        ? tr("backup:madeOn", { date: made(src.created) })
+                        : src.app_version
+                          ? tr("backup:withVersion", { version: src.app_version })
+                          : "",
+                  ].filter(Boolean).join(" · ")}
                 </p>
                 <div className="field">
                   <span>{tr("backup:restoreTo")}</span>

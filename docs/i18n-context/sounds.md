@@ -15,7 +15,7 @@ downloaded. For the user's game or a server they host.
 
 ## Keys
 
-- `quake.takes`: two option labels in one string separated by `|` ("Classic|Alternate takes"). Keep exactly one `|` and translate each side.
+- `quake.takesClassic`, `quake.takesAlt`: the two announcer recordings to pick from.
 - `playName` / `stopName`: play/stop a preview of the track (audio playback), not start a match. `{{name}}` = track or pack name.
 - `onNextMap`/`offNextMap`/`onRestart`/`offRestart`, `nameOn`/`nameOff`: toasts; `{{name}}` = an add-on or pack name.
 - `offSuffix`: appended text starting with " · ".

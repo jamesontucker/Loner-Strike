@@ -6,7 +6,7 @@
   "bombSites": "Bomb sites",
   "buyZones": "Buy zones",
   "height": "By height",
-  "navHeight": "By the nav|By height",
+  "byNav": "By the nav",
   "checkMapDoctor": "Check it in the Map doctor",
   "cleanColorsHeightMaps": "Clean: colors by height, with the map's light: easy to read",
   "compareOldOne": "Compare with the old one",

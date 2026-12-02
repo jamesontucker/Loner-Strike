@@ -289,7 +289,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             )}
             <div className="tools-field">
               <span>{tx("roofs")} <Info text={tx("roofSeenAboveHides")} /></span>
-              <Segmented label={tx("leaveRoofs")} values={i.hasNav ? "nav cut" : "cut"} labels={i.hasNav ? tx("navHeight") : tx("height")} current={choice.roofs} onPick={(v) => set({ roofs: v as Choice["roofs"] })} />
+              <Segmented label={tx("leaveRoofs")} values={i.hasNav ? "nav cut" : "cut"} labels={i.hasNav ? [tx("byNav"), tx("height")] : [tx("height")]} current={choice.roofs} onPick={(v) => set({ roofs: v as Choice["roofs"] })} />
             </div>
             {choice.roofs === "cut" && (
               <label className="ov-height">

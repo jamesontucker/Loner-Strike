@@ -120,7 +120,7 @@ export function JobProgress({ onEnd: onEndProp, onClose, onRetry, title, long, s
     <div className="job-progress">
       <SteamProgress
         value={value}
-        title={unbuilt ? tr("misc:job.unbuiltTitle", { name: name.replace(/…$/, "") }) : failed ? tr("misc:job.stopped", { name: `${name.charAt(0).toLowerCase()}${name.slice(1).replace(/…$/, "")}` }) : name}
+        title={unbuilt ? tr("misc:job.unbuiltTitle", { name: name.replace(/…$/, "") }) : failed ? tr("misc:job.stopped", { name: name.replace(/…$/, "") }) : name}
         text={unbuilt ? `${tr("misc:job.unbuilt", { names: job!.failed_compiles!.join(", ") })}${why ? ` ${why}` : ""} ${tr("misc:job.unbuiltRetry")}` : lost ? tr("misc:job.lost") : job?.state === "error" ? job.error : now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tr("misc:job.gettingReady")}
         error={failed}
         foot={foot}

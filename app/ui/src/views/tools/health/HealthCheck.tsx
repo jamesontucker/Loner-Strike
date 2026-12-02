@@ -45,8 +45,9 @@ function duration(secs: number) {
 }
 
 const when = (unix: number) => new Date(unix * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+// a nav place name (map data, not translated) starts with a capital in a list
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const where = (s: Spot) => s.place || tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") });
+const where = (s: { place?: string; at: number[] }) => (s.place ? capital(s.place) : tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") }));
 
 /** Opens the map viewer on the map, looking at a spot. */
 function openInViewer(map: string, s: Spot) {
@@ -359,7 +360,7 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
       <ul className="health-spots">
         {spots.map((s, i) => (
           <li key={i}>
-            <span className="health-spot-place">{capital(where(s))}</span>
+            <span className="health-spot-place">{where(s)}</span>
             <span className="muted">{what(s)}</span>
             <WatchButton s={s} recording={recording} />
             <button type="button" className="btn small" onClick={() => openInViewer(map, s)}>
@@ -514,7 +515,7 @@ function RoundsPanel({ r }: { r: Report }) {
           </span>
         </div>
       ) : (
-        <p className="muted"><Trans t={tx} k="whoWonEachRoundWasn" vars={{ reason: rounds.length ? "" : tx("noRoundFinished"), older: rounds.length ? tx("reportsBeforeVersionModes") : "" }} /></p>
+        <p className="muted">{rounds.length ? tx("winsNotRecordedOlder") : tx("winsNotRecordedNoRounds")}</p>
       )}
       <div className="health-stats sim-round-stats">
         {decided > 0 && <Stat label={tx("roundsWon")} value={tx("tCt", { t, ct })} note={tx("terrorists", { round: Math.round((100 * t) / decided) })} help={tx("botsBothSidesBig")} />}
@@ -524,7 +525,7 @@ function RoundsPanel({ r }: { r: Report }) {
       {secs.length > 1 && (
         <div className="sim-round-strip" aria-label={tx("roundsLengthOrder")}>
           {rounds.map((x, i) => (
-            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={tx("round", { value: i + 1, duration: duration(x.seconds), part: x.winner ? tx("ctWin", { count: x.winner }) : "" })} />
+            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={tx(x.winner === 1 ? "roundTWin" : x.winner ? "roundCtWin" : "roundTime", { round: i + 1, duration: duration(x.seconds) })} />
           ))}
         </div>
       )}
@@ -544,7 +545,7 @@ function FightList({ r }: { r: Report }) {
       <ul className="health-spots">
         {spots.map((s, i) => (
           <li key={i}>
-            <span className="health-spot-place">{capital(s.place || tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") }))}</span>
+            <span className="health-spot-place">{where(s)}</span>
             <span className="muted">
               {tx("deathsBySide", { count: s.deaths, t: s.tDeaths, ct: s.ctDeaths })}
             </span>

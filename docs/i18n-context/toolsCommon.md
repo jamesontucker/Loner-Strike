@@ -77,6 +77,6 @@ Readers are map makers, mode makers and players, depending on the tool around it
 - `campSpot`, `sniperSpot`, `holdPoint`, `button`, `jump`, `duck`, `avoidZone`, `preferredRoute`:
   hint kinds (short labels), each followed by its description.
 - `got` ("Got it"): dismiss button. `okShare`: badge (allowed to share).
-- `second` ("a second") is a unit fragment: "N frames a second".
+- `perSecond`: the preview speed next to its slider, `{{fps}}` frames a second.
 - `n11KhzSmall`, `n22Khz`, `n441Khz`, `n8BitSmall`, `n2dKeepStereo`: sound import options.
-- `points`, `notSavedYet`, `filters2`: fragments starting or ending with " · " or a space; keep them.
+- `points_*`: how many points a route hint has. `notSavedYet`: shown before the hints file name.

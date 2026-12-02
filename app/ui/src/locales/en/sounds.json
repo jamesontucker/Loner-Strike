@@ -63,7 +63,8 @@
     "announcerChanged": "Announcer changed. It's heard from the next map.",
     "announcerNote": "The classic takes, or another recording of each line (both from Advanced Quake Sounds)",
     "changingAnnouncer": "Changing the announcer…",
-    "takes": "Classic|Alternate takes"
+    "takesClassic": "Classic",
+    "takesAlt": "Alternate takes"
   },
   "quakeIntro": "The announcer from the old pub servers: First blood, Headshot, Double kill, Killing spree, Monster kill, Godlike and more.",
   "quakeNextMap": "Changing it applies from the next map.",
@@ -91,8 +92,6 @@
   "yourSounds": "Your sounds",
   "removingName": "Removing {{name}}…",
   "removed": "Removed",
-  "turningOn": "Turning {{name}} on…",
-  "turningOff": "Turning {{name}} off…",
   "removedName": "Removed {{name}}",
   "stopName": "Stop {{name}}",
   "playName": "Play {{name}}",
@@ -103,5 +102,15 @@
   "nameOn": "{{name}} on",
   "nameOff": "{{name}} off",
   "byAuthor": "by {{author}}",
-  "nextMapNote": "Sound changes start on the next map."
+  "nextMapNote": "Sound changes start on the next map.",
+  "turning": {
+    "roundmusic": {
+      "on": "Turning round-end music on…",
+      "off": "Turning round-end music off…"
+    },
+    "quakesounds": {
+      "on": "Turning Quake sounds on…",
+      "off": "Turning Quake sounds off…"
+    }
+  }
 }

@@ -19,18 +19,11 @@ map on a server.
   (cstrike, czero), map names, GameBanana.
 
 ## Placeholders
-- `{{plural}}` (in `botsNav`, `named`, `copy`, `missingShownCheckerboard`, `anotherGamesFolder`,
-  `computer`, `onThisComputerGettingThe`): a counted phrase from `count.*` ("3 areas",
-  "2 files are", "1 file isn't"). `count.fileIs_*` and `count.fileIsnt_*` include the verb so
-  the sentence around them can continue ("… in another game's folder", "… on this computer").
-  Word the counted phrase and the sentence so they read as one.
 - `onThisComputerGettingThe`: `{{source}}` is `("GameBanana page name")` or `found` ("from where you found it").
-- `playersJoiningServerMay`: `{{what}}` is `wontGet` ("won't get those") or `getMapItself`
-  ("only get the map itself"): together one sentence.
-- `botsMayWalkWalls`: `{{placeNames}}` is `placeNamesWouldNeed` (starts with " (") or empty.
+- `safeFixesUpdate_*` / `safeFixesMake_*`: the action bar's summary when both safe fixes apply (copy files, then update or make the download list); `{{count}}` files to copy.
 - `textureFilesMissing_*`: badge in the map list.
 - `all`: `{{label}}` a check name, `{{count}}` a number. `notGameLooks`: same with two numbers.
-- `fixed`, `safeFixes`, `lookedWhereTheGameLooks`: `{{join}}` is a list.
+- `lookedWhereTheGameLooks`: `{{join}}` is folders joined with `thenSep` (", then ", in the order the game looks).
 - `gameMayNotLoad`: `{{replace}}` is the reader's error text (English, from the file parser).
 - `doesntLookCopyingPuts`: `{{value}}` folder(s) the files are in, `{{game}}` the game folder.
 - `resMissing` / `resLists` / `resNamesNotComputer`: `{{name}}` map name; counts are "N files" text.
@@ -38,9 +31,9 @@ map on a server.
 - `built` / `builtMap`: `{{embedded}}` number of textures built into the map.
 
 ## Keys
-- `count.*`: counted phrases (lowercase) used inside other messages, see `{{plural}}` above.
+- `count.*`: counted phrases (lowercase) used inside other messages (`{{missingCount}}`, `{{listed}}`, `{{brokenCount}}`) or on their own.
 - `tally.*`: lowercase words after numbers in the summary ("3 problems · 2 warnings · 10 passed").
-- `didCopied`, `didUpdatedRes`: lowercase pieces of the `fixed` message ("Fixed: copied 3 files, …").
+- `fixedCopied_*`, `fixedRes`, `fixedBoth_*`: what Fix all did (`{{count}}` files copied, `{{name}}` the map).
 - `inFolder` / `inFolderStock`: where a file was found (fragments).
 - `viewTodo` / `viewAll`: the two view switches (short). `passedOf`: "N/M passed".
 - `player` (" (every player has it)"), `onlyIn`, `notComputer`, `cantRead`: inline fragments.

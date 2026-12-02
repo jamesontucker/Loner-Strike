@@ -389,8 +389,7 @@ function History({ matches }: { matches: Match[] }) {
               <div className="match-history-head">
                 <b>{m.map}</b>
                 <span className="muted">
-                  {m.date}
-                  {m.overtime ? tr("match:overtimeSuffix") : ""}
+                  {m.overtime ? tr("match:dateOvertime", { date: m.date }) : m.date}
                 </span>
               </div>
               <div className="match-history-teams">

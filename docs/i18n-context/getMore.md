@@ -17,7 +17,8 @@ into the game or a server, and manage what's installed.
 - `newest`, `mostDownloaded`, `mostLiked`: sort options. `show`/`sort`/`type`: labels before dropdowns.
 - `weaponSkin`, `playerModel`, `spray`, `effect`, `sound`, `map`, `texturePack`, `hudMenus`: type names (singular for one item, plural forms for list headings).
 - `whoSees`: accessible label of a dropdown with `everyone`, `cts`, `ts`, `adminsOnly` (who sees a skin/model on a server).
-- `searchWhat`: search box placeholder; `{{what}}` is a type name from this file, lowercased by the code (e.g. "weapon skins"). If your language capitalizes nouns, write the sentence so that still reads acceptably.
+- `searchWhat`, `addingFromFile`: `{{what}}` is a `section.*.lower` text (e.g. "weapon skins").
+- `section.<id>.name`: the section tabs; `.lower`: the same name as it reads inside a sentence (lowercase in English; write it as your language does mid-sentence); `.one`: one item of it, shown on a card without a picture.
 - `playName` / `stopName`: play/stop a sound preview (audio), not start a match.
 - `getName`: button "Get {{name}}" opening the GameBanana browser for that type.
 - `removeAsk`: `{{what}}` is `originalsBack`, `mapsDeleted*` or `offNextMap`.

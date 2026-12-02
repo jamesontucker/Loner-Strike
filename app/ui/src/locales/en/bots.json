@@ -39,7 +39,13 @@
     "saving": "Saving personality…",
     "info": "How strongly each bot's personality shows. At 0% they play their style plainly: no tilt, quirks, show-off moments or habits, and they hardly chat. 100% is normal, 200% exaggerates it.",
     "label": "Personality",
-    "valueText": "{{value}} percent, {{strength}}"
+    "valueText": {
+      "plain": "{{value}} percent, plain",
+      "mild": "{{value}} percent, mild",
+      "normal": "{{value}} percent, normal",
+      "strong": "{{value}} percent, strong",
+      "exaggerated": "{{value}} percent, exaggerated"
+    }
   },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",

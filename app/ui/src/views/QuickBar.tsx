@@ -134,7 +134,7 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
             <button className="qb" aria-label={tr("misc:quick.fewer")} disabled={botsBusy || botCount <= 0} aria-busy={botsBusy || undefined} onClick={() => setBots(Math.max(0, botCount - 1))}>−</button>
             <Menu
               label={tr("misc:quick.botCount", { count: botCount })}
-              ariaLabel={note && !want ? tr("misc:quick.botOptionsNote", { count: botCount, note: note.toLowerCase() }) : tr("misc:quick.botOptions", { count: botCount })}
+              ariaLabel={note && !want ? (st.humans === 0 && st.bots === 0 ? tr("misc:quick.botOptionsWaiting", { count: botCount }) : tr("misc:quick.botOptionsPlaying", { count: botCount, bots: st.bots, target: botTarget(st) })) : tr("misc:quick.botOptions", { count: botCount })}
               groups={[
                 { items: botMenu, note: note && !want ? note : undefined },
                 { title: tr("misc:quick.difficultyTitle"), items: difficultyMenu, note: difficultyMenu.length ? tr("misc:quick.readds") : undefined },

@@ -153,7 +153,7 @@ export function SimMap({ r }: { r: Report }) {
         {pic.isPending || (pic.data && !picUrl) ? (
           <Skeleton rows={6} />
         ) : (
-          <PanZoom view={view} onView={setView} label={tx("above", { map: r.map, toLowerCase: LAYERS().find((l) => l[0] === layer)![1].toLowerCase() })}>
+          <PanZoom view={view} onView={setView} label={tx(`aboveLayer.${layer}`, { map: r.map })}>
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="sim-map-svg" onPointerMove={readout} onPointerLeave={() => setHover(null)}>
               {picUrl ? <image href={picUrl} width={W} height={H} /> : <rect width={W} height={H} className="sim-map-blank" />}
               <g className={`sim-heat ${layer}`}>

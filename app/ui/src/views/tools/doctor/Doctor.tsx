@@ -181,7 +181,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
   const resFix = !r.res.stockMap && (r.res.missing.length > 0 || r.res.broken.length > 0);
   const safe = (elsewhere.length ? 1 : 0) + (resFix ? 1 : 0);
   // 1.0.1: each safe fix has one name, used by its check's button, the bar's summary and the bar's button
-  const copyLabel = tx("copy", { plural: plural(elsewhere.length, "file") });
+  const copyLabel = tx("copy", { count: elsewhere.length });
   const resLabel = r.res.exists ? tx("updateDownloadList") : tx("makeDownloadList");
   const fixNames = [elsewhere.length ? copyLabel : "", resFix || elsewhere.length ? resLabel : ""].filter(Boolean);
   const search = `https://gamebanana.com/search?_sSearchString=${encodeURIComponent(r.name)}`;
@@ -190,7 +190,8 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
   const saveRes = () => act("res", () => writeRes(map), tx("couldntSaveList"));
   const fixAll = async () => {
     setBusy("all");
-    const done: string[] = [];
+    let copied = 0;
+    let res = false;
     if (elsewhere.length) {
       const c = await copyFiles(map, elsewhere.map((f) => f.path));
       if (c.error || !c.ok) {
@@ -198,7 +199,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         reload();
         return toast(c.error || tx("couldntCopyFiles"), true);
       }
-      done.push(tx("didCopied", { files: plural(elsewhere.length, "file") }));
+      copied = elsewhere.length;
     }
     if (resFix || elsewhere.length) {
       const w = await writeRes(map);
@@ -207,10 +208,10 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         reload();
         return toast(w.error || tx("couldntSaveList"), true);
       }
-      done.push(tx("didUpdatedRes", { name: r.name }));
+      res = true;
     }
     setBusy(null);
-    toast(done.length ? tx("fixed", { join: done.join(", ") }) : tx("nothingFix"));
+    toast(copied && res ? tx("fixedBoth", { count: copied, name: r.name }) : copied ? tx("fixedCopied", { count: copied }) : res ? tx("fixedRes", { name: r.name }) : tx("nothingFix"));
     reload();
   };
 
@@ -293,12 +294,12 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
               {r.nav.exists && <><dt>{tx("nav")}</dt><dd>{plural(r.nav.areas ?? 0, "area")}, {plural(r.nav.places ?? 0, "place")}</dd></>}
               {r.gamebanana && <><dt>{tx("from")}</dt><dd><a href={r.gamebanana.url} target="_blank" rel="noreferrer">{r.gamebanana.name}</a></dd></>}
             </dl>
-            <p className="small-note muted"><Trans t={tx} k="lookedWhereTheGameLooks" vars={{ join: r.looksIn.join(", then ") }} /></p>
+            <p className="small-note muted"><Trans t={tx} k="lookedWhereTheGameLooks" vars={{ join: r.looksIn.join(tx("thenSep")) }} /></p>
           </section>
           {missing.length > 0 && (
             <section className="tools-panel">
               <h3>{tx("missingFiles")}</h3>
-              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "fileIsnt"), source: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
+              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ count: missing.length, source: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
               <div className="row">{actions.get}</div>
             </section>
           )}
@@ -322,7 +323,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         dirty={false}
         working={busy === "all" ? tx("fixing") : busy === "copy" ? tx("copying") : busy === "res" ? tx("saving") : busy === "learn" ? tx("starting") : null}
         status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("look", { todo }) : tx("allGoodAlt")}</span>}
-        where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
+        where={fixNames.length > 1 ? tx(r.res.exists ? "safeFixesUpdate" : "safeFixesMake", { count: elsewhere.length }) : undefined}
         info={tx("safeFixesInfo")}
         save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: tx("fixing"), onClick: fixAll, disabled: off } : null}
       />
@@ -372,9 +373,9 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   }
   if (!r.files.length) add({ id: "files-none", group: "files", tone: "ok", title: tx("noExtraFilesNeeded"), detail: tx("mapUsesNoCustom") });
   if (elsewhere.length)
-    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("anotherGamesFolder", { plural: plural(elsewhere.length, "fileIs") }), detail: tx("doesntLookCopyingPuts", { value: [...new Set(elsewhere.map((f) => f.folder))].join(", "), game: r.game }) });
+    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("anotherGamesFolder", { count: elsewhere.length }), detail: tx("doesntLookCopyingPuts", { value: [...new Set(elsewhere.map((f) => f.folder))].join(", "), game: r.game }) });
   if (missing.length)
-    add({ id: "missing", group: "files", tone: "bad", title: tx("computer", { plural: plural(missing.length, "fileIsnt") }), detail: tx("usuallyComeMapsDownload"), more: <FileList rows={missing} /> });
+    add({ id: "missing", group: "files", tone: "bad", title: tx("computer", { count: missing.length }), detail: tx("usuallyComeMapsDownload"), more: <FileList rows={missing} /> });
 
   // ---- textures
   add(r.textures.missing.length === 0
@@ -383,7 +384,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
         id: "tex-missing",
         group: "textures",
         tone: "bad",
-        title: tx("missingShownCheckerboard", { plural: plural(r.textures.missing.length, "texture") }),
+        title: tx("missingShownCheckerboard", { count: r.textures.missing.length }),
         detail: r.textures.fixable ? tx("copyingTextureFilesBrings", { fixable: r.textures.fixable }) : undefined,
         more: <p className="doc-tex">{r.textures.missing.join(", ")}</p>,
       });
@@ -401,7 +402,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
       group: "res",
       tone: "warn",
       title: r.res.exists ? tx("resMissing", { name: r.name, missingCount: plural(r.res.missing.length, "file") }) : tx("theresNoRes", { name: r.name }),
-      detail: tx("playersJoiningServerMay", { what: r.res.exists ? tx("wontGet") : tx("getMapItself") }),
+      detail: (r.res.exists ? tx("playersJoiningWontGet") : tx("playersJoiningMapOnly")),
       more: <ul className="doc-files">{r.res.missing.map((p) => <li key={p}><code>{p}</code></li>)}</ul>,
     });
   else add({ id: "res", group: "res", tone: "ok", title: tx("resLists", { name: r.name, listed: plural(r.res.listed, "file") }), detail: r.res.wanted ? tx("everythingPlayersMayNot") : undefined });
@@ -412,10 +413,10 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   if (!r.nav.exists) add({ id: "nav-none", group: "nav", tone: "warn", title: tx("noBotNav"), detail: tx("botsCantFindWay") });
   else if (r.nav.error) add({ id: "nav-damaged", group: "nav", tone: "bad", title: tx("botNavDamaged"), detail: `${r.nav.file}: ${r.nav.error}` });
   else {
-    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("navAnotherVersionMap"), detail: tx("botsMayWalkWalls", { placeNames: r.nav.namedAreas ? tx("placeNamesWouldNeed") : "" }) });
-    else add({ id: "nav-ok", group: "nav", tone: "ok", title: tx("botsNav", { plural: plural(r.nav.areas ?? 0, "area") }) });
+    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("navAnotherVersionMap"), detail: (r.nav.namedAreas ? tx("botsMayWalkWallsNamed") : tx("botsMayWalkWalls")) });
+    else add({ id: "nav-ok", group: "nav", tone: "ok", title: tx("botsNav", { count: r.nav.areas ?? 0 }) });
     add(r.nav.places
-      ? { id: "places", group: "nav", tone: "ok", title: tx("named", { plural: plural(r.nav.places, "place") }), detail: tx("areasBotsUseRadio", { namedAreas: r.nav.namedAreas, areas: r.nav.areas }) }
+      ? { id: "places", group: "nav", tone: "ok", title: tx("named", { count: r.nav.places }), detail: tx("areasBotsUseRadio", { namedAreas: r.nav.namedAreas, areas: r.nav.areas }) }
       : { id: "places", group: "nav", tone: "warn", title: tx("noPlacesNamed"), detail: tx("botsCantSayEnemy") });
     if (!r.lsv.exists) add({ id: "lsv", group: "nav", tone: "ok", title: tx("botKnowledgeMadeFirst"), detail: tx("botsWorkSightlinesCover") });
     else if (r.lsv.error) add({ id: "lsv", group: "nav", tone: "warn", title: tx("botKnowledgeCantRead"), detail: tx("botsMakeNewOne", { error: r.lsv.error }) });

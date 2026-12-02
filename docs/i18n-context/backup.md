@@ -20,8 +20,8 @@ Users read it carefully: it's about not losing their setup.
 - `part.*`: checkbox descriptions of what each part holds.
 - `why*`: short reasons shown when the Save/Restore button is disabled.
 - `savedTo`: keep `<path>{{path}}</path>`; `{{size}}` like "12 MB".
-- Summary pieces `files_*`, `modsCount_*`, `downloads_*`, `secretsIn`, `pwLeftOut_*`, `oddNames_*` are joined into one sentence: they start with ", " or ". " on purpose; keep that punctuation.
-- `modsDot_*`, `downloadsDot_*`, `madeOn`, `withVersion`: appended pieces starting with " · " or a space. `madeOn`: `{{date}}`; `withVersion`: `{{version}}`.
+- Saved summary: `files_*`, `mods_*`, `downloads_*`, `secretsIn` are list items (joined with `common:listSep`); `pwLeftOut_*`, `oddNames_*` are sentences after them (joined with `common:sentenceSep`). Each stands alone: no leading punctuation.
+- A backup's details line: items joined with " · " (`mods_*`, `downloads_*` again, then `madeOnWith` / `madeOn` / `withVersion`). `{{date}}` a date, `{{version}}` the app version.
 - `onHostSuffix`: appended " (on {{host}})", host = machine name.
 - `prefsList`: `{{updates}}`, `{{keep}}`, `{{joins}}`, `{{helpers}}` are `on`/`off`/`unchanged` (lowercase).
 - `gameOn`: `{{game}}` on `{{host}}` (machine). `yourGame`: `{{game}}` game name.

@@ -571,7 +571,7 @@ export function InviteModerator({ server }: { server: ServerInfo }) {
   return (
     <section className="panel">
       <h3>{tr("sharing:inviteModerator.inviteAModerator")}</h3>
-      <p className="muted measure">{tr("sharing:inviteModerator.asAnAdminYouCan", { moderatorCan: ROLE_NOTE().moderator.toLowerCase() })}</p>
+      <p className="muted measure">{tr("sharing:inviteModerator.asAnAdminYouCan")}</p>
       <label className="field">
         <span>{tr("sharing:shareControl.theirSteamidRecommended")}<Info text={tr("sharing:inviteModerator.makesThemAnInGame")} /></span>
         <input className="search" placeholder={tr("sharing:inviteModerator.steam0112345")} value={steam} onChange={(e) => setSteam(e.target.value.trim())} spellCheck={false} />

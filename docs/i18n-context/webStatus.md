@@ -29,7 +29,7 @@ their own website. Read by a host who may be new to DNS, HTTPS and Cloudflare.
   the second part starts with ". ".
 - `webStatus.inCloudflareTheTunnelsPublic` and `addAPublicHostnameWith`: followed by a `http://localhost:port`
   code value.
-- `webStatus.settingUpCanTakeA` + "cloudflared" / `theService` / `caddy` + ".": one sentence ("...while it installs Caddy.").
+- `webStatus.settingUpInstalls`: `{{name}}` is "cloudflared" or "Caddy" (program names). `secretShow.*` / `secretHide.*`: the eye button's label next to each secret field.
 - `webStatus.keepsAMessageInA`: `{{hookHowto}}` is the Discord webhook how-to sentence (servers:hookHowto).
 - `webStatus.theCounterAddressGoesWhere` starts with a space and follows `pasteTheStatusPageAddress`.
 - `webStatus.playingOn` / `playingOnBots`: preview of the status line, e.g. "My server, 5 of 20 playing on de_dust2 (3 bots)".

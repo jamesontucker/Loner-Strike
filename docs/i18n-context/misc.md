@@ -23,6 +23,7 @@ in-game Quick bar (quick actions while playing), and the built-in Radio.
 - `addons.onInSounds`/`offInSounds`: status line for the round-end music add-on.
 - `modeVote.asZp`: shown after a mode name that appears as Zombie Plague in the vote.
 - `modeSettings.what`: lowercase noun used inside a generic message ("Couldn't save mode settings"). `modeSettings.notDefault`, `backTo`: `{{value}}` is the default value. `yes`/`no`: values of on/off settings (lowercase).
+- `job.stopped`, `job.unbuiltTitle`: `{{name}}` is the job's own title as shown on the bar ("Restoring", "Copying maps"), without its "…".
 - `job.*`: progress bar texts. `job.phase.*`: lowercase pieces after "Updating:"; `job.minutesLeft` `{{count}}` minutes. `job.updates`: `{{what}}` lists parts.
 - `mute.time.<minutes>`: keys are durations in minutes (0 = until removed). `mute.kind.*`: what to mute.
 - `botCommands.group.*`: short group headings.

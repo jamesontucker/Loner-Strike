@@ -236,7 +236,7 @@ export function Hltv({ server }: { server: ServerInfo }) {
             <>
               <dl className="hltv-facts">
                 <Fact label={tr("hltv:hltv.watching")}>{st.spectators === null ? tr("hltv:hltv.notKnownYet") : tr("hltv:hltv.of", { spectators: st.spectators, slots: st.slots ?? saved.max_spectators })}</Fact>
-                <Fact label={tr("hltv:hltv.game")}>{st.connected ? tr("hltv:hltv.followingTheMatchBehind", { delay: delayText(saved.delay).toLowerCase() }) : tr("hltv:hltv.connectingToTheServer")}</Fact>
+                <Fact label={tr("hltv:hltv.game")}>{st.connected ? (saved.delay ? tr("hltv:hltv.followingTheMatchBehind", { delay: delayText(saved.delay) }) : tr("hltv:hltv.followingNoDelay")) : tr("hltv:hltv.connectingToTheServer")}</Fact>
                 <Fact label={tr("hltv:hltv.recording")}>{st.recording ?? (saved.record ? tr("hltv:hltv.startsWithTheNextMap") : tr("hltv:hltv.off"))}</Fact>
               </dl>
               <Addresses st={st} />

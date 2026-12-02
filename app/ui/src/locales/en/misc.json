@@ -345,8 +345,10 @@
     "botCount_other": "{{count}} bots",
     "botOptions_one": "{{count}} bot: bot options",
     "botOptions_other": "{{count}} bots: bot options",
-    "botOptionsNote_one": "{{count}} bot, {{note}}: bot options",
-    "botOptionsNote_other": "{{count}} bots, {{note}}: bot options"
+    "botOptionsWaiting_one": "{{count}} bot, bots join when someone does: bot options",
+    "botOptionsWaiting_other": "{{count}} bots, bots join when someone does: bot options",
+    "botOptionsPlaying_one": "{{count}} bot, {{bots}} of {{target}} playing: bot options",
+    "botOptionsPlaying_other": "{{count}} bots, {{bots}} of {{target}} playing: bot options"
   },
   "radio": {
     "desc": {

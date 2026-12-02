@@ -21,7 +21,7 @@ match live with a delay without taking a player slot, and it can record every ma
 - `hltv.running/starting/stopped/off`: status badge, short.
 - `hltv.watching` / `hltv.recording` / `hltv.game` / `hltv.broadcast`: labels of fact rows; values come after.
 - `hltv.of`: "{{spectators}} of {{slots}}" watchers now / maximum.
-- `hltv.followingTheMatchBehind`: `{{delay}}` is a duration like "30 s" or `delayText.none`.
+- `hltv.followingTheMatchBehind`: `{{delay}}` is a duration like "30 s". `hltv.followingNoDelay`: the same with no delay.
 - `hltv.recordDemosSavesEveryMap`: label + `<span>` hint; `hltv.recordDemos` is the plain label.
 - `hltv.thisServersFolderDoesntHave2`: `<TabLink>` is a link to the Health tab (translate its text the same as the tab).
 - `hltv.turningOnHltv` etc.: busy toasts, `{{name}}` is the server name.

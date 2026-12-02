@@ -241,8 +241,8 @@ export function WebStatus({ server }: { server: ServerInfo }) {
               {!st.discord.address && <> <Trans t={tr} k="webStatus:webStatus.setAPublicAddressFor" components={{ TabLink: <TabLink tab="join">{""}</TabLink> }} /></>}
             </small>
           </div>
-          <HookField label={tr("webStatus:webStatus.liveStatusMessage")} what={tr("webStatus:webStatus.theChannelForTheLive")} reveal={() => secret("live")} saved={st.discord.live} value={form.live} drop={form.drop.live} disabled={working} onChange={(v) => set({ live: v })} onDrop={(d) => set({ drop: { ...form.drop, live: d } })} />
-          <HookField label={tr("webStatus:webStatus.whenPeopleComeOn")} what={tr("webStatus:webStatus.theChannelPeopleChatIn")} reveal={() => secret("busy")} saved={st.discord.busy} value={form.busy} drop={form.drop.busy} disabled={working} onChange={(v) => set({ busy: v })} onDrop={(d) => set({ drop: { ...form.drop, busy: d } })} />
+          <HookField id="live" label={tr("webStatus:webStatus.liveStatusMessage")} what={tr("webStatus:webStatus.theChannelForTheLive")} reveal={() => secret("live")} saved={st.discord.live} value={form.live} drop={form.drop.live} disabled={working} onChange={(v) => set({ live: v })} onDrop={(d) => set({ drop: { ...form.drop, live: d } })} />
+          <HookField id="busy" label={tr("webStatus:webStatus.whenPeopleComeOn")} what={tr("webStatus:webStatus.theChannelPeopleChatIn")} reveal={() => secret("busy")} saved={st.discord.busy} value={form.busy} drop={form.drop.busy} disabled={working} onChange={(v) => set({ busy: v })} onDrop={(d) => set({ drop: { ...form.drop, busy: d } })} />
 
           <label className="field">
             <span>{tr("webStatus:webStatus.address")}<Info text={tr("webStatus:webStatus.aNameOnADomain")} /></span>
@@ -295,7 +295,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
               <ControlRoute domain={domain} port={st.port + CONTROL_OFFSET} />
               <label className="field">
                 <span>{tr("webStatus:webStatus.tunnelToken")}<Info text={tr("webStatus:webStatus.keptOnThisComputerAnd")} /></span>
-                <SecretInput placeholder={st.token_saved ? tr("webStatus:webStatus.saved") : tr("webStatus:webStatus.pasteTheToken")} value={form.token} onChange={(v) => set({ token: v })} label={tr("webStatus:webStatus.tunnelToken")} saved={st.token_saved && ON_THIS_COMPUTER ? () => secret("token") : undefined} />
+                <SecretInput id="token" placeholder={st.token_saved ? tr("webStatus:webStatus.saved") : tr("webStatus:webStatus.pasteTheToken")} value={form.token} onChange={(v) => set({ token: v })} label={tr("webStatus:webStatus.tunnelToken")} saved={st.token_saved && ON_THIS_COMPUTER ? () => secret("token") : undefined} />
               </label>
             </div>
           )}
@@ -330,7 +330,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
             />
             {isDirty && !working && <span className="muted small-note">{tr("webStatus:webStatus.unsavedChanges")}</span>}
           </div>
-          {installing && <p className="muted small-note">{tr("webStatus:webStatus.settingUpCanTakeA")} {tunnel && !usesExisting ? "cloudflared" : tunnel ? tr("webStatus:webStatus.theService") : tr("webStatus:webStatus.caddy")}.</p>}
+          {installing && <p className="muted small-note">{tunnel && usesExisting ? tr("webStatus:webStatus.settingUpInstallsService") : tr("webStatus:webStatus.settingUpInstalls", { name: tunnel ? "cloudflared" : "Caddy" })}</p>}
         </div>
       </div>
     </div>
@@ -338,12 +338,12 @@ export function WebStatus({ server }: { server: ServerInfo }) {
 }
 
 /** One Discord webhook link: pasted once, then only "Saved" with a way to take it away. */
-function HookField({ label, what, saved, value, drop, disabled, onChange, onDrop, reveal }: { label: string; what: string; saved: boolean; value: string; drop: boolean; disabled: boolean; onChange: (v: string) => void; onDrop: (d: boolean) => void; reveal: () => Promise<string | null> }) {
+function HookField({ id, label, what, saved, value, drop, disabled, onChange, onDrop, reveal }: { id: "live" | "busy"; label: string; what: string; saved: boolean; value: string; drop: boolean; disabled: boolean; onChange: (v: string) => void; onDrop: (d: boolean) => void; reveal: () => Promise<string | null> }) {
   return (
     <label className="field">
       <span>{label}</span>
       <div className="row">
-        <SecretInput placeholder={drop ? tr("webStatus:hookField.removedWhenYouSave") : saved ? tr("webStatus:hookField.saved") : tr("webStatus:hookField.webhookUrlFor", { what })} value={value} disabled={disabled || drop} onChange={onChange} label={label} saved={saved && ON_THIS_COMPUTER ? reveal : undefined} />
+        <SecretInput id={id} placeholder={drop ? tr("webStatus:hookField.removedWhenYouSave") : saved ? tr("webStatus:hookField.saved") : tr("webStatus:hookField.webhookUrlFor", { what })} value={value} disabled={disabled || drop} onChange={onChange} label={label} saved={saved && ON_THIS_COMPUTER ? reveal : undefined} />
         {saved && !value && (
           <button type="button" className="btn small" disabled={disabled} onClick={() => onDrop(!drop)}>
             {drop ? tr("webStatus:hookField.keep") : tr("webStatus:hookField.remove")}
@@ -356,7 +356,7 @@ function HookField({ label, what, saved, value, drop, disabled, onChange, onDrop
 
 /** A field for a secret, hidden as you paste it, with an eye to check what's there. A saved
  *  secret never comes back from the app, so there's only ever what was just typed to show. */
-function SecretInput({ value, onChange, placeholder, label, disabled, saved }: { value: string; onChange: (v: string) => void; placeholder: string; label: string; disabled?: boolean; saved?: () => Promise<string | null> }) {
+function SecretInput({ id, value, onChange, placeholder, label, disabled, saved }: { id: "token" | "live" | "busy"; value: string; onChange: (v: string) => void; placeholder: string; label: string; disabled?: boolean; saved?: () => Promise<string | null> }) {
   const [shown, setShown] = useState(false);
   // the saved one, asked for when the eye opens on an empty field (shown, not put in the form)
   const [peek, setPeek] = useState<string | null>(null);
@@ -369,7 +369,7 @@ function SecretInput({ value, onChange, placeholder, label, disabled, saved }: {
   return (
     <div className="reveal">
       <input className="search" type={shown ? "text" : "password"} placeholder={placeholder} value={showing} readOnly={showing !== value} disabled={disabled} onChange={(e) => onChange(e.target.value)} spellCheck={false} autoComplete="off" aria-label={label} />
-      <button type="button" className="btn small" disabled={disabled || (!value && !saved)} aria-pressed={shown} aria-label={shown ? tr("webStatus:hideWhat", { what: label.toLowerCase() }) : tr("webStatus:showWhat", { what: label.toLowerCase() })} title={shown ? tr("webStatus:secretInput.hide") : tr("webStatus:secretInput.show")} onClick={toggle}>
+      <button type="button" className="btn small" disabled={disabled || (!value && !saved)} aria-pressed={shown} aria-label={shown ? tr(`webStatus:secretHide.${id}`) : tr(`webStatus:secretShow.${id}`)} title={shown ? tr("webStatus:secretInput.hide") : tr("webStatus:secretInput.show")} onClick={toggle}>
         <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
           <path d="M1 7c2-3.6 4.8-5.5 8-5.5S15 3.4 17 7c-2 3.6-4.8 5.5-8 5.5S3 10.6 1 7z" />
           <circle cx="9" cy="7" r="2.4" />

@@ -14,7 +14,6 @@ sees these, on the computer and on the phone.
 ## Keys
 
 - Most flat keys from `aLinkToThisTool` to `yours` are texts from the map tools (map viewer, sprite maker, hint editor, file history). Many aren't used by the current code; translate them plainly, they're low priority.
-- `brTopRTop`, `classnameTlMenuBtn`, `pathStringSignalAbortsignalPromise`, `promise`, `qTryget`: code fragments that ended up in the catalog by mistake. Copy them unchanged.
 - `actions.*`, `cancel`, `close`, `save`, `back`, `retry`: buttons; keep short. `retry` reads "Try again".
 - `saving`, `working`, `loading`, `reading`, `importing`: busy labels shown next to a spinner on a button; keep short.
 - `toast.*`: toast notification text and its Undo/Dismiss buttons; `toast.dismiss` is an icon button's accessible label.
@@ -24,9 +23,4 @@ sees these, on the computer and on the phone.
 - `pageFailed.*`: full-page error when a page's code fails to load.
 - `whatsThis`: tooltip/label of a small "?" info button.
 - `installed`, `builtIn`: small tags/labels on cards.
-- `notSavedYet`, `changesYouHavenTSaved`: sentence pieces with a trailing separator/space; keep it.
-- `v1Gb`, `v1Mb`, `v1Kb`, `v1Px`, `v1S` ({{v1}} is a number): adjust only unit spacing/format your language uses.
-- `nByteV2`, `lengthTextureFileV2Missing`: `{{v2}}` is an English plural "s" (or empty). Write the noun so it reads correctly either way.
-- `todayTime`/`yesterdayTime`: `{{time}}` is a clock time. `v1Time`: `{{v1}}` is a date.
-- `ctOnly` / `tOnly`: CT = Counter-Terrorists, T = Terrorists; keep the CS abbreviations players use.
-- `typeXYZGame`: "setpos" is a console command; G, B, P are keyboard keys. Keep them.
+- `listSep`, `listLastSep`: what goes between items of a list (", " and " and " before the last). `sentenceSep`: what goes between two sentences shown one after the other (". "; use your language's full stop and spacing).

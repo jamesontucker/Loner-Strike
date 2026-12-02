@@ -7,9 +7,14 @@ import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
-import { fmtDate, serverText, tr, useT } from "../i18n";
+import { fmtDate, hasText, serverText, tr, useT } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
+
+/** A section's name in a form (name: a tab, lower: inside a sentence, one: a single item);
+ *  the server's English name for a section the catalog doesn't know. */
+const sectionText = (id: string, form: "name" | "lower" | "one", english: string) =>
+  hasText(`getMore:section.${id}.${form}`) ? tr(`getMore:section.${id}.${form}`) : english;
 
 const SORTS = (): [string, string][] => [["popular", tr("getMore:mostDownloaded")], ["new", tr("getMore:newest")], ["liked", tr("getMore:mostLiked")]];
 // Shown until the server sends its own list
@@ -224,7 +229,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
               if (!r) return;
               toast(serverText(r, "message"), !r.ok);
               if (r.ok) onInstalled();
-            }, tr("getMore:addingFromFile", { what: label.toLowerCase() }))} />
+            }, tr("getMore:addingFromFile", { what: sectionText(section, "lower", label) }))} />
           )}
         </SectionHead>
         {server && !only && <SlotsBar />}
@@ -250,7 +255,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
               setCat(null);
               setItems([]);
             }}>
-              {name}
+              {sectionText(id, "name", name)}
             </button>
           ))}
         </div>}
@@ -262,7 +267,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
         ))}
         <div className="toolbar">
           <form className="gb-search" role="search" onSubmit={(e) => { e.preventDefault(); search(); }}>
-            <input className="search" type="search" aria-label={tr("getMore:searchWhat", { what: label.toLowerCase() })} placeholder={tr("getMore:searchWhat", { what: label.toLowerCase() })} value={q} onChange={(e) => setQ(e.target.value)} />
+            <input className="search" type="search" aria-label={tr("getMore:searchWhat", { what: sectionText(section, "lower", label) })} placeholder={tr("getMore:searchWhat", { what: sectionText(section, "lower", label) })} value={q} onChange={(e) => setQ(e.target.value)} />
             <BusyButton type="submit" busy={searching && !!query} label={tr("getMore:search")} busyLabel={tr("getMore:searching")} />
           </form>
           {searching && !query && <span className="search-status" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:loading")}</span>}
@@ -290,7 +295,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                     <img src={m.image} alt="" loading="lazy" />
                   ) : (
                     <div className="no-pic" aria-hidden="true">
-                      <span className="no-pic-kind">{label.replace(/s$/, "")}</span>
+                      <span className="no-pic-kind">{sectionText(section, "one", label)}</span>
                       <span className="no-pic-name small-name">{m.name}</span>
                     </div>
                   )}
@@ -356,7 +361,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                       {f.listed === false && <p className="muted small-note">{tr("getMore:checkedAfter")}</p>}
                     </div>
                     {f.virus ? <span className="muted">{tr("getMore:virusFlag")}</span> : f.supported ? (
-                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? tr("getMore:useOnThisServer") : "Install"} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
+                      <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? tr("getMore:useOnThisServer") : tr("getMore:install")} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
                     ) : <span className="muted">{tr("getMore:cantOpen")}</span>}
                   </li>
                 ))}

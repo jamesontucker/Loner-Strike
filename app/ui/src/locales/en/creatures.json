@@ -334,7 +334,6 @@
   "modelNoRunOwn": "This model has no run of its own: the game plays its walk faster",
   "modelNothingGameWould": "This model has nothing the game would play for this",
   "tier": "Tier {{tier}}",
-  "tierTierTier": "Tier 1|Tier 2|Tier 3|{{rage}}",
   "tierBody": "Tier {{tier}} body",
   "tierHealthTimes": "Tier {{tier}} health times",
   "tierSkin": "Tier {{tier}} skin",
