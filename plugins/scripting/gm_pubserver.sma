@@ -1248,7 +1248,9 @@ public end_vote()
 	}
 	vote_settled(true)
 	g_Changing = true
-	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, most == 1 ? "PB_NEXT_MAP_1" : "PB_NEXT_MAP_N", g_VoteMaps[best], most)
+	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
+		if (is_user_connected(p) && !is_user_bot(p))
+			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "PB_TAG", p, ls_pkey(p, "PB_NEXT_MAP_VOTES", most), g_VoteMaps[best], most)
 	set_task(5.0, "task_change", TASK_CHANGE, g_VoteMaps[best], sizeof g_VoteMaps[])
 	return PLUGIN_HANDLED
 }
@@ -1683,7 +1685,9 @@ public end_mode_vote()
 	}
 	new votes = g_MVCount[best] + g_MVBot[best]
 	vote_name(g_MVMode[best], name, charsmax(name))
-	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, votes == 1 ? "PB_NEXT_MODE_1" : "PB_NEXT_MODE_N", name, votes)
+	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
+		if (is_user_connected(p) && !is_user_bot(p))
+			client_print_color(p, print_team_default, "^4[%L]^1 %L", p, "PB_TAG", p, ls_pkey(p, "PB_NEXT_MODE_VOTES", votes), name, votes)
 	g_StageMode = g_MVMode[best]
 	set_task(2.0, "task_mode_stage", TASK_VOTE)
 }

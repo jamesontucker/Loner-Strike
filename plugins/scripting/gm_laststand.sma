@@ -1959,7 +1959,8 @@ stock gate_centre(b, Float:c[3])
 
 stock gate_compass(b, out[], len)
 {
-	static const DIRS[][] = { "E", "NE", "N", "NW", "W", "SW", "S", "SE" };
+	/* a compass point's key (CP_COMPASS_*: the letters in each language) */
+	static const DIRS[][] = { "CP_COMPASS_E", "CP_COMPASS_NE", "CP_COMPASS_N", "CP_COMPASS_NW", "CP_COMPASS_W", "CP_COMPASS_SW", "CP_COMPASS_S", "CP_COMPASS_SE" };
 	new Float:c[3];
 	gate_centre(b, c);
 	new Float:a = floatatan2(c[1] - g_base[1], c[0] - g_base[0], degrees);
@@ -2033,9 +2034,9 @@ stock gates_text(out[], len, bool:all = false, id = LANG_SERVER)
 	{
 		if (names[i][0])
 			continue;
-		new dir[4];
+		new dir[16];
 		gate_compass(ents[i], dir, charsmax(dir));
-		formatex(names[i], charsmax(names[]), "%L", id, "LST_GATE_COMPASS", dir);
+		formatex(names[i], charsmax(names[]), "%L", id, "LST_GATE_COMPASS", ls_t(id, dir));
 	}
 	for (new i = 0; i < n; i++)
 	{

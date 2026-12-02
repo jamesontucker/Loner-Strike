@@ -27,7 +27,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "app", "ui", "src", "locales")
 GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
-PLURAL = re.compile(r"(?:_ordinal)?_(zero|one|two|few|many|other)$")
+# (app keys: key_one; game keys: KEY_ONE, picked by ls_pkey in ls_lang.inc)
+PLURAL = re.compile(r"(?:_ordinal)?_(zero|one|two|few|many|other)$|_(ZERO|ONE|FEW|MANY|OTHER)$")
 APP_MARKS = re.compile(r"\{\{\s*[\w.]+\s*\}\}|</?\w+\s*/?>")
 GAME_MARKS = re.compile(r"%[-+#0]*\d*(?:\.\d+)?[sdifcxXLn%]|\^[0-9nt]")  # (no space flag: "+25% damage" is text)
 

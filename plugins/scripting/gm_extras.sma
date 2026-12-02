@@ -1606,10 +1606,18 @@ public srv_warn()
 	new arg[8]
 	read_argv(1, arg, charsmax(arg))
 	new minutes = str_to_num(arg)
-	new key[24]
-	copy(key, charsmax(key), minutes <= 0 ? "EX_RESTART_NOW" : (minutes == 1 ? "EX_RESTART_1" : "EX_RESTART_IN"))
+	new key[48]
 	set_hudmessage(255, 220, 80, -1.0, 0.3, 0, 0.0, 8.0, 0.3, 0.5, -1)
-	show_hudmessage(0, "%L", LANG_PLAYER, key, minutes)
-	client_print_color(0, print_team_red, "^4[%L]^1 ^3%L", LANG_PLAYER, "EX_TAG", LANG_PLAYER, key, minutes)
+	for (new p = 1; p <= MaxClients; p++)	// (per person: the count's plural form is per language)
+	{
+		if (!is_user_connected(p) || is_user_bot(p))
+			continue
+		if (minutes <= 0)
+			copy(key, charsmax(key), "EX_RESTART_NOW")
+		else
+			copy(key, charsmax(key), ls_pkey(p, "EX_RESTART_IN", minutes))
+		show_hudmessage(p, "%L", p, key, minutes)
+		client_print_color(p, print_team_red, "^4[%L]^1 ^3%L", p, "EX_TAG", p, key, minutes)
+	}
 	return PLUGIN_HANDLED
 }

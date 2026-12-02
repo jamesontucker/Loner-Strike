@@ -363,7 +363,7 @@ apply_gag(id, bool:tell)
 
 tell_muted(id)
 {
-	// GC_MUTED_CHAT, GC_MUTED_VOICE, GC_MUTED_BOTH (+ _MIN one more minute, _MINS %d more)
+	// GC_MUTED_CHAT, GC_MUTED_VOICE, GC_MUTED_BOTH (+ _MINS: %d more minutes, a plural key)
 	new key[24]
 	switch (g_Muted[id] & (GAG_CHAT | GAG_VOICE))
 	{
@@ -374,8 +374,8 @@ tell_muted(id)
 	if (g_MutedUntil[id])
 	{
 		new left = max(1, (g_MutedUntil[id] - get_systime() + 59) / 60)
-		add(key, charsmax(key), left == 1 ? "_MIN" : "_MINS")
-		ls_tell(id, print_team_red, "GC_TAG", key, left)
+		add(key, charsmax(key), "_MINS")
+		ls_tell(id, print_team_red, "GC_TAG", ls_pkey(id, key, left), left)
 	}
 	else
 		ls_tell(id, print_team_red, "GC_TAG", key)

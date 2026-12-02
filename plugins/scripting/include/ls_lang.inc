@@ -249,3 +249,87 @@ stock ls_unkey(id, const text[], out[], len)
 	ls_utf8_trim(out);
 }
 
+/* ---- plurals ------------------------------------------------------------------------------
+ * A count in a sentence ("%d votes") takes the form the reader's language needs: English has
+ * one and other, Russian/Ukrainian/Polish one, few and many, Latvian zero, one and other,
+ * Chinese only other. The dictionary has one key per form, the base key plus a suffix:
+ *   PB_NEXT_MAP_ONE = Next map: ^4%s^1 (%d vote). ...      (each language writes the forms it
+ *   PB_NEXT_MAP_OTHER = Next map: ^4%s^1 (%d votes). ...    needs: _ZERO _ONE _FEW _MANY _OTHER)
+ * ls_pkey() picks the key for a person and a count; a missing form falls back to _OTHER, then
+ * to the older _1 / _N keys.
+ *   client_print(id, print_center, "%L", id, ls_pkey(id, "CP_TURRET_OUT", n), n)
+ * With LANG_PLAYER (everyone at once) the key is the same for all readers, so loop over the
+ * players instead and pick it per person. */
+enum LsPlural { LS_ZERO, LS_ONE, LS_FEW, LS_MANY, LS_OTHER }
+
+/* The language code a person reads (AMX Mod X's rule: their setinfo lang while
+ * amx_client_languages is 1 and that language is loaded, else amx_language); 0 or
+ * LANG_SERVER: the server's. */
+stock ls_lang_of(id, out[], len)
+{
+	out[0] = 0
+	if (id > 0 && id <= MaxClients && is_user_connected(id) && get_cvar_num("amx_client_languages"))
+	{
+		get_user_info(id, "lang", out, len)
+		if (out[0] && !lang_exists(out))
+			out[0] = 0
+	}
+	if (!out[0])
+		get_cvar_string("amx_language", out, len)
+	if (!out[0])
+		copy(out, len, "en")
+}
+
+/* The CLDR plural form of a whole number n in a language (AMX Mod X codes; the ones we have
+ * a dictionary for; anything else: English's one/other). */
+stock LsPlural:ls_plural_form(const lang[], n)
+{
+	if (n < 0)
+		n = -n
+	new m10 = n % 10, m100 = n % 100
+	if (equali(lang, "cn") || equali(lang, "jp") || equali(lang, "ko"))
+		return LS_OTHER
+	if (equali(lang, "ru") || equali(lang, "ua"))
+	{
+		if (m10 == 1 && m100 != 11)
+			return LS_ONE
+		if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14))
+			return LS_FEW
+		return LS_MANY
+	}
+	if (equali(lang, "pl"))
+	{
+		if (n == 1)
+			return LS_ONE
+		if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14))
+			return LS_FEW
+		return LS_MANY
+	}
+	if (equali(lang, "lv"))
+	{
+		if (m10 == 0 || (m100 >= 11 && m100 <= 19))
+			return LS_ZERO
+		if (m10 == 1 && m100 != 11)
+			return LS_ONE
+		return LS_OTHER
+	}
+	if (equali(lang, "bp"))
+		return n <= 1 ? LS_ONE : LS_OTHER	// (pt: 0 and 1 are "one")
+	return n == 1 ? LS_ONE : LS_OTHER	// en, de, es, tr and the rest
+}
+
+/* The key to use for a count: base + _ZERO/_ONE/_FEW/_MANY/_OTHER for the person's language,
+ * else base_OTHER, else the older base_1 (n == 1) / base_N. */
+stock ls_pkey(id, const base[], n)
+{
+	static const SUF[LsPlural][] = { "_ZERO", "_ONE", "_FEW", "_MANY", "_OTHER" }
+	new key[48], lang[8], tmp[8]
+	ls_lang_of(id, lang, charsmax(lang))
+	new LsPlural:f = ls_plural_form(lang, n)
+	formatex(key, charsmax(key), "%s%s", base, SUF[f])
+	if (f != LS_OTHER && !LookupLangKey(tmp, charsmax(tmp), key, id))
+		formatex(key, charsmax(key), "%s_OTHER", base)
+	if (!LookupLangKey(tmp, charsmax(tmp), key, id))
+		formatex(key, charsmax(key), "%s%s", base, n == 1 ? "_1" : "_N")
+	return key
+}

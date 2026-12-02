@@ -13555,7 +13555,7 @@ stock turret_place(id, bool:pay)
 	if (turret_count(id) >= g_turPer)
 	{
 		if (!g_bot[id])
-			client_print(id, print_center, "%L", id, g_turPer == 1 ? "CP_TURRET_OUT_1" : "CP_TURRET_OUT_N", g_turPer);
+			client_print(id, print_center, "%L", id, ls_pkey(id, "CP_TURRET_OUT", g_turPer), g_turPer);
 		return 0;
 	}
 	new Float:ang[3], Float:o[3], Float:p[3];
@@ -13845,7 +13845,7 @@ stock wt_tick(bool:sec)
 		new dir[48];
 		pev(best, pev_origin, o);
 		dir_word(p, o, dir, charsmax(dir));
-		hud_add(p, false, "%L", p, n == 1 ? "CP_CREATURE_LEFT_1" : "CP_CREATURE_LEFT_N", n, floatround(bd / 40.0), dir);
+		hud_add(p, false, "%L", p, ls_pkey(p, "CP_CREATURE_LEFT", n), n, floatround(bd / 40.0), dir);
 	}
 	if (sec && g_now >= g_wtCallAt)
 	{

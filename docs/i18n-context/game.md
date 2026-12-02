@@ -25,6 +25,20 @@ dictionary: `plugins/game/addons/amxmodx/data/lang/loner_<code>.txt`, sources in
   own key and dropped into the sentence, so they must fit grammatically there (see notes).
 - The `PB_WELCOME_*` keys go into an HTML window (MOTD): `<b>`, `&middot;` are HTML. Keep them.
 
+## Plurals
+
+A line with a count has one key per plural form: the base key plus `_ZERO`, `_ONE`, `_FEW`,
+`_MANY`, `_OTHER` (`PB_NEXT_MAP_VOTES_ONE`, `PB_NEXT_MAP_VOTES_OTHER`). English writes `_ONE`
+and `_OTHER`; write the forms your language needs, by the CLDR rules: Ukrainian, Russian,
+Polish `_ONE`, `_FEW`, `_MANY` (and `_OTHER`, for completeness), Latvian `_ZERO`, `_ONE`,
+`_OTHER`, German, Spanish, Portuguese `_ONE`, `_OTHER`, Turkish and Chinese `_OTHER`. The
+plugin picks the form for each player's language (`ls_pkey` in ls_lang.inc); a missing form
+falls back to `_OTHER`. Keep `%d` in every form (Russian "one" also covers 21, 31...).
+Plural keys now: `PB_NEXT_MAP_VOTES_*`, `PB_NEXT_MODE_VOTES_*`, `CP_TURRET_OUT_*`,
+`CP_CREATURE_LEFT_*`, `EX_RESTART_IN_*`, `GC_MUTED_CHAT_MINS_*`, `GC_MUTED_VOICE_MINS_*`,
+`GC_MUTED_BOTH_MINS_*`. (Other lines with "%d seconds" etc. are single keys still: word them so
+they read well for any count, e.g. "%d s".)
+
 ## Size limits (bytes, not letters)
 
 Latin letters are 1 byte, accented letters and Cyrillic 2, Chinese/Japanese/Korean 3.
@@ -125,8 +139,9 @@ tag `GM_PREFIX` ("Game Mode").
 - `GM_HINT_*`: one chat line when joining; `%s` = mode name. `GM_HINT_CRASH`: map name.
 - `GM_MAP_TOO_MANY_MODELS`: map, mode, models needed, engine limit.
 - `GM_NOTE_*`: chat line after the map reloads, explaining why. `%s` = mode or map name;
-  `GM_NOTE_SAFE_MODE`: "%s" is the mode that crashed, then "Classic" (the fallback mode name,
-  keep). `GM_NOTE_PLAIN` wraps the note (`%s.`). Max 128 bytes.
+  `GM_NOTE_SAFE_MODE`: "%s" is the name of the mode that crashed (written after the word
+  "mode", so the sentence doesn't depend on the name's gender), then "Classic" (the fallback
+  mode name, keep). `GM_NOTE_PLAIN` wraps the note (`%s.`). Max 128 bytes.
 - `GM_DEMO_SAVED`: folder / file name. `GM_SET_NEXT_ROUND` etc.: `%s` = a setting name (GMS_).
 
 ### GMS_ : settings names and values (gamemodes.sma)
@@ -188,9 +203,13 @@ half-time and overtime, captain pauses. **Chat** (tag `SC_TAG` "Match"), **HUD**
 (`SC_HUD_*`) and a **menu** (`SC_VOTE_TITLE`, `SC_STAY_*`, `SC_SWITCH_*`: side vote after
 the knife round).
 
-- `SC_HOST`, `SC_THE_CTS`, `SC_THE_TERRORISTS`: fill `%s` in other lines ("%s won the
-  knife round", "%s wins 16 - 10", "%s started the match"). Write them so they work as a
-  sentence subject.
+- `SC_HOST` ("The host") fills `%s` as the one who did something: `SC_STARTED`,
+  `SC_RESTARTED*`, `SC_STOPPED`, `SC_PAUSE_CALLED`, `SC_PAUSE_ENDED` ("%s started the match").
+  Write it so it works as a sentence subject. A pause by the host has its own line,
+  `SC_PAUSED_HOST`.
+- `SC_KNIFE_WON_CT` / `_T`: the side that won the knife round. `SC_OVER_WIN_CAPTAIN` /
+  `SC_HUD_OVER_WIN_CAPTAIN`: a team is named after its captain ("Team %s" = the captain's
+  name); `_NUMBER`: a team without a captain, `%d` is 1 or 2. Then the score.
 - `SC_ROUND`, `SC_OT_ROUND`, `SC_CTS_WIN`, `SC_TS_WIN`, `SC_ROUND_DRAWN`, `SC_HALFTIME`: the
   trailing `%s` is the score line (`SC_SCORE*`).
 - `SC_GOING_LIVE`: rounds to win, then MR number. `SC_TIED`: overtime number, start money.
@@ -220,8 +239,10 @@ killing others is a "freekill"; the last prisoner gets a "last request" (LR) due
 - Keep Jailbreak slang your community uses: warden, freeday (a day prisoners may do
   anything), freekill, rebel, LR/last request, "the ring".
 - `%n` = a player's name (the game fills it from a player number).
-- `JB_HOW_*` (picked / took over / claimed) fill `JB_WARDEN_IS` ("X is the warden (%s)").
-- `JB_WHY_*` (lowercase reasons) fill `JB_REBEL` ("X is a rebel (%s)").
+- `JB_HOW_*` (picked at random by the game / took over from a bot / claimed with /w) fill
+  `JB_WARDEN_IS` ("X is the warden (%s)").
+- `JB_WHY_*` (lowercase reasons) fill `JB_REBEL` ("X is a rebel (%s)"). `JB_WHY_OUT_OF_LR`:
+  the last prisoner won every last request the server allows, so they're a rebel now.
 - `JB_ORDER_*` fill `JB_ORDER_BY` (warden name: order) and the HUD's "Order: %s".
   `JB_WM_*` are the same orders as menu items, worded as commands from the warden ("Follow
   me"). `JB_WM_CELLS_OPEN` is the greyed-out item when the cells are already open.
@@ -243,8 +264,6 @@ shown in the disconnect box), **console** (`EX_LINK_CONSOLE`), **HUD** (`EX_LINK
   `EX_LONER_STRIKE_YOUR_LINK`: the code twice. `EX_LONER_STRIKE_LINKING_NEEDS`: the player's
   SteamID as the server sees it.
 - `EX_JOINED`: name, country. `EX_YOUR_PING_IS_HIGH`: ping, limit, warning n of m.
-- `EX_VOTE_IS_OFF_ON`, `EX_VOTE_NEEDS_AT_LEAST`: not used by the code any more (the
-  separate `EX_VOTE_BAN_*` / `EX_VOTE_KICK_*` keys replaced them); low priority.
 - `EX_THE_NEXT_VOTE_CAN`: minutes:seconds (`%d:%02d`).
 - `EX_THE_VOTE_FAILED_OF`: yes votes, voters, needed, name.
 
@@ -256,9 +275,8 @@ Rock the vote, nominations, end-of-map map and mode votes, and the welcome windo
 
 - `PB_RTV_*`: start with the player's name already colored; the last `%s` is the word to
   say (`rtv` or `rtm`): never translate it.
-- `PB_NEXT_MAP_1` / `_N`, `PB_NEXT_MODE_1` / `_N`: singular/plural pair for 1 vote vs
-  more. If your language has more plural forms, pick wording that works for all counts in
-  `_N` ("votes: %d").
+- `PB_NEXT_MAP_VOTES_*`, `PB_NEXT_MODE_VOTES_*`: map or mode, then the vote count; plural
+  keys (see Plurals at the top).
 - `PB_NEXT_ON_WHEN_THIS`, `PB_SWITCHING_TO_ON_IN`: mode, then map.
 - `PB_VOTE_KEEP_PLAYING`: current map. `PB_VOTE_THIS_MAP`: map name + "(this map)".
 - `PB_WELCOME_NOW`: mode, map, player count. `PB_WELCOME_MODE_MENU`: mode name + "menu".
@@ -285,7 +303,7 @@ overrun, power-ups), **chat** (tag `LS_TAG` "Server"), **HUD** (`LST_HUD_*`, `LS
 - `LST_HUD_WAVE_OF`: wave, total waves, creatures left. `LST_HUD_WAVE_BEST`: wave, left,
   best wave. `LST_TEAM_DOWN` / `LST_TEAM_OUT` / `LST_TEAM_MORE`: tiny tags beside teammates
   (keep 3-6 letters).
-- `LST_GATE_COMPASS`: compass direction + "gate" ("N gate"). `LST_GATE_REBUILDING`: percent.
+- `LST_GATE_COMPASS`: compass direction (`CP_COMPASS_*`, your letters) + "gate" ("N gate"). `LST_GATE_REBUILDING`: percent.
 - `LST_GREET`, `LST_GREET_GMAN`: the shopkeeper's line (G-Man speaks with pauses "...":
   keep that style).
 
@@ -317,7 +335,10 @@ Mostly **HUD** (96 bytes a line, two lines), **center prints**, **toasts**, **me
   " A" works; keep `%s` glued to the word.
 - `CP_TOOK_POINT`, `CP_T_TOOK_POINT`, `CP_CT_TOOK_POINT`: point label without a space.
 - `CP_DIR_*`, `CP_COMPASS_*` fill "%d m %s" lines (`CP_OUTSIDE_THE_ZONE_M`,
-  `CP_SAFE_ZONE_M`, `CP_NEXT_ZONE_M`, `CP_CREATURE_LEFT_*`, `CP_YOU_RE_NEXT_SPAWN`).
+  `CP_SAFE_ZONE_M`, `CP_NEXT_ZONE_M`, `CP_CREATURE_LEFT_*`). `CP_DIR_*` and `BR_DIR_*` are the
+  same four directions ("ahead of you").
+- `CP_YOU_RE_NEXT_SPAWN`, `CP_YOU_RE`: `%s` is a class name ("You're Medic from your next
+  spawn"), not a distance.
   Compass letters are 1-2 characters; use your language's abbreviations.
 - `CP_DANGER`: `%s` is a word set by the mode maker (often English, from the mode file).
 - `CP_FOUND`: a list of item names. `CP_CRATE_OF`: dead player's name.
@@ -334,7 +355,7 @@ Mostly **HUD** (96 bytes a line, two lines), **center prints**, **toasts**, **me
   description, seconds to use (`%.0f`).
 - `CP_LAP_F`: lap, minutes, seconds (`%05.2f`); `CP_CHECKPOINT_F`: checkpoint/total,
   minutes:seconds (`%04.1f`). Keep the formats.
-- `CP_TURRET_OUT_1` / `_N`, `CP_CREATURE_LEFT_1` / `_N`: singular/plural pairs (see PB_).
+- `CP_TURRET_OUT_*`, `CP_CREATURE_LEFT_*`: plural keys (see Plurals at the top).
 - `CP_FEED_KILL`: killer, weapon, victim, players left.
 - `CP_LOBBY_*`, `CP_SQUAD_*`: squad lobby before a game; `%s` = squad join code (keep
   `/squad %s`).

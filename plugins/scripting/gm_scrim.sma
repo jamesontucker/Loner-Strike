@@ -238,8 +238,8 @@ public srv_scrim()
 }
 
 // a dictionary line in chat for one player or everyone (id 0), each in their own language
-// (data/lang/loner_*.txt, SC_). @HOST@, @CTS@ and @TS@ in the values become "The host",
-// "The CTs", "The Terrorists" in that language.
+// (data/lang/loner_*.txt, SC_). @HOST@ in a value becomes "The host" in that language
+// (only as the one who did something: "%s started the match.").
 msg(id, const key[], any:...)
 {
 	new tmpl[384], buf[384], tag[48]
@@ -266,8 +266,8 @@ msg(id, const key[], any:...)
 
 markers(lang, buf[], len)
 {
-	static const MARK[][] = { "@HOST@", "@CTS@", "@TS@" }
-	static const KEY[][] = { "SC_HOST", "SC_THE_CTS", "SC_THE_TERRORISTS" }
+	static const MARK[][] = { "@HOST@" }
+	static const KEY[][] = { "SC_HOST" }
 	new t[64]
 	for (new i = 0; i < sizeof MARK; i++)
 	{
@@ -639,7 +639,7 @@ knife_won(CsTeams:side)
 		show_vote(p)
 		voters++
 	}
-	msg(0, "SC_KNIFE_WON", side == CS_TEAM_CT ? "@CTS@" : "@TS@")
+	msg(0, side == CS_TEAM_CT ? "SC_KNIFE_WON_CT" : "SC_KNIFE_WON_T")
 	set_task(voters ? 15.0 : 3.0, "task_vote_end", TASK_VOTE)
 }
 
@@ -1114,16 +1114,24 @@ add_roster()
 	}
 }
 
-team_label(t, out[], len)
+// the captain's name of match team t (0 or 1); false when it has none
+bool:team_captain(t, name[], len)
 {
 	new CsTeams:side = t == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
 	new c = captain_of(side)
-	if (c)
-	{
-		new name[32]
-		get_user_name(c, name, charsmax(name))
+	if (!c)
+		return false
+	get_user_name(c, name, len)
+	return true
+}
+
+// a team's name for matches.json (data the app reads, English on purpose); chat and the
+// HUD use SC_OVER_WIN_CAPTAIN / _NUMBER instead
+team_label(t, out[], len)
+{
+	new name[32]
+	if (team_captain(t, name, charsmax(name)))
 		formatex(out, len, "Team %s", name)
-	}
 	else
 		formatex(out, len, "Team %d", t + 1)
 }
@@ -1144,8 +1152,18 @@ finish()
 	}
 	else
 	{
-		msg(0, "SC_OVER_WIN", a > b ? l0 : l1, max(a, b), min(a, b))
-		ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN", a > b ? l0 : l1, max(a, b), min(a, b))
+		// a team is named after its captain, or numbered when it has none
+		new w = a > b ? 0 : 1, cap[32]
+		if (team_captain(w, cap, charsmax(cap)))
+		{
+			msg(0, "SC_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
+		}
+		else
+		{
+			msg(0, "SC_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
+			ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_NUMBER", w + 1, max(a, b), min(a, b))
+		}
 	}
 	write_result(l0, l1)
 	write_status()
@@ -1297,7 +1315,7 @@ pause_now()
 	if (g_PauseTeam >= 0)
 		msg(0, "SC_PAUSED", g_PauseBy, g_PausesLeft[g_PauseTeam], secs)
 	else
-		msg(0, "SC_PAUSED_ADMIN", g_PauseBy)
+		msg(0, equal(g_PauseBy, "@HOST@") ? "SC_PAUSED_HOST" : "SC_PAUSED_ADMIN", g_PauseBy)
 	write_status()
 	set_cvar_num("pausable", 1)
 	// setpause/unpause don't toggle, so this stays in step with the game's own pause.

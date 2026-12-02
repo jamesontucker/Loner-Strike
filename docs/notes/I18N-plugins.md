@@ -123,6 +123,14 @@ Helpers (ls_lang.inc):
   (a reason, an order, a shop item's name, a component's label). gm_components expands them in
   toasts, shop titles, item names and descriptions, hints, greetings, `ls_shop_why` reasons and
   labels in its messages (`label_for`).
+- `ls_pkey(id, base, n)`: the plural key for a count in a person's language (2026-12-02):
+  `base_ZERO/_ONE/_FEW/_MANY/_OTHER` by the CLDR rule of their language (`ls_plural_form`: en de
+  es tr one/other, bp 0-1 one, ru ua pl one/few/many, lv zero/one/other, cn other), falling back
+  to `base_OTHER`, then the older `base_1`/`base_N`. `%L` with `LANG_PLAYER` uses one key for
+  everyone, so a count line to everyone loops over the players (pubserver's vote results,
+  extras' restart warning). Used for the vote results, turrets, creatures left, restart, mute
+  time; other "%d seconds" lines are still single keys. Compiled; the rule itself isn't
+  run on the bench yet.
 - `ls_keyed(out, len, key, a1..a4)` / `ls_unkey(id, text, out, len)`: a key with up to 4 text
   values packed into one string, for text made once and shown later to several people
   (`ls_feed`, `ls_match_hud_text`). The dictionary text takes `%s` for every value, numbers too.
