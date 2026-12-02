@@ -2152,9 +2152,12 @@ hunt_rebels(g, Float:reach = 0.0)
 				continue
 			pev(id, pev_origin, p)
 			new Float:d = get_distance_f(o, p)
-			// (a posted guard: a far rebel is someone else's, unless nobody's after it)
-			if (reach > 0.0 && d > reach && hunted_by_other(id, g))
+			// (a posted guard: a far rebel is someone else's, unless nobody's after it or it's armed)
+			if (reach > 0.0 && d > reach && !has_gun(id) && hunted_by_other(id, g))
 				continue
+			// (an armed one first: as if it were half as far)
+			if (has_gun(id))
+				d *= 0.5
 			if (d < bd)
 			{
 				bd = d
@@ -2293,6 +2296,36 @@ guard_post(id, Float:now)
 	new Float:to[3], Float:look[3]
 	new k = g_GuardPost[id]
 	new bool:havePrisoners = prisoners_middle(look)
+	// a prisoner walking up to it: an eye on him and a step back, as a guard on his own does (a
+	// knife in the back is how a lone guard dies)
+	new Float:me[3], Float:pp[3], close, Float:cd = 220.0
+	pev(id, pev_origin, me)
+	for (new p = 1; p <= g_MaxPlayers; p++)
+		if (is_user_alive(p) && get_user_team(p) == T_TEAM && !(g_Order == O_BOX && !g_Rebel[p]))
+		{
+			pev(p, pev_origin, pp)
+			new Float:d = get_distance_f(me, pp)
+			if (d < cd && floatabs(pp[2] - me[2]) < 80.0)
+			{
+				cd = d
+				close = p
+			}
+		}
+	if (close)
+	{
+		pev(close, pev_origin, pp)
+		lsbot_look_at_entity(id, close, 2.5)
+		new Float:away[3], Float:dx = me[0] - pp[0], Float:dy = me[1] - pp[1], Float:len = floatsqroot(dx * dx + dy * dy)
+		if (len > 1.0)
+		{
+			away = me
+			away[0] += dx / len * 200.0
+			away[1] += dy / len * 200.0
+			if (!g_Mesh || botnav_area_at(away) >= 0)
+				lsbot_go_to(id, away, 75, 3.0, 60.0)
+		}
+		return
+	}
 	if (k < 0)
 	{
 		if (!g_CellsOpen && g_PostN && g_PostKind[0] == POST_DOORS)
