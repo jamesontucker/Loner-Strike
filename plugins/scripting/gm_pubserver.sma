@@ -88,6 +88,7 @@ new Array:g_LeftNames, Array:g_LeftAt   // bots that left this map, and when
 new g_RealName[33][32]           // a bot's own name when it shows up as a variant ("Dave_" is Dave)
 new g_RampTarget, g_RampSet             // joining a few at a time
 new g_BotVote[VOTE_MAPS + 1]            // bots' votes, kept apart from people's
+new g_VoteMenu[MAX_PLAYERS + 1]         // each person's vote menu (in their language) while a vote runs
 new bool:g_Career
 new bool:g_Creating
 
@@ -1119,6 +1120,17 @@ add_nomination(id, const map[])
 	return PLUGIN_HANDLED
 }
 
+// The vote menus of the vote that just ended (each person has their own).
+destroy_vote_menus()
+{
+	for (new p = 1; p <= MaxClients; p++)
+		if (g_VoteMenu[p])
+		{
+			menu_destroy(g_VoteMenu[p])
+			g_VoteMenu[p] = 0
+		}
+}
+
 public start_vote()
 {
 	build_pool()
@@ -1152,17 +1164,20 @@ public start_vote()
 			if (is_user_connected(b) && is_user_bot(b) && random(100) < 60)
 				set_task(random_float(2.0, float(VOTE_TIME) - 2.0), "task_bot_vote", get_user_userid(b))
 
-	new menu = menu_create(fmt("\yVote for the next map \d(%d seconds)", VOTE_TIME), "vote_handler")
-	for (new i = 0; i < g_VoteOptions; i++)
-		menu_additem(menu, g_VoteMaps[i])
-	menu_additem(menu, fmt("Keep playing %s", cur))
-	menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
-	for (new i = 1; i <= MaxClients; i++)
-		if (is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i))
-			menu_display(i, menu, 0, VOTE_TIME)
-	new data[1]
-	data[0] = menu
-	set_task(float(VOTE_TIME) + 0.5, "end_vote", TASK_VOTE, data, sizeof data)
+	// one menu per person, in their language (the handler counts by item, not by menu)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p) || is_user_hltv(p))
+			continue
+		new menu = menu_create(fmt("%L", p, "PB_VOTE_MAP_TITLE", VOTE_TIME), "vote_handler")
+		for (new i = 0; i < g_VoteOptions; i++)
+			menu_additem(menu, g_VoteMaps[i])
+		menu_additem(menu, fmt("%L", p, "PB_VOTE_KEEP_PLAYING", cur))
+		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
+		g_VoteMenu[p] = menu
+		menu_display(p, menu, 0, VOTE_TIME)
+	}
+	set_task(float(VOTE_TIME) + 0.5, "end_vote", TASK_VOTE)
 	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_VOTE_FOR_THE_NEXT", VOTE_TIME)
 	return PLUGIN_HANDLED
 }
@@ -1199,9 +1214,9 @@ public vote_handler(id, menu, item)
 	return PLUGIN_HANDLED
 }
 
-public end_vote(const data[])
+public end_vote()
 {
-	menu_destroy(data[0])    // also closes it for anyone who didn't vote
+	destroy_vote_menus()     // also closes them for anyone who didn't vote
 	g_Voting = false
 	g_VoteDone = true
 	// people's votes decide; bots' votes only break a tie between people's favourites
@@ -1541,24 +1556,26 @@ begin_mode_vote(bool:end)
 	arrayset(g_MVCount, 0, sizeof g_MVCount)
 	arrayset(g_MVBot, 0, sizeof g_MVBot)
 	g_Phase = 1
-	new menu = menu_create(fmt("\yVote for the next mode \d(%d seconds)", VOTE_TIME), "mode_vote_handler")
 	new label[64]
-	for (new i = 0; i < g_MVOptions; i++)
+	for (new p = 1; p <= MaxClients; p++)
 	{
-		vote_name(g_MVMode[i], label, charsmax(label))
-		menu_additem(menu, i ? label : fmt("Keep %s", label))
+		if (!is_user_connected(p) || is_user_bot(p) || is_user_hltv(p))
+			continue
+		new menu = menu_create(fmt("%L", p, "PB_VOTE_MODE_TITLE", VOTE_TIME), "mode_vote_handler")
+		for (new i = 0; i < g_MVOptions; i++)
+		{
+			vote_name(g_MVMode[i], label, charsmax(label))
+			menu_additem(menu, i ? label : fmt("%L", p, "PB_VOTE_KEEP_MODE", label))
+		}
+		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
+		g_VoteMenu[p] = menu
+		menu_display(p, menu, 0, VOTE_TIME)
 	}
-	menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
-	for (new i = 1; i <= MaxClients; i++)
-		if (is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i))
-			menu_display(i, menu, 0, VOTE_TIME)
 	if (get_pcvar_num(g_pBotVotes))
 		for (new b = 1; b <= MaxClients; b++)
 			if (is_user_connected(b) && is_user_bot(b) && random(100) < 60)
 				set_task(random_float(2.0, float(VOTE_TIME) - 2.0), "task_bot_mode_vote", get_user_userid(b))
-	new data[1]
-	data[0] = menu
-	set_task(float(VOTE_TIME) + 0.5, "end_mode_vote", TASK_VOTE, data, sizeof data)
+	set_task(float(VOTE_TIME) + 0.5, "end_mode_vote", TASK_VOTE)
 	if (end)
 		client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_THE_MAP_ENDS_SOON", VOTE_TIME)
 	else
@@ -1647,9 +1664,9 @@ tally(const people[], const bots[], n)
 	return best
 }
 
-public end_mode_vote(const data[])
+public end_mode_vote()
 {
-	menu_destroy(data[0])    // also closes it for anyone who didn't vote
+	destroy_vote_menus()     // also closes them for anyone who didn't vote
 	g_Phase = 0
 	new best = tally(g_MVCount, g_MVBot, g_MVOptions)
 	if (best >= 0)
@@ -1767,20 +1784,22 @@ start_map_stage(mode, bool:usual)
 	for (new i = 0; i < g_VoteOptions; i++)
 		olen += formatex(offered[olen], charsmax(offered) - olen, "%s%s", i ? " " : "", g_VoteMaps[i])
 	log_amx("Map vote for %s%s: %s", name, usual ? " (the usual list)" : "", offered)
-	new menu = menu_create(usual ? fmt("\yVote for the next map \d(%d seconds)", VOTE_TIME) : fmt("\yPick a map for %s \d(%d seconds)", name, VOTE_TIME), "stage_handler")
-	for (new i = 0; i < g_VoteOptions; i++)
-		menu_additem(menu, (curFits && i == 0) ? fmt("%s \d(this map)", cur) : g_VoteMaps[i])
-	menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
-	for (new i = 1; i <= MaxClients; i++)
-		if (is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i))
-			menu_display(i, menu, 0, VOTE_TIME)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || is_user_bot(p) || is_user_hltv(p))
+			continue
+		new menu = menu_create(usual ? fmt("%L", p, "PB_VOTE_MAP_TITLE", VOTE_TIME) : fmt("%L", p, "PB_VOTE_MAP_FOR_TITLE", name, VOTE_TIME), "stage_handler")
+		for (new i = 0; i < g_VoteOptions; i++)
+			menu_additem(menu, (curFits && i == 0) ? fmt("%L", p, "PB_VOTE_THIS_MAP", cur) : g_VoteMaps[i])
+		menu_setprop(menu, MPROP_EXIT, MEXIT_NEVER)
+		g_VoteMenu[p] = menu
+		menu_display(p, menu, 0, VOTE_TIME)
+	}
 	if (get_pcvar_num(g_pBotVotes))
 		for (new b = 1; b <= MaxClients; b++)
 			if (is_user_connected(b) && is_user_bot(b) && random(100) < 60)
 				set_task(random_float(2.0, float(VOTE_TIME) - 2.0), "task_bot_stage", get_user_userid(b))
-	new data[1]
-	data[0] = menu
-	set_task(float(VOTE_TIME) + 0.5, "end_stage", TASK_VOTE, data, sizeof data)
+	set_task(float(VOTE_TIME) + 0.5, "end_stage", TASK_VOTE)
 	client_print_color(0, print_team_default, "^4[%L]^1 %L", LANG_PLAYER, "PB_TAG", LANG_PLAYER, "PB_VOTE_FOR_THE_MAP", VOTE_TIME)
 }
 
@@ -1826,9 +1845,9 @@ public stage_handler(id, menu, item)
 	return PLUGIN_HANDLED
 }
 
-public end_stage(const data[])
+public end_stage()
 {
-	menu_destroy(data[0])
+	destroy_vote_menus()
 	g_Phase = 0
 	new best = tally(g_VoteCount, g_BotVote, g_VoteOptions)
 	if (best >= 0)
@@ -2486,7 +2505,7 @@ show_welcome(id)
 	g_WelcomeFor = id
 	if (custom_welcome(hostesc, pesc, map, mode, players, html, charsmax(html)))
 	{
-		show_motd(id, html, hostesc[0] ? host : "Welcome")
+		show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
 		return
 	}
 
@@ -2497,22 +2516,23 @@ show_welcome(id)
 		.o{color:#E8792B}.d{color:#B5B09C}\
 		.now{background:#3A402F;border-left:4px solid #E8792B;padding:10px 14px;margin:16px 0}\
 		td{padding:3px 14px 3px 0;vertical-align:top}b{color:#E8792B}\
-		</style></head><body><h1>%s</h1><div class=d>Welcome, %s</div>\
-		<div class=now><b>%s</b> on %s &middot; %d players<br><span class=d>%s</span></div><table>",
-		hostesc[0] ? hostesc : "Condition Zero", pesc, mode, map, players, desc)
+		</style></head><body><h1>%s</h1><div class=d>%L</div>\
+		<div class=now>%L<br><span class=d>%s</span></div><table>",
+		hostesc[0] ? hostesc : "Condition Zero", id, "PB_WELCOME_HI", pesc, id, "PB_WELCOME_NOW", mode, map, players, desc)
 	// the mode's own menu, e.g. "say /war3menu" in modes.ini
 	if (equali(opts, "say ", 4))
-		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>%s</b></td><td>%s menu</td></tr>", opts[4], mode)
+		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>%s</b></td><td>%L</td></tr>", opts[4], id, "PB_WELCOME_MODE_MENU", mode)
 	if (get_pcvar_num(g_pRtv))
 		len += formatex(html[len], charsmax(html) - len,
-			"<tr><td><b>rtv</b></td><td>vote for a new map</td></tr><tr><td><b>nominate</b> map</td><td>suggest a map for the vote</td></tr>")
+			"<tr><td><b>rtv</b></td><td>%L</td></tr><tr><td><b>nominate</b> %L</td><td>%L</td></tr>", id, "PB_WELCOME_RTV", id, "PB_WELCOME_MAP_WORD", id, "PB_WELCOME_NOMINATE")
 	if (get_pcvar_num(g_pModeVote))
-		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>rtm</b></td><td>vote for a different mode</td></tr>")
-	len += formatex(html[len], charsmax(html) - len, admin ?
-		"<tr><td><b>/gm</b></td><td>game modes, maps, bots and settings</td></tr><tr><td><b>/q</b></td><td>quick menu</td></tr>" :
-		"<tr><td><b>/guns</b></td><td>pick your guns (deathmatch modes)</td></tr>")
+		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>rtm</b></td><td>%L</td></tr>", id, "PB_WELCOME_RTM")
+	if (admin)
+		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>/gm</b></td><td>%L</td></tr><tr><td><b>/q</b></td><td>%L</td></tr>", id, "PB_WELCOME_GM", id, "PB_WELCOME_Q")
+	else
+		len += formatex(html[len], charsmax(html) - len, "<tr><td><b>/guns</b></td><td>%L</td></tr>", id, "PB_WELCOME_GUNS")
 	len += formatex(html[len], charsmax(html) - len,
-		"<tr><td><b>/welcome</b></td><td>show this again</td></tr></table><p class=d>%s</p></body></html>",
-		welcome_note(note, charsmax(note)) ? note : "Play fair, have fun. gl hf!")
-	show_motd(id, html, hostesc[0] ? host : "Welcome")
+		"<tr><td><b>/welcome</b></td><td>%L</td></tr></table><p class=d>%s</p></body></html>",
+		id, "PB_WELCOME_AGAIN", welcome_note(note, charsmax(note)) ? note : fmt("%L", id, "PB_WELCOME_DEFAULT_NOTE"))
+	show_motd(id, html, hostesc[0] ? host : fmt("%L", id, "PB_WELCOME_TITLE"))
 }
