@@ -23,10 +23,19 @@
 
 ## How bots play it
 - Warden bot: walks to the floor the cell button is reached from (a nav area within reach of the
-  button, walkable from the guards' spawn) and presses it; one it can't reach (up a ladder the nav
-  doesn't have) is pressed "from the control room" after 20 s (40 s when the spot looked reachable).
+  button, walkable from the guards' spawn, ladders included: gm_botnav's floods climb func_ladders
+  when asked, `botnav_flood(slot, origin, 1)`) and presses it; one it can't reach is pressed "from
+  the control room" after 20 s (40 s when the spot looked reachable). See "Round 2" for what kept
+  jail_healbrake's warden off its control room ladder (two brain fixes).
   Then orders in turn: follow me (to an open place), stay, a game (race / boxing / go to), stay, go to.
-- Guards: leave obeying prisoners alone (ignore), hunt rebels; stand around the warden. A bot
+- Guards: leave obeying prisoners alone (ignore), hunt rebels (an armed one first); take posts
+  (gm_jb_posts 1, read each map: just outside the cell doors, the armories - the bunches of guns
+  nearest the cells by the walk - and the first narrow way from the cell doors to the yard). The
+  first guard watches the prisoners from 250-450 units off, on the side away from the warden; the
+  others hold posts (armory first), and each changes post now and then (70-150 s, 1 in 5 swaps
+  watcher and post). A posted guard leaves an unarmed rebel more than 1400 units off to whoever
+  else is after it. A prisoner who walks up to a guard (within 220) gets watched and the guard steps
+  back. gm_jb_posts 0: round the warden as before. A bot
   guard's shot at a non-rebel doesn't land (logged as blocked_hit) and the bot is told again to
   leave them alone.
 - Doors: named doors only a button opens - the cells, hatches - are `ls_mode block`ed while shut
@@ -38,9 +47,21 @@
   where it's leading; follow a person: after them; go to / race: the ring; boxing: a random
   prisoner, knives). Rebel chance a round 12% x gm_jb_rebels x temper (tilty 1.8, chill 0.6) x ego
   (show-off 1.3) x warmth (cold 1.3, warm 0.7) x mood (toxic 1.8, friendly 0.5) x gm_personality,
-  x0.4 on a freeday, max 60%. Plans: a gun (armoury spots, equip triggers; reachable by the mesh), a
-  vent (small breakable by the cells: knife it, then run), a knife in a guard, or a run far from
-  the guards.
+  x0.4 on a freeday, max 60%. Plans: a vent (only for one with a vent in its own cell, half the
+  time), a gun (50%), a knife in a guard (25%; tilty 45%, chill 12%), a fake wall to hide behind or
+  a run far from the guards. A plan waits for its moment once its time comes: no guard looking its
+  way within 1100 (a stab: the guard's back to it) and none within 450, or its patience runs out
+  (tilty 20 s, 45 s, chill 70 s; then a tilty one goes, the rest go 1 in 3 or drop it -
+  `plan_dropped`). Guns: armoury spots, equip triggers (only ones whose game_player_equip hands
+  out a gun), buttons whose wiring reaches such an equip (pressed: the presser gets the guns), a
+  dead guard's dropped gun (weaponbox) - nearest by the walk (ladders too), +1200 for a spot a
+  guard stands within 500 of, within 3500. Vents: knifed open (not with a guard within 150), then
+  through it ducking (the brain links the floors either side once it breaks), then hide or run.
+  Fake walls: a func_illusionary that looks solid, standing up and thin, the nav's floor running
+  through it; the side further from the cells is a hiding place. Sneaking off with a knife (gun,
+  vent, run, hide) a rebel leaves guards alone till they shoot at it. One made a rebel without a
+  plan (didn't follow, lost the race) goes for a gun within 1500 or runs/hides, unless it's tilty
+  or 3 in 10 (then it fights). `gm_jb_test_plan 1-5` forces a plan kind for tests.
 - Last request: bot picks knife 35 / deagle 30 / scout 20 / shotgun 15 against the nearest guard.
 
 ## Maps (catalog/funmaps.json; GameBanana, md5 checked, every file whole)
@@ -83,13 +104,72 @@ Final build (c3-c5; jail_rehab once more with day 1 a freeday), 10 min each:
   before the follow/door fixes, all prisoners on jail_rehab were rebels for not following (stuck
   under the hatch) and jail_xgames' guards were shut in their spawn (door with a button).
 
+## Round 2 (branch jailbreak2, brain ls-jail2, 2026-12-01): the three weak spots
+Same bench, its own server (~/sim/JB, port 27240), 12 bots, 600 s a map, first freeday off. Before =
+the ls24 brain + main's gm_jail; after = ls-jail2 + jailbreak2. Two runs of each per map (24 runs).
+jail_healbrake / jb_temple / jail_rehab's first after-runs were thrown out (a build before the
+cell-door and guard fixes below) and run again.
+
+| Map | Warden pressed / all opens | Still obeying at each order's end | Rebels (caught) | Freekills | Guards killed | Guns picked up |
+|---|---|---|---|---|---|---|
+| jail_healbrake | 0/4 -> 4/4 | 244/264 92% -> 247/269 92% | 10 (8) -> 13 (12) | 0 -> 0 | 3 -> 2 | 1 -> 3 |
+| jb_temple | 4/4 -> 3/4 | 176/313 56% -> 279/292 96% | 17 (5) -> 12 (12) | 0 -> 0 | 1 -> 2 | 2 -> 3 |
+| jail_rehab | 2/4 -> 4/4 | 225/234 96% -> 312/322 97% | 18 (18) -> 12 (12) | 0 -> 0 | 3 -> 1 | 0 -> 1 |
+| jail_xgames | 6/6 -> 4/4 | 205/244 84% -> 181/188 96% | 30 (23) -> 14 (14) | 0 -> 0 | 10 -> 1 | 6 -> 1 |
+| jb_snow | 3/4 -> 4/4 | 262/277 95% -> 231/245 94% | 19 (18) -> 21 (21) | 0 -> 0 | 5 -> 1 | 3 -> 6 |
+| jb_oasis | 4/5 -> 3/4 | 215/236 91% -> 221/246 90% | 24 (19) -> 19 (17) | 0 -> 0 | 3 -> 3 | 1 -> 3 |
+| total | 19/27 -> 22/24 | 1327/1568 85% -> 1471/1562 94% | 118 (91, 77%) -> 91 (88, 97%) | 0 -> 0 | 25 -> 10 | 13 -> 17 |
+
+(Cells opened by the warden's press against all opens; the rest by the 60 s auto-open or the 20-40 s
+"control room" fallback. Rounds the prisoners won - every guard dead - 6 of 16 before, 1 of 13
+after; the rest the guards won on time.)
+
+- **Control room up a ladder (jail_healbrake), brain:** two things kept the warden off it. The
+  ladder sits on a 2-unit func_wall with the room's hollow underside behind that wall, and
+  BuildLadders' one-way trace faced it into the wall: its foot and top were found on the wrong side
+  (no top area for climbing). It now traces level both ways at 1/4, 1/2 and 3/4 of its height and
+  faces it away from the side blocked at once. And `ls_mode block` (the shut cells) made every nav
+  area touching a door's box a no-go: healbrake's cell block corridor (one big area along the cells)
+  was the only way to the ladder. Now only the doorway's own areas are no-go and the walk between
+  two areas is cut where the line between their middles crosses the door's box
+  (`LsModeBlockCrossed`). Found with a temporary path probe: the nav path existed, the bot's path
+  cost refused `155 -> 9` (the corridor). healbrake: the warden presses after 11-19 s, 4/4.
+  gm_botnav's floods climb ladders when asked, so gm_jail's "where it's pressed from" sees the room.
+- **jb_temple's 56% obey (before) was shut-in prisoners:** it has two cell floors, each with its own
+  button; a warden's press opened only the lower one, the upper prisoners stayed shut in and were
+  marked for not following (and couldn't be caught). Every cell door is now opened 3 s after the
+  cells open however they opened (the old "doors themselves" pass ran only for the menu/auto open).
+- **Guards (posts):** time near the warden (within 400, sampled every 10 s, guards not hunting), on
+  jail_rehab, jb_snow and jail_healbrake: gm_jb_posts 0 26% (900 units off on average) -> posts 10%
+  (1400 off); 38-50% of samples at their post or watching the prisoners within 700. First try had
+  lone guards knifed from behind and their dropped rifles turning rounds (jail_rehab: all guards
+  dead in 2 of 3 rounds): a guard now watches a prisoner who walks up and steps back, and an armed
+  rebel is everyone's first target. Guards killed 25 -> 10.
+- **Rebels:** gun plans paid off 10 times in 12 runs (before: 1 in 12; the other 12 guns before were
+  a dead guard's rifle picked up in a fight) - armoury spots on jb_snow/jb_oasis/jb_temple, the
+  CT armory on jail_rehab (a gun button pressed once), dropped rifles by "caught out" rebels.
+  Catch rate went up (77% -> 97%): a rebel now sneaks (doesn't knife the guards on the way) and
+  isn't left uncatchable in a shut cell. Plans dropped for want of a moment: 0 in the measured runs
+  (the patience runs out about when the guards look away). Vents and fake walls are rare by design
+  (a vent plan needs a prisoner in a cell with one; fake walls the nav walks through: jb_temple 4,
+  the others none): in the measured after-runs, 1 rebel
+  reached a fake wall's far side (jb_temple), none went through a vent. Forced (gm_jb_test_plan,
+  gm_jb_rebels 400, 300 s): jb_temple's cell vent knifed open and crawled through (broken -> through
+  in 1.5 s, the brain's new link); on jail_healbrake and jb_snow the plans came after the cells
+  opened, with no vent in sight, and turned into runs. jb_temple's fake walls are 3000+ units from the
+  cells: 1 of 4 forced secret plans got there, the rest were marked "moved off" on the way.
+
 ## Weak / open
-- The bot warden doesn't reach jail_healbrake's control room (up a ladder the nav has no link for)
-  or one of jb_temple's: the cells open from the "control room" after 20-40 s there.
-- Rebel plans rarely pay off: no gun ever picked up, no vent broken in the sims - a gun plan's walk
-  is usually cut short by a "didn't follow / moved off" mark and the guards. The armoury spots are
-  often in guard rooms or behind doors.
-- Guards stand round the warden; they don't take up posts or escort in formation.
+- Vents and secret ways are rare in normal play (see Round 2); most maps have no fake wall the nav
+  walks through (jail_xgames, jail_healbrake, jail_rehab, jb_snow: none found), jb_temple's are far
+  from the cells (a hide plan there is usually marked "moved off" on the way), and a vent only matters to the prisoner whose cell has one. A vent high in a wall
+  (jb_oasis' are 32 units up) gets no nav link when broken (the brain links only floor-level ones
+  and floor grates).
+- Guards don't escort in formation; the watcher stands off the prisoners, the rest hold posts.
+  Posts come from the map's guns and the first narrow way out of the cells - a map whose armory is
+  in the guards' own room puts a guard there for nothing much.
+- jb_temple: 1 of 4 opens after was the 40 s fallback (the warden didn't get to the lower button
+  in time once); jb_oasis the same once.
 - Rounds are long (6 min, guards win on time) with few kills - normal for Jailbreak; the health
   check counts it among the few-kills modes.
 - Only the bot API's stand-ins for a press: the warden's press and a guard's door button are
