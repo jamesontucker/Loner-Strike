@@ -261,3 +261,43 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | status page / visit counter | página de status / contador de visitas | |
 | My plugins | Meus plugins | Plugin Studio folder |
 | Backups & defaults | Backups e padrões | settings section |
+
+## Map editor (editor namespace)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| pick / what's picked | selecionar / a seleção | "Pick something first" = Selecione algo primeiro |
+| view / pane | vista | 3D view = vista 3D; Top / Front / Side = Topo / Frente / Lado; flat views = vistas planas |
+| frame (camera) | enquadrar | |
+| dock / float | encaixar / flutuar | fold = recolher |
+| Budget (panel) | Limites | engine limits panel; precache stays "precache" |
+| Checks (panel) | Verificar / Verificações | tab "Verificar", heading "Verificações" |
+| Inspect / Inspector | Inspetor | |
+| Outline | Estrutura | panel listing everything in the map |
+| Content browser / drawer | navegador de conteúdo / gaveta de conteúdo | Mine = Meus |
+| Hints (map hints) | Dicas (dicas do mapa) | Hint tool = Dica |
+| tool names | Selecionar, Mover, Girar, Escala, Vértice, Caixa, Clip, Entidade, Textura, Medir, Dica | one word on the tool bar |
+| point / brush / world brush | entidade de ponto / entidade de brush / brush do mundo | |
+| set off (trigger) | ativar | "Sets off" = Ativa, "Set off by" = Ativada por |
+| link (I/O) | ligação | broken = quebrada |
+| edge | aresta | corner = vértice |
+| snap / grid | snap / grid | "Snap to grid" (command) = Ajustar ao grid |
+| texture lock / scale lock | trava de textura / trava de escala | |
+| shift / scale / turn / fit (texture) | deslocar / escala / girar / ajustar | across / down = horizontal / vertical |
+| flip / mirror | espelhar | |
+| merge | mesclar | carve = recortar (menu "Recortar (carve)"); hollow = hollow ("fazer o hollow") |
+| tie to entity / move to world | vincular a entidade / mover para o mundo | |
+| cordon | cordon | seal = vedação; box = caixa |
+| leak / leak line / pointfile | leak / linha do leak / pointfile | gap = fresta |
+| compile / stage | compilar / etapa | Quality: Rápida, Normal, Final |
+| Playtest | Playtest | |
+| Publish / Remix | Publicar / fazer remix | |
+| teach bots (the map) | ensinar o mapa aos bots | |
+| mode kit / component / marker | kit de modo / componente / marcador | |
+| undo history | histórico | |
+| Paste special | Colar especial | row / stairs / ring / spiral = fileira / escada / anel / espiral |
+| line up / spread out | alinhar / distribuir | bottoms / tops / middles = bases / topos / centros |
+| Roll / Pitch / Yaw | Roll / Pitch / Yaw | |
+| shapes | cilindro, cunha, espigão, esfera, arco, cone, toro | |
+| render modes | Texturizado, Chapado, Wireframe, Colisão | |
+| key set | conjunto de teclas | keys cheat sheet = cola de teclas |
