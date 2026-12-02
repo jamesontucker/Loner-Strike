@@ -93,7 +93,7 @@ export const ACTIONS = (): ActionGroup[] => ([
 export const ALL_ACTIONS = () => (ACTIONS().flatMap((g) => g.actions));
 
 /** The app's own menus, which the builder leaves alone. */
-export const RESERVED: Record<string, string> = { f3: "the Game Mode Menu", f4: "the quick menu" };
+export const RESERVED = (): Record<string, string> => ({ f3: tr("playercfg:reserved.f3"), f4: tr("playercfg:reserved.f4") });
 
 const CODES: Record<string, string> = {
   Space: "space", Tab: "tab", Enter: "enter", ShiftLeft: "shift", ShiftRight: "shift", ControlLeft: "ctrl", ControlRight: "ctrl", AltLeft: "alt", AltRight: "alt",

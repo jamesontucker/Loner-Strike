@@ -66,7 +66,8 @@ const GROUPS = (): [Group, string][] => ([
   ["overview", tx("overviewRadar")],
 ]);
 const WORD = (): Record<Tone, string> => ({ ok: tx("passed"), warn: tx("worthLook"), bad: tx("problem") });
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** "3 files", "1 problem": doctor:count.<what> with its plural forms */
+const plural = (n: number, what: string) => tx(`count.${what}`, { count: n });
 
 function FileList({ rows }: { rows: FileRow[] }) {
   return (
@@ -75,7 +76,7 @@ function FileList({ rows }: { rows: FileRow[] }) {
         <li key={f.path} className={f.status}>
           <code>{f.path}</code>
           <span className="muted small-note">
-            {f.status === "ok" ? `in ${f.folder}${f.stock ? " (every player has it)" : ""}` : f.status === "elsewhere" ? tx("onlyIn", { folder: f.folder }) : tx("notComputer")}
+            {f.status === "ok" ? f.stock ? tx("inFolderStock", { folder: f.folder }) : tx("inFolder", { folder: f.folder }) : f.status === "elsewhere" ? tx("onlyIn", { folder: f.folder }) : tx("notComputer")}
             {f.error ? tx("cantRead", { error: f.error }) : ""}
           </span>
         </li>
@@ -197,7 +198,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         reload();
         return toast(c.error || tx("couldntCopyFiles"), true);
       }
-      done.push(`copied ${plural(elsewhere.length, "file")}`);
+      done.push(tx("didCopied", { files: plural(elsewhere.length, "file") }));
     }
     if (resFix || elsewhere.length) {
       const w = await writeRes(map);
@@ -206,7 +207,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         reload();
         return toast(w.error || tx("couldntSaveList"), true);
       }
-      done.push(`updated ${r.name}.res`);
+      done.push(tx("didUpdatedRes", { name: r.name }));
     }
     setBusy(null);
     toast(done.length ? tx("fixed", { join: done.join(", ") }) : tx("nothingFix"));
@@ -250,17 +251,17 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         <div className="doc-report">
           <div className="doc-summary">
             <div className={`doc-verdict ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>
-              <strong>{count.bad ? plural(count.bad, "problem") : count.warn ? plural(count.warn, "thing") + " worth a look" : tx("allGood")}</strong>
+              <strong>{count.bad ? plural(count.bad, "problem") : count.warn ? plural(count.warn, "thingWorthLook") : tx("allGood")}</strong>
               <span className="muted small-note">
                 {unreadable ? tx("otherChecksNeedReadable") : count.bad || count.warn ? tx("checksPassed", { ok: count.ok, count: shownChecks.length }) : tx("checksPassedMapEverything", { count: shownChecks.length })}
               </span>
             </div>
             <div className="doc-counts" aria-label={tx("checks")}>
-              <span className="doc-count bad">{count.bad}<small>problems</small></span>
-              <span className="doc-count warn">{count.warn}<small>warnings</small></span>
-              <span className="doc-count ok">{count.ok}<small>passed</small></span>
+              <span className="doc-count bad">{count.bad}<small>{tx("tally.problems")}</small></span>
+              <span className="doc-count warn">{count.warn}<small>{tx("tally.warnings")}</small></span>
+              <span className="doc-count ok">{count.ok}<small>{tx("tally.passed")}</small></span>
             </div>
-            {todo > 0 && !unreadable && <Segmented label={tx("show")} values="todo all" labels="Needs a look|All checks" current={view} onPick={(v) => setFilter(v as "all" | "todo")} />}
+            {todo > 0 && !unreadable && <Segmented label={tx("show")} values="todo all" labels={[tx("viewTodo"), tx("viewAll")].join("|")} current={view} onPick={(v) => setFilter(v as "all" | "todo")} />}
           </div>
           {learning && <div className="panel"><JobProgress title={tx("teachingBotsMap")} onEnd={() => reload()} /></div>}
           {GROUPS().map(([g, label]) => {
@@ -273,7 +274,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
                 <h3>
                   <span className={`doc-dot ${worst}`} aria-hidden="true" />
                   {label}
-                  <span className="muted small-note push">{rows.filter((c) => c.tone === "ok").length}/{rows.length} passed</span>
+                  <span className="muted small-note push">{tx("passedOf", { passed: rows.filter((c) => c.tone === "ok").length, total: rows.length })}</span>
                 </h3>
                 {list.length ? <ul className="doc-lines">{list.map((c) => <Row key={c.id} c={c} />)}</ul> : <p className="small-note muted doc-allok">{tx("allPassed")}</p>}
               </section>
@@ -287,7 +288,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
             <h3>{tx("map")}</h3>
             <dl className="doc-facts">
               <dt>{tx("game")}</dt><dd>{r.game}</dd>
-              {r.size != null && <><dt>{tx("size")}</dt><dd>{(r.size / 1048576).toFixed(1)} MB</dd></>}
+              {r.size != null && <><dt>{tx("size")}</dt><dd>{tr("common:units.mb", { n: (r.size / 1048576).toFixed(1) })}</dd></>}
               <dt>{tx("textures")}</dt><dd>{r.textures.total}{r.textures.embedded ? tx("built", { embedded: r.textures.embedded }) : ""}</dd>
               {r.nav.exists && <><dt>{tx("nav")}</dt><dd>{plural(r.nav.areas ?? 0, "area")}, {plural(r.nav.places ?? 0, "place")}</dd></>}
               {r.gamebanana && <><dt>{tx("from")}</dt><dd><a href={r.gamebanana.url} target="_blank" rel="noreferrer">{r.gamebanana.name}</a></dd></>}
@@ -297,7 +298,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
           {missing.length > 0 && (
             <section className="tools-panel">
               <h3>{tx("missingFiles")}</h3>
-              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "file isn't", "files aren't"), source: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
+              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "fileIsnt"), source: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
               <div className="row">{actions.get}</div>
             </section>
           )}
@@ -322,7 +323,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         working={busy === "all" ? tx("fixing") : busy === "copy" ? tx("copying") : busy === "res" ? tx("saving") : busy === "learn" ? tx("starting") : null}
         status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("look", { todo }) : tx("allGood2")}</span>}
         where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
-        info="Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
+        info={tx("safeFixesInfo")}
         save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: tx("fixing"), onClick: fixAll, disabled: off } : null}
       />
     </div>
@@ -371,9 +372,9 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   }
   if (!r.files.length) add({ id: "files-none", group: "files", tone: "ok", title: tx("noExtraFilesNeeded"), detail: tx("mapUsesNoCustom") });
   if (elsewhere.length)
-    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("anotherGamesFolder", { plural: plural(elsewhere.length, tx("file"), tx("files")) }), detail: tx("doesntLookCopyingPuts", { value: [...new Set(elsewhere.map((f) => f.folder))].join(", "), game: r.game }) });
+    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("anotherGamesFolder", { plural: plural(elsewhere.length, "fileIs") }), detail: tx("doesntLookCopyingPuts", { value: [...new Set(elsewhere.map((f) => f.folder))].join(", "), game: r.game }) });
   if (missing.length)
-    add({ id: "missing", group: "files", tone: "bad", title: tx("computer", { plural: plural(missing.length, tx("fileIsnt"), tx("filesArent")) }), detail: tx("usuallyComeMapsDownload"), more: <FileList rows={missing} /> });
+    add({ id: "missing", group: "files", tone: "bad", title: tx("computer", { plural: plural(missing.length, "fileIsnt") }), detail: tx("usuallyComeMapsDownload"), more: <FileList rows={missing} /> });
 
   // ---- textures
   add(r.textures.missing.length === 0

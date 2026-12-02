@@ -7,5 +7,10 @@
   "openAround": "Open around",
   "reading": "Reading {{map}}…",
   "preparedNewerLonerStrike": "This was prepared by a newer Loner-Strike. Update the app to view it.",
-  "unitsAverage": "{{round}} units on average"
+  "unitsAverage": "{{round}} units on average",
+  "damagedMap": "This map's 3D data couldn't be read. The map file may be damaged.",
+  "navArea": "Nav area {{id}}",
+  "navAreaPlace": "Nav area {{id}} · {{place}}",
+  "lookGame": "Like the game",
+  "lookBright": "Bright"
 }

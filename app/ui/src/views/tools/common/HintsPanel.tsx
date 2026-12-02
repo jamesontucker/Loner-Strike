@@ -9,8 +9,7 @@ import "./hints.css";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
-const LIKE_WAYPOINTS =
-  "Like waypoints, but only hints: the nav still decides where bots can walk, and these only tell them more (good spots, buttons, jumps, places to stay away from). One file for the map (next to its nav), used by the Nav fixer and the Map editor. No hints: bots play as they always have.";
+const LIKE_WAYPOINTS = () => tx("likeWaypoints");
 
 export function HintsPanel({ map, where }: { map: string; where: "navfix" | "editor" }) {
   const s = useHints();
@@ -53,7 +52,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   return (
     <section className="tools-panel hints-panel" data-where={where}>
       <h3>
-        {tx("mapHints")} <Info text={LIKE_WAYPOINTS} />
+        {tx("mapHints")} <Info text={LIKE_WAYPOINTS()} />
       </h3>
       <p className="small-note">{tx("likeWaypointsTopNav")}</p>
       {s.error && <p className="small-note hints-error">{s.error}</p>}
@@ -82,8 +81,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
         {counts.length ? counts.map(([k, n]) => (
           <span key={k.kind} className="hints-count" title={k.help}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
-            {n} {k.label.toLowerCase()}
-            {n === 1 ? "" : "s"}
+            {tx(`hintCount.${k.kind}`, { count: n })}
           </span>
         )) : <span className="small-note">{tx("noHintsMapYet")}</span>}
       </div>
@@ -189,8 +187,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
               return (
                 <li key={k}>
                   <span className="hints-dot" style={{ background: info.color }} aria-hidden="true" />
-                  <strong>{n}</strong> {info.label.toLowerCase()}
-                  {n === 1 ? "" : "s"}
+                  {tx(`hintCount.${k}`, { count: n })}
                 </li>
               );
             })}

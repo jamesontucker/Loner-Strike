@@ -25,11 +25,11 @@ export class ToolsError extends Error {
 
 export type Err = { error?: string };
 
-export const NOT_REACHED = "Couldn't reach the app. Try again.";
-const WENT_WRONG = "Something went wrong. Try again.";
+export const NOT_REACHED = () => tx("notReached");
+const WENT_WRONG = () => tx("wentWrong");
 
 /** The words to show for anything thrown by a request (or by our own code). */
-export function errorText(e: unknown, fallback = WENT_WRONG): string {
+export function errorText(e: unknown, fallback = WENT_WRONG()): string {
   if (e instanceof ToolsError) return e.message;
   if (e instanceof Error && e.message && !/fetch|network|json|unexpected token/i.test(e.message)) return e.message;
   return fallback;
@@ -55,7 +55,7 @@ export async function fetchOk(path: string, init: RequestInit = {}, notFound = t
     r = await fetch(path, { credentials: "same-origin", ...init, headers: { "X-Panel": "1", ...(init.headers as Record<string, string> | undefined) } });
   } catch (e) {
     if (isAbort(e)) throw e;
-    throw new ToolsError(NOT_REACHED);
+    throw new ToolsError(NOT_REACHED());
   }
   if (r.ok) return r;
   const json = (r.headers.get("content-type") ?? "").includes("json");
@@ -67,7 +67,7 @@ export async function fetchOk(path: string, init: RequestInit = {}, notFound = t
       /* no message */
     }
   }
-  throw new ToolsError(msg || (r.status === 404 ? notFound : WENT_WRONG), r.status, json && !!msg);
+  throw new ToolsError(msg || (r.status === 404 ? notFound : WENT_WRONG()), r.status, json && !!msg);
 }
 
 /** GET JSON; throws ToolsError, including for a 200 {error}. */
@@ -77,7 +77,7 @@ export async function get<T>(path: string, signal?: AbortSignal): Promise<T> {
   try {
     v = await r.json();
   } catch {
-    throw new ToolsError(WENT_WRONG, r.status);
+    throw new ToolsError(WENT_WRONG(), r.status);
   }
   return checked<T>(v);
 }
@@ -93,12 +93,12 @@ export async function tryGet<T>(path: string, signal?: AbortSignal): Promise<T &
     const r = await fetch(path, { credentials: "same-origin", headers: { "X-Panel": "1" }, signal });
     if (!r.ok && r.status !== 400) {
       const v = await r.json().catch(() => null);
-      return { error: (v && typeof v.error === "string" && v.error) || (r.status === 404 ? tx("isntMore") : WENT_WRONG) } as T & Err;
+      return { error: (v && typeof v.error === "string" && v.error) || (r.status === 404 ? tx("isntMore") : WENT_WRONG()) } as T & Err;
     }
     return (await r.json()) as T & Err;
   } catch (e) {
     if (isAbort(e)) throw e;
-    return { error: NOT_REACHED } as T & Err;
+    return { error: NOT_REACHED() } as T & Err;
   }
 }
 
@@ -117,9 +117,9 @@ export async function post<T>(path: string, body: unknown = {}): Promise<T & Err
     const undo = r.headers.get("x-ls-undo");
     if (undo) offerUndo(undo);
     if (v && typeof v === "object") return v as T & Err;
-    return { error: r.ok ? WENT_WRONG : r.status === 404 ? tx("versionAppCantYet") : WENT_WRONG } as T & Err;
+    return { error: r.ok ? WENT_WRONG() : r.status === 404 ? tx("versionAppCantYet") : WENT_WRONG() } as T & Err;
   } catch {
-    return { error: NOT_REACHED } as T & Err;
+    return { error: NOT_REACHED() } as T & Err;
   }
 }
 

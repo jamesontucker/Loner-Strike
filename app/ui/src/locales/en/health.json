@@ -145,5 +145,19 @@
   "falls2_one": "{{placeOr}}: {{count}} fall",
   "falls2_other": "{{placeOr}}: {{count}} falls",
   "stuckAll_one": "{{duration}} in all · {{count}} time",
-  "stuckAll_other": "{{duration}} in all · {{count}} times"
+  "stuckAll_other": "{{duration}} in all · {{count}} times",
+  "spotHover": "{{x}} {{y}}: {{time}}, {{deaths}}, {{kills}}",
+  "botMinutes": "{{n}} bot-minutes",
+  "botSeconds": "{{n}} s of bot time",
+  "deathCount_one": "{{count}} death",
+  "deathCount_other": "{{count}} deaths",
+  "killsMadeHere_one": "{{count}} kill made from here",
+  "killsMadeHere_other": "{{count}} kills made from here",
+  "spotAt": "the spot at {{at}}",
+  "fellTimes_one": "{{count}} time",
+  "fellTimes_other": "{{count}} times",
+  "fellTimesDrop_one": "{{count}} time · drops of up to {{drop}} units",
+  "fellTimesDrop_other": "{{count}} times · drops of up to {{drop}} units",
+  "deathsBySide_one": "{{count}} death · {{t}} T, {{ct}} CT",
+  "deathsBySide_other": "{{count}} deaths · {{t}} T, {{ct}} CT"
 }

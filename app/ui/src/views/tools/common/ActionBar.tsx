@@ -118,7 +118,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
       root.style.removeProperty("--tl-ab-h");
     };
   }, []);
-  const saving = save?.busyLabel ?? "Saving…";
+  const saving = save?.busyLabel ?? tx("saving");
 
   const words = status ?? (
     busy ? (

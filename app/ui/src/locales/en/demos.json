@@ -71,5 +71,10 @@
   "watch": "Watch {{name}}",
   "watch3": "Watch",
   "where": "Where",
-  "demos": "Which demos"
+  "demos": "Which demos",
+  "kindAll": "All",
+  "kindMine": "Recorded in game",
+  "kindHltv": "HLTV",
+  "demoCount_one": "{{count}} demo",
+  "demoCount_other": "{{count}} demos"
 }

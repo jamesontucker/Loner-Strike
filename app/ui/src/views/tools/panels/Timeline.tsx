@@ -105,7 +105,7 @@ export function Timeline({ replay }: { replay: Replay }) {
                   if (follow !== p.id && useTools.getState().camera !== "orbit") useTools.getState().setCamera("orbit");
                 }}>{follow === p.id ? tx("following") : tx("follow")}</button>
               )}
-              {!alive && <span className="small"> dead</span>}
+              {!alive && <span className="small"> {tx("deadTag")}</span>}
             </li>
           );
         })}

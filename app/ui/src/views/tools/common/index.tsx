@@ -115,7 +115,7 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
     <div className="stack-tight">
       <div className="toolbar">
         <input className="search" type="search" aria-label={tx("searchMaps")} placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
-        <span className="muted small-note tl-count" aria-live="polite">{shown.length} map{shown.length === 1 ? "" : "s"}</span>
+        <span className="muted small-note tl-count" aria-live="polite">{tx("mapCount", { count: shown.length })}</span>
       </div>
       {shown.length ? (
         <ul className="tl-maps">

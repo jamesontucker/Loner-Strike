@@ -109,5 +109,15 @@
   "lookLikeOnePlaceTwo": "{{names}} look like one place spelled two ways",
   "lookLikeOnePlaceMany": "{{names}} look like one place spelled different ways",
   "namePicked_one": "Name it",
-  "namePicked_other": "Name them"
+  "namePicked_other": "Name them",
+  "namePlaces": "Name places",
+  "noNavMaps": "None of your maps has a bot nav yet. The map doctor can teach bots a map; then you can name its places here.",
+  "historyRename": "rename {{from}} to {{to}}",
+  "historyFromMarks": "names from bomb sites and spawns",
+  "historyUsual": "the usual callouts",
+  "historyOtherNav": "names from the other game's nav",
+  "historyUse": "use {{keep}} for {{others}}",
+  "toolPick": "Pick",
+  "toolPaint": "Paint",
+  "toolErase": "Erase"
 }

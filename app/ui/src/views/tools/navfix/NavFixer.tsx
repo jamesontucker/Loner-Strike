@@ -47,9 +47,9 @@ export default function NavFixer({ maps }: ToolProps) {
         onPick={setMap}
         title={tx("pickMapFixNav")}
         note={<>{tx("mapsBotNav")} <Info text={tx("addWalkableSpotsBots")} /></>}
-        action="Fix nav"
+        action={tx("fixNavAction")}
         filter={(m, f) => !!(f ? f.nav : m.nav)}
-        none="None of your maps has a bot nav yet. The map doctor can teach bots a map; then it shows up here."
+        none={tx("noNavMaps")}
         badges={(_m, f) => {
           if (!f?.nav) return [];
           const b: MapBadge[] = [];
@@ -177,14 +177,14 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     [busy, map, qc, toast],
   );
   const edit = useCallback((label: string, op: Op, after?: (s: FixState) => void) => act(label, () => editNav(map, op), after), [act, map]);
-  const undo = () => st?.undo && act("Undoing…", () => undoNav(map));
+  const undo = () => st?.undo && act(tx("busy.undoing"), () => undoNav(map));
   const undoRef = useRef(undo);
   undoRef.current = undo;
   /** "Added area 812 · Undo" after a change you might not have meant */
   const said = useCallback((text: string) => toast(text, false, { label: tx("undo"), run: () => void undoRef.current() }, 6000), [toast]);
-  const redo = () => st?.redo && act("Redoing…", () => redoNav(map));
+  const redo = () => st?.redo && act(tx("busy.redoing"), () => redoNav(map));
   const save = () =>
-    act("Saving…", () => saveNav(map), (s) => {
+    act(tx("busy.saving"), () => saveNav(map), (s) => {
       setSaved(s.message ?? "Saved.");
       // the map viewer's nav layer reads the file again
       void qc.invalidateQueries({ queryKey: ["tools", "nav", map] });
@@ -197,7 +197,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   };
   const rebuild = async () => {
     if (busy) return;
-    setBusy("Starting…");
+    setBusy(tx("busy.starting"));
     try {
       await rebuildKnowledge(map);
       setRebuilding(true);
@@ -210,7 +210,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   // one click, one Undo step (QA4-T2 L1)
   const fixAll = async (list: Problem[]) => {
     const ops = list.flatMap((p) => (p.fix ? [p.fix.op] : []));
-    if (ops.length) await edit("Fixing…", ops.length === 1 ? ops[0] : { op: "batch", ops, label: tx("fixProblems", { count: ops.length }) });
+    if (ops.length) await edit(tx("busy.fixing"), ops.length === 1 ? ops[0] : { op: "batch", ops, label: tx("fixProblems", { count: ops.length }) });
   };
   const showReach = (r: number) => {
     if (!st) return;
@@ -229,7 +229,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         if (linkFrom === null || linkFrom === id) return setLinkFrom(id === linkFrom ? null : id);
         const one = shift || oneWay;
         const from = linkFrom;
-        void edit(one ? tx("makingDrop") : "Linking…", { op: "link", a: from, b: id, oneWay: one }, () => setLinkFrom(id));
+        void edit(one ? tx("makingDrop") : tx("busy.linking"), { op: "link", a: from, b: id, oneWay: one }, () => setLinkFrom(id));
         return;
       }
       setShown(new Set());
@@ -424,7 +424,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                   <Segmented
                     options={[
                       ["orbit", <span key="o" title={tx("turnRoundMapO")}>3D</span>],
-                      ["top", <span key="t" title={tx("straightDownNorthT")}>Top-down</span>],
+                      ["top", <span key="t" title={tx("straightDownNorthT")}>{tx("viewTop")}</span>],
                       ["split", <span key="s" title={tx("topDown3dSide")}>{tx("split")}</span>],
                     ]}
                     current={layout}
@@ -476,7 +476,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         <ActionBar
           dirty={st.dirty}
           working={busy}
-          where={saved ?? (st.dirty ? `${st.steps} change${st.steps === 1 ? "" : "s"}${st.did ? ` · last: ${st.did}` : ""}` : st.file)}
+          where={saved ?? (st.dirty ? (st.did ? tx("changesLast", { count: st.steps, last: st.did }) : tx("changes", { count: st.steps })) : st.file)}
           info={tx("savingKeepsNavFirst")}
           save={{ label: tx("saveNav"), onClick: save }}
           undo={startOver}
@@ -512,7 +512,7 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
   return (
     <div className="tools-status" aria-live="off">
       <span className="mono">{mode === "link" && linkFrom !== null ? tx("linking2", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</span>
-      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
+      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
       <span className="tools-hint">{hint}</span>
     </div>
   );
@@ -620,7 +620,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
       if (typed === null || !typed.trim()) return;
       name = typed.trim();
     }
-    await edit("Naming…", { op: "place", ids, name });
+    await edit(tx("busy.naming"), { op: "place", ids, name });
   };
   return (
     <section className="tools-panel">
@@ -639,7 +639,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
                 checked={all}
                 ref={(el) => el && (el.indeterminate = some && !all)}
                 disabled={busy}
-                onChange={() => void edit(all ? "Unmarking…" : "Marking…", all ? { op: "attr", ids, clear: bit } : { op: "attr", ids, set: bit })}
+                onChange={() => void edit(all ? tx("busy.unmarking") : tx("busy.marking"), all ? { op: "attr", ids, clear: bit } : { op: "attr", ids, set: bit })}
               />
               {t.label}
             </label>
@@ -697,13 +697,13 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
           {out.map((l) => (
             <li key={`${l.id}-${l.d}`}>
               <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : tx("oneWay3")})</span></span>
-              <button className="btn small" disabled={busy} title={tx("removeLinkBothWays")} onClick={() => void edit("Unlinking…", { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
+              <button className="btn small" disabled={busy} title={tx("removeLinkBothWays")} onClick={() => void edit(tx("busy.unlinking"), { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
             </li>
           ))}
           {into.map((id) => (
             <li key={`in-${id}`}>
               <span><Trans t={tx} k="fromADropIntoThis" vars={{ id }} components={{ span: <span className="muted" /> }} /></span>
-              <button className="btn small" disabled={busy} onClick={() => void edit("Unlinking…", { op: "unlink", a: id, b: a.id, both: false })}>{tx("unlink")}</button>
+              <button className="btn small" disabled={busy} onClick={() => void edit(tx("busy.unlinking"), { op: "unlink", a: id, b: a.id, both: false })}>{tx("unlink")}</button>
             </li>
           ))}
         </ul>
@@ -715,11 +715,11 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
         <div className="navfix-grid">
           <span>x</span>{num("x0")}{num("x1")}
           <span>y</span>{num("y0")}{num("y1")}
-          <span>floor</span>{num("z")}<span />
+          <span>{tx("floorLabel")}</span>{num("z")}<span />
         </div>
         <div className="row">
           <button className="btn small" disabled={busy || !changed} onClick={apply}>{tx("move")}</button>
-          <button className="btn small" disabled={busy} title={tx("dropCornerFloorBelow")} onClick={() => void edit("Snapping…", { op: "reshape", id: a.id, x: [a.nw[0], a.se[0]], y: [a.nw[1], a.se[1]], snap: true })}>{tx("snapFloor")}</button>
+          <button className="btn small" disabled={busy} title={tx("dropCornerFloorBelow")} onClick={() => void edit(tx("busy.snapping"), { op: "reshape", id: a.id, x: [a.nw[0], a.se[0]], y: [a.nw[1], a.se[1]], snap: true })}>{tx("snapFloor")}</button>
         </div>
       </details>
     </>
@@ -766,7 +766,7 @@ function Problems({ st, busy, onShow, edit, fixAll }: { st: FixState; busy: bool
                       <span>{p.text}</span>
                       <div className="row">
                         <button className="btn small" onClick={() => onShow(p)}>{tx("showMe")}</button>
-                        {p.fix && <button className="btn small primary" disabled={busy} onClick={() => void edit("Fixing…", p.fix!.op)}>{p.fix.label}</button>}
+                        {p.fix && <button className="btn small primary" disabled={busy} onClick={() => void edit(tx("busy.fixing"), p.fix!.op)}>{p.fix.label}</button>}
                         <Info text={p.hint} />
                       </div>
                     </li>
@@ -813,11 +813,11 @@ function ReachPanel({ st, colourBy, setColourBy, links, setLinks, onShow }: { st
       </ul>
       <div className="tools-field">
         <span>{tx("colors")}</span>
-        <Segmented label={tx("colors")} values="reach place moves" labels="Reach|Places|Moves" current={colourBy} onPick={(v) => setColourBy(v as ColourBy)} />
+        <Segmented label={tx("colors")} values="reach place moves" labels={[tx("colorReach"), tx("colorPlaces"), tx("colorMoves")].join("|")} current={colourBy} onPick={(v) => setColourBy(v as ColourBy)} />
       </div>
       <div className="tools-field">
         <span>{tx("links")} <Info text={tx("pickedLinksAreaUnder")} /></span>
-        <Segmented label={tx("links")} values="picked all" labels="Picked|All" current={links} onPick={(v) => setLinks(v as LinkShow)} />
+        <Segmented label={tx("links")} values="picked all" labels={[tx("linksPicked"), tx("linksAll")].join("|")} current={links} onPick={(v) => setLinks(v as LinkShow)} />
       </div>
       <p className="navfix-legend small-note" aria-label={tx("linkColors")}>
         <span><i style={{ background: LINK.both }} />{tx("bothWays3")}</span>

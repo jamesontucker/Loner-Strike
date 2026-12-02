@@ -228,7 +228,7 @@ function EntityList({ entities, onPick }: { entities: MapEntity[]; onPick: (e: M
                   <button type="button" className="link inline" onClick={() => onPick(e)}>{nameOf(e)}</button>
                 </li>
               ))}
-              {list.length > 200 && <li className="muted">and {list.length - 200} more</li>}
+              {list.length > 200 && <li className="muted">{tx("andMore", { count: list.length - 200 })}</li>}
             </ul>
           </details>
         ))}

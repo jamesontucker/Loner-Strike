@@ -225,7 +225,7 @@ export default function PlayerConfig() {
   const keyRow = (a: (ReturnType<typeof ALL_ACTIONS>)[number]) => {
     const k = keyOf(a.id);
     const was = k ? game.binds[k] : undefined;
-    const reserved = k ? RESERVED[k] : undefined;
+    const reserved = k ? RESERVED()[k] : undefined;
     const note = reserved ? tx("opensPickAnotherKey", { keyLabel: keyLabel(k!), reserved }) : was && !game.ours.binds.some((b) => b.key === k) ? tx("replaces", { keyLabel: keyLabel(k!), commandWords: commandWords(was) }) : a.note;
     return (
       <Row key={a.id} name={a.label} note={<span className={reserved ? "pc-warn" : undefined}>{note}</span>}>
@@ -253,7 +253,7 @@ export default function PlayerConfig() {
           </span>
         </Row>
         <Row name={tx("size")} info={tx("autoPicksScreenSize")}>
-          <Segmented label={tx("size")} values="auto small medium large" labels="Auto|Small|Medium|Large" current={s.cl_crosshair_size} onPick={(v) => set("cl_crosshair_size", v)} />
+          <Segmented label={tx("size")} values="auto small medium large" labels={[tx("sizeAuto"), tx("sizeSmall"), tx("sizeMedium"), tx("sizeLarge")].join("|")} current={s.cl_crosshair_size} onPick={(v) => set("cl_crosshair_size", v)} />
         </Row>
         <Row name="See-through" note={tx("blendsPictureOffSolid")}>
           <Switch on={on("cl_crosshair_translucent")} onChange={toggle("cl_crosshair_translucent")} label="See-through" />
@@ -282,7 +282,7 @@ export default function PlayerConfig() {
         <Row name={tx("sensitivity")} info={tx("farViewTurnsMove")}>
           <NumberField label={tx("sensitivity")} value={s.sensitivity} min={0.1} max={10} step={0.05} onChange={(v) => set("sensitivity", v)} />
         </Row>
-        <Row name={tx("zoomedSensitivity")} info="With a scope, the turn is this much of your usual sensitivity scaled to the zoom. 1 keeps it the same feel; the game's own is 1.2.">
+        <Row name={tx("zoomedSensitivity")} info={tx("zoomedSensitivityInfo")}>
           <NumberField label={tx("zoomedSensitivity")} value={s.zoom_sensitivity_ratio} min={0.1} max={3} step={0.05} onChange={(v) => set("zoom_sensitivity_ratio", v)} />
         </Row>
         <Row name={tx("rawMouseInput")} note={tx("readsMouseDirectlyWithout")}>
@@ -326,14 +326,14 @@ export default function PlayerConfig() {
     video: (
       <>
         <Rows bare>
-          <Row name={tx("frameRateLimit")} info="The most frames a second the game draws (fps_max). 100 is the classic; 101 lets the game hold 100.">
+          <Row name={tx("frameRateLimit")} info={tx("frameRateLimitInfo")}>
             <NumberField label={tx("frameRateLimit")} value={s.fps_max} min={30} max={1000} step={1} unit="fps" onChange={(v) => set("fps_max", v)} />
           </Row>
           <Row name={tx("showFramesSecond")}>
             <Switch on={on("cl_showfps")} onChange={toggle("cl_showfps")} label={tx("showFramesSecond")} />
           </Row>
           <Row name={tx("netGraph")} info={tx("pingFrameRateLoss")}>
-            <Segmented label={tx("netGraph")} values="0 1 2 3" labels="Off|1|2|3" current={s.net_graph} onPick={(v) => set("net_graph", v)} />
+            <Segmented label={tx("netGraph")} values="0 1 2 3" labels={[tx("netGraphOff"), "1", "2", "3"].join("|")} current={s.net_graph} onPick={(v) => set("net_graph", v)} />
           </Row>
           <Row name={tx("fastWeaponSwitch")} note={tx("numberKeysWheelSwitch")}>
             <Switch on={on("hud_fastswitch")} onChange={toggle("hud_fastswitch")} label={tx("fastWeaponSwitch")} />
@@ -391,7 +391,7 @@ export default function PlayerConfig() {
               <CrosshairPreview colour={s.cl_crosshair_color} size={s.cl_crosshair_size} translucent={on("cl_crosshair_translucent")} dynamic={on("cl_dynamiccrosshair")} show={on("crosshair")} motion={motion} width={Number(res)} zoom={zoom} />
             </div>
             <div className="pc-stage-bar">
-              <Segmented label={tx("youreDoing")} values="still run jump shoot" labels="Standing|Running|Jumping|Shooting" current={motion} onPick={(v) => setMotion(v as Motion)} />
+              <Segmented label={tx("youreDoing")} values="still run jump shoot" labels={[tx("motionStanding"), tx("motionRunning"), tx("motionJumping"), tx("motionShooting")].join("|")} current={motion} onPick={(v) => setMotion(v as Motion)} />
               <span className="pc-stage-bar-row">
                 {/* named, so the numbers mean something (QA4-T2 UX-L2) */}
                 <span className="pc-labelled">
@@ -455,8 +455,8 @@ export default function PlayerConfig() {
         dirty={dirty}
         errors={lineError ? 1 : 0}
         working={working}
-        where={`${game.label}'s userconfig.cfg`}
-        info="Saved in the game's userconfig.cfg, which it runs every time it starts, after its own config.cfg. Only settings that differ from the game's go in, so the rest still follow the game's Options. Your own lines in that file stay, and a copy of the old file is kept first."
+        where={tx("userconfigOf", { game: game.label })}
+        info={tx("savedInfo")}
         save={{ onClick: save }}
         undo={() => setChoice(start)}
         more={[

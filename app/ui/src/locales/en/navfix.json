@@ -178,5 +178,32 @@
   "noJump": "No jump",
   "botsNeverJump": "Bots never jump here.",
   "last": " · last: {{did}}",
-  "oneWay3": ", one way"
+  "oneWay3": ", one way",
+  "fixNavAction": "Fix nav",
+  "noNavMaps": "None of your maps has a bot nav yet. The map doctor can teach bots a map; then it shows up here.",
+  "busy": {
+    "undoing": "Undoing…",
+    "redoing": "Redoing…",
+    "saving": "Saving…",
+    "starting": "Starting…",
+    "fixing": "Fixing…",
+    "linking": "Linking…",
+    "naming": "Naming…",
+    "marking": "Marking…",
+    "unmarking": "Unmarking…",
+    "unlinking": "Unlinking…",
+    "snapping": "Snapping…"
+  },
+  "viewTop": "Top-down",
+  "changes_one": "{{count}} change",
+  "changes_other": "{{count}} changes",
+  "changesLast_one": "{{count}} change · last: {{last}}",
+  "changesLast_other": "{{count}} changes · last: {{last}}",
+  "atPoint": "at {{point}}",
+  "floorLabel": "floor",
+  "colorReach": "Reach",
+  "colorPlaces": "Places",
+  "colorMoves": "Moves",
+  "linksPicked": "Picked",
+  "linksAll": "All"
 }

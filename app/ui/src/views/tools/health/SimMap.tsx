@@ -136,7 +136,7 @@ export function SimMap({ r }: { r: Report }) {
     const i = cy * heat.w + cx;
     const t = heat.time[i] ?? 0, d = heat.deaths[i] ?? 0, k = heat.kills[i] ?? 0;
     if (!t && !d && !k) return setHover(tx("noBotCame", { round: Math.round(x), round2: Math.round(y) }));
-    setHover(`${Math.round(x)} ${Math.round(y)}: ${t >= 60 ? `${(t / 60).toFixed(1)} bot-minutes` : `${Math.round(t)} s of bot time`}, ${d} ${d === 1 ? "death" : "deaths"}, ${k} ${k === 1 ? "kill" : "kills"} made from here`);
+    setHover(tx("spotHover", { x: Math.round(x), y: Math.round(y), time: t >= 60 ? tx("botMinutes", { n: (t / 60).toFixed(1) }) : tx("botSeconds", { n: Math.round(t) }), deaths: tx("deathCount", { count: d }), kills: tx("killsMadeHere", { count: k }) }));
   };
 
   const unit = 8192 / (f.zoom * W);

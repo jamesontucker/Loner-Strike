@@ -41,9 +41,9 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
       </div>
       <dl className="tools-keys">
         <dt>{tx("size")}</dt>
-        <dd>{size} units</dd>
+        <dd>{tx("unitsValue", { n: size })}</dd>
         <dt>{tx("height")}</dt>
-        <dd className="mono">{Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ))} to {Math.round(Math.max(a.nw[2], a.se[2], a.neZ, a.swZ))}</dd>
+        <dd className="mono">{tx("range", { from: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), to: Math.round(Math.max(a.nw[2], a.se[2], a.neZ, a.swZ)) })}</dd>
         <dt>{tx("moves")}</dt>
         <dd>{moves.length ? moves.join(", ") : "walk"}</dd>
         <dt>{tx("group")}</dt>

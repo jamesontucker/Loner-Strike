@@ -49,7 +49,7 @@ const mb = (n: number) => (n <= 0 ? "Empty" : n >= 1 << 20 ? tx("mb", { toFixed:
 const nameProblem = (to: string) => {
   const name = /\.dem$/i.test(to) ? to : `${to}.dem`;
   if (!to) return tx("typeName");
-  if (windowsReserved(name)) return RESERVED_NAME;
+  if (windowsReserved(name)) return RESERVED_NAME();
   if (!/^[A-Za-z0-9_\-()[\]][A-Za-z0-9 _\-.()[\]]*$/.test(name) || name.length > 128) return tx("nameCantUsedUse");
   return null;
 };
@@ -229,10 +229,10 @@ export default function Demos({ maps }: ToolProps) {
       {list.data?.gameOpen && <Banner>{tx("gameOpenWatchTells")}</Banner>}
       <div className="toolbar dm-bar">
         <input className="search" type="search" aria-label={tx("searchDemos")} placeholder={tx("searchNameMapPlace")} value={q} onChange={(e) => setQ(e.target.value)} />
-        <Segmented label={tx("demos")} values="all mine hltv" labels="All|Recorded in game|HLTV" current={kind} onPick={(v) => setKind(v as typeof kind)} />
+        <Segmented label={tx("demos")} values="all mine hltv" labels={[tx("kindAll"), tx("kindMine"), tx("kindHltv")].join("|")} current={kind} onPick={(v) => setKind(v as typeof kind)} />
         <span className="dm-count">
           <span className="muted small-note tl-count" aria-live="polite">
-            {shown.length} demo{shown.length === 1 ? "" : "s"}
+            {tx("demoCount", { count: shown.length })}
           </span>
           <Info text={lookedIn} />
         </span>

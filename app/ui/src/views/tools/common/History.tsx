@@ -136,7 +136,7 @@ function defaultWords(f: SafetyFile): string {
   return tx("putBackWayBefore", { rel: f.rel });
 }
 
-const KEPT_NOTE = "The file as it is now is kept in its history, so you can undo this.";
+const KEPT_NOTE = () => tx("keptNote");
 
 // ---- comparing ---------------------------------------------------------------------------------
 
@@ -254,7 +254,7 @@ function useSafetyActions(refresh: () => void) {
   };
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
     const what = v.existed ? tx("putBackWayBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
-    if (!(await ask(`${what} ${KEPT_NOTE}`, { ok: v.existed ? tx("restore") : tx("remove2") }))) return;
+    if (!(await ask(`${what} ${KEPT_NOTE()}`, { ok: v.existed ? tx("restore") : tx("remove2") }))) return;
     await run("Restoring…", async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };
   const defaults = async (files: SafetyFile[]) => {
@@ -262,8 +262,8 @@ function useSafetyActions(refresh: () => void) {
     if (!list.length) return;
     const text =
       list.length === 1
-        ? `${defaultWords(list[0])} ${KEPT_NOTE}`
-        : tx("putFilesBackLoner", { count: list.length, join: list.map((f) => f.rel).join(", "), KEPT_NOTE });
+        ? `${defaultWords(list[0])} ${KEPT_NOTE()}`
+        : tx("putFilesBackLoner", { count: list.length, join: list.map((f) => f.rel).join(", "), keptNote: KEPT_NOTE() });
     if (!(await ask(text, { ok: list.length === 1 ? tx("restoreDefault") : tx("restoreDefaults"), danger: true }))) return;
     await run("Restoring defaults…", async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
   };

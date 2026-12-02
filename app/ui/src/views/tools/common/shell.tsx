@@ -422,7 +422,7 @@ export function FocusButton() {
         type="button"
         className="btn small tools-focus-btn"
         aria-pressed={focus}
-        title={`${focus ? "Leave focus mode" : "Focus: the tool fills the window"} (${focusKey()})`}
+        title={tx(focus ? "focusLeave" : "focusEnter", { key: focusKey() })}
         onClick={() => {
           close();
           toggleFocus();

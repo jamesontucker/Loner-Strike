@@ -39,9 +39,9 @@ export default function Callouts({ maps }: ToolProps) {
         onPick={setMap}
         title={tx("pickMapNamePlaces")}
         note={<>{tx("mapsBotNav")} <Info text={tx("botsSayNamesRadio")} /></>}
-        action="Name places"
+        action={tx("namePlaces")}
         filter={(m, f) => !!(f ? f.nav : m.nav)}
-        none="None of your maps has a bot nav yet. The map doctor can teach bots a map; then you can name its places here."
+        none={tx("noNavMaps")}
         badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: tx("placeCount", { count: f.nav.places }), tone: "ok" }] : [{ text: tx("noPlacesYet"), tone: "warn" }])}
       />
     );
@@ -183,7 +183,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     const to = await askText(tx("renameArea", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: tx("rename2") });
     if (to === null || !to || to === place) return;
     if (!validPlace(to)) return toast(tx("useLettersNumbersStarting"), true);
-    setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, `rename ${place} to ${to}`);
+    setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, tx("historyRename", { from: place, to }));
   };
   const onPaint = (list: number[]) => {
     if (tool === "erase") return setNames(list.map((i) => areas[i].id).filter((id, k) => areas[list[k]].place !== ""), "");
@@ -204,7 +204,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     if (c.length) {
       const next = { ...edits };
       for (const x of c) next[x.id] = x.place;
-      push(next, from === "marks" ? "names from bomb sites and spawns" : from === "usual" ? "the usual callouts" : "names from the other game's nav");
+      push(next, from === "marks" ? tx("historyFromMarks") : from === "usual" ? tx("historyUsual") : tx("historyOtherNav"));
       showAreas(c.map((x) => x.id));
     }
     toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, names: kept === 1 ? tx("name3") : tx("names"), count: kept }) : ""));
@@ -241,7 +241,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
         tone: "bad",
         text: tx(names.length === 2 ? "lookLikeOnePlaceTwo" : "lookLikeOnePlaceMany", { names: names.join(", ") }),
         areas: areas.filter((a) => names.includes(a.place)).map((a) => a.id),
-        fix: { label: tx("use", { keep }), run: () => setNames(areas.filter((a) => others.includes(a.place)).map((a) => a.id), keep, `use ${keep} for ${others.join(", ")}`) },
+        fix: { label: tx("use", { keep }), run: () => setNames(areas.filter((a) => others.includes(a.place)).map((a) => a.id), keep, tx("historyUse", { keep, others: others.join(", ") })) },
       });
     }
     for (const [p, n] of counts) {
@@ -288,7 +288,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        <Segmented label={tx("dragging")} values="pick paint erase" labels="Pick|Paint|Erase" current={tool} onPick={(v) => setTool(v as Tool)} />
+        <Segmented label={tx("dragging")} values="pick paint erase" labels={[tx("toolPick"), tx("toolPaint"), tx("toolErase")].join("|")} current={tool} onPick={(v) => setTool(v as Tool)} />
         <button className="btn" onClick={undo} disabled={at === 0} title={at ? tx("undoModZ", { what: history[at].what }) : tx("nothingUndo")}>{tx("undo")}</button>
         <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? tx("redo", { what: history[at + 1].what }) : tx("nothingRedo")}>{tx("redo2")}</button>
       </div>

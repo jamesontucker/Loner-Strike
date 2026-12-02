@@ -217,7 +217,7 @@ function KeyTable({ keys }: { keys: Keys }) {
               .split(" / ")
               .map((part, i) => (
                 <span key={part}>
-                  {i > 0 && <span className="muted"> or </span>}
+                  {i > 0 && <span className="muted"> {tx("or")} </span>}
                   <kbd>{part}</kbd>
                 </span>
               ))}

@@ -27,7 +27,7 @@ export type ProjectFile = { project: string; projectName?: string; path: string;
 
 const EXT: Record<ImportKind, string> = { model: ".mdl", sprite: ".spr", sound: ".wav" };
 export const ACCEPT: Record<ImportKind, string> = { model: ".mdl", sprite: ".spr", sound: SOUND_ACCEPT };
-export const IMPORT_NOTE = "Files you add here go into your game, so creatures and modes can use them. Sharing packages them for you.";
+export const IMPORT_NOTE = () => tx("importNote");
 
 export const importAsset = (body: Record<string, unknown>) => post<Imported>("/api/tools/assets/import", body);
 export const adoptAsset = (body: Record<string, unknown>) => post<Imported>("/api/tools/assets/adopt", body);
@@ -192,7 +192,7 @@ export function ProjectFilesGroup({ kind, q, imp }: { kind: ImportKind; q: strin
 export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport>; what: string }) {
   return (
     <p className="muted cs-none ai-empty">
-      {tx("no")} {what} matches.{" "}
+      {tx("noMatches", { what })}{" "}
       <button type="button" className="link inline" disabled={!!imp.busy} onClick={() => void imp.importFile()}>
         <Trans t={tx} k="importAFile" vars={{ ext: EXT[kind] }} />
       </button>
@@ -200,7 +200,7 @@ export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: Return
   );
 }
 
-const VERDICT = (): Record<string, string> => ({ ok: tx("okShare"), ask: "Ask the author", no: "Not allowed to share", stock: "The game's own", unknown: "Not checked yet" });
+const VERDICT = (): Record<string, string> => ({ ok: tx("okShare"), ask: tx("verdict.ask"), no: tx("verdict.no"), stock: tx("verdict.stock"), unknown: tx("verdict.unknown") });
 /** Where a picked file came from and what it allows, when known. */
 export function CreditLine({ credit }: { credit?: AssetCredit }) {
   if (!credit) return null;
@@ -227,7 +227,7 @@ export function ImportZone({ imp, children }: { imp: ReturnType<typeof useAssetI
   return (
     <div className={`ai-zone${imp.hot ? " hot" : ""}`} {...imp.dropProps}>
       {children}
-      <p className="muted ai-note">{IMPORT_NOTE}</p>
+      <p className="muted ai-note">{IMPORT_NOTE()}</p>
     </div>
   );
 }

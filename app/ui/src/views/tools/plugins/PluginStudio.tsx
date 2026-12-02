@@ -33,7 +33,7 @@ const keyOf = (folder: FolderId, name: string) => `${folder}/${name}`;
 const stemOf = (name: string) => name.replace(/\.[^.]+$/, "");
 const SAFE_STEM = /^[A-Za-z0-9_][A-Za-z0-9_-]{0,59}$/;
 /** Why a plugin name (without .sma) can't be used, or null. */
-const stemProblem = (stem: string) => (!stem ? tx("typeName") : !SAFE_STEM.test(stem) ? tx("useLettersNumbersName") : windowsReserved(stem) ? RESERVED_NAME : null);
+const stemProblem = (stem: string) => (!stem ? tx("typeName") : !SAFE_STEM.test(stem) ? tx("useLettersNumbersName") : windowsReserved(stem) ? RESERVED_NAME() : null);
 
 // what was last saved, per file (kept while the app runs, like the editor's models)
 const savedText = new Map<string, string>();
@@ -207,7 +207,7 @@ export default function PluginStudio(_: ToolProps) {
             ok: tx("import2"),
             check: (v) => {
               const n = v.trim().toLowerCase().endsWith(ext.toLowerCase()) ? v.trim() : v.trim() + ext;
-              if (windowsReserved(n)) return RESERVED_NAME;
+              if (windowsReserved(n)) return RESERVED_NAME();
               if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n) || n.includes("..") || n.length > 64) return tx("useLettersNumbers");
               if (have.has(n.toLowerCase()) || (taken.has(n.toLowerCase()) && n.toLowerCase() !== f.name.toLowerCase())) return tx("theresAlreadyFileCalled", { n });
               return null;

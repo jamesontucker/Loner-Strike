@@ -224,7 +224,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             </div>
             <div className="sm-field">
               <span>{tx("fit")}</span>
-              <Segmented values="contain cover stretch" labels="Whole|Fill|Stretch" current={fit} onPick={setFit} label={tx("fit")} />
+              <Segmented values="contain cover stretch" labels={[tx("fitWhole"), tx("fitFill"), tx("fitStretch")].join("|")} current={fit} onPick={setFit} label={tx("fit")} />
             </div>
             <details className="sm-crop">
               <summary>{tx("cropFrame")}</summary>

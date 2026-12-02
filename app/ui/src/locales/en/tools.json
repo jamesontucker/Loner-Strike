@@ -156,5 +156,11 @@
   "clickViewLookAround": "Click the view to look around",
   "dragMoveScrollZoom": "Drag to move · Scroll to zoom · Click to pick",
   "n1TextureMissing": "1 texture is missing",
-  "unknownMap": "unknown map"
+  "unknownMap": "unknown map",
+  "cameraOrbit": "Orbit",
+  "cameraFly": "Fly",
+  "cameraTop": "Top-down",
+  "atPoint": "at {{point}}",
+  "damagedKnowledge": "This map's knowledge file couldn't be read. It may be damaged; playing the map with bots rebuilds it.",
+  "damagedRecording": "This recording couldn't be read. It may be cut off or damaged."
 }

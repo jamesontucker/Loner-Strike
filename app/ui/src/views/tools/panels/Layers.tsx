@@ -66,7 +66,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
           {nav && (
             <>
               <p className="small-note muted">
-                {nav.areas.length} areas{nav.islands > 1 ? tx("cutOffRest", { islands: nav.islands - 1 }) : ""}{nav.oneWay.length ? tx("oneWayLinks", { oneWayCount: nav.oneWay.length }) : ""}{nav.ladders.length ? tx("ladders2", { laddersCount: nav.ladders.length }) : ""}.
+                {tx("areaCount", { count: nav.areas.length })}{nav.islands > 1 ? tx("cutOffRest", { islands: nav.islands - 1 }) : ""}{nav.oneWay.length ? tx("oneWayLinks", { oneWayCount: nav.oneWay.length }) : ""}{nav.ladders.length ? tx("ladders2", { laddersCount: nav.ladders.length }) : ""}.
               </p>
               <label className="tools-field">
                 <span>{tx("color")}</span>

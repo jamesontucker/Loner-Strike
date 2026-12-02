@@ -117,5 +117,6 @@
   "cantRead": " · can't be read",
   "matching": " matching \"{{q}}\" in {{inWords}}",
   "mapCount_one": "{{count}} map",
-  "mapCount_other": "{{count}} maps"
+  "mapCount_other": "{{count}} maps",
+  "damagedModel": "This model couldn't be read. The file may be damaged."
 }

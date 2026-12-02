@@ -46,7 +46,7 @@ function duration(secs: number) {
 
 const when = (unix: number) => new Date(unix * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const where = (s: Spot) => s.place || `the spot at ${s.at.map((v) => Math.round(v)).join(" ")}`;
+const where = (s: Spot) => s.place || tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") });
 
 /** Opens the map viewer on the map, looking at a spot. */
 function openInViewer(map: string, s: Spot) {
@@ -465,7 +465,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
         {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ mode: r.modeName || r.mode }} /></p>}
       </div>
 
-      <SpotList title={tx("botsFell")} recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => `${s.count} ${s.count === 1 ? "time" : "times"}${s.drop > 0 ? ` · drops of up to ${Math.round(s.drop)} units` : ""}`} />
+      <SpotList title={tx("botsFell")} recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => (s.drop > 0 ? tx("fellTimesDrop", { count: s.count, drop: Math.round(s.drop) }) : tx("fellTimes", { count: s.count }))} />
       <SpotList title={tx("botsGotStuck")} recording={r.recording} spots={r.stuckSpots} map={r.map} what={(s) => tx("stuckAll", { duration: duration(s.seconds), count: s.count })} />
       <SpotList title={tx("mapKilledBots")} recording={r.recording} spots={r.hurtSpots} map={r.map} what={(s) => tx("hurtAreasCrushersExplosions", { count: s.count })} />
 
@@ -544,9 +544,9 @@ function FightList({ r }: { r: Report }) {
       <ul className="health-spots">
         {spots.map((s, i) => (
           <li key={i}>
-            <span className="health-spot-place">{capital(s.place || `the spot at ${s.at.map((v) => Math.round(v)).join(" ")}`)}</span>
+            <span className="health-spot-place">{capital(s.place || tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") }))}</span>
             <span className="muted">
-              {s.deaths} {s.deaths === 1 ? "death" : "deaths"} · {s.tDeaths} T, {s.ctDeaths} CT
+              {tx("deathsBySide", { count: s.deaths, t: s.tDeaths, ct: s.ctDeaths })}
             </span>
             <button type="button" className="btn small" onClick={() => openInViewer(r.map, { at: s.at, place: s.place, count: s.deaths, seconds: 0, drop: 0 })}>
               {tx("openMapViewer")}

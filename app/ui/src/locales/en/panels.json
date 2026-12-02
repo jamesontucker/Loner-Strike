@@ -186,5 +186,11 @@
   "dead": " · dead",
   "attacking": " (attacking)",
   "dropped": " · dropped {{drop}}",
-  "placeNamesNone": "Place names (none)"
+  "placeNamesNone": "Place names (none)",
+  "areaCount_one": "{{count}} area",
+  "areaCount_other": "{{count}} areas",
+  "unitsValue": "{{n}} units",
+  "range": "{{from}} to {{to}}",
+  "andMore": "and {{count}} more",
+  "deadTag": "dead"
 }

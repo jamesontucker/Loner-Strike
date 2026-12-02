@@ -37,10 +37,6 @@
   "done": "Done.",
   "editPlaceNames": "Edit place names",
   "everythingPlayersMayNot": "Everything players may not have is on it.",
-  "file": "file is",
-  "fileIsnt": "file isn't",
-  "files": "files are",
-  "filesArent": "files aren't",
   "findsMapMissingFixes": "Finds what a map is missing and fixes what it safely can.",
   "fixAllSafe": "Fix all safe",
   "fixed": "Fixed: {{join}}.",
@@ -145,5 +141,36 @@
   "cantRead": " · can't be read: {{error}}",
   "allGood2": "✓ All good",
   "textureFilesMissing_one": "{{count}} texture file missing",
-  "textureFilesMissing_other": "{{count}} texture files missing"
+  "textureFilesMissing_other": "{{count}} texture files missing",
+  "count": {
+    "file_one": "{{count}} file",
+    "file_other": "{{count}} files",
+    "fileIs_one": "{{count}} file is",
+    "fileIs_other": "{{count}} files are",
+    "fileIsnt_one": "{{count}} file isn't",
+    "fileIsnt_other": "{{count}} files aren't",
+    "problem_one": "{{count}} problem",
+    "problem_other": "{{count}} problems",
+    "thingWorthLook_one": "{{count}} thing worth a look",
+    "thingWorthLook_other": "{{count}} things worth a look",
+    "area_one": "{{count}} area",
+    "area_other": "{{count}} areas",
+    "place_one": "{{count}} place",
+    "place_other": "{{count}} places",
+    "texture_one": "{{count}} texture",
+    "texture_other": "{{count}} textures"
+  },
+  "didCopied": "copied {{files}}",
+  "didUpdatedRes": "updated {{name}}.res",
+  "inFolder": "in {{folder}}",
+  "inFolderStock": "in {{folder}} (every player has it)",
+  "tally": {
+    "problems": "problems",
+    "warnings": "warnings",
+    "passed": "passed"
+  },
+  "viewTodo": "Needs a look",
+  "viewAll": "All checks",
+  "passedOf": "{{passed}}/{{total}} passed",
+  "safeFixesInfo": "Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
 }

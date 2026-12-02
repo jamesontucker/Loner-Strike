@@ -121,7 +121,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
         {replay?.note ? <span className="muted small-note">{replay.note}</span> : null}
         <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? tx("otherRecording") : tx("otherMap")}</button>
         <span className="push" />
-        <Segmented values="orbit fly top" labels="Orbit|Fly|Top-down" current={camera} onPick={(v) => setCamera(v as CameraMode)} label={tx("camera")} />
+        <Segmented values="orbit fly top" labels={[tx("cameraOrbit"), tx("cameraFly"), tx("cameraTop")].join("|")} current={camera} onPick={(v) => setCamera(v as CameraMode)} label={tx("camera")} />
       </div>
       {missing.length > 0 && (
         <Banner>
@@ -213,7 +213,7 @@ function StatusBar() {
       <span className="mono" title={tx("cameraGameUnitsX")}>
         {status ? <><Trans t={tx} k="facing" vars={{ fmtVec: fmtVec(status.pos), round: Math.round(status.yaw) }} /></> : "—"}
       </span>
-      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
+      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
       <span className="tools-hint" title={hint}>{hint}</span>
     </div>
   );
