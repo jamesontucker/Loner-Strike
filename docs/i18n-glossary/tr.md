@@ -613,3 +613,13 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 | power-ups | Tam ikmal, Çift para, Tek vuruşta öldürme, Hava saldırısı | |
 | class (component) | sınıf | "Sınıfın: %s." |
 | race place (RC_PLACE) | %d. | "1. sırada bitirdi" |
+
+Delta review (2026-12):
+
+| English | Turkish | Note |
+|---|---|---|
+| does more than its own game (risk badges) | sadece kendi oyununu değiştirmekle kalmıyor | not "kendi oyunundan fazlasını yapıyor" |
+| Do as you're told (system warning) | Söyleneni yap | the server speaks, not the warden ("Dediğimi" only in the warden's own game calls) |
+| the guards hunt | gardiyanlar ava çıkar | "avlanır" also reads as passive |
+| game calls to all prisoners | plural imperative: eğilin, kalkın, zıplayın, yapın | Simon / plain / react lines |
+| %d vs %d units | %d birime karşı %d birim | "%d / %d" reads as "x of y" |

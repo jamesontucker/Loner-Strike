@@ -138,3 +138,23 @@ leaves out of the catalog for Turkish.
 
 - Spray maker › layers: `spray:aa` "Aa Şğ" → "Şğ": the text layer's glyph sample wrapped in its
   28 px box and was cut (tools visual QA, I18N-QA-tools.md).
+
+## Delta review (480 keys added or reworded after the main round)
+
+Inputs: A (8 findings) and B (8); 6 keys overlapped. **Applied: 9 of 10 unique keys**, rejected 1.
+
+- JB_WARN / JB_WARN_HUD → "Söyleneni yap" (A; closer to "do as you're told" than B's "Emirlere uy").
+- JB_SIMON_START plural "yapın" (both); JB_HNSDAY_OTHER "ava çıkar" (both); JB_SPECIAL_LATE
+  "ancak … başlatılabilir" (both); JB_GAME_OVER_OTHER "%d kişi elendi", JB_TOSS_WIN "%d birime karşı
+  %d birim" (A); editor commandPalette.putBackPresetKeys with hazır ayar + geri yükle (B); node
+  game~amx_command.risk (B's "gerçekten var olan haritalara geçiş").
+- Rejected: B studio debugLog.round "{{round}}. raunt": health.json's round labels say
+  "Raunt {{round}}"; kept the same label style.
+- Cross-language: risk.question / trust.settingsRisky.note and the related community
+  modeMoreOwnGame now say "sadece kendi oyununu değiştirmekle kalmıyor" (was a calque).
+  kits.marks is "İşaret" (the glossary's marker noun) already.
+
+Patterns swept: sen/siz mix in group calls: every JB_SIMON_*, JB_PLAIN_* and JB_REACT_* command
+is now plural (eğilin, kalkın, zıplayın), matching RL_START / HIDE_START; one-player lines (JB_WARN,
+zone warnings) stay singular. Warden voice: "dediğimi" kept only in JB_REACT_START, which is the
+warden's own call in English too. -lan/-len verbs: only "elenir" (correct passive) left.

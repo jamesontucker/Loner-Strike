@@ -427,7 +427,7 @@
   "titleCanStayEmpty": "(başlık boş kalabilir), sonra + düğmesine bas ve kaydet. Topluluk onu böyle bulur.",
   "waveSpawnersTypes": "dalga spawner'ının türleri",
   "creaturesGoGameKept": "Bu yaratıklar onunla birlikte oyununa girer, senin kendi türlerinden ayrı tutulur.",
-  "modeMoreOwnGame": "Bu mod kendi oyunundan fazlasını yapıyor. Kurulmadan önce sorulur.",
+  "modeMoreOwnGame": "Bu mod sadece kendi oyununu değiştirmekle kalmıyor. Kurulmadan önce sorulur.",
   "thoseModes": "o modlar",
   "tickMakersPermissionFirst": "Önce yapımcının iznine sahip olduğunu işaretle.",
   "tryMapModePrefab": "\"Göz at\" sekmesinden bir harita, mod veya prefab dene; burada ve her zamanki yerinde Topluluk etiketiyle görünür.",
@@ -605,7 +605,7 @@
       "pluginCalls": "başka pluginleri çağırır",
       "kicksPlayers": "oyuncu kickleyebilir"
     },
-    "question": "Bu mod kendi oyunundan fazlasını yapıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?",
+    "question": "Bu mod sadece kendi oyununu değiştirmekle kalmıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?",
     "questionDiffers": "Bu mod, listedeki kaydının söylediğinden fazlasını yapıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?"
   },
   "trust": {
@@ -627,7 +627,7 @@
     },
     "settingsRisky": {
       "label": "Sadece ayarlar",
-      "note": "Bir Game Mode Studio modu: kendi plugini yok, ama kendi oyunundan fazlasını yapıyor (rozetlere bak)."
+      "note": "Bir Game Mode Studio modu: kendi plugini yok, ama sadece kendi oyununu değiştirmekle kalmıyor (rozetlere bak)."
     },
     "plugins": {
       "label": "Pluginler",

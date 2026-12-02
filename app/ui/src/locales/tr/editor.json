@@ -147,7 +147,7 @@
     "changeKeys": "Tuşları değiştir",
     "keySet": "Tuş seti",
     "forgetYourOwnChanges": "Kendi değişikliklerini unut",
-    "putBackPresetKeys": "\"{{preset}}\" tuşlarını geri koy",
+    "putBackPresetKeys": "\"{{preset}}\" hazır ayarının tuşlarını geri yükle",
     "findACommandOrKey": "Komut ya da tuş bul",
     "removeThisKey": "Bu tuşu kaldır",
     "backToTheKeySets": "Tuş setindeki tuşa dön",

@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "AMX komutu çalıştır",
       "help": "Bir AMX Mod X admin komutu çalıştırır (amx_slay, amx_slap...). amx_rcon, şifreler üzerinde amx_cvar, plugin yükleme, banlar ve admin düzenlemeleri reddedilir.",
-      "risk": "Sadece slap, slay, kick, say komutları, gerçek haritalara harita değişiklikleri ve izin verilen ayarlar geçer. Bunu içeren bir topluluk modunda \"AMX Mod X komutları çalıştırır\" yazar.",
+      "risk": "Sadece slap, slay, kick ve say komutları, gerçekten var olan haritalara geçiş ve izin verilen ayarlar geçer. Bunu içeren bir topluluk modunda \"AMX Mod X komutları çalıştırır\" yazar.",
       "example": "Raunt başlayınca \"AMX komutu çalıştır\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
