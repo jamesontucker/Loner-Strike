@@ -258,3 +258,36 @@ vilnis").
 
 Values that can't be declined (a list name, a mode, a player name) go after a colon or in
 parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather than into a case slot.
+
+## Settled while translating (server messages)
+
+| English | Latvian |
+|---|---|
+| Couldn't X ({{reason}}) | Neizdevās X ({{reason}}) |
+| unpack / unpacker | atarhivēt / atarhivētājs |
+| hidden server | slēptais serveris |
+| install record (setup) | instalēšanas ieraksts |
+| put back (files) | atlikt atpakaļ |
+| package (community) | pakotne; sound pack stays „paka” |
+| creation (community) | darbs |
+| remix | remikss / remiksēt |
+| editable source | rediģējamais avots |
+| creature (NPC) | radība |
+| screenshot | ekrānuzņēmums |
+| nav area / place name | zona / vietas nosaukums |
+| nav fixer | nav failu labotājs |
+| map knowledge | kartes zināšanas |
+| simulation (bot test) | simulācija |
+| report (Health) | atskaite |
+| map kit (mode) | režīma karšu komplekts |
+| graph / node (Studio) | grafs / mezgls |
+| brush / face / entity | brašs / virsma / entītija |
+| texture / prefab / visgroup | tekstūra / prefabs / visgrupa |
+| corner (vertex) / shear / extrude / hollow | stūris / nobīdīt / izvilkt / izdobt |
+| grid / snap to grid | režģis / piesaiste režģim |
+| compile / compiler | kompilēt / kompilators |
+| source (.sma) / include file | pirmkods / include fails |
+| checksum | kontrolsumma |
+| status page / visit counter | statusa lapa / apmeklējumu skaitītājs |
+| "Line {{line}}:" | „{{line}}. rinda:” |
+| English fragments passed in a value (`{{who}}`, `{{where}}`, `{{kind}}`, `{{words}}`, `{{rate}}`) | put after a colon or in parentheses |
