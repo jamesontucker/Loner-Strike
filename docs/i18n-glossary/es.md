@@ -373,7 +373,7 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | canvas | lienzo | |
 | Event Graph / event graph | Event Graph (the named graph) / grafo de eventos | |
 | Function / Pure Function / Macro | Función / Función pura / Macro | capitalized as Blueprint names |
-| Custom Event | Evento personalizado | node names (Custom Event, Call, Get, Set) stay English |
+| Custom Event | Evento personalizado | node titles are translated in studio/nodes.json (see "Studio node titles"); studio.json text that names a node uses that title |
 | variable / local variable / struct / enum / array / map (collection) | variable / variable local / struct / enum / array / map | "Map de {{key}} a {{type}}" keeps "map" apart from game maps |
 | data table / Timeline / track / key (keyframe) | tabla de datos / Timeline / pista / clave | |
 | snippet / library / My library / Starter library | snippet / biblioteca / Mi biblioteca / Biblioteca inicial | |
@@ -468,3 +468,100 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | healing items | venda, botiquín, bebida energética | |
 | point (capture) | punto | "en disputa" = contested |
 | bot chatter (voice lines) / bot chat (text) | voces de los bots / chat de los bots | |
+
+## Studio node titles (studio/nodes.json)
+
+Titles are translated, short, sentence case (acronyms and code-ish names stay: HUD, NPC,
+C4, AMX, cvar names, classnames, key=value keys). In help text a node, pin, setting or
+choice is named in straight double quotes exactly as translated: "Para cada jugador",
+"Después", "Sí". Runs = "se ejecuta" (flow), goes on = "sigue".
+
+- **Events**: noun + participle (matches studio.json canvas.start): Round Started "Ronda
+  iniciada", Round Ended "Ronda terminada", Player Killed "Jugador muerto", Player Spawned
+  "Jugador spawneado", Player Joined/Left "Jugador conectado/desconectado", Player Hurt
+  "Jugador herido", Bomb Planted/Defused "Bomba plantada/desactivada", Bomb Exploded "Bomba
+  explotó", Point Captured/Lost "Punto capturado/perdido", Wave Started "Oleada iniciada",
+  Wave Cleared "Oleada superada", Creature Killed "Criatura muerta", Creature Hurt "Criatura
+  herida", Team Changed "Cambio de equipo", Map Started "Mapa iniciado", New Round "Nueva
+  ronda", Chat Command "Comando de chat", Knocked Down "Jugador derribado", Got Up "Se
+  levantó", Bled Out "Se desangró", Landed "Aterrizó", Perk Bought "Perk comprado", Gun
+  Upgraded "Arma mejorada", Pickup Taken "Pickup agarrado", Turret Placed "Torreta colocada",
+  Projectile Hit "Proyectil impactó", Talked To NPC "Habló con NPC", Lobby Ended "Lobby
+  terminado". Later parts: same shape (Freeze Time Ended "Freeze time terminado", Weapon
+  Fired "Arma disparada", Player Revived "Jugador revivido"...).
+- **Actions**: infinitive + object. Set X "Fijar X" (Fijar vida, Fijar variable, Fijar
+  opción, Fijar gravedad; world setters "Fijar <setting>"), Get X "Obtener X" (Obtener
+  variable, Obtener opción), Give X "Dar X", Spawn/Create/Make X "Crear X" (Crear criatura,
+  Crear NPC, Crear proyectil, Crear componente, Crear caja), Remove X "Quitar X", Find X
+  "Buscar X", Start/Stop "Iniciar/Detener", Open/Close "Abrir/Cerrar", Add To Variable
+  "Sumar a variable", Add Score "Sumar puntos", Call Function "Llamar Función", Drop Weapon
+  "Tirar arma", Strip Weapons "Quitar armas", Respawn "Respawnear", Kill "Matar", Freeze
+  "Congelar", Knock Down "Derribar", Get Up "Levantar", Teleport "Teletransportar", Play
+  Sound "Reproducir sonido", Show Message "Mostrar mensaje", Run ... Command "Ejecutar
+  comando ...", Delay "Esperar", Repeat "Repetir", Countdown "Cuenta regresiva".
+- **Getters**: a noun: Health Of "Vida del jugador", Team Of "Equipo del jugador", Name Of
+  "Nombre del jugador", Money Of "Dinero del jugador", Score Of "Puntos del jugador" (score
+  = puntos, frags), Deaths Of "Muertes del jugador" (later: Armor Of "Chaleco del jugador",
+  Ammo Of "Munición del jugador"...). World settings: the setting's name (Gravedad, Fricción,
+  Velocidad máxima, Tiempo de ronda, Freeze time, Tiempo de compra, Fuego amigo, Balance de
+  equipos, Dinero inicial, Timer de la C4, Daño por caída, Pasos).
+- **Questions** use ¿…?: Is Team "¿Es del equipo?", Is Alive "¿Está vivo?", Is Bot "¿Es
+  bot?", Is Role "¿Tiene el rol?", Has Perk "¿Tiene el perk?", Is Knocked Down "¿Está
+  derribado?", Text Is "¿Texto igual?", Is Freeze Time "¿Es freeze time?", Is Valid "¿Es
+  válido?" (same for Is Valid? and the later Is X nodes).
+- **Blueprint nodes**: Branch "Bifurcación", Compare "Comparar", And / Or "Y / O", Not "No
+  lógico", Math "Matemática", Random Number "Número aleatorio", Function "Función", For Each
+  Player/Entity/Creature "Para cada jugador/entidad/criatura", Arrays > For Each "Arrays >
+  Para cada", Pick Random Player/Entity "Jugador aleatorio" / "Entidad aleatoria", Select
+  "Seleccionar", Color (node) "Color", Make Color "Crear color".
+- **Named in part 1's help, use as titles in parts 2-3**: Is Valid "¿Es válido?", Switch To
+  Weapon "Cambiar a arma", Remove Weapon "Quitar arma", Play Sound 2D "Reproducir sonido
+  2D", Kill Feed Line "Línea en el feed", Player About To Be Hurt "Jugador por recibir
+  daño", Players In Radius "Jugadores en un radio", Find Entities "Buscar entidades",
+  Entities In Radius "Entidades en un radio", Get Transform "Obtener transform", Get Entity
+  Transform "Obtener transform de entidad", For Each Creature "Para cada criatura", Select
+  "Seleccionar", Make Color "Crear color".
+- **Pins**: Then "Después" · True / False "Sí" / "No" (type Yes/No "Sí/No") · Each (loop
+  body, Repeat tick) "Cada vez" · Break "Cortar" · Index "Índice" · Done "Terminado" · Found
+  "Encontrado" · None "Ninguno" · Result "Resultado" · Value "Valor" · Condition "Condición"
+  · Who "Quién" · Only these "Solo estos" · Spawned / Failed "Creado" / "Falló" · Success
+  "Éxito" · Moved "Movido" · Failure reason "Motivo del fallo" · At entity / At position "En
+  la entidad" / "En la posición" · Local offset "Desplazamiento local" · Rotation offset
+  "Desplazamiento de rotación" · Velocity and Speed both "Velocidad" · Direction "Dirección"
+  · Scale "Escala" · Hit Position "Posición del impacto" · Attacker "Atacante" · Victim
+  "Víctima" · Killer "Quién la mató" · On Hit / On Expired "Al impactar" / "Al expirar" ·
+  Owner "Dueño" · Times (multiplier) "Multiplicador" · Do (operation) "Acción".
+- **Pin types**: Flujo, Jugador, Entidad, Equipo, Número, Sí/No, Texto, Vector, Timer, Enum,
+  Struct, Cualquiera, Modelo, Sprite, Sonido, Decal, Modelo o sprite, Color, NPC, Criatura,
+  Proyectil, Volumen trigger, Marcador de objetivo, Componente, Sonido en bucle, Variable.
+- **Stock help phrases**: "Runs this node." "Ejecuta este nodo." · "Goes on when it's
+  done." "Sigue cuando termina." · "Runs on X." "Se ejecuta en el caso "X"." · "Runs when
+  the answer is yes/no." "Se ejecuta si la respuesta es sí/no." · "Leave it empty to use the
+  setting." "Déjalo vacío para usar el valor del nodo." · "A wire into the pin of the same
+  name is used instead." "Si hay un cable en el pin del mismo nombre, se usa ese." · "Needs
+  a wire." "Necesita un cable." · "Optional." "Opcional." · "On or off." "Activado o
+  desactivado." · "A number from 0.1 to 60." "Un número de 0.1 a 60." (numbers as typed,
+  decimal point) · "Pick one: a, b." "Elige uno: a, b." · "<Label>: a number / yes or no /
+  text / a player / an entity (a thing in the map) / a position or direction (X, Y, Z)"
+  "<Etiqueta>: un número / sí o no / texto / un jugador / una entidad (algo en el mapa) /
+  una posición o dirección (X, Y, Z)" · "A name, as the map or the game knows it (letters,
+  digits, _ . -)." "Un nombre, tal como lo conoce el mapa o el juego (letras, dígitos, _ .
+  -)." · "Picked from this mode's own pieces." "Se elige entre las piezas de este modo." ·
+  "Text: letters, digits, spaces and plain punctuation." "Texto: letras, dígitos, espacios
+  y puntuación simple." · examples: "Cuando empieza una ronda, se ejecuta "X"." / "Cuando un
+  jugador spawnea, se lee "X" y se muestra en la consola del servidor." / ""X" muestra en la
+  consola del servidor lo que entrega." / "..., se ejecuta "X" y se muestra su resultado."
+- **Spawn collision choices** (Unreal names stay in parentheses in help): "Crear siempre,
+  ignorar colisiones" · "Probar un lugar cercano, pero crear siempre" · "Probar un lugar
+  cercano, no crear si sigue ocupado" · "No crear si está ocupado" · "Reintentar cada N
+  segundos, hasta M intentos"; If the spot is blocked "Si el lugar está ocupado"; Face the
+  way At entity faces "Mirar hacia donde mira la entidad". Failure reason values (Blocked,
+  Out of entity slots...) and hit zones (head, chest...) stay English (runtime text).
+- **Mode words**: role (traitor, medic) "rol" · perk "el perk" · pickup "pickup" (take it =
+  agarrar) · supply drop "drop de suministros" · spawner "spawner" (wave spawner "spawner de
+  oleadas") · turret "torreta" · interactable "interactuable" · knocked down "derribado",
+  knock down "derribar", bleed out "desangrarse" · mystery box "caja
+  misteriosa" (roll = girar) · loot roll "sortear" · round table "tabla de rondas" · pack
+  (creatures) "manada" · tier "nivel" · modifier "modificador" · handle "handle" · keys
+  (component key=value) "keys" · hitgroup "hitgroup" · shrinking zone "zona que se achica" ·
+  HUD slot "espacio del HUD" · squad "escuadrón", side "bando".
