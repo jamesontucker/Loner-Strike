@@ -234,7 +234,7 @@
     "botsLearned": "Boti iemācījās karti {{map}}.",
     "notSentToServers": "Nav nosūtīts uz serveriem: {{error}}",
     "usesAllCores_zero": "Izmanto visus {{count}} kodolus, ar zemu prioritāti.",
-    "usesAllCores_one": "Izmanto visus {{count}} kodolus, ar zemu prioritāti.",
+    "usesAllCores_one": "Izmanto savu {{count}} kodolu, ar zemu prioritāti.",
     "usesAllCores_other": "Izmanto visus {{count}} kodolus, ar zemu prioritāti.",
     "soFar": "līdz šim {{time}}",
     "bigMapsLikeThisOne_zero": "Lielas kartes kā šī ({{brushes}} braši) var aizņemt 20 minūtes vai vairāk.",

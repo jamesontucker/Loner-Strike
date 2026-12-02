@@ -55,8 +55,8 @@
   "searchNameMapPlace": "Meklēt pēc nosaukuma, kartes vai vietas",
   "searchDemos": "Meklēt demo",
   "server": "Serveris",
-  "show": "Rādīt {{name}}: {{FOLDER}}",
-  "showAlt": "Rādīt: {{FOLDER}}",
+  "show": "Rādīt {{name}} ({{FOLDER}})",
+  "showAlt": "Rādīt ({{FOLDER}})",
   "showMyPathReplay": "Rādīt manu ceļu no {{name}} rīkā „Atkārtojums”",
   "showMyPathReplayAlt": "Rādīt manu ceļu rīkā „Atkārtojums”",
   "size": "Izmērs",
@@ -79,6 +79,6 @@
   "demoCount_zero": "{{count}} demo",
   "demoCount_one": "{{count}} demo",
   "demoCount_other": "{{count}} demo",
-  "theFolder": "mapē",
+  "theFolder": "mape",
   "seconds": "{{n}} s"
 }

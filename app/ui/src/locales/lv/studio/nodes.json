@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Palaist AMX komandu",
       "help": "Palaiž AMX Mod X admina komandu (amx_slay, amx_slap...). amx_rcon, amx_cvar uz parolēm, spraudņu ielāde, bani un adminu labojumi tiek atteikti.",
-      "risk": "Cauri tiek laistas tikai slap, slay, kick, say komandas, karšu maiņa uz īstām kartēm un atļauti iestatījumi. Kopienas režīms ar šo rāda „Palaiž AMX Mod X komandas”.",
+      "risk": "Cauri tiek laistas tikai slap, slay, kick, say komandas, karšu maiņa uz īstām kartēm un atļautie iestatījumi. Kopienas režīms ar šo rāda „Palaiž AMX Mod X komandas”.",
       "example": "Kad sākas raunds, izpildās mezgls „Palaist AMX komandu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {

@@ -96,3 +96,29 @@ modeSettings.json was regenerated from loner_lv.txt (only lv's file changed).
   zero/one/other, so these use "Noun: {{n}}" for now. Plural keys would read better.
 - editor inspectClip.copied / pasted put another key's text into {{what}}, so the participle
   can't agree with it; worked around with "Nokopēts: {{what}}".
+
+## Delta review (480 keys added or reworded after the main round)
+
+Inputs: A (10 findings) and B (10); 5 keys overlapped. **Applied: 14 of 15 unique keys**,
+rejected 1.
+
+- compilePanel.usesAllCores_one: neither as written (A's „visus kodolus ({{count}})” is plural for 1,
+  B's „visu 1 kodolu” reads oddly); now „Izmanto savu {{count}} kodolu”, right for 1, 21, 31.
+- JB_SIMON_START „dariet” (both); JB_RULES_2 B's „Šaut uz vietas, ja ieslodzītais:”; JB_SPECIAL_LATE
+  B's „var sākt tikai pirms kameru atvēršanas”; JB_HIDE_SEEK, JB_TOSS_WIN (both); JB_RR_TURN „gaili”,
+  JB_RACE_GO „AIZIET!”, node amx_command.risk „atļautie” (A); JB_DUEL_HE „Tautas bumba (HE)”,
+  JB_REACT_CROUCH, studio juggernaut blurb without „pats” (B).
+- demos: A's „Rādīt {{name}} {{FOLDER}}” would read „Rādīt … Finder” on a Mac, so show / showAlt
+  are „Rādīt {{name}} ({{FOLDER}})” / „Rādīt ({{FOLDER}})” with theFolder „mape”.
+- Rejected: B editor flatHandles.size „velc”: shortcut hints in the editor use the infinitive
+  („{{key}}+vilkt malas vai virsmas vidu, lai to sadalītu”, „Alt+vilkt – riņķot”); kept consistent.
+- Cross-language: risk.question / trust.settingsRisky.note and community modeMoreOwnGame →
+  „ietekmē ne tikai savu spēli” (was a calque). kits.marks is „Marķieris” already.
+
+Patterns swept: `_one` forms equal to `_other` (only usesAllCores was wrong; the rest are
+„Label: {{count}}” forms), singular/plural mix in JB lines (only SIMON_START; JB_WARN and zone
+lines speak to one player), verbless „Kas pēdējais” (none left), „vien.” (none left), user-aimed
+„pats” (none left; the rest refer to the machine or router), dodgeball glossary row updated.
+
+Code issue seen: Demos.tsx computes FOLDER with tx() at module load, so the folder word doesn't
+follow a language change until reload.

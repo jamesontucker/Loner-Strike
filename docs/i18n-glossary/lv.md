@@ -454,7 +454,7 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | Jailbreak round 3: kill on sight / out / warning | šaut uz vietas / izstājas / brīdinājums | |
 | Simon Says / red light, green light / last to react / hide and seek | Saimons saka / sarkanā gaisma, zaļā gaisma / pēdējais izstājas / paslēpes | commands: notupies, piecelies, lec |
 | warday / hide and seek day / special day | warday (kept) / paslēpju diena / īpašā diena | |
-| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | šāviens pret šāvienu / pistoles mešana / bez tēmekļa / bumbas (HE) / krievu rulete / skrējiens | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | šāviens pret šāvienu / pistoles mešana / bez tēmekļa / tautas bumba (HE) / krievu rulete / skrējiens | |
 | armory / control room / vent / restricted area (Jailbreak) | arsenāls / vadības telpa / ventilācija / aizliegta zona | |
 | race: lap / checkpoint / place | aplis / kontrolpunkts / vieta (RC_PLACE "%d.") |
 | scrim: ready / half-time / LIVE, gl hf | gatavs / puslaiks / stay |
@@ -631,3 +631,13 @@ Two validators read every string; these are the rules their fixes settled (detai
   atjaunot / atgriež parasto stāvokli; setting names from `limits.*` are quoted in Latvian.
 - Kept on purpose: machine = mašīna (one reviewer proposed "dators/serveris"; the glossary
   already settled it), "trase" (bot trace), "atlikt atpakaļ".
+
+## Delta review (2026-12)
+
+- "does more than its own game" (community risk badges): „ietekmē ne tikai savu spēli”.
+- Jailbreak: pull the trigger „nospiež gaili”; race start „AIZIET!”; hide-and-seek call „Kas nav
+  paslēpies, tas vainīgs”; dodgeball „tautas bumba (HE)” (bumba alone is the C4). Openers to all
+  prisoners use the plural throughout one line (dariet … palieciet); the short commands stay
+  singular (notupies, piecelies, lec) and always keep the verb („Kas notupjas pēdējais, izstājas”).
+- `_one` (1, 21, 31…) never says „visus {{count}} …”: „Izmanto savu {{count}} kodolu”.
+- Demos "Show in Finder / the folder": „Rādīt {{name}} ({{FOLDER}})”, FOLDER = „mape” or Finder.

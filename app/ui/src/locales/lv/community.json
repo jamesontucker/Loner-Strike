@@ -457,7 +457,7 @@
   "titleCanStayEmpty": "(nosaukums var palikt tukšs), tad nospied + un saglabā. Tā Kopiena to atrod.",
   "waveSpawnersTypes": "viļņu spawnera tipi",
   "creaturesGoGameKept": "Šīs radības nonāk tavā spēlē kopā ar to, atsevišķi no taviem tipiem.",
-  "modeMoreOwnGame": "Šis režīms dara vairāk nekā tikai savu spēli. Pirms instalēšanas tev pajautās.",
+  "modeMoreOwnGame": "Šis režīms ietekmē ne tikai savu spēli. Pirms instalēšanas tev pajautās.",
   "thoseModes": "šos režīmus",
   "tickMakersPermissionFirst": "Vispirms atzīmē, ka tev ir autora atļauja.",
   "tryMapModePrefab": "Izmēģini karti, režīmu vai prefabu no cilnes „Pārlūkot”, un tas parādīsies šeit un savā ierastajā vietā ar Kopienas birku.",
@@ -663,7 +663,7 @@
       "pluginCalls": "izsauc citus spraudņus",
       "kicksPlayers": "var izmest spēlētājus"
     },
-    "question": "Šis režīms dara vairāk nekā tikai savu spēli: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?",
+    "question": "Šis režīms ietekmē ne tikai savu spēli: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?",
     "questionDiffers": "Šis režīms dara vairāk, nekā saka tā ieraksts sarakstā: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?"
   },
   "trust": {
@@ -685,7 +685,7 @@
     },
     "settingsRisky": {
       "label": "Tikai iestatījumi",
-      "note": "Game Mode Studio režīms: tam nav savu spraudņu, bet tas dara vairāk nekā tikai savu spēli (skati nozīmītes)."
+      "note": "Game Mode Studio režīms: tam nav savu spraudņu, bet tas ietekmē ne tikai savu spēli (skati nozīmītes)."
     },
     "plugins": {
       "label": "Spraudņi",
