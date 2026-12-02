@@ -1755,9 +1755,6 @@
     "pasteTransform": "Paste Transform",
     "copyAnEntitysPropertiesFirst": "Copy an entity's properties first (right-click in the Inspector, or Edit > Copy properties).",
     "noneOfThoseKeysGo": "None of those keys go on {{classes}}.",
-    "theTransform": "the Transform",
-    "copied": "Copied {{what}}.",
-    "pasted": "Pasted {{what}}.",
     "copiedProps_one": "Copied {{count}} property of {{classname}}.",
     "copiedProps_other": "Copied {{count}} properties of {{classname}}.",
     "pastedProps_one": "Pasted properties onto {{count}} entity.",
@@ -1766,7 +1763,21 @@
     "onlyPointEntitiesTake": "Only point entities take a pasted {{part}}.",
     "pastedIntoOnEntities_one": "Pasted into {{key}} on {{count}} entity.",
     "pastedIntoOnEntities_other": "Pasted into {{key}} on {{count}} entities.",
-    "intoKey": "Pasted into {{key}}."
+    "intoKey": "Pasted into {{key}}.",
+    "copiedPart": {
+      "location": "Copied the location.",
+      "rotation": "Copied the rotation.",
+      "size": "Copied the size.",
+      "scale": "Copied the scale.",
+      "transform": "Copied the Transform."
+    },
+    "pastedPart": {
+      "location": "Pasted the location.",
+      "rotation": "Pasted the rotation.",
+      "size": "Pasted the size.",
+      "scale": "Pasted the scale.",
+      "transform": "Pasted the Transform."
+    }
   },
   "panels": {
     "editingTools": "Editing tools",

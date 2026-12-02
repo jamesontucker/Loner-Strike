@@ -1861,9 +1861,6 @@
     "pasteTransform": "Вставить трансформацию",
     "copyAnEntitysPropertiesFirst": "Сначала скопируй свойства энтити (правый клик в инспекторе или Правка > Копировать свойства).",
     "noneOfThoseKeysGo": "Ни один из этих ключей не подходит для {{classes}}.",
-    "theTransform": "трансформация",
-    "copied": "Скопировано: {{what}}.",
-    "pasted": "Вставлено: {{what}}.",
     "copiedProps_one": "Скопировано свойств {{classname}}: {{count}}.",
     "copiedProps_few": "Скопировано свойств {{classname}}: {{count}}.",
     "copiedProps_many": "Скопировано свойств {{classname}}: {{count}}.",
@@ -1878,7 +1875,21 @@
     "pastedIntoOnEntities_few": "Вставлено в {{key}} у {{count}} энтити.",
     "pastedIntoOnEntities_many": "Вставлено в {{key}} у {{count}} энтити.",
     "pastedIntoOnEntities_other": "Вставлено в {{key}} у энтити: {{count}}.",
-    "intoKey": "Вставлено в {{key}}."
+    "intoKey": "Вставлено в {{key}}.",
+    "copiedPart": {
+      "location": "Положение скопировано.",
+      "rotation": "Поворот скопирован.",
+      "size": "Размер скопирован.",
+      "scale": "Масштаб скопирован.",
+      "transform": "Трансформация скопирована."
+    },
+    "pastedPart": {
+      "location": "Положение вставлено.",
+      "rotation": "Поворот вставлен.",
+      "size": "Размер вставлен.",
+      "scale": "Масштаб вставлен.",
+      "transform": "Трансформация вставлена."
+    }
   },
   "panels": {
     "editingTools": "Инструменты правки",

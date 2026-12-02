@@ -1861,9 +1861,6 @@
     "pasteTransform": "Wklej transformację",
     "copyAnEntitysPropertiesFirst": "Najpierw skopiuj właściwości encji (prawy przycisk w Inspektorze albo Edycja > Kopiuj właściwości).",
     "noneOfThoseKeysGo": "Żaden z tych kluczy nie pasuje do {{classes}}.",
-    "theTransform": "transformacja",
-    "copied": "Skopiowano: {{what}}.",
-    "pasted": "Wklejono: {{what}}.",
     "copiedProps_one": "Skopiowano {{count}} właściwość {{classname}}.",
     "copiedProps_few": "Skopiowano {{count}} właściwości {{classname}}.",
     "copiedProps_many": "Skopiowano {{count}} właściwości {{classname}}.",
@@ -1878,7 +1875,21 @@
     "pastedIntoOnEntities_few": "Wklejono do {{key}} w {{count}} encjach.",
     "pastedIntoOnEntities_many": "Wklejono do {{key}} w {{count}} encjach.",
     "pastedIntoOnEntities_other": "Wklejono do {{key}} (encje: {{count}}).",
-    "intoKey": "Wklejono do {{key}}."
+    "intoKey": "Wklejono do {{key}}.",
+    "copiedPart": {
+      "location": "Skopiowano położenie.",
+      "rotation": "Skopiowano obrót.",
+      "size": "Skopiowano rozmiar.",
+      "scale": "Skopiowano skalę.",
+      "transform": "Skopiowano transformację."
+    },
+    "pastedPart": {
+      "location": "Wklejono położenie.",
+      "rotation": "Wklejono obrót.",
+      "size": "Wklejono rozmiar.",
+      "scale": "Wklejono skalę.",
+      "transform": "Wklejono transformację."
+    }
   },
   "panels": {
     "editingTools": "Narzędzia edycji",

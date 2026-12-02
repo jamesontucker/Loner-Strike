@@ -1808,9 +1808,6 @@
     "pasteTransform": "Ielīmēt transformāciju",
     "copyAnEntitysPropertiesFirst": "Vispirms nokopē entītijas īpašības (labais klikšķis panelī „Īpašības” vai „Rediģēt” > „Kopēt īpašības”).",
     "noneOfThoseKeysGo": "Neviena no šīm atslēgām neder: {{classes}}.",
-    "theTransform": "transformācija",
-    "copied": "Nokopēts: {{what}}.",
-    "pasted": "Ielīmēts: {{what}}.",
     "copiedProps_zero": "Nokopētas {{count}} {{classname}} īpašības.",
     "copiedProps_one": "Nokopēta {{count}} {{classname}} īpašība.",
     "copiedProps_other": "Nokopētas {{count}} {{classname}} īpašības.",
@@ -1822,7 +1819,21 @@
     "pastedIntoOnEntities_zero": "Ielīmēts atslēgā {{key}} {{count}} entītijās.",
     "pastedIntoOnEntities_one": "Ielīmēts atslēgā {{key}} {{count}} entītijā.",
     "pastedIntoOnEntities_other": "Ielīmēts atslēgā {{key}} {{count}} entītijās.",
-    "intoKey": "Ielīmēts atslēgā {{key}}."
+    "intoKey": "Ielīmēts atslēgā {{key}}.",
+    "copiedPart": {
+      "location": "Atrašanās vieta nokopēta.",
+      "rotation": "Rotācija nokopēta.",
+      "size": "Izmērs nokopēts.",
+      "scale": "Mērogs nokopēts.",
+      "transform": "Transformācija nokopēta."
+    },
+    "pastedPart": {
+      "location": "Atrašanās vieta ielīmēta.",
+      "rotation": "Rotācija ielīmēta.",
+      "size": "Izmērs ielīmēts.",
+      "scale": "Mērogs ielīmēts.",
+      "transform": "Transformācija ielīmēta."
+    }
   },
   "panels": {
     "editingTools": "Rediģēšanas rīki",

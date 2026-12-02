@@ -1702,15 +1702,26 @@
     "pasteTransform": "Dönüşümü yapıştır",
     "copyAnEntitysPropertiesFirst": "Önce bir entity'nin özelliklerini kopyala (Inspector'da sağ tık ya da Düzen > Özellikleri kopyala).",
     "noneOfThoseKeysGo": "Bu key'lerin hiçbiri şunlara uymuyor: {{classes}}.",
-    "theTransform": "Dönüşüm",
-    "copied": "Kopyalandı: {{what}}.",
-    "pasted": "Yapıştırıldı: {{what}}.",
     "copiedProps_other": "{{classname}} entity'sinin {{count}} özelliği kopyalandı.",
     "pastedProps_other": "Özellikler {{count}} entity'ye yapıştırıldı.",
     "skipped": "Atlandı (o sınıfın key'leri değil): {{keys}}.",
     "onlyPointEntitiesTake": "Yapıştırılan {{part}} sadece point entity'lere uygulanır.",
     "pastedIntoOnEntities_other": "{{count}} entity'de {{key}} içine yapıştırıldı.",
-    "intoKey": "{{key}} içine yapıştırıldı."
+    "intoKey": "{{key}} içine yapıştırıldı.",
+    "copiedPart": {
+      "location": "Konum kopyalandı.",
+      "rotation": "Dönüş kopyalandı.",
+      "size": "Boyut kopyalandı.",
+      "scale": "Ölçek kopyalandı.",
+      "transform": "Dönüşüm kopyalandı."
+    },
+    "pastedPart": {
+      "location": "Konum yapıştırıldı.",
+      "rotation": "Dönüş yapıştırıldı.",
+      "size": "Boyut yapıştırıldı.",
+      "scale": "Ölçek yapıştırıldı.",
+      "transform": "Dönüşüm yapıştırıldı."
+    }
   },
   "panels": {
     "editingTools": "Düzenleme araçları",

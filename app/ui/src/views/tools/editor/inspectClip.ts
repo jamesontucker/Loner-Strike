@@ -81,7 +81,7 @@ export function copyTransform(row?: XfRow) {
   if (!row || row === "scale") c.scale = t.scale;
   const text = [c.location && `Location ${v3(c.location)}`, c.rotation && `Rotation ${v3(c.rotation)}`, c.size && `Size ${v3(c.size)}`, c.scale !== undefined && `Scale ${num(c.scale)}`].filter(Boolean).join("\n");
   put(c, text);
-  S().notify(tr("editor:inspectClip.copied", { what: row ? rowWord(row) : tr("editor:inspectClip.theTransform") }));
+  S().notify(tr(`editor:inspectClip.copiedPart.${row ?? "transform"}`));
 }
 
 export const rowWord = (r: XfRow) => tr(`editor:inspectParts.${r}`);
@@ -132,7 +132,7 @@ export async function pasteTransform(row?: XfRow) {
       if (!r.error) did++;
     }
   }
-  s.notify(did ? tr("editor:inspectClip.pasted", { what: row ? rowWord(row) : tr("editor:inspectClip.theTransform") }) : row === "rotation" || row === "scale" ? tr("editor:inspectClip.onlyPointEntitiesTake", { part: rowWord(row) }) : tr("editor:inspectClip.nothingToChange"));
+  s.notify(did ? tr(`editor:inspectClip.pastedPart.${row ?? "transform"}`) : row === "rotation" || row === "scale" ? tr("editor:inspectClip.onlyPointEntitiesTake", { part: rowWord(row) }) : tr("editor:inspectClip.nothingToChange"));
 }
 
 export function copyValue(key: string, value: string) {

@@ -1808,9 +1808,6 @@
     "pasteTransform": "Colar transformação",
     "copyAnEntitysPropertiesFirst": "Copie as propriedades de uma entidade primeiro (botão direito no Inspetor, ou Editar > Copiar propriedades).",
     "noneOfThoseKeysGo": "Nenhuma dessas keys serve em {{classes}}.",
-    "theTransform": "transformação",
-    "copied": "Copiado: {{what}}.",
-    "pasted": "Colado: {{what}}.",
     "copiedProps_one": "{{count}} propriedade de {{classname}} copiada.",
     "copiedProps_many": "{{count}} propriedades de {{classname}} copiadas.",
     "copiedProps_other": "{{count}} propriedades de {{classname}} copiadas.",
@@ -1822,7 +1819,21 @@
     "pastedIntoOnEntities_one": "Colado em {{key}} em {{count}} entidade.",
     "pastedIntoOnEntities_many": "Colado em {{key}} em {{count}} entidades.",
     "pastedIntoOnEntities_other": "Colado em {{key}} em {{count}} entidades.",
-    "intoKey": "Colado em {{key}}."
+    "intoKey": "Colado em {{key}}.",
+    "copiedPart": {
+      "location": "Posição copiada.",
+      "rotation": "Rotação copiada.",
+      "size": "Tamanho copiado.",
+      "scale": "Escala copiada.",
+      "transform": "Transformação copiada."
+    },
+    "pastedPart": {
+      "location": "Posição colada.",
+      "rotation": "Rotação colada.",
+      "size": "Tamanho colado.",
+      "scale": "Escala colada.",
+      "transform": "Transformação colada."
+    }
   },
   "panels": {
     "editingTools": "Ferramentas de edição",

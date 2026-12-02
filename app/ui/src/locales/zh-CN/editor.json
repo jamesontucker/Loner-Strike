@@ -1702,15 +1702,26 @@
     "pasteTransform": "粘贴变换",
     "copyAnEntitysPropertiesFirst": "请先复制一个实体的属性（在检查器中右键，或用“编辑 > 复制属性”）。",
     "noneOfThoseKeysGo": "这些键都不适用于 {{classes}}。",
-    "theTransform": "变换",
-    "copied": "已复制{{what}}。",
-    "pasted": "已粘贴{{what}}。",
     "copiedProps_other": "已复制 {{classname}} 的 {{count}} 个属性。",
     "pastedProps_other": "已把属性粘贴到 {{count}} 个实体。",
     "skipped": "已跳过（不是该类的键）：{{keys}}。",
     "onlyPointEntitiesTake": "只有点实体可以粘贴{{part}}。",
     "pastedIntoOnEntities_other": "已粘贴到 {{count}} 个实体的 {{key}}。",
-    "intoKey": "已粘贴到 {{key}}。"
+    "intoKey": "已粘贴到 {{key}}。",
+    "copiedPart": {
+      "location": "已复制位置。",
+      "rotation": "已复制旋转。",
+      "size": "已复制尺寸。",
+      "scale": "已复制缩放。",
+      "transform": "已复制变换。"
+    },
+    "pastedPart": {
+      "location": "已粘贴位置。",
+      "rotation": "已粘贴旋转。",
+      "size": "已粘贴尺寸。",
+      "scale": "已粘贴缩放。",
+      "transform": "已粘贴变换。"
+    }
   },
   "panels": {
     "editingTools": "编辑工具",

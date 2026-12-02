@@ -1808,9 +1808,6 @@
     "pasteTransform": "Pegar transformación",
     "copyAnEntitysPropertiesFirst": "Primero copia las propiedades de una entidad (clic derecho en el Inspector, o Editar > Copiar propiedades).",
     "noneOfThoseKeysGo": "Ninguna de esas claves corresponde a {{classes}}.",
-    "theTransform": "la transformación",
-    "copied": "Se copió {{what}}.",
-    "pasted": "Se pegó {{what}}.",
     "copiedProps_one": "Se copió {{count}} propiedad de {{classname}}.",
     "copiedProps_many": "Se copiaron {{count}} propiedades de {{classname}}.",
     "copiedProps_other": "Se copiaron {{count}} propiedades de {{classname}}.",
@@ -1822,7 +1819,21 @@
     "pastedIntoOnEntities_one": "Se pegó en {{key}} en {{count}} entidad.",
     "pastedIntoOnEntities_many": "Se pegó en {{key}} en {{count}} entidades.",
     "pastedIntoOnEntities_other": "Se pegó en {{key}} en {{count}} entidades.",
-    "intoKey": "Se pegó en {{key}}."
+    "intoKey": "Se pegó en {{key}}.",
+    "copiedPart": {
+      "location": "Se copió la posición.",
+      "rotation": "Se copió la rotación.",
+      "size": "Se copió el tamaño.",
+      "scale": "Se copió la escala.",
+      "transform": "Se copió la transformación."
+    },
+    "pastedPart": {
+      "location": "Se pegó la posición.",
+      "rotation": "Se pegó la rotación.",
+      "size": "Se pegó el tamaño.",
+      "scale": "Se pegó la escala.",
+      "transform": "Se pegó la transformación."
+    }
   },
   "panels": {
     "editingTools": "Herramientas de edición",

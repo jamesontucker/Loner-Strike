@@ -1755,9 +1755,6 @@
     "pasteTransform": "Transform einfügen",
     "copyAnEntitysPropertiesFirst": "Kopiere zuerst die Eigenschaften eines Entitys (Rechtsklick im Inspektor oder Bearbeiten > Eigenschaften kopieren).",
     "noneOfThoseKeysGo": "Keiner dieser Keys passt zu {{classes}}.",
-    "theTransform": "das Transform",
-    "copied": "{{what}} kopiert.",
-    "pasted": "{{what}} eingefügt.",
     "copiedProps_one": "{{count}} Eigenschaft von {{classname}} kopiert.",
     "copiedProps_other": "{{count}} Eigenschaften von {{classname}} kopiert.",
     "pastedProps_one": "Eigenschaften in {{count}} Entity eingefügt.",
@@ -1766,7 +1763,21 @@
     "onlyPointEntitiesTake": "Nur bei Point-Entities lässt sich {{part}} einfügen.",
     "pastedIntoOnEntities_one": "In {{key}} bei {{count}} Entity eingefügt.",
     "pastedIntoOnEntities_other": "In {{key}} bei {{count}} Entities eingefügt.",
-    "intoKey": "In {{key}} eingefügt."
+    "intoKey": "In {{key}} eingefügt.",
+    "copiedPart": {
+      "location": "Position kopiert.",
+      "rotation": "Drehung kopiert.",
+      "size": "Größe kopiert.",
+      "scale": "Skalierung kopiert.",
+      "transform": "Transform kopiert."
+    },
+    "pastedPart": {
+      "location": "Position eingefügt.",
+      "rotation": "Drehung eingefügt.",
+      "size": "Größe eingefügt.",
+      "scale": "Skalierung eingefügt.",
+      "transform": "Transform eingefügt."
+    }
   },
   "panels": {
     "editingTools": "Bearbeitungs-Tools",
