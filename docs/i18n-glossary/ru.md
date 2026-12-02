@@ -203,3 +203,41 @@ These come from `GMS_*` in `loner_en.txt` and are quoted in `rules`, `match`, `m
 defaults), «Полная установка» (Run full setup), «Починить» (Repair), «Копировать диагностику».
 Game's own menu (Russian CS 1.6): «Новая игра», «Найти серверы», tab «Локальная сеть» (LAN).
 Phones: iOS «Поделиться» → «На экран «Домой»»; Android «Добавить на главный экран».
+
+## Servers, sharing and moderation (servers, serverExtras, sharing, moderation, admins, webStatus, hltv, mapCopy, serverBrowser, hostingGuide)
+
+| English | Russian | Note |
+|---|---|---|
+| Shared control | Общее управление | feature and tab name; «общее управление» inside sentences |
+| helper | помощник | |
+| invite | приглашение | |
+| Shared with you / shared server | Доступные тебе / чужой сервер | «Добавить чужой сервер» |
+| Who can join (tab) | Кто может зайти | |
+| This network / Anyone with the address / Listed on Steam | Эта сеть / Все, у кого есть адрес / В списке Steam | |
+| On the Loner-Strike server list | В списке серверов Loner-Strike | |
+| Overview / Health (tabs) | Обзор / Состояние | |
+| Website, downloads & Discord | Сайт, загрузки и Discord | |
+| Spectators & demos | Зрители и демки | |
+| Fast downloads | Быстрые загрузки | FastDL |
+| join password / console password | пароль для входа / пароль консоли (RCON) | |
+| Join (a server) | Зайти | |
+| Wipe and rebuild / Reinstall | Стереть и пересобрать / Переустановить | |
+| bot brain | мозг ботов | |
+| Valve's server files | серверные файлы Valve | |
+| start options | параметры запуска | «Доп. параметры запуска» |
+| tick rate | тикрейт | |
+| crash | падение, упал | «Остановлен (упал)» |
+| the service (web status) | служба | |
+| webhook / live status message | вебхук / живой статус | |
+| What people changed (activity log) | Что меняли люди / журнал действий | log lines impersonal passive («Сервер запущен», «Карта сменена на») to avoid gendered past tense |
+| claim a server | зарегистрировать сервер / регистрация | |
+| supporter | поддержавший (проект) | «VIP поддержавших» |
+| chat log | лог чата | |
+| swear filter / Star it out | фильтр мата / Звёздочками | |
+| mute / gag | мут, замутить / гаг, гагать | |
+| spawn gear / defuse kit | снаряжение при возрождении / набор сапёра | |
+| reserved slot | резервный слот | |
+| grappling hook / double jump | крюк-кошка / двойной прыжок | noclip, god mode kept |
+| Back up servers | Бэкап серверов | |
+| Find servers tabs | Интернет / Избранное / История | |
+| HLTV delay / spectator | задержка / зритель | |

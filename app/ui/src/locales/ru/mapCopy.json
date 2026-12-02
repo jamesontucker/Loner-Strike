@@ -1,0 +1,79 @@
+{
+  "post": {
+    "couldntReachTheApp": "Не удалось связаться с приложением."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Потеряли связь с копированием. Проверь карты сервера, чтобы увидеть, что дошло.",
+    "copied": "Скопировано.",
+    "couldntCopyThoseMaps": "Не удалось скопировать эти карты.",
+    "stopping": "Остановка…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Копирование карт…",
+    "stop": "Остановить",
+    "mapsAlreadyCopiedStayOn": "Уже скопированные карты останутся на сервере."
+  },
+  "copyToServers": {
+    "copyToAServer": "Скопировать {{map}} на сервер",
+    "theMapGoesWithWhat": "Карта копируется со всем, что ей нужно (текстуры, небо, модели, звуки, nav-файл для ботов). Файлы, которые уже есть на сервере, остаются как есть.",
+    "lookingAtYourServers": "Смотрим твои серверы…",
+    "youHaveNoServersThat": "У тебя пока нет настроенных серверов.",
+    "servers": "Серверы",
+    "hasIt": "Уже есть",
+    "notInYourGame": "Нет в твоей игре",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} — карта из Condition Zero. Обычно она работает и на CS 1.6, но проверь, что загружается.",
+    "copy": "Копировать",
+    "close": "Закрыть",
+    "copyToServers_one": "Скопировать на {{count}} сервер",
+    "copyToServers_few": "Скопировать на {{count}} сервера",
+    "copyToServers_many": "Скопировать на {{count}} серверов",
+    "copyToServers_other": "Скопировать на {{count}} сервера"
+  },
+  "copyFromGame": {
+    "copyingMapsTo": "Копирование карт на {{name}}…",
+    "copyMapsFromYourGame": "Скопировать карты из твоей игры",
+    "mapsInYourGameThat": "Карты из твоей игры, которых ещё нет на {{name}}. Каждая копируется со всем, что ей нужно; файлы, которые уже есть на сервере, остаются как есть.",
+    "lookingAtYourMaps": "Смотрим твои карты…",
+    "hasEveryMapYourGame": "На {{name}} уже есть все карты из твоей игры.",
+    "searchYourMaps": "Поиск по твоим картам",
+    "searchMaps": "Поиск карт",
+    "mapType": "Тип карты",
+    "selectAll": "Выбрать все",
+    "clear": "Сбросить",
+    "noMapsPickedYet": "Карты не выбраны",
+    "yourMaps": "Твои карты",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "Подходящих карт нет.",
+    "conditionZeroMapsUsuallyWork": "Карты Condition Zero обычно работают и на CS 1.6, но проверь, что они загружаются.",
+    "copy": "Копировать",
+    "copying": "Копирование…",
+    "close": "Закрыть",
+    "pickedSize_one": "{{count}} карта, {{size}}",
+    "pickedSize_few": "{{count}} карты, {{size}}",
+    "pickedSize_many": "{{count}} карт, {{size}}",
+    "pickedSize_other": "{{count}} карты, {{size}}",
+    "copyMaps_one": "Скопировать {{count}} карту",
+    "copyMaps_few": "Скопировать {{count}} карты",
+    "copyMaps_many": "Скопировать {{count}} карт",
+    "copyMaps_other": "Скопировать {{count}} карты"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Игроки качают каждую карту, когда она впервые запускается. Большие коллекции качаются медленно, если на сервере нет быстрых загрузок («Ротация и прочее», «Быстрые загрузки»)."
+  },
+  "cats": {
+    "recentlyPlayed": "Недавние",
+    "bombDefusal": "Бомба",
+    "hostageRescue": "Заложники",
+    "arenaFun": "Арены и фан",
+    "all": "Все",
+    "favorites": "Избранное",
+    "objectives": "С заданием",
+    "surf": "Surf",
+    "other": "Другие"
+  },
+  "busy": {
+    "copyingMap": "Копирование {{map}}…"
+  }
+}
