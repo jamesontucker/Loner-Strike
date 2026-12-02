@@ -1,0 +1,207 @@
+# Polish (pl) glossary
+
+AMX Mod X code: `pl`. Readers: Polish CS 1.6 / CZ players (kafejki, old pubs and clan servers,
+AMXX hosts). Write what they say in game and on forums (CS-Polska style), not textbook Polish:
+lots of English loanwords, Polish grammar on top (boty, mapy, kampić, zbanować).
+
+## Tone and typography
+
+- Address the user as **ty** (informal, 2nd person singular), never Pan/Pani or Państwo.
+- Avoid gendered past tense for the user ("zapisałeś/zapisałaś"): use impersonal forms
+  (Zapisano, Nie udało się zapisać, Gotowe) or the present/future (Zapiszesz to w…).
+- Buttons and menu items: imperative singular (Zapisz, Anuluj, Graj, Usuń, Zainstaluj).
+  Busy labels: noun + "…" (Zapisywanie…, Wczytywanie…, Instalowanie…). Where code adds "…" itself
+  (match `busy.*`), don't.
+- Quotes: „…” (inner ‚…’). Decimal comma (1,5 GB). Space before units (5 min, 12 MB).
+  `common:listSep` ", ", `listLastSep` " i ", `sentenceSep` ". ".
+- Sentence case for labels and headings (only the first word capitalized), as Polish UIs do.
+- Plurals (CLDR): `_one` 1 (1 bot), `_few` 2-4, 22-24… (2 boty), `_many` 0, 5-21, 25-31…
+  (5 botów), `_other` fractions (1,5 bota, genitive singular). Always write all four.
+- Ordinals: `_ordinal_other` only, "co {{count}}. falę" style (number + dot).
+- Names stay as they are: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver,
+  AMX Mod X, ReGameDLL, GameBanana, Discord, map names, console commands, cvars, file names.
+- Key names: Polish keyboards print the English labels (Ctrl, Shift, Alt, Delete, Enter, Esc,
+  Tab); write "Spacja" for Space and "Strzałka w górę" etc. for arrows; mouse: "Lewy przycisk myszy".
+- In game: ą ć ę ł ń ó ś ź ż are 2 bytes in UTF-8; chat lines stop at ~190 bytes (~150 letters).
+
+## CS gameplay
+
+| English | Polski | Notes |
+|---|---|---|
+| round | runda | "rundy", "5 rund" |
+| match | mecz | Match mode = tryb meczowy / Mecz (5v5) |
+| map | mapa | map names untranslated |
+| mode / game mode | tryb / tryb gry | |
+| bot | bot | boty, botów; "bot" never "komputer" |
+| bot style | styl botów | |
+| difficulty | poziom trudności | Easy Łatwy, Normal Normalny, Hard Trudny, Expert Ekspert |
+| Terrorists / T | Terroryści / TT | short T/TT as players write it; app keeps T |
+| Counter-Terrorists / CT | Antyterroryści / CT | |
+| team | drużyna | side T/CT = strona |
+| side | strona | "wybór strony" |
+| bomb | bomba / paka | "paka" in casual lines, "bomba" in settings |
+| plant | podłożyć (pakę) | |
+| defuse | rozbroić | "defuse" kept in casual chat |
+| bomb site | bombsite / plant | "plant A", "bombsite B" |
+| hostage | zakładnik | |
+| frag / kill | frag / zabójstwo | frag in scores, zabójstwo in sentences; "zabić" verb |
+| death | śmierć | deaths = zgony |
+| headshot | headshot / HS | "strzał w głowę" only in explanations |
+| spawn / respawn | spawn / respawn | odrodzenie in plain sentences; spawn protection = ochrona na spawnie |
+| buy / buy time | kupowanie / czas zakupów | buy menu = menu zakupów |
+| money | kasa / pieniądze | kasa in casual, pieniądze in settings; $16,000 kept |
+| freeze time | freezetime | "czas zamrożenia" in tooltips |
+| round time / time limit | czas rundy / limit czasu | |
+| friendly fire | friendly fire (FF) | players say FF |
+| knife | nóż / kosa | knife round = runda nożowa; Knife arena = Arena noży |
+| AWP | AWP / awka | AWP in lists |
+| Scout | Scout / scout | Scoutz & Knivez kept |
+| Deagle / Desert Eagle | Deagle | game shows Desert Eagle |
+| HE grenade / flashbang / smoke | HE / flash / smoke | granat HE, granat oślepiający, granat dymny in lists |
+| Kevlar | kamizelka (Kevlar) | Kevlar + helmet = kamizelka + hełm |
+| primary weapons | bronie główne | |
+| bunnyhop / bhop | bhop / bunny hop | "skacze bhopem" |
+| camp | kampić / kampa | camper = kamper |
+| rush | rush / rushować | "rush b" kept |
+| eco | eco | eco round = runda eco |
+| clutch | clutch | |
+| spray (logo) | spray | spraying bullets = spray / sprayować |
+| warmup | rozgrzewka | |
+| half-time / overtime | połowa (zmiana stron) / dogrywka | |
+| ready | gotowy | `/ready` kept |
+| pause / tactical pause | pauza / pauza taktyczna | |
+| scrim | scrim / sparing | |
+| draw | remis | |
+| scoreboard | tabela wyników | |
+| spectate / spectators | obserwuj / widzowie (spec) | |
+| ping | ping | |
+| AFK | AFK | |
+| lobby | lobby | the players on a server |
+| regular (player) | stały bywalec | |
+| teabagging | teabagging | |
+| tilt | tilt / tiltuje | |
+| hacker / cheater | cziter / hakier | aimbot, wallhack (WH), spinbot, triggerbot kept; closet = ukryty, rage = rage |
+| God mode | God mode (nieśmiertelność) | |
+| noclip | noclip | |
+| callouts | callouty | |
+| rock the vote / rtv | głosowanie na mapę (rtv) | rtm = głosowanie na tryb |
+| nominate | nominuj | |
+| map vote | głosowanie na mapę | |
+| next map | następna mapa | |
+| map restart | restart mapy | |
+| zombie modes | tryby zombie | Zombie Plague kept |
+| demo | demo | |
+
+## The app
+
+| English | Polski | Notes |
+|---|---|---|
+| Play (page / button) | Graj | |
+| Rules (page) | Zasady | match settings |
+| Fun / Fun & effects | Zabawa / Zabawa i efekty | |
+| Add-ons | Dodatki | |
+| Mods (page) / mod | Mody / mod | |
+| plugin (AMXX) | plugin | pluginy |
+| Get more | Pobierz więcej | |
+| Community | Społeczność | |
+| Moderation | Moderacja | |
+| Players | Gracze | |
+| Admins | Admini | |
+| Servers / server | Serwery / serwer | |
+| dedicated server | serwer dedykowany | |
+| host / hosting | hostować / hostowanie | "gra, którą hostujesz" |
+| machine (rented Linux) | maszyna | |
+| setup / set it up | instalacja / skonfiguruj | Run full setup = Uruchom pełną instalację |
+| Repair | Napraw | |
+| settings | ustawienia | |
+| preset | preset | presety |
+| rotation | rotacja | Rotation & extras = Rotacja i dodatki |
+| Tools | Narzędzia | |
+| editor / map editor | edytor / edytor map | |
+| Game Mode Studio / Studio | Game Mode Studio / Studio | name kept |
+| Game Mode Menu | Menu trybów | F3 |
+| Quick bar | Szybki pasek | |
+| nav (file) | plik nav (.nav) | |
+| learn a map | nauczyć boty mapy | button: Naucz boty tej mapy |
+| waypoint | waypoint | |
+| sprite | sprite | |
+| skin / player model | skin / model gracza | |
+| texture pack | paczka tekstur | |
+| sound pack | paczka dźwięków | |
+| pack (maps) | paczka | |
+| round-end music | muzyka na koniec rundy | |
+| track | utwór | |
+| backup / restore | kopia zapasowa / przywróć | "kopia" alone when clear |
+| defaults | domyślne | Restore defaults = Przywróć domyślne |
+| kick / ban / mute | wyrzuć (kick) / zbanuj / wycisz | |
+| slay / slap / freeze | zabij / uderz / zamroź | as in AMXX's Polish |
+| role: Owner, Admin, Moderator, VIP | Właściciel, Admin, Moderator, VIP | |
+| phone panel | panel na telefonie | |
+| sign out (phones) | wyloguj | |
+| update | aktualizacja / zaktualizuj | |
+| personality | osobowość | |
+| Smarter chat | Mądrzejszy czat | |
+| model (AI) | model | |
+| AI agent | agent AI | |
+| token | token | |
+| port / router / firewall | port / router / zapora | |
+| relay | przekaźnik (relay) | |
+| invite | zaproszenie / zaproś | |
+| player slots | sloty | |
+| favorite | ulubiona (mapa) | |
+| Save / Cancel / Close / Back | Zapisz / Anuluj / Zamknij / Wstecz | |
+| Undo / Redo | Cofnij / Ponów | |
+| Try again | Spróbuj ponownie | |
+| Remove / Delete | Usuń / Skasuj | Usuń when files stay elsewhere is fine; Skasuj only where files are deleted and contrast matters |
+| Install / Reinstall | Zainstaluj / Zainstaluj ponownie | |
+| Show / Sort | Pokaż / Sortuj | |
+| Search | Szukaj | |
+| Copy | Kopiuj | |
+| Loading… / Saving… / Working… | Wczytywanie… / Zapisywanie… / Pracuję… | |
+
+## Mode names
+
+Classic Klasyczny · Deathmatch · Free for all (FFA) · Jailbreak · Surf · Racing Wyścigi ·
+Fun Zabawa · Last Stand · Battle Royale (Duos Duo, Squads Squady) · Match (5v5) Mecz (5v5) ·
+Knife arena Arena noży · Grenade War Wojna granatów · Quake sounds Dźwięki Quake ·
+kept in English: Scoutz & Knivez, Zombie Plague, Deathrun, Base Builder, Paintball, Hide and Seek,
+Superhero, Warcraft 3, Nemesis, Survivor, Chameleon.
+
+## Bot styles (games:botStyle)
+
+Original Oryginalny · Newbie lobby Lobby nowicjuszy · Pub server Serwer publiczny ·
+Mixed lobby Mieszane lobby · LAN party LAN party · Matchmaking Matchmaking ·
+Old-timers Starzy wyjadacze · Veterans Weterani · Locked in Pełne skupienie · Gods Bogowie ·
+Hackers Cziterzy
+
+## Option labels quoted in notes (keep identical wherever they appear)
+
+bot_quota_mode: Fixed Stała · Fill server Wypełnij serwer · Per human Na człowieka ·
+bot_chatter: Minimal Minimalne · Radio Radio · None Brak · Remove Usuń ·
+gm_moderotate: Players vote Głosują gracze · Next on the list Następny z listy · Random from the list
+Losowy z listy · gm_mood: Toxic Toksyczne · Friendly Przyjazne · personality Plain Zwyczajna
+(Mild Łagodna, Normal Normalna, Strong Mocna, Exaggerated Przesadzona) · "Bots can be rude" „Boty mogą
+być niemiłe” · "Spawn protection" „Ochrona na spawnie” · gm_botchat_obey: Their own way „Po swojemu” ·
+Mostly Przeważnie · Always Zawsze · gm_hack_level: Closet Ukryty · Mixed Mieszany · Rage Rage ·
+Random (spawns) Losowy · "Welcome screen" „Ekran powitalny” · "Bots answer you" „Boty ci odpowiadają”
+
+## Page and game labels
+
+Health tab Stan · Overview Przegląd · Shared control Wspólne zarządzanie · Who can join Kto może dołączyć ·
+Backups & defaults Kopie i domyślne · My library Moja biblioteka · Find servers Znajdź serwery (the
+game's Find Servers window) · LAN tab LAN · New Game menu Nowa gra · Play with friends Graj ze
+znajomymi · Skins & models Skiny i modele · Welcome page Strona powitalna · Menu paths:
+„Ustawienia > Pomoc” style.
+
+## Settled while translating (keep consistent)
+
+Use on your phone Używaj na telefonie · Phone access Dostęp z telefonu · Run full setup Uruchom pełną
+instalację · Copy diagnostics Kopiuj diagnostykę · Backup & restore Kopia i przywracanie · Restore a
+backup Przywróć kopię · Light / Everything included Lekka / Wszystko w środku · Bot people ludzie-boty ·
+Who can join options: Anyone with the address Każdy z adresem · Listed on Steam Na liście Steam ·
+Direct Bezpośrednio · Player slots sloty · Kill all / Kick all Zabij wszystkie / Wyrzuć wszystkie ·
+Peaceful bots Pokojowe boty · Respawn me Respawnij mnie · Learn this map Naucz boty tej mapy ·
+Teach bots maps Naucz boty map · Re-learn Naucz ponownie · announcer spiker · invite opener
+"Wbijaj do mojej gry w {{game}}." · busy labels with a name: "Usuwanie: {{name}}…" (colon form,
+avoids declining names) · "{{where}}" (your game / server name) goes in parentheses: "Tryby gry i
+dodatki ({{where}})". Sample server name: „Piątkowe fragowanie”. gl hf kept.

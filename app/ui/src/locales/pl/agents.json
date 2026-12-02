@@ -1,0 +1,62 @@
+{
+  "aiAgents": "Agenci AI",
+  "changeFailed": "Nie udało się zmienić tego ustawienia.",
+  "changes": {
+    "ask": "Pozwolić agentom AI na zmiany? Będą wtedy mogli edytować mapy i navy w narzędziach oraz uruchamiać, zatrzymywać i zmieniać twoje serwery. Zanim coś nadpisze plik albo przerwie ludziom grę, aplikacja najpierw cię tu zapyta.",
+    "label": "Pozwól agentom AI na zmiany",
+    "note": "Edycja map i navów, uruchamianie i zatrzymywanie serwerów. Aplikacja zapyta cię, zanim coś nadpisze plik albo przerwie ludziom grę.",
+    "title": "Pozwól na zmiany"
+  },
+  "clear": "Wyczyść",
+  "clearing": "Czyszczenie…",
+  "connect": {
+    "note": "Wyłączone, dopóki tego nie włączysz. Agenci mogą tylko patrzeć, dopóki nie pozwolisz też na zmiany.",
+    "title": "Pozwól agentom AI się łączyć"
+  },
+  "copiedInto": "Skopiowano. Wklej to do: {{where}}.",
+  "copiedTerminal": "Skopiowano. Wklej to w terminalu.",
+  "copy": "Kopiuj",
+  "copyFailed": "Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.",
+  "didnTWork": "Nie zadziałało",
+  "done": "Gotowe",
+  "intro": "Pozwól agentom programistycznym, takim jak Claude Code, używać Narzędzi (Beta) Loner-Strike: czytać mapy, sprawdzać je pod kątem botów, budować w edytorze map, poprawiać navy, obsługiwać twoje serwery. Połączyć się mogą tylko programy na tym komputerze, które mają token.",
+  "limits": {
+    "secrets": "Hasła, tokeny i klucze nigdy nie są pokazywane agentom.",
+    "text": "Agenci mogą robić to, co ty w aplikacji, według zasad tych samych stron. Zanim coś skasują, usuną, wyrzucą albo zbanują, zatrzymają serwer, na którym są ludzie, zamkną twoją grę albo coś upublicznią lub wyślą do sieci, aplikacja najpierw cię tu zapyta. To zostaje tylko dla ciebie:",
+    "title": "Czego agenci nie mogą"
+  },
+  "loadFailed": "Nie udało się wczytać tego ustawienia.",
+  "log": {
+    "note": "Od startu Loner-Strike, od najnowszych.",
+    "title": "Co zrobili agenci"
+  },
+  "making": "Tworzenie…",
+  "notAllowed": "Niedozwolone",
+  "nothingYet": "Jeszcze nic.",
+  "saving": "Zapisywanie ustawienia…",
+  "setup": {
+    "agent": "Twój agent",
+    "http": "Dla agentów, które nie mogą uruchamiać programów, albo jeśli wolisz HTTP. Adres i token są w konfiguracji: zachowaj ten sam token między restartami poniżej albo kopiuj go ponownie po każdym restarcie.",
+    "movingPort": "Przenoszenie na nowy port…",
+    "note": "Skonfiguruj to raz. Zwykła konfiguracja uruchamia mostek Loner-Strike, który sam znajduje aplikację, więc działa dalej po restartach.",
+    "port": "Port dla agentów AI",
+    "portRange": "Wybierz port od 1024 do 65535.",
+    "title": "Połącz agenta",
+    "httpInstead": "Połącz zamiast tego przez HTTP z tokenem"
+  },
+  "token": {
+    "keep": "Zachowaj ten sam token między restartami",
+    "keepNote": "Dla konfiguracji HTTP. Wyłączone: nowy token przy każdym starcie Loner-Strike, więc stary sam przestaje działać.",
+    "made": "Utworzono nowy token.",
+    "makingLong": "Tworzenie nowego tokena…",
+    "new": "Nowy token",
+    "newAsk": "Utworzyć nowy token? Konfiguracje HTTP ze starym przestaną działać, dopóki nie skopiujesz konfiguracji ponownie. Mostek stdio sam pobierze nowy.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Ukryj",
+    "show": "Pokaż"
+  },
+  "turningOff": "Wyłączanie agentów AI…",
+  "turningOn": "Włączanie agentów AI…",
+  "unreachable": "Brak połączenia z aplikacją."
+}
