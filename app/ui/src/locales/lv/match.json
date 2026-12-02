@@ -121,5 +121,7 @@
   "roundOvertime": "Raunds {{round}} no {{max}}, papildlaiks",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Skatās: {{names}}",
-  "dateOvertime": "{{date}}, papildlaiks"
+  "dateOvertime": "{{date}}, papildlaiks",
+  "teamCaptain": "Komanda {{name}}",
+  "teamNumber": "Komanda {{n}}"
 }

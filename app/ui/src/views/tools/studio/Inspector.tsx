@@ -11,6 +11,7 @@ import { ENT_NAME_CHARS, KEYS_CHARS, KVPATH_CHARS, NAME_CHARS, PATH_CHARS, nodeD
 import { addEnum, addFunction, addStruct, freshMember, mapName, removeGraphPart, updateCustomEvent, removeMarker, updateMarker, removeType, setParam, clearParam, toggleBreakpoint, updateEnum, updateFunction, updateMacro, updateStruct, updateVariable } from "./graphOps";
 import { allEnums, allStructs, isAssetType, LABEL_CHARS, type GMarker, type GMarkerKey, type GMember, type GNode, type GVariable, type Graph } from "./schema";
 import { allVariables, itemTypeOk, nodeTitle, orphanValues, typeLabel } from "./pins";
+import { shownVarName } from "./limits";
 import { TypePicker } from "./TypePicker";
 import { Requirements } from "./Requirements";
 import { insertItem, newerInLibrary } from "./library";
@@ -212,7 +213,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
         <option value="">{list.length ? tr("studio:inspector.pickOne") : tr("studio:inspector.addOneUnderMyMode")}</option>
         {list.map((v) => (
           <option key={v.id} value={v.id}>
-            {v.name} ({typeLabel(graph, v.type)}
+            {shownVarName(v)} ({typeLabel(graph, v.type)}
             {v.scope === "player" ? tr("studio:inspector.perPlayer") : v.scope === "team" ? tr("studio:inspector.perTeam") : ""})
           </option>
         ))}
@@ -256,7 +257,7 @@ function ModeSettings() {
                   <div className="st-var-row">
                     {yesNo ? (
                       <label className="st-side-check">
-                        <input type="checkbox" role="switch" checked={st.value !== 0} onChange={(e) => set(e.target.checked ? 1 : 0)} aria-label={label.replace(/ \(.*\)$/, "")} /> {st.value !== 0 ? "On" : tr("studio:inspector.off")}
+                        <input type="checkbox" role="switch" checked={st.value !== 0} onChange={(e) => set(e.target.checked ? 1 : 0)} aria-label={label.replace(/ \(.*\)$/, "")} /> {st.value !== 0 ? tr("studio:inspector.on") : tr("studio:inspector.off")}
                       </label>
                     ) : (
                       <>
@@ -685,7 +686,7 @@ function MapAdvice() {
           <NumberField value={k.playersMin ?? 1} min={1} max={32} onChange={(v) => set({ playersMin: Math.round(v) })} />
         </label>
         <label className="st-side-field">
-          <span>to</span>
+          <span>{tr("studio:inspector.playersTo")}</span>
           <NumberField value={k.playersMax ?? 32} min={1} max={32} onChange={(v) => set({ playersMax: Math.round(v) })} />
         </label>
         <label className="st-side-field">
@@ -892,10 +893,14 @@ export function Values({ values }: { values: Record<string, unknown> }) {
 }
 
 export function showValue(v: unknown): string {
-  if (v == null) return "nobody";
+  if (v == null) return tr("studio:debugValue.nobody");
   if (typeof v === "object") {
     const p = v as { name?: string; team?: string; hp?: number; alive?: boolean; weapon?: string };
-    if (typeof p.name === "string") return `${p.name} (${p.team ?? "?"}, ${p.alive ? `${p.hp} hp${p.weapon ? `, ${p.weapon}` : ""}` : "dead"})`;
+    if (typeof p.name === "string") {
+      const team = p.team ?? "?";
+      if (!p.alive) return tr("studio:debugValue.dead", { name: p.name, team });
+      return p.weapon ? tr("studio:debugValue.aliveWeapon", { name: p.name, team, hp: p.hp, weapon: p.weapon }) : tr("studio:debugValue.alive", { name: p.name, team, hp: p.hp });
+    }
     return JSON.stringify(v);
   }
   return String(v);

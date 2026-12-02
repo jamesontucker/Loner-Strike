@@ -119,5 +119,7 @@
   "roundOvertime": "Runde {{round}} von {{max}}, Overtime",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Schauen zu: {{names}}",
-  "dateOvertime": "{{date}}, Overtime"
+  "dateOvertime": "{{date}}, Overtime",
+  "teamCaptain": "Team {{name}}",
+  "teamNumber": "Team {{n}}"
 }

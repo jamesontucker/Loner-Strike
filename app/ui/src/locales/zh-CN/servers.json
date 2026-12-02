@@ -374,7 +374,6 @@
     "startTheServerFirst": "先启动服务器"
   },
   "consoleLine": {
-    "gt": "&gt;",
     "dead": "阵亡",
     "ct": "CT",
     "t": "T",

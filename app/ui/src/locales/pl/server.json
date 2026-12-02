@@ -128,6 +128,7 @@
     "restored": "Przywrócono: {{done}}.",
     "setupInstallsLs": "Instalacja instaluje Loner-Strike z własnych sprawdzonych pobrań (plików programów kopia nigdy nie przynosi).",
     "setupInstallsParts": "Instalacja instaluje {{names}} z własnych sprawdzonych pobrań (plików programów kopia nigdy nie przynosi).",
+    "sharedListsNotHere": "Dzielił niektóre listy (admini, bany...) z innymi serwerami, ale z żadnym tutaj, więc zostaje z własnymi. Skonfiguruj udostępnianie ponownie w Adminach, jeśli chcesz.",
     "somethingElseIsBeingSet": "Trwa inna instalacja. Poczekaj, aż się skończy, i wtedy przywróć.",
     "stopFirstThenRestore": "Najpierw zatrzymaj {{name}}, potem przywróć.",
     "thatsBeingRestoredAlready": "To już jest przywracane.",
@@ -135,8 +136,7 @@
     "thePasswordsInThisBackup": "Hasła w tej kopii zablokował nowszy Loner-Strike. Zaktualizuj aplikację albo przywróć bez nich.",
     "thereIsntEnoughFreeSpace": "Za mało wolnego miejsca na to przywracanie: potrzeba około {{want}}, a na dysku jest {{free}} wolnego. Zrób trochę miejsca i spróbuj ponownie.",
     "updatedVersionBackupOlder": "Zaktualizowano do tej wersji, bo kopia miała starsze: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Strona, pobieranie i Discord nie są jeszcze skonfigurowane na maszynie: {{reason}}",
-    "sharedListsNotHere": "Dzielił niektóre listy (admini, bany...) z innymi serwerami, ale z żadnym tutaj, więc zostaje z własnymi. Skonfiguruj udostępnianie ponownie w Adminach, jeśli chcesz."
+    "websiteDownloadsDiscordIsntSet": "Strona, pobieranie i Discord nie są jeszcze skonfigurowane na maszynie: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Brak połączenia z listą serwerów Loner-Strike.",
@@ -697,10 +697,10 @@
     "couldntReadTheServerList": "Nie udało się odczytać listy serwerów ({{reason}}). Spróbuj ponownie za chwilę.",
     "couldntWriteFriendsCfg": "Nie udało się zapisać friends.cfg ({{reason}}).",
     "pickPortHltv": "Wybierz port od 27015 do 27019 (27020 jest dla HLTV).",
-    "startOptionsBeginLike": "Opcje startowe zaczynają się od - lub +, np. -pingboost 2. Ustawienia gry (grawitacja, czas rundy) należą do Menu trybów: serwer ustawia je ponownie na każdej mapie.",
-    "thatsTooManyStartOptions": "Za dużo opcji startowych.",
+    "portUsedByHltv": "Port {{port}} jest już zajęty na tej maszynie (używa go HLTV na „{{server}}”). Wybierz inny.",
     "portUsedByServer": "Port {{port}} jest już zajęty na tej maszynie (używa go „{{server}}”). Wybierz inny.",
-    "portUsedByHltv": "Port {{port}} jest już zajęty na tej maszynie (używa go HLTV na „{{server}}”). Wybierz inny."
+    "startOptionsBeginLike": "Opcje startowe zaczynają się od - lub +, np. -pingboost 2. Ustawienia gry (grawitacja, czas rundy) należą do Menu trybów: serwer ustawia je ponownie na każdej mapie.",
+    "thatsTooManyStartOptions": "Za dużo opcji startowych."
   },
   "setup": {
     "components": {
@@ -738,6 +738,7 @@
       "theDownloadIsMissingA": "W pobranym {{what}} brakuje pliku potrzebnego Loner-Strike ({{file}}).",
       "unpacking": "Rozpakowywanie: {{what}}"
     },
+    "leftOutOfModeList": "Pominięte na liście trybów, dopóki ich pluginy się nie skompilują: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "record": {
       "filesCouldntPutBack_one": "Nie udało się przywrócić {{count}} pliku (czy gra działa?): {{files}}",
@@ -749,8 +750,7 @@
     "removedMapDownloads_one": "Usunięto {{count}} pobraną mapę",
     "removedMapDownloads_few": "Usunięto {{count}} pobrane mapy",
     "removedMapDownloads_many": "Usunięto {{count}} pobranych map",
-    "removedMapDownloads_other": "Usunięto {{count}} pobranej mapy",
-    "leftOutOfModeList": "Pominięte na liście trybów, dopóki ich pluginy się nie skompilują: {{modes}}."
+    "removedMapDownloads_other": "Usunięto {{count}} pobranej mapy"
   },
   "setupApi": {
     "couldntLookForTheGame": "Nie udało się poszukać gry.",
@@ -810,14 +810,14 @@
       "fileIsntProjectsFolder": "Tego pliku nie ma w folderze projektu.",
       "isntKindFilePickers": "Tego rodzaju pliku nie da się tu wybrać.",
       "nothingToImport": "Nie ma czego importować.",
+      "pickerTakesModel": "Tu można wybrać tylko model (.mdl).",
+      "pickerTakesSound": "Tu można wybrać tylko dźwięk (.wav).",
+      "pickerTakesSprite": "Tu można wybrać tylko sprite (.spr).",
       "thatsMoreThanMb": "To więcej niż {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "Wybór plików jest niedostępny.",
       "theGameHasItsOwn": "Gra ma własny plik o nazwie {{file}}. Wybierz inną nazwę.",
       "thisServerIsOnAnother": "Ten serwer jest na innym komputerze: dodawaj do niego pliki tam.",
-      "tooManyFilesAtOnce": "Za dużo plików naraz.",
-      "pickerTakesModel": "Tu można wybrać tylko model (.mdl).",
-      "pickerTakesSprite": "Tu można wybrać tylko sprite (.spr).",
-      "pickerTakesSound": "Tu można wybrać tylko dźwięk (.wav)."
+      "tooManyFilesAtOnce": "Za dużo plików naraz."
     },
     "assets": {
       "added": "Dodano {{path}}.",
@@ -843,6 +843,22 @@
       "unknownLog": "Nieznany log."
     },
     "callouts": {
+      "namedFromCstrikeNav_one": "Nazwano {{count}} obszar na podstawie nava tej mapy z CS 1.6. Przejrzyj go i zapisz.",
+      "namedFromCstrikeNav_few": "Nazwano {{count}} obszary na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz.",
+      "namedFromCstrikeNav_many": "Nazwano {{count}} obszarów na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz.",
+      "namedFromCstrikeNav_other": "Nazwano {{count}} obszaru na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz.",
+      "namedFromCzeroNav_one": "Nazwano {{count}} obszar na podstawie nava tej mapy z Condition Zero. Przejrzyj go i zapisz.",
+      "namedFromCzeroNav_few": "Nazwano {{count}} obszary na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
+      "namedFromCzeroNav_many": "Nazwano {{count}} obszarów na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
+      "namedFromCzeroNav_other": "Nazwano {{count}} obszaru na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
+      "namedFromMarks_one": "Nazwano {{count}} obszar na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj go i zapisz.",
+      "namedFromMarks_few": "Nazwano {{count}} obszary na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
+      "namedFromMarks_many": "Nazwano {{count}} obszarów na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
+      "namedFromMarks_other": "Nazwano {{count}} obszaru na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_one": "Nazwano {{count}} obszar na podstawie zwykłych callouts tej mapy. Przejrzyj go i zapisz.",
+      "namedFromUsual_few": "Nazwano {{count}} obszary na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_many": "Nazwano {{count}} obszarów na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_other": "Nazwano {{count}} obszaru na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
       "no": "Nie ma {{file}} w {{game_dir}}.",
       "noAreaNav": "Na tym navie nie ma obszaru {{id}}.",
       "nothingToSaveTheNames": "Nie ma czego zapisać: nazwy są takie same.",
@@ -853,23 +869,7 @@
       "thatsPlacesNavHold": "Miejsc jest {{places}}; nav pomieści najwyżej {{max}}.",
       "theNavCouldntBeSaved": "Nie udało się zapisać nava w folderze map ({{reason}}).",
       "theNewNavDidntCome": "Nowy nav po odczycie nie wyszedł taki sam. Nic nie zapisano.",
-      "theNewNavDidntRead": "Nie udało się odczytać nowego nava ({{reason}}). Nic nie zapisano.",
-      "namedFromUsual_one": "Nazwano {{count}} obszar na podstawie zwykłych callouts tej mapy. Przejrzyj go i zapisz.",
-      "namedFromUsual_few": "Nazwano {{count}} obszary na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
-      "namedFromUsual_many": "Nazwano {{count}} obszarów na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
-      "namedFromUsual_other": "Nazwano {{count}} obszaru na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
-      "namedFromMarks_one": "Nazwano {{count}} obszar na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj go i zapisz.",
-      "namedFromMarks_few": "Nazwano {{count}} obszary na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
-      "namedFromMarks_many": "Nazwano {{count}} obszarów na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
-      "namedFromMarks_other": "Nazwano {{count}} obszaru na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
-      "namedFromCzeroNav_one": "Nazwano {{count}} obszar na podstawie nava tej mapy z Condition Zero. Przejrzyj go i zapisz.",
-      "namedFromCzeroNav_few": "Nazwano {{count}} obszary na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
-      "namedFromCzeroNav_many": "Nazwano {{count}} obszarów na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
-      "namedFromCzeroNav_other": "Nazwano {{count}} obszaru na podstawie nava tej mapy z Condition Zero. Przejrzyj je i zapisz.",
-      "namedFromCstrikeNav_one": "Nazwano {{count}} obszar na podstawie nava tej mapy z CS 1.6. Przejrzyj go i zapisz.",
-      "namedFromCstrikeNav_few": "Nazwano {{count}} obszary na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz.",
-      "namedFromCstrikeNav_many": "Nazwano {{count}} obszarów na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz.",
-      "namedFromCstrikeNav_other": "Nazwano {{count}} obszaru na podstawie nava tej mapy z CS 1.6. Przejrzyj je i zapisz."
+      "theNewNavDidntRead": "Nie udało się odczytać nowego nava ({{reason}}). Nic nie zapisano."
     },
     "community": {
       "atMostScreenshots": "Najwyżej {{max}} screenshotów.",
@@ -1020,13 +1020,13 @@
       "notSaved": "Nie zapisano: {{text}}",
       "notSavedWouldCome": "Nie zapisano: {{name}} wyszedłby w grze inaczej ({{setting}}: {{got}} zamiast {{wanted}}). Plik może mieć tam coś, czego Studio nie rozumie.",
       "notSavedWouldntGame": "Nie zapisano: {{name}} nie pojawiłby się w grze (za dużo typów?).",
+      "spawnedAtSpawn": "W grze pojawił się stwór {{kind}} na spawnie terrorystów.",
+      "spawnedWhereLooking": "W grze pojawił się stwór {{kind}} tam, gdzie patrzysz.",
       "thatIsntACreatureTypes": "To nie jest nazwa typu stwora.",
       "thatIsntAModeId": "To nie jest id trybu.",
       "theGameReadYourCreature": "Gra ponownie wczytała twoje typy stworów. Nowe modele i dźwięki czekają na następną mapę.",
       "thisServerIsOnAnother": "Ten serwer jest na innym komputerze: edytuj jego stwory tam.",
-      "tooManyModels": "Za dużo modeli.",
-      "spawnedWhereLooking": "W grze pojawił się stwór {{kind}} tam, gdzie patrzysz.",
-      "spawnedAtSpawn": "W grze pojawił się stwór {{kind}} na spawnie terrorystów."
+      "tooManyModels": "Za dużo modeli."
     },
     "creaturesend": {
       "removedFromServers_one": "Usunięto z {{count}} serwera. Zadziała od ich następnej mapy.",
@@ -1117,10 +1117,31 @@
         "brushes_few": "{{class}} #{{entity}} ({{count}} brushe)",
         "brushes_many": "{{class}} #{{entity}} ({{count}} brushy)",
         "brushes_other": "{{class}} #{{entity}} ({{count}} brusha)",
+        "clipnodesFix": "Przykryj drobne detale brushem CLIP i zrób z nich func_illusionary (albo func_detail z zhlt_noclip 1); uprość pochyłe i okrągłe brushe, których dotykają gracze.",
+        "edictsName": "Edykty na starcie (szacunek)",
+        "edictsWhat": "encje, które żyją w grze (światła bez nazwy i func_detail znikają przy kompilacji), plus 32 graczy",
+        "entitiesFix": "Mniej encji albo krótsze klucze.",
+        "entitiesName": "Encje",
+        "entitiesWhat": "każda encja na mapie, łącznie ze światem",
         "faces_one": "{{texture}} na {{count}} ścianie",
         "faces_few": "{{texture}} na {{count}} ścianach",
         "faces_many": "{{texture}} na {{count}} ścianach",
-        "faces_other": "{{texture}} na {{count}} ściany"
+        "faces_other": "{{texture}} na {{count}} ściany",
+        "fromLastCompile": "z ostatniej kompilacji",
+        "geometryFix": "Podepnij drobne detale pod func_detail, żeby nie dzieliły liści świata; mniej boków w okrągłych kształtach; NULL na ścianach, których nikt nie widzi.",
+        "lightingFix": "Większa skala tekstury na dużych ścianach (mniej próbek lightmapy); NULL albo SKY na ścianach, których nikt nie widzi.",
+        "liveEdictsFix": "Mniej żywych encji: światła bez nazwy, func_detail i func_group się nie liczą; env_sprite, cycler_sprite i ambient_generic liczą się każdy.",
+        "liveEntitiesFix": "Światła bez nazwy znikają przy kompilacji; użyj mniej pomocników info_ i env_ albo jednego multi_managera dla wielu celów.",
+        "liveModelsFix": "Połącz w jeden func_walle, które nigdy się nie ruszają ani nie zmieniają (albo zrób z nich func_detail); każde drzwi, trigger i coś zniszczalnego to jeden model.",
+        "liveTexturesFix": "Zamień rzadko używane tekstury na te, które już są na mapie (Edycja > Znajdź i zamień).",
+        "modelsFix": "Połącz w jeden func_walle, które nigdy się nie ruszają ani nie zmieniają, albo zrób z nich func_detail.",
+        "modelsName": "Brush-encje (modele)",
+        "modelsWhat": "każda brush-encja to model, plus świat (func_detail i func_group nie)",
+        "texinfoFix": "Mniej różnych wyrównań tekstur: Przyciągnij do siatki i ta sama skala na pasujących ścianach.",
+        "texturesFix": "Mniej różnych tekstur albo mniejsze; nie dołączaj dużych WAD-ów przez wadinclude.",
+        "texturesName": "Różne tekstury",
+        "texturesWhat": "każda tekstura użyta przez ścianę, liczona raz",
+        "worldBrush": "brush świata #{{brush}}"
       },
       "carvedBrushes_one": "Wycięto {{count}} brush.",
       "carvedBrushes_few": "Wycięto {{count}} brushe.",
@@ -1439,14 +1460,14 @@
         "yesNo": "Tylko tak lub nie."
       },
       "graph": {
-        "timelineTooBusy_one": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_few": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_many": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelineTooBusy_other": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
         "timelinePerPlayerTooBusy_one": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
         "timelinePerPlayerTooBusy_few": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
         "timelinePerPlayerTooBusy_many": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
-        "timelinePerPlayerTooBusy_other": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich."
+        "timelinePerPlayerTooBusy_other": "Ten Timeline działa osobno dla każdego gracza (do 32 kopii), {{rate}} aktualizacji na sekundę każda: do {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
+        "timelineTooBusy_one": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
+        "timelineTooBusy_few": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'y. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
+        "timelineTooBusy_many": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'ów. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich.",
+        "timelineTooBusy_other": "Ten Timeline robi {{updates}} aktualizacji na sekundę, każda uruchamia {{count}} node'a. Podnieś jego Tick (0,2 s nadal wygląda płynnie), skróć Update albo puść jeden Timeline dla wszystkich."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Nie udało się zachować historii wersji ({{reason}})."

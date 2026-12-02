@@ -13,7 +13,7 @@ import type { Vec3 } from "../viewer/coords";
 import { kitFor, madeForOf, useKits, loadKits } from "./kits";
 import { originOf, selectionBounds, useEditor } from "./store";
 import "./p5.css";
-import { tr, Trans } from "../../../i18n";
+import { serverText, tr, Trans } from "../../../i18n";
 
 export type Contributor = { label: string; entities: number[]; brushes: number[]; share?: number; cost?: number; texture?: string; kind?: string };
 export type Bar = { id: string; name: string; used: number; max: number; pct: number; what: string; reserve?: number; contributors?: { fix: string; rows: Contributor[]; basis?: string } };
@@ -116,7 +116,7 @@ export async function budgetWarnings(): Promise<string[]> {
   const r = await getBudget();
   if (!r) return [];
   const out: string[] = [];
-  for (const b of [...(r.compile?.rows ?? []), ...r.live]) if (b.pct > 90) out.push(`${b.name}: ${b.used} of ${b.max} (${Math.round(b.pct)}%)`);
+  for (const b of [...(r.compile?.rows ?? []), ...r.live]) if (b.pct > 90) out.push(tr("editor:budgetPanel.barOver", { name: serverText(b, "name"), used: b.used, max: b.max, pct: Math.round(b.pct) }));
   const mode = await modeLoad();
   const pm = BASELINE.models + r.precache.models + (mode?.models ?? 0);
   const ps = BASELINE.sounds + r.precache.sounds + (mode?.sounds ?? 0);
@@ -141,12 +141,12 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
   const t = tone(b.pct);
   return (
     <li className={`p5-bud ${t}`}>
-      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={tr("editor:budgetPanel.clickForWhatUses", { what: b.what })}>
-        <span className="p5-bud-name">{b.name}</span>
+      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={tr("editor:budgetPanel.clickForWhatUses", { what: serverText(b, "what") })}>
+        <span className="p5-bud-name">{serverText(b, "name")}</span>
         <span className="p5-bud-num mono">
           {b.used.toLocaleString("en-US")} / {b.max.toLocaleString("en-US")}
         </span>
-        <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${b.name}: ${Math.round(b.pct)}%`}>
+        <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${serverText(b, "name")}: ${Math.round(b.pct)}%`}>
           <span className="p5-bud-fill" style={{ width: `${Math.min(100, b.pct)}%` }} />
           {b.reserve ? <span className="p5-bud-reserve" style={{ width: `${(b.reserve / b.max) * 100}%` }} title={tr("editor:budgetPanel.slotsTheCreatureGuardKeeps", { reserve: b.reserve })} /> : null}
         </span>
@@ -154,13 +154,13 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
       </button>
       {open && b.contributors && (
         <div className="p5-bud-more">
-          {b.contributors.fix && <p className="small-note">{b.contributors.fix}</p>}
+          {b.contributors.fix && <p className="small-note">{serverText(b.contributors, "fix")}</p>}
           {b.contributors.basis && <p className="small-note muted">{tr("editor:budgetPanel.sharesEstimate")}</p>}
           {b.contributors.rows.length ? (
             <ul>
               {b.contributors.rows.map((c, i) => (
                 <li key={i}>
-                  <span className="p5-bud-clabel">{c.label}</span>
+                  <span className="p5-bud-clabel">{serverText(c, "label")}</span>
                   {c.share != null && <span className="muted mono">{c.share}%</span>}
                   {c.entities.length + c.brushes.length > 0 && (
                     <button type="button" className="btn small" onClick={() => pick(c)} title={tr("editor:budgetPanel.selectItInTheMap")}>

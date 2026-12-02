@@ -398,7 +398,6 @@
     "startTheServerFirst": "Сначала запусти сервер"
   },
   "consoleLine": {
-    "gt": "&gt;",
     "dead": "мёртв",
     "ct": "CT",
     "t": "T",

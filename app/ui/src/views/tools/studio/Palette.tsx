@@ -65,7 +65,7 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
     add("macro.use", m.name, tr("studio:palette.useThisModesMacroCopied"), "Macros", { macro: m.id });
   }
   for (const t of g.timelines ?? []) {
-    add("timeline.play", `Timeline: ${t.name}`, tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
+    add("timeline.play", tr("studio:nodeName.timeline", { name: t.name }), tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
   }
   for (const c of g.customEvents ?? []) {
     add("event.custom", tr("studio:palette.customEvent", { name: c.name }), tr("studio:palette.runsWhenIsCalled", { name: c.name }), "Custom events", { event: c.id });
@@ -73,8 +73,8 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
     if (!c.inputs.length) add("timer.by_event", tr("studio:palette.setTimer", { name: c.name }), tr("studio:palette.runsAfterSomeSecondsAgain", { name: c.name }), "Custom events", { event: c.id });
   }
   for (const s of g.structs ?? []) {
-    add("struct.make", `Make ${s.name}`, tr("studio:palette.aFromItsFields", { name: s.name }), "Structs", { struct: s.id });
-    add("struct.break", `Break ${s.name}`, `A ${s.name}'s fields.`, "Structs", { struct: s.id });
+    add("struct.make", tr("studio:nodeName.make", { name: s.name }), tr("studio:palette.aFromItsFields", { name: s.name }), "Structs", { struct: s.id });
+    add("struct.break", tr("studio:nodeName.break", { name: s.name }), tr("studio:palette.itsFields", { name: s.name }), "Structs", { struct: s.id });
   }
   for (const e of g.enums ?? []) {
     add("flow.switch_enum", tr("studio:palette.switch", { name: e.name }), tr("studio:palette.goesToTheOutput", { name: e.name }), "Enums", { enum: e.id });

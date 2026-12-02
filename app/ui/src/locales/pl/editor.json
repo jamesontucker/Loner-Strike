@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Dźwięki w precache: około {{count}} z 512",
     "modelsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy (modele, sprite'y i brush-encje: {{brushEntities}}); paskowany koniec to rezerwa strażnika: {{reserve}}",
     "soundsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy; paskowany koniec to rezerwa strażnika: {{reserve}}",
-    "sharesEstimate": "Udziały to szacunek na podstawie ścian każdego brusha (skośne ściany kosztują więcej); liczby samej kompilacji są wyżej."
+    "sharesEstimate": "Udziały to szacunek na podstawie ścian każdego brusha (skośne ściany kosztują więcej); liczby samej kompilacji są wyżej.",
+    "barOver": "{{name}}: {{used}} z {{max}} ({{pct}}%)"
   },
   "checksPanel": {
     "checks": "Kontrola",

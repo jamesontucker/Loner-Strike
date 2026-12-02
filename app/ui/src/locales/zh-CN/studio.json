@@ -381,7 +381,9 @@
       "enum": "新建一个并在这里使用（也可以：左侧“我的模式”面板里“枚举”旁边的 +）",
       "table": "新建一个并在这里使用（也可以：左侧“我的模式”面板里“数据表”旁边的 +）",
       "function": "新建一个并在这里使用（也可以：左侧“我的模式”面板里“函数”旁边的 +）"
-    }
+    },
+    "on": "开启",
+    "playersTo": "到"
   },
   "modelPointPicker": {
     "bone": "骨骼",
@@ -666,7 +668,8 @@
       "myLibrary": "我的库",
       "values": "值",
       "actions": "操作"
-    }
+    },
+    "itsFields": "{{name}} 的各个字段。"
   },
   "requirements": {
     "recommendedMaps": "推荐地图",
@@ -705,7 +708,7 @@
   },
   "results": {
     "results": "结果",
-    "testRunPlaysTheMode": "测试运行会在隐藏服务器上带机器人把模式玩大约一分半钟（先不带模式跑一段，然后开启模式，重启回合，再换图），然后告诉你发生了什么。不会动你的游戏。",
+    "testRunPlaysTheMode": "测试运行会在隐藏服务器上带机器人把模式玩大约两分钟（先不带模式跑一段，然后开启模式，重启回合，再换图），然后告诉你发生了什么。不会动你的游戏。",
     "startATestRun": "开始测试运行",
     "cancel": "取消",
     "theMode": "模式",
@@ -741,7 +744,6 @@
     "nodeRunsASecond": "次节点运行/秒。",
     "hide": "隐藏",
     "copied": "已复制",
-    "steps": "步骤（",
     "problems": "问题",
     "show": "显示",
     "updatedAsYouEdit": "（随编辑更新）。",
@@ -757,7 +759,9 @@
     "statusStale": "{{what}} {{ago}}（之后有修改）",
     "canceledTheHiddenServer": "已取消。隐藏服务器已停止。",
     "nothingCompiledYet": "本次还没有编译过。",
-    "them": "显示它们"
+    "them": "显示它们",
+    "stepsSummary": "步骤（{{count}} 步，约 {{secs}} 秒）",
+    "secs": "{{secs}} 秒"
   },
   "studioPage": {
     "find": "查找…",
@@ -930,20 +934,16 @@
     "removeRow": "移除第 {{number}} 行",
     "aTableHasAtMost": "一个数据表最多 {{max}} 行。",
     "name": "名称",
-    "rowsUsed": "行 · 用到它的节点",
-    "node": "个",
     "pasteRowsFromASpreadsheet": "从电子表格或 CSV 文件粘贴行（逗号或制表符分隔），按列的顺序。第一行如果是列名会被跳过。或者",
-    "row3": "行",
-    "importedFix": "未导入。修正",
-    "belowAndImportAgain": "下面的问题后重新导入：",
-    "line": "行",
-    "and": "还有",
-    "more": "个",
     "key": "主键",
     "delete": "删除",
     "deleteUsed_other": "删除“{{name}}”？有 {{count}} 个节点用到它，改掉之前会显示问题。",
     "replaceTheRows": "替换现有的行",
-    "type": "{{name}} 的类型"
+    "type": "{{name}} 的类型",
+    "rowsUsedBy_other": "{{rows}}/{{max}} 行 · 被 {{count}} 个节点使用",
+    "rowsRefused_other": "有 {{count}} 行没有导入。修正下面的问题后重新导入：",
+    "lineReason": "第 {{line}} 行：{{reason}}",
+    "andMore_other": "还有 {{count}} 个"
   },
   "timelineEditor": {
     "timelineName": "Timeline 名称",
@@ -1078,12 +1078,13 @@
     "savingWhatsThereNow": "正在保存当前内容…",
     "last50Saves": "这个模式最近 50 次保存。选一个查看节点图从那以后改了什么；“恢复”可以把它找回来。",
     "lastSave": "（最近一次保存）",
-    "nodes": "个节点",
-    "added": "个新增",
-    "changed": "个修改",
-    "removed": "个移除",
     "restoredUndoBringsBack": "已恢复。撤销可以找回之前的内容；保存则保留恢复的版本。",
-    "readingTheVersion": "正在读取 {{time}} 的版本…"
+    "readingTheVersion": "正在读取 {{time}} 的版本…",
+    "nodeCount_other": "{{count}} 个节点",
+    "addedN_other": "新增 {{count}} 个",
+    "removedN_other": "移除 {{count}} 个",
+    "changedN_other": "修改 {{count}} 个",
+    "listSep": "，"
   },
   "yourModes": {
     "findAMode": "查找模式",
@@ -1135,7 +1136,9 @@
   "pins": {
     "array": "{{type}} 数组",
     "map": "{{key}} 到 {{type}} 的映射",
-    "switch": "按 {{name}} 切换"
+    "switch": "按 {{name}} 切换",
+    "thenN": "然后 {{n}}",
+    "outN": "输出 {{n}}"
   },
   "curves": {
     "ease": {
@@ -1146,5 +1149,68 @@
       "ease": "缓入缓出",
       "custom": "自定义（拖动切线）"
     }
+  },
+  "nodeName": {
+    "get": "获取 {{name}}",
+    "set": "设置 {{name}}",
+    "make": "创建 {{name}}",
+    "break": "拆分 {{name}}",
+    "macroIn": "{{name}}：入口",
+    "macroOut": "{{name}}：出口",
+    "macroPick": "宏（选一个）",
+    "callPick": "调用（选一个函数）",
+    "timeline": "Timeline：{{name}}"
+  },
+  "drop": {
+    "lead": "拖到画布上：{{what}}",
+    "leadInHelp": "把这一项拖到画布上：{{what}}",
+    "toCall": "拖到画布上来调用它",
+    "what": {
+      "var": "Ctrl (⌘)：获取 · Alt (⌥)：设置 · 拖到引脚上：接好线的获取 · 拖到流程线上：插入一个设置",
+      "cevent": "Ctrl (⌘)：调用 · Alt (⌥)：它的自定义事件节点 · 或选择调用或按事件设置计时器",
+      "event": "这里放它的事件节点（或这个图里已有的那个）",
+      "tline": "它的 Timeline 节点（或已放好的那个）",
+      "table": "获取行 · Alt (⌥)：遍历行",
+      "enum": "按它切换 · Ctrl (⌘)：它的一个值",
+      "struct": "创建 · Alt (⌥)：拆分"
+    },
+    "varGone": "这个变量已经不存在了。",
+    "fnGone": "这个函数已经不存在了。",
+    "selfCall": "函数或宏不能调用自己。",
+    "ceventGone": "这个自定义事件已经不存在了。",
+    "eventGone": "这个事件已经不存在了。",
+    "eventsInFunction": "事件要放在事件图里，不能放进函数。",
+    "alreadyHere": "这个图里已经有了",
+    "timelinePlaced": "这个 Timeline 已经放好了：在这里",
+    "cantGoOnCanvas": "这个不能放到画布上。"
+  },
+  "limits": {
+    "search_found": "一次搜索保留的实体数",
+    "free_spot_tries": "寻找空位的尝试次数",
+    "aim_trace": "瞄准点的最长射线",
+    "tick_rate": "“每 Tick”每秒最多运行次数",
+    "loop_steps": "每帧循环步数",
+    "fn_loop_steps": "函数内循环步数",
+    "markers": "同时存在的目标标记",
+    "trails": "同时存在的拖尾",
+    "loop_sounds": "同时播放的循环声音",
+    "ec_attach": "同时附着的东西",
+    "ec_anim_loops": "同时循环的动画",
+    "ec_npc_moves": "同时移动的 NPC",
+    "ec_map_hooks": "监听的地图实体种类",
+    "command_rate": "每秒玩家命令次数",
+    "top_players": "排行榜玩家名次数",
+    "trigger_volumes": "同时存在的触发体积",
+    "volume_members": "一个触发体积内的东西",
+    "avoid_areas": "机器人同时避开的区域",
+    "visible_things": "同时可见的东西",
+    "projectiles": "同时存在的投射物",
+    "messages": "每帧特效消息数"
+  },
+  "debugValue": {
+    "nobody": "没有人",
+    "alive": "{{name}}（{{team}}，{{hp}} HP）",
+    "aliveWeapon": "{{name}}（{{team}}，{{hp}} HP，{{weapon}}）",
+    "dead": "{{name}}（{{team}}，已死亡）"
   }
 }

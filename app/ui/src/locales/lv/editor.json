@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Priekšielādētās skaņas: ap {{count}} no 512",
     "modelsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}} (modeļi, spraiti un {{brushEntities}} braša entītijas); svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
     "soundsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}}; svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
-    "sharesEstimate": "Daļas ir aplēse pēc katra braša virsmām (slīpas virsmas maksā vairāk); pašas kompilācijas skaitļi ir augstāk."
+    "sharesEstimate": "Daļas ir aplēse pēc katra braša virsmām (slīpas virsmas maksā vairāk); pašas kompilācijas skaitļi ir augstāk.",
+    "barOver": "{{name}}: {{used}} no {{max}} ({{pct}}%)"
   },
   "checksPanel": {
     "checks": "Pārbaudes",

@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Precachte Sounds: etwa {{count}} von 512",
     "modelsWhat": "Spiel, Map und Plugins vor den Kreaturen (etwa {{base}}, gemessen auf einem Testserver), {{map}} dieser Map (Models, Sprites und {{brushEntities}} Brush-Entities); das gestreifte Ende ist die Reserve des Wächters von {{reserve}}",
     "soundsWhat": "Spiel, Map und Plugins vor den Kreaturen (etwa {{base}}, gemessen auf einem Testserver), {{map}} dieser Map; das gestreifte Ende ist die Reserve des Wächters von {{reserve}}",
-    "sharesEstimate": "Die Anteile sind eine Schätzung aus den Faces jedes Brushes (schräge Faces kosten mehr); die eigenen Zahlen des Kompilierens stehen oben."
+    "sharesEstimate": "Die Anteile sind eine Schätzung aus den Faces jedes Brushes (schräge Faces kosten mehr); die eigenen Zahlen des Kompilierens stehen oben.",
+    "barOver": "{{name}}: {{used}} von {{max}} ({{pct}} %)"
   },
   "checksPanel": {
     "checks": "Prüfungen",

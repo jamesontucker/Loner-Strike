@@ -123,5 +123,7 @@
   "roundOvertime": "Раунд {{round}} з {{max}}, овертайм",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Дивляться: {{names}}",
-  "dateOvertime": "{{date}}, овертайм"
+  "dateOvertime": "{{date}}, овертайм",
+  "teamCaptain": "Команда {{name}}",
+  "teamNumber": "Команда {{n}}"
 }

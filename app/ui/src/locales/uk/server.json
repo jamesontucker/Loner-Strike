@@ -128,6 +128,7 @@
     "restored": "Відновлено: {{done}}.",
     "setupInstallsLs": "Налаштування гри встановлює Loner-Strike із власних перевірених завантажень (програмних файлів резервна копія ніколи не містить).",
     "setupInstallsParts": "Налаштування гри встановлює {{names}} із власних перевірених завантажень (програмних файлів резервна копія ніколи не містить).",
+    "sharedListsNotHere": "Він ділив деякі списки (адміни, бани...) з іншими серверами, але з жодним із тутешніх, тому лишає свої. Налаштуй спільні списки знову в «Адмінах», якщо хочеш.",
     "somethingElseIsBeingSet": "Зараз налаштовується щось інше. Дочекайся кінця, потім відновлюй.",
     "stopFirstThenRestore": "Спершу зупини {{name}}, потім відновлюй.",
     "thatsBeingRestoredAlready": "Це вже відновлюється.",
@@ -135,8 +136,7 @@
     "thePasswordsInThisBackup": "Паролі в цій резервній копії захищено новішим Loner-Strike. Онови застосунок або відновлюй без них.",
     "thereIsntEnoughFreeSpace": "Для цього відновлення не вистачає місця: потрібно близько {{want}}, а на диску вільно {{free}}. Звільни місце й спробуй ще раз.",
     "updatedVersionBackupOlder": "Оновлено до цієї версії, бо в резервній копії були старіші: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "«Сайт, завантаження й Discord» ще не налаштовано на машині: {{reason}}",
-    "sharedListsNotHere": "Він ділив деякі списки (адміни, бани...) з іншими серверами, але з жодним із тутешніх, тому лишає свої. Налаштуй спільні списки знову в «Адмінах», якщо хочеш."
+    "websiteDownloadsDiscordIsntSet": "«Сайт, завантаження й Discord» ще не налаштовано на машині: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Не вдалося зв'язатися зі списком серверів Loner-Strike.",
@@ -697,10 +697,10 @@
     "couldntReadTheServerList": "Не вдалося прочитати список серверів ({{reason}}). Спробуй ще раз за мить.",
     "couldntWriteFriendsCfg": "Не вдалося записати friends.cfg ({{reason}}).",
     "pickPortHltv": "Обери порт від 27015 до 27019 (27020 — для HLTV).",
-    "startOptionsBeginLike": "Параметри запуску починаються з - або +, наприклад -pingboost 2. Ігрові налаштування (гравітація, час раунду) задаються в Game Mode Menu: сервер виставляє їх знову на кожній мапі.",
-    "thatsTooManyStartOptions": "Забагато параметрів запуску.",
+    "portUsedByHltv": "Порт {{port}} на цій машині вже використовує HLTV на «{{server}}». Обери інший.",
     "portUsedByServer": "Порт {{port}} на цій машині вже використовує «{{server}}». Обери інший.",
-    "portUsedByHltv": "Порт {{port}} на цій машині вже використовує HLTV на «{{server}}». Обери інший."
+    "startOptionsBeginLike": "Параметри запуску починаються з - або +, наприклад -pingboost 2. Ігрові налаштування (гравітація, час раунду) задаються в Game Mode Menu: сервер виставляє їх знову на кожній мапі.",
+    "thatsTooManyStartOptions": "Забагато параметрів запуску."
   },
   "setup": {
     "components": {
@@ -738,6 +738,7 @@
       "theDownloadIsMissingA": "У завантаженні {{what}} бракує файлу, потрібного Loner-Strike ({{file}}).",
       "unpacking": "Розпакування {{what}}"
     },
+    "leftOutOfModeList": "Не додано до списку режимів, доки їхні плагіни не зберуться: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "record": {
       "filesCouldntPutBack_one": "{{count}} файл не вдалося повернути (гра запущена?): {{files}}",
@@ -749,8 +750,7 @@
     "removedMapDownloads_one": "Вилучено {{count}} завантажену мапу",
     "removedMapDownloads_few": "Вилучено {{count}} завантажені мапи",
     "removedMapDownloads_many": "Вилучено {{count}} завантажених мап",
-    "removedMapDownloads_other": "Вилучено {{count}} завантаженої мапи",
-    "leftOutOfModeList": "Не додано до списку режимів, доки їхні плагіни не зберуться: {{modes}}."
+    "removedMapDownloads_other": "Вилучено {{count}} завантаженої мапи"
   },
   "setupApi": {
     "couldntLookForTheGame": "Не вдалося пошукати гру.",
@@ -810,14 +810,14 @@
       "fileIsntProjectsFolder": "Цей файл не в теці проєкту.",
       "isntKindFilePickers": "Файли такого типу тут не приймаються.",
       "nothingToImport": "Нема чого імпортувати.",
+      "pickerTakesModel": "Тут приймаються лише моделі (.mdl).",
+      "pickerTakesSound": "Тут приймаються лише звуки (.wav).",
+      "pickerTakesSprite": "Тут приймаються лише спрайти (.spr).",
       "thatsMoreThanMb": "Це більше {{maxMb}} МБ.",
       "theFilePickerIsntAvailable": "Вибір файлів недоступний.",
       "theGameHasItsOwn": "У грі вже є власний файл {{file}}. Обери іншу назву.",
       "thisServerIsOnAnother": "Цей сервер на іншому комп'ютері: додавай файли до нього там.",
-      "tooManyFilesAtOnce": "Забагато файлів за раз.",
-      "pickerTakesModel": "Тут приймаються лише моделі (.mdl).",
-      "pickerTakesSprite": "Тут приймаються лише спрайти (.spr).",
-      "pickerTakesSound": "Тут приймаються лише звуки (.wav)."
+      "tooManyFilesAtOnce": "Забагато файлів за раз."
     },
     "assets": {
       "added": "Додано {{path}}.",
@@ -843,6 +843,22 @@
       "unknownLog": "Невідомий журнал."
     },
     "callouts": {
+      "namedFromCstrikeNav_one": "Названо {{count}} зону за nav-файлом цієї мапи з CS 1.6. Переглянь її, потім збережи.",
+      "namedFromCstrikeNav_few": "Названо {{count}} зони за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи.",
+      "namedFromCstrikeNav_many": "Названо {{count}} зон за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи.",
+      "namedFromCstrikeNav_other": "Названо {{count}} зони за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи.",
+      "namedFromCzeroNav_one": "Названо {{count}} зону за nav-файлом цієї мапи з Condition Zero. Переглянь її, потім збережи.",
+      "namedFromCzeroNav_few": "Названо {{count}} зони за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
+      "namedFromCzeroNav_many": "Названо {{count}} зон за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
+      "namedFromCzeroNav_other": "Названо {{count}} зони за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
+      "namedFromMarks_one": "Названо {{count}} зону за бомбсайтами, спавнами й зонами мапи. Переглянь її, потім збережи.",
+      "namedFromMarks_few": "Названо {{count}} зони за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
+      "namedFromMarks_many": "Названо {{count}} зон за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
+      "namedFromMarks_other": "Названо {{count}} зони за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
+      "namedFromUsual_one": "Названо {{count}} зону за звичними позиціями цієї мапи. Переглянь її, потім збережи.",
+      "namedFromUsual_few": "Названо {{count}} зони за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
+      "namedFromUsual_many": "Названо {{count}} зон за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
+      "namedFromUsual_other": "Названо {{count}} зони за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
       "no": "У {{game_dir}} немає {{file}}.",
       "noAreaNav": "У цьому nav-файлі немає зони {{id}}.",
       "nothingToSaveTheNames": "Нема чого зберігати: назви ті самі.",
@@ -853,23 +869,7 @@
       "thatsPlacesNavHold": "Тут {{places}} місць, а nav-файл вміщує {{max}}.",
       "theNavCouldntBeSaved": "Не вдалося зберегти nav-файл у теці maps ({{reason}}).",
       "theNewNavDidntCome": "Новий nav-файл після перечитування не збігся. Нічого не збережено.",
-      "theNewNavDidntRead": "Новий nav-файл не вдалося перечитати ({{reason}}). Нічого не збережено.",
-      "namedFromUsual_one": "Названо {{count}} зону за звичними позиціями цієї мапи. Переглянь її, потім збережи.",
-      "namedFromUsual_few": "Названо {{count}} зони за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
-      "namedFromUsual_many": "Названо {{count}} зон за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
-      "namedFromUsual_other": "Названо {{count}} зони за звичними позиціями цієї мапи. Переглянь їх, потім збережи.",
-      "namedFromMarks_one": "Названо {{count}} зону за бомбсайтами, спавнами й зонами мапи. Переглянь її, потім збережи.",
-      "namedFromMarks_few": "Названо {{count}} зони за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
-      "namedFromMarks_many": "Названо {{count}} зон за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
-      "namedFromMarks_other": "Названо {{count}} зони за бомбсайтами, спавнами й зонами мапи. Переглянь їх, потім збережи.",
-      "namedFromCzeroNav_one": "Названо {{count}} зону за nav-файлом цієї мапи з Condition Zero. Переглянь її, потім збережи.",
-      "namedFromCzeroNav_few": "Названо {{count}} зони за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
-      "namedFromCzeroNav_many": "Названо {{count}} зон за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
-      "namedFromCzeroNav_other": "Названо {{count}} зони за nav-файлом цієї мапи з Condition Zero. Переглянь їх, потім збережи.",
-      "namedFromCstrikeNav_one": "Названо {{count}} зону за nav-файлом цієї мапи з CS 1.6. Переглянь її, потім збережи.",
-      "namedFromCstrikeNav_few": "Названо {{count}} зони за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи.",
-      "namedFromCstrikeNav_many": "Названо {{count}} зон за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи.",
-      "namedFromCstrikeNav_other": "Названо {{count}} зони за nav-файлом цієї мапи з CS 1.6. Переглянь їх, потім збережи."
+      "theNewNavDidntRead": "Новий nav-файл не вдалося перечитати ({{reason}}). Нічого не збережено."
     },
     "community": {
       "atMostScreenshots": "Щонайбільше {{max}} скриншотів.",
@@ -1020,13 +1020,13 @@
       "notSaved": "Не збережено: {{text}}",
       "notSavedWouldCome": "Не збережено: {{name}} вийде в грі іншою ({{setting}}: {{got}} замість {{wanted}}). Можливо, у файлі там є щось, чого Студія не розуміє.",
       "notSavedWouldntGame": "Не збережено: {{name}} не буде в грі (забагато типів?).",
+      "spawnedAtSpawn": "{{kind}} тепер у грі на спавні терористів.",
+      "spawnedWhereLooking": "{{kind}} тепер у грі там, куди ти дивишся.",
       "thatIsntACreatureTypes": "Це не назва типу істоти.",
       "thatIsntAModeId": "Це не id режиму.",
       "theGameReadYourCreature": "Гра перечитала твої типи істот. Нові моделі й звуки — з наступної мапи.",
       "thisServerIsOnAnother": "Цей сервер на іншому комп'ютері: редагуй його істот там.",
-      "tooManyModels": "Забагато моделей.",
-      "spawnedWhereLooking": "{{kind}} тепер у грі там, куди ти дивишся.",
-      "spawnedAtSpawn": "{{kind}} тепер у грі на спавні терористів."
+      "tooManyModels": "Забагато моделей."
     },
     "creaturesend": {
       "removedFromServers_one": "Вилучено з {{count}} сервера. Зміни діють з наступної мапи.",
@@ -1117,10 +1117,31 @@
         "brushes_few": "{{class}} #{{entity}} ({{count}} браші)",
         "brushes_many": "{{class}} #{{entity}} ({{count}} брашів)",
         "brushes_other": "{{class}} #{{entity}} ({{count}} браша)",
+        "clipnodesFix": "Накрий дрібні деталі брашем CLIP і зроби їх func_illusionary (або func_detail з zhlt_noclip 1); спрости похилі й круглі браші, яких торкаються гравці.",
+        "edictsName": "Едікти на старті (оцінка)",
+        "edictsWhat": "ентіті, що живуть у грі (світло без назви й func_detail прибираються компіляцією), плюс 32 гравці",
+        "entitiesFix": "Менше ентіті або коротші ключі.",
+        "entitiesName": "Ентіті",
+        "entitiesWhat": "кожне ентіті на мапі, разом зі світом",
         "faces_one": "{{texture}} на {{count}} грані",
         "faces_few": "{{texture}} на {{count}} гранях",
         "faces_many": "{{texture}} на {{count}} гранях",
-        "faces_other": "{{texture}} на {{count}} грані"
+        "faces_other": "{{texture}} на {{count}} грані",
+        "fromLastCompile": "з останньої компіляції",
+        "geometryFix": "Прив'яжи дрібні деталі до func_detail, щоб вони не дробили листи світу; менше граней на круглих формах; NULL на гранях, яких ніхто не бачить.",
+        "lightingFix": "Більший масштаб текстури на великих гранях (менше семплів лайтмапи); NULL або SKY на гранях, яких ніхто не бачить.",
+        "liveEdictsFix": "Менше живих ентіті: світло без назви, func_detail і func_group не рахуються; env_sprite, cycler_sprite і ambient_generic рахуються кожен.",
+        "liveEntitiesFix": "Світло без назви прибирається компіляцією; менше допоміжних info_ та env_, або один multi_manager на багато цілей.",
+        "liveModelsFix": "Об'єднай func_wall, які ніколи не рухаються й не змінюються, в один (або зроби їх func_detail); кожні двері, тригер і руйнівне — це одна модель.",
+        "liveTexturesFix": "Заміни рідко вживані текстури тими, що вже є на мапі (Правка > Знайти й замінити).",
+        "modelsFix": "Об'єднай func_wall, які ніколи не рухаються й не змінюються, в один, або зроби їх func_detail.",
+        "modelsName": "Браш-ентіті (моделі)",
+        "modelsWhat": "кожне браш-ентіті — це модель, плюс світ (func_detail і func_group — ні)",
+        "texinfoFix": "Менше різних вирівнювань текстур: прив'язка до сітки й однаковий масштаб на суміжних гранях.",
+        "texturesFix": "Менше різних текстур або менші; не вбудовуй великі WAD через wadinclude.",
+        "texturesName": "Різні текстури",
+        "texturesWhat": "кожна текстура, яку використовує грань, рахується один раз",
+        "worldBrush": "браш світу #{{brush}}"
       },
       "carvedBrushes_one": "Вирізано {{count}} браш.",
       "carvedBrushes_few": "Вирізано {{count}} браші.",
@@ -1439,14 +1460,14 @@
         "yesNo": "Лише так або ні."
       },
       "graph": {
-        "timelineTooBusy_one": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузол. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
-        "timelineTooBusy_few": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузли. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
-        "timelineTooBusy_many": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузлів. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
-        "timelineTooBusy_other": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузла. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
         "timelinePerPlayerTooBusy_one": "Цей Timeline працює окремо для кожного гравця (до 32 копій), по {{rate}} оновлень на секунду в кожній. Це до {{updates}} оновлень на секунду, і кожне запускає {{count}} вузол. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
         "timelinePerPlayerTooBusy_few": "Цей Timeline працює окремо для кожного гравця (до 32 копій), по {{rate}} оновлень на секунду в кожній. Це до {{updates}} оновлень на секунду, і кожне запускає {{count}} вузли. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
         "timelinePerPlayerTooBusy_many": "Цей Timeline працює окремо для кожного гравця (до 32 копій), по {{rate}} оновлень на секунду в кожній. Це до {{updates}} оновлень на секунду, і кожне запускає {{count}} вузлів. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
-        "timelinePerPlayerTooBusy_other": "Цей Timeline працює окремо для кожного гравця (до 32 копій), по {{rate}} оновлень на секунду в кожній. Це до {{updates}} оновлень на секунду, і кожне запускає {{count}} вузла. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх."
+        "timelinePerPlayerTooBusy_other": "Цей Timeline працює окремо для кожного гравця (до 32 копій), по {{rate}} оновлень на секунду в кожній. Це до {{updates}} оновлень на секунду, і кожне запускає {{count}} вузла. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
+        "timelineTooBusy_one": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузол. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
+        "timelineTooBusy_few": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузли. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
+        "timelineTooBusy_many": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузлів. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх.",
+        "timelineTooBusy_other": "Цей Timeline робить {{updates}} оновлень на секунду, і кожне запускає {{count}} вузла. Збільш його Tick (0,2 с усе ще виглядає плавно), скороти Update або запускай один Timeline для всіх."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Не вдалося зберегти історію версій ({{reason}})."

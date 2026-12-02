@@ -118,6 +118,7 @@
     "restored": "Atjaunots: {{done}}.",
     "setupInstallsLs": "Uzstādīšana instalē Loner-Strike no savām pārbaudītajām lejupielādēm (programmu failus rezerves kopija nekad neatnes).",
     "setupInstallsParts": "Uzstādīšana instalē {{names}} no savām pārbaudītajām lejupielādēm (programmu failus rezerves kopija nekad neatnes).",
+    "sharedListsNotHere": "Tas koplietoja dažus sarakstus (admini, bani...) ar citiem serveriem, bet ne ar kādu no šeit esošajiem, tāpēc tas patur savus. Ja vēlies, uzstādi koplietošanu vēlreiz sadaļā Admini.",
     "somethingElseIsBeingSet": "Kaut kas cits tiek uzstādīts. Pagaidi, līdz tas beidzas, tad atjauno.",
     "stopFirstThenRestore": "Vispirms aptur {{name}}, tad atjauno.",
     "thatsBeingRestoredAlready": "Tas jau tiek atjaunots.",
@@ -125,8 +126,7 @@
     "thePasswordsInThisBackup": "Paroles šajā rezerves kopijā aizslēdza jaunāka Loner-Strike versija. Atjaunini lietotni vai atjauno bez tām.",
     "thereIsntEnoughFreeSpace": "Šai atjaunošanai nepietiek brīvas vietas: vajag apmēram {{want}}, bet diskā brīvs ir {{free}}. Atbrīvo vietu un mēģini vēlreiz.",
     "updatedVersionBackupOlder": "Atjaunināti uz šo versiju, jo rezerves kopijā bija vecākas: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Vietne, lejupielādes un Discord mašīnā vēl nav uzstādīts: {{reason}}",
-    "sharedListsNotHere": "Tas koplietoja dažus sarakstus (admini, bani...) ar citiem serveriem, bet ne ar kādu no šeit esošajiem, tāpēc tas patur savus. Ja vēlies, uzstādi koplietošanu vēlreiz sadaļā Admini."
+    "websiteDownloadsDiscordIsntSet": "Vietne, lejupielādes un Discord mašīnā vēl nav uzstādīts: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Neizdevās sasniegt Loner-Strike serveru sarakstu.",
@@ -671,10 +671,10 @@
     "couldntReadTheServerList": "Neizdevās nolasīt serveru sarakstu ({{reason}}). Pēc brīža mēģini vēlreiz.",
     "couldntWriteFriendsCfg": "Neizdevās ierakstīt friends.cfg ({{reason}}).",
     "pickPortHltv": "Izvēlies portu no 27015 līdz 27019 (27020 ir HLTV).",
-    "startOptionsBeginLike": "Palaišanas opcijas sākas ar - vai +, piemēram, -pingboost 2. Spēles iestatījumi (gravitācija, raunda laiks) pieder Game Mode Menu: serveris tos uzstāda no jauna katrā kartē.",
-    "thatsTooManyStartOptions": "Par daudz palaišanas opciju.",
+    "portUsedByHltv": "Portu {{port}} šajā mašīnā jau aizņem HLTV serverī „{{server}}”. Izvēlies citu.",
     "portUsedByServer": "Portu {{port}} šajā mašīnā jau aizņem „{{server}}”. Izvēlies citu.",
-    "portUsedByHltv": "Portu {{port}} šajā mašīnā jau aizņem HLTV serverī „{{server}}”. Izvēlies citu."
+    "startOptionsBeginLike": "Palaišanas opcijas sākas ar - vai +, piemēram, -pingboost 2. Spēles iestatījumi (gravitācija, raunda laiks) pieder Game Mode Menu: serveris tos uzstāda no jauna katrā kartē.",
+    "thatsTooManyStartOptions": "Par daudz palaišanas opciju."
   },
   "setup": {
     "components": {
@@ -712,6 +712,7 @@
       "theDownloadIsMissingA": "Lejupielādētajam {{what}} trūkst faila, kas vajadzīgs Loner-Strike ({{file}}).",
       "unpacking": "Atarhivē {{what}}"
     },
+    "leftOutOfModeList": "Izlaisti no režīmu saraksta, līdz to spraudņi nokompilēsies: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "record": {
       "filesCouldntPutBack_zero": "{{count}} failus nevarēja atlikt atpakaļ (vai spēle darbojas?): {{files}}",
@@ -721,8 +722,7 @@
     },
     "removedMapDownloads_zero": "Noņemtas {{count}} karšu lejupielādes",
     "removedMapDownloads_one": "Noņemta {{count}} kartes lejupielāde",
-    "removedMapDownloads_other": "Noņemtas {{count}} karšu lejupielādes",
-    "leftOutOfModeList": "Izlaisti no režīmu saraksta, līdz to spraudņi nokompilēsies: {{modes}}."
+    "removedMapDownloads_other": "Noņemtas {{count}} karšu lejupielādes"
   },
   "setupApi": {
     "couldntLookForTheGame": "Neizdevās meklēt spēli.",
@@ -782,14 +782,14 @@
       "fileIsntProjectsFolder": "Šis fails nav projekta mapē.",
       "isntKindFilePickers": "Šāda veida failus izvēlnes nepieņem.",
       "nothingToImport": "Nav ko importēt.",
+      "pickerTakesModel": "Šeit var izvēlēties tikai modeli (.mdl).",
+      "pickerTakesSound": "Šeit var izvēlēties tikai skaņu (.wav).",
+      "pickerTakesSprite": "Šeit var izvēlēties tikai spraitu (.spr).",
       "thatsMoreThanMb": "Tas ir vairāk nekā {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "Failu izvēle nav pieejama.",
       "theGameHasItsOwn": "Spēlei jau ir savs fails ar nosaukumu {{file}}. Izvēlies citu nosaukumu.",
       "thisServerIsOnAnother": "Šis serveris ir citā datorā: pievieno failus tam tur.",
-      "tooManyFilesAtOnce": "Par daudz failu vienlaikus.",
-      "pickerTakesModel": "Šeit var izvēlēties tikai modeli (.mdl).",
-      "pickerTakesSprite": "Šeit var izvēlēties tikai spraitu (.spr).",
-      "pickerTakesSound": "Šeit var izvēlēties tikai skaņu (.wav)."
+      "tooManyFilesAtOnce": "Par daudz failu vienlaikus."
     },
     "assets": {
       "added": "Pievienots {{path}}.",
@@ -815,6 +815,18 @@
       "unknownLog": "Nezināms žurnāls."
     },
     "callouts": {
+      "namedFromCstrikeNav_zero": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no CS 1.6). Pārskati tās, tad saglabā.",
+      "namedFromCstrikeNav_one": "Nosaukta {{count}} zona (avots: šīs kartes nav fails no CS 1.6). Pārskati to, tad saglabā.",
+      "namedFromCstrikeNav_other": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no CS 1.6). Pārskati tās, tad saglabā.",
+      "namedFromCzeroNav_zero": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no Condition Zero). Pārskati tās, tad saglabā.",
+      "namedFromCzeroNav_one": "Nosaukta {{count}} zona (avots: šīs kartes nav fails no Condition Zero). Pārskati to, tad saglabā.",
+      "namedFromCzeroNav_other": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no Condition Zero). Pārskati tās, tad saglabā.",
+      "namedFromMarks_zero": "Nosauktas {{count}} zonas (avots: kartes bumbas vietas, spawni un zonas). Pārskati tās, tad saglabā.",
+      "namedFromMarks_one": "Nosaukta {{count}} zona (avots: kartes bumbas vietas, spawni un zonas). Pārskati to, tad saglabā.",
+      "namedFromMarks_other": "Nosauktas {{count}} zonas (avots: kartes bumbas vietas, spawni un zonas). Pārskati tās, tad saglabā.",
+      "namedFromUsual_zero": "Nosauktas {{count}} zonas (avots: šīs kartes ierastie callouts). Pārskati tās, tad saglabā.",
+      "namedFromUsual_one": "Nosaukta {{count}} zona (avots: šīs kartes ierastie callouts). Pārskati to, tad saglabā.",
+      "namedFromUsual_other": "Nosauktas {{count}} zonas (avots: šīs kartes ierastie callouts). Pārskati tās, tad saglabā.",
       "no": "Mapē {{game_dir}} nav {{file}}.",
       "noAreaNav": "Šajā nav failā nav zonas {{id}}.",
       "nothingToSaveTheNames": "Nav ko saglabāt: nosaukumi ir tie paši.",
@@ -824,19 +836,7 @@
       "thatsPlacesNavHold": "Tās ir {{places}} vietas; nav failā var būt {{max}}.",
       "theNavCouldntBeSaved": "Neizdevās saglabāt nav failu karšu mapē ({{reason}}).",
       "theNewNavDidntCome": "Jaunais nav fails nolasījās atpakaļ citādāks. Nekas netika saglabāts.",
-      "theNewNavDidntRead": "Jauno nav failu neizdevās nolasīt atpakaļ ({{reason}}). Nekas netika saglabāts.",
-      "namedFromUsual_zero": "Nosauktas {{count}} zonas (avots: šīs kartes ierastie callouts). Pārskati tās, tad saglabā.",
-      "namedFromUsual_one": "Nosaukta {{count}} zona (avots: šīs kartes ierastie callouts). Pārskati to, tad saglabā.",
-      "namedFromUsual_other": "Nosauktas {{count}} zonas (avots: šīs kartes ierastie callouts). Pārskati tās, tad saglabā.",
-      "namedFromMarks_zero": "Nosauktas {{count}} zonas (avots: kartes bumbas vietas, spawni un zonas). Pārskati tās, tad saglabā.",
-      "namedFromMarks_one": "Nosaukta {{count}} zona (avots: kartes bumbas vietas, spawni un zonas). Pārskati to, tad saglabā.",
-      "namedFromMarks_other": "Nosauktas {{count}} zonas (avots: kartes bumbas vietas, spawni un zonas). Pārskati tās, tad saglabā.",
-      "namedFromCzeroNav_zero": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no Condition Zero). Pārskati tās, tad saglabā.",
-      "namedFromCzeroNav_one": "Nosaukta {{count}} zona (avots: šīs kartes nav fails no Condition Zero). Pārskati to, tad saglabā.",
-      "namedFromCzeroNav_other": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no Condition Zero). Pārskati tās, tad saglabā.",
-      "namedFromCstrikeNav_zero": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no CS 1.6). Pārskati tās, tad saglabā.",
-      "namedFromCstrikeNav_one": "Nosaukta {{count}} zona (avots: šīs kartes nav fails no CS 1.6). Pārskati to, tad saglabā.",
-      "namedFromCstrikeNav_other": "Nosauktas {{count}} zonas (avots: šīs kartes nav fails no CS 1.6). Pārskati tās, tad saglabā."
+      "theNewNavDidntRead": "Jauno nav failu neizdevās nolasīt atpakaļ ({{reason}}). Nekas netika saglabāts."
     },
     "community": {
       "atMostScreenshots": "Ne vairāk kā {{max}} ekrānuzņēmumi.",
@@ -986,13 +986,13 @@
       "notSaved": "Nav saglabāts: {{text}}",
       "notSavedWouldCome": "Nav saglabāts: {{name}} spēlē izskatītos citādi ({{setting}}: {{got}}, nevis {{wanted}}). Failā tur var būt kaut kas, ko Studija nesaprot.",
       "notSavedWouldntGame": "Nav saglabāts: {{name}} nebūtu spēlē (par daudz tipu?).",
+      "spawnedAtSpawn": "Radība {{kind}} ir spēlē teroristu spawnā.",
+      "spawnedWhereLooking": "Radība {{kind}} ir spēlē tur, kur tu skaties.",
       "thatIsntACreatureTypes": "Tas nav radības tipa nosaukums.",
       "thatIsntAModeId": "Tas nav režīma ID.",
       "theGameReadYourCreature": "Spēle vēlreiz nolasīja tavus radību tipus. Jaunie modeļi un skaņas gaida nākamo karti.",
       "thisServerIsOnAnother": "Šis serveris ir citā datorā: rediģē tā radības tur.",
-      "tooManyModels": "Par daudz modeļu.",
-      "spawnedWhereLooking": "Radība {{kind}} ir spēlē tur, kur tu skaties.",
-      "spawnedAtSpawn": "Radība {{kind}} ir spēlē teroristu spawnā."
+      "tooManyModels": "Par daudz modeļu."
     },
     "creaturesend": {
       "removedFromServers_zero": "Noņemts no {{count}} serveriem. Tie to izmantos no nākamās kartes.",
@@ -1073,9 +1073,30 @@
         "brushes_zero": "{{class}} #{{entity}} ({{count}} braši)",
         "brushes_one": "{{class}} #{{entity}} ({{count}} brašs)",
         "brushes_other": "{{class}} #{{entity}} ({{count}} braši)",
+        "clipnodesFix": "Pārklāj sīkas detaļas ar CLIP brašu un padari tās par func_illusionary (vai func_detail ar zhlt_noclip 1); vienkāršo slīpos un apaļos brašus, kurām pieskaras spēlētāji.",
+        "edictsName": "Edikti sākumā (aptuveni)",
+        "edictsWhat": "entītijas, kas dzīvo spēlē (gaismas bez nosaukuma un func_detail kompilējot pazūd), plus 32 spēlētāji",
+        "entitiesFix": "Mazāk entītiju vai īsākas atslēgas.",
+        "entitiesName": "Entītijas",
+        "entitiesWhat": "katra entītija kartē, ieskaitot pasauli",
         "faces_zero": "{{texture}} uz {{count}} virsmām",
         "faces_one": "{{texture}} uz {{count}} virsmas",
-        "faces_other": "{{texture}} uz {{count}} virsmām"
+        "faces_other": "{{texture}} uz {{count}} virsmām",
+        "fromLastCompile": "no pēdējās kompilācijas",
+        "geometryFix": "Piesien sīkas detaļas pie func_detail, lai tās nesadala pasaules lapas; mazāk malu apaļām formām; NULL uz virsmām, ko neviens neredz.",
+        "lightingFix": "Lielāks tekstūras mērogs uz lielām virsmām (mazāk gaismas kartes paraugu); NULL vai SKY uz virsmām, ko neviens neredz.",
+        "liveEdictsFix": "Mazāk dzīvu entītiju: gaismas bez nosaukuma, func_detail un func_group neskaitās; env_sprite, cycler_sprite un ambient_generic skaitās katrs.",
+        "liveEntitiesFix": "Gaismas bez nosaukuma kompilējot pazūd; izmanto mazāk info_ un env_ palīgu vai vienu multi_manager daudziem mērķiem.",
+        "liveModelsFix": "Apvieno vienā func_wall, kas nekad nekustas un nemainās (vai padari tos par func_detail); katras durvis, trigeris un plīstošais ir viens modelis.",
+        "liveTexturesFix": "Aizstāj reti lietotas tekstūras ar tām, kas jau ir kartē (Rediģēt > Atrast un aizstāt).",
+        "modelsFix": "Apvieno vienā func_wall, kas nekad nekustas un nemainās, vai padari tos par func_detail.",
+        "modelsName": "Braša entītijas (modeļi)",
+        "modelsWhat": "katra braša entītija ir modelis, plus pasaule (func_detail un func_group nav)",
+        "texinfoFix": "Mazāk dažādu tekstūru izlīdzinājumu: piesaiste režģim un vienāds mērogs uz atbilstošām virsmām.",
+        "texturesFix": "Mazāk dažādu tekstūru vai mazākas; neiekļauj lielus WAD ar wadinclude.",
+        "texturesName": "Dažādas tekstūras",
+        "texturesWhat": "katra tekstūra, ko izmanto virsma, skaitīta vienreiz",
+        "worldBrush": "pasaules brašs #{{brush}}"
       },
       "carvedBrushes_zero": "Izgriezti {{count}} braši.",
       "carvedBrushes_one": "Izgriezts {{count}} brašs.",
@@ -1386,12 +1407,12 @@
         "yesNo": "Tikai jā vai nē."
       },
       "graph": {
-        "timelineTooBusy_zero": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
-        "timelineTooBusy_one": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglu. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
-        "timelineTooBusy_other": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
         "timelinePerPlayerTooBusy_zero": "Šī Timeline darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
         "timelinePerPlayerTooBusy_one": "Šī Timeline darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglu. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
-        "timelinePerPlayerTooBusy_other": "Šī Timeline darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem."
+        "timelinePerPlayerTooBusy_other": "Šī Timeline darbojas katram spēlētājam atsevišķi (līdz 32 kopijām), katra {{rate}} reizes sekundē. Līdz {{updates}} atjauninājumiem sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
+        "timelineTooBusy_zero": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
+        "timelineTooBusy_one": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglu. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem.",
+        "timelineTooBusy_other": "Šī Timeline veic {{updates}} atjauninājumus sekundē, katrā izpildot {{count}} mezglus. Palielini tās Tick (0,2 s joprojām izskatās plūstoši), saīsini Update vai atskaņo vienu Timeline visiem."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Neizdevās saglabāt versiju vēsturi ({{reason}})."

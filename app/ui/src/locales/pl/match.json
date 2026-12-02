@@ -123,5 +123,7 @@
   "roundOvertime": "Runda {{round}} z {{max}}, dogrywka",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "Oglądają: {{names}}",
-  "dateOvertime": "{{date}}, dogrywka"
+  "dateOvertime": "{{date}}, dogrywka",
+  "teamCaptain": "Drużyna {{name}}",
+  "teamNumber": "Drużyna {{n}}"
 }

@@ -408,11 +408,19 @@ function History({ matches }: { matches: Match[] }) {
   );
 }
 
+/** matches.json names a team "Team <captain>" or "Team <number>" (English data the plugin writes):
+ *  shown in the app's language. */
+function teamName(name: string, t: (k: string, o?: Record<string, string | number>) => string): string {
+  const m = /^Team (.+)$/.exec(name);
+  if (!m) return name;
+  return /^\d+$/.test(m[1]) ? t("teamNumber", { n: Number(m[1]) }) : t("teamCaptain", { name: m[1] });
+}
+
 function Side({ team, won }: { team: Team; won: boolean }) {
   const { t } = useT("match");
   return (
     <div className={`match-side${won ? " won" : ""}`}>
-      <b>{team.name}</b>
+      <b>{teamName(team.name, t)}</b>
       {won && <span className="match-pill ok">{t("won")}</span>}
       <span className="muted">{team.players.length ? team.players.join(", ") : t("noNames")}</span>
     </div>

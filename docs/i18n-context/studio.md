@@ -54,16 +54,29 @@ models/, .wav .spr .mdl .csv), keys (F1, F7, F9, Space, C, Shift), mode names th
 names in examples (Infection, Rifle Reward, Last Stand, Battle Royale: translate only if your
 players know them by a local name), GameBanana, Steam, CrossOver.
 
-### What stays English on purpose
+### Node titles are translated
 
 Node titles, pin labels, node help, settings and choices are translated, in their own catalog
 (`locales/<lang>/studio/nodes.json`, see TRANSLATING.md). Wherever text in this file names a
-node (`canvas.start.*`, `palette.callEvent`/`setTimer`/`switch`, tour and help sentences), use
-that node's title as your nodes.json has it. Some Studio text still shows in English even in
-a full translation: the node documentation pages (schema, library, Node help pages), example
-modes and templates, editor kits, setting limits, bot notes, and the generated Pawn code (it
-goes into the game). Keep palette categories and type names here consistent with the
-translated node titles.
+node (`canvas.start.*`, `palette.callEvent`/`setTimer`/`switch`/`customEvent`, `drop.*`, tour and
+help sentences), use that node's title as your nodes.json has it.
+
+The titles the canvas builds for a mode's own pieces follow the same node titles: `nodeName.get`
+/ `set` ("Get {{name}}" = your Get Variable / Set Variable title with the variable's name),
+`nodeName.make` / `break` (Make Struct / Break Struct), `nodeName.macroIn` / `macroOut` (Macro
+Entry / Exit), `nodeName.timeline`, `nodeName.callPick` / `macroPick` (a Call or Macro node with
+nothing picked yet), `pins.thenN` / `outN` (Sequence's "Then 0" and Multi Gate's "Out 0" pins:
+the same words as those pins in nodes.json). Saved graphs keep ids only, so these never change
+what a mode does.
+
+`limits.*` are the names of the comfort-limit settings (Limits group) as the Studio shows them.
+The setting itself is saved into the mode in English (it goes into the plugin and the game's
+mode settings), so only the Studio's view of it is translated.
+
+Some Studio text still shows in English even in a full translation: the node documentation
+pages (schema, library, Node help pages), example modes and templates, editor kits, bot notes,
+data table import messages, and the generated Pawn code (it goes into the game). Keep palette
+categories and type names here consistent with the translated node titles.
 
 ## Placeholders
 

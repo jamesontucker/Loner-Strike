@@ -395,7 +395,9 @@
       "enum": "Criar um novo e usar aqui (também: o + ao lado de Enums no painel Meu modo à esquerda)",
       "table": "Criar uma nova e usar aqui (também: o + ao lado de Tabelas de dados no painel Meu modo à esquerda)",
       "function": "Criar uma nova e usar aqui (também: o + ao lado de Funções no painel Meu modo à esquerda)"
-    }
+    },
+    "on": "Ligado",
+    "playersTo": "a"
   },
   "modelPointPicker": {
     "bone": "Osso (bone)",
@@ -686,7 +688,8 @@
       "myLibrary": "Minha biblioteca",
       "values": "Valores",
       "actions": "Ações"
-    }
+    },
+    "itsFields": "Os campos de um {{name}}."
   },
   "requirements": {
     "recommendedMaps": "Mapas recomendados",
@@ -725,7 +728,7 @@
   },
   "results": {
     "results": "Resultados",
-    "testRunPlaysTheMode": "O teste roda o modo num servidor oculto com bots por cerca de um minuto e meio (um trecho sem o modo primeiro, depois o modo, um reinício de round e uma troca de mapa) e diz o que aconteceu. Seu jogo não é afetado.",
+    "testRunPlaysTheMode": "O teste roda o modo num servidor oculto com bots por cerca de dois minutos (um trecho sem o modo primeiro, depois o modo, um reinício de round e uma troca de mapa) e diz o que aconteceu. Seu jogo não é afetado.",
     "startATestRun": "Iniciar um teste",
     "cancel": "Cancelar",
     "theMode": "O modo",
@@ -761,7 +764,6 @@
     "nodeRunsASecond": "execuções de node por segundo.",
     "hide": "Ocultar",
     "copied": "Copiado",
-    "steps": "Os passos (",
     "problems": "Problemas",
     "show": "Mostrar",
     "updatedAsYouEdit": "(atualizado enquanto você edita).",
@@ -781,7 +783,9 @@
     "statusStale": "{{what}} {{ago}} (editado depois)",
     "canceledTheHiddenServer": "Cancelado. O servidor oculto foi parado.",
     "nothingCompiledYet": "Nada compilado ainda nesta sessão.",
-    "them": "Mostrar"
+    "them": "Mostrar",
+    "stepsSummary": "Os passos ({{count}}, cerca de {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Procurar…",
@@ -954,22 +958,24 @@
     "removeRow": "Remover a linha {{number}}",
     "aTableHasAtMost": "Uma tabela tem no máximo {{max}} linhas.",
     "name": "Nome",
-    "rowsUsed": "linhas · usada por",
-    "node": "node",
     "pasteRowsFromASpreadsheet": "Cole linhas de uma planilha ou de um arquivo CSV (vírgulas ou tabs), na ordem das colunas. Uma primeira linha com os nomes das colunas é ignorada. Ou",
-    "row3": "linha",
-    "importedFix": "importada. Corrija",
-    "belowAndImportAgain": "abaixo e importe de novo:",
-    "line": "Linha",
-    "and": "e",
-    "more": "a mais",
     "key": "chave",
     "delete": "Excluir",
     "deleteUsed_one": "Excluir \"{{name}}\"? {{count}} node usa ela e vai mostrar um problema até ser alterado.",
     "deleteUsed_many": "Excluir \"{{name}}\"? {{count}} nodes usam ela e vão mostrar um problema até serem alterados.",
     "deleteUsed_other": "Excluir \"{{name}}\"? {{count}} nodes usam ela e vão mostrar um problema até serem alterados.",
     "replaceTheRows": "Substituir as linhas existentes",
-    "type": "Tipo de {{name}}"
+    "type": "Tipo de {{name}}",
+    "rowsUsedBy_one": "{{rows}} de {{max}} linhas · usada por {{count}} node",
+    "rowsUsedBy_many": "{{rows}} de {{max}} linhas · usada por {{count}} nodes",
+    "rowsUsedBy_other": "{{rows}} de {{max}} linhas · usada por {{count}} nodes",
+    "rowsRefused_one": "{{count}} linha não foi importada. Corrija abaixo e importe de novo:",
+    "rowsRefused_many": "{{count}} linhas não foram importadas. Corrija abaixo e importe de novo:",
+    "rowsRefused_other": "{{count}} linhas não foram importadas. Corrija abaixo e importe de novo:",
+    "lineReason": "Linha {{line}}: {{reason}}",
+    "andMore_one": "e mais {{count}}",
+    "andMore_many": "e mais {{count}}",
+    "andMore_other": "e mais {{count}}"
   },
   "timelineEditor": {
     "timelineName": "Nome da Timeline",
@@ -1106,12 +1112,21 @@
     "savingWhatsThereNow": "Salvando o que está lá agora…",
     "last50Saves": "Os últimos 50 salvamentos deste modo. Escolha um para ver como o grafo mudou desde então; Restaurar traz ele de volta.",
     "lastSave": " (o último salvamento)",
-    "nodes": "nodes",
-    "added": "adicionados",
-    "changed": "alterados",
-    "removed": "removidos",
     "restoredUndoBringsBack": "Restaurado. Desfazer traz de volta o que estava lá; Salvar mantém.",
-    "readingTheVersion": "Lendo a versão de {{time}}…"
+    "readingTheVersion": "Lendo a versão de {{time}}…",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_many": "{{count}} nodes",
+    "nodeCount_other": "{{count}} nodes",
+    "addedN_one": "{{count}} adicionado",
+    "addedN_many": "{{count}} adicionados",
+    "addedN_other": "{{count}} adicionados",
+    "removedN_one": "{{count}} removido",
+    "removedN_many": "{{count}} removidos",
+    "removedN_other": "{{count}} removidos",
+    "changedN_one": "{{count}} alterado",
+    "changedN_many": "{{count}} alterados",
+    "changedN_other": "{{count}} alterados",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Procurar um modo",
@@ -1179,7 +1194,9 @@
   "pins": {
     "array": "Array de {{type}}",
     "map": "Map de {{key}} para {{type}}",
-    "switch": "Switch por {{name}}"
+    "switch": "Switch por {{name}}",
+    "thenN": "Então {{n}}",
+    "outN": "Saída {{n}}"
   },
   "curves": {
     "ease": {
@@ -1190,5 +1207,68 @@
       "ease": "Ease In-Out",
       "custom": "Personalizada (arraste as tangentes)"
     }
+  },
+  "nodeName": {
+    "get": "Obter {{name}}",
+    "set": "Definir {{name}}",
+    "make": "Criar {{name}}",
+    "break": "Separar {{name}}",
+    "macroIn": "{{name}}: entrada",
+    "macroOut": "{{name}}: saída",
+    "macroPick": "Macro (escolha uma)",
+    "callPick": "Chamar (escolha uma Função)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Arraste para o canvas: {{what}}",
+    "leadInHelp": "arraste o item para o canvas: {{what}}",
+    "toCall": "Arraste para o canvas para chamar",
+    "what": {
+      "var": "Ctrl (⌘): Obter · Alt (⌥): Definir · num pin: um Obter ligado · num fio de fluxo: um Definir nele",
+      "cevent": "Ctrl (⌘): Chamar · Alt (⌥): o node Evento personalizado dele · ou escolha Chamar ou Timer por evento",
+      "event": "o node do evento aqui (ou o que já está neste grafo)",
+      "tline": "o node da Timeline (ou o que já está colocado)",
+      "table": "Obter linha · Alt (⌥): Para cada linha",
+      "enum": "Switch por ele · Ctrl (⌘): um dos valores dele",
+      "struct": "Criar · Alt (⌥): Separar"
+    },
+    "varGone": "Essa variável não existe mais.",
+    "fnGone": "Essa Função não existe mais.",
+    "selfCall": "Uma Função ou Macro não pode chamar a si mesma.",
+    "ceventGone": "Esse evento personalizado não existe mais.",
+    "eventGone": "Esse evento não existe mais.",
+    "eventsInFunction": "Eventos vão num grafo de eventos, não numa Função.",
+    "alreadyHere": "Já está neste grafo",
+    "timelinePlaced": "Essa Timeline já está colocada: aqui está ela",
+    "cantGoOnCanvas": "Isso não pode ir para o canvas."
+  },
+  "limits": {
+    "search_found": "Entidades que uma busca guarda",
+    "free_spot_tries": "Tentativas de achar um lugar livre",
+    "aim_trace": "Traço mais longo do Ponto da mira",
+    "tick_rate": "Execuções do A cada tick por segundo, no máximo",
+    "loop_steps": "Passos de loop por frame",
+    "fn_loop_steps": "Passos de loop numa Função",
+    "markers": "Marcadores de objetivo ao mesmo tempo",
+    "trails": "Rastros ao mesmo tempo",
+    "loop_sounds": "Sons em loop ao mesmo tempo",
+    "ec_attach": "Coisas presas ao mesmo tempo",
+    "ec_anim_loops": "Animações em loop ao mesmo tempo",
+    "ec_npc_moves": "Movimentos de NPC ao mesmo tempo",
+    "ec_map_hooks": "Tipos de entidade do mapa ouvidos",
+    "command_rate": "Usos de Comando do jogador por segundo",
+    "top_players": "Posições em Melhores jogadores",
+    "trigger_volumes": "Volumes de gatilho ao mesmo tempo",
+    "volume_members": "Coisas num volume de gatilho",
+    "avoid_areas": "Áreas que os bots evitam ao mesmo tempo",
+    "visible_things": "Coisas visíveis ao mesmo tempo",
+    "projectiles": "Projéteis ao mesmo tempo",
+    "messages": "Mensagens de efeito por frame"
+  },
+  "debugValue": {
+    "nobody": "ninguém",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, morto)"
   }
 }

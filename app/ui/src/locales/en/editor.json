@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Precached sounds: about {{count}} of 512",
     "modelsWhat": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}} (models, sprites and {{brushEntities}} brush entities); the striped end is the guard's reserve of {{reserve}}",
     "soundsWhat": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}}; the striped end is the guard's reserve of {{reserve}}",
-    "sharesEstimate": "Shares are an estimate from each brush's faces (sloped faces cost more); the compile's own numbers are above."
+    "sharesEstimate": "Shares are an estimate from each brush's faces (sloped faces cost more); the compile's own numbers are above.",
+    "barOver": "{{name}}: {{used}} of {{max}} ({{pct}}%)"
   },
   "checksPanel": {
     "checks": "Checks",

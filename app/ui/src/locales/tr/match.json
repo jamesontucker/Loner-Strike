@@ -117,5 +117,7 @@
   "roundOvertime": "Raunt {{round}}/{{max}}, uzatma",
   "scoreLabel": "CT {{ct}}, T {{t}}",
   "watching": "İzleyenler: {{names}}",
-  "dateOvertime": "{{date}}, uzatma"
+  "dateOvertime": "{{date}}, uzatma",
+  "teamCaptain": "{{name}} takımı",
+  "teamNumber": "{{n}}. takım"
 }

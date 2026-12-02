@@ -14,6 +14,7 @@ import { Sheet } from "../../../ui";
 import { isMenuKey, useContextMenu, type MenuItem } from "./ContextMenu";
 import { deletePart, duplicatePart, partName, partOf, renamePart, usesOf, whereText, type PartRef } from "./parts";
 import { typeLabel } from "./pins";
+import { shownVarName } from "./limits";
 import { saveSnippet, deleteSnippet } from "./snippets";
 import { afterSheetBack, useAskText, useConfirm } from "../../../ui";
 import { askDelete } from "./DeleteDialog";
@@ -397,7 +398,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       {...itemKeys(v.id, v.name)}
       title={`${local ? tr("studio:myBlueprint.typeLocal", { type: typeLabel(graph, v.type) }) : typeLabel(graph, v.type)}. ${dragHint("var")}`}
     >
-      <span className={`st-mb-pin${/^array</.test(v.type) ? " arr" : /^map</.test(v.type) ? " map" : ""}`} style={{ background: typeColor(v.type) }} /> {v.name}
+      <span className={`st-mb-pin${/^array</.test(v.type) ? " arr" : /^map</.test(v.type) ? " map" : ""}`} style={{ background: typeColor(v.type) }} /> {shownVarName(v)}
       <span className="st-muted st-mb-note">{v.scope === "player" ? tr("studio:myBlueprint.perPlayer") : v.scope === "team" ? tr("studio:myBlueprint.perTeam") : ""}</span>
     </button>
   );

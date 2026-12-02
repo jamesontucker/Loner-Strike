@@ -340,10 +340,10 @@
     "usedByGetSet_other": "La usan {{count}} nodos. Arrástrala desde la izquierda al lienzo para Get o Set.",
     "libraryNewer": "Tu biblioteca tiene un “{{name}}” más nuevo (versión {{version}}; esta copia es la versión {{current}}).",
     "markerHelp_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usa {{count}} nodo; arrástralo al lienzo para \"Buscar marcador\".",
-    "markerHelp_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
+    "markerHelp_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
     "markerHelp_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
     "markerHelpPath_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usa {{count}} nodo; arrástralo al lienzo para \"Buscar marcador\".",
-    "markerHelpPath_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
+    "markerHelpPath_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
     "markerHelpPath_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
     "seconds": "{{seconds}} s",
     "looping": "en bucle",
@@ -395,7 +395,9 @@
       "enum": "Crear uno nuevo y usarlo aquí (también: el + junto a Enums en el panel Mi modo a la izquierda)",
       "table": "Crear una nueva y usarla aquí (también: el + junto a Tablas de datos en el panel Mi modo a la izquierda)",
       "function": "Crear una nueva y usarla aquí (también: el + junto a Funciones en el panel Mi modo a la izquierda)"
-    }
+    },
+    "on": "Activado",
+    "playersTo": "a"
   },
   "modelPointPicker": {
     "bone": "Hueso",
@@ -686,7 +688,8 @@
       "myLibrary": "Mi biblioteca",
       "values": "Valores",
       "actions": "Acciones"
-    }
+    },
+    "itsFields": "Los campos de un {{name}}."
   },
   "requirements": {
     "recommendedMaps": "Mapas recomendados",
@@ -725,7 +728,7 @@
   },
   "results": {
     "results": "Resultados",
-    "testRunPlaysTheMode": "El ensayo juega el modo en un servidor oculto con bots durante un minuto y medio (primero un rato sin el modo, luego el modo, un reinicio de ronda y un cambio de mapa) y dice qué pasó. Tu juego no se toca.",
+    "testRunPlaysTheMode": "El ensayo juega el modo en un servidor oculto con bots durante unos dos minutos (primero un rato sin el modo, luego el modo, un reinicio de ronda y un cambio de mapa) y dice qué pasó. Tu juego no se toca.",
     "startATestRun": "Empezar un ensayo",
     "cancel": "Cancelar",
     "theMode": "El modo",
@@ -761,7 +764,6 @@
     "nodeRunsASecond": "ejecuciones de nodos por segundo.",
     "hide": "Ocultar",
     "copied": "Copiado",
-    "steps": "Los pasos (",
     "problems": "Problemas",
     "show": "Mostrar",
     "updatedAsYouEdit": "(se actualiza mientras editas).",
@@ -781,7 +783,9 @@
     "statusStale": "{{what}} {{ago}} (editado desde entonces)",
     "canceledTheHiddenServer": "Cancelado. Se detuvo el servidor oculto.",
     "nothingCompiledYet": "Todavía no se compiló nada en esta sesión.",
-    "them": "Mostrarlos"
+    "them": "Mostrarlos",
+    "stepsSummary": "Los pasos ({{count}}, unos {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Buscar…",
@@ -954,22 +958,24 @@
     "removeRow": "Quitar la fila {{number}}",
     "aTableHasAtMost": "Una tabla tiene como máximo {{max}} filas.",
     "name": "Nombre",
-    "rowsUsed": "filas · la usan",
-    "node": "nodo",
     "pasteRowsFromASpreadsheet": "Pega filas desde una hoja de cálculo o un archivo CSV (comas o tabulaciones), en el orden de las columnas. Una primera fila con los nombres de las columnas se omite. O",
-    "row3": "fila",
-    "importedFix": "importada(s). Arregla",
-    "belowAndImportAgain": "abajo y vuelve a importar:",
-    "line": "Línea",
-    "and": "y",
-    "more": "más",
     "key": "clave",
     "delete": "Borrar",
     "deleteUsed_one": "¿Borrar “{{name}}”? {{count}} nodo la usa y mostrará un problema hasta que lo cambies.",
     "deleteUsed_many": "¿Borrar “{{name}}”? {{count}} nodos la usan y mostrarán un problema hasta que los cambies.",
     "deleteUsed_other": "¿Borrar “{{name}}”? {{count}} nodos la usan y mostrarán un problema hasta que los cambies.",
     "replaceTheRows": "Reemplazar las filas que hay",
-    "type": "Tipo de {{name}}"
+    "type": "Tipo de {{name}}",
+    "rowsUsedBy_one": "{{rows}} de {{max}} filas · la usa {{count}} nodo",
+    "rowsUsedBy_many": "{{rows}} de {{max}} filas · la usan {{count}} nodos",
+    "rowsUsedBy_other": "{{rows}} de {{max}} filas · la usan {{count}} nodos",
+    "rowsRefused_one": "{{count}} fila no se importó. Arréglala abajo y vuelve a importar:",
+    "rowsRefused_many": "{{count}} filas no se importaron. Arréglalas abajo y vuelve a importar:",
+    "rowsRefused_other": "{{count}} filas no se importaron. Arréglalas abajo y vuelve a importar:",
+    "lineReason": "Línea {{line}}: {{reason}}",
+    "andMore_one": "y {{count}} más",
+    "andMore_many": "y {{count}} más",
+    "andMore_other": "y {{count}} más"
   },
   "timelineEditor": {
     "timelineName": "Nombre de la Timeline",
@@ -1106,12 +1112,21 @@
     "savingWhatsThereNow": "Guardando lo que hay ahora…",
     "last50Saves": "Los últimos 50 guardados de este modo. Elige uno para ver cómo cambió el grafo desde entonces; Restaurar lo trae de vuelta.",
     "lastSave": " (el último guardado)",
-    "nodes": "nodos",
-    "added": "agregados",
-    "changed": "cambiados",
-    "removed": "quitados",
     "restoredUndoBringsBack": "Restaurado. Deshacer trae de vuelta lo que había; Guardar lo conserva.",
-    "readingTheVersion": "Leyendo la versión de {{time}}…"
+    "readingTheVersion": "Leyendo la versión de {{time}}…",
+    "nodeCount_one": "{{count}} nodo",
+    "nodeCount_many": "{{count}} nodos",
+    "nodeCount_other": "{{count}} nodos",
+    "addedN_one": "{{count}} agregado",
+    "addedN_many": "{{count}} agregados",
+    "addedN_other": "{{count}} agregados",
+    "removedN_one": "{{count}} quitado",
+    "removedN_many": "{{count}} quitados",
+    "removedN_other": "{{count}} quitados",
+    "changedN_one": "{{count}} cambiado",
+    "changedN_many": "{{count}} cambiados",
+    "changedN_other": "{{count}} cambiados",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Buscar un modo",
@@ -1179,7 +1194,9 @@
   "pins": {
     "array": "Array de {{type}}",
     "map": "Map de {{key}} a {{type}}",
-    "switch": "Switch por {{name}}"
+    "switch": "Switch por {{name}}",
+    "thenN": "Después {{n}}",
+    "outN": "Salida {{n}}"
   },
   "curves": {
     "ease": {
@@ -1190,5 +1207,68 @@
       "ease": "Ease In-Out",
       "custom": "Personalizada (arrastra las tangentes)"
     }
+  },
+  "nodeName": {
+    "get": "Obtener {{name}}",
+    "set": "Fijar {{name}}",
+    "make": "Crear {{name}}",
+    "break": "Separar {{name}}",
+    "macroIn": "{{name}}: entrada",
+    "macroOut": "{{name}}: salida",
+    "macroPick": "Macro (elige una)",
+    "callPick": "Llamar (elige una Función)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Arrastra al lienzo: {{what}}",
+    "leadInHelp": "arrastra el elemento al lienzo: {{what}}",
+    "toCall": "Arrastra al lienzo para llamarla",
+    "what": {
+      "var": "Ctrl (⌘): Obtener · Alt (⌥): Fijar · sobre un pin: un Obtener conectado · sobre un cable de flujo: un Fijar en él",
+      "cevent": "Ctrl (⌘): Llamar · Alt (⌥): su nodo Evento personalizado · o elige Llamar o Fijar timer por evento",
+      "event": "su nodo de evento aquí (o el que ya está en este grafo)",
+      "tline": "su nodo Timeline (o el que ya está colocado)",
+      "table": "Obtener fila · Alt (⌥): Para cada fila",
+      "enum": "Switch por él · Ctrl (⌘): uno de sus valores",
+      "struct": "Crear · Alt (⌥): Separar"
+    },
+    "varGone": "Esa variable ya no existe.",
+    "fnGone": "Esa Función ya no existe.",
+    "selfCall": "Una Función o una Macro no puede llamarse a sí misma.",
+    "ceventGone": "Ese evento personalizado ya no existe.",
+    "eventGone": "Ese evento ya no existe.",
+    "eventsInFunction": "Los eventos van en un grafo de eventos, no en una Función.",
+    "alreadyHere": "Ya está en este grafo",
+    "timelinePlaced": "Esa Timeline ya está colocada: aquí está",
+    "cantGoOnCanvas": "Eso no puede ir al lienzo."
+  },
+  "limits": {
+    "search_found": "Entidades que guarda una búsqueda",
+    "free_spot_tries": "Intentos de encontrar un lugar libre",
+    "aim_trace": "Trazo más largo de Punto de la mira",
+    "tick_rate": "Ejecuciones de Cada tick por segundo, como máximo",
+    "loop_steps": "Pasos de bucle por frame",
+    "fn_loop_steps": "Pasos de bucle en una Función",
+    "markers": "Marcadores de objetivo a la vez",
+    "trails": "Estelas a la vez",
+    "loop_sounds": "Sonidos en bucle a la vez",
+    "ec_attach": "Cosas enganchadas a la vez",
+    "ec_anim_loops": "Animaciones en bucle a la vez",
+    "ec_npc_moves": "Movimientos de NPC a la vez",
+    "ec_map_hooks": "Tipos de entidad del mapa escuchados",
+    "command_rate": "Usos de Comando del jugador por segundo",
+    "top_players": "Puestos de Mejores jugadores",
+    "trigger_volumes": "Volúmenes de disparo a la vez",
+    "volume_members": "Cosas en un volumen de disparo",
+    "avoid_areas": "Zonas que los bots evitan a la vez",
+    "visible_things": "Cosas visibles a la vez",
+    "projectiles": "Proyectiles a la vez",
+    "messages": "Mensajes de efectos por frame"
+  },
+  "debugValue": {
+    "nobody": "nadie",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, muerto)"
   }
 }

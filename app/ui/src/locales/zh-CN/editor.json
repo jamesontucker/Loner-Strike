@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "预缓存声音：约 {{count}} / 512",
     "modelsWhat": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}（模型、sprite 和 {{brushEntities}} 个笔刷实体）；条纹末端是守护保留的 {{reserve}}",
     "soundsWhat": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}；条纹末端是守护保留的 {{reserve}}",
-    "sharesEstimate": "占比是根据每个笔刷的面估算的（斜面开销更大）；编译自己的数字在上面。"
+    "sharesEstimate": "占比是根据每个笔刷的面估算的（斜面开销更大）；编译自己的数字在上面。",
+    "barOver": "{{name}}：{{used}}/{{max}}（{{pct}}%）"
   },
   "checksPanel": {
     "checks": "检查",

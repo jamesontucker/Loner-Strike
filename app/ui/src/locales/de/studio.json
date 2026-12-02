@@ -388,7 +388,9 @@
       "enum": "Neues erstellen und hier nutzen (auch: + neben Enums im Panel „Mein Modus“ links)",
       "table": "Neue erstellen und hier nutzen (auch: + neben Datentabellen im Panel „Mein Modus“ links)",
       "function": "Neue erstellen und hier nutzen (auch: + neben Funktionen im Panel „Mein Modus“ links)"
-    }
+    },
+    "on": "An",
+    "playersTo": "bis"
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -676,7 +678,8 @@
       "myLibrary": "Meine Bibliothek",
       "values": "Werte",
       "actions": "Aktionen"
-    }
+    },
+    "itsFields": "Die Felder eines {{name}}."
   },
   "requirements": {
     "recommendedMaps": "Empfohlene Maps",
@@ -715,7 +718,7 @@
   },
   "results": {
     "results": "Ergebnisse",
-    "testRunPlaysTheMode": "Der Testlauf spielt den Modus etwa anderthalb Minuten mit Bots auf einem versteckten Server (zuerst ein Stück ohne den Modus, dann mit Modus, ein Runden-Neustart und ein Map-Wechsel) und sagt, was passiert ist. Dein Spiel bleibt unberührt.",
+    "testRunPlaysTheMode": "Der Testlauf spielt den Modus etwa zwei Minuten mit Bots auf einem versteckten Server (zuerst ein Stück ohne den Modus, dann mit Modus, ein Runden-Neustart und ein Map-Wechsel) und sagt, was passiert ist. Dein Spiel bleibt unberührt.",
     "startATestRun": "Testlauf starten",
     "cancel": "Abbrechen",
     "theMode": "Der Modus",
@@ -751,7 +754,6 @@
     "nodeRunsASecond": "Node-Läufe pro Sekunde.",
     "hide": "Ausblenden",
     "copied": "Kopiert",
-    "steps": "Die Schritte (",
     "problems": "Probleme",
     "show": "Anzeigen",
     "updatedAsYouEdit": "(aktualisiert sich beim Bearbeiten).",
@@ -769,7 +771,9 @@
     "statusStale": "{{what}} {{ago}} (seitdem bearbeitet)",
     "canceledTheHiddenServer": "Abgebrochen. Der versteckte Server wurde gestoppt.",
     "nothingCompiledYet": "In dieser Sitzung wurde noch nichts kompiliert.",
-    "them": "Anzeigen"
+    "them": "Anzeigen",
+    "stepsSummary": "Die Schritte ({{count}}, etwa {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Suchen…",
@@ -942,21 +946,20 @@
     "removeRow": "Zeile {{number}} entfernen",
     "aTableHasAtMost": "Eine Tabelle hat höchstens {{max}} Zeilen.",
     "name": "Name",
-    "rowsUsed": "Zeilen · verwendet von",
-    "node": "Node",
     "pasteRowsFromASpreadsheet": "Füg Zeilen aus einer Tabellenkalkulation oder einer CSV-Datei ein (Kommas oder Tabs), in der Reihenfolge der Spalten. Eine erste Zeile mit den Spaltennamen wird übersprungen. Oder",
-    "row3": "Zeile",
-    "importedFix": "importiert. Behebe",
-    "belowAndImportAgain": "unten und importiere erneut:",
-    "line": "Zeile",
-    "and": "und",
-    "more": "weitere",
     "key": "Key",
     "delete": "Löschen",
     "deleteUsed_one": "„{{name}}“ löschen? {{count}} Node nutzt es und zeigt ein Problem, bis er geändert ist.",
     "deleteUsed_other": "„{{name}}“ löschen? {{count}} Nodes nutzen es und zeigen ein Problem, bis sie geändert sind.",
     "replaceTheRows": "Vorhandene Zeilen ersetzen",
-    "type": "Typ von {{name}}"
+    "type": "Typ von {{name}}",
+    "rowsUsedBy_one": "{{rows}} von {{max}} Zeilen · verwendet von {{count}} Node",
+    "rowsUsedBy_other": "{{rows}} von {{max}} Zeilen · verwendet von {{count}} Nodes",
+    "rowsRefused_one": "{{count}} Zeile wurde nicht importiert. Behebe das unten und importiere erneut:",
+    "rowsRefused_other": "{{count}} Zeilen wurden nicht importiert. Behebe das unten und importiere erneut:",
+    "lineReason": "Zeile {{line}}: {{reason}}",
+    "andMore_one": "und {{count}} weitere",
+    "andMore_other": "und {{count}} weitere"
   },
   "timelineEditor": {
     "timelineName": "Timeline-Name",
@@ -1092,12 +1095,17 @@
     "savingWhatsThereNow": "Aktueller Stand wird gespeichert…",
     "last50Saves": "Die letzten 50 Speicherstände dieses Modus. Wähl einen, um zu sehen, wie sich der Graph seitdem geändert hat; „Wiederherstellen“ holt ihn zurück.",
     "lastSave": " (der letzte Speicherstand)",
-    "nodes": "Nodes",
-    "added": "hinzugefügt",
-    "changed": "geändert",
-    "removed": "entfernt",
     "restoredUndoBringsBack": "Wiederhergestellt. Rückgängig holt zurück, was da war; Speichern behält es.",
-    "readingTheVersion": "Version vom {{time}} wird gelesen…"
+    "readingTheVersion": "Version vom {{time}} wird gelesen…",
+    "nodeCount_one": "{{count}} Node",
+    "nodeCount_other": "{{count}} Nodes",
+    "addedN_one": "{{count}} hinzugefügt",
+    "addedN_other": "{{count}} hinzugefügt",
+    "removedN_one": "{{count}} entfernt",
+    "removedN_other": "{{count}} entfernt",
+    "changedN_one": "{{count}} geändert",
+    "changedN_other": "{{count}} geändert",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Modus suchen",
@@ -1157,7 +1165,9 @@
   "pins": {
     "array": "Array von {{type}}",
     "map": "Map von {{key}} nach {{type}}",
-    "switch": "Switch nach {{name}}"
+    "switch": "Switch nach {{name}}",
+    "thenN": "Dann {{n}}",
+    "outN": "Aus {{n}}"
   },
   "curves": {
     "ease": {
@@ -1168,5 +1178,68 @@
       "ease": "Ease In-Out",
       "custom": "Eigene (Tangenten ziehen)"
     }
+  },
+  "nodeName": {
+    "get": "{{name}} lesen",
+    "set": "{{name}} setzen",
+    "make": "{{name}} erstellen",
+    "break": "{{name}} aufteilen",
+    "macroIn": "{{name}}: Eingang",
+    "macroOut": "{{name}}: Ausgang",
+    "macroPick": "Makro (wähle eins)",
+    "callPick": "Aufrufen (wähle eine Funktion)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Auf die Canvas ziehen: {{what}}",
+    "leadInHelp": "zieh das Element auf die Canvas: {{what}}",
+    "toCall": "Auf die Canvas ziehen, um es aufzurufen",
+    "what": {
+      "var": "Strg (⌘): Lesen · Alt (⌥): Setzen · auf einen Pin: ein verbundenes Lesen · auf einen Ablauf-Draht: ein Setzen darin",
+      "cevent": "Strg (⌘): Aufrufen · Alt (⌥): sein Custom-Event-Node · oder wähle Aufrufen oder Timer per Event setzen",
+      "event": "sein Event-Node hier (oder der schon in diesem Graph)",
+      "tline": "ihr Timeline-Node (oder der schon platzierte)",
+      "table": "Zeile lesen · Alt (⌥): Für jede Zeile",
+      "enum": "Switch danach · Strg (⌘): einer seiner Werte",
+      "struct": "Erstellen · Alt (⌥): Aufteilen"
+    },
+    "varGone": "Diese Variable gibt es nicht mehr.",
+    "fnGone": "Diese Funktion gibt es nicht mehr.",
+    "selfCall": "Eine Funktion oder ein Makro kann sich nicht selbst aufrufen.",
+    "ceventGone": "Dieses Custom Event gibt es nicht mehr.",
+    "eventGone": "Dieses Event gibt es nicht mehr.",
+    "eventsInFunction": "Events gehören in einen Event Graph, nicht in eine Funktion.",
+    "alreadyHere": "Schon in diesem Graph",
+    "timelinePlaced": "Diese Timeline ist schon platziert: Hier ist sie",
+    "cantGoOnCanvas": "Das kann nicht auf die Canvas."
+  },
+  "limits": {
+    "search_found": "Entities, die eine Suche behält",
+    "free_spot_tries": "Versuche, eine freie Stelle zu finden",
+    "aim_trace": "Längster Strahl von Zielpunkt",
+    "tick_rate": "Höchstens Bei-Tick-Läufe pro Sekunde",
+    "loop_steps": "Schleifenschritte pro Frame",
+    "fn_loop_steps": "Schleifenschritte in einer Funktion",
+    "markers": "Zielmarker gleichzeitig",
+    "trails": "Spuren gleichzeitig",
+    "loop_sounds": "Loop-Sounds gleichzeitig",
+    "ec_attach": "Angehängte Dinge gleichzeitig",
+    "ec_anim_loops": "Loop-Animationen gleichzeitig",
+    "ec_npc_moves": "NPC-Bewegungen gleichzeitig",
+    "ec_map_hooks": "Gehörte Map-Entity-Arten",
+    "command_rate": "Spielerbefehle pro Sekunde",
+    "top_players": "Plätze in Top-Spieler",
+    "trigger_volumes": "Trigger-Volumes gleichzeitig",
+    "volume_members": "Dinge in einem Trigger-Volume",
+    "avoid_areas": "Bereiche, die Bots gleichzeitig meiden",
+    "visible_things": "Sichtbare Dinge gleichzeitig",
+    "projectiles": "Projektile gleichzeitig",
+    "messages": "Effektnachrichten pro Frame"
+  },
+  "debugValue": {
+    "nobody": "niemand",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, tot)"
   }
 }

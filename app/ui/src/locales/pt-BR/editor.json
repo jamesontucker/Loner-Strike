@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Sons em precache: cerca de {{count}} de 512",
     "modelsWhat": "o jogo, o mapa e os plugins antes das criaturas (cerca de {{base}}, medido num servidor de teste), os {{map}} deste mapa (modelos, sprites e {{brushEntities}} entidades de brush); a ponta listrada é a reserva de {{reserve}} do guarda",
     "soundsWhat": "o jogo, o mapa e os plugins antes das criaturas (cerca de {{base}}, medido num servidor de teste), os {{map}} deste mapa; a ponta listrada é a reserva de {{reserve}} do guarda",
-    "sharesEstimate": "As partes são uma estimativa pelas faces de cada brush (faces inclinadas custam mais); os números da própria compilação estão acima."
+    "sharesEstimate": "As partes são uma estimativa pelas faces de cada brush (faces inclinadas custam mais); os números da própria compilação estão acima.",
+    "barOver": "{{name}}: {{used}} de {{max}} ({{pct}}%)"
   },
   "checksPanel": {
     "checks": "Verificações",

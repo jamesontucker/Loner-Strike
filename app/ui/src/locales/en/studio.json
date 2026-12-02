@@ -388,7 +388,9 @@
       "enum": "Make a new one and use it here (also: + next to Enums in the My mode panel on the left)",
       "table": "Make a new one and use it here (also: + next to Data tables in the My mode panel on the left)",
       "function": "Make a new one and use it here (also: + next to Functions in the My mode panel on the left)"
-    }
+    },
+    "on": "On",
+    "playersTo": "to"
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -531,7 +533,7 @@
     "imported_one": "Imported {{count}} item into your library.",
     "imported_other": "Imported {{count}} items into your library.",
     "itemTip": "{{description}} · version {{version}} (double-click or drag it in)",
-    "deleteGraphAsk_one": "Delete the “{{name}}” graph? Its {{count}} node move onto the Event Graph.",
+    "deleteGraphAsk_one": "Delete the “{{name}}” graph? Its {{count}} node moves onto the Event Graph.",
     "deleteGraphAsk_other": "Delete the “{{name}}” graph? Its {{count}} nodes move onto the Event Graph.",
     "typeLocal": "{{type}}, this Function's own",
     "rightClickToRename": "Right-click to rename or delete",
@@ -676,7 +678,8 @@
       "myLibrary": "My library",
       "values": "Values",
       "actions": "Actions"
-    }
+    },
+    "itsFields": "A {{name}}'s fields."
   },
   "requirements": {
     "recommendedMaps": "Recommended maps",
@@ -715,7 +718,7 @@
   },
   "results": {
     "results": "Results",
-    "testRunPlaysTheMode": "Test run plays the mode on a hidden server with bots for about a minute and a half (a stretch without the mode first, then the mode, a round restart and a map change) and says what happened. Your game isn't touched.",
+    "testRunPlaysTheMode": "Test run plays the mode on a hidden server with bots for about two minutes (a stretch without the mode first, then the mode, a round restart and a map change) and says what happened. Your game isn't touched.",
     "startATestRun": "Start a test run",
     "cancel": "Cancel",
     "theMode": "The mode",
@@ -751,7 +754,6 @@
     "nodeRunsASecond": "node runs a second.",
     "hide": "Hide",
     "copied": "Copied",
-    "steps": "The steps (",
     "problems": "Problems",
     "show": "Show",
     "updatedAsYouEdit": "(updated as you edit).",
@@ -769,7 +771,9 @@
     "statusStale": "{{what}} {{ago}} (edited since)",
     "canceledTheHiddenServer": "Canceled. The hidden server was stopped.",
     "nothingCompiledYet": "Nothing compiled yet in this session.",
-    "them": "Show them"
+    "them": "Show them",
+    "stepsSummary": "The steps ({{count}}, about {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Find…",
@@ -897,7 +901,7 @@
     "fixTheProblems": "Fix the problems on the nodes first.",
     "compileAndAdd": "Compile and add it to the game's modes",
     "takesTheModeOut": "Takes the mode out of the game; the graph stays",
-    "isYoursNow": "\"{{name}}\" is yours now: it's in Your modes.",
+    "isYoursNow": "“{{name}}” is yours now: it's in Your modes.",
     "installedPick": "Installed “{{name}}”: pick it on the Play page or in the game's mode menu.",
     "removeTheMode": "Remove the mode “{{name}}” from the game? The graph is kept.",
     "runTheRealCompiler": "Run the real compiler on this mode, without installing it or starting the game ({{mod}}B or F7)",
@@ -942,21 +946,20 @@
     "removeRow": "Remove row {{number}}",
     "aTableHasAtMost": "A table has at most {{max}} rows.",
     "name": "Name",
-    "rowsUsed": "rows · used by",
-    "node": "node",
     "pasteRowsFromASpreadsheet": "Paste rows from a spreadsheet or a CSV file (commas or tabs), in the columns' order. A first row with the column names is skipped. Or",
-    "row3": "row",
-    "importedFix": "imported. Fix",
-    "belowAndImportAgain": "below and import again:",
-    "line": "Line",
-    "and": "and",
-    "more": "more",
     "key": "key",
     "delete": "Delete",
     "deleteUsed_one": "Delete “{{name}}”? {{count}} node uses it and will show a problem until changed.",
     "deleteUsed_other": "Delete “{{name}}”? {{count}} nodes use it and will show a problem until changed.",
     "replaceTheRows": "Replace the rows there are",
-    "type": "Type of {{name}}"
+    "type": "Type of {{name}}",
+    "rowsUsedBy_one": "{{rows}} of {{max}} rows · used by {{count}} node",
+    "rowsUsedBy_other": "{{rows}} of {{max}} rows · used by {{count}} nodes",
+    "rowsRefused_one": "{{count}} row wasn't imported. Fix it below and import again:",
+    "rowsRefused_other": "{{count}} rows weren't imported. Fix them below and import again:",
+    "lineReason": "Line {{line}}: {{reason}}",
+    "andMore_one": "and {{count}} more",
+    "andMore_other": "and {{count}} more"
   },
   "timelineEditor": {
     "timelineName": "Timeline name",
@@ -1092,12 +1095,17 @@
     "savingWhatsThereNow": "Saving what's there now…",
     "last50Saves": "The last 50 saves of this mode. Pick one to see how the graph has changed since; Restore brings it back.",
     "lastSave": " (the last save)",
-    "nodes": "nodes",
-    "added": "added",
-    "changed": "changed",
-    "removed": "removed",
     "restoredUndoBringsBack": "Restored. Undo brings back what was there; Save keeps it.",
-    "readingTheVersion": "Reading the version from {{time}}…"
+    "readingTheVersion": "Reading the version from {{time}}…",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_other": "{{count}} nodes",
+    "addedN_one": "{{count}} added",
+    "addedN_other": "{{count}} added",
+    "removedN_one": "{{count}} removed",
+    "removedN_other": "{{count}} removed",
+    "changedN_one": "{{count}} changed",
+    "changedN_other": "{{count}} changed",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Find a mode",
@@ -1157,7 +1165,9 @@
   "pins": {
     "array": "Array of {{type}}",
     "map": "Map of {{key}} to {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch on {{name}}",
+    "thenN": "Then {{n}}",
+    "outN": "Out {{n}}"
   },
   "curves": {
     "ease": {
@@ -1168,5 +1178,68 @@
       "ease": "Ease In-Out",
       "custom": "Custom (drag the tangents)"
     }
+  },
+  "nodeName": {
+    "get": "Get {{name}}",
+    "set": "Set {{name}}",
+    "make": "Make {{name}}",
+    "break": "Break {{name}}",
+    "macroIn": "{{name}}: In",
+    "macroOut": "{{name}}: Out",
+    "macroPick": "Macro (pick one)",
+    "callPick": "Call (pick a Function)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Drag onto the canvas: {{what}}",
+    "leadInHelp": "drag the item onto the canvas: {{what}}",
+    "toCall": "Drag onto the canvas to call it",
+    "what": {
+      "var": "Ctrl (⌘): Get · Alt (⌥): Set · onto a pin: a Get wired in · onto a flow wire: a Set in it",
+      "cevent": "Ctrl (⌘): Call · Alt (⌥): its Custom Event node · or pick Call or Set Timer by Event",
+      "event": "its event node here (or the one already on this graph)",
+      "tline": "its Timeline node (or the one already placed)",
+      "table": "Get Row · Alt (⌥): For Each Row",
+      "enum": "Switch on it · Ctrl (⌘): one of its values",
+      "struct": "Make · Alt (⌥): Break"
+    },
+    "varGone": "That variable isn't there any more.",
+    "fnGone": "That Function isn't there any more.",
+    "selfCall": "A Function or Macro can't call itself.",
+    "ceventGone": "That custom event isn't there any more.",
+    "eventGone": "That event isn't there any more.",
+    "eventsInFunction": "Events go on an event graph, not in a Function.",
+    "alreadyHere": "Already in this graph",
+    "timelinePlaced": "That Timeline is already placed: here it is",
+    "cantGoOnCanvas": "That can't go on the canvas."
+  },
+  "limits": {
+    "search_found": "Entities one search keeps",
+    "free_spot_tries": "Tries finding a free spot",
+    "aim_trace": "Aim Point's longest trace",
+    "tick_rate": "On Tick runs a second at most",
+    "loop_steps": "Loop steps a frame",
+    "fn_loop_steps": "Loop steps in a Function",
+    "markers": "Objective markers at once",
+    "trails": "Trails at once",
+    "loop_sounds": "Loop sounds at once",
+    "ec_attach": "Attached things at once",
+    "ec_anim_loops": "Looping animations at once",
+    "ec_npc_moves": "NPC moves at once",
+    "ec_map_hooks": "Map entity kinds heard",
+    "command_rate": "Player Command uses a second",
+    "top_players": "Top Players places",
+    "trigger_volumes": "Trigger volumes at once",
+    "volume_members": "Things in one trigger volume",
+    "avoid_areas": "Areas bots avoid at once",
+    "visible_things": "Visible things at once",
+    "projectiles": "Projectiles at once",
+    "messages": "Effect messages a frame"
+  },
+  "debugValue": {
+    "nobody": "nobody",
+    "alive": "{{name}} ({{team}}, {{hp}} hp)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} hp, {{weapon}})",
+    "dead": "{{name}} ({{team}}, dead)"
   }
 }

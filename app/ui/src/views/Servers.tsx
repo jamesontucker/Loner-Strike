@@ -1629,9 +1629,9 @@ const KILL_LINE = /^(.{1,40}?) killed (.{1,40}?)(?: with (\w+))?\.?$/;
 /** One console line, laid out by what it is: chat (team, speaker, words), a command sent from
  *  the app, a kill, someone joining or leaving, a new map, an error, or the server's own words. */
 function ConsoleLine({ line }: { line: string }) {
-  if (line.startsWith("] ")) return <div className="cl cl-cmd"><span className="cl-mark">{tr("servers:consoleLine.gt")}</span>{line.slice(2)}</div>;
+  if (line.startsWith("] ")) return <div className="cl cl-cmd"><span className="cl-mark">&gt;</span>{line.slice(2)}</div>;
   const rc = RCON_LINE.exec(line);
-  if (rc) return <div className="cl cl-cmd"><span className="cl-mark">{tr("servers:consoleLine.gt")}</span>{rc[1]}</div>;
+  if (rc) return <div className="cl cl-cmd"><span className="cl-mark">&gt;</span>{rc[1]}</div>;
   if (/^Rcon from /.test(line)) return null;
   const map = MAP_LINE.exec(line);
   if (map) return <div className="cl cl-map"><span>{map[1] ?? map[2] ?? map[3] ?? map[4]}</span></div>;

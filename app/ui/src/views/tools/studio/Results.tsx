@@ -64,7 +64,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
           return (
             <li key={i} className={last ? "on" : ""}>
               {last ? <span className="spinner" /> : <span className="st-test-done">{"\u2713"}</span>} {s.label}
-              {last ? `… ${Math.floor((now - s.at) / 1000)} s` : s.secs != null ? ` (${s.secs} s)` : ""}
+              {last ? ` … ${tr("studio:results.secs", { secs: Math.floor((now - s.at) / 1000) })}` : s.secs != null ? ` (${tr("studio:results.secs", { secs: s.secs })})` : ""}
             </li>
           );
         })}
@@ -145,7 +145,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
       {run.phase !== "running" && (
         <details>
           <summary className="st-muted">
-            {tr("studio:results.steps")}{run.steps.length}, about {took} s)
+            {tr("studio:results.stepsSummary", { count: run.steps.length, secs: took })}
           </summary>
           {steps}
         </details>

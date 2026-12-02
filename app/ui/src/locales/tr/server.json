@@ -98,6 +98,7 @@
     "restored": "Geri yüklendi: {{done}}.",
     "setupInstallsLs": "Kurulum, Loner-Strike'ı kendi doğrulanmış indirmelerinden kurar (yedeğin asla getirmediği program dosyaları).",
     "setupInstallsParts": "Kurulum, {{names}} parçalarını kendi doğrulanmış indirmelerinden kurar (yedeğin asla getirmediği program dosyaları).",
+    "sharedListsNotHere": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı Adminler'de yeniden ayarla.",
     "somethingElseIsBeingSet": "Şu an başka bir şey kuruluyor. Bitmesini bekle, sonra geri yükle.",
     "stopFirstThenRestore": "Önce {{name}} sunucusunu durdur, sonra geri yükle.",
     "thatsBeingRestoredAlready": "Bu zaten geri yükleniyor.",
@@ -105,8 +106,7 @@
     "thePasswordsInThisBackup": "Bu yedekteki şifreler daha yeni bir Loner-Strike ile kilitlenmiş. Uygulamayı güncelle ya da onlarsız geri yükle.",
     "thereIsntEnoughFreeSpace": "Bu geri yükleme için yeterli boş alan yok: yaklaşık {{want}} gerekiyor, diskte {{free}} boş. Biraz yer aç, sonra tekrar dene.",
     "updatedVersionBackupOlder": "Yedekte eski sürümleri olduğu için bu sürüme güncellendi: {{names}}.",
-    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}",
-    "sharedListsNotHere": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı Adminler'de yeniden ayarla."
+    "websiteDownloadsDiscordIsntSet": "Site, indirmeler ve Discord bu makinede henüz kurulmadı: {{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike sunucu listesine ulaşılamadı.",
@@ -619,10 +619,10 @@
     "couldntReadTheServerList": "Sunucu listesi okunamadı ({{reason}}). Birazdan tekrar dene.",
     "couldntWriteFriendsCfg": "friends.cfg yazılamadı ({{reason}}).",
     "pickPortHltv": "27015 ile 27019 arası bir port seç (27020 HLTV için).",
-    "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Game Mode Menu'ye aittir: sunucu onları her haritada yeniden ayarlar.",
-    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var.",
+    "portUsedByHltv": "{{port}} portu bu makinede zaten \"{{server}}\" sunucusunun HLTV'si tarafından kullanılıyor. Başka bir port seç.",
     "portUsedByServer": "{{port}} portu bu makinede zaten \"{{server}}\" tarafından kullanılıyor. Başka bir port seç.",
-    "portUsedByHltv": "{{port}} portu bu makinede zaten \"{{server}}\" sunucusunun HLTV'si tarafından kullanılıyor. Başka bir port seç."
+    "startOptionsBeginLike": "Başlatma seçenekleri - ya da + ile başlar, -pingboost 2 gibi. Oyun ayarları (yerçekimi, raunt süresi) Game Mode Menu'ye aittir: sunucu onları her haritada yeniden ayarlar.",
+    "thatsTooManyStartOptions": "Çok fazla başlatma seçeneği var."
   },
   "setup": {
     "components": {
@@ -660,13 +660,13 @@
       "theDownloadIsMissingA": "{{what}} indirmesinde Loner-Strike'ın ihtiyaç duyduğu bir dosya eksik ({{file}}).",
       "unpacking": "Açılıyor: {{what}}"
     },
+    "leftOutOfModeList": "Pluginleri derlenene kadar mod listesinin dışında: {{modes}}.",
     "noteForGame": "{{game}}: {{note}}",
     "record": {
       "filesCouldntPutBack_other": "{{count}} dosya geri konamadı (oyun açık mı?): {{files}}",
       "refusedWriteOutsideGame": "Oyun klasörünün dışına yazma reddedildi ({{path}})."
     },
-    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı",
-    "leftOutOfModeList": "Pluginleri derlenene kadar mod listesinin dışında: {{modes}}."
+    "removedMapDownloads_other": "{{count}} harita indirmesi kaldırıldı"
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyun aranamadı.",
@@ -726,14 +726,14 @@
       "fileIsntProjectsFolder": "Bu dosya projenin klasöründe değil.",
       "isntKindFilePickers": "Seçicilerin kabul ettiği bir dosya türü değil.",
       "nothingToImport": "İçe aktarılacak bir şey yok.",
+      "pickerTakesModel": "Bu seçici yalnızca model (.mdl) alır.",
+      "pickerTakesSound": "Bu seçici yalnızca ses (.wav) alır.",
+      "pickerTakesSprite": "Bu seçici yalnızca sprite (.spr) alır.",
       "thatsMoreThanMb": "Bu {{maxMb}} MB'tan büyük.",
       "theFilePickerIsntAvailable": "Dosya seçici kullanılamıyor.",
       "theGameHasItsOwn": "Oyunun {{file}} adlı kendi dosyası var. Başka bir ad seç.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: dosyaları ona oradan ekle.",
-      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya.",
-      "pickerTakesModel": "Bu seçici yalnızca model (.mdl) alır.",
-      "pickerTakesSprite": "Bu seçici yalnızca sprite (.spr) alır.",
-      "pickerTakesSound": "Bu seçici yalnızca ses (.wav) alır."
+      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya."
     },
     "assets": {
       "added": "Eklendi: {{path}}.",
@@ -759,6 +759,10 @@
       "unknownLog": "Bilinmeyen log."
     },
     "callouts": {
+      "namedFromCstrikeNav_other": "CS 1.6'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromCzeroNav_other": "Condition Zero'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromMarks_other": "Haritanın bomba bölgeleri, spawn'ları ve alanları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
+      "namedFromUsual_other": "Bu haritanın bilinen callout'ları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
       "no": "{{game_dir}} içinde {{file}} yok.",
       "noAreaNav": "Bu nav'da {{id}} numaralı alan yok.",
       "nothingToSaveTheNames": "Kaydedilecek bir şey yok: adlar aynı.",
@@ -766,11 +770,7 @@
       "thatsPlacesNavHold": "Bu {{places}} bölge adı demek; bir nav en fazla {{max}} tane tutabilir.",
       "theNavCouldntBeSaved": "Nav, maps klasörüne kaydedilemedi ({{reason}}).",
       "theNewNavDidntCome": "Yeni nav aynı şekilde geri okunmadı. Hiçbir şey kaydedilmedi.",
-      "theNewNavDidntRead": "Yeni nav geri okunamadı ({{reason}}). Hiçbir şey kaydedilmedi.",
-      "namedFromUsual_other": "Bu haritanın bilinen callout'ları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
-      "namedFromMarks_other": "Haritanın bomba bölgeleri, spawn'ları ve alanları kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
-      "namedFromCzeroNav_other": "Condition Zero'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet.",
-      "namedFromCstrikeNav_other": "CS 1.6'daki bu haritanın nav dosyası kullanılarak {{count}} alana ad verildi. Bir göz at, sonra kaydet."
+      "theNewNavDidntRead": "Yeni nav geri okunamadı ({{reason}}). Hiçbir şey kaydedilmedi."
     },
     "community": {
       "atMostScreenshots": "En fazla {{max}} ekran görüntüsü.",
@@ -918,13 +918,13 @@
       "notSaved": "Kaydedilmedi: {{text}}",
       "notSavedWouldCome": "Kaydedilmedi: {{name}} oyunda farklı çıkardı ({{setting}}: {{wanted}} yerine {{got}}). Dosyada Studio'nun anlamadığı bir şey olabilir.",
       "notSavedWouldntGame": "Kaydedilmedi: {{name}} oyunda olmazdı (çok mu fazla tür var?).",
+      "spawnedAtSpawn": "{{kind}} oyuna kondu: bir Terörist spawn noktasına.",
+      "spawnedWhereLooking": "{{kind}} oyuna kondu: baktığın yere.",
       "thatIsntACreatureTypes": "Bu bir yaratık türü adı değil.",
       "thatIsntAModeId": "Bu bir mod id'si değil.",
       "theGameReadYourCreature": "Oyun yaratık türlerini yeniden okudu. Yeni modeller ve sesler sonraki haritayı bekler.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: yaratıklarını orada düzenle.",
-      "tooManyModels": "Çok fazla model var.",
-      "spawnedWhereLooking": "{{kind}} oyuna kondu: baktığın yere.",
-      "spawnedAtSpawn": "{{kind}} oyuna kondu: bir Terörist spawn noktasına."
+      "tooManyModels": "Çok fazla model var."
     },
     "creaturesend": {
       "removedFromServers_other": "{{count}} sunucudan kaldırıldı. Sonraki haritalarından itibaren kullanmazlar.",
@@ -985,7 +985,28 @@
       },
       "budget": {
         "brushes_other": "{{class}} #{{entity}} ({{count}} brush)",
-        "faces_other": "{{texture}}, {{count}} yüzeyde"
+        "clipnodesFix": "Küçük detayları bir CLIP brush'la örtüp func_illusionary yap (ya da zhlt_noclip 1 ile func_detail); oyuncuların dokunduğu eğimli ve yuvarlak brush'ları sadeleştir.",
+        "edictsName": "Başlangıçtaki edict'ler (tahmini)",
+        "edictsWhat": "oyunda yaşayan entity'ler (adsız ışıklar ve func_detail derlemede kalkar), artı 32 oyuncu",
+        "entitiesFix": "Daha az entity ya da daha kısa key'ler.",
+        "entitiesName": "Entity'ler",
+        "entitiesWhat": "haritadaki her entity, dünya dahil",
+        "faces_other": "{{texture}}, {{count}} yüzeyde",
+        "fromLastCompile": "son derlemeden",
+        "geometryFix": "Küçük detayları func_detail'e bağla ki dünyanın yapraklarını bölmesinler; yuvarlak şekillerde daha az kenar; kimsenin görmediği yüzeylerde NULL.",
+        "lightingFix": "Büyük yüzeylerde daha büyük doku ölçeği (daha az lightmap örneği); kimsenin görmediği yüzeylerde NULL ya da SKY.",
+        "liveEdictsFix": "Daha az canlı entity: adsız ışıklar, func_detail ve func_group sayılmaz; env_sprite, cycler_sprite ve ambient_generic her biri sayılır.",
+        "liveEntitiesFix": "Adsız ışıklar derlemede kalkar; daha az info_ ve env_ yardımcısı kullan ya da birçok hedef için tek bir multi_manager.",
+        "liveModelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir tanede birleştir (ya da func_detail yap); her kapı, tetik ve kırılabilir şey bir modeldir.",
+        "liveTexturesFix": "Az kullanılan dokuları haritada zaten olanlarla değiştir (Düzen > Bul ve değiştir).",
+        "modelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir tanede birleştir ya da func_detail yap.",
+        "modelsName": "Brush entity'leri (modeller)",
+        "modelsWhat": "her brush entity bir modeldir, artı dünya (func_detail ve func_group değil)",
+        "texinfoFix": "Daha az farklı doku hizalaması: Izgaraya oturt ve eşleşen yüzeylerde aynı ölçek.",
+        "texturesFix": "Daha az farklı doku ya da daha küçükleri; büyük WAD'ları wadinclude etme.",
+        "texturesName": "Farklı dokular",
+        "texturesWhat": "bir yüzeyin kullandığı her doku, bir kez sayılır",
+        "worldBrush": "dünya brush'ı #{{brush}}"
       },
       "carvedBrushes_other": "{{count}} brush oyuldu (carve).",
       "components": {
@@ -1280,8 +1301,8 @@
         "yesNo": "Yalnızca evet ya da hayır."
       },
       "graph": {
-        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
-        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
+        "timelinePerPlayerTooBusy_other": "Bu Timeline her oyuncu için ayrı çalışıyor (en fazla 32 kopya), her biri saniyede {{rate}} kez. Saniyede en fazla {{updates}} güncelleme, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat.",
+        "timelineTooBusy_other": "Bu Timeline saniyede {{updates}} güncelleme yapıyor, her biri {{count}} node çalıştırıyor. Tick değerini yükselt (0.2 sn hâlâ akıcı görünür), Update'i kısa tut ya da herkes için tek bir Timeline oynat."
       },
       "history": {
         "couldntKeepTheVersionHistory": "Sürüm geçmişi saklanamadı ({{reason}})."

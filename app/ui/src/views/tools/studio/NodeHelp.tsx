@@ -17,7 +17,7 @@ export function addTip(type: string): string | null {
   const k = Object.entries(QUICK_ADD).find(([, q]) => q.type === type)?.[0];
   if (k) return tr("studio:nodeHelp.quickAddHoldAndClick", { key: k.toUpperCase() });
   const from: Record<string, string> = { "var.get": "var", "var.set": "var", "event.call": "cevent", "event.custom": "cevent", "timer.by_event": "cevent", "table.get_row": "table", "table.for_each": "table", "flow.switch_enum": "enum", "enum.value": "enum", "struct.make": "struct", "struct.break": "struct", "timeline.play": "tline" };
-  return from[type] ? tr("studio:nodeHelp.fromMyMode", { hint: dragHint(from[type]).replace(/^Drag onto the canvas/, "drag the item onto the canvas") }) : null;
+  return from[type] ? tr("studio:nodeHelp.fromMyMode", { hint: dragHint(from[type], true) }) : null;
 }
 
 export type HelpPin = { id: string; dir: "in" | "out"; help: string };

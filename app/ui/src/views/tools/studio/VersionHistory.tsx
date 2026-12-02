@@ -105,7 +105,10 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
                 {i === 0 ? tr("studio:versionHistory.lastSave") : ""}
               </span>
               <span className="st-palette-help">
-                {v.nodes} {tr("studio:versionHistory.nodes")}{v.added || v.removed || v.changed ? ` · ${[v.added && `${v.added} added`, v.removed && `${v.removed} removed`, v.changed && `${v.changed} changed`].filter(Boolean).join(", ")}` : ""}
+                {tr("studio:versionHistory.nodeCount", { count: v.nodes })}
+                {v.added || v.removed || v.changed
+                  ? ` · ${[v.added && tr("studio:versionHistory.addedN", { count: v.added }), v.removed && tr("studio:versionHistory.removedN", { count: v.removed }), v.changed && tr("studio:versionHistory.changedN", { count: v.changed })].filter(Boolean).join(tr("studio:versionHistory.listSep"))}`
+                  : ""}
               </span>
             </button>
           ))}
@@ -114,8 +117,8 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
       {pick && (
         <div className="st-help-pad st-versions-pick">
           <p>
-            {tr("studio:versionHistory.sinceThen")} <span className="st-mark added">{marks.filter((m) => m === "added").length} {tr("studio:versionHistory.added")}</span> · <span className="st-mark changed">{marks.filter((m) => m === "changed").length} {tr("studio:versionHistory.changed")}</span> · {pick.gone.length} {tr("studio:versionHistory.removed")}
-            {pick.gone.length > 0 && <span className="st-muted"> ({pick.gone.slice(0, 6).map((g) => g.title).join(", ")}{pick.gone.length > 6 ? "…" : ""})</span>}
+            {tr("studio:versionHistory.sinceThen")} <span className="st-mark added">{tr("studio:versionHistory.addedN", { count: marks.filter((m) => m === "added").length })}</span> · <span className="st-mark changed">{tr("studio:versionHistory.changedN", { count: marks.filter((m) => m === "changed").length })}</span> · {tr("studio:versionHistory.removedN", { count: pick.gone.length })}
+            {pick.gone.length > 0 && <span className="st-muted"> ({pick.gone.slice(0, 6).map((g) => g.title).join(tr("studio:versionHistory.listSep"))}{pick.gone.length > 6 ? "…" : ""})</span>}
           </p>
           <div className="row">
             <button type="button" className="btn small" onClick={() => (useMarks.getState().set({}), setPick(null))}>

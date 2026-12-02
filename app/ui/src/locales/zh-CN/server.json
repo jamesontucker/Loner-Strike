@@ -98,6 +98,7 @@
     "restored": "已恢复：{{done}}。",
     "setupInstallsLs": "安装程序会从它自己校验过的下载安装 Loner-Strike（备份从不包含程序文件）。",
     "setupInstallsParts": "安装程序会从它自己校验过的下载安装 {{names}}（备份从不包含程序文件）。",
+    "sharedListsNotHere": "它曾和其他服务器共享一些列表（管理员、封禁……），但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。",
     "somethingElseIsBeingSet": "有别的东西正在安装。等它完成后再恢复。",
     "stopFirstThenRestore": "先停止 {{name}}，再恢复。",
     "thatsBeingRestoredAlready": "它已经在恢复中了。",
@@ -105,8 +106,7 @@
     "thePasswordsInThisBackup": "这个备份里的密码是用更新版本的 Loner-Strike 锁住的。请更新应用，或者不带密码恢复。",
     "thereIsntEnoughFreeSpace": "空间不足，无法恢复：大约需要 {{want}}，磁盘只剩 {{free}}。腾出空间后再试。",
     "updatedVersionBackupOlder": "备份里的版本较旧，已更新到当前版本：{{names}}。",
-    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}",
-    "sharedListsNotHere": "它曾和其他服务器共享一些列表（管理员、封禁……），但这里没有那些服务器，所以它保留自己的列表。如有需要，在“管理员”里重新设置共享。"
+    "websiteDownloadsDiscordIsntSet": "机器上还没有设置好“网站、下载和 Discord”：{{reason}}"
   },
   "browser": {
     "couldntReachLonerStrike": "无法连接 Loner-Strike 服务器列表。",
@@ -619,10 +619,10 @@
     "couldntReadTheServerList": "无法读取服务器列表（{{reason}}）。稍后再试。",
     "couldntWriteFriendsCfg": "无法写入 friends.cfg（{{reason}}）。",
     "pickPortHltv": "端口请选 27015 到 27019（27020 留给 HLTV）。",
-    "startOptionsBeginLike": "启动参数以 - 或 + 开头，例如 -pingboost 2。游戏设置（重力、回合时间）应该放在模式菜单里：服务器每张地图都会重新设置它们。",
-    "thatsTooManyStartOptions": "启动参数太多了。",
+    "portUsedByHltv": "端口 {{port}} 已被这台机器上“{{server}}”的 HLTV 占用。请换一个。",
     "portUsedByServer": "端口 {{port}} 已被这台机器上的“{{server}}”占用。请换一个。",
-    "portUsedByHltv": "端口 {{port}} 已被这台机器上“{{server}}”的 HLTV 占用。请换一个。"
+    "startOptionsBeginLike": "启动参数以 - 或 + 开头，例如 -pingboost 2。游戏设置（重力、回合时间）应该放在模式菜单里：服务器每张地图都会重新设置它们。",
+    "thatsTooManyStartOptions": "启动参数太多了。"
   },
   "setup": {
     "components": {
@@ -660,13 +660,13 @@
       "theDownloadIsMissingA": "下载的 {{what}} 缺少 Loner-Strike 需要的文件（{{file}}）。",
       "unpacking": "正在解压 {{what}}"
     },
+    "leftOutOfModeList": "插件编译成功前不会出现在模式列表里：{{modes}}。",
     "noteForGame": "{{game}}：{{note}}",
     "record": {
       "filesCouldntPutBack_other": "{{count}} 个文件无法放回（游戏是不是在运行？）：{{files}}",
       "refusedWriteOutsideGame": "拒绝写入游戏文件夹以外的位置（{{path}}）。"
     },
-    "removedMapDownloads_other": "已移除 {{count}} 个地图下载",
-    "leftOutOfModeList": "插件编译成功前不会出现在模式列表里：{{modes}}。"
+    "removedMapDownloads_other": "已移除 {{count}} 个地图下载"
   },
   "setupApi": {
     "couldntLookForTheGame": "无法查找游戏。",
@@ -726,14 +726,14 @@
       "fileIsntProjectsFolder": "这个文件不在项目文件夹里。",
       "isntKindFilePickers": "选择器不接受这种文件。",
       "nothingToImport": "没有可导入的内容。",
+      "pickerTakesModel": "这个选择器只接受模型（.mdl）。",
+      "pickerTakesSound": "这个选择器只接受声音（.wav）。",
+      "pickerTakesSprite": "这个选择器只接受 Sprite（.spr）。",
       "thatsMoreThanMb": "超过了 {{maxMb}} MB。",
       "theFilePickerIsntAvailable": "文件选择器不可用。",
       "theGameHasItsOwn": "游戏自己有一个叫 {{file}} 的文件。请换个名字。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边给它添加文件。",
-      "tooManyFilesAtOnce": "一次的文件太多了。",
-      "pickerTakesModel": "这个选择器只接受模型（.mdl）。",
-      "pickerTakesSprite": "这个选择器只接受 Sprite（.spr）。",
-      "pickerTakesSound": "这个选择器只接受声音（.wav）。"
+      "tooManyFilesAtOnce": "一次的文件太多了。"
     },
     "assets": {
       "added": "已添加 {{path}}。",
@@ -759,6 +759,10 @@
       "unknownLog": "未知的日志。"
     },
     "callouts": {
+      "namedFromCstrikeNav_other": "已根据CS 1.6 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromCzeroNav_other": "已根据Condition Zero 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromMarks_other": "已根据地图的炸弹点、出生点和区域给 {{count}} 个区域命名。检查一遍再保存。",
+      "namedFromUsual_other": "已根据这张地图常用的报点名给 {{count}} 个区域命名。检查一遍再保存。",
       "no": "{{game_dir}} 里没有 {{file}}。",
       "noAreaNav": "这个导航文件里没有区域 {{id}}。",
       "nothingToSaveTheNames": "没有要保存的：名称都一样。",
@@ -766,11 +770,7 @@
       "thatsPlacesNavHold": "这是 {{places}} 个地点；一个导航文件最多容纳 {{max}} 个。",
       "theNavCouldntBeSaved": "无法把导航文件保存到 maps 文件夹（{{reason}}）。",
       "theNewNavDidntCome": "新导航文件读回来不一致。什么都没保存。",
-      "theNewNavDidntRead": "新导航文件读不回来（{{reason}}）。什么都没保存。",
-      "namedFromUsual_other": "已根据这张地图常用的报点名给 {{count}} 个区域命名。检查一遍再保存。",
-      "namedFromMarks_other": "已根据地图的炸弹点、出生点和区域给 {{count}} 个区域命名。检查一遍再保存。",
-      "namedFromCzeroNav_other": "已根据Condition Zero 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。",
-      "namedFromCstrikeNav_other": "已根据CS 1.6 里这张地图的 nav给 {{count}} 个区域命名。检查一遍再保存。"
+      "theNewNavDidntRead": "新导航文件读不回来（{{reason}}）。什么都没保存。"
     },
     "community": {
       "atMostScreenshots": "最多 {{max}} 张截图。",
@@ -918,13 +918,13 @@
       "notSaved": "没有保存：{{text}}",
       "notSavedWouldCome": "没有保存：{{name}} 在游戏里会变样（{{setting}}：会是 {{got}} 而不是 {{wanted}}）。文件那里可能有 Studio 看不懂的内容。",
       "notSavedWouldntGame": "没有保存：{{name}} 不会出现在游戏里（类型太多了？）。",
+      "spawnedAtSpawn": "{{kind}} 已出现在游戏里的一个 T 出生点。",
+      "spawnedWhereLooking": "{{kind}} 已出现在游戏里你看着的地方。",
       "thatIsntACreatureTypes": "这不是生物类型的名字。",
       "thatIsntAModeId": "这不是模式 ID。",
       "theGameReadYourCreature": "游戏已重新读取你的生物类型。新的模型和声音要等下一张地图。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边编辑它的生物。",
-      "tooManyModels": "模型太多了。",
-      "spawnedWhereLooking": "{{kind}} 已出现在游戏里你看着的地方。",
-      "spawnedAtSpawn": "{{kind}} 已出现在游戏里的一个 T 出生点。"
+      "tooManyModels": "模型太多了。"
     },
     "creaturesend": {
       "removedFromServers_other": "已从 {{count}} 个服务器移除。它们从下一张地图起生效。",
@@ -985,7 +985,28 @@
       },
       "budget": {
         "brushes_other": "{{class}} #{{entity}}（{{count}} 个笔刷）",
-        "faces_other": "{{texture}}，在 {{count}} 个面上"
+        "clipnodesFix": "用 CLIP 笔刷罩住精细的道具，并把它们做成 func_illusionary（或带 zhlt_noclip 1 的 func_detail）；简化玩家会碰到的斜面和圆形笔刷。",
+        "edictsName": "开局时的 edict（估算）",
+        "edictsWhat": "游戏里实际存在的实体（没名字的灯光和 func_detail 会在编译时去掉），再加 32 名玩家",
+        "entitiesFix": "减少实体，或缩短键值。",
+        "entitiesName": "实体",
+        "entitiesWhat": "地图里的每个实体，包括世界",
+        "faces_other": "{{texture}}，在 {{count}} 个面上",
+        "fromLastCompile": "来自上次编译",
+        "geometryFix": "把小细节绑到 func_detail，这样它们不会切碎世界的叶节点；圆形少用几条边；没人看得到的面用 NULL。",
+        "lightingFix": "大面上用更大的贴图缩放（光照贴图采样更少）；没人看得到的面用 NULL 或 SKY。",
+        "liveEdictsFix": "减少存活的实体：没名字的灯光、func_detail 和 func_group 不算；env_sprite、cycler_sprite 和 ambient_generic 每个都算。",
+        "liveEntitiesFix": "没名字的灯光会在编译时去掉；少用 info_ 和 env_ 辅助实体，或用一个 multi_manager 触发多个目标。",
+        "liveModelsFix": "把从不移动也不变化的 func_wall 合并成一个（或改成 func_detail）；每扇门、每个触发器和每个可破坏物都是一个模型。",
+        "liveTexturesFix": "把很少用的贴图换成地图里已有的（编辑 > 查找和替换）。",
+        "modelsFix": "把从不移动也不变化的 func_wall 合并成一个，或改成 func_detail。",
+        "modelsName": "笔刷实体（模型）",
+        "modelsWhat": "每个笔刷实体都是一个模型，另加世界（func_detail 和 func_group 不算）",
+        "texinfoFix": "减少不同的贴图对齐方式：对齐网格，相邻的面用相同的缩放。",
+        "texturesFix": "减少不同的贴图，或用更小的贴图；不要 wadinclude 大的 WAD。",
+        "texturesName": "不同的贴图",
+        "texturesWhat": "面用到的每种贴图，只算一次",
+        "worldBrush": "世界笔刷 #{{brush}}"
       },
       "carvedBrushes_other": "已切割 {{count}} 个笔刷。",
       "components": {
@@ -1280,8 +1301,8 @@
         "yesNo": "只能是“是”或“否”。"
       },
       "graph": {
-        "timelineTooBusy_other": "这个 Timeline 每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。",
-        "timelinePerPlayerTooBusy_other": "这个 Timeline 每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。"
+        "timelinePerPlayerTooBusy_other": "这个 Timeline 每个玩家各运行一份（最多 32 份），每份每秒 {{rate}} 次：每秒最多 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。",
+        "timelineTooBusy_other": "这个 Timeline 每秒运行 {{updates}} 次更新，每次运行 {{count}} 个节点。调高它的 Tick（0.2 秒看起来仍然流畅），让 Update 保持简短，或者为所有人只播放一个 Timeline。"
       },
       "history": {
         "couldntKeepTheVersionHistory": "无法保留版本历史（{{reason}}）。"

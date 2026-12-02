@@ -381,7 +381,9 @@
       "enum": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde Enum'lar'ın yanındaki +)",
       "table": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde Veri tabloları'nın yanındaki +)",
       "function": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde Fonksiyonlar'ın yanındaki +)"
-    }
+    },
+    "on": "Açık",
+    "playersTo": "en çok"
   },
   "modelPointPicker": {
     "bone": "Kemik",
@@ -606,7 +608,7 @@
     "theSelectedNodesBecome": "Seçili node'lar buradan çağrılan kendi fonksiyonlarına dönüşür.",
     "runsWhenIsCalled": "{{name}} çağrılınca çalışır (ya da harita tetikleyince).",
     "setTimer": "{{name}} ile zamanlayıcı kur",
-    "switch": "Switch: {{name}}",
+    "switch": "{{name}} değerine göre switch",
     "goesToTheOutput": "{{name}} için olan çıkışa gider.",
     "runsNowWithThese": "{{name}} şimdi bu değerlerle çalışır.",
     "selectedNodesBecome": "Seçili node'lar bir makroya dönüşür (birkaç akış girişi ve çıkışı, \"Gecikme\" olabilir).",
@@ -666,7 +668,8 @@
       "myLibrary": "Kütüphanem",
       "values": "Değerler",
       "actions": "İşlemler"
-    }
+    },
+    "itsFields": "Bir {{name}} alanları."
   },
   "requirements": {
     "recommendedMaps": "Önerilen haritalar",
@@ -705,7 +708,7 @@
   },
   "results": {
     "results": "Sonuçlar",
-    "testRunPlaysTheMode": "Deneme turu, modu gizli bir sunucuda botlarla yaklaşık bir buçuk dakika oynar (önce modsuz bir süre, sonra mod, bir raunt restart'ı ve bir harita değişimi) ve ne olduğunu söyler. Oyununa dokunulmaz.",
+    "testRunPlaysTheMode": "Deneme turu, modu gizli bir sunucuda botlarla yaklaşık iki dakika oynar (önce modsuz bir süre, sonra mod, bir raunt restart'ı ve bir harita değişimi) ve ne olduğunu söyler. Oyununa dokunulmaz.",
     "startATestRun": "Deneme turu başlat",
     "cancel": "İptal",
     "theMode": "Mod",
@@ -741,7 +744,6 @@
     "nodeRunsASecond": "node çalışması / saniye.",
     "hide": "Gizle",
     "copied": "Kopyalandı",
-    "steps": "Adımlar (",
     "problems": "Sorunlar",
     "show": "Göster",
     "updatedAsYouEdit": "(sen düzenledikçe güncellenir).",
@@ -757,7 +759,9 @@
     "statusStale": "{{what}} {{ago}} (sonradan düzenlendi)",
     "canceledTheHiddenServer": "İptal edildi. Gizli sunucu durduruldu.",
     "nothingCompiledYet": "Bu oturumda henüz bir şey derlenmedi.",
-    "them": "Göster"
+    "them": "Göster",
+    "stepsSummary": "Adımlar ({{count}}, yaklaşık {{secs}} sn)",
+    "secs": "{{secs}} sn"
   },
   "studioPage": {
     "find": "Bul…",
@@ -930,20 +934,16 @@
     "removeRow": "{{number}}. satırı kaldır",
     "aTableHasAtMost": "Bir tablonun en fazla {{max}} satırı olur.",
     "name": "İsim",
-    "rowsUsed": "satır · kullanan:",
-    "node": "node",
     "pasteRowsFromASpreadsheet": "Bir tablodan ya da CSV dosyasından satırları (virgül ya da tab ile) sütunların sırasıyla yapıştır. Sütun adlarının olduğu ilk satır atlanır. Ya da",
-    "row3": "satır",
-    "importedFix": "içe aktarılmadı. Düzelt:",
-    "belowAndImportAgain": "aşağıda, sonra tekrar içe aktar:",
-    "line": "Satır",
-    "and": "ve",
-    "more": "tane daha",
     "key": "key",
     "delete": "Sil",
     "deleteUsed_other": "\"{{name}}\" silinsin mi? {{count}} node onu kullanıyor ve değiştirilene kadar sorun gösterecek.",
     "replaceTheRows": "Mevcut satırların yerine koy",
-    "type": "Tür: {{name}}"
+    "type": "Tür: {{name}}",
+    "rowsUsedBy_other": "{{rows}}/{{max}} satır · {{count}} node kullanıyor",
+    "rowsRefused_other": "{{count}} satır içe aktarılmadı. Aşağıda düzelt, sonra tekrar içe aktar:",
+    "lineReason": "Satır {{line}}: {{reason}}",
+    "andMore_other": "ve {{count}} tane daha"
   },
   "timelineEditor": {
     "timelineName": "Timeline adı",
@@ -1078,12 +1078,13 @@
     "savingWhatsThereNow": "Şu anki hali kaydediliyor…",
     "last50Saves": "Bu modun son 50 kaydı. O zamandan beri grafiğin nasıl değiştiğini görmek için birini seç; Geri yükle onu geri getirir.",
     "lastSave": " (son kayıt)",
-    "nodes": "node",
-    "added": "eklendi",
-    "changed": "değişti",
-    "removed": "kaldırıldı",
     "restoredUndoBringsBack": "Geri yüklendi. Geri al önceki hali getirir; Kaydet bunu saklar.",
-    "readingTheVersion": "Şu tarihteki sürüm okunuyor: {{time}}…"
+    "readingTheVersion": "Şu tarihteki sürüm okunuyor: {{time}}…",
+    "nodeCount_other": "{{count}} node",
+    "addedN_other": "{{count}} eklendi",
+    "removedN_other": "{{count}} kaldırıldı",
+    "changedN_other": "{{count}} değişti",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Mod bul",
@@ -1135,7 +1136,9 @@
   "pins": {
     "array": "{{type}} array'i",
     "map": "Map: {{key}} → {{type}}",
-    "switch": "Switch: {{name}}"
+    "switch": "{{name}} değerine göre switch",
+    "thenN": "Sonra {{n}}",
+    "outN": "Çıkış {{n}}"
   },
   "curves": {
     "ease": {
@@ -1146,5 +1149,68 @@
       "ease": "Ease In-Out",
       "custom": "Özel (tanjantları sürükle)"
     }
+  },
+  "nodeName": {
+    "get": "{{name}} al",
+    "set": "{{name}} ayarla",
+    "make": "{{name}} oluştur",
+    "break": "{{name}} ayır",
+    "macroIn": "{{name}}: giriş",
+    "macroOut": "{{name}}: çıkış",
+    "macroPick": "Makro (birini seç)",
+    "callPick": "Çağır (bir Fonksiyon seç)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Kanvasa sürükle: {{what}}",
+    "leadInHelp": "öğeyi kanvasa sürükle: {{what}}",
+    "toCall": "Çağırmak için kanvasa sürükle",
+    "what": {
+      "var": "Ctrl (⌘): Al · Alt (⌥): Ayarla · bir pin'e: kablolu bir Al · bir akış kablosuna: içine bir Ayarla",
+      "cevent": "Ctrl (⌘): Çağır · Alt (⌥): Custom Event node'u · ya da Çağır veya Event ile zamanlayıcı kur seç",
+      "event": "event node'u buraya (ya da bu grafta zaten olan)",
+      "tline": "Timeline node'u (ya da zaten yerleştirilmiş olan)",
+      "table": "Satır al · Alt (⌥): Her satır için",
+      "enum": "Ona göre switch · Ctrl (⌘): değerlerinden biri",
+      "struct": "Oluştur · Alt (⌥): Ayır"
+    },
+    "varGone": "Bu değişken artık yok.",
+    "fnGone": "Bu Fonksiyon artık yok.",
+    "selfCall": "Bir Fonksiyon ya da Makro kendini çağıramaz.",
+    "ceventGone": "Bu custom event artık yok.",
+    "eventGone": "Bu event artık yok.",
+    "eventsInFunction": "Event'ler bir event grafına konur, Fonksiyonun içine değil.",
+    "alreadyHere": "Bu grafta zaten var",
+    "timelinePlaced": "Bu Timeline zaten yerleştirildi: işte burada",
+    "cantGoOnCanvas": "Bu kanvasa konamaz."
+  },
+  "limits": {
+    "search_found": "Bir aramanın tuttuğu entity'ler",
+    "free_spot_tries": "Boş yer bulma denemeleri",
+    "aim_trace": "Nişan noktası'nın en uzun ışını",
+    "tick_rate": "Saniyede en fazla Her tick çalışması",
+    "loop_steps": "Kare başına döngü adımı",
+    "fn_loop_steps": "Bir Fonksiyondaki döngü adımları",
+    "markers": "Aynı anda hedef işaretleri",
+    "trails": "Aynı anda izler",
+    "loop_sounds": "Aynı anda döngü sesleri",
+    "ec_attach": "Aynı anda takılı şeyler",
+    "ec_anim_loops": "Aynı anda döngü animasyonları",
+    "ec_npc_moves": "Aynı anda NPC hareketleri",
+    "ec_map_hooks": "Dinlenen harita entity türleri",
+    "command_rate": "Saniyede oyuncu komutu kullanımı",
+    "top_players": "En iyi oyuncular sıra sayısı",
+    "trigger_volumes": "Aynı anda tetik hacimleri",
+    "volume_members": "Bir tetik hacmindeki şeyler",
+    "avoid_areas": "Botların aynı anda kaçındığı alanlar",
+    "visible_things": "Aynı anda görünen şeyler",
+    "projectiles": "Aynı anda mermiler",
+    "messages": "Kare başına efekt mesajları"
+  },
+  "debugValue": {
+    "nobody": "kimse",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, ölü)"
   }
 }

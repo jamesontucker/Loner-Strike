@@ -339,10 +339,10 @@
     "usedByGetSet_one": "Izmanto {{count}} mezgls. Velc to no kreisās puses uz audekla, lai iegūtu Get vai Set.",
     "usedByGetSet_other": "Izmanto {{count}} mezgli. Velc to no kreisās puses uz audekla, lai iegūtu Get vai Set.",
     "libraryNewer": "Tavā bibliotēkā ir jaunāks „{{name}}” (versija {{version}}; šī kopija ir versija {{current}}).",
-    "markerHelp_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
+    "markerHelp_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "markerHelp_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "markerHelp_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
-    "markerHelpPath_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu Find Marker.",
+    "markerHelpPath_zero": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "markerHelpPath_one": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgls; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "markerHelpPath_other": "Kartē: <code>ls_marker</code> ar <code>kind</code> „{{id}}”, pa vienam katrai vietai ar secību 1, 2, 3…. Izmanto {{count}} mezgli; velc to uz audekla, lai iegūtu mezglu „Atrast marķieri”.",
     "seconds": "{{seconds}} s",
@@ -395,7 +395,9 @@
       "enum": "Izveidot jaunu un izmantot šeit (arī: + pie „Uzskaitījumi” panelī „Mans režīms” kreisajā pusē)",
       "table": "Izveidot jaunu un izmantot šeit (arī: + pie „Datu tabulas” panelī „Mans režīms” kreisajā pusē)",
       "function": "Izveidot jaunu un izmantot šeit (arī: + pie „Funkcijas” panelī „Mans režīms” kreisajā pusē)"
-    }
+    },
+    "on": "Iesl.",
+    "playersTo": "līdz"
   },
   "modelPointPicker": {
     "bone": "Kauls",
@@ -686,7 +688,8 @@
       "myLibrary": "Mana bibliotēka",
       "values": "Vērtības",
       "actions": "Darbības"
-    }
+    },
+    "itsFields": "{{name}} lauki."
   },
   "requirements": {
     "recommendedMaps": "Ieteicamās kartes",
@@ -725,7 +728,7 @@
   },
   "results": {
     "results": "Rezultāti",
-    "testRunPlaysTheMode": "Testa palaišana spēlē režīmu slēptā serverī ar botiem apmēram pusotru minūti (vispirms brīdi bez režīma, tad ar režīmu, raunda restarts un kartes maiņa) un pastāsta, kas notika. Tava spēle netiek aiztikta.",
+    "testRunPlaysTheMode": "Testa palaišana spēlē režīmu slēptā serverī ar botiem apmēram divas minūtes (vispirms brīdi bez režīma, tad ar režīmu, raunda restarts un kartes maiņa) un pastāsta, kas notika. Tava spēle netiek aiztikta.",
     "startATestRun": "Sākt testa palaišanu",
     "cancel": "Atcelt",
     "theMode": "Režīms",
@@ -761,7 +764,6 @@
     "nodeRunsASecond": "mezglu izpildes sekundē.",
     "hide": "Paslēpt",
     "copied": "Nokopēts",
-    "steps": "Soļi (",
     "problems": "Problēmas",
     "show": "Rādīt",
     "updatedAsYouEdit": "(atjaunojas, kamēr rediģē).",
@@ -781,7 +783,9 @@
     "statusStale": "{{what}} {{ago}} (kopš tam rediģēts)",
     "canceledTheHiddenServer": "Atcelts. Slēptais serveris tika apturēts.",
     "nothingCompiledYet": "Šajā sesijā vēl nekas nav nokompilēts.",
-    "them": "Rādīt tos"
+    "them": "Rādīt tos",
+    "stepsSummary": "Soļi ({{count}}, apmēram {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Meklēt…",
@@ -954,22 +958,24 @@
     "removeRow": "Noņemt {{number}}. rindu",
     "aTableHasAtMost": "Tabulā var būt ne vairāk kā {{max}} rindas.",
     "name": "Nosaukums",
-    "rowsUsed": "rindas · izmanto",
-    "node": "mezgls",
     "pasteRowsFromASpreadsheet": "Ielīmē rindas no izklājlapas vai CSV faila (komati vai tabulācijas) kolonnu secībā. Pirmā rinda ar kolonnu nosaukumiem tiek izlaista. Vai",
-    "row3": "rinda",
-    "importedFix": "netika importēta. Salabo",
-    "belowAndImportAgain": "zemāk un importē vēlreiz:",
-    "line": "Rinda",
-    "and": "un vēl",
-    "more": "rindas",
     "key": "atslēga",
     "delete": "Dzēst",
     "deleteUsed_zero": "Dzēst „{{name}}”? To izmanto {{count}} mezgli, un tie rādīs problēmu, līdz tos nomainīs.",
     "deleteUsed_one": "Dzēst „{{name}}”? To izmanto {{count}} mezgls, un tas rādīs problēmu, līdz to nomainīs.",
     "deleteUsed_other": "Dzēst „{{name}}”? To izmanto {{count}} mezgli, un tie rādīs problēmu, līdz tos nomainīs.",
     "replaceTheRows": "Aizstāt esošās rindas",
-    "type": "{{name}} tips"
+    "type": "{{name}} tips",
+    "rowsUsedBy_zero": "{{rows}} no {{max}} rindām · izmanto {{count}} mezglu",
+    "rowsUsedBy_one": "{{rows}} no {{max}} rindām · izmanto {{count}} mezgls",
+    "rowsUsedBy_other": "{{rows}} no {{max}} rindām · izmanto {{count}} mezgli",
+    "rowsRefused_zero": "{{count}} rindu netika importētas. Salabo tās zemāk un importē vēlreiz:",
+    "rowsRefused_one": "{{count}} rinda netika importēta. Salabo to zemāk un importē vēlreiz:",
+    "rowsRefused_other": "{{count}} rindas netika importētas. Salabo tās zemāk un importē vēlreiz:",
+    "lineReason": "Rinda {{line}}: {{reason}}",
+    "andMore_zero": "un vēl {{count}}",
+    "andMore_one": "un vēl {{count}}",
+    "andMore_other": "un vēl {{count}}"
   },
   "timelineEditor": {
     "timelineName": "Laika līnijas nosaukums",
@@ -1106,12 +1112,21 @@
     "savingWhatsThereNow": "Saglabā pašreizējo…",
     "last50Saves": "Pēdējās 50 šī režīma saglabāšanas. Izvēlies kādu, lai redzētu, kā grafs kopš tā laika mainījies; „Atjaunot” to atgriež.",
     "lastSave": " (pēdējā saglabāšana)",
-    "nodes": "mezgli",
-    "added": "pievienoti",
-    "changed": "mainīti",
-    "removed": "noņemti",
     "restoredUndoBringsBack": "Atjaunots. „Atsaukt” atgriež to, kas bija; „Saglabāt” to patur.",
-    "readingTheVersion": "Nolasa versiju no {{time}}…"
+    "readingTheVersion": "Nolasa versiju no {{time}}…",
+    "nodeCount_zero": "{{count}} mezglu",
+    "nodeCount_one": "{{count}} mezgls",
+    "nodeCount_other": "{{count}} mezgli",
+    "addedN_zero": "{{count}} pievienoti",
+    "addedN_one": "{{count}} pievienots",
+    "addedN_other": "{{count}} pievienoti",
+    "removedN_zero": "{{count}} noņemti",
+    "removedN_one": "{{count}} noņemts",
+    "removedN_other": "{{count}} noņemti",
+    "changedN_zero": "{{count}} mainīti",
+    "changedN_one": "{{count}} mainīts",
+    "changedN_other": "{{count}} mainīti",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Meklēt režīmu",
@@ -1179,7 +1194,9 @@
   "pins": {
     "array": "Masīvs: {{type}}",
     "map": "Vārdnīca: {{key}} → {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch on {{name}}",
+    "thenN": "Tad {{n}}",
+    "outN": "Izeja {{n}}"
   },
   "curves": {
     "ease": {
@@ -1190,5 +1207,68 @@
       "ease": "Ease In-Out",
       "custom": "Pielāgota (velc pieskares)"
     }
+  },
+  "nodeName": {
+    "get": "Nolasīt {{name}}",
+    "set": "Iestatīt {{name}}",
+    "make": "Izveidot {{name}}",
+    "break": "Sadalīt {{name}}",
+    "macroIn": "{{name}}: ieeja",
+    "macroOut": "{{name}}: izeja",
+    "macroPick": "Makro (izvēlies)",
+    "callPick": "Call (izvēlies funkciju)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Velc uz audekla: {{what}}",
+    "leadInHelp": "velc vienumu uz audekla: {{what}}",
+    "toCall": "Velc uz audekla, lai izsauktu",
+    "what": {
+      "var": "Ctrl (⌘): Nolasīt · Alt (⌥): Iestatīt · uz pina: pievienots „Nolasīt” · uz plūsmas vada: „Iestatīt” tajā",
+      "cevent": "Ctrl (⌘): Call · Alt (⌥): tā Custom Event mezgls · vai izvēlies Call vai Set Timer by Event",
+      "event": "tā notikuma mezgls šeit (vai tas, kas jau ir šajā grafā)",
+      "tline": "tās Timeline mezgls (vai jau novietotais)",
+      "table": "Get Row · Alt (⌥): Katrai rindai",
+      "enum": "Switch pēc tā · Ctrl (⌘): viena no tā vērtībām",
+      "struct": "Izveidot · Alt (⌥): Sadalīt"
+    },
+    "varGone": "Šī mainīgā vairs nav.",
+    "fnGone": "Šīs funkcijas vairs nav.",
+    "selfCall": "Funkcija vai makro nevar izsaukt pati sevi.",
+    "ceventGone": "Šī pielāgotā notikuma vairs nav.",
+    "eventGone": "Šī notikuma vairs nav.",
+    "eventsInFunction": "Notikumi liekami notikumu grafā, nevis funkcijā.",
+    "alreadyHere": "Jau ir šajā grafā",
+    "timelinePlaced": "Šī Timeline jau ir novietota: lūk, tā",
+    "cantGoOnCanvas": "To nevar likt uz audekla."
+  },
+  "limits": {
+    "search_found": "Entītijas, ko patur viena meklēšana",
+    "free_spot_tries": "Mēģinājumi atrast brīvu vietu",
+    "aim_trace": "Garākais „Tēmēšanas punkta” stars",
+    "tick_rate": "Maks. „Katrā tikā” izpildes sekundē",
+    "loop_steps": "Cikla soļi kadrā",
+    "fn_loop_steps": "Cikla soļi funkcijā",
+    "markers": "Mērķa marķieri vienlaikus",
+    "trails": "Takas vienlaikus",
+    "loop_sounds": "Cilpas skaņas vienlaikus",
+    "ec_attach": "Piestiprinātas lietas vienlaikus",
+    "ec_anim_loops": "Cilpas animācijas vienlaikus",
+    "ec_npc_moves": "NPC kustības vienlaikus",
+    "ec_map_hooks": "Uzklausītie kartes entītiju veidi",
+    "command_rate": "„Spēlētāja komandas” lietojumi sekundē",
+    "top_players": "„Labāko spēlētāju” vietas",
+    "trigger_volumes": "Trigera zonas vienlaikus",
+    "volume_members": "Lietas vienā trigera zonā",
+    "avoid_areas": "Zonas, no kurām boti izvairās vienlaikus",
+    "visible_things": "Redzamas lietas vienlaikus",
+    "projectiles": "Šāviņi vienlaikus",
+    "messages": "Efektu ziņas kadrā"
+  },
+  "debugValue": {
+    "nobody": "neviens",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, miris)"
   }
 }

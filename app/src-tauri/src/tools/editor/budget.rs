@@ -9,6 +9,7 @@
 //! - For each bar, the biggest contributors with the usual fix (the page picks them in the map).
 //!   GET /api/tools/editor/budget
 
+use crate::i18n::Msg;
 use super::{blocking, Ed, Session, NO_DOC};
 use crate::editor::doc::{EntityId, MapDocument};
 use crate::server::Shared;
@@ -34,9 +35,29 @@ fn compiled_away(class: &str, has_name: bool) -> bool {
 }
 
 /// A bar: name, what it counts, used, the limit, and why it matters.
-fn bar(id: &str, name: &str, used: u64, max: u64, what: &str) -> Value {
+fn bar(id: &str, name: Msg, used: u64, max: u64, what: Msg) -> Value {
     let pct = if max > 0 { used as f64 / max as f64 * 100.0 } else { 0.0 };
-    json!({"id": id, "name": name, "used": used, "max": max, "pct": (pct * 10.0).round() / 10.0, "what": what})
+    let mut v = json!({"id": id, "used": used, "max": max, "pct": (pct * 10.0).round() / 10.0});
+    name.put(&mut v, "name");
+    what.put(&mut v, "what");
+    v
+}
+
+/// A bar's contributors: the usual fix (with its key, so the panel shows it in the app's
+/// language) and the rows.
+fn contributors(fix: Option<Msg>, rows: Vec<Value>) -> Value {
+    let mut v = json!({"rows": rows});
+    match fix {
+        Some(m) => m.put(&mut v, "fix"),
+        None => v["fix"] = json!(""),
+    }
+    v
+}
+
+/// A contributor row with its label as a message (label, label_key, label_args).
+fn row(label: Msg, mut v: Value) -> Value {
+    label.put(&mut v, "label");
+    v
 }
 
 /// How much a brush costs the BSP (planes, faces, clipnodes): its faces, sloped ones counted
@@ -53,7 +74,7 @@ fn brush_cost(b: &crate::editor::doc::Brush) -> u64 {
 }
 
 /// What makes up a geometry limit: world brushes one by one, brush entities as one each.
-fn geometry_contributors(d: &MapDocument, fix: &str) -> Value {
+fn geometry_contributors(d: &MapDocument, fix: Option<Msg>) -> Value {
     let mut by_ent: BTreeMap<u64, (u64, Vec<u64>)> = BTreeMap::new();
     let mut world: Vec<(u64, u64)> = Vec::new();
     let mut total = 0u64;
@@ -72,17 +93,19 @@ fn geometry_contributors(d: &MapDocument, fix: &str) -> Value {
     let mut rows: Vec<(u64, Value)> = Vec::new();
     for (e, (c, bs)) in by_ent {
         let class = d.entities.get(&EntityId(e)).map(|x| x.classname().to_string()).unwrap_or_default();
-        rows.push((c, json!({"label": crate::i18n::Msg::plural("tools.editor.budget.brushes", "{{class}} #{{entity}} ({{count}} brush)", "{{class}} #{{entity}} ({{count}} brushes)").count(bs.len()).arg("class", &class).arg("entity", &e).en(), "entities": [e], "brushes": bs, "cost": c})));
+        rows.push((c, row(Msg::plural("tools.editor.budget.brushes", "{{class}} #{{entity}} ({{count}} brush)", "{{class}} #{{entity}} ({{count}} brushes)").count(bs.len()).arg("class", &class).arg("entity", e), json!({"entities": [e], "brushes": bs, "cost": c}))));
     }
     for (b, c) in world {
-        rows.push((c, json!({"label": format!("world brush #{b}"), "brushes": [b], "entities": [], "cost": c})));
+        rows.push((c, row(Msg::new("tools.editor.budget.worldBrush", "world brush #{{brush}}").arg("brush", b), json!({"brushes": [b], "entities": [], "cost": c}))));
     }
     rows.sort_by(|a, b| b.0.cmp(&a.0));
     let top: Vec<Value> = rows.into_iter().take(15).map(|(c, mut v)| {
         v["share"] = json!(if total > 0 { (c as f64 / total as f64 * 1000.0).round() / 10.0 } else { 0.0 });
         v
     }).collect();
-    json!({"fix": fix, "rows": top, "basis": "an estimate from each brush's faces (sloped faces cost more); the compile's own numbers are above"})
+    let mut v = contributors(fix, top);
+    v["basis"] = json!("an estimate from each brush's faces (sloped faces cost more); the compile's own numbers are above");
+    v
 }
 
 fn ents_by_class_ids(d: &MapDocument, ids: &std::collections::HashSet<u64>) -> Vec<Value> {
@@ -127,24 +150,27 @@ pub fn live(d: &MapDocument) -> Vec<Value> {
     let faces: u64 = trows.iter().map(|x| x.1).sum();
     let mut out = vec![
         {
-            let mut v = bar("live_models", "Brush entities (models)", models, MAX_MODELS, "every brush entity is a model, plus the world (func_detail and func_group aren't)");
+            let mut v = bar("live_models", Msg::new("tools.editor.budget.modelsName", "Brush entities (models)"), models, MAX_MODELS, Msg::new("tools.editor.budget.modelsWhat", "every brush entity is a model, plus the world (func_detail and func_group aren't)"));
             let owners: std::collections::HashSet<u64> = brush_ents.iter().copied().filter(|id| !detail(id)).collect();
-            v["contributors"] = json!({"fix": "Merge func_walls that never move or change into one (or make them func_detail); each door, trigger and breakable is one model.", "rows": ents_by_class_ids(d, &owners)});
+            v["contributors"] = contributors(Some(Msg::new("tools.editor.budget.liveModelsFix", "Merge func_walls that never move or change into one (or make them func_detail); each door, trigger and breakable is one model.")), ents_by_class_ids(d, &owners));
             v
         },
         {
-            let mut v = bar("live_entities", "Entities", d.entities.len() as u64 + 1, MAX_ENTITIES, "every entity in the map, the world included");
-            v["contributors"] = json!({"fix": "Lights without a name are compiled away; use fewer info_ and env_ helpers, or one multi_manager for many targets.", "rows": ents_by_class(d, |_| true)});
+            let mut v = bar("live_entities", Msg::new("tools.editor.budget.entitiesName", "Entities"), d.entities.len() as u64 + 1, MAX_ENTITIES, Msg::new("tools.editor.budget.entitiesWhat", "every entity in the map, the world included"));
+            v["contributors"] = contributors(Some(Msg::new("tools.editor.budget.liveEntitiesFix", "Lights without a name are compiled away; use fewer info_ and env_ helpers, or one multi_manager for many targets.")), ents_by_class(d, |_| true));
             v
         },
         {
-            let mut v = bar("live_edicts", "Edicts at the start (estimate)", edicts, MAX_EDICTS, "entities that live in the game (lights without a name and func_detail are compiled away) plus 32 players");
-            v["contributors"] = json!({"fix": "Fewer live entities: unnamed lights, func_detail and func_group don't count; env_sprite, cycler_sprite and ambient_generic each do.", "rows": ents_by_class(d, |e| !compiled_away(e.classname(), e.get("targetname").is_some_and(|t| !t.is_empty())))});
+            let mut v = bar("live_edicts", Msg::new("tools.editor.budget.edictsName", "Edicts at the start (estimate)"), edicts, MAX_EDICTS, Msg::new("tools.editor.budget.edictsWhat", "entities that live in the game (lights without a name and func_detail are compiled away) plus 32 players"));
+            v["contributors"] = contributors(Some(Msg::new("tools.editor.budget.liveEdictsFix", "Fewer live entities: unnamed lights, func_detail and func_group don't count; env_sprite, cycler_sprite and ambient_generic each do.")), ents_by_class(d, |e| !compiled_away(e.classname(), e.get("targetname").is_some_and(|t| !t.is_empty()))));
             v
         },
         {
-            let mut v = bar("live_textures", "Different textures", tex.len() as u64, MAX_TEXTURES, "each texture a face uses, counted once");
-            v["contributors"] = json!({"fix": "Replace rarely used textures with ones already in the map (Edit > Find and replace).", "rows": trows.iter().take(15).map(|(t, n)| json!({"label": crate::i18n::Msg::plural("tools.editor.budget.faces", "{{texture}} on {{count}} face", "{{texture}} on {{count}} faces").count(*n).arg("texture", &t).en(), "texture": t, "share": if faces > 0 { (*n as f64 / faces as f64 * 1000.0).round() / 10.0 } else { 0.0 }, "entities": [], "brushes": [], "cost": n})).collect::<Vec<_>>()});
+            let mut v = bar("live_textures", Msg::new("tools.editor.budget.texturesName", "Different textures"), tex.len() as u64, MAX_TEXTURES, Msg::new("tools.editor.budget.texturesWhat", "each texture a face uses, counted once"));
+            v["contributors"] = contributors(
+                Some(Msg::new("tools.editor.budget.liveTexturesFix", "Replace rarely used textures with ones already in the map (Edit > Find and replace).")),
+                trows.iter().take(15).map(|(t, n)| row(Msg::plural("tools.editor.budget.faces", "{{texture}} on {{count}} face", "{{texture}} on {{count}} faces").count(*n).arg("texture", t), json!({"texture": t, "share": if faces > 0 { (*n as f64 / faces as f64 * 1000.0).round() / 10.0 } else { 0.0 }, "entities": [], "brushes": [], "cost": n}))).collect::<Vec<_>>(),
+            );
             v
         },
     ];
@@ -197,7 +223,11 @@ pub fn last_compile(log: &Path) -> Option<Value> {
         .into_iter()
         .map(|(name, pct, line)| {
             let (used, max) = num.captures(&line).map(|c| (c[1].parse::<u64>().unwrap_or(0), c[2].parse::<u64>().unwrap_or(0))).unwrap_or((0, 0));
-            json!({"id": format!("bsp_{}", name.to_lowercase()), "name": name, "used": used, "max": max, "pct": (pct * 10.0).round() / 10.0, "what": "from the last compile"})
+            {
+                let mut v = json!({"id": format!("bsp_{}", name.to_lowercase()), "name": name, "used": used, "max": max, "pct": (pct * 10.0).round() / 10.0});
+                Msg::new("tools.editor.budget.fromLastCompile", "from the last compile").put(&mut v, "what");
+                v
+            }
         })
         .collect();
     let when = md.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0);
@@ -208,21 +238,21 @@ pub fn last_compile(log: &Path) -> Option<Value> {
 fn compile_contributors(d: &MapDocument, name: &str) -> Value {
     let n = name.to_lowercase();
     let fix = match n.as_str() {
-        "clipnodes" => "Cover detailed props with a CLIP brush and make them func_illusionary (or func_detail with zhlt_noclip 1); simplify sloped and round brushes players touch.",
-        "planes" | "faces" | "marksurfaces" | "surfedges" | "edges" | "vertexes" | "nodes" | "leaves" | "leafs" | "worldleaves" => "Tie small detail to func_detail so it doesn't split the world's leaves; fewer sides on round shapes; NULL on faces nobody sees.",
-        "models" => "Merge func_walls that never move or change into one, or make them func_detail.",
-        "texinfos" | "texinfo" => "Fewer different texture alignments: Snap to grid and the same scale on matching faces.",
-        "lightdata" | "lighting" | "allocblock" | "lightmaps" => "Bigger texture scale on large faces (fewer lightmap samples); NULL or SKY on faces nobody sees.",
-        "texdata" | "textures" => "Fewer different textures, or smaller ones; don't wadinclude big WADs.",
-        "entdata" | "entities" => "Fewer entities or shorter keys.",
-        _ => "",
+        "clipnodes" => Some(Msg::new("tools.editor.budget.clipnodesFix", "Cover detailed props with a CLIP brush and make them func_illusionary (or func_detail with zhlt_noclip 1); simplify sloped and round brushes players touch.")),
+        "planes" | "faces" | "marksurfaces" | "surfedges" | "edges" | "vertexes" | "nodes" | "leaves" | "leafs" | "worldleaves" => Some(Msg::new("tools.editor.budget.geometryFix", "Tie small detail to func_detail so it doesn't split the world's leaves; fewer sides on round shapes; NULL on faces nobody sees.")),
+        "models" => Some(Msg::new("tools.editor.budget.modelsFix", "Merge func_walls that never move or change into one, or make them func_detail.")),
+        "texinfos" | "texinfo" => Some(Msg::new("tools.editor.budget.texinfoFix", "Fewer different texture alignments: Snap to grid and the same scale on matching faces.")),
+        "lightdata" | "lighting" | "allocblock" | "lightmaps" => Some(Msg::new("tools.editor.budget.lightingFix", "Bigger texture scale on large faces (fewer lightmap samples); NULL or SKY on faces nobody sees.")),
+        "texdata" | "textures" => Some(Msg::new("tools.editor.budget.texturesFix", "Fewer different textures, or smaller ones; don't wadinclude big WADs.")),
+        "entdata" | "entities" => Some(Msg::new("tools.editor.budget.entitiesFix", "Fewer entities or shorter keys.")),
+        _ => None,
     };
     match n.as_str() {
         "models" => {
             let owners: std::collections::HashSet<u64> = d.brushes.values().filter_map(|b| b.entity.map(|e| e.0)).filter(|e| d.entities.get(&EntityId(*e)).is_some_and(|x| !matches!(x.classname(), "func_detail" | "func_group"))).collect();
-            json!({"fix": fix, "rows": ents_by_class_ids(d, &owners)})
+            contributors(fix, ents_by_class_ids(d, &owners))
         }
-        "entdata" | "entities" => json!({"fix": fix, "rows": ents_by_class(d, |_| true)}),
+        "entdata" | "entities" => contributors(fix, ents_by_class(d, |_| true)),
         _ => geometry_contributors(d, fix),
     }
 }
@@ -298,7 +328,7 @@ mod tests {
         assert_eq!(get("live_textures")["used"], 2);
         let p = precache(&d);
         assert_eq!((p["models"].as_u64(), p["inlineModels"].as_u64(), p["sounds"].as_u64()), (Some(3), Some(1), Some(2)));
-        let c = geometry_contributors(&d, "x");
+        let c = geometry_contributors(&d, None);
         assert_eq!(c["rows"].as_array().unwrap().len(), 2);
     }
 

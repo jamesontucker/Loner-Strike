@@ -117,5 +117,7 @@
   "roundOvertime": "第 {{round}}/{{max}} 回合，加时",
   "scoreLabel": "CT {{ct}}，T {{t}}",
   "watching": "观战：{{names}}",
-  "dateOvertime": "{{date}}，加时"
+  "dateOvertime": "{{date}}，加时",
+  "teamCaptain": "{{name}} 队",
+  "teamNumber": "{{n}} 队"
 }

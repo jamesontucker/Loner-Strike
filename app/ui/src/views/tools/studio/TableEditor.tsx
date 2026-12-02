@@ -116,7 +116,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
             </select>
           </label>
           <span className="st-muted">
-            {t.rows.length} of {LIMITS.rows} {tr("studio:tableEditor.rowsUsed")}{" "}{uses} {tr("studio:tableEditor.node")}{uses === 1 ? "" : "s"}
+            {tr("studio:tableEditor.rowsUsedBy", { rows: t.rows.length, max: LIMITS.rows, count: uses })}
           </span>
           <span className="st-grow" />
           <button type="button" className="btn small" onClick={() => (setCsv(""), setRefused([]))}>
@@ -157,15 +157,15 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
             {refused.length > 0 && (
               <div className="st-table-refused" role="alert" data-testid="studio-csv-refused">
                 <strong>
-                  {refused.length} {tr("studio:tableEditor.row3")}{refused.length === 1 ? " wasn't" : "s weren't"} {tr("studio:tableEditor.importedFix")}{" "}{refused.length === 1 ? "it" : "them"} {tr("studio:tableEditor.belowAndImportAgain")}
+                  {tr("studio:tableEditor.rowsRefused", { count: refused.length })}
                 </strong>
                 <ul>
                   {refused.slice(0, 20).map((x) => (
                     <li key={x.line}>
-                      {tr("studio:tableEditor.line")}{" "}{x.line}: {x.reason}
+                      {tr("studio:tableEditor.lineReason", { line: x.line, reason: x.reason })}
                     </li>
                   ))}
-                  {refused.length > 20 && <li>{tr("studio:tableEditor.and")}{" "}{refused.length - 20} {tr("studio:tableEditor.more")}</li>}
+                  {refused.length > 20 && <li>{tr("studio:tableEditor.andMore", { count: refused.length - 20 })}</li>}
                 </ul>
               </div>
             )}

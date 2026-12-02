@@ -66,7 +66,8 @@
     "precachedSoundsAboutCount": "Precache edilen sesler: yaklaşık {{count}} / 512",
     "modelsWhat": "yaratıklardan önce oyun, harita ve pluginler (yaklaşık {{base}}, bir test sunucusunda ölçüldü), bu haritanın payı {{map}} (modeller, sprite'lar ve {{brushEntities}} brush entity); çizgili uç, koruyucunun ayırdığı {{reserve}} yer",
     "soundsWhat": "yaratıklardan önce oyun, harita ve pluginler (yaklaşık {{base}}, bir test sunucusunda ölçüldü), bu haritanın payı {{map}}; çizgili uç, koruyucunun ayırdığı {{reserve}} yer",
-    "sharesEstimate": "Paylar, her brush'ın yüzeylerinden yapılan bir tahmindir (eğimli yüzeyler daha pahalıdır); derlemenin kendi sayıları yukarıda."
+    "sharesEstimate": "Paylar, her brush'ın yüzeylerinden yapılan bir tahmindir (eğimli yüzeyler daha pahalıdır); derlemenin kendi sayıları yukarıda.",
+    "barOver": "{{name}}: {{used}}/{{max}} (%{{pct}})"
   },
   "checksPanel": {
     "checks": "Kontroller",

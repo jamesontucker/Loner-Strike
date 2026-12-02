@@ -402,7 +402,9 @@
       "enum": "Utwórz nowy i użyj go tutaj (albo: + obok Enumów w panelu Mój tryb po lewej)",
       "table": "Utwórz nową i użyj jej tutaj (albo: + obok Tabel danych w panelu Mój tryb po lewej)",
       "function": "Utwórz nową i użyj jej tutaj (albo: + obok Funkcji w panelu Mój tryb po lewej)"
-    }
+    },
+    "on": "Wł.",
+    "playersTo": "do"
   },
   "modelPointPicker": {
     "bone": "Kość",
@@ -696,7 +698,8 @@
       "myLibrary": "Moja biblioteka",
       "values": "Wartości",
       "actions": "Akcje"
-    }
+    },
+    "itsFields": "Pola struktury {{name}}."
   },
   "requirements": {
     "recommendedMaps": "Polecane mapy",
@@ -735,7 +738,7 @@
   },
   "results": {
     "results": "Wyniki",
-    "testRunPlaysTheMode": "Test na botach gra w ten tryb na ukrytym serwerze z botami przez około półtorej minuty (najpierw chwila bez trybu, potem tryb, restart rundy i zmiana mapy) i mówi, co się stało. Twoja gra zostaje nietknięta.",
+    "testRunPlaysTheMode": "Test na botach gra w ten tryb na ukrytym serwerze z botami przez około dwie minuty (najpierw chwila bez trybu, potem tryb, restart rundy i zmiana mapy) i mówi, co się stało. Twoja gra zostaje nietknięta.",
     "startATestRun": "Uruchom test na botach",
     "cancel": "Anuluj",
     "theMode": "Tryb",
@@ -771,7 +774,6 @@
     "nodeRunsASecond": "uruchomień node'ów na sekundę.",
     "hide": "Ukryj",
     "copied": "Skopiowano",
-    "steps": "Kroki (",
     "problems": "Problemy",
     "show": "Pokaż",
     "updatedAsYouEdit": "(aktualizowane na bieżąco).",
@@ -793,7 +795,9 @@
     "statusStale": "{{what}} {{ago}} (od tego czasu edytowano)",
     "canceledTheHiddenServer": "Anulowano. Ukryty serwer został zatrzymany.",
     "nothingCompiledYet": "W tej sesji nic jeszcze nie skompilowano.",
-    "them": "Pokaż je"
+    "them": "Pokaż je",
+    "stepsSummary": "Kroki ({{count}}, około {{secs}} s)",
+    "secs": "{{secs}} s"
   },
   "studioPage": {
     "find": "Znajdź…",
@@ -966,15 +970,7 @@
     "removeRow": "Usuń wiersz {{number}}",
     "aTableHasAtMost": "Tabela może mieć najwyżej {{max}} wierszy.",
     "name": "Nazwa",
-    "rowsUsed": "wierszy · używa jej:",
-    "node": "node",
     "pasteRowsFromASpreadsheet": "Wklej wiersze z arkusza albo pliku CSV (przecinki albo tabulatory), w kolejności kolumn. Pierwszy wiersz z nazwami kolumn jest pomijany. Albo",
-    "row3": "wiersz",
-    "importedFix": "nie zaimportowano. Popraw",
-    "belowAndImportAgain": "niżej i zaimportuj ponownie:",
-    "line": "Wiersz",
-    "and": "i",
-    "more": "więcej",
     "key": "klucz",
     "delete": "Usuń",
     "deleteUsed_one": "Usunąć „{{name}}”? Używa jej {{count}} node, który pokaże problem, dopóki go nie zmienisz.",
@@ -982,7 +978,20 @@
     "deleteUsed_many": "Usunąć „{{name}}”? Używa jej {{count}} node'ów, które pokażą problem, dopóki ich nie zmienisz.",
     "deleteUsed_other": "Usunąć „{{name}}”? Używa jej {{count}} node'a, które pokażą problem, dopóki ich nie zmienisz.",
     "replaceTheRows": "Zastąp istniejące wiersze",
-    "type": "Typ {{name}}"
+    "type": "Typ {{name}}",
+    "rowsUsedBy_one": "{{rows}} z {{max}} wierszy · używa jej {{count}} node",
+    "rowsUsedBy_few": "{{rows}} z {{max}} wierszy · używają jej {{count}} node'y",
+    "rowsUsedBy_many": "{{rows}} z {{max}} wierszy · używa jej {{count}} node'ów",
+    "rowsUsedBy_other": "{{rows}} z {{max}} wierszy · używa jej {{count}} node'a",
+    "rowsRefused_one": "{{count}} wiersz nie został zaimportowany. Popraw go niżej i zaimportuj ponownie:",
+    "rowsRefused_few": "{{count}} wiersze nie zostały zaimportowane. Popraw je niżej i zaimportuj ponownie:",
+    "rowsRefused_many": "{{count}} wierszy nie zostało zaimportowanych. Popraw je niżej i zaimportuj ponownie:",
+    "rowsRefused_other": "{{count}} wiersza nie zostało zaimportowane. Popraw je niżej i zaimportuj ponownie:",
+    "lineReason": "Wiersz {{line}}: {{reason}}",
+    "andMore_one": "i {{count}} więcej",
+    "andMore_few": "i {{count}} więcej",
+    "andMore_many": "i {{count}} więcej",
+    "andMore_other": "i {{count}} więcej"
   },
   "timelineEditor": {
     "timelineName": "Nazwa Timeline'u",
@@ -1120,12 +1129,25 @@
     "savingWhatsThereNow": "Zapisywanie obecnego stanu…",
     "last50Saves": "Ostatnie 50 zapisów tego trybu. Wybierz jeden, żeby zobaczyć, jak graf zmienił się od tamtej pory; Przywróć go przywraca.",
     "lastSave": " (ostatni zapis)",
-    "nodes": "node'ów",
-    "added": "dodane",
-    "changed": "zmienione",
-    "removed": "usunięte",
     "restoredUndoBringsBack": "Przywrócono. Cofnij przywraca to, co było; Zapisz to zachowuje.",
-    "readingTheVersion": "Wczytywanie wersji ({{time}})…"
+    "readingTheVersion": "Wczytywanie wersji ({{time}})…",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_few": "{{count}} node'y",
+    "nodeCount_many": "{{count}} node'ów",
+    "nodeCount_other": "{{count}} node'a",
+    "addedN_one": "{{count}} dodany",
+    "addedN_few": "{{count}} dodane",
+    "addedN_many": "{{count}} dodanych",
+    "addedN_other": "{{count}} dodanego",
+    "removedN_one": "{{count}} usunięty",
+    "removedN_few": "{{count}} usunięte",
+    "removedN_many": "{{count}} usuniętych",
+    "removedN_other": "{{count}} usuniętego",
+    "changedN_one": "{{count}} zmieniony",
+    "changedN_few": "{{count}} zmienione",
+    "changedN_many": "{{count}} zmienionych",
+    "changedN_other": "{{count}} zmienionego",
+    "listSep": ", "
   },
   "yourModes": {
     "findAMode": "Znajdź tryb",
@@ -1201,7 +1223,9 @@
   "pins": {
     "array": "Tablica: {{type}}",
     "map": "Mapa: {{key}} → {{type}}",
-    "switch": "Switch wg {{name}}"
+    "switch": "Switch wg {{name}}",
+    "thenN": "Potem {{n}}",
+    "outN": "Wyjście {{n}}"
   },
   "curves": {
     "ease": {
@@ -1212,5 +1236,68 @@
       "ease": "Ease In-Out",
       "custom": "Własna (przeciągnij styczne)"
     }
+  },
+  "nodeName": {
+    "get": "Odczytaj {{name}}",
+    "set": "Ustaw {{name}}",
+    "make": "Utwórz {{name}}",
+    "break": "Rozbij {{name}}",
+    "macroIn": "{{name}}: wejście",
+    "macroOut": "{{name}}: wyjście",
+    "macroPick": "Makro (wybierz)",
+    "callPick": "Wywołaj (wybierz Funkcję)",
+    "timeline": "Timeline: {{name}}"
+  },
+  "drop": {
+    "lead": "Przeciągnij na płótno: {{what}}",
+    "leadInHelp": "przeciągnij element na płótno: {{what}}",
+    "toCall": "Przeciągnij na płótno, by wywołać",
+    "what": {
+      "var": "Ctrl (⌘): Odczytaj · Alt (⌥): Ustaw · na pin: podłączone Odczytaj · na kabel przepływu: Ustaw w nim",
+      "cevent": "Ctrl (⌘): Wywołaj · Alt (⌥): jego node Custom Event · albo wybierz Wywołaj lub Ustaw timer przez zdarzenie",
+      "event": "jego node zdarzenia tutaj (albo ten, który już jest na tym grafie)",
+      "tline": "jej node Timeline (albo ten już postawiony)",
+      "table": "Odczytaj wiersz · Alt (⌥): Dla każdego wiersza",
+      "enum": "Switch wg niego · Ctrl (⌘): jedna z jego wartości",
+      "struct": "Utwórz · Alt (⌥): Rozbij"
+    },
+    "varGone": "Tej zmiennej już nie ma.",
+    "fnGone": "Tej Funkcji już nie ma.",
+    "selfCall": "Funkcja ani Makro nie może wywołać samej siebie.",
+    "ceventGone": "Tego Custom Eventu już nie ma.",
+    "eventGone": "Tego zdarzenia już nie ma.",
+    "eventsInFunction": "Zdarzenia stawia się na grafie zdarzeń, nie w Funkcji.",
+    "alreadyHere": "Już jest na tym grafie",
+    "timelinePlaced": "Ta Timeline już stoi: oto ona",
+    "cantGoOnCanvas": "Tego nie da się postawić na płótnie."
+  },
+  "limits": {
+    "search_found": "Encje, które zachowuje jedno szukanie",
+    "free_spot_tries": "Próby znalezienia wolnego miejsca",
+    "aim_trace": "Najdłuższy promień Punktu celowania",
+    "tick_rate": "Maks. uruchomień Co tick na sekundę",
+    "loop_steps": "Kroki pętli na klatkę",
+    "fn_loop_steps": "Kroki pętli w Funkcji",
+    "markers": "Znaczniki celu naraz",
+    "trails": "Smugi naraz",
+    "loop_sounds": "Zapętlone dźwięki naraz",
+    "ec_attach": "Przyczepione rzeczy naraz",
+    "ec_anim_loops": "Zapętlone animacje naraz",
+    "ec_npc_moves": "Ruchy NPC naraz",
+    "ec_map_hooks": "Słuchane rodzaje encji mapy",
+    "command_rate": "Użycia Komendy gracza na sekundę",
+    "top_players": "Miejsca w Najlepszych graczach",
+    "trigger_volumes": "Strefy wyzwalania naraz",
+    "volume_members": "Rzeczy w jednej strefie wyzwalania",
+    "avoid_areas": "Obszary omijane przez boty naraz",
+    "visible_things": "Widoczne rzeczy naraz",
+    "projectiles": "Pociski naraz",
+    "messages": "Komunikaty efektów na klatkę"
+  },
+  "debugValue": {
+    "nobody": "nikt",
+    "alive": "{{name}} ({{team}}, {{hp}} HP)",
+    "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
+    "dead": "{{name}} ({{team}}, martwy)"
   }
 }

@@ -121,5 +121,7 @@
   "roundOvertime": "Round {{round}} de {{max}}, prorrogação",
   "scoreLabel": "CT {{ct}}, TR {{t}}",
   "watching": "Assistindo: {{names}}",
-  "dateOvertime": "{{date}}, prorrogação"
+  "dateOvertime": "{{date}}, prorrogação",
+  "teamCaptain": "Time {{name}}",
+  "teamNumber": "Time {{n}}"
 }
