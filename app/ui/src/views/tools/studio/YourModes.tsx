@@ -18,7 +18,7 @@ export function edited(secs: number, now = Date.now()): string {
   if (s < 86400) return `Edited ${Math.round(s / 3600)} hour${Math.round(s / 3600) === 1 ? "" : "s"} ago`;
   const d = Math.floor(s / 86400);
   if (d === 1) return "Edited yesterday";
-  if (d < 14) return `Edited ${d} days ago`;
+  if (d < 14) return tr("studio:yourModes.editedDaysAgo", { d });
   return `Edited ${new Date(secs * 1000).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`;
 }
 
@@ -56,7 +56,7 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
         </div>
       )}
       {shown.length === 0 ? (
-        <p className="st-muted">No mode matches “{find.trim()}”.</p>
+        <p className="st-muted">{tr("studio:yourModes.noModeMatches", { trim: find.trim() })}</p>
       ) : (
         <ul className="st-examples st-mode-cards">
           {shown.map((g) => (
@@ -97,7 +97,7 @@ function ModeMenu({ g, open, setOpen, onUninstall, onDelete }: { g: GraphInfo; o
   };
   return (
     <div className="st-mode-more" ref={box}>
-      <button type="button" className="btn small st-mode-more-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`More for ${g.name}`} title={tr("studio:yourModes.more")} onClick={() => setOpen(!open)}>
+      <button type="button" className="btn small st-mode-more-btn" aria-haspopup="menu" aria-expanded={open} aria-label={tr("studio:yourModes.moreFor", { name: g.name })} title={tr("studio:yourModes.more")} onClick={() => setOpen(!open)}>
         ⋯
       </button>
       {open && (

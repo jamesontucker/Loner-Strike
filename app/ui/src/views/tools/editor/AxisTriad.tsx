@@ -86,7 +86,7 @@ export function AxisTriad({ slot }: { slot: number }) {
   }, [slot]);
   const open = () => useP5.getState().set({ dialog: "coords" });
   return (
-    <button type="button" className="ed-triad" title={`${COORDS_NOTE} Click for more.`} aria-label={tr("editor:axisTriad.axesZUpXEast")} onPointerDown={(e) => e.stopPropagation()} onClick={open}>
+    <button type="button" className="ed-triad" title={tr("editor:axisTriad.clickForMore", { COORDS_NOTE })} aria-label={tr("editor:axisTriad.axesZUpXEast")} onPointerDown={(e) => e.stopPropagation()} onClick={open}>
       <svg ref={svg} width="72" height="72" viewBox="-36 -36 72 72" aria-hidden="true">
         {AXES.map((a, i) => (
           <g key={a.id} data-axis={i}>

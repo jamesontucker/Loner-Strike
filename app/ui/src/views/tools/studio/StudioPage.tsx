@@ -359,7 +359,7 @@ function Studio({ maps }: ToolProps) {
     useStudio.getState().markSaved();
     setExampleOpen(null);
     void refreshList();
-    toast(`"${clean}" is yours now: it's in Your modes.`);
+    toast(tr("studio:studioPage.isYoursNowItsIn", { clean }));
   };
   const tour = async () => {
     // the tour points at both side panels
@@ -468,7 +468,7 @@ function Studio({ maps }: ToolProps) {
     if (s1.graph?.mode.id !== g.mode.id) return;
     if (r.error) {
       s1.setFull({ state: "failed", key, problems: [], message: r.error });
-      if (!quiet) toast(`The compiler couldn't run: ${r.error}`, true);
+      if (!quiet) toast(tr("studio:studioPage.theCompilerCouldntRun", { error: r.error }), true);
       return;
     }
     if (r.problems) s1.setProblems(r.problems);
@@ -502,7 +502,7 @@ function Studio({ maps }: ToolProps) {
     if (r.problems) st.setProblems(r.problems);
     if (!r.ok) {
       const first = r.problems?.find((p) => p.level === "error");
-      toast(first ? `Not compiled: ${first.message}` : "Not compiled: the compiler said no.", true);
+      toast(first ? tr("studio:studioPage.notCompiled", { message: first.message }) : "Not compiled: the compiler said no.", true);
       if (first?.node) focusRef.current(first.node);
       return false;
     }
@@ -515,7 +515,7 @@ function Studio({ maps }: ToolProps) {
       if (!g || !(await save(false))) return;
       const r = await api.compile(g, false);
       if (r.output) st.setOutput(r.output);
-      if (showCompile(r)) toast(`Installed “${g.mode.name}”: pick it on the Play page or in the game's mode menu.`);
+      if (showCompile(r)) toast(tr("studio:studioPage.installedPickItOnThe", { name: g.mode.name }));
       void refreshList();
     });
 
@@ -545,10 +545,10 @@ function Studio({ maps }: ToolProps) {
           const sw = await api.switchOpenGame(mode, prefs.map);
           if (!sw.error) {
             st.startPlaying(mode);
-            toast(`Switching to ${prefs.map}. Nodes light up as they run.`);
+            toast(tr("studio:studioPage.switchingToNodesLightUp", { map: prefs.map }));
             return;
           }
-          if (!(await ask(`${sw.error} Close the game and start it again in this mode?`, { ok: "Restart and playtest" }))) return;
+          if (!(await ask(tr("studio:studioPage.closeTheGameAndStart", { error: sw.error }), { ok: "Restart and playtest" }))) return;
         } else return;
         setStep("Restarting the game");
         const l = await api.launchGame({ map: prefs.map, bots: prefs.bots, mode, restart: true });
@@ -559,7 +559,7 @@ function Studio({ maps }: ToolProps) {
         if (l.error) return void toast(l.error, true);
       }
       st.startPlaying(mode);
-      toast(`Starting the game on ${prefs.map}. Nodes light up as they run.`);
+      toast(tr("studio:studioPage.startingTheGameOnNodes", { map: prefs.map }));
     }).finally(() => setStep(null));
 
   const [step, setStepState] = useState<{ label: string; at: number } | null>(null);
@@ -617,7 +617,7 @@ function Studio({ maps }: ToolProps) {
   };
 
   const uninstall = async (g: api.GraphInfo) => {
-    if (!(await ask(`Remove the mode “${g.name}” from the game? The graph is kept.`, { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tr("studio:studioPage.removeTheModeFromThe", { name: g.name }), { ok: "Remove", danger: true }))) return;
     const r = await api.uninstall(g.id);
     if (r.error) toast(r.error, true);
     else toast(tr("studio:studioPage.removedFromTheGame"));
@@ -884,7 +884,7 @@ function Studio({ maps }: ToolProps) {
               <span className="spinner" /> {tr("studio:studioPage.compiling")}
             </span>
           ) : (
-            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={`Run the real compiler on this mode, without installing it or starting the game (${MODK}B or F7)`}>
+            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompilerOn", { MODK })}>
               {tr("studio:studioPage.compile")}
             </button>
           )}

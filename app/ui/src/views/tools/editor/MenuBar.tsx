@@ -59,7 +59,7 @@ export function MenuBar() {
   }, [ask]);
   const openRecent = async (f: RecentFile) => {
     const d = useEditor.getState().doc;
-    if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and open ${f.name}?`, { ok: "Leave them", danger: true }))) return;
+    if (d?.dirty && !(await ask(tr("editor:menuBar.hasUnsavedChangesLeaveThem", { name: d.name, name2: f.name }), { ok: "Leave them", danger: true }))) return;
     await useEditor.getState().file(f.index);
   };
   useEffect(() => {

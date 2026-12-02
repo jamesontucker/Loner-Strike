@@ -81,7 +81,7 @@ export function PrefabPanel() {
     // P5: an update of one you have (same source) waits below for a yes; one with a borrowed id is a copy
     if (r.prefabs?.length) toast(`Added ${r.prefabs.join(", ")}${r.wads?.length ? ` (and ${r.wads.join(", ")} to the game folder)` : ""}.`);
     for (const c of r.copies ?? []) toast(c);
-    if (r.waiting?.length) toast(`A newer ${r.waiting.join(", ")} is waiting below: update yours, or keep it.`);
+    if (r.waiting?.length) toast(tr("editor:prefabPanel.aNewerIsWaitingBelow", { waiting: r.waiting.join(", ") }));
     bump();
   };
 
@@ -94,7 +94,7 @@ export function PrefabPanel() {
   };
 
   const remove = async (p: Prefab) => {
-    if (!(await ask(`Delete the prefab “${p.name}”? Maps it's in keep their copy.`, { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tr("editor:prefabPanel.deleteThePrefabMapsIts", { name: p.name }), { ok: "Delete", danger: true }))) return;
     const r = await api.deletePrefab(p.id);
     if (r.error) return toast(r.error, true);
     void load();
@@ -118,7 +118,7 @@ export function PrefabPanel() {
       )}
       {error && <p className="banner">{error}</p>}
       {updates.map((u) => (
-        <div key={u.uid} className="banner p5-prefab-update" role="group" aria-label={`Update for ${u.name}`}>
+        <div key={u.uid} className="banner p5-prefab-update" role="group" aria-label={tr("editor:prefabPanel.updateFor", { name: u.name })}>
           <span>
             A newer “{u.name}” from the same place is waiting. It changes: {u.changes.join("; ")}.
           </span>
@@ -127,7 +127,7 @@ export function PrefabPanel() {
               type="button"
               className="btn small primary"
               onClick={async () => {
-                if (!(await ask(`Update your “${u.name}”? It changes: ${u.changes.join("; ")}. Maps it's in keep their copy.`, { ok: `Update ${u.name}` }))) return;
+                if (!(await ask(tr("editor:prefabPanel.updateYourItChangesMaps", { name: u.name, changes: u.changes.join("; ") }), { ok: `Update ${u.name}` }))) return;
                 const r = await api.settlePrefabUpdate(u.uid, true);
                 if (r.error) return toast(r.error, true);
                 toast(`Updated ${r.name ?? u.name}.`);

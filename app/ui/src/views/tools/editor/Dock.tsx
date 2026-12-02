@@ -26,7 +26,7 @@ class PanelBoundary extends Component<{ title: string; children: ReactNode }, { 
     if (!this.state.failed) return this.props.children;
     return (
       <section className="tools-panel">
-        <p className="small-note">The {this.props.title} panel stopped working.</p>
+        <p className="small-note">{tr("editor:dock.thePanelStoppedWorking", { title: this.props.title })}</p>
         <button type="button" className="btn small" onClick={() => this.setState({ failed: null })}>
           {tr("editor:dock.tryAgain")}
         </button>
@@ -334,7 +334,7 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   };
   return (
     <aside ref={box} className={`ed-dock-area ed-dock-side ${side}`}>
-      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={`Resize the ${side} panels`} />
+      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={tr("editor:dock.resizeThePanels", { side })} />
       {side === "left" ? (
         <Stack area="left" />
       ) : (

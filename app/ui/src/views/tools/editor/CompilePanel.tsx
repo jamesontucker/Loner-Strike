@@ -38,7 +38,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function ago(when: number) {
   const s = Math.max(0, Math.round(Date.now() / 1000 - when));
   if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+  if (s < 3600) return tr("editor:compilePanel.minAgo", { s: Math.floor(s / 60) });
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
   return new Date(when * 1000).toLocaleDateString();
 }
@@ -325,7 +325,7 @@ export function CompilePanel() {
   /** 1.0.1: bots taught the map, following the app's job; Stop and Skip end it early. */
   const teachBots = async (map: string, hadNav: boolean): Promise<{ state: StepState; note: string }> => {
     const lr = await api.learnNav(map);
-    if (lr.error) return { state: "failed", note: `Bots didn't learn ${map}: ${lr.error} They'll find their way as they play.` };
+    if (lr.error) return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnTheyllFind", { map, error: lr.error }) };
     let seen = false;
     let asked = -1;
     let idle = 0;
@@ -345,7 +345,7 @@ export function CompilePanel() {
       if (want && i - asked > 15) return early(want);
       const j = await api.setupJob();
       if (!j.state) {
-        if (++misses >= 10) return { state: "failed", note: `Bots didn't learn ${map} before the playtest: the app stopped answering while they learned. They'll find their way as they play.` };
+        if (++misses >= 10) return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnBeforeThe", { map }) };
         continue;
       }
       misses = 0;
@@ -364,7 +364,7 @@ export function CompilePanel() {
       }
       if (j.state === "idle" && (seen || ++idle > 10)) {
         if (want) return early(want);
-        return { state: "failed", note: `Bots didn't learn ${map} before the playtest: the app stopped answering while they learned. They'll find their way as they play.` };
+        return { state: "failed", note: tr("editor:compilePanel.botsDidntLearnBeforeThe", { map }) };
       }
     }
   };
@@ -372,7 +372,7 @@ export function CompilePanel() {
   const onPlaytest = async () => {
     // P5: a limit over 90% (Budget panel) is said first, never a silent block
     const over = await budgetWarnings();
-    if (over.length && !(await ask(`Near the engine's limits: ${over.join("; ")}. The map may not load or may crash. Playtest anyway? (The Budget panel shows what uses most.)`, { ok: "Playtest anyway" }))) return;
+    if (over.length && !(await ask(tr("editor:compilePanel.nearTheEnginesLimitsThe", { over: over.join("; ") }), { ok: "Playtest anyway" }))) return;
     ptStop.current = null;
     setPtAsked(null);
     setTeachDetail("");
@@ -414,8 +414,8 @@ export function CompilePanel() {
       setPhase("Writing the map's .res file…");
       const rr = await api.writeRes(map);
       if (rr.error) {
-        endStep("res", "failed", `The .res file wasn't written: ${rr.error}`);
-        toast(`The .res file wasn't written: ${rr.error}`, true);
+        endStep("res", "failed", tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }));
+        toast(tr("editor:compilePanel.theResFileWasntWritten", { error: rr.error }), true);
       } else endStep("res", "done");
 
       // bots' knowledge: taught when asked for, unless they know this version already; offered when
@@ -459,7 +459,7 @@ export function CompilePanel() {
       setPhase("Starting the game…");
       const st = await api.gameState();
       const open = !!st.online || !!st.game_open;
-      if (open && !(await ask(`The game is open. Close it and start a playtest on ${map}?`, { ok: "Restart and playtest" }))) {
+      if (open && !(await ask(tr("editor:compilePanel.theGameIsOpenClose", { map }), { ok: "Restart and playtest" }))) {
         endStep("game", "stopped", "The game was left open.");
         return void (outcome = "stopped");
       }
@@ -527,11 +527,11 @@ export function CompilePanel() {
     const sr = await saveSettings({ mapName: c.editName });
     if (sr.error) toast(sr.error, true);
     else if (useEditor.getState().doc?.saved) await useEditor.getState().file("save");
-    toast(`Your version is ${c.editName}. ${c.map} stays as Community has it.`);
+    toast(tr("editor:compilePanel.yourVersionIsStaysAs", { editName: c.editName, map: c.map }));
     setPlaying(true);
     try {
       const j = await compile(true, c.editName);
-      if (j?.result?.map) toast(`Compiled ${j.result.map} into the game. Playtest it, or compile again any time.`);
+      if (j?.result?.map) toast(tr("editor:compilePanel.compiledIntoTheGamePlaytest", { map: j.result.map }));
     } finally {
       setPlaying(false);
     }
@@ -542,7 +542,7 @@ export function CompilePanel() {
     const r = await remixMap(c.model, c.gb);
     if (r.error) return toast(r.error, true);
     setClash(null);
-    toast(`${r.name} is yours to change: a remix of ${c.name}. Publishing it credits the original.`);
+    toast(tr("editor:compilePanel.isYoursToChangeA", { name: r.name, name2: c.name }));
   };
 
   // Parity A: after a Final compile: the map in the game, bots taught, then onto every server
@@ -567,23 +567,23 @@ export function CompilePanel() {
       if (stopped()) return void said.push("Stopped before teaching bots.");
       setOutStep("Teaching bots…");
       const lr = await api.learnNav(map);
-      if (lr.error) said.push(`Bots weren't taught ${map}: ${lr.error}`);
+      if (lr.error) said.push(tr("editor:compilePanel.botsWerentTaught", { map, error: lr.error }));
       else {
         const end = await followJob();
         const r = await api.learnResult();
         if (stopped()) said.push("Teaching bots was stopped.");
         else if (!end || end.state === "error") said.push(`Bots weren't taught ${map}. ${r.result?.message || end?.error || "The hidden server stopped without saying why."}`);
-        else said.push(`Bots learned ${map}.`);
+        else said.push(tr("editor:compilePanel.botsLearned", { map }));
       }
       said.push("Map knowledge: the bots build it on each server the first time the map runs (a minute or two). No simulator run was started.");
       if (stopped()) return;
       const list = await api.copyServers(map);
       const to = (list.servers ?? []).filter((x) => !x.missing);
-      if (list.error) return void said.push(`Not sent to servers: ${list.error}`);
+      if (list.error) return void said.push(tr("editor:compilePanel.notSentToServers", { error: list.error }));
       if (!to.length) return void said.push("You have no servers set up, so nothing was sent.");
       setOutStep(`Sending to ${to.length} server${to.length === 1 ? "" : "s"}…`);
       const cr = await api.copyToServers(map, to.map((x) => x.id));
-      if (cr.error) return void said.push(`Not sent to servers: ${cr.error}`);
+      if (cr.error) return void said.push(tr("editor:compilePanel.notSentToServers", { error: cr.error }));
       await followJob();
       const out = (await api.copyResult()).result;
       if (out?.message) said.push(out.message);
@@ -750,7 +750,7 @@ export function CompilePanel() {
       </label>
       {status.cores != null && (
         <p className="small-note muted">
-          {allCores ? `Uses all ${status.cores} cores` : `Uses ${status.threads ?? Math.max(1, status.cores - 2)} of ${status.cores} cores`}, at low priority.
+          {allCores ? tr("editor:compilePanel.usesAllCores", { cores: status.cores }) : `Uses ${status.threads ?? Math.max(1, status.cores - 2)} of ${status.cores} cores`}, at low priority.
         </p>
       )}
 
@@ -815,7 +815,7 @@ export function CompilePanel() {
           value={job?.fraction ?? 0}
           title={playing ? `Playtest: ${name}` : `Compiling ${name}`}
           text={stopping || ptAsked === "stop" ? "Stopping…" : job?.label}
-          foot={job ? `${secs(job.seconds)} so far` : ""}
+          foot={job ? tr("editor:compilePanel.soFar", { seconds: secs(job.seconds) }) : ""}
         />
       )}
       {stages.length > 0 && (
@@ -856,7 +856,7 @@ export function CompilePanel() {
                     <div className="small-note muted compile-step-note">
                       {ptAsked === "skip" ? "Skipping…" : ptAsked === "stop" ? "Stopping…" : teachDetail || "Getting a hidden server ready"}
                       {". "}
-                      {brushCount >= BIG_MAP ? `Big maps like this one (${brushCount.toLocaleString("en-US")} brushes) can take 20 minutes or more.` : "Usually a few minutes; bigger maps take longer."}
+                      {brushCount >= BIG_MAP ? tr("editor:compilePanel.bigMapsLikeThisOne", { US: brushCount.toLocaleString("en-US") }) : "Usually a few minutes; bigger maps take longer."}
                     </div>
                   )}
                   {x.note && x.state !== "running" && <div className="small-note muted compile-step-note">{x.note}</div>}
@@ -899,13 +899,13 @@ export function CompilePanel() {
       {clash && (
         <div className="compile-clash" role="alertdialog" aria-labelledby="compile-clash-text">
           <p id="compile-clash-text">
-            <strong>{clash.map} came from Community.</strong> {tr("editor:compilePanel.itsUpdatesWouldReplaceYour")}
+            <strong>{tr("editor:compilePanel.cameFromCommunity", { map: clash.map })}</strong> {tr("editor:compilePanel.itsUpdatesWouldReplaceYour")}
           </p>
           <div className="editor-row wrap">
             <button type="button" className="btn small primary" onClick={() => void saveAsEdit()}>
               Save as {clash.editName}
             </button>
-            <button type="button" className="btn small" onClick={() => void remixIt()} title={clash.remixable ? `A remix of ${clash.name}, credited to ${clash.author}` : `${clash.name} was shared without its editable source; Community says so if it can't be remixed`}>
+            <button type="button" className="btn small" onClick={() => void remixIt()} title={clash.remixable ? tr("editor:compilePanel.aRemixOfCreditedTo", { name: clash.name, author: clash.author }) : `${clash.name} was shared without its editable source; Community says so if it can't be remixed`}>
               {tr("editor:compilePanel.remixIt")}
             </button>
             <button type="button" className="btn small" onClick={() => setClash(null)}>

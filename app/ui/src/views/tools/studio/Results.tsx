@@ -34,7 +34,7 @@ export function testText(run: TestRunState | null, stale: boolean, now: number):
   const v = run.result?.verdict;
   const end = run.steps.length ? run.steps[run.steps.length - 1].at : run.started;
   const mins = Math.max(0, Math.round((now - end) / 60000));
-  const ago = mins < 1 ? "just now" : `${mins} min ago`;
+  const ago = mins < 1 ? "just now" : tr("studio:results.minAgo", { mins });
   const what = v === "pass" ? "Tested \u2713" : v === "warn" ? "Tested with warnings" : "Test run failed";
   return `${what} ${ago}${stale ? " (edited since)" : ""}`;
 }
@@ -80,7 +80,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
         </button>
       )}
       {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServerWas")}</p>}
-      {run.phase === "failed" && <p className="st-test-verdict fail">The test run couldn't finish: {run.error}</p>}
+      {run.phase === "failed" && <p className="st-test-verdict fail">{tr("studio:results.theTestRunCouldntFinish", { error: run.error })}</p>}
       {run.phase === "done" && r && (
         <>
           <p className={`st-test-verdict ${r.verdict}`} data-testid="studio-test-verdict" data-verdict={r.verdict}>

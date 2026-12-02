@@ -1,7 +1,8 @@
 {
   "assetDefaultField": {
     "notFound": "not found",
-    "none": "None"
+    "none": "None",
+    "firstFrameOf": "First frame of {{path}}"
   },
   "bookmarksMenu": {
     "view": "View",
@@ -14,7 +15,8 @@
     "bookmarks": "Bookmarks",
     "keepThisViewAsA": "Keep this view as a bookmark…",
     "allNineAreKeptClear": "All nine are kept: clear one first.",
-    "name": "Name"
+    "name": "Name",
+    "tidyUpTheMinimapAnd": "Tidy up, the minimap, and bookmarks ({{MOD}}Shift+1-9 keeps a view, {{MOD}}1-9 jumps back)"
   },
   "canvas": {
     "macro": "\", \"macro:",
@@ -44,7 +46,10 @@
     "commentAround": "Comment around",
     "addAReroutePoint": "Add a reroute point",
     "orDoubleClickTheWire": "Or double-click the wire",
-    "breakTheWire": "Break the wire"
+    "breakTheWire": "Break the wire",
+    "isAlreadyInThisMode": "“{{name}}” is already in this mode.",
+    "startsWithAnEventSo": "“{{name}}” starts with an event, so it went onto the Event Graph.",
+    "selectTheLinkedNodes": "Select the {{othersCount}} linked nodes"
   },
   "colorField": {
     "alpha": "Alpha"
@@ -69,7 +74,9 @@
     "health": "Health",
     "weapon": "Weapon",
     "shownWhenTheWorldIs": "Shown when the world is paused, or press Refresh.",
-    "whatHappened": "What happened"
+    "whatHappened": "What happened",
+    "newValueFor": "New value for {{name}}",
+    "waitingForTheGameS": "Waiting for the game… {{waited}} s"
   },
   "deleteDialog": {
     "findUses": "Find uses",
@@ -78,7 +85,10 @@
     "removeItAndItsNodes": "Remove it and its nodes",
     "removeItKeepTheNodes": "Remove it, keep the nodes",
     "theNodesStayWhereThey": "The nodes stay where they are and show a problem until you pick another.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "deleteThe": "Delete the {{noun}}",
+    "replaceWithWhich": "Replace with which {{noun}}",
+    "itsSwitchToTheOne": "Its {{what}} switch to the one you pick, wires and all."
   },
   "helpMenu": {
     "helpTheNodesKeyboardShortcuts": "Help: the nodes, keyboard shortcuts and a tour",
@@ -177,13 +187,21 @@
     "label": "Label",
     "group": "Group",
     "choices": "Choices",
-    "itsNameOnServers": "Its name on servers:"
+    "itsNameOnServers": "Its name on servers:",
+    "makeANewOneAnd": "Make a new one and use it here (also: + next to ${{ struct: \"Structs\", enum: \"Enums\", table: \"Data tables\", function: \"Functions\" }[what]} in the My mode panel on the left)",
+    "localVariableOf": "Local variable of {{name}}",
+    "versionUpToDate": ", version {{version}} (up to date)",
+    "removeTheKey": "Remove the key {{name}}",
+    "removeTheMapMarkerNodes": "Remove the map marker “{{label}}”? Nodes using it show a problem until changed.",
+    "mapsUseThemselvesPickAnother": "Maps use “{{name}}” themselves: pick another name.",
+    "addACustomEventNode": "Add a Custom Event node for it on any event graph (what runs), and Call {{name}} or Set Timer by {{name}} where it should run. Find them in the node search."
   },
   "modelPointPicker": {
     "bone": "Bone",
     "attachment": "Attachment",
     "readingTheModel": "Reading the model…",
-    "theStandardPlayerSkeletonThe": "The standard player skeleton (the game isn't set up here)."
+    "theStandardPlayerSkeletonThe": "The standard player skeleton (the game isn't set up here).",
+    "notInThisModel": "{{cur}} (not in this model)"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Save to my library",
@@ -249,7 +267,15 @@
     "mySnippet": "My snippet",
     "rounds": "Rounds",
     "addToTheGraph": "Add to the graph",
-    "builtInSnippetsStay": "Built-in snippets stay"
+    "builtInSnippetsStay": "Built-in snippets stay",
+    "deleteFromYourLibraryModes": "Delete “{{name}}” from your library? Modes that use it keep their copy.",
+    "isntALibraryFile": "{{name}} isn't a library file.",
+    "thatIsntAGameMode": "{{name}}: that isn't a Game Mode Studio library item.",
+    "deleteYourSnippet": "Delete your snippet “{{name}}”?",
+    "doubleClickToOpenIts": "Double-click to open its graph. {{fn}}",
+    "keptInYourSnippets": "Kept “{{clean}}” in your snippets.",
+    "localVariables": "Local variables: {{name}}",
+    "clickOrDragItIn": "{{description}} (click or drag it in)"
   },
   "nodeHelp": {
     "nodeHelp": "Node help",
@@ -269,7 +295,8 @@
     "addThisNode": "Add this node",
     "addTheExample": "Add the example",
     "seeAlso": "See also",
-    "noNodeMatchesThat": "No node matches that."
+    "noNodeMatchesThat": "No node matches that.",
+    "quickAddHoldAndClick": "Quick add: hold {{toUpperCase}} and click empty space."
   },
   "nodes": {
     "aWholeNumber": "A whole number",
@@ -279,7 +306,9 @@
     "reroute": "Reroute",
     "doubleClickToEdit": "Double-click to edit",
     "pausedHere": "Paused here",
-    "addPin": "+ Add pin"
+    "addPin": "+ Add pin",
+    "addAPinUpTo": "Add a pin (up to {{max}})",
+    "unknownNode": "Unknown node: {{type}}"
   },
   "palette": {
     "addANode": "Add a node",
@@ -291,7 +320,16 @@
     "collapseToFunction": "Collapse to Function",
     "theSelectedNodesBecomeA": "The selected nodes become a Function of their own, called from here.",
     "collapseToMacro": "Collapse to Macro",
-    "theSelectedNodesBecomeA2": "The selected nodes become a Macro (several flows in and out, Delays allowed)."
+    "theSelectedNodesBecomeA2": "The selected nodes become a Macro (several flows in and out, Delays allowed).",
+    "playsItsTracksValuesEvery": "Plays {{name}}: its tracks' values every tick, its events at their moments.",
+    "runsWhenIsCalledOr": "Runs when {{name}} is called (or the map fires it).",
+    "setTimerBy": "Set Timer by {{name}}",
+    "runsAfterSomeSecondsAgain": "Runs {{name}} after some seconds (again and again if Looping).",
+    "aFromItsFields": "A {{name}} from its fields.",
+    "switchOn": "Switch on {{name}}",
+    "goesToTheOutputFor": "Goes to the output for the {{name}}.",
+    "nodesForThisWire": "Nodes for this {{type}} wire…",
+    "takeOutOfFavorites": "Take {{title}} out of Favorites"
   },
   "requirements": {
     "recommendedMaps": "Recommended maps",
@@ -311,7 +349,10 @@
     "theModeUsesOnlyThe": "The mode uses only the game's own models, sounds and sprites.",
     "removeLink": "Remove link",
     "alsoNeeds": "Also needs",
-    "couldntReadTheRequirementsSave": "Couldn't read the requirements. Save the mode first."
+    "couldntReadTheRequirementsSave": "Couldn't read the requirements. Save the mode first.",
+    "addAMapOnThis": "Add a map ({{mapsCount}} on this computer)",
+    "theItemThatProvides": "The item that provides {{path}}",
+    "publishStopsUntilTheseAre": "Publish stops until these are linked or on this computer: {{missing}}."
   },
   "results": {
     "results": "Results",
@@ -322,7 +363,9 @@
     "theMode": "The mode",
     "dontWarnForThisOne": "Don't warn for this one",
     "compilerOutput": "Compiler output",
-    "testRun": "Test run"
+    "testRun": "Test run",
+    "minAgo": "{{mins}} min ago",
+    "theTestRunCouldntFinish": "The test run couldn't finish: {{error}}"
   },
   "studioPage": {
     "find": "Find…",
@@ -400,7 +443,16 @@
     "showCode": "Show code",
     "readOnlySaveACopy": "Read only; save a copy there to make it your own",
     "removeFromTheGame": "Remove from the game",
-    "takesTheModeOutOf": "Takes the mode out of the game; the graph stays"
+    "takesTheModeOutOf": "Takes the mode out of the game; the graph stays",
+    "isYoursNowItsIn": "\"{{clean}}\" is yours now: it's in Your modes.",
+    "theCompilerCouldntRun": "The compiler couldn't run: {{error}}",
+    "notCompiled": "Not compiled: {{message}}",
+    "installedPickItOnThe": "Installed “{{name}}”: pick it on the Play page or in the game's mode menu.",
+    "switchingToNodesLightUp": "Switching to {{map}}. Nodes light up as they run.",
+    "closeTheGameAndStart": "{{error}} Close the game and start it again in this mode?",
+    "startingTheGameOnNodes": "Starting the game on {{map}}. Nodes light up as they run.",
+    "removeTheModeFromThe": "Remove the mode “{{name}}” from the game? The graph is kept.",
+    "runTheRealCompilerOn": "Run the real compiler on this mode, without installing it or starting the game ({{MODK}}B or F7)"
   },
   "tabBar": {
     "graphs": "Graphs",
@@ -431,7 +483,13 @@
     "done": "Done",
     "copiedAsCsv": "Copied as CSV.",
     "couldntCopy": "Couldn't copy.",
-    "thatFileIsTooBig": "That file is too big for a table."
+    "thatFileIsTooBig": "That file is too big for a table.",
+    "dataTable": "Data table {{name}}",
+    "columnName": "Column name {{name}}",
+    "typeOf": "Type of {{name}}",
+    "removeTheColumn": "Remove the column {{name}}",
+    "removeRow": "Remove row {{i}}",
+    "aTableHasAtMost": "A table has at most {{rows}} rows."
   },
   "timelineEditor": {
     "timelineName": "Timeline name",
@@ -457,7 +515,8 @@
     "value": "Value",
     "autoTangents": "Auto tangents",
     "deleteKey": "Delete key",
-    "addATrackANumber": "Add a track: a number (a speed, a height), a position, a color, or events at set moments."
+    "addATrackANumber": "Add a track: a number (a speed, a height), a position, a color, or events at set moments.",
+    "trackName": "Track name {{name}}"
   },
   "tour": {
     "studioTour": "Studio tour",
@@ -483,7 +542,9 @@
     "flow": "Flow",
     "one": "One",
     "arrayOf": "Array of",
-    "mapFrom": "Map from"
+    "mapFrom": "Map from",
+    "oneOrMany": "{{label}}: one or many",
+    "mapKeys": "{{label}}: map keys"
   },
   "versionHistory": {
     "versionHistory": "Version history",
@@ -495,7 +556,8 @@
     "sinceThen": "Since then:",
     "stopComparing": "Stop comparing",
     "restoreThisVersion": "Restore this version",
-    "restoredUndoBringsBackWhat": "Restored. Undo brings back what was there; Save keeps it."
+    "restoredUndoBringsBackWhat": "Restored. Undo brings back what was there; Save keeps it.",
+    "readingTheVersionFrom": "Reading the version from {{at}}…"
   },
   "yourModes": {
     "findAMode": "Find a mode",
@@ -506,6 +568,9 @@
     "name": "Name",
     "installed": "Installed",
     "removeFromGame": "Remove from game",
-    "delete": "Delete…"
+    "delete": "Delete…",
+    "editedDaysAgo": "Edited {{d}} days ago",
+    "moreFor": "More for {{name}}",
+    "noModeMatches": "No mode matches “{{trim}}”."
   }
 }

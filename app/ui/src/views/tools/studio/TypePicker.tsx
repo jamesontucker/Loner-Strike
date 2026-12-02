@@ -57,7 +57,7 @@ export function TypePicker({
     <span className="st-typepick">
       {/* (only when there's a choice: a struct's field is always one value) */}
       {(containers || exec) && (
-        <select className="st-field" aria-label={`${label}: one or many`} value={shape} onChange={(e) => onChange(make(e.target.value, item, key))}>
+        <select className="st-field" aria-label={tr("studio:typePicker.oneOrMany", { label })} value={shape} onChange={(e) => onChange(make(e.target.value, item, key))}>
           {exec && <option value="exec">{tr("studio:typePicker.flow")}</option>}
           <option value="single">{tr("studio:typePicker.one")}</option>
           {containers && <option value="array">{tr("studio:typePicker.arrayOf")}</option>}
@@ -66,7 +66,7 @@ export function TypePicker({
       )}
       {shape === "map" && (
         <>
-          <select className="st-field" aria-label={`${label}: map keys`} value={key} onChange={(e) => onChange(make("map", item, e.target.value))}>
+          <select className="st-field" aria-label={tr("studio:typePicker.mapKeys", { label })} value={key} onChange={(e) => onChange(make("map", item, e.target.value))}>
             {KEY_TYPES.map((k) => (
               <option key={k} value={k}>
                 {BASE_NAMES[k]}

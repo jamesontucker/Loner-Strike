@@ -15,8 +15,8 @@ import { tr } from "../../../i18n";
 
 function needText(min: number, max: number | null) {
   if (max === min) return `${min}`;
-  if (max == null) return min ? `${min} or more` : "any number";
-  return min ? `${min}–${max}` : `up to ${max}`;
+  if (max == null) return min ? tr("editor:kitPanel.orMore", { min }) : "any number";
+  return min ? `${min}–${max}` : tr("editor:kitPanel.upTo", { max });
 }
 
 /** Starts placing a kit marker or component (click on the map). */
@@ -65,7 +65,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
       {open && (
         <div className="stack-tight">
           {chosen && needs.length > 0 && (
-            <ul className="p5-kit-needs" aria-label={`What ${kit.mode.name} still needs`}>
+            <ul className="p5-kit-needs" aria-label={tr("editor:kitPanel.whatStillNeeds", { name: kit.mode.name })}>
               {needs.map((n, i) => (
                 <li key={i}>
                   <span>{n.message}</span>
@@ -97,7 +97,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
               <Row key={c.classname} id={`kit:${kit.mode.id}:${c.classname}`} colour="#ff7a45" title={c.classname} sub={`${needText(c.min, c.max)}${c.note ? ` · ${c.note}` : ""}`} note={c.note} />
             ))}
           </div>
-          {kit.creatures.length > 0 && <p className="small-note muted">Creatures it spawns: {kit.creatures.join(", ")}. Give them room and bot paths.</p>}
+          {kit.creatures.length > 0 && <p className="small-note muted">{tr("editor:kitPanel.creaturesItSpawnsGiveThem", { creatures: kit.creatures.join(", ") })}</p>}
           {kit.notes && <p className="small-note muted">{kit.notes}</p>}
         </div>
       )}
@@ -155,7 +155,7 @@ export function KitPanel() {
             ))}
           </div>
         ) : (
-          <p className="small-note muted">No mode kits are installed. Installing a game mode (Game Mode Studio, Community) adds its kit to {reply.folder}.</p>
+          <p className="small-note muted">{tr("editor:kitPanel.noModeKitsAreInstalled", { folder: reply.folder })}</p>
         )}
         {unknown.map((m) => (
           <p key={m.uid ?? m.id} className="small-note p5-kit-missing" role="note">

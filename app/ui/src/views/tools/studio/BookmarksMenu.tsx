@@ -61,7 +61,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const free = list.findIndex((b) => !b);
   return (
     <div className="st-help-menu" ref={box}>
-      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={`Tidy up, the minimap, and bookmarks (${MOD}Shift+1-9 keeps a view, ${MOD}1-9 jumps back)`} data-testid="studio-view-menu">
+      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:bookmarksMenu.tidyUpTheMinimapAnd", { MOD })} data-testid="studio-view-menu">
         {tr("studio:bookmarksMenu.view2")}
       </button>
       {open && (

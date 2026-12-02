@@ -61,7 +61,7 @@ export function MultiEntityKeys() {
                   if (v.same ? nv !== v.value : nv !== "") set(k, nv);
                 }}
               />
-              <button type="button" className="btn small icon" aria-label={`Remove ${k} from all`} title={tr("editor:multiEntityKeys.removeFromAll")} disabled={k === "classname"} onClick={() => set(k, "")}>
+              <button type="button" className="btn small icon" aria-label={tr("editor:multiEntityKeys.removeFromAll2", { k })} title={tr("editor:multiEntityKeys.removeFromAll")} disabled={k === "classname"} onClick={() => set(k, "")}>
                 ×
               </button>
             </div>

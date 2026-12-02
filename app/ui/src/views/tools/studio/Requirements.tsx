@@ -62,7 +62,7 @@ export function MapPicker({ maps, picked, disabled, onChange }: { maps: MapReq[]
       ) : (
         <p className="muted small-note">{tr("studio:requirements.noneYet")}</p>
       )}
-      <input className="st-field" type="search" placeholder={`Add a map (${maps.length} on this computer)`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("studio:requirements.addARecommendedMap")} disabled={disabled} />
+      <input className="st-field" type="search" placeholder={tr("studio:requirements.addAMapOnThis", { mapsCount: maps.length })} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("studio:requirements.addARecommendedMap")} disabled={disabled} />
       {found.length > 0 && (
         <ul className="st-req-found" role="listbox" aria-label={tr("studio:requirements.mapsFound")}>
           {found.map((m) => (
@@ -174,7 +174,7 @@ export function Requirements({ id }: { id: string }) {
                       placeholder={tr("studio:requirements.gamebananaLinkOrPageNumber")}
                       value={typed[c.path] ?? ""}
                       onChange={(e) => setTyped({ ...typed, [c.path]: e.target.value })}
-                      aria-label={`The item that provides ${c.path}`}
+                      aria-label={tr("studio:requirements.theItemThatProvides", { path: c.path })}
                     />
                     <BusyButton
                       className="btn small"
@@ -211,7 +211,7 @@ export function Requirements({ id }: { id: string }) {
           {w}
         </p>
       ))}
-      {r.missing.length > 0 && <p className="err-text small-note">Publish stops until these are linked or on this computer: {r.missing.join(", ")}.</p>}
+      {r.missing.length > 0 && <p className="err-text small-note">{tr("studio:requirements.publishStopsUntilTheseAre", { missing: r.missing.join(", ") })}</p>}
     </section>
   );
 }

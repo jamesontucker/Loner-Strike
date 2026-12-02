@@ -63,19 +63,19 @@ function ownItems(g: Graph, tab: string): PaletteItem[] {
     add("macro.use", m.name, "Use this mode's Macro (copied in when the mode is made).", "Macros", { macro: m.id });
   }
   for (const t of g.timelines ?? []) {
-    add("timeline.play", `Timeline: ${t.name}`, `Plays ${t.name}: its tracks' values every tick, its events at their moments.`, "Timelines", { timeline: t.id });
+    add("timeline.play", `Timeline: ${t.name}`, tr("studio:palette.playsItsTracksValuesEvery", { name: t.name }), "Timelines", { timeline: t.id });
   }
   for (const c of g.customEvents ?? []) {
-    add("event.custom", `Custom Event: ${c.name}`, `Runs when ${c.name} is called (or the map fires it).`, "Custom events", { event: c.id });
+    add("event.custom", `Custom Event: ${c.name}`, tr("studio:palette.runsWhenIsCalledOr", { name: c.name }), "Custom events", { event: c.id });
     add("event.call", `Call ${c.name}`, `Runs ${c.name} now${c.inputs.length ? " with these values" : ""}.`, "Custom events", { event: c.id });
-    if (!c.inputs.length) add("timer.by_event", `Set Timer by ${c.name}`, `Runs ${c.name} after some seconds (again and again if Looping).`, "Custom events", { event: c.id });
+    if (!c.inputs.length) add("timer.by_event", tr("studio:palette.setTimerBy", { name: c.name }), tr("studio:palette.runsAfterSomeSecondsAgain", { name: c.name }), "Custom events", { event: c.id });
   }
   for (const s of g.structs ?? []) {
-    add("struct.make", `Make ${s.name}`, `A ${s.name} from its fields.`, "Structs", { struct: s.id });
+    add("struct.make", `Make ${s.name}`, tr("studio:palette.aFromItsFields", { name: s.name }), "Structs", { struct: s.id });
     add("struct.break", `Break ${s.name}`, `A ${s.name}'s fields.`, "Structs", { struct: s.id });
   }
   for (const e of g.enums ?? []) {
-    add("flow.switch_enum", `Switch on ${e.name}`, `Goes to the output for the ${e.name}.`, "Enums", { enum: e.id });
+    add("flow.switch_enum", tr("studio:palette.switchOn", { name: e.name }), tr("studio:palette.goesToTheOutputFor", { name: e.name }), "Enums", { enum: e.id });
     e.values.forEach((v, i) => add("enum.value", `${e.name}: ${v}`, `The ${e.name} value ${v}.`, "Enums", { enum: e.id, value: i }));
   }
   return out;
@@ -252,7 +252,7 @@ export function Palette({
         <input
           className="st-palette-search"
           autoFocus
-          placeholder={wire ? `Nodes for this ${typeLabel(graph, wire.type)} wire…` : "Search all actions…"}
+          placeholder={wire ? tr("studio:palette.nodesForThisWire", { type: typeLabel(graph, wire.type) }) : "Search all actions…"}
           value={q}
           onChange={(e) => (setQ(e.target.value), setCur(null))}
           onKeyDown={(e) => {
@@ -312,7 +312,7 @@ export function Palette({
                 <span className="st-palette-title">{r.it.title}</span>
                 <span className="st-palette-help">{r.it.help}</span>
               </button>
-              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? "Take out of Favorites" : "Add to Favorites"} aria-label={favs.includes(itemKey(r.it)) ? `Take ${r.it.title} out of Favorites` : `Add ${r.it.title} to Favorites`}>
+              <button type="button" className={`st-palette-star${favs.includes(itemKey(r.it)) ? " on" : ""}`} onClick={() => star(r.it)} title={favs.includes(itemKey(r.it)) ? "Take out of Favorites" : "Add to Favorites"} aria-label={favs.includes(itemKey(r.it)) ? tr("studio:palette.takeOutOfFavorites", { title: r.it.title }) : `Add ${r.it.title} to Favorites`}>
                 {favs.includes(itemKey(r.it)) ? "★" : "☆"}
               </button>
             </div>

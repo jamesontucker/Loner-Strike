@@ -141,10 +141,10 @@ export function FaceSheet() {
         <span />
       </div>
       <div className="editor-row wrap editor-nudges">
-        <button type="button" className="btn small" title={`Slide left ${grid} pixels`} onClick={() => align("shift", { u: -grid, v: 0 })}>←</button>
-        <button type="button" className="btn small" title={`Slide right ${grid} pixels`} onClick={() => align("shift", { u: grid, v: 0 })}>→</button>
-        <button type="button" className="btn small" title={`Slide up ${grid} pixels`} onClick={() => align("shift", { u: 0, v: -grid })}>↑</button>
-        <button type="button" className="btn small" title={`Slide down ${grid} pixels`} onClick={() => align("shift", { u: 0, v: grid })}>↓</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideLeftPixels", { grid })} onClick={() => align("shift", { u: -grid, v: 0 })}>←</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideRightPixels", { grid })} onClick={() => align("shift", { u: grid, v: 0 })}>→</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideUpPixels", { grid })} onClick={() => align("shift", { u: 0, v: -grid })}>↑</button>
+        <button type="button" className="btn small" title={tr("editor:faceSheet.slideDownPixels", { grid })} onClick={() => align("shift", { u: 0, v: grid })}>↓</button>
         <span className="editor-gap" />
         {[-90, -15, 15, 90].map((d) => (
           <button key={d} type="button" className="btn small" title={tr("editor:faceSheet.turnTheTexture")} onClick={() => align("rotate", { degrees: d })}>

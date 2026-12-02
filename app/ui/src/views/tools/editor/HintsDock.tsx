@@ -45,7 +45,7 @@ export function HintsDock() {
     );
   return (
     <div className="hints-dock">
-      <p className="small-note muted">For {map}. Pick the Hint tool (Y), then click a floor in a view.</p>
+      <p className="small-note muted">{tr("editor:hintsDock.forPickTheHintTool", { map })}</p>
       <HintsPanel map={map} where="editor" />
     </div>
   );

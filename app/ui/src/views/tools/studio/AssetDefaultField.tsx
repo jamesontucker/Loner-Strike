@@ -18,7 +18,7 @@ function SpriteThumb({ path }: { path: string }) {
   const [at, setAt] = useState(0);
   useEffect(() => setAt(0), [path]);
   if (at >= FOLDERS.length) return <span className="small-note muted">{tr("studio:assetDefaultField.notFound")}</span>;
-  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={`First frame of ${path}`} onError={() => setAt((a) => a + 1)} />;
+  return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={tr("studio:assetDefaultField.firstFrameOf", { path })} onError={() => setAt((a) => a + 1)} />;
 }
 
 export function AssetDefaultField({ kind, value, onChange, disabled, label }: { kind: AssetType | "decal" | "visual"; value: string; onChange: (v: string) => void; disabled?: boolean; label?: string }) {

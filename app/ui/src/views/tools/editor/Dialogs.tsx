@@ -318,7 +318,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
   return (
     <EditorDialog
       title={tr("editor:dialogs.entityReport")}
-      subtitle={`${doc.entities.length} entities. Double-click a row to go to it.`}
+      subtitle={tr("editor:dialogs.entitiesDoubleClickARow", { entitiesCount: doc.entities.length })}
       size="lg"
       onClose={onClose}
       closeLabel="Close"
@@ -339,7 +339,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
       <div className="ed-inline">
         <input className="ed-grow" type="search" placeholder={tr("editor:dialogs.findByClassNameOr")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:dialogs.find")} autoFocus />
         <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label={tr("editor:dialogs.class")}>
-          <option value="">Every class ({doc.entities.length})</option>
+          <option value="">{tr("editor:dialogs.everyClass", { entitiesCount: doc.entities.length })}</option>
           {classes.map(([c, n]) => (
             <option key={c} value={c}>
               {c} ({n})
@@ -373,7 +373,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
           </tbody>
         </table>
       </div>
-      {rows.length > 500 && <p className="small-note muted">Showing 500 of {rows.length}. Narrow the search to see the rest.</p>}
+      {rows.length > 500 && <p className="small-note muted">{tr("editor:dialogs.showing500OfNarrowThe", { rowsCount: rows.length })}</p>}
       {!rows.length && <p className="small-note muted">{tr("editor:dialogs.nothingMatches")}</p>}
     </EditorDialog>
   );
@@ -395,7 +395,7 @@ function FgdChoice() {
     const d = useEditor.getState().doc;
     if (d && r.editor) useEditor.setState({ doc: { ...d, editor: r.editor, dirty: r.dirty ?? d.dirty, revision: r.revision ?? d.revision } });
     await reloadFgd();
-    setMsg(r.classes != null ? { text: `Read ${r.classes} entity classes from it.` } : { text: "Back to ours only." });
+    setMsg(r.classes != null ? { text: tr("editor:dialogs.readEntityClassesFromIt", { classes: r.classes }) } : { text: "Back to ours only." });
   };
   return (
     <DialogSection title={<>{tr("editor:dialogs.entityDefinitions")} <Info text={tr("editor:dialogs.theEntityClassesKeysAnd")} /></>}>

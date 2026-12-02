@@ -194,7 +194,7 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
     );
   }
   const reset = value != null && (
-    <button type="button" className="btn small icon" title={def.default ? `Back to the default (${def.default})` : "Remove this key"} aria-label={`Reset ${def.label}`} onClick={() => setKey(e, def.name, "")}>
+    <button type="button" className="btn small icon" title={def.default ? tr("editor:entityForm.backToTheDefault", { default: def.default }) : "Remove this key"} aria-label={`Reset ${def.label}`} onClick={() => setKey(e, def.name, "")}>
       ×
     </button>
   );

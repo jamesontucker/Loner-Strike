@@ -120,8 +120,8 @@ export async function budgetWarnings(): Promise<string[]> {
   const mode = await modeLoad();
   const pm = BASELINE.models + r.precache.models + (mode?.models ?? 0);
   const ps = BASELINE.sounds + r.precache.sounds + (mode?.sounds ?? 0);
-  if (pm / 512 > 0.9) out.push(`Precached models: about ${pm} of 512`);
-  if (ps / 512 > 0.9) out.push(`Precached sounds: about ${ps} of 512`);
+  if (pm / 512 > 0.9) out.push(tr("editor:budgetPanel.precachedModelsAboutOf512", { pm }));
+  if (ps / 512 > 0.9) out.push(tr("editor:budgetPanel.precachedSoundsAboutOf512", { ps }));
   return out;
 }
 
@@ -141,7 +141,7 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
   const t = tone(b.pct);
   return (
     <li className={`p5-bud ${t}`}>
-      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={`${b.what}. Click for what uses it.`}>
+      <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={tr("editor:budgetPanel.clickForWhatUsesIt", { what: b.what })}>
         <span className="p5-bud-name">{b.name}</span>
         <span className="p5-bud-num mono">
           {b.used.toLocaleString("en-US")} / {b.max.toLocaleString("en-US")}
@@ -155,7 +155,7 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
       {open && b.contributors && (
         <div className="p5-bud-more">
           {b.contributors.fix && <p className="small-note">{b.contributors.fix}</p>}
-          {b.contributors.basis && <p className="small-note muted">Shares are {b.contributors.basis}.</p>}
+          {b.contributors.basis && <p className="small-note muted">{tr("editor:budgetPanel.sharesAre", { basis: b.contributors.basis })}</p>}
           {b.contributors.rows.length ? (
             <ul>
               {b.contributors.rows.map((c, i) => (
@@ -241,7 +241,7 @@ export function BudgetPanel() {
   return (
     <section className="tools-panel p5-budget" aria-label={tr("editor:budgetPanel.budget")}>
       <div className="row">
-        {red > 0 ? <strong className="p5-bud-alert">{red} over 90%: Playtest and Publish will ask first.</strong> : <span className="small-note muted">{tr("editor:budgetPanel.greenRoomToSpareYellow")}</span>}
+        {red > 0 ? <strong className="p5-bud-alert">{tr("editor:budgetPanel.over90PlaytestAndPublish", { red })}</strong> : <span className="small-note muted">{tr("editor:budgetPanel.greenRoomToSpareYellow")}</span>}
         <span className="push" />
         {busy && <span className="spinner" aria-label={tr("editor:budgetPanel.counting")} />}
         <button type="button" className="btn small" disabled={busy} onClick={() => setN((x) => x + 1)} title={tr("editor:budgetPanel.countAgainAndReadThe")}>
@@ -254,7 +254,7 @@ export function BudgetPanel() {
         {mode ? (
           <>
             {mode.label}
-            {mode.roster.length ? ` with this roster (${mode.roster.join(", ")})` : ""}: <b>{Math.max(0, 512 - RESERVE.sounds - ps)} sounds</b> and <b>{Math.max(0, 512 - RESERVE.models - pm)} models</b> {tr("editor:budgetPanel.ofHeadroomAfterTheGuards")}
+            {mode.roster.length ? tr("editor:budgetPanel.withThisRoster", { roster: mode.roster.join(", ") }) : ""}: <b>{Math.max(0, 512 - RESERVE.sounds - ps)} sounds</b> and <b>{Math.max(0, 512 - RESERVE.models - pm)} models</b> {tr("editor:budgetPanel.ofHeadroomAfterTheGuards")}
           </>
         ) : (
           <>

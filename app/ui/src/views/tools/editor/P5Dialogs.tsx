@@ -319,7 +319,7 @@ export function byMapNumber(entity: number, brush: number | null): { brushes: nu
     return b ? { brushes: [b.id], entities: [] } : `The world has ${list.length} brushes (0 to ${list.length - 1}).`;
   }
   const e = ents[entity - 1];
-  if (!e) return `There are ${ents.length} entities besides the world (1 to ${ents.length}).`;
+  if (!e) return tr("editor:p5Dialogs.thereAreEntitiesBesidesThe", { entsCount: ents.length });
   if (brush == null) return { brushes: [], entities: [e.id] };
   const b = brushesOf(e.id)[brush];
   return b ? { brushes: [b.id], entities: [] } : `${e.classname} has ${brushesOf(e.id).length} brush(es).`;
@@ -338,8 +338,8 @@ function GoTo({ onClose }: { onClose: () => void }) {
     else {
       const isEnt = /ent/i.test(text);
       const id = nums[0];
-      if (isEnt) r = s.doc?.entities.some((e) => e.id === id) ? { brushes: [], entities: [id] } : `There's no entity ${id}.`;
-      else r = s.brushes.has(id) ? { brushes: [id], entities: [] } : s.doc?.entities.some((e) => e.id === id) ? { brushes: [], entities: [id] } : `There's no brush or entity ${id}.`;
+      if (isEnt) r = s.doc?.entities.some((e) => e.id === id) ? { brushes: [], entities: [id] } : tr("editor:p5Dialogs.theresNoEntity", { id });
+      else r = s.brushes.has(id) ? { brushes: [id], entities: [] } : s.doc?.entities.some((e) => e.id === id) ? { brushes: [], entities: [id] } : tr("editor:p5Dialogs.theresNoBrushOrEntity", { id });
     }
     if (typeof r === "string") return setErr(r);
     // brushes in a brush entity: pick the brush itself (the compiler means that one)

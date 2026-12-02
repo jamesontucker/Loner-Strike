@@ -41,7 +41,7 @@ export function addFromLibrary(g: Graph, it: LibItem, at: { x: number; y: number
   }
   const added = (k: "enums" | "structs" | "functions" | "macros") => (g2[k]?.length ?? 0) - (g[k]?.length ?? 0);
   const n = added("enums") + added("structs") + added("functions") + added("macros") + (g2.variables.length - g.variables.length);
-  return { graph: g2, message: n ? `Added “${it.name}” from your library (${n} part${n === 1 ? "" : "s"} with what it needs).` : `“${it.name}” is already in this mode.` };
+  return { graph: g2, message: n ? `Added “${it.name}” from your library (${n} part${n === 1 ? "" : "s"} with what it needs).` : tr("studio:canvas.isAlreadyInThisMode", { name: it.name }) };
 }
 import { pathPairs } from "./debugState";
 import { structureOf } from "./nodeView";
@@ -182,7 +182,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       edit(() => r.graph);
       if (eventOnly) {
         openTab("");
-        toast(`“${sn.name}” starts with an event, so it went onto the Event Graph.`);
+        toast(tr("studio:canvas.startsWithAnEventSo", { name: sn.name }));
       }
       select(r.ids);
       if (eventOnly) setTimeout(() => void rf.setCenter(where.x + 300, where.y + 150, { zoom: Math.max(rf.getZoom(), 0.8), duration: 300 }), 120);
@@ -847,7 +847,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                 const others = [...new Set(wires.map((w) => (dir === "in" ? w.from.node : w.to.node)))];
                 return [
                   { label: wires.length > 1 ? `Break ${wires.length} links` : "Break link", disabled: !wires.length, help: wires.length ? "Takes this pin's wires off" : "Nothing is wired here", danger: true, run: () => edit((g) => remove(g, wires.map((w) => w.id))) },
-                  { label: others.length > 1 ? `Select the ${others.length} linked nodes` : "Select the linked node", disabled: !others.length, run: () => select(others) },
+                  { label: others.length > 1 ? tr("studio:canvas.selectTheLinkedNodes", { othersCount: others.length }) : "Select the linked node", disabled: !others.length, run: () => select(others) },
                 ];
               })(),
             ]);

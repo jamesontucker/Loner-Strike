@@ -11,6 +11,7 @@ import type { Vec3 } from "../viewer/coords";
 import { alignOf } from "./editorApi";
 import { facesOf, isHiddenBrush, useEditor, type BrushGeo } from "./store";
 import { usePaneView } from "./panes";
+import { tr } from "../../../i18n";
 
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const mul = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
@@ -195,11 +196,11 @@ export function Bookmarks() {
       } catch {
         /* private window */
       }
-      s.notify(`Camera ${req.n} stored. Press ${req.n} to come back here.`);
+      s.notify(tr("editor:sceneExtras.cameraStoredPressToCome", { n: req.n }));
       return;
     }
     const m = marks[req.n];
-    if (!m) return s.notify(`No camera ${req.n} yet. Ctrl+${req.n} stores one.`);
+    if (!m) return s.notify(tr("editor:sceneExtras.noCameraYetCtrlStores", { n: req.n }));
     camera.position.fromArray(m.pos);
     camera.quaternion.fromArray(m.quat);
     if (controls?.target) {

@@ -78,10 +78,10 @@ export function ProjectPanel() {
       if (!v?.trim()) return;
       newName = v.trim();
     }
-    if (action === "delete" && !(await ask(`Delete ${f.label}? It's moved to the editor's deleted files folder, not gone for good.`, { ok: "Delete", danger: true }))) return;
+    if (action === "delete" && !(await ask(tr("editor:projectPanel.deleteItsMovedToThe", { label: f.label }), { ok: "Delete", danger: true }))) return;
     if (action === "open" && f.openHere) {
       const d = useEditor.getState().doc;
-      if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and open ${f.label}?`, { ok: "Leave them", danger: true }))) return;
+      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeaveThem", { name: d.name, label: f.label }), { ok: "Leave them", danger: true }))) return;
     }
     setBusy(f.path + action);
     try {
@@ -92,7 +92,7 @@ export function ProjectPanel() {
         return;
       }
       if (r.renamed) {
-        notify(`Renamed to ${r.renamed}.`);
+        notify(tr("editor:projectPanel.renamedTo", { renamed: r.renamed }));
         if (r.state) await afterJump(r.state);
       }
       if (r.deleted) notify(`Deleted ${f.label}.`);
@@ -141,7 +141,7 @@ export function ProjectPanel() {
         return u ? (
           <p className="small-note ed-remix-note" data-testid="remix-updated">
             The original was updated.{" "}
-            <a href={u.url} target="_blank" rel="noreferrer" title={`${u.original} by ${u.author} on GameBanana. Your remix stays as it is.`}>
+            <a href={u.url} target="_blank" rel="noreferrer" title={tr("editor:projectPanel.byOnGamebananaYourRemix", { original: u.original, author: u.author })}>
               {tr("editor:projectPanel.seeWhatChanged")}
             </a>
           </p>
@@ -280,7 +280,7 @@ export function ProjectPanel() {
                     title={f.found ? undefined : "This file isn't there any more (moved or deleted)"}
                     onClick={async () => {
                       const d = useEditor.getState().doc;
-                      if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and open ${f.name}?`, { ok: "Leave them", danger: true }))) return;
+                      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeaveThem2", { name: d.name, name2: f.name }), { ok: "Leave them", danger: true }))) return;
                       await useEditor.getState().file(f.index);
                     }}
                   >

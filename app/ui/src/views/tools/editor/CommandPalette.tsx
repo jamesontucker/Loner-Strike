@@ -93,7 +93,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         }}
       />
       <ul className="ed-palette-list" ref={list} role="listbox" aria-label={tr("editor:commandPalette.commands")}>
-        {items.length === 0 && <li className="muted ed-palette-empty">Nothing matches “{q}”.</li>}
+        {items.length === 0 && <li className="muted ed-palette-empty">{tr("editor:commandPalette.nothingMatches", { q })}</li>}
         {items.map((it, i) => {
           const off = it.kind === "cmd" && it.c.when ? !it.c.when() : false;
           const k = it.kind === "cmd" ? keysOf(it.c.id)[0] : undefined;

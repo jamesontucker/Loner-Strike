@@ -80,13 +80,13 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
   const fits = selected?.kind === kind;
   return (
     <span className="p5-ap" ref={box}>
-      <button type="button" className="btn small" aria-haspopup="listbox" aria-expanded={open} title={`Pick a ${kind} from the game's files`} onClick={() => setOpen(!open)}>
+      <button type="button" className="btn small" aria-haspopup="listbox" aria-expanded={open} title={tr("editor:assetPicker.pickAFromTheGames", { kind })} onClick={() => setOpen(!open)}>
         {tr("editor:assetPicker.choose")}
       </button>
       <button
         type="button"
         className="btn small icon"
-        aria-label={`Show ${label} in the Content browser`}
+        aria-label={tr("editor:assetPicker.showInTheContentBrowser", { label })}
         title={tr("editor:assetPicker.showItInTheContent")}
         disabled={!value.trim()}
         onClick={() => {
@@ -100,7 +100,7 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
         type="button"
         className="btn small"
         disabled={!fits}
-        title={fits ? `Use ${selected!.path} (picked in the Content browser)` : `Pick a ${kind} in the Content browser first`}
+        title={fits ? `Use ${selected!.path} (picked in the Content browser)` : tr("editor:assetPicker.pickAInTheContent", { kind })}
         onClick={() => {
           if (!selected) return;
           set(keyValue(selected));
@@ -144,7 +144,7 @@ function Chooser({ kind, value, onPick }: { kind: AssetKind; value: string; onPi
     return (items ?? []).filter((a) => words.every((w) => a.path.toLowerCase().includes(w))).slice(0, 150);
   }, [items, q]);
   return (
-    <div className="p5-ap-pop" role="dialog" aria-label={`Choose a ${kind}`}>
+    <div className="p5-ap-pop" role="dialog" aria-label={tr("editor:assetPicker.chooseA", { kind })}>
       <ImportZone imp={imp}>
       <input autoFocus type="search" placeholder={`Search ${kind}s`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Search ${kind}s`} />
       <ImportBar kind={kind} imp={imp} onRefresh={rescan} />

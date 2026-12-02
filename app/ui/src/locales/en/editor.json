@@ -3,15 +3,21 @@
     "showItInTheContent": "Show it in the Content browser",
     "choose": "Choose…",
     "useSelected": "Use selected",
-    "readingTheGamesFolders": "Reading the game's folders…"
+    "readingTheGamesFolders": "Reading the game's folders…",
+    "pickAFromTheGames": "Pick a {{kind}} from the game's files",
+    "showInTheContentBrowser": "Show {{label}} in the Content browser",
+    "pickAInTheContent": "Pick a {{kind}} in the Content browser first",
+    "chooseA": "Choose a {{kind}}"
   },
   "assetPreview": {
     "notFound": "not found",
     "look": "Look",
-    "openingTheModel": "Opening the model…"
+    "openingTheModel": "Opening the model…",
+    "lookAt": "Look at {{value}}"
   },
   "axisTriad": {
-    "axesZUpXEast": "Axes: Z up, X east, Y north. Click for more about coordinates."
+    "axesZUpXEast": "Axes: Z up, X east, Y north. Click for more about coordinates.",
+    "clickForMore": "{{COORDS_NOTE}} Click for more."
   },
   "budgetPanel": {
     "selectItInTheMap": "Select it in the map and look at it",
@@ -28,7 +34,13 @@
     "ofHeadroomAfterTheGuards2": "of headroom after the guard's reserve (no mode chosen: Gameplay › Mode kits › Made for adds its creatures).",
     "asYouBuild": "As you build",
     "lastCompile": "Last compile",
-    "thisMapHasntBeenCompiled": "This map hasn't been compiled yet: planes, clipnodes, faces, leaves and lighting show here after a compile (Compile panel, or F5 Playtest)."
+    "thisMapHasntBeenCompiled": "This map hasn't been compiled yet: planes, clipnodes, faces, leaves and lighting show here after a compile (Compile panel, or F5 Playtest).",
+    "precachedModelsAboutOf512": "Precached models: about {{pm}} of 512",
+    "precachedSoundsAboutOf512": "Precached sounds: about {{ps}} of 512",
+    "clickForWhatUsesIt": "{{what}}. Click for what uses it.",
+    "withThisRoster": " with this roster ({{roster}})",
+    "sharesAre": "Shares are {{basis}}.",
+    "over90PlaytestAndPublish": "{{red}} over 90%: Playtest and Publish will ask first."
   },
   "checksPanel": {
     "checks": "Checks",
@@ -51,7 +63,8 @@
     "look": "Look",
     "place": "Place",
     "texturesArentCheckedUntilThe": "Textures aren't checked until the game is set up on this computer.",
-    "clickAFloorInThe": "Click a floor in the view to place it."
+    "clickAFloorInThe": "Click a floor in the view to place it.",
+    "replaceWith": "Replace with {{texture}}"
   },
   "commandPalette": {
     "findACommand": "Find a command",
@@ -70,7 +83,8 @@
     "always": "Always",
     "print": "Print",
     "done": "Done",
-    "startFrom": "Start from"
+    "startFrom": "Start from",
+    "nothingMatches": "Nothing matches “{{q}}”."
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Getting the map compiler",
@@ -131,7 +145,24 @@
     "botsLearnedTheMap": "Bots learned the map.",
     "writeTheMapsResFile": "Write the map's .res file",
     "teachBotsTheMap": "Teach bots the map",
-    "startTheGame": "Start the game"
+    "startTheGame": "Start the game",
+    "minAgo": "{{s}} min ago",
+    "botsDidntLearnTheyllFind": "Bots didn't learn {{map}}: {{error}} They'll find their way as they play.",
+    "botsDidntLearnBeforeThe": "Bots didn't learn {{map}} before the playtest: the app stopped answering while they learned. They'll find their way as they play.",
+    "nearTheEnginesLimitsThe": "Near the engine's limits: {{over}}. The map may not load or may crash. Playtest anyway? (The Budget panel shows what uses most.)",
+    "theResFileWasntWritten": "The .res file wasn't written: {{error}}",
+    "theGameIsOpenClose": "The game is open. Close it and start a playtest on {{map}}?",
+    "yourVersionIsStaysAs": "Your version is {{editName}}. {{map}} stays as Community has it.",
+    "compiledIntoTheGamePlaytest": "Compiled {{map}} into the game. Playtest it, or compile again any time.",
+    "isYoursToChangeA": "{{name}} is yours to change: a remix of {{name2}}. Publishing it credits the original.",
+    "botsWerentTaught": "Bots weren't taught {{map}}: {{error}}",
+    "botsLearned": "Bots learned {{map}}.",
+    "notSentToServers": "Not sent to servers: {{error}}",
+    "usesAllCores": "Uses all {{cores}} cores",
+    "soFar": "{{seconds}} so far",
+    "bigMapsLikeThisOne": "Big maps like this one ({{US}} brushes) can take 20 minutes or more.",
+    "aRemixOfCreditedTo": "A remix of {{name}}, credited to {{author}}",
+    "cameFromCommunity": "{{map}} came from Community."
   },
   "componentPanel": {
     "searchComponents": "Search components",
@@ -213,7 +244,14 @@
     "nothingImported": "Nothing imported.",
     "newName": "New name",
     "folder": "Folder",
-    "folderName": "Folder name"
+    "folderName": "Folder name",
+    "movedTo": "Moved to {{path}}.{{refs}}",
+    "moveToWhichFolder": "Move {{path}} to which folder? ({{opts}})",
+    "dropAFileHereTo": "{{f}}: drop a file here to move it",
+    "usesOf": "Uses of {{name}}",
+    "wasTakenSavedAs": "{{from}} was taken: saved as {{to}}",
+    "notImportedIsThereAlready": "Not imported: {{path}} is there already",
+    "setUpTheGameOn": "Set up the game on this computer to browse its {{section}}s."
   },
   "cordonPanel": {
     "cordon": "Cordon",
@@ -297,7 +335,11 @@
     "useOursOnly": "Use ours only",
     "copying": "Copying…",
     "saveProperties": "Save properties",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "entitiesDoubleClickARow": "{{entitiesCount}} entities. Double-click a row to go to it.",
+    "readEntityClassesFromIt": "Read {{classes}} entity classes from it.",
+    "everyClass": "Every class ({{entitiesCount}})",
+    "showing500OfNarrowThe": "Showing 500 of {{rowsCount}}. Narrow the search to see the rest."
   },
   "dock": {
     "panelOptions": "Panel options",
@@ -307,7 +349,9 @@
     "dragToMoveDoubleClick": "Drag to move. Double-click to dock it on the right.",
     "dockItOnTheRight": "Dock it on the right",
     "tryAgain": "Try again",
-    "aSeparateWindowCouldntOpen": "A separate window couldn't open here, so the panel floats inside the editor instead."
+    "aSeparateWindowCouldntOpen": "A separate window couldn't open here, so the panel floats inside the editor instead.",
+    "resizeThePanels": "Resize the {{side}} panels",
+    "thePanelStoppedWorking": "The {{title}} panel stopped working."
   },
   "dockPanels": {
     "content": "Content",
@@ -357,7 +401,8 @@
     "moveToWorld": "Move to world",
     "duplicate": "Duplicate",
     "delete": "Delete",
-    "textOrSoundFile": "Text or sound file."
+    "textOrSoundFile": "Text or sound file.",
+    "backToTheDefault": "Back to the default ({{default}})"
   },
   "faceSheet": {
     "recentTextures": "Recent textures",
@@ -398,13 +443,18 @@
     "inThe3dViewWith": "In the 3D view with the Texture tool:",
     "picksUpAFacesTexture": "picks up a face's texture.",
     "textureLockWhenMovingBrushes": "Texture lock when moving brushes",
-    "lookAtTheFaceIn": "Look at the face in a view first."
+    "lookAtTheFaceIn": "Look at the face in a view first.",
+    "slideLeftPixels": "Slide left {{grid}} pixels",
+    "slideRightPixels": "Slide right {{grid}} pixels",
+    "slideUpPixels": "Slide up {{grid}} pixels",
+    "slideDownPixels": "Slide down {{grid}} pixels"
   },
   "frameTime": {
     "frameTime": "Frame time"
   },
   "hintsDock": {
-    "mapHints": "Map hints"
+    "mapHints": "Map hints",
+    "forPickTheHintTool": "For {{map}}. Pick the Hint tool (Y), then click a floor in a view."
   },
   "historyPanel": {
     "undoneClickToRedoUp": "Undone: click to redo up to here",
@@ -440,7 +490,8 @@
     "visgroups": "Visgroups",
     "faces": "Faces",
     "brush": "Brush",
-    "alignment": "Alignment"
+    "alignment": "Alignment",
+    "onFacesClickOneTo": "{{listCount}} on {{faces}} faces · click one to paint with it"
   },
   "iOPanel": {
     "whatTriggersWhat": "What triggers what",
@@ -453,7 +504,8 @@
     "pickAnEntityToSee": "Pick an entity to see its chain as arrows.",
     "nothingTriggersAnythingYetGive": "Nothing triggers anything yet. Give an entity a name (targetname) and point another's target at it: a button at a door, a trigger at a multi_manager.",
     "nothingMatches": "Nothing matches.",
-    "remove": "Remove"
+    "remove": "Remove",
+    "removeTheKeyFromUndoable": "Remove the key “{{key}}” from {{e}} (undoable)"
   },
   "kitPanel": {
     "thenClickOnTheMap": "Then click on the map",
@@ -464,7 +516,12 @@
     "readingTheInstalledModesKits": "Reading the installed modes' kits…",
     "remove": "Remove",
     "savedWithTheMapThe": "Saved with the map. The checks list what each of these modes still needs, Playtest offers them first, and Publish says the map supports them.",
-    "thatModesKitIsntInstalled": "That mode's kit isn't installed."
+    "thatModesKitIsntInstalled": "That mode's kit isn't installed.",
+    "orMore": "{{min}} or more",
+    "upTo": "up to {{max}}",
+    "whatStillNeeds": "What {{name}} still needs",
+    "creaturesItSpawnsGiveThem": "Creatures it spawns: {{creatures}}. Give them room and bot paths.",
+    "noModeKitsAreInstalled": "No mode kits are installed. Installing a game mode (Game Mode Studio, Community) adds its kit to {{folder}}."
   },
   "layout": {
     "whatTheColorsMean": "What the colors mean",
@@ -482,7 +539,9 @@
     "forgetting": "Forgetting…",
     "theMapLeaks2": "The map leaks.",
     "goToLeak": "Go to leak",
-    "pickBrushesAtTheHole": "Pick brushes at the hole"
+    "pickBrushesAtTheHole": "Pick brushes at the hole",
+    "theRedLineRunsFrom": "The red line runs from {{classname}} to the gap.",
+    "isThereTooBrushEntities": " {{classname}} is there too: brush entities don't seal a map."
   },
   "libraryPanel": {
     "gameplay": "Gameplay",
@@ -548,17 +607,20 @@
     "lineUpAndSpreadOut": "Line up and spread out…",
     "removeMissing": "Remove missing",
     "takeTheFilesThatArent": "Take the files that aren't there any more off this list",
-    "recentFiles": "Recent files"
+    "recentFiles": "Recent files",
+    "hasUnsavedChangesLeaveThem": "“{{name}}” has unsaved changes. Leave them and open {{name2}}?"
   },
   "modelPreview": {
-    "openingTheModel": "Opening the model…"
+    "openingTheModel": "Opening the model…",
+    "isntInTheGamesFolders": "{{rel}} isn't in the game's folders, or it couldn't be read."
   },
   "multiEntityKeys": {
     "aValueTheyAllShare": "A value they all share is shown. Blank means they differ: typing a value sets it on all of them. × takes the key off all of them. One undo step each time.",
     "removeFromAll": "Remove from all",
     "newKey": "New key",
     "value": "Value",
-    "addToAll": "Add to all"
+    "addToAll": "Add to all",
+    "removeFromAll2": "Remove {{k}} from all"
   },
   "outlinePanel": {
     "findANameTypeOr": "Find a name, type or texture",
@@ -568,7 +630,8 @@
     "showOnlyOneKind": "Show only one kind",
     "sortByNameAgainReverse": "Sort by name (again: reverse, third time: map order)",
     "everythingInTheMap": "Everything in the map",
-    "folders": "Folders"
+    "folders": "Folders",
+    "moveTo": "Move to “{{name}}”"
   },
   "p5Dialogs": {
     "findAndReplace": "Find and replace",
@@ -636,7 +699,10 @@
     "textures": "Textures",
     "entityTypes": "Entity types",
     "values": "Values",
-    "keyNames": "Key names"
+    "keyNames": "Key names",
+    "thereAreEntitiesBesidesThe": "There are {{entsCount}} entities besides the world (1 to {{entsCount}}).",
+    "theresNoEntity": "There's no entity {{id}}.",
+    "theresNoBrushOrEntity": "There's no brush or entity {{id}}."
   },
   "prefabPanel": {
     "searchPrefabs": "Search prefabs",
@@ -674,7 +740,11 @@
     "aPictureIsDrawnFrom": "A picture is drawn from its shapes",
     "replaceIt": "Replace it",
     "save": "Save",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "aNewerIsWaitingBelow": "A newer {{waiting}} is waiting below: update yours, or keep it.",
+    "deleteThePrefabMapsIts": "Delete the prefab “{{name}}”? Maps it's in keep their copy.",
+    "updateFor": "Update for {{name}}",
+    "updateYourItChangesMaps": "Update your “{{name}}”? It changes: {{changes}}. Maps it's in keep their copy."
   },
   "projectPanel": {
     "theMapsModelsSpritesAnd": "The map's models, sprites and sounds",
@@ -699,7 +769,12 @@
     "delete": "Delete",
     "recentProjects": "Recent projects",
     "openAnother": "Open another…",
-    "newName": "New name"
+    "newName": "New name",
+    "deleteItsMovedToThe": "Delete {{label}}? It's moved to the editor's deleted files folder, not gone for good.",
+    "hasUnsavedChangesLeaveThem": "“{{name}}” has unsaved changes. Leave them and open {{label}}?",
+    "renamedTo": "Renamed to {{renamed}}.",
+    "byOnGamebananaYourRemix": "{{original}} by {{author}} on GameBanana. Your remix stays as it is.",
+    "hasUnsavedChangesLeaveThem2": "“{{name}}” has unsaved changes. Leave them and open {{name2}}?"
   },
   "shapeSettings": {
     "theTopsSizeAsA": "The top's size as a share of the base: 0 comes to a point, more cuts it off flat",
@@ -720,7 +795,11 @@
     "aShortTourDrawA": "A short tour: draw a room, hollow it, add a light and spawns, then play it. Each step ticks off as you do it.",
     "startTheTour": "Start the tour",
     "notNow": "Not now",
-    "dontShowAgain": "Don't show again"
+    "dontShowAgain": "Don't show again",
+    "drawARoomTheBox": "Draw a room: the Box tool{{box}}, drag on the floor in the 3D view or in Top",
+    "hollowItWithTheBox": "Hollow it{{hollow}}: with the box picked, Hollow in Inspect makes walls round an empty middle",
+    "addALightTheEntity": "Add a light: the Entity tool{{entity}}, pick light, click inside the room",
+    "playItPlaytestCompilesIt": "Play it{{playtest}}: Playtest compiles it and starts the game with bots"
   },
   "vertexActions": {
     "thePickedCornersOfA": "The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)",
@@ -878,7 +957,32 @@
     "firstMapTour": "First map tour",
     "drawARoomHollowIt": "Draw a room, hollow it, add a light and spawns, then play it: each step ticks off as you go",
     "changeKeys": "Change keys…",
-    "hammerAndTrenchbroomKeySets": "Hammer and TrenchBroom key sets, or your own"
+    "hammerAndTrenchbroomKeySets": "Hammer and TrenchBroom key sets, or your own",
+    "nearTheEnginesLimitsPlayers": "Near the engine's limits: {{over}}. Players may not be able to load it. Publish anyway? (The Budget panel shows what uses most.)",
+    "toCutIt": "{{PICK}} to cut it.",
+    "toCopyIt": "{{PICK}} to copy it.",
+    "toPasteCopiesOfIt": "{{PICK}} to paste copies of it.",
+    "toDuplicateIt": "{{PICK}} to duplicate it.",
+    "toDeleteIt": "{{PICK}} to delete it.",
+    "toCopyItsTransform": "{{PICK}} to copy its transform.",
+    "toDropItToThe": "{{PICK}} to drop it to the floor.",
+    "toTransformIt": "{{PICK}} to transform it.",
+    "toReplaceIt": "{{PICK}} to replace it.",
+    "toGroupIt": "{{PICK}} to group it.",
+    "toTieItToAn": "{{PICK_BRUSH}} to tie it to an entity.",
+    "toHollowIt": "{{PICK_BRUSH}} to hollow it.",
+    "toSnapItToThe": "{{PICK_BRUSH}} to snap it to the grid.",
+    "toFlipIt": "{{PICK}} to flip it.",
+    "toTurnIt": "{{PICK}} to turn it.",
+    "toFindOthersOfIts": "{{PICK}} to find others of its type.",
+    "toFindWhatTouchesIt": "{{PICK}} to find what touches it.",
+    "toFindWhatsInsideIt": "{{PICK}} to find what's inside it.",
+    "toHideIt": "{{PICK}} to hide it.",
+    "toHideEverythingElse": "{{PICK}} to hide everything else.",
+    "toLockIt": "{{PICK}} to lock it.",
+    "toFrameIt": "{{PICK}} to frame it.",
+    "moveLike": "Move like {{label}}",
+    "showsItWhereverItsDocked": "{{subtitle}}. Shows it wherever it's docked or floating."
   },
   "navigation": {
     "unreal": "Unreal",
@@ -930,7 +1034,9 @@
     "pasteProperties": "Paste properties",
     "ontoEveryPickedEntityKeys": "Onto every picked entity; keys a class doesn't have are skipped",
     "copyTheWholeTransform": "Copy the whole Transform",
-    "pasteTheWholeTransform": "Paste the whole Transform"
+    "pasteTheWholeTransform": "Paste the whole Transform",
+    "pasteIntoEntities": "Paste into {{key}} ({{n}} entities)",
+    "pasteInto": "Paste into {{key}}"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "One letter per tool, Ctrl for edits",
@@ -941,7 +1047,8 @@
   "inspectClip": {
     "pickAnEntityToCopy": "Pick an entity to copy its properties.",
     "pickTheEntitiesToPaste": "Pick the entities to paste onto.",
-    "pasteProperties": "Paste properties"
+    "pasteProperties": "Paste properties",
+    "onlyPointEntitiesTakeA": "Only point entities take a pasted {{row}}."
   },
   "panels": {
     "editingTools": "Editing tools",
@@ -1053,6 +1160,18 @@
     "sphere": "Sphere",
     "arch": "Arch",
     "cone": "Cone",
-    "torus": "Torus"
+    "torus": "Torus",
+    "putEveryCornerOnThe": "Put every corner on the {{grid}}-unit grid",
+    "mirrorAlong": "Mirror along {{a}}",
+    "turn90RoundShiftThe": "Turn 90° round {{a}} (Shift: the other way)",
+    "isHiddenTickToShow": "“{{name}}” is hidden: tick to show it",
+    "isShownUntickToHide": "“{{name}}” is shown: untick to hide it",
+    "showVisgroup": "Show visgroup {{name}}",
+    "removeVisgroup": "Remove visgroup {{name}}",
+    "dragOntoAFaceAlt": "{{name}} ({{width}}×{{height}}, {{wad}}). Drag onto a face (Alt: the whole brush)."
+  },
+  "sceneExtras": {
+    "cameraStoredPressToCome": "Camera {{n}} stored. Press {{n}} to come back here.",
+    "noCameraYetCtrlStores": "No camera {{n}} yet. Ctrl+{{n}} stores one."
   }
 }

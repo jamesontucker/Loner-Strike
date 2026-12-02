@@ -119,11 +119,11 @@ function Steps() {
   const has = (c: string) => ents.some((e) => e.classname === c);
   const steps = useMemo(
     () => [
-      { short: "Room", done: !!st && brushes.size > st.brushes, text: `Draw a room: the Box tool${keyHint("tool.box")}, drag on the floor in the 3D view or in Top` },
-      { short: "Hollow", done: t.hollowed, text: `Hollow it${keyHint("edit.hollow")}: with the box picked, Hollow in Inspect makes walls round an empty middle` },
-      { short: "Light", done: !!st && ents.filter((e) => e.classname.startsWith("light")).length > st.lights, text: `Add a light: the Entity tool${keyHint("tool.entity")}, pick light, click inside the room` },
+      { short: "Room", done: !!st && brushes.size > st.brushes, text: tr("editor:tour.drawARoomTheBox", { box: keyHint("tool.box") }) },
+      { short: "Hollow", done: t.hollowed, text: tr("editor:tour.hollowItWithTheBox", { hollow: keyHint("edit.hollow") }) },
+      { short: "Light", done: !!st && ents.filter((e) => e.classname.startsWith("light")).length > st.lights, text: tr("editor:tour.addALightTheEntity", { entity: keyHint("tool.entity") }) },
       { short: "Spawns", done: has("info_player_start") && has("info_player_deathmatch"), text: "Spawns for both teams: info_player_start (CT) and info_player_deathmatch (T) inside the room (a new map has two of each: move them in)" },
-      { short: "Play", done: !!st && asked > st.playtests, text: `Play it${keyHint("map.playtest")}: Playtest compiles it and starts the game with bots` },
+      { short: "Play", done: !!st && asked > st.playtests, text: tr("editor:tour.playItPlaytestCompilesIt", { playtest: keyHint("map.playtest") }) },
     ],
     [st, brushes, ents, t.hollowed, asked], // eslint-disable-line react-hooks/exhaustive-deps
   );

@@ -132,7 +132,7 @@ export async function pasteTransform(row?: XfRow) {
       if (!r.error) did++;
     }
   }
-  s.notify(did ? `Pasted ${row ? rowWord(row) : "the Transform"}.` : row === "rotation" || row === "scale" ? `Only point entities take a pasted ${rowWord(row)}.` : "Nothing to change.");
+  s.notify(did ? `Pasted ${row ? rowWord(row) : "the Transform"}.` : row === "rotation" || row === "scale" ? tr("editor:inspectClip.onlyPointEntitiesTakeA", { row: rowWord(row) }) : "Nothing to change.");
 }
 
 export function copyValue(key: string, value: string) {

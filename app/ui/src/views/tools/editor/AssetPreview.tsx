@@ -51,7 +51,7 @@ export function AssetPreview({ value, fgdType }: { value: string; fgdType?: stri
   if (kind !== "model") return null;
   return (
     <>
-      <button type="button" className="btn small" aria-pressed={open} title={`Look at ${value}`} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="btn small" aria-pressed={open} title={tr("editor:assetPreview.lookAt", { value })} onClick={() => setOpen((o) => !o)}>
         {tr("editor:assetPreview.look")}
       </button>
       {open && (

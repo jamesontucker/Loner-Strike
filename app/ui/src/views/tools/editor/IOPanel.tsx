@@ -136,7 +136,7 @@ export function IOPanel() {
                       {l.delay != null && l.delay > 0 && <span className="muted">after {l.delay} s</span>}
                       {l.key !== l.kind && l.key !== "target" && <span className="muted mono p5-io-key">{l.key}</span>}
                       {!l.to.length && (
-                        <button type="button" className="btn small" title={`Remove the key “${l.key}” from ${label(e)} (undoable)`} onClick={() => remove(l)}>
+                        <button type="button" className="btn small" title={tr("editor:iOPanel.removeTheKeyFromUndoable", { key: l.key, e: label(e) })} onClick={() => remove(l)}>
                           {tr("editor:iOPanel.remove")}
                         </button>
                       )}

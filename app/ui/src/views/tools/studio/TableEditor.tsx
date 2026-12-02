@@ -87,7 +87,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
   const problems = tableProblems(graph, t);
   const enums = (graph.enums ?? []).map((e) => [`enum:${e.id}`, `Enum: ${e.name}`] as [string, string]);
   return (
-    <Sheet label={`Data table ${t.name}`} onClose={close} className="sheet st-table-sheet">
+    <Sheet label={tr("studio:tableEditor.dataTable", { name: t.name })} onClose={close} className="sheet st-table-sheet">
       <div className="st-table-ed" data-testid="studio-table-editor">
         <div className="st-table-bar">
           <label>
@@ -210,14 +210,14 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                       key={c.name}
                       defaultValue={c.name}
                       maxLength={30}
-                      aria-label={`Column name ${c.name}`}
+                      aria-label={tr("studio:tableEditor.columnName", { name: c.name })}
                       onBlur={(e) => {
                         const name = [...e.target.value].filter((ch) => LABEL_CHARS.test(ch)).join("").trim().slice(0, 30);
                         if (name && name !== c.name) up((x) => ({ ...x, columns: x.columns.map((y) => (y.id === c.id ? { ...y, name } : y)) }));
                       }}
                     />
                     <div className="st-table-colbar">
-                      <select className="st-field" value={c.type} aria-label={`Type of ${c.name}`} onChange={(e) => up((x) => retypeColumn(x, c.id, e.target.value))}>
+                      <select className="st-field" value={c.type} aria-label={tr("studio:tableEditor.typeOf", { name: c.name })} onChange={(e) => up((x) => retypeColumn(x, c.id, e.target.value))}>
                         {[...COLUMN_TYPES, ...enums].map(([k, l]) => (
                           <option key={k} value={k}>
                             {l}
@@ -225,7 +225,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                         ))}
                       </select>
                       {t.columns.length > 1 && (
-                        <button type="button" className="btn small icon" aria-label={`Remove the column ${c.name}`} title={tr("studio:tableEditor.removeThisColumn")} onClick={() => up((x) => removeColumn(x, c.id))}>
+                        <button type="button" className="btn small icon" aria-label={tr("studio:tableEditor.removeTheColumn", { name: c.name })} title={tr("studio:tableEditor.removeThisColumn")} onClick={() => up((x) => removeColumn(x, c.id))}>
                           ×
                         </button>
                       )}
@@ -252,7 +252,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                     </td>
                   ))}
                   <td>
-                    <button type="button" className="btn small icon" aria-label={`Remove row ${i}`} title={tr("studio:tableEditor.removeThisRow")} onClick={() => up((x) => ({ ...x, rows: x.rows.filter((_, ri) => ri !== i) }))}>
+                    <button type="button" className="btn small icon" aria-label={tr("studio:tableEditor.removeRow", { i })} title={tr("studio:tableEditor.removeThisRow")} onClick={() => up((x) => ({ ...x, rows: x.rows.filter((_, ri) => ri !== i) }))}>
                       ×
                     </button>
                   </td>
@@ -262,7 +262,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
           </table>
         </div>
         <div className="row st-table-foot">
-          <button type="button" className="btn small" disabled={t.rows.length >= LIMITS.rows} title={t.rows.length >= LIMITS.rows ? `A table has at most ${LIMITS.rows} rows.` : undefined} onClick={() => up((x) => ({ ...x, rows: [...x.rows, x.columns.map(blank)] }))}>
+          <button type="button" className="btn small" disabled={t.rows.length >= LIMITS.rows} title={t.rows.length >= LIMITS.rows ? tr("studio:tableEditor.aTableHasAtMost", { rows: LIMITS.rows }) : undefined} onClick={() => up((x) => ({ ...x, rows: [...x.rows, x.columns.map(blank)] }))}>
             {tr("studio:tableEditor.row2")}
           </button>
           <span className="st-muted">{tr("studio:tableEditor.rowsCountFrom0Get")}</span>

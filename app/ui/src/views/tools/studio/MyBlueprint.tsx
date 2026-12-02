@@ -148,7 +148,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
   const dropItem = async (it: LibItem) => {
     // (one that ships with the app stays: it can only be added)
     if (it.builtIn) return;
-    if (!(await ask(`Delete “${it.name}” from your library? Modes that use it keep their copy.`, { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tr("studio:myBlueprint.deleteFromYourLibraryModes", { name: it.name }), { ok: "Delete", danger: true }))) return;
     const r = await deleteItem(it.id);
     if (r.error) toast(r.error, true);
     await useStudio.getState().reloadLibrary();
@@ -169,7 +169,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
       try {
         v = JSON.parse(await fl.text());
       } catch {
-        toast(`${fl.name} isn't a library file.`, true);
+        toast(tr("studio:myBlueprint.isntALibraryFile", { name: fl.name }), true);
         continue;
       }
       // one item, or a whole library exported at once
@@ -178,7 +178,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
       for (const x of set) {
         const it = readItem("import", x.item);
         if (!it) {
-          toast(`${fl.name}: that isn't a Game Mode Studio library item.`, true);
+          toast(tr("studio:myBlueprint.thatIsntAGameMode", { name: fl.name }), true);
           continue;
         }
         const taken = useStudio.getState().library.map((l) => l.id);
@@ -327,7 +327,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     else selectPart(r.id);
   };
   const dropSnippet = async (s: Snippet) => {
-    if (!(await ask(`Delete your snippet “${s.name}”?`, { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tr("studio:myBlueprint.deleteYourSnippet", { name: s.name }), { ok: "Delete", danger: true }))) return;
     const r = await deleteSnippet(s.id);
     if (r.error) toast(r.error, true);
     reloadSnippets();
@@ -415,7 +415,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       onClick={() => selectPart(id)}
       onDoubleClick={() => openable && openTab(id)}
       {...itemKeys(id, name)}
-      title={openable ? `Double-click to open its graph. ${dragHint("fn")}` : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? "Drag onto the canvas" : undefined}
+      title={openable ? tr("studio:myBlueprint.doubleClickToOpenIts", { fn: dragHint("fn") }) : drag?.startsWith("make:") ? dragHint("struct") : drag?.startsWith("enum:") ? dragHint("enum") : drag ? "Drag onto the canvas" : undefined}
     >
       <span className={`st-mb-dot ${dot}`} /> {name}
       {note && <span className="st-muted st-mb-note">{note}</span>}
@@ -442,7 +442,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
     const id = (clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "snippet").replace(/^([^a-z])/, "s_$1").slice(0, 24);
     const r = await saveSnippet(id.length < 2 ? "my_snippet" : id, snippet);
     if (r.error) return toast(r.error, true);
-    toast(`Kept “${clean}” in your snippets.`);
+    toast(tr("studio:myBlueprint.keptInYourSnippets", { clean }));
     reloadSnippets();
   };
 
@@ -535,7 +535,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
       </Section>
       {tabFn && (
         <Section
-          title={`Local variables: ${tabFn.name}`}
+          title={tr("studio:myBlueprint.localVariables", { name: tabFn.name })}
           count={tabFn.locals?.length ?? 0}
           onAdd={() => {
             const r = addLocal(graph, tabFn.id, { name: `Local ${(tabFn.locals?.length ?? 0) + 1}`, type: "number", scope: "mode", default: 0 });
@@ -741,7 +741,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                     : [{ get label() { return tr("studio:myBlueprint.delete"); }, disabled: true, get help() { return tr("studio:myBlueprint.builtInSnippetsStay"); }, run: () => {} }]),
                 ])
               }
-              title={`${s.description} (click or drag it in)`}
+              title={tr("studio:myBlueprint.clickOrDragItIn", { description: s.description })}
             >
               <span className="st-mb-dot sn" /> {s.name}
               {s.mine && <span className="st-muted st-mb-note">yours</span>}

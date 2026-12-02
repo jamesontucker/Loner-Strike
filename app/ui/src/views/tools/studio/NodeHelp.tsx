@@ -14,7 +14,7 @@ import { tr } from "../../../i18n";
 /** Ways to add a node without the list: a quick-add key, or a drag from My mode. */
 export function addTip(type: string): string | null {
   const k = Object.entries(QUICK_ADD).find(([, q]) => q.type === type)?.[0];
-  if (k) return `Quick add: hold ${k.toUpperCase()} and click empty space.`;
+  if (k) return tr("studio:nodeHelp.quickAddHoldAndClick", { toUpperCase: k.toUpperCase() });
   const from: Record<string, string> = { "var.get": "var", "var.set": "var", "event.call": "cevent", "event.custom": "cevent", "timer.by_event": "cevent", "table.get_row": "table", "table.for_each": "table", "flow.switch_enum": "enum", "enum.value": "enum", "struct.make": "struct", "struct.break": "struct", "timeline.play": "tline" };
   return from[type] ? `From My mode: ${dragHint(from[type]).replace(/^Drag onto the canvas/, "drag the item onto the canvas")}.` : null;
 }

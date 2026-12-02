@@ -343,7 +343,7 @@ function SelectionPanel() {
             >
               {tr("editor:panels.carve")}
             </button>
-            <button type="button" className="btn small" data-cmd="edit.snap" title={`Put every corner on the ${grid}-unit grid`} onClick={() => void s.cmd({ op: "snap", brushes: ids.brushes, grid })}>
+            <button type="button" className="btn small" data-cmd="edit.snap" title={tr("editor:panels.putEveryCornerOnThe", { grid })} onClick={() => void s.cmd({ op: "snap", brushes: ids.brushes, grid })}>
               {tr("editor:panels.snapToGrid")}
             </button>
             <button type="button" className="btn small" data-cmd="edit.duplicate" data-tip="A copy, one grid step over" title={tr("editor:panels.aCopyOneGridStep")} onClick={() => duplicate()}>
@@ -356,7 +356,7 @@ function SelectionPanel() {
           <div className="editor-row wrap">
             <span className="muted editor-row-label">{tr("editor:panels.flip")}</span>
             {["X", "Y", "Z"].map((a, i) => (
-              <button key={a} type="button" className="btn small" data-cmd={`edit.mirror${a}`} title={`Mirror along ${a}`} onClick={() => mirror(i)}>
+              <button key={a} type="button" className="btn small" data-cmd={`edit.mirror${a}`} title={tr("editor:panels.mirrorAlong", { a })} onClick={() => mirror(i)}>
                 {a}
               </button>
             ))}
@@ -364,7 +364,7 @@ function SelectionPanel() {
           <div className="editor-row wrap">
             <span className="muted editor-row-label">{tr("editor:panels.turn90")}</span>
             {["X", "Y", "Z"].map((a, i) => (
-              <button key={a} type="button" className="btn small" title={`Turn 90° round ${a} (Shift: the other way)`} onClick={(ev) => turn90(i, ev.shiftKey ? -90 : 90)}>
+              <button key={a} type="button" className="btn small" title={tr("editor:panels.turn90RoundShiftThe", { a })} onClick={(ev) => turn90(i, ev.shiftKey ? -90 : 90)}>
                 {a}
               </button>
             ))}
@@ -721,14 +721,14 @@ export function Visibility() { // P5: exported for the outliner
       )}
       {groups.map((g, i) => (
         <div key={i} className="editor-tree-row editor-vis-row">
-          <label className="editor-check" title={isHidden(g) ? `“${g.name}” is hidden: tick to show it` : `“${g.name}” is shown: untick to hide it`}>
-            <input type="checkbox" checked={!isHidden(g)} aria-label={`Show visgroup ${g.name}`} onChange={() => toggle(g)} />
+          <label className="editor-check" title={isHidden(g) ? tr("editor:panels.isHiddenTickToShow", { name: g.name }) : tr("editor:panels.isShownUntickToHide", { name: g.name })}>
+            <input type="checkbox" checked={!isHidden(g)} aria-label={tr("editor:panels.showVisgroup", { name: g.name })} onChange={() => toggle(g)} />
           </label>
           <input className="editor-vis-name" value={g.name} aria-label={tr("editor:panels.visgroupName")} title={tr("editor:panels.theVisgroupsNameClickTo")} onChange={(e) => save(groups.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
           <button type="button" className="linklike editor-vis-count" title={`Pick the ${g.brushes.length + g.entities.length} things in it`} onClick={() => s.select({ brushes: g.brushes, entities: g.entities, face: null })}>
             {g.brushes.length + g.entities.length}
           </button>
-          <button type="button" className="btn small icon" aria-label={`Remove visgroup ${g.name}`} title={tr("editor:panels.removeTheVisgroupNotWhats")} onClick={() => save(groups.filter((_, j) => j !== i))}>
+          <button type="button" className="btn small icon" aria-label={tr("editor:panels.removeVisgroup", { name: g.name })} title={tr("editor:panels.removeTheVisgroupNotWhats")} onClick={() => save(groups.filter((_, j) => j !== i))}>
             ×
           </button>
         </div>
@@ -820,7 +820,7 @@ export function TextureBrowser() {
             type="button"
             className="editor-tex"
             aria-pressed={t.name.toLowerCase() === current.toLowerCase()}
-            title={`${t.name} (${t.width}×${t.height}, ${t.wad}). Drag onto a face (Alt: the whole brush).`}
+            title={tr("editor:panels.dragOntoAFaceAlt", { name: t.name, width: t.width, height: t.height, wad: t.wad })}
             onClick={() => s.set({ texture: t.name })}
             onDoubleClick={() => paint(t.name)}
             draggable /* P5: onto a face in the views */

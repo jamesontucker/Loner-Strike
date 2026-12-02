@@ -222,7 +222,7 @@ export function ChecksPanel() {
                             <BusyButton
                               busy={busy === `one-${n}`}
                               className="btn small editor-fix"
-                              label={i.fix === "replace-texture" ? `Replace with ${texture}` : FIX_LABEL[i.fix] ?? "Fix"}
+                              label={i.fix === "replace-texture" ? tr("editor:checksPanel.replaceWith", { texture }) : FIX_LABEL[i.fix] ?? "Fix"}
                               busyLabel={tr("editor:checksPanel.fixing")}
                               onClick={() => void run([fixOf(i)], `one-${n}`)}
                             />

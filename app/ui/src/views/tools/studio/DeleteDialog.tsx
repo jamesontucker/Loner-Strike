@@ -62,7 +62,7 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
   };
   const what = ref.kind === "var" ? "Get, Set and Add nodes" : ref.kind === "fn" ? "calls" : "Call nodes, timers and its Custom Event nodes";
   return (
-    <Sheet label={`Delete the ${noun}`} onClose={() => close(false)}>
+    <Sheet label={tr("studio:deleteDialog.deleteThe", { noun })} onClose={() => close(false)}>
       <form
         className="st-del"
         data-testid="studio-delete-dialog"
@@ -93,14 +93,14 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
             <input type="radio" name="del" value="replace" checked={choice === "replace"} disabled={!others.length} onChange={() => setChoice("replace")} />
             <span>
               <strong>{tr("studio:deleteDialog.replaceWith")}</strong>{" "}
-              <select className="st-field" aria-label={`Replace with which ${noun}`} value={to} disabled={!others.length} onChange={(e) => (setTo(e.target.value), setChoice("replace"))}>
+              <select className="st-field" aria-label={tr("studio:deleteDialog.replaceWithWhich", { noun })} value={to} disabled={!others.length} onChange={(e) => (setTo(e.target.value), setChoice("replace"))}>
                 {others.map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.name}
                   </option>
                 ))}
               </select>
-              <span className="st-muted st-del-help">{others.length ? `Its ${what} switch to the one you pick, wires and all.` : `No other ${noun} fits (the same type and scope${ref.kind === "var" ? "" : ", the same pins"}).`}</span>
+              <span className="st-muted st-del-help">{others.length ? tr("studio:deleteDialog.itsSwitchToTheOne", { what }) : `No other ${noun} fits (the same type and scope${ref.kind === "var" ? "" : ", the same pins"}).`}</span>
             </span>
           </label>
           <label>

@@ -41,7 +41,7 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
   }, [graph, pick]);
   if (!graph) return null;
   const show = async (v: Version) => {
-    setBusy(`Reading the version from ${when(v.at)}…`);
+    setBusy(tr("studio:versionHistory.readingTheVersionFrom", { at: when(v.at) }));
     const r = await get<{ graph?: unknown; error?: string }>(`/api/tools/studio/history/${encodeURIComponent(id)}/${v.n}`).catch((e: Error) => ({ error: e.message }) as { graph?: unknown; error?: string });
     setBusy(null);
     if (!r.graph) return toast(r.error ?? "Couldn't read that version.", true);

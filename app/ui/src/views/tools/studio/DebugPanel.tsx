@@ -79,12 +79,12 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
             }}
           >
             {v?.type === "bool" ? (
-              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={`New value for ${v.name}`}>
+              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v.name })}>
                 <option value="1">yes</option>
                 <option value="0">no</option>
               </select>
             ) : en ? (
-              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={`New value for ${v?.name}`}>
+              <select className="st-field" value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v?.name })}>
                 {en.values.map((val, i) => (
                   <option key={val} value={i}>
                     {val}
@@ -92,7 +92,7 @@ function LiveValue({ x, graph, playerName }: { x: VarValue; graph: Graph | null;
                 ))}
               </select>
             ) : (
-              <input className="st-field" autoFocus type={v?.type === "number" ? "number" : "text"} maxLength={60} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={`New value for ${v?.name}`} />
+              <input className="st-field" autoFocus type={v?.type === "number" ? "number" : "text"} maxLength={60} value={draft} onChange={(e) => setDraft(e.target.value)} aria-label={tr("studio:debugPanel.newValueFor", { name: v?.name })} />
             )}
             <button type="submit" className="btn small primary" disabled={busy}>
               {busy ? (
@@ -138,7 +138,7 @@ export function DebugPanel({ onResume, onBpsOff, onRefresh, onStop, focus }: { o
     <section className="st-debug" aria-label={tr("studio:debugPanel.playtest")}>
       <div className="st-debug-bar">
         <span className={`st-dot${connected ? " on" : ""}${d.paused ? " paused" : ""}`} />
-        <strong>{d.paused ? "Paused" : connected ? `Playing${d.map ? ` on ${d.map}` : ""}` : `Waiting for the game… ${waited} s`}</strong>
+        <strong>{d.paused ? "Paused" : connected ? `Playing${d.map ? ` on ${d.map}` : ""}` : tr("studio:debugPanel.waitingForTheGameS", { waited })}</strong>
         {!connected && (
           <span className="st-muted">
             {waited < 20

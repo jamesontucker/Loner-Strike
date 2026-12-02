@@ -323,7 +323,7 @@ export function BrushFacts({ brushIds }: { brushIds: number[] }) {
   return (
     <div className="p5-facts" aria-label={tr("editor:inspectParts.whatTheBrushesAreMade")}>
       <h4>
-        {tr("editor:inspectParts.textures")} <span className="muted small-note">{list.length} on {faces} faces · click one to paint with it</span>
+        {tr("editor:inspectParts.textures")} <span className="muted small-note">{tr("editor:inspectParts.onFacesClickOneTo", { listCount: list.length, faces })}</span>
       </h4>
       <div className="p5-facts-tex" role="list">
         {list.slice(0, 24).map(([t, n]) => (

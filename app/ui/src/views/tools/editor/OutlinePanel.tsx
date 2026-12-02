@@ -446,7 +446,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       [lockedOf(r) ? "Unlock" : "Lock", () => toggleLock(r)],
       null,
       ["New folder from what's picked", () => void s.cmd({ op: "group", name: `Folder ${groups.length + 1}`, brushes: s.sel.brushes, entities: s.sel.entities })],
-      ...groups.slice(0, 12).map((g): [string, () => void] => [`Move to “${g.name}”`, () => void cmd2({ op: "move_to_group", group: g.id, brushes: s.sel.brushes, entities: s.sel.entities, groups: r.kind === "group" ? [r.g.id] : [] })]),
+      ...groups.slice(0, 12).map((g): [string, () => void] => [tr("editor:outlinePanel.moveTo", { name: g.name }), () => void cmd2({ op: "move_to_group", group: g.id, brushes: s.sel.brushes, entities: s.sel.entities, groups: r.kind === "group" ? [r.g.id] : [] })]),
       r.kind !== "group" && (r.kind === "entity" ? r.e.group != null : r.kind === "brush" && r.b.group != null) ? ["Take out of its folder", () => void cmd2({ op: "move_to_group", group: null, brushes: s.sel.brushes, entities: s.sel.entities, groups: [] })] : undefined,
       r.kind === "group" ? ["Ungroup (keep what's in it)", () => void s.cmd({ op: "ungroup", group: r.g.id })] : undefined,
     ];

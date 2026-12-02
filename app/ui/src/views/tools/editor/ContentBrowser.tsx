@@ -296,7 +296,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     if (r.error) return setSummary({ error: r.error });
     movedAsset(a.kind, a.path, r.path ?? to);
     const refs = r.references ? ` ${r.references} place${r.references === 1 ? "" : "s"} in the map updated (Undo puts it all back).` : "";
-    afterFileOp(`Moved to ${r.path}.${refs}`, r.others);
+    afterFileOp(tr("editor:contentBrowser.movedTo", { path: r.path, refs }), r.others);
   };
   const rename = async (a: AssetItem) => {
     const ext = a.path.slice(a.path.lastIndexOf("."));
@@ -308,7 +308,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   const moveTo = async (a: AssetItem) => {
     const root = a.path.split("/")[0];
     const opts = [root, ...((folders[a.kind] as string[] | undefined) ?? [])];
-    const v = await askText(`Move ${fileName(a.path)} to which folder? (${opts.join(", ")})`, { get label() { return tr("editor:contentBrowser.folder"); }, placeholder: root, max: 120 }, { ok: "Move" });
+    const v = await askText(tr("editor:contentBrowser.moveToWhichFolder", { path: fileName(a.path), opts: opts.join(", ") }), { get label() { return tr("editor:contentBrowser.folder"); }, placeholder: root, max: 120 }, { ok: "Move" });
     if (!v?.trim()) return;
     const dir = v.trim().replace(/\/+$/, "");
     await doMove(a, `${dir.toLowerCase().startsWith(`${root}/`) || dir === root ? dir : `${root}/${dir}`}/${fileName(a.path)}`);
@@ -446,8 +446,8 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
           )}
           <ul className="small-note">
             {(summary.imported ?? []).map((x) => <li key={`i${x.path}`}>Imported {x.path}{x.converted ? ` (${x.converted})` : ""}</li>)}
-            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{x.from} was taken: saved as {x.to}</li>)}
-            {(summary.taken ?? []).map((x) => <li key={`t${x.path}`}>Not imported: {x.path} is there already</li>)}
+            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{tr("editor:contentBrowser.wasTakenSavedAs", { from: x.from, to: x.to })}</li>)}
+            {(summary.taken ?? []).map((x) => <li key={`t${x.path}`}>{tr("editor:contentBrowser.notImportedIsThereAlready", { path: x.path })}</li>)}
             {(summary.refused ?? []).map((x) => <li key={`x${x.name}`} className="compile-bad">Refused {x.name}: {x.why}</li>)}
           </ul>
           {!!summary.imported?.length && <p className="small-note muted">{tr("editor:contentBrowser.theyreUnderMineAndGo")}</p>}
@@ -492,7 +492,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                         className={`p5-cb-folder${dropDir === f ? " drop-over" : ""}`}
                         style={{ paddingLeft: 10 + 10 * (f.split("/").length - 1) }}
                         aria-pressed={mineDir === f}
-                        title={`${f}: drop a file here to move it`}
+                        title={tr("editor:contentBrowser.dropAFileHereTo", { f })}
                         onClick={() => setMineDir(f)}
                         {...dropOn(f)}
                       >
@@ -525,7 +525,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 <span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.readingTheGamesFolders")}
               </p>
             ) : !list.game ? (
-              <p className="small-note muted">Set up the game on this computer to browse its {section}s.</p>
+              <p className="small-note muted">{tr("editor:contentBrowser.setUpTheGameOn", { section })}</p>
             ) : !shown.length ? (
               <p className="small-note muted">{source === "favorites" ? "No favorites yet: right-click a file, Add to favorites." : source === "recent" ? "Nothing used yet: what you place or choose shows here." : q ? "Nothing matches." : "Nothing here."}</p>
             ) : (
@@ -709,7 +709,7 @@ function Uses({ a, onClose }: { a: AssetItem; onClose: () => void }) {
   const ents = usesOf(a);
   const s = useEditor.getState();
   return (
-    <div className="p5-cb-uses" role="dialog" aria-label={`Uses of ${a.name}`}>
+    <div className="p5-cb-uses" role="dialog" aria-label={tr("editor:contentBrowser.usesOf", { name: a.name })}>
       <div className="row">
         <strong>
           {ents.length ? `${ents.length} entit${ents.length === 1 ? "y uses" : "ies use"}` : "Nothing in the map uses"} {a.name}

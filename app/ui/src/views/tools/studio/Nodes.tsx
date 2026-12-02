@@ -186,7 +186,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
     return m;
   }, [watched]);
   if (!n || !graph) return null;
-  if (!def || !shape) return <div className="st-node st-node-unknown">Unknown node: {n.type}</div>;
+  if (!def || !shape) return <div className="st-node st-node-unknown">{tr("studio:nodes.unknownNode", { type: n.type })}</div>;
   const errors = mine.filter((p) => p.level === "error");
   const wiredIn = (pin: string) => shape.wired.has(`i:${pin}`);
   const wiredOut = (pin: string) => shape.wired.has(`o:${pin}`);
@@ -311,7 +311,7 @@ function AddPin({ id }: { id: string }) {
   if (!count) return null;
   return (
     <div className="st-node-addpin nodrag" data-testid="studio-addpin">
-      <button type="button" className="st-addpin" onClick={run(addPin)} disabled={count.n >= count.max} title={`Add a pin (up to ${count.max})`}>
+      <button type="button" className="st-addpin" onClick={run(addPin)} disabled={count.n >= count.max} title={tr("studio:nodes.addAPinUpTo", { max: count.max })}>
         {tr("studio:nodes.addPin")}
       </button>
       <button type="button" className="st-addpin st-addpin-x" onClick={run(removePin)} disabled={count.n <= count.min} title={tr("studio:nodes.removeTheLastPinOnly")} aria-label={tr("studio:nodes.removeLastPin")}>

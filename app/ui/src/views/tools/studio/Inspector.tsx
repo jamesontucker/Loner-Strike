@@ -122,7 +122,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     return (
       <span className="st-pick-new">
         {select}
-        <button type="button" className="btn small" onClick={make} title={`Make a new one and use it here (also: + next to ${{ struct: "Structs", enum: "Enums", table: "Data tables", function: "Functions" }[what]} in the My mode panel on the left)`}>
+        <button type="button" className="btn small" onClick={make} title={tr("studio:inspector.makeANewOneAnd")}>
           {label}
         </button>
       </span>
@@ -292,7 +292,7 @@ function VariableDetails({ id }: { id: string }) {
   const used = graph.nodes.filter((n) => n.params.var === id).length;
   return (
     <aside className="st-side" aria-label={tr("studio:inspector.details")}>
-      <p className="st-side-kicker">Details · {owner ? `Local variable of ${owner.name}` : "Variable"}</p>
+      <p className="st-side-kicker">Details · {owner ? tr("studio:inspector.localVariableOf", { name: owner.name }) : "Variable"}</p>
       <div className="st-side-fields">
         <label className="st-side-field">
           <span>{tr("studio:inspector.name")}</span>
@@ -416,7 +416,7 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
               </button>
             </>
           ) : (
-            <span className="st-muted">From your library{library.some((x) => x.id === from.lib) ? `, version ${from.version} (up to date)` : " (no longer there)"}.</span>
+            <span className="st-muted">From your library{library.some((x) => x.id === from.lib) ? tr("studio:inspector.versionUpToDate", { version: from.version }) : " (no longer there)"}.</span>
           )}
         </div>
       )}
@@ -506,9 +506,9 @@ function MarkerKeyRow({ k, onChange, onRemove }: { k: GMarkerKey; onChange: (k: 
           <option value="bool">Yes/no</option>
           <option value="choice">{tr("studio:inspector.choice")}</option>
         </select>
-        <button type="button" className="btn small" aria-label={`Remove the key ${k.name}`} onClick={onRemove}>×</button>
+        <button type="button" className="btn small" aria-label={tr("studio:inspector.removeTheKey", { name: k.name })} onClick={onRemove}>×</button>
       </div>
-      {RESERVED.includes(k.name) && <p className="st-side-help bad">Maps use “{k.name}” themselves: pick another name.</p>}
+      {RESERVED.includes(k.name) && <p className="st-side-help bad">{tr("studio:inspector.mapsUseThemselvesPickAnother", { name: k.name })}</p>}
       <label className="st-side-field">
         <span>{tr("studio:inspector.default")}</span>
         {k.type === "number" ? (
@@ -648,7 +648,7 @@ function MarkerDetails({ id }: { id: string }) {
       </p>
       <p className="st-side-help">
         <button type="button" className="btn small" onClick={async () => {
-          if (!(await ask(`Remove the map marker “${m.label}”? Nodes using it show a problem until changed.`, { ok: "Remove", danger: true }))) return;
+          if (!(await ask(tr("studio:inspector.removeTheMapMarkerNodes", { label: m.label }), { ok: "Remove", danger: true }))) return;
           edit((g) => removeMarker(g, id));
           selectPart(null);
         }}>
@@ -918,7 +918,7 @@ function CustomEventDetails({ id }: { id: string }) {
         {tr("studio:inspector.name")}
         <TextField value={c.name} max={26} allowed={LABEL_CHARS} fresh={id} onChange={(name) => edit((g) => updateCustomEvent(g, id, { name }))} />
       </label>
-      <p className="st-side-help">Add a Custom Event node for it on any event graph (what runs), and Call {c.name} or Set Timer by {c.name} where it should run. Find them in the node search.</p>
+      <p className="st-side-help">{tr("studio:inspector.addACustomEventNode", { name: c.name })}</p>
       <h4 className="st-side-sub">{tr("studio:inspector.inputs")}</h4>
       <Members graph={graph} list={c.inputs} prefix="i" max={8} noun="Input" onChange={(inputs) => edit((g) => updateCustomEvent(g, id, { inputs }))} />
       <label className="st-check-auto">
