@@ -375,3 +375,42 @@ Mausrad hoch/runter, Ziffernblock.
 | game setting / mode setting | Spieleinstellung / Modus-Einstellung | |
 | scope: the whole mode / each player / each team | Gilt für: den ganzen Modus / jeden Spieler / jedes Team | |
 | map maker | Mapper | |
+
+## Community, Creature Studio, Spray maker, Bot people (community, creatures, spray, people)
+
+| English | German | Note |
+|---|---|---|
+| creation (shared thing) | Kreation, pl. Kreationen | |
+| publish / unlist / list again | Veröffentlichen / Nicht mehr listen / Wieder listen | |
+| package | Paket | |
+| entry (listing) | Eintrag | |
+| badge | Abzeichen | Läuft mit Bots / Mit Bots geprüft / Empfohlen / Mit Loner-Strike gemacht |
+| Must fix / Worth a look | Muss behoben werden / Einen Blick wert | |
+| credits / credit (verb) | Credits / nennen | |
+| permission | Erlaubnis | Ja / Erst fragen / Nur bei gleichen Rechten / Nein |
+| Browse / Installed / Publish / Yours | Stöbern / Installiert / Veröffentlichen / Deine | Community tabs |
+| Try it / Get | Ausprobieren / Holen | |
+| cover card | Titelkarte | |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors) | stay English | |
+| health (creature, HP) | Leben | „100 Leben“ |
+| type (creature type) / built in | Typ / eingebaut | |
+| wave / wave mix / lineup / wave spawner | Welle / Wellen-Mix / Aufstellung / Wellen-Spawner | |
+| tier / enraged, enrage | Stufe / Raserei | |
+| pack round | Rudel-Runde | |
+| hunt / guard / patrol / wander / stand still / keep away / flee | Jagen / Bewachen / Patrouillieren / Umherstreifen / Stillstehen / Abstand halten / Fliehen | |
+| home range | Revier | |
+| stand-in (model) / tint | Ersatz (Ersatz-Model) / Färbung | |
+| turret | Geschütz | |
+| melee / ranged | Nahkampf / Fernkampf | |
+| Half-Life creature names (Headcrab, Garg, Gonarch, Hound, Snark, Vortigaunt) | stay | template names Zombie, Runner, Brute, Spitter, Assassin stay |
+| spray design / layer / canvas / sticker / template | Design / Ebene / Zeichenfläche / Sticker / Vorlage | |
+| lettering / words (text layer) | Schrift / Text | |
+| one color / full color | Einfarbig / Vollfarbe | |
+| read-only | schreibgeschützt | |
+| YOUR TAG (template text) | DEIN TAG | |
+| kind of people / trait / value / weight | Art von Leuten / Eigenschaft / Wert / Gewicht | |
+| fixed / random (trait) | fest / zufällig | |
+| Never together / Regulars' names | Nie zusammen / Namen der Stammspieler | |
+| fresh name | frischer Name | |
+| salty / tilty / chill | salty / tiltet schnell / chillig | |
+| play styles: Rusher, Roamer, Lurker, Camper, Ninja | stay | Vorsichtig, Messer-Fan, Granatenwerfer, Spielt aufs Ziel, Exoten-Waffen |
