@@ -21,13 +21,15 @@ const NOTES = textFor("notes");
 // A "?" for settings whose name and choices don't explain them and that have no note
 const INFO = textFor("info");
 
+/** The catalog's key for a cvar: lowercase, as the script writes it (the game has PBR_Deathmatch). */
+const msKey = (cvar: string) => cvar.toLowerCase();
 /** A setting's name in the current language: modeSettings:<cvar>.name, written from the game's
  *  dictionary (GMS_<CVAR>) by scripts/i18n-game-to-app.py; else the name the game sends. */
-const settingName = (s: Pick<Setting, "cvar" | "name">) => (hasText(`modeSettings:${s.cvar}.name`) ? tr(`modeSettings:${s.cvar}.name`) : s.name);
+const settingName = (s: Pick<Setting, "cvar" | "name">) => (hasText(`modeSettings:${msKey(s.cvar)}.name`) ? tr(`modeSettings:${msKey(s.cvar)}.name`) : s.name);
 /** Its choices' labels ("|"-separated, in the order of its values) the same way, from
  *  modeSettings:<cvar>.options.<n> (GMS_<CVAR>_V); a label without one stays as the game sends it. */
 const settingLabels = (s: Setting) =>
-  options(s.values, s.labels).map(([, l], i) => (hasText(`modeSettings:${s.cvar}.options.${i}`) ? tr(`modeSettings:${s.cvar}.options.${i}`) : l)).join("|");
+  options(s.values, s.labels).map(([, l], i) => (hasText(`modeSettings:${msKey(s.cvar)}.options.${i}`) ? tr(`modeSettings:${msKey(s.cvar)}.options.${i}`) : l)).join("|");
 
 /** Settings the page shows as its own slider instead of in the list (Bots: Personality). */
 export const SLIDER_SETTINGS = ["gm_personality"];
