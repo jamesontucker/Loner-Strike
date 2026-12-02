@@ -194,3 +194,53 @@ Random (spawns) = Rastgele.
 
 Orijinal, Çaylak lobisi, Public sunucu, Karışık lobi, Net kafe (LAN party), Matchmaking,
 Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler.
+
+## Servers, sharing and moderation (added with servers/sharing/moderation)
+
+| English | Turkish | Notes |
+|---|---|---|
+| Join (server button) | Katıl; busy "Bağlanılıyor…" | |
+| Who can join (tab) | Kimler girebilir | options: Bu ağ, Adresi olan herkes, Steam'de listelenir |
+| join password | giriş şifresi | |
+| console password (RCON) | konsol şifresi | |
+| Overview / Health (tabs) | Genel bakış / Sağlık | |
+| Rotation & extras | Döngü ve ekstralar | |
+| Website, downloads & Discord | Site, indirmeler ve Discord | tab name |
+| Spectators & demos | İzleyiciler ve demolar | |
+| Shared control | Ortak kontrol | "What people changed" = Kim ne değiştirdi |
+| People who can run it | Yönetebilen kişiler | |
+| helper | yardımcı | |
+| owner | sahip; role name Sahip | |
+| invite | davet | |
+| Fast downloads | Hızlı indirme | |
+| Daily restart | Günlük yeniden başlatma | |
+| machine (VPS) | makine | "Linux server" = Linux sunucu |
+| provider (hosting) | sağlayıcı | |
+| bot brain | bot beyni | |
+| Wipe and rebuild | Sil ve yeniden kur | |
+| player slots | oyuncu slotu | |
+| tick rate | tick rate | |
+| public address | genel adres | |
+| SSH key / private key / public key | SSH anahtarı / özel anahtar / public key | passphrase kept |
+| fingerprint | parmak izi | |
+| service (systemd / web) | servis | |
+| mirror | mirror | |
+| crash | çökme | |
+| report (player) | şikâyet / şikâyet etmek | `/report` kept |
+| chat log | sohbet kaydı | |
+| mute / gag | sustur / gag | |
+| swear filter / star it out | küfür filtresi / yıldızla | |
+| ban for good | kalıcı ban | "· kalıcı" |
+| claim (a server) | sahiplenmek | official server = resmî sunucu |
+| supporter | destekçi | supporter VIP = destekçi VIP'i |
+| VIP & donations | VIP ve bağışlar | donate link = bağış linki |
+| spawn gear | spawn ekipmanı | |
+| reserved slot | ayrılmış slot | |
+| abilities | yetenekler | double jump = çift zıplama, grappling hook = kanca (hook) |
+| away (AFK) | AFK | |
+| vote kick / vote ban | oylamayla kick / oylamayla ban | |
+| timed chat messages | sohbet mesajları | prefix = önek |
+| server browser / Find servers | sunucu listesi / Sunucu bul | |
+| latency (column) | Ping | |
+| webhook | webhook | |
+| tunnel / token | tünel / token | Cloudflare UI names kept in English |

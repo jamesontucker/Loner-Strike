@@ -1,0 +1,140 @@
+{
+  "post": {
+    "couldntReachTheApp": "Uygulamaya ulaşılamadı."
+  },
+  "webStatus": {
+    "theServiceMovedToPort": "Servis {{port}} portuna taşındı. Cloudflare'de hostname'i http://localhost:{{port}} adresine yönlendir.",
+    "theServiceIsUpdated": "Servis güncellendi",
+    "theServiceIsSetUp": "Servis kuruldu. HTTPS sertifikası bir dakika sürebilir.",
+    "theServiceIsSetUp2": "Servis kuruldu",
+    "updatingTheServiceOn": "Servis güncelleniyor: {{name}}…",
+    "settingUpTheServiceOn": "Servis kuruluyor: {{name}}…",
+    "turnOffTheServiceFast": "Servis kapatılsın mı? Hızlı indirme, Discord mesajları ve yardımcılar için Ortak kontrol de çalışmayı bırakır.",
+    "turnItOff": "Kapat",
+    "theServiceIsOffYour": "Servis kapalı. Diğer değişikliklerin henüz kaydedilmedi.",
+    "theServiceIsOff": "Servis kapalı",
+    "turningOffTheServiceOn": "Servis kapatılıyor: {{name}}…",
+    "settingUp": "Kuruluyor",
+    "turningOff": "Kapatılıyor",
+    "notAnswering": "Cevap vermiyor",
+    "aSmallServiceOnThe": "Sunucuda çalışan küçük bir servis. Tek başına Discord'a kimin oynadığını yazar. Sahibi olduğun bir alan adında bir adresle ayrıca oyunculara hızlı indirme sağlar, bilgisayarın kapalıyken yardımcıların Ortak kontrol'ü kullanmasına izin verir ve web sitene sunucunun adını, haritasını ve oyuncularını bildirir.",
+    "cantReachTheAppShowing": "Uygulamaya ulaşılamıyor. En son bildirdiği gösteriliyor.",
+    "service": "Servis",
+    "itsOffFillInThe": "Kapalı. Ayarları doldur ve Kur'a bas.",
+    "runningOnTheServerIt": "Sunucuda çalışıyor. Discord mesajlarını gönderiyor. Hızlı indirme, yardımcılar için Ortak kontrol ve web siten için bir adres ekle.",
+    "game": "Oyun",
+    "thePageWorksTheGame": "Sayfa çalışıyor. Oyun sunucusu şu an ona cevap vermiyor, bu yüzden siten onu çevrimdışı gösteriyor.",
+    "statusPageAddress": "Durum sayfası adresi",
+    "visitCounterAddress": "Ziyaret sayacı adresi",
+    "fastDownloads": "Hızlı indirme",
+    "pasteTheStatusPageAddress": "Durum sayfası adresini sitenin istediği yere yapıştır.",
+    "checkedFromThisComputerEvery": "Bu bilgisayardan 15 saniyede bir kontrol ediliyor.",
+    "turnOff": "Kapat",
+    "settings": "Ayarlar",
+    "discord": "Discord",
+    "keepsAMessageInA": "Bir kanaldaki mesajı kimin oynadığıyla güncel tutar ve insanlar oynamaya gelince en fazla saatte bir mesaj atar. Adres olmadan da çalışır. {{hookHowto}}",
+    "setAPublicAddressFor": "Mesajlar nasıl katılınacağını söyleyebilsin diye önce <TabLink>Kimler girebilir</TabLink> altında sunucu için bir Genel adres belirle.",
+    "liveStatusMessage": "Canlı durum mesajı",
+    "theChannelForTheLive": "canlı mesajın kanalı",
+    "whenPeopleComeOn": "İnsanlar gelince",
+    "theChannelPeopleChatIn": "insanların sohbet ettiği kanal",
+    "address": "Adres",
+    "aNameOnADomain": "Sahibi olduğun bir alan adında, oyuncuların bağlandığından ayrı bir ad. Sadece Discord mesajlarını istiyorsan boş bırak.",
+    "neededForFastDownloadsShared": "Hızlı indirme, yardımcılar için Ortak kontrol ve web siten için gerekli. Discord için gerekmez.",
+    "howItsReached": "Nasıl ulaşılır",
+    "itsOwnHttpsCaddy": "Kendi HTTPS'i (Caddy)",
+    "cloudflareTunnel": "Cloudflare Tunnel",
+    "cloudflareCarriesTheAddressTo": "Cloudflare adresi bir tünelle sunucuya taşır, böylece hiç port açılmaz.",
+    "theServerAnswersOnIts": "Sunucu ücretsiz bir HTTPS sertifikasıyla kendisi cevap verir. TCP 80 ve 443 portlarını açar.",
+    "theAppOpensTcp80": "Uygulama makinede TCP 80 ve 443'ü açar. Sağlayıcının kendi güvenlik duvarı varsa (örneğin Hetzner'in Cloud Firewall'ı) orada da TCP 80 ve 443'e izin ver. Ad sunucuyu gösterince Caddy sertifikayı kendisi alır.",
+    "usingTheCloudflareTunnelAlready": "Bu makinede zaten olan Cloudflare Tunnel kullanılıyor.",
+    "inCloudflareTheTunnelsPublic": "Cloudflare'de tünelin public hostname'i {{domain}} şu adrese yönlenmeli:",
+    "theresACloudflareTunnelOn": "Bu makinede bir Cloudflare Tunnel var ama çalışmıyor. SSH üzerinden sudo systemctl start cloudflared ile yeniden başlat ya da yeni bir tane oluşturmak için aşağıya bir token yapıştır.",
+    "inCloudflareOpenZeroTrust": "Cloudflare'de Zero Trust'ı, sonra Networks'ü, sonra Tunnels'ı aç ve Cloudflared türünde bir tünel oluştur.",
+    "addAPublicHostnameWith": "Bir public hostname ekle: {{domain}}, servis olarak",
+    "onTheInstallConnectorPage": "Install connector sayfasında token'ı (cloudflared service install'dan sonraki uzun metin) kopyala ve buraya yapıştır.",
+    "tunnelToken": "Tünel token'ı",
+    "keptOnThisComputerAnd": "Bu bilgisayarda ve sunucuda saklanır, sadece onların yöneticileri okuyabilir. Kaydedildikten sonra tekrar gösterilmez.",
+    "saved": "Kaydedildi",
+    "pasteTheToken": "Token'ı yapıştır",
+    "playersGetMissingMapsSounds": "Oyuncular eksik harita, ses ve modelleri oyundan yavaşça değil, buradan saniyeler içinde alır. Sunucunun indirme adresini senin için ayarlar",
+    "playersGetMissingMapsSounds2": "Oyuncular eksik harita, ses ve modelleri oyundan yavaşça değil, saniyeler içinde alır. Önce yukarıya bir adres gir",
+    "sitesThatMayShowIt": "Gösterebilecek siteler (isteğe bağlı)",
+    "yourSitesAddressBrowsersOnly": "Sitenin adresi. Tarayıcılar sunucunun canlı durumunu sadece bu sitelerin okumasına izin verir. Her satıra bir tane.",
+    "enterAnAddressAboveFirst": "Önce yukarıya bir adres gir",
+    "sitesThatMayShowIt2": "Gösterebilecek siteler",
+    "onlyForShowingTheServers": "Sadece sunucunun adını, haritasını ve oyuncularını kendi sitende göstermek için. Siten yoksa boş bırak.",
+    "visitCounterCountsEachVisit": "Ziyaret sayacı<span>Sitene yapılan her ziyareti sayar. Adres tutmaz, çerez kullanmaz. Yukarıda bir site gerekir</span>",
+    "visitCounter": "Ziyaret sayacı",
+    "savedTokensAndLinksShow": "Kaydedilmiş token ve linkler Loner-Strike'ın çalıştığı bilgisayarda görünür. Buradan onları değiştirebilirsin.",
+    "saveAndUpdate": "Kaydet ve güncelle",
+    "install": "Kur",
+    "updatingTheService": "Servis güncelleniyor…",
+    "settingUpTheService": "Servis kuruluyor…",
+    "unsavedChanges": "Kaydedilmemiş değişiklikler",
+    "settingUpInstalls": "İlk seferde kurulum {{name}} yüklenirken bir iki dakika sürebilir.",
+    "playingOn": "{{name}}, {{map}} haritasında {{players}}/{{max_players}} oyuncu",
+    "playingOnBots": "{{name}}, {{map}} haritasında {{players}}/{{max_players}} oyuncu ({{bots}} bot)",
+    "yourAddress": "adresin",
+    "running": "Çalışıyor",
+    "off": "Kapalı",
+    "turningOffBusy": "Kapatılıyor…",
+    "settingUpInstallsService": "İlk seferde kurulum servis yüklenirken bir iki dakika sürebilir.",
+    "dnsRecordAt": "{{domain}} için bir DNS kaydı ekle: A türü, {{ip}} adresini gösteren. Cloudflare'de gri bulutu (DNS only) ya da SSL/TLS modu Full olan turuncu bulutu kullan.",
+    "dnsRecordAtServer": "{{domain}} için bir DNS kaydı ekle: A türü, sunucunun IP adresini gösteren. Cloudflare'de gri bulutu (DNS only) ya da SSL/TLS modu Full olan turuncu bulutu kullan.",
+    "pasteStatusAndCounter": "Durum sayfası adresini sitenin istediği yere yapıştır. Sayaç adresi de ziyaret sayacı istenen yere gider."
+  },
+  "hookField": {
+    "removedWhenYouSave": "Kaydedince kaldırılır",
+    "saved": "Kaydedildi",
+    "webhookUrlFor": "{{what}} için webhook URL'si",
+    "keep": "Tut",
+    "remove": "Kaldır"
+  },
+  "secretInput": {
+    "hide": "Gizle",
+    "show": "Göster"
+  },
+  "portNote": {
+    "portIsAlreadyUsedOn": "{{usualPort}} portu bu makinede zaten kullanılıyor, bu yüzden bu sunucu {{port}} portunu kullanıyor. Cloudflare'de şunu kullan:",
+    "inCloudflare": "."
+  },
+  "pagesPreviews": {
+    "addCloudflarePagesPreviews": "Cloudflare Pages önizlemelerini ekle",
+    "pagesProjectName": "Pages proje adı",
+    "add": "Ekle",
+    "cancel": "İptal"
+  },
+  "health": {
+    "sharedControl": "Ortak kontrol",
+    "fastDownloads": "Hızlı indirme",
+    "discordLiveMessage": "Discord canlı mesajı",
+    "discordPosts": "Discord gönderileri",
+    "checkingTheRestFromOutside": "Geri kalanı dışarıdan kontrol ediliyor…",
+    "working": "Çalışıyor",
+    "notWorking": "Çalışmıyor: {{why}}",
+    "checkAgain": "Tekrar kontrol et",
+    "checking": "Kontrol ediliyor…"
+  },
+  "copyRow": {
+    "copied": "Kopyalandı",
+    "couldntCopySelectTheText": "Kopyalanamadı. Bunun yerine metni seç.",
+    "copy": "Kopyala"
+  },
+  "hookHelp": {
+    "keptOnThisComputerAnd": "Bu bilgisayarda ve sunucuda saklanır, sadece onların yöneticileri okuyabilir. Kaydedildikten sonra tekrar gösterilmez."
+  },
+  "title": {
+    "websiteDownloadsDiscord": "Site, indirmeler ve Discord"
+  },
+  "secretShow": {
+    "token": "Tünel token'ını göster",
+    "live": "Canlı durum mesajı linkini göster",
+    "busy": "\"İnsanlar gelince\" linkini göster"
+  },
+  "secretHide": {
+    "token": "Tünel token'ını gizle",
+    "live": "Canlı durum mesajı linkini gizle",
+    "busy": "\"İnsanlar gelince\" linkini gizle"
+  }
+}
