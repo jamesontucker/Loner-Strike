@@ -67,6 +67,7 @@ installWindowsGuards();
  *  switches too (components with useT() already do; React.memo'd parts need useT). */
 function LanguageRoot() {
   useLang((s) => s.lang);
+  useLang((s) => s.rev);
   return <App />;
 }
 

@@ -1,6 +1,7 @@
 // The side panel: the selected node's settings and help (or the mode's name and the problem
 // list when nothing is selected).
 
+import { categoryLabel } from "./nodeLang";
 import type { ReactNode } from "react";
 import { ColorField } from "./ColorField";
 import { addTable } from "./tables";
@@ -760,7 +761,7 @@ export function Inspector() {
     const run = runs[node.id];
     return (
       <aside className="st-side" aria-label={tr("studio:inspector.details")}>
-        <p className="st-side-kicker">Details · {def.category}</p>
+        <p className="st-side-kicker">Details · {categoryLabel(def.category)}</p>
         <h3 className="st-side-title">{nodeTitle(graph, node)}</h3>
         <p className="st-side-help">{def.help}</p>
         {def.needs && <p className="st-side-help st-needs">{def.needs === "components" ? tr("studio:inspector.needsTheGameModeComponents") : tr("studio:inspector.needsLonerStrikesBotBrain")}</p>}

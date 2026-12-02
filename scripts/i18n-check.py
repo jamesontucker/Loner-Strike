@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check the translations against the US English source (docs/TRANSLATING.md).
 
-App: app/ui/src/locales/<lang>/<namespace>.json against locales/en.
+App: app/ui/src/locales/<lang>/<namespace>.json against locales/en, and the Game Mode
+Studio's nodes, locales/<lang>/studio/nodes.json, against locales/en/studio/nodes.json.
 In game: plugins/game/addons/amxmodx/data/lang/loner_<code>.txt against loner_en.txt.
 
 For each language: how much is translated, keys English doesn't have (stale), and texts
@@ -102,6 +103,20 @@ def main(argv):
             compare(lang, en, app_catalog(lang), APP_MARKS, problems)
         except ValueError as e:
             problems.append(f"{lang}: {e}")
+    # the Game Mode Studio's nodes: locales/<lang>/studio/nodes.json against the English
+    # template scripts/i18n-studio-nodes.py writes
+    nodes_en = os.path.join(APP, "en", "studio", "nodes.json")
+    if os.path.exists(nodes_en):
+        print("Studio nodes (locales/<lang>/studio/nodes.json):")
+        en_nodes = flat(json.load(open(nodes_en, encoding="utf-8")))
+        for lang in sorted(os.listdir(APP)):
+            path = os.path.join(APP, lang, "studio", "nodes.json")
+            if lang == "en" or not os.path.exists(path) or (only and lang not in only):
+                continue
+            try:
+                compare(lang, en_nodes, flat(json.load(open(path, encoding="utf-8"))), APP_MARKS, problems)
+            except ValueError as e:
+                problems.append(f"{lang} studio/nodes.json: {e}")
     if os.path.isdir(GAME):
         print("In game (data/lang):")
         en_path = os.path.join(GAME, "loner_en.txt")

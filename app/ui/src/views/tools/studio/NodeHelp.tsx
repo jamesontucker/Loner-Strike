@@ -2,6 +2,7 @@
 // node). Everything in it comes from nodehelp.json, which node_help.py makes from the node
 // registry each time the registry is made, so it can't fall out of step with the nodes.
 
+import { categoryLabel, englishOf, localizeHelp } from "./nodeLang";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, NODE_DEFS, nodeDef, typeColor, PIN_TYPES } from "./registry";
 import type { Snippet } from "./graphOps";
@@ -37,7 +38,7 @@ export type HelpEntry = {
 let cache: Promise<Record<string, HelpEntry>> | null = null;
 /** The help text, loaded the first time it's asked for (it's big, and most visits never open it). */
 export function loadHelp(): Promise<Record<string, HelpEntry>> {
-  cache ??= import("./nodehelp.json?raw").then((m) => (JSON.parse(m.default) as { help: Record<string, HelpEntry> }).help);
+  cache ??= import("./nodehelp.json?raw").then((m) => localizeHelp((JSON.parse(m.default) as { help: Record<string, HelpEntry> }).help));
   return cache;
 }
 
@@ -61,7 +62,7 @@ export function searchHelp(help: Record<string, HelpEntry>, query: string): stri
     const d = nodeDef(t);
     const title = h.title.toLowerCase();
     const titleWords = title.split(/\s+/);
-    const body = `${h.category} ${h.what} ${h.more ?? ""} ${d?.keywords ?? ""} ${d?.cvar ?? ""} ${h.pins.map((p) => p.help).join(" ")} ${[...(d?.inputs ?? []), ...(d?.outputs ?? [])].map((p) => p.label).join(" ")} ${t}`.toLowerCase();
+    const body = `${englishOf(h, "title") ?? ""} ${englishOf(h, "what") ?? ""} ${h.category} ${h.what} ${h.more ?? ""} ${d?.keywords ?? ""} ${d?.cvar ?? ""} ${h.pins.map((p) => p.help).join(" ")} ${[...(d?.inputs ?? []), ...(d?.outputs ?? [])].map((p) => p.label).join(" ")} ${t}`.toLowerCase();
     let score = 0;
     let matched = 0;
     for (const w of words) {
@@ -168,7 +169,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
       ) : h ? (
         <article className="st-help-body" data-testid="studio-help-entry">
           <h3>{h.title}</h3>
-          <p className="st-muted">{h.category}</p>
+          <p className="st-muted">{categoryLabel(h.category)}</p>
           <p>{h.what}</p>
           {h.more && <p>{h.more}</p>}
           {h.needs && <p className="st-help-note">{h.needs}</p>}
@@ -289,14 +290,14 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
             {found.length === 0 && <div className="st-palette-none">{tr("studio:nodeHelp.noNodeMatches")}</div>}
             {(byCat ?? [["", found] as [string, string[]]]).map(([c, ts]) => (
               <div key={c || "found"}>
-                {c && <div className="st-palette-cat">{c}</div>}
+                {c && <div className="st-palette-cat">{categoryLabel(c)}</div>}
                 {ts.map((t) => {
                   const k = found.indexOf(t);
                   return (
                     <button key={t} type="button" role="option" aria-selected={k === hi} className={`st-palette-item${k === hi ? " cur" : ""}`} onMouseEnter={() => setHi(k)} onClick={() => setCur(t)}>
                       <span className="st-palette-title">
                         {help[t].title}
-                        {!byCat && <span className="st-muted"> · {help[t].category}</span>}
+                        {!byCat && <span className="st-muted"> · {categoryLabel(help[t].category)}</span>}
                       </span>
                       <span className="st-palette-help">{help[t].what}</span>
                     </button>

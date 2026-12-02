@@ -2,13 +2,15 @@
 // only lists nodes that wire can attach to). Besides the registry's nodes it lists the mode's own
 // Functions, Macros, structs and enums (Call X, Make X, Switch on X), and only what fits the tab.
 
+import { categoryLabel } from "./nodeLang";
+import { useLang } from "../../../i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, compatible, defaultParams, matchRank, nodeDef, searchNodes, type NodeDef, type PinType } from "./registry";
 import { pinsOf, typeLabel } from "./pins";
 import type { Graph } from "./schema";
 import type { LibItem } from "./library";
 import { useStudio } from "./store";
-import { hasText, tr } from "../../../i18n";
+import { tr } from "../../../i18n";
 
 export type PaletteAt = {
   /** screen position, relative to the canvas box */
@@ -110,9 +112,6 @@ function saveList(key: string, v: string[]) {
 export const itemKey = (it: PaletteItem) => (it.lib ? `lib:${it.lib.id}` : `${it.def.type}:${JSON.stringify(it.params ?? {})}`);
 
 /** A big category splits into sub-folders: Events, Values (no flow), Actions. */
-/** a category or sub-folder's name in the current language (the ids stay English: registry data) */
-const catLabel = (c: string) => (hasText(`studio:palette.category.${CAT_KEY[c]}`) ? tr(`studio:palette.category.${CAT_KEY[c]}`) : c);
-const CAT_KEY: Record<string, string> = {"Events": "events", "Conditions": "conditions", "Numbers": "numbers", "Text": "text", "Files": "files", "Variables": "variables", "Flow": "flow", "Functions": "functions", "Macros": "macros", "Arrays": "arrays", "Maps": "maps", "Structs": "structs", "Enums": "enums", "Vectors": "vectors", "Colors": "colors", "Spatial": "spatial", "Timers": "timers", "Round clock": "roundClock", "Players": "players", "Input": "input", "Cooldowns": "cooldowns", "Weapons": "weapons", "Damage": "damage", "Squads": "squads", "Buying": "buying", "Saved": "saved", "Messages": "messages", "Game": "game", "Scoring": "scoring", "Bots": "bots", "Components": "components", "Map markers": "mapMarkers", "Waves": "waves", "Upgrades": "upgrades", "World": "world", "Entities": "entities", "Effects": "effects", "Advanced": "advanced", "Downed": "downed", "Shop": "shop", "NPCs": "npcs", "Battle Royale": "battleRoyale", "Creatures": "creatures", "Data tables": "dataTables", "Projectiles": "projectiles", "HUD & View": "hudView", "Collision": "collision", "Timelines": "timelines", "Custom events": "customEvents", "Starter library": "starterLibrary", "My library": "myLibrary", "Values": "values", "Actions": "actions"};
 
 function subOf(it: PaletteItem, big: boolean): string {
   if (!big) return "";
@@ -150,6 +149,8 @@ export function Palette({
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const wire = context ? at.wire : undefined;
   const library = useStudio((s) => s.library);
+  // (the titles are copied into the list: a language change makes it again)
+  const lang = useLang((s) => `${s.lang}:${s.rev}`);
   const list = useMemo(() => {
     const words = q.trim().toLowerCase();
     const reg: PaletteItem[] = searchNodes(q, wire && { type: wire.type, dir: wire.dir })
@@ -179,7 +180,7 @@ export function Palette({
       .map((it, k) => ({ it, k, r: rank(it) }))
       .sort((a, b) => a.r - b.r || catRank(a.it.category) - catRank(b.it.category) || a.k - b.k)
       .map((x) => x.it);
-  }, [q, wire, at.only, graph, tab, library]);
+  }, [q, wire, at.only, graph, tab, library, lang]);
   const searching = q.trim() !== "";
   // folders: open while searching (those with matches), when the list is short, or when opened
   const rows = useMemo(() => {
@@ -206,7 +207,7 @@ export function Palette({
       const items = list.filter((it) => it.category === c);
       const id = `cat:${c}`;
       const open = isOpen(id, openAll);
-      out.push({ kind: "folder", id, label: catLabel(c), depth: 0, open, count: items.length });
+      out.push({ kind: "folder", id, label: categoryLabel(c), depth: 0, open, count: items.length });
       if (!open) continue;
       const big = items.length > 24;
       const subs: string[] = [];
@@ -219,7 +220,7 @@ export function Palette({
         }
         const sid = `${id}/${sub}`;
         const sopen = isOpen(sid, openAll);
-        out.push({ kind: "folder", id: sid, label: catLabel(sub), depth: 1, open: sopen, count: inSub.length });
+        out.push({ kind: "folder", id: sid, label: categoryLabel(sub), depth: 1, open: sopen, count: inSub.length });
         if (sopen) for (const it of inSub) out.push({ kind: "item", it, depth: 2, i: i++, folder: sid });
       }
     }

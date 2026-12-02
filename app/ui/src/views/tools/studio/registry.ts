@@ -2,6 +2,7 @@
 // the same file): every node's pins, settings, help and category.
 
 import raw from "./nodes.json?raw";
+import { englishOf, initNodeLanguage } from "./nodeLang";
 
 /** exec, player, entity, team, number, bool, text, vector, timer, enum:<id>, struct:<id>,
  *  array<T>, map<K,T>, any, var (the node's variable's type) and, in the registry, $T $K $E $S $F
@@ -55,6 +56,8 @@ export const PIN_TYPES = data.pinTypes;
 export const pinMeta = (t: string) => (PIN_TYPES as Record<string, { label: string; color: string; mark?: string; badge?: string } | undefined>)[t];
 
 const BY_TYPE = new Map(NODE_DEFS.map((d) => [d.type, d]));
+// titles, help and labels in the app's language (nodeLang.ts); ids and categories stay as they are
+initNodeLanguage(NODE_DEFS, PIN_TYPES);
 export const nodeDef = (type: string): NodeDef | undefined => BY_TYPE.get(type);
 
 /** `array<T>` -> { kind: "array", item: "T" }; `map<K,T>` -> { kind: "map", key: "K", item: "T" }. */
@@ -136,7 +139,7 @@ export function searchNodes(query: string, wire?: { type: PinType; dir: "in" | "
       if (!pins.some((p) => fits(wire, p.type))) return false;
     }
     if (!q) return true;
-    return `${d.title} ${d.category} ${d.help} ${d.keywords ?? ""} ${d.cvar ?? ""}`.toLowerCase().includes(q);
+    return `${d.title} ${d.category} ${d.help} ${d.keywords ?? ""} ${d.cvar ?? ""} ${englishOf(d, "title") ?? ""} ${englishOf(d, "help") ?? ""}`.toLowerCase().includes(q);
   }).sort((a, b) => {
     // the best title matches first (matchRank), then by category order, then the registry's
     // order (the everyday nodes come first in each category: Give Weapon before Give Ammo)

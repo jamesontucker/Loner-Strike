@@ -118,8 +118,26 @@ export function gameLanguage(): string | undefined {
   return (LANGUAGES[pick].amxx ?? pick.split("-")[0]).toLowerCase();
 }
 
-type LangState = { lang: string; pick: string };
-export const useLang = create<LangState>(() => ({ lang: SOURCE, pick: "auto" }));
+/** rev: bumped when a part's own text (addLanguageLoader) arrives after the language was set */
+type LangState = { lang: string; pick: string; rev: number };
+export const useLang = create<LangState>(() => ({ lang: SOURCE, pick: "auto", rev: 0 }));
+
+/** Text a part of the app keeps outside the catalogs and loads by itself (the Game Mode
+ *  Studio's nodes, in locales/<lang>/studio/). A language change waits for every loader before
+ *  it shows; a loader added later (its chunk loaded after the language was set) runs once for
+ *  the current language, and the app re-renders when it's done. */
+type Loader = (lang: string) => Promise<void> | void;
+const loaders: Loader[] = [];
+export function addLanguageLoader(f: Loader) {
+  loaders.push(f);
+  void Promise.resolve(f(useLang.getState().lang))
+    .catch(() => {})
+    .then(() => useLang.setState((s) => ({ rev: s.rev + 1 })));
+}
+const runLoaders = (lang: string) => Promise.all(loaders.map((f) => Promise.resolve(f(lang)).catch(() => {})));
+
+/** English made into a pseudo-locale's text (for text outside the catalogs). */
+export const pseudoText = (lang: string, s: string) => (lang === PSEUDO ? pseudo(s) : lang === PSEUDO_RTL ? pseudoRtl(s) : s);
 
 function applyDocument(lang: string) {
   const el = document.documentElement;
@@ -132,6 +150,7 @@ export async function initI18n() {
   const pick = savedLanguage();
   const lang = resolve(pick);
   await load(lang);
+  await runLoaders(lang);
   applyDocument(lang);
   useLang.setState({ lang, pick });
 }
@@ -146,6 +165,7 @@ export async function setLanguage(pick: string) {
   }
   const lang = resolve(pick);
   await load(lang);
+  await runLoaders(lang);
   applyDocument(lang);
   useLang.setState({ lang, pick });
 }
@@ -225,6 +245,8 @@ export type T = (key: string, vars?: Vars) => string;
 /** t() for a namespace; the component re-renders when the language changes. */
 export function useT(ns = "common"): { t: T; lang: string } {
   const lang = useLang((s) => s.lang);
+  // (a loader's text arriving re-renders too)
+  useLang((s) => s.rev);
   return { t: (key, vars) => fill(lookup(lang, split(key, ns).ns, split(key, ns).key, vars), vars), lang };
 }
 
