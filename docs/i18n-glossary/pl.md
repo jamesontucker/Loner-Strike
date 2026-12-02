@@ -240,3 +240,18 @@ Link do wsparcia · Player history Historia graczy · Admins & VIPs Admini i VIP
 Role names inside sentences: "{{name}} ma teraz rolę: {{role}}" / "Dać {{name}} rolę Admina?" (avoid
 declining a placeholder). `{{thisComputer}}` (servers:here.*) is locative: „tym komputerze”.
 Toasts with a name: "Restartowanie: {{name}}…" (same colon form as above).
+
+## Backend messages and the map editor (server namespace, settled)
+
+Couldn't <do X> ({{reason}}) Nie udało się <zrobić X> ({{reason}}) · Couldn't reach {{host}} Brak połączenia
+z {{host}} · didn't start / come up nie uruchomił się / nie wstał · hidden server ukryty serwer · claim (roles)
+przejęcie · install record rejestr instalacji · setup (the job) instalacja · catalog katalog · checksum suma
+kontrolna · CrossOver bottle butelka CrossOver · Applications (Mac folder) Aplikacje · creature stwór (stwory) ·
+remix remiks · package (community) paczka · screenshot screenshot · knowledge (map) wiedza (o mapie) · area (nav)
+obszar · place name nazwa miejsca · nav fixer naprawiacz nava · hints wskazówki · design (spray) projekt ·
+Sprite maker Kreator sprite'ów · recorder rejestrator · simulation symulacja · overview overview · node node.
+Editor: brush brush (brushe, brushy) · face ściana · entity encja · classname classname · texture tekstura ·
+WAD WAD (WAD-u) · prefab prefab · visgroup visgroupa · grid siatka · corner/vertex wierzchołek · shear pochylenie ·
+extrude wyciągnąć · hollow wydrążyć · Line {{line}}: Wiersz {{line}}: · expected oczekiwano.
+`{{what}}` nouns (caps.what.*, tools.editor.what.*) go in colon form ("Za duże: {{what}}", "{{what}}: wartość poza
+zakresem") so any noun's gender fits.
