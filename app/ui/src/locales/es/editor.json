@@ -141,6 +141,7 @@
     "changeKeys": "Cambiar teclas",
     "keySet": "Juego de teclas",
     "forgetYourOwnChanges": "Descartar tus cambios",
+    "putBackPresetKeys": "Restaurar las teclas de \"{{preset}}\"",
     "findACommandOrKey": "Buscar un comando o una tecla",
     "removeThisKey": "Quitar esta tecla",
     "backToTheKeySets": "Volver a la tecla del juego de teclas",
@@ -156,7 +157,6 @@
     "keySet2": "Juego de teclas:",
     "yourOwnChanges": ", con tus propios cambios",
     "cameraMovesLike": "Cámara · se mueve como",
-    "putBack": "Restaurar",
     "pickingHammerStyleAlsoSwitches": ". Elegir el estilo Hammer también cambia a las cuatro vistas. Se guarda en esta computadora.",
     "addKey": "Agregar tecla",
     "reset": "restablecer",
@@ -164,7 +164,8 @@
     "clash_many": "{{count}} teclas hacen dos cosas: {{keys}}. Gana el primer comando de la lista.",
     "clash_other": "{{count}} teclas hacen dos cosas: {{keys}}. Gana el primer comando de la lista.",
     "typeACommand": "Escribe un comando o el nombre de una entidad…",
-    "start": "Empezar desde"
+    "start": "Empezar desde",
+    "entityNumber": "Entidad {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Descargando el compilador de mapas",
@@ -909,7 +910,7 @@
     "removeTheKeyFromUndoable": "Quitar la clave \"{{key}}\" de {{entity}} (se puede deshacer)",
     "whatThePickedEntitySets": "Lo que la entidad seleccionada activa a lo largo de la cadena, y lo que lleva hasta ella",
     "noneBroken": " · ninguno roto",
-    "nothingHasThisName": "\": nada tiene este nombre",
+    "nothingHasThisName": "\"{{name}}\": nada tiene este nombre",
     "filter": {
       "all": "Todo",
       "broken": "Rotos",
@@ -1782,6 +1783,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Una letra por herramienta, Ctrl para ediciones",
     "hammerStyle": "Estilo Hammer",
+    "trenchbroomStyle": "Estilo TrenchBroom",
     "shiftLetterToolsCtrlT": "Herramientas con Shift+letra, Ctrl+T vincular, Ctrl+M transformar, F9 compilar, cuatro vistas",
     "letterToolsCtrlIIsolate": "Herramientas con letras, Ctrl+I aislar, Ctrl+Espacio maximizar",
     "holdRightMouseToFly": "Mantén el botón derecho para volar; W/E/R eligen herramientas."

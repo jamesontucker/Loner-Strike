@@ -140,6 +140,7 @@
     "changeKeys": "Change keys",
     "keySet": "Key set",
     "forgetYourOwnChanges": "Forget your own changes",
+    "putBackPresetKeys": "Put back {{preset}}'s keys",
     "findACommandOrKey": "Find a command or key",
     "removeThisKey": "Remove this key",
     "backToTheKeySets": "Back to the key set's key",
@@ -155,14 +156,14 @@
     "keySet2": "Key set:",
     "yourOwnChanges": ", with your own changes",
     "cameraMovesLike": "Camera · moves like",
-    "putBack": "Put back",
     "pickingHammerStyleAlsoSwitches": ". Picking Hammer-style also switches to the four views. Kept on this computer.",
     "addKey": "Add key",
     "reset": "reset",
     "clash_one": "{{count}} key does two jobs: {{keys}}. The first command in the list wins.",
     "clash_other": "{{count}} keys do two jobs: {{keys}}. The first command in the list wins.",
     "typeACommand": "Type a command or an entity's name…",
-    "start": "Start from"
+    "start": "Start from",
+    "entityNumber": "Entity {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Getting the map compiler",
@@ -878,7 +879,7 @@
     "removeTheKeyFromUndoable": "Remove the key “{{key}}” from {{entity}} (undoable)",
     "whatThePickedEntitySets": "What the picked entity sets off down the line, and what leads to it",
     "noneBroken": " · none broken",
-    "nothingHasThisName": "”: nothing has this name",
+    "nothingHasThisName": "“{{name}}”: nothing has this name",
     "filter": {
       "all": "All",
       "broken": "Broken",
@@ -1735,6 +1736,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "One letter per tool, Ctrl for edits",
     "hammerStyle": "Hammer-style",
+    "trenchbroomStyle": "TrenchBroom-style",
     "shiftLetterToolsCtrlT": "Shift+letter tools, Ctrl+T tie, Ctrl+M transform, F9 compile, four views",
     "letterToolsCtrlIIsolate": "Letter tools, Ctrl+I isolate, Ctrl+Space maximize",
     "holdRightMouseToFly": "Hold right mouse to fly — W/E/R pick tools."

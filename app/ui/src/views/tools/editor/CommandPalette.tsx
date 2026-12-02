@@ -43,7 +43,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
           return w.every((x) => text.includes(x));
         })
         .slice(0, 8)
-        .map((e): Item => ({ kind: "ent", id: e.id, label: keyOf(e.keys, "targetname") ? `${e.classname} “${keyOf(e.keys, "targetname")}”` : e.classname, note: `Entity ${e.id}` }));
+        .map((e): Item => ({ kind: "ent", id: e.id, label: keyOf(e.keys, "targetname") ? tr("editor:iOPanel.entityNamed", { classname: e.classname, name: keyOf(e.keys, "targetname") }) : e.classname, note: tr("editor:commandPalette.entityNumber", { id: e.id }) }));
       out.push(...ents);
     }
     return out;
@@ -266,7 +266,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
           ))}
         </div>
         <button type="button" className="btn small" disabled={!Object.keys(st.mine).length} onClick={() => st.reset()} title={tr("editor:commandPalette.forgetYourOwnChanges")}>
-          {tr("editor:commandPalette.putBack")}{" "}{PRESETS.find((p) => p.id === st.preset)?.label}'s keys
+          {tr("editor:commandPalette.putBackPresetKeys", { preset: PRESETS.find((p) => p.id === st.preset)?.label ?? "" })}
         </button>
       </div>
       <p className="small-note muted">{PRESETS.find((p) => p.id === st.preset)?.tip}{tr("editor:commandPalette.pickingHammerStyleAlsoSwitches")}</p>

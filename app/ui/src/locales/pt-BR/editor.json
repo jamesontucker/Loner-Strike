@@ -141,6 +141,7 @@
     "changeKeys": "Mudar teclas",
     "keySet": "Conjunto de teclas",
     "forgetYourOwnChanges": "Descartar suas mudanças",
+    "putBackPresetKeys": "Restaurar as teclas de \"{{preset}}\"",
     "findACommandOrKey": "Buscar um comando ou tecla",
     "removeThisKey": "Remover esta tecla",
     "backToTheKeySets": "Voltar à tecla do conjunto",
@@ -156,7 +157,6 @@
     "keySet2": "Conjunto de teclas:",
     "yourOwnChanges": ", com suas próprias mudanças",
     "cameraMovesLike": "Câmera · move como",
-    "putBack": "Restaurar",
     "pickingHammerStyleAlsoSwitches": ". Escolher o estilo Hammer também muda para as quatro vistas. Salvo neste computador.",
     "addKey": "Adicionar tecla",
     "reset": "redefinir",
@@ -164,7 +164,8 @@
     "clash_many": "{{count}} teclas fazem duas coisas: {{keys}}. Vale o primeiro comando da lista.",
     "clash_other": "{{count}} teclas fazem duas coisas: {{keys}}. Vale o primeiro comando da lista.",
     "typeACommand": "Digite um comando ou o nome de uma entidade…",
-    "start": "Começar de"
+    "start": "Começar de",
+    "entityNumber": "Entidade {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Baixando o compilador de mapas",
@@ -909,7 +910,7 @@
     "removeTheKeyFromUndoable": "Remover a key \"{{key}}\" de {{entity}} (dá para desfazer)",
     "whatThePickedEntitySets": "O que a entidade selecionada ativa em cadeia e o que leva até ela",
     "noneBroken": " · nenhuma quebrada",
-    "nothingHasThisName": "”: nada tem este nome",
+    "nothingHasThisName": "\"{{name}}\": nada tem este nome",
     "filter": {
       "all": "Todas",
       "broken": "Quebradas",
@@ -1782,6 +1783,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Uma letra por ferramenta, Ctrl para edições",
     "hammerStyle": "Estilo Hammer",
+    "trenchbroomStyle": "Estilo TrenchBroom",
     "shiftLetterToolsCtrlT": "Shift+letra para ferramentas, Ctrl+T vincular, Ctrl+M transformar, F9 compilar, quatro vistas",
     "letterToolsCtrlIIsolate": "Letras para ferramentas, Ctrl+I isolar, Ctrl+Espaço maximizar",
     "holdRightMouseToFly": "Segure o botão direito para voar — W/E/R escolhem ferramentas."

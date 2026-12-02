@@ -141,6 +141,7 @@
     "changeKeys": "Mainīt taustiņus",
     "keySet": "Taustiņu komplekts",
     "forgetYourOwnChanges": "Aizmirst savas izmaiņas",
+    "putBackPresetKeys": "Atjaunot sagataves „{{preset}}” taustiņus",
     "findACommandOrKey": "Meklēt komandu vai taustiņu",
     "removeThisKey": "Noņemt šo taustiņu",
     "backToTheKeySets": "Atpakaļ uz komplekta taustiņu",
@@ -156,7 +157,6 @@
     "keySet2": "Taustiņu komplekts:",
     "yourOwnChanges": ", ar tavām izmaiņām",
     "cameraMovesLike": "Kamera · kustas kā",
-    "putBack": "Atjaunot",
     "pickingHammerStyleAlsoSwitches": ". Izvēloties Hammer stilu, tiek ieslēgti arī četri skati. Saglabāts šajā datorā.",
     "addKey": "Pievienot taustiņu",
     "reset": "atiestatīt",
@@ -164,7 +164,8 @@
     "clash_one": "{{count}} taustiņš dara divus darbus: {{keys}}. Uzvar pirmā komanda sarakstā.",
     "clash_other": "{{count}} taustiņi dara divus darbus: {{keys}}. Uzvar pirmā komanda sarakstā.",
     "typeACommand": "Ieraksti komandu vai entītijas nosaukumu…",
-    "start": "Sākt no"
+    "start": "Sākt no",
+    "entityNumber": "Entītija {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Iegūst karšu kompilatoru",
@@ -909,7 +910,7 @@
     "removeTheKeyFromUndoable": "Noņemt atslēgu „{{key}}” no {{entity}} (var atsaukt)",
     "whatThePickedEntitySets": "Ko atlasītā entītija iedarbina tālāk ķēdē un kas ved uz to",
     "noneBroken": " · neviena nav bojāta",
-    "nothingHasThisName": "”: nekam nav šī nosaukuma",
+    "nothingHasThisName": "„{{name}}”: nekam nav šī nosaukuma",
     "filter": {
       "all": "Visas",
       "broken": "Bojātās",
@@ -1782,6 +1783,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Viens burts katram rīkam, Ctrl – rediģēšanai",
     "hammerStyle": "Hammer stils",
+    "trenchbroomStyle": "TrenchBroom stils",
     "shiftLetterToolsCtrlT": "Shift+burts – rīki, Ctrl+T piesaistīt, Ctrl+M transformēt, F9 kompilēt, četri skati",
     "letterToolsCtrlIIsolate": "Burti – rīki, Ctrl+I izolēt, Ctrl+Space maksimizēt",
     "holdRightMouseToFly": "Turi labo peles pogu, lai lidotu – W/E/R izvēlas rīkus."

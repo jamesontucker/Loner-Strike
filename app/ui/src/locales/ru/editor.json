@@ -142,6 +142,7 @@
     "changeKeys": "Изменить клавиши",
     "keySet": "Раскладка",
     "forgetYourOwnChanges": "Забыть свои изменения",
+    "putBackPresetKeys": "Вернуть клавиши пресета «{{preset}}»",
     "findACommandOrKey": "Найти команду или клавишу",
     "removeThisKey": "Убрать эту клавишу",
     "backToTheKeySets": "Вернуть клавишу раскладки",
@@ -157,7 +158,6 @@
     "keySet2": "Раскладка:",
     "yourOwnChanges": ", с твоими изменениями",
     "cameraMovesLike": "Камера · движется как в",
-    "putBack": "Вернуть",
     "pickingHammerStyleAlsoSwitches": ". Стиль Hammer заодно включает четыре вида. Хранится на этом компьютере.",
     "addKey": "Добавить клавишу",
     "reset": "сброс",
@@ -166,7 +166,8 @@
     "clash_many": "{{count}} клавиш делают два дела: {{keys}}. Срабатывает первая команда в списке.",
     "clash_other": "{{count}} клавиши делают два дела: {{keys}}. Срабатывает первая команда в списке.",
     "typeACommand": "Введи команду или имя энтити…",
-    "start": "Начать с"
+    "start": "Начать с",
+    "entityNumber": "Энтити {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Скачивание компилятора карт",
@@ -940,7 +941,7 @@
     "removeTheKeyFromUndoable": "Удалить ключ «{{key}}» у {{entity}} (можно отменить)",
     "whatThePickedEntitySets": "Что выделенная энтити запускает дальше по цепочке и что ведёт к ней",
     "noneBroken": " · битых нет",
-    "nothingHasThisName": "”: ни у чего нет такого имени",
+    "nothingHasThisName": "«{{name}}»: ни у чего нет такого имени",
     "filter": {
       "all": "Все",
       "broken": "Битые",
@@ -1829,6 +1830,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Одна буква на инструмент, Ctrl для правки",
     "hammerStyle": "Как в Hammer",
+    "trenchbroomStyle": "Как в TrenchBroom",
     "shiftLetterToolsCtrlT": "Инструменты Shift+буква, Ctrl+T привязка, Ctrl+M трансформация, F9 компиляция, четыре вида",
     "letterToolsCtrlIIsolate": "Инструменты буквами, Ctrl+I изоляция, Ctrl+Space развернуть",
     "holdRightMouseToFly": "Держи правую кнопку для полёта — W/E/R выбирают инструменты."

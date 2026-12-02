@@ -140,6 +140,7 @@
     "changeKeys": "Tasten ändern",
     "keySet": "Tastenset",
     "forgetYourOwnChanges": "Eigene Änderungen vergessen",
+    "putBackPresetKeys": "Tasten von „{{preset}}“ wiederherstellen",
     "findACommandOrKey": "Befehl oder Taste suchen",
     "removeThisKey": "Diese Taste entfernen",
     "backToTheKeySets": "Zurück zur Taste des Tastensets",
@@ -155,14 +156,14 @@
     "keySet2": "Tastenset:",
     "yourOwnChanges": ", mit deinen eigenen Änderungen",
     "cameraMovesLike": "Kamera · bewegt sich wie",
-    "putBack": "Zurücksetzen",
     "pickingHammerStyleAlsoSwitches": ". Hammer-Stil wechselt auch zu den vier Ansichten. Wird auf diesem Computer gespeichert.",
     "addKey": "Taste hinzufügen",
     "reset": "zurücksetzen",
     "clash_one": "{{count}} Taste hat zwei Aufgaben: {{keys}}. Der erste Befehl in der Liste gewinnt.",
     "clash_other": "{{count}} Tasten haben zwei Aufgaben: {{keys}}. Der erste Befehl in der Liste gewinnt.",
     "typeACommand": "Befehl oder Namen eines Entitys eingeben…",
-    "start": "Basis:"
+    "start": "Basis:",
+    "entityNumber": "Entity {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Lädt den Map-Compiler",
@@ -878,7 +879,7 @@
     "removeTheKeyFromUndoable": "Key „{{key}}“ von {{entity}} entfernen (rückgängig machbar)",
     "whatThePickedEntitySets": "Was das ausgewählte Entity weiter unten auslöst und was dorthin führt",
     "noneBroken": " · keine kaputt",
-    "nothingHasThisName": "”: nichts hat diesen Namen",
+    "nothingHasThisName": "„{{name}}“: nichts hat diesen Namen",
     "filter": {
       "all": "Alle",
       "broken": "Kaputt",
@@ -1735,6 +1736,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Ein Buchstabe pro Tool, Strg für Bearbeitung",
     "hammerStyle": "Hammer-Stil",
+    "trenchbroomStyle": "TrenchBroom-Stil",
     "shiftLetterToolsCtrlT": "Tools mit Umschalt+Buchstabe, Strg+T binden, Strg+M transformieren, F9 kompilieren, vier Ansichten",
     "letterToolsCtrlIIsolate": "Tools per Buchstabe, Strg+I isolieren, Strg+Leertaste maximieren",
     "holdRightMouseToFly": "Rechte Maustaste halten zum Fliegen – W/E/R wählen Tools."

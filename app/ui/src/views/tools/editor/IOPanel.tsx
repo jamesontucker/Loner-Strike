@@ -130,7 +130,7 @@ export function IOPanel() {
                         ))
                       ) : (
                         <span className="p5-io-bad" title={tr("editor:iOPanel.noEntityHasThisName")}>
-                          “{l.name}{tr("editor:iOPanel.nothingHasThisName")}
+                          {tr("editor:iOPanel.nothingHasThisName", { name: l.name })}
                         </span>
                       )}
                       {l.delay != null && l.delay > 0 && <span className="muted">{tr("editor:iOPanel.afterSeconds", { seconds: l.delay })}</span>}

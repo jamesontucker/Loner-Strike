@@ -139,6 +139,7 @@
     "changeKeys": "修改按键",
     "keySet": "按键方案",
     "forgetYourOwnChanges": "丢弃你自己的修改",
+    "putBackPresetKeys": "恢复“{{preset}}”的按键",
     "findACommandOrKey": "查找命令或按键",
     "removeThisKey": "移除这个按键",
     "backToTheKeySets": "恢复为按键方案的按键",
@@ -154,13 +155,13 @@
     "keySet2": "按键方案：",
     "yourOwnChanges": "，含你自己的修改",
     "cameraMovesLike": "镜头 · 操作方式",
-    "putBack": "恢复",
     "pickingHammerStyleAlsoSwitches": "。选择 Hammer 风格也会切换到四视图。保存在这台电脑上。",
     "addKey": "添加按键",
     "reset": "重置",
     "clash_other": "{{count}} 个按键同时绑定了两个命令：{{keys}}。列表中靠前的命令优先。",
     "typeACommand": "输入命令或实体名称…",
-    "start": "起始方案"
+    "start": "起始方案",
+    "entityNumber": "实体 {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "正在获取地图编译器",
@@ -847,7 +848,7 @@
     "removeTheKeyFromUndoable": "从 {{entity}} 移除键“{{key}}”（可撤销）",
     "whatThePickedEntitySets": "选中的实体会依次触发什么，以及什么会触发到它",
     "noneBroken": " · 没有断开",
-    "nothingHasThisName": "”：没有东西叫这个名字",
+    "nothingHasThisName": "“{{name}}”：没有东西叫这个名字",
     "filter": {
       "all": "全部",
       "broken": "断开",
@@ -1688,6 +1689,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "每个工具一个字母键，Ctrl 用于编辑",
     "hammerStyle": "Hammer 风格",
+    "trenchbroomStyle": "TrenchBroom 风格",
     "shiftLetterToolsCtrlT": "Shift+字母切换工具，Ctrl+T 绑定，Ctrl+M 变换，F9 编译，四视图",
     "letterToolsCtrlIIsolate": "字母切换工具，Ctrl+I 单独显示，Ctrl+Space 最大化",
     "holdRightMouseToFly": "按住右键飞行 —— W/E/R 切换工具。"

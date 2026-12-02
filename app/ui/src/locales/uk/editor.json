@@ -142,6 +142,7 @@
     "changeKeys": "Змінити клавіші",
     "keySet": "Набір клавіш",
     "forgetYourOwnChanges": "Забути свої зміни",
+    "putBackPresetKeys": "Повернути клавіші пресета «{{preset}}»",
     "findACommandOrKey": "Знайти команду або клавішу",
     "removeThisKey": "Вилучити цю клавішу",
     "backToTheKeySets": "Повернути клавішу набору",
@@ -157,7 +158,6 @@
     "keySet2": "Набір клавіш:",
     "yourOwnChanges": ", з твоїми змінами",
     "cameraMovesLike": "Камера · рухається як",
-    "putBack": "Повернути",
     "pickingHammerStyleAlsoSwitches": ". Стиль Hammer також перемикає на чотири види. Зберігається на цьому комп'ютері.",
     "addKey": "Додати клавішу",
     "reset": "скинути",
@@ -166,7 +166,8 @@
     "clash_many": "{{count}} клавіш мають дві дії: {{keys}}. Перемагає перша команда в списку.",
     "clash_other": "{{count}} клавіші мають дві дії: {{keys}}. Перемагає перша команда в списку.",
     "typeACommand": "Введи команду або назву ентіті…",
-    "start": "Почати з"
+    "start": "Почати з",
+    "entityNumber": "Ентіті {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Завантаження компілятора мап",
@@ -940,7 +941,7 @@
     "removeTheKeyFromUndoable": "Вилучити ключ «{{key}}» з {{entity}} (можна скасувати)",
     "whatThePickedEntitySets": "Що виділене ентіті запускає далі ланцюжком і що веде до нього",
     "noneBroken": " · обірваних немає",
-    "nothingHasThisName": "”: ніщо не має цього імені",
+    "nothingHasThisName": "«{{name}}»: ніщо не має цього імені",
     "filter": {
       "all": "Усі",
       "broken": "Обірвані",
@@ -1829,6 +1830,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Одна літера на інструмент, Ctrl для редагування",
     "hammerStyle": "Стиль Hammer",
+    "trenchbroomStyle": "Стиль TrenchBroom",
     "shiftLetterToolsCtrlT": "Shift+літера — інструменти, Ctrl+T — прив'язати, Ctrl+M — трансформація, F9 — компіляція, чотири види",
     "letterToolsCtrlIIsolate": "Літери — інструменти, Ctrl+I — ізолювати, Ctrl+Пробіл — розгорнути",
     "holdRightMouseToFly": "Тримай праву кнопку для польоту — W/E/R обирають інструменти."

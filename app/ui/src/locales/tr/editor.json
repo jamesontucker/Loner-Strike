@@ -139,6 +139,7 @@
     "changeKeys": "Tuşları değiştir",
     "keySet": "Tuş seti",
     "forgetYourOwnChanges": "Kendi değişikliklerini unut",
+    "putBackPresetKeys": "\"{{preset}}\" tuşlarını geri koy",
     "findACommandOrKey": "Komut ya da tuş bul",
     "removeThisKey": "Bu tuşu kaldır",
     "backToTheKeySets": "Tuş setindeki tuşa dön",
@@ -154,13 +155,13 @@
     "keySet2": "Tuş seti:",
     "yourOwnChanges": ", kendi değişikliklerinle",
     "cameraMovesLike": "Kamera · şuna benzer hareket eder:",
-    "putBack": "Geri koy",
     "pickingHammerStyleAlsoSwitches": ". Hammer tarzını seçmek dört görünüme de geçirir. Bu bilgisayarda saklanır.",
     "addKey": "Tuş ekle",
     "reset": "sıfırla",
     "clash_other": "{{count}} tuş iki iş yapıyor: {{keys}}. Listedeki ilk komut kazanır.",
     "typeACommand": "Bir komut ya da entity adı yaz…",
-    "start": "Şuradan başla:"
+    "start": "Şuradan başla:",
+    "entityNumber": "Entity {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Harita derleyicisi indiriliyor",
@@ -847,7 +848,7 @@
     "removeTheKeyFromUndoable": "“{{key}}” key'ini kaldır, entity: {{entity}} (geri alınabilir)",
     "whatThePickedEntitySets": "Seçili entity'nin zincir boyunca tetikledikleri ve ona götürenler",
     "noneBroken": " · kopuk yok",
-    "nothingHasThisName": "”: bu adda bir şey yok",
+    "nothingHasThisName": "\"{{name}}\": bu adda bir şey yok",
     "filter": {
       "all": "Tümü",
       "broken": "Kopuk",
@@ -1688,6 +1689,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Her araç için bir harf, düzenlemeler için Ctrl",
     "hammerStyle": "Hammer tarzı",
+    "trenchbroomStyle": "TrenchBroom tarzı",
     "shiftLetterToolsCtrlT": "Shift+harfle araç seçimi, Ctrl+T bağla, Ctrl+M dönüşüm, F9 derle, dört görünüm",
     "letterToolsCtrlIIsolate": "Harfle araç seçimi, Ctrl+I izole et, Ctrl+Space büyüt",
     "holdRightMouseToFly": "Uçmak için sağ tık basılı tut — W/E/R araç seçer."

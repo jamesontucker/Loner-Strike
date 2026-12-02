@@ -23,7 +23,7 @@ export type PresetId = "loner" | "hammer" | "trenchbroom";
 export const PRESETS: { id: PresetId; label: string; tip: string }[] = [
   { id: "loner", label: "Loner-Strike", get tip() { return tr("editor:shortcuts.oneLetterPerToolCtrl"); } },
   { id: "hammer", get label() { return tr("editor:shortcuts.hammerStyle"); }, get tip() { return tr("editor:shortcuts.shiftLetterToolsCtrlT"); } },
-  { id: "trenchbroom", label: "TrenchBroom-style", get tip() { return tr("editor:shortcuts.letterToolsCtrlIIsolate"); } },
+  { id: "trenchbroom", get label() { return tr("editor:shortcuts.trenchbroomStyle"); }, get tip() { return tr("editor:shortcuts.letterToolsCtrlIIsolate"); } },
 ];
 
 type Keys = Record<string, string[]>;

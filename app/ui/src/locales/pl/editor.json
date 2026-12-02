@@ -142,6 +142,7 @@
     "changeKeys": "Zmień klawisze",
     "keySet": "Zestaw klawiszy",
     "forgetYourOwnChanges": "Odrzuć własne zmiany",
+    "putBackPresetKeys": "Przywróć klawisze z „{{preset}}”",
     "findACommandOrKey": "Znajdź polecenie lub klawisz",
     "removeThisKey": "Usuń ten klawisz",
     "backToTheKeySets": "Wróć do klawisza z zestawu",
@@ -157,7 +158,6 @@
     "keySet2": "Zestaw klawiszy:",
     "yourOwnChanges": ", z twoimi zmianami",
     "cameraMovesLike": "Kamera · porusza się jak",
-    "putBack": "Przywróć",
     "pickingHammerStyleAlsoSwitches": ". Wybór stylu Hammera przełącza też na cztery widoki. Zapisywane na tym komputerze.",
     "addKey": "Dodaj klawisz",
     "reset": "resetuj",
@@ -166,7 +166,8 @@
     "clash_many": "{{count}} klawiszy ma dwa zadania: {{keys}}. Wygrywa pierwsze polecenie na liście.",
     "clash_other": "{{count}} klawisza ma dwa zadania: {{keys}}. Wygrywa pierwsze polecenie na liście.",
     "typeACommand": "Wpisz polecenie lub nazwę encji…",
-    "start": "Zacznij od"
+    "start": "Zacznij od",
+    "entityNumber": "Encja {{id}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Pobieranie kompilatora map",
@@ -940,7 +941,7 @@
     "removeTheKeyFromUndoable": "Usuń klucz „{{key}}” z {{entity}} (można cofnąć)",
     "whatThePickedEntitySets": "Co zaznaczona encja odpala dalej w łańcuchu i co do niej prowadzi",
     "noneBroken": " · żadne nie jest zerwane",
-    "nothingHasThisName": "”: nic nie ma tej nazwy",
+    "nothingHasThisName": "„{{name}}”: nic nie ma tej nazwy",
     "filter": {
       "all": "Wszystkie",
       "broken": "Zerwane",
@@ -1829,6 +1830,7 @@
   "shortcuts": {
     "oneLetterPerToolCtrl": "Jedna litera na narzędzie, Ctrl do edycji",
     "hammerStyle": "Styl Hammera",
+    "trenchbroomStyle": "Styl TrenchBroom",
     "shiftLetterToolsCtrlT": "Narzędzia pod Shift+litera, Ctrl+T przypnij, Ctrl+M transformuj, F9 kompiluj, cztery widoki",
     "letterToolsCtrlIIsolate": "Narzędzia pod literami, Ctrl+I izoluj, Ctrl+Spacja maksymalizuj",
     "holdRightMouseToFly": "Trzymaj prawy przycisk, aby latać — W/E/R wybierają narzędzia."
