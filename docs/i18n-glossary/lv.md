@@ -210,3 +210,51 @@ vilnis").
 | Plain (personality) | Vienkāršs |
 | Random (spawns) | Nejauši |
 | Welcome screen | Sveiciena ekrāns |
+
+## Settled while translating (servers and hosting namespaces)
+
+| English | Latvian |
+|---|---|
+| machine (VPS the server runs on) | mašīna ("uz Linux mašīnas", "mašīnā {{host}}") |
+| provider (hosting) | pakalpojumu sniedzējs |
+| Wipe and rebuild / Reinstall | Notīrīt un uzbūvēt no jauna / Pārinstalēt |
+| tick rate | tikreits |
+| bot brain | botu smadzenes |
+| console password (RCON) | konsoles parole |
+| invite (Shared control) | uzaicinājums |
+| helper / owner | palīgs / īpašnieks (role name Owner = Īpašnieks) |
+| take away access | atņemt piekļuvi |
+| Shared with you | Kopīgoti ar tevi |
+| listed / unlisted | sarakstā / nav sarakstā |
+| start options | palaišanas opcijas |
+| crash / crashes | avārija / avārijas |
+| webhook | webhook (pl. webhooki; "webhook URL") |
+| mirror (FastDL) | spogulis |
+| fast downloads | ātrās lejupielādes |
+| fingerprint (SSH) | nospiedums |
+| firewall | ugunsmūris |
+| service (systemd / web) | serviss |
+| tunnel token | tuneļa žetons |
+| Health (tab) | Stāvoklis; Security and health = Drošība un stāvoklis |
+| Spectators & demos / Welcome page | Skatītāji un demo / Sveiciena lapa |
+| Website, downloads & Discord | Vietne, lejupielādes un Discord |
+| delay (HLTV) / broadcast | aizture / translācija |
+| report (player) / handled | sūdzība / izskatīta |
+| mute / unmute; gag | apklusināt / atcelt apklusināšanu; apklusināt čatā un balsī |
+| unban | atbanot |
+| swear filter / star it out | lamu filtrs / aizstāt ar zvaigznītēm |
+| claim / unclaim (server, roles) | pieteikt / atsaukt pieteikumu |
+| supporter | atbalstītājs |
+| reserved slot | rezervētā vieta |
+| abilities: grappling hook, double jump | āķis, dubultlēciens |
+| chat tag | čata birka |
+| spawn gear / defuse kit | spawna ekipējums / atmīnēšanas komplekts |
+| away (AFK) players | neaktīvi spēlētāji |
+| daily restart | ikdienas restarts |
+| own list (rotation) | savs saraksts |
+| favorites (server browser) | izlase |
+| latency column | Pings |
+| K/D, HS, Acc. | K/D, HS, Prec. |
+
+Values that can't be declined (a list name, a mode, a player name) go after a colon or in
+parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather than into a case slot.
