@@ -389,6 +389,29 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
   "Yarıçaptaki oyuncular", Find Entities "Entity bul", Entities In Radius "Yarıçaptaki
   entity'ler", For Each Creature "Her yaratık için", Arrays > For Each "Array'ler > Her biri
   için", Select "Seç", Make Color "Renk oluştur", Color (node) "Renk".
+- **Part 2 (nodes 222-442), titles to keep apart**: Gate "Geçit" (Door is "Kapı"), Is Valid?
+  (flow branch) "Geçerliyse" vs Is Valid "Geçerli mi?", Is Downed "Yerde yatıyor mu?" vs Is
+  Knocked Down "Yerde mi?", Zone Stage (getter) "Bölgenin aşaması" vs the event "Bölge
+  aşaması", Fire / On Custom Event (plugins) "Custom Event gönder / Custom Event gelince" vs
+  Custom Event / Call Custom Event "Custom Event / Custom Event çağır", Append "Metin
+  birleştir" (array Add stays free), As Player / As Creature "Oyuncu olarak / Yaratık olarak"
+  (cast; part 3's As NPC, As Projectile... follow: "NPC olarak"), help says "Cast:" for
+  "Casting:". Other part-2 patterns: Bots: X "Botlar: X" (Evre, Etiket, Hedef, Teklif), Bot
+  Go To / Hold / Follow / Free "Botu gönder / beklet / takip ettir / serbest bırak",
+  Creature Go To / Hold / Flee To "Yaratığı gönder / beklet / kaçır", Set Kills "Frag
+  ayarla", Mute Voice / Gag Chat "Mikrofonu sustur / Yazıyı sustur (gag)", For Loop / While
+  Loop "For döngüsü / While döngüsü", Sequence "Sıra", Do Once / Do N "Bir kez / N kez",
+  Print String "Metin yazdır", Timeline "Timeline". Old Play Sound At "Konumda ses çal".
+- **Named in part 2's help, use as titles in part 3**: Play Sound at Location "Konumda 3D
+  ses çal" (part 3's Play Sound on Entity then "Entity'de ses çal").
+- **Part 2 pins**: Loop Body "Döngü gövdesi" · Completed "Tamamlandı" · First / Last "İlk"
+  / "Son" · Limit "Sınır" · Default "Varsayılan" · Cases "Durumlar" · Selection "Seçim" ·
+  Holds (array/value type setting) "İçerik türü"; "the type set in Holds" '"İçerik türü"
+  ayarında seçilen tür' · Item (array element) "Öğe" (not "Eşya") · Reset "Sıfırla" · Enter
+  "Giriş" · Personality influence "Kişilik etkisi" · Key (data table) "Key" · Row / Column
+  "Satır" / "Sütun" · Timeline pins Play / Play from Start / Stop / Reverse / Reverse from
+  End / Set New Time / Update / Finished "Oynat / Baştan oynat / Durdur / Geri oynat / Sondan
+  geri oynat / Yeni zamanı ayarla / Güncelleme / Bitti" · "any value" "herhangi bir değer".
 - **Pin types**: Flow Akış, Player Oyuncu, Entity Entity, Team Takım, Number Sayı, Yes/No
   Evet/Hayır, Text Metin, Vector Vektör, Timer Zamanlayıcı, Enum, Struct, Anything Herhangi,
   Model, Sprite, Sound Ses, Decal, Color Renk, NPC, Creature Yaratık, Projectile Mermi,

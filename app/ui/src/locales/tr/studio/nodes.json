@@ -6147,6 +6147,6060 @@
           "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
         }
       }
+    },
+    "world~alltalk": {
+      "title": "Alltalk",
+      "help": "Herkes herkesin sesini duyabilir mi? (sv_alltalk)",
+      "example": "Raunt başlayınca \"Alltalk\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Alltalk",
+          "help": "Alltalk: evet veya hayır."
+        }
+      }
+    },
+    "world~set_alltalk": {
+      "title": "Alltalk ayarla",
+      "help": "Herkes herkesin sesini duyabilir mi? (sv_alltalk)",
+      "example": "Raunt başlayınca \"Alltalk ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "v": {
+          "label": "Alltalk",
+          "help": "Alltalk: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Alltalk",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "world~time_limit": {
+      "title": "Süre sınırı",
+      "help": "Harita değişmeden önceki dakika (0: yok). (mp_timelimit)",
+      "example": "Raunt başlayınca \"Süre sınırı\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Süre sınırı",
+          "help": "Süre sınırı: sayı."
+        }
+      }
+    },
+    "world~set_time_limit": {
+      "title": "Süre sınırı ayarla",
+      "help": "Harita değişmeden önceki dakika (0: yok). (mp_timelimit)",
+      "example": "Raunt başlayınca \"Süre sınırı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "v": {
+          "label": "Süre sınırı",
+          "help": "Süre sınırı: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Süre sınırı",
+          "help": "0 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "world~win_limit": {
+      "title": "Galibiyet sınırı",
+      "help": "Harita değişmeden önce kazanılacak raunt (0: yok). (mp_winlimit)",
+      "example": "Raunt başlayınca \"Galibiyet sınırı\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Galibiyet sınırı",
+          "help": "Galibiyet sınırı: sayı."
+        }
+      }
+    },
+    "world~set_win_limit": {
+      "title": "Galibiyet sınırı ayarla",
+      "help": "Harita değişmeden önce kazanılacak raunt (0: yok). (mp_winlimit)",
+      "example": "Raunt başlayınca \"Galibiyet sınırı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "v": {
+          "label": "Galibiyet sınırı",
+          "help": "Galibiyet sınırı: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Galibiyet sınırı",
+          "help": "0 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "world~frag_limit": {
+      "title": "Frag sınırı",
+      "help": "Harita değişmeden önceki leş sayısı (0: yok). (mp_fraglimit)",
+      "example": "Raunt başlayınca \"Frag sınırı\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Frag sınırı",
+          "help": "Frag sınırı: sayı."
+        }
+      }
+    },
+    "world~set_frag_limit": {
+      "title": "Frag sınırı ayarla",
+      "help": "Harita değişmeden önceki leş sayısı (0: yok). (mp_fraglimit)",
+      "example": "Raunt başlayınca \"Frag sınırı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "v": {
+          "label": "Frag sınırı",
+          "help": "Frag sınırı: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "v": {
+          "label": "Frag sınırı",
+          "help": "0 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~armor": {
+      "title": "Oyuncunun zırhı",
+      "help": "Oyuncunun zırh puanı.",
+      "example": "Oyuncu spawn olunca \"Oyuncunun zırhı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zırh",
+          "help": "Zırh: sayı."
+        }
+      }
+    },
+    "player~has_helmet": {
+      "title": "Kaskı var mı?",
+      "help": "Oyuncunun kaskı var mı?",
+      "example": "Oyuncu spawn olunca \"Kaskı var mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kask",
+          "help": "Kask: evet veya hayır."
+        }
+      }
+    },
+    "player~weapon_held": {
+      "title": "Elindeki silah",
+      "help": "Oyuncunun elindeki silah (ak47, knife...).",
+      "example": "Oyuncu spawn olunca \"Elindeki silah\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "weapon": {
+          "label": "Silah türü",
+          "help": "Silah türü: bir silah (ak47, awp, knife...)."
+        }
+      }
+    },
+    "player~ammo": {
+      "title": "Oyuncunun mermisi",
+      "help": "Elindeki silahın şarjöründeki ve yedekteki mermiler.",
+      "example": "Oyuncu spawn olunca \"Oyuncunun mermisi\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "clip": {
+          "label": "Şarjörde",
+          "help": "Şarjörde: sayı."
+        },
+        "reserve": {
+          "label": "Yedek",
+          "help": "Yedek: sayı."
+        }
+      }
+    },
+    "player~has_weapon": {
+      "title": "Silahı var mı?",
+      "help": "Oyuncu bu silahı taşıyor mu?",
+      "example": "Oyuncu spawn olunca \"Silahı var mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var mı",
+          "help": "Var mı: evet veya hayır."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 pompalı",
+            "xm1014": "XM1014 pompalı",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE bombası",
+            "flashbang": "Flaş",
+            "smokegrenade": "Sis bombası"
+          }
+        }
+      }
+    },
+    "player~is_admin": {
+      "title": "Admin mi?",
+      "help": "Oyuncu admin mi (uygulamanın adminleri: AMX Mod X kick yetkisi)?",
+      "example": "Oyuncu spawn olunca \"Admin mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Admin",
+          "help": "Admin: evet veya hayır."
+        }
+      }
+    },
+    "player~is_vip": {
+      "title": "VIP mi?",
+      "help": "Oyuncu VIP mi (ayrılmış slot)?",
+      "example": "Oyuncu spawn olunca \"VIP mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "VIP",
+          "help": "VIP: evet veya hayır."
+        }
+      }
+    },
+    "player~ping": {
+      "title": "Ping",
+      "help": "Oyuncunun milisaniye cinsinden ping'i.",
+      "example": "Oyuncu spawn olunca \"Ping\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ping",
+          "help": "Ping: sayı."
+        }
+      }
+    },
+    "player~steam_id": {
+      "title": "Steam ID",
+      "help": "Oyuncunun Steam ID'si (STEAM_0:1:2345): her gelişinde aynıdır, oyuncuya özel bir şey saklamak için. Botların ve LAN oyuncularının yoktur (boş).",
+      "example": "Oyuncu spawn olunca \"Steam ID\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Steam ID",
+          "help": "Steam ID: metin."
+        }
+      }
+    },
+    "player~is_spectator": {
+      "title": "İzleyici mi?",
+      "help": "Oyuncu izliyor mu (bir takımda değil mi)?",
+      "example": "Oyuncu spawn olunca \"İzleyici mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İzleyici",
+          "help": "İzleyici: evet veya hayır."
+        }
+      }
+    },
+    "player~time_connected": {
+      "title": "Bağlı kaldığı süre",
+      "help": "Oyuncu katıldığından beri geçen saniye.",
+      "example": "Oyuncu spawn olunca \"Bağlı kaldığı süre\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Saniye",
+          "help": "Saniye: sayı."
+        }
+      }
+    },
+    "player~by_steam": {
+      "title": "Steam ID ile oyuncu",
+      "help": "Bu Steam ID'ye sahip bağlı oyuncu (STEAM_0:1:2345, \"Steam ID\" node'unun verdiği gibi) ya da yok; hangisi olduğunu \"Bulundu\" söyler. Büyük/küçük harf ve STEAM_0 / STEAM_1 rakamı fark etmez (her iki şekilde de aynı oyuncu). Botların ve LAN oyuncularının Steam ID'si yoktur.",
+      "example": "Raunt başlayınca \"Steam ID ile oyuncu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Steam ID: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "found": {
+          "label": "Bulundu",
+          "help": "Bulundu: evet veya hayır."
+        }
+      },
+      "params": {
+        "id": {
+          "label": "Steam ID",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~is_supporter": {
+      "title": "Destekçi mi?",
+      "help": "Oyuncuda Loner-Strike destekçi rolü var mı (Loner-Strike Discord'undan, uygulama senkronize tutar: erişim bayrağı s)? \"VIP mi?\" ile aynı şey değil (o, bu sunucuda ayrılmış slot). Botlar: hayır.",
+      "example": "Oyuncu spawn olunca \"Destekçi mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Destekçi",
+          "help": "Destekçi: evet veya hayır."
+        }
+      }
+    },
+    "player~by_name": {
+      "title": "Ad ile oyuncu",
+      "help": "Adında bu metin geçen oyuncu (yok: oyuncu yok).",
+      "example": "Raunt başlayınca \"Ad ile oyuncu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "name": {
+          "label": "Ad",
+          "help": "Ad: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Adında geçen",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~by_index": {
+      "title": "Slot ile oyuncu",
+      "help": "Bu slottaki oyuncu (1'den \"Max oyuncu\"ya kadar; boşsa yok).",
+      "example": "Raunt başlayınca \"Slot ile oyuncu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "i": {
+          "label": "Slot",
+          "help": "Slot: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      },
+      "params": {
+        "i": {
+          "label": "Slot",
+          "help": "1 ile 32 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~gravity": {
+      "title": "Oyuncunun yerçekimi",
+      "help": "Oyuncunun kendi yerçekimi (1 normal; \"Yerçekimi ayarla\" değiştirir).",
+      "example": "Oyuncu spawn olunca \"Oyuncunun yerçekimi\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Yerçekimi",
+          "help": "Yerçekimi: sayı."
+        }
+      }
+    },
+    "player~speed": {
+      "title": "Oyuncunun hızı",
+      "help": "Oyuncunun şu anki en yüksek hızı (\"Hız ayarla\" değiştirir).",
+      "example": "Oyuncu spawn olunca \"Oyuncunun hızı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hız",
+          "help": "Hız: sayı."
+        }
+      }
+    },
+    "player~model": {
+      "title": "Oyuncunun modeli",
+      "help": "Oyuncunun modeli (\"Model ayarla\" değiştirir).",
+      "example": "Oyuncu spawn olunca \"Oyuncunun modeli\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Model",
+          "help": "Model: metin."
+        }
+      }
+    },
+    "player~transform": {
+      "title": "Transform al",
+      "help": "Oyuncunun nerede olduğu, nereye baktığı (pitch, yaw), ne kadar hızlı hareket ettiği ve yerde mi, çömelmiş mi olduğu.",
+      "example": "Oyuncu spawn olunca \"Transform al\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        },
+        "angles": {
+          "label": "Dönüş",
+          "help": "Dönüş: konum veya yön (X, Y, Z)."
+        },
+        "vel": {
+          "label": "Hız vektörü",
+          "help": "Hız vektörü: konum veya yön (X, Y, Z)."
+        },
+        "ground": {
+          "label": "Yerde",
+          "help": "Yerde: evet veya hayır."
+        },
+        "duck": {
+          "label": "Çömelmiş",
+          "help": "Çömelmiş: evet veya hayır."
+        },
+        "transform": {
+          "label": "Transform",
+          "help": "Transform."
+        }
+      }
+    },
+    "player~set_transform": {
+      "title": "Transform ayarla",
+      "help": "Oyuncuyu taşır, bakışını çevirir (pitch, yaw) ve hız vektörünü tek seferde ayarlar (kablosuz kısımlar olduğu gibi kalır).",
+      "example": "Oyuncu spawn olunca \"Transform ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        },
+        "angles": {
+          "label": "Dönüş",
+          "help": "Dönüş: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "vel": {
+          "label": "Hız vektörü",
+          "help": "Hız vektörü: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "transform": {
+          "label": "Transform (ayrı pin'ler önceliklidir)",
+          "help": "Transform (ayrı pin'ler önceliklidir): transform (konum, açılar ve ölçek). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "player~set_rotation": {
+      "title": "Dönüş ayarla",
+      "help": "Oyuncunun bakışını çevirir (pitch, yaw).",
+      "example": "Oyuncu spawn olunca \"Dönüş ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "angles": {
+          "label": "Dönüş",
+          "help": "Dönüş: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "player~look_at": {
+      "title": "Şuna baktır",
+      "help": "Oyuncunun bakışını bir entity'ye veya bir konuma çevirir.",
+      "example": "Oyuncu spawn olunca \"Şuna baktır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "at": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "player~slap": {
+      "title": "Tokatla",
+      "help": "Oyuncuyu tokatlar: biraz hasar ve bir itme.",
+      "example": "Oyuncu spawn olunca \"Tokatla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "dmg": {
+          "label": "Hasar",
+          "help": "Hasar: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Hasar",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~fade": {
+      "title": "Ekranı renklendir",
+      "help": "Oyuncunun ekranını birkaç saniyeliğine bir renkle doldurur (beyaz: kör olmuş).",
+      "example": "Oyuncu spawn olunca \"Ekranı renklendir\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Renk seçimi yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Renk seçimi."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Renk",
+          "help": "Birini seç: Beyaz, Siyah, Kırmızı, Yeşil.",
+          "choices": {
+            "white": "Beyaz",
+            "black": "Siyah",
+            "red": "Kırmızı",
+            "green": "Yeşil"
+          }
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 30 arası bir sayı."
+        },
+        "alpha": {
+          "label": "Ne kadar güçlü (0-255)",
+          "help": "0 ile 255 arası bir sayı."
+        }
+      }
+    },
+    "player~shake": {
+      "title": "Ekranı salla",
+      "help": "Oyuncunun ekranını sallar.",
+      "example": "Oyuncu spawn olunca \"Ekranı salla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "amp": {
+          "label": "Ne kadar sert (1-16)",
+          "help": "1 ile 16 arası bir sayı."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 30 arası bir sayı."
+        }
+      }
+    },
+    "player~godmode": {
+      "title": "God mode",
+      "help": "Oyuncuya hiçbir şey hasar vermez (ya da normale döner).",
+      "example": "Oyuncu spawn olunca \"God mode\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Açık",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "player~noclip": {
+      "title": "Noclip",
+      "help": "Oyuncu duvarların içinden uçar (ya da normale döner).",
+      "example": "Oyuncu spawn olunca \"Noclip\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Açık",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "player~render": {
+      "title": "Görünürlük ayarla",
+      "help": "Oyuncunun nasıl çizildiği: normal, saydam (bir miktar) veya görünmez.",
+      "example": "Oyuncu spawn olunca \"Görünürlük ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Görünüm",
+          "help": "Birini seç: Normal, Saydam, Görünmez.",
+          "choices": {
+            "normal": "Normal",
+            "see": "Saydam",
+            "invisible": "Görünmez"
+          }
+        },
+        "amount": {
+          "label": "Saydamlık miktarı (0-255)",
+          "help": "0 ile 255 arası bir sayı."
+        }
+      }
+    },
+    "player~set_ammo": {
+      "title": "Mermi ayarla",
+      "help": "Elindeki silahın şarjörünü ve yedek mermisini ayarlar.",
+      "example": "Oyuncu spawn olunca \"Mermi ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "clip": {
+          "label": "Şarjör",
+          "help": "Şarjör: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "reserve": {
+          "label": "Yedek",
+          "help": "Yedek: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "clip": {
+          "label": "Şarjör",
+          "help": "0 ile 200 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "reserve": {
+          "label": "Yedek",
+          "help": "0 ile 255 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~give_ammo": {
+      "title": "Mermi ver",
+      "help": "Elindeki silah için yedek mermi ekler (eksi değer mermi alır).",
+      "example": "Oyuncu spawn olunca \"Mermi ver\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "n": {
+          "label": "Mermi",
+          "help": "Mermi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Mermi",
+          "help": "-255 ile 255 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~take_weapon": {
+      "title": "Silahı kaldır",
+      "help": "Oyuncudan tek bir silahı alır (diğerleri kalır).",
+      "more": "Tek bir silahı alır; C4 seçeneği bombayı alır (bomba bölgesi olmayan bir mod bunu \"Raunt başladı\"da yapmalı: bomba bir ayarla kapatılamaz).",
+      "example": "Oyuncu spawn olunca \"Silahı kaldır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 pompalı",
+            "xm1014": "XM1014 pompalı",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE bombası",
+            "flashbang": "Flaş",
+            "smokegrenade": "Sis bombası",
+            "c4": "C4 (bomba)"
+          }
+        }
+      }
+    },
+    "player~switch_weapon": {
+      "title": "Silaha geç",
+      "help": "Oyuncunun bu silahı eline almasını sağlar (varsa).",
+      "example": "Oyuncu spawn olunca \"Silaha geç\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Birini seç: AK-47, M4A1, AWP, Scout, FAMAS, Galil, AUG, SG 552, MP5, P90, UMP 45, MAC-10….",
+          "choices": {
+            "ak47": "AK-47",
+            "m4a1": "M4A1",
+            "awp": "AWP",
+            "scout": "Scout",
+            "famas": "FAMAS",
+            "galil": "Galil",
+            "aug": "AUG",
+            "sg552": "SG 552",
+            "mp5navy": "MP5",
+            "p90": "P90",
+            "ump45": "UMP 45",
+            "mac10": "MAC-10",
+            "tmp": "TMP",
+            "m3": "M3 pompalı",
+            "xm1014": "XM1014 pompalı",
+            "m249": "M249",
+            "deagle": "Desert Eagle",
+            "usp": "USP",
+            "glock18": "Glock",
+            "p228": "P228",
+            "fiveseven": "Five-SeveN",
+            "elite": "Dual Elites",
+            "hegrenade": "HE bombası",
+            "flashbang": "Flaş",
+            "smokegrenade": "Sis bombası",
+            "knife": "Bıçak"
+          }
+        }
+      }
+    },
+    "player~set_frags": {
+      "title": "Frag ayarla",
+      "help": "Oyuncunun skor tablosundaki leş sayısını ayarlar.",
+      "example": "Oyuncu spawn olunca \"Frag ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "n": {
+          "label": "Leş",
+          "help": "Leş: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Leş",
+          "help": "-1000 ile 10.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~set_deaths": {
+      "title": "Ölüm sayısı ayarla",
+      "help": "Oyuncunun skor tablosundaki ölüm sayısını ayarlar.",
+      "example": "Oyuncu spawn olunca \"Ölüm sayısı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "n": {
+          "label": "Ölüm",
+          "help": "Ölüm: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "Ölüm",
+          "help": "0 ile 10.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~to_spectators": {
+      "title": "İzleyiciye al",
+      "help": "Oyuncuyu oyundan çıkarıp izleyiciye alır.",
+      "more": "Oyuncuyu izleyicilere taşır. Geri dönmek için yeniden takım seçer.",
+      "example": "Oyuncu spawn olunca \"İzleyiciye al\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "player~kick": {
+      "title": "Kickle",
+      "help": "Oyuncuyu bir sebeple sunucudan kickler. Bunu bir ajan yapıyorsa önce sorar; bunu kullanan topluluk modlarında \"oyuncu kickler\" görünür. (Banlar uygulamanın adminlerinde kalır: \"Adminlere bildir\"i kullan.)",
+      "risk": "Oyuncuyu sunucudan atar. Bunu içeren bir topluluk modunda \"oyuncu kickler\" görünür, o yüzden sadece mod gerçekten gerektiriyorsa kullan.",
+      "example": "Oyuncu spawn olunca \"Kickle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "reason": {
+          "label": "Sebep",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        }
+      }
+    },
+    "player~mute": {
+      "title": "Mikrofonu sustur",
+      "help": "Oyuncunun sesi birkaç saniye duyulmaz (0: harita bitene kadar).",
+      "example": "Oyuncu spawn olunca \"Mikrofonu sustur\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "0 ile 3600 arası bir sayı."
+        }
+      }
+    },
+    "player~gag": {
+      "title": "Yazıyı sustur (gag)",
+      "help": "Oyuncunun sohbet yazıları birkaç saniye gösterilmez (0: harita bitene kadar).",
+      "example": "Oyuncu spawn olunca \"Yazıyı sustur (gag)\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "0 ile 3600 arası bir sayı."
+        }
+      }
+    },
+    "msg~team_chat": {
+      "title": "Takıma yaz",
+      "help": "Sadece bir takımın gördüğü sohbet satırı.",
+      "example": "Raunt başlayınca \"Takıma yaz\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "Değer. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "team": {
+          "label": "Takım",
+          "help": "Birini seç: Teröristler, Anti-Teröristler.",
+          "choices": {
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler"
+          }
+        },
+        "text": {
+          "label": "Metin",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        }
+      }
+    },
+    "msg~notify_admins": {
+      "title": "Adminlere bildir",
+      "help": "Sadece adminlerin gördüğü sohbet satırı (modun kendi yapamadığı şeyler için, örneğin ban).",
+      "example": "Raunt başlayınca \"Adminlere bildir\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "Değer. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Metin",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        }
+      }
+    },
+    "ent~class": {
+      "title": "Entity sınıfı",
+      "help": "Entity'nin sınıfı (func_door, ls_creature...).",
+      "example": "Raunt başlayınca \"Entity sınıfı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin."
+        }
+      }
+    },
+    "ent~name": {
+      "title": "Entity adı",
+      "help": "Entity'nin haritanın verdiği adı (targetname).",
+      "example": "Raunt başlayınca \"Entity adı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ad",
+          "help": "Ad: metin."
+        }
+      }
+    },
+    "ent~find_all": {
+      "title": "Entity bul",
+      "help": "Bir sınıftaki ya da bir ada sahip her entity, array olarak (en fazla 512). Bütün haritayı tarar: döngü içinde değil, bir değişkende tut.",
+      "cost": "Bütün haritayı tarar. Bir kez bul (raunt başında) ve listeyi tekrar tekrar bulmak yerine bir değişkende tut.",
+      "out": {
+        "out": {
+          "label": "Entity'ler",
+          "help": "Entity'ler: entity listesi (haritadaki nesneler)."
+        }
+      },
+      "params": {
+        "by": {
+          "label": "Ölçüt",
+          "help": "Birini seç: Sınıf, Ad.",
+          "choices": {
+            "class": "Sınıf",
+            "name": "Ad"
+          }
+        },
+        "name": {
+          "label": "Sınıf veya ad",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "ent~spawn_prop": {
+      "title": "Prop oluştur",
+      "help": "Bir entity'nin yerinde bir model (models/...mdl, haritayla yüklenir); katı ya da değil. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; Kaydırıldı, yerinin değiştiğini söyler. Çıkışlar: Sonra hemen devam eder; Oluştu var olunca, Başarısız vazgeçince (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer. Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Çarpışma: Yok (içinden geçilir), Kutu, sadece oyuncular ya da Kutu, oyuncular ve mermiler: modelin kendi boyunda bir kutu. Oyun sırasında iki kutu da mermileri durdurur (motorda entity için sadece oyunculara katı bir mod yok; harita editöründe \"sadece oyuncular\" görünmez bir CLIP brush'tır).",
+      "more": "Bir entity'nin yerine dünyaya bir model koyar. Model harita yüklenirken yüklenir, bu yüzden sunucuda ve oyuncularda olan bir dosya olmalı.",
+      "risk": "Her prop bir entity'dir; oyunun bir sınırı var (yaklaşık 900). Artık gerekmeyen prop'ları kaldır.",
+      "example": "Raunt başlayınca \"Prop oluştur\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "at": {
+          "label": "Entity'de",
+          "help": "Entity'de: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "pos": {
+          "label": "Konumda",
+          "help": "Konumda: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "offset": {
+          "label": "Yerel kaydırma (ileri, sağ, yukarı)",
+          "help": "Yerel kaydırma (ileri, sağ, yukarı): konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "angles": {
+          "label": "Dönüş (pitch, yaw, roll)",
+          "help": "Dönüş (pitch, yaw, roll): konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "angles_offset": {
+          "label": "Dönüş kaydırması",
+          "help": "Dönüş kaydırması: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "vel": {
+          "label": "Hız vektörü",
+          "help": "Hız vektörü: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "scale": {
+          "label": "Ölçek",
+          "help": "Ölçek: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "model": {
+          "label": "Model",
+          "help": "The model. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "out": {
+          "label": "Entity",
+          "help": "Entity."
+        },
+        "spawned": {
+          "label": "Oluştu",
+          "help": "\"Oluştu\" çıkışında çalışır."
+        },
+        "failed": {
+          "label": "Başarısız",
+          "help": "\"Başarısız\" çıkışında çalışır."
+        },
+        "ok": {
+          "label": "Başarılı",
+          "help": "Başarılı: evet veya hayır."
+        },
+        "moved": {
+          "label": "Kaydırıldı",
+          "help": "Kaydırıldı: evet veya hayır."
+        },
+        "reason": {
+          "label": "Hata nedeni",
+          "help": "Hata nedeni: oluşturmanın neden başarısız olduğu (none, blocked, out of entity slots...)."
+        }
+      },
+      "params": {
+        "model": {
+          "label": "Model",
+          "help": "Bu modun kendi parçalarından seçilir. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "solid": {
+          "label": "Katı",
+          "help": "Açık veya kapalı."
+        },
+        "blocked": {
+          "label": "Yer doluysa",
+          "help": "Birini seç: Her zaman oluştur, çarpışmayı yok say, Yakında bir yer dene, ama her zaman oluştur, Yakında bir yer dene, hâlâ doluysa oluşturma, Doluysa oluşturma, N saniyede bir, en fazla M kez tekrar dene.",
+          "choices": {
+            "force": "Her zaman oluştur, çarpışmayı yok say",
+            "nearby_always": "Yakında bir yer dene, ama her zaman oluştur",
+            "nearby": "Yakında bir yer dene, hâlâ doluysa oluşturma",
+            "exact": "Doluysa oluşturma",
+            "retry": "N saniyede bir, en fazla M kez tekrar dene"
+          }
+        },
+        "max_dist": {
+          "label": "Yakındaki yer için max mesafe",
+          "help": "16 ile 1024 arası bir sayı."
+        },
+        "retry_every": {
+          "label": "Tekrar dene (saniyede bir)",
+          "help": "0,1 ile 60 arası bir sayı."
+        },
+        "retry_tries": {
+          "label": "Deneme sayısı (0: boşalana kadar)",
+          "help": "0 ile 1000 arası bir sayı."
+        },
+        "copy_rot": {
+          "label": "Entity'nin yönüne bak",
+          "help": "Açık veya kapalı."
+        },
+        "scale": {
+          "label": "Ölçek",
+          "help": "0,05 ile 10 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "collision": {
+          "label": "Çarpışma",
+          "help": "Birini seç: Katı ayarına göre (32 birimlik kutu), Yok (içinden geçilir), Kutu, sadece oyuncular, Kutu, oyuncular ve mermiler.",
+          "choices": {
+            "solid": "Katı ayarına göre (32 birimlik kutu)",
+            "none": "Yok (içinden geçilir)",
+            "box": "Kutu, sadece oyuncular",
+            "box_bullets": "Kutu, oyuncular ve mermiler"
+          }
+        }
+      }
+    },
+    "ent~remove": {
+      "title": "Entity'yi kaldır",
+      "help": "Bir entity'yi kaldırır (asla oyuncuyu değil).",
+      "risk": "Oyunun ihtiyaç duyduğu harita entity'lerini (spawn'lar, bomba bölgeleri, satın alma bölgeleri) kaldırmak bir raundu bozabilir.",
+      "example": "Raunt başlayınca \"Entity'yi kaldır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "ent~set_position": {
+      "title": "Entity konumu ayarla",
+      "help": "Bir entity'yi taşır.",
+      "example": "Raunt başlayınca \"Entity konumu ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "ent~set_angles": {
+      "title": "Entity dönüşü ayarla",
+      "help": "Bir entity'yi döndürür (pitch, yaw, roll).",
+      "example": "Raunt başlayınca \"Entity dönüşü ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        },
+        "angles": {
+          "label": "Dönüş",
+          "help": "Dönüş: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "ent~set_visible": {
+      "title": "Entity görünürlüğü ayarla",
+      "help": "Bir entity'yi gösterir veya gizler.",
+      "example": "Raunt başlayınca \"Entity görünürlüğü ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Görünür",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "fx~explosion": {
+      "title": "Patlama",
+      "help": "Bir konumda patlama: görüntüsü ve sesi, ayrıca yarıçap içindeki oyunculara hasar (0: yok).",
+      "risk": "Hasarlıysa oyuncuları öldürebilir; bu ölümler dünyadan ölüm sayılır.",
+      "example": "Raunt başlayınca \"Patlama\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. Kablo bağlanmalı."
+        },
+        "dmg": {
+          "label": "Hasar",
+          "help": "Yakındaki oyunculara ne kadar hasar verdiği (0: sadece görüntü ve ses)."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "dmg": {
+          "label": "Hasar",
+          "help": "0 ile 500 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "radius": {
+          "label": "Yarıçap",
+          "help": "16 ile 2000 arası bir sayı."
+        }
+      }
+    },
+    "fx~beam": {
+      "title": "Işın",
+      "help": "Bir konumdan diğerine birkaç saniyelik bir ışık ışını.",
+      "example": "Raunt başlayınca \"Işın\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "a": {
+          "label": "Başlangıç",
+          "help": "Başlangıç: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+        },
+        "b": {
+          "label": "Bitiş",
+          "help": "Bitiş: konum veya yön (X, Y, Z). Kablo bağlanmalı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Renk seçimi yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Renk seçimi."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "colour": {
+          "label": "Renk",
+          "help": "Birini seç: Kırmızı, Yeşil, Mavi, Beyaz, Altın.",
+          "choices": {
+            "red": "Kırmızı",
+            "green": "Yeşil",
+            "blue": "Mavi",
+            "white": "Beyaz",
+            "gold": "Altın"
+          }
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 25 arası bir sayı."
+        }
+      }
+    },
+    "fx~sound_at": {
+      "title": "Konumda ses çal",
+      "help": "Bir konumun çevresinde duyulan bir ses (sound/...wav, haritayla yüklenir). Yerini \"Konumda ses çal (ayrıntılı)\" aldı (ses seviyesi, perde, uzaklıkla azalma); bu da hâlâ çalışır.",
+      "example": "Raunt başlayınca \"Konumda ses çal\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. Kablo bağlanmalı."
+        },
+        "sound": {
+          "label": "Ses",
+          "help": "Ses. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Ses",
+          "help": "Bu modun kendi parçalarından seçilir. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "fx~sound_to": {
+      "title": "Oyuncuya ses çal",
+      "help": "Sadece tek bir oyuncunun duyduğu bir ses (oyunun kendi seslerinden). Yerini \"2D ses çal\" aldı (ses seviyesi, perde, uzaklıkla azalma); bu da hâlâ çalışır.",
+      "example": "Oyuncu spawn olunca \"Oyuncuya ses çal\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "sound": {
+          "label": "Ses",
+          "help": "Ses. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "sound": {
+          "label": "Ses",
+          "help": "Bu modun kendi parçalarından seçilir. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "fx~lights": {
+      "title": "Işık stili ayarla",
+      "help": "Bütün haritanın ne kadar aydınlık olduğu: normal, karanlık, en karanlık, parlak veya titrek.",
+      "more": "Bütün haritanın ışığını herkes için değiştirir; tekrar Normal'e alınana ya da harita değişene kadar.",
+      "example": "Raunt başlayınca \"Işık stili ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "style": {
+          "label": "Işık",
+          "help": "Birini seç: Normal, Karanlık, En karanlık, Parlak, Titrek.",
+          "choices": {
+            "normal": "Normal",
+            "dark": "Karanlık",
+            "darkest": "En karanlık",
+            "bright": "Parlak",
+            "flicker": "Titrek"
+          }
+        }
+      }
+    },
+    "msg~status_icon": {
+      "title": "Durum ikonu",
+      "help": "Oyunun kendi HUD durum ikonlarından birini bir oyuncu ya da herkes için (Oyuncu yoksa) bir renkte gösterir, yanıp söndürür veya gizler (satın alma bölgesi arabası, C4, defuse kiti, kurtarma bölgesi...). Sadece her oyuncunun oyununda olan ikonlar (hud.txt): kendi resimlerin için \"Hedef işareti\" ya da \"HUD yazısı göster\" kullan. Ölene kadar: oyuncu ölünce ya da çıkınca gider.",
+      "example": "Raunt başlayınca \"Durum ikonu\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. İsteğe bağlı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Kırmızı, Yeşil ve Mavi ayarları yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Kırmızı, Yeşil ve Mavi ayarları."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "icon": {
+          "label": "İkon",
+          "help": "Birini seç: Satın alma bölgesi (araba), C4, Defuse kiti, Kurtarma bölgesi, Kaçış bölgesi, VIP güvenli bölgesi, Kronometre, Kurukafa, Küçük C4, Küçük VIP, Rehine, Dolar işareti….",
+          "choices": {
+            "buyzone": "Satın alma bölgesi (araba)",
+            "c4": "C4",
+            "defuser": "Defuse kiti",
+            "rescue": "Kurtarma bölgesi",
+            "escape": "Kaçış bölgesi",
+            "vipsafety": "VIP güvenli bölgesi",
+            "stopwatch": "Kronometre",
+            "smallskull": "Kurukafa",
+            "smallc4": "Küçük C4",
+            "smallvip": "Küçük VIP",
+            "hostage": "Rehine",
+            "dollar": "Dolar işareti",
+            "cross": "Artı",
+            "item_healthkit": "Sağlık çantası",
+            "item_battery": "Pil",
+            "item_longjump": "Uzun atlama",
+            "dmg_poison": "Zehir",
+            "dmg_bio": "Biyolojik tehlike",
+            "dmg_chem": "Kimyasal",
+            "dmg_drown": "Boğulma",
+            "dmg_gas": "Gaz",
+            "dmg_cold": "Soğuk",
+            "dmg_heat": "Sıcak",
+            "dmg_rad": "Radyasyon",
+            "dmg_shock": "Elektrik"
+          }
+        },
+        "show": {
+          "label": "Göster",
+          "help": "Birini seç: Açık, Yanıp sönen, Kapalı.",
+          "choices": {
+            "on": "Açık",
+            "flash": "Yanıp sönen",
+            "off": "Kapalı"
+          }
+        },
+        "r": {
+          "label": "Kırmızı",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "g": {
+          "label": "Yeşil",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "b": {
+          "label": "Mavi",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "death": {
+          "label": "Ölene kadar",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "fx~marker": {
+      "title": "Hedef işareti",
+      "help": "Bir entity'nin üstünde süzülen (Takip et'e kablolanan: oyuncu, NPC, etkileşimli nesne, bileşen; onu takip eder) ya da bir konumda duran bir sprite; herkes, bir takım ya da tek bir oyuncu için. Sprite oyununkilerden biri (sprites/arrow1.spr) ya da senin kendi sprite'ın (sprites/...spr: diğer dosyaları gibi modla birlikte gider). \"İşareti kaldır\" ile kaldır; takip ettiği şey yok olunca kendiliğinden gider.",
+      "example": "Raunt başlayınca \"Hedef işareti\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "follow": {
+          "label": "Takip et",
+          "help": "Takip et: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        },
+        "player": {
+          "label": "Oyuncu (tek bir oyuncu için)",
+          "help": "Oyuncu (tek bir oyuncu için): oyuncu. İsteğe bağlı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Kırmızı, Yeşil ve Mavi ayarları yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Kırmızı, Yeşil ve Mavi ayarları."
+        },
+        "sprite": {
+          "label": "Sprite",
+          "help": "Sprite. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "out": {
+          "label": "İşaret",
+          "help": "İşaret: bir hedef işareti (Hedef işareti tutamacı)."
+        }
+      },
+      "params": {
+        "sprite": {
+          "label": "Sprite",
+          "help": "Bu modun kendi parçalarından seçilir. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "who": {
+          "label": "Kimler görür",
+          "help": "Birini seç: Herkes, Teröristler, Anti-Teröristler, Kablolanan oyuncu.",
+          "choices": {
+            "all": "Herkes",
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler",
+            "player": "Kablolanan oyuncu"
+          }
+        },
+        "height": {
+          "label": "Üstündeki yükseklik",
+          "help": "0 ile 512 arası bir sayı."
+        },
+        "scale": {
+          "label": "Boyut",
+          "help": "0,05 ile 5 arası bir sayı."
+        },
+        "r": {
+          "label": "Kırmızı",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "g": {
+          "label": "Yeşil",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "b": {
+          "label": "Mavi",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "pulse": {
+          "label": "Nabız efekti",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "fx~marker_remove": {
+      "title": "İşareti kaldır",
+      "help": "Bir \"Hedef işareti\"ni kaldırır (kablolananı ya da kablo yoksa hepsini).",
+      "example": "Raunt başlayınca \"İşareti kaldır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "marker": {
+          "label": "İşaret",
+          "help": "İşaret: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "msg~killfeed": {
+      "title": "Kill feed satırı",
+      "help": "Sağ üstteki kill feed'e herkes için bir satır: Öldüren (ya da yok: dünya), silahın ikonu, Kurban ve headshot işareti. Sadece akış: kimse ölmez, hiçbir şey sayılmaz (\"Oyuncu öldü\" çalışmaz).",
+      "example": "Oyuncu spawn olunca \"Kill feed satırı\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "killer": {
+          "label": "Öldüren",
+          "help": "Öldüren: oyuncu. İsteğe bağlı."
+        },
+        "victim": {
+          "label": "Kurban",
+          "help": "Kurban: oyuncu. Kablo bağlanmalı."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Headshot: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah ikonu",
+          "help": "Birini seç: knife, ak47, m4a1, awp, deagle, usp, glock18, p228, fiveseven, elite, scout, g3sg1…."
+        },
+        "hs": {
+          "label": "Headshot",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "fun~burn": {
+      "title": "Ateşe ver",
+      "help": "Yaşayan bir oyuncuyu birkaç saniyeliğine ateşe verir: her saniye hasar (leşi Yakan alır), üstünde alevler. Su ya da sürenin bitmesi ateşi söndürür; \"Ateşi söndür\", ölüm ya da yeni raunt da söndürür.",
+      "example": "Oyuncu spawn olunca \"Ateşe ver\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "by": {
+          "label": "Yakan",
+          "help": "Yakan: oyuncu. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "1 ile 60 arası bir sayı."
+        },
+        "dps": {
+          "label": "Saniyede hasar",
+          "help": "0 ile 100 arası bir sayı."
+        }
+      }
+    },
+    "fun~extinguish": {
+      "title": "Ateşi söndür",
+      "help": "\"Ateşe ver\" ile yakılmış bir oyuncunun ateşini söndürür.",
+      "example": "Oyuncu spawn olunca \"Ateşi söndür\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fun~trail": {
+      "title": "İz",
+      "help": "Bir oyuncunun ya da entity'nin arkasında hareket ettikçe renkli bir iz (açık) ya da iz yok (kapalı). Yeniden doğduktan sonra ve tekrar hareket etmeye başlayınca geri gelir.",
+      "example": "Raunt başlayınca \"İz\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "ent": {
+          "label": "Hedef",
+          "help": "Hedef: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Kırmızı, Yeşil ve Mavi ayarları yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Kırmızı, Yeşil ve Mavi ayarları."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Açık",
+          "help": "Açık veya kapalı."
+        },
+        "r": {
+          "label": "Kırmızı",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "g": {
+          "label": "Yeşil",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "b": {
+          "label": "Mavi",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "width": {
+          "label": "Genişlik",
+          "help": "1 ile 50 arası bir sayı."
+        },
+        "life": {
+          "label": "Uzunluk (saniye)",
+          "help": "0,1 ile 25 arası bir sayı."
+        }
+      }
+    },
+    "fun~burst": {
+      "title": "Efekt patlaması",
+      "help": "Bir konumda ya da entity'de bir efekt patlaması: kıvılcım, duman, kan, havai fişek, içe çöküş, katran patlaması, ışınlanma parlaması, lav sıçraması ya da renkli parlama. Adet efekti tekrarlar (en fazla 10); Renk havai fişek ve parlama içindir.",
+      "example": "Raunt başlayınca \"Efekt patlaması\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "at": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        },
+        "color": {
+          "label": "Renk (ayarın önüne geçer)",
+          "help": "Kırmızı, Yeşil ve Mavi ayarları yerine kullanılacak renk: bir Renk node'u (seçicisiyle seç), \"Renk oluştur\" ya da bir Renk değişkeni bağla. Bağlı değilse: Kırmızı, Yeşil ve Mavi ayarları."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Efekt",
+          "help": "Birini seç: Kıvılcım, Duman, Kan, Havai fişek, İçe çöküş, Katran patlaması, Işınlanma parlaması, Lav sıçraması, Renkli parlama (ışık).",
+          "choices": {
+            "sparks": "Kıvılcım",
+            "smoke": "Duman",
+            "blood": "Kan",
+            "firework": "Havai fişek",
+            "implosion": "İçe çöküş",
+            "tar": "Katran patlaması",
+            "teleport": "Işınlanma parlaması",
+            "lava": "Lav sıçraması",
+            "flash": "Renkli parlama (ışık)"
+          }
+        },
+        "count": {
+          "label": "Adet",
+          "help": "1 ile 10 arası bir sayı."
+        },
+        "r": {
+          "label": "Kırmızı",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "g": {
+          "label": "Yeşil",
+          "help": "0 ile 255 arası bir sayı."
+        },
+        "b": {
+          "label": "Mavi",
+          "help": "0 ile 255 arası bir sayı."
+        }
+      }
+    },
+    "fun~swap": {
+      "title": "Yer değiştir",
+      "help": "Yaşayan iki oyuncu yerlerini, baktıkları yönü ve hızlarını değiş tokuş eder. Biri duvara sıkışacaksa olmaz (o zaman Değişti Hayır olur).",
+      "example": "Oyuncu spawn olunca \"Yer değiştir\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "a": {
+          "label": "Oyuncu A",
+          "help": "Oyuncu A: oyuncu. Kablo bağlanmalı."
+        },
+        "b": {
+          "label": "Oyuncu B",
+          "help": "Oyuncu B: oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "ok": {
+          "label": "Değişti",
+          "help": "Değişti: evet veya hayır."
+        }
+      }
+    },
+    "fun~bury": {
+      "title": "Göm",
+      "help": "Yaşayan bir oyuncuyu göğsüne kadar yere gömer; yürüyemez ama etrafa bakıp ateş edebilir. \"Gömüden çıkar\" onu çıkarır (ölüm ve yeni raunt da).",
+      "example": "Oyuncu spawn olunca \"Göm\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fun~unbury": {
+      "title": "Gömüden çıkar",
+      "help": "Gömülü bir oyuncuyu yerden çıkarıp yerin üstüne koyar (asla duvarın içine değil).",
+      "example": "Oyuncu spawn olunca \"Gömüden çıkar\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fun~camera": {
+      "title": "Kamera ayarla",
+      "help": "Oyuncunun görüşü: üçüncü şahıs (arkadan), birinci şahsa dönüş ya da ikisinden diğeri. Ölünce/doğunca birinci şahsa dön: açıksa ölüm bunu bitirir; kapalıysa ölümler ve doğuşlar boyunca üçüncü şahısta kalır. Oyundan çıkmak her zaman bitirir.",
+      "example": "Oyuncu spawn olunca \"Kamera ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "view": {
+          "label": "Görüş",
+          "help": "Birini seç: Üçüncü şahıs, Birinci şahıs, Değiştir.",
+          "choices": {
+            "third": "Üçüncü şahıs",
+            "first": "Birinci şahıs",
+            "toggle": "Değiştir"
+          }
+        },
+        "reset": {
+          "label": "Ölünce/doğunca birinci şahsa dön",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "fun~is_third": {
+      "title": "Üçüncü şahıs mı?",
+      "help": "Oyuncunun görüşü üçüncü şahıs mı (\"Kamera ayarla\")?",
+      "example": "Oyuncu spawn olunca \"Üçüncü şahıs mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Üçüncü şahıs",
+          "help": "Üçüncü şahıs: evet veya hayır."
+        }
+      }
+    },
+    "fun~view_from": {
+      "title": "Buradan izlet",
+      "help": "Sinematik bir görüş: seçilen oyuncular (kablolanan, bir takım ya da herkes; her biri kendi kamerasını alır) birkaç saniye boyunca (0: \"Görüşü geri ver\"e kadar) bir konumdan ve açıdan ya da bir entity'den (onu takip ederek, Üstündeki kaydırma kadar yukarıdan) bakar. Şuna bak: kameranın sürekli baktığı bir entity ya da konum (açıları hesaplanır, Açılar'ın yerine geçer). Şuraya kay: Kayma süresi boyunca oraya süzülür. Konuşmayı çerçevele: kablolanan oyuncu ve Şuna bak'taki bir NPC ile kamera ikisinin yanında durur, NPC'ye bakar (\"Söyle ve seçtir\" için); Konuşma bitene kadar, konuşma bitince görüşü geri verir. Ölüm, oyundan çıkma ve yeni raunt görüşü kendiliğinden geri verir. Dondur: bu sırada hareket edemez ve ateş edemezler. Haritanın kendi trigger_camera'sı da çalışır.",
+      "example": "Raunt başlayınca \"Buradan izlet\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. İsteğe bağlı."
+        },
+        "from": {
+          "label": "Entity'den",
+          "help": "Entity'den: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        },
+        "angles": {
+          "label": "Açılar",
+          "help": "Açılar: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "to": {
+          "label": "Şuraya kay",
+          "help": "Şuraya kay: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "to_angles": {
+          "label": "Kayınca açılar",
+          "help": "Kayınca açılar: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "look": {
+          "label": "Şuna bak",
+          "help": "Şuna bak: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "look_pos": {
+          "label": "Bakılacak konum",
+          "help": "Bakılacak konum: konum veya yön (X, Y, Z). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Kim",
+          "help": "Birini seç: Kablolanan oyuncu, Teröristler, Anti-Teröristler, Herkes.",
+          "choices": {
+            "player": "Kablolanan oyuncu",
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler",
+            "all": "Herkes"
+          }
+        },
+        "secs": {
+          "label": "Saniye (0: \"Görüşü geri ver\"e kadar)",
+          "help": "0 ile 120 arası bir sayı."
+        },
+        "offset": {
+          "label": "Üstündeki kaydırma (entity'den)",
+          "help": "-256 ile 512 arası bir sayı."
+        },
+        "move": {
+          "label": "Kayma süresi",
+          "help": "0,1 ile 60 arası bir sayı."
+        },
+        "freeze": {
+          "label": "İzlerken oyuncuyu dondur",
+          "help": "Açık veya kapalı."
+        },
+        "frame": {
+          "label": "Konuşmayı çerçevele",
+          "help": "Açık veya kapalı."
+        },
+        "talk": {
+          "label": "Konuşma bitene kadar",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "fun~view_return": {
+      "title": "Görüşü geri ver",
+      "help": "\"Buradan izlet\"ten sonra normal görüşü geri verir (birinci ya da üçüncü şahıs, \"Kamera ayarla\" nasıl bıraktıysa): kablolanan oyuncuya ya da izleyen herkese.",
+      "example": "Raunt başlayınca \"Görüşü geri ver\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fun~drunk": {
+      "title": "Sarhoş görüş",
+      "help": "Oyuncunun görüşünü birkaç saniye sallar, hafiften (1) çılgınca (10) kadar; temiz biçimde durur (ölünce de).",
+      "example": "Oyuncu spawn olunca \"Sarhoş görüş\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "1 ile 60 arası bir sayı."
+        },
+        "strength": {
+          "label": "Şiddet",
+          "help": "1 ile 10 arası bir sayı."
+        }
+      }
+    },
+    "cast~player": {
+      "title": "Oyuncu olarak",
+      "help": "Cast: bu entity bir oyuncu mu (bağlı bir 1-32 slotu, botlar da)? Öyleyse Oyuncu olarak \"Başarılı\", değilse \"Başarısız\". Entity kablosunun Oyuncu pin'ine girmesi gereken yerde kullan.",
+      "example": "Raunt başlayınca \"Oyuncu olarak\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Başarılı",
+          "help": "\"Başarılı\" çıkışında çalışır."
+        },
+        "fail": {
+          "label": "Başarısız",
+          "help": "\"Başarısız\" çıkışında çalışır."
+        },
+        "out": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "cast~creature": {
+      "title": "Yaratık olarak",
+      "help": "Cast: bu entity bot beyninin yaratıklarından biri mi? Öyleyse Yaratık olarak (ve türüyle) \"Başarılı\", değilse \"Başarısız\".",
+      "example": "Raunt başlayınca \"Yaratık olarak\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Entity",
+          "help": "Entity. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "ok": {
+          "label": "Başarılı",
+          "help": "\"Başarılı\" çıkışında çalışır."
+        },
+        "fail": {
+          "label": "Başarısız",
+          "help": "\"Başarısız\" çıkışında çalışır."
+        },
+        "out": {
+          "label": "Yaratık",
+          "help": "Yaratık."
+        },
+        "type": {
+          "label": "Tür",
+          "help": "Tür: metin."
+        }
+      }
+    },
+    "ent~is_npc": {
+      "title": "NPC mi?",
+      "help": "Cast: entity bir NPC mi (ls_npc)?",
+      "example": "Raunt başlayınca \"NPC mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "NPC",
+          "help": "NPC: evet veya hayır."
+        }
+      }
+    },
+    "ent~is_interactable": {
+      "title": "Etkileşimli nesne mi?",
+      "help": "Cast: entity etkileşimli bir nesne mi (ls_interactable, bir nokta ya da brush)?",
+      "example": "Raunt başlayınca \"Etkileşimli nesne mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Etkileşimli nesne",
+          "help": "Etkileşimli nesne: evet veya hayır."
+        }
+      }
+    },
+    "ent~kind_of": {
+      "title": "Entity türü",
+      "help": "Cast: entity'nin ne olduğu, yerleşik Entity Kind enum'u olarak: Player, Bot, Creature, NPC, Interactable, Component, Prop (\"Prop oluştur\"un), Map entity ya da None. \"Enum'a göre switch\"e bağla: her tür için bir çıkış, yazacak bir şey yok.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tür",
+          "help": "Tür: bir entity türü (player, bot, creature, NPC...)."
+        }
+      }
+    },
+    "ent~comp_kind": {
+      "title": "Bileşen türü",
+      "help": "Cast: entity'nin hangi tür oyun modu bileşeni olduğu, yerleşik Component Kind enum'u olarak (ele geçirme noktası, dükkân, barikat, zamanlı kapı...) ya da None. Her tür için bir çıkış almak için \"Enum'a göre switch\"e bağla.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bileşen türü",
+          "help": "Bileşen türü."
+        }
+      }
+    },
+    "ent~is_component": {
+      "title": "Bileşen mi?",
+      "help": "Cast: entity bir oyun modu bileşeni mi (herhangi biri ya da tek bir türden: ele geçirme noktası, dükkân, barikat...)?",
+      "example": "Raunt başlayınca \"Bileşen mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bileşen",
+          "help": "Bileşen: evet veya hayır."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tür",
+          "help": "Birini seç: Herhangi bir bileşen, Ele geçirme noktası, Tahliye bölgesi, Checkpoint, Dükkân, Barikat, Tuzak, Loot sandığı, Destek paketi, Destek sandığı, Perk makinesi, Geliştirme tezgâhı….",
+          "choices": {
+            "any": "Herhangi bir bileşen",
+            "ls_capture_point": "Ele geçirme noktası",
+            "ls_extraction_zone": "Tahliye bölgesi",
+            "ls_checkpoint": "Checkpoint",
+            "ls_shop": "Dükkân",
+            "ls_barricade": "Barikat",
+            "ls_trigger_trap": "Tuzak",
+            "ls_loot_container": "Loot sandığı",
+            "ls_supply_drop": "Destek paketi",
+            "ls_supply_crate": "Destek sandığı",
+            "ls_perk_machine": "Perk makinesi",
+            "ls_upgrade_bench": "Geliştirme tezgâhı",
+            "ls_mystery_box": "Gizemli kutu",
+            "ls_meeting_point": "Toplanma noktası",
+            "ls_moving_platform": "Hareketli platform",
+            "ls_timed_door": "Zamanlı kapı",
+            "ls_wave_spawner": "Dalga spawner'ı",
+            "ls_safe_zone": "Güvenli bölge",
+            "ls_zone_shrinker": "Daralan bölge",
+            "ls_damage_zone": "Hasar bölgesi",
+            "ls_weapon_spawner": "Silah spawner'ı",
+            "ls_respawn_point": "Yeniden doğma noktası",
+            "ls_player_class": "Oyuncu sınıfı",
+            "ls_pickup": "Bonus",
+            "ls_npc": "NPC",
+            "ls_interactable": "Etkileşimli nesne"
+          }
+        }
+      }
+    },
+    "amx~call": {
+      "title": "Plugin fonksiyonu çağır",
+      "help": "Başka bir AMX Mod X plugin'indeki public bir fonksiyonu (dosyasıyla, örneğin gm_components.amxx) en fazla iki sayıyla çağırır; Sonuç, fonksiyonun döndürdüğü değerdir. Bunu kullanan topluluk modlarında \"başka plugin'leri çağırır\" görünür.",
+      "risk": "Başka bir plugin'i çağırır. O plugin ya da fonksiyon yoksa Çağrıldı Hayır olur ve hiçbir şey olmaz. Bunu içeren bir topluluk modunda \"başka plugin'leri çağırır\" görünür.",
+      "example": "Raunt başlayınca \"Plugin fonksiyonu çağır\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "a": {
+          "label": "Argüman 1",
+          "help": "Argüman 1: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "b": {
+          "label": "Argüman 2",
+          "help": "Argüman 2: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: sayı."
+        },
+        "ok": {
+          "label": "Çağrıldı",
+          "help": "Çağrıldı: evet veya hayır."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Plugin dosyası",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "func": {
+          "label": "Fonksiyon",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "args": {
+          "label": "Argümanlar",
+          "help": "Birini seç: Yok, Bir, İki.",
+          "choices": {
+            "0": "Yok",
+            "1": "Bir",
+            "2": "İki"
+          }
+        },
+        "a": {
+          "label": "Argüman 1",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "b": {
+          "label": "Argüman 2",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "amx~plugin_running": {
+      "title": "Plugin çalışıyor mu?",
+      "help": "Bu AMX Mod X plugin'i yüklü ve çalışıyor mu?",
+      "example": "Raunt başlayınca \"Plugin çalışıyor mu?\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Çalışıyor",
+          "help": "Çalışıyor: evet veya hayır."
+        }
+      },
+      "params": {
+        "plugin": {
+          "label": "Plugin dosyası",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "amx~fire": {
+      "title": "Custom Event gönder",
+      "help": "Diğer plugin'lerin (ve \"Custom Event gelince\" ile diğer Studio modlarının) dinleyebileceği, bir adı ve iki sayısı olan bir event gönderir (forward ls_studio_event(name[], a, b)).",
+      "example": "Raunt başlayınca \"Custom Event gönder\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Event adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "a": {
+          "label": "A",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "amx~on_event": {
+      "title": "Custom Event gelince",
+      "help": "Bu mod ya da başka bir plugin bu adla bir custom event gönderince çalışır.",
+      "example": "\"Custom Event gelince\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: sayı."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: sayı."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Event adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "event~player_said": {
+      "title": "Oyuncu yazdı",
+      "help": "Bir oyuncu sohbete yazınca çalışır (herhangi bir şey; takım sohbeti için Sadece takım).",
+      "cost": "Her sohbet satırında çalışır. Birkaç kontrol için sorun yok.",
+      "example": "\"Oyuncu yazdı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "text": {
+          "label": "Metin",
+          "help": "Metin."
+        },
+        "team": {
+          "label": "Sadece takım",
+          "help": "Sadece takım: evet veya hayır."
+        }
+      }
+    },
+    "event~freeze_ended": {
+      "title": "Donma süresi bitti",
+      "help": "Donma süresi bitip oyuncular hareket edebilince çalışır.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "event~map_ending": {
+      "title": "Harita bitiyor",
+      "help": "Harita bitince (skor tablosu görününce), sonraki haritadan hemen önce çalışır.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "event~weapon_fired": {
+      "title": "Ateş edildi",
+      "help": "Bir oyuncu ateş edince çalışır (oyuncu başına saniyede en fazla 10 kez). Sık çalışır: akışı kısa tut.",
+      "cost": "Her atışta çalışır (oyuncu başına saniyede en fazla on kez). Arkasından geleni küçük tut, yoksa dolu bir sunucu yavaşlar.",
+      "example": "\"Ateş edildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        }
+      }
+    },
+    "event~reloaded": {
+      "title": "Şarjör değiştirdi",
+      "help": "Bir oyuncu şarjör değiştirmeye başlayınca çalışır.",
+      "example": "\"Şarjör değiştirdi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        }
+      }
+    },
+    "event~hostage_rescued": {
+      "title": "Rehine kurtarıldı",
+      "help": "Bir oyuncu bir rehineyi kurtarınca çalışır.",
+      "example": "\"Rehine kurtarıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "event~vip_escaped": {
+      "title": "VIP kaçtı",
+      "help": "VIP kaçınca çalışır.",
+      "example": "\"VIP kaçtı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "bots~phase": {
+      "title": "Botlar: Evre",
+      "help": "Botlara oyunun hangi bölümünde olduklarını söyler: Loot (kimse düşman değil: teçhizat toplar ve birbirlerinden uzak dururlar), Savaş ya da normale dönüş. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "example": "Raunt başlayınca \"Botlar: Evre\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "influence": {
+          "label": "Kişilik etkisi",
+          "help": "Kişilik etkisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "phase": {
+          "label": "Evre",
+          "help": "Birini seç: Loot (düşman yok), Savaş, Normal.",
+          "choices": {
+            "loot": "Loot (düşman yok)",
+            "fight": "Savaş",
+            "off": "Normal"
+          }
+        },
+        "influence": {
+          "label": "Kişilik etkisi (0-100)",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~no_buy": {
+      "title": "Botlar: Alışveriş yok",
+      "help": "Botlar satın almayı atlar (satın alma süresinden hemen çıkıp modla ilgilenirler) ya da yeniden satın alır.",
+      "example": "Raunt başlayınca \"Botlar: Alışveriş yok\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "on": {
+          "label": "Satın alma yok",
+          "help": "Satın alma yok: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Satın alma yok",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~friends": {
+      "title": "Botlar: Dost",
+      "help": "İki grubu botlar için dost yapar (birbirlerine saldırmazlar ve birlikte takılabilirler) ya da dostluğu kaldırır. Etiket \"Botlar: Etiket\" ile verilir.",
+      "example": "Raunt başlayınca \"Botlar: Dost\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "a_player": {
+          "label": "Oyuncu A",
+          "help": "Oyuncu A: oyuncu. İsteğe bağlı."
+        },
+        "b_player": {
+          "label": "Oyuncu B",
+          "help": "Oyuncu B: oyuncu. İsteğe bağlı."
+        },
+        "on": {
+          "label": "Dost",
+          "help": "Dost: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Grup A",
+          "help": "Birini seç: Herkes, Anti-Teröristler, Teröristler, Oyuncu A (kablolu), Etiketli.",
+          "choices": {
+            "all": "Herkes",
+            "ct": "Anti-Teröristler",
+            "t": "Teröristler",
+            "player": "Oyuncu A (kablolu)",
+            "tag": "Etiketli"
+          }
+        },
+        "a_tag": {
+          "label": "A'nın etiketi",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "b": {
+          "label": "Grup B",
+          "help": "Birini seç: Herkes, Anti-Teröristler, Teröristler, Oyuncu B (kablolu), Etiketli.",
+          "choices": {
+            "all": "Herkes",
+            "ct": "Anti-Teröristler",
+            "t": "Teröristler",
+            "player": "Oyuncu B (kablolu)",
+            "tag": "Etiketli"
+          }
+        },
+        "b_tag": {
+          "label": "B'nin etiketi",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "on": {
+          "label": "Dost",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~tag": {
+      "title": "Botlar: Etiket",
+      "help": "Bir oyuncuya bir etiket verir (bir manga, bir görev), böylece diğer Botlar node'ları hepsini birden anabilir.",
+      "example": "Oyuncu spawn olunca \"Botlar: Etiket\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "bots~layer": {
+      "title": "Botlar: Kat tercihi",
+      "help": "Botlar loot arar ve haritanın bu katında tutunur: aşağıda (tüneller, bodrumlar), yüzeyde ya da yüksekte (çatılar, sırtlar); ya da yine kendi seçimleri. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "example": "Raunt başlayınca \"Botlar: Kat tercihi\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. İsteğe bağlı."
+        },
+        "influence": {
+          "label": "Kişilik etkisi",
+          "help": "Kişilik etkisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Hangi botlar",
+          "help": "Birini seç: Tüm botlar, Anti-Terörist botlar, Terörist botlar, Kablolanan bot, Bu etiketli botlar.",
+          "choices": {
+            "all": "Tüm botlar",
+            "ct": "Anti-Terörist botlar",
+            "t": "Terörist botlar",
+            "player": "Kablolanan bot",
+            "tag": "Bu etiketli botlar"
+          }
+        },
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "layer": {
+          "label": "Kat",
+          "help": "Birini seç: Aşağı, Yüzey, Yüksek, Kendi seçimleri.",
+          "choices": {
+            "below": "Aşağı",
+            "surface": "Yüzey",
+            "high": "Yüksek",
+            "-": "Kendi seçimleri"
+          }
+        },
+        "influence": {
+          "label": "Kişilik etkisi (0-100)",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~creature_enemies": {
+      "title": "Botlar: Yaratıklarla savaş",
+      "help": "Botlar modun yaratıklarına düşman gibi davranır (yaratıkların saldırdığı yerlerde varsayılan olarak açık) ya da davranmaz.",
+      "example": "Raunt başlayınca \"Botlar: Yaratıklarla savaş\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "on": {
+          "label": "Onlarla savaş",
+          "help": "Onlarla savaş: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Onlarla savaş",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~goal": {
+      "title": "Botlar: Hedef",
+      "help": "Botlara bir entity'de yapacak bir iş verir: savunmak ya da ele geçirmek, kullanmak (USE basılı tutmak), loot'lamak ya da gidip orayı tutmak; bir öncelikle (0-100), birkaç saniye boyunca, bir yarıçap içinde. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "example": "Raunt başlayınca \"Botlar: Hedef\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. İsteğe bağlı."
+        },
+        "at": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "prio": {
+          "label": "Öncelik",
+          "help": "Öncelik: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "secs": {
+          "label": "Süre (saniye)",
+          "help": "Süre (saniye): sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "influence": {
+          "label": "Kişilik etkisi",
+          "help": "Kişilik etkisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Hangi botlar",
+          "help": "Birini seç: Tüm botlar, Anti-Terörist botlar, Terörist botlar, Kablolanan bot, Bu etiketli botlar.",
+          "choices": {
+            "all": "Tüm botlar",
+            "ct": "Anti-Terörist botlar",
+            "t": "Terörist botlar",
+            "player": "Kablolanan bot",
+            "tag": "Bu etiketli botlar"
+          }
+        },
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "kind": {
+          "label": "Hedef",
+          "help": "Birini seç: Savun, Ele geçir, Kullan, Loot'la, Git ve orayı tut, Avla (oyuncu ya da yaratık, nereye giderse).",
+          "choices": {
+            "defend": "Savun",
+            "capture": "Ele geçir",
+            "use": "Kullan",
+            "loot": "Loot'la",
+            "go_hold": "Git ve orayı tut",
+            "hunt": "Avla (oyuncu ya da yaratık, nereye giderse)"
+          }
+        },
+        "prio": {
+          "label": "Öncelik",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "secs": {
+          "label": "Süre (saniye)",
+          "help": "1 ile 3600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "radius": {
+          "label": "Yarıçap (birim)",
+          "help": "8 ile 4000 arası bir sayı."
+        },
+        "influence": {
+          "label": "Kişilik etkisi (0-100)",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~goal_clear": {
+      "title": "Botlar: Hedefleri temizle",
+      "help": "\"Botlar: Hedef\" ile verilen hedefleri geri alır (hepsini ya da tek bir türü).",
+      "example": "Raunt başlayınca \"Botlar: Hedefleri temizle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Hangi botlar",
+          "help": "Birini seç: Tüm botlar, Anti-Terörist botlar, Terörist botlar, Kablolanan bot, Bu etiketli botlar.",
+          "choices": {
+            "all": "Tüm botlar",
+            "ct": "Anti-Terörist botlar",
+            "t": "Terörist botlar",
+            "player": "Kablolanan bot",
+            "tag": "Bu etiketli botlar"
+          }
+        },
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "kind": {
+          "label": "Hedefler",
+          "help": "Birini seç: Hepsi, Savun, Ele geçir, Kullan, Loot'la, Git ve tut.",
+          "choices": {
+            "0": "Hepsi",
+            "defend": "Savun",
+            "capture": "Ele geçir",
+            "use": "Kullan",
+            "loot": "Loot'la",
+            "go_hold": "Git ve tut"
+          }
+        }
+      }
+    },
+    "bots~offer": {
+      "title": "Botlar: Teklif",
+      "help": "Botlara burada bir şeyin bir fiyata satın alınabileceğini ya da kullanılabileceğini söyler (perk, geliştirme tezgâhı, gizemli kutu, tuzak, taret yeri); parası yettiğinde ve ortalık sakinken bir insan gibi alırlar. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "example": "Raunt başlayınca \"Botlar: Teklif\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. İsteğe bağlı."
+        },
+        "at": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "cost": {
+          "label": "Fiyat",
+          "help": "Fiyat: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "influence": {
+          "label": "Kişilik etkisi",
+          "help": "Kişilik etkisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Hangi botlar",
+          "help": "Birini seç: Tüm botlar, Anti-Terörist botlar, Terörist botlar, Kablolanan bot, Bu etiketli botlar.",
+          "choices": {
+            "all": "Tüm botlar",
+            "ct": "Anti-Terörist botlar",
+            "t": "Terörist botlar",
+            "player": "Kablolanan bot",
+            "tag": "Bu etiketli botlar"
+          }
+        },
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "kind": {
+          "label": "Ne",
+          "help": "Birini seç: Perk, Geliştirme tezgâhı, Gizemli kutu, Tuzak şalteri, Taret yeri, Etkileşimli nesne (üstünde E'ye basarlar), Bonus (üstünden geçerler; Fiyat ağırlığıdır 0-100, Sıra 0 eşya, 1 silah, 2 can).",
+          "choices": {
+            "perk": "Perk",
+            "bench": "Geliştirme tezgâhı",
+            "box": "Gizemli kutu",
+            "trap": "Tuzak şalteri",
+            "turret": "Taret yeri",
+            "use": "Etkileşimli nesne (üstünde E'ye basarlar)",
+            "pickup": "Bonus (üstünden geçerler; Fiyat ağırlığıdır 0-100, Sıra 0 eşya, 1 silah, 2 can)"
+          }
+        },
+        "cost": {
+          "label": "Fiyat",
+          "help": "0 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "order": {
+          "label": "Sıra (perk'ler: en düşük önce)",
+          "help": "0 ile 20 arası bir sayı."
+        },
+        "influence": {
+          "label": "Kişilik etkisi (0-100)",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bots~offer_clear": {
+      "title": "Botlar: Teklifi kaldır",
+      "help": "Bir teklifi geri alır (satın alındı ya da tükendi) ya da hepsini.",
+      "example": "Raunt başlayınca \"Botlar: Teklifi kaldır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. İsteğe bağlı."
+        },
+        "at": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "who": {
+          "label": "Hangi botlar",
+          "help": "Birini seç: Tüm botlar, Anti-Terörist botlar, Terörist botlar, Kablolanan bot, Bu etiketli botlar.",
+          "choices": {
+            "all": "Tüm botlar",
+            "ct": "Anti-Terörist botlar",
+            "t": "Terörist botlar",
+            "player": "Kablolanan bot",
+            "tag": "Bu etiketli botlar"
+          }
+        },
+        "tag": {
+          "label": "Etiket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "bot~goto": {
+      "title": "Botu gönder",
+      "help": "Bir botu bu adı taşıyan entity'ye gönderir (yolda yine savaşır), birkaç saniyeliğine (0: serbest bırakılana kadar).",
+      "example": "Oyuncu spawn olunca \"Botu gönder\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Bu adlı entity'ye",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "secs": {
+          "label": "Süre (saniye, 0 serbest bırakılana kadar)",
+          "help": "0 ile 600 arası bir sayı."
+        }
+      }
+    },
+    "bot~hold": {
+      "title": "Botu beklet",
+      "help": "Bir botu birkaç saniye olduğu yerde tutar.",
+      "example": "Oyuncu spawn olunca \"Botu beklet\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "1 ile 600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bot~follow": {
+      "title": "Botu takip ettir",
+      "help": "Bir botun birkaç saniye bir oyuncuyu takip etmesini sağlar. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "example": "Oyuncu spawn olunca \"Botu takip ettir\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        },
+        "who": {
+          "label": "Takip et",
+          "help": "Takip et: oyuncu. Kablo bağlanmalı."
+        },
+        "influence": {
+          "label": "Kişilik etkisi",
+          "help": "Kişilik etkisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "1 ile 600 arası bir sayı."
+        },
+        "influence": {
+          "label": "Kişilik etkisi (0-100)",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "bot~skill": {
+      "title": "Botun karakteri",
+      "help": "Bot beyninin oynadığı haliyle botun karakteri: Beceri, Saldırganlık, Takım oyunu ve Açgözlülük (0-100) ve oyun tarzı (rusher, lurker, temkinli, kampçı...). İnsan oyuncular için 0 ve boş döner.",
+      "example": "Oyuncu spawn olunca \"Botun karakteri\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "skill": {
+          "label": "Beceri",
+          "help": "Beceri: sayı."
+        },
+        "aggression": {
+          "label": "Saldırganlık",
+          "help": "Saldırganlık: sayı."
+        },
+        "teamwork": {
+          "label": "Takım oyunu",
+          "help": "Takım oyunu: sayı."
+        },
+        "greed": {
+          "label": "Açgözlülük",
+          "help": "Açgözlülük: sayı."
+        },
+        "style": {
+          "label": "Oyun tarzı",
+          "help": "Oyun tarzı: metin."
+        }
+      }
+    },
+    "bot~trait": {
+      "title": "Botun özelliği",
+      "help": "Bot cesur mu, temkinli mi, takım oyuncusu mu, yalnız kurt mu, açgözlü mü, becerikli mi, acemi mi (bot beyninin gördüğü haliyle)? İnsan oyuncular için Hayır.",
+      "example": "Oyuncu spawn olunca \"Botun özelliği\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var mı",
+          "help": "Var mı: evet veya hayır."
+        }
+      },
+      "params": {
+        "trait": {
+          "label": "Özellik",
+          "help": "Birini seç: Cesur, Temkinli, Takım oyuncusu, Yalnız kurt, Açgözlü, Becerikli, Acemi.",
+          "choices": {
+            "bold": "Cesur",
+            "cautious": "Temkinli",
+            "team": "Takım oyuncusu",
+            "loner": "Yalnız kurt",
+            "greedy": "Açgözlü",
+            "skilled": "Becerikli",
+            "novice": "Acemi"
+          }
+        }
+      }
+    },
+    "bot~release": {
+      "title": "Botu serbest bırak",
+      "help": "Botun yeniden istediği gibi davranmasına izin verir.",
+      "example": "Oyuncu spawn olunca \"Botu serbest bırak\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "comp~load_pack": {
+      "title": "Harita paketi yükle",
+      "help": "Bu harita için başka bir modun harita paketini yükler (configs/gamemodes/components/<map>.<pack>.ini): br, laststand...",
+      "example": "Raunt başlayınca \"Harita paketi yükle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "pack": {
+          "label": "Paket",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "comp~start": {
+      "title": "Bileşeni başlat",
+      "help": "Başlatılmayı bekleyen bir bileşeni başlatır (start_delay -1 olan bir bölge daraltıcı).",
+      "example": "Raunt başlayınca \"Bileşeni başlat\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "comp": {
+          "label": "Bileşen",
+          "help": "Bileşen: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "comp~stop": {
+      "title": "Bileşeni durdur",
+      "help": "Bir bileşeni durdurur.",
+      "example": "Raunt başlayınca \"Bileşeni durdur\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "comp": {
+          "label": "Bileşen",
+          "help": "Bileşen: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "comp~barricade_hp": {
+      "title": "Barikatın canı",
+      "help": "Bir barikatın şu anki canı.",
+      "example": "Raunt başlayınca \"Barikatın canı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "barricade": {
+          "label": "Barikat",
+          "help": "Barikat: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Can",
+          "help": "Can: sayı."
+        }
+      }
+    },
+    "comp~zone_stage": {
+      "title": "Bölgenin aşaması",
+      "help": "Daralan bölgenin aşaması (bölge ya da daraltıcısı); ilkinden önce 0.",
+      "example": "Raunt başlayınca \"Bölgenin aşaması\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "zone": {
+          "label": "Bölge",
+          "help": "Bölge: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aşama",
+          "help": "Aşama: sayı."
+        }
+      }
+    },
+    "comp~zone_next": {
+      "title": "Sonraki bölge",
+      "help": "Bölgenin bir sonraki hareketi: başlamasına kalan saniye (ya da daralırken durmasına kalan), sonraki yarıçapı, şu an daralıp daralmadığı. Planlanan bir şey yoksa Saniye -1 olur.",
+      "example": "Raunt başlayınca \"Sonraki bölge\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "zone": {
+          "label": "Bölge",
+          "help": "Bölge: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı."
+        },
+        "radius": {
+          "label": "Sonraki yarıçap",
+          "help": "Sonraki yarıçap: sayı."
+        },
+        "closing": {
+          "label": "Daralıyor",
+          "help": "Daralıyor: evet veya hayır."
+        }
+      }
+    },
+    "comp~in_zone": {
+      "title": "Bölgede mi?",
+      "help": "Oyuncu bölgenin içinde mi?",
+      "example": "Oyuncu spawn olunca \"Bölgede mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "zone": {
+          "label": "Bölge",
+          "help": "Bölge: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İçeride",
+          "help": "İçeride: evet veya hayır."
+        }
+      }
+    },
+    "comp~respawn_at": {
+      "title": "Noktada yeniden doğur",
+      "help": "Ölü bir oyuncuyu bir yeniden doğma noktasında (ls_respawn_point) geri getirir ya da yaşayan birini oraya taşır.",
+      "example": "Oyuncu spawn olunca \"Noktada yeniden doğur\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "comp~drop_call": {
+      "title": "Destek paketi çağır",
+      "help": "Bir entity'nin üstüne destek paketi çağırır (Nerede'ye kablolanan ya da bu adı taşıyan).",
+      "example": "Raunt başlayınca \"Destek paketi çağır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "at_ent": {
+          "label": "Nerede",
+          "help": "Nerede: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "at": {
+          "label": "Bu adlı entity'de",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "creature~count": {
+      "title": "Hayattaki yaratıklar",
+      "help": "Kaç yaratığın hayatta olduğu.",
+      "example": "Raunt başlayınca \"Hayattaki yaratıklar\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Hayatta",
+          "help": "Hayatta: sayı."
+        }
+      }
+    },
+    "event~player_about_hurt": {
+      "title": "Oyuncu hasar almak üzere",
+      "help": "Bir oyuncu hasar almadan hemen önce çalışır. Hasarı burada engelle, ölçekle ya da ayarla (hasar bu akıştan hemen sonra gerçekleşir).",
+      "more": "Hasar gelmeden önce çalışır, böylece arkasındaki Hasar node'ları onu ölçekleyebilir ya da engelleyebilir.",
+      "cost": "Her vuruşta çalışır. Arkasından geleni küçük tut.",
+      "example": "\"Oyuncu hasar almak üzere\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "victim": {
+          "label": "Kurban",
+          "help": "Kurban: oyuncu."
+        },
+        "attacker": {
+          "label": "Saldıran",
+          "help": "Saldıran: oyuncu."
+        },
+        "damage": {
+          "label": "Hasar",
+          "help": "Hasar: sayı."
+        },
+        "kind": {
+          "label": "Tür",
+          "help": "Tür: metin."
+        },
+        "headshot": {
+          "label": "Headshot",
+          "help": "Headshot: evet veya hayır."
+        },
+        "hitgroup": {
+          "label": "Vuruş yeri",
+          "help": "Vuruş yeri: metin."
+        },
+        "zone": {
+          "label": "Vuruş bölgesi",
+          "help": "Vuruş bölgesi: vuruşun geldiği yer (kafa, göğüs, mide...)."
+        },
+        "dmg_kind": {
+          "label": "Hasar türü",
+          "help": "Hasar türü: hasar türü (shot, slash, blast, burn, fall...)."
+        }
+      }
+    },
+    "dmg~block": {
+      "title": "Hasarı engelle",
+      "help": "Hasar gerçekleşmez. Sadece \"Oyuncu hasar almak üzere\" akışında.",
+      "example": "Oyuncu hasar almak üzereyken \"Hasarı engelle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "dmg~scale": {
+      "title": "Hasarı ölçekle",
+      "help": "Hasarı çarpar (0,5 yarıya indirir). Sadece \"Oyuncu hasar almak üzere\" akışında.",
+      "example": "Oyuncu hasar almak üzereyken \"Hasarı ölçekle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "factor": {
+          "label": "Çarpan",
+          "help": "Çarpan: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "factor": {
+          "label": "Çarpan",
+          "help": "0 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "dmg~set": {
+      "title": "Hasar ayarla",
+      "help": "Hasarı bu değere ayarlar. Sadece \"Oyuncu hasar almak üzere\" akışında.",
+      "example": "Oyuncu hasar almak üzereyken \"Hasar ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "amount": {
+          "label": "Hasar",
+          "help": "Hasar: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Hasar",
+          "help": "0 ile 10.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~no_fall": {
+      "title": "Düşme hasarını kapat",
+      "help": "Oyuncunun düşme hasarı almasını engeller: her zaman ya da sadece bir sonraki inişinde (paraşütle iniş).",
+      "example": "Oyuncu spawn olunca \"Düşme hasarını kapat\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "mode": {
+          "label": "Ne zaman",
+          "help": "Birini seç: Bir sonraki inişinde, Her zaman, Tekrar kapalı.",
+          "choices": {
+            "once": "Bir sonraki inişinde",
+            "on": "Her zaman",
+            "off": "Tekrar kapalı"
+          }
+        }
+      }
+    },
+    "player~down": {
+      "title": "Yerde bırak",
+      "help": "Az önce ölen bir oyuncu düştüğü yerde yerde yatar: bir takım arkadaşı (ya da manga arkadaşı) birkaç saniye üstünde USE basılı tutarsa onu geri getirir; zamanında kimse gelmezse oyun dışı kalır. Botlar yardıma gelir.",
+      "example": "Oyuncu spawn olunca \"Yerde bırak\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Şu kadar sonra oyun dışı (saniye)",
+          "help": "3 ile 300 arası bir sayı."
+        },
+        "hold": {
+          "label": "USE basılı tut (saniye)",
+          "help": "1 ile 20 arası bir sayı."
+        },
+        "health": {
+          "label": "Kalkınca can",
+          "help": "1 ile 255 arası bir sayı."
+        }
+      }
+    },
+    "comp~revive_pay": {
+      "title": "Kaldırma ödülü",
+      "help": "Bir takım arkadaşını ayağa kaldırmanın parası (bileşenlerin yere düşen oyuncuları: Last Stand, Battle Royale); her yere düşüşte bir kez, kendini kaldırmaya asla; botlar da alır. 0: kapalı.",
+      "example": "Raunt başlayınca \"Kaldırma ödülü\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "amount": {
+          "label": "Miktar ($)",
+          "help": "Miktar ($): sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "amount": {
+          "label": "Miktar ($)",
+          "help": "0 ile 16.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "player~is_downed": {
+      "title": "Yerde yatıyor mu?",
+      "help": "Oyuncu yerde mi (kaldırılmayı mı bekliyor)?",
+      "example": "Oyuncu spawn olunca \"Yerde yatıyor mu?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Yerde",
+          "help": "Yerde: evet veya hayır."
+        }
+      }
+    },
+    "event~player_revived": {
+      "title": "Oyuncu kaldırıldı",
+      "help": "Yere düşen bir oyuncu kaldırılınca çalışır.",
+      "example": "\"Oyuncu kaldırıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "by": {
+          "label": "Kaldıran",
+          "help": "Kaldıran: oyuncu."
+        }
+      }
+    },
+    "event~down_timeout": {
+      "title": "Kaldırma süresi doldu",
+      "help": "Yere düşen bir oyuncuyu zamanında kimse kaldırmayınca çalışır.",
+      "example": "\"Kaldırma süresi doldu\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "squad~set": {
+      "title": "Manga ayarla",
+      "help": "Oyuncuyu bir mangaya koyar (1'den 32'ye; 0 yok). Manga arkadaşları botlar için aynı taraftadır ve manga dost ateşi açık değilse birbirlerine hasar veremez.",
+      "example": "Oyuncu spawn olunca \"Manga ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "squad": {
+          "label": "Manga",
+          "help": "Manga: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "squad": {
+          "label": "Manga",
+          "help": "0 ile 32 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "squad~get": {
+      "title": "Oyuncunun mangası",
+      "help": "Oyuncunun içinde olduğu manga (0 yok).",
+      "example": "Oyuncu spawn olunca \"Oyuncunun mangası\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Manga",
+          "help": "Manga: sayı."
+        }
+      }
+    },
+    "squad~alive": {
+      "title": "Kalan mangalar",
+      "help": "Kaç mangada hâlâ hayatta biri var (mangası olmayan yaşayan bir oyuncu bir manga sayılır).",
+      "example": "Raunt başlayınca \"Kalan mangalar\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Mangalar",
+          "help": "Mangalar: sayı."
+        }
+      }
+    },
+    "squad~friendly_fire": {
+      "title": "Manga dost ateşi",
+      "help": "Manga arkadaşlarının birbirine hasar verip veremeyeceği.",
+      "example": "Raunt başlayınca \"Manga dost ateşi\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "on": {
+          "label": "Açık",
+          "help": "Açık: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "on": {
+          "label": "Açık",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "buy~where": {
+      "title": "Satın alma yeri",
+      "help": "Oyuncuların nerede satın alabileceği: her yerde, sadece satın alma bölgelerinde ya da hiçbir yerde.",
+      "example": "Raunt başlayınca \"Satın alma yeri\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "where": {
+          "label": "Yer",
+          "help": "Birini seç: Her yerde, Sadece satın alma bölgelerinde, Hiçbir yerde (satın alma kapalı).",
+          "choices": {
+            "anywhere": "Her yerde",
+            "zones": "Sadece satın alma bölgelerinde",
+            "nowhere": "Hiçbir yerde (satın alma kapalı)"
+          }
+        }
+      }
+    },
+    "buy~allow": {
+      "title": "Satın almaya izin ver",
+      "help": "Oyuncuların sadece bazı şeyleri satın almasına izin verir (ya da yine her şeyi).",
+      "example": "Raunt başlayınca \"Satın almaya izin ver\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "allow": {
+          "label": "Ne",
+          "help": "Birini seç: Her şey, Tabancalar, zırh ve bombalar, Sniper tüfekleri hariç her şey, AWP hariç her şey, Bombalar hariç her şey, Makineli tüfekler hariç her şey, Sadece zırh, Hiçbir şey (spawn tabancası kalır).",
+          "choices": {
+            "all": "Her şey",
+            "pistols": "Tabancalar, zırh ve bombalar",
+            "no_snipers": "Sniper tüfekleri hariç her şey",
+            "no_awp": "AWP hariç her şey",
+            "no_grenades": "Bombalar hariç her şey",
+            "no_mg": "Makineli tüfekler hariç her şey",
+            "armor": "Sadece zırh",
+            "knife": "Hiçbir şey (spawn tabancası kalır)"
+          }
+        }
+      }
+    },
+    "save~get": {
+      "title": "Kayıtlı değer",
+      "help": "Bu oyuncu için haritalar, yeniden başlatmalar ve çökmeler boyunca saklanan bir sayı (ayarlanana kadar 0). Her modun kendi dosyası var.",
+      "example": "Oyuncu spawn olunca \"Kayıtlı değer\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Değer",
+          "help": "Değer: sayı."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Ad",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "save~set": {
+      "title": "Değeri kaydet",
+      "help": "Bu oyuncu için haritalar ve yeniden başlatmalar boyunca bir sayı saklar.",
+      "example": "Oyuncu spawn olunca \"Değeri kaydet\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "Değer: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Ad",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "save~add": {
+      "title": "Kayıtlıya ekle",
+      "help": "Kayıtlı bir sayıya ekler (eksi değer çıkarır).",
+      "example": "Oyuncu spawn olunca \"Kayıtlıya ekle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "amount": {
+          "label": "Miktar",
+          "help": "Miktar: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Ad",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "amount": {
+          "label": "Miktar",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "clock~set": {
+      "title": "Raunt saatini ayarla",
+      "help": "Modun kendi raunt saatini çalıştırır: bu kadar saniye, herkesin raunt sayacında görünür. 0'a gelince \"Raunt süresi doldu\" çalışır (saat çalışırken oyunun kendi süre sınırı kapalıdır).",
+      "example": "Raunt başlayınca \"Raunt saatini ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "1 ile 7200 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "clock~add": {
+      "title": "Raunt süresi ekle",
+      "help": "Modun raunt saatine saniye ekler (eksi değer çıkarır).",
+      "example": "Raunt başlayınca \"Raunt süresi ekle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "-7200 ile 7200 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "clock~pause": {
+      "title": "Raunt saatini duraklat",
+      "help": "Modun raunt saatini durdurur ya da yeniden başlatır.",
+      "example": "Raunt başlayınca \"Raunt saatini duraklat\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "do": {
+          "label": "İşlem",
+          "help": "Birini seç: Duraklat, Devam et.",
+          "choices": {
+            "pause": "Duraklat",
+            "resume": "Devam et"
+          }
+        }
+      }
+    },
+    "clock~left": {
+      "title": "Kalan raunt süresi",
+      "help": "Modun raunt saatinde kalan saniye (çalışmıyorsa 0).",
+      "example": "Raunt başlayınca \"Kalan raunt süresi\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Saniye",
+          "help": "Saniye: sayı."
+        }
+      }
+    },
+    "player~launch": {
+      "title": "Havaya fırlat",
+      "help": "Yaşayan bir oyuncuyu dümdüz yukarı fırlatır (düşük yerçekimi ve \"Düşme hasarını kapat\" ile gökyüzünden paraşütle iniş olur).",
+      "example": "Oyuncu spawn olunca \"Havaya fırlat\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "speed": {
+          "label": "Hız",
+          "help": "Hız: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "speed": {
+          "label": "Hız",
+          "help": "50 ile 3000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "event~time_up": {
+      "title": "Raunt süresi doldu",
+      "help": "Modun raunt saati 0'a gelince çalışır.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fn~entry": {
+      "title": "Fonksiyon girişi",
+      "help": "Fonksiyonun başladığı yer. Çıkışları fonksiyonun girişleridir (Detaylar'dan ekle).",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "fn~return": {
+      "title": "Dönüş node'u",
+      "help": "Fonksiyonu bitirir ve çıkışlarını geri verir (Detaylar'dan ekle).",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      }
+    },
+    "fn~call": {
+      "title": "Çağır",
+      "help": "Bir fonksiyonu (kendi grafiğiyle) çalıştırır, sonra onun çıkışlarıyla devam eder.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Fonksiyon",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "fn~call_pure": {
+      "title": "Pure çağır",
+      "help": "Pure bir fonksiyonun çıkışlarını kullanıldıkları yerde hesaplar (akış pin'i yok).",
+      "params": {
+        "func": {
+          "label": "Fonksiyon",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "macro~entry": {
+      "title": "Makro girişi",
+      "help": "Makronun başladığı yer: girişleri (akış ve değerler)."
+    },
+    "macro~exit": {
+      "title": "Makro çıkışı",
+      "help": "Makronun bittiği yer: çıkışları (akış ve değerler)."
+    },
+    "macro~use": {
+      "title": "Makro",
+      "help": "Bir makronun grafiği; mod oluşturulurken buraya kopyalanır.",
+      "params": {
+        "macro": {
+          "label": "Makro",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "flow~sequence": {
+      "title": "Sıra",
+      "help": "Her çıkışı sırayla, yukarıdan aşağıya çalıştırır.",
+      "more": "En fazla 32 çıkış: node'daki \"+ Pin ekle\"ye bas (ya da Detaylar'da Çıkışlar'ı ayarla); yanındaki eksi, kablo bağlı değilse sonuncuyu kaldırır.",
+      "example": "Raunt başlayınca \"Sıra\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then0": {
+          "label": "Sonra 0",
+          "help": "\"Sonra 0\" çıkışında çalışır."
+        },
+        "then1": {
+          "label": "Sonra 1",
+          "help": "\"Sonra 1\" çıkışında çalışır."
+        }
+      },
+      "params": {
+        "count": {
+          "label": "Çıkışlar",
+          "help": "1 ile 32 arası bir sayı."
+        }
+      }
+    },
+    "flow~do_once": {
+      "title": "Bir kez",
+      "help": "Akışı sadece ilk seferde geçirir, Sıfırla gelene kadar.",
+      "example": "Raunt başlayınca \"Bir kez\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Tekrar çalışmasına izin verir."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Tamamlandı",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Kapalı başla",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "flow~do_n": {
+      "title": "N kez",
+      "help": "Akışı N kez geçirir, Sıfırla gelene kadar.",
+      "example": "Raunt başlayınca \"N kez\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "reset": {
+          "label": "Sıfırla",
+          "help": "Tekrar çalışmasına izin verir."
+        },
+        "n": {
+          "label": "N",
+          "help": "N. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Çıkış",
+          "help": "Bitince devam eder."
+        },
+        "counter": {
+          "label": "Sayaç",
+          "help": "Sayaç: sayı."
+        }
+      },
+      "params": {
+        "n": {
+          "label": "N",
+          "help": "1 ile 10.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "flow~gate": {
+      "title": "Geçit",
+      "help": "Giriş'e gelen akış sadece geçit açıkken geçer.",
+      "example": "Raunt başlayınca \"Geçit\" çalışır.",
+      "in": {
+        "exec": {
+          "label": "Giriş",
+          "help": "Bu node'u çalıştırır."
+        },
+        "open": {
+          "label": "Aç",
+          "help": "Geçidi açar."
+        },
+        "close": {
+          "label": "Kapat",
+          "help": "Geçidi kapatır."
+        },
+        "toggle": {
+          "label": "Aç/kapat",
+          "help": "Geçidi açar ya da kapatır."
+        }
+      },
+      "out": {
+        "then": {
+          "label": "Çıkış",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "closed": {
+          "label": "Kapalı başla",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "flow~flipflop": {
+      "title": "Flip Flop",
+      "help": "A'ya, sonra B'ye, sonra yine A'ya gider... Az önce hangisini yaptığını \"A mı\" söyler.",
+      "example": "Raunt başlayınca \"Flip Flop\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "a": {
+          "label": "A",
+          "help": "\"A\" çıkışında çalışır."
+        },
+        "b": {
+          "label": "B",
+          "help": "\"B\" çıkışında çalışır."
+        },
+        "is_a": {
+          "label": "A mı",
+          "help": "A mı: evet veya hayır."
+        }
+      }
+    },
+    "flow~for_loop": {
+      "title": "For döngüsü",
+      "help": "İlk'ten Son'a kadar her sayı için Döngü gövdesi'ni bir kez çalıştırır (en fazla 10.000 kez), sonra Tamamlandı.",
+      "cost": "Her adım Gövde'ye bağlı her şeyi çalıştırır. Tek seferde binlerce adım sunucuyu bir an durdurabilir.",
+      "example": "Raunt başlayınca \"For döngüsü\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "first": {
+          "label": "İlk",
+          "help": "İlk: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "last": {
+          "label": "Son",
+          "help": "Son: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Döngü gövdesi",
+          "help": "Her adımda bir kez çalışır."
+        },
+        "index": {
+          "label": "İndeks",
+          "help": "İndeks: sayı."
+        },
+        "then": {
+          "label": "Tamamlandı",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "İlk",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "last": {
+          "label": "Son",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "flow~for_loop_break": {
+      "title": "Çıkışlı for döngüsü",
+      "help": "\"Döngüden çık\"a akış gelince erken duran bir \"For döngüsü\".",
+      "example": "Raunt başlayınca \"Çıkışlı for döngüsü\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "break": {
+          "label": "Döngüden çık",
+          "help": "Döngüyü durdurur."
+        },
+        "first": {
+          "label": "İlk",
+          "help": "İlk: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "last": {
+          "label": "Son",
+          "help": "Son: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Döngü gövdesi",
+          "help": "Her adımda bir kez çalışır."
+        },
+        "index": {
+          "label": "İndeks",
+          "help": "İndeks: sayı."
+        },
+        "then": {
+          "label": "Tamamlandı",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "first": {
+          "label": "İlk",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "last": {
+          "label": "Son",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "flow~while": {
+      "title": "While döngüsü",
+      "help": "Koşul doğru olduğu sürece Döngü gövdesi'ni çalıştırır (her seferinde kontrol edilir; en fazla Sınır kadar), sonra Tamamlandı.",
+      "more": "Koşul doğru olduğu sürece Gövde'yi tekrarlar. Sınır, o kadar tekrardan sonra durdurur; böylece hiç yanlış olmayan bir koşul sunucuyu donduramaz.",
+      "risk": "Hiç bitmeyen bir döngüyü Sınır durdurur; bunun ne zaman olduğunu Sorunlar paneli söyler.",
+      "example": "Raunt başlayınca \"While döngüsü\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "cond": {
+          "label": "Koşul",
+          "help": "Koşul: evet veya hayır. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Döngü gövdesi",
+          "help": "Her adımda bir kez çalışır."
+        },
+        "then": {
+          "label": "Tamamlandı",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "limit": {
+          "label": "Sınır",
+          "help": "1 ile 10.000 arası bir sayı."
+        }
+      }
+    },
+    "flow~for_each_array": {
+      "title": "Her biri için",
+      "help": "Bir array'in her öğesi için Döngü gövdesi'ni bir kez çalıştırır (\"Döngüden çık\" erken durdurur), sonra Tamamlandı.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "break": {
+          "label": "Döngüden çık",
+          "help": "Döngüyü durdurur."
+        },
+        "array": {
+          "label": "Array",
+          "help": "Array: \"İçerik türü\" ayarında seçilen türden bir liste. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "body": {
+          "label": "Döngü gövdesi",
+          "help": "Her adımda bir kez çalışır."
+        },
+        "item": {
+          "label": "Öğe",
+          "help": "Öğe: \"İçerik türü\" ayarında seçilen tür."
+        },
+        "index": {
+          "label": "İndeks",
+          "help": "İndeks: sayı."
+        },
+        "then": {
+          "label": "Tamamlandı",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "İçerik türü",
+          "help": "İçinde ne tür değerler tuttuğu."
+        }
+      }
+    },
+    "flow~switch_num": {
+      "title": "Sayıya göre switch",
+      "help": "Durumu bu sayı olan çıkışa gider (durumlar virgülle ayrılır), yoksa Varsayılan'a.",
+      "example": "Raunt başlayınca \"Sayıya göre switch\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: sayı. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Varsayılan",
+          "help": "Hiçbir durum eşleşmezse çalışır."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Durumlar",
+          "help": "Durumlar, virgülle ayrılmış; her biri kendi akış pin'ini alır."
+        }
+      }
+    },
+    "flow~switch_text": {
+      "title": "Metne göre switch",
+      "help": "Durumu bu metin olan çıkışa gider (büyük/küçük harf fark etmez; durumlar virgülle ayrılır), yoksa Varsayılan'a.",
+      "example": "Raunt başlayınca \"Metne göre switch\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: metin. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "default": {
+          "label": "Varsayılan",
+          "help": "Hiçbir durum eşleşmezse çalışır."
+        }
+      },
+      "params": {
+        "cases": {
+          "label": "Durumlar",
+          "help": "Durumlar, virgülle ayrılmış; her biri kendi akış pin'ini alır."
+        }
+      }
+    },
+    "flow~switch_enum": {
+      "title": "Enum'a göre switch",
+      "help": "Enum'un değerine ait çıkışa gider.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Seçim",
+          "help": "Seçim: enum'un değeri. Kablo bağlanmalı."
+        }
+      },
+      "params": {
+        "enum": {
+          "label": "Enum",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "flow~if_valid": {
+      "title": "Geçerliyse",
+      "help": "Entity varsa Geçerli'ye, yoksa Geçersiz'e gider. Her entity tutamacı çalışır: oyuncu ya da bot, prop, yaratık, NPC, etkileşimli nesne, bileşen, oluşturulan entity ya da silah (bir oluşturma node'unun Entity'si), harita entity'si. Kaldırılmış olan geçerli değildir.",
+      "example": "Raunt başlayınca \"Geçerliyse\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "in": {
+          "label": "Nesne",
+          "help": "Nesne: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "valid": {
+          "label": "Geçerli",
+          "help": "Varsa çalışır."
+        },
+        "invalid": {
+          "label": "Geçersiz",
+          "help": "Yoksa çalışır."
+        }
+      }
+    },
+    "timer~retrigger": {
+      "title": "Yenilenen gecikme",
+      "help": "Bekler, sonra devam eder; beklerken tekrar akış gelirse bekleme baştan başlar.",
+      "more": "\"Gecikme\" gibi, ama tekrar çalıştırmak beklemeyi baştan başlatır; böylece Sonra, ortalık sakinleşince bir kez çalışır.",
+      "example": "Raunt başlayınca \"Yenilenen gecikme\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "handle": {
+          "label": "Zamanlayıcı",
+          "help": "Zamanlayıcı."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 3600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "timer~by_function": {
+      "title": "Fonksiyonla zamanlayıcı kur",
+      "help": "Birkaç saniye sonra bir fonksiyonu (kendi grafiğiyle) çalıştırır, Tekrarlı ise tekrar tekrar. Girişlerine bir şey gelmez (0, boş).",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "handle": {
+          "label": "Zamanlayıcı",
+          "help": "Zamanlayıcı."
+        }
+      },
+      "params": {
+        "func": {
+          "label": "Fonksiyon",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 3600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "loop": {
+          "label": "Tekrarlı",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "timer~by_event": {
+      "title": "Event ile zamanlayıcı kur",
+      "help": "Birkaç saniye sonra bir Custom Event'i (girişsiz) çalıştırır, Tekrarlı ise tekrar tekrar.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "handle": {
+          "label": "Zamanlayıcı",
+          "help": "Zamanlayıcı."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom event",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 3600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "loop": {
+          "label": "Tekrarlı",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "event~custom": {
+      "title": "Custom Event",
+      "help": "Bir şey bu Custom Event'i çağırınca çalışır (\"Custom Event çağır\", \"Event ile zamanlayıcı kur\" ya da harita: tetiklenince bir ls_event entity'si ya da lsev_<harita adı> adlı bir info_target). Girişleri kendisine aittir (Modum, Custom event'ler).",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom event",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "event~call": {
+      "title": "Custom Event çağır",
+      "help": "Bir Custom Event'i şimdi bu değerlerle çalıştırır (onun her Custom Event node'unu, grafiklerin sırasıyla).",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "event": {
+          "label": "Custom event",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "creature~for_each": {
+      "title": "Her yaratık için",
+      "help": "Hayattaki her yaratık için (bir türden ya da herhangi) \"Her seferinde\"yi bir kez çalıştırır, sonra \"Sonra\". Dost olanlar (taretler) dahil değildir. Her çalıştığında bütün yaratıkları gezer: her karede çalışan akışların dışında tut.",
+      "example": "Raunt başlayınca \"Her yaratık için\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Her seferinde",
+          "help": "Her öğe için bir kez çalışır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne)."
+        },
+        "then": {
+          "label": "Sonra",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tür (boş: herhangi)",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "creature~of_type": {
+      "title": "Türdeki yaratıklar",
+      "help": "Bir türün hayattaki her yaratığı (boş: herhangi), array olarak. Her seferinde hepsini tarar: döngü içinde değil, bir değişkende tut.",
+      "out": {
+        "out": {
+          "label": "Yaratıklar",
+          "help": "Yaratıklar: entity listesi (haritadaki nesneler)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tür (boş: herhangi)",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "creature~nearest": {
+      "title": "En yakın yaratık",
+      "help": "Bir noktaya ya da entity'ye (oyuncu, kapı) en yakın hayattaki yaratık, bir türden ya da herhangi; hiç yoksa kimse.",
+      "example": "Raunt başlayınca \"En yakın yaratık\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "pos": {
+          "label": "Noktaya",
+          "help": "Noktaya: konum veya yön (X, Y, Z). İsteğe bağlı."
+        },
+        "to": {
+          "label": "Entity'ye",
+          "help": "Entity'ye: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne)."
+        }
+      },
+      "params": {
+        "type": {
+          "label": "Tür (boş: herhangi)",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "creature~type": {
+      "title": "Yaratık türü",
+      "help": "Bir yaratığın türü (zombie, runner...); başka bir şey için boş.",
+      "example": "Raunt başlayınca \"Yaratık türü\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tür",
+          "help": "Tür: metin."
+        }
+      }
+    },
+    "creature~idle_for": {
+      "title": "Boşta kalma süresi",
+      "help": "Yaratığın kıpırdamadan durduğu saniye (32 birimden az hareket). Saniyede bir sayılır.",
+      "example": "Raunt başlayınca \"Boşta kalma süresi\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Saniye",
+          "help": "Saniye: sayı."
+        }
+      }
+    },
+    "creature~can_see": {
+      "title": "Görüyor mu?",
+      "help": "Yaratığın gözlerinden bir oyuncuya ya da entity'ye açık bir görüş hattı var mı?",
+      "example": "Raunt başlayınca \"Görüyor mu?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "what": {
+          "label": "Oyuncu veya entity",
+          "help": "Oyuncu veya entity: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Görüyor",
+          "help": "Görüyor: evet veya hayır."
+        }
+      }
+    },
+    "creature~go_to": {
+      "title": "Yaratığı gönder",
+      "help": "Bir yaratığı bir yere gönderir: kablolanan bir entity (oyuncu, bir işaretin entity'si), bir nokta ya da bu adı taşıyan entity. Orada nöbet tut: orada kalır ve savaşır. Sonra avlanmaya dön: oraya varınca yeniden avlanmaya başlar.",
+      "example": "Raunt başlayınca \"Yaratığı gönder\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "to": {
+          "label": "Entity'ye",
+          "help": "Entity'ye: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "pos": {
+          "label": "Noktaya",
+          "help": "Noktaya: konum veya yön (X, Y, Z). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ya da bu adlı entity",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        },
+        "then": {
+          "label": "Sonra",
+          "help": "Birini seç: Orada nöbet tut, Avlanmaya dön.",
+          "choices": {
+            "guard": "Orada nöbet tut",
+            "resume": "Avlanmaya dön"
+          }
+        }
+      }
+    },
+    "creature~attack": {
+      "title": "Yaratığa saldırt",
+      "help": "Bir yaratığın bir oyuncunun ya da entity'nin (kapı, taret) peşine, o yok olana kadar düşmesini sağlar.",
+      "example": "Raunt başlayınca \"Yaratığa saldırt\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "target": {
+          "label": "Hedef",
+          "help": "Hedef: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "creature~hold": {
+      "title": "Yaratığı beklet",
+      "help": "Bir yaratığın olduğu yerde kalmasını sağlar (yeri korur: yaklaşanla yine savaşır, sonra geri gelir); \"Yaratığı AI'a bırak\" ya da \"Yaratığı gönder\" gelene kadar.",
+      "example": "Raunt başlayınca \"Yaratığı beklet\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "creature~resume": {
+      "title": "Yaratığı AI'a bırak",
+      "help": "Yaratığı kendi AI'ına geri verir: türünün kendi kendine yaptığı şey (dolaşma, devriye, nöbet ya da av), spawn yeri evi olur, zorla verilen hedef kalmaz. Eski bir bot beyninde onun yerine avlanır.",
+      "example": "Raunt başlayınca \"Yaratığı AI'a bırak\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "creature~state": {
+      "title": "Yaratık durumu",
+      "help": "Yaratığın şu an ne yaptığı: 1 boşta, 2 dolaşma, 3 devriye, 4 nöbet, 5 kovalama, 6 kaçma, 7 saldırı, 8 arama, 9 ölü (0: yaratık değil). Ad, kelimeyi verir (idle ... dead). Yaratık kontrolü 2 olan bir bot beyni gerekir (ls_creature_ver 2); daha eskiyse mod bunu sunucu logunda söyler.",
+      "example": "Raunt başlayınca \"Yaratık durumu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "state": {
+          "label": "Durum",
+          "help": "Durum: sayı."
+        },
+        "name": {
+          "label": "Ad",
+          "help": "Ad: metin."
+        }
+      }
+    },
+    "creature~target": {
+      "title": "Yaratığın hedefi",
+      "help": "Yaratığın şu an kimin peşinde olduğu: bir oyuncu ya da başka bir yaratık; yoksa kimse. Yaratık kontrolü 2 olan bir bot beyni gerekir (ls_creature_ver 2); daha eskiyse mod bunu sunucu logunda söyler.",
+      "example": "Raunt başlayınca \"Yaratığın hedefi\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hedef",
+          "help": "Hedef: entity (haritadaki bir nesne)."
+        }
+      }
+    },
+    "creature~set_speed": {
+      "title": "Yaratık hızı ayarla",
+      "help": "Yaratığın normal yürüme ve koşma hızını öldüğü ana kadar çarpar (0,2 ile 3 arası; 1 kendi hızı). Öfkelenme bunun üstüne eklenir. Yaratık kontrolü 2 olan bir bot beyni gerekir (ls_creature_ver 2); daha eskiyse mod bunu sunucu logunda söyler.",
+      "example": "Raunt başlayınca \"Yaratık hızı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "mult": {
+          "label": "Çarpan",
+          "help": "Çarpan: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "mult": {
+          "label": "Hız çarpanı",
+          "help": "0,2 ile 3 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "creature~set_tier": {
+      "title": "Yaratık kademesi ayarla",
+      "help": "Yaratığı 0 ile 3 arası bir kademeye getirir (2: sarı kabuk, 3: kırmızı-turuncu ve biraz daha büyük), spawn key'i tier'ın yaptığı gibi; canı aynı oranda kalır. Yaratık kontrolü 2 olan bir bot beyni gerekir (ls_creature_ver 2); daha eskiyse mod bunu sunucu logunda söyler.",
+      "example": "Raunt başlayınca \"Yaratık kademesi ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "tier": {
+          "label": "Kademe",
+          "help": "Kademe: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "tier": {
+          "label": "Kademe",
+          "help": "0 ile 3 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "creature~flee_to": {
+      "title": "Yaratığı kaçır",
+      "help": "Bir yaratığın bir yere kaçmasını sağlar (kablolanan bir entity, bir nokta ya da bu adı taşıyan entity).",
+      "example": "Raunt başlayınca \"Yaratığı kaçır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "to": {
+          "label": "Entity'ye",
+          "help": "Entity'ye: entity (haritadaki bir nesne). İsteğe bağlı."
+        },
+        "pos": {
+          "label": "Noktaya",
+          "help": "Noktaya: konum veya yön (X, Y, Z). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Ya da bu adlı entity",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "creature~set_health": {
+      "title": "Yaratık canı ayarla",
+      "help": "Yaratığın canını ayarlar (ve tam canını da, böylece fazla gelmez).",
+      "example": "Raunt başlayınca \"Yaratık canı ayarla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        },
+        "hp": {
+          "label": "Can",
+          "help": "Can: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "hp": {
+          "label": "Can",
+          "help": "1 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "creature~remove": {
+      "title": "Yaratığı kaldır",
+      "help": "Bir yaratığı kaldırır. Öldür: ölür (\"Yaratık öldü\" çalışır, dalgalar onu sayar; kimseye para ödenmez). Sessizce kaldır: yok olur, hiçbir şey çalışmaz.",
+      "example": "Raunt başlayınca \"Yaratığı kaldır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "how": {
+          "label": "Nasıl",
+          "help": "Birini seç: Öldür (ölüm sayılır), Sessizce kaldır.",
+          "choices": {
+            "kill": "Öldür (ölüm sayılır)",
+            "remove": "Sessizce kaldır"
+          }
+        }
+      }
+    },
+    "creature~on_idle": {
+      "title": "Yaratık boşta",
+      "help": "Bir yaratık bu kadar saniye kıpırdamadan durunca (ve istenirse hiçbir oyuncuyu göremiyorsa) çalışır: onu \"Yaratığı gönder\" ile bir yere gönder. Hâlâ takılı kaldıysa aynı süre sonra tekrar çalışır.",
+      "example": "\"Yaratık boşta\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "creature": {
+          "label": "Yaratık",
+          "help": "Yaratık: entity (haritadaki bir nesne)."
+        },
+        "secs": {
+          "label": "Boşta kalma",
+          "help": "Boşta kalma: sayı."
+        }
+      },
+      "params": {
+        "secs": {
+          "label": "Saniye",
+          "help": "2 ile 600 arası bir sayı."
+        },
+        "unseen": {
+          "label": "Sadece görünürde oyuncu yokken",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "table~get_row": {
+      "title": "Satır al",
+      "help": "Key'i bu olan satırı bulur (tablonun key sütunu) ve her hücresini verir. Hiçbir satırda bu key yoksa Bulundu Hayır olur (hücreler o zaman 0, Hayır ya da boştur).",
+      "more": "Veri tabloları (Modum > Veri tabloları), yazdığın ya da bir tablolama programından yapıştırdığın değer ızgaralarıdır: silah listesi, fiyatlar, dalgalar. \"Satır al\", key sütununda bu değer olan satırı bulur ve her hücresini bir pin olarak verir.",
+      "in": {
+        "key": {
+          "label": "Key",
+          "help": "Key sütununda aranacak değer."
+        }
+      },
+      "out": {
+        "found": {
+          "label": "Bulundu",
+          "help": "Bu key'e sahip bir satır varsa Evet."
+        },
+        "row": {
+          "label": "Satır",
+          "help": "Satırın numarası (0'dan), key hiçbir satırda yoksa -1."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "table~get_cell": {
+      "title": "Hücre al",
+      "help": "Tek bir hücre: bir satırın bir sütunu (satırlar 0'dan sayılır). Sonun ötesi: 0, Hayır ya da boş.",
+      "more": "Tek bir hücre okur. Satırlar 0'dan sayılır, yani ilk satır 0'dır; sonun ötesindeki bir satır 0, Hayır ya da boş metin verir.",
+      "in": {
+        "row": {
+          "label": "Satır",
+          "help": "Satır: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Değer",
+          "help": "Değer."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "column": {
+          "label": "Sütun",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "row": {
+          "label": "Satır",
+          "help": "0 ile 255 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "table~for_each": {
+      "title": "Her satır için",
+      "help": "Tablonun her satırı için, sırayla, o satırın hücreleriyle \"Her seferinde\"yi bir kez çalıştırır; sonra \"Sonra\".",
+      "more": "Her satır için sırayla \"Her seferinde\"yi çalıştırır; o satırın hücreleri pin olarak gelir (ve numarası Satır). Sonuncudan sonra \"Sonra\" bir kez çalışır.",
+      "cost": "Bir tabloda en fazla 256 satır olur ve bir satırı okumak neredeyse bedavadır: plugin tabloları sabit listeler olarak tutar.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Her seferinde",
+          "help": "Her öğe için bir kez çalışır."
+        },
+        "row": {
+          "label": "Satır",
+          "help": "Satır: sayı."
+        },
+        "key": {
+          "label": "Key",
+          "help": "Key: herhangi bir değer."
+        },
+        "then": {
+          "label": "Sonra",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "table~find": {
+      "title": "Satır bul",
+      "help": "Bir sütunun bu değere sahip olduğu satırlar (satır numaraları olarak, sırayla). Her biri için \"Hücre al\" kullan.",
+      "more": "Seçtiğin sütunun bu değere sahip olduğu her satır (satır numaraları olarak, sırayla). Hücrelerini \"Hücre al\" ile oku ya da \"Her biri için\" ile üzerlerinde döngü kur.",
+      "in": {
+        "value": {
+          "label": "Değer",
+          "help": "Değer. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Satırlar",
+          "help": "Satırlar: herhangi bir değer."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "column": {
+          "label": "Sütun",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "table~count": {
+      "title": "Satır sayısı",
+      "help": "Tablonun kaç satırı olduğu.",
+      "out": {
+        "out": {
+          "label": "Satırlar",
+          "help": "Satırlar: sayı."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "table~keys": {
+      "title": "Satır key'leri",
+      "help": "Tablonun key'leri (key sütunu), satır sırasıyla.",
+      "out": {
+        "out": {
+          "label": "Key'ler",
+          "help": "Key'ler: herhangi bir değer."
+        }
+      },
+      "params": {
+        "table": {
+          "label": "Tablo",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "timeline~play": {
+      "title": "Timeline",
+      "help": "Bir Timeline'ı oynatır (Modum, Timeline'lar): zamanla değişen değerler (sayı, konum, renk) ve belirli anlardaki event'ler. Güncelleme, oynarken her tick'te çalışır; Bitti sonunda. Oyuncu girişi olan bir fonksiyonda her oyuncunun kendi Timeline'ı olur. Track'lerini düzenlemek için çift tıkla.",
+      "more": "Her key, track'in bir sonrakine nasıl gittiğini söyler: Linear, Constant (bir basamak), Ease In, Ease Out, Ease In-Out ya da Custom; Custom'da eğriyi şekillendirmek için key'in tanjant tutamaçlarını sürüklersin (Alt tek tarafı sürükler; Otomatik tanjantlar onları geri getirir). Plugin eğrileri her tick'te birkaç çarpmayla hesaplar, tablo yok.",
+      "cost": "Oyuncu girişi olan bir fonksiyondaki Timeline her oyuncu için bir kez çalışır: en fazla 32 kopya, varsayılan Tick'te her biri saniyede 20 kez.",
+      "in": {
+        "exec": {
+          "label": "Oynat",
+          "help": "Bu node'u çalıştırır."
+        },
+        "play_start": {
+          "label": "Baştan oynat",
+          "help": "\"Baştan oynat\"ı çalıştırır."
+        },
+        "stop": {
+          "label": "Durdur",
+          "help": "\"Durdur\"u çalıştırır."
+        },
+        "reverse": {
+          "label": "Geri oynat",
+          "help": "\"Geri oynat\"ı çalıştırır."
+        },
+        "reverse_end": {
+          "label": "Sondan geri oynat",
+          "help": "\"Sondan geri oynat\"ı çalıştırır."
+        },
+        "set_time": {
+          "label": "Yeni zamanı ayarla",
+          "help": "\"Yeni zamanı ayarla\"yı çalıştırır."
+        },
+        "new_time": {
+          "label": "Yeni zaman",
+          "help": "Yeni zaman: sayı."
+        }
+      },
+      "out": {
+        "update": {
+          "label": "Güncelleme",
+          "help": "\"Güncelleme\" çıkışında çalışır."
+        },
+        "finished": {
+          "label": "Bitti",
+          "help": "\"Bitti\" çıkışında çalışır."
+        },
+        "forward": {
+          "label": "İleri",
+          "help": "İleri: evet veya hayır."
+        },
+        "time": {
+          "label": "Zaman",
+          "help": "Zaman: sayı."
+        }
+      },
+      "params": {
+        "timeline": {
+          "label": "Timeline",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "timer~clear": {
+      "title": "Zamanlayıcıyı temizle",
+      "help": "Bir zamanlayıcıyı durdurur (\"Gecikme\", \"Tekrarla\", \"Geri sayım\" ya da zamanlayıcı kuran bir node'un tutamacı).",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "handle": {
+          "label": "Zamanlayıcı",
+          "help": "Zamanlayıcı. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      }
+    },
+    "timer~is_active": {
+      "title": "Zamanlayıcı aktif mi?",
+      "help": "Zamanlayıcı çalışmayı bekliyor mu?",
+      "in": {
+        "handle": {
+          "label": "Zamanlayıcı",
+          "help": "Zamanlayıcı. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aktif",
+          "help": "Aktif: evet veya hayır."
+        }
+      }
+    },
+    "debug~print": {
+      "title": "Metin yazdır",
+      "help": "Metni (ve kablolanan bir değeri) sunucu konsoluna ve Studio'nun çıktısına, istersen sohbete de yazar.",
+      "more": "Sunucu konsoluna bir satır yazar (Sohbet kapalı değilse sohbete de). Yaparken işe yarar: Deneme turu'nun logu bu satırları gösterir.",
+      "example": "Raunt başlayınca \"Metin yazdır\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "Değer. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Metin",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        },
+        "chat": {
+          "label": "Sohbete de",
+          "help": "Açık veya kapalı."
+        }
+      }
+    },
+    "logic~equal": {
+      "title": "Eşit mi?",
+      "help": "İki değer aynı mı (ya da farklı mı)?",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: \"İçerik türü\" ayarında seçilen tür. Kablo bağlanmalı."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: \"İçerik türü\" ayarında seçilen tür. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: evet veya hayır."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "İçerik türü",
+          "help": "İçinde ne tür değerler tuttuğu."
+        },
+        "op": {
+          "label": "Karşılaştırma",
+          "help": "Birini seç: eşit, eşit değil.",
+          "choices": {
+            "eq": "eşit",
+            "ne": "eşit değil"
+          }
+        }
+      }
+    },
+    "logic~select": {
+      "title": "Seç",
+      "help": "Koşul doğruysa A'yı, değilse B'yi seçer.",
+      "in": {
+        "cond": {
+          "label": "A'yı seç",
+          "help": "A'yı seç: evet veya hayır. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "a": {
+          "label": "A",
+          "help": "A: \"İçerik türü\" ayarında seçilen tür. İsteğe bağlı."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: \"İçerik türü\" ayarında seçilen tür. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: \"İçerik türü\" ayarında seçilen tür."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "İçerik türü",
+          "help": "İçinde ne tür değerler tuttuğu."
+        },
+        "cond": {
+          "label": "A'yı seç",
+          "help": "Açık veya kapalı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "cond~is_valid": {
+      "title": "Geçerli mi?",
+      "help": "Entity orada mı? Her entity tutamacı çalışır: oyuncu ya da bot, prop, yaratık, NPC, etkileşimli nesne, bileşen, oluşturulan entity ya da silah (bir oluşturma node'unun Entity'si), harita entity'si. Kaldırılmış olan geçerli değildir.",
+      "example": "Raunt başlayınca \"Geçerli mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Nesne",
+          "help": "Nesne: entity (haritadaki bir nesne). İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Geçerli",
+          "help": "Geçerli: evet veya hayır."
+        }
+      }
+    },
+    "player~is_player": {
+      "title": "Oyuncu mu?",
+      "help": "Entity oyundaki bir oyuncu (ya da bot) mu?",
+      "example": "Raunt başlayınca \"Oyuncu mu?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Oyuncu",
+          "help": "Oyuncu: evet veya hayır."
+        }
+      }
+    },
+    "creature~is": {
+      "title": "Yaratık mı?",
+      "help": "Entity bot beyninin yaratıklarından biri mi?",
+      "example": "Raunt başlayınca \"Yaratık mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "Entity",
+          "help": "Entity. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Yaratık",
+          "help": "Yaratık: evet veya hayır."
+        }
+      }
+    },
+    "math~fn": {
+      "title": "Matematik fonksiyonu",
+      "help": "Mutlak değer, yuvarlama, karekök ve daha fazlası; Kırp, kesirli kısmı sıfıra doğru atar (-2,7, -2 olur; Aşağı yuvarla ise -3 verir).",
+      "example": "Raunt başlayınca \"Matematik fonksiyonu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Giriş",
+          "help": "Giriş: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: sayı."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Giriş",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "op": {
+          "label": "İşlem",
+          "help": "Birini seç: Mutlak (eksisiz), Yuvarla, Aşağı yuvarla, Yukarı yuvarla, Karekök, Eksi, İşaret (-1, 0, 1), Kırp (sıfıra doğru).",
+          "choices": {
+            "abs": "Mutlak (eksisiz)",
+            "round": "Yuvarla",
+            "floor": "Aşağı yuvarla",
+            "ceil": "Yukarı yuvarla",
+            "sqrt": "Karekök",
+            "neg": "Eksi",
+            "sign": "İşaret (-1, 0, 1)",
+            "trunc": "Kırp (sıfıra doğru)"
+          }
+        }
+      }
+    },
+    "math~clamp": {
+      "title": "Sınırla",
+      "help": "Bir sayıyı Min ile Max arasında tutar.",
+      "example": "Raunt başlayınca \"Sınırla\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Değer",
+          "help": "Değer: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "min": {
+          "label": "Min",
+          "help": "Min: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Max: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: sayı."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "Değer",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "min": {
+          "label": "Min",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "max": {
+          "label": "Max",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "math~lerp": {
+      "title": "Lerp",
+      "help": "A ile B arasında bir sayı: Alfa 0 ise A, 1 ise B, 0,5 tam ortası.",
+      "example": "Raunt başlayınca \"Lerp\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "Alfa: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sonuç",
+          "help": "Sonuç: sayı."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "alpha": {
+          "label": "Alfa",
+          "help": "-100 ile 100 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "math~in_range": {
+      "title": "Aralıkta mı?",
+      "help": "Sayı Min ile Max arasında mı?",
+      "example": "Raunt başlayınca \"Aralıkta mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Değer",
+          "help": "Değer: sayı. Kablo bağlanmalı."
+        },
+        "min": {
+          "label": "Min",
+          "help": "Min: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "max": {
+          "label": "Max",
+          "help": "Max: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Aralıkta",
+          "help": "Aralıkta: evet veya hayır."
+        }
+      },
+      "params": {
+        "min": {
+          "label": "Min",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "max": {
+          "label": "Max",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "math~number": {
+      "title": "Sayı",
+      "help": "Bir sayı.",
+      "example": "Raunt başlayınca \"Sayı\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Sayı",
+          "help": "Sayı."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Sayı",
+          "help": "-100.000 ile 100.000 arası bir sayı."
+        }
+      }
+    },
+    "text~literal": {
+      "title": "Metin",
+      "help": "Bir metin.",
+      "example": "Raunt başlayınca \"Metin\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Metin",
+          "help": "Metin."
+        }
+      },
+      "params": {
+        "value": {
+          "label": "Metin",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        }
+      }
+    },
+    "text~append": {
+      "title": "Metin birleştir",
+      "help": "B, A'nın hemen arkasına (boşluk istiyorsan B'ye ekle).",
+      "example": "Raunt başlayınca \"Metin birleştir\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "A",
+          "help": "A: metin. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "B: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Metin",
+          "help": "Metin."
+        }
+      },
+      "params": {
+        "a": {
+          "label": "A",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "b": {
+          "label": "B",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "text~format": {
+      "title": "Metni biçimle",
+      "help": "[0] [1] [2] [3] yerine kablolanan değerlerin konduğu metin.",
+      "example": "Raunt başlayınca \"Metni biçimle\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a0": {
+          "label": "[0]",
+          "help": "[0]: herhangi bir değer. İsteğe bağlı."
+        },
+        "a1": {
+          "label": "[1]",
+          "help": "[1]: herhangi bir değer. İsteğe bağlı."
+        },
+        "a2": {
+          "label": "[2]",
+          "help": "[2]: herhangi bir değer. İsteğe bağlı."
+        },
+        "a3": {
+          "label": "[3]",
+          "help": "[3]: herhangi bir değer. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Metin",
+          "help": "Metin."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Biçim",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama."
+        }
+      }
+    },
+    "text~contains": {
+      "title": "Metni içeriyor mu?",
+      "help": "B, A'nın içinde bir yerde geçiyor mu (büyük/küçük harf fark etmez)?",
+      "example": "Raunt başlayınca \"Metni içeriyor mu?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Metin",
+          "help": "Metin. Kablo bağlanmalı."
+        },
+        "b": {
+          "label": "Aranan",
+          "help": "Aranan: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İçeriyor",
+          "help": "İçeriyor: evet veya hayır."
+        }
+      },
+      "params": {
+        "b": {
+          "label": "Aranan",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "text~length": {
+      "title": "Metin uzunluğu",
+      "help": "Metnin kaç karakteri olduğu.",
+      "example": "Raunt başlayınca \"Metin uzunluğu\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Metin",
+          "help": "Metin. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Uzunluk",
+          "help": "Uzunluk: sayı."
+        }
+      }
+    },
+    "text~to_number": {
+      "title": "Metinden sayıya",
+      "help": "Metinde yazan sayı (yoksa 0).",
+      "example": "Raunt başlayınca \"Metinden sayıya\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "a": {
+          "label": "Metin",
+          "help": "Metin. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sayı",
+          "help": "Sayı."
+        }
+      }
+    },
+    "text~from": {
+      "title": "Metne çevir",
+      "help": "Metin olarak bir değer: sayı, oyuncunun adı, vektör, enum'un adı...",
+      "in": {
+        "a": {
+          "label": "Değer",
+          "help": "Değer: \"İçerik türü\" ayarında seçilen tür. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Metin",
+          "help": "Metin."
+        }
+      },
+      "params": {
+        "of": {
+          "label": "İçerik türü",
+          "help": "İçinde ne tür değerler tuttuğu."
+        }
+      }
+    },
+    "marker~find": {
+      "title": "İşaret bul",
+      "help": "Haritanın bu türdeki işareti (haritanın sırasıyla 1., 2....; bir yolun noktaları kendi sırasıyla), nerede olduğu ve haritada olup olmadığı.",
+      "in": {
+        "n": {
+          "label": "Hangisi",
+          "help": "Hangisi: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İşaret",
+          "help": "İşaret: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        },
+        "found": {
+          "label": "Bulundu",
+          "help": "Bulundu: evet veya hayır."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "İşaret",
+          "help": "Bu modun kendi parçalarından seçilir."
+        },
+        "n": {
+          "label": "Hangisi (1., 2....)",
+          "help": "1 ile 128 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "marker~count": {
+      "title": "İşaret sayısı",
+      "help": "Haritada bu türden kaç işaret olduğu.",
+      "out": {
+        "out": {
+          "label": "Adet",
+          "help": "Adet: sayı."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "İşaret",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "marker~get": {
+      "title": "İşaret key'i",
+      "help": "Haritanın bir işarete verdiği bir key (harita vermediyse kitin varsayılanı), metin ve sayı olarak.",
+      "example": "Raunt başlayınca \"İşaret key'i\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "in": {
+          "label": "İşaret",
+          "help": "İşaret: entity (haritadaki bir nesne). Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "text": {
+          "label": "Metin",
+          "help": "Metin."
+        },
+        "num": {
+          "label": "Sayı",
+          "help": "Sayı."
+        }
+      },
+      "params": {
+        "key": {
+          "label": "Key",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "marker~for_each": {
+      "title": "Her işaret için",
+      "help": "Bu türdeki her işaret için (bir yolun noktaları sırayla) \"Her seferinde\"yi bir kez çalıştırır, sonra \"Sonra\".",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        }
+      },
+      "out": {
+        "each": {
+          "label": "Her seferinde",
+          "help": "Her öğe için bir kez çalışır."
+        },
+        "entity": {
+          "label": "İşaret",
+          "help": "İşaret: entity (haritadaki bir nesne)."
+        },
+        "index": {
+          "label": "Numara (1'den)",
+          "help": "Numara (1'den): sayı."
+        },
+        "then": {
+          "label": "Sonra",
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "marker": {
+          "label": "İşaret",
+          "help": "Bu modun kendi parçalarından seçilir."
+        }
+      }
+    },
+    "vec~make": {
+      "title": "Vektör oluştur",
+      "help": "X, Y ve Z'den bir konum veya yön.",
+      "example": "Raunt başlayınca \"Vektör oluştur\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "x": {
+          "label": "X",
+          "help": "X: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "y": {
+          "label": "Y",
+          "help": "Y: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "z": {
+          "label": "Z",
+          "help": "Z: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Vektör",
+          "help": "Vektör: konum veya yön (X, Y, Z)."
+        }
+      },
+      "params": {
+        "x": {
+          "label": "X",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "y": {
+          "label": "Y",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "z": {
+          "label": "Z",
+          "help": "-100.000 ile 100.000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
     }
   }
 }
