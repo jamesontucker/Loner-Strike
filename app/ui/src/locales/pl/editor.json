@@ -2158,7 +2158,7 @@
   },
   "flatHandles": {
     "shear": "Pochyl o {{units}} jedn.",
-    "size": "Rozmiar {{width}} × {{height}} ({{mod}}+przeciągnij środek krawędzi, aby pochylić)"
+    "size": "Rozmiar {{width}} × {{height}} ({{mod}}przeciągnij środek krawędzi, aby pochylić)"
   },
   "unsaved": {
     "newMap": "„{{name}}” ma niezapisane zmiany. Zostawić je i zacząć nową mapę?",

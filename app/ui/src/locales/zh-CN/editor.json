@@ -1993,7 +1993,7 @@
   },
   "flatHandles": {
     "shear": "切变 {{units}} 单位",
-    "size": "尺寸 {{width}} × {{height}}（{{mod}}+拖动边的中点可切变）"
+    "size": "尺寸 {{width}} × {{height}}（{{mod}}拖动边的中点可切变）"
   },
   "unsaved": {
     "newMap": "“{{name}}”有未保存的修改。放弃这些修改并新建地图吗？",

@@ -2048,7 +2048,7 @@
   },
   "flatHandles": {
     "shear": "Shear {{units}} units",
-    "size": "Size {{width}} × {{height}} ({{mod}}-drag an edge's middle to shear)"
+    "size": "Size {{width}} × {{height}} ({{mod}}drag an edge's middle to shear)"
   },
   "unsaved": {
     "newMap": "“{{name}}” has unsaved changes. Leave them and start a new map?",

@@ -2048,7 +2048,7 @@
   },
   "flatHandles": {
     "shear": "{{units}} Units scheren",
-    "size": "Größe {{width}} × {{height}} ({{mod}}-Ziehen an der Mitte einer Kante schert)"
+    "size": "Größe {{width}} × {{height}} ({{mod}}Ziehen an der Mitte einer Kante schert)"
   },
   "unsaved": {
     "newMap": "„{{name}}“ hat ungespeicherte Änderungen. Verwerfen und eine neue Map beginnen?",

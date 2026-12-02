@@ -1993,7 +1993,7 @@
   },
   "flatHandles": {
     "shear": "Shear: {{units}} birim",
-    "size": "Boyut {{width}} × {{height}} (shear için bir kenarın ortasını {{mod}}+sürükle)"
+    "size": "Boyut {{width}} × {{height}} (shear için bir kenarın ortasını {{mod}}sürükle)"
   },
   "unsaved": {
     "newMap": "“{{name}}” içinde kaydedilmemiş değişiklikler var. Bırakıp yeni bir harita başlatılsın mı?",

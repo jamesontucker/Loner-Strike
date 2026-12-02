@@ -2103,7 +2103,7 @@
   },
   "flatHandles": {
     "shear": "Šķiebt par {{units}} vienībām",
-    "size": "Izmērs {{width}} × {{height}} ({{mod}}-vilkt malas vidu, lai šķiebtu)"
+    "size": "Izmērs {{width}} × {{height}} ({{mod}}vilkt malas vidu, lai šķiebtu)"
   },
   "unsaved": {
     "newMap": "Kartē „{{name}}” ir nesaglabātas izmaiņas. Atmest tās un sākt jaunu karti?",

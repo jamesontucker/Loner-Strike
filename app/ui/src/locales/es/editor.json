@@ -2103,7 +2103,7 @@
   },
   "flatHandles": {
     "shear": "Inclinar {{units}} unidades",
-    "size": "Tamaño {{width}} × {{height}} ({{mod}}+arrastrar el centro de un borde para inclinar)"
+    "size": "Tamaño {{width}} × {{height}} ({{mod}}arrastrar el centro de un borde para inclinar)"
   },
   "unsaved": {
     "newMap": "\"{{name}}\" tiene cambios sin guardar. ¿Dejarlos y empezar un mapa nuevo?",

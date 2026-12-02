@@ -15,7 +15,7 @@ import { gsToThree, ROOT_ROTATION, type Vec3 } from "../viewer/coords";
 import { viewElement } from "./Marquee";
 import { selectionBounds, snap, useEditor, type ViewId } from "./store";
 import { tr } from "../../../i18n";
-import { keyName, MAC } from "../../../i18n/keys";
+import { modPrefix } from "../../../i18n/keys";
 
 type FlatView = Exclude<ViewId, "3d">;
 /** The axis a flat view looks along, and its two screen axes (right, up) in GoldSrc. */
@@ -219,7 +219,7 @@ export function FlatHandles({ view }: { view: FlatView }) {
         useEditor.setState({ preview: scaleAbout(f, pivot) });
         setDrag([lo, hi]);
         const size = [u, v].map((i) => Math.round((hi[i] - lo[i]) * 100) / 100);
-        useTools.getState().setHover(tr("editor:flatHandles.size", { width: size[0], height: size[1], mod: MAC ? "⌘" : keyName("Ctrl") }));
+        useTools.getState().setHover(tr("editor:flatHandles.size", { width: size[0], height: size[1], mod: modPrefix() }));
         s.invalidate();
       };
       const up = async () => {

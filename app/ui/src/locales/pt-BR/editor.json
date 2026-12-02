@@ -2103,7 +2103,7 @@
   },
   "flatHandles": {
     "shear": "Shear de {{units}} unidades",
-    "size": "Tamanho {{width}} × {{height}} ({{mod}}+arrastar o meio de uma aresta para fazer shear)"
+    "size": "Tamanho {{width}} × {{height}} ({{mod}}arrastar o meio de uma aresta para fazer shear)"
   },
   "unsaved": {
     "newMap": "\"{{name}}\" tem mudanças não salvas. Deixar assim e começar um mapa novo?",
