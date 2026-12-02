@@ -183,3 +183,51 @@ Random (spawns) = Aleatório.
 
 Original, Lobby de noob, Servidor pub, Lobby misto, Lan house (LAN party), Matchmaking,
 Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
+
+## Servers, hosting and moderation
+
+| English | pt-BR | Notes |
+|---|---|---|
+| Steam | a Steam | feminine: "na Steam", "da Steam", "Listado na Steam" |
+| machine (VPS) | máquina | server = servidor do jogo; keep the two apart |
+| Linux server / VPS | servidor Linux / VPS (a VPS) | |
+| join (a server) | entrar (em) | button "Entrar" |
+| Who can join | Quem pode entrar | tab name |
+| This network / Anyone with the address / Listed on Steam | Esta rede / Qualquer um com o endereço / Listado na Steam | visibility options |
+| join password | senha de entrada | |
+| console password / RCON | senha do console (RCON) | |
+| Overview / Health | Visão geral / Saúde | server tabs |
+| Rotation & extras | Rotação e extras | |
+| Spectators & demos | Espectadores e demos | |
+| Website, downloads & Discord | Site, downloads e Discord | |
+| Shared control | Controle compartilhado | feature name |
+| helper | ajudante / quem ajuda | |
+| owner | dono | role name "Dono" |
+| role | cargo | |
+| invite | convite | |
+| take away access | tirar o acesso | |
+| Wipe and rebuild | Apagar e recriar | |
+| Reinstall / Repair | Reinstalar / Reparar | |
+| bot brain | cérebro dos bots | |
+| start options | opções de início | |
+| tick rate | tick rate | |
+| player slots | slots | |
+| reserved slot | slot reservado | |
+| fast downloads | downloads rápidos | |
+| mirror | mirror | |
+| crash | crash / crashes | |
+| webhook | webhook | |
+| report (player) | denúncia / denunciar | |
+| chat log | log do chat | |
+| swear filter | filtro de palavrões | "Star it out" = Trocar por asteriscos |
+| unmute / unban | desmutar / desbanir | lift a ban = tirar o ban |
+| voice (chat) | voice | "chat e voice" |
+| claim (a server) | reivindicar | application = candidatura; supporter = apoiador |
+| link (Steam to Discord) | vincular | |
+| perks / abilities | vantagens / habilidades | |
+| spawn gear | equipamento de spawn | |
+| double jump / grappling hook | pulo duplo / gancho (hook) | |
+| delay (HLTV) | delay | |
+| map vote / vote kick / vote ban | votação de mapa / votekick / voteban | |
+| away (AFK) players | jogadores AFK | |
+| Back up | Fazer backup | |
