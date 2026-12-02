@@ -283,6 +283,16 @@ Who 谁 · Only these 只限这些 · Velocity / Speed 速度 · Scale 缩放 ·
 loot container 物资箱 · wave spawner 波次刷怪点 · extraction point 撤离点 · knocked down 倒地 / 被击倒 · bleed out 失血死亡 ·
 Get Up 救起 · perk 技能 · modifier 倍率 · interactable 可互动物 · projectile 投射物 · turret (kit) 炮塔（套件） · round table 回合表 ·
 Unreal names in help (Spawn Collision Handling, Always Spawn...) stay English in parentheses.
+Part 2 (ids 222-442): Sequence 序列 · Do Once 执行一次 · Do N 执行 N 次 · Gate 门 · Flip Flop kept · For Loop / For Loop with Break /
+While Loop For 循环 / 带中断的 For 循环 / While 循环 · Switch on Number / Text / Enum 按数字切换 / 按文本切换 / 按枚举切换 · Is Valid?
+是否有效？ · Retriggerable Delay 可重触发延迟 · Set Timer by Function / Event 按函数设置计时器 / 按事件设置计时器 · Clear Timer 清除计时器 ·
+Function Entry / Return Node / Call / Call Pure 函数入口 / 返回节点 / 调用 / 调用纯函数 · Macro Entry / Exit 宏入口 / 宏出口 · Print String
+打印字符串 · Equal 等于 · Clamp 限制范围 · Lerp, Alpha, Timeline, Update kept · Make Vector 创建向量 · casting (As Player…) 类型转换
+(As Player 转换为玩家) · Bots: X 机器人：X · Creature X 生物X (Creature Go To 生物前往) · Objective Marker 目标标记 · Mute Voice / Gag
+Chat 语音禁言 / 打字禁言 · Get Row / Get Cell / Find Rows 获取行 / 获取单元格 / 查找行 · Saved Value 存档数值 · personality influence 个性影响 ·
+tier 阶. Pins: Completed / Finished 已完成 · Loop Body 循环体 · Item (array) 项 · Holds 容纳 · Default 默认 · Cases 分支值 · Selection 选择项 ·
+First / Last (For Loop) 起始 / 结束 · Is Valid / Is Not Valid 有效 / 无效. Part 3 titles named in part 2 help: Play Sound 2D 播放 2D 声音 ·
+Play Sound at Location 在位置播放声音 · Color 颜色 · Make Color 创建颜色.
 
 ## Community, Creature Studio, spray maker, bot people (added with community/creatures/spray/people)
 
