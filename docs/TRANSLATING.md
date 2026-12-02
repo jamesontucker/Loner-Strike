@@ -41,7 +41,8 @@ What the work on the system left to convert, and the plumbing notes, are in
    in the app (not Automatic), Play starts the game with `+setinfo lang <code>` so the
    in-game text follows the app; Automatic leaves the game's own setting alone.
 
-3. Run `python3 scripts/i18n-check.py <lang>`: it shows how much is translated and fails
+3. Run `python3 scripts/i18n-check.py <lang>` (placeholders, coverage) and `python3 scripts/i18n-langcheck.py <lang>` (English left in, another language's letters or script)
+   : it shows how much is translated and fails
    on a text whose placeholders differ from English's.
 
 ### Rules for translators

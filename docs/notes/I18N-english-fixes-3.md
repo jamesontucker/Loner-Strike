@@ -53,3 +53,26 @@
 - GAME gm_laststand fills LST_GATE_COMPASS with hard-coded N/NE letters instead of CP_COMPASS_* keys; JB_WHY_OUT_OF_LR unclear (means last prisoner used up all last requests). zh: CP_PK_DOUBLE_TAP_D/LIGHT_FEET_D were worked around ("dmg（伤害）") because the checker misread "% d"; checker fixed, revisit zh wording.
 - TOOLS Overview.tsx writes() puts English "north up"/"sideways" into {{way}} (use turnNorth/turnSideways keys); assets pictureBecomesTextureWad + "{" + makeClearPartsSee split sentence; navfix couldntOpenSNav/readingSNav "{{map}}'s nav" possessive.
 - TOOLS toFixed() numbers (MB, zoom, kills per bot-minute) ignore locale decimal comma -> fmtNumber; no plurals: navfix areasAlt/deleteAreas/deletedAreas/fixProblems/fix, doctor all/checksPassed*, health diedTCt/terroristsWonRoundsCts, assets looks, callouts mapKilled; FixScene.tsx:522 "Map"; plugins monaco.ts "whole plugin"/"from a template"; plugins communityDoesntTakePlugins four pieces; stale context notes navfix.md/playercfg.md (oneWay2, drawArea2).
+- TOOLS health:nothingRecordedLayerReport "before maps were added" probably means layers; assets:matching unused?
+- EDITOR tour.* {{keys}} contains English "or".
+- GAME _1/_N plural pairs (PB_NEXT_MAP_1/_N, CP_TURRET_OUT_1/_N, CP_CREATURE_LEFT_1/_N) cannot express ru/uk/pl plural forms -> plural helper in ls_lang.inc (per-language rule, keys _ONE/_FEW/_MANY/_OTHER); SC_KNIFE_WON / SC_OVER_WIN drop team name into sentence; check main menu and nav menu byte size in a real client (ru near 512).
+- GAME gm_scrim.sma team_label() writes "Team %s"/"Team %d" in code -> SC_OVER_WIN shows English "Team 1".
+- STUDIO NODES timer~repeat "more" says "Runs Tick" but pin is "Each"; game~run_command "more" says "the node's OK is No" but output is "Ran"; two nodes titled "Set Gravity" (player~ / world~) -> distinct titles; docs/i18n-context/studio.md still says node titles stay English (update).
+- GAME unused keys EX_VOTE_IS_OFF_ON / EX_VOTE_NEEDS_AT_LEAST (remove); SC_HOST fills both subject and agent slots ("%s started" / "Paused by %s") -> separate keys; CP_DIR_AHEAD vs BR_DIR_AHEAD wording differs.
+- TOOLS navfix:unitsFloorAt spaces before {{place}}/{{reach}}/{{hiding}} that start with " · " (double spaces); demos.md names first64 (now first); health.md stuckAll_* has {{duration}} too.
+- GAME context note game.md: CP_YOU_RE_NEXT_SPAWN %s is a class name, not a distance line.
+- STUDIO NODES pick random player/entity "Found" pin has stock help "Goes on when it's done."; CROSS-LANGUAGE TODO after node translations: studio.json (canvas.start.* etc.) and context notes refer to node titles in English -> each language must use its translated node titles there.
+- GAME JB_HOW_PICKED "(picked)" unclear who picked; GM_NOTE_SAFE_MODE awkward with gendered mode names.
+- STUDIO NODES amx~call "OK is No" vs pin "Called"; creature~go_to help "Then resume" vs choice "Resume hunting"; event~player_said "Team Only" vs label "Team only"; "Play Sound At" vs "Play Sound at Location" nearly identical titles.
+- STUDIO NODES help "Runs on Spawned." / "Runs on Timed out." style; msg~broadcast, comp~create, player~give_weapon, game~set_cvar "Pick one" lists end with "….".
+- STUDIO NODES Set Team help "from next spawn" vs more "switches at once"; CROSS-LANGUAGE: palette strings in <lang>/studio.json ("Custom Event: {{name}}", "Call {{name}}", "Set Timer by {{name}}", "Switch on {{name}}") kept English in several languages because titles were English -> translate to match node titles.
+- TOOLS community madeOthersGameMode has literal "&gt;" in plain text (check catalogs for HTML entities); creatures/words.ts hard-codes "Counter-Terrorists".
+- STUDIO NODES duplicate titles: comp~zone_stage getter vs event both "Zone Stage"; "Is Valid?" vs "Is Valid"; player~is_supporter help "Has the player the ... role" awkward.
+- STUDIO NODES spawn nodes help/Drop In say "wired into At" but pin is "At entity".
+- STUDIO NODES player~strip help says "turn Knife off" but setting is "Keep the knife".
+- STUDIO NODES fx~marker_remove Marker input help says "an entity" (it is an Objective Marker handle); debug~print help "unless Chat is off" vs setting "Also in chat"; table~find/table~keys outputs described as "any value" but are lists.
+- STUDIO NODES asset~decal help names "Place Decal" but node is "Decal"; col~takes_damage help names "Set God Mode" but node is "God Mode".
+- STUDIO NODES "Pick one" help for creature~spawn tier and br~armor vest/helmet lists 1-3 not in choices; Rotation (pitch, yaw, roll) pins described as "a position or direction (X, Y, Z)".
+- STUDIO NODES bots~offer pin "What" but other help calls it "Kind"; flow~do_n N pin help "The n."; event~custom "lsev_<its map name>" angle-bracket text.
+- STUDIO NODES timer~clear refers to "Set Timer's handle" but nodes are Set Timer by Function/Event; player~transform help mentions velocity output (check it exists).
+- STUDIO NODES asset~decal and fx~decal both titled "Decal".
