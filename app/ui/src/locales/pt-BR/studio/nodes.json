@@ -21,10 +21,10 @@
     "npc": "NPC",
     "creature": "Criatura",
     "projectile": "Projétil",
-    "volume": "Volume de trigger",
+    "volume": "Trigger volume",
     "objmarker": "Marcador de objetivo",
     "component": "Componente",
-    "soundloop": "Loop de som",
+    "soundloop": "Som em loop",
     "var": "Variável"
   },
   "nodes": {
@@ -40,7 +40,7 @@
     },
     "event~round_ended": {
       "title": "Round terminou",
-      "help": "Roda quando um round termina. \"Vencedor\" é nenhum time quando dá empate.",
+      "help": "Roda quando um round termina. \"Vencedor\" fica sem time quando dá empate.",
       "example": "\"Round terminou\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -48,7 +48,7 @@
         },
         "winner": {
           "label": "Vencedor",
-          "help": "O time que venceu; nenhum time quando dá empate."
+          "help": "O time que venceu; fica sem time quando dá empate."
         },
         "round": {
           "label": "Número do round",
@@ -212,7 +212,7 @@
     "event~player_touched": {
       "title": "Jogador tocou",
       "help": "Roda quando um jogador entra num trigger (trigger_multiple) com este nome, no máximo uma vez por segundo cada. Nome vazio: qualquer um.",
-      "cost": "Roda no máximo uma vez por segundo por jogador, para um trigger não inundar o modo.",
+      "cost": "Roda no máximo uma vez por segundo por jogador, para um trigger não sobrecarregar o modo.",
       "example": "\"Jogador tocou\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -347,9 +347,9 @@
       }
     },
     "comp~on_wave_spawn": {
-      "title": "Onda trouxe um",
+      "title": "Onda trouxe inimigo",
       "help": "O spawner de uma onda vai trazer um inimigo. \"Spawner\" é o spawner de ondas, não o inimigo (ele ainda não existe): para agir nos inimigos dele, use \"Para cada criatura\" (um instante depois) ou \"Criatura morta\".",
-      "example": "\"Onda trouxe um\" mostra no console do servidor o que entrega.",
+      "example": "\"Onda trouxe inimigo\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
           "help": "Segue quando termina."
@@ -442,7 +442,7 @@
     },
     "comp~on_barricade_repaired": {
       "title": "Barricada consertada",
-      "help": "Uma barricada foi consertada uma etapa (por \"Jogador\"; ninguém quando foi o modo).",
+      "help": "Uma barricada recebeu um reparo (por \"Jogador\"; ninguém quando foi o modo).",
       "example": "\"Barricada consertada\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -886,8 +886,8 @@
       },
       "out": {
         "out": {
-          "label": "Vivo",
-          "help": "Vivo: um número."
+          "label": "Vivos",
+          "help": "Vivos: um número."
         }
       },
       "params": {
@@ -1033,7 +1033,7 @@
     },
     "timer~repeat": {
       "title": "Repetir",
-      "help": "Roda \"A cada vez\" a cada alguns segundos, um certo número de vezes (0: até o round acabar). \"Então\" roda na hora.",
+      "help": "Roda \"A cada vez\" de tantos em tantos segundos, um certo número de vezes (0: até o round acabar). \"Então\" roda na hora.",
       "more": "Roda \"A cada vez\" a cada tantos segundos, \"Vezes\" vezes (0: até o round acabar ou você parar). \"Então\" roda na hora.",
       "cost": "Um intervalo curto com muita coisa depois de \"A cada vez\" é o jeito mais comum de um modo ficar pesado. Meio segundo ou mais costuma bastar.",
       "example": "Quando um round começa, \"Repetir\" roda.",
@@ -1132,7 +1132,7 @@
     "player~give_weapon": {
       "title": "Dar arma",
       "help": "Dá a um jogador vivo uma arma e balas extras. Não faz nada para um jogador morto, ou para quem já tem essa arma (o debugger marca isso). O nome de uma arma pode vir por fio (de uma tabela de dados, por exemplo): ak47, deagle, knife...",
-      "more": "Dá a arma com munição reserva. Um jogador que já tem uma nesse slot ganha ela também; use \"Tirar armas\" antes para um loadout limpo.",
+      "more": "Dá a arma com munição extra. Um jogador que já tem uma nesse slot ganha esta também; use \"Tirar armas\" antes para um loadout limpo.",
       "example": "Quando um jogador dá spawn, \"Dar arma\" roda.",
       "in": {
         "exec": {
@@ -1496,7 +1496,7 @@
     },
     "comp~create": {
       "title": "Criar componente",
-      "help": "Cria um componente numa entidade (ligada em \"Na entidade\", ou a que tem este nome), com keys como radius=160 capture_secs=8. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto (sem \"Velocidade\" nem \"Escala\": um componente é uma zona).",
+      "help": "Cria um componente numa entidade (ligada em \"Na entidade\", ou a que tem este nome), com keys como radius=160 capture_secs=8. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto (sem \"Velocidade\" nem \"Escala\": um componente é uma zona).",
       "risk": "Cada componente é uma entidade; remova os que você não usa mais.",
       "example": "Quando um round começa, \"Criar componente\" roda e o resultado é mostrado.",
       "in": {
@@ -1787,7 +1787,7 @@
     },
     "comp~door": {
       "title": "Porta",
-      "help": "Abre ou fecha uma porta com tempo.",
+      "help": "Abre ou fecha uma porta temporizada.",
       "example": "Quando um round começa, \"Porta\" roda.",
       "in": {
         "exec": {
@@ -1816,7 +1816,7 @@
     },
     "comp~barricade_set_hp": {
       "title": "Definir vida da barricada",
-      "help": "Define a vida de uma barricada (0 quebra; acima de 0 põe ela de pé de novo).",
+      "help": "Define a vida de uma barricada (0 quebra; acima de 0 a põe de pé de novo).",
       "example": "Quando um round começa, \"Definir vida da barricada\" roda.",
       "in": {
         "exec": {
@@ -1845,7 +1845,7 @@
     },
     "comp~barricade_repair": {
       "title": "Consertar barricada",
-      "help": "Conserta uma barricada por completo, ou uma etapa, como se o \"Jogador\" ligado segurasse USAR nela.",
+      "help": "Conserta uma barricada por completo, ou um pouco, como se o \"Jogador\" ligado segurasse USAR nela.",
       "example": "Quando um round começa, \"Consertar barricada\" roda.",
       "in": {
         "exec": {
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Criar criatura",
-      "help": "Cria uma criatura deste tipo numa entidade (ligada em \"Na entidade\", ou a que tem este nome). Precisa do cérebro dos bots do Loner-Strike com criaturas (o debugger avisa se não tiver). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
+      "help": "Cria uma criatura deste tipo numa entidade (ligada em \"Na entidade\", ou a que tem este nome). Precisa do cérebro dos bots do Loner-Strike com criaturas (o debugger avisa se não tiver). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
       "example": "Quando um round começa, \"Criar criatura\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -2190,7 +2190,7 @@
     },
     "event~team_changed": {
       "title": "Trocou de time",
-      "help": "Roda uma vez quando um jogador entra num time ou troca de time (Espectador é nenhum time).",
+      "help": "Roda uma vez quando um jogador entra num time ou troca de time (Espectador conta como sem time).",
       "example": "\"Trocou de time\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -2307,7 +2307,7 @@
     "flow~for_each_player": {
       "title": "Para cada jogador",
       "help": "Roda \"A cada vez\" uma vez para cada jogador que se encaixa, depois \"Então\". \"Quem\" e \"Time\" podem vir por fio (uma variável, um \"Selecionar\"); \"Só estes\" percorre uma lista de jogadores em vez disso (\"Jogadores no raio\"...). \"Interromper\" para antes. Para qualquer lista sua, use Arrays > \"Para cada\".",
-      "more": "Roda \"A cada vez\" uma vez para cada jogador que bate, depois \"Então\". O pin \"Jogador\" é o jogador atual dentro de \"A cada vez\". \"Quem\" é a opção do node até algo ser ligado nele (uma variável do enum Who, um \"Selecionar\"); \"Time\", quando ligado, decide no lugar. Para uma lista que você montou, use Arrays > \"Para cada\".",
+      "more": "Roda \"A cada vez\" uma vez para cada jogador que se encaixa, depois \"Então\". O pin \"Jogador\" é o jogador atual dentro de \"A cada vez\". \"Quem\" é a opção do node até algo ser ligado nele (uma variável do enum Who, um \"Selecionar\"); \"Time\", quando ligado, decide no lugar. Para uma lista que você montou, use Arrays > \"Para cada\".",
       "cost": "No máximo 32 jogadores, então é leve. Dentro de um \"Repetir\" que dispara muito, vai somando.",
       "example": "Quando um round começa, \"Para cada jogador\" roda e o resultado é mostrado.",
       "in": {
@@ -2320,7 +2320,7 @@
         },
         "who": {
           "label": "Quem",
-          "help": "Quais jogadores, como o enum Who embutido (ligue uma variável ou um \"Selecionar\"). Sem fio: a opção \"Quem\"."
+          "help": "Quais jogadores, como o enum Who de fábrica (ligue uma variável ou um \"Selecionar\"). Sem fio: a opção \"Quem\"."
         },
         "team": {
           "label": "Time (substitui \"Quem\")",
@@ -2432,7 +2432,7 @@
         },
         "who": {
           "label": "Quem",
-          "help": "Quais jogadores, como o enum Who embutido (ligue uma variável ou um \"Selecionar\"). Sem fio: a opção \"Quem\"."
+          "help": "Quais jogadores, como o enum Who de fábrica (ligue uma variável ou um \"Selecionar\"). Sem fio: a opção \"Quem\"."
         },
         "team": {
           "label": "Time (substitui \"Quem\")",
@@ -2769,7 +2769,7 @@
           "help": "O jogador. Precisa de um fio."
         },
         "color": {
-          "label": "Cor (vale mais que a opção)",
+          "label": "Cor (substitui a opção)",
           "help": "Uma cor para usar no lugar da opção \"Cor\": ligue um node \"Cor\" (escolha no seletor dele), \"Criar cor\" ou uma variável de cor. Sem fio: a opção \"Cor\"."
         }
       },
@@ -2871,7 +2871,7 @@
     },
     "player~freeze": {
       "title": "Congelar",
-      "help": "Congela um jogador no lugar (ou deixa ele se mexer de novo).",
+      "help": "Congela um jogador no lugar (ou o deixa se mexer de novo).",
       "example": "Quando um jogador dá spawn, \"Congelar\" roda.",
       "in": {
         "exec": {
@@ -3099,7 +3099,7 @@
           "choices": {
             "radio/go": "Rádio: Go go go",
             "radio/locknload": "Rádio: Lock and load",
-            "radio/ctwin": "Rádio: CTs vencem",
+            "radio/ctwin": "Rádio: CTs win",
             "radio/terwin": "Rádio: Terroristas vencem",
             "radio/rounddraw": "Rádio: round empatado",
             "radio/bombpl": "Rádio: bomba plantada",
@@ -3114,7 +3114,7 @@
     "game~set_cvar": {
       "title": "Definir configuração",
       "help": "Muda agora uma das configurações do jogo.",
-      "more": "Uma configuração muda pelo resto do mapa. Para configurações que o modo sempre quer, adicione elas em \"Configurações do jogo\" deste modo (aplicadas a cada mapa).",
+      "more": "Uma configuração muda pelo resto do mapa. Para configurações que o modo sempre quer, adicione-as em \"Configurações do jogo\" deste modo (aplicadas a cada mapa).",
       "risk": "Algumas configurações são aplicadas de novo pelo game.cfg do próprio jogo depois das do modo, então não pegam: a bomba para os TRs (mp_give_player_c4) é uma delas. Tire a bomba com \"Remover arma\" (c4) em \"Round começou\".",
       "example": "Quando um round começa, \"Definir configuração\" roda.",
       "in": {
@@ -3134,7 +3134,7 @@
       "params": {
         "cvar": {
           "label": "Configuração",
-          "help": "Escolha: Todos contra todos (1 = ligado), Fogo amigo (1 = ligado), Gravidade (800 = normal), Tempo de compra (minutos), Dinheiro inicial, Controle no ar (10 = normal), Tempo do round (minutos, próximo round), Freeze time (segundos, próximo round), Rounds só acabam quando o modo mandar (1 = ligado), Balanceamento de times (1 = ligado), Máximo de jogadores a mais que o outro time (0 = qualquer), Bomba para os TRs (1 = ligado) e mais 2.",
+          "help": "Escolha: Todos contra todos (1 = ligado); Fogo amigo (1 = ligado); Gravidade (800 = normal); Tempo de compra (minutos); Dinheiro inicial; Controle no ar (10 = normal); Tempo do round (minutos, próximo round); Freeze time (segundos, próximo round); Rounds só acabam quando o modo mandar (1 = ligado); Balanceamento de times (1 = ligado); Máximo de jogadores a mais que o outro time (0 = qualquer); Bomba para os TRs (1 = ligado) e mais 2.",
           "choices": {
             "mp_freeforall": "Todos contra todos (1 = ligado)",
             "mp_friendlyfire": "Fogo amigo (1 = ligado)",
@@ -3274,7 +3274,7 @@
       "params": {
         "perk": {
           "label": "Perk",
-          "help": "Escolha: Resistente (+50 % de vida), Mãos rápidas (recarga, troca), Double tap (+25 % de dano), Revive rápido, Pés leves (+10 % de velocidade).",
+          "help": "Escolha: Resistente (+50 % de vida); Mãos rápidas (recarga, troca); Double tap (+25 % de dano); Revive rápido; Pés leves (+10 % de velocidade).",
           "choices": {
             "tough": "Resistente (+50 % de vida)",
             "hands": "Mãos rápidas (recarga, troca)",
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Ativar derrubada",
-      "help": "Ligado: um acerto que mataria um jogador (de um time, ou qualquer um) derruba ele em vez disso: ele rasteja e sangra até morrer em alguns segundos; um colega de time (um colega de squad, com squads) segurando USAR por 4 s levanta ele com 50 de vida. Desligado: ninguém mais cai.",
+      "help": "Ligado: um acerto que mataria um jogador (de um time, ou qualquer um) o derruba em vez disso: ele rasteja e sangra até morrer em alguns segundos; um colega de time (um colega de squad, com squads) segurando USAR por 4 s o levanta com 50 de vida. Desligado: ninguém mais cai.",
       "example": "Quando um round começa, \"Ativar derrubada\" roda.",
       "in": {
         "exec": {
@@ -3646,9 +3646,9 @@
       }
     },
     "kd~left": {
-      "title": "Sangra em",
+      "title": "Tempo até sangrar",
       "help": "Segundos que um jogador caído ainda tem (0 quando ele não está caído).",
-      "example": "Quando um jogador dá spawn, \"Sangra em\" é lido e mostrado no console do servidor.",
+      "example": "Quando um jogador dá spawn, \"Tempo até sangrar\" é lido e mostrado no console do servidor.",
       "in": {
         "player": {
           "label": "Jogador",
@@ -3779,7 +3779,7 @@
     },
     "shop~open": {
       "title": "Abrir ou fechar loja",
-      "help": "Abre a loja para negócios, ou fecha.",
+      "help": "Abre a loja para compras, ou fecha.",
       "example": "Quando um round começa, \"Abrir ou fechar loja\" roda.",
       "in": {
         "exec": {
@@ -4083,9 +4083,9 @@
       }
     },
     "npc~behave": {
-      "title": "Comportamento do NPC",
+      "title": "Definir comportamento do NPC",
       "help": "O que um NPC faz sozinho: fica parado, vaga perto do lugar dele, patrulha os alvos dele, ou segue um jogador (ligado em \"Seguir\") por um tempo.",
-      "example": "Quando um round começa, \"Comportamento do NPC\" roda.",
+      "example": "Quando um round começa, \"Definir comportamento do NPC\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -4118,9 +4118,9 @@
       }
     },
     "npc~look_at": {
-      "title": "NPC olhar para",
+      "title": "NPC: olhar para",
       "help": "Vira um NPC para um jogador ou uma entidade.",
-      "example": "Quando um round começa, \"NPC olhar para\" roda.",
+      "example": "Quando um round começa, \"NPC: olhar para\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "Criar NPC",
-      "help": "Cria um NPC numa entidade (ligada em \"Na entidade\"), num ponto, ou na entidade com este nome. O modelo dele é carregado com o mapa (models/...mdl). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
+      "help": "Cria um NPC numa entidade (ligada em \"Na entidade\"), num ponto, ou na entidade com este nome. O modelo dele é carregado com o mapa (models/...mdl). Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
       "example": "Quando um round começa, \"Criar NPC\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Criar interagível",
-      "help": "Cria um interagível numa entidade (ligada em \"Na entidade\"), num ponto, ou na entidade com este nome: um modelo que os jogadores usam (E), com um aviso quando olham para ele. \"Uma vez por round\": usável uma vez por round. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
+      "help": "Cria um interagível numa entidade (ligada em \"Na entidade\"), num ponto, ou na entidade com este nome: um modelo que os jogadores usam (E), com um aviso quando olham para ele. \"Uma vez por round\": usável uma vez por round. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites.",
       "example": "Quando um round começa, \"Criar interagível\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -4352,7 +4352,7 @@
           "help": "Escolhido entre as peças deste modo. Um fio ligado ao pin de mesmo nome tem prioridade."
         },
         "prompt": {
-          "label": "Prompt",
+          "label": "Aviso",
           "help": "Texto: letras, números, espaços e pontuação simples."
         },
         "once": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Criar projétil",
-      "help": "Dispara um modelo ou sprite (carregado com o mapa). De onde: \"Na posição\", senão \"Na entidade\" (os olhos de um jogador) movido por \"Deslocamento local\" para a frente, a direita e para cima dela (16 para a frente quando nada está ligado ali), senão os olhos do dono. Para onde: \"Direção\", senão \"Rotação\", senão para onde \"Na entidade\" (ou o dono) olha quando \"Olhar para onde a entidade olha\" está ligado, girado por \"Deslocamento da rotação\"; \"Velocidade\", quando ligada, define o movimento direto. \"Gravidade\" 0 voa reto; 1 cai como uma granada. \"Quiques\": nas paredes antes de parar. \"Dano\": no que ele acertar, ou em tudo dentro do \"Raio\" (menos quanto mais longe, com \"Atenuação\"). Os kills contam para o dono. \"Ao acertar\" roda depois, só para este projétil, com o que ele acertou (cada quique também); \"Ao expirar\" quando o tempo dele acaba. No máximo 64 voando; um novo round limpa todos. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar.",
+      "help": "Dispara um modelo ou sprite (carregado com o mapa). De onde: \"Na posição\", senão \"Na entidade\" (os olhos de um jogador) movido por \"Deslocamento local\" para a frente, para a direita e para cima dela (16 para a frente quando nada está ligado ali), senão os olhos do dono. Para onde: \"Direção\", senão \"Rotação\", senão para onde \"Na entidade\" (ou o dono) olha quando \"Olhar para onde a entidade olha\" está ligado, girado por \"Deslocamento da rotação\"; \"Velocidade\", quando ligada, define o movimento direto. \"Gravidade\" 0 voa reto; 1 cai como uma granada. \"Quiques\": nas paredes antes de parar. \"Dano\": no que ele acertar, ou em tudo dentro do \"Raio\" (menos quanto mais longe, com \"Atenuação\"). Os kills contam para o dono. \"Ao acertar\" roda depois, só para este projétil, com o que ele acertou (cada quique também); \"Ao expirar\" quando o tempo dele acaba. No máximo 64 voando; um novo round limpa todos. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar.",
       "example": "Quando um round começa, \"Criar projétil\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5463,7 +5463,7 @@
       "params": {
         "which": {
           "label": "Quem",
-          "help": "Escolha: Todos; Pessoas; Bots; Terroristas; Contra-Terroristas; Espectadores; Vivo.",
+          "help": "Escolha: Todos; Pessoas; Bots; Terroristas; Contra-Terroristas; Espectadores; Vivos.",
           "choices": {
             "all": "Todos",
             "humans": "Pessoas",
@@ -5471,7 +5471,7 @@
             "t": "Terroristas",
             "ct": "Contra-Terroristas",
             "spec": "Espectadores",
-            "alive": "Vivo"
+            "alive": "Vivos"
           }
         }
       }
@@ -5592,7 +5592,7 @@
     },
     "game~change_map": {
       "title": "Trocar mapa",
-      "help": "Troca o mapa (se o servidor tiver ele). O modo só muda junto se o preset do próximo mapa mandar. Pergunta antes quando é um agente que faz.",
+      "help": "Troca o mapa (se o servidor o tiver). O modo só muda junto se o preset do próximo mapa mandar. Pergunta antes quando é um agente que faz.",
       "risk": "Encerra o jogo neste mapa para todos. Só são permitidos mapas que o servidor tem.",
       "example": "Quando um round começa, \"Trocar mapa\" roda.",
       "in": {
@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Rodar comando do servidor",
-      "help": "Roda um comando no console do servidor, como sv_gravity 400 ou mp_restartgame 1. Comandos que mexem em senhas, arquivos, plugins ou que fecham o servidor são recusados, e só um comando por vez (sem ; ). Modos da comunidade que usam isso mostram \"runs server commands\".",
-      "risk": "Só configurações de gameplay e uma lista curta de comandos seguros são permitidos; o resto é recusado e \"Rodou\" fica Não. Um modo da comunidade que tem isso mostra \"roda comandos do servidor\".",
+      "help": "Roda um comando no console do servidor, como sv_gravity 400 ou mp_restartgame 1. Comandos que mexem em senhas, arquivos, plugins ou que fecham o servidor são recusados, e só um comando por vez (sem ; ). Modos da comunidade que usam isso mostram \"Runs server commands\".",
+      "risk": "Só configurações de gameplay e uma lista curta de comandos seguros são permitidos; o resto é recusado e \"Rodou\" fica Não. Um modo da comunidade que tem isso mostra \"Runs server commands\".",
       "example": "Quando um round começa, \"Rodar comando do servidor\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Rodar comando do AMX",
       "help": "Roda um comando de admin do AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar em senhas, carregamento de plugins, bans e edições de admins são recusados.",
-      "risk": "Só slap, slay, kick, comandos de say, trocas de mapa para mapas reais e configurações permitidas passam. Um modo da comunidade com isso mostra \"runs AMX commands\".",
+      "risk": "Só slap, slay, kick, comandos de say, trocas de mapa para mapas reais e configurações permitidas passam. Um modo da comunidade com isso mostra \"Runs AMX Mod X commands\".",
       "example": "Quando um round começa, \"Rodar comando do AMX\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -6574,7 +6574,7 @@
     },
     "player~by_name": {
       "title": "Jogador pelo nome",
-      "help": "O jogador cujo nome contém este texto (nenhum: nenhum jogador).",
+      "help": "O jogador cujo nome contém este texto (ou nenhum, se ninguém tiver).",
       "example": "Quando um round começa, \"Jogador pelo nome\" é lido e mostrado no console do servidor.",
       "in": {
         "name": {
@@ -6822,7 +6822,7 @@
     },
     "player~fade": {
       "title": "Fade na tela",
-      "help": "Enche a tela do jogador com uma cor por alguns segundos (branco: cegado).",
+      "help": "Enche a tela do jogador com uma cor por alguns segundos (branco: cega o jogador).",
       "example": "Quando um jogador dá spawn, \"Fade na tela\" roda.",
       "in": {
         "exec": {
@@ -6893,9 +6893,9 @@
       }
     },
     "player~godmode": {
-      "title": "God mode",
+      "title": "Modo Deus",
       "help": "Nada fere o jogador (ou volta ao normal).",
-      "example": "Quando um jogador dá spawn, \"God mode\" roda.",
+      "example": "Quando um jogador dá spawn, \"Modo Deus\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -6971,7 +6971,7 @@
           }
         },
         "amount": {
-          "label": "Quanto transparente (0-255)",
+          "label": "Transparência (0-255)",
           "help": "Um número de 0 a 255."
         }
       }
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Criar prop",
-      "help": "Um modelo (models/...mdl, carregado com o mapa) no lugar de uma entidade; sólido ou não. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação\" (pitch, yaw, roll) define a direção direto; \"Velocidade\" o põe em movimento (uma coisa parada então cai e desliza); \"Escala\" define o tamanho de modelos e sprites. Colisão: \"Como 'Sólido' diz (uma caixa de 32 unidades)\", \"Nenhuma (atravessável)\", \"Caixa, só jogadores\" ou \"Caixa, jogadores e balas\": uma caixa do tamanho do próprio modelo. Durante o jogo as duas caixas também param balas (a engine não tem sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
+      "help": "Um modelo (models/...mdl, carregado com o mapa) no lugar de uma entidade; sólido ou não. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação\" (pitch, yaw, roll) define a direção direto; \"Velocidade\" o põe em movimento (uma coisa parada então cai e desliza); \"Escala\" define o tamanho de modelos e sprites. Colisão: \"Como 'Sólido' diz (uma caixa de 32 unidades)\", \"Nenhuma (atravessável)\", \"Caixa, só jogadores\" ou \"Caixa, jogadores e balas\": uma caixa do tamanho do próprio modelo. Durante o jogo as duas caixas também param balas (a engine não tem sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
       "more": "Coloca um modelo no mundo no lugar de uma entidade. O modelo é carregado quando o mapa carrega, então tem que ser um arquivo que o servidor e os jogadores têm.",
       "risk": "Cada prop é uma entidade; o jogo tem um limite (cerca de 900). Remova os props que você não precisa mais.",
       "example": "Quando um round começa, \"Criar prop\" roda e o resultado é mostrado.",
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Tocar som em posição (antigo)",
-      "help": "Um som (sound/...wav, carregado com o mapa) ouvido em volta de uma posição. Substituído por \"Tocar som no local\" (volume, pitch, atenuação); este ainda funciona.",
+      "help": "Um som (sound/...wav, carregado com o mapa) ouvido em volta de uma posição. Substituído por \"Tocar som no local\" (volume, tom, atenuação); este ainda funciona.",
       "example": "Quando um round começa, \"Tocar som em posição (antigo)\" roda.",
       "in": {
         "exec": {
@@ -7744,7 +7744,7 @@
     },
     "fx~sound_to": {
       "title": "Tocar som para jogador",
-      "help": "Um som que só um jogador ouve (dos sons do próprio jogo). Substituído por \"Tocar som 2D\" (volume, pitch, atenuação); este ainda funciona.",
+      "help": "Um som que só um jogador ouve (dos sons do próprio jogo). Substituído por \"Tocar som 2D\" (volume, tom, atenuação); este ainda funciona.",
       "example": "Quando um jogador dá spawn, \"Tocar som para jogador\" roda.",
       "in": {
         "exec": {
@@ -8119,7 +8119,7 @@
     },
     "fun~burst": {
       "title": "Explosão de efeito",
-      "help": "Uma explosão de efeito numa posição ou entidade: faíscas, fumaça, sangue, fogos de artifício, implosão, explosão de piche, flash de teleporte, respingo de lava ou um flash colorido. \"Total\" repete (até 10); \"Cor\" vale para os fogos e o flash.",
+      "help": "Uma explosão de efeito numa posição ou entidade: faíscas, fumaça, sangue, fogos de artifício, implosão, explosão de piche, flash de teleporte, respingo de lava ou um flash colorido. \"Vezes\" repete o efeito (até 10); \"Cor\" vale para os fogos e o flash.",
       "example": "Quando um round começa, \"Explosão de efeito\" roda.",
       "in": {
         "exec": {
@@ -8160,7 +8160,7 @@
           }
         },
         "count": {
-          "label": "Total",
+          "label": "Vezes",
           "help": "Um número de 1 a 10."
         },
         "r": {
@@ -8206,7 +8206,7 @@
     },
     "fun~bury": {
       "title": "Enterrar",
-      "help": "Afunda um jogador vivo no chão até o peito; ele não anda, mas pode olhar em volta e atirar. \"Desenterrar\" tira ele de lá (a morte e um novo round também).",
+      "help": "Afunda um jogador vivo no chão até o peito; ele não anda, mas pode olhar em volta e atirar. \"Desenterrar\" o tira de lá (a morte e um novo round também).",
       "example": "Quando um jogador dá spawn, \"Enterrar\" roda.",
       "in": {
         "exec": {
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Ver de",
-      "help": "Uma visão cinematográfica: os jogadores escolhidos (o ligado, um time ou todos; cada um ganha a própria câmera) veem de uma posição e ângulos, ou de uma entidade (seguindo ela, \"Altura acima\" dela), por alguns segundos (0: até \"Voltar a visão\"). \"Olhar para\": uma entidade ou posição para a qual ela fica apontando (os ângulos são calculados, por cima de \"Ângulos\"). \"Mover para\": ela desliza até lá durante \"Tempo do movimento\". \"Enquadrar uma conversa\": com o jogador ligado e um NPC em \"Olhar para\", a câmera fica ao lado dos dois, olhando para o NPC (para \"Falar e escolher\"); \"Até a conversa acabar\" devolve a visão quando ela acaba. Morte, sair e um novo round devolvem a visão sozinhos. Congelar: eles não podem se mover nem atirar enquanto isso. O trigger_camera do próprio mapa continua funcionando.",
+      "help": "Uma visão cinematográfica: os jogadores escolhidos (o ligado, um time ou todos; cada um ganha a própria câmera) veem de uma posição e ângulos, ou de uma entidade (seguindo-a, \"Altura acima\" dela), por alguns segundos (0: até \"Voltar a visão\"). \"Olhar para\": uma entidade ou posição para a qual ela fica apontando (os ângulos são calculados e substituem \"Ângulos\"). \"Mover para\": ela desliza até lá durante \"Tempo do movimento\". \"Enquadrar uma conversa\": com o jogador ligado e um NPC em \"Olhar para\", a câmera fica ao lado dos dois, olhando para o NPC (para \"Falar e escolher\"); \"Até a conversa acabar\" devolve a visão quando ela acaba. Morte, sair e um novo round devolvem a visão sozinhos. Congelar: eles não podem se mover nem atirar enquanto isso. O trigger_camera do próprio mapa continua funcionando.",
       "example": "Quando um round começa, \"Ver de\" roda.",
       "in": {
         "exec": {
@@ -8520,7 +8520,7 @@
     },
     "ent~kind_of": {
       "title": "Tipo da entidade",
-      "help": "Casting: o que a entidade é, como o enum embutido Entity Kind: Player, Bot, Creature, NPC, Interactable, Component, Prop (de \"Criar prop\"), Map entity ou None. Ligue em \"Switch por enum\": uma saída por tipo, nada para digitar.",
+      "help": "Casting: o que a entidade é, como o enum de fábrica Entity Kind: Player, Bot, Creature, NPC, Interactable, Component, Prop (de \"Criar prop\"), Map entity ou None. Ligue em \"Switch por enum\": uma saída por tipo, nada para digitar.",
       "in": {
         "in": {
           "label": "Entidade",
@@ -8536,7 +8536,7 @@
     },
     "ent~comp_kind": {
       "title": "Tipo do componente",
-      "help": "Casting: que tipo de componente de game mode a entidade é, como o enum embutido Component Kind (ponto de captura, loja, barricada, porta com tempo...), ou None. Ligue em \"Switch por enum\" para ter uma saída por tipo.",
+      "help": "Casting: que tipo de componente de game mode a entidade é, como o enum de fábrica Component Kind (ponto de captura, loja, barricada, porta com tempo...), ou None. Ligue em \"Switch por enum\" para ter uma saída por tipo.",
       "in": {
         "in": {
           "label": "Entidade",
@@ -8740,7 +8740,7 @@
     },
     "event~player_said": {
       "title": "Jogador disse",
-      "help": "Roda quando um jogador escreve no chat (qualquer coisa; \"Só o time\" para o chat do time).",
+      "help": "Roda quando um jogador escreve no chat (qualquer coisa; \"Só o time\" é \"Sim\" no chat do time).",
       "cost": "Roda a cada linha de chat. Tudo bem para algumas verificações.",
       "example": "\"Jogador disse\" mostra no console do servidor o que entrega.",
       "out": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bots: objetivo",
-      "help": "Dá aos bots algo para fazer numa entidade: defender ou capturar, usar (segurar USE), lootear, ou ir e segurar posição lá, com uma prioridade (0-100), por alguns segundos, dentro de um raio. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
+      "help": "Dá aos bots algo para fazer numa entidade: defender ou capturar, usar (segurar USAR), lootear, ou ir e segurar posição lá, com uma prioridade (0-100), por alguns segundos, dentro de um raio. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
       "example": "Quando um round começa, \"Bots: objetivo\" roda.",
       "in": {
         "exec": {
@@ -9312,9 +9312,9 @@
       }
     },
     "bot~goto": {
-      "title": "Bot ir para",
+      "title": "Bot: ir para",
       "help": "Manda um bot até a entidade com este nome (ele continua lutando no caminho), por alguns segundos (0: até ser liberado).",
-      "example": "Quando um jogador dá spawn, \"Bot ir para\" roda.",
+      "example": "Quando um jogador dá spawn, \"Bot: ir para\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -9341,9 +9341,9 @@
       }
     },
     "bot~hold": {
-      "title": "Bot segurar",
+      "title": "Bot: segurar posição",
       "help": "Faz um bot segurar posição onde está por alguns segundos.",
-      "example": "Quando um jogador dá spawn, \"Bot segurar\" roda.",
+      "example": "Quando um jogador dá spawn, \"Bot: segurar posição\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -9370,9 +9370,9 @@
       }
     },
     "bot~follow": {
-      "title": "Bot seguir",
+      "title": "Bot: seguir",
       "help": "Faz um bot seguir um jogador por alguns segundos. Influência da personalidade: 0 obedecem exatamente; 50 como de costume; 100 a personalidade e a skill de cada bot decidem (um cuidadoso pode recusar uma tarefa arriscada, um lento começa mais tarde).",
-      "example": "Quando um jogador dá spawn, \"Bot seguir\" roda.",
+      "example": "Quando um jogador dá spawn, \"Bot: seguir\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Natureza do bot",
-      "help": "A natureza de um bot, como o bot brain joga com ele: Skill, Agressividade, Trabalho em equipe e Ganância (0-100) e o estilo de jogo (rusher, lurker, cuidadoso, camper...). Pessoas dão 0 e vazio.",
+      "help": "A natureza de um bot, como o bot brain joga com ele: Skill, Agressividade, Trabalho em equipe e Ganância (0-100) e o estilo de jogo (rusher, lurker, cauteloso, camper...). Pessoas dão 0 e vazio.",
       "example": "Quando um jogador dá spawn, \"Natureza do bot\" é lido e mostrado no console do servidor.",
       "in": {
         "bot": {
@@ -9441,7 +9441,7 @@
     },
     "bot~trait": {
       "title": "Traço do bot",
-      "help": "O bot é ousado, cuidadoso, de equipe, lobo solitário, ganancioso, habilidoso ou novato (como o bot brain vê)? Não para pessoas.",
+      "help": "O bot é ousado, cuidadoso, de equipe, lobo solitário, ganancioso, habilidoso ou novato (como o bot brain vê)? Dá \"Não\" para pessoas.",
       "example": "Quando um jogador dá spawn, \"Traço do bot\" é lido e mostrado no console do servidor.",
       "in": {
         "bot": {
@@ -9825,7 +9825,7 @@
     },
     "player~down": {
       "title": "Deixar caído",
-      "help": "Um jogador que acabou de morrer fica caído onde caiu: um colega de time (ou de squad) segurando USE nele por alguns segundos o traz de volta; se ninguém fizer isso a tempo, ele está fora. Os bots vêm ajudar.",
+      "help": "Um jogador que acabou de morrer fica caído onde caiu: um colega de time (ou de squad) segurando USAR nele por alguns segundos o traz de volta; se ninguém fizer isso a tempo, ele está fora. Os bots vêm ajudar.",
       "example": "Quando um jogador dá spawn, \"Deixar caído\" roda.",
       "in": {
         "exec": {
@@ -9847,7 +9847,7 @@
           "help": "Um número de 3 a 300."
         },
         "hold": {
-          "label": "Segurar USE (segundos)",
+          "label": "Segurar USAR (segundos)",
           "help": "Um número de 1 a 20."
         },
         "health": {
@@ -10284,7 +10284,7 @@
     },
     "fn~entry": {
       "title": "Entrada da Função",
-      "help": "Onde uma Função começa. As saídas dele são as entradas da Função (adicione em Detalhes).",
+      "help": "Onde uma Função começa. As saídas deste node são as entradas da Função (adicione em Detalhes).",
       "out": {
         "then": {
           "help": "Segue quando termina."
@@ -10321,7 +10321,7 @@
       }
     },
     "fn~call_pure": {
-      "title": "Chamar pura",
+      "title": "Chamar Função pura",
       "help": "Calcula as saídas de uma Função pura onde elas são usadas (sem pins de fluxo).",
       "params": {
         "func": {
@@ -11017,9 +11017,9 @@
       }
     },
     "creature~go_to": {
-      "title": "Criatura ir para",
-      "help": "Manda uma criatura para um lugar: uma entidade ligada (um jogador, a entidade de um marcador), um ponto, ou a entidade com este nome. \"Guardar lá\": ela fica e luta lá. \"Voltar a caçar\": ela volta a caçar quando chega.",
-      "example": "Quando um round começa, \"Criatura ir para\" roda.",
+      "title": "Criatura: ir para",
+      "help": "Manda uma criatura para um lugar: uma entidade ligada (um jogador, a entidade de um marcador), um ponto, ou a entidade com este nome. Em \"Então\": \"Guardar lá\" (ela fica e luta lá) ou \"Voltar a caçar\" (ela volta a caçar quando chega).",
+      "example": "Quando um round começa, \"Criatura: ir para\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -11058,9 +11058,9 @@
       }
     },
     "creature~attack": {
-      "title": "Criatura atacar",
+      "title": "Criatura: atacar",
       "help": "Faz uma criatura ir atrás de um jogador ou de uma entidade (um portão, uma torreta) até ele sumir.",
-      "example": "Quando um round começa, \"Criatura atacar\" roda.",
+      "example": "Quando um round começa, \"Criatura: atacar\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -11081,9 +11081,9 @@
       }
     },
     "creature~hold": {
-      "title": "Criatura segurar",
-      "help": "Faz uma criatura ficar onde está (ela guarda o lugar: ainda luta com o que chega perto, depois volta) até \"Criatura retomar IA\" ou \"Criatura ir para\".",
-      "example": "Quando um round começa, \"Criatura segurar\" roda.",
+      "title": "Criatura: segurar posição",
+      "help": "Faz uma criatura ficar onde está (ela guarda o lugar: ainda luta com o que chega perto, depois volta) até \"Criatura: retomar IA\" ou \"Criatura: ir para\".",
+      "example": "Quando um round começa, \"Criatura: segurar posição\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -11100,9 +11100,9 @@
       }
     },
     "creature~resume": {
-      "title": "Criatura retomar IA",
+      "title": "Criatura: retomar IA",
       "help": "Devolve uma criatura para a própria IA: o que o tipo dela faz sozinho (vagar, patrulhar, guardar ou caçar), o ponto de spawn como casa, sem alvo forçado. Com um bot brain mais antigo ela caça em vez disso.",
-      "example": "Quando um round começa, \"Criatura retomar IA\" roda.",
+      "example": "Quando um round começa, \"Criatura: retomar IA\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "Definir velocidade da criatura",
-      "help": "Multiplica a velocidade normal de andar e correr de uma criatura (0,2 a 3; 1 é a dela) até ela morrer. Enfurecida soma por cima. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "help": "Multiplica a velocidade normal de andar e correr de uma criatura (0,2 a 3; 1 é a dela) até ela morrer. A fúria (enfurecida) se soma a isso. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
       "example": "Quando um round começa, \"Definir velocidade da criatura\" roda.",
       "in": {
         "exec": {
@@ -11187,7 +11187,7 @@
     },
     "creature~set_tier": {
       "title": "Definir tier da criatura",
-      "help": "Deixa uma criatura no tier 0 a 3 (2: uma casca amarela, 3: vermelho-alaranjada e um pouco maior), como a key de spawn tier faz; a vida mantém a mesma proporção. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
+      "help": "Deixa uma criatura no tier 0 a 3 (2: uma casca amarela, 3: vermelho-alaranjada e um pouco maior), como a key tier do spawn faz; a vida mantém a mesma proporção. Precisa de um bot brain com controle de criaturas 2 (ls_creature_ver 2); o modo avisa no log do servidor quando ele é mais antigo.",
       "example": "Quando um round começa, \"Definir tier da criatura\" roda.",
       "in": {
         "exec": {
@@ -11215,9 +11215,9 @@
       }
     },
     "creature~flee_to": {
-      "title": "Criatura fugir para",
+      "title": "Criatura: fugir para",
       "help": "Faz uma criatura fugir para um lugar (uma entidade ligada, um ponto, ou a entidade com este nome).",
-      "example": "Quando um round começa, \"Criatura fugir para\" roda.",
+      "example": "Quando um round começa, \"Criatura: fugir para\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -11307,7 +11307,7 @@
     },
     "creature~on_idle": {
       "title": "Criatura parada",
-      "help": "Roda quando uma criatura ficou parada por estes segundos (e, se pedido, não vê nenhum jogador): mande ela para algum lugar com \"Criatura ir para\". Roda de novo depois dos mesmos segundos se ela continuar presa.",
+      "help": "Roda quando uma criatura ficou parada por estes segundos (e, se pedido, não vê nenhum jogador): mande-a para algum lugar com \"Criatura: ir para\". Roda de novo depois dos mesmos segundos se ela continuar presa.",
       "example": "\"Criatura parada\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -11474,8 +11474,8 @@
       "help": "As chaves da tabela (a coluna-chave dela), na ordem das linhas.",
       "out": {
         "out": {
-          "label": "Keys",
-          "help": "As keys, como lista (na ordem das linhas)."
+          "label": "Chaves",
+          "help": "As chaves, como lista (na ordem das linhas)."
         }
       },
       "params": {
@@ -11487,7 +11487,7 @@
     },
     "timeline~play": {
       "title": "Timeline",
-      "help": "Toca uma Timeline (Meu modo, Timelines): valores que mudam com o tempo (um número, uma posição, uma cor) e eventos em momentos definidos. \"Atualizar\" roda a cada tick enquanto ela toca; \"Terminou\" no fim. Numa Função com uma entrada de Jogador, cada jogador tem a sua. Clique duas vezes para editar as trilhas.",
+      "help": "Reproduz uma Timeline (Meu modo, Timelines): valores que mudam com o tempo (um número, uma posição, uma cor) e eventos em momentos definidos. \"Atualizar\" roda a cada tick enquanto ela é reproduzida; \"Terminou\" no fim. Numa Função com uma entrada de Jogador, cada jogador tem a sua. Clique duas vezes para editar as trilhas.",
       "more": "Cada key diz como a trilha vai até a próxima: Linear, Constante (um degrau), Ease In, Ease Out, Ease In-Out, ou Personalizada, em que você arrasta as alças de tangente da key para moldar a curva (Alt arrasta um lado só; Tangentes automáticas as põe de volta). O plugin calcula as curvas com poucas multiplicações por tick, sem tabelas.",
       "cost": "Uma Timeline numa Função com uma entrada de Jogador roda uma vez por jogador: até 32 cópias, cada uma com 20 ticks por segundo no Tick padrão.",
       "in": {
@@ -11523,7 +11523,7 @@
       "out": {
         "update": {
           "label": "Atualizar",
-          "help": "Roda a cada tick enquanto toca."
+          "help": "Roda a cada tick enquanto é reproduzida."
         },
         "finished": {
           "label": "Terminou",
@@ -11546,8 +11546,8 @@
       }
     },
     "timer~clear": {
-      "title": "Limpar timer",
-      "help": "Para um timer (o handle de um \"Esperar\", \"Repetir\", \"Contagem regressiva\", \"Timer por Função\" ou \"Timer por evento\").",
+      "title": "Cancelar timer",
+      "help": "Para um timer: o \"Timer\" de um \"Esperar\", \"Repetir\", \"Contagem regressiva\", \"Timer por Função\" ou \"Timer por evento\".",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -12268,7 +12268,7 @@
     },
     "vec~scale": {
       "title": "Escalar vetor",
-      "help": "Multiplica um vetor por um número (deixa ele mais longo ou mais curto).",
+      "help": "Multiplica um vetor por um número (deixando-o mais longo ou mais curto).",
       "example": "Quando um round começa, \"Escalar vetor\" é lido e mostrado no console do servidor.",
       "in": {
         "a": {
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Criar struct",
-      "help": "Um struct a partir dos campos. Cada campo é um valor (um número, sim/não, texto, um vetor, uma cor, um arquivo (modelo, sprite, som ou decal), um jogador, uma entidade ou um handle de entidade (NPC, criatura, projétil...), um time, um timer, um loop de som ou um enum); para uma lista, um Array do struct.",
+      "help": "Um struct a partir dos campos. Cada campo é um valor (um número, sim/não, texto, um vetor, uma cor, um arquivo (modelo, sprite, som ou decal), um jogador, uma entidade ou um handle de entidade (NPC, criatura, projétil...), um time, um timer, um som em loop ou um enum); para uma lista, um Array do struct.",
       "out": {
         "out": {
           "label": "Struct",
@@ -13428,7 +13428,7 @@
     },
     "eng~hide_hud": {
       "title": "Ocultar partes do HUD",
-      "help": "Oculta partes do HUD de um jogador (ou de todos): a mira, o dinheiro, o timer do round, o radar com vida e colete (um só interruptor no jogo), o painel de arma e munição, o ícone da lanterna. Nada marcado mostra tudo de novo. Continua valendo quando o jogo redesenha o HUD; \"Voltar ao normal na morte/respawn\" encerra ali.",
+      "help": "Oculta partes do HUD de um jogador (ou de todos): a mira, o dinheiro, o timer do round, o radar com vida e colete (um só interruptor no jogo), o painel de arma e munição, o ícone da lanterna. Sem nada marcado, tudo volta a aparecer. Continua valendo quando o jogo redesenha o HUD; \"Voltar ao normal na morte/respawn\" encerra o efeito na morte ou no respawn.",
       "more": "Usa os interruptores de HUD do próprio jogo (HideWeapon), então não custa nada enquanto está ligado. Radar, vida e colete são um só interruptor no Counter-Strike. O HUD de quem está de espectador não é alterado.",
       "example": "Quando um round começa, \"Ocultar partes do HUD\" roda.",
       "in": {
@@ -13512,7 +13512,7 @@
     },
     "eng~view_model": {
       "title": "Definir modelo da arma na mão",
-      "help": "O modelo que um jogador vê nas próprias mãos (models/v_...mdl) para a arma na mão ou uma arma escolhida, mantido sempre que ele sacar a arma de novo; também, se definido, o modelo que os outros veem ele segurar (models/p_...mdl). \"Voltar ao modelo normal\" põe o do jogo de volta. Os seus próprios modelos são carregados com o mapa e vão junto com o modo quando você publica.",
+      "help": "O modelo que um jogador vê nas próprias mãos (models/v_...mdl) para a arma na mão ou uma arma escolhida, mantido sempre que ele sacar a arma de novo; também, se definido, o modelo que os outros o veem segurar (models/p_...mdl). \"Voltar ao modelo normal\" põe o do jogo de volta. Os seus próprios modelos são carregados com o mapa e vão junto com o modo quando você publica.",
       "more": "O modelo precisa ser um arquivo dentro de models/ (do próprio jogo, como models/v_knife.mdl, ou seu). Um arquivo que não existe é ignorado e a arma mantém o próprio modelo. Só a aparência muda: dano, velocidade e sons continuam os da arma.",
       "risk": "Cada modelo que o modo usa é carregado com o mapa (o jogo tem um limite de 512 modelos).",
       "example": "Quando um jogador dá spawn, \"Definir modelo da arma na mão\" roda.",
@@ -13561,7 +13561,7 @@
             "elite": "Dual Elites",
             "hegrenade": "Granada HE",
             "flashbang": "Flashbang",
-            "smokegrenade": "Smoke"
+            "smokegrenade": "Granada de fumaça"
           }
         },
         "model": {
@@ -13673,7 +13673,7 @@
     },
     "eng~score_tag": {
       "title": "Tag no placar",
-      "help": "Mostra VIP, Bomba ou Morto ao lado do nome de um jogador no placar de todos (ou nenhuma: volta a do jogo). Só a tag: ele não vira o VIP de verdade, não carrega a bomba nem morre. \"Limpar na morte/respawn\" encerra ali.",
+      "help": "Mostra VIP, Bomba ou Morto ao lado do nome de um jogador no placar de todos (ou nenhuma: volta a tag do próprio jogo). É só a tag: ele não vira o VIP de verdade, não passa a carregar a bomba nem fica morto. \"Limpar na morte/respawn\" encerra o efeito na morte ou no respawn.",
       "more": "O jogo manda as tags de novo quando alguém morre, dá spawn ou pega a bomba; esta é recolocada a cada vez até ser definida como \"Nenhuma (a do jogo)\".",
       "example": "Quando um jogador dá spawn, \"Tag no placar\" roda.",
       "in": {
@@ -13709,8 +13709,8 @@
     },
     "eng~score_color": {
       "title": "Cor do time no placar",
-      "help": "Mostra um jogador como Terrorista, Contra-Terrorista ou espectador no jogo de todos (cor do nome, seção do placar) sem mudar ele de lugar: o time real, os spawns e as regras continuam. \"Time real\" desfaz isso. Efeitos colaterais: o radar e as tags de nome seguem o que é mostrado, e o menu de compra e o HUD de time do próprio jogador também.",
-      "more": "Só muda como o jogador aparece. O jogo continua tratando ele como do time real para dano, spawns, compras e vitória. O radar e as tags de nome de todos seguem o time mostrado, e o próprio cliente do jogador também (o menu de compra mostra as armas daquele time, que ele não consegue comprar).",
+      "help": "Mostra um jogador como Terrorista, Contra-Terrorista ou espectador no jogo de todos (cor do nome, seção do placar) sem mudá-lo de lugar: o time real, os spawns e as regras continuam. \"Time real\" desfaz isso. Efeitos colaterais: o radar e as tags de nome seguem o que é mostrado, e o menu de compra e o HUD de time do próprio jogador também.",
+      "more": "Só muda como o jogador aparece. O jogo continua o tratando como do time real para dano, spawns, compras e vitória. O radar e as tags de nome de todos seguem o time mostrado, e o próprio cliente do jogador também (o menu de compra mostra as armas daquele time, que ele não consegue comprar).",
       "risk": "Os jogadores podem se confundir sobre quem está em qual time; avise isso na descrição do modo.",
       "example": "Quando um jogador dá spawn, \"Cor do time no placar\" roda.",
       "in": {
@@ -13776,7 +13776,7 @@
     },
     "eng~soundtrack": {
       "title": "Tocar trilha sonora",
-      "help": "Toca uma faixa da trilha sonora do Half-Life para todos ou para um jogador (os arquivos de música do próprio jogo, como faz o trigger_cdaudio de um mapa), em loop se pedido; ou para a faixa. Os jogadores só ouvem se o jogo deles tiver a trilha sonora (os arquivos do Half-Life da Steam têm).",
+      "help": "Toca uma faixa da trilha sonora do Half-Life para todos ou para um jogador (os arquivos de música do próprio jogo, como faz o trigger_cdaudio de um mapa), em loop se pedido; ou interrompe a música. Os jogadores só ouvem se o jogo deles tiver a trilha sonora (os arquivos do Half-Life da Steam têm).",
       "more": "As faixas são as da trilha sonora do Half-Life, numeradas como o jogo numera (2 é a primeira). Usa o volume de música do próprio jogador (volume do MP3 nas opções).",
       "example": "Quando um round começa, \"Tocar trilha sonora\" roda.",
       "in": {
@@ -13901,8 +13901,8 @@
     },
     "in~holding": {
       "title": "Segurando botão?",
-      "help": "O jogador está segurando este botão agora? (O que chegou ao servidor: fica atrás da tela dele pelo ping.)",
-      "more": "O que chegou ao servidor, então fica atrás da tela do jogador pelo ping. Use dentro de um fluxo que já está rodando (um timer, \"A cada tick\") para perguntar se atirar ou agachar está pressionado agora.",
+      "help": "O jogador está segurando este botão agora? (Vale o que chegou ao servidor: chega atrasado em relação à tela dele, pelo ping.)",
+      "more": "O que chegou ao servidor, então chega atrasado em relação à tela do jogador, pelo ping. Use dentro de um fluxo que já está rodando (um timer, \"A cada tick\") para perguntar se atirar ou agachar está pressionado agora.",
       "example": "Quando um jogador dá spawn, \"Segurando botão?\" é lido e mostrado no console do servidor.",
       "in": {
         "player": {
@@ -13964,8 +13964,8 @@
     },
     "in~tell_bind": {
       "title": "Pedir bind ao jogador",
-      "help": "Mostra como fazer bind de uma tecla num \"Comando do jogador\": a linha para digitar no console (bind f \"ls_dash\"). Nada é configurado por ele: o jogo nunca deixa um servidor mudar as teclas de um jogador.",
-      "more": "O jogo nunca deixa um servidor mudar as teclas de um jogador, então isto só diz o que digitar: mostra a linha no chat. Nada é configurado por ele.",
+      "help": "Mostra como fazer bind de uma tecla num \"Comando do jogador\": a linha para digitar no console (bind f \"ls_dash\"). O node não faz o bind no lugar dele: o jogo nunca deixa um servidor mudar as teclas de um jogador.",
+      "more": "O jogo nunca deixa um servidor mudar as teclas de um jogador, então isto só diz o que digitar: mostra a linha no chat. O node não faz o bind no lugar dele.",
       "example": "Quando um round começa, \"Pedir bind ao jogador\" roda.",
       "in": {
         "exec": {
@@ -14171,7 +14171,7 @@
     },
     "item~dropped": {
       "title": "Dropou arma",
-      "help": "Roda quando um jogador dropa uma arma (G, ou o modo faz ele dropar). \"Também na morte\": também quando cai a arma de um jogador que morre.",
+      "help": "Roda quando um jogador dropa uma arma (G, ou o modo o faz dropar). \"Também na morte\": também quando cai a arma de um jogador que morre.",
       "example": "\"Dropou arma\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -14195,7 +14195,7 @@
     },
     "wpn~infinite_ammo": {
       "title": "Munição infinita",
-      "help": "Mantém a munição de um jogador cheia: o pente (sem recarregar), a munição extra ou os dois. \"Zerar na morte\": volta ao normal quando ele morre.",
+      "help": "Mantém a munição de um jogador cheia: o pente (sem recarregar), a munição extra ou os dois. \"Voltar ao normal na morte\": volta ao normal quando ele morre.",
       "more": "O pente: cada tiro devolve a bala, então ele nunca recarrega. Munição extra: completada até o máximo que a arma carrega sempre que muda. Funciona com todas as armas; granadas não são munição.",
       "example": "Quando um jogador dá spawn, \"Munição infinita\" roda.",
       "in": {
@@ -14227,14 +14227,14 @@
           }
         },
         "reset": {
-          "label": "Zerar na morte",
+          "label": "Voltar ao normal na morte",
           "help": "Ligado ou desligado."
         }
       }
     },
     "wpn~fire_rate": {
       "title": "Cadência de tiro",
-      "help": "Faz as armas de um jogador atirarem mais rápido (2 = o dobro) ou mais devagar (0,5 = metade). 1 é o normal. \"Zerar na morte\": volta a 1 quando ele morre.",
+      "help": "Faz as armas de um jogador atirarem mais rápido (2 = o dobro) ou mais devagar (0,5 = metade). 1 é o normal. \"Voltar ao normal na morte\": volta a 1 quando ele morre.",
       "more": "Muda o tempo entre os tiros depois de cada tiro, então segue a velocidade de cada arma (2 faz uma AK-47 atirar duas vezes mais rápido). Valores muito altos podem parecer estranhos: as animações são as da arma.",
       "cost": "Um hook no disparo de cada arma, só quando um modo tem um node de ajuste de arma.",
       "example": "Quando um jogador dá spawn, \"Cadência de tiro\" roda.",
@@ -14262,14 +14262,14 @@
           "help": "Um número de 0,1 a 10. Um fio ligado ao pin de mesmo nome tem prioridade."
         },
         "reset": {
-          "label": "Zerar na morte",
+          "label": "Voltar ao normal na morte",
           "help": "Ligado ou desligado."
         }
       }
     },
     "wpn~recoil": {
       "title": "Recuo",
-      "help": "Muda o quanto a visão de um jogador sobe quando ele atira: 0 nada, 0,5 metade, 1 normal, 2 o dobro. \"Zerar na morte\": volta a 1 quando ele morre.",
+      "help": "Muda o quanto a visão de um jogador sobe quando ele atira: 0 nada, 0,5 metade, 1 normal, 2 o dobro. \"Voltar ao normal na morte\": volta a 1 quando ele morre.",
       "more": "Multiplica o coice na visão que cada tiro dá. O spread (para onde as balas vão) é o do jogo e não muda.",
       "example": "Quando um jogador dá spawn, \"Recuo\" roda.",
       "in": {
@@ -14296,7 +14296,7 @@
           "help": "Um número de 0 a 5. Um fio ligado ao pin de mesmo nome tem prioridade."
         },
         "reset": {
-          "label": "Zerar na morte",
+          "label": "Voltar ao normal na morte",
           "help": "Ligado ou desligado."
         }
       }
@@ -14327,7 +14327,7 @@
     "save~text_set": {
       "title": "Salvar texto",
       "help": "Guarda um texto para este jogador entre mapas e reinícios (até 63 letras).",
-      "more": "Fica no arquivo do próprio modo, ao lado do de \"Valor salvo\" (gravado em até 5 segundos e no fim do mapa; um crash deixa um arquivo inteiro). Os jogadores são reconhecidos pelo Steam ID; bots e jogadores de LAN, pelo nome.",
+      "more": "Fica no arquivo do próprio modo, ao lado do de \"Valor salvo\" (gravado em até 5 segundos e no fim do mapa; um crash não corrompe o arquivo). Os jogadores são reconhecidos pelo Steam ID; bots e jogadores de LAN, pelo nome.",
       "example": "Quando um jogador dá spawn, \"Salvar texto\" roda.",
       "in": {
         "exec": {
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Melhores jogadores",
-      "help": "Os melhores jogadores por um valor salvo (o nome do \"Valor salvo\"), do maior ou do menor, incluindo quem está offline (o arquivo salvo guarda os nomes): \"A cada vez\" roda uma vez por posição com \"Posição\", \"Nome\" e \"Valor\", depois \"Então\". Quantas posições: \"Top Players places\", nas configurações do grupo Limits do modo (10 para começar).",
-      "more": "Lê do arquivo salvo o valor de cada jogador para um \"Valor salvo\" (pelo nome), então jogadores que não estão no servidor também contam, com o nome da última vez em que foram vistos. \"A cada vez\" roda uma vez por posição, do melhor para baixo. Quantas posições é \"Top Players places\", uma configuração no grupo Limits do modo, 10 para começar (as verificações avisam acima de 50).",
+      "help": "Os melhores jogadores por um valor salvo (o nome do \"Valor salvo\"), do maior para o menor ou do menor para o maior, incluindo quem está offline (o arquivo salvo guarda os nomes): \"A cada vez\" roda uma vez por colocação com \"Colocação\", \"Nome\" e \"Valor\", depois \"Então\". Quantas colocações: \"Top Players places\", nas configurações do grupo Limits do modo (10 para começar).",
+      "more": "Lê do arquivo salvo o valor de cada jogador para um \"Valor salvo\" (pelo nome), então jogadores que não estão no servidor também contam, com o nome da última vez em que foram vistos. \"A cada vez\" roda uma vez por colocação, do melhor para baixo. Quantas colocações é \"Top Players places\", uma configuração no grupo Limits do modo, 10 para começar (as verificações avisam acima de 50).",
       "cost": "Percorre o arquivo salvo inteiro a cada vez que roda: rode de vez em quando (no começo do round, num comando no chat), não a cada tick.",
       "example": "Quando um round começa, \"Melhores jogadores\" roda e o resultado é mostrado.",
       "in": {
@@ -14438,7 +14438,7 @@
           "help": "Roda uma vez para cada item."
         },
         "rank": {
-          "label": "Posição",
+          "label": "Colocação",
           "help": "A colocação: 1 para o melhor."
         },
         "name": {
@@ -14543,7 +14543,7 @@
     },
     "col~semiclip": {
       "title": "Jogadores atravessam uns aos outros",
-      "help": "Deixa os jogadores atravessarem uns aos outros (semiclip): ninguém, todos, só colegas de time ou jogadores escolhidos (cada jogador ligado no fio é ligado ou desligado; um jogador escolhido atravessa todo mundo). As balas continuam acertando. Desligar empurra para fora quem ficou dentro de outro jogador. Os bots traçam caminho como de costume.",
+      "help": "Deixa os jogadores atravessarem uns aos outros (semiclip): ninguém, todos, só colegas de time ou jogadores escolhidos (para cada jogador que chega pelo fio, a opção é ligada ou desligada; um jogador escolhido atravessa todo mundo). As balas continuam acertando. Desligar empurra para fora quem ficou dentro de outro jogador. Os bots traçam caminho como de costume.",
       "example": "Quando um round começa, \"Jogadores atravessam uns aos outros\" roda.",
       "in": {
         "exec": {
@@ -14661,7 +14661,7 @@
     },
     "col~takes_damage": {
       "title": "Entidade leva dano",
-      "help": "Se um prop ou um NPC pode ser ferido (ligado) ou não (desligado). Não serve para jogadores (para eles é \"God mode\").",
+      "help": "Se um prop ou um NPC pode ser ferido (ligado) ou não (desligado). Não serve para jogadores (para eles é \"Modo Deus\").",
       "example": "Quando um round começa, \"Entidade leva dano\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Criar trigger volume",
-      "help": "Uma caixa ou esfera invisível que avisa quem entra e sai (\"Começou a sobrepor\", \"Parou de sobrepor\"). Onde: uma \"Posição\", ou \"Na entidade\" mais um \"Deslocamento local\" (X para frente, Y para a direita, Z para cima, pela direção dela) - preso, segue a entidade e gira junto. \"Rotação\" (pitch, yaw, roll) gira uma caixa; uma esfera ignora. O tamanho é uma configuração própria; \"Velocidade\" e \"Escala\" não se aplicam (um volume não se move sozinho). \"Quem conta\": jogadores, criaturas ou qualquer coisa. Verificado dez vezes por segundo (uma busca por volume). Um nome deixa \"Jogador tocou\" e os eventos de sobreposição identificarem ele. \"Então\" roda na hora, aconteça o que acontecer; \"Criado\" ou \"Falhou\" diz qual, e \"Motivo da falha\" diz por quê (Out of entity slots; Limit reached: \"Trigger volumes at once\" em Limits; ou Bad input: a \"Na entidade\" sumiu e não há \"Posição\"). Não é sólido, então nunca verifica o lugar.",
+      "help": "Uma caixa ou esfera invisível que avisa quem entra e sai (\"Começou a sobrepor\", \"Parou de sobrepor\"). Onde: uma \"Posição\", ou \"Na entidade\" mais um \"Deslocamento local\" (X para frente, Y para a direita, Z para cima, pela direção dela) - preso, segue a entidade e gira junto. \"Rotação\" (pitch, yaw, roll) gira uma caixa; uma esfera ignora. O tamanho é uma configuração própria; \"Velocidade\" e \"Escala\" não se aplicam (um volume não se move sozinho). \"Quem conta\": jogadores, criaturas ou qualquer coisa. Verificado dez vezes por segundo (uma busca por volume). Um nome deixa \"Jogador tocou\" e os eventos de sobreposição o identificarem. \"Então\" roda na hora, aconteça o que acontecer; \"Criado\" ou \"Falhou\" diz qual, e \"Motivo da falha\" diz por quê (Out of entity slots; Limit reached: \"Trigger volumes at once\" em Limits; ou Bad input: a entidade de \"Na entidade\" sumiu e não há \"Posição\"). Não é sólido, então nunca verifica o lugar.",
       "example": "Quando um round começa, \"Criar trigger volume\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -15261,7 +15261,7 @@
             "fx_strobe": "Efeito: Estroboscópio",
             "fx_flicker": "Efeito: Piscar",
             "fx_hologram": "Efeito: Holograma",
-            "fx_glowshell": "Efeito: Casca brilhante",
+            "fx_glowshell": "Efeito: Contorno brilhante",
             "fx_distort": "Efeito: Distorcer",
             "mv_none": "Movimento: Nenhum (fica parado)",
             "mv_toss": "Movimento: Cai",
@@ -15291,7 +15291,7 @@
     },
     "msg~big_hud": {
       "title": "Texto grande no HUD",
-      "help": "Texto grande na tela (o director HUD: maior que o de \"Mostrar texto no HUD\", com slots próprios), para um jogador ou todos, numa posição (X e Y de 0 a 1; -1 centraliza), numa cor, com um efeito, por alguns segundos. Um \"Valor\" ligado no fio vai depois do texto.",
+      "help": "Texto grande na tela (o director HUD: maior que o de \"Mostrar texto no HUD\", com slots próprios), para um jogador ou todos, numa posição (X e Y de 0 a 1; -1 centraliza), numa cor, com um efeito, por alguns segundos. Um \"Valor\" ligado por fio vai depois do texto.",
       "example": "Quando um round começa, \"Texto grande no HUD\" roda.",
       "in": {
         "exec": {
@@ -15353,7 +15353,7 @@
     },
     "msg~color_chat": {
       "title": "Chat colorido",
-      "help": "Uma linha de chat colorida, para um jogador ou todos: primeiro uma \"Tag\" verde (vazio: nenhuma), depois o texto na cor de um time (vermelho, azul, cinza ou a cor do jogador ligado em \"Cor de\"), verde ou o amarelo de sempre. Um \"Valor\" ligado no fio vai depois do texto; códigos de cor no nome ou no texto de um jogador nunca passam.",
+      "help": "Uma linha de chat colorida, para um jogador ou todos: primeiro uma \"Tag\" verde (vazio: nenhuma), depois o texto na cor de um time (vermelho, azul, cinza ou a cor do jogador ligado em \"Cor de\"), verde ou o amarelo de sempre. Um \"Valor\" ligado por fio vai depois do texto; códigos de cor no nome ou no texto de um jogador nunca passam.",
       "example": "Quando um round começa, \"Chat colorido\" roda.",
       "in": {
         "exec": {
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Empurrar",
-      "help": "Empurra um jogador ou uma entidade: para onde ele mira, para onde está virado (na horizontal), na \"Direção\" ligada no fio, para longe de um ponto ou direto para cima, com a \"Intensidade\" (unidades por segundo). \"Somar à velocidade\" mantém a velocidade dele e soma; \"Substituir a velocidade\" define. \"Levantar\" dá um empurrãozinho para cima para quem está no chão não ficar preso pelo atrito. Jump pads, dashes, knockback.",
+      "help": "Empurra um jogador ou uma entidade: para onde ele mira, para onde está virado (na horizontal), na \"Direção\" ligada por fio, para longe de um ponto ou direto para cima, com a \"Intensidade\" (unidades por segundo). \"Somar à velocidade\" mantém a velocidade dele e soma; \"Substituir a velocidade\" define. \"Impulso para cima\" dá um empurrãozinho para cima para quem está no chão não ficar preso pelo atrito. Jump pads, dashes, knockback.",
       "example": "Quando um round começa, \"Empurrar\" roda.",
       "in": {
         "exec": {
@@ -15488,7 +15488,7 @@
           "help": "Um número de 0 a 3000. Um fio ligado ao pin de mesmo nome tem prioridade."
         },
         "lift": {
-          "label": "Levantar",
+          "label": "Impulso para cima",
           "help": "Um número de 0 a 1000."
         },
         "how": {
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Tocar animação",
-      "help": "Toca uma animação (uma sequence do modelo, pelo nome ou número) num prop, num NPC ou em qualquer entidade com modelo, numa velocidade (1 normal), do início ou não; \"Loop\" toca de novo uma animação de uma vez só a cada tantos segundos de duração (as que já são em loop repetem sozinhas). Jogadores, criaturas e NPCs andando são animados pelo jogo e voltam para a animação deles.",
+      "help": "Toca uma animação (uma sequence do modelo, pelo nome ou número) num prop, num NPC ou em qualquer entidade com modelo, numa velocidade (1 normal), do início ou não; \"Loop\" repete uma animação que toca uma vez só a cada \"Duração\" segundos (as que já são em loop repetem sozinhas). Jogadores, criaturas e NPCs andando são animados pelo jogo e voltam para a animação deles.",
       "example": "Quando um round começa, \"Tocar animação\" roda.",
       "in": {
         "exec": {
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Soltar",
-      "help": "Solta uma entidade presa com \"Prender em\"; ela fica onde está (ou cai, se \"Queda\" estiver ligado).",
+      "help": "Solta uma entidade presa com \"Prender em\"; ela fica onde está (ou cai, se \"Cair\" estiver ligado).",
       "example": "Quando um round começa, \"Soltar\" roda.",
       "in": {
         "exec": {
@@ -15764,7 +15764,7 @@
       },
       "params": {
         "fall": {
-          "label": "Queda",
+          "label": "Cair",
           "help": "Ligado ou desligado."
         }
       }
@@ -15803,7 +15803,7 @@
     },
     "game~remove_objectives": {
       "title": "Remover objetivos do mapa",
-      "help": "Tira os objetivos do mapa (marque quais): buy zones, bomb sites, reféns, zonas de resgate de reféns, zonas seguras do VIP, zonas de fuga. O jogo percebe no próximo round (a bomba não é entregue, não há reféns para salvar); buy zones removidas não viram compra no spawn. Melhor em \"Mapa começou\".",
+      "help": "Tira os objetivos do mapa (marque quais): buy zones, bomb sites, reféns, zonas de resgate de reféns, zonas seguras do VIP, zonas de fuga. O jogo percebe no próximo round (a bomba não é entregue, não há reféns para salvar); sem as buy zones, a compra não passa a valer no spawn. Melhor em \"Mapa começou\".",
       "example": "Quando um round começa, \"Remover objetivos do mapa\" roda.",
       "in": {
         "exec": {
@@ -15929,7 +15929,7 @@
     },
     "player~voice_override": {
       "title": "Exceção de voice",
-      "help": "Muda as \"Regras de voice\" para um jogador: todos ouvem ele, ninguém ouve, ele ouve todos, ou volta para as regras.",
+      "help": "Muda as \"Regras de voice\" para um jogador: todos o ouvem, ninguém o ouve, ele ouve todos, ou volta para as regras.",
       "example": "Quando um jogador dá spawn, \"Exceção de voice\" roda.",
       "in": {
         "exec": {
@@ -15948,10 +15948,10 @@
       "params": {
         "how": {
           "label": "Exceção",
-          "help": "Escolha: Todos ouvem ele; Ninguém ouve ele; Ele ouve todos; Voltar às regras.",
+          "help": "Escolha: Todos o ouvem; Ninguém o ouve; Ele ouve todos; Voltar às regras.",
           "choices": {
-            "heard": "Todos ouvem ele",
-            "silent": "Ninguém ouve ele",
+            "heard": "Todos o ouvem",
+            "silent": "Ninguém o ouve",
             "hears": "Ele ouve todos",
             "rules": "Voltar às regras"
           }
@@ -16120,7 +16120,7 @@
     },
     "msg~info_window": {
       "title": "Mostrar janela de informação",
-      "help": "Abre a janela de informação do jogo (a que a mensagem do dia do servidor usa) para um jogador, com um título e um texto: o \"Texto\" daqui, depois qualquer \"Texto\" ligado no fio (de uma tabela de dados ou de \"Formatar texto\"). [br] começa uma linha nova, [b]...[b] deixa palavras em negrito. Só texto simples: nunca uma página web ou um link.",
+      "help": "Abre a janela de informação do jogo (a que a mensagem do dia do servidor usa) para um jogador, com um título e um texto: o \"Texto\" daqui, depois qualquer \"Texto\" ligado por fio (de uma tabela de dados ou de \"Formatar texto\"). [br] começa uma linha nova, [b]...[b] deixa palavras em negrito. Só texto simples: nunca uma página web ou um link.",
       "example": "Quando um jogador dá spawn, \"Mostrar janela de informação\" roda.",
       "in": {
         "exec": {
@@ -16152,9 +16152,9 @@
       }
     },
     "npc~move_to": {
-      "title": "NPC ir para",
+      "title": "NPC: ir para",
       "help": "Manda um NPC andar (ou correr) agora até uma entidade ou um ponto, pela navegação de bots do mapa (em linha reta quando o mapa não tem), olhando para onde vai. \"Chegou\" roda quando ele chega, \"Falhou\" quando não consegue (sem caminho, preso ou demorou demais). Depois ele volta ao que fazia, ou fica lá.",
-      "example": "Quando um round começa, \"NPC ir para\" roda.",
+      "example": "Quando um round começa, \"NPC: ir para\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -16201,9 +16201,9 @@
       }
     },
     "npc~follow_path": {
-      "title": "NPC seguir caminho",
+      "title": "NPC: seguir caminho",
       "help": "Manda um NPC passar por pontos em ordem: um array de posições, ou uma corrente de path_track do mapa pelo primeiro nome. \"No ponto\" roda em cada um, \"Terminou\" no fim (nunca com \"Loop\"), \"Falhou\" quando ele não consegue seguir. Depois ele volta ao que fazia, ou fica lá.",
-      "example": "Quando um round começa, \"NPC seguir caminho\" roda.",
+      "example": "Quando um round começa, \"NPC: seguir caminho\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -16258,9 +16258,9 @@
       }
     },
     "npc~stop": {
-      "title": "NPC parar",
-      "help": "Para o \"NPC ir para\" ou o \"NPC seguir caminho\" de um NPC onde ele está (nem \"Chegou\" nem \"Falhou\" rodam); ele volta ao que fazia, ou fica.",
-      "example": "Quando um round começa, \"NPC parar\" roda.",
+      "title": "NPC: parar",
+      "help": "Para o \"NPC: ir para\" ou o \"NPC: seguir caminho\" de um NPC onde ele está (nem \"Chegou\" nem \"Falhou\" rodam); ele volta ao que fazia, ou fica.",
+      "example": "Quando um round começa, \"NPC: parar\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -16494,9 +16494,9 @@
       }
     },
     "hostage~follow": {
-      "title": "Refém seguir",
+      "title": "Refém: seguir",
       "help": "Faz um refém seguir um jogador (como se ele tivesse apertado USAR no refém), de qualquer time.",
-      "example": "Quando um jogador dá spawn, \"Refém seguir\" roda.",
+      "example": "Quando um jogador dá spawn, \"Refém: seguir\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -16517,9 +16517,9 @@
       }
     },
     "hostage~stop": {
-      "title": "Refém parar",
+      "title": "Refém: parar",
       "help": "Faz um refém parar de seguir e esperar onde está.",
-      "example": "Quando um round começa, \"Refém parar\" roda.",
+      "example": "Quando um round começa, \"Refém: parar\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Ponto no radar",
-      "help": "Um ponto no radar dos jogadores numa posição ou numa entidade (de todos, de um time ou só de \"Quem vê\"), ou tira o ponto. Pontos de refém: quatro slots, cada um um ponto (os reféns de um mapa de reféns usam os mesmos pontos do jogo). Ponto da bomba: um, o ponto da bomba dropada (o jogo move ele quando a bomba de verdade cai ou é pega).",
+      "help": "Um ponto no radar dos jogadores numa posição ou numa entidade (de todos, de um time ou só de \"Quem vê\"), ou tira o ponto. Pontos de refém: quatro slots, cada um um ponto (os reféns de um mapa de reféns usam os mesmos pontos do jogo). Ponto da bomba: um, o ponto da bomba dropada (o jogo o move quando a bomba de verdade cai ou é pega).",
       "more": "O radar só tem espaço para poucos pontos: quatro pontos de refém (slots 1 a 4) e um ponto da bomba dropada. Num mapa de reféns, os reféns de verdade usam o mesmo tipo de ponto. O jogo redesenha o ponto da bomba quando a bomba de verdade é dropada ou pega.",
       "example": "Quando um round começa, \"Ponto no radar\" roda.",
       "in": {
@@ -16862,7 +16862,7 @@
     },
     "hud~team_score": {
       "title": "Mostrar placar do time",
-      "help": "Mostra o placar de um time no placar de todos (só o número: a contagem de rounds ganhos do próprio jogo não muda e volta a aparecer quando o próximo round termina).",
+      "help": "Mostra os pontos de um time no placar de todos (só o número: a contagem de rounds ganhos do próprio jogo não muda e volta a aparecer quando o próximo round termina).",
       "more": "Só o número mostrado: o jogo mantém a própria contagem de rounds ganhos e mostra de novo no fim do próximo round.",
       "example": "Quando um round começa, \"Mostrar placar do time\" roda.",
       "in": {
@@ -17226,7 +17226,7 @@
     },
     "snd~play_2d": {
       "title": "Tocar som 2D",
-      "help": "Um som ouvido como é, sem vir de um lugar: por um jogador, um time ou todos. Qualquer som: do próprio jogo ou seu. Volume de 0 a 1, tom de 50 a 255 (100 normal). Sons no mapa ficam melhores em mono: um .wav estéreo é ouvido no meio da cabeça, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
+      "help": "Um som ouvido como é, sem vir de um lugar: por um jogador, um time ou todos. Qualquer som: do próprio jogo ou seu. Volume de 0 a 1, tom de 50 a 255 (100 normal). Use arquivos .wav mono: um estéreo é ouvido dentro da cabeça do jogador, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
       "example": "Quando um round começa, \"Tocar som 2D\" roda.",
       "in": {
         "exec": {
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Tocar som no local",
-      "help": "Um som que vem de um lugar (uma posição, ou onde uma entidade está agora), mais alto de perto. \"Alcance do som\" é até onde ele chega. Volume de 0 a 1, tom de 50 a 255 (100 normal). Sons no mapa ficam melhores em mono: um .wav estéreo é ouvido no meio da cabeça, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
+      "help": "Um som que vem de um lugar (uma posição, ou onde uma entidade está agora), mais alto de perto. \"Alcance do som\" é até onde ele chega. Volume de 0 a 1, tom de 50 a 255 (100 normal). Use arquivos .wav mono: um estéreo é ouvido dentro da cabeça do jogador, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
       "example": "Quando um round começa, \"Tocar som no local\" roda.",
       "in": {
         "exec": {
@@ -17340,7 +17340,7 @@
     },
     "snd~play_on": {
       "title": "Tocar som na entidade",
-      "help": "Um som que sai de uma entidade ou de um jogador e se move com ele, num canal (um som novo no mesmo canal substitui o anterior). Volume de 0 a 1, tom de 50 a 255 (100 normal). Sons no mapa ficam melhores em mono: um .wav estéreo é ouvido no meio da cabeça, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
+      "help": "Um som que sai de uma entidade ou de um jogador e se move com ele, num canal (um som novo no mesmo canal substitui o anterior). Volume de 0 a 1, tom de 50 a 255 (100 normal). Use arquivos .wav mono: um estéreo é ouvido dentro da cabeça do jogador, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
       "example": "Quando um round começa, \"Tocar som na entidade\" roda.",
       "in": {
         "exec": {
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Som em loop",
-      "help": "Um som que fica tocando num lugar, ou preso numa entidade, até \"Parar som\" receber o \"Handle\" dele (ou o round acabar junto com a entidade). Um .wav com pontos de loop repete sozinho; para um sem eles, defina \"Tocar de novo a cada (segundos)\". Quantos tocam ao mesmo tempo é uma configuração do modo (Limits: \"Loop sounds at once\", 16 para começar). Sons no mapa ficam melhores em mono: um .wav estéreo é ouvido no meio da cabeça, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
+      "help": "Um som que fica tocando num lugar, ou preso numa entidade, até \"Parar som\" receber o \"Handle\" dele (ou o round acabar junto com a entidade). Um .wav com pontos de loop repete sozinho; para um sem eles, defina \"Tocar de novo a cada (segundos)\". Quantos tocam ao mesmo tempo é uma configuração do modo (Limits: \"Loop sounds at once\", 16 para começar). Use arquivos .wav mono: um estéreo é ouvido dentro da cabeça do jogador, não de onde toca. Os seus próprios sons (sound/custom/...wav) são carregados com o mapa e vão junto com o modo quando você publica.",
       "example": "Quando um round começa, \"Som em loop\" roda.",
       "in": {
         "exec": {
@@ -17445,7 +17445,7 @@
         },
         "out": {
           "label": "Handle",
-          "help": "Handle: um som em loop (um handle de Loop de som, para parar depois)."
+          "help": "Handle: um som em loop (um handle de Som em loop, para parar depois)."
         }
       },
       "params": {
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Criar entidade",
-      "help": "Cria uma das entidades do jogo com as suas keys (pares key=value como num mapa, com | entre eles: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Só aparecem as classes seguras de criar com o jogo rodando: efeitos, sons, marcadores, relays, pickups. Nunca jogadores, worldspawn, controles de servidor game_* ou qualquer coisa que rode comandos. Os arquivos que as keys citam são carregados com o mapa; se um não estiver no servidor, é pulado, nunca um crash. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Colisão (uma classe de modelo: cycler_sprite, cycler): \"Como a classe cria\", \"Nenhuma (atravessável)\", \"Caixa, só jogadores\" ou \"Caixa, jogadores e balas\": uma caixa do tamanho do próprio modelo. Durante o jogo, as duas caixas também param balas (a engine não tem sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
+      "help": "Cria uma das entidades do jogo com as suas keys (pares key=value como num mapa, com | entre eles: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Só aparecem as classes seguras de criar com o jogo rodando: efeitos, sons, marcadores, relays, pickups. Nunca jogadores, worldspawn, controles de servidor game_* ou qualquer coisa que rode comandos. Os arquivos que as keys citam são carregados com o mapa; se um não estiver no servidor, é pulado, nunca um crash. Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar. Colisão (uma classe de modelo: cycler_sprite, cycler): \"Como a classe cria\", \"Nenhuma (atravessável)\", \"Caixa, só jogadores\" ou \"Caixa, jogadores e balas\": uma caixa do tamanho do próprio modelo. Durante o jogo, as duas caixas também param balas (a engine não tem sólido só para jogadores numa entidade; no editor de mapas, só jogadores é um brush CLIP invisível).",
       "example": "Quando um round começa, \"Criar entidade\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Criar arma no chão",
-      "help": "Uma arma ou item largado no chão, que se pega como os do próprio mapa: qualquer arma do Counter-Strike, granada, colete ou o escudo (o escudo e as armas depois da M249 na lista precisam da DLL de jogo do Loner-Strike). A munição extra vem junto ao pegar (-1: o normal do jogo). \"Volta depois de (segundos)\" traz de volta tantos segundos depois de ser pego (0: no próximo round, como o jogo faz). Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar.",
+      "help": "Uma arma ou item largado no chão, que se pega como os do próprio mapa: qualquer arma do Counter-Strike, granada, colete ou o escudo (o escudo e as armas depois da M249 na lista precisam da DLL de jogo do Loner-Strike). A munição extra vem junto ao pegar (-1: o normal do jogo). \"Volta depois de (segundos)\" traz de volta tantos segundos depois de ser pego (0: no próximo round, como o jogo faz). Onde: \"Na entidade\" (o lugar dela, movido por \"Deslocamento local\" para a frente, para a direita e para cima dela; vira para onde a entidade olha se \"Olhar para onde a entidade olha\" estiver ligado, girado por \"Deslocamento da rotação\") ou \"Na posição\". \"Rotação (pitch, yaw, roll)\" define a direção direto; \"Velocidade\" põe em movimento (algo parado então cai e desliza); \"Escala\" muda o tamanho de modelos e sprites. Se o lugar estiver ocupado (o Spawn Collision Handling do Unreal): \"Sempre criar, ignorar colisões\" (o Always Spawn do Unreal: pode ficar preso); \"Tentar um lugar perto, mas sempre criar\" (Adjust If Possible But Always Spawn); \"Tentar um lugar perto, não criar se seguir ocupado\" (Adjust If Possible But Don't Spawn If Colliding); \"Não criar se estiver ocupado\" (Do Not Spawn); ou \"Tentar de novo a cada N segundos, até M vezes\" (0: até liberar). \"Perto\" quer dizer dentro de \"Distância máx. do lugar perto\"; \"Movido\" diz que ele foi movido. Saídas: \"Então\" segue na hora; \"Criado\" quando ele já existe, \"Falhou\" quando desiste (\"Tentar de novo\" pode atrasar esses dois); \"Entidade\", \"Sucesso\", \"Movido\" e \"Motivo da falha\" (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) deixam você tentar um plano B, como outro lugar.",
       "example": "Quando um round começa, \"Criar arma no chão\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -17768,7 +17768,7 @@
             "hegrenade": "Granada HE",
             "kevlar": "Colete",
             "assault": "Colete e capacete",
-            "smokegrenade": "Smoke",
+            "smokegrenade": "Granada de fumaça",
             "shield": "Escudo tático",
             "famas": "FAMAS",
             "sg550": "SG 550",
@@ -17825,7 +17825,7 @@
     },
     "spatial~players_in_radius": {
       "title": "Jogadores no raio",
-      "help": "Todos os jogadores dentro do \"Raio\" de um ponto ou de uma entidade, como um array (uma entidade ligada no fio não conta ela mesma).",
+      "help": "Todos os jogadores dentro do \"Raio\" de um ponto ou de uma entidade, como um array (a entidade ligada por fio não entra na conta).",
       "in": {
         "pos": {
           "label": "Em volta do ponto",
@@ -18950,12 +18950,12 @@
       },
       "out": {
         "forward": {
-          "label": "Para frente",
-          "help": "Para frente: um número."
+          "label": "À frente",
+          "help": "À frente: um número."
         },
         "right": {
-          "label": "Direita",
-          "help": "Direita: um número."
+          "label": "À direita",
+          "help": "À direita: um número."
         },
         "up": {
           "label": "Acima",
@@ -19108,10 +19108,10 @@
       }
     },
     "flow~multi_gate": {
-      "title": "Multi Gate",
+      "title": "Portão múltiplo",
       "help": "A cada vez que o fluxo entra, sai pela próxima saída (em ordem, ou aleatória); depois da última, para, ou recomeça com \"Loop\". \"Reiniciar\" começa de novo a partir do \"Índice inicial\".",
       "more": "Até 32 saídas: aperte \"+ Adicionar pin\" no node (ou defina \"Saídas\" em Detalhes); o menos ao lado tira a última quando não há nada ligado nela.",
-      "example": "Quando um round começa, \"Multi Gate\" roda.",
+      "example": "Quando um round começa, \"Portão múltiplo\" roda.",
       "in": {
         "exec": {
           "help": "Roda este node."
@@ -19152,7 +19152,7 @@
     },
     "flow~do_once_per_player": {
       "title": "Fazer uma vez por jogador",
-      "help": "Deixa o fluxo passar uma vez para cada jogador, até \"Reiniciar\" (todos) ou \"Reiniciar jogador\" (o jogador ligado no fio na hora).",
+      "help": "Deixa o fluxo passar uma vez para cada jogador, até \"Reiniciar\" (todos) ou \"Reiniciar jogador\" (o jogador ligado por fio na hora).",
       "example": "Quando um jogador dá spawn, \"Fazer uma vez por jogador\" roda.",
       "in": {
         "exec": {
@@ -19212,7 +19212,7 @@
     },
     "event~on_tick": {
       "title": "A cada tick",
-      "help": "Roda de novo e de novo, a cada tantos segundos (\"Intervalo (segundos)\") (0,1: dez vezes por segundo; 0: tão seguido quanto a configuração Limits do modo deixar, 100 por segundo no começo), durante o mapa todo. \"Delta\" são os segundos desde a última vez.",
+      "help": "Roda sem parar, a cada \"Intervalo (segundos)\" (0,1: dez vezes por segundo; 0: tão seguido quanto a configuração Limits do modo deixar, 100 por segundo no começo), durante o mapa todo. \"Delta\" são os segundos desde a última vez.",
       "example": "\"A cada tick\" mostra no console do servidor o que entrega.",
       "out": {
         "then": {
@@ -19776,7 +19776,7 @@
     },
     "color~hsv": {
       "title": "Cor por matiz",
-      "help": "Uma cor a partir da matiz (0 a 360: vermelho, amarelo, verde, ciano, azul, magenta), da saturação e do brilho (0 a 1).",
+      "help": "Uma cor a partir do matiz (0 a 360: vermelho, amarelo, verde, ciano, azul, magenta), da saturação e do brilho (0 a 1).",
       "in": {
         "h": {
           "label": "Matiz",
