@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { mergePickedCorners } from "./extrude";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
@@ -17,7 +18,7 @@ export function VertexActions() {
       <button
         type="button"
         disabled={!can || busy}
-        title="The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)"
+        title={tr("editor:vertexActions.thePickedCornersOfA")}
         onClick={async () => {
           setBusy(true);
           try {
@@ -29,7 +30,7 @@ export function VertexActions() {
       >
         {busy ? (
           <>
-            <span className="spinner" aria-hidden="true" /> Merging…
+            <span className="spinner" aria-hidden="true" /> {tr("editor:vertexActions.merging")}
           </>
         ) : (
           "Merge corners"

@@ -14,14 +14,15 @@ import { useP5 } from "./p5store";
 import { useEditor } from "./store";
 import { blenderFly, NAV_KEYS, useNav } from "./navigation";
 import { navWantsKey } from "./NavCamera";
+import { tr } from "../../../i18n";
 
 export const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export type PresetId = "loner" | "hammer" | "trenchbroom";
 export const PRESETS: { id: PresetId; label: string; tip: string }[] = [
-  { id: "loner", label: "Loner-Strike", tip: "One letter per tool, Ctrl for edits" },
-  { id: "hammer", label: "Hammer-style", tip: "Shift+letter tools, Ctrl+T tie, Ctrl+M transform, F9 compile, four views" },
-  { id: "trenchbroom", label: "TrenchBroom-style", tip: "Letter tools, Ctrl+I isolate, Ctrl+Space maximize" },
+  { id: "loner", label: "Loner-Strike", get tip() { return tr("editor:shortcuts.oneLetterPerToolCtrl"); } },
+  { id: "hammer", get label() { return tr("editor:shortcuts.hammerStyle"); }, get tip() { return tr("editor:shortcuts.shiftLetterToolsCtrlT"); } },
+  { id: "trenchbroom", label: "TrenchBroom-style", get tip() { return tr("editor:shortcuts.letterToolsCtrlIIsolate"); } },
 ];
 
 type Keys = Record<string, string[]>;

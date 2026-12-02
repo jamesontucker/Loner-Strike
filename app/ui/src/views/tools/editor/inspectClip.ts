@@ -8,6 +8,7 @@ import type { Vec3 } from "../viewer/coords";
 import { selectionIds } from "./EditorScene";
 import { fgdNow } from "./fgd";
 import { keyOf, originOf, selectionBounds, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 export type XfRow = "location" | "rotation" | "size" | "scale";
 export type Clip =
@@ -154,7 +155,7 @@ export async function pasteValue(key: string) {
 export function copyProps(entityId?: number) {
   const s = S();
   const e = (s.doc?.entities ?? []).find((x) => x.id === (entityId ?? s.sel.entities[0]));
-  if (!e) return s.notify("Pick an entity to copy its properties.", true);
+  if (!e) return s.notify(tr("editor:inspectClip.pickAnEntityToCopy"), true);
   const keys = e.keys.filter(([k]) => !OWN_KEYS.includes(k.toLowerCase()));
   put({ kind: "props", from: e.classname, keys }, keys.map(([k, v]) => `"${k}" "${v}"`).join("\n"));
   s.notify(`Copied ${keys.length} propert${keys.length === 1 ? "y" : "ies"} of ${e.classname}.`);
@@ -177,7 +178,7 @@ export async function pasteProps() {
   const s = S();
   if (c?.kind !== "props") return s.notify("Copy an entity's properties first (right-click in the Inspector, or Edit > Copy properties).", true);
   const ents = picked();
-  if (!ents.length) return s.notify("Pick the entities to paste onto.", true);
+  if (!ents.length) return s.notify(tr("editor:inspectClip.pickTheEntitiesToPaste"), true);
   const sets: [number, string, string][] = [];
   const skipped = new Set<string>();
   for (const e of ents) {
@@ -186,7 +187,7 @@ export async function pasteProps() {
     for (const k of skip) skipped.add(k);
   }
   if (!sets.length) return s.notify(`None of those keys go on ${ents.map((e) => e.classname).filter((x, i, a) => a.indexOf(x) === i).join(", ")}.`, true);
-  const r = await s.cmd({ op: "set_keys", sets, label: "Paste properties" });
+  const r = await s.cmd({ op: "set_keys", sets, get label() { return tr("editor:inspectClip.pasteProperties"); } });
   if (r.error) return;
   const sk = [...skipped];
   s.notify(`Pasted properties onto ${ents.length} entit${ents.length === 1 ? "y" : "ies"}.${sk.length ? ` Skipped (not keys of that class): ${sk.slice(0, 8).join(", ")}${sk.length > 8 ? "…" : ""}.` : ""}`);

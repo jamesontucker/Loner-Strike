@@ -4,6 +4,7 @@ import { canPasteTransform, clipNow, copyProps, copyTransform, copyValue, pasteP
 import type { MenuItem } from "./InspectMenu";
 import { keysOf } from "./Shortcuts";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const k = (id: string) => keysOf(id)[0];
 
@@ -11,8 +12,8 @@ const k = (id: string) => keysOf(id)[0];
 export function propItems(): MenuItem[] {
   const ents = useEditor.getState().sel.entities.length;
   return [
-    { label: "Copy properties", run: () => copyProps(), disabled: !ents, keys: k("edit.copyProps"), tip: "Its keys, but not its class, place, brush model or name" },
-    { label: "Paste properties", run: () => void pasteProps(), disabled: !ents || clipNow()?.kind !== "props", keys: k("edit.pasteProps"), tip: "Onto every picked entity; keys a class doesn't have are skipped" },
+    { get label() { return tr("editor:inspectMenus.copyProperties"); }, run: () => copyProps(), disabled: !ents, keys: k("edit.copyProps"), get tip() { return tr("editor:inspectMenus.itsKeysButNotIts"); } },
+    { get label() { return tr("editor:inspectMenus.pasteProperties"); }, run: () => void pasteProps(), disabled: !ents || clipNow()?.kind !== "props", keys: k("edit.pasteProps"), get tip() { return tr("editor:inspectMenus.ontoEveryPickedEntityKeys"); } },
   ];
 }
 
@@ -22,7 +23,7 @@ export function transformItems(row?: XfRow): MenuItem[] {
   return [
     { label: `Copy ${what}`, run: () => copyTransform(row), keys: row ? undefined : k("edit.copyTransform") },
     { label: `Paste ${what}`, run: () => void pasteTransform(row), disabled: !canPasteTransform(row), keys: row ? undefined : k("edit.pasteTransform") },
-    ...(row ? [{ label: "Copy the whole Transform", run: () => copyTransform() }, { label: "Paste the whole Transform", run: () => void pasteTransform(), disabled: !canPasteTransform() }] : []),
+    ...(row ? [{ get label() { return tr("editor:inspectMenus.copyTheWholeTransform"); }, run: () => copyTransform() }, { get label() { return tr("editor:inspectMenus.pasteTheWholeTransform"); }, run: () => void pasteTransform(), disabled: !canPasteTransform() }] : []),
     null,
     ...propItems(),
   ];

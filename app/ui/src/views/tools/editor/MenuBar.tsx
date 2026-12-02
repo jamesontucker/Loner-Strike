@@ -22,14 +22,15 @@ import { useViewportMenu } from "./ViewportMenu"; // 1.0.1: right-click in a vie
 import { selectionBounds, useEditor } from "./store";
 import "./p5.css";
 import { NAV_PRESETS, setNavPreset, useNav } from "./navigation";
+import { tr } from "../../../i18n";
 
 const MENUS: Menu[] = ["File", "Edit", "Brush", "View", "Select", "Map", "Tools", "Help"];
 
 const VIEWS: { id: "3d" | "top" | "front" | "side"; label: string }[] = [
   { id: "3d", label: "3D" },
-  { id: "top", label: "Top" },
-  { id: "front", label: "Front" },
-  { id: "side", label: "Side" },
+  { id: "top", get label() { return tr("editor:menuBar.top"); } },
+  { id: "front", get label() { return tr("editor:menuBar.front"); } },
+  { id: "side", get label() { return tr("editor:menuBar.side"); } },
 ];
 
 export function MenuBar() {
@@ -75,7 +76,7 @@ export function MenuBar() {
 
   return (
     <>
-      <div className="ed-menubar" ref={bar} role="menubar" aria-label="Editor menu">
+      <div className="ed-menubar" ref={bar} role="menubar" aria-label={tr("editor:menuBar.editorMenu")}>
         {MENUS.map((m) => (
           <div key={m} className="ed-menu">
             <button
@@ -95,15 +96,15 @@ export function MenuBar() {
         {doc && (
           <span className="ed-bar-name" title={doc.saved ? "Saved as a project" : "Not saved yet"}>
             <span className="map-title">{doc.name}</span>
-            {doc.dirty && <span className="editor-dirty" aria-label="Unsaved changes" title="Unsaved changes" />}
-            <span className="tag tools-beta">Beta</span>
+            {doc.dirty && <span className="editor-dirty" aria-label={tr("editor:menuBar.unsavedChanges")} title={tr("editor:menuBar.unsavedChanges")} />}
+            <span className="tag tools-beta">{tr("editor:menuBar.beta")}</span>
           </span>
         )}
-        <button type="button" className="ed-menu-find" title="Find any command by name" onClick={() => useP5.getState().set({ dialog: "palette", paletteText: "" })}>
-          <span aria-hidden="true">⌕</span> <span className="ed-menu-find-label">Find a command</span><span className="ed-menu-find-short">Find</span> <kbd>{showKey(keysOf("help.palette")[0] ?? "Mod+K")}</kbd>
+        <button type="button" className="ed-menu-find" title={tr("editor:menuBar.findAnyCommandByName")} onClick={() => useP5.getState().set({ dialog: "palette", paletteText: "" })}>
+          <span aria-hidden="true">⌕</span> <span className="ed-menu-find-label">{tr("editor:menuBar.findACommand")}</span><span className="ed-menu-find-short">{tr("editor:menuBar.find")}</span> <kbd>{showKey(keysOf("help.palette")[0] ?? "Mod+K")}</kbd>
         </button>
         <BusyLabel busy={!!fileBusy} label={fileBusy ?? ""} />
-        <div className="seg ed-layouts" role="group" aria-label="Views layout">
+        <div className="seg ed-layouts" role="group" aria-label={tr("editor:menuBar.viewsLayout")}>
           {LAYOUTS.map((l) => (
             <button key={l.id} type="button" aria-pressed={layout === l.id} title={`${l.tip}${keysOf(`view.layout.${l.id}`)[0] ? ` (${showKey(keysOf(`view.layout.${l.id}`)[0])})` : ""}`} onClick={() => setLayout(l.id)}>
               <LayoutIcon id={l.id} />
@@ -111,7 +112,7 @@ export function MenuBar() {
             </button>
           ))}
         </div>
-        <div className="seg ed-views" role="group" aria-label="View">
+        <div className="seg ed-views" role="group" aria-label={tr("editor:menuBar.view")}>
           {VIEWS.map((v) => (
             <button key={v.id} type="button" aria-pressed={view === v.id} data-cmd={`view.${v.id}`} data-tip={`${v.label} view`} title={`${v.label} view`} onClick={() => useEditor.getState().set({ view: v.id })}>
               {v.label}
@@ -119,14 +120,14 @@ export function MenuBar() {
           ))}
         </div>
         <span className="ed-bar-actions">
-          <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title="Save the project" onClick={() => void useEditor.getState().file("save")}>
-            Save
+          <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title={tr("editor:menuBar.saveTheProject")} onClick={() => void useEditor.getState().file("save")}>
+            {tr("editor:menuBar.save")}
           </button>
-          <button type="button" className="btn small primary" data-cmd="map.playtest" title="Compile it, put it in the game and play it with bots, as the Compile panel is set" onClick={() => playtestNow()}>
-            Playtest
+          <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPutItIn")} onClick={() => playtestNow()}>
+            {tr("editor:menuBar.playtest")}
           </button>
           <button type="button" className="btn small" data-cmd="map.publish" title="Make a package to share this map in Tools > Community (compile it into the game first)" onClick={() => void publishMap()}>
-            Publish…
+            {tr("editor:menuBar.publish")}
           </button>
         </span>
       </div>
@@ -146,7 +147,7 @@ function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: M
   const list = commands().filter((c) => c.menu === menu && !c.hidden);
   const extra: Command[] =
     menu === "Brush"
-      ? [{ id: "p5.arrange", label: "Line up and spread out…", menu: "Brush", run: () => useP5.getState().set({ dialog: "transform" }), when: () => useEditor.getState().sel.brushes.length + useEditor.getState().sel.entities.length > 1 }]
+      ? [{ id: "p5.arrange", get label() { return tr("editor:menuBar.lineUpAndSpreadOut"); }, menu: "Brush", run: () => useP5.getState().set({ dialog: "transform" }), when: () => useEditor.getState().sel.brushes.length + useEditor.getState().sel.entities.length > 1 }]
       : [];
   const items = menu === "Brush" ? [...list.slice(0, list.findIndex((c) => c.id === "edit.mirrorX")), ...extra, ...list.slice(list.findIndex((c) => c.id === "edit.mirrorX"))] : list;
   // File: the recent files (they were a list in the old button row), after Open
@@ -161,8 +162,8 @@ function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: M
       run: () => openRecent(f),
     }));
     // 1.0.1: a missing file can be taken off the list
-    const gone = recent.some((f) => !f.found) ? [{ id: "file.recent.clear", label: "Remove missing", menu: "File" as const, hint: "Take the files that aren't there any more off this list", run: removeMissing }] : [];
-    items.splice(at, 0, { id: "file.recent.head", label: "Recent files", menu: "File", sep: true, run: () => {}, when: () => false }, ...rec, ...gone);
+    const gone = recent.some((f) => !f.found) ? [{ id: "file.recent.clear", get label() { return tr("editor:menuBar.removeMissing"); }, menu: "File" as const, get hint() { return tr("editor:menuBar.takeTheFilesThatArent"); }, run: removeMissing }] : [];
+    items.splice(at, 0, { id: "file.recent.head", get label() { return tr("editor:menuBar.recentFiles"); }, menu: "File", sep: true, run: () => {}, when: () => false }, ...rec, ...gone);
   }
   return (
     <ul className="ed-menu-list" role="menu" aria-label={menu}>
@@ -229,7 +230,7 @@ export function SelectionSize() {
   const size = b ? b[1].map((x, i) => Math.round((x - b[0][i]) * 100) / 100) : null;
   if (!size || size.every((x) => x === 0)) return <span className="ed-selsize"> · {n} picked</span>;
   return (
-    <span className="ed-selsize mono" title="Width (x) × depth (y) × height (z) of what's picked">
+    <span className="ed-selsize mono" title={tr("editor:menuBar.widthXDepthYHeight")}>
       {" · "}
       {n} picked · {size.join(" × ")}
     </span>
@@ -243,8 +244,8 @@ function NavChoice() {
   if (chosen) return null;
   return (
     <div className="banner ed-nav-choice" role="status">
-      <span>How should the 3D view move?</span>
-      <div className="seg" role="group" aria-label="Camera navigation">
+      <span>{tr("editor:menuBar.howShouldThe3dView")}</span>
+      <div className="seg" role="group" aria-label={tr("editor:menuBar.cameraNavigation")}>
         {NAV_PRESETS.map((n) => (
           <button key={n.id} type="button" aria-pressed={preset === n.id} title={n.tip} onClick={() => setNavPreset(n.id)}>
             {n.label}
@@ -252,7 +253,7 @@ function NavChoice() {
           </button>
         ))}
       </div>
-      <span className="muted small-note">Change it any time in View. The keys sheet (?) lists the moves.</span>
+      <span className="muted small-note">{tr("editor:menuBar.changeItAnyTimeIn")}</span>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { COLUMN_TYPES, LIMITS, WEAPONS, addColumn, blank, importCsv, readCell, r
 import { LABEL_CHARS, isAssetType } from "./schema";
 import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { useFreshFocus } from "./freshFocus";
+import { tr } from "../../../i18n";
 
 const useOpen = create<{ id: string | null; set: (id: string | null) => void }>((set) => ({ id: null, set: (id) => set({ id }) }));
 export const openTableEditor = (id: string) => useOpen.getState().set(id);
@@ -97,7 +98,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
               key={t.name}
               defaultValue={t.name}
               maxLength={30}
-              aria-label="Table name"
+              aria-label={tr("studio:tableEditor.tableName")}
               onBlur={(e) => {
                 const name = [...e.target.value].filter((c) => LABEL_CHARS.test(c)).join("").trim().slice(0, 30);
                 if (name && name !== t.name) up((x) => ({ ...x, name }));
@@ -106,7 +107,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
           </label>
           <label>
             Key column{" "}
-            <select className="st-field" value={t.key} onChange={(e) => up((x) => ({ ...x, key: e.target.value }))} aria-label="Key column">
+            <select className="st-field" value={t.key} onChange={(e) => up((x) => ({ ...x, key: e.target.value }))} aria-label={tr("studio:tableEditor.keyColumn")}>
               {t.columns.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -119,10 +120,10 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
           </span>
           <span className="st-grow" />
           <button type="button" className="btn small" onClick={() => (setCsv(""), setRefused([]))}>
-            Paste or import CSV…
+            {tr("studio:tableEditor.pasteOrImportCsv")}
           </button>
-          <button type="button" className="btn small" onClick={() => void navigator.clipboard.writeText(toCsv(t)).then(() => toast("Copied as CSV."), () => toast("Couldn't copy.", true))}>
-            Copy as CSV
+          <button type="button" className="btn small" onClick={() => void navigator.clipboard.writeText(toCsv(t)).then(() => toast(tr("studio:tableEditor.copiedAsCsv")), () => toast(tr("studio:tableEditor.couldntCopy"), true))}>
+            {tr("studio:tableEditor.copyAsCsv")}
           </button>
         </div>
         {problems.length > 0 && (
@@ -139,7 +140,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
             <p className="st-muted">
               Paste rows from a spreadsheet or a CSV file (commas or tabs), in the columns' order. A first row with the column names is skipped. Or{" "}
               <label className="st-link">
-                open a .csv file
+                {tr("studio:tableEditor.openACsvFile")}
                 <input
                   type="file"
                   accept=".csv,.txt,text/csv"
@@ -147,7 +148,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                   onChange={(e) => {
                     const f = e.target.files?.[0];
                     if (f && f.size < 256 * 1024) void f.text().then(setCsv);
-                    else if (f) toast("That file is too big for a table.", true);
+                    else if (f) toast(tr("studio:tableEditor.thatFileIsTooBig"), true);
                   }}
                 />
               </label>
@@ -168,15 +169,15 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                 </ul>
               </div>
             )}
-            <textarea ref={area} className="st-field" rows={6} value={csv} onChange={(e) => setCsv(e.target.value)} aria-label="CSV to import" autoFocus />
+            <textarea ref={area} className="st-field" rows={6} value={csv} onChange={(e) => setCsv(e.target.value)} aria-label={tr("studio:tableEditor.csvToImport")} autoFocus />
             <div className="row">
               <label className="st-side-check st-inline">
                 <input type="checkbox" checked={replace} onChange={(e) => setReplace(e.target.checked)} />
-                <span>Replace the rows there are</span>
+                <span>{tr("studio:tableEditor.replaceTheRowsThereAre")}</span>
               </label>
               <span className="st-grow" />
               <button type="button" className="btn small" onClick={() => (setCsv(null), setRefused([]))}>
-                Cancel
+                {tr("studio:tableEditor.cancel")}
               </button>
               <button
                 type="button"
@@ -192,7 +193,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                   if (r.refused.length) setReplace(false);
                 }}
               >
-                Import
+                {tr("studio:tableEditor.import")}
               </button>
             </div>
           </div>
@@ -201,7 +202,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
           <table className="st-table-grid">
             <thead>
               <tr>
-                <th aria-label="Row" />
+                <th aria-label={tr("studio:tableEditor.row")} />
                 {t.columns.map((c) => (
                   <th key={c.id} className={c.id === t.key ? "key" : ""}>
                     <input
@@ -224,7 +225,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                         ))}
                       </select>
                       {t.columns.length > 1 && (
-                        <button type="button" className="btn small icon" aria-label={`Remove the column ${c.name}`} title="Remove this column" onClick={() => up((x) => removeColumn(x, c.id))}>
+                        <button type="button" className="btn small icon" aria-label={`Remove the column ${c.name}`} title={tr("studio:tableEditor.removeThisColumn")} onClick={() => up((x) => removeColumn(x, c.id))}>
                           ×
                         </button>
                       )}
@@ -234,8 +235,8 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                 ))}
                 <th>
                   {t.columns.length < LIMITS.columns && (
-                    <button type="button" className="btn small" onClick={() => up((x) => addColumn(x))} title="Add a column">
-                      + Column
+                    <button type="button" className="btn small" onClick={() => up((x) => addColumn(x))} title={tr("studio:tableEditor.addAColumn")}>
+                      {tr("studio:tableEditor.column")}
                     </button>
                   )}
                 </th>
@@ -251,7 +252,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                     </td>
                   ))}
                   <td>
-                    <button type="button" className="btn small icon" aria-label={`Remove row ${i}`} title="Remove this row" onClick={() => up((x) => ({ ...x, rows: x.rows.filter((_, ri) => ri !== i) }))}>
+                    <button type="button" className="btn small icon" aria-label={`Remove row ${i}`} title={tr("studio:tableEditor.removeThisRow")} onClick={() => up((x) => ({ ...x, rows: x.rows.filter((_, ri) => ri !== i) }))}>
                       ×
                     </button>
                   </td>
@@ -262,9 +263,9 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
         </div>
         <div className="row st-table-foot">
           <button type="button" className="btn small" disabled={t.rows.length >= LIMITS.rows} title={t.rows.length >= LIMITS.rows ? `A table has at most ${LIMITS.rows} rows.` : undefined} onClick={() => up((x) => ({ ...x, rows: [...x.rows, x.columns.map(blank)] }))}>
-            + Row
+            {tr("studio:tableEditor.row2")}
           </button>
-          <span className="st-muted">Rows count from 0 (Get Cell's Row). Get Row finds a row by its key.</span>
+          <span className="st-muted">{tr("studio:tableEditor.rowsCountFrom0Get")}</span>
           <span className="st-grow" />
           <button
             type="button"
@@ -275,10 +276,10 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
               close();
             }}
           >
-            Delete table
+            {tr("studio:tableEditor.deleteTable")}
           </button>
           <button type="button" className="btn small primary" onClick={close}>
-            Done
+            {tr("studio:tableEditor.done")}
           </button>
         </div>
       </div>

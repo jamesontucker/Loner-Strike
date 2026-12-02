@@ -9,6 +9,7 @@ import { AssetPreview } from "../editor/AssetPreview";
 import { spriteUrl } from "../editor/contentApi";
 import { validAsset, type AssetType } from "./schema";
 import { nodeDef } from "./registry";
+import { tr } from "../../../i18n";
 
 const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 
@@ -16,7 +17,7 @@ const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 function SpriteThumb({ path }: { path: string }) {
   const [at, setAt] = useState(0);
   useEffect(() => setAt(0), [path]);
-  if (at >= FOLDERS.length) return <span className="small-note muted">not found</span>;
+  if (at >= FOLDERS.length) return <span className="small-note muted">{tr("studio:assetDefaultField.notFound")}</span>;
   return <img className="st-asset-thumb" src={spriteUrl({ folder: FOLDERS[at], path }, 0)} alt={`First frame of ${path}`} onError={() => setAt((a) => a + 1)} />;
 }
 
@@ -26,7 +27,7 @@ export function AssetDefaultField({ kind, value, onChange, disabled, label }: { 
     const kinds = (nodeDef("fx.decal")?.params.find((p) => p.id === "decal")?.choices ?? []) as [string, string][];
     return (
       <select className="st-field" aria-label={label ?? "Decal"} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
-        <option value="">None</option>
+        <option value="">{tr("studio:assetDefaultField.none")}</option>
         {kinds.map(([k, l]) => (
           <option key={k} value={k}>
             {l}

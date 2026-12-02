@@ -16,6 +16,7 @@ import { ContentBrowser } from "./ContentBrowser";
 import { BudgetPanel } from "./BudgetPanel";
 import { useEditor } from "./store";
 import { HintsDock } from "./HintsDock";
+import { tr } from "../../../i18n";
 
 /** `subtitle`: one line under the panel's tabs and in its tooltips (what it holds). Ids stay as
  *  saved layouts and key settings have them ("library" is the Gameplay panel). */
@@ -34,19 +35,19 @@ const checksCount = () => {
 };
 
 export const DOCK_PANELS: DockPanel[] = [
-  { id: "content", title: "Content", subtitle: "Models, sprites, sounds, textures and prefabs", render: () => <ContentBrowser /> }, // P5: (and GameBanana)
-  { id: "inspect", title: "Inspect", render: () => <Inspector /> },
-  { id: "outline", title: "Outline", render: () => <OutlinePanel extra={<Visibility />} /> },
-  { id: "textures", title: "Textures", render: () => <TextureBrowser /> },
+  { id: "content", get title() { return tr("editor:dockPanels.content"); }, get subtitle() { return tr("editor:dockPanels.modelsSpritesSoundsTexturesAnd"); }, render: () => <ContentBrowser /> }, // P5: (and GameBanana)
+  { id: "inspect", get title() { return tr("editor:dockPanels.inspect"); }, render: () => <Inspector /> },
+  { id: "outline", get title() { return tr("editor:dockPanels.outline"); }, render: () => <OutlinePanel extra={<Visibility />} /> },
+  { id: "textures", get title() { return tr("editor:dockPanels.textures"); }, render: () => <TextureBrowser /> },
   // (was "Library": the id stays, so saved layouts keep it)
-  { id: "library", title: "Gameplay", subtitle: "Components and mode kits for game modes", render: () => <Library /> },
-  { id: "budget", title: "Budget", subtitle: "How close the map is to the engine's limits", render: () => <BudgetPanel /> }, // P5
-  { id: "io", title: "I/O", subtitle: "What triggers what: targets, multi_managers, masters, broken links", render: () => <IOPanel /> }, // P5
-  { id: "checks", title: "Checks", render: () => <ChecksPanel />, label: checksCount, bad: () => (useEditor.getState().checks?.issues.some((i) => i.level === "error") ?? false) },
-  { id: "compile", title: "Compile", render: () => <CompilePanel />, busy: compileRunning }, // 1.0.1: a running dot
-  { id: "project", title: "Project", render: () => <ProjectPanel /> },
-  { id: "history", title: "History", render: () => <HistoryPanel /> },
-  { id: "hints", title: "Hints", subtitle: "Map hints for the bots, like waypoints: camp and sniper spots, buttons, jumps, places to avoid", render: () => <HintsDock /> },
+  { id: "library", get title() { return tr("editor:dockPanels.gameplay"); }, get subtitle() { return tr("editor:dockPanels.componentsAndModeKitsFor"); }, render: () => <Library /> },
+  { id: "budget", get title() { return tr("editor:dockPanels.budget"); }, get subtitle() { return tr("editor:dockPanels.howCloseTheMapIs"); }, render: () => <BudgetPanel /> }, // P5
+  { id: "io", title: "I/O", get subtitle() { return tr("editor:dockPanels.whatTriggersWhatTargetsMulti"); }, render: () => <IOPanel /> }, // P5
+  { id: "checks", get title() { return tr("editor:dockPanels.checks"); }, render: () => <ChecksPanel />, label: checksCount, bad: () => (useEditor.getState().checks?.issues.some((i) => i.level === "error") ?? false) },
+  { id: "compile", get title() { return tr("editor:dockPanels.compile"); }, render: () => <CompilePanel />, busy: compileRunning }, // 1.0.1: a running dot
+  { id: "project", get title() { return tr("editor:dockPanels.project"); }, render: () => <ProjectPanel /> },
+  { id: "history", get title() { return tr("editor:dockPanels.history"); }, render: () => <HistoryPanel /> },
+  { id: "hints", get title() { return tr("editor:dockPanels.hints"); }, get subtitle() { return tr("editor:dockPanels.mapHintsForTheBots"); }, render: () => <HintsDock /> },
 ];
 
 export const panelById = (id: string) => DOCK_PANELS.find((p) => p.id === id);

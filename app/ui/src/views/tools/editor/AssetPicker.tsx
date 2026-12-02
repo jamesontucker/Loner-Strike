@@ -9,6 +9,7 @@ import { cachedThumb, modelThumb } from "./modelThumbs";
 import { showPanel } from "./dockState";
 import { dragging } from "./extras";
 import "./p5.css";
+import { tr } from "../../../i18n";
 
 function SmallThumb({ a }: { a: AssetItem }) {
   const [url, setUrl] = useState(() => (a.kind === "model" ? cachedThumb(a) : undefined));
@@ -80,13 +81,13 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
   return (
     <span className="p5-ap" ref={box}>
       <button type="button" className="btn small" aria-haspopup="listbox" aria-expanded={open} title={`Pick a ${kind} from the game's files`} onClick={() => setOpen(!open)}>
-        Choose…
+        {tr("editor:assetPicker.choose")}
       </button>
       <button
         type="button"
         className="btn small icon"
         aria-label={`Show ${label} in the Content browser`}
-        title="Show it in the Content browser"
+        title={tr("editor:assetPicker.showItInTheContent")}
         disabled={!value.trim()}
         onClick={() => {
           showPanel("content");
@@ -106,7 +107,7 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
           used(selected);
         }}
       >
-        Use selected
+        {tr("editor:assetPicker.useSelected")}
       </button>
       {open && (
         <Chooser
@@ -149,7 +150,7 @@ function Chooser({ kind, value, onPick }: { kind: AssetKind; value: string; onPi
       <ImportBar kind={kind} imp={imp} onRefresh={rescan} />
       {!items ? (
         <p className="small-note muted" role="status">
-          <span className="spinner" aria-hidden="true" /> Reading the game's folders…
+          <span className="spinner" aria-hidden="true" /> {tr("editor:assetPicker.readingTheGamesFolders")}
         </p>
       ) : !shown.length ? (
         <EmptyImport kind={kind} imp={imp} what={kind} />

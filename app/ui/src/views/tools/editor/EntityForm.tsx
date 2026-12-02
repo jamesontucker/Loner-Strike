@@ -30,6 +30,7 @@ import { deleteSelection, duplicate } from "./Panels";
 import { keyOf, originOf, selectionBounds, useEditor } from "./store";
 import { openInspectMenu } from "./InspectMenu"; // right-click Copy / Paste
 import { keyItems, propItems } from "./inspectMenus";
+import { tr } from "../../../i18n";
 
 const KEY_HELP: Record<string, string> = {
   targetname: "This entity's name, so others can set it off.",
@@ -41,7 +42,7 @@ const KEY_HELP: Record<string, string> = {
   renderamt: "How see-through (0-255).",
   rendermode: "0 normal, 1 color, 2 texture, 4 solid, 5 additive.",
   spawnflags: "Options as a number (each tick adds up).",
-  message: "Text or sound file.",
+  get message() { return tr("editor:entityForm.textOrSoundFile"); },
   wait: "Seconds before it can be set off again.",
   speed: "How fast it moves.",
   health: "How much damage it takes before breaking (0 = unbreakable).",
@@ -78,7 +79,7 @@ export function AngleDial({ value, onChange }: { value: number; onChange: (v: nu
     onChange((deg + 360) % 360);
   };
   return (
-    <svg className="editor-dial" viewBox="-22 -22 44 44" width="44" height="44" onPointerDown={set} role="slider" aria-valuenow={value} aria-label="Facing">
+    <svg className="editor-dial" viewBox="-22 -22 44 44" width="44" height="44" onPointerDown={set} role="slider" aria-valuenow={value} aria-label={tr("editor:entityForm.facing")}>
       <circle r={r} />
       <line x1={0} y1={0} x2={Math.cos(a) * r} y2={-Math.sin(a) * r} />
       <text x={r - 2} y={3} fontSize="6">E</text>
@@ -147,7 +148,7 @@ function KeyField({ e, k, v, all }: { e: DocEntity; k: string; v: string; all: s
         {/* P5: Choose… / Show in Content Browser / Use selected */}
         {keyAssetKind(k, text) && <AssetButtons kind={keyAssetKind(k, text)!} value={text} label={k} set={(nv) => (setText(nv), commit(nv))} />}
         {k !== "classname" && (
-          <button type="button" className="btn small icon" title="Remove this key" aria-label={`Remove ${k}`} onClick={() => setKey(e, k, "")}>
+          <button type="button" className="btn small icon" title={tr("editor:entityForm.removeThisKey")} aria-label={`Remove ${k}`} onClick={() => setKey(e, k, "")}>
             ×
           </button>
         )}
@@ -241,8 +242,8 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
             className="editor-bright"
             min={0}
             max={10000}
-            title="Brightness"
-            aria-label="Brightness"
+            title={tr("editor:entityForm.brightness")}
+            aria-label={tr("editor:entityForm.brightness")}
             value={parts.length >= 4 ? parts[3] : ""}
             placeholder={(def.default ?? "").split(/\s+/)[3] ?? "200"}
             onChange={(ev) => {
@@ -348,7 +349,7 @@ export function EntityForm({ e }: { e: DocEntity }) {
   };
   return (
     <section className="tools-panel">
-      <h3 onContextMenu={(ev) => openInspectMenu(ev, propItems())} title="Right-click: Copy / Paste properties">
+      <h3 onContextMenu={(ev) => openInspectMenu(ev, propItems())} title={tr("editor:entityForm.rightClickCopyPasteProperties")}>
         {e.classname}
       </h3>
       <p className="small-note muted">
@@ -369,13 +370,13 @@ export function EntityForm({ e }: { e: DocEntity }) {
           ))}
         </div>
       ) : (
-        fgd && <p className="small-note muted">This class isn't in the entity definitions, so its keys are shown as they are.</p>
+        fgd && <p className="small-note muted">{tr("editor:entityForm.thisClassIsntInThe")}</p>
       )}
       {e.classname === "ls_wave_spawner" && creatures.length > 0 && (
         <div className="editor-key editor-def">
-          <span className="editor-def-label" title="types: the creature types its waves use">Creature types</span>
+          <span className="editor-def-label" title={tr("editor:entityForm.typesTheCreatureTypesIts")}>{tr("editor:entityForm.creatureTypes")}</span>
           <div className="editor-key-value">
-            <span className="seg p5-chips" role="group" aria-label="Creature types">
+            <span className="seg p5-chips" role="group" aria-label={tr("editor:entityForm.creatureTypes")}>
               {creatures.map((c) => {
                 const list = typesNow.split(/[\s,]+/).filter(Boolean);
                 const on = list.includes(c.name);
@@ -402,7 +403,7 @@ export function EntityForm({ e }: { e: DocEntity }) {
       )}
       {creatureModel && (
         <div className="editor-key editor-def">
-          <span className="editor-def-label">Its model</span>
+          <span className="editor-def-label">{tr("editor:entityForm.itsModel")}</span>
           <div className="editor-key-value">
             <span className="mono small-note">{creatureModel}</span>
             <AssetPreview value={creatureModel.trim().split(/\s+/)[0] ?? ""} fgdType="studio" />
@@ -411,7 +412,7 @@ export function EntityForm({ e }: { e: DocEntity }) {
       )}
       {(other.length > 0 || !def) && (
         <div className="editor-keys">
-          {def && <h4>Other keys</h4>}
+          {def && <h4>{tr("editor:entityForm.otherKeys")}</h4>}
           {(def ? other : e.keys).map(([k, v]) => (
             <KeyField key={k} e={e} k={k} v={v} all={all} />
           ))}
@@ -430,11 +431,11 @@ export function EntityForm({ e }: { e: DocEntity }) {
         </div>
       )}
       <div className="editor-key add">
-        <input placeholder="New key" value={nk} onChange={(ev) => setNk(ev.target.value)} aria-label="New key" list="editor-common-keys" />
+        <input placeholder={tr("editor:entityForm.newKey")} value={nk} onChange={(ev) => setNk(ev.target.value)} aria-label={tr("editor:entityForm.newKey")} list="editor-common-keys" />
         <div className="editor-key-value">
-          <input placeholder="Value" value={nv} onChange={(ev) => setNv(ev.target.value)} onKeyDown={(ev) => ev.key === "Enter" && add()} aria-label="New value" />
+          <input placeholder={tr("editor:entityForm.value")} value={nv} onChange={(ev) => setNv(ev.target.value)} onKeyDown={(ev) => ev.key === "Enter" && add()} aria-label={tr("editor:entityForm.newValue")} />
           <button type="button" className="btn small" onClick={add} disabled={!nk.trim() || !nv.trim()}>
-            Add
+            {tr("editor:entityForm.add")}
           </button>
         </div>
         <datalist id="editor-common-keys">
@@ -459,20 +460,20 @@ export function EntityForm({ e }: { e: DocEntity }) {
       )}
       <div className="editor-row wrap">
         {b && (
-          <button type="button" className="btn small" data-cmd="view.frame" title="Bring it into the middle of the view" onClick={() => useTools.getState().look(b[0].map((x, i) => (x + b[1][i]) / 2) as Vec3, Math.max(64, ...b[1].map((x, i) => x - b[0][i])))}>
-            Frame
+          <button type="button" className="btn small" data-cmd="view.frame" title={tr("editor:entityForm.bringItIntoTheMiddle")} onClick={() => useTools.getState().look(b[0].map((x, i) => (x + b[1][i]) / 2) as Vec3, Math.max(64, ...b[1].map((x, i) => x - b[0][i])))}>
+            {tr("editor:entityForm.frame")}
           </button>
         )}
         {e.brushes.length > 0 && (
-          <button type="button" className="btn small" title="Make its brushes plain world brushes again" onClick={() => void s.cmd({ op: "to_world", entity: e.id }).then((r) => !r.error && s.select({ brushes: e.brushes, entities: [], face: null }))}>
-            Move to world
+          <button type="button" className="btn small" title={tr("editor:entityForm.makeItsBrushesPlainWorld")} onClick={() => void s.cmd({ op: "to_world", entity: e.id }).then((r) => !r.error && s.select({ brushes: e.brushes, entities: [], face: null }))}>
+            {tr("editor:entityForm.moveToWorld")}
           </button>
         )}
         <button type="button" className="btn small" onClick={() => void duplicate()}>
-          Duplicate
+          {tr("editor:entityForm.duplicate")}
         </button>
         <button type="button" className="btn small danger" onClick={() => deleteSelection()}>
-          Delete
+          {tr("editor:entityForm.delete")}
         </button>
       </div>
     </section>

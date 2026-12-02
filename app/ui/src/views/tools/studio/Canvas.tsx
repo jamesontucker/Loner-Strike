@@ -49,6 +49,7 @@ import { useContextMenu, type MenuItem } from "./ContextMenu";
 import { createPortal } from "react-dom";
 import { usePanels } from "./panels";
 import type { Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 /** The real ends of a wire (through reroutes), for lighting up the path the flow took. */
 function realEnds(g: Graph, e: Graph["edges"][number]): [string, string] {
@@ -98,7 +99,7 @@ export type CanvasApi = {
 
 /** Things dragged from the left panel onto the canvas. */
 export const DRAG_VAR = "application/x-studio-variable";
-/** a Function, Macro or struct: "fn:<id>", "macro:<id>", "make:<id>", "break:<id>" */
+/** a Function, Macro or struct: "fn:<id>{tr("studio:canvas.macro")}<id>{tr("studio:canvas.make")}<id>{tr("studio:canvas.break")}<id>" */
 export const DRAG_PART = "application/x-studio-part";
 /** a library item's id */
 export const DRAG_LIB = "application/x-studio-library";
@@ -177,7 +178,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         where = ev.nodes.length ? { x: Math.min(...ev.nodes.map((n) => n.pos.x)), y: Math.max(...ev.nodes.map((n) => n.pos.y)) + 260 } : { x: 0, y: 0 };
       }
       const r = insertSnippet(g, sn, where, sizeOf, eventOnly ? undefined : tab || undefined);
-      if (!r) return toast("That snippet is empty.", true);
+      if (!r) return toast(tr("studio:canvas.thatSnippetIsEmpty"), true);
       edit(() => r.graph);
       if (eventOnly) {
         openTab("");
@@ -630,7 +631,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         const at = rf.screenToFlowPosition(mouse.current);
         // (the system clipboard first, so nodes copied in another mode or window come too)
         const r = (text && paste(g, text, at, home)) || (lastCopied ? paste(g, lastCopied, at, home) : null);
-        if (!r) toast("The clipboard doesn't hold nodes.", true);
+        if (!r) toast(tr("studio:canvas.theClipboardDoesntHoldNodes"), true);
         else {
           edit(() => r.graph);
           select(r.ids);
@@ -757,7 +758,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           return toast(plan.message);
         }
         if (plan.kind === "add") {
-          if (!knownMake(plan.make)) return toast("That can't go on the canvas.", true);
+          if (!knownMake(plan.make)) return toast(tr("studio:canvas.thatCantGoOnThe"), true);
           edit((g2) => addNode(g2, plan.make.type, { x: flow.x - 20, y: flow.y - 20 }, home, plan.make.params).graph);
           return;
         }
@@ -864,27 +865,27 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           const tidy: (MenuItem | "-")[] =
             many > 1
               ? [
-                  { label: "Align left edges", run: lineUp("left") },
-                  { label: "Align right edges", run: lineUp("right") },
-                  { label: "Align top edges", run: lineUp("top") },
-                  { label: "Align bottom edges", run: lineUp("bottom") },
-                  { label: "Align centers across", run: lineUp("center") },
-                  { label: "Align middles down", run: lineUp("middle") },
-                  { label: "Space evenly across", disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(true) },
-                  { label: "Space evenly down", disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(false) },
-                  { label: "Straighten wires", keys: "Q", run: straighten },
+                  { get label() { return tr("studio:canvas.alignLeftEdges"); }, run: lineUp("left") },
+                  { get label() { return tr("studio:canvas.alignRightEdges"); }, run: lineUp("right") },
+                  { get label() { return tr("studio:canvas.alignTopEdges"); }, run: lineUp("top") },
+                  { get label() { return tr("studio:canvas.alignBottomEdges"); }, run: lineUp("bottom") },
+                  { get label() { return tr("studio:canvas.alignCentersAcross"); }, run: lineUp("center") },
+                  { get label() { return tr("studio:canvas.alignMiddlesDown"); }, run: lineUp("middle") },
+                  { get label() { return tr("studio:canvas.spaceEvenlyAcross"); }, disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(true) },
+                  { get label() { return tr("studio:canvas.spaceEvenlyDown"); }, disabled: many < 3, help: many < 3 ? "Pick 3 or more nodes" : undefined, run: spread(false) },
+                  { get label() { return tr("studio:canvas.straightenWires"); }, keys: "Q", run: straighten },
                   "-",
                 ]
               : [];
           cm.open(e, nodeDef(n?.type ?? "")?.title ?? "Node", [
             ...tidy,
-            { label: "Select what feeds it", help: "Everything wired upstream", run: pickLinked("up") },
-            { label: "Select what it feeds", help: "Everything wired downstream", run: pickLinked("down") },
-            { label: "Select everything linked", run: pickLinked("all") },
+            { get label() { return tr("studio:canvas.selectWhatFeedsIt"); }, get help() { return tr("studio:canvas.everythingWiredUpstream"); }, run: pickLinked("up") },
+            { get label() { return tr("studio:canvas.selectWhatItFeeds"); }, get help() { return tr("studio:canvas.everythingWiredDownstream"); }, run: pickLinked("down") },
+            { get label() { return tr("studio:canvas.selectEverythingLinked"); }, run: pickLinked("all") },
             "-",
-            ...(typeof target === "string" && target ? [{ label: "Open its graph", run: () => openTab(target) }, "-" as const] : []),
+            ...(typeof target === "string" && target ? [{ get label() { return tr("studio:canvas.openItsGraph"); }, run: () => openTab(target) }, "-" as const] : []),
             { label: many > 1 ? `Duplicate ${many} nodes` : "Duplicate", keys: `${MOD}D`, run: duplicateSelected },
-            { label: "Comment around", keys: "C", run: commentAround },
+            { get label() { return tr("studio:canvas.commentAround"); }, keys: "C", run: commentAround },
             { label: n?.breakpoint ? "Remove the breakpoint" : "Breakpoint here", keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
             "-",
             { label: many > 1 ? `Delete ${many} nodes` : "Delete", keys: "Del", danger: true, run: removeSelected },
@@ -893,9 +894,9 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         onEdgeContextMenu={(e, edge) => {
           const p = rf.screenToFlowPosition({ x: e.clientX, y: e.clientY });
           cm.open(e, "Wire", [
-            { label: "Add a reroute point", help: "Or double-click the wire", run: () => edit((g) => insertReroute(g, edge.id, { x: p.x - 8, y: p.y - 8 })) },
+            { get label() { return tr("studio:canvas.addAReroutePoint"); }, get help() { return tr("studio:canvas.orDoubleClickTheWire"); }, run: () => edit((g) => insertReroute(g, edge.id, { x: p.x - 8, y: p.y - 8 })) },
             "-",
-            { label: "Break the wire", keys: "Alt+click", danger: true, run: () => edit((g) => remove(g, [edge.id])) },
+            { get label() { return tr("studio:canvas.breakTheWire"); }, keys: "Alt+click", danger: true, run: () => edit((g) => remove(g, [edge.id])) },
           ]);
         }}
         onPaneClick={(e) => {
@@ -949,8 +950,8 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       {view.nodes.length === 0 && view.comments.length === 0 && (!tab || (graph.eventGraphs ?? []).some((e) => e.id === tab)) && (
         // an empty event graph: where to start (UX review H7)
         <div className="st-empty-card" data-testid="studio-empty">
-          <strong>Nothing happens yet</strong>
-          <p>A mode runs when something happens in the game: an event. Right-click or press Space to add one, or start with:</p>
+          <strong>{tr("studio:canvas.nothingHappensYet")}</strong>
+          <p>{tr("studio:canvas.aModeRunsWhenSomething")}</p>
           <div className="st-empty-actions">
             {[
               ["event.round_started", "Round Started"],
@@ -1027,7 +1028,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             </button>
           ))}
           <button type="button" className="st-palette-item" onClick={() => setVarDrop(null)}>
-            <span className="st-palette-help">Cancel</span>
+            <span className="st-palette-help">{tr("studio:canvas.cancel")}</span>
           </button>
         </div>
       )}

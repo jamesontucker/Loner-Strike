@@ -10,6 +10,7 @@ import { getStatus } from "./compileApi";
 import { mapNameProblem } from "./mapName";
 import { showPanel } from "./dockState";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 /** The map name the project compiles to (its saved compile name, else the suggested one). */
 export function useHintsMap(): string | null {
@@ -38,7 +39,7 @@ export function HintsDock() {
   if (!map)
     return (
       <section className="tools-panel hints-panel">
-        <h3>Map hints</h3>
+        <h3>{tr("editor:hintsDock.mapHints")}</h3>
         <p className="small-note">Give the map a name in Compile first: its hints are kept next to the map, as maps/&lt;name&gt;.lsh.</p>
       </section>
     );

@@ -13,6 +13,7 @@ import { selectionIds } from "./EditorScene";
 import { rgbToHex, hexToRgb } from "./EntityForm";
 import { reloadFgd, useFgd } from "./fgd";
 import { keyOf, originOf, selectionBounds, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 export function Dialogs() {
   const dialog = useEditor((s) => s.dialog);
@@ -95,24 +96,24 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
   };
   return (
     <EditorDialog
-      title="Paste special"
+      title={tr("editor:dialogs.pasteSpecial")}
       subtitle="Copies of what's picked, each one moved and turned from the one before. One undo takes them all back."
       onClose={onClose}
       error={none ? "Pick something first." : error}
-      primary={{ label: `Make ${n} cop${n === 1 ? "y" : "ies"}`, onClick: () => void go(), busy, busyLabel: "Copying…", disabled: none || bad }}
+      primary={{ label: `Make ${n} cop${n === 1 ? "y" : "ies"}`, onClick: () => void go(), busy, get busyLabel() { return tr("editor:dialogs.copying"); }, disabled: none || bad }}
     >
-      <DialogSection title="Quick start">
+      <DialogSection title={tr("editor:dialogs.quickStart")}>
         <div className="ed-inline">
-          <button type="button" className="btn small" onClick={() => preset([Math.round(size[0]), 0, 0], [0, 0, 0])}>Row</button>
-          <button type="button" className="btn small" onClick={() => preset([Math.round(size[0]), 0, Math.max(grid, 8)], [0, 0, 0])}>Stairs</button>
-          <button type="button" className="btn small" onClick={() => preset([0, 0, 0], [0, 0, Math.round(360 / (n + 1))])}>Ring</button>
-          <button type="button" className="btn small" onClick={() => preset([0, 0, Math.max(grid, 8)], [0, 0, 15])}>Spiral</button>
+          <button type="button" className="btn small" onClick={() => preset([Math.round(size[0]), 0, 0], [0, 0, 0])}>{tr("editor:dialogs.row")}</button>
+          <button type="button" className="btn small" onClick={() => preset([Math.round(size[0]), 0, Math.max(grid, 8)], [0, 0, 0])}>{tr("editor:dialogs.stairs")}</button>
+          <button type="button" className="btn small" onClick={() => preset([0, 0, 0], [0, 0, Math.round(360 / (n + 1))])}>{tr("editor:dialogs.ring")}</button>
+          <button type="button" className="btn small" onClick={() => preset([0, 0, Math.max(grid, 8)], [0, 0, 15])}>{tr("editor:dialogs.spiral")}</button>
         </div>
       </DialogSection>
-      <DialogSection title="Each copy">
-        <Field label="Copies" error={copiesError}>{(id) => <input id={id} type="number" min={1} max={256} value={copies} onChange={(e) => setCopies(e.target.value)} />}</Field>
-        <Vec label="Moved by" value={offset} onChange={setOffset} step={grid} />
-        <Vec label="Turned by (°)" value={turn} onChange={setTurn} step={15} help="Turns round the middle of what's picked. Z turns it like a compass; turn and move together for a spiral staircase." />
+      <DialogSection title={tr("editor:dialogs.eachCopy")}>
+        <Field label={tr("editor:dialogs.copies")} error={copiesError}>{(id) => <input id={id} type="number" min={1} max={256} value={copies} onChange={(e) => setCopies(e.target.value)} />}</Field>
+        <Vec label={tr("editor:dialogs.movedBy")} value={offset} onChange={setOffset} step={grid} />
+        <Vec label={tr("editor:dialogs.turnedBy")} value={turn} onChange={setTurn} step={15} help="Turns round the middle of what's picked. Z turns it like a compass; turn and move together for a spiral staircase." />
       </DialogSection>
     </EditorDialog>
   );
@@ -190,17 +191,17 @@ function MapProperties({ onClose }: { onClose: () => void }) {
   };
   return (
     <EditorDialog
-      title="Map properties"
+      title={tr("editor:dialogs.mapProperties")}
       subtitle={doc.name}
       size="lg"
       onClose={onClose}
       error={error}
-      primary={{ label: "Save properties", onClick: () => void save(), busy, busyLabel: "Saving…", disabled: bad }}
+      primary={{ get label() { return tr("editor:dialogs.saveProperties"); }, onClick: () => void save(), busy, get busyLabel() { return tr("editor:dialogs.saving"); }, disabled: bad }}
       footerNote={bad ? "Fix the fields in red first." : "One undo step per change."}
     >
-      <DialogSection title="World" cols={2}>
-        <Field label="Title" hint="Shown while the map loads.">{(id) => <input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="de_mymap" />}</Field>
-        <Field label="Sky" error={errors.sky}>
+      <DialogSection title={tr("editor:dialogs.world")} cols={2}>
+        <Field label={tr("editor:dialogs.title")} hint={tr("editor:dialogs.shownWhileTheMapLoads")}>{(id) => <input id={id} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="de_mymap" />}</Field>
+        <Field label={tr("editor:dialogs.sky")} error={errors.sky}>
           {(id) => (
             <>
               <input id={id} value={sky} list="editor-skies" onChange={(e) => setSky(e.target.value)} placeholder="desert" spellCheck={false} />
@@ -212,55 +213,55 @@ function MapProperties({ onClose }: { onClose: () => void }) {
             </>
           )}
         </Field>
-        <Field label="Draw distance" hint="How far players see (units). Empty: the game's 4096." error={errors.range}>
+        <Field label={tr("editor:dialogs.drawDistance")} hint={tr("editor:dialogs.howFarPlayersSeeUnits")} error={errors.range}>
           {(id) => <input id={id} type="number" min={1024} max={32768} step={512} value={range} onChange={(e) => setRange(e.target.value)} placeholder="4096" />}
         </Field>
-        <Field label="Base light" hint="A little light everywhere so nothing is pitch black. 0 or empty is off." error={errors.light}>
+        <Field label={tr("editor:dialogs.baseLight")} hint={tr("editor:dialogs.aLittleLightEverywhereSo")} error={errors.light}>
           {(id) => <input id={id} type="number" min={0} max={255} value={light} onChange={(e) => setLight(e.target.value)} placeholder="0" />}
         </Field>
       </DialogSection>
       <DialogSection title={sun ? "Sun" : "Sun (none yet: one is added)"} cols={2}>
-        <Field label="Color">{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
-        <Field label="Brightness" error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
-        <Field label="Height (pitch)" hint="-90 shines straight down, -30 is a low evening sun." error={errors.pitch}>
+        <Field label={tr("editor:dialogs.color")}>{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
+        <Field label={tr("editor:dialogs.brightness")} error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
+        <Field label={tr("editor:dialogs.heightPitch")} hint={tr("editor:dialogs.n90ShinesStraightDown30")} error={errors.pitch}>
           {(id) => <input id={id} type="number" min={-90} max={0} value={sunPitch} onChange={(e) => setSunPitch(e.target.value)} />}
         </Field>
-        <Field label="From (angle)" hint="Which way the sunlight travels, seen from above (0 east, 90 north)." error={errors.angle}>
+        <Field label={tr("editor:dialogs.fromAngle")} hint={tr("editor:dialogs.whichWayTheSunlightTravels")} error={errors.angle}>
           {(id) => <input id={id} type="number" min={0} max={359} value={sunAngle} onChange={(e) => setSunAngle(e.target.value)} />}
         </Field>
       </DialogSection>
-      <DialogSection title="Rules" cols={2}>
-        <Field label="Buying">
+      <DialogSection title={tr("editor:dialogs.rules")} cols={2}>
+        <Field label={tr("editor:dialogs.buying")}>
           {(id) => (
             <select id={id} value={buying} onChange={(e) => setBuying(e.target.value)}>
-              <option value="0">Both teams can buy</option>
-              <option value="1">Only Counter-Terrorists</option>
-              <option value="2">Only Terrorists</option>
-              <option value="3">Nobody</option>
+              <option value="0">{tr("editor:dialogs.bothTeamsCanBuy")}</option>
+              <option value="1">{tr("editor:dialogs.onlyCounterTerrorists")}</option>
+              <option value="2">{tr("editor:dialogs.onlyTerrorists")}</option>
+              <option value="3">{tr("editor:dialogs.nobody")}</option>
             </select>
           )}
         </Field>
-        <Field label="Bomb blast radius" hint="Empty: the game's 500." error={errors.bomb}>
+        <Field label={tr("editor:dialogs.bombBlastRadius")} hint={tr("editor:dialogs.emptyTheGames500")} error={errors.bomb}>
           {(id) => <input id={id} type="number" min={0} max={4096} value={bomb} onChange={(e) => setBomb(e.target.value)} placeholder="500" />}
         </Field>
       </DialogSection>
-      <DialogSection title={<>Texture files (WADs) <Info text="The texture files this map uses. Players need them too unless the compiler packs the textures into the map." /></>}>
+      <DialogSection title={<>{tr("editor:dialogs.textureFilesWads")} <Info text={tr("editor:dialogs.theTextureFilesThisMap")} /></>}>
         <ul className="ed-list">
           {wads.map((w) => (
             <li key={w}>
               <span className="mono" title={w}>{w}</span>
-              <button type="button" className="btn small icon" aria-label={`Remove ${w}`} title="Remove" onClick={() => setWads(wads.filter((x) => x !== w))}>
+              <button type="button" className="btn small icon" aria-label={`Remove ${w}`} title={tr("editor:dialogs.remove")} onClick={() => setWads(wads.filter((x) => x !== w))}>
                 ×
               </button>
             </li>
           ))}
-          {!wads.length && <li className="muted">None: the compiler won't find any textures.</li>}
+          {!wads.length && <li className="muted">{tr("editor:dialogs.noneTheCompilerWontFind")}</li>}
         </ul>
         {/* (nothing left to add: no picker with only its placeholder) */}
         {gameWads && gameWads.some((w) => !listed.has(w.name.toLowerCase())) && (
           <div className="ed-inline">
-            <select className="ed-grow" value={adding} onChange={(e) => setAdding(e.target.value)} aria-label="Add a WAD">
-              <option value="">Add a WAD…</option>
+            <select className="ed-grow" value={adding} onChange={(e) => setAdding(e.target.value)} aria-label={tr("editor:dialogs.addAWad")}>
+              <option value="">{tr("editor:dialogs.addAWad2")}</option>
               {gameWads.filter((w) => !listed.has(w.name.toLowerCase())).map((w) => (
                 <option key={w.game + w.name} value={w.name}>
                   {w.name} ({w.game})
@@ -268,7 +269,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
               ))}
             </select>
             <button type="button" className="btn small" disabled={!adding} onClick={() => { setWads([...wads, adding]); setAdding(""); }}>
-              Add
+              {tr("editor:dialogs.add")}
             </button>
           </div>
         )}
@@ -316,7 +317,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
   const allShown = rows.length > 0 && rows.every((e) => picked.has(e.id));
   return (
     <EditorDialog
-      title="Entity report"
+      title={tr("editor:dialogs.entityReport")}
       subtitle={`${doc.entities.length} entities. Double-click a row to go to it.`}
       size="lg"
       onClose={onClose}
@@ -336,8 +337,8 @@ function EntityReport({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="ed-inline">
-        <input className="ed-grow" type="search" placeholder="Find by class, name or any value" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find" autoFocus />
-        <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label="Class">
+        <input className="ed-grow" type="search" placeholder={tr("editor:dialogs.findByClassNameOr")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:dialogs.find")} autoFocus />
+        <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label={tr("editor:dialogs.class")}>
           <option value="">Every class ({doc.entities.length})</option>
           {classes.map(([c, n]) => (
             <option key={c} value={c}>
@@ -351,11 +352,11 @@ function EntityReport({ onClose }: { onClose: () => void }) {
           <thead>
             <tr>
               <th>
-                <input type="checkbox" checked={allShown} disabled={!rows.length} aria-label="Tick all shown" title="Tick all shown" onChange={() => setPicked(allShown ? new Set() : new Set(rows.map((e) => e.id)))} />
+                <input type="checkbox" checked={allShown} disabled={!rows.length} aria-label={tr("editor:dialogs.tickAllShown")} title={tr("editor:dialogs.tickAllShown")} onChange={() => setPicked(allShown ? new Set() : new Set(rows.map((e) => e.id)))} />
               </th>
-              <th>Class</th>
-              <th>Name</th>
-              <th>Where</th>
+              <th>{tr("editor:dialogs.class")}</th>
+              <th>{tr("editor:dialogs.name")}</th>
+              <th>{tr("editor:dialogs.where")}</th>
             </tr>
           </thead>
           <tbody>
@@ -373,7 +374,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
         </table>
       </div>
       {rows.length > 500 && <p className="small-note muted">Showing 500 of {rows.length}. Narrow the search to see the rest.</p>}
-      {!rows.length && <p className="small-note muted">Nothing matches.</p>}
+      {!rows.length && <p className="small-note muted">{tr("editor:dialogs.nothingMatches")}</p>}
     </EditorDialog>
   );
 }
@@ -397,7 +398,7 @@ function FgdChoice() {
     setMsg(r.classes != null ? { text: `Read ${r.classes} entity classes from it.` } : { text: "Back to ours only." });
   };
   return (
-    <DialogSection title={<>Entity definitions <Info text="The entity classes, keys and help the inspector shows. Ours cover Counter-Strike and the game mode components; add your own FGD file for custom entities (its classes win over ours). Kept with the project." /></>}>
+    <DialogSection title={<>{tr("editor:dialogs.entityDefinitions")} <Info text={tr("editor:dialogs.theEntityClassesKeysAnd")} /></>}>
       <p className="small-note">{info?.source ?? "Loner-Strike entity definitions"}</p>
       {info?.error && (
         <p className="small-note ed-field-error" role="alert">
@@ -406,10 +407,10 @@ function FgdChoice() {
       )}
       {msg && <p className={`small-note${msg.bad ? " ed-field-error" : " muted"}`} role="status">{msg.text}</p>}
       <div className="ed-inline">
-        <BusyButton className="btn small" busy={busy} label={file ? "Choose another FGD…" : "Add your own FGD…"} busyLabel="Reading…" onClick={() => { setBusy(true); setMsg(null); void pickFgd().then(done); }} />
+        <BusyButton className="btn small" busy={busy} label={file ? "Choose another FGD…" : "Add your own FGD…"} busyLabel={tr("editor:dialogs.reading")} onClick={() => { setBusy(true); setMsg(null); void pickFgd().then(done); }} />
         {file && (
           <button type="button" className="btn small" disabled={busy} onClick={() => { setBusy(true); setMsg(null); void clearFgd().then(done); }}>
-            Use ours only
+            {tr("editor:dialogs.useOursOnly")}
           </button>
         )}
       </div>

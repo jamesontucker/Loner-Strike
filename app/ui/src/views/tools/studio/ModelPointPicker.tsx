@@ -2,6 +2,7 @@
 // of the node's Model, read from the game by the app (GET /api/tools/studio/model-points).
 import { useEffect, useState } from "react";
 import { getJson } from "../../../api";
+import { tr } from "../../../i18n";
 
 type Points = { bones?: string[]; attachments?: { index: number; name: string; bone: string }[]; fallback?: boolean; error?: string };
 
@@ -21,7 +22,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     return (
       <span className="st-muted">
         <span className="spinner" aria-hidden="true" />
-        Reading the model…
+        {tr("studio:modelPointPicker.readingTheModel")}
       </span>
     );
   if (kind === "bone") {
@@ -29,7 +30,7 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     const cur = String(value);
     return (
       <>
-        <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label="Bone">
+        <select className="st-field" value={list.includes(cur) ? cur : ""} onChange={(e) => onChange(e.target.value)} aria-label={tr("studio:modelPointPicker.bone")}>
           <option value="">{list.length ? (cur && !list.includes(cur) ? `${cur} (not in this model)` : "Pick a bone…") : pts.error ?? "This model has no bones"}</option>
           {list.map((b) => (
             <option key={b} value={b}>
@@ -37,14 +38,14 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
             </option>
           ))}
         </select>
-        {pts.fallback && <p className="st-side-help">The standard player skeleton (the game isn't set up here).</p>}
+        {pts.fallback && <p className="st-side-help">{tr("studio:modelPointPicker.theStandardPlayerSkeletonThe")}</p>}
       </>
     );
   }
   const atts = pts.attachments ?? [];
   const cur = Number(value) || 0;
   return (
-    <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label="Attachment">
+    <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label={tr("studio:modelPointPicker.attachment")}>
       {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? `Attachment ${cur}` : "This model has no attachments")}</option>}
       {atts.map((a) => (
         <option key={a.index} value={String(a.index)}>

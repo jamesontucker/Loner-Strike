@@ -55,6 +55,7 @@ import { NavCamera, navTookPress } from "./NavCamera";
 import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } from "./SceneExtras";
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
+import { tr } from "../../../i18n";
 
 // ---- small helpers ---------------------------------------------------------------------
 
@@ -581,8 +582,8 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
   const doClip = async () => {
     const pts = clipPoints();
     const ids = selectionIds().brushes;
-    if (!pts) return useEditor.getState().notify("Click two points to place the cut first.", true);
-    if (!ids.length) return useEditor.getState().notify("Pick the brushes to cut first.", true);
+    if (!pts) return useEditor.getState().notify(tr("editor:editorScene.clickTwoPointsToPlace"), true);
+    if (!ids.length) return useEditor.getState().notify(tr("editor:editorScene.pickTheBrushesToCut"), true);
     const r = await useEditor.getState().cmd({ op: "clip", brushes: ids, points: pts, keep: clipKeep, texture: useEditor.getState().texture });
     if (!r.error) setClip([]);
   };
@@ -820,7 +821,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           const r = await s.cmd({ op: "add_box", min: a, max: end, texture: s.texture });
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });
         } else if (s.shape !== "cylinder") {
-          if (axis !== 2 && s.shape !== "wedge") return s.notify("Draw this shape in the 3D or top view: it stands upright.", true);
+          if (axis !== 2 && s.shape !== "wedge") return s.notify(tr("editor:editorScene.drawThisShapeInThe"), true);
           const min = a.map((x, i) => Math.min(x, end[i]));
           const max = a.map((x, i) => Math.max(x, end[i]));
           const r = await s.cmd({ op: "add_shape", ...shapeCommand(), min, max, texture: s.texture, grid: s.alt ? 0 : 1 }); // Parity A: every shape setting
@@ -829,7 +830,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           const u = [0, 1, 2].filter((i) => i !== axis);
           const centre = mul(add(a, end), 0.5);
           const radius = Math.min(size[u[0]], size[u[1]]) / 2;
-          if (axis !== 2) return s.notify("Draw cylinders in the 3D or top view: they stand upright.", true);
+          if (axis !== 2) return s.notify(tr("editor:editorScene.drawCylindersInThe3d"), true);
           const base: Vec3 = [centre[0], centre[1], Math.min(a[2], end[2])];
           const r = await s.cmd({ op: "add_cylinder", base, radius, height: Math.abs(end[2] - a[2]), sides: s.sides, texture: s.texture, grid: s.alt ? 0 : 1 });
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });

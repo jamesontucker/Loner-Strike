@@ -10,12 +10,13 @@
 
 import { create } from "zustand";
 import { useTools } from "../../../stores/tools";
+import { tr } from "../../../i18n";
 
 export type NavPreset = "unreal" | "blender" | "hammer";
 export const NAV_PRESETS: { id: NavPreset; label: string; tip: string }[] = [
-  { id: "unreal", label: "Unreal", tip: "Hold right mouse to look and WASD to fly, scroll for speed; Alt+drag to orbit" },
-  { id: "blender", label: "Blender", tip: "Drag to orbit, right-drag to pan, scroll to zoom; F to fly" },
-  { id: "hammer", label: "Hammer", tip: "Hold left mouse and WASD to fly, or Z for mouse-look; right-drag to move" },
+  { id: "unreal", get label() { return tr("editor:navigation.unreal"); }, get tip() { return tr("editor:navigation.holdRightMouseToLook"); } },
+  { id: "blender", get label() { return tr("editor:navigation.blender"); }, get tip() { return tr("editor:navigation.dragToOrbitRightDrag"); } },
+  { id: "hammer", get label() { return tr("editor:navigation.hammer"); }, get tip() { return tr("editor:navigation.holdLeftMouseAndWasd"); } },
 ];
 
 /** The camera speed steps (Unreal's 1-8), units per second at each. */

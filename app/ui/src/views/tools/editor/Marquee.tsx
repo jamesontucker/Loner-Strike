@@ -17,6 +17,7 @@ import { groupMembers, isHiddenBrush, topGroup, useEditor, type BrushGeo, type F
 import { sharedTriangles } from "./brushBuffers"; // Parity A
 import { InstancedMarkers } from "./EntityBatch"; // Parity A
 import "./p4.css";
+import { tr } from "../../../i18n";
 
 export type MarqueeMode = "auto" | "inside" | "touching";
 
@@ -383,20 +384,20 @@ export function MarqueeOptions({ texture }: { texture?: boolean }) {
   const m = useMarquee();
   return (
     <>
-      <label title="How a box picks: drag right for fully inside, left for touching (Auto), or always one way">
-        Box
+      <label title={tr("editor:marquee.howABoxPicksDrag")}>
+        {tr("editor:marquee.box")}
         <select value={m.mode} onChange={(e) => m.set({ mode: e.target.value as MarqueeMode })}>
-          <option value="auto" title="Drag right: only what's fully inside. Drag left: anything it touches.">Auto</option>
-          <option value="inside">Fully inside</option>
-          <option value="touching">Touching</option>
+          <option value="auto" title={tr("editor:marquee.dragRightOnlyWhatsFully")}>{tr("editor:marquee.auto")}</option>
+          <option value="inside">{tr("editor:marquee.fullyInside")}</option>
+          <option value="touching">{tr("editor:marquee.touching")}</option>
         </select>
       </label>
-      <label className="editor-check" title="In the 3D view, leave out what's hidden behind walls">
-        <input type="checkbox" checked={m.onlyVisible} onChange={(e) => m.set({ onlyVisible: e.target.checked })} /> Only what you can see
+      <label className="editor-check" title={tr("editor:marquee.inThe3dViewLeave")}>
+        <input type="checkbox" checked={m.onlyVisible} onChange={(e) => m.set({ onlyVisible: e.target.checked })} /> {tr("editor:marquee.onlyWhatYouCanSee")}
       </label>
       {!texture && (
-        <label className="editor-check" title="3D view: a left drag anywhere draws a box (not just on empty space); turn the camera with the right button, pan with Shift+right">
-          <input type="checkbox" checked={m.anywhere3d} onChange={(e) => m.set({ anywhere3d: e.target.checked })} /> Box anywhere in 3D
+        <label className="editor-check" title={tr("editor:marquee.n3dViewALeftDrag")}>
+          <input type="checkbox" checked={m.anywhere3d} onChange={(e) => m.set({ anywhere3d: e.target.checked })} /> {tr("editor:marquee.boxAnywhereIn3d")}
         </label>
       )}
     </>

@@ -14,6 +14,7 @@ import { duplicateWith, frame, selectIds } from "./commands";
 import { deleteSelection, hideSelection, isolateSelection } from "./Panels";
 import { cmd2, useP5 } from "./p5store";
 import { keyOf, originOf, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const PAGE = 300;
 type Ids = { brushes: number[]; entities: number[] };
@@ -188,7 +189,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     };
     const top = childGroups(null);
     if (top.length) {
-      out.push({ kind: "head", key: "h-groups", label: "Folders", count: top.length, dropToTop: false });
+      out.push({ kind: "head", key: "h-groups", get label() { return tr("editor:outlinePanel.folders"); }, count: top.length, dropToTop: false });
       if (open["groups"] ?? true) top.forEach((g) => pushGroup(g, 0));
     }
     const loose = sortE(entsIn(null));
@@ -454,8 +455,8 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
   return (
     <section className="tools-panel editor-outline ed-outline">
       <div className="ed-ol-top">
-        <input type="search" placeholder="Find a name, type or texture" title="Find by name, type, texture or number" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Find in the map" />
-        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label="Show only" title="Show only one kind">
+        <input type="search" placeholder={tr("editor:outlinePanel.findANameTypeOr")} title={tr("editor:outlinePanel.findByNameTypeTexture")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:outlinePanel.findInTheMap")} />
+        <select value={filter} onChange={(e) => setFilter(e.target.value as Filter)} aria-label={tr("editor:outlinePanel.showOnly")} title={tr("editor:outlinePanel.showOnlyOneKind")}>
           {FILTERS.map(([id, l]) => (
             <option key={id} value={id}>
               {id === "hidden" && nHidden ? `${l} (${nHidden})` : id === "locked" && nLocked ? `${l} (${nLocked})` : l}
@@ -465,7 +466,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       </div>
       {extra}
       <div className="ed-ol-cols" role="row">
-        <button type="button" onClick={() => sortBy("name")} title="Sort by name (again: reverse, third time: map order)">
+        <button type="button" onClick={() => sortBy("name")} title={tr("editor:outlinePanel.sortByNameAgainReverse")}>
           Name{arrow("name")}
         </button>
         <button type="button" onClick={() => sortBy("type")}>Type{arrow("type")}</button>
@@ -479,7 +480,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
         className="ed-ol-tree"
         ref={tree}
         role="tree"
-        aria-label="Everything in the map"
+        aria-label={tr("editor:outlinePanel.everythingInTheMap")}
         aria-multiselectable
         onKeyDown={(e) => {
           if (e.key === "F2") {

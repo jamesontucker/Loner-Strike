@@ -6,6 +6,7 @@
 
 import { soundOptions } from "../common/SoundOptions";
 import { create } from "zustand";
+import { tr } from "../../../i18n";
 
 export type AssetKind = "model" | "sprite" | "sound";
 export type AssetSource = "game" | "downloaded" | "community" | "mine" | "other";
@@ -109,15 +110,15 @@ export function assetCredits(a: { folder: string; path: string }): Promise<Credi
 export function verdictBadge(v: Verdict | null | undefined): { label: string; tone: "ok" | "ask" | "no" | "muted"; tip: string } {
   switch (v) {
     case "ok":
-      return { label: "OK to share", tone: "ok", tip: "Its page lets you use it in a map you share (credit the authors)." };
+      return { get label() { return tr("editor:contentApi.okToShare"); }, tone: "ok", get tip() { return tr("editor:contentApi.itsPageLetsYouUse"); } };
     case "ask":
-      return { label: "Ask the author", tone: "ask", tip: "Its page says to ask before using it in a map you share (often GameBanana's default terms)." };
+      return { get label() { return tr("editor:contentApi.askTheAuthor"); }, tone: "ask", get tip() { return tr("editor:contentApi.itsPageSaysToAsk"); } };
     case "no":
-      return { label: "Not allowed", tone: "no", tip: "Its page says no to using it in a map you share." };
+      return { get label() { return tr("editor:contentApi.notAllowed"); }, tone: "no", get tip() { return tr("editor:contentApi.itsPageSaysNoTo"); } };
     case "stock":
-      return { label: "Game's own", tone: "muted", tip: "Every player has it: it isn't shipped with your map." };
+      return { get label() { return tr("editor:contentApi.gamesOwn"); }, tone: "muted", get tip() { return tr("editor:contentApi.everyPlayerHasItIt"); } };
     default:
-      return { label: "Not checked yet", tone: "muted", tip: "Where it came from and what it allows isn't known (yet)." };
+      return { get label() { return tr("editor:contentApi.notCheckedYet"); }, tone: "muted", get tip() { return tr("editor:contentApi.whereItCameFromAnd"); } };
   }
 }
 

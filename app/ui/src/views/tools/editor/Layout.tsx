@@ -11,7 +11,7 @@ function PaneLegend({ mode }: { mode: RenderMode }) {
   const cats = legendFor(mode);
   if (!cats) return null;
   return (
-    <ul className="ed-pane-legend" aria-label="What the colors mean">
+    <ul className="ed-pane-legend" aria-label={tr("editor:layout.whatTheColorsMean")}>
       {cats.map((c) => (
         <li key={c.id}>
           <span className="ed-swatch" style={{ background: c.color, opacity: Math.max(0.35, c.opacity ?? 1) }} />
@@ -21,7 +21,7 @@ function PaneLegend({ mode }: { mode: RenderMode }) {
       {mode === "collision" && (
         <li>
           <span className="ed-swatch ed-swatch-wire" />
-          Model boxes (orange: players, red: and bullets)
+          {tr("editor:layout.modelBoxesOrangePlayersRed")}
         </li>
       )}
     </ul>
@@ -41,7 +41,7 @@ function NavHint() {
   return (
     <div className="ed-nav-hint" role="note">
       {text}
-      <button type="button" aria-label="Hide this hint" title="Hide (? shows the keys again)" onClick={() => useNav.getState().set({ hintDone: true })}>
+      <button type="button" aria-label={tr("editor:layout.hideThisHint")} title={tr("editor:layout.hideShowsTheKeysAgain")} onClick={() => useNav.getState().set({ hintDone: true })}>
         ×
       </button>
     </div>
@@ -75,6 +75,7 @@ function NavHud({ slot }: { slot: number }) {
   );
 }
 import type { ViewId } from "./store";
+import { tr } from "../../../i18n";
 
 export const VIEW_LABELS: Record<ViewId, string> = { "3d": "3D", top: "Top", front: "Front", side: "Side" };
 
@@ -199,7 +200,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                   className="ed-pane-mode"
                   value={modeFor(modes?.[i], views[i])}
                   aria-label={`How pane ${i + 1} draws`}
-                  title="Textured, flat colors, wireframe, textured with the edges; or what blocks what (Collision), brushes by entity type, missing textures"
+                  title={tr("editor:layout.texturedFlatColorsWireframeTextured")}
                   onChange={(e) => setPaneMode(i, e.target.value as RenderMode)}
                 >
                   {RENDER_MODES.map((m) => (
@@ -221,12 +222,12 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
       })}
       {max == null && layout !== "single" && (
         <>
-          <div className="ed-split v" style={{ left: pct(split.x) }} onPointerDown={drag("x")} role="separator" aria-orientation="vertical" aria-label="Resize the panes" />
-          {layout === "quad" && <div className="ed-split h" style={{ top: pct(split.y) }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />}
+          <div className="ed-split v" style={{ left: pct(split.x) }} onPointerDown={drag("x")} role="separator" aria-orientation="vertical" aria-label={tr("editor:layout.resizeThePanes")} />
+          {layout === "quad" && <div className="ed-split h" style={{ top: pct(split.y) }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />}
           {layout === "one3" && (
             <>
-              <div className="ed-split h" style={{ top: pct(split.y), left: pct(split.x), right: 0 }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />
-              <div className="ed-split h" style={{ top: pct(split.y2), left: pct(split.x), right: 0 }} onPointerDown={drag("y2")} role="separator" aria-orientation="horizontal" aria-label="Resize the panes" />
+              <div className="ed-split h" style={{ top: pct(split.y), left: pct(split.x), right: 0 }} onPointerDown={drag("y")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />
+              <div className="ed-split h" style={{ top: pct(split.y2), left: pct(split.x), right: 0 }} onPointerDown={drag("y2")} role="separator" aria-orientation="horizontal" aria-label={tr("editor:layout.resizeThePanes")} />
             </>
           )}
         </>

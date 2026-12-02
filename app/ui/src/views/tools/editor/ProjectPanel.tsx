@@ -10,6 +10,7 @@ import type { RecentFile } from "./editorApi";
 import { fileHooks } from "./commands";
 import { afterJump, copyAssets, findAssets, getProject, projectAction, type ProjectFile, type ProjectInfo } from "./p5store";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 import { remixUpdates, type RemixUpdate } from "./compileApi"; // Parity A
 
 function size(n: number | null) {
@@ -73,7 +74,7 @@ export function ProjectPanel() {
     if (!f.path) return;
     let newName = "";
     if (action === "rename") {
-      const v = await askText(`Rename ${f.label} to:`, { label: "New name", placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: "Rename" });
+      const v = await askText(`Rename ${f.label} to:`, { get label() { return tr("editor:projectPanel.newName"); }, placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: "Rename" });
       if (!v?.trim()) return;
       newName = v.trim();
     }
@@ -119,7 +120,7 @@ export function ProjectPanel() {
       <section className="tools-panel">
         <p className="small-note muted">
           <span className="spinner" aria-hidden="true" />
-          Looking at the map's files…
+          {tr("editor:projectPanel.lookingAtTheMapsFiles")}
         </p>
       </section>
     );
@@ -141,7 +142,7 @@ export function ProjectPanel() {
           <p className="small-note ed-remix-note" data-testid="remix-updated">
             The original was updated.{" "}
             <a href={u.url} target="_blank" rel="noreferrer" title={`${u.original} by ${u.author} on GameBanana. Your remix stays as it is.`}>
-              See what changed.
+              {tr("editor:projectPanel.seeWhatChanged")}
             </a>
           </p>
         ) : null;
@@ -149,7 +150,7 @@ export function ProjectPanel() {
       {!info.project && (
         <div className="row wrap">
           <button type="button" className="btn small primary" onClick={() => void useEditor.getState().file("saveAs")}>
-            Save as a project…
+            {tr("editor:projectPanel.saveAsAProject")}
           </button>
         </div>
       )}
@@ -162,7 +163,7 @@ export function ProjectPanel() {
         </p>
       )}
       {info.assets && info.assets.assets.some((a) => a.status !== "game" || !a.stock) && (
-        <div className="ed-project-assets" role="group" aria-label="The map's models, sprites and sounds">
+        <div className="ed-project-assets" role="group" aria-label={tr("editor:projectPanel.theMapsModelsSpritesAnd")}>
           <p className="small-note">
             {info.assets.missing > 0
               ? `${info.assets.missing} model, sprite, sound or sky file${info.assets.missing === 1 ? " isn't" : "s aren't"} on this computer. A missing model or sprite stops the server loading the map, so Playtest waits for those; a missing sound just doesn't play. Find them in a folder you pick, put them beside the project, or change the entities.`
@@ -176,7 +177,7 @@ export function ProjectPanel() {
                 type="button"
                 className="btn small primary"
                 disabled={!!busy}
-                title="Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project"
+                title={tr("editor:projectPanel.pickAFolderTheMaps")}
                 onClick={async () => {
                   setBusy("find");
                   try {
@@ -189,26 +190,26 @@ export function ProjectPanel() {
                   }
                 }}
               >
-                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> Looking…</> : "Find missing files…"}
+                {busy === "find" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.looking")}</> : "Find missing files…"}
               </button>
             )}
             {info.assets.toGame > 0 && (
-              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("game")} title="Into the game's download folder, where the game looks and servers send them from">
-                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> Copying…</> : "Copy into the game"}
+              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("game")} title={tr("editor:projectPanel.intoTheGamesDownloadFolder")}>
+                {busy === "copy-game" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : "Copy into the game"}
               </button>
             )}
             {info.project && info.assets.assets.some((a) => a.status !== "missing" && !a.stock && !a.inProject) && (
-              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("project")} title="So the project folder holds everything the map needs (to move or share it)">
-                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> Copying…</> : "Copy next to the project"}
+              <button type="button" className="btn small" disabled={!!busy} onClick={() => void copy("project")} title={tr("editor:projectPanel.soTheProjectFolderHolds")}>
+                {busy === "copy-project" ? <><span className="spinner" aria-hidden="true" /> {tr("editor:projectPanel.copying")}</> : "Copy next to the project"}
               </button>
             )}
           </div>
         </div>
       )}
-      {!info.game && <p className="small-note muted">Set up the game on this computer to check texture files, sounds and models.</p>}
+      {!info.game && <p className="small-note muted">{tr("editor:projectPanel.setUpTheGameOn")}</p>}
       <div className="row wrap">
         <button type="button" className="btn small" onClick={() => setN((x) => x + 1)}>
-          Look again
+          {tr("editor:projectPanel.lookAgain")}
         </button>
       </div>
       {groups.map((g) => (
@@ -223,7 +224,7 @@ export function ProjectPanel() {
                 <li key={(f.path ?? f.label) + i} className={f.missing ? "missing" : f.exists ? undefined : "absent"}>
                   <div className="ed-project-file">
                     <span className="ed-project-name" title={f.path ?? f.note}>
-                      {f.missing && <span className="ed-warn" aria-label="Missing" title="Missing on this computer">!</span>}
+                      {f.missing && <span className="ed-warn" aria-label={tr("editor:projectPanel.missing")} title={tr("editor:projectPanel.missingOnThisComputer")}>!</span>}
                       {f.label}
                     </span>
                     <span className="muted small-note">
@@ -235,27 +236,27 @@ export function ProjectPanel() {
                   {f.exists && (
                     <span className="ed-project-actions">
                       {f.openHere ? (
-                        <button type="button" className="btn small" disabled={!!busy} title="Open it in the editor" onClick={() => void act(f, "open")}>
-                          Open
+                        <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.openItInTheEditor")} onClick={() => void act(f, "open")}>
+                          {tr("editor:projectPanel.open")}
                         </button>
                       ) : (
                         !/Texture files|Sounds/.test(g) && (
-                          <button type="button" className="btn small" disabled={!!busy} title="Open with this computer's app for it" onClick={() => void act(f, "open")}>
-                            Open
+                          <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.openWithThisComputersApp")} onClick={() => void act(f, "open")}>
+                            {tr("editor:projectPanel.open")}
                           </button>
                         )
                       )}
-                      <button type="button" className="btn small" disabled={!!busy} title="Show it in its folder" onClick={() => void act(f, "reveal")}>
-                        Show
+                      <button type="button" className="btn small" disabled={!!busy} title={tr("editor:projectPanel.showItInItsFolder")} onClick={() => void act(f, "reveal")}>
+                        {tr("editor:projectPanel.show")}
                       </button>
                       {f.canRename && (
                         <button type="button" className="btn small" disabled={!!busy} onClick={() => void act(f, "rename")}>
-                          Rename
+                          {tr("editor:projectPanel.rename")}
                         </button>
                       )}
                       {f.canDelete && (
                         <button type="button" className="btn small danger" disabled={!!busy} onClick={() => void act(f, "delete")}>
-                          Delete
+                          {tr("editor:projectPanel.delete")}
                         </button>
                       )}
                     </span>
@@ -267,7 +268,7 @@ export function ProjectPanel() {
       ))}
       {recent.length > 0 && (
         <div className="ed-project-group">
-          <h4>Recent projects</h4>
+          <h4>{tr("editor:projectPanel.recentProjects")}</h4>
           <ul>
             {recent.map((f) => (
               <li key={f.index} className={f.found ? undefined : "absent"}>
@@ -295,7 +296,7 @@ export function ProjectPanel() {
             ))}
           </ul>
           <button type="button" className="btn small" onClick={() => fileHooks.replace("open")}>
-            Open another…
+            {tr("editor:projectPanel.openAnother")}
           </button>
         </div>
       )}

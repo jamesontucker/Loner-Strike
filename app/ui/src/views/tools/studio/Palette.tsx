@@ -8,6 +8,7 @@ import { pinsOf, typeLabel } from "./pins";
 import type { Graph } from "./schema";
 import type { LibItem } from "./library";
 import { useStudio } from "./store";
+import { tr } from "../../../i18n";
 
 export type PaletteAt = {
   /** screen position, relative to the canvas box */
@@ -246,7 +247,7 @@ export function Palette({
     saveList(FAVS, next);
   };
   return (
-    <div className="st-palette" ref={box} style={{ left: at.left, top: at.top }} role="dialog" aria-label="Add a node">
+    <div className="st-palette" ref={box} style={{ left: at.left, top: at.top }} role="dialog" aria-label={tr("studio:palette.addANode")}>
       <div className="st-palette-head">
         <input
           className="st-palette-search"
@@ -283,8 +284,8 @@ export function Palette({
           }}
         />
         {at.wire && (
-          <label className="st-palette-context" title="Only nodes that can attach to the wire you're dragging">
-            <input type="checkbox" checked={context} onChange={(e) => (setContext(e.target.checked), setCur(null))} /> Context Sensitive
+          <label className="st-palette-context" title={tr("studio:palette.onlyNodesThatCanAttach")}>
+            <input type="checkbox" checked={context} onChange={(e) => (setContext(e.target.checked), setCur(null))} /> {tr("studio:palette.contextSensitive")}
           </label>
         )}
       </div>
@@ -319,22 +320,22 @@ export function Palette({
         )}
         {!at.wire && !q && (onComment || onCollapse) && (
           <>
-            <div className="st-palette-cat">Selection</div>
+            <div className="st-palette-cat">{tr("studio:palette.selection")}</div>
             {onComment && (
               <button type="button" className="st-palette-item" onClick={onComment}>
-                <span className="st-palette-title">Comment</span>
-                <span className="st-palette-help">A box with a note, around the selected nodes (C).</span>
+                <span className="st-palette-title">{tr("studio:palette.comment")}</span>
+                <span className="st-palette-help">{tr("studio:palette.aBoxWithANote")}</span>
               </button>
             )}
             {onCollapse && (
               <>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("function")}>
-                  <span className="st-palette-title">Collapse to Function</span>
-                  <span className="st-palette-help">The selected nodes become a Function of their own, called from here.</span>
+                  <span className="st-palette-title">{tr("studio:palette.collapseToFunction")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecomeA")}</span>
                 </button>
                 <button type="button" className="st-palette-item" onClick={() => onCollapse("macro")}>
-                  <span className="st-palette-title">Collapse to Macro</span>
-                  <span className="st-palette-help">The selected nodes become a Macro (several flows in and out, Delays allowed).</span>
+                  <span className="st-palette-title">{tr("studio:palette.collapseToMacro")}</span>
+                  <span className="st-palette-help">{tr("studio:palette.theSelectedNodesBecomeA2")}</span>
                 </button>
               </>
             )}

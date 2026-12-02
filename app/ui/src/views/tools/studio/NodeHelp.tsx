@@ -9,6 +9,7 @@ import type { CanvasApi } from "./Canvas";
 import type { Graph } from "./schema";
 import { QUICK_ADD, quickAddList } from "./tidyOps";
 import { dragHint } from "./dropOps";
+import { tr } from "../../../i18n";
 
 /** Ways to add a node without the list: a quick-add key, or a drag from My mode. */
 export function addTip(type: string): string | null {
@@ -137,7 +138,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
     <aside
       className="st-help"
       role="complementary"
-      aria-label="Node help"
+      aria-label={tr("studio:nodeHelp.nodeHelp")}
       data-testid="studio-help"
       tabIndex={-1}
       ref={(el) => {
@@ -147,22 +148,22 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
       onKeyDown={(e) => e.key === "Escape" && (e.stopPropagation(), cur && !open ? setCur("") : onClose())}>
       <div className="st-help-head">
         {cur ? (
-          <button type="button" className="btn small" onClick={() => setCur("")} aria-label="Back to all nodes">
-            ‹ All nodes
+          <button type="button" className="btn small" onClick={() => setCur("")} aria-label={tr("studio:nodeHelp.backToAllNodes")}>
+            {tr("studio:nodeHelp.allNodes")}
           </button>
         ) : (
-          <strong>Node help</strong>
+          <strong>{tr("studio:nodeHelp.nodeHelp")}</strong>
         )}
         <span className="st-grow" />
-        <button type="button" className="btn small" onClick={onClose} aria-label="Close node help" title="Close (Escape)">
+        <button type="button" className="btn small" onClick={onClose} aria-label={tr("studio:nodeHelp.closeNodeHelp")} title={tr("studio:nodeHelp.closeEscape")}>
           ✕
         </button>
       </div>
       {failed ? (
-        <p className="st-bad-text st-help-pad">The help couldn't be loaded. Reload the page to try again.</p>
+        <p className="st-bad-text st-help-pad">{tr("studio:nodeHelp.theHelpCouldntBeLoaded")}</p>
       ) : !help ? (
         <p className="st-help-pad st-muted" role="status">
-          <span className="spinner" /> Loading the help…
+          <span className="spinner" /> {tr("studio:nodeHelp.loadingTheHelp")}
         </p>
       ) : h ? (
         <article className="st-help-body" data-testid="studio-help-entry">
@@ -173,7 +174,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
           {h.needs && <p className="st-help-note">{h.needs}</p>}
           {h.pins.length > 0 && (
             <>
-              <h4>Pins</h4>
+              <h4>{tr("studio:nodeHelp.pins")}</h4>
               <ul className="st-help-pins">
                 {h.pins.map((p) => {
                   const l = pinLabel(cur, p.id, p.dir);
@@ -190,7 +191,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
           )}
           {h.settings.length > 0 && (
             <>
-              <h4>Settings</h4>
+              <h4>{tr("studio:nodeHelp.settings")}</h4>
               <ul className="st-help-pins">
                 {h.settings.map((s) => (
                   <li key={s.id}>
@@ -204,19 +205,19 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
           {addTip(cur) && <p className="st-help-note">{addTip(cur)}</p>}
           {h.cost && (
             <p className="st-help-note cost">
-              <strong>Cost: </strong>
+              <strong>{tr("studio:nodeHelp.cost")} </strong>
               {h.cost}
             </p>
           )}
           {h.risk && (
             <p className="st-help-note risk">
-              <strong>Take care: </strong>
+              <strong>{tr("studio:nodeHelp.takeCare")} </strong>
               {h.risk}
             </p>
           )}
           {h.example && (
             <>
-              <h4>Example</h4>
+              <h4>{tr("studio:nodeHelp.example")}</h4>
               <p>{h.example.caption}</p>
               <p className="st-muted">{h.example.nodes.map((n) => nodeDef(n.type)?.title ?? n.type).join(" → ")}</p>
             </>
@@ -231,7 +232,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
                 toast(`Added ${h.title}.`);
               }}
             >
-              Add this node
+              {tr("studio:nodeHelp.addThisNode")}
             </button>
             {h.example && (
               <button
@@ -244,13 +245,13 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
                   if (sn) canvas?.snippetAtCenter(sn);
                 }}
               >
-                Add the example
+                {tr("studio:nodeHelp.addTheExample")}
               </button>
             )}
           </div>
           {h.related.length > 0 && (
             <>
-              <h4>See also</h4>
+              <h4>{tr("studio:nodeHelp.seeAlso")}</h4>
               <p className="st-help-related">
                 {h.related.map((r) => (
                   <button key={r} type="button" className="btn small" onClick={() => setCur(r)}>
@@ -267,8 +268,8 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
             ref={search}
             className="st-palette-search"
             type="search"
-            placeholder="Search the nodes"
-            aria-label="Search the nodes"
+            placeholder={tr("studio:nodeHelp.searchTheNodes")}
+            aria-label={tr("studio:nodeHelp.searchTheNodes")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -284,8 +285,8 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
           <p className="st-help-pad st-muted st-help-quick">
             Quick add: hold a key and click empty space: {quickAddList().map((q) => `${q.key} ${q.title}`).join(" · ")}.
           </p>
-          <div className="st-help-list" ref={list} role="listbox" aria-label="Nodes">
-            {found.length === 0 && <div className="st-palette-none">No node matches that.</div>}
+          <div className="st-help-list" ref={list} role="listbox" aria-label={tr("studio:nodeHelp.nodes")}>
+            {found.length === 0 && <div className="st-palette-none">{tr("studio:nodeHelp.noNodeMatchesThat")}</div>}
             {(byCat ?? [["", found] as [string, string[]]]).map(([c, ts]) => (
               <div key={c || "found"}>
                 {c && <div className="st-palette-cat">{c}</div>}

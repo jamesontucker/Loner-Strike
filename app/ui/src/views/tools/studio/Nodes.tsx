@@ -13,6 +13,7 @@ import type { GNode, GVariable, Graph } from "./schema";
 import { pinsFor, problemsFor, structureOf, watchKey, wiringOf } from "./nodeView";
 import { useMarks } from "./versionOps";
 import { addPin, countOf, countedOf, removePin } from "./pinCountOps";
+import { tr } from "../../../i18n";
 
 const CAT_CLASS: Record<string, string> = { Events: "ev", Conditions: "cond", Numbers: "num", Text: "num", Variables: "var", Timers: "timer", Players: "player", Messages: "msg", Scoring: "score", Components: "comp", "Map markers": "comp", Creatures: "creature", Flow: "flow", Arrays: "var", Maps: "var", Structs: "var", Enums: "var", Vectors: "num" };
 
@@ -141,7 +142,7 @@ function Pin({ pin, side, color, wired, problem, watch, value }: { pin: PinDef; 
         style={exec ? undefined : { borderColor: color, background: wired ? color : undefined }}
       />
       {pin.label && <span className="st-pin-label">{pin.label}</span>}
-      {pin.whole && <span className="st-pin-whole" title="A whole number">#</span>}
+      {pin.whole && <span className="st-pin-whole" title={tr("studio:nodes.aWholeNumber")}>#</span>}
       {pinMeta(pin.type)?.badge && <span className="st-pin-badge" title={pinMeta(pin.type)?.label}>{pinMeta(pin.type)?.badge}</span>}
       {value}
     </div>
@@ -244,7 +245,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
           type="button"
           className={`st-bp${n.breakpoint ? " on" : ""}${bpsOff ? " off" : ""}`}
           title={n.breakpoint ? "Breakpoint: the world pauses here (click to remove)" : "Add a breakpoint (F9)"}
-          aria-label="Breakpoint"
+          aria-label={tr("studio:nodes.breakpoint")}
           onClick={(e) => {
             e.stopPropagation();
             edit((g) => toggleBreakpoint(g, id));
@@ -271,7 +272,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
       </div>
       {countedOf(n.type) && <AddPin id={id} />}
       {summary && <div className="st-node-params">{summary}</div>}
-      {paused && <div className="st-node-run paused">Paused here</div>}
+      {paused && <div className="st-node-run paused">{tr("studio:nodes.pausedHere")}</div>}
       {!paused && run && (
         <div className={`st-node-run${run.error ? " err" : failed ? " false" : ""}`} title={run.inputs ? JSON.stringify(run.inputs, null, 1) : undefined}>
           {run.error ?? (run.result ? `Last: ${run.result}` : "Ran")} <span className="st-node-count">{run.count}×</span>
@@ -311,9 +312,9 @@ function AddPin({ id }: { id: string }) {
   return (
     <div className="st-node-addpin nodrag" data-testid="studio-addpin">
       <button type="button" className="st-addpin" onClick={run(addPin)} disabled={count.n >= count.max} title={`Add a pin (up to ${count.max})`}>
-        + Add pin
+        {tr("studio:nodes.addPin")}
       </button>
-      <button type="button" className="st-addpin st-addpin-x" onClick={run(removePin)} disabled={count.n <= count.min} title="Remove the last pin (only when nothing is wired to it)" aria-label="Remove last pin">
+      <button type="button" className="st-addpin st-addpin-x" onClick={run(removePin)} disabled={count.n <= count.min} title={tr("studio:nodes.removeTheLastPinOnly")} aria-label={tr("studio:nodes.removeLastPin")}>
         −
       </button>
       {why && (
@@ -332,7 +333,7 @@ export const RerouteNode = memo(function RerouteNode({ id, selected }: NodeProps
   const t = outType(graph, { node: id, pin: "out" }) ?? "any";
   const color = typeColor(t);
   return (
-    <div className={`st-reroute${selected ? " selected" : ""}${bad ? " bad" : ""}${t === "exec" ? " exec" : ""}`} style={{ borderColor: color }} title="Reroute">
+    <div className={`st-reroute${selected ? " selected" : ""}${bad ? " bad" : ""}${t === "exec" ? " exec" : ""}`} style={{ borderColor: color }} title={tr("studio:nodes.reroute")}>
       <Handle type="target" position={Position.Left} id="in" className="st-handle st-handle-reroute" />
       <Handle type="source" position={Position.Right} id="out" className="st-handle st-handle-reroute" />
     </div>
@@ -364,7 +365,7 @@ export const CommentNode = memo(function CommentNode({ id, selected }: NodeProps
           resizeBefore = null;
         }}
       />
-      <div className="st-comment-head" onDoubleClick={() => setEditing(true)} title="Double-click to edit">
+      <div className="st-comment-head" onDoubleClick={() => setEditing(true)} title={tr("studio:nodes.doubleClickToEdit")}>
         {editing ? (
           <textarea
             className="st-comment-edit nodrag"

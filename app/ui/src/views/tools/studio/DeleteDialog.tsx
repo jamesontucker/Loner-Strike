@@ -9,6 +9,7 @@ import { Sheet } from "../../../ui";
 import { useStudio } from "./store";
 import { refName, removeKeepNodes, removeWithNodes, replaceRefs, replacements, usesOfRef, type DeleteRef } from "./deleteOps";
 import { whereText } from "./parts";
+import { tr } from "../../../i18n";
 
 type Ask = { ref: DeleteRef; done: (deleted: boolean) => void };
 const useAsk = create<{ ask: Ask | null; set: (a: Ask | null) => void }>((set) => ({ ask: null, set: (ask) => set({ ask }) }));
@@ -83,15 +84,15 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
               findUses(uses.map((n) => n.id));
             }}
           >
-            Find uses
+            {tr("studio:deleteDialog.findUses")}
           </button>
         </p>
         <fieldset className="st-del-choices">
-          <legend className="st-muted">What happens to them</legend>
+          <legend className="st-muted">{tr("studio:deleteDialog.whatHappensToThem")}</legend>
           <label className={others.length ? "" : "st-del-off"}>
             <input type="radio" name="del" value="replace" checked={choice === "replace"} disabled={!others.length} onChange={() => setChoice("replace")} />
             <span>
-              <strong>Replace with</strong>{" "}
+              <strong>{tr("studio:deleteDialog.replaceWith")}</strong>{" "}
               <select className="st-field" aria-label={`Replace with which ${noun}`} value={to} disabled={!others.length} onChange={(e) => (setTo(e.target.value), setChoice("replace"))}>
                 {others.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -105,21 +106,21 @@ export function DeleteDialogHost({ findUses }: { findUses: (ids: string[]) => vo
           <label>
             <input ref={first} type="radio" name="del" value="nodes" checked={choice === "nodes"} onChange={() => setChoice("nodes")} />
             <span>
-              <strong>Remove it and its nodes</strong>
+              <strong>{tr("studio:deleteDialog.removeItAndItsNodes")}</strong>
               <span className="st-muted st-del-help">Its {what} go too. The flow is joined up around them; inputs they fed show a problem to fix.</span>
             </span>
           </label>
           <label>
             <input type="radio" name="del" value="keep" checked={choice === "keep"} onChange={() => setChoice("keep")} />
             <span>
-              <strong>Remove it, keep the nodes</strong>
-              <span className="st-muted st-del-help">The nodes stay where they are and show a problem until you pick another.</span>
+              <strong>{tr("studio:deleteDialog.removeItKeepTheNodes")}</strong>
+              <span className="st-muted st-del-help">{tr("studio:deleteDialog.theNodesStayWhereThey")}</span>
             </span>
           </label>
         </fieldset>
         <div className="row st-del-actions">
           <button type="button" className="btn" onClick={() => close(false)}>
-            Cancel
+            {tr("studio:deleteDialog.cancel")}
           </button>
           <button type="submit" className="btn primary danger" data-testid="studio-delete-go">
             {choice === "replace" && to ? "Replace and delete" : "Delete"}

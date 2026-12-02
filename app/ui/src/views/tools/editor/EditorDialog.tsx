@@ -7,6 +7,7 @@
 import { useId, type FormEvent, type ReactNode } from "react";
 import { BusyButton, Info, Sheet } from "../../../ui";
 import "./dialog.css";
+import { tr } from "../../../i18n";
 
 export type DialogAction = { label: string; onClick: () => void; busy?: boolean; busyLabel?: string; disabled?: boolean; danger?: boolean };
 
@@ -53,7 +54,7 @@ export function EditorDialog({
             <h2 id={titleId}>{title}</h2>
             {subtitle && <p className="ed-dlg-sub">{subtitle}</p>}
           </div>
-          <button type="button" className="btn small icon ed-dlg-x" aria-label="Close" title="Close (Esc)" onClick={onClose}>
+          <button type="button" className="btn small icon ed-dlg-x" aria-label={tr("editor:editorDialog.close")} title={tr("editor:editorDialog.closeEsc")} onClick={onClose}>
             ×
           </button>
         </header>

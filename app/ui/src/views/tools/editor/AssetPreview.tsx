@@ -5,6 +5,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { toggleSound, useSound } from "./soundPlayer";
 import "./p4.css";
+import { tr } from "../../../i18n";
 
 const ModelPreview = lazy(() => import("./ModelPreview"));
 
@@ -36,7 +37,7 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       >
         {state === "playing" ? "❚❚" : state === "loading" ? <span className="spinner" aria-hidden="true" /> : "▶"}
       </button>
-      {state === "missing" && <span className="small-note muted">not found</span>}
+      {state === "missing" && <span className="small-note muted">{tr("editor:assetPreview.notFound")}</span>}
     </span>
   );
 }
@@ -51,11 +52,11 @@ export function AssetPreview({ value, fgdType }: { value: string; fgdType?: stri
   return (
     <>
       <button type="button" className="btn small" aria-pressed={open} title={`Look at ${value}`} onClick={() => setOpen((o) => !o)}>
-        Look
+        {tr("editor:assetPreview.look")}
       </button>
       {open && (
         <div className="p4-model">
-          <Suspense fallback={<span className="muted">Opening the model…</span>}>
+          <Suspense fallback={<span className="muted">{tr("editor:assetPreview.openingTheModel")}</span>}>
             <ModelPreview path={value.trim()} />
           </Suspense>
         </div>

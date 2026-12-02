@@ -6,16 +6,17 @@ import { useContext } from "react";
 import * as THREE from "three";
 import { PaneCtx, usePanes } from "./panes";
 import type { ViewId } from "./store";
+import { tr } from "../../../i18n";
 
 export type RenderMode = "textured" | "flat" | "wire" | "texwire" | "collision" | "bytype" | "missing";
 export const RENDER_MODES: { id: RenderMode; label: string }[] = [
-  { id: "textured", label: "Textured" },
-  { id: "flat", label: "Flat" },
-  { id: "wire", label: "Wireframe" },
-  { id: "texwire", label: "Textured + wire" },
-  { id: "collision", label: "Collision" },
-  { id: "bytype", label: "By entity type" },
-  { id: "missing", label: "Missing textures" },
+  { id: "textured", get label() { return tr("editor:renderModes.textured"); } },
+  { id: "flat", get label() { return tr("editor:renderModes.flat"); } },
+  { id: "wire", get label() { return tr("editor:renderModes.wireframe"); } },
+  { id: "texwire", get label() { return tr("editor:renderModes.texturedWire"); } },
+  { id: "collision", get label() { return tr("editor:renderModes.collision"); } },
+  { id: "bytype", get label() { return tr("editor:renderModes.byEntityType"); } },
+  { id: "missing", get label() { return tr("editor:renderModes.missingTextures"); } },
 ];
 
 // ---- the information styles: a color per kind of brush, a legend in the pane's corner ----
@@ -23,28 +24,28 @@ export const RENDER_MODES: { id: RenderMode; label: string }[] = [
 type Cat = { id: string; label: string; color: string; opacity?: number };
 /** Collision: what blocks what. */
 export const COLLISION_CATS: Cat[] = [
-  { id: "solid", label: "Solid (world and solid entities)", color: "#8a8f86" },
-  { id: "clip", label: "CLIP: players only", color: "#ff8c1a", opacity: 0.5 },
-  { id: "bullets", label: "NULL / bullets and players", color: "#e53935", opacity: 0.75 },
-  { id: "trigger", label: "Trigger (walk through, sets off)", color: "#9b59ff", opacity: 0.35 },
-  { id: "ladder", label: "Ladder", color: "#3fbf5f", opacity: 0.6 },
-  { id: "water", label: "Water", color: "#3a8dde", opacity: 0.5 },
-  { id: "ghost", label: "Not solid (illusionary)", color: "#c8ccc2", opacity: 0.08 },
+  { id: "solid", get label() { return tr("editor:renderModes.solidWorldAndSolidEntities"); }, color: "#8a8f86" },
+  { id: "clip", get label() { return tr("editor:renderModes.clipPlayersOnly"); }, color: "#ff8c1a", opacity: 0.5 },
+  { id: "bullets", get label() { return tr("editor:renderModes.nullBulletsAndPlayers"); }, color: "#e53935", opacity: 0.75 },
+  { id: "trigger", get label() { return tr("editor:renderModes.triggerWalkThroughSetsOff"); }, color: "#9b59ff", opacity: 0.35 },
+  { id: "ladder", get label() { return tr("editor:renderModes.ladder"); }, color: "#3fbf5f", opacity: 0.6 },
+  { id: "water", get label() { return tr("editor:renderModes.water"); }, color: "#3a8dde", opacity: 0.5 },
+  { id: "ghost", get label() { return tr("editor:renderModes.notSolidIllusionary"); }, color: "#c8ccc2", opacity: 0.08 },
 ];
 /** By entity type: what each brush is. */
 export const TYPE_CATS: Cat[] = [
-  { id: "world", label: "World", color: "#8a8f86" },
+  { id: "world", get label() { return tr("editor:renderModes.world"); }, color: "#8a8f86" },
   { id: "detail", label: "func_detail", color: "#5f9ea0" },
   { id: "wall", label: "func_wall", color: "#c9a227" },
-  { id: "door", label: "Doors, buttons, trains", color: "#4a90e2" },
-  { id: "break", label: "Breakables, pushables", color: "#d0605e" },
-  { id: "illusion", label: "Illusionary", color: "#c8ccc2", opacity: 0.25 },
-  { id: "trigger", label: "Triggers and zones", color: "#9b59ff", opacity: 0.35 },
-  { id: "other", label: "Other entities", color: "#7cc576" },
+  { id: "door", get label() { return tr("editor:renderModes.doorsButtonsTrains"); }, color: "#4a90e2" },
+  { id: "break", get label() { return tr("editor:renderModes.breakablesPushables"); }, color: "#d0605e" },
+  { id: "illusion", get label() { return tr("editor:renderModes.illusionary"); }, color: "#c8ccc2", opacity: 0.25 },
+  { id: "trigger", get label() { return tr("editor:renderModes.triggersAndZones"); }, color: "#9b59ff", opacity: 0.35 },
+  { id: "other", get label() { return tr("editor:renderModes.otherEntities"); }, color: "#7cc576" },
 ];
 export const MISSING_CATS: Cat[] = [
-  { id: "missing", label: "Missing or unknown texture", color: "#ff00ff" },
-  { id: "ok", label: "Everything else", color: "#4a4e46", opacity: 0.6 },
+  { id: "missing", get label() { return tr("editor:renderModes.missingOrUnknownTexture"); }, color: "#ff00ff" },
+  { id: "ok", get label() { return tr("editor:renderModes.everythingElse"); }, color: "#4a4e46", opacity: 0.6 },
 ];
 export const legendFor = (m: RenderMode): Cat[] | null => (m === "collision" ? COLLISION_CATS : m === "bytype" ? TYPE_CATS : m === "missing" ? MISSING_CATS : null);
 /** Styles that color a brush by what it belongs to (each brush drawn on its own). */

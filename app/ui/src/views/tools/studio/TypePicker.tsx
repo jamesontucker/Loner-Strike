@@ -4,6 +4,7 @@
 import { container } from "./registry";
 import { BASE_TYPES, KEY_TYPES, typeLabel } from "./pins";
 import { BUILTIN_ENUMS, type Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 const BASE_NAMES: Record<string, string> = {
   number: "Number", bool: "Yes/No", text: "Text", player: "Player", entity: "Entity", team: "Team", vector: "Vector", timer: "Timer",
@@ -57,10 +58,10 @@ export function TypePicker({
       {/* (only when there's a choice: a struct's field is always one value) */}
       {(containers || exec) && (
         <select className="st-field" aria-label={`${label}: one or many`} value={shape} onChange={(e) => onChange(make(e.target.value, item, key))}>
-          {exec && <option value="exec">Flow</option>}
-          <option value="single">One</option>
-          {containers && <option value="array">Array of</option>}
-          {containers && <option value="map">Map from</option>}
+          {exec && <option value="exec">{tr("studio:typePicker.flow")}</option>}
+          <option value="single">{tr("studio:typePicker.one")}</option>
+          {containers && <option value="array">{tr("studio:typePicker.arrayOf")}</option>}
+          {containers && <option value="map">{tr("studio:typePicker.mapFrom")}</option>}
         </select>
       )}
       {shape === "map" && (

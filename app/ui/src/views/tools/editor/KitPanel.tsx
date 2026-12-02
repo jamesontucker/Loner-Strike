@@ -11,6 +11,7 @@ import { COMPONENT_MIME } from "./P4Scene";
 import { useEditor } from "./store";
 import "./p4.css";
 import "./p5.css";
+import { tr } from "../../../i18n";
 
 function needText(min: number, max: number | null) {
   if (max === min) return `${min}`;
@@ -21,7 +22,7 @@ function needText(min: number, max: number | null) {
 /** Starts placing a kit marker or component (click on the map). */
 export function placeKit(id: string) {
   const k = kitPlacement(id.startsWith("kit:") ? id : `kit:${id}`);
-  if (!k) return useEditor.getState().notify("That mode's kit isn't installed.", true);
+  if (!k) return useEditor.getState().notify(tr("editor:kitPanel.thatModesKitIsntInstalled"), true);
   useP4.getState().set({ placing: { id: id.startsWith("kit:") ? id : `kit:${id}`, name: k.name, component: true }, turn: 0 });
 }
 
@@ -44,8 +45,8 @@ function Row({ id, colour, title, sub, note }: { id: string; colour: string; tit
         <strong>{title}</strong>
         <span className="muted">{sub}</span>
       </span>
-      <button type="button" className="btn small" title="Then click on the map" aria-label={`Place ${title}`} onClick={() => placeKit(id)}>
-        Place
+      <button type="button" className="btn small" title={tr("editor:kitPanel.thenClickOnTheMap")} aria-label={`Place ${title}`} onClick={() => placeKit(id)}>
+        {tr("editor:kitPanel.place")}
       </button>
     </div>
   );
@@ -70,14 +71,14 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
                   <span>{n.message}</span>
                   {n.place && (
                     <button type="button" className="btn small" onClick={() => placeKit(n.place!)}>
-                      Place
+                      {tr("editor:kitPanel.place")}
                     </button>
                   )}
                 </li>
               ))}
             </ul>
           )}
-          {kit.markers.length > 0 && <h4 className="p4-head">Markers</h4>}
+          {kit.markers.length > 0 && <h4 className="p4-head">{tr("editor:kitPanel.markers")}</h4>}
           <div className="p4-comp-list">
             {kit.markers.map((m) => (
               <Row
@@ -90,7 +91,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
               />
             ))}
           </div>
-          {kit.components.length > 0 && <h4 className="p4-head">Components it uses</h4>}
+          {kit.components.length > 0 && <h4 className="p4-head">{tr("editor:kitPanel.componentsItUses")}</h4>}
           <div className="p4-comp-list">
             {kit.components.map((c) => (
               <Row key={c.classname} id={`kit:${kit.mode.id}:${c.classname}`} colour="#ff7a45" title={c.classname} sub={`${needText(c.min, c.max)}${c.note ? ` · ${c.note}` : ""}`} note={c.note} />
@@ -133,7 +134,7 @@ export function KitPanel() {
     return (
       <p className="small-note muted">
         <span className="spinner" aria-hidden="true" />
-        Reading the installed modes' kits…
+        {tr("editor:kitPanel.readingTheInstalledModesKits")}
       </p>
     );
   }
@@ -144,9 +145,9 @@ export function KitPanel() {
   return (
     <div className="p4-prefabs">
       <fieldset className="p5-madefor">
-        <legend>Made for</legend>
+        <legend>{tr("editor:kitPanel.madeFor")}</legend>
         {kits.length ? (
-          <div className="seg" role="group" aria-label="Made for">
+          <div className="seg" role="group" aria-label={tr("editor:kitPanel.madeFor")}>
             {kits.map((k) => (
               <button key={k.mode.uid ?? k.mode.id} type="button" aria-pressed={isMade(k)} disabled={busy} onClick={() => void toggle(k)} title={k.mode.description}>
                 {k.mode.name}
@@ -160,11 +161,11 @@ export function KitPanel() {
           <p key={m.uid ?? m.id} className="small-note p5-kit-missing" role="note">
             This map is also made for the mode “{m.id}”, which isn't installed here, so what it needs can't be checked. Install it (Game Mode Studio or Community) to see it.{" "}
             <button type="button" className="linklike" onClick={() => void setMadeFor(made.filter((x) => x !== m))}>
-              Remove
+              {tr("editor:kitPanel.remove")}
             </button>
           </p>
         ))}
-        <p className="small-note muted">Saved with the map. The checks list what each of these modes still needs, Playtest offers them first, and Publish says the map supports them.</p>
+        <p className="small-note muted">{tr("editor:kitPanel.savedWithTheMapThe")}</p>
       </fieldset>
       {reply.bad.length > 0 && (
         <p className="small-note muted">

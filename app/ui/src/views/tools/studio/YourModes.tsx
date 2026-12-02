@@ -4,6 +4,7 @@
 // more than a handful, a search box and a sort (last edited, newest first; or name).
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GraphInfo } from "./studioApi";
+import { tr } from "../../../i18n";
 
 /** Above this many, the search box and the sort show. */
 export const FIND_ABOVE = 6;
@@ -41,12 +42,12 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
     <div className="st-your-modes" data-testid="studio-your-modes">
       {many && (
         <div className="st-your-tools">
-          <input className="search" type="search" placeholder="Find a mode" aria-label="Find a mode" value={find} onChange={(e) => setFind(e.target.value)} />
+          <input className="search" type="search" placeholder={tr("studio:yourModes.findAMode")} aria-label={tr("studio:yourModes.findAMode")} value={find} onChange={(e) => setFind(e.target.value)} />
           <label className="st-your-sort">
-            <span className="st-muted">Sort</span>
-            <select aria-label="Sort your modes" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="edited">Last edited</option>
-              <option value="name">Name</option>
+            <span className="st-muted">{tr("studio:yourModes.sort")}</span>
+            <select aria-label={tr("studio:yourModes.sortYourModes")} value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+              <option value="edited">{tr("studio:yourModes.lastEdited")}</option>
+              <option value="name">{tr("studio:yourModes.name")}</option>
             </select>
           </label>
           <span className="st-muted" aria-live="polite">
@@ -65,7 +66,7 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
                 <span className="st-muted st-mode-what">{g.damaged ? "This file is damaged." : g.description || `${g.nodes ?? 0} nodes`}</span>
                 <span className="st-mode-foot">
                   <span className="st-muted">{edited(g.modified)}</span>
-                  {g.installed && <span className="st-tag">Installed</span>}
+                  {g.installed && <span className="st-tag">{tr("studio:yourModes.installed")}</span>}
                 </span>
               </button>
               <ModeMenu g={g} open={menu === g.id} setOpen={(on) => setMenu(on ? g.id : "")} onUninstall={onUninstall} onDelete={onDelete} />
@@ -96,18 +97,18 @@ function ModeMenu({ g, open, setOpen, onUninstall, onDelete }: { g: GraphInfo; o
   };
   return (
     <div className="st-mode-more" ref={box}>
-      <button type="button" className="btn small st-mode-more-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`More for ${g.name}`} title="More" onClick={() => setOpen(!open)}>
+      <button type="button" className="btn small st-mode-more-btn" aria-haspopup="menu" aria-expanded={open} aria-label={`More for ${g.name}`} title={tr("studio:yourModes.more")} onClick={() => setOpen(!open)}>
         ⋯
       </button>
       {open && (
         <div className="st-mode-menu" role="menu" aria-label={`${g.name}`}>
           {g.installed && (
             <button type="button" role="menuitem" onClick={pick(onUninstall)}>
-              Remove from game
+              {tr("studio:yourModes.removeFromGame")}
             </button>
           )}
           <button type="button" role="menuitem" className="danger" onClick={pick(onDelete)}>
-            Delete…
+            {tr("studio:yourModes.delete")}
           </button>
         </div>
       )}

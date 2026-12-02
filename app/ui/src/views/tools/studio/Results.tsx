@@ -9,6 +9,7 @@ import { nodeTitle } from "./pins";
 import type { Problem, TestRunState } from "./studioApi";
 import { botFix, botFixLabel, isBotsNote, quietNode } from "./botNotes";
 import { cancelTestRun } from "./studioApi";
+import { tr } from "../../../i18n";
 
 /** "Full check: ..." for the status line and the toolbar icon's hover text. */
 /** A sentence's end: none after an ellipsis ("compiling…", not "compiling….") */
@@ -51,8 +52,8 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
   if (!run)
     return (
       <div className="st-test-empty">
-        <p className="st-muted">Test run plays the mode on a hidden server with bots for about a minute and a half (a stretch without the mode first, then the mode, a round restart and a map change) and says what happened. Your game isn't touched.</p>
-        {onStart && <button type="button" className="btn" data-testid="studio-test-start" onClick={onStart}>Start a test run</button>}
+        <p className="st-muted">{tr("studio:results.testRunPlaysTheMode")}</p>
+        {onStart && <button type="button" className="btn" data-testid="studio-test-start" onClick={onStart}>{tr("studio:results.startATestRun")}</button>}
       </div>
     );
   const r = run.result;
@@ -75,10 +76,10 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
       {run.phase === "running" && steps}
       {run.phase === "running" && (
         <button type="button" className="btn small" onClick={() => void cancelTestRun()}>
-          Cancel
+          {tr("studio:results.cancel")}
         </button>
       )}
-      {run.phase === "stopped" && <p className="st-muted">Canceled. The hidden server was stopped.</p>}
+      {run.phase === "stopped" && <p className="st-muted">{tr("studio:results.canceledTheHiddenServerWas")}</p>}
       {run.phase === "failed" && <p className="st-test-verdict fail">The test run couldn't finish: {run.error}</p>}
       {run.phase === "done" && r && (
         <>
@@ -100,7 +101,7 @@ function TestRunTab({ focus, titleOf, onStart }: { focus: (id: string) => void; 
                       {titleOf(p.node)}
                     </button>
                   ) : (
-                    <span className="st-muted">The mode</span>
+                    <span className="st-muted">{tr("studio:results.theMode")}</span>
                   )}{" "}
                   {p.message}
                 </li>
@@ -167,7 +168,7 @@ function BotsNoteActions({ node }: { node: string }) {
         </button>
       )}{" "}
       <button type="button" className="st-link" onClick={() => useStudio.getState().edit((g) => quietNode(g, node))}>
-        Don't warn for this one
+        {tr("studio:results.dontWarnForThisOne")}
       </button>
     </span>
   );
@@ -191,17 +192,17 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
   const quickErrors = problems.filter((p) => p.level === "error").length;
   const quick = problems.length === 0 ? "Quick check: no problems" : `Quick check: ${quickErrors ? `${quickErrors} error${quickErrors > 1 ? "s" : ""}` : ""}${quickErrors && problems.length > quickErrors ? ", " : ""}${problems.length > quickErrors ? `${problems.length - quickErrors} warning${problems.length - quickErrors > 1 ? "s" : ""}` : ""}`;
   return (
-    <section className={`st-results${open ? "" : " closed"}`} aria-label="Results">
+    <section className={`st-results${open ? "" : " closed"}`} aria-label={tr("studio:results.results")}>
       <div className="st-results-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "problems"} className={tab === "problems" ? "on" : ""} onClick={() => (setTab("problems"), setOpen(true))}>
           Problems{" "}
           <span className={`st-count${errors ? " bad" : items.length ? " warn" : ""}`}>{items.length}</span>
         </button>
         <button type="button" role="tab" aria-selected={tab === "output"} className={tab === "output" ? "on" : ""} onClick={() => (setTab("output"), setOpen(true))}>
-          Compiler output
+          {tr("studio:results.compilerOutput")}
         </button>
         <button type="button" role="tab" aria-selected={tab === "testrun"} className={tab === "testrun" ? "on" : ""} onClick={() => (setTab("testrun"), setOpen(true))}>
-          Test run
+          {tr("studio:results.testRun")}
         </button>
         <span className="st-grow" />
         <button type="button" className="st-link" onClick={() => setOpen(!open)}>
@@ -227,7 +228,7 @@ export function Results({ focus, onTestRun }: { focus: (id: string) => void; onT
                   })()}
                 </button>
               ) : (
-                <span className="st-muted">The mode</span>
+                <span className="st-muted">{tr("studio:results.theMode")}</span>
               )}{" "}
               {p.message}
               {from === "quick" && p.node && isBotsNote(p.message) && <BotsNoteActions node={p.node} />}

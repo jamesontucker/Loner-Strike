@@ -9,6 +9,7 @@ import { loadBookmarks, saveBookmarks, type Bookmark } from "./tidyOps";
 import { usePanels } from "./panels";
 import { useAskText, useToast } from "../../../ui";
 import { refreshReport, refreshSummary } from "./refreshOps";
+import { tr } from "../../../i18n";
 
 const MOD = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "⌘" : "Ctrl+";
 
@@ -38,7 +39,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const set = async (i: number) => {
     const vp = rf.getViewport();
     setOpen(false);
-    const name = await askText(`Name bookmark ${i + 1}`, { label: "Name", placeholder: `Bookmark ${i + 1}`, max: 30 }, { ok: "Keep this view" });
+    const name = await askText(`Name bookmark ${i + 1}`, { get label() { return tr("studio:bookmarksMenu.name"); }, placeholder: `Bookmark ${i + 1}`, max: 30 }, { ok: "Keep this view" });
     if (name === null) return;
     const next = [...list];
     next[i] = { tab: useStudio.getState().tab, x: vp.x, y: vp.y, zoom: vp.zoom, name: name.trim().slice(0, 30) || `Bookmark ${i + 1}` };
@@ -61,27 +62,27 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   return (
     <div className="st-help-menu" ref={box}>
       <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={`Tidy up, the minimap, and bookmarks (${MOD}Shift+1-9 keeps a view, ${MOD}1-9 jumps back)`} data-testid="studio-view-menu">
-        View ▾
+        {tr("studio:bookmarksMenu.view2")}
       </button>
       {open && (
-        <div className="st-help-menu-list st-bookmarks" role="menu" aria-label="View">
+        <div className="st-help-menu-list st-bookmarks" role="menu" aria-label={tr("studio:bookmarksMenu.view")}>
           <button type="button" role="menuitem" onClick={() => (setOpen(false), onTidy())}>
-            Tidy up <span className="st-muted">nodes left to right</span>
+            {tr("studio:bookmarksMenu.tidyUp")} <span className="st-muted">{tr("studio:bookmarksMenu.nodesLeftToRight")}</span>
           </button>
           <button type="button" role="menuitem" onClick={() => (setOpen(false), graph && toast(refreshSummary(refreshReport(graph)), refreshReport(graph).length > 0))}>
-            Refresh nodes <span className="st-muted">what an update changed</span>
+            {tr("studio:bookmarksMenu.refreshNodes")} <span className="st-muted">{tr("studio:bookmarksMenu.whatAnUpdateChanged")}</span>
           </button>
           <button type="button" role="menuitemcheckbox" aria-checked={minimap} onClick={() => usePanels.getState().set({ minimap: !minimap })}>
             {minimap ? "✓ " : ""}Show the minimap
           </button>
-          <div className="st-menu-head">Bookmarks</div>
+          <div className="st-menu-head">{tr("studio:bookmarksMenu.bookmarks")}</div>
           {list.map((b, i) =>
             b ? (
               <div key={i} className="st-bookmark-row">
                 <button type="button" role="menuitem" onClick={() => go(b)}>
                   {b.name} <span className="st-muted">· {tabName(b.tab)}</span> <kbd>{MOD}{i + 1}</kbd>
                 </button>
-                <button type="button" className="st-bookmark-x" aria-label={`Clear bookmark ${i + 1}`} title="Clear it" onClick={() => clear(i)}>
+                <button type="button" className="st-bookmark-x" aria-label={`Clear bookmark ${i + 1}`} title={tr("studio:bookmarksMenu.clearIt")} onClick={() => clear(i)}>
                   ×
                 </button>
               </div>
@@ -89,10 +90,10 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
           )}
           {free >= 0 ? (
             <button type="button" role="menuitem" onClick={() => void set(free)}>
-              Keep this view as a bookmark… <kbd>{MOD}Shift+{free + 1}</kbd>
+              {tr("studio:bookmarksMenu.keepThisViewAsA")} <kbd>{MOD}Shift+{free + 1}</kbd>
             </button>
           ) : (
-            <p className="st-muted st-menu-note">All nine are kept: clear one first.</p>
+            <p className="st-muted st-menu-note">{tr("studio:bookmarksMenu.allNineAreKeptClear")}</p>
           )}
         </div>
       )}

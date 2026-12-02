@@ -1,3 +1,4 @@
+import { tr } from "../../../i18n";
 // A Color value (graph version 4): a swatch with the browser's color picker, team presets, and how
 // opaque it is (alpha). Stored as "#rrggbbaa" (graph.rs color_hex).
 
@@ -23,7 +24,7 @@ export function ColorField({ value, onChange, label = "Color" }: { value: unknow
     <div className="st-color-field">
       <input type="color" aria-label={label} value={rgb} onChange={(e) => onChange(colorValue(e.target.value, a))} />
       <label className="st-color-alpha">
-        Alpha
+        {tr("studio:colorField.alpha")}
         <input type="range" min={0} max={255} value={a} aria-label={`${label}: alpha`} onChange={(e) => onChange(colorValue(rgb, Number(e.target.value)))} />
       </label>
       <div className="st-color-presets" role="group" aria-label={`${label}: presets`}>

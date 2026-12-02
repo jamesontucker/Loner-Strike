@@ -9,6 +9,7 @@ import { create } from "zustand";
 import { useP5 } from "./p5store";
 import { keyHint } from "./Shortcuts";
 import { useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const KEY = "ls.editor.tour";
 
@@ -80,19 +81,19 @@ export function FirstMapTour() {
 
 function Offer() {
   return (
-    <aside className="banner p5-tour" role="dialog" aria-label="First map tour" aria-modal="false">
+    <aside className="banner p5-tour" role="dialog" aria-label={tr("editor:tour.firstMapTour")} aria-modal="false">
       <span>
-        <strong>New to making maps?</strong> A short tour: draw a room, hollow it, add a light and spawns, then play it. Each step ticks off as you do it.
+        <strong>{tr("editor:tour.newToMakingMaps")}</strong> {tr("editor:tour.aShortTourDrawA")}
       </span>
       <div className="p5-tour-actions">
         <button type="button" className="btn small primary" onClick={() => (write({ offered: true, never: false }), startTour())}>
-          Start the tour
+          {tr("editor:tour.startTheTour")}
         </button>
         <button type="button" className="btn small" onClick={() => finish()}>
-          Not now
+          {tr("editor:tour.notNow")}
         </button>
         <button type="button" className="btn small" onClick={() => finish(true)}>
-          Don't show again
+          {tr("editor:tour.dontShowAgain")}
         </button>
       </div>
       <span className="small-note muted">Help &gt; First map tour, any time.</span>
@@ -130,8 +131,8 @@ function Steps() {
   const all = n === steps.length;
   const next = steps.find((s) => !s.done);
   return (
-    <aside className="banner p5-tour p5-tour-on" role="complementary" aria-label="First map tour">
-      <strong>First map tour</strong>
+    <aside className="banner p5-tour p5-tour-on" role="complementary" aria-label={tr("editor:tour.firstMapTour")}>
+      <strong>{tr("editor:tour.firstMapTour")}</strong>
       <span className="muted">
         {n} of {steps.length}
       </span>
@@ -150,7 +151,7 @@ function Steps() {
         <button type="button" className="btn small icon" aria-label={t.folded ? "Show the next step" : "Hide the next step"} title={t.folded ? "Show what to do next" : "Just the ticks"} onClick={() => t.set({ folded: !t.folded })}>
           {t.folded ? "▸" : "◂"}
         </button>
-        <button type="button" className="btn small icon" aria-label="Close the tour" title="Close (Help > First map tour brings it back)" onClick={() => finish()}>
+        <button type="button" className="btn small icon" aria-label={tr("editor:tour.closeTheTour")} title="Close (Help > First map tour brings it back)" onClick={() => finish()}>
           ×
         </button>
       </span>

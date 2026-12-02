@@ -9,6 +9,7 @@ import { useStudio } from "./store";
 import { parseGraph, type Graph } from "./schema";
 import * as api from "./studioApi";
 import { compareGraphs, useMarks } from "./versionOps";
+import { tr } from "../../../i18n";
 
 export type Version = { n: number; at: number; nodes: number; added: number; removed: number; changed: number };
 const when = (ms: number) => {
@@ -68,16 +69,16 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
     useStudio.getState().edit(() => ({ ...old, mode: { ...old.mode, id: graph.mode.id, uid: graph.mode.uid } }));
     useMarks.getState().set({});
     setPick(null);
-    toast("Restored. Undo brings back what was there; Save keeps it.");
+    toast(tr("studio:versionHistory.restoredUndoBringsBackWhat"));
     void load();
   };
   const marks = pick ? Object.values(compareGraphs(graph, pick.graph).marks) : [];
   return (
-    <aside className="st-help st-versions" role="complementary" aria-label="Version history" data-testid="studio-versions">
+    <aside className="st-help st-versions" role="complementary" aria-label={tr("studio:versionHistory.versionHistory")} data-testid="studio-versions">
       <div className="st-help-head">
-        <strong>Version history</strong>
+        <strong>{tr("studio:versionHistory.versionHistory")}</strong>
         <span className="st-grow" />
-        <button type="button" className="btn small" onClick={onClose} aria-label="Close version history" title="Close">
+        <button type="button" className="btn small" onClick={onClose} aria-label={tr("studio:versionHistory.closeVersionHistory")} title={tr("studio:versionHistory.close")}>
           ✕
         </button>
       </div>
@@ -91,12 +92,12 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
         <p className="st-help-pad st-bad-text">{error}</p>
       ) : !list ? (
         <p className="st-help-pad st-muted" role="status">
-          <span className="spinner" /> Reading the versions…
+          <span className="spinner" /> {tr("studio:versionHistory.readingTheVersions")}
         </p>
       ) : list.length === 0 ? (
-        <p className="st-help-pad st-muted">No saves yet: each Save adds one.</p>
+        <p className="st-help-pad st-muted">{tr("studio:versionHistory.noSavesYetEachSave")}</p>
       ) : (
-        <div className="st-help-list" role="listbox" aria-label="Versions">
+        <div className="st-help-list" role="listbox" aria-label={tr("studio:versionHistory.versions")}>
           {list.map((v, i) => (
             <button key={v.n} type="button" role="option" aria-selected={pick?.n === v.n} className={`st-palette-item${pick?.n === v.n ? " cur" : ""}`} onClick={() => void show(v)}>
               <span className="st-palette-title">
@@ -113,15 +114,15 @@ export function VersionHistory({ onClose, toast }: { onClose: () => void; toast:
       {pick && (
         <div className="st-help-pad st-versions-pick">
           <p>
-            Since then: <span className="st-mark added">{marks.filter((m) => m === "added").length} added</span> · <span className="st-mark changed">{marks.filter((m) => m === "changed").length} changed</span> · {pick.gone.length} removed
+            {tr("studio:versionHistory.sinceThen")} <span className="st-mark added">{marks.filter((m) => m === "added").length} added</span> · <span className="st-mark changed">{marks.filter((m) => m === "changed").length} changed</span> · {pick.gone.length} removed
             {pick.gone.length > 0 && <span className="st-muted"> ({pick.gone.slice(0, 6).map((g) => g.title).join(", ")}{pick.gone.length > 6 ? "…" : ""})</span>}
           </p>
           <div className="row">
             <button type="button" className="btn small" onClick={() => (useMarks.getState().set({}), setPick(null))}>
-              Stop comparing
+              {tr("studio:versionHistory.stopComparing")}
             </button>
             <button type="button" className="btn small primary" disabled={!!busy} onClick={() => void restore()} data-testid="studio-version-restore">
-              Restore this version
+              {tr("studio:versionHistory.restoreThisVersion")}
             </button>
           </div>
         </div>
