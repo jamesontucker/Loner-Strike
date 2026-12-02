@@ -159,15 +159,82 @@ after; the rest the guards won on time.)
   opened, with no vent in sight, and turned into runs. jb_temple's fake walls are 3000+ units from the
   cells: 1 of 4 forced secret plans got there, the rest were marked "moved off" on the way.
 
+## Round 3 (branch jailbreak3, 2026-12-01/02): rounds like real Jailbreak servers
+No brain change (the ls24 brain, ~/sim/jbdl/cs-j2c.so on the bench). All in gm_jail.sma; every piece
+has a cvar to turn it off (jailbreak.cfg lists them).
+
+- **Warden games that put prisoners out** (`gm_jb_games`): Simon Says (a call every 2-5 s, 3 s to do
+  it; with "Simon says" everyone must, without it nobody may; crouch / stand up / jump; nobody out
+  after 5-7 calls: "the last one to jump is out"), red light green light (walk to the ring on green;
+  moving faster than 70 u/s 0.9 s after "red" is out; in the ring is safe; the last in, or the
+  furthest off at 75 s, is out), last to react ("get ready", 3.5-7 s, then crouch or jump: the slowest
+  is out), hide and seek (guards frozen with a black screen 25 s, then seek 45 s: a guard looking
+  your way within 800 units with nothing between finds you), plus race and boxing. Losers are KOS;
+  the guards shoot them. A game never puts out the last prisoner doing as told (he's the round's
+  last request), stops at a third of the players out (Simon, hide), and stops when the last request
+  starts or the round ends. Calls are big on the HUD and in chat; the presses are read from every
+  player's commands (FM_CmdStart: when crouch, stand and jump were pressed), bots' too.
+- **Bots play the games:** a reaction of 0.35-1.0 s (+0.2 cool head, -0.1 hothead, 1 in 12 slow by
+  0.6-1.4 s); a Simon call missed 2.5% (hothead 5%); a plain call done anyway 6% (hothead 11%, cool
+  head 3%, show-off +2%, toxic lobby +2%); stopping on red 0.25-0.7 s, a slip (0.9-1.5 s) 7% (hothead
+  12%, cool head 4%); hiding: a random walkable spot away from the guards and the other hiders, a nook
+  or a fake wall's far side scored up, a hothead picks less carefully. In Simon and react a playing
+  bot's crouch and jump are the game's only (the brain's own are held back), so its mistakes are the
+  ones above. A loser takes it (stands; cool head 60%, hothead 20%), runs (a gun close by 1 in 3) or
+  fights.
+- **The bot warden** leads them out (follow), then a game, a stay or go-to, a game...; picks by map
+  fit (Simon 24, react 16, race 16 with spots, red light 16 with a spot 600-1600 off on the same
+  floor, boxing 8-12 with 3+, hide and seek 6 + spots/3 + 3 per fake wall on a mesh with 8+ spots;
+  a show-off likes Simon, a hothead boxing), never the last game again if there's another, none
+  played the previous `gm_jb_game_streak` (3) rounds. It stands in front of the prisoners for Simon
+  and react, at the finish for red light.
+- **Last requests** (`gm_jb_lr_types`): shot for shot (one round handed over each shot, 12 s a turn),
+  gun toss (a deagle with a dud round; drop it - a bot faces the most open of 8 ways and aims near
+  45 degrees up, a cool head closer to it; the furthest landing from where it was thrown gets a loaded
+  deagle, 25 s to use it), no-scope (scout, right click and zoom blocked), dodgeball (HE only, no
+  knife, 50 HP, refilled; a bot throws every 2.5-4 s within 1100), Russian roulette (one live chamber of six,
+  turns alternate, a pull at the other; a person who doesn't pull in 10 s has it pulled), race (to a
+  ring about as far from both, 3 s frozen countdown, first within 130 wins), with knife, deagle,
+  scout and shotgun. In a duel only its own weapon hurts. A bot prisoner picks by temper (hothead:
+  knife, dodgeball, roulette; cool head: shot for shot, no-scope, toss; show-off +6 for no-scope,
+  toss, race). A warden in a duel no longer runs warden errands (before, its ignore list left the
+  duel prisoner alone).
+- **Guards escort** (`gm_jb_escort`): one guard in three keeps a watch post (cell doors, the first
+  narrow way to the yard - never the armory; with 2 guards none), the rest stand on the warden's
+  side of the obeying prisoners, the k-th either side of him in turn, 35 degrees apart, 300-600 units
+  off (spread + 250), looking at them (prio 92). Before the cells open: by the cell doors. Who's posted
+  turns over every 110 s. Round 2's safety stays: step back from a prisoner walking up; an armed
+  KOS prisoner first.
+- **Wider KOS, with a warning** (`gm_jb_warn`, `gm_jb_restricted`): disobeying (left the cells,
+  moved off, didn't follow, didn't go) gets a chat + HUD warning first (once an order; the stay spot
+  moves to where they are, a bot is sent again), KOS if it goes on 6 s more. Restricted areas read
+  from the map: the armory (guns laid out or handed out in bunches of 500: near a CT spawn or 3+
+  together; radius members + 120, 150-400) and the control room (the cell button's press spot when
+  the button is 500+ from every T spawn and 350+ from the cell doors; radius 200); never over the
+  cells; the orders' spots inside one are dropped. In one: a warning and 5 s (a bot steps out), a
+  second time 1.5 s. Breaking any breakable but the cells is KOS at once.
+- **Auto-freedays** (`gm_jb_auto_fd`): the warden dies after the cells open: a guard has
+  `gm_jb_takeover` (10) s to take over (a guard bot steps up 40%, show-off +20, cool head -10), else
+  a freeday; no orders `gm_jb_order_deadline` (60) s after the cells open: a freeday.
+- **Special days** (`gm_jb_special`, at most `gm_jb_special_max` 2 a map; a bot warden picks one
+  `gm_jb_special_chance` 10% of days from day 2, before the cells open; a person from the menu):
+  warday (cells open, the guards get 10 s, then every prisoner gets a pistol and is KOS) and hide and
+  seek day (60 s to hide, then the guards hunt till the round ends; found is KOS; the last one gets a
+  last request).
+- **Text for the dictionaries:** every new player-facing sentence is in one table (`TX[]`, English,
+  with `TX_KEY[]` the key it gets) at the top of gm_jail.sma, for the i18n branch's %L move. The
+  menus' order names reuse ORDER_NAME / DUEL_NAME as before.
+- Tests: `gm_jb_test_game <order>` (6 race .. 11 hide), `gm_jb_test_lr <duel+1>`,
+  `gm_jb_test_special 1|2`, `jb_lastone`, `jb_killwarden` (server commands).
+
+ROUND3_NUMBERS
+
 ## Weak / open
 - Vents and secret ways are rare in normal play (see Round 2); most maps have no fake wall the nav
   walks through (jail_xgames, jail_healbrake, jail_rehab, jb_snow: none found), jb_temple's are far
   from the cells (a hide plan there is usually marked "moved off" on the way), and a vent only matters to the prisoner whose cell has one. A vent high in a wall
   (jb_oasis' are 32 units up) gets no nav link when broken (the brain links only floor-level ones
   and floor grates).
-- Guards don't escort in formation; the watcher stands off the prisoners, the rest hold posts.
-  Posts come from the map's guns and the first narrow way out of the cells - a map whose armory is
-  in the guards' own room puts a guard there for nothing much.
 - jb_temple: 1 of 4 opens after was the 40 s fallback (the warden didn't get to the lower button
   in time once); jb_oasis the same once.
 - Rounds are long (6 min, guards win on time) with few kills - normal for Jailbreak; the health

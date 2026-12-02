@@ -1258,6 +1258,8 @@ public ev_new_round()
 	// team balance does)
 	if (get_pcvar_num(g_pOn))
 		task_balance()
+	// (a game cut by the round's end)
+	end_game(false)
 	g_Live = false
 	g_Warden = 0
 	g_CellsOpen = false
@@ -1284,6 +1286,7 @@ public ev_new_round()
 	restore_ff()
 	remove_task(TASK_WARDEN)
 	remove_task(TASK_DOORS)
+	remove_task(TASK_DOORS + 1)
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
 		g_Rebel[id] = false
@@ -2237,7 +2240,8 @@ start_duel(p, g, kind)
 				cs_set_user_bpammo(id, DUEL_CSW[kind], 200)
 		}
 		g_Giving[id] = false
-		set_user_health(id, 100)
+		// (dodgeball: a good hit is enough)
+		set_user_health(id, kind == D_HE ? 50 : 100)
 		cs_set_user_armor(id, 0, CS_ARMOR_NONE)
 		set_frozen(id, false)
 		if (is_user_bot(id))
@@ -2539,7 +2543,7 @@ he_tick(Float:now)
 			continue
 		}
 		engclient_cmd(id, "weapon_hegrenade")
-		t[2] += d * 0.15
+		t[2] += d * 0.08
 		lsbot_look_at(id, t, 1.5)
 		lsbot_force_fire(id, 0.6)
 		jlog("he_throw %d dist %.0f weapon %d", id, d, get_user_weapon(id))
@@ -3463,27 +3467,38 @@ start_special(kind)
 		big_call(255, 40, 40, "WARDAY")
 		g_Order = O_NONE
 		g_OrderSerial++
-		static const PISTOL[][] = { "weapon_glock18", "weapon_usp", "weapon_p228", "weapon_fiveseven" }
-		static const PISTOL_CSW[] = { CSW_GLOCK18, CSW_USP, CSW_P228, CSW_FIVESEVEN }
-		for (new id = 1; id <= g_MaxPlayers; id++)
-		{
-			if (!is_user_alive(id) || get_user_team(id) != T_TEAM)
-				continue
-			new k = random(sizeof PISTOL)
-			g_Giving[id] = true
-			give_item(id, PISTOL[k])
-			cs_set_user_bpammo(id, PISTOL_CSW[k], 60)
-			g_Giving[id] = false
-			if (is_user_bot(id))
-				lsbot_block_pickup(id, 0.0)
-			make_rebel(id, TX[TX_WHY_WARDAY], true, true)
-		}
+		// (the guards get a few seconds to take their places before the prisoners are armed)
+		set_task(10.0, "task_warday_arm", TASK_DOORS + 1)
 	}
 	else
 	{
 		g_HideSpecial = true
 		set_order(O_HIDE, g_Warden, Float:{0.0, 0.0, 0.0})
 	}
+}
+
+public task_warday_arm()
+{
+	if (!g_Live || g_Special != SD_WAR)
+		return
+	static const PISTOL[][] = { "weapon_glock18", "weapon_usp", "weapon_p228", "weapon_fiveseven" }
+	static const PISTOL_CSW[] = { CSW_GLOCK18, CSW_USP, CSW_P228, CSW_FIVESEVEN }
+	for (new id = 1; id <= g_MaxPlayers; id++)
+	{
+		if (!is_user_alive(id) || get_user_team(id) != T_TEAM)
+			continue
+		new k = random(sizeof PISTOL)
+		g_Giving[id] = true
+		give_item(id, PISTOL[k])
+		cs_set_user_bpammo(id, PISTOL_CSW[k], 60)
+		g_Giving[id] = false
+		// (no plan of its own today: it fights)
+		g_Plan[id] = P_NONE
+		if (is_user_bot(id))
+			lsbot_block_pickup(id, 0.0)
+		make_rebel(id, TX[TX_WHY_WARDAY], true, true)
+	}
+	jlog("warday_armed")
 }
 
 // (every tick) No warden took over in time, or no orders since the cells opened: a freeday
