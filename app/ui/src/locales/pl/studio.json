@@ -82,9 +82,9 @@
     "bookmarkSet": "Ustawiono zakładkę {{number}} ({{mod}}{{number}} tu wraca).",
     "noBookmark": "Nie ma jeszcze zakładki {{number}}: {{mod}}Shift+{{number}} zapamiętuje widok.",
     "start": {
-      "roundStarted": "Round Started",
-      "playerKilled": "Player Killed",
-      "playerSpawned": "Player Spawned"
+      "roundStarted": "Runda rozpoczęta",
+      "playerKilled": "Gracz zabity",
+      "playerSpawned": "Gracz zespawnowany"
     },
     "thatCantGo": "Tego nie da się wstawić na płótno.",
     "selectWhatFeeds": "Zaznacz to, co go zasila",
@@ -159,8 +159,8 @@
         "heading": "Usunąć zmienną „{{name}}”?",
         "replaceWhich": "Zastąp zmienną",
         "noOther": "Żadna inna zmienna nie pasuje (ten sam typ i zasięg).",
-        "switch": "Jej node'y Get, Set i Add przejdą na tę, którą wybierzesz, razem z kablami.",
-        "goToo": "Jej node'y Get, Set i Add też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
+        "switch": "Jej node'y „Odczytaj zmienną”, „Ustaw zmienną” i „Dodaj do zmiennej” przejdą na tę, którą wybierzesz, razem z kablami.",
+        "goToo": "Jej node'y „Odczytaj zmienną”, „Ustaw zmienną” i „Dodaj do zmiennej” też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
       },
       "fn": {
         "title": "Usuń Funkcję",
@@ -175,8 +175,8 @@
         "heading": "Usunąć Custom Event „{{name}}”?",
         "replaceWhich": "Zastąp Custom Eventem",
         "noOther": "Żaden inny Custom Event nie pasuje (ten sam typ i zasięg, te same piny).",
-        "switch": "Jego node'y Call, timery i node'y Custom Event przejdą na ten, który wybierzesz, razem z kablami.",
-        "goToo": "Jego node'y Call, timery i node'y Custom Event też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
+        "switch": "Jego node'y „Wywołaj Custom Event”, timery i node'y „Custom Event” przejdą na ten, który wybierzesz, razem z kablami.",
+        "goToo": "Jego node'y „Wywołaj Custom Event”, timery i node'y „Custom Event” też znikną. Przepływ zostanie połączony wokół nich; wejścia, które zasilały, pokażą problem do naprawienia."
       }
     },
     "whatHappens": "Co się z nimi stanie",
@@ -273,7 +273,7 @@
     "removeTheKey": "Usuń klucz {{name}}",
     "removeTheMapMarkerNodes": "Usunąć znacznik mapy „{{label}}”? Node'y, które go używają, pokażą problem, dopóki ich nie zmienisz.",
     "mapsUseThemselvesPickAnother": "Mapy same używają „{{name}}”: wybierz inną nazwę.",
-    "addACustomEventNode": "Dodaj dla niego node Custom Event na dowolnym grafie zdarzeń (to, co się uruchamia), a Call {{name}} albo Set Timer by {{name}} tam, gdzie ma się uruchomić. Znajdziesz je w wyszukiwarce node'ów.",
+    "addACustomEventNode": "Dodaj dla niego node „Custom Event” na dowolnym grafie zdarzeń (to, co się uruchamia), a „Wywołaj {{name}}” albo „Ustaw timer przez {{name}}” tam, gdzie ma się uruchomić. Znajdziesz je w wyszukiwarce node'ów.",
     "startsWithEveryFieldEmpty": "Na starcie wszystkie pola puste",
     "startsAsNothing": "Na starcie nic",
     "newDataTable": "Nowa tabela danych…",
@@ -336,19 +336,19 @@
       "output": "Dodaj wyjście",
       "field": "Dodaj pole"
     },
-    "usedByGetSet_one": "Używana przez {{count}} node. Przeciągnij ją z lewej na płótno, żeby dostać Get albo Set.",
-    "usedByGetSet_few": "Używana przez {{count}} node'y. Przeciągnij ją z lewej na płótno, żeby dostać Get albo Set.",
-    "usedByGetSet_many": "Używana przez {{count}} node'ów. Przeciągnij ją z lewej na płótno, żeby dostać Get albo Set.",
-    "usedByGetSet_other": "Używana przez {{count}} node'a. Przeciągnij ją z lewej na płótno, żeby dostać Get albo Set.",
+    "usedByGetSet_one": "Używana przez {{count}} node. Przeciągnij ją z lewej na płótno, żeby dostać „Odczytaj zmienną” albo „Ustaw zmienną”.",
+    "usedByGetSet_few": "Używana przez {{count}} node'y. Przeciągnij ją z lewej na płótno, żeby dostać „Odczytaj zmienną” albo „Ustaw zmienną”.",
+    "usedByGetSet_many": "Używana przez {{count}} node'ów. Przeciągnij ją z lewej na płótno, żeby dostać „Odczytaj zmienną” albo „Ustaw zmienną”.",
+    "usedByGetSet_other": "Używana przez {{count}} node'a. Przeciągnij ją z lewej na płótno, żeby dostać „Odczytaj zmienną” albo „Ustaw zmienną”.",
     "libraryNewer": "Twoja biblioteka ma nowszą wersję „{{name}}” (wersja {{version}}; ta kopia to wersja {{current}}).",
-    "markerHelp_one": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelp_few": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'y; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelp_many": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'ów; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelp_other": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'a; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelpPath_one": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelpPath_few": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'y; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelpPath_many": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'ów; przeciągnij go na płótno, żeby dostać Find Marker.",
-    "markerHelpPath_other": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'a; przeciągnij go na płótno, żeby dostać Find Marker.",
+    "markerHelp_one": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelp_few": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'y; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelp_many": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'ów; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelp_other": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”. Używany przez {{count}} node'a; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelpPath_one": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelpPath_few": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'y; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelpPath_many": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'ów; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
+    "markerHelpPath_other": "Na mapie: <code>ls_marker</code> z <code>kind</code> „{{id}}”, po jednym na miejsce, z kolejnością 1, 2, 3…. Używany przez {{count}} node'a; przeciągnij go na płótno, żeby dostać „Znajdź znacznik”.",
     "seconds": "{{seconds}} s",
     "looping": "w pętli",
     "autoplays": "gra na starcie każdej rundy",
@@ -386,7 +386,7 @@
     "everySettingIsAlready": "Wszystkie ustawienia już są na liście.",
     "arraysMapsAndStructs": "Tablice, mapy i struktury są trzymane dla całego trybu",
     "noLonger": " (już jej nie ma)",
-    "pureNoFlowPins": "Pure: bez pinów przepływu tam, gdzie się ją wywołuje; liczona tam, gdzie używa się jej wyjść (bez Delay)",
+    "pureNoFlowPins": "Pure: bez pinów przepływu tam, gdzie się ją wywołuje; liczona tam, gdzie używa się jej wyjść (bez node'ów „Opóźnienie”)",
     "calledFromPlaces_one": "Wywoływana z {{count}} miejsca.",
     "calledFromPlaces_few": "Wywoływana z {{count}} miejsc.",
     "calledFromPlaces_many": "Wywoływana z {{count}} miejsc.",
@@ -396,7 +396,7 @@
     "usedByNodes_many": "Używany przez {{count}} node'ów.",
     "usedByNodes_other": "Używany przez {{count}} node'a.",
     "startsAt00": "Na starcie 0 0 0",
-    "drag": "Przeciągnij ją z lewej na płótno, żeby dostać Make; Break, Set Field i jej tablice są w wyszukiwarce node'ów.",
+    "drag": "Przeciągnij ją z lewej na płótno, żeby dostać „Utwórz strukturę”; „Rozbij strukturę”, „Ustaw pole” i jej tablice są w wyszukiwarce node'ów.",
     "makeANewOne": {
       "struct": "Utwórz nową i użyj jej tutaj (albo: + obok Struktur w panelu Mój tryb po lewej)",
       "enum": "Utwórz nowy i użyj go tutaj (albo: + obok Enumów w panelu Mój tryb po lewej)",
@@ -564,7 +564,7 @@
     "clickOrDrag": "{{description}} (kliknij albo przeciągnij)",
     "addAnEventGraph": "Dodaj graf zdarzeń (dla porządku: Rundy, Sklep, Boty...)",
     "comesWithTheApp": "{{description}} · wbudowane w aplikację (kliknij dwukrotnie albo przeciągnij)",
-    "findMarker": "Przeciągnij na płótno, żeby dostać Find Marker"
+    "findMarker": "Przeciągnij na płótno, żeby dostać „Znajdź znacznik”"
   },
   "nodeHelp": {
     "nodeHelp": "Pomoc do node'ów",
@@ -629,17 +629,17 @@
     "callFunction": "Wywołaj Funkcję tego trybu.",
     "callFunctionPure": "Wywołaj Funkcję tego trybu (pure).",
     "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "callEvent": "Wywołaj {{name}}",
     "runsNow": "Uruchamia {{name}} teraz.",
     "enumValue": "Wartość {{value}} z {{name}}.",
     "recentlyUsed": "Ostatnio używane",
     "theSelectedNodesBecome": "Zaznaczone node'y stają się osobną Funkcją, wywoływaną stąd.",
     "runsWhenIsCalled": "Uruchamia się, gdy wywołany zostanie {{name}} (albo gdy mapa go odpali).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "Ustaw timer przez {{name}}",
+    "switch": "Switch wg {{name}}",
     "goesToTheOutput": "Idzie do wyjścia odpowiadającego wartości {{name}}.",
     "runsNowWithThese": "Uruchamia {{name}} teraz z tymi wartościami.",
-    "selectedNodesBecome": "Zaznaczone node'y stają się Makrem (kilka przepływów na wejściu i wyjściu, Delay dozwolone).",
+    "selectedNodesBecome": "Zaznaczone node'y stają się Makrem (kilka przepływów na wejściu i wyjściu, „Opóźnienie” dozwolone).",
     "outOfFavorites": "Usuń z Ulubionych",
     "titleToFavorites": "Dodaj {{title}} do Ulubionych",
     "category": {
@@ -954,7 +954,7 @@
     "import": "Importuj",
     "column": "+ Kolumna",
     "row2": "+ Wiersz",
-    "rowsCountFrom0Get": "Wiersze liczy się od 0 (Row w Get Cell). Get Row znajduje wiersz po kluczu.",
+    "rowsCountFrom0Get": "Wiersze liczy się od 0 (Wiersz w „Odczytaj komórkę”). „Odczytaj wiersz” znajduje wiersz po kluczu.",
     "deleteTable": "Usuń tabelę",
     "done": "Gotowe",
     "copiedAsCsv": "Skopiowano jako CSV.",
@@ -1052,8 +1052,8 @@
     "playtest": "Playtest",
     "saveAndInstall": "Zapis i instalacja",
     "help": "Pomoc",
-    "eachBoxIsANode": "Każda ramka to node, a kable niosą między nimi przepływ (białe) i wartości (kolor według typu). Kwadratowe piny trzymają pliki, litera na pinie mówi, co to za rzecz (C to stwór), a kabel Entity upuszczony na pin Creature proponuje rzutowanie (As Creature). Przeciągaj, żeby przesuwać, kółkiem przybliżaj, przeciągaj puste miejsce, żeby przewijać. Kolorowe ramki to notatki, które objaśniają każdą część.",
-    "rightClickEmptySpacePress": "Kliknij prawym puste miejsce, wciśnij Spację albo wyciągnij kabel z pinu i puść: otworzy się lista node'ów, którą możesz przeszukać. Upuszczony kabel pokazuje tylko pasujące node'y. Skróty: przytrzymaj B (Branch), S (Sequence), D (Delay) albo F (For Each Player) i kliknij puste miejsce.",
+    "eachBoxIsANode": "Każda ramka to node, a kable niosą między nimi przepływ (białe) i wartości (kolor według typu). Kwadratowe piny trzymają pliki, litera na pinie mówi, co to za rzecz (C to stwór), a kabel Encji upuszczony na pin Stwora proponuje rzutowanie („Jako stwór”). Przeciągaj, żeby przesuwać, kółkiem przybliżaj, przeciągaj puste miejsce, żeby przewijać. Kolorowe ramki to notatki, które objaśniają każdą część.",
+    "rightClickEmptySpacePress": "Kliknij prawym puste miejsce, wciśnij Spację albo wyciągnij kabel z pinu i puść: otworzy się lista node'ów, którą możesz przeszukać. Upuszczony kabel pokazuje tylko pasujące node'y. Skróty: przytrzymaj B („Rozgałęzienie”), S („Sekwencja”), D („Opóźnienie”) albo F („Dla każdego gracza”) i kliknij puste miejsce.",
     "pickANodeToSee": "Zaznacz node, żeby tutaj zobaczyć i zmienić jego ustawienia. Gdy nic nie jest zaznaczone, są tu nazwa trybu, opis i ustawienia gry.",
     "saveKeepsTheGraphInstall": "Zapisz zachowuje graf. Zainstaluj kompiluje go i dodaje do trybów gry, więc jest na stronie Graj i w menu w grze.",
     "nodeHelpExplainsEveryNode": "Pomoc do node'ów objaśnia każdy node, z przykładem, który możesz wstawić (albo wciśnij F1 na zaznaczonym nodzie). Ten samouczek też tam jest. Miłej zabawy przy robieniu trybów!",
@@ -1061,7 +1061,7 @@
     "inHelpMenu": "Jest zawsze w menu ?.",
     "aOneMinuteTour": "Minutowy samouczek na przykładowym trybie: płótno, dodawanie node'ów, kontrole, Playtest i instalacja.",
     "thisIsInfectionOne": "To Infection, jeden z przykładowych trybów. Tryb składa się z node'ów: gdy coś się dzieje (zaczyna się runda, ginie gracz), sprawdzaj i rób różne rzeczy. Rozejrzyjmy się. To zajmie około minuty.",
-    "theModesOwnPieces": "Własne części trybu: jego zmienne (tutaj Infection Started), Funkcje (Infect: to, co robi zombie), grafy i snippety. Przeciągnij którąkolwiek na płótno: zmienna z wciśniętym Ctrl (⌘) daje Get, z Alt (⌥) Set. Kliknij dwukrotnie Funkcję, żeby otworzyć jej graf.",
+    "theModesOwnPieces": "Własne części trybu: jego zmienne (tutaj Infection Started), Funkcje (Infect: to, co robi zombie), grafy i snippety. Przeciągnij którąkolwiek na płótno: zmienna z wciśniętym Ctrl (⌘) daje „Odczytaj zmienną”, z Alt (⌥) „Ustaw zmienną”. Kliknij dwukrotnie Funkcję, żeby otworzyć jej graf.",
     "theQuickCheckRuns": "Szybka kontrola działa na bieżąco i wypisuje wszystko, co nie zadziała, np. node, którego nic nie uruchamia, albo brakujący kabel. Kliknij problem, żeby skoczyć do jego node'a.",
     "runsTheRealCompiler": "Uruchamia prawdziwy kompilator na trybie, bez instalowania i uruchamiania gry. Ikona obok robi się zielona, gdy wszystko gra.",
     "playsTheMode": "Gra w tryb na ukrytym serwerze z botami przez około dwie minuty i zgłasza, co się stało: błędy przypięte do node'ów, jak bardzo obciąża serwer i które node'y nigdy się nie uruchomiły. Twoja gra zostaje nietknięta.",
@@ -1201,7 +1201,7 @@
   "pins": {
     "array": "Tablica: {{type}}",
     "map": "Mapa: {{key}} → {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch wg {{name}}"
   },
   "curves": {
     "ease": {

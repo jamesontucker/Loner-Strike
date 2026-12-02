@@ -307,8 +307,8 @@ Collapse to Function/Macro Zwiń do Funkcji/Makra · casting rzutowanie · Conte
 Quick check / Full check Szybka kontrola / Pełna kontrola · Compile Kompiluj (Kompilacja) · Test run Test na botach
 (toolbar Test) · Playtest Playtest · Install Zainstaluj · breakpoint breakpoint · debugger debugger · component
 komponent · Make it mine Zrób własną kopię · Your modes Twoje tryby · Blank mode Pusty tryb · tour samouczek.
-Node titles in studio.json's own strings (Call {{name}}, Switch on …, Set Timer by …) stay as they are; the
-node catalog (studio/nodes.json) is translated: see „Studio node titles” below. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
+Node titles in studio.json's own strings use the Polish titles („Wywołaj {{name}}”, „Ustaw timer przez {{name}}”,
+„Switch wg {{name}}”, canvas.start.*); the node catalog (studio/nodes.json): see „Studio node titles” below. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
 Model, Sprite, Dźwięk, Decal, Kolor, NPC, Stwór, Pocisk, Strefa triggera, Znacznik celu, Komponent, Pętla dźwięku.
 
 ## Community, Creature Studio, Spray maker, Bot people (settled)
@@ -454,3 +454,13 @@ Selection „Wybór”, Default „Domyślnie”, Cases „Przypadki”, Holds �
 Nieprawidłowy”, Personality influence „Wpływ osobowości”, Looping „Zapętlony”, Timeline pins Odtwórz, Odtwórz od
 początku, Stop, Wstecz, Wstecz od końca, Ustaw nowy czas, Aktualizacja, Zakończony. Inputs that run a named pin:
 „Uruchamia: X.” Part-3 title used in part 2: Play Sound at Location „Odtwórz dźwięk w lokacji”.
+
+Part 3 (vec~break … asset~decal), settled: Break X „Rozbij X” (Make „Utwórz”), Break/Make Struct „Rozbij / Utwórz
+strukturę”; map collection nodes „Mapa: dodaj / usuń / znajdź / klucze…”; array Item „Element” (part 2's For Each pin
+says „Przedmiot”); Get Entity X „Pobierz X encji”, Get Entity Property „Odczytaj właściwość encji”; cooldown kept
+(„Uruchom cooldown”, „Czy gotowe”); trigger volume „strefa triggera” (shape Box „Pudło”), Begin / End Overlap „Wejście w
+strefę / Wyjście ze strefy”; On Tick „Co tick”; Player Command „Komenda gracza”; Reroute „Przekierowanie”; NPC orders
+„NPC: idź do / idź ścieżką / stój”; hostage „Zakładnik: idź za / stój”; Bots Avoid Area „Boty: omijaj obszar”; sound
+Volume / Pitch „Głośność / Wysokość tonu”; Casting „Jako NPC / pocisk / strefa triggera / znacznik celu / komponent”.
+Limits setting names (limits.ts, English in the app) stay English in quotes („Top Players places” w Limits). Radio
+lines translated, „Go go go!” kept; Half-Life soundtrack track names kept.
