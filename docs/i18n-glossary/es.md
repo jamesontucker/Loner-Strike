@@ -220,3 +220,58 @@ Match (5v5), Last Stand, Battle Royale (Dúos, Escuadrones), Scoutz & Knivez, Gr
 Zombie Plague, Deathrun, Base Builder. Translated: Diversión (Fun), Carreras (Racing),
 Arena de cuchillos (Knife arena), Solo AWP / Solo Deagle / Solo pistolas / Solo cuchillos,
 Sonidos de Quake (Quake sounds; the announcer lines stay English).
+
+## Servers, sharing and moderation
+
+| English | es | Notes |
+|---|---|---|
+| run (a server/program runs) | correr | "Running" badge = Corriendo; "keeps running" = sigue corriendo |
+| run (a server, as a host) | manejar | "People who can run it" = Gente que puede manejarlo |
+| Join (button) / joining | Entrar / Entrando a {{name}}… | |
+| Join password / console password (RCON) | contraseña para entrar / contraseña de consola | never mix them |
+| listed / unlisted | listado / no listado (sin listar) | "Listed on Steam" = Listado en Steam |
+| This network / Anyone with the address | Esta red / Cualquiera con la dirección | |
+| Overview / Who can join / Health (tabs) | Resumen / Quién puede entrar / Salud | |
+| Rotation & extras | Rotación y extras | |
+| Spectators & demos | Espectadores y demos | |
+| Website, downloads & Discord | Web, descargas y Discord | tab name |
+| Shared control | Control compartido | |
+| helper / owner | ayudante / dueño | |
+| invite | invitación | "Make an invite" = Crear una invitación |
+| take away access | quitar el acceso | |
+| player slots | slots de jugadores | |
+| start options | opciones de inicio | "Extra start options" = Opciones de inicio extra |
+| tick rate | tick rate | |
+| bot brain | cerebro de los bots | |
+| Valve's server files | los archivos del servidor de Valve | |
+| Wipe and rebuild / rebuild | Borrar y reconstruir / reconstruir | |
+| Setting up (state) / setup didn't finish | Instalando / Instalación sin terminar | |
+| Can't reach (badge) | Sin conexión | |
+| crash / crashes | crash / crashes | "Crash-prone module" = Módulo propenso a crashes |
+| fast downloads / mirror | descargas rápidas / mirror | |
+| webhook / link / unlink | webhook / vincular / desvincular | |
+| SSH key / fingerprint / passphrase | clave SSH / huella digital / passphrase | |
+| provider (hosting) | proveedor | |
+| Browse (file picker) | Examinar | |
+| Daily restart | Reinicio diario | |
+| away (AFK) players / high ping | jugadores AFK / ping alto | |
+| vote kick / vote ban | votar kick / votar ban | |
+| map vote / mode vote | votación de mapa / votación de modo | |
+| chat log / swear filter / star it out | registro del chat / filtro de groserías / tapar con asteriscos | |
+| mute / unmute / gag | silenciar / quitar el silencio / silenciar (chat y voz) | amx_gag stays |
+| report / handled | reporte / resuelto | |
+| unban / for good | desbanear / para siempre | |
+| claim / unclaim (a server) | reclamar / liberar | |
+| application (to moderate) / applicant | postulación / postulante | |
+| supporter / supporter VIP | colaborador / VIP de colaborador | |
+| DM (Discord) | MD | |
+| VIP perks / spawn gear | beneficios VIP / equipo al spawnear | |
+| reserved slot | slot reservado | |
+| Grappling hook / Double jump / God mode | Gancho / Doble salto / Modo Dios | Noclip, Respawn kept |
+| Stats & ranks / rank | Estadísticas y rangos / rango | K/D, HS kept; Acc. = Prec. |
+| tag (chat) | tag | |
+| activity log lines | 3rd-person preterite | "Started the server" = Inició el servidor |
+| delay (HLTV) / broadcast | retraso / transmisión | |
+| Find servers / favorites / latency | Buscar servidores / favoritos / latencia | |
+| Cloudflare UI names | kept in English | Zero Trust, Networks, Tunnels, public hostname, DNS only |
+| provider UI names | kept in English | security list, instance, droplet, shape |
