@@ -395,3 +395,21 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | Take out (Loner-Strike's lines) | убрать | |
 | the builder (config) | конструктор | |
 | cut short (demo) | оборвана | |
+
+## In game (loner_ru.txt)
+
+| English | Russian | Note |
+|---|---|---|
+| warden / prisoner / guard (Jailbreak) | начальник / зэк / охранник (охрана) | |
+| rebel / freekill / freeday | бунтарь / фрикилл / фридей | |
+| last request (LR) | последнее желание (LR) | |
+| armory (Last Stand) / supplies | арсенал / снабжение | |
+| down / out (revive) | на земле (лежит) / выбывает (аут) | |
+| squad / solo / duos | отряд / соло / дуо | |
+| loot up / crate / supply drop | лутаться / ящик / груз | |
+| extraction / meeting / voted out | эвакуация / собрание / выгнан голосованием | |
+| perk / upgrade bench / mystery box | перк / верстак / мистический ящик | |
+| rarity: Common ... Legendary | Обычный / Необычный / Редкий / Эпический / Легендарный | tags О Н Р Э Л |
+| compass N NE E SE S SW W NW | С СВ В ЮВ Ю ЮЗ З СЗ | |
+| place in a race | `RC_PLACE = %d-е` («1-е место») | |
+| player actions in chat | present tense («%s запускает матч», «%s заходит на сервер») | avoids gendered past tense |
