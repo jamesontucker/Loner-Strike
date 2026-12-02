@@ -182,3 +182,26 @@ gm_hack_level: Closet 暗挂 · Mixed 混合 · Rage 暴力 · Random (spawns) �
 Health tab 运行状况 · Overview 概览 · Shared control 共享控制 · Who can join 谁能加入 ·
 Backups & defaults 备份和默认 · My library 我的库 · Find servers 查找服务器 (the game's Find
 Servers window too) · LAN tab 局域网 · New Game menu 新游戏 · Menu paths: “设置 > 帮助” style.
+
+## Servers, sharing and moderation (added with servers/sharing/moderation/admins/webStatus/hltv)
+
+Owner (of a server) 服主 · Admin 管理员 · Moderator 协管 · helper 帮手 · Shared control 共享控制 ·
+invite 邀请 (cancel an invite 作废邀请) · take away access 取消权限 · activity log 活动记录 ·
+"What people changed" 大家改了什么 · Join password 加入密码 · console password / RCON 控制台密码 / RCON ·
+start options 启动参数 · player slots 玩家位 · reserved slot 保留位 · listed / unlisted 公开列出 / 未列出 ·
+"This network / Anyone with the address / Listed on Steam" 本网络 / 有地址的人 / 在 Steam 上列出 ·
+public address 公网地址 · Wipe and rebuild 清空并重建 · Reinstall 重新安装 · bot brain 机器人大脑 ·
+Valve's server files Valve 的服务器文件 · tick rate Tick 率 · crash 崩溃 · uptime 已运行 · daily restart 每日重启 ·
+fast downloads 快速下载 · mirror 镜像 · webhook Webhook · service (on the machine) 服务 · tunnel 隧道 ·
+token (Cloudflare) 令牌 · provider 服务商 · SSH key / private key / public key SSH 密钥 / 私钥 / 公钥 ·
+fingerprint 指纹 · main rotation 主轮换 · own list 自己的列表 · Random order 随机顺序 · chat messages 聊天消息 ·
+prefix 前缀 · fill-ins 插入项 · away (AFK) players 挂机玩家 · ping limit 延迟上限 · join messages 进出提示 ·
+vote kick / vote ban 投票踢人 / 投票封禁 · "When it empties" 空服时 · report 举报 · chat log 聊天记录 ·
+mute / gag 禁言 / 禁麦 (chat 打字, voice 语音) · swear filter 脏话过滤 · Star it out 打星号 · lift a ban 解除封禁 /
+unban 解封 · for good 永久 · stats & ranks 统计和排名 · team kills 误杀队友 · player history 玩家记录 ·
+claim (a server) 认领 · Discord moderators 版主 · supporter 支持者 · link code 关联验证码 · VIP perks VIP 特权 ·
+abilities 能力 · spawn gear 出生装备 · defuse kit 拆弹器 · grappling hook 钩锁 · double jump 二段跳 ·
+save and teleport 存点和传送 · donate link 捐助链接 · HLTV broadcast 直播 · delay 延迟 · spectator password 观战密码 ·
+record demos 录制 demo · automatic camera 自动导播镜头 · Favorites / History / Internet (Find servers tabs) 收藏 / 历史 / 互联网.
+Cloudflare and provider console names (published application, public hostname, Zero Trust, security list,
+Networking, Firewalls) stay in English, since they are often shown untranslated.
