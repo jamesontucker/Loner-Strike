@@ -216,3 +216,26 @@ Relearned navs, Round 3: `~/loner-strike-sim/navpack/ze-relearn-20261202/` - 10 
 - Weakest link now on every map whose way is learned: the humans die on the way (zombies catch them 30-150 s in).
 
 Relearned navs, Round 4: `~/loner-strike-sim/navpack/ze-relearn-20261202b/` (8 maps, with the gap-jump flood).
+
+## Round 5: survival, balance, nuke, keep/HTC2 opened
+
+- Balance against Zombie:Reloaded norms (mother zombie ratio 1 per 5-7 players, mother 5000 HP plus gain on
+  infections, class knockback ~6 with weapon multipliers): ours is 1 per 8 (gm_ze_first_per), 5000 HP (first ones
+  x2), ZP's damage x weapon-power knockback x gm_ze_knockback 2.5 (an M4 hit pushes ~400 u/s), zombies at 0.74 of a
+  human's speed, 20 s head start, unlimited ammo, a vest. Not short of real ZE. Tested: knockback 6 vs 2.5 on
+  blackmesa (5 rounds each): same result, the same deaths. Config isn't the gap.
+- How humans die (12 bots, blackmesa and glacial): 80-90% while shooting, at ~80 u/s (nearly standing), half with
+  no other human within 400, 2-4 zombies within 400 (the infected rise where they fall, in the middle of the pack).
+- Pack cohesion: a human far ahead of the middle of the pack (700 toward the escape), no zombie near, waits a few
+  seconds at a time. No measurable change yet (glacial 0/7, blackmesa 0/7; 46-54% still caught alone).
+- Body flood drops raised to 450 (a fall a player lives through): ze_keep_surviving's way down to the vents level
+  is a 440 drop, ze_HTC_level2's way on past the empty lift shaft too. Relearned: keep 1866 of 1868 areas walked to,
+  the escape reached on the nav; HTC_level2 651 of 772, the escape reached. Sims: keep 0/2 (long rounds, the vents
+  button pressed in both, at 174 and 193 s), HTC_level2 0/7, mario 0/2, blackmesa 0/6.
+- nuke_v1: the train's button and start (2736 3488 -344) are on a side of the map no body gets to from the spawns
+  (`ls_mode ze gap`: the two sides only come close across walls); not solved - its way on is still unknown.
+- `ls_mode ze gap <x y z>`: floods from the spawns and from a point, where they come closest.
+- Boost skill: not built yet.
+
+Relearned navs, Round 5: `~/loner-strike-sim/navpack/ze-relearn-20261202c/` (9 maps; keep and HTC_level2 are the
+ones that changed the most).
