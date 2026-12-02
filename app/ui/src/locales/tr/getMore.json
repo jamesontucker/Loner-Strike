@@ -110,6 +110,7 @@
   "mapCount_other": "{{count}} harita",
   "addedOn": " · eklendi: {{date}}",
   "nameOn": "{{name}} açık",
+  "nameOff": "{{name}} kapalı",
   "section": {
     "maps": {
       "name": "Haritalar",

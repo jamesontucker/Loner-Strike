@@ -465,7 +465,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
                 <select aria-label={t("whoSees", { name: it.name })} value={it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => setItem(it, { who: e.target.value })}>
                   {WHO().map(([w, l]) => <option key={w} value={w}>{l}</option>)}
                 </select>
-                <Switch on={it.on !== false} label={tr("getMore:nameOn", { name: it.name })} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
+                <Switch on={it.on !== false} label={it.on !== false ? tr("getMore:nameOn", { name: it.name }) : tr("getMore:nameOff", { name: it.name })} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
               </>
             )}
             {it.url && <a className="btn" href={it.url} target="_blank" rel="noreferrer">{t("openOnGamebanana")}</a>}

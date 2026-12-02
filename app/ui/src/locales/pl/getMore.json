@@ -122,6 +122,7 @@
   "mapCount_other": "{{count}} mapy",
   "addedOn": " · dodano {{date}}",
   "nameOn": "{{name}}: wł.",
+  "nameOff": "{{name}}: wył.",
   "section": {
     "maps": {
       "name": "Mapy",

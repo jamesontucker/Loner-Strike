@@ -114,6 +114,7 @@
   "mapCount_other": "{{count}} Maps",
   "addedOn": " · hinzugefügt am {{date}}",
   "nameOn": "{{name}} aktiv",
+  "nameOff": "{{name}} deaktiviert",
   "section": {
     "maps": {
       "name": "Maps",

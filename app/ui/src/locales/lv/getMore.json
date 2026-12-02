@@ -118,6 +118,7 @@
   "mapCount_other": "{{count}} kartes",
   "addedOn": " · pievienots {{date}}",
   "nameOn": "Ieslēgts: {{name}}",
+  "nameOff": "Izslēgts: {{name}}",
   "section": {
     "maps": {
       "name": "Kartes",

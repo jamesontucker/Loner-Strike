@@ -109,7 +109,8 @@
   "slotsNote": "每个皮肤占一到三个模型位，人物模型占一个。",
   "mapCount_other": "{{count}} 张地图",
   "addedOn": " · 添加于 {{date}}",
-  "nameOn": "启用 {{name}}",
+  "nameOn": "{{name}} 已开启",
+  "nameOff": "{{name}} 已关闭",
   "section": {
     "maps": {
       "name": "地图",

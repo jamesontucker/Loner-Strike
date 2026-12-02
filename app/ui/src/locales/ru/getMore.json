@@ -122,6 +122,7 @@
   "mapCount_other": "{{count}} карты",
   "addedOn": " · добавлено {{date}}",
   "nameOn": "{{name}}: вкл.",
+  "nameOff": "{{name}}: выкл.",
   "section": {
     "maps": {
       "name": "Карты",

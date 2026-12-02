@@ -114,6 +114,7 @@
   "mapCount_other": "{{count}} maps",
   "addedOn": " · added {{date}}",
   "nameOn": "{{name}} on",
+  "nameOff": "{{name}} off",
   "section": {
     "maps": {
       "name": "Maps",

@@ -122,6 +122,7 @@
   "mapCount_other": "{{count}} мапи",
   "addedOn": " · додано {{date}}",
   "nameOn": "{{name}}: увімкнено",
+  "nameOff": "{{name}}: вимкнено",
   "section": {
     "maps": {
       "name": "Мапи",
