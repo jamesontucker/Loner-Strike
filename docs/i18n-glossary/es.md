@@ -417,3 +417,31 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | Zoom in / Zoom out | Acercar / Alejar | |
 | roof / marks / outline walls | techo / marcas / contornear paredes | Radar maker options |
 | cut short (demo) | cortada | demo is feminine: la demo |
+
+## Community, Creature Studio, spray maker, bot people
+
+| English | es | Notes |
+|---|---|---|
+| creation / entry (listing) | creación / entrada | |
+| publish / unlist / list again | publicar / quitar de la lista / volver a listar | |
+| badge / Must fix / Worth a look | insignia / Obligatorio / Vale revisar | Works with bots = Funciona con bots; Checked with bots = Revisado con bots; Featured = Destacado |
+| Try it / Get | Probarlo / Obtener | |
+| Browse (tab) / Installed / Yours | Explorar / Instalado / Tuyos | |
+| cover card | portada | |
+| credits / permission / ported | créditos / permiso / portado | "give credit" = dar crédito |
+| editable source | código fuente editable | |
+| GameBanana UI words | kept in English | Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins |
+| creature type / built in / template | tipo / incluido / plantilla | HL names kept: headcrab, hound, snark, gonarch, vortigaunt, baby garg |
+| wave / wave mix / weight / lineup | oleada / mezcla / peso / lista de oleadas | "every 3rd wave" = cada 3.ª oleada |
+| boss / pack round | jefe / ronda de manada | |
+| tier / enraged / enrage | nivel / enfurecido / furia | |
+| stand-in (model) | sustituto | |
+| aggression / hunt / guard / patrol / wander / keep away / flee | agresividad / cazar / vigilar / patrullar / deambular / mantenerse lejos / huir | |
+| spawn (verb, creatures) | spawnear | |
+| design / layer / canvas / template / sticker | diseño / capa / lienzo / plantilla / sticker | spray maker |
+| lettering / words (text layer) | Letras / Texto | |
+| one color / full color | un color / a todo color | |
+| kind of people / trait / value / weight | tipo de persona / rasgo / valor / peso | bot people |
+| regular (bot) | habitual | |
+| tilty / chill / salty | tiltero / tranquilo / enojarse | |
+| play styles | Rusher, Roamer, Lurker, Camper kept; Cuidadoso, Cuchillero, Tira granadas, Juega el objetivo | |
