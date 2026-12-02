@@ -30,22 +30,33 @@
 
 	Bots (Loner-Strike's bot API and gm_botnav's mesh; the brain plays, this tells it what to do)
 	  - A bot warden walks to the cell button and presses it (shoots it, for one that takes
-	    damage); one its nav doesn't reach (up a ladder the nav lacks) is pressed from the control
-	    room after 20 s. Then it gives orders in turn: follow, stay, a game, go somewhere.
+	    damage), up the map's ladders too (a control room); one its nav doesn't reach is pressed
+	    from the control room after 20 s. Then it gives orders in turn: follow, stay, a game, go
+	    somewhere.
 	  - Doors only a button opens (the cells, a hatch over a ladder) are no way through for the
 	    bots while they're shut (the brain's ls_mode block).
-	  - Guard bots watch the prisoners near the warden and leave obeying prisoners alone; rebels
-	    are hunted.
+	  - Guard bots take posts: one watches the prisoners from a little way off (not at the warden's
+	    side), the others hold the armories (the guns nearest the cells), the narrow ways between
+	    the cells and the yard and the cell doors, and move to another post now and then. They
+	    leave obeying prisoners alone; rebels are hunted (a posted guard leaves a far one to
+	    whoever else is after it).
 	  - Prisoner bots do as they're told, after a moment to react. Some rebel - how many depends on
 	    who they are (gm_people's temper, ego and warmth), the lobby mood (gm_mood) and
-	    gm_personality: they go for a gun the map lays out or hides (armoury spots, its equip
-	    triggers), break out through a vent, knife a guard from behind or run off.
+	    gm_personality - and they wait for their moment (no guard looking their way close by; a
+	    hothead loses patience sooner, the others may think better of it). They go for a gun
+	    (armoury spots, equip triggers, buttons that hand guns out, a dead guard's dropped gun),
+	    break out through their cell's vent and crawl through, slip through a fake wall to hide,
+	    knife a guard from behind or run off. One made a rebel for not doing as told goes for a
+	    gun close by or runs, unless it's a hothead; sneaking off with a knife it leaves the guards
+	    alone till they shoot at it.
 	  - The last prisoner bot picks a duel and fights it.
 	  - A person as warden: the bots obey their orders the same way.
 
 	Cvars: gm_jb 1, gm_jb_ratio 3, gm_jb_warden_wait 6, gm_jb_autoopen 60, gm_jb_freekill_limit 3,
 	gm_jb_first_freeday 1, gm_jb_rebels 100 (percent: how often bot prisoners rebel), gm_jb_lr 1,
-	gm_jb_lr_max 3, gm_jb_log 0 (1: events to logs/jailbreak.log, for sims)
+	gm_jb_lr_max 3, gm_jb_log 0 (1: events to logs/jailbreak.log, for sims), gm_jb_posts 1 (0: guards
+	stand round the warden as before), gm_jb_test_plan 0 (tests: every rebel plan rolled is that kind,
+	1 gun 2 vent 3 stab 4 run 5 secret)
 	Console: jb_info - the cells the map's wiring gave, the warden, the order, each player's state;
 	jb_route <player> <x y z> (the nav route), jb_order <menu item> [x y z] (an order as a person
 	warden gives it), jb_equip <player> (tests).
@@ -71,7 +82,7 @@ native botnav_area_count()
 native botnav_area(index, Float:center[3])
 native botnav_area_at(const Float:pos[3])
 native botnav_area_box(index, Float:lo[3], Float:hi[3])
-native botnav_flood(slot, const Float:origin[3])
+native botnav_flood(slot, const Float:origin[3], ladders = 0)
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts)
 native Float:botnav_flood_dist(slot, area)
 native people_get(id, const key[])
@@ -104,8 +115,12 @@ new const ORDER_NAME[O_KINDS][] = { "No orders", "Stay in your cells", "Freeday"
 new const ORDER_ID[O_KINDS][] = { "none", "cells", "freeday", "stay", "follow", "goto", "race", "box" }
 
 // what a rebel bot goes for
-enum { P_NONE = 0, P_GUN, P_VENT, P_STAB, P_RUN }
-new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run" }
+enum { P_NONE = 0, P_GUN, P_VENT, P_STAB, P_RUN, P_SECRET }
+new const PLAN_ID[][] = { "none", "gun", "vent", "stab", "run", "secret" }
+
+// guards' posts
+enum { POST_DOORS = 0, POST_ARMORY, POST_CHOKE, POST_WATCH }
+new const POST_ID[][] = { "doors", "armory", "choke", "watch" }
 
 // how the cells were opened
 enum { OPEN_NO = 0, OPEN_BOT, OPEN_HUMAN, OPEN_MENU, OPEN_AUTO, OPEN_FREEDAY }
@@ -119,7 +134,8 @@ new const DUEL_CSW[D_KINDS] = { CSW_KNIFE, CSW_DEAGLE, CSW_SCOUT, CSW_M3 }
 new const DUEL_WEIGHT[D_KINDS] = { 35, 30, 20, 15 }
 
 new g_pOn, g_pRatio, g_pWardenWait, g_pAutoOpen, g_pFkLimit, g_pFirstFd, g_pRebels, g_pLr, g_pLrMax, g_pLog
-new g_pPersonality, g_pMood, g_pBuyTime, g_pFF
+new g_pPersonality, g_pMood, g_pBuyTime, g_pFF, g_pPosts, g_pTestPlan
+new Float:g_GuardLogAt
 
 new bool:g_NoNav, bool:g_NoPeople, bool:g_NoChat
 new g_Hud, g_HudBig, g_Beam
@@ -135,6 +151,12 @@ new Trie:g_MmTargets			// multi_manager targetname -> its targets ("a b c")
 new g_Guns[64], g_GunsN			// armoury_entity
 new g_Equip[32], g_EquipN		// triggers that hand out guns (-> game_player_equip)
 new g_Vent[32], g_VentN			// breakables near the cells
+new g_GunBtn[16], g_GunBtnN		// buttons whose wiring hands out guns (to whoever presses them)
+new Float:g_Secret[16][3], g_SecretN	// beyond a fake wall (a func_illusionary the nav walks through)
+new Float:g_Post[16][3], g_PostKind[16], g_PostN	// where guards stand: the cell doors, the armories, choke points
+new Float:g_HurtAt[33]							// a prisoner's last hurt by a guard
+new g_GuardPost[33], Float:g_PostUntil[33]			// guard bots: their post (-1 watching the prisoners), till when
+new Float:g_Through[33][3], g_VentStep[33]		// a rebel bot through a broken vent: the far side, 1 on the way
 new Float:g_Spot[64][3], g_SpotN
 new g_Gate[64], g_GateN			// the cells and hatches: no way through for the bots while shut
 new g_BDoor[48], g_BDoorBtn[48][4], g_BDoorBtnN[48], g_BDoorN	// doors in the way a button by them opens	// open places a walk from the cells (orders' spots)
@@ -233,6 +255,17 @@ public fw_keyvalue(ent, kvd)
 		}
 		return FMRES_IGNORED
 	}
+	if (equal(cls, "game_player_equip"))
+	{
+		// (one that hands out a gun, not only a knife or armor: a rebel's way to one)
+		get_kvd(kvd, KV_KeyName, key, charsmax(key))
+		if (equal(key, "weapon_", 7) && !equal(key, "weapon_knife"))
+		{
+			formatex(tname, charsmax(tname), "g%d", ent)
+			TrieSetString(g_MmTargets, tname, "1")
+		}
+		return FMRES_IGNORED
+	}
 	if (!equal(cls, "multi_manager"))
 		return FMRES_IGNORED
 	get_kvd(kvd, KV_KeyName, key, charsmax(key))
@@ -270,6 +303,8 @@ public plugin_init()
 	g_pLr = register_cvar("gm_jb_lr", "1")
 	g_pLrMax = register_cvar("gm_jb_lr_max", "3")
 	g_pLog = register_cvar("gm_jb_log", "0")
+	g_pPosts = register_cvar("gm_jb_posts", "1")
+	g_pTestPlan = register_cvar("gm_jb_test_plan", "0")	// (tests: every plan rolled is this kind, 1-5)
 	register_cvar("gm_jb_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
 	g_MaxPlayers = get_maxplayers()
 
@@ -288,6 +323,7 @@ public plugin_init()
 	RegisterHam(Ham_Use, "func_rot_button", "fw_button_use_post", 1)
 	RegisterHam(Ham_Use, "func_door", "fw_door_use_post", 1)
 	RegisterHam(Ham_Use, "func_door_rotating", "fw_door_use_post", 1)
+	register_forward(FM_CmdStart, "fw_cmdstart")
 
 	register_clcmd("say", "cmd_say")
 	register_clcmd("say_team", "cmd_say")
@@ -334,12 +370,15 @@ read_map()
 {
 	new ent = -1, key[16], list[256], name[64]
 	new Trie:waits = TrieCreate()
-	// (door waits, by entity, before the trie's let go)
+	// (door waits and equips that hand out guns, by entity, before the trie's let go)
 	for (new e = g_MaxPlayers + 1; e < global_get(glb_maxEntities); e++)
 	{
 		if (!pev_valid(e))
 			continue
 		formatex(key, charsmax(key), "w%d", e)
+		if (TrieGetString(g_MmTargets, key, list, charsmax(list)))
+			TrieSetString(waits, key, list)
+		formatex(key, charsmax(key), "g%d", e)
 		if (TrieGetString(g_MmTargets, key, list, charsmax(list)))
 			TrieSetString(waits, key, list)
 	}
@@ -406,7 +445,6 @@ read_map()
 	}
 	read_gates()
 	keep_open(waits)
-	TrieDestroy(waits)
 	if (dn)
 		for (new k = 0; k < 3; k++)
 			g_DoorAt[k] = dsum[k] / float(dn)
@@ -421,11 +459,19 @@ read_map()
 	g_EquipN = 0
 	ent = -1
 	new tgt[64]
+	g_GunBtnN = 0
 	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "game_player_equip")) > 0)
 	{
 		pev(ent, pev_targetname, name, charsmax(name))
-		if (!name[0])
+		formatex(key, charsmax(key), "g%d", ent)
+		if (!name[0] || !TrieKeyExists(waits, key))
 			continue
+		// buttons that fire it (the activator gets the guns), the cells' own aside
+		new btn[8], bn
+		find_openers(name, 0, btn, bn, sizeof btn)
+		for (new k = 0; k < bn; k++)
+			if (!in_list(btn[k], g_CellBtn, g_CellBtnN) && !in_list(btn[k], g_GunBtn, g_GunBtnN) && g_GunBtnN < sizeof g_GunBtn)
+				g_GunBtn[g_GunBtnN++] = btn[k]
 		// walked-into triggers that fire it, straight or through a manager
 		new t = -1
 		while ((t = engfunc(EngFunc_FindEntityByString, t, "classname", "trigger_multiple")) > 0)
@@ -442,6 +488,7 @@ read_map()
 				g_Equip[g_EquipN++] = t
 		}
 	}
+	TrieDestroy(waits)
 	g_VentN = 0
 	ent = -1
 	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_breakable")) > 0 && g_VentN < sizeof g_Vent)
@@ -465,9 +512,9 @@ read_map()
 	}
 	new map[32]
 	get_mapname(map, charsmax(map))
-	log_amx("Jailbreak on %s: %d T spawns, %d cell doors, %d cell buttons, %d guns laid out, %d equip triggers, %d vents, %d gates",
-		map, g_TSpawnN, g_CellDoorN, g_CellBtnN, g_GunsN, g_EquipN, g_VentN, g_GateN)
-	jlog("map %s tspawns %d doors %d buttons %d guns %d equips %d vents %d", map, g_TSpawnN, g_CellDoorN, g_CellBtnN, g_GunsN, g_EquipN, g_VentN)
+	log_amx("Jailbreak on %s: %d T spawns, %d cell doors, %d cell buttons, %d guns laid out, %d equip triggers, %d gun buttons, %d vents, %d gates",
+		map, g_TSpawnN, g_CellDoorN, g_CellBtnN, g_GunsN, g_EquipN, g_GunBtnN, g_VentN, g_GateN)
+	jlog("map %s tspawns %d doors %d buttons %d guns %d equips %d gunbuttons %d vents %d", map, g_TSpawnN, g_CellDoorN, g_CellBtnN, g_GunsN, g_EquipN, g_GunBtnN, g_VentN)
 }
 
 // Cell doors that shut again by themselves (a wait of a minute: the prisoners slow to come out
@@ -570,7 +617,10 @@ press_doors()
 		ent_center(d, c)
 		for (new id = 1; id <= g_MaxPlayers; id++)
 		{
-			if (!is_user_alive(id) || !is_user_bot(id) || get_user_team(id) != CT_TEAM)
+			if (!is_user_alive(id) || !is_user_bot(id))
+				continue
+			// (guards; rebels on their way somewhere too)
+			if (get_user_team(id) != CT_TEAM && !(get_user_team(id) == T_TEAM && (g_Rebel[id] || g_PlanSince[id] > 0.0)))
 				continue
 			pev(id, pev_origin, o)
 			if (floatabs(o[2] - c[2]) > 90.0 || get_distance_f(o, c) > 170.0)
@@ -699,7 +749,7 @@ public task_spots()
 		return
 	}
 	press_spot()
-	botnav_flood(0, g_TSpawn[0])
+	botnav_flood(0, g_TSpawn[0], 1)
 	new n = botnav_area_count()
 	new Float:c[3], Float:lo[3], Float:hi[3]
 	// (a sample over the mesh: big areas 500-3500 units' walk from the cells, apart from each other)
@@ -736,6 +786,195 @@ public task_spots()
 		}
 	}
 	jlog("spots %d (mesh)", g_SpotN)
+	find_secrets()
+	find_posts()
+}
+
+// Fake walls: a func_illusionary that looks like a wall (not see-through, standing up, thin) with the
+// nav's floor going through it - a secret way. Where it leads (the side further from the cells) is a
+// rebel's hiding place. (slot 0: the flood from the cells)
+find_secrets()
+{
+	g_SecretN = 0
+	new ent = -1, Float:mn[3], Float:mx[3], Float:lo[3], Float:hi[3]
+	new n = botnav_area_count()
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_illusionary")) > 0 && g_SecretN < sizeof g_Secret)
+	{
+		new Float:amt
+		pev(ent, pev_renderamt, amt)
+		if (pev(ent, pev_rendermode) != kRenderNormal && amt < 200.0)
+			continue
+		pev(ent, pev_absmin, mn)
+		pev(ent, pev_absmax, mx)
+		new Float:sx = mx[0] - mn[0], Float:sy = mx[1] - mn[1]
+		if (mx[2] - mn[2] < 56.0 || floatmin(sx, sy) > 40.0 || floatmax(sx, sy) < 40.0)
+			continue
+		// (the floor runs through it)
+		new bool:thru
+		for (new i = 0; i < n && !thru; i++)
+		{
+			botnav_area_box(i, lo, hi)
+			if (hi[0] < mn[0] || lo[0] > mx[0] || hi[1] < mn[1] || lo[1] > mx[1])
+				continue
+			if (floatabs(lo[2] - mn[2]) < 24.0 || floatabs(hi[2] - mn[2]) < 24.0)
+				thru = true
+		}
+		if (!thru)
+			continue
+		// both sides; the one further from the cells
+		new Float:c[3], Float:side[2][3], Float:best = -1.0, bi = -1
+		ent_center(ent, c)
+		for (new k = 0; k < 2; k++)
+		{
+			side[k] = c
+			side[k][2] = mn[2] + 36.0
+			if (sx < sy)
+				side[k][0] += k ? 80.0 : -80.0
+			else
+				side[k][1] += k ? 80.0 : -80.0
+			new a = botnav_area_at(side[k])
+			if (a < 0)
+				continue
+			new Float:d = botnav_flood_dist(0, a)
+			if (d > best)
+			{
+				best = d
+				bi = k
+			}
+		}
+		if (bi < 0 || best < 0.0)
+			continue
+		g_Secret[g_SecretN++] = side[bi]
+	}
+	jlog("secrets %d", g_SecretN)
+}
+
+// Guards' posts: the cell doors, the armories (the guns a rebel would go for, near the cells first)
+// and the narrow ways between the cells and the yard (slot 0: the flood from the cells)
+find_posts()
+{
+	g_PostN = 0
+	new Float:p[3], Float:c[3]
+	// the cell doors: just outside them
+	if (g_CellDoorN && nearest_area_out(g_DoorAt, p))
+		add_post(p, POST_DOORS)
+	// armories: guns laid out or handed out, in bunches
+	new Float:gp[48][3], Float:gd[48], gn
+	for (new i = 0; i < g_GunsN + g_EquipN + g_GunBtnN && gn < sizeof gp; i++)
+	{
+		new e = i < g_GunsN ? g_Guns[i] : (i < g_GunsN + g_EquipN ? g_Equip[i - g_GunsN] : g_GunBtn[i - g_GunsN - g_EquipN])
+		if (!pev_valid(e))
+			continue
+		if (i < g_GunsN)
+			pev(e, pev_origin, c)
+		else
+			ent_center(e, c)
+		new a = botnav_area_at(c)
+		if (a < 0 || botnav_flood_dist(0, a) < 0.0)
+			continue
+		gp[gn] = c
+		gd[gn] = botnav_flood_dist(0, a)
+		gn++
+	}
+	for (new tries = 0; tries < 3; tries++)
+	{
+		// (the nearest bunch to the cells not taken yet)
+		new bi = -1, Float:bd = 999999.0
+		for (new i = 0; i < gn; i++)
+			if (gd[i] >= 0.0 && gd[i] < bd)
+			{
+				bd = gd[i]
+				bi = i
+			}
+		if (bi < 0)
+			break
+		new Float:sum[3], m
+		new Float:at[3]
+		at = gp[bi]
+		for (new i = 0; i < gn; i++)
+			if (gd[i] >= 0.0 && get_distance_f(gp[i], at) < 500.0)
+			{
+				sum[0] += gp[i][0]; sum[1] += gp[i][1]; sum[2] += gp[i][2]
+				gd[i] = -1.0
+				m++
+			}
+		for (new k = 0; k < 3; k++)
+			c[k] = sum[k] / float(m)
+		if (nearest_area_out(c, p))
+			add_post(p, POST_ARMORY)
+	}
+	// choke points: the first narrow area on the way from the cell doors to the yard
+	new Float:pts[96]
+	for (new s = 0; s < g_SpotN && s < 6; s++)
+	{
+		new np = botnav_route(g_DoorAt, g_Spot[s], pts, 32)
+		new Float:walked, Float:last[3]
+		last = g_DoorAt
+		for (new i = 0; i < np; i++)
+		{
+			new Float:q[3]
+			q[0] = pts[i * 3]; q[1] = pts[i * 3 + 1]; q[2] = pts[i * 3 + 2]
+			walked += get_distance_f(last, q)
+			last = q
+			if (walked < 300.0)
+				continue
+			if (walked > 1500.0)
+				break
+			new a = botnav_area_at(q)
+			if (a < 0)
+				continue
+			new Float:lo[3], Float:hi[3]
+			botnav_area_box(a, lo, hi)
+			if (floatmin(hi[0] - lo[0], hi[1] - lo[1]) <= 64.0 && floatmax(hi[0] - lo[0], hi[1] - lo[1]) <= 160.0)
+			{
+				q[2] += 20.0
+				add_post(q, POST_CHOKE)
+				break
+			}
+		}
+	}
+	new kinds[3]
+	for (new i = 0; i < g_PostN; i++)
+		kinds[g_PostKind[i]]++
+	jlog("posts doors %d armory %d choke %d", kinds[POST_DOORS], kinds[POST_ARMORY], kinds[POST_CHOKE])
+}
+
+add_post(const Float:p[3], kind)
+{
+	if (g_PostN >= sizeof g_Post)
+		return
+	for (new i = 0; i < g_PostN; i++)
+		if (get_distance_f(p, g_Post[i]) < 400.0)
+			return
+	g_Post[g_PostN] = p
+	g_PostKind[g_PostN++] = kind
+}
+
+// The middle of the nearest area to a point, outside the cells, that the flood from the cells reaches
+bool:nearest_area_out(const Float:at[3], Float:out[3])
+{
+	new n = botnav_area_count(), Float:c[3], Float:bd = 600.0, bool:got
+	for (new i = 0; i < n; i++)
+	{
+		if (botnav_flood_dist(0, i) < 0.0)
+			continue
+		botnav_area(i, c)
+		new Float:d = get_distance_f(c, at)
+		if (d >= bd)
+			continue
+		new bool:cell
+		for (new t = 0; t < g_TSpawnN && !cell; t++)
+			if (get_distance_f(c, g_TSpawn[t]) < 180.0)
+				cell = true
+		if (cell)
+			continue
+		bd = d
+		out = c
+		got = true
+	}
+	if (got)
+		out[2] += 20.0
+	return got
 }
 
 /* ---- rounds ------------------------------------------------------------------------- */
@@ -769,6 +1008,9 @@ public ev_new_round()
 		g_OutSince[id] = 0.0
 		g_IgnBits[id] = 0
 		g_Boxed[id] = false
+		g_GuardPost[id] = -1
+		g_PostUntil[id] = 0.0
+		g_VentStep[id] = 0
 		if (is_user_connected(id) && is_user_bot(id))
 			lsbot_stop(id)
 	}
@@ -1266,6 +1508,7 @@ make_rebel(id, const why[])
 		server_cmd("ls_mode goal_clear %d", id)
 		if (!g_NoChat && random_num(0, 2) == 0)
 			botchat_say_now(id, "jb_rebel", 0, false)
+		rebel_choice(id)
 	}
 }
 
@@ -1297,6 +1540,8 @@ public fw_damage(victim, inflictor, attacker, Float:damage, bits)
 		return HAM_SUPERCEDE
 	if (at == T_TEAM && vt == CT_TEAM && !g_Rebel[attacker])
 		make_rebel(attacker, "hit a guard")
+	if (at == CT_TEAM && vt == T_TEAM)
+		g_HurtAt[victim] = get_gametime()
 	// a bot guard's shot at a prisoner who isn't a rebel (a stray, or the brain turning on the next
 	// one): doesn't land, and the bot's told again to leave them alone. People's are freekills.
 	if (at == CT_TEAM && vt == T_TEAM && is_user_bot(attacker) && !g_Rebel[victim])
@@ -1616,6 +1861,7 @@ public task_tick()
 		press_doors()
 	}
 	check_orders(now)
+	log_guards(now)
 	if (g_Warden && is_user_alive(g_Warden) && g_WardenBot)
 		warden_bot(now)
 	// the order's ring
@@ -1883,7 +2129,7 @@ pick_spot(Float:out[3])
 }
 
 // guards (and the warden): rebels alive are hunted, the rest left alone
-hunt_rebels(g)
+hunt_rebels(g, Float:reach = 0.0)
 {
 	new want = g_Hunt[g]
 	if (!want || !is_user_alive(want) || !g_Rebel[want])
@@ -1897,6 +2143,9 @@ hunt_rebels(g)
 				continue
 			pev(id, pev_origin, p)
 			new Float:d = get_distance_f(o, p)
+			// (a posted guard: a far rebel is someone else's, unless nobody's after it)
+			if (reach > 0.0 && d > reach && hunted_by_other(id, g))
+				continue
 			if (d < bd)
 			{
 				bd = d
@@ -1919,6 +2168,14 @@ hunt_rebels(g)
 			lsbot_clear_enemy(g)
 	}
 	return want
+}
+
+bool:hunted_by_other(rebel, g)
+{
+	for (new o = 1; o <= g_MaxPlayers; o++)
+		if (o != g && is_user_alive(o) && get_user_team(o) == CT_TEAM && g_Hunt[o] == rebel)
+			return true
+	return false
 }
 
 sync_ignores(bot, bits)
@@ -1944,7 +2201,8 @@ sync_ignores(bot, bits)
 
 guard_bot(id, Float:now)
 {
-	if (hunt_rebels(id))
+	new bool:posts = get_pcvar_num(g_pPosts) != 0 && g_PostN > 0
+	if (hunt_rebels(id, posts ? guard_reach(id) : 0.0))
 		return
 	if (g_DuelOn)
 		return
@@ -1952,6 +2210,11 @@ guard_bot(id, Float:now)
 	if (now - g_SentAt[id] < random_float(3.0, 6.0))
 		return
 	g_SentAt[id] = now
+	if (posts)
+	{
+		guard_post(id, now)
+		return
+	}
 	new Float:to[3]
 	if (!g_CellsOpen)
 		to = g_DoorAt
@@ -1970,6 +2233,156 @@ guard_bot(id, Float:now)
 		if (p)
 			lsbot_look_at_entity(id, p, 2.0)
 	}
+}
+
+// How far a posted guard goes after a rebel: one at an armory or a choke point stays unless the rebel
+// is close or nobody else is after it (0: any distance)
+Float:guard_reach(id)
+{
+	new k = g_GuardPost[id]
+	return k >= 0 && k < g_PostN && g_PostKind[k] != POST_DOORS ? 1400.0 : 0.0
+}
+
+// The guards' posts: the first watches the prisoners from a little way off (not at the warden's
+// side), the next takes the armory, then a choke point, the cell doors; before the cells open the
+// watcher waits by the doors. Each moves to another post now and then, as people on guard do.
+guard_post(id, Float:now)
+{
+	new rank, n
+	for (new g = 1; g <= g_MaxPlayers; g++)
+		if (is_user_alive(g) && get_user_team(g) == CT_TEAM && g != g_Warden)
+		{
+			if (g < id)
+				rank++
+			n++
+		}
+	if (now > g_PostUntil[id] || (g_GuardPost[id] >= g_PostN))
+	{
+		new want = -1
+		if (rank > 0)
+		{
+			// (armories first, then choke points, then the doors: by rank, a random one of the kind)
+			static const ORDER[] = { POST_ARMORY, POST_CHOKE, POST_DOORS }
+			for (new step = 0; step < 3 && want < 0; step++)
+			{
+				new kind = ORDER[(rank - 1 + step) % 3], list[16], ln
+				for (new i = 0; i < g_PostN; i++)
+					if (g_PostKind[i] == kind)
+						list[ln++] = i
+				if (ln)
+					want = list[random(ln)]
+			}
+		}
+		// (now and then the watcher takes a post, and a posted guard comes to watch)
+		if (random_num(1, 100) <= 20)
+			want = want < 0 && g_PostN ? random(g_PostN) : -1
+		if (want != g_GuardPost[id])
+			jlog("post %d %s rank %d", id, want < 0 ? "watch" : POST_ID[g_PostKind[want]], rank)
+		g_GuardPost[id] = want
+		g_PostUntil[id] = now + random_float(70.0, 150.0)
+	}
+	new Float:to[3], Float:look[3]
+	new k = g_GuardPost[id]
+	new bool:havePrisoners = prisoners_middle(look)
+	if (k < 0)
+	{
+		if (!g_CellsOpen && g_PostN && g_PostKind[0] == POST_DOORS)
+			to = g_Post[0]
+		else if (!watch_spot(id, to))
+			return
+		lsbot_go_to(id, to, 70, 8.0, 180.0)
+	}
+	else
+	{
+		to = g_Post[k]
+		lsbot_go_to(id, to, 70, 8.0, 140.0)
+	}
+	// an eye on the prisoners (or one of them) now and then
+	if (random_num(0, 2) == 0)
+	{
+		new p = random_prisoner()
+		if (p && k < 0)
+			lsbot_look_at_entity(id, p, 2.0)
+		else if (havePrisoners)
+			lsbot_look_at(id, look, 2.0)
+	}
+}
+
+// Where the watcher stands: 250-450 units off the prisoners (the order's ring for a go-to or a race),
+// on the side away from the warden
+bool:watch_spot(id, Float:out[3])
+{
+	new Float:mid[3]
+	if ((g_Order == O_GOTO || g_Order == O_RACE) && g_OrderPos[0] != 0.0)
+		mid = g_OrderPos
+	else if (!prisoners_middle(mid))
+		return false
+	new Float:w[3], Float:dx, Float:dy
+	if (g_Warden && is_user_alive(g_Warden))
+	{
+		pev(g_Warden, pev_origin, w)
+		dx = mid[0] - w[0]
+		dy = mid[1] - w[1]
+	}
+	new Float:len = floatsqroot(dx * dx + dy * dy)
+	if (len < 50.0)
+	{
+		// (the warden's right by them: off to one side, the same side for a while)
+		new Float:ang = float(id * 97 % 360) * 3.14159 / 180.0
+		dx = floatcos(ang)
+		dy = floatsin(ang)
+	}
+	else
+	{
+		dx /= len
+		dy /= len
+	}
+	new Float:r = random_float(250.0, 450.0)
+	out = mid
+	out[0] += dx * r
+	out[1] += dy * r
+	// (a spot on the mesh: the nearest area's middle, else the prisoners themselves)
+	if (g_Mesh)
+	{
+		new a = botnav_area_at(out)
+		if (a < 0)
+			out = mid
+	}
+	return true
+}
+
+// (every 10 s, for the sims: how the guards stand)
+log_guards(Float:now)
+{
+	if (now - g_GuardLogAt < 10.0 || !get_pcvar_num(g_pLog) || !g_CellsOpen || g_DuelOn)
+		return
+	g_GuardLogAt = now
+	new Float:w[3], Float:o[3], n, near, posted, Float:sum
+	new bool:haveW = g_Warden && is_user_alive(g_Warden)
+	if (haveW)
+		pev(g_Warden, pev_origin, w)
+	for (new g = 1; g <= g_MaxPlayers; g++)
+	{
+		if (!is_user_alive(g) || !is_user_bot(g) || get_user_team(g) != CT_TEAM || g == g_Warden || g_Hunt[g])
+			continue
+		pev(g, pev_origin, o)
+		n++
+		if (haveW)
+		{
+			new Float:d = get_distance_f(o, w)
+			sum += d
+			if (d < 400.0)
+				near++
+		}
+		// (at its post; the watcher: near the prisoners)
+		new k = g_GuardPost[g], Float:mid[3]
+		if (k >= 0 && k < g_PostN && get_distance_f(o, g_Post[k]) < 250.0)
+			posted++
+		else if (k < 0 && prisoners_middle(mid) && get_distance_f(o, mid) < 700.0)
+			posted++
+	}
+	if (n)
+		jlog("guards n %d near_warden %d avg_warden %.0f posted %d", n, near, haveW ? sum / float(n) : -1.0, posted)
 }
 
 guard_reset(id)
@@ -2036,17 +2449,29 @@ roll_plan(id)
 	p = floatmin(p, 0.6)
 	if (random_float(0.0, 1.0) >= p)
 		return
-	// what kind: a gun when the map has one to find, a vent, a knife in a guard's back, or a run
+	// what kind: a gun when the map has one to find, a vent, a knife in a guard's back, a secret way
+	// or a run - a hothead goes for the knife more, a cool head for a gun or a way out
+	new stab = 25, temper = g_NoPeople ? 1 : people_get(id, "temper")
+	if (temper == 2)
+		stab = 45
+	else if (temper == 0)
+		stab = 12
 	new r = random_num(1, 100)
-	if ((g_GunsN || g_EquipN) && r <= 45)
-		g_Plan[id] = P_GUN
-	else if (g_VentN && r <= 60)
+	// (a vent in its own cell: half the time that's the way)
+	if (own_vent(id) && random_num(0, 1))
 		g_Plan[id] = P_VENT
-	else if (r <= 85)
+	else if ((g_GunsN || g_EquipN || g_GunBtnN) && r <= 50)
+		g_Plan[id] = P_GUN
+	else if (r <= 60 + stab)
 		g_Plan[id] = P_STAB
+	else if (g_SecretN && random_num(0, 1))
+		g_Plan[id] = P_SECRET
 	else
 		g_Plan[id] = P_RUN
-	// (when: before the cells open for a vent; after for the rest)
+	new test = get_pcvar_num(g_pTestPlan)
+	if (test >= P_GUN && test <= P_SECRET)
+		g_Plan[id] = test
+	// (when: before the cells open for a vent; after for the rest - then it waits for its moment)
 	g_PlanAt[id] = g_Plan[id] == P_VENT ? random_float(8.0, 30.0) : random_float(10.0, 90.0)
 }
 
@@ -2065,7 +2490,8 @@ prisoner_bot(id, Float:now)
 	sync_ignores(id, bits)
 	// a plan of its own, when it's time
 	new Float:since = now - (g_CellsOpen ? g_OpenAt : g_RoundStart)
-	if (g_Plan[id] != P_NONE && (g_Plan[id] == P_VENT || g_CellsOpen) && since >= g_PlanAt[id] && !g_DuelOn)
+	if (g_Plan[id] != P_NONE && (g_Plan[id] == P_VENT || g_CellsOpen) && since >= g_PlanAt[id] && !g_DuelOn
+		&& (g_PlanSince[id] > 0.0 || its_moment(id, since - g_PlanAt[id])))
 	{
 		start_plan(id, now)
 		return
@@ -2184,6 +2610,84 @@ prisoner_bot(id, Float:now)
 	}
 }
 
+// A would-be rebel waits for its moment: no guard looking its way close by (a stab: the guard's back
+// to it), or what it's after right there. Past its patience a hothead goes anyway; the rest think
+// better of it. (checked each half second)
+bool:its_moment(id, Float:waited)
+{
+	if (g_Plan[id] == P_NONE)
+		return false
+	new temper = g_NoPeople ? 1 : people_get(id, "temper")
+	new Float:patience = temper == 2 ? 20.0 : (temper == 0 ? 70.0 : 45.0)
+	new Float:o[3], Float:eye[3], Float:g[3], Float:dg = 99999.0
+	pev(id, pev_origin, o)
+	eye = o
+	eye[2] += 17.0
+	new bool:watched
+	for (new p = 1; p <= g_MaxPlayers; p++)
+	{
+		if (!is_user_alive(p) || get_user_team(p) != CT_TEAM)
+			continue
+		pev(p, pev_origin, g)
+		new Float:d = get_distance_f(o, g)
+		dg = floatmin(dg, d)
+		if (d > 1100.0 || watched)
+			continue
+		// (looking this way, and nothing between)
+		new Float:ang[3], Float:fwd[3], Float:to[3]
+		pev(p, pev_v_angle, ang)
+		angle_vector(ang, ANGLEVECTOR_FORWARD, fwd)
+		for (new k = 0; k < 3; k++)
+			to[k] = o[k] - g[k]
+		new Float:len = vector_length(to)
+		if (len < 1.0 || (fwd[0] * to[0] + fwd[1] * to[1] + fwd[2] * to[2]) / len < 0.5)
+			continue
+		g[2] += 17.0
+		new tr = create_tr2()
+		engfunc(EngFunc_TraceLine, g, eye, IGNORE_MONSTERS, p, tr)
+		new Float:frac
+		get_tr2(tr, TR_flFraction, frac)
+		free_tr2(tr)
+		if (frac >= 1.0)
+			watched = true
+	}
+	if (!watched && (dg > 450.0 || g_Plan[id] == P_STAB))
+		return true
+	if (waited < patience)
+		return false
+	if (temper == 2 || random_num(0, 2) == 0)
+		return true
+	jlog("plan_dropped %d %s waited %.0f traits %s", id, PLAN_ID[g_Plan[id]], waited, g_Persona[id])
+	g_Plan[id] = P_NONE
+	return false
+}
+
+// A vent it can see from where it stands (its cell's), within 400 units
+bool:own_vent(id)
+{
+	new Float:o[3], Float:p[3]
+	pev(id, pev_origin, o)
+	o[2] += 17.0
+	for (new i = 0; i < g_VentN; i++)
+	{
+		new e = g_Vent[i]
+		if (!pev_valid(e) || pev(e, pev_solid) == SOLID_NOT)
+			continue
+		ent_center(e, p)
+		if (get_distance_f(o, p) > 400.0)
+			continue
+		new tr = create_tr2()
+		engfunc(EngFunc_TraceLine, o, p, IGNORE_MONSTERS, id, tr)
+		new Float:frac, hit
+		get_tr2(tr, TR_flFraction, frac)
+		hit = get_tr2(tr, TR_pHit)
+		free_tr2(tr)
+		if (frac >= 1.0 || hit == e)
+			return true
+	}
+	return false
+}
+
 start_plan(id, Float:now)
 {
 	if (g_PlanSince[id] == 0.0)
@@ -2192,6 +2696,16 @@ start_plan(id, Float:now)
 		lsbot_freeze(id, 0.0)
 		jlog("plan %d %s t %.1f traits %s", id, PLAN_ID[g_Plan[id]], now - g_RoundStart, g_Persona[id])
 		pick_plan_target(id)
+		new Float:o[3]
+		pev(id, pev_origin, o)
+		jlog("plan_target %d %s ent %d dist %.0f", id, PLAN_ID[g_Plan[id]], g_PlanEnt[id], get_distance_f(o, g_PlanPos[id]))
+		// (nothing to go for after all - a vent it can't see from its cell: back to doing as told)
+		if (g_Plan[id] == P_NONE)
+		{
+			g_PlanSince[id] = 0.0
+			g_Sent[id] = 0
+			return
+		}
 	}
 	rebel_bot(id, now)
 }
@@ -2201,37 +2715,20 @@ pick_plan_target(id)
 	new Float:o[3], Float:p[3]
 	pev(id, pev_origin, o)
 	g_PlanEnt[id] = 0
+	g_VentStep[id] = 0
 	switch (g_Plan[id])
 	{
 		case P_GUN:
 		{
-			new Float:bd = 999999.0
-			for (new i = 0; i < g_GunsN + g_EquipN; i++)
-			{
-				new e = i < g_GunsN ? g_Guns[i] : g_Equip[i - g_GunsN]
-				if (!pev_valid(e))
-					continue
-				if (i < g_GunsN && (pev(e, pev_effects) & EF_NODRAW))
-					continue
-				ent_center(e, p)
-				if (i < g_GunsN)
-					pev(e, pev_origin, p)
-				if (!reachable(o, p))
-					continue
-				new Float:d = get_distance_f(o, p) * random_float(0.7, 1.3)
-				if (d < bd)
-				{
-					bd = d
-					g_PlanEnt[id] = e
-					g_PlanPos[id] = p
-				}
-			}
-			if (!g_PlanEnt[id])
-				g_Plan[id] = P_STAB
+			if (!pick_gun(id, o, 3500.0))
+				g_Plan[id] = g_SecretN && random_num(0, 1) ? P_SECRET : P_STAB
 		}
 		case P_VENT:
 		{
-			new Float:bd = 999999.0
+			// (its own cell's, before they open: one it can see from where it is)
+			new Float:bd = 999999.0, Float:eye[3]
+			eye = o
+			eye[2] += 17.0
 			for (new i = 0; i < g_VentN; i++)
 			{
 				new e = g_Vent[i]
@@ -2239,14 +2736,40 @@ pick_plan_target(id)
 					continue
 				ent_center(e, p)
 				new Float:d = get_distance_f(o, p)
-				if (d < bd && d < 900.0)
+				if (d >= bd || d > (g_CellsOpen ? 900.0 : 400.0))
+					continue
+				if (!g_CellsOpen)
 				{
-					bd = d
-					g_PlanEnt[id] = e
-					g_PlanPos[id] = p
+					new tr = create_tr2(), hit
+					engfunc(EngFunc_TraceLine, eye, p, IGNORE_MONSTERS, id, tr)
+					new Float:frac
+					get_tr2(tr, TR_flFraction, frac)
+					hit = get_tr2(tr, TR_pHit)
+					free_tr2(tr)
+					if (frac < 1.0 && hit != e)
+						continue
 				}
+				bd = d
+				g_PlanEnt[id] = e
+				g_PlanPos[id] = p
 			}
 			if (!g_PlanEnt[id])
+				g_Plan[id] = g_CellsOpen ? P_RUN : P_NONE
+		}
+		case P_SECRET:
+		{
+			// (the nearest secret way's far side, if it's not where the guards are)
+			new Float:bd = 999999.0
+			for (new i = 0; i < g_SecretN; i++)
+			{
+				new Float:d = get_distance_f(o, g_Secret[i]) * random_float(0.8, 1.2) + guard_danger(g_Secret[i])
+				if (d < bd && reachable(o, g_Secret[i]))
+				{
+					bd = d
+					g_PlanPos[id] = g_Secret[i]
+				}
+			}
+			if (bd == 999999.0)
 				g_Plan[id] = P_RUN
 		}
 	}
@@ -2274,6 +2797,113 @@ pick_plan_target(id)
 	}
 }
 
+// 1200 more for a place a guard stands within 500 units of (a rebel goes where they aren't)
+Float:guard_danger(const Float:at[3])
+{
+	new Float:g[3]
+	for (new p = 1; p <= g_MaxPlayers; p++)
+		if (is_user_alive(p) && get_user_team(p) == CT_TEAM)
+		{
+			pev(p, pev_origin, g)
+			if (get_distance_f(g, at) < 500.0)
+				return 1200.0
+		}
+	return 0.0
+}
+
+// The gun to go for: one laid out (armoury spots), dropped (a dead guard's), handed out by a trigger
+// walked into or a button pressed - the nearest by the walk (ladders too), away from the guards,
+// within `most` units' walk. Sets the plan's entity and spot.
+bool:pick_gun(id, const Float:o[3], Float:most)
+{
+	new Float:p[3], Float:bd = 999999.0
+	if (g_Mesh)
+		botnav_flood(1, o, 1)
+	new list[96], ln
+	for (new i = 0; i < g_GunsN && ln < sizeof list; i++)
+		if (pev_valid(g_Guns[i]) && !(pev(g_Guns[i], pev_effects) & EF_NODRAW))
+			list[ln++] = g_Guns[i]
+	for (new i = 0; i < g_EquipN && ln < sizeof list; i++)
+		list[ln++] = g_Equip[i]
+	for (new i = 0; i < g_GunBtnN && ln < sizeof list; i++)
+		list[ln++] = g_GunBtn[i]
+	new e = -1
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "weaponbox")) > 0 && ln < sizeof list)
+		if (!(pev(e, pev_effects) & EF_NODRAW))
+			list[ln++] = e
+	for (new i = 0; i < ln; i++)
+	{
+		e = list[i]
+		new bool:btn = in_list(e, g_GunBtn, g_GunBtnN), bool:trig = in_list(e, g_Equip, g_EquipN)
+		if (btn || trig)
+		{
+			ent_center(e, p)
+			// (a trigger: walked into at its foot)
+			if (trig)
+			{
+				new Float:mn[3]
+				pev(e, pev_absmin, mn)
+				p[2] = mn[2] + 20.0
+			}
+		}
+		else
+			pev(e, pev_origin, p)
+		if (btn && !press_point(e, p))
+			continue
+		new Float:d = get_distance_f(o, p)
+		if (g_Mesh)
+		{
+			new a = botnav_area_at(p)
+			if (a >= 0)
+			{
+				d = botnav_flood_dist(1, a)
+				if (d < 0.0)
+					continue
+			}
+		}
+		if (d > most)
+			continue
+		d = d * random_float(0.8, 1.2) + guard_danger(p)
+		if (d < bd)
+		{
+			bd = d
+			g_PlanEnt[id] = e
+			g_PlanPos[id] = p
+		}
+	}
+	return g_PlanEnt[id] != 0
+}
+
+// Where a button is pressed from: the nearest floor (a nav area) with the button in a press's reach
+bool:press_point(b, Float:out[3])
+{
+	if (!g_Mesh)
+	{
+		ent_center(b, out)
+		return true
+	}
+	new Float:at[3], Float:lo[3], Float:hi[3], Float:q[3], Float:best = 9999.0
+	ent_center(b, at)
+	new n = botnav_area_count()
+	for (new i = 0; i < n; i++)
+	{
+		botnav_area_box(i, lo, hi)
+		if (at[0] < lo[0] - 120.0 || at[0] > hi[0] + 120.0 || at[1] < lo[1] - 120.0 || at[1] > hi[1] + 120.0)
+			continue
+		q[0] = floatclamp(at[0], lo[0], hi[0])
+		q[1] = floatclamp(at[1], lo[1], hi[1])
+		q[2] = (lo[2] + hi[2]) * 0.5 + 64.0
+		new Float:d = get_distance_f(q, at)
+		if (d < best)
+		{
+			best = d
+			out = q
+			out[2] -= 64.0
+		}
+	}
+	return best < 110.0
+}
+
 // The floor the cell button is reached from: the nearest point of a nav area with the button
 // within a press's reach of the eyes (a button up a ladder, behind a counter, over a desk)
 press_spot()
@@ -2289,7 +2919,7 @@ press_spot()
 	if (ct > 0)
 	{
 		pev(ct, pev_origin, from)
-		botnav_flood(0, from)
+		botnav_flood(0, from, 1)
 	}
 	new n = botnav_area_count()
 	for (new i = 0; i < n; i++)
@@ -2322,45 +2952,110 @@ bool:reachable(const Float:from[3], const Float:to[3])
 	new a = botnav_area_at(to)
 	if (a < 0)
 		return true	// (off the mesh: let the brain try)
-	botnav_flood(1, from)
+	botnav_flood(1, from, 1)
 	return botnav_flood_dist(1, a) >= 0.0
 }
 
 rebel_bot(id, Float:now)
 {
-	// guards are fair game now (for a rebel, a guard is an enemy again)
-	sync_ignores(id, 0)
+	// guards are fair game now (for a rebel, a guard is an enemy again) - but one sneaking off to a
+	// gun, a vent or a hiding place with only a knife doesn't pick a fight on the way: it leaves the
+	// guards alone unless they shoot at it
+	new bits
+	if (!has_gun(id) && get_gametime() - g_HurtAt[id] > 3.0
+		&& (g_Plan[id] == P_GUN || g_Plan[id] == P_VENT || g_Plan[id] == P_RUN || g_Plan[id] == P_SECRET))
+	{
+		for (new g = 1; g <= g_MaxPlayers; g++)
+			if (is_user_alive(g) && get_user_team(g) == CT_TEAM)
+				bits |= 1 << (g & 31)
+	}
+	sync_ignores(id, bits)
 	if (now - g_SentAt[id] < 1.0)
 		return
 	g_SentAt[id] = now
+	new Float:o[3]
+	pev(id, pev_origin, o)
 	switch (g_Plan[id])
 	{
 		case P_GUN:
 		{
-			if (has_gun(id) || !pev_valid(g_PlanEnt[id]) || now - g_PlanSince[id] > 50.0)
+			new e = g_PlanEnt[id]
+			if (has_gun(id) || !pev_valid(e) || now - g_PlanSince[id] > 50.0)
 			{
 				g_Plan[id] = P_NONE
 				return
 			}
+			// (a dropped gun someone else took: another)
+			if (!in_list(e, g_GunBtn, g_GunBtnN) && !in_list(e, g_Equip, g_EquipN) && (pev(e, pev_effects) & EF_NODRAW))
+			{
+				if (!pick_gun(id, o, 2500.0))
+					g_Plan[id] = P_NONE
+				return
+			}
 			lsbot_block_pickup(id, 0.0)
-			lsbot_go_to(id, g_PlanPos[id], 98, 5.0, 40.0)
+			if (in_list(e, g_GunBtn, g_GunBtnN))
+			{
+				// a button that hands out guns: there, a look at it and a press
+				new Float:at[3], Float:eye[3]
+				ent_center(e, at)
+				eye = o
+				eye[2] += 17.0
+				if (get_distance_f(eye, at) < 100.0)
+				{
+					lsbot_look_at(id, at, 1.0)
+					dllfunc(DLLFunc_Use, e, id)
+					jlog("gun_button %d btn %d", id, e)
+					// (once: what it gave, or nothing, then on with a gun or without)
+					g_PlanEnt[id] = 0
+					g_Plan[id] = P_NONE
+					return
+				}
+				lsbot_go_to(id, g_PlanPos[id], 98, 5.0, 24.0)
+			}
+			else
+				lsbot_go_to(id, g_PlanPos[id], 98, 5.0, 30.0)
 		}
 		case P_VENT:
 		{
 			new e = g_PlanEnt[id]
+			if (g_VentStep[id])
+			{
+				// through it, then off: a hiding place or far from the guards
+				if (get_distance_f(o, g_Through[id]) < 90.0 || now - g_PlanSince[id] > 60.0)
+				{
+					jlog("vent_through %d t %.1f made %d", id, now - g_RoundStart, get_distance_f(o, g_Through[id]) < 90.0)
+					g_VentStep[id] = 0
+					g_Plan[id] = g_SecretN && random_num(0, 1) ? P_SECRET : P_RUN
+					pick_plan_target(id)
+					return
+				}
+				lsbot_go_to(id, g_Through[id], 98, 4.0, 40.0)
+				return
+			}
 			if (!pev_valid(e) || pev(e, pev_solid) == SOLID_NOT || now - g_PlanSince[id] > 40.0)
 			{
-				// (through it: off, away from the guards)
-				if (pev_valid(e) && pev(e, pev_solid) == SOLID_NOT)
+				if (pev_valid(e) && pev(e, pev_solid) == SOLID_NOT && vent_far_side(e, o, g_Through[id]))
+				{
 					jlog("vent_broken %d t %.1f", id, now - g_RoundStart)
+					g_VentStep[id] = 1
+					lsbot_go_to(id, g_Through[id], 98, 4.0, 40.0)
+					return
+				}
 				g_Plan[id] = P_RUN
 				pick_plan_target(id)
 				return
 			}
-			new Float:o[3]
-			pev(id, pev_origin, o)
 			if (get_distance_f(o, g_PlanPos[id]) < 110.0)
 			{
+				// (not with a guard right there: a swing would catch him)
+				new ng = nearest_guard(id), Float:gp[3]
+				if (ng)
+				{
+					pev(ng, pev_origin, gp)
+					if (get_distance_f(o, gp) < 150.0)
+						return
+				}
+				lsbot_force_knife(id, 2.0)
 				lsbot_look_at(id, g_PlanPos[id], 1.2)
 				lsbot_force_fire(id, 1.0)
 			}
@@ -2379,6 +3074,21 @@ rebel_bot(id, Float:now)
 		{
 			lsbot_go_to(id, g_PlanPos[id], 95, 5.0, 150.0)
 		}
+		case P_SECRET:
+		{
+			// through the fake wall and lie low there; found, it fights
+			if (get_distance_f(o, g_PlanPos[id]) < 120.0)
+			{
+				if (g_PlanEnt[id] == 0)
+				{
+					g_PlanEnt[id] = -1
+					jlog("secret_reached %d t %.1f", id, now - g_RoundStart)
+				}
+				lsbot_freeze(id, 3.0)
+			}
+			else
+				lsbot_go_to(id, g_PlanPos[id], 95, 5.0, 80.0)
+		}
 		default:
 		{
 			// a rebel with a gun, or caught out: fights the guards
@@ -2390,6 +3100,74 @@ rebel_bot(id, Float:now)
 			}
 		}
 	}
+}
+
+// The far side of a broken vent: under a grate in the floor, past one in a wall (the side away from
+// the rebel), on the nav
+bool:vent_far_side(e, const Float:o[3], Float:out[3])
+{
+	new Float:mn[3], Float:mx[3], Float:c[3]
+	pev(e, pev_absmin, mn)
+	pev(e, pev_absmax, mx)
+	ent_center(e, c)
+	out = c
+	if (mx[2] - mn[2] <= 16.0)
+		out[2] = mn[2] - 40.0
+	else if (mx[0] - mn[0] < mx[1] - mn[1])
+	{
+		out[0] += o[0] < c[0] ? 64.0 : -64.0
+		out[2] = mn[2] + 20.0
+	}
+	else
+	{
+		out[1] += o[1] < c[1] ? 64.0 : -64.0
+		out[2] = mn[2] + 20.0
+	}
+	return !g_Mesh || botnav_area_at(out) >= 0
+}
+
+// What a bot that's just been made a rebel does when it had no plan of its own: a hothead fights;
+// the rest go for a gun close by, a secret way or a run, else fight
+rebel_choice(id)
+{
+	if (!is_user_bot(id) || g_Plan[id] != P_NONE || !g_Live || has_gun(id))
+		return
+	new temper = g_NoPeople ? 1 : people_get(id, "temper")
+	if (temper == 2 || random_num(1, 100) <= 30)
+		return
+	new Float:o[3]
+	pev(id, pev_origin, o)
+	if (pick_gun(id, o, 1500.0))
+		g_Plan[id] = P_GUN
+	else
+	{
+		g_Plan[id] = g_SecretN && random_num(0, 1) ? P_SECRET : P_RUN
+		pick_plan_target(id)
+	}
+	if (g_Plan[id] == P_NONE || g_Plan[id] == P_STAB)
+	{
+		g_Plan[id] = P_NONE
+		return
+	}
+	g_PlanSince[id] = get_gametime()
+	jlog("plan %d %s t %.1f traits %s caught_out 1", id, PLAN_ID[g_Plan[id]], get_gametime() - g_RoundStart, g_Persona[id])
+}
+
+// A rebel bot going through a broken vent crawls through it (a vent is lower than a man standing)
+public fw_cmdstart(id, uc, seed)
+{
+	if (id < 1 || id > g_MaxPlayers || !g_VentStep[id] || !is_user_alive(id) || !is_user_bot(id))
+		return FMRES_IGNORED
+	new e = g_PlanEnt[id]
+	if (!pev_valid(e))
+		return FMRES_IGNORED
+	new Float:o[3], Float:c[3]
+	pev(id, pev_origin, o)
+	ent_center(e, c)
+	if (get_distance_f(o, c) > 110.0)
+		return FMRES_IGNORED
+	set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
+	return FMRES_IGNORED
 }
 
 bool:has_gun(id)
