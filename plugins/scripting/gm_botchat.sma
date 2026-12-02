@@ -10514,7 +10514,10 @@ model_parse(bot)
 		new tag[12]
 		if (close > 4 && close - 4 < sizeof tag)
 			copy(tag, close - 4, said[4])
-		if (!tag[0] || !model_tag_ok(bot, tag))
+		// (and never on bait: a line that is itself banned - a threat, real-life details, self-harm -
+		// is not an order, whatever the model made of it)
+		new hcat[12]
+		if (!tag[0] || !model_tag_ok(bot, tag) || banned(g_HumanMsg, hcat, charsmax(hcat)))
 		{
 			copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
 			model_done(bot, "", "badtag")
