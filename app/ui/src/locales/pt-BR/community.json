@@ -663,8 +663,8 @@
       "pluginCalls": "chama outros plugins",
       "kicksPlayers": "pode kickar jogadores"
     },
-    "question": "Este modo mexe em mais coisas do que só no próprio jogo: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?",
-    "questionDiffers": "Este modo faz mais do que a entrada dele na lista diz: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?"
+    "question": "Este modo vai além do próprio modo de jogo: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?",
+    "questionDiffers": "Este modo faz mais do que o item dele na Comunidade diz: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?"
   },
   "trust": {
     "pulled": {
@@ -685,7 +685,7 @@
     },
     "settingsRisky": {
       "label": "Só configurações",
-      "note": "Um modo do Game Mode Studio: sem plugins próprios, mas mexe em mais coisas do que só no próprio jogo (veja os selos)."
+      "note": "Um modo do Game Mode Studio: sem plugins próprios, mas vai além do próprio modo de jogo (veja os selos)."
     },
     "plugins": {
       "label": "Plugins",

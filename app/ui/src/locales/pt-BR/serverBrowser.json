@@ -100,7 +100,7 @@
     "noServersAreOnThe": "Nenhum servidor na lista agora. Hospede um em Servidores e ligue \"Na lista de servidores do Loner-Strike\" na aba Quem pode entrar dele.",
     "noFavoritesYetAddA": "Nenhum favorito ainda. Adicione um servidor pelo endereço, ou escolha um em outra aba e clique em Adicionar aos favoritos.",
     "serversYouJoinFromHere": "Os servidores em que você entrar por aqui aparecem aqui.",
-    "noGamesFoundOnYour": "Nenhum jogo encontrado na sua rede. Confira se o jogo está rodando no outro computador e se vocês dois estão no mesmo Wi-Fi, e clique em Atualizar tudo."
+    "noGamesFoundOnYour": "Nenhum jogo encontrado na sua rede. Confira se o jogo está rodando no outro computador e se vocês dois estão no mesmo Wi-Fi, e clique em \"Atualizar tudo\"."
   },
   "tabs": {
     "internet": "Internet",

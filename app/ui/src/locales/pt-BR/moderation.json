@@ -112,7 +112,7 @@
     "removeHandledReports": "Remover denúncias resolvidas",
     "removing": "Removendo…",
     "remove": "Remover",
-    "removeHandled_one": "Remover a {{count}} denúncia resolvida?",
+    "removeHandled_one": "Remover a denúncia resolvida?",
     "removeHandled_other": "Remover as {{count}} denúncias resolvidas?",
     "removeHandled_many": "Remover as {{count}} denúncias resolvidas?"
   },

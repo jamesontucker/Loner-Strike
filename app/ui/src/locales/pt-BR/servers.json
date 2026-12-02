@@ -366,7 +366,7 @@
     "delete": "Excluir",
     "stopToRebuild": "Pare o servidor primeiro para recriá-lo.",
     "stopToReinstall": "Pare o servidor primeiro para reinstalá-lo.",
-    "reinstallsExtra_one": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e o {{count}} modo extra e os add-ons dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
+    "reinstallsExtra_one": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e o modo extra com os add-ons dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
     "reinstallsExtra_other": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e add-ons extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
     "reinstallsExtra_many": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os {{count}} modos e add-ons extras dele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam.",
     "reinstallsBuiltIn": "Reinstala o Metamod-P, o AMX Mod X, o ReGameDLL e os modos que já vêm com ele. Conserta um servidor que não inicia ou perdeu os mods. Configurações, admins e mapas ficam."
@@ -588,19 +588,19 @@
     "andMore_many": "…e mais {{count}}.",
     "andMore_other": "…e mais {{count}}.",
     "cloudflareCache": "Cache da Cloudflare: {{status}}.",
-    "ready_one": "{{count}} arquivo ({{mb}} MB) pronto, {{copied}} copiados agora.",
-    "ready_many": "{{count}} arquivos ({{mb}} MB) prontos, {{copied}} copiados agora.",
-    "ready_other": "{{count}} arquivos ({{mb}} MB) prontos, {{copied}} copiados agora.",
-    "readyRemoved_one": "{{count}} arquivo ({{mb}} MB) pronto, {{copied}} copiados agora, {{removed}} saíram do servidor.",
-    "readyRemoved_many": "{{count}} arquivos ({{mb}} MB) prontos, {{copied}} copiados agora, {{removed}} saíram do servidor.",
-    "readyRemoved_other": "{{count}} arquivos ({{mb}} MB) prontos, {{copied}} copiados agora, {{removed}} saíram do servidor.",
+    "ready_one": "{{count}} arquivo ({{mb}} MB) pronto; copiados agora há pouco: {{copied}}.",
+    "ready_many": "{{count}} arquivos ({{mb}} MB) prontos; copiados agora há pouco: {{copied}}.",
+    "ready_other": "{{count}} arquivos ({{mb}} MB) prontos; copiados agora há pouco: {{copied}}.",
+    "readyRemoved_one": "{{count}} arquivo ({{mb}} MB) pronto; copiados agora há pouco: {{copied}}; não estão mais no servidor: {{removed}}.",
+    "readyRemoved_many": "{{count}} arquivos ({{mb}} MB) prontos; copiados agora há pouco: {{copied}}; não estão mais no servidor: {{removed}}.",
+    "readyRemoved_other": "{{count}} arquivos ({{mb}} MB) prontos; copiados agora há pouco: {{copied}}; não estão mais no servidor: {{removed}}.",
     "needsCzero_one": "Precisa de arquivos do Condition Zero: {{count}} mapa ({{maps}}). O mirror nunca tem os arquivos da própria Valve, então jogadores do CS 1.6 veem texturas faltando nele.",
     "needsCzero_other": "Precisa de arquivos do Condition Zero: {{count}} mapas ({{maps}}). O mirror nunca tem os arquivos da própria Valve, então jogadores do CS 1.6 veem texturas faltando neles.",
     "needsCzero_many": "Precisa de arquivos do Condition Zero: {{count}} mapas ({{maps}}). O mirror nunca tem os arquivos da própria Valve, então jogadores do CS 1.6 veem texturas faltando neles.",
-    "allMatch_one": "O {{count}} arquivo bate com o servidor e baixa como o jogo espera ({{checked}} verificados).",
+    "allMatch_one": "O único arquivo bate com o servidor e baixa como o jogo espera (verificados: {{checked}}).",
     "allMatch_many": "Todos os {{count}} arquivos batem com o servidor e baixam como o jogo espera ({{checked}} verificados).",
     "allMatch_other": "Todos os {{count}} arquivos batem com o servidor e baixam como o jogo espera ({{checked}} verificados).",
-    "allMatchExtra_one": "O {{count}} arquivo bate com o servidor e baixa como o jogo espera ({{checked}} verificados, {{extra}} a mais no mirror).",
+    "allMatchExtra_one": "O único arquivo bate com o servidor e baixa como o jogo espera (verificados: {{checked}}; a mais no mirror: {{extra}}).",
     "allMatchExtra_many": "Todos os {{count}} arquivos batem com o servidor e baixam como o jogo espera ({{checked}} verificados, {{extra}} a mais no mirror).",
     "allMatchExtra_other": "Todos os {{count}} arquivos batem com o servidor e baixam como o jogo espera ({{checked}} verificados, {{extra}} a mais no mirror)."
   },
@@ -702,7 +702,7 @@
     "rentedServer": "Um servidor alugado (VPS)"
   },
   "hookHowto": {
-    "inDiscordOpenTheChannels": "No Discord, abra as configurações do canal (Editar canal), depois Integrações e depois Webhooks. Crie um novo webhook e clique em Copiar URL do webhook."
+    "inDiscordOpenTheChannels": "No Discord, abra as configurações do canal (Editar canal), depois Integrações e depois Webhooks. Crie um novo webhook e clique em \"Copiar URL do webhook\"."
   },
   "busy": {
     "wiping": "Apagando {{name}}…",

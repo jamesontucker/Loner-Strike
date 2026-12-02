@@ -83,3 +83,38 @@ studio/nodes.json.
 
 The community risk badges ("Runs server commands"…) are English-only strings from the backend,
 so every language shows them in English. They should probably go through the catalog.
+
+## Delta review (2026-12-02)
+
+Two reviewers read the 480 keys added or reworded after the main review (A: 20 findings, B: 13,
+overlapping on 9). Applied: 27 distinct fixes, none rejected. Picks where they differed:
+JB_TOSS_START "recebe a pistola de volta carregada" (B's noun, both added "de volta"); JB_RULES_2
+B's restructure ("Fica marcado para morrer quem …", "pegar uma arma") with A's "duto de
+ventilação"; JB_HIDE_SEEK A's "Lá vamos nós! Quem não se escondeu, já era" (the Brazilian
+esconde-esconde call instead of the "Prontos ou não" calque); run_command help "só é aceito um
+comando por vez" ("por vez" is fine in Brazil, only the missing verb was fixed).
+
+Patterns swept across the whole language:
+- Plural address to all prisoners: JB_SIMON_START "obedeçam", JB_RULES_SIMON "congelem"
+  (checked the other JB_SIMON_*/JB_PLAIN_*/JB_REACT_*/JB_WM_* lines: all vocês).
+- vent = "duto de ventilação" (JB_WHY_VENT, JB_RULES_2); "recebe ela" was the only spoken
+  object pronoun in the new rows; JB_RR_CLICK "*clic*"; JB_GAME_NONE_OUT "ninguém ficou de fora".
+- `_one` with the number after an article: doctor allTexturesFound, editor usesAllCores and
+  pickTheThings, servers allMatch/allMatchExtra/reinstallsExtra, toolsCommon
+  replaceHintsImportedOnes and restoreDefaultsForAll, moderation removeHandled, navfix
+  hiddenServerComputerLoads.
+- Count placeholders with no plural forms of their own moved after a colon: fastdlMirror
+  ready*/readyRemoved*, allMatch*_one ({{checked}}), studio tables.didntFit/refused.
+- UI names in instructions quoted: toolsCommon addedHintsWaypointsCheck_*,
+  theyreAddedMapsHints; navfix areasClickOneToChange_* (also "editá-la"); kits.forModeHelp;
+  serverBrowser noGamesFoundOnYour; servers inDiscordOpenTheChannels.
+- Smaller: sounds overLimit_* "sorteia"; studio ops.cantPromote type "Qualquer"; kits.radiusHelp
+  "um círculo"; risk.questionDiffers listing = "item dele na Comunidade".
+
+Cross-language items: risk.question and trust.settingsRisky.note "vai além do próprio modo de
+jogo"; kits.marks "Marcador"; JB_SPECIAL_LATE now reads as the refusal ("Dia especial só pode
+começar antes de as celas abrirem").
+
+Checks: i18n-check pt-BR no PROBLEM, 100% (app, nodes, game); i18n-langcheck pt-BR 74 hits, all
+existing "same as English" names (none from these changes); i18n-studio-nodes --check passes. No
+GMS_* keys changed.

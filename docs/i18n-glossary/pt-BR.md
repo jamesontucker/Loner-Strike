@@ -436,7 +436,10 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | Simon Says / red light, green light / last to react / hide and seek | O mestre mandou / Batatinha frita 1, 2, 3 (calls SINAL VERDE / SINAL VERMELHO) / o último a reagir está fora / esconde-esconde | the Brazilian games players know |
 | warday / hide and seek day / special day | warday (kept) / dia de esconde-esconde / dia especial | |
 | duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | tiro a tiro / arremesso de pistola / no-scope / queimada (HE) / roleta-russa / corrida | |
-| control room / vent / restricted area (Jailbreak) | sala de controle / ventilação / área proibida | |
+| control room / vent / restricted area (Jailbreak) | sala de controle / duto de ventilação ("quebrou um duto de ventilação") / área proibida | |
+| calls to all prisoners | always vocês: agachem, levantem, pulem, congelem, obedeçam | never singular inside a call to all |
+| nobody's out / gets it back | ninguém ficou de fora / recebe a pistola de volta | never "ninguém saiu", "recebe ela" |
+| *click* (trigger) | *clic* | "clique" is a mouse click |
 | armory / shopkeeper / shop | arsenal / vendedor / loja | |
 | down / out (Last Stand, BR) | caído / fora | revive = reviver |
 | squad / loot / crate / zone | squad / loot / caixa / zona | |
@@ -566,3 +569,15 @@ text a node, pin, setting or choice is named in straight double quotes as transl
   "Top Players places"...) stay English, group named "Limits" (setting limits aren't translated) ·
   radio lines and announcer words stay English (the sounds are), "Announcer:" = "Locutor:" ·
   Half-Life soundtrack track names stay English.
+
+## Delta review rules (2026-12-02)
+
+- A `_one` form that would read "a 1 textura" drops the number: "a única textura", "o único
+  núcleo", "a dica daqui", "Remover a denúncia resolvida?".
+- A count placeholder without plural forms of its own goes after a colon or in parentheses:
+  "copiados agora há pouco: {{copied}}", "Ficaram de fora: {{count}}", "Recusadas ({{count}})".
+- UI names inside instructions in straight quotes: 'clique em "Salvar dicas"', 'troque para
+  "Desenhar área"', '"Qualquer modo": …'.
+- "does more than its own game" (risky modes) = "vai além do próprio modo de jogo".
+- "a random N of them" = "sorteia N delas"; the Studio type Any = "Qualquer" (not "Qualquer
+  coisa"); kits.marks = "Marcador".
