@@ -59,7 +59,7 @@
     "event~player_killed": {
       "title": "Gracz zabity",
       "help": "Uruchamia się, gdy gracz ginie. Atakujący to nikt, gdy zabił go świat (upadek, bomba).",
-      "more": "Uruchamia się przy każdej śmierci. Atakujący to nikt, gdy zrobił to świat (upadek, bomba, trigger_hurt); zanim coś mu dasz, sprawdź go przez „Prawidłowy”.",
+      "more": "Uruchamia się przy każdej śmierci. Atakujący to nikt, gdy zrobił to świat (upadek, bomba, trigger_hurt); zanim coś mu dasz, sprawdź go przez „Czy prawidłowy”.",
       "example": "„Gracz zabity” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -347,9 +347,9 @@
       }
     },
     "comp~on_wave_spawn": {
-      "title": "Fala spawnuje wroga",
+      "title": "Fala zespawnowała stwora",
       "help": "Spawner fali zaraz wprowadzi jednego wroga. Spawner to spawner fal, nie wróg (ten jeszcze nie istnieje): żeby działać na jego wrogach, użyj „Dla każdego stwora” (chwilę później) albo „Stwór zabity”.",
-      "example": "„Fala spawnuje wroga” wypisuje w konsoli serwera to, co zwraca.",
+      "example": "„Fala zespawnowała stwora” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
           "help": "Idzie dalej, gdy skończy."
@@ -886,8 +886,8 @@
       },
       "out": {
         "out": {
-          "label": "Żyje",
-          "help": "Żyje: liczba."
+          "label": "Żywi",
+          "help": "Żywi: liczba."
         }
       },
       "params": {
@@ -1033,7 +1033,7 @@
     },
     "timer~repeat": {
       "title": "Powtarzaj",
-      "help": "Uruchamia Za każdym razem co kilka sekund, określoną liczbę razy (0: do końca rundy). Potem od razu idzie dalej.",
+      "help": "Co kilka sekund uruchamia pin „Za każdym razem”, określoną liczbę razy (0: do końca rundy). Potem od razu idzie dalej.",
       "more": "Uruchamia „Za każdym razem” co tyle sekund, Razy razy (0: do końca rundy albo aż go zatrzymasz). Potem od razu idzie dalej.",
       "cost": "Krótki odstęp z dużą ilością rzeczy po „Za każdym razem” to najczęstszy powód, dla którego tryb zaczyna mulić. Pół sekundy lub więcej zwykle w zupełności wystarcza.",
       "example": "Gdy runda się zaczyna, uruchamia się „Powtarzaj”.",
@@ -1061,7 +1061,7 @@
       },
       "params": {
         "every": {
-          "label": "Co (sekundy)",
+          "label": "Co (s)",
           "help": "Liczba od 0,1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "times": {
@@ -1104,9 +1104,9 @@
         },
         "slot": {
           "label": "Gdzie",
-          "help": "Wybierz: Na górze, na środku, Po lewej, Po prawej, Na środku.",
+          "help": "Wybierz: U góry pośrodku, Po lewej, Po prawej, Na środku.",
           "choices": {
-            "top": "Na górze, na środku",
+            "top": "U góry pośrodku",
             "left": "Po lewej",
             "right": "Po prawej",
             "center": "Na środku"
@@ -1116,7 +1116,7 @@
     },
     "timer~stop_all": {
       "title": "Zatrzymaj timery",
-      "help": "Zatrzymuje każde Opóźnienie, Powtarzaj i Odliczanie tego trybu.",
+      "help": "Zatrzymuje wszystkie timery tego trybu („Opóźnienie”, „Powtarzaj”, „Odliczanie”).",
       "example": "Gdy runda się zaczyna, uruchamia się „Zatrzymaj timery”.",
       "in": {
         "exec": {
@@ -1438,9 +1438,9 @@
         },
         "slot": {
           "label": "Gdzie",
-          "help": "Wybierz: Na górze, na środku, Po lewej, Po prawej, Na środku.",
+          "help": "Wybierz: U góry pośrodku, Po lewej, Po prawej, Na środku.",
           "choices": {
-            "top": "Na górze, na środku",
+            "top": "U góry pośrodku",
             "left": "Po lewej",
             "right": "Po prawej",
             "center": "Na środku"
@@ -1498,7 +1498,7 @@
       "title": "Utwórz komponent",
       "help": "Tworzy komponent przy encji (podłączonej do „Przy encji” albo tej o podanej nazwie), z kluczami w stylu radius=160 capture_secs=8. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost (bez Prędkości i Skali: komponent to strefa).",
       "risk": "Każdy komponent to encja; usuwaj te, których już nie potrzebujesz.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Utwórz komponent”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Utwórz komponent”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -1602,7 +1602,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -1688,7 +1688,7 @@
           "help": "Liczba od 50 do 20000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "secs": {
-          "label": "W ciągu (sekundy)",
+          "label": "W ciągu (s)",
           "help": "Liczba od 1 do 600."
         }
       }
@@ -1786,9 +1786,9 @@
       }
     },
     "comp~door": {
-      "title": "Drzwi",
+      "title": "Otwórz/zamknij drzwi",
       "help": "Otwiera albo zamyka drzwi czasowe.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Drzwi”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Otwórz/zamknij drzwi”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -1806,9 +1806,9 @@
       "params": {
         "do": {
           "label": "Wykonaj",
-          "help": "Wybierz: Otwarty, Zamknij.",
+          "help": "Wybierz: Otwórz, Zamknij.",
           "choices": {
-            "open": "Otwarty",
+            "open": "Otwórz",
             "close": "Zamknij"
           }
         }
@@ -1869,7 +1869,7 @@
     "comp~loot_roll": {
       "title": "Losuj loot",
       "help": "Losuje jeden przedmiot z tabeli lootu (configs/gamemodes/loot.ini), tylko z tego tieru lub niższego (0: dowolny).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Losuj loot”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Losuj loot”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -1904,9 +1904,9 @@
       }
     },
     "comp~zone_skip": {
-      "title": "Następny etap strefy",
+      "title": "Przejdź do następnego etapu strefy",
       "help": "Zmniejszająca się strefa przechodzi teraz do następnego etapu.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Następny etap strefy”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Przejdź do następnego etapu strefy”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2005,7 +2005,7 @@
     "creature~spawn": {
       "title": "Zespawnuj stwora",
       "help": "Tworzy stwora tego typu przy encji (podłączonej do „Przy encji” albo tej o podanej nazwie). Wymaga mózgu botów Loner-Strike ze stworami (debugger powie, jeśli go brak). Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia go w ruch (nieruchomy obiekt potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj stwora”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj stwora”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2119,7 +2119,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -2306,10 +2306,10 @@
     },
     "flow~for_each_player": {
       "title": "Dla każdego gracza",
-      "help": "Uruchamia Za każdym razem raz dla każdego pasującego gracza, potem Potem. Kto i Drużynę można podłączyć kablem (zmienna, „Wybór”); Tylko ci przechodzi zamiast tego przez listę graczy („Gracze w promieniu”...). Przerwij kończy wcześniej. Dla własnej listy użyj Tablice > „Dla każdego”.",
-      "more": "Uruchamia Za każdym razem raz dla każdego pasującego gracza, potem Potem. Pin Gracz to bieżący gracz w Za każdym razem. Kto bierze się z ustawienia, dopóki czegoś do niego nie podłączysz (zmienną enuma Kto, „Wybór”); podłączona Drużyna decyduje zamiast niego. Dla listy zrobionej samemu użyj Tablice > „Dla każdego”.",
+      "help": "Uruchamia „Za każdym razem” raz dla każdego pasującego gracza, a na koniec „Potem”. Kto i Drużynę można podłączyć kablem (zmienna, „Wybór”); Tylko ci przechodzi zamiast tego przez listę graczy („Gracze w promieniu”...). Przerwij kończy wcześniej. Dla własnej listy użyj Tablice > „Dla każdego”.",
+      "more": "Uruchamia „Za każdym razem” raz dla każdego pasującego gracza, a na koniec „Potem”. Pin Gracz to bieżący gracz w „Za każdym razem”. Kto bierze się z ustawienia, dopóki czegoś do niego nie podłączysz (zmienną enuma Kto, „Wybór”); podłączona Drużyna decyduje zamiast niego. Dla listy zrobionej samemu użyj Tablice > „Dla każdego”.",
       "cost": "Najwyżej 32 graczy, więc to tanie. W często tykającym „Powtarzaj” to się sumuje.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdego gracza”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdego gracza”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2369,9 +2369,9 @@
     },
     "flow~for_each_entity": {
       "title": "Dla każdej encji",
-      "help": "Uruchamia Za każdym razem raz dla każdej encji danego rodzaju albo o danej nazwie (najwyżej 512), potem Potem. Rodzaj lub nazwę można podłączyć kablem; Tylko te przechodzi zamiast tego przez listę encji. Przerwij kończy wcześniej. Dla własnej listy użyj Tablice > „Dla każdego”.",
+      "help": "Uruchamia „Za każdym razem” raz dla każdej encji danego rodzaju albo o danej nazwie (najwyżej 512), a na koniec „Potem”. Rodzaj lub nazwę można podłączyć kablem; Tylko te przechodzi zamiast tego przez listę encji. Przerwij kończy wcześniej. Dla własnej listy użyj Tablice > „Dla każdego”.",
       "cost": "Przeszukuje całą mapę przy każdym uruchomieniu. Na starcie rundy w porządku; w szybkim „Powtarzaj” może spowolnić serwer.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdej encji”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdej encji”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2425,7 +2425,7 @@
     "flow~pick_player": {
       "title": "Losowy gracz",
       "help": "Losuje jednego pasującego gracza (Znaleziono) albo uruchamia Brak. Kto i Drużynę można podłączyć kablem; Tylko ci losuje zamiast tego z listy graczy.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Losowy gracz”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Losowy gracz”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2478,7 +2478,7 @@
     "flow~pick_entity": {
       "title": "Losowa encja",
       "help": "Losuje jedną encję danego rodzaju albo o danej nazwie (Znaleziono) albo uruchamia Brak. Rodzaj lub nazwę można podłączyć kablem; Tylko te losuje zamiast tego z listy encji.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Losowa encja”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Losowa encja”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -2550,7 +2550,7 @@
     },
     "timer~stop": {
       "title": "Zatrzymaj timer",
-      "help": "Zatrzymuje jedno Opóźnienie, Powtarzaj albo Odliczanie.",
+      "help": "Zatrzymuje jeden timer: „Opóźnienie”, „Powtarzaj” albo „Odliczanie”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -3095,11 +3095,11 @@
       "params": {
         "sound": {
           "label": "Dźwięk",
-          "help": "Wybierz: Radio: Go go go, Radio: Lock and load, Radio: CT wygrywa, Radio: Terroryści wygrywają, Radio: Remis, Radio: Bomba podłożona, Dzwonek, Blip, Pikanie C4, Grzmot.",
+          "help": "Wybierz: Radio: Go go go, Radio: Lock and load, Radio: Antyterroryści wygrywają, Radio: Terroryści wygrywają, Radio: Remis, Radio: Bomba podłożona, Dzwonek, Blip, Pikanie C4, Grzmot.",
           "choices": {
             "radio/go": "Radio: Go go go",
             "radio/locknload": "Radio: Lock and load",
-            "radio/ctwin": "Radio: CT wygrywa",
+            "radio/ctwin": "Radio: Antyterroryści wygrywają",
             "radio/terwin": "Radio: Terroryści wygrywają",
             "radio/rounddraw": "Radio: Remis",
             "radio/bombpl": "Radio: Bomba podłożona",
@@ -3134,21 +3134,21 @@
       "params": {
         "cvar": {
           "label": "Ustawienie",
-          "help": "Wybierz: Free for all (1 wł.), Friendly fire (1 wł.), Grawitacja (800 normalnie), Czas zakupów (minuty), Kasa na start, Kontrola w powietrzu (10 normalnie), Czas rundy (minuty, od następnej rundy), Freezetime (sekundy, od następnej rundy), Rundy kończą się tylko, gdy tryb tak zdecyduje (1 wł.), Balans drużyn (1 wł.), O ilu graczy więcej niż druga drużyna (0 dowolnie), Bomba dla Terrorystów (1 wł.), Leżących graczy wrogowie mogą dobić (1 wł.; komponenty), HP leżącego gracza, gdy można go dobić (komponenty) i 2 innych.",
+          "help": "Wybierz: Free for all (1 wł.), Friendly fire (1 wł.), Grawitacja (800 normalnie), Czas zakupów (min), Kasa na start, Kontrola w powietrzu (10 normalnie), Czas rundy (min, od następnej rundy), Freezetime (s, od następnej rundy), Rundy kończą się tylko, gdy tryb tak zdecyduje (1 wł.), Balans drużyn (1 wł.), O ilu graczy więcej niż druga drużyna (0 dowolnie), Bomba dla Terrorystów (1 wł.) i 2 inne.",
           "choices": {
             "mp_freeforall": "Free for all (1 wł.)",
             "mp_friendlyfire": "Friendly fire (1 wł.)",
             "sv_gravity": "Grawitacja (800 normalnie)",
-            "mp_buytime": "Czas zakupów (minuty)",
+            "mp_buytime": "Czas zakupów (min)",
             "mp_startmoney": "Kasa na start",
             "sv_airaccelerate": "Kontrola w powietrzu (10 normalnie)",
-            "mp_roundtime": "Czas rundy (minuty, od następnej rundy)",
-            "mp_freezetime": "Freezetime (sekundy, od następnej rundy)",
+            "mp_roundtime": "Czas rundy (min, od następnej rundy)",
+            "mp_freezetime": "Freezetime (s, od następnej rundy)",
             "mp_round_infinite": "Rundy kończą się tylko, gdy tryb tak zdecyduje (1 wł.)",
             "mp_autoteambalance": "Balans drużyn (1 wł.)",
             "mp_limitteams": "O ilu graczy więcej niż druga drużyna (0 dowolnie)",
             "mp_give_player_c4": "Bomba dla Terrorystów (1 wł.)",
-            "ls_down_finish": "Leżących graczy wrogowie mogą dobić (1 wł.; komponenty)",
+            "ls_down_finish": "Wrogowie mogą dobijać leżących (1 wł.; komponenty)",
             "ls_down_hp": "HP leżącego gracza, gdy można go dobić (komponenty)"
           }
         },
@@ -3288,7 +3288,7 @@
     "up~perk_buy": {
       "title": "Kup perka",
       "help": "Gracz kupuje perka za jego cenę (1500 + 1000 za każdy posiadany perk, najwyżej 4); Kupiono mówi, czy się udało.",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Kup perka”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Kup perka”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -3333,8 +3333,8 @@
       },
       "out": {
         "out": {
-          "label": "Ma ją",
-          "help": "Ma ją: tak lub nie."
+          "label": "Ma go",
+          "help": "Ma go: tak lub nie."
         }
       },
       "params": {
@@ -3430,7 +3430,7 @@
     "up~pickup": {
       "title": "Upuść znajdźkę",
       "help": "Upuszcza znajdźkę przy encji; zabiera ją ten, kto po niej przejdzie („Znajdźka zebrana” mówi, co to było). Rodzaj jak resupply, doublepay, onehit, airstrike albo cokolwiek, co obsłużysz sam.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Upuść znajdźkę”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Upuść znajdźkę”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -3455,7 +3455,7 @@
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "life": {
-          "label": "Trwa (sekundy)",
+          "label": "Trwa (s)",
           "help": "Liczba od 1 do 600."
         },
         "colour": {
@@ -3610,7 +3610,7 @@
           "help": "Wł. albo wył."
         },
         "bleed": {
-          "label": "Wykrwawia się po (sekundy)",
+          "label": "Wykrwawia się po (s)",
           "help": "Liczba od 3 do 300."
         },
         "team": {
@@ -3683,7 +3683,7 @@
     },
     "kd~revive": {
       "title": "Podnieś",
-      "help": "Podnosi powalonego gracza (podłączony gracz albo nikt).",
+      "help": "Podnosi powalonego gracza (w imieniu podłączonego gracza albo nikogo).",
       "example": "Gdy gracz się spawnuje, uruchamia się „Podnieś”.",
       "in": {
         "exec": {
@@ -3694,8 +3694,8 @@
           "help": "Gracz. Wymaga kabla."
         },
         "by": {
-          "label": "Przez",
-          "help": "Przez: gracz. Opcjonalne."
+          "label": "Kto",
+          "help": "Kto: gracz. Opcjonalne."
         }
       },
       "out": {
@@ -3717,14 +3717,14 @@
           "help": "Gracz."
         },
         "attacker": {
-          "label": "Przez",
-          "help": "Przez: encja (obiekt na mapie)."
+          "label": "Sprawca",
+          "help": "Sprawca: encja (obiekt na mapie)."
         }
       }
     },
     "kd~on_up": {
       "title": "Gracz wstał",
-      "help": "Powalony gracz znowu stoi (Przez: kto pomógł; on sam przy Quick revive; nikt, gdy zrobił to tryb).",
+      "help": "Powalony gracz znowu stoi (Kto: kto pomógł; on sam przy Quick revive; nikt, gdy zrobił to tryb).",
       "example": "„Gracz wstał” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -3735,8 +3735,8 @@
           "help": "Gracz."
         },
         "by": {
-          "label": "Przez",
-          "help": "Przez: gracz."
+          "label": "Kto",
+          "help": "Kto: gracz."
         }
       }
     },
@@ -3831,7 +3831,7 @@
     },
     "shop~on_buy": {
       "title": "Zakup w sklepie",
-      "help": "Gracz kupił coś w sklepie (przedmiot @ tryb musi tu dać sam).",
+      "help": "Gracz kupił coś w sklepie (przedmiot z @ na początku tryb musi dać tutaj sam).",
       "example": "„Zakup w sklepie” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -3906,7 +3906,7 @@
     "npc~choose": {
       "title": "Powiedz i wybierz",
       "help": "NPC (albo narrator, gdy żaden nie jest podłączony) mówi kwestię, a gracz wybiera odpowiedź; każda odpowiedź uruchamia swoje wyjście (później, gdy wybierze), a Wybrano mówi którą (1-6; 0 żadna). Czas minął: nie wybrano na czas. Odszedł: odszedł, zginął, wyszedł albo zamknął okno. Każdy tekst można podłączyć kablem (zmienna, komórka tabeli), więc jeden node poprowadzi całą rozmowę z tabeli danych; Odpowiedzi ustala, ile się ich pokaże (puste są pomijane). Jedna rozmowa na gracza: nowa kończy starą (jako Odszedł).",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Powiedz i wybierz”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Powiedz i wybierz”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -4084,7 +4084,7 @@
     },
     "npc~behave": {
       "title": "Ustaw zachowanie NPC",
-      "help": "Co NPC robi sam z siebie: stoi, wałęsa się koło swojego miejsca, patroluje swoje cele albo przez jakiś czas idzie za graczem (podłączonym do Śledź).",
+      "help": "Co NPC robi sam z siebie: stoi, wałęsa się koło swojego miejsca, patroluje swoje cele albo przez jakiś czas idzie za graczem (podłączonym do „Idź za”).",
       "example": "Gdy runda się zaczyna, uruchamia się „Ustaw zachowanie NPC”.",
       "in": {
         "exec": {
@@ -4095,8 +4095,8 @@
           "help": "NPC: encja (obiekt na mapie). Wymaga kabla."
         },
         "follow": {
-          "label": "Śledź",
-          "help": "Śledź: gracz. Opcjonalne."
+          "label": "Idź za",
+          "help": "Idź za: gracz. Opcjonalne."
         }
       },
       "out": {
@@ -4107,12 +4107,12 @@
       "params": {
         "do": {
           "label": "Zachowanie",
-          "help": "Wybierz: Stój, Wałęsaj się, Patroluj, Śledź.",
+          "help": "Wybierz: Stój, Wałęsaj się, Patroluj, Idź za.",
           "choices": {
             "stand": "Stój",
             "wander": "Wałęsaj się",
             "patrol": "Patroluj",
-            "follow": "Śledź"
+            "follow": "Idź za"
           }
         }
       }
@@ -4143,7 +4143,7 @@
     "npc~spawn": {
       "title": "Zespawnuj NPC",
       "help": "Tworzy NPC przy encji (podłączonej do „Przy encji”), w punkcie albo przy encji o tej nazwie. Jego model wczytuje się z mapą (models/...mdl). Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia go w ruch (nieruchomy obiekt potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj NPC”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj NPC”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -4212,7 +4212,7 @@
       },
       "params": {
         "at": {
-          "label": "Albo encja o nazwie",
+          "label": "Albo przy encji o nazwie",
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "model": {
@@ -4224,7 +4224,7 @@
           "help": "Tekst: litery, cyfry, spacje i zwykła interpunkcja."
         },
         "yaw": {
-          "label": "Kierunek (stopnie)",
+          "label": "Kierunek (°)",
           "help": "Liczba od -360 do 360."
         },
         "behavior": {
@@ -4255,7 +4255,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -4275,7 +4275,7 @@
     "npc~spawn_use": {
       "title": "Zespawnuj obiekt interaktywny",
       "help": "Tworzy obiekt interaktywny przy encji (podłączonej do „Przy encji”), w punkcie albo przy encji o tej nazwie: model, którego gracze używają (E), z podpowiedzią, gdy na niego patrzą. Raz: można użyć raz na rundę. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia go w ruch (nieruchomy obiekt potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj obiekt interaktywny”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj obiekt interaktywny”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -4344,7 +4344,7 @@
       },
       "params": {
         "at": {
-          "label": "Albo encja o nazwie",
+          "label": "Albo przy encji o nazwie",
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "model": {
@@ -4383,7 +4383,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -4403,7 +4403,7 @@
     "proj~spawn": {
       "title": "Wystrzel pocisk",
       "help": "Wystrzeliwuje model albo sprite (wczytywany z mapą). Skąd: Na pozycji, inaczej Przy encji (oczy gracza) przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry (16 do przodu, gdy nic tam nie podłączono), inaczej oczy właściciela. W którą stronę: Kierunek, inaczej Obrót, inaczej tam, gdzie patrzy Przy encji (albo właściciel), gdy Obróć jak encja jest włączone, plus Obrót dodatkowy; podłączona Prędkość ustawia ruch wprost. Grawitacja 0 leci prosto; 1 spada jak granat. Odbicia: od ścian, zanim się zatrzyma. Obrażenia: w to, co trafi, albo we wszystko w Promieniu (mniej dalej od środka przy Wygasaniu). Zabójstwa liczą się właścicielowi. Przy trafieniu uruchamia się później tylko dla tego pocisku, z tym, co trafił (też przy każdym odbiciu); Po wygaśnięciu, gdy skończy mu się czas. Lata najwyżej 64 naraz; nowa runda je czyści. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Wystrzel pocisk”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wystrzel pocisk”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -4490,12 +4490,12 @@
           "help": "Trafiona encja: encja (obiekt na mapie)."
         },
         "hit_world": {
-          "label": "Trafiony świat",
-          "help": "Trafiony świat: tak lub nie."
+          "label": "Trafił w świat",
+          "help": "Trafił w świat: tak lub nie."
         },
         "hit_zone": {
-          "label": "Trafiona strefa",
-          "help": "Trafiona strefa: liczba."
+          "label": "Strefa trafienia",
+          "help": "Strefa trafienia: liczba."
         },
         "hit_owner": {
           "label": "Właściciel",
@@ -4544,7 +4544,7 @@
           "help": "Liczba od 0 do 4."
         },
         "life": {
-          "label": "Czas życia (sekundy)",
+          "label": "Czas życia (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "bounce": {
@@ -4595,7 +4595,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -4667,7 +4667,7 @@
     },
     "proj~velocity": {
       "title": "Prędkość pocisku",
-      "help": "Jak szybko i w którą stronę leci pocisk (jednostki na sekundę).",
+      "help": "Jak szybko i w którą stronę leci pocisk (jedn./s).",
       "example": "Gdy runda się zaczyna, wynik „Prędkość pocisku” trafia do konsoli serwera.",
       "in": {
         "proj": {
@@ -4806,7 +4806,7 @@
     "br~crate": {
       "title": "Utwórz skrzynkę",
       "help": "Tworzy przy encji skrzynkę z tymi przedmiotami (przedmioty lootu: ak47@30@60 bandage:2 vest2).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Utwórz skrzynkę”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Utwórz skrzynkę”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5012,9 +5012,9 @@
       }
     },
     "br~squad_size": {
-      "title": "Rozmiar squadu",
+      "title": "Ustaw rozmiar squadu",
       "help": "Ustawia rozmiar squadu: 1 solo, 2 duo, 4 squady...",
-      "example": "Gdy runda się zaczyna, uruchamia się „Rozmiar squadu”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw rozmiar squadu”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5122,9 +5122,9 @@
       }
     },
     "wave~scale": {
-      "title": "Trudność rundy",
+      "title": "Ustaw trudność rundy",
       "help": "Mnoży liczebność i HP z tabeli rund (trudność trybu).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Trudność rundy”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw trudność rundy”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5155,9 +5155,9 @@
       }
     },
     "wave~cap": {
-      "title": "Limit żywych",
+      "title": "Ustaw limit żywych",
       "help": "Ile stworów naraz (0: 16 + 2 na obrońcę, 20-48; nigdy ponad limit samej gry).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Limit żywych”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw limit żywych”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5260,9 +5260,9 @@
       }
     },
     "turret~setup": {
-      "title": "Działka",
+      "title": "Ustaw działka",
       "help": "Działka: przyjazne stwory, które strzelają do hordy. Zestaw („Daj zestaw działka” albo linia sklepu z give=turret) stawia się przez USE tam, gdzie patrzy gracz; boty dostają propozycje miejsc na działka za tę cenę. Cena 0: wył.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Działka”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw działka”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5279,7 +5279,7 @@
           "help": "Liczba od 0 do 100000."
         },
         "life": {
-          "label": "Trwa (sekundy, 0: aż zostanie zniszczone)",
+          "label": "Trwa (s, 0: aż zostanie zniszczone)",
           "help": "Liczba od 0 do 3600."
         },
         "per": {
@@ -5328,7 +5328,7 @@
     "turret~place": {
       "title": "Postaw działko",
       "help": "Stawia działko tam, gdzie patrzy gracz: z zestawu albo płatne po cenie działek.",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Postaw działko”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Postaw działko”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5463,7 +5463,7 @@
       "params": {
         "which": {
           "label": "Kto",
-          "help": "Wybierz: Wszyscy, Ludzie, Boty, Terroryści, Antyterroryści, Widzowie, Żyje.",
+          "help": "Wybierz: Wszyscy, Ludzie, Boty, Terroryści, Antyterroryści, Widzowie, Żywi.",
           "choices": {
             "all": "Wszyscy",
             "humans": "Ludzie",
@@ -5471,7 +5471,7 @@
             "t": "Terroryści",
             "ct": "Antyterroryści",
             "spec": "Widzowie",
-            "alive": "Żyje"
+            "alive": "Żywi"
           }
         }
       }
@@ -5504,11 +5504,11 @@
       "params": {
         "format": {
           "label": "Jako",
-          "help": "Wybierz: Data i godzina, Data, Godzina, Dzień tygodnia, Godzina (0-23).",
+          "help": "Wybierz: Data i godzina, Data, Godzina (GG:MM), Dzień tygodnia, Godzina (0-23).",
           "choices": {
             "datetime": "Data i godzina",
             "date": "Data",
-            "time": "Godzina",
+            "time": "Godzina (GG:MM)",
             "weekday": "Dzień tygodnia",
             "hour": "Godzina (0-23)"
           }
@@ -5613,10 +5613,10 @@
       }
     },
     "game~restart_round": {
-      "title": "Restart rundy",
+      "title": "Zrestartuj rundę",
       "help": "Restartuje rundę teraz (wyniki zostają).",
       "risk": "Restartuje rundę dla wszystkich, jak sv_restartround.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Restart rundy”.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zrestartuj rundę”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5632,7 +5632,7 @@
       "title": "Uruchom komendę serwera",
       "help": "Uruchamia komendę konsoli serwera, np. sv_gravity 400 albo mp_restartgame 1. Komendy dotyczące haseł, plików, pluginów albo wyłączające serwer są odrzucane, i tylko jedna komenda naraz (bez ; ). Tryby społeczności, które tego używają, pokazują „uruchamia komendy serwera”.",
       "risk": "Dozwolone są tylko ustawienia rozgrywki i krótka lista bezpiecznych komend; cała reszta jest odrzucana, a „Wykonano” to Nie. Tryb społeczności, który to ma, pokazuje „uruchamia komendy serwera”.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę serwera”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę serwera”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -5662,7 +5662,7 @@
       "title": "Uruchom komendę AMX",
       "help": "Uruchamia komendę admina AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar na hasłach, wczytywanie pluginów, bany i zmiany adminów są odrzucane.",
       "risk": "Przepuszczane są tylko slap, slay, kick, komendy say, zmiany mapy na istniejące mapy i dozwolone ustawienia. Tryb społeczności z tym node'em pokazuje „uruchamia komendy AMX”.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę AMX”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę AMX”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -6277,7 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Ustaw limit fragów",
-      "help": "Ustawia, ile killi do zmiany mapy (0: brak). (mp_fraglimit)",
+      "help": "Ustawia, ile fragów do zmiany mapy (0: bez limitu). (mp_fraglimit)",
       "example": "Gdy runda się zaczyna, uruchamia się „Ustaw limit fragów”.",
       "in": {
         "exec": {
@@ -7228,10 +7228,10 @@
       }
     },
     "player~kick": {
-      "title": "Wyrzuć",
+      "title": "Wyrzuć z serwera",
       "help": "Wyrzuca gracza z serwera z podanym powodem. Gdy robi to agent, najpierw pyta; tryby społeczności, które go używają, mają oznaczenie „wyrzuca graczy”. (Bany zostają przy adminach aplikacji: użyj „Powiadom adminów”.)",
       "risk": "Zabiera gracza z serwera. Tryb społeczności z tym nodem ma oznaczenie „wyrzuca graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć”.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć z serwera”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -7425,7 +7425,7 @@
       "help": "Model (models/...mdl, wczytywany z mapą) w miejscu encji; solidny albo nie. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia go w ruch (nieruchoma rzecz potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów. Kolizja: Jak mówi Solidny (bryła 32 jednostek), Brak (można przejść), Bryła, tylko gracze albo Bryła, gracze i pociski: bryła wielkości samego modelu. W grze obie bryły zatrzymują też pociski (silnik nie ma dla encji solidności tylko dla graczy; w edytorze map „tylko gracze” to niewidzialny brush CLIP).",
       "more": "Stawia model w świecie w miejscu encji. Model wczytuje się razem z mapą, więc musi to być plik, który mają serwer i gracze.",
       "risk": "Każdy prop to encja; gra ma limit (około 900). Usuwaj propy, których już nie potrzebujesz.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj prop”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj prop”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -7517,7 +7517,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Odtwórz dźwięk w miejscu (stary)",
-      "help": "Dźwięk (sound/...wav, wczytywany z mapą) słyszalny wokół pozycji. Zastąpiony przez „Odtwórz dźwięk w lokacji” (głośność, wysokość, zanikanie); ten dalej działa.",
+      "help": "Dźwięk (sound/...wav, wczytywany z mapą) słyszalny wokół pozycji. Zastąpiony przez „Odtwórz dźwięk w punkcie” (głośność, wysokość, zanikanie); ten dalej działa.",
       "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk w miejscu (stary)”.",
       "in": {
         "exec": {
@@ -7774,7 +7774,7 @@
     "fx~lights": {
       "title": "Ustaw styl światła",
       "help": "Jak jasna jest cała mapa: normalnie, ciemno, najciemniej, jasno albo migotanie.",
-      "more": "Zmienia światło całej mapy dla wszystkich, dopóki nie wrócisz do Normalne albo mapa się nie zmieni.",
+      "more": "Zmienia światło całej mapy dla wszystkich, dopóki nie przywrócisz stylu Normalne albo nie zmieni się mapa.",
       "example": "Gdy runda się zaczyna, uruchamia się „Ustaw styl światła”.",
       "in": {
         "exec": {
@@ -7795,7 +7795,7 @@
             "dark": "Ciemne",
             "darkest": "Najciemniejsze",
             "bright": "Jasne",
-            "flicker": "Migotanie"
+            "flicker": "Migoczące"
           }
         }
       }
@@ -7825,14 +7825,14 @@
       "params": {
         "icon": {
           "label": "Ikona",
-          "help": "Wybierz: Strefa zakupów (wózek), C4, Zestaw do rozbrajania, Strefa ratunku, Strefa ucieczki, Strefa ewakuacji VIP-a, Stoper, Czaszka, Małe C4, Mały VIP, Zakładnik, Znak dolara i 13 innych.",
+          "help": "Wybierz: Strefa zakupów (wózek), C4, Zestaw do rozbrajania, Strefa ratunku, Strefa ucieczki, Strefa bezpieczeństwa VIP-a, Stoper, Czaszka, Małe C4, Mały VIP, Zakładnik, Znak dolara i 13 innych.",
           "choices": {
             "buyzone": "Strefa zakupów (wózek)",
             "c4": "C4",
             "defuser": "Rozbrajający",
             "rescue": "Strefa ratunku",
             "escape": "Strefa ucieczki",
-            "vipsafety": "Strefa ewakuacji VIP-a",
+            "vipsafety": "Strefa bezpieczeństwa VIP-a",
             "stopwatch": "Stoper",
             "smallskull": "Czaszka",
             "smallc4": "Małe C4",
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Znacznik celu",
-      "help": "Sprite unoszący się nad encją (podłączoną do Śledź: gracz, NPC, obiekt interaktywny, komponent; podąża za nią) albo w pozycji, dla wszystkich, jednej drużyny albo jednego gracza. Sprite to jeden z sprite'ów gry (sprites/arrow1.spr) albo twój własny (sprites/...spr: idzie razem z trybem, jak jego inne pliki). Usuń go nodem „Usuń znacznik”; znika sam, gdy to, za czym podąża, zniknie.",
+      "help": "Sprite unoszący się nad encją (podłączoną do pinu Śledź: gracz, NPC, obiekt interaktywny, komponent; podąża za nią) albo w pozycji, dla wszystkich, jednej drużyny albo jednego gracza. Sprite to jeden ze sprite'ów gry (sprites/arrow1.spr) albo twój własny (sprites/...spr: idzie razem z trybem, jak jego inne pliki). Usuń go nodem „Usuń znacznik”; znika sam, gdy to, za czym podąża, zniknie.",
       "example": "Gdy runda się zaczyna, uruchamia się „Znacznik celu”.",
       "in": {
         "exec": {
@@ -8018,7 +8018,7 @@
     },
     "fun~burn": {
       "title": "Podpal",
-      "help": "Podpala żywego gracza na kilka sekund: obrażenia co sekundę (frag dostaje Podpalił), płomienie na nim. Gaśnie w wodzie albo gdy czas minie; gasi go też „Ugaś ogień”, śmierć albo nowa runda.",
+      "help": "Podpala żywego gracza na kilka sekund: obrażenia co sekundę (frag dostaje Podpalający), płomienie na nim. Gaśnie w wodzie albo gdy czas minie; gasi go też „Ugaś ogień”, śmierć albo nowa runda.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Podpal”.",
       "in": {
         "exec": {
@@ -8029,8 +8029,8 @@
           "help": "Gracz. Wymaga kabla."
         },
         "by": {
-          "label": "Podpalił",
-          "help": "Podpalił: gracz. Opcjonalne."
+          "label": "Podpalający",
+          "help": "Podpalający: gracz. Opcjonalne."
         }
       },
       "out": {
@@ -8112,7 +8112,7 @@
           "help": "Liczba od 1 do 50."
         },
         "life": {
-          "label": "Długość (sekundy)",
+          "label": "Długość (s)",
           "help": "Liczba od 0,1 do 25."
         }
       }
@@ -8180,7 +8180,7 @@
     "fun~swap": {
       "title": "Zamień miejscami",
       "help": "Dwóch żywych graczy zamienia się miejscami, kierunkiem patrzenia i prędkością. Nie wtedy, gdy któryś utknąłby w ścianie (Zamienieni ma wtedy wartość Nie).",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Zamień miejscami”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Zamień miejscami”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -8244,7 +8244,7 @@
     },
     "fun~camera": {
       "title": "Ustaw kamerę",
-      "help": "Widok gracza: z trzeciej osoby (zza pleców), z powrotem z pierwszej osoby albo przełączenie między nimi. Powrót do pierwszej osoby po śmierci/respawnie: wł. – śmierć to kończy; wył. – zostaje w trzeciej osobie przez śmierci i respawny. Wyjście z serwera zawsze to kończy.",
+      "help": "Widok gracza: z trzeciej osoby (zza pleców), powrót do pierwszej osoby albo przełączenie między nimi. Powrót do pierwszej osoby po śmierci/respawnie: wł. – śmierć to kończy; wył. – zostaje w trzeciej osobie przez śmierci i respawny. Wyjście z serwera zawsze to kończy.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Ustaw kamerę”.",
       "in": {
         "exec": {
@@ -8427,7 +8427,7 @@
     "cast~player": {
       "title": "Jako gracz",
       "help": "Rzutowanie: czy ta encja to gracz (podłączony slot 1-32, boty też)? Sukces z nią jako Graczem, inaczej Nieudany. Użyj tam, gdzie kabel Encji ma iść do pinu Gracza.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Jako gracz”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Jako gracz”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -8455,7 +8455,7 @@
     "cast~creature": {
       "title": "Jako stwór",
       "help": "Rzutowanie: czy ta encja to jeden ze stworów mózgu botów? Sukces z nią jako Stworem (i jego typem), inaczej Nieudany.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Jako stwór”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Jako stwór”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -8605,7 +8605,7 @@
       "title": "Wywołaj funkcję pluginu",
       "help": "Wywołuje publiczną funkcję w innym pluginie AMX Mod X (po pliku, np. gm_components.amxx) z maks. dwiema liczbami; Wynik to to, co zwraca. Tryby społeczności, które go używają, mają oznaczenie „wywołuje inne pluginy”.",
       "risk": "Wywołuje inny plugin. Jeśli tego pluginu albo funkcji nie ma, „Wywołano” ma wartość Nie i nic się nie dzieje. Tryb społeczności z tym nodem ma oznaczenie „wywołuje inne pluginy”.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Wywołaj funkcję pluginu”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Wywołaj funkcję pluginu”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -8740,7 +8740,7 @@
     },
     "event~player_said": {
       "title": "Gracz napisał",
-      "help": "Uruchamia się, gdy gracz pisze na czacie (cokolwiek; Tylko drużyna dla czatu drużynowego).",
+      "help": "Uruchamia się, gdy gracz pisze na czacie (cokolwiek; przy czacie drużynowym Tylko drużyna ma wartość tak).",
       "cost": "Uruchamia się przy każdej linii czatu. W porządku dla kilku sprawdzeń.",
       "example": "„Gracz napisał” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
@@ -8781,8 +8781,8 @@
     },
     "event~weapon_fired": {
       "title": "Gracz strzelił",
-      "help": "Uruchamia się, gdy gracz strzela (najwyżej 10 razy na sekundę na gracza). Często: trzymaj przepływ krótki.",
-      "cost": "Uruchamia się przy każdym strzale (najwyżej dziesięć razy na sekundę na gracza). To, co po nim następuje, trzymaj małe, inaczej zapchany serwer zwolni.",
+      "help": "Uruchamia się, gdy gracz strzela (najwyżej 10 razy na sekundę na gracza). Działa często, więc niech przepływ będzie krótki.",
+      "cost": "Uruchamia się przy każdym strzale (najwyżej dziesięć razy na sekundę na gracza). Niech to, co po nim następuje, będzie krótkie, inaczej obciążony serwer zwolni.",
       "example": "„Gracz strzelił” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -9091,8 +9091,8 @@
           "help": "Priorytet: liczba. Zostaw puste, aby użyć ustawienia."
         },
         "secs": {
-          "label": "Przez (sekundy)",
-          "help": "Przez (sekundy): liczba. Zostaw puste, aby użyć ustawienia."
+          "label": "Przez (s)",
+          "help": "Przez (s): liczba. Zostaw puste, aby użyć ustawienia."
         },
         "influence": {
           "label": "Wpływ osobowości",
@@ -9122,9 +9122,9 @@
         },
         "kind": {
           "label": "Cel",
-          "help": "Wybierz: Broń tego, Przejmij to, Użyj tego, Zlootuj to, Idź i trzymaj tam pozycję, Poluj na to (gracz albo stwór, gdziekolwiek pójdzie).",
+          "help": "Wybierz: Obroń to, Przejmij to, Użyj tego, Zlootuj to, Idź i trzymaj tam pozycję, Poluj na to (gracz albo stwór, gdziekolwiek pójdzie).",
           "choices": {
-            "defend": "Broń tego",
+            "defend": "Obroń to",
             "capture": "Przejmij to",
             "use": "Użyj tego",
             "loot": "Zlootuj to",
@@ -9137,11 +9137,11 @@
           "help": "Liczba od 0 do 100. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "secs": {
-          "label": "Przez (sekundy)",
+          "label": "Przez (s)",
           "help": "Liczba od 1 do 3600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "radius": {
-          "label": "W promieniu (jednostki)",
+          "label": "W promieniu (jedn.)",
           "help": "Liczba od 8 do 4000."
         },
         "influence": {
@@ -9335,7 +9335,7 @@
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "secs": {
-          "label": "Przez (sekundy, 0 do uwolnienia)",
+          "label": "Przez (s, 0: do uwolnienia)",
           "help": "Liczba od 0 do 600."
         }
       }
@@ -9408,7 +9408,7 @@
     },
     "bot~skill": {
       "title": "Natura bota",
-      "help": "Natura bota, tak jak gra nim mózg botów: Skill, Agresja, Gra zespołowa i Chciwość (0-100) oraz styl gry (rusher, lurker, ostrożny, kamper...). Ludzie dają 0 i pusty tekst.",
+      "help": "Natura bota, tak jak gra nim mózg botów: Skill, Agresja, Gra zespołowa i Chciwość (0-100) oraz styl gry (rusher, lurker, ostrożny, kamper...). Dla ludzi: 0 i pusty tekst.",
       "example": "Gdy gracz się spawnuje, wynik „Natura bota” trafia do konsoli serwera.",
       "in": {
         "bot": {
@@ -9630,9 +9630,9 @@
       }
     },
     "comp~respawn_at": {
-      "title": "Respawn w punkcie",
+      "title": "Respawnij w punkcie",
       "help": "Przywraca martwego gracza w punkcie respawnu (ls_respawn_point) albo przenosi tam żywego.",
-      "example": "Gdy gracz się spawnuje, uruchamia się „Respawn w punkcie”.",
+      "example": "Gdy gracz się spawnuje, uruchamia się „Respawnij w punkcie”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -9679,8 +9679,8 @@
       "example": "Gdy runda się zaczyna, wynik „Żywe stwory” trafia do konsoli serwera.",
       "out": {
         "out": {
-          "label": "Żyje",
-          "help": "Żyje: liczba."
+          "label": "Żywe",
+          "help": "Żywe: liczba."
         }
       }
     },
@@ -9688,7 +9688,7 @@
       "title": "Gracz zaraz oberwie",
       "help": "Uruchamia się tuż przed tym, jak gracz oberwie. Tutaj zablokuj, przeskaluj albo ustaw obrażenia (zadawane są zaraz po tym przepływie).",
       "more": "Uruchamia się, zanim obrażenia wejdą, więc nody obrażeń po nim mogą je przeskalować albo zablokować.",
-      "cost": "Uruchamia się przy każdym trafieniu. To, co po nim następuje, trzymaj małe.",
+      "cost": "Uruchamia się przy każdym trafieniu. Niech to, co po nim następuje, będzie krótkie.",
       "example": "„Gracz zaraz oberwie” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -9843,11 +9843,11 @@
       },
       "params": {
         "secs": {
-          "label": "Odpada po (sekundy)",
+          "label": "Odpada po (s)",
           "help": "Liczba od 3 do 300."
         },
         "hold": {
-          "label": "Trzymanie USE (sekundy)",
+          "label": "Trzymanie USE (s)",
           "help": "Liczba od 1 do 20."
         },
         "health": {
@@ -9911,8 +9911,8 @@
           "help": "Gracz."
         },
         "by": {
-          "label": "Podniósł",
-          "help": "Podniósł: gracz."
+          "label": "Podnoszący",
+          "help": "Podnoszący: gracz."
         }
       }
     },
@@ -10404,7 +10404,7 @@
     "flow~do_n": {
       "title": "Zrób N razy",
       "help": "Przepuszcza przepływ N razy, aż do Resetu.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zrób N razy”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zrób N razy”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10445,7 +10445,7 @@
           "help": "Uruchamia ten node."
         },
         "open": {
-          "label": "Otwarty",
+          "label": "Otwórz",
           "help": "Otwiera bramkę."
         },
         "close": {
@@ -10473,7 +10473,7 @@
     "flow~flipflop": {
       "title": "Flip Flop",
       "help": "Idzie do A, potem do B, potem znowu do A... Czy A mówi, gdzie poszło przed chwilą.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Flip Flop”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Flip Flop”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10498,7 +10498,7 @@
       "title": "Pętla For",
       "help": "Uruchamia Ciało pętli raz dla każdej liczby od Pierwsza do Ostatnia (najwyżej 10000 razy), potem Zakończono.",
       "cost": "Każdy krok uruchamia wszystko, co jest podłączone do „Ciała pętli”. Tysiące kroków naraz mogą na chwilę przyciąć serwer.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10540,7 +10540,7 @@
     "flow~for_loop_break": {
       "title": "Pętla For z przerwaniem",
       "help": "„Pętla For”, która kończy się wcześniej, gdy przepływ wejdzie do Przerwij.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For z przerwaniem”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Pętla For z przerwaniem”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10890,8 +10890,8 @@
     },
     "creature~for_each": {
       "title": "Dla każdego stwora",
-      "help": "Uruchamia Za każdym razem raz dla każdego żywego stwora (danego typu albo dowolnego), potem Potem. Przyjazne (działka) są pomijane. Za każdym uruchomieniem przechodzi przez wszystkie stwory: nie wstawiaj go do przepływów co klatkę.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdego stwora”, a jego wynik trafia do konsoli serwera.",
+      "help": "Uruchamia „Za każdym razem” raz dla każdego żywego stwora (danego typu albo dowolnego), a na koniec „Potem”. Przyjazne (działka) są pomijane. Za każdym uruchomieniem przechodzi przez wszystkie stwory: nie wstawiaj go do przepływów co klatkę.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Dla każdego stwora”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -10997,7 +10997,7 @@
     },
     "creature~can_see": {
       "title": "Czy widzi",
-      "help": "Czy z oczu stwora jest czysta linia do gracza albo encji?",
+      "help": "Czy stwór widzi gracza albo encję (nic nie zasłania linii wzroku)?",
       "example": "Gdy runda się zaczyna, wynik „Czy widzi” trafia do konsoli serwera.",
       "in": {
         "creature": {
@@ -11044,7 +11044,7 @@
       },
       "params": {
         "name": {
-          "label": "Albo encja o nazwie",
+          "label": "Albo do encji o nazwie",
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "then": {
@@ -11180,14 +11180,14 @@
       },
       "params": {
         "mult": {
-          "label": "Razy jego prędkość",
+          "label": "Mnożnik prędkości",
           "help": "Liczba od 0,2 do 3. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         }
       }
     },
     "creature~set_tier": {
       "title": "Ustaw tier stwora",
-      "help": "Ustawia stworowi tier od 0 do 3 (2: żółta skorupa, 3: czerwono-pomarańczowa i trochę większy), tak jak klucz spawnu tier; jego HP zachowuje swoją proporcję. Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
+      "help": "Ustawia stworowi tier od 0 do 3 (2: żółta skorupa, 3: czerwono-pomarańczowa skorupa i nieco większy stwór), tak jak klucz spawnu tier; jego HP zostaje na tym samym procencie. Wymaga mózgu botów ze sterowaniem stworami 2 (ls_creature_ver 2); jeśli jest starszy, tryb pisze o tym w logu serwera.",
       "example": "Gdy runda się zaczyna, uruchamia się „Ustaw tier stwora”.",
       "in": {
         "exec": {
@@ -11242,7 +11242,7 @@
       },
       "params": {
         "name": {
-          "label": "Albo encja o nazwie",
+          "label": "Albo do encji o nazwie",
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         }
       }
@@ -11393,9 +11393,9 @@
     },
     "table~for_each": {
       "title": "Dla każdego wiersza",
-      "help": "Uruchamia Za każdym razem raz dla każdego wiersza tabeli, po kolei, z komórkami tego wiersza; potem Potem.",
+      "help": "Uruchamia „Za każdym razem” raz dla każdego wiersza tabeli, po kolei, z komórkami tego wiersza; na koniec „Potem”.",
       "more": "Uruchamia Za każdym razem dla każdego wiersza po kolei, z komórkami tego wiersza jako pinami (i Wiersz, jego numer). Potem uruchamia się raz po ostatnim.",
-      "cost": "Tabela ma najwyżej 256 wierszy, a odczyt jednego nic prawie nie kosztuje: plugin trzyma tabele jako stałe listy.",
+      "cost": "Tabela ma najwyżej 256 wierszy, a odczyt jednego prawie nic nie kosztuje: plugin trzyma tabele jako stałe listy.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -11678,9 +11678,9 @@
       }
     },
     "cond~is_valid": {
-      "title": "Prawidłowy",
+      "title": "Czy prawidłowy",
       "help": "Czy encja istnieje? Działa każdy uchwyt encji: gracz albo bot, prop, stwór, NPC, obiekt interaktywny, komponent, zespawnowana encja albo broń (Encja z noda spawnującego), encja mapy. Usunięta nie jest prawidłowa.",
-      "example": "Gdy runda się zaczyna, wynik „Prawidłowy” trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, wynik „Czy prawidłowy” trafia do konsoli serwera.",
       "in": {
         "in": {
           "label": "Obiekt",
@@ -12067,7 +12067,7 @@
       "in": {
         "n": {
           "label": "Które",
-          "help": "Które: liczba. Zostaw puste, aby użyć ustawienia."
+          "help": "Który: liczba. Zostaw puste, aby użyć ustawienia."
         }
       },
       "out": {
@@ -12140,7 +12140,7 @@
     },
     "marker~for_each": {
       "title": "Dla każdego znacznika",
-      "help": "Uruchamia Za każdym razem raz dla każdego znacznika tego rodzaju (punkty ścieżki po kolei), potem Potem.",
+      "help": "Uruchamia „Za każdym razem” raz dla każdego znacznika tego rodzaju (punkty ścieżki po kolei), a na koniec „Potem”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -12388,12 +12388,12 @@
       "params": {
         "what": {
           "label": "Co",
-          "help": "Wybierz: Pozycja, Pozycja oczu, Kierunek celowania, Cel celownika (gdzie trafia celownik), Prędkość.",
+          "help": "Wybierz: Pozycja, Pozycja oczu, Kierunek celowania, Punkt celowania (gdzie trafia celownik), Prędkość.",
           "choices": {
             "origin": "Pozycja",
             "eyes": "Pozycja oczu",
             "aim": "Kierunek celowania",
-            "aim_point": "Cel celownika (gdzie trafia celownik)",
+            "aim_point": "Punkt celowania (gdzie trafia celownik)",
             "velocity": "Prędkość"
           }
         }
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Utwórz strukturę",
-      "help": "Struktura z jej pól. Każde pole to jedna wartość (liczba, tak/nie, tekst, wektor, kolor, plik (model, sprite, dźwięk albo decal), gracz, encja albo uchwyt encji (NPC, stwór, pocisk...), drużyna, timer, pętla dźwięku albo enum); na listę użyj tablicy tej struktury.",
+      "help": "Struktura złożona z pól. Każde pole to jedna wartość (liczba, tak/nie, tekst, wektor, kolor, plik (model, sprite, dźwięk albo decal), gracz, encja albo uchwyt encji (NPC, stwór, pocisk...), drużyna, timer, pętla dźwięku albo enum); na listę użyj tablicy tej struktury.",
       "out": {
         "out": {
           "label": "Struktura",
@@ -13087,7 +13087,7 @@
       }
     },
     "array~find": {
-      "title": "Szukaj",
+      "title": "Znajdź",
       "help": "Indeks pierwszego elementu równego temu (-1, jeśli brak).",
       "in": {
         "array": {
@@ -13581,7 +13581,7 @@
     "eng~flashlight": {
       "title": "Latarka",
       "help": "Włącza albo wyłącza latarkę gracza, pozwala jej używać albo nie (F) i ustawia baterię (0 do 100; -1 zostawia bez zmian).",
-      "more": "Nie pozwalaj używać ją też wyłącza; Pozwól używać to cofa. Bateria to to, co pokazuje HUD; rozładowuje się i ładuje jak zwykle.",
+      "more": "„Nie pozwalaj używać” też ją wyłącza; „Pozwól używać” to cofa. Bateria to stan pokazywany w HUD; rozładowuje się i ładuje jak zwykle.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Latarka”.",
       "in": {
         "exec": {
@@ -13901,8 +13901,8 @@
     },
     "in~holding": {
       "title": "Czy trzyma przycisk",
-      "help": "Czy gracz trzyma teraz ten przycisk wciśnięty? (To, co dotarło do serwera: jest za ekranem gracza o jego ping.)",
-      "more": "To, co dotarło do serwera, więc jest za ekranem gracza o jego ping. Używaj w przepływie, który już działa (timer, „Co tick”), żeby sprawdzić, czy strzał albo kucnięcie są właśnie trzymane.",
+      "help": "Czy gracz trzyma teraz ten przycisk wciśnięty? (Liczy się to, co dotarło do serwera: spóźnia się względem ekranu gracza o jego ping.)",
+      "more": "Liczy się to, co dotarło do serwera, więc spóźnia się względem ekranu gracza o jego ping. Używaj w przepływie, który już działa (timer, „Co tick”), żeby sprawdzić, czy strzał albo kucnięcie są właśnie trzymane.",
       "example": "Gdy gracz się spawnuje, wynik „Czy trzyma przycisk” trafia do konsoli serwera.",
       "in": {
         "player": {
@@ -13994,7 +13994,7 @@
     },
     "cd~start": {
       "title": "Uruchom cooldown",
-      "help": "Uruchamia cooldown o nazwie (np. dash) na Sekundy: dla każdego gracza, każdej drużyny albo wszystkich. Czy gotowe mówi nie, dopóki się nie skończy.",
+      "help": "Uruchamia cooldown o danej nazwie (np. dash) na czas z pinu Sekundy: dla każdego gracza, każdej drużyny albo wszystkich. „Czy gotowe” zwraca Nie, dopóki się nie skończy.",
       "more": "Jeden cooldown na nazwę umiejętności: dla każdego gracza, każdej drużyny albo jeden dla wszystkich. Uruchom go, gdy umiejętność zostanie użyta, i sprawdź „Czy gotowe”, zanim pozwolisz jej znowu zadziałać. Cooldowny gracza zerują się, gdy wychodzi; nowa mapa zeruje wszystkie.",
       "example": "Gdy runda się zaczyna, uruchamia się „Uruchom cooldown”.",
       "in": {
@@ -14270,7 +14270,7 @@
     "wpn~recoil": {
       "title": "Odrzut",
       "help": "Skaluje, jak bardzo podrzuca widok gracza przy strzale: 0 brak, 0,5 połowa, 1 normalnie, 2 podwójnie. Reset po śmierci: wraca do 1, gdy zginie.",
-      "more": "Skaluje podrzut widoku przy każdym strzale. Rozrzut (gdzie lecą kule) jest gry i się nie zmienia.",
+      "more": "Skaluje podrzut widoku przy każdym strzale. Rozrzut (gdzie lecą kule) zostaje taki jak w grze.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Odrzut”.",
       "in": {
         "exec": {
@@ -14423,10 +14423,10 @@
     },
     "save~top": {
       "title": "Najlepsi gracze",
-      "help": "Najlepsi gracze wg zapisanej wartości (nazwa z „Zapisana wartość”), od najwyższej albo od najniższej, także gracze offline (plik zapisu trzyma ich nicki): Za każdym razem uruchamia się raz na miejsce z Miejsce, Nick i Wartość, potem Potem. Ile miejsc: „Top Players places” w ustawieniach Limits trybu (na start 10).",
-      "more": "Odczytuje z pliku zapisu wartość jednej „Zapisana wartość” (wg nazwy) każdego gracza, więc liczą się też gracze spoza serwera, z nickiem, pod jakim ich ostatnio widziano. Za każdym razem uruchamia się raz na miejsce, od najlepszego. Liczba miejsc to „Top Players places”, ustawienie w grupie Limits trybu, na start 10 (kontrola ostrzega powyżej 50).",
+      "help": "Najlepsi gracze wg zapisanej wartości (nazwa z „Zapisana wartość”), od najwyższej albo od najniższej, także gracze offline (plik zapisu trzyma ich nicki): Za każdym razem uruchamia się raz na miejsce z Miejsce, Nick i Wartość, a na koniec „Potem”. Ile miejsc: „Top Players places” w ustawieniach Limits trybu (na start 10).",
+      "more": "Odczytuje z pliku zapisu wartość jednej „Zapisana wartość” (wg nazwy) każdego gracza, więc liczą się też gracze spoza serwera, z nickiem, pod jakim ich ostatnio widziano. Pin „Za każdym razem” uruchamia się raz na każde miejsce, od najlepszego. Liczba miejsc to „Top Players places”, ustawienie w grupie Limits trybu, na start 10 (kontrola ostrzega powyżej 50).",
       "cost": "Przy każdym uruchomieniu przechodzi przez cały plik zapisu: uruchamiaj go od czasu do czasu (start rundy, komenda na czacie), nie co tick.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Najlepsi gracze”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Najlepsi gracze”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14579,7 +14579,7 @@
     "col~set_solid": {
       "title": "Ustaw kolizję encji",
       "help": "Jak koliduje prop, NPC albo zespawnowana rzecz: solidny (blokuje i można go trafić), trigger (rzeczy przez niego przechodzą, ale wyczuwa dotyk) albo przenikalny (nic). Nie dla graczy (dla nich jest „Gracze przenikają się”).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw kolizję encji”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw kolizję encji”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14613,7 +14613,7 @@
     "col~set_size": {
       "title": "Ustaw rozmiar encji",
       "help": "Bryła, jaką zajmuje encja, jako min i maks od jej originu (każde min poniżej swojego maks). Nie dla graczy: ich bryła należy do gry.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw rozmiar encji”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw rozmiar encji”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14662,7 +14662,7 @@
     "col~takes_damage": {
       "title": "Encja przyjmuje obrażenia",
       "help": "Czy prop albo NPC może zostać zraniony (wł.), czy nie (wył.). Nie dla graczy (dla nich jest „God mode”).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Encja przyjmuje obrażenia”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Encja przyjmuje obrażenia”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14708,7 +14708,7 @@
     "col~set_health": {
       "title": "Ustaw HP encji",
       "help": "Ustawia HP propa albo NPC (co najmniej 1; żeby go zniszczyć, użyj jego obrażeń albo usunięcia). Nie dla graczy (dla nich jest „Ustaw HP”).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw HP encji”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Ustaw HP encji”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14741,7 +14741,7 @@
     "vol~spawn": {
       "title": "Zespawnuj strefę triggera",
       "help": "Niewidzialne pudło albo kula, które mówią, kto wchodzi i wychodzi („Wejście w strefę”, „Wyjście ze strefy”). Gdzie: Pozycja albo Przy encji plus Lokalne przesunięcie (X do przodu, Y w prawo, Z w górę wg jej kierunku) - przypięta idzie za encją i obraca się z nią. Obrót (pitch, yaw, roll) obraca pudło; kula go ignoruje. Rozmiar to osobne ustawienie; Prędkość i Skala nie mają zastosowania (strefa sama się nie rusza). Kto się liczy: gracze, stwory albo cokolwiek. Sprawdzane dziesięć razy na sekundę (jedno przeszukanie na strefę). Nazwa pozwala „Gracz wszedł w trigger” i zdarzeniom nakładania ją rozpoznać. Potem uruchamia się od razu, cokolwiek się stało; Zespawnowany albo Nieudany mówi co, a Powód porażki dlaczego (Brak slotów na encje; Osiągnięty limit: „Trigger volumes at once” w Limits; albo Złe dane: encji z Przy encji już nie ma, a nie ma Pozycji). Nie jest solidna, więc nigdy nie sprawdza miejsca.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj strefę triggera”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj strefę triggera”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -14939,7 +14939,7 @@
           "help": "Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -)."
         },
         "secs": {
-          "label": "Tylko pierwszy dotyk na (sekundy)",
+          "label": "Tylko pierwszy dotyk co (s)",
           "help": "Liczba od 0,1 do 60."
         }
       }
@@ -14969,8 +14969,8 @@
           "help": "Trafiona encja: encja (obiekt na mapie)."
         },
         "world": {
-          "label": "Trafiony świat",
-          "help": "Trafiony świat: tak lub nie."
+          "label": "Trafił w świat",
+          "help": "Trafił w świat: tak lub nie."
         },
         "weapon": {
           "label": "Broń",
@@ -14983,7 +14983,7 @@
       },
       "params": {
         "secs": {
-          "label": "Najwyżej raz na strzelca co (sekundy)",
+          "label": "Najwyżej raz na strzelca co (s)",
           "help": "Liczba od 0,05 do 10."
         }
       }
@@ -15061,7 +15061,7 @@
     },
     "col~on_landed": {
       "title": "Gracz wylądował",
-      "help": "Uruchamia się, gdy gracz wyląduje po upadku: jak szybko spadał (jednostki na sekundę; powyżej 580 boli) i obrażenia od upadku, jakie daje za to gra (0 przy „Bez obrażeń od upadku” albo gdy obrażenia od upadku są wyłączone). Małe podskoki się nie liczą.",
+      "help": "Uruchamia się, gdy gracz wyląduje po upadku: jak szybko spadał (jedn./s; powyżej 580 boli) i obrażenia od upadku, jakie daje za to gra (0 przy „Bez obrażeń od upadku” albo gdy obrażenia od upadku są wyłączone). Małe podskoki się nie liczą.",
       "example": "„Gracz wylądował” wypisuje w konsoli serwera to, co zwraca.",
       "out": {
         "then": {
@@ -15270,7 +15270,7 @@
             "mv_flymissile": "Ruch: Lata, uderza w rzeczy",
             "mv_noclip": "Ruch: Przez ściany",
             "mv_step": "Ruch: Chodzi po podłodze",
-            "so_not": "Kolizja: Niesolidny",
+            "so_not": "Kolizja: Brak (przenikalny)",
             "so_trigger": "Kolizja: Tylko dotyk",
             "so_box": "Kolizja: Solidny"
           }
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Pchnij",
-      "help": "Pcha gracza albo encję: tam, gdzie celuje, tam, gdzie patrzy (poziomo), w podłączonym Kierunku, od Punktu albo prosto w górę, z Siłą (jednostki na sekundę). Dodaj zachowuje prędkość i do niej dodaje; Zastąp ją ustawia. Podbicie dodaje lekkie pchnięcie w górę, żeby tarcie nie trzymało ludzi na ziemi. Jump pady, dashe, odrzut.",
+      "help": "Pcha gracza albo encję: tam, gdzie celuje, tam, gdzie patrzy (poziomo), w podłączonym Kierunku, od Punktu albo prosto w górę, z Siłą (jedn./s). Dodaj zachowuje prędkość i do niej dodaje; Zastąp ją ustawia. Podbicie dodaje lekkie pchnięcie w górę, żeby tarcie nie trzymało ludzi na ziemi. Jump pady, dashe, odrzut.",
       "example": "Gdy runda się zaczyna, uruchamia się „Pchnij”.",
       "in": {
         "exec": {
@@ -15695,7 +15695,7 @@
           "help": "Wł. albo wył."
         },
         "length": {
-          "label": "Długość (sekundy, przy Zapętl)",
+          "label": "Długość (s, przy Zapętl)",
           "help": "Liczba od 0,1 do 60."
         }
       }
@@ -15764,7 +15764,7 @@
       },
       "params": {
         "fall": {
-          "label": "Spadnij",
+          "label": "Niech spadnie",
           "help": "Wł. albo wył."
         }
       }
@@ -15803,7 +15803,7 @@
     },
     "game~remove_objectives": {
       "title": "Usuń cele mapy",
-      "help": "Zabiera cele mapy (zaznacz które): strefy zakupów, bombsite'y, zakładników, strefy ratunku zakładników, strefy ewakuacji VIP-a, strefy ucieczki. Gra zauważa to w następnej rundzie (bomba nie jest dawana, nie ma zakładników do uratowania); po usunięciu stref zakupów kupowanie nie przechodzi na spawn. Najlepiej przy „Mapa wczytana”.",
+      "help": "Zabiera cele mapy (zaznacz które): strefy zakupów, bombsite'y, zakładników, strefy ratunku zakładników, strefy bezpieczeństwa VIP-a, strefy ucieczki. Gra zauważa to w następnej rundzie (bomba nie jest dawana, nie ma zakładników do uratowania); po usunięciu stref zakupów kupowanie nie przechodzi na spawn. Najlepiej przy „Mapa wczytana”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Usuń cele mapy”.",
       "in": {
         "exec": {
@@ -15833,7 +15833,7 @@
           "help": "Wł. albo wył."
         },
         "vip": {
-          "label": "Strefy ewakuacji VIP-a",
+          "label": "Strefy bezpieczeństwa VIP-a",
           "help": "Wł. albo wył."
         },
         "escape": {
@@ -15922,7 +15922,7 @@
           }
         },
         "dist": {
-          "label": "W zasięgu (jednostki, 0: dowolny)",
+          "label": "W zasięgu (jedn., 0: dowolny)",
           "help": "Liczba od 0 do 8192."
         }
       }
@@ -15990,7 +15990,7 @@
             "sticktog": "Trzymajmy się razem.",
             "getinpos": "Zajmij pozycję i czekaj.",
             "stormfront": "Szturm na front!",
-            "reportin": "Zgłaszać się, drużyna.",
+            "reportin": "Drużyna, meldować się.",
             "affirm": "Potwierdzam / Zrozumiałem.",
             "roger": "Zrozumiałem.",
             "enemyspot": "Wróg zauważony.",
@@ -15999,7 +15999,7 @@
             "inpos": "Jestem na pozycji.",
             "reportingin": "Zgłaszam się.",
             "blow": "Uciekajcie stamtąd, zaraz wybuchnie!",
-            "negative": "Negatyw.",
+            "negative": "Odmowa.",
             "enemydown": "Wróg zabity.",
             "coverme": "Osłaniaj mnie!",
             "takepoint": "Ty prowadzisz.",
@@ -16036,7 +16036,7 @@
     },
     "player~in_zone": {
       "title": "Czy w strefie mapy",
-      "help": "Czy gracz jest teraz w jednej ze stref mapy: strefie zakupów, bombsite, strefie ratunku zakładników, strefie ucieczki albo strefie ewakuacji VIP-a (własnych strefach mapy, tak jak widzi je gra).",
+      "help": "Czy gracz jest teraz w jednej ze stref mapy: strefie zakupów, bombsite, strefie ratunku zakładników, strefie ucieczki albo strefie bezpieczeństwa VIP-a (własnych strefach mapy, tak jak widzi je gra).",
       "example": "Gdy gracz się spawnuje, wynik „Czy w strefie mapy” trafia do konsoli serwera.",
       "in": {
         "player": {
@@ -16053,13 +16053,13 @@
       "params": {
         "zone": {
           "label": "Strefa",
-          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa ewakuacji VIP-a.",
+          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa bezpieczeństwa VIP-a.",
           "choices": {
             "buy": "Strefa zakupów",
             "bomb": "Bombsite",
             "rescue": "Strefa ratunku zakładników",
             "escape": "Strefa ucieczki",
-            "vip": "Strefa ewakuacji VIP-a"
+            "vip": "Strefa bezpieczeństwa VIP-a"
           }
         }
       }
@@ -16080,13 +16080,13 @@
       "params": {
         "zone": {
           "label": "Strefa",
-          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa ewakuacji VIP-a.",
+          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa bezpieczeństwa VIP-a.",
           "choices": {
             "buy": "Strefa zakupów",
             "bomb": "Bombsite",
             "rescue": "Strefa ratunku zakładników",
             "escape": "Strefa ucieczki",
-            "vip": "Strefa ewakuacji VIP-a"
+            "vip": "Strefa bezpieczeństwa VIP-a"
           }
         }
       }
@@ -16107,13 +16107,13 @@
       "params": {
         "zone": {
           "label": "Strefa",
-          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa ewakuacji VIP-a.",
+          "help": "Wybierz: Strefa zakupów, Bombsite, Strefa ratunku zakładników, Strefa ucieczki, Strefa bezpieczeństwa VIP-a.",
           "choices": {
             "buy": "Strefa zakupów",
             "bomb": "Bombsite",
             "rescue": "Strefa ratunku zakładników",
             "escape": "Strefa ucieczki",
-            "vip": "Strefa ewakuacji VIP-a"
+            "vip": "Strefa bezpieczeństwa VIP-a"
           }
         }
       }
@@ -16284,7 +16284,7 @@
     },
     "game~round_end_rules": {
       "title": "Zasady końca rundy",
-      "help": "Nie pozwala rundom kończyć się samym: gdy drużyna zginie w całości, gdy skończy się czas albo w obu przypadkach (wtedy rundę kończy tylko „Zakończ rundę”). Koniec jak zwykle to cofa; nowy tryb zaczyna jak zwykle.",
+      "help": "Sprawia, że rundy nie kończą się same: gdy drużyna zginie w całości, gdy skończy się czas albo w obu przypadkach (wtedy rundę kończy tylko „Zakończ rundę”). Koniec jak zwykle to cofa; nowy tryb zaczyna jak zwykle.",
       "example": "Gdy runda się zaczyna, uruchamia się „Zasady końca rundy”.",
       "in": {
         "exec": {
@@ -16304,7 +16304,7 @@
             "normal": "(Koniec jak zwykle)",
             "elim": "Drużyna zginie w całości",
             "time": "Skończy się czas",
-            "both": "Którekolwiek (kończy je tylko „Zakończ rundę”)"
+            "both": "Oba przypadki (kończy je tylko „Zakończ rundę”)"
           }
         }
       }
@@ -16989,8 +16989,8 @@
           "help": "Sekundy: liczba. Zostaw puste, aby użyć ustawienia."
         },
         "decay": {
-          "label": "Zanikanie (jednostki na sekundę)",
-          "help": "Zanikanie (jednostki na sekundę): liczba. Zostaw puste, aby użyć ustawienia."
+          "label": "Zanikanie (jedn./s)",
+          "help": "Zanikanie (jedn./s): liczba. Zostaw puste, aby użyć ustawienia."
         }
       },
       "out": {
@@ -17020,7 +17020,7 @@
           "help": "Liczba od 0,1 do 25. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "decay": {
-          "label": "Zanikanie (jednostki na sekundę)",
+          "label": "Zanikanie (jedn./s)",
           "help": "Liczba od 0 do 2550. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         }
       }
@@ -17226,7 +17226,7 @@
     },
     "snd~play_2d": {
       "title": "Odtwórz dźwięk 2D",
-      "help": "Dźwięk słyszany wprost, nie z miejsca: przez jednego gracza, drużynę albo wszystkich. Dowolny dźwięk: z gry albo twój. Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Dźwięki na mapie najlepiej mono: stereo .wav słychać w środku głowy, a nie stamtąd, gdzie gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
+      "help": "Dźwięk słyszany wprost, nie z miejsca: przez jednego gracza, drużynę albo wszystkich. Dowolny dźwięk: z gry albo twój. Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Używaj plików .wav mono: stereo słychać w środku głowy, a nie z miejsca, w którym gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
       "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk 2D”.",
       "in": {
         "exec": {
@@ -17280,9 +17280,9 @@
       }
     },
     "snd~play_at": {
-      "title": "Odtwórz dźwięk w lokacji",
-      "help": "Dźwięk z miejsca (pozycji albo tam, gdzie teraz jest encja), głośniejszy z bliska. Zasięg słyszenia to jak daleko niesie. Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Dźwięki na mapie najlepiej mono: stereo .wav słychać w środku głowy, a nie stamtąd, gdzie gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk w lokacji”.",
+      "title": "Odtwórz dźwięk w punkcie",
+      "help": "Dźwięk z miejsca (pozycji albo tam, gdzie teraz jest encja), głośniejszy z bliska. Zasięg słyszenia to jak daleko niesie. Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Używaj plików .wav mono: stereo słychać w środku głowy, a nie z miejsca, w którym gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk w punkcie”.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -17340,7 +17340,7 @@
     },
     "snd~play_on": {
       "title": "Odtwórz dźwięk na encji",
-      "help": "Dźwięk, który dochodzi z encji albo gracza i rusza się z nim, na kanale (nowy dźwięk na tym samym kanale zastępuje poprzedni). Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Dźwięki na mapie najlepiej mono: stereo .wav słychać w środku głowy, a nie stamtąd, gdzie gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
+      "help": "Dźwięk, który dochodzi z encji albo gracza i rusza się z nim, na kanale (nowy dźwięk na tym samym kanale zastępuje poprzedni). Głośność 0 do 1, wysokość tonu 50 do 255 (100 normalnie). Używaj plików .wav mono: stereo słychać w środku głowy, a nie z miejsca, w którym gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
       "example": "Gdy runda się zaczyna, uruchamia się „Odtwórz dźwięk na encji”.",
       "in": {
         "exec": {
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Zapętl dźwięk",
-      "help": "Dźwięk, który gra bez przerwy w miejscu albo jadąc na encji, aż „Zatrzymaj dźwięk” dostanie jego Uchwyt (albo runda skończy się razem z encją). .wav z punktami pętli zapętla się sam; dla takiego bez nich ustaw Odtwarzaj ponownie co (sekundy). Ile gra naraz, to ustawienie trybu (Limits: „Loop sounds at once”, na start 16). Dźwięki na mapie najlepiej mono: stereo .wav słychać w środku głowy, a nie stamtąd, gdzie gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
+      "help": "Dźwięk, który gra bez przerwy w miejscu albo jadąc na encji, aż „Zatrzymaj dźwięk” dostanie jego Uchwyt (albo runda skończy się razem z encją). .wav z punktami pętli zapętla się sam; dla takiego bez nich ustaw „Odtwarzaj ponownie co (s)”. Ile gra naraz, to ustawienie trybu (Limits: „Loop sounds at once”, na start 16). Używaj plików .wav mono: stereo słychać w środku głowy, a nie z miejsca, w którym gra. Twoje dźwięki (sound/custom/...wav) wczytują się z mapą i idą razem z trybem, gdy go publikujesz.",
       "example": "Gdy runda się zaczyna, uruchamia się „Zapętl dźwięk”.",
       "in": {
         "exec": {
@@ -17431,8 +17431,8 @@
           "help": "Wysokość tonu: liczba. Zostaw puste, aby użyć ustawienia."
         },
         "every": {
-          "label": "Odtwarzaj ponownie co (sekundy)",
-          "help": "Odtwarzaj ponownie co (sekundy): liczba. Zostaw puste, aby użyć ustawienia."
+          "label": "Odtwarzaj ponownie co (s)",
+          "help": "Odtwarzaj ponownie co (s): liczba. Zostaw puste, aby użyć ustawienia."
         },
         "sound": {
           "label": "Dźwięk",
@@ -17472,7 +17472,7 @@
           }
         },
         "every": {
-          "label": "Odtwarzaj ponownie co (sekundy; 0: zapętla się sam)",
+          "label": "Odtwarzaj ponownie co (s; 0: zapętla się sam)",
           "help": "Liczba od 0 do 600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         }
       }
@@ -17531,7 +17531,7 @@
     "ent~spawn_entity": {
       "title": "Zespawnuj encję",
       "help": "Tworzy jedną z encji gry z twoimi kluczami (pary klucz=wartość jak na mapie, | między nimi: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Na liście są tylko klasy, które można bezpiecznie tworzyć w trakcie gry: efekty, dźwięki, znaczniki, relaye, znajdźki. Nigdy gracze, worldspawn, sterowanie serwerem game_* ani nic, co wykonuje komendy. Pliki wskazane w kluczach wczytują się z mapą; jeśli któregoś nie ma na serwerze, jest pomijany, nigdy crash. Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia w ruch (nieruchoma rzecz potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca. Kolizja (klasa z modelem: cycler_sprite, cycler): Tak, jak robi to klasa, Brak (można przejść), Bryła, tylko gracze albo Bryła, gracze i pociski: bryła wielkości samego modelu. W grze obie bryły zatrzymują też pociski (silnik nie ma dla encji bryły tylko dla graczy; w edytorze map „tylko gracze” to niewidzialny brush CLIP).",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj encję”, a jego wynik trafia do konsoli serwera.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj encję”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -17652,7 +17652,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -17673,8 +17673,8 @@
     },
     "ent~spawn_weapon": {
       "title": "Zespawnuj broń na ziemi",
-      "help": "Broń albo przedmiot leżący na ziemi, podnoszony jak te z samej mapy: dowolna broń z Counter-Strike, granat, pancerz albo tarcza (tarcza i bronie po M249 na liście wymagają game DLL Loner-Strike). Zapasowa amunicja jest dawana razem z nim przy podniesieniu (-1: jak zwykle w grze). Wraca po przywraca go tyle sekund po zabraniu (0: w następnej rundzie, jak robi gra). Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia w ruch (nieruchoma rzecz potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca.",
-      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj broń na ziemi”, a jego wynik trafia do konsoli serwera.",
+      "help": "Broń albo przedmiot leżący na ziemi, podnoszony jak te z samej mapy: dowolna broń z Counter-Strike, granat, pancerz albo tarcza (tarcza i bronie po M249 na liście wymagają game DLL Loner-Strike). Zapasowa amunicja jest dawana razem z nim przy podniesieniu (-1: jak zwykle w grze). Pin Wraca po przywraca go tyle sekund po zabraniu (0: w następnej rundzie, jak robi gra). Gdzie: Przy encji (jej miejsce, przesunięte o Lokalne przesunięcie wzdłuż jej własnego przodu, prawej strony i góry; obraca się tak jak encja, jeśli Obróć jak encja jest włączone, plus Obrót dodatkowy) albo Na pozycji. Obrót (pitch, yaw, roll) ustawia kierunek wprost; Prędkość wprawia w ruch (nieruchoma rzecz potem spada i się ślizga); Skala zmienia rozmiar modeli i sprite'ów. Gdy miejsce jest zajęte (Spawn Collision Handling z Unreala): Zawsze spawnuj, ignoruj kolizje (Always Spawn z Unreala: może utknąć); Spróbuj obok, ale zawsze spawnuj (Adjust If Possible But Always Spawn); Spróbuj obok, nie spawnuj, jeśli dalej zajęte (Adjust If Possible But Don't Spawn If Colliding); Nie spawnuj, gdy zajęte (Do Not Spawn); albo Ponawiaj co N sekund, do M prób (0: aż będzie wolne). Obok znaczy w granicach Maks. odległości; Przesunięty mówi, że go przesunięto. Wyjścia: Potem idzie dalej od razu; Zespawnowany, gdy już istnieje, Nieudany, gdy się podda (przy Ponawiaj mogą przyjść później); Encja, Sukces, Przesunięty i Powód porażki (Zajęte, Brak slotów na encje, Osiągnięty limit, Brak pliku, Wyczerpane próby, Złe dane) pozwalają spróbować planu B, np. innego miejsca.",
+      "example": "Gdy runda się zaczyna, uruchamia się „Zespawnuj broń na ziemi”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
           "help": "Uruchamia ten node."
@@ -17712,8 +17712,8 @@
           "help": "Zapasowa amunicja: liczba. Zostaw puste, aby użyć ustawienia."
         },
         "respawn": {
-          "label": "Wraca po (sekundy)",
-          "help": "Wraca po (sekundy): liczba. Zostaw puste, aby użyć ustawienia."
+          "label": "Wraca po (s)",
+          "help": "Wraca po (s): liczba. Zostaw puste, aby użyć ustawienia."
         }
       },
       "out": {
@@ -17787,7 +17787,7 @@
           "help": "Liczba od -1 do 1000. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "respawn": {
-          "label": "Wraca po (sekundy; 0: następna runda)",
+          "label": "Wraca po (s; 0: w następnej rundzie)",
           "help": "Liczba od 0 do 600. Kabel w pinie o tej samej nazwie ma pierwszeństwo."
         },
         "copy_rot": {
@@ -17814,7 +17814,7 @@
           "help": "Liczba od 16 do 1024."
         },
         "retry_every": {
-          "label": "Ponawiaj co (sekundy)",
+          "label": "Ponawiaj co (s)",
           "help": "Liczba od 0,1 do 60."
         },
         "retry_tries": {
@@ -17990,7 +17990,7 @@
     },
     "spatial~line_of_sight": {
       "title": "Linia wzroku",
-      "help": "Czy między A i B (każde to encja albo punkt) jest czysta linia? Podłączone encje jej nie blokują (u gracza liczą się oczy). Miejsce trafienia to miejsce, gdzie coś stanęło na drodze.",
+      "help": "Czy między A i B (każde to encja albo punkt) nic nie zasłania linii wzroku? Podłączone encje jej nie blokują (u gracza liczą się oczy). Miejsce trafienia to miejsce, gdzie coś stanęło na drodze.",
       "example": "Gdy runda się zaczyna, wynik „Linia wzroku” trafia do konsoli serwera.",
       "in": {
         "a": {
@@ -18012,8 +18012,8 @@
       },
       "out": {
         "clear": {
-          "label": "Wyczyść",
-          "help": "Wyczyść: tak lub nie."
+          "label": "Widać",
+          "help": "Widać: tak lub nie."
         },
         "hit": {
           "label": "Miejsce trafienia",
@@ -18327,7 +18327,7 @@
     },
     "text~replace": {
       "title": "Zamień tekst",
-      "help": "Tekst, w którym każde Szukaj zamieniono na Zamień na (wielkość liter ma znaczenie).",
+      "help": "Tekst, w którym każde wystąpienie Szukaj zamieniono na Zamień na (wielkość liter ma znaczenie).",
       "example": "Gdy runda się zaczyna, wynik „Zamień tekst” trafia do konsoli serwera.",
       "in": {
         "a": {
@@ -18598,7 +18598,7 @@
       }
     },
     "array~min": {
-      "title": "Min tablicy",
+      "title": "Min. z tablicy",
       "help": "Najmniejsza liczba i jej indeks (-1 dla pustej tablicy).",
       "in": {
         "array": {
@@ -18618,7 +18618,7 @@
       }
     },
     "array~max": {
-      "title": "Maks tablicy",
+      "title": "Maks. z tablicy",
       "help": "Największa liczba i jej indeks (-1 dla pustej tablicy).",
       "in": {
         "array": {
@@ -18654,7 +18654,7 @@
       }
     },
     "array~reverse": {
-      "title": "Wstecz",
+      "title": "Odwróć",
       "help": "Odwraca tablicę: ostatni element na początek.",
       "in": {
         "exec": {
@@ -18731,8 +18731,8 @@
       },
       "out": {
         "out": {
-          "label": "Punkt",
-          "help": "Punkt: liczba."
+          "label": "Iloczyn",
+          "help": "Iloczyn: liczba."
         }
       }
     },
@@ -18958,8 +18958,8 @@
           "help": "Po prawej: liczba."
         },
         "up": {
-          "label": "Góra",
-          "help": "Góra: liczba."
+          "label": "W górę",
+          "help": "W górę: liczba."
         }
       }
     },
@@ -19006,7 +19006,7 @@
       },
       "params": {
         "cone": {
-          "label": "Stożek (stopnie)",
+          "label": "Stożek (°)",
           "help": "Liczba od 1 do 360."
         }
       }
@@ -19033,7 +19033,7 @@
       },
       "params": {
         "cone": {
-          "label": "Stożek (stopnie)",
+          "label": "Stożek (°)",
           "help": "Liczba od 1 do 360."
         }
       }
@@ -19096,8 +19096,8 @@
           "help": "Normalna trafienia: pozycja lub kierunek (X, Y, Z)."
         },
         "hit": {
-          "label": "Trafiony",
-          "help": "Trafiony: tak lub nie."
+          "label": "Trafiło",
+          "help": "Trafiło: tak lub nie."
         }
       },
       "params": {
@@ -19152,7 +19152,7 @@
     },
     "flow~do_once_per_player": {
       "title": "Zrób raz na gracza",
-      "help": "Przepuszcza przepływ raz dla każdego gracza, aż do Reset (wszyscy) albo Resetuj gracza (wtedy podłączony gracz).",
+      "help": "Przepuszcza przepływ raz dla każdego gracza, dopóki nie uruchomisz Reset (dla wszystkich) albo Resetuj gracza (dla gracza podłączonego w tym momencie).",
       "example": "Gdy gracz się spawnuje, uruchamia się „Zrób raz na gracza”.",
       "in": {
         "exec": {
@@ -19225,7 +19225,7 @@
       },
       "params": {
         "interval": {
-          "label": "Interwał (sekundy)",
+          "label": "Interwał (s)",
           "help": "Liczba od 0 do 60."
         }
       }
