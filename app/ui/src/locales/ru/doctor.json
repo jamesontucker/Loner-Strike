@@ -1,7 +1,7 @@
 {
   "allGood": "Всё в порядке",
   "allPassed": "Всё пройдено.",
-  "allTexturesFound_one": "Найдена {{count}} текстура из {{count}}",
+  "allTexturesFound_one": "Все текстуры найдены ({{count}})",
   "allTexturesFound_few": "Найдены все {{count}} текстуры",
   "allTexturesFound_many": "Найдены все {{count}} текстур",
   "allTexturesFound_other": "Все текстуры найдены ({{count}})",
@@ -122,7 +122,7 @@
   "computer_few": "{{count}} файлов нет на этом компьютере",
   "computer_many": "{{count}} файлов нет на этом компьютере",
   "computer_other": "{{count}} файла нет на этом компьютере",
-  "onThisComputerGettingThe_one": "{{count}} файла нет на этом компьютере. Обычно он появляется, если скачать карту заново {{source}}.",
+  "onThisComputerGettingThe_one": "{{count}} файла нет на этом компьютере. Обычно недостающее появляется, если скачать карту заново {{source}}.",
   "onThisComputerGettingThe_few": "{{count}} файлов нет на этом компьютере. Обычно они появляются, если скачать карту заново {{source}}.",
   "onThisComputerGettingThe_many": "{{count}} файлов нет на этом компьютере. Обычно они появляются, если скачать карту заново {{source}}.",
   "onThisComputerGettingThe_other": "{{count}} файла нет на этом компьютере. Обычно они появляются, если скачать карту заново {{source}}.",

@@ -555,3 +555,16 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 - BSP leafs: «листы (leafs)»; callouts «коллауты»; bombsite in sentences «точка закладки
   бомбы»; GameBanana category names stay English (Weapon skins, Map props).
 - In loner_ru.txt the dash is « — » too (scores stay «%d - %d»).
+
+## Settled in the delta review (2026-12-02)
+
+| English | Russian | Notes |
+|---|---|---|
+| "does more than its own game" (risk badges) | выходит за рамки своей игры | never «меняет больше, чем свою игру» |
+| "Do X, or (else) …" | …, иначе … | «или» reads as a choice |
+| GO! (race start) | ВПЕРЁД! | |
+| Marks (kit field) | Маркер | the map-marker noun |
+| creature guard (ls_creature_reserve) | ограничитель существ | «защита существ» reads "protection of creatures" |
+| Jailbreak lines to all prisoners | plural imperatives («выполняйте», «стойте»); the commands stay infinitives (присесть, встать) | |
+| Jailbreak reasons (JB_WHY_*) | always a past-tense verb: «сделал без «Саймон говорит»» | they fill «%n выбывает (%s)» |
+| `_one` follow-up sentences | no pronoun back to the counted noun («Проверь на карте», «— пропущен», «такие звуки») and no «все/этот» before {{count}}; a `_one` without {{count}} gets it («Изменится {{count}} файл:») | 21 файл ≠ «он» |

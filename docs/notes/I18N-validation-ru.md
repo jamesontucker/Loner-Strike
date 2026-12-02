@@ -94,3 +94,28 @@ new. `i18n-studio-nodes.py --check` passes. modeSettings.json regenerated from l
 ## QA
 
 - App (visual QA): `settings:game.switchTo` and `switchToNotSetUp` „Переключиться на …” → „Перейти на …”: the button wrapped to two lines at phone width (Settings, Game).
+
+## Delta review (2026-12-02)
+
+Two reviews (A: 14 rows, B: 19) of the 480 keys added or reworded after the main pass; 24 distinct
+findings once the overlaps are merged.
+
+- **Applied: 24.** Picks: JB_RULES_2 B's (adds «подобранное оружие» and «заход в арсенал или
+  пультовую», matching the JB_WHY_* reasons); B's «выходит за рамки своей игры» for the risk texts;
+  B's «Использует все ядра ({{count}})» and «Все текстуры найдены ({{count}})» (A's kept a doubled or
+  awkward count); A's «сняла эту работу … её» for trust.pulled.note; B's «ограничитель существ» in
+  all four budgetPanel forms.
+- **Rejected: 0.**
+
+Patterns swept across all of ru:
+- Jailbreak: only JB_SIMON_START mixed ты/вы; the Simon/plain/react commands are infinitives
+  (glossary), neutral for a crowd, so they stay. «, или тебя убьют» → «, иначе» (JB_WARN, JB_WARN_HUD,
+  JB_ZONE_HUD); «ед.» → «юн.».
+- «меняет больше, чем свою игру» → «выходит за рамки своей игры» (also community modeMoreOwnGame).
+- `_one` forms read for 21, 31: no «все/этот» before the count, no pronoun pointing back at the
+  counted noun, and {{count}} added where it was missing (toolsCommon filesChange_one, creatures
+  fromCommunityReadOnly_one): 29 strings, 11 of them backend messages in server.json (hidden faces,
+  rmf skipped, restore notes, missing sounds/textures). No «один/одна» wording found.
+
+Checks: i18n-check ru 100%, no PROBLEM lines; i18n-langcheck ru 46 hits, none from these keys;
+i18n-studio-nodes --check passes. No GMS_* keys changed.
