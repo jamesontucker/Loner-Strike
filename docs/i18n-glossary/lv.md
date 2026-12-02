@@ -322,3 +322,38 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | map hints | kartes norādes |
 | tour (first map) | ceļvedis |
 | menus File, Edit, View, Map, Help | Fails, Rediģēt, Skats, Karte, Palīdzība |
+
+## Settled while translating (Studio and tools namespaces)
+
+| English | Latvian |
+|---|---|
+| canvas / wire / pin / flow | audekls / vads / pins (pl. pini) / plūsma |
+| Function / Pure Function / Macro | Funkcija / Pure Funkcija / Makro (capitalized as Blueprint names) |
+| Event Graph | Event Graph (graph name stays); "an event graph" = notikumu grafs |
+| Custom Event | pielāgotais notikums (node names Custom Event, Call, Get, Set, Make, Break stay English) |
+| variable / local variable / scope | mainīgais / lokālais mainīgais / tvērums |
+| struct / enum / array / map (collection) | struktūra / uzskaitījums / masīvs / vārdnīca |
+| data table / snippet / library | datu tabula / fragments / bibliotēka (My library = Mana bibliotēka) |
+| Timeline / track / key (keyframe) / tangent / lane | laika līnija / celiņš / atslēgkadrs / pieskare / josla |
+| reroute point / comment / bookmark / minimap | pārvirzes punkts / komentārs / grāmatzīme / minikarte |
+| Promote to Variable / Collapse to Function | Pārvērst par mainīgo / Sakļaut Funkcijā |
+| break (a wire / link) | pārraut |
+| casting | kastēšana |
+| Quick check / Full check / Test run | Ātrā pārbaude / Pilnā pārbaude / Testa palaišana |
+| breakpoint / debugger / debugging | pārtraukumpunkts / atkļūdotājs / atkļūdošana |
+| Details (Studio panel) / My mode | Īpašības / Mans režīms |
+| Make it mine / Your modes | Padarīt par savu / Tavi režīmi |
+| map marker / map advice | kartes marķieris / ieteikumi kartēm |
+| server cost | servera slodze |
+| tool names | Karšu redaktors, Game Mode Studio, Radību studija, Spraudņu studija, Karšu ārsts, Karšu simulators, Nav failu labotājs, Kolauti, Radaru veidotājs, Tēmēklis un konfigs, Botu personas, Spreju veidotājs, Karšu skatītājs, Atkārtojums, Demo, Tekstūras un modeļi, Kopiena |
+| Tools groups | Radīt, Karšu rīki, Personalizēt, Skatīties un pētīt, Kopīgot |
+| History & restore / focus mode | Vēsture un atjaunošana / fokusa režīms |
+| frame (sprite) / frame (camera, verb) | kadrs / fokusēt |
+| spot / Go to | vieta / Iet uz |
+| hint kinds | Kempošanas vieta, Snaipera vieta, Noturēšanas punkts, Poga, Lēciens, Pietupties, Izvairīšanās zona, Vēlamais maršruts |
+| entity groups (viewer) | trigeri, zonas, plīstošie, slēptuves, siltuma karte, aizsegs, šaušana caur sienām |
+| trace (bot) / thoughts | trase / domas |
+| island (nav) / one-way link | sala / vienvirziena saite |
+| orbit / fly / top-down (camera) | Orbīta / Lidot / No augšas |
+| units (game) | vienības |
+| click / drag / right-drag (shortcut sheet) | klikšķis / vilkt / vilkt ar labo |
