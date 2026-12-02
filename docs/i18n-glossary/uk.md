@@ -409,3 +409,31 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Layers (viewer) / heat map / island | Шари / теплова мапа / острів | |
 | cover / wallbangs / corners / angles they watch | укриття / прострели / кути / кути, які пасуть | |
 | hp | HP | |
+
+### Community, Creature Studio, spray maker, bot people (`community`, `creatures`, `spray`, `people`)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| publish / Publish (tab) | опублікувати / Публікація | button: Опублікувати |
+| unlist / list again | зняти з показу / показати знову | |
+| Browse / Installed / Yours (tabs) | Огляд / Встановлене / Твоє | |
+| Try it | Спробувати | |
+| Must fix / Worth a look / Optional | Виправити / Варто глянути / Необов'язково | check states |
+| Works with bots / Checked with bots / Featured / Made with Loner-Strike | Працює з ботами / Перевірено з ботами / Рекомендоване / Зроблено в Loner-Strike | badges |
+| credits / credit (verb) | авторство / вказати авторство | |
+| cover card | обкладинка | |
+| report (a creation) | скарга / поскаржитися | |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | unchanged | as GameBanana shows them |
+| wave / mix / weight / lineup | хвиля / мікс / вага / список хвиль | |
+| tier / enraged | рівень / лють, лютіє | "Tier 2" = Рівень 2 |
+| aggression; hunt / guard / patrol / wander / keep away / flee | агресія; полювати / охороняти / патрулювати / блукати / триматися подалі / тікати | |
+| home range / flee point | домашня зона / точка втечі | |
+| stand-in (model) | заміна | |
+| built in (type) | вбудований | |
+| HL creatures | хедкраб, гарг, гонарх, вортигонт, гаунд, снарк | template names: Зомбі, Бігун, Громила, Плювака, Асасин, Солдат, Турель, Бос |
+| design / layer / sticker / lettering / words (spray) | дизайн / шар / наліпка / напис / текст | |
+| one color / full color | один колір / повний колір | |
+| YOUR TAG (spray placeholder) | ТВІЙ ТЕГ | |
+| kind of people / trait / regular | тип людей / риса / постійний | |
+| salty / tilty / chill | бісується / тілтовий / спокійний | |
+| rusher, roamer, lurker, camper | рашер, роумер, луркер, кемпер | |
