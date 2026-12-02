@@ -8,6 +8,7 @@ import { NeedsSetup, setupPlace } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { FastdlMirror } from "./FastdlMirror";
 import { openTab, takeSub, TabLink } from "./goto";
+import { tr, Trans, serverText } from "../i18n";
 
 type Color = "default" | "green" | "red" | "blue" | "grey";
 type Ad = { text: string; color: Color };
@@ -39,22 +40,22 @@ type Data = {
 type Reply = Data | { ok: false; error: string };
 const failed = (r: Reply | { error?: string }): r is { ok: false; error: string } => "error" in r && !!r.error;
 
-const COLORS: { id: Color; name: string; css: string }[] = [
-  { id: "default", name: "Normal", css: "var(--chat-default)" },
-  { id: "green", name: "Green", css: "var(--chat-green)" },
-  { id: "red", name: "Red", css: "var(--chat-red)" },
-  { id: "blue", name: "Blue", css: "var(--chat-blue)" },
-  { id: "grey", name: "Gray", css: "var(--chat-grey)" },
-];
-const PLACEHOLDERS: [string, string][] = [
-  ["{server}", "the server's name"],
-  ["{map}", "the map"],
-  ["{nextmap}", "the next map"],
+const COLORS = (): { id: Color; name: string; css: string }[] => ([
+  { id: "default", name: tr("serverExtras:colors.normal"), css: "var(--chat-default)" },
+  { id: "green", name: tr("serverExtras:colors.green"), css: "var(--chat-green)" },
+  { id: "red", name: tr("serverExtras:colors.red"), css: "var(--chat-red)" },
+  { id: "blue", name: tr("serverExtras:colors.blue"), css: "var(--chat-blue)" },
+  { id: "grey", name: tr("serverExtras:colors.gray"), css: "var(--chat-grey)" },
+]);
+const PLACEHOLDERS = (): [string, string][] => ([
+  ["{server}", tr("serverExtras:placeholders.theServersName")],
+  ["{map}", tr("serverExtras:placeholders.theMap")],
+  ["{nextmap}", tr("serverExtras:placeholders.theNextMap")],
   ["{players}", "players, like 9/16"],
-  ["{timeleft}", "time left on the map"],
-];
-const SAMPLE: Record<string, string> = { "{server}": "Friday night frags", "{map}": "de_dust2", "{nextmap}": "cs_office", "{players}": "9/16", "{timeleft}": "12:30" };
-const EXAMPLES = ["Join our Discord: discord.gg/yourserver", "Rules: no cheating, no spawn camping, be nice.", "Say rtv to vote for a new map. Next up: {nextmap}", "Like the server? Say /donate to help keep it running."];
+  ["{timeleft}", tr("serverExtras:placeholders.timeLeftOnTheMap")],
+]);
+const SAMPLE = (): Record<string, string> => ({ "{server}": tr("serverExtras:sample.fridayNightFrags"), "{map}": "de_dust2", "{nextmap}": "cs_office", "{players}": "9/16", "{timeleft}": "12:30" });
+const EXAMPLES = () => ([tr("serverExtras:examples.joinOurDiscordDiscordGg"), tr("serverExtras:examples.rulesNoCheatingNoSpawn"), tr("serverExtras:examples.sayRtvToVoteFor"), tr("serverExtras:examples.likeTheServerSayDonate")]);
 const MINUTES = [1, 2, 3, 5, 10, 15];
 const AFK_SPEC = [60, 90, 120, 180, 300];
 const AFK_KICK = [0, 60, 120, 180, 300];
@@ -82,20 +83,20 @@ function Glyph({ d }: { d: string }) {
 /** Action keys for this page, per game or server. */
 const xk = (what: string) => `extras:${targetKey()}:${what}`;
 
-const UP = "M6 15l6-6 6 6";
-const DOWN = "M6 9l6 6 6-6";
-const CROSS = "M6 6l12 12M18 6L6 18";
+const UP = () => (tr("serverExtras:up.m615l6666"));
+const DOWN = () => (tr("serverExtras:down.m69l6666"));
+const CROSS = () => (tr("serverExtras:cross.m66l1212m186l618"));
 
 /** Map rotation, chat messages, away and ping kicks, and fast downloads for the game or server being managed. */
 type ExtrasTab = "rotation" | "chat" | "kickers" | "people" | "schedule" | "downloads";
-const EXTRAS_TABS: [ExtrasTab, string][] = [
-  ["rotation", "Map rotation"],
-  ["chat", "Chat messages"],
-  ["kickers", "Away & ping"],
-  ["people", "Joins & votes"],
-  ["schedule", "When it empties"],
-  ["downloads", "Fast downloads"],
-];
+const EXTRAS_TABS = (): [ExtrasTab, string][] => ([
+  ["rotation", tr("serverExtras:extrasTabs.mapRotation")],
+  ["chat", tr("serverExtras:extrasTabs.chatMessages")],
+  ["kickers", tr("serverExtras:extrasTabs.awayPing")],
+  ["people", tr("serverExtras:extrasTabs.joinsVotes")],
+  ["schedule", tr("serverExtras:extrasTabs.whenItEmpties")],
+  ["downloads", tr("serverExtras:extrasTabs.fastDownloads")],
+]);
 
 export function ServerExtras({ target }: { target: string }) {
   const toast = useToast();
@@ -115,18 +116,18 @@ export function ServerExtras({ target }: { target: string }) {
   // bumped when the chat messages start coming from a shared list: load everything again
   const [version, setVersion] = useState(0);
   const [tab, setTabRaw] = useState<ExtrasTab>(() => {
-    const asked = takeSub(EXTRAS_TABS.map(([id]) => id));
+    const asked = takeSub(EXTRAS_TABS().map(([id]) => id));
     if (asked) return asked;
     try {
       const t = localStorage.getItem("ls.extrasTab") as ExtrasTab;
-      return EXTRAS_TABS.some(([id]) => id === t) ? t : "rotation";
+      return EXTRAS_TABS().some(([id]) => id === t) ? t : "rotation";
     } catch {
       return "rotation";
     }
   });
   const setTab = async (t: ExtrasTab) => {
     if (t === tab) return;
-    if (dirty.current && !(await ask("Leave without saving your changes on this tab?", { ok: "Leave" }))) return;
+    if (dirty.current && !(await ask(tr("serverExtras:serverExtras.leaveWithoutSavingYourChanges"), { ok: tr("serverExtras:serverExtras.leave") }))) return;
     dirty.current = false;
     setTabRaw(t);
     try {
@@ -141,7 +142,7 @@ export function ServerExtras({ target }: { target: string }) {
     setError("");
     getJson<Reply>("/api/extras")
       .then((r) => (failed(r) ? setError(r.error) : setD(r)))
-      .catch((e) => !isAbort(e) && setError("Couldn't reach the app."));
+      .catch((e) => !isAbort(e) && setError(tr("serverExtras:serverExtras.couldntReachTheApp")));
     getJson<MapInfo[]>("/api/maps")
       // the server's own game's maps: a rotation never offers the other game's
       .then((m) => setMaps(Array.isArray(m) ? ownMaps(m) : []))
@@ -151,9 +152,9 @@ export function ServerExtras({ target }: { target: string }) {
   const queue = useQueuedSave<Settings>();
   /** Sends one change; the reply is the new state. */
   const send = async (path: string, body: unknown, done?: string) => {
-    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: "Couldn't reach the app." }));
+    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: tr("serverExtras:serverExtras.couldntReachTheApp") }));
     if (failed(r)) {
-      toast(r.error, true);
+      toast(serverText({ ...r }), true);
       return false;
     }
     setD(r);
@@ -165,7 +166,7 @@ export function ServerExtras({ target }: { target: string }) {
   const saveSettings: SaveSettings = (s, done) =>
     d ? queue(d.settings, (cur) => ({ ...cur, ...(typeof s === "function" ? s(cur) : s) }), (full) => send("/api/extras/settings", full, done)) : Promise.resolve(false);
 
-  const head = <SectionHead docs="rotation" title="Rotation & extras" note="Map rotation, chat messages, away and ping kicks, joins and player votes, what happens when the server empties, and fast downloads." />;
+  const head = <SectionHead docs="rotation" title={tr("serverExtras:serverExtras.rotationExtras")} note={tr("serverExtras:serverExtras.mapRotationChatMessagesAway")} />;
   if (error)
     return (
       <div className="stack narrow extras">
@@ -185,10 +186,10 @@ export function ServerExtras({ target }: { target: string }) {
     <div className="stack narrow extras">
       {head}
       {!d.plugin && (
-        <NeedsSetup text="This game is missing the Loner-Strike plugin for these settings." after="Until then your settings are saved here, but the game doesn't use them." />
+        <NeedsSetup text={tr("serverExtras:serverExtras.thisGameIsMissingThe")} after="Until then your settings are saved here, but the game doesn't use them." />
       )}
-      <div className="chips admin-tabs" role="tablist" aria-label="Rotation and chat sections">
-        {EXTRAS_TABS.map(([id, label]) => (
+      <div className="chips admin-tabs" role="tablist" aria-label={tr("serverExtras:serverExtras.rotationAndChatSections")}>
+        {EXTRAS_TABS().map(([id, label]) => (
           <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>
         ))}
       </div>
@@ -264,7 +265,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
     edit(next);
   };
   const pickScope = async (s: string) => {
-    if (dirty && !(await ask("Leave without saving your changes to this rotation?", { ok: "Leave" }))) return;
+    if (dirty && !(await ask(tr("serverExtras:rotation.leaveWithoutSavingYourChanges"), { ok: tr("serverExtras:rotation.leave") }))) return;
     setScope(s);
     setDraft(null);
     setQuery("");
@@ -272,64 +273,63 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
   const rotKey = (what: string) => xk(`rotation:${scope || "main"}:${what}`);
   const rotBusy = busy(rotKey("save")) || busy(rotKey("drop"));
   const save = () => run(rotKey("save"), async () => {
-    if (await send("/api/extras/rotation", { mode: scope, maps: list }, "Rotation saved. It counts from the next map change.")) setDraft(null);
-  }, `Saving the ${scope ? `${modeName(scope)} ` : ""}rotation…`);
+    if (await send("/api/extras/rotation", { mode: scope, maps: list }, tr("serverExtras:rotation.rotationSavedItCountsFrom"))) setDraft(null);
+  }, (scope ? tr("serverExtras:rotation.savingMode", { mode: modeName(scope) }) : tr("serverExtras:rotation.saving")));
   const dropOwn = async () => {
-    const back = OWN_MAP_MODES.has(scope) ? "the maps made for it" : "the main rotation";
-    if (!(await ask(`Remove ${modeName(scope)}'s own list? It goes back to ${back}.`, { ok: "Remove", danger: true }))) return;
+    const back = OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.theMapsMadeForIt") : tr("serverExtras:rotation.theMainRotation");
+    if (!(await ask(tr("serverExtras:rotation.removeSOwnListIt", { modeName: modeName(scope), back }), { ok: tr("serverExtras:rotation.remove"), danger: true }))) return;
     await run(rotKey("drop"), async () => {
       if (await send("/api/extras/rotation", { mode: scope, maps: [] }, `${modeName(scope)} uses ${back} again.`)) setDraft(null);
-    }, `Removing ${modeName(scope)}'s own rotation…`);
+    }, tr("serverExtras:rotation.removingSOwnRotation", { modeName: modeName(scope) }));
   };
   const missing = list.filter((m) => maps.length > 0 && !installed.has(m.toLowerCase()));
 
   return (
     <section>
       <SectionHead
-        title="Map rotation"
+        title={tr("serverExtras:rotation.mapRotation")}
         note={
           <>
-            {d.settings.rotation_random ? "When a map's time runs out, the next one is picked at random from this list (Random order is on)." : "When a map's time runs out, the next one comes from this list, in order."} A map vote still wins, and map presets still pick the mode (a surf_ map plays Surf). Players can
-            say <b>nextmap</b> to see what's coming.
+            {d.settings.rotation_random ? tr("serverExtras:rotation.whenAMapsTimeRuns") : tr("serverExtras:rotation.whenAMapsTimeRuns2")} <Trans t={tr} k="serverExtras:rotation.aMapVoteStillWins" components={{ b: <b /> }} />
           </>
         }
       />
       <div className="panel stack-tight">
         <label className="field rot-scope">
-          <span>Which rotation<Info text="The main rotation is used by modes played on everyday maps. Modes played on maps made for them, like Deathrun, Base Builder or Zombie Plague, go through those maps on their own. Any mode can also have its own list, which takes over while that mode is on." /></span>
-          <select value={scope} onChange={(e) => pickScope(e.target.value)} aria-label="Which rotation">
-            <option value="">Main rotation (every mode, {d.rotation.file})</option>
+          <span>{tr("serverExtras:rotation.whichRotation")}<Info text={tr("serverExtras:rotation.theMainRotationIsUsed")} /></span>
+          <select value={scope} onChange={(e) => pickScope(e.target.value)} aria-label={tr("serverExtras:rotation.whichRotation")}>
+            <option value="">{tr("serverExtras:rotation.mainRotationEveryMode", { file: d.rotation.file })}</option>
             {byName(d.modes).map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
-                {d.rotation.modes[m.id] ? " (own list)" : ""}
-                {m.id === d.current_mode ? " (playing now)" : ""}
+                {d.rotation.modes[m.id] ? tr("serverExtras:rotation.ownList") : ""}
+                {m.id === d.current_mode ? tr("serverExtras:rotation.playingNow") : ""}
               </option>
             ))}
           </select>
           <small>
             {scope
               ? own
-                ? `While ${modeName(scope)} is on, the next map comes from this list instead of the main rotation.`
+                ? tr("serverExtras:rotation.whileIsOnTheNext", { modeName: modeName(scope) })
                 : OWN_MAP_MODES.has(scope)
-                  ? `${modeName(scope)} picks maps that suit it on its own: the ones that came with it and any named for it (and, with only a few of those, some everyday maps). Give it its own list to choose them yourself.`
-                  : `${modeName(scope)} uses the main rotation. Give it its own list to play other maps while it's on.`
-              : "Used by modes played on everyday maps that have no list of their own. This is the game's own map cycle, so map votes from the admin menu use it too."}
+                  ? tr("serverExtras:rotation.picksMapsThatSuitIt", { modeName: modeName(scope) })
+                  : tr("serverExtras:rotation.usesTheMainRotationGive", { modeName: modeName(scope) })
+              : tr("serverExtras:rotation.usedByModesPlayedOn")}
           </small>
         </label>
 
         {scope && !own && draft === null ? (
           <div className="row">
-            <button className="btn" onClick={() => setDraft([])}>Give {modeName(scope)} its own list</button>
+            <button className="btn" onClick={() => setDraft([])}>{tr("serverExtras:rotation.giveItsOwnList", { modeName: modeName(scope) })}</button>
           </div>
         ) : (
           <>
             {!scope && d.rotation.main_error ? (
-              <p className="inline-error" role="alert" data-testid="rot-main-error">{d.rotation.main_error} Refresh the page to try again.</p>
+              <p className="inline-error" role="alert" data-testid="rot-main-error">{tr("serverExtras:rotation.refreshThePageToTry", { main_error: d.rotation.main_error })}</p>
             ) : list.length === 0 ? (
-              <p className="muted rot-empty">No maps yet. Add some below.</p>
+              <p className="muted rot-empty">{tr("serverExtras:rotation.noMapsYetAddSome")}</p>
             ) : (
-              <ol className="rot-list" aria-label="Maps in the rotation">
+              <ol className="rot-list" aria-label={tr("serverExtras:rotation.mapsInTheRotation")}>
                 {list.map((m, i) => (
                   <li
                     key={`${i}-${m}`}
@@ -358,12 +358,12 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
                     <span className="rot-n">{i + 1}</span>
                     <span className="rot-name">
                       {m}
-                      {maps.length > 0 && !installed.has(m.toLowerCase()) && <span className="err-text"> not installed</span>}
+                      {maps.length > 0 && !installed.has(m.toLowerCase()) && <span className="err-text"> {tr("serverExtras:rotation.notInstalled")}</span>}
                     </span>
                     <span className="rot-actions">
-                      <button className="btn icon" aria-label={`Move ${m} up`} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP} /></button>
-                      <button className="btn icon" aria-label={`Move ${m} down`} disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN} /></button>
-                      <button className="btn icon" aria-label={`Remove ${m}`} onClick={() => edit(list.filter((_, j) => j !== i))}><Glyph d={CROSS} /></button>
+                      <button className="btn icon" aria-label={`Move ${m} up`} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
+                      <button className="btn icon" aria-label={`Move ${m} down`} disabled={i === list.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
+                      <button className="btn icon" aria-label={`Remove ${m}`} onClick={() => edit(list.filter((_, j) => j !== i))}><Glyph d={CROSS()} /></button>
                     </span>
                   </li>
                 ))}
@@ -371,8 +371,8 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
             )}
 
             <label className="field rot-add">
-              <span>Add a map</span>
-              <input className="search" placeholder="Type part of a map's name" value={query} onChange={(e) => setQuery(e.target.value)} spellCheck={false} />
+              <span>{tr("serverExtras:rotation.addAMap")}</span>
+              <input className="search" placeholder={tr("serverExtras:rotation.typePartOfAMaps")} value={query} onChange={(e) => setQuery(e.target.value)} spellCheck={false} />
             </label>
             {q && (
               <div className="chips rot-matches">
@@ -383,43 +383,43 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
                     </button>
                   ))
                 ) : (
-                  <span className="muted">No installed map matches, or it's already in the list.</span>
+                  <span className="muted">{tr("serverExtras:rotation.noInstalledMapMatchesOr")}</span>
                 )}
               </div>
             )}
             {missing.length > 0 && (
               <div className="row rot-missing">
                 <p className="err-text">
-                  {missing.length === 1 ? "1 map in the list isn't installed" : `${missing.length} maps in the list aren't installed`}. Remove {missing.length === 1 ? "it" : "them"} before saving.
+                  {missing.length === 1 ? tr("serverExtras:rotation.n1MapInTheList") : tr("serverExtras:rotation.mapsInTheListArent", { count: missing.length })}{tr("serverExtras:rotation.remove2")} {missing.length === 1 ? "it" : "them"} {tr("serverExtras:rotation.beforeSaving")}
                 </p>
                 <button className="btn small" onClick={() => edit(list.filter((m) => installed.has(m.toLowerCase())))}>
-                  Remove the {missing.length === 1 ? "one that isn't" : `${missing.length} that aren't`} installed
+                  {tr("serverExtras:rotation.removeThe")} {missing.length === 1 ? tr("serverExtras:rotation.oneThatIsnt") : tr("serverExtras:rotation.thatArent", { count: missing.length })} {tr("serverExtras:rotation.installed")}
                 </button>
               </div>
             )}
 
             <div className="row">
-              <BusyButton className="btn primary" busy={busy(rotKey("save"))} disabled={rotBusy || !dirty || missing.length > 0 || (!scope && (list.length === 0 || !!d.rotation.main_error))} label="Save rotation" busyLabel="Saving…" onClick={save} />
-              <button className="btn" disabled={list.length < 2} onClick={shuffle}>Shuffle</button>
-              {dirty && <button className="btn" onClick={() => setDraft(null)}>Undo changes</button>}
-              {scope && own && <BusyButton className="btn danger push" busy={busy(rotKey("drop"))} disabled={rotBusy} label={OWN_MAP_MODES.has(scope) ? "Use the maps made for it" : "Use the main rotation"} busyLabel="Removing…" onClick={dropOwn} />}
+              <BusyButton className="btn primary" busy={busy(rotKey("save"))} disabled={rotBusy || !dirty || missing.length > 0 || (!scope && (list.length === 0 || !!d.rotation.main_error))} label={tr("serverExtras:rotation.saveRotation")} busyLabel={tr("serverExtras:rotation.saving")} onClick={save} />
+              <button className="btn" disabled={list.length < 2} onClick={shuffle}>{tr("serverExtras:rotation.shuffle")}</button>
+              {dirty && <button className="btn" onClick={() => setDraft(null)}>{tr("serverExtras:rotation.undoChanges")}</button>}
+              {scope && own && <BusyButton className="btn danger push" busy={busy(rotKey("drop"))} disabled={rotBusy} label={OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.useTheMapsMadeFor") : tr("serverExtras:rotation.useTheMainRotation")} busyLabel={tr("serverExtras:rotation.removing")} onClick={dropOwn} />}
             </div>
             <p className="muted small-note">
-              {d.settings.rotation_random ? "With Random order on, the order here doesn't matter." : "Drag maps to reorder them, or use the buttons."} {list.length} {list.length === 1 ? "map" : "maps"}. Changes to the list are kept when you press Save rotation; the switches below save right away.
+              {d.settings.rotation_random ? tr("serverExtras:rotation.withRandomOrderOnThe") : tr("serverExtras:rotation.dragMapsToReorderThem")} {list.length} {list.length === 1 ? "map" : "maps"}{tr("serverExtras:rotation.changesToTheListAre")}
             </p>
           </>
         )}
       </div>
       <div className="settings">
         <Toggle
-          label="Random order"
-          note="The next map is a random one from the list, skipping the ones played recently."
+          label={tr("serverExtras:rotation.randomOrder")}
+          note={tr("serverExtras:rotation.theNextMapIsA")}
           on={d.settings.rotation_random}
           set={(v) => saveSettings({ rotation_random: v })}
         />
         <Toggle
-          label="Map votes use the rotation"
-          note="When players vote for the next map (by saying rtv in chat), the vote only offers maps from the rotation, instead of every map bots can play."
+          label={tr("serverExtras:rotation.mapVotesUseTheRotation")}
+          note={tr("serverExtras:rotation.whenPlayersVoteForThe")}
           on={d.settings.rtv_cycle}
           set={(v) => saveSettings({ rtv_cycle: v })}
         />
@@ -460,108 +460,108 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
   };
   const save = () => run(xk("ads:messages"), async () => {
     const messages = cur.messages.map((m) => ({ ...m, text: m.text.trim() })).filter((m) => m.text);
-    if (await saveSettings((now) => ({ ads: { ...now.ads, prefix: cur.prefix, messages } }), "Messages saved")) setDraft(null);
-  }, "Saving chat messages…");
-  const fill = (t: string) => Object.entries(SAMPLE).reduce((s, [k, v]) => s.split(k).join(v), t);
+    if (await saveSettings((now) => ({ ads: { ...now.ads, prefix: cur.prefix, messages } }), tr("serverExtras:messages.messagesSaved"))) setDraft(null);
+  }, tr("serverExtras:messages.savingChatMessages"));
+  const fill = (t: string) => Object.entries(SAMPLE()).reduce((s, [k, v]) => s.split(k).join(v), t);
   const shown = cur.messages.filter((m) => m.text.trim());
 
   return (
     <section>
-      <SectionHead title="Chat messages" note="Messages that show up in chat every few minutes, like a real server's: your Discord, the rules, a donate reminder. Only while someone is playing." />
+      <SectionHead title={tr("serverExtras:messages.chatMessages")} note={tr("serverExtras:messages.messagesThatShowUpIn")} />
       <ShareList list="messages" onShared={onShared} />
       <div className="settings">
-        <Toggle label="Show messages" note={ads.messages.length ? `${ads.messages.length} ${ads.messages.length === 1 ? "message" : "messages"}.` : "Write some below first."} on={ads.on} set={(v) => saveSettings((cur) => ({ ads: { ...cur.ads, on: v } }))} />
+        <Toggle label={tr("serverExtras:messages.showMessages")} note={ads.messages.length ? `${ads.messages.length} ${ads.messages.length === 1 ? "message" : "messages"}.` : tr("serverExtras:messages.writeSomeBelowFirst")} on={ads.on} set={(v) => saveSettings((cur) => ({ ads: { ...cur.ads, on: v } }))} />
         <Toggle
-          label="Mention Loner-Strike"
-          note="Every 20 minutes while other people are playing: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. Separate from your own messages."
+          label={tr("serverExtras:messages.mentionLonerStrike")}
+          note={tr("serverExtras:messages.every20MinutesWhileOther")}
           on={ads.credit ?? true}
           set={(v) => saveSettings((cur) => ({ ads: { ...cur.ads, credit: v } }))}
         />
         <div className="setting">
-          <span className="name">How often<span className="note">One message each time.</span></span>
-          <div className="seg" role="group" aria-label="How often">
+          <span className="name"><Trans t={tr} k="serverExtras:messages.howOftenOneMessageEach" components={{ span: <span className="note" /> }} /></span>
+          <div className="seg" role="group" aria-label={tr("serverExtras:messages.howOften")}>
             {MINUTES.map((m) => (
-              <button key={m} type="button" aria-pressed={ads.minutes === m} disabled={busy(xk("ads:minutes"))} onClick={() => pick("minutes", { minutes: m }, "Saving how often messages show…")}>{m} min</button>
+              <button key={m} type="button" aria-pressed={ads.minutes === m} disabled={busy(xk("ads:minutes"))} onClick={() => pick("minutes", { minutes: m }, tr("serverExtras:messages.savingHowOftenMessagesShow"))}>{tr("serverExtras:messages.min", { m })}</button>
             ))}
           </div>
         </div>
         <div className="setting">
-          <span className="name">Order</span>
-          <div className="seg" role="group" aria-label="Order">
-            <button type="button" aria-pressed={!ads.random} disabled={busy(xk("ads:random"))} onClick={() => pick("random", { random: false }, "Saving the message order…")}>In order</button>
-            <button type="button" aria-pressed={ads.random} disabled={busy(xk("ads:random"))} onClick={() => pick("random", { random: true }, "Saving the message order…")}>Random</button>
+          <span className="name">{tr("serverExtras:messages.order")}</span>
+          <div className="seg" role="group" aria-label={tr("serverExtras:messages.order")}>
+            <button type="button" aria-pressed={!ads.random} disabled={busy(xk("ads:random"))} onClick={() => pick("random", { random: false }, tr("serverExtras:messages.savingTheMessageOrder"))}>{tr("serverExtras:messages.inOrder")}</button>
+            <button type="button" aria-pressed={ads.random} disabled={busy(xk("ads:random"))} onClick={() => pick("random", { random: true }, tr("serverExtras:messages.savingTheMessageOrder"))}>{tr("serverExtras:messages.random")}</button>
           </div>
         </div>
       </div>
 
       <div className="panel stack-tight ads-edit">
         <label className="field">
-          <span>Prefix</span>
-          <input className="search" maxLength={24} placeholder="[Server]" value={cur.prefix} onChange={(e) => set({ prefix: e.target.value })} />
-          <small>Shown in green before every message. Leave it empty for none.</small>
+          <span>{tr("serverExtras:messages.prefix")}</span>
+          <input className="search" maxLength={24} placeholder={tr("serverExtras:messages.server")} value={cur.prefix} onChange={(e) => set({ prefix: e.target.value })} />
+          <small>{tr("serverExtras:messages.shownInGreenBeforeEvery")}</small>
         </label>
         {cur.messages.length === 0 && (
           <div className="stack-tight">
-            <p className="muted">No messages yet. Start from an example, or write your own.</p>
+            <p className="muted">{tr("serverExtras:messages.noMessagesYetStartFrom")}</p>
             <div className="chips">
-              {EXAMPLES.map((e) => (
+              {EXAMPLES().map((e) => (
                 <button key={e} className="chip ad-example" onClick={() => addMsg(e)}>{e}</button>
               ))}
             </div>
           </div>
         )}
-        <ol className="ad-list" aria-label="Messages">
+        <ol className="ad-list" aria-label={tr("serverExtras:messages.messages")}>
           {cur.messages.map((m, i) => (
             <li key={i} className="ad-item">
               <input
                 className="search grow"
                 maxLength={150}
                 value={m.text}
-                placeholder="Your message"
+                placeholder={tr("serverExtras:messages.yourMessage")}
                 aria-label={`Message ${i + 1}`}
                 onFocus={() => setFocus(i)}
                 onChange={(e) => setMsg(i, { text: e.target.value })}
               />
               <div className="ad-tools">
-                <select value={m.color} aria-label={`Color of message ${i + 1}`} onChange={(e) => setMsg(i, { color: e.target.value as Color })}>
-                  {COLORS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                <select value={m.color} aria-label={tr("serverExtras:messages.colorOfMessage", { value: i + 1 })} onChange={(e) => setMsg(i, { color: e.target.value as Color })}>
+                  {COLORS().map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
-                <button className="btn icon" aria-label={`Move message ${i + 1} up`} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP} /></button>
-                <button className="btn icon" aria-label={`Move message ${i + 1} down`} disabled={i === cur.messages.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN} /></button>
-                <button className="btn icon" aria-label={`Remove message ${i + 1}`} onClick={() => set({ messages: cur.messages.filter((_, j) => j !== i) })}><Glyph d={CROSS} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageUp", { value: i + 1 })} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.moveMessageDown", { value: i + 1 })} disabled={i === cur.messages.length - 1} onClick={() => move(i, i + 1)}><Glyph d={DOWN()} /></button>
+                <button className="btn icon" aria-label={tr("serverExtras:messages.removeMessage", { value: i + 1 })} onClick={() => set({ messages: cur.messages.filter((_, j) => j !== i) })}><Glyph d={CROSS()} /></button>
               </div>
             </li>
           ))}
         </ol>
         <div className="row">
-          <button className="btn" disabled={cur.messages.length >= 40} onClick={() => addMsg()}>Add a message</button>
+          <button className="btn" disabled={cur.messages.length >= 40} onClick={() => addMsg()}>{tr("serverExtras:messages.addAMessage")}</button>
         </div>
         <div className="field">
-          <span>Fill-ins</span>
+          <span>{tr("serverExtras:messages.fillIns")}</span>
           <div className="chips">
-            {PLACEHOLDERS.map(([k, label]) => (
-              <button key={k} className="chip" title={`Fills in ${label}`} onClick={() => insert(k)}>{k}</button>
+            {PLACEHOLDERS().map(([k, label]) => (
+              <button key={k} className="chip" title={tr("serverExtras:messages.fillsIn", { label })} onClick={() => insert(k)}>{k}</button>
             ))}
           </div>
-          <small>{ON_THIS_COMPUTER ? "Click" : "Tap"} one to add it to the message you're editing. The game fills them in when the message shows.</small>
+          <small>{ON_THIS_COMPUTER ? tr("serverExtras:messages.click") : tr("serverExtras:messages.tap")} {tr("serverExtras:messages.oneToAddItTo")}</small>
         </div>
         {shown.length > 0 && (
           <div className="field">
-            <span>Preview</span>
-            <div className="chat-preview" aria-label="How the messages look in chat">
+            <span>{tr("serverExtras:messages.preview")}</span>
+            <div className="chat-preview" aria-label={tr("serverExtras:messages.howTheMessagesLookIn")}>
               {shown.map((m, i) => (
                 <p key={i}>
                   {cur.prefix.trim() && <span style={{ color: "var(--chat-green)" }}>{cur.prefix.trim()} </span>}
-                  <span style={{ color: COLORS.find((c) => c.id === m.color)?.css }}>{fill(m.text)}</span>
+                  <span style={{ color: COLORS().find((c) => c.id === m.color)?.css }}>{fill(m.text)}</span>
                 </p>
               ))}
             </div>
-            <small>With example details. Red and blue show as the team colors.</small>
+            <small>{tr("serverExtras:messages.withExampleDetailsRedAnd")}</small>
           </div>
         )}
         <div className="row">
-          <BusyButton className="btn primary" busy={busy(xk("ads:messages"))} disabled={!dirty} label="Save messages" busyLabel="Saving…" onClick={save} />
-          {dirty && <button className="btn" onClick={() => setDraft(null)}>Undo changes</button>}
+          <BusyButton className="btn primary" busy={busy(xk("ads:messages"))} disabled={!dirty} label={tr("serverExtras:messages.saveMessages")} busyLabel={tr("serverExtras:messages.saving")} onClick={save} />
+          {dirty && <button className="btn" onClick={() => setDraft(null)}>{tr("serverExtras:messages.undoChanges")}</button>}
         </div>
       </div>
     </section>
@@ -572,32 +572,32 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
 
 function Kickers({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }) {
   const { afk, ping } = d.settings;
-  const host = d.dedicated ? "" : " You, the host, never are.";
+  const host = d.dedicated ? "" : tr("serverExtras:kickers.youTheHostNeverAre");
   return (
     <section>
-      <SectionHead title="Away & ping" note={`Keep slots free for people who are actually playing. Bots are never moved or kicked, and neither is anyone with immunity (owners).${host}`} />
+      <SectionHead title={tr("serverExtras:kickers.awayPing")} note={tr("serverExtras:kickers.keepSlotsFreeForPeople", { host })} />
       <div className="settings">
-        <Toggle label="Away players" note="Someone who doesn't press a key or move the mouse for a while goes to spectator, then can be kicked." on={afk.on} set={(v) => saveSettings((cur) => ({ afk: { ...cur.afk, on: v } }))} />
+        <Toggle label={tr("serverExtras:kickers.awayPlayers")} note={tr("serverExtras:kickers.someoneWhoDoesntPressA")} on={afk.on} set={(v) => saveSettings((cur) => ({ afk: { ...cur.afk, on: v } }))} />
         {afk.on && (
           <>
-            <Choice label="Move to spectator after" note="Of doing nothing while alive. They get a warning first." values={AFK_SPEC} current={afk.spec} show={secs} pick={(v) => saveSettings((cur) => ({ afk: { ...cur.afk, spec: v } }))} />
+            <Choice label={tr("serverExtras:kickers.moveToSpectatorAfter")} note={tr("serverExtras:kickers.ofDoingNothingWhileAlive")} values={AFK_SPEC} current={afk.spec} show={secs} pick={(v) => saveSettings((cur) => ({ afk: { ...cur.afk, spec: v } }))} />
             <Choice
-              label="Then kick after"
-              note="Unless they join a team again. Someone who never picks a team waits both times."
+              label={tr("serverExtras:kickers.thenKickAfter")}
+              note={tr("serverExtras:kickers.unlessTheyJoinATeam")}
               values={AFK_KICK}
               current={afk.kick}
-              show={(v) => (v ? secs(v) : "Never")}
+              show={(v) => (v ? secs(v) : tr("serverExtras:kickers.never"))}
               pick={(v) => saveSettings((cur) => ({ afk: { ...cur.afk, kick: v } }))}
             />
           </>
         )}
-        <Toggle label="High ping" note="Someone whose connection stays slow gets warnings, then a kick. Not while a map is loading, or right after they join." on={ping.on} set={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, on: v } }))} />
+        <Toggle label={tr("serverExtras:kickers.highPing")} note={tr("serverExtras:kickers.someoneWhoseConnectionStaysSlow")} on={ping.on} set={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, on: v } }))} />
         {ping.on && (
           <>
-            <Choice label="Ping limit" note="Their average ping over the last 30 seconds." values={PING_MAX} current={ping.max} show={(v) => `${v} ms`} pick={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, max: v } }))} />
+            <Choice label={tr("serverExtras:kickers.pingLimit")} note={tr("serverExtras:kickers.theirAveragePingOverThe")} values={PING_MAX} current={ping.max} show={(v) => `${v} ms`} pick={(v) => saveSettings((cur) => ({ ping: { ...cur.ping, max: v } }))} />
             <Choice
-              label="Kick after"
-              note="Checks in a row over the limit, 10 seconds apart. Admins and moderators are never kicked for ping."
+              label={tr("serverExtras:kickers.kickAfter")}
+              note={tr("serverExtras:kickers.checksInARowOver")}
               values={PING_CHECKS}
               current={ping.checks}
               show={(v) => `${v} checks`}
@@ -619,73 +619,73 @@ function JoinsVotes({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }
   return (
     <>
       <section>
-        <SectionHead title="Join messages" note="A line in chat when someone joins or leaves, like Alex (Germany) joined." />
+        <SectionHead title={tr("serverExtras:joinsVotes.joinMessages")} note={tr("serverExtras:joinsVotes.aLineInChatWhen")} />
         <div className="settings">
-          <Toggle label="Join and leave messages" note="Not on map changes, only when someone really comes or goes." on={joins.on} set={(v) => saveSettings((cur) => ({ joins: { ...cur.joins, on: v } }))} />
+          <Toggle label={tr("serverExtras:joinsVotes.joinAndLeaveMessages")} note={tr("serverExtras:joinsVotes.notOnMapChangesOnly")} on={joins.on} set={(v) => saveSettings((cur) => ({ joins: { ...cur.joins, on: v } }))} />
           {joins.on && (
             <>
               {d.geoip ? (
                 <Toggle
-                  label="Show the country"
-                  note="Players on your own network show none, and people joining through playit.gg may not either."
+                  label={tr("serverExtras:joinsVotes.showTheCountry")}
+                  note={tr("serverExtras:joinsVotes.playersOnYourOwnNetwork")}
                   on={joins.country}
                   set={(v) => saveSettings((cur) => ({ joins: { ...cur.joins, country: v } }))}
                 />
               ) : (
                 <div className="setting">
                   <span className="name">
-                    Country<span className="note">This game doesn't have AMX Mod X's country database, so messages show without a country. {setupPlace(server)}</span>
+                    {tr("serverExtras:joinsVotes.country")}<span className="note">{tr("serverExtras:joinsVotes.thisGameDoesntHaveAmx", { setupPlace: setupPlace(server) })}</span>
                   </span>
                 </div>
               )}
-              <Toggle label="Leave out bots" note="Bots come and go a lot. Leave this on to keep chat quiet." on={joins.skip_bots} set={(v) => saveSettings((cur) => ({ joins: { ...cur.joins, skip_bots: v } }))} />
+              <Toggle label={tr("serverExtras:joinsVotes.leaveOutBots")} note={tr("serverExtras:joinsVotes.botsComeAndGoA")} on={joins.skip_bots} set={(v) => saveSettings((cur) => ({ joins: { ...cur.joins, skip_bots: v } }))} />
             </>
           )}
         </div>
       </section>
       <section>
         <SectionHead
-          title="Player votes"
-          note={`Players say /votekick or /voteban, pick someone from a menu, and everyone else votes for 20 seconds. Owners with immunity${host} and HLTV (the spectator relay) can't be voted on.`}
+          title={tr("serverExtras:joinsVotes.playerVotes")}
+          note={tr("serverExtras:joinsVotes.playersSayVotekickOrVoteban", { host })}
         />
         <div className="settings">
-          <Toggle label="Vote kick" note="Someone kicked this way can join again straight away." on={votes.kick} set={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, kick: v } }))} />
-          <Toggle label="Vote ban" note="Keeps them out for a while. Never for good: that's for you to decide." on={votes.ban} set={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, ban: v } }))} />
+          <Toggle label={tr("serverExtras:joinsVotes.voteKick")} note={tr("serverExtras:joinsVotes.someoneKickedThisWayCan")} on={votes.kick} set={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, kick: v } }))} />
+          <Toggle label={tr("serverExtras:joinsVotes.voteBan")} note={tr("serverExtras:joinsVotes.keepsThemOutForA")} on={votes.ban} set={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, ban: v } }))} />
           {(votes.kick || votes.ban) && (
             <>
               <Choice
-                label="Yes votes needed"
-                note="Out of everyone who can vote, not counting the player being voted on."
+                label={tr("serverExtras:joinsVotes.yesVotesNeeded")}
+                note={tr("serverExtras:joinsVotes.outOfEveryoneWhoCan")}
                 values={VOTE_PERCENT}
                 current={votes.percent}
                 show={(v) => `${v}%`}
                 pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, percent: v } }))}
               />
               <Choice
-                label="Players needed"
-                note="Real players on the server before anyone can start a vote."
+                label={tr("serverExtras:joinsVotes.playersNeeded")}
+                note={tr("serverExtras:joinsVotes.realPlayersOnTheServer")}
                 values={VOTE_MIN}
                 current={votes.min_players}
                 show={(v) => `${v}`}
                 pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, min_players: v } }))}
               />
               <Choice
-                label="Time between votes"
-                note="After one vote ends, before the next can start."
+                label={tr("serverExtras:joinsVotes.timeBetweenVotes")}
+                note={tr("serverExtras:joinsVotes.afterOneVoteEndsBefore")}
                 values={VOTE_COOLDOWN}
                 current={votes.cooldown}
-                show={(v) => (v ? `${v} min` : "None")}
+                show={(v) => (v ? `${v} min` : tr("serverExtras:joinsVotes.none"))}
                 pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, cooldown: v } }))}
               />
             </>
           )}
           {votes.ban && (
-            <Choice label="Ban length" note="By Steam account, or by address for players without one." values={BAN_MINUTES} current={votes.ban_minutes} show={mins} pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, ban_minutes: v } }))} />
+            <Choice label={tr("serverExtras:joinsVotes.banLength")} note={tr("serverExtras:joinsVotes.bySteamAccountOrBy")} values={BAN_MINUTES} current={votes.ban_minutes} show={mins} pick={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, ban_minutes: v } }))} />
           )}
           {votes.kick && (
             <Toggle
-              label="Bots can be vote-kicked"
-              note="Handy when a bot is spoiling the game. The bot count goes down by one. Bots can never be banned."
+              label={tr("serverExtras:joinsVotes.botsCanBeVoteKicked")}
+              note={tr("serverExtras:joinsVotes.handyWhenABotIs")}
               on={votes.kick_bots}
               set={(v) => saveSettings((cur) => ({ votes: { ...cur.votes, kick_bots: v } }))}
             />
@@ -701,7 +701,7 @@ function JoinsVotes({ d, saveSettings }: { d: Data; saveSettings: SaveSettings }
 function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings }) {
   const empty = d.settings.empty;
   const { run, busy } = useActions();
-  const pickEmpty = (what: "map" | "mode", v: string) => run(xk(`empty:${what}`), () => saveSettings((cur) => ({ empty: { ...cur.empty, [what]: v } })), what === "map" ? `Saving the map to go back to…` : "Saving the mode to go back to…");
+  const pickEmpty = (what: "map" | "mode", v: string) => run(xk(`empty:${what}`), () => saveSettings((cur) => ({ empty: { ...cur.empty, [what]: v } })), what === "map" ? tr("serverExtras:schedule.savingTheMapToGo") : tr("serverExtras:schedule.savingTheModeToGo"));
   const names = useMemo(() => maps.map((m) => m.name).filter((n) => MAP_NAME.test(n)).sort((a, b) => a.localeCompare(b)), [maps]);
   const options = empty.map && !names.some((n) => n.toLowerCase() === empty.map.toLowerCase()) ? [empty.map, ...names] : names;
   const firstMap = d.rotation.main.find((m) => names.includes(m)) ?? names[0] ?? "de_dust2";
@@ -711,20 +711,20 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
   return (
     <>
       <section>
-        <SectionHead title="When the server empties" note="Once the last real player has left, wait a little, then go back to a map and mode of your choice. Bots don't count as players." />
+        <SectionHead title={tr("serverExtras:schedule.whenTheServerEmpties")} note={tr("serverExtras:schedule.onceTheLastRealPlayer")} />
         <div className="settings">
           <Toggle
-            label="Go back to a set map"
-            note={d.dedicated ? "So the next people to join find the server the way you like it." : "Your own game closes when you leave it, so this mostly matters on a dedicated server."}
+            label={tr("serverExtras:schedule.goBackToASet")}
+            note={d.dedicated ? tr("serverExtras:schedule.soTheNextPeopleTo") : tr("serverExtras:schedule.yourOwnGameClosesWhen")}
             on={empty.on}
             set={turnOn}
           />
           {empty.on && (
             <>
-              <Choice label="After" note="With nobody playing." values={EMPTY_MINUTES} current={empty.minutes} show={(v) => `${v} min`} pick={(v) => saveSettings((cur) => ({ empty: { ...cur.empty, minutes: v } }))} />
+              <Choice label={tr("serverExtras:schedule.after")} note={tr("serverExtras:schedule.withNobodyPlaying")} values={EMPTY_MINUTES} current={empty.minutes} show={(v) => `${v} min`} pick={(v) => saveSettings((cur) => ({ empty: { ...cur.empty, minutes: v } }))} />
               <div className="setting">
-                <span className="name">Map</span>
-                <select className="sched-select" aria-label="Map to go back to" value={empty.map} disabled={busy(xk("empty:map"))} onChange={(e) => pickEmpty("map", e.target.value)}>
+                <span className="name">{tr("serverExtras:schedule.map")}</span>
+                <select className="sched-select" aria-label={tr("serverExtras:schedule.mapToGoBackTo")} value={empty.map} disabled={busy(xk("empty:map"))} onChange={(e) => pickEmpty("map", e.target.value)}>
                   {options.map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
@@ -732,9 +732,9 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
               </div>
               {d.modes.length > 0 && (
                 <div className="setting">
-                  <span className="name">Mode<span className="note">Keep the mode, or switch to one.</span></span>
-                  <select className="sched-select" aria-label="Mode to go back to" value={empty.mode} disabled={busy(xk("empty:mode"))} onChange={(e) => pickEmpty("mode", e.target.value)}>
-                    <option value="">Keep the current mode</option>
+                  <span className="name"><Trans t={tr} k="serverExtras:schedule.modeKeepTheModeOr" components={{ span: <span className="note" /> }} /></span>
+                  <select className="sched-select" aria-label={tr("serverExtras:schedule.modeToGoBackTo")} value={empty.mode} disabled={busy(xk("empty:mode"))} onChange={(e) => pickEmpty("mode", e.target.value)}>
+                    <option value="">{tr("serverExtras:schedule.keepTheCurrentMode")}</option>
                     {byName(d.modes).map((m) => (
                       <option key={m.id} value={m.id}>{m.name}</option>
                     ))}
@@ -749,7 +749,7 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
         // an Admin on a shared server: the owner's Health tab isn't theirs, so it stays here
         <DailyRestartSection sched={sched} send={send} />
       ) : (
-        <p className="muted small-note">The daily restart is on the <TabLink tab="health">Health</TabLink> tab.</p>
+        <p className="muted small-note"><Trans t={tr} k="serverExtras:schedule.theDailyRestartIsOn" components={{ TabLink: <TabLink tab="health">{""}</TabLink> }} /></p>
       ))}
     </>
   );
@@ -757,7 +757,7 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
 
 type Send = (p: string, b: unknown, done?: string) => Promise<boolean>;
 
-const RESTART_NOTE = "Long-running servers stay smoother with a fresh start once a day. Players get a warning in chat 5 minutes and 1 minute before.";
+const RESTART_NOTE = () => (tr("serverExtras:restartNote.longRunningServersStaySmoother"));
 
 /** The daily restart: on or off, and when. `panel`: as one of the Health tab's panels. */
 function DailyRestartSection({ sched, send, panel }: { sched: NonNullable<Data["schedule"]>; send: Send; panel?: boolean }) {
@@ -769,35 +769,35 @@ function DailyRestartSection({ sched, send, panel }: { sched: NonNullable<Data["
   const servers = useServers().data?.servers;
   const remote = !!open && !!servers?.find((x) => x.id === open)?.host;
   const saveRestart = (on: boolean, t = at) =>
-    send("/api/extras/schedule", { on, time: t }, on ? `The server restarts every day at ${t}.` : "Daily restart is off").then((ok) => ok && setTime(null));
+    send("/api/extras/schedule", { on, time: t }, on ? tr("serverExtras:dailyRestartSection.theServerRestartsEveryDay", { t }) : tr("serverExtras:dailyRestartSection.dailyRestartIsOff")).then((ok) => ok && setTime(null));
   const Box = panel ? "div" : "section";
   return (
     <Box className={panel ? "panel" : undefined}>
       {panel ? (
         <>
-          <h3>Daily restart</h3>
-          <p className="muted measure">{RESTART_NOTE}</p>
+          <h3>{tr("serverExtras:dailyRestartSection.dailyRestart")}</h3>
+          <p className="muted measure">{RESTART_NOTE()}</p>
         </>
       ) : (
-        <SectionHead title="Daily restart" note={RESTART_NOTE} />
+        <SectionHead title={tr("serverExtras:dailyRestartSection.dailyRestart")} note={RESTART_NOTE()} />
       )}
       {remote && (
         <p className={panel ? "extras-warn" : "panel extras-warn"}>
-          Runs from this computer: Loner-Strike has to be open at that time. The time is this computer's, not the server's.
+          {tr("serverExtras:dailyRestartSection.runsFromThisComputerLoner")}
         </p>
       )}
       <div className="settings">
-        <Toggle label="Restart every day" note="Only while the server is running and Loner-Strike is open on this computer." on={sched.on} set={(v) => saveRestart(v)} />
+        <Toggle label={tr("serverExtras:dailyRestartSection.restartEveryDay")} note={tr("serverExtras:dailyRestartSection.onlyWhileTheServerIs")} on={sched.on} set={(v) => saveRestart(v)} />
         <div className="setting">
-          <span className="name">At<span className="note">This computer's time. Pick a quiet hour.</span></span>
+          <span className="name"><Trans t={tr} k="serverExtras:dailyRestartSection.atThisComputersTimePick" components={{ span: <span className="note" /> }} /></span>
           <div className="row sched-time">
-            <input type="time" className="search" aria-label="Restart time" value={at} onChange={(e) => setTime(e.target.value)} />
+            <input type="time" className="search" aria-label={tr("serverExtras:dailyRestartSection.restartTime")} value={at} onChange={(e) => setTime(e.target.value)} />
             <BusyButton
               busy={busy(xk("schedule:time"))}
               disabled={time === null || time === sched.time || !/^\d{2}:\d{2}$/.test(at)}
-              label="Save time"
-              busyLabel="Saving…"
-              onClick={() => run(xk("schedule:time"), () => saveRestart(sched.on, at), "Saving the restart time…")}
+              label={tr("serverExtras:dailyRestartSection.saveTime")}
+              busyLabel={tr("serverExtras:dailyRestartSection.saving")}
+              onClick={() => run(xk("schedule:time"), () => saveRestart(sched.on, at), tr("serverExtras:dailyRestartSection.savingTheRestartTime"))}
             />
           </div>
         </div>
@@ -816,16 +816,16 @@ export function DailyRestart({ target }: { target: string }) {
     setError("");
     getJson<Reply>("/api/extras")
       .then((r) => (failed(r) ? setError(r.error) : setD(r)))
-      .catch((e) => !isAbort(e) && setError("Couldn't reach the app."));
+      .catch((e) => !isAbort(e) && setError(tr("serverExtras:dailyRestart.couldntReachTheApp")));
   }, []);
   useEffect(() => {
     setD(null);
     load();
   }, [target, load]);
   const send: Send = async (path, body, done) => {
-    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: "Couldn't reach the app." }));
+    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: tr("serverExtras:dailyRestart.couldntReachTheApp") }));
     if (failed(r)) {
-      toast(r.error, true);
+      toast(serverText({ ...r }), true);
       return false;
     }
     setD(r);
@@ -835,7 +835,7 @@ export function DailyRestart({ target }: { target: string }) {
   if (error)
     return (
       <div className="panel">
-        <h3>Daily restart</h3>
+        <h3>{tr("serverExtras:dailyRestart.dailyRestart")}</h3>
         <LoadError text={error} onRetry={load} />
       </div>
     );
@@ -860,53 +860,52 @@ function FastDownloads({ d, saveSettings }: { d: Data; saveSettings: SaveSetting
   // set by the server's own service (Website, downloads & Discord), which serves the files itself
   const bySt = /\/fastdl\/?$/.test(d.settings.fastdl);
   const save = () => run(xk("fastdl"), async () => {
-    if (await saveSettings({ fastdl: value.trim() }, value.trim() ? "Saved. It's used from the next map." : "Fast downloads are off")) setUrl(null);
-  }, "Saving the fast download address…");
+    if (await saveSettings({ fastdl: value.trim() }, value.trim() ? tr("serverExtras:fastDownloads.savedItsUsedFromThe") : tr("serverExtras:fastDownloads.fastDownloadsAreOff"))) setUrl(null);
+  }, tr("serverExtras:fastDownloads.savingTheFastDownloadAddress"));
   const exportFiles = () => run(xk("export"), async () => {
     type Done = { ok?: boolean; cancelled?: boolean; files?: number; mb?: number; dir?: string; error?: string };
-    const r = await postJson<Done>("/api/extras/export").catch((): Done => ({ error: "Couldn't reach the app." }));
-    if (r.error) return toast(r.error, true);
+    const r = await postJson<Done>("/api/extras/export").catch((): Done => ({ error: tr("serverExtras:fastDownloads.couldntReachTheApp") }));
+    if (r.error) return toast(serverText({ ...r }), true);
     if (r.cancelled) return;
-    toast(r.files ? `Copied ${r.files} files (${r.mb} MB). Upload that folder's contents to your web server.` : "There's no custom content to copy: everything here comes with the game.");
-  }, "Copying files for your web server…");
+    toast(r.files ? tr("serverExtras:fastDownloads.copiedFilesMbUploadThat", { files: r.files, mb: r.mb }) : tr("serverExtras:fastDownloads.theresNoCustomContentTo"));
+  }, tr("serverExtras:fastDownloads.copyingFilesForYourWeb"));
   return (
     <section>
-      <SectionHead docs="fast-downloads" title="Fast downloads" />
+      <SectionHead docs="fast-downloads" title={tr("serverExtras:fastDownloads.fastDownloads")} />
       <div className="panel stack-tight">
         <p className="measure">
-          Players who don't have a custom map, sound or model download it from the game server, which is slow. With fast downloads they get it from your web server over
-          HTTP instead, in seconds. The folder on the web server has to look like the game folder: <b>maps/</b>, <b>sound/</b>, <b>models/</b>, <b>sprites/</b> and so on.
+          <Trans t={tr} k="serverExtras:fastDownloads.playersWhoDontHaveA" components={{ b: <b />, b2: <b />, b3: <b />, b4: <b /> }} />
         </p>
         <label className="field">
-          <span>Web address of that folder<Info text="Players download missing maps and sounds from this web folder instead of the game server. Any host that serves plain files works." /></span>
+          <span>{tr("serverExtras:fastDownloads.webAddressOfThatFolder")}<Info text={tr("serverExtras:fastDownloads.playersDownloadMissingMapsAnd")} /></span>
           <input className="search" type="url" spellCheck={false} placeholder={`https://dl.example.com/${game}`} value={value} onChange={(e) => setUrl(e.target.value)} />
-          <small className={ok ? undefined : "err-text"}>{ok ? "Leave it empty to turn fast downloads off." : "Start with http:// or https://, with no spaces or quotes."}</small>
+          <small className={ok ? undefined : "err-text"}>{ok ? tr("serverExtras:fastDownloads.leaveItEmptyToTurn") : tr("serverExtras:fastDownloads.startWithHttpOrHttps")}</small>
         </label>
         <div className="row">
           {isSharedId(targetKey()) ? (
-            <span className="muted small-note">Only the server's owner changes where players download from.</span>
+            <span className="muted small-note">{tr("serverExtras:fastDownloads.onlyTheServersOwnerChanges")}</span>
           ) : (
-            <BusyButton className="btn primary" busy={busy(xk("fastdl"))} disabled={url === null || url.trim() === d.settings.fastdl || !ok} label="Save" busyLabel="Saving…" onClick={save} />
+            <BusyButton className="btn primary" busy={busy(xk("fastdl"))} disabled={url === null || url.trim() === d.settings.fastdl || !ok} label={tr("serverExtras:fastDownloads.save")} busyLabel={tr("serverExtras:fastDownloads.saving")} onClick={save} />
           )}
           {ON_THIS_COMPUTER && !bySt && !isSharedId(targetKey()) && (
-            <BusyButton busy={busy(xk("export"))} label="Copy files for your web server" busyLabel="Copying…" onClick={exportFiles} />
+            <BusyButton busy={busy(xk("export"))} label={tr("serverExtras:fastDownloads.copyFilesForYourWeb")} busyLabel={tr("serverExtras:fastDownloads.copying")} onClick={exportFiles} />
           )}
         </div>
-        {ON_THIS_COMPUTER && !bySt && <p className="muted small-note">Copies the custom maps and what they need, plus the sounds and models of your game modes, into a folder you pick, ready to upload.</p>}
+        {ON_THIS_COMPUTER && !bySt && <p className="muted small-note">{tr("serverExtras:fastDownloads.copiesTheCustomMapsAnd")}</p>}
         {ON_THIS_COMPUTER && open && !isSharedId(open) && <FastdlMirror id={open} current={d.settings.fastdl} save={(u, done) => saveSettings({ fastdl: u }, done)} />}
         {bySt ? (
           <p className="muted small-note">
-            This address was set by Fast downloads under the server's {remote ? <TabLink tab="webstatus">Website, downloads & Discord</TabLink> : "Website, downloads & Discord"} tab, which serves the files from the server itself. There's nothing to upload.
+            {tr("serverExtras:fastDownloads.thisAddressWasSetBy")} {remote ? <TabLink tab="webstatus">{tr("serverExtras:fastDownloads.websiteDownloadsDiscord")}</TabLink> : tr("serverExtras:fastDownloads.websiteDownloadsDiscord")} {tr("serverExtras:fastDownloads.tabWhichServesTheFiles")}
           </p>
         ) : remote ? (
           <div className="stack-tight">
-            <p className="muted small-note">This server is on a Linux machine, so it doesn't need a web server of your own. Turn on Fast downloads in its Website, downloads & Discord tab: the server serves the files and fills in this address. It needs an address on a domain you own, but no website.</p>
+            <p className="muted small-note">{tr("serverExtras:fastDownloads.thisServerIsOnA")}</p>
             <div className="row">
-              <button className="btn" onClick={() => openTab("webstatus")}>Set up fast downloads</button>
+              <button className="btn" onClick={() => openTab("webstatus")}>{tr("serverExtras:fastDownloads.setUpFastDownloads")}</button>
             </div>
           </div>
         ) : (
-          <p className="muted small-note">For a server on a Linux machine there's no need for a web server of your own: turn on Fast downloads in its Website, downloads & Discord tab, and it serves the files and fills in this address.</p>
+          <p className="muted small-note">{tr("serverExtras:fastDownloads.forAServerOnA")}</p>
         )}
       </div>
     </section>
@@ -922,7 +921,7 @@ function Toggle({ label, note, on, set }: { label: string; note: ReactNode; on: 
   return (
     <div className="setting">
       <span className="name">{label}<span className="note">{note}</span></span>
-      <Switch on={on} onChange={(v) => run(k, async () => { await set(v); }, "Saving the setting…")} label={label} disabled={busy(k)} />
+      <Switch on={on} onChange={(v) => run(k, async () => { await set(v); }, tr("serverExtras:toggle.savingTheSetting"))} label={label} disabled={busy(k)} />
     </div>
   );
 }
@@ -937,7 +936,7 @@ function Choice({ label, note, values, current, show, pick }: { label: string; n
       <span className="name">{label}<span className="note">{note}</span></span>
       <div className="seg" role="group" aria-label={label}>
         {all.map((v) => (
-          <button key={v} type="button" aria-pressed={current === v} disabled={busy(k)} onClick={() => run(k, async () => { await pick(v); }, "Saving the setting…")}>{show(v)}</button>
+          <button key={v} type="button" aria-pressed={current === v} disabled={busy(k)} onClick={() => run(k, async () => { await pick(v); }, tr("serverExtras:choice.savingTheSetting"))}>{show(v)}</button>
         ))}
       </div>
     </div>

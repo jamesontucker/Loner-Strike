@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { BusyButton, SectionHead, Sheet, Skeleton, useToast } from "../ui";
 import { DiscordButton } from "./DiscordButton";
+import { tr, serverText } from "../i18n";
 
 /** Find servers, after Steam's old server browser: Internet (the Loner-Strike server list,
  *  the servers hosts chose to share), Favorites, History and LAN. Every server is asked from
@@ -14,21 +15,21 @@ type Player = { name: string; score: number; time: number };
 type Sort = { key: "name" | "game" | "players" | "bots" | "map" | "ping" | "last"; down: boolean };
 type Filters = { game: "" | "cstrike" | "czero"; map: string; people: boolean; notFull: boolean; noPassword: boolean; ping: number };
 
-const TABS: [Tab, string][] = [["internet", "Internet"], ["favorites", "Favorites"], ["history", "History"], ["lan", "LAN"]];
-const GAMES: Record<string, string> = { cstrike: "Counter-Strike", czero: "Condition Zero" };
+const TABS = (): [Tab, string][] => ([["internet", tr("serverBrowser:tabs.internet")], ["favorites", tr("serverBrowser:tabs.favorites")], ["history", tr("serverBrowser:tabs.history")], ["lan", "LAN"]]);
+const GAMES = (): Record<string, string> => ({ cstrike: "Counter-Strike", czero: tr("serverBrowser:games.conditionZero") });
 const PINGS = [0, 50, 100, 150, 250];
 const NO_FILTERS: Filters = { game: "", map: "", people: false, notFull: false, noPassword: false, ping: 0 };
-const EMPTY: Record<Tab, string> = {
-  internet: `No servers are on the list right now. Host one under Servers and turn on "On the Loner-Strike server list" on its Who can join tab.`,
-  favorites: "No favorites yet. Add a server by its address, or pick one in another tab and press Add to favorites.",
-  history: "Servers you join from here show up here.",
-  lan: "No games found on your network. Check the game is running on the other computer and that you're both on the same Wi-Fi, then click Refresh all.",
-};
+const EMPTY = (): Record<Tab, string> => ({
+  internet: tr("serverBrowser:empty.noServersAreOnThe"),
+  favorites: tr("serverBrowser:empty.noFavoritesYetAddA"),
+  history: tr("serverBrowser:empty.serversYouJoinFromHere"),
+  lan: tr("serverBrowser:empty.noGamesFoundOnYour"),
+});
 
 const humans = (i: Info) => i.players - i.bots;
 const ago = (unix: number) => {
   const m = Math.round((Date.now() / 1000 - unix) / 60);
-  return m < 1 ? "Just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
+  return m < 1 ? tr("serverBrowser:ago.justNow") : m < 60 ? tr("serverBrowser:ago.min", { count: m }) : m < 1440 ? tr("serverBrowser:ago.h", { count: Math.round(m / 60) }) : tr("serverBrowser:ago.d", { count: Math.round(m / 1440) });
 };
 
 export function ServerBrowser() {
@@ -50,11 +51,11 @@ export function ServerBrowser() {
   const refresh = (t: Tab = tab) =>
     run(`browser:${t}`, async () => {
       type Reply = { servers?: Row[]; favorites?: string[]; error?: string };
-      const r = await getJsonAt<Reply>(`/api/browser/list?tab=${t}`, null).catch((): Reply => ({ error: "Couldn't reach the app." }));
+      const r = await getJsonAt<Reply>(`/api/browser/list?tab=${t}`, null).catch((): Reply => ({ error: tr("serverBrowser:serverBrowser.couldntReachTheApp") }));
       setLists((l) => ({ ...l, [t]: r.servers ?? [] }));
       setErrors((e) => ({ ...e, [t]: r.error ?? "" }));
       if (r.favorites) setFavorites(r.favorites);
-    }, t === "lan" ? "Looking for games on your network…" : "Asking the servers…");
+    }, t === "lan" ? tr("serverBrowser:serverBrowser.lookingForGamesOnYour") : tr("serverBrowser:serverBrowser.askingTheServers"));
 
   // each tab asks its servers the first time it's opened
   useEffect(() => {
@@ -101,31 +102,31 @@ export function ServerBrowser() {
   const connect = (r: Row, password = "") =>
     run("browser:connect", async () => {
       type Reply = { ok?: boolean; error?: string };
-      const res = await postJson<Reply>("/api/browser/connect", { address: r.address, password, game: r.info?.game ?? "cstrike" }).catch((): Reply => ({ error: "Couldn't reach the app." }));
-      if (res.error) return toast(res.error, true);
-      toast(`Joining ${r.info?.name ?? r.address}`);
+      const res = await postJson<Reply>("/api/browser/connect", { address: r.address, password, game: r.info?.game ?? "cstrike" }).catch((): Reply => ({ error: tr("serverBrowser:serverBrowser.couldntReachTheApp") }));
+      if (res.error) return toast(serverText({ ...res }), true);
+      toast(tr("serverBrowser:serverBrowser.joining", { value: r.info?.name ?? r.address }));
       setDetails(null);
-    }, `Joining ${r.info?.name ?? r.address}…`);
+    }, tr("serverBrowser:serverBrowser.joining2", { value: r.info?.name ?? r.address }));
   // a password-protected server asks for it in its info window first
   const join = (r: Row) => (r.info?.password ? setDetails(r.address) : connect(r));
 
   const favorite = (address: string, on: boolean) =>
     run("browser:favorite", async () => {
       type Reply = { favorites?: string[]; error?: string };
-      const res = await postJson<Reply>("/api/browser/favorite", { address, on }).catch((): Reply => ({ error: "Couldn't reach the app." }));
-      if (res.error) return toast(res.error, true);
+      const res = await postJson<Reply>("/api/browser/favorite", { address, on }).catch((): Reply => ({ error: tr("serverBrowser:serverBrowser.couldntReachTheApp") }));
+      if (res.error) return toast(serverText({ ...res }), true);
       if (res.favorites) setFavorites(res.favorites);
-      toast(on ? "Added to favorites" : "Removed from favorites");
+      toast(on ? tr("serverBrowser:serverBrowser.addedToFavorites") : tr("serverBrowser:serverBrowser.removedFromFavorites"));
       // the Favorites tab asks again the next time it's open
       asked.current.delete("favorites");
       if (tab === "favorites") refresh("favorites");
-    }, on ? "Adding to favorites…" : "Removing from favorites…");
+    }, on ? tr("serverBrowser:serverBrowser.addingToFavorites") : tr("serverBrowser:serverBrowser.removingFromFavorites"));
 
   if (!ON_THIS_COMPUTER) {
     return (
       <div className="stack">
-        <h2>Find servers</h2>
-        <p className="muted">Find servers is on the computer, where the game is.</p>
+        <h2>{tr("serverBrowser:serverBrowser.findServers")}</h2>
+        <p className="muted">{tr("serverBrowser:serverBrowser.findServersIsOnThe")}</p>
       </div>
     );
   }
@@ -142,28 +143,28 @@ export function ServerBrowser() {
     <div className="stack browser">
       <SectionHead
         docs="find-servers"
-        title="Find servers"
-        note="Servers other Loner-Strike players share, your favorites and the ones you've played on, and games on your own network. Double-click a server to join."
+        title={tr("serverBrowser:serverBrowser.findServers")}
+        note={tr("serverBrowser:serverBrowser.serversOtherLonerStrikePlayers")}
       >
         <DiscordButton />
       </SectionHead>
       <div className="browser-window">
-        <div className="browser-tabs" role="tablist" aria-label="Server lists">
-          {TABS.map(([id, label]) => (
+        <div className="browser-tabs" role="tablist" aria-label={tr("serverBrowser:serverBrowser.serverLists")}>
+          {TABS().map(([id, label]) => (
             <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => { setTab(id); setPicked(null); }}>{label}</button>
           ))}
         </div>
-        <div className="browser-table" role="grid" aria-label={`${TABS.find((t) => t[0] === tab)![1]} servers`} aria-busy={loading}>
+        <div className="browser-table" role="grid" aria-label={`${TABS().find((t) => t[0] === tab)![1]} servers`} aria-busy={loading}>
           <div className={`browser-row head${tab === "history" ? " with-last" : ""}`} role="row">
-            <span className="c-lock" role="columnheader" aria-label="Password"><Lock /></span>
-            <span className="c-vac" role="columnheader" aria-label="Valve Anti-Cheat"><Shield /></span>
-            {head("name", "Servers", "c-name")}
-            {head("game", "Game", "c-game")}
-            {head("players", "Players", "c-players")}
-            {head("bots", "Bots", "c-bots")}
-            {head("map", "Map", "c-map")}
-            {head("ping", "Latency", "c-ping")}
-            {tab === "history" && head("last", "Last played", "c-last")}
+            <span className="c-lock" role="columnheader" aria-label={tr("serverBrowser:serverBrowser.password")}><Lock /></span>
+            <span className="c-vac" role="columnheader" aria-label={tr("serverBrowser:serverBrowser.valveAntiCheat")}><Shield /></span>
+            {head("name", tr("serverBrowser:serverBrowser.servers"), "c-name")}
+            {head("game", tr("serverBrowser:serverBrowser.game"), "c-game")}
+            {head("players", tr("serverBrowser:serverBrowser.players"), "c-players")}
+            {head("bots", tr("serverBrowser:serverBrowser.bots"), "c-bots")}
+            {head("map", tr("serverBrowser:serverBrowser.map"), "c-map")}
+            {head("ping", tr("serverBrowser:serverBrowser.latency"), "c-ping")}
+            {tab === "history" && head("last", tr("serverBrowser:serverBrowser.lastPlayed"), "c-last")}
           </div>
           {/* a click on empty space, or Escape, lets go of the picked server */}
           <div className="browser-body" onClick={(e) => { if (e.target === e.currentTarget) setPicked(null); }} onKeyDown={(e) => { if (e.key === "Escape") setPicked(null); }}>
@@ -172,7 +173,7 @@ export function ServerBrowser() {
             ) : errors[tab] ? (
               <p className="browser-note err-text">{errors[tab]}</p>
             ) : shown.length === 0 ? (
-              <p className="browser-note">{rows.length ? "No servers match the filters." : EMPTY[tab]}</p>
+              <p className="browser-note">{rows.length ? tr("serverBrowser:serverBrowser.noServersMatchTheFilters") : EMPTY()[tab]}</p>
             ) : (
               shown.map((r) => {
                 const i = r.info;
@@ -187,14 +188,14 @@ export function ServerBrowser() {
                     onDoubleClick={() => join(r)}
                     onKeyDown={(e) => { if (e.key === "Enter") join(r); }}
                   >
-                    <span className="c-lock" role="gridcell">{i?.password && <Lock label="Password" />}</span>
-                    <span className="c-vac" role="gridcell">{i?.secure && <Shield label="Valve Anti-Cheat" />}</span>
+                    <span className="c-lock" role="gridcell">{i?.password && <Lock label={tr("serverBrowser:serverBrowser.password")} />}</span>
+                    <span className="c-vac" role="gridcell">{i?.secure && <Shield label={tr("serverBrowser:serverBrowser.valveAntiCheat")} />}</span>
                     <span className="c-name" role="gridcell" title={r.address}>{i?.name || r.address}</span>
-                    <span className="c-game" role="gridcell">{i ? GAMES[i.game] ?? i.game : ""}</span>
+                    <span className="c-game" role="gridcell">{i ? GAMES()[i.game] ?? i.game : ""}</span>
                     <span className="c-players" role="gridcell" title={i ? `${humans(i)} ${humans(i) === 1 ? "person" : "people"} of ${i.max_players} slots` : undefined}>{i ? `${humans(i)} / ${i.max_players}` : ""}</span>
                     <span className="c-bots" role="gridcell">{i ? i.bots : ""}</span>
                     <span className="c-map" role="gridcell">{i?.map ?? ""}</span>
-                    <span className="c-ping" role="gridcell">{r.answered && r.ping !== null ? `${r.ping} ms` : r.answered ? "" : "No reply"}</span>
+                    <span className="c-ping" role="gridcell">{r.answered && r.ping !== null ? tr("serverBrowser:serverBrowser.ms", { ping: r.ping }) : r.answered ? "" : tr("serverBrowser:serverBrowser.noReply")}</span>
                     {tab === "history" && <span className="c-last" role="gridcell">{r.last_played ? ago(r.last_played) : ""}</span>}
                   </div>
                 );
@@ -206,18 +207,18 @@ export function ServerBrowser() {
         {showFilters && <FilterBar filters={filters} setFilters={setFilters} />}
 
         <div className="browser-bar">
-          <button type="button" className="btn small" aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>{showFilters ? "Hide filters" : "Change filters"}</button>
+          <button type="button" className="btn small" aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>{showFilters ? tr("serverBrowser:serverBrowser.hideFilters") : tr("serverBrowser:serverBrowser.changeFilters")}</button>
           <span className="muted small-note browser-count" role="status">
-            {loading ? (tab === "lan" ? "Looking on your network…" : "Asking the servers…") : `${shown.length} ${shown.length === 1 ? "server" : "servers"}${hidden ? `, ${hidden} hidden by filters` : ""}`}
+            {loading ? (tab === "lan" ? tr("serverBrowser:serverBrowser.lookingOnYourNetwork") : tr("serverBrowser:serverBrowser.askingTheServers")) : `${tr("serverBrowser:count", { count: shown.length })}${hidden ? tr("serverBrowser:hidden", { count: hidden }) : ""}`}
           </span>
           <div className="row browser-actions">
-            {tab === "favorites" && <button type="button" className="btn small" onClick={() => setAdding(true)}>Add a server</button>}
+            {tab === "favorites" && <button type="button" className="btn small" onClick={() => setAdding(true)}>{tr("serverBrowser:serverBrowser.addAServer")}</button>}
             {picked && (
-              <BusyButton className="btn small" busy={busy("browser:favorite")} label={isFavorite ? "Remove from favorites" : "Add to favorites"} busyLabel="Saving…" onClick={() => favorite(picked, !isFavorite)} />
+              <BusyButton className="btn small" busy={busy("browser:favorite")} label={isFavorite ? tr("serverBrowser:serverBrowser.removeFromFavorites") : tr("serverBrowser:serverBrowser.addToFavorites")} busyLabel={tr("serverBrowser:serverBrowser.saving")} onClick={() => favorite(picked, !isFavorite)} />
             )}
-            <button type="button" className="btn small" disabled={!row} onClick={() => row && setDetails(row.address)}>Server info</button>
-            <BusyButton className="btn small" busy={loading} label="Refresh all" busyLabel="Refreshing…" onClick={() => refresh()} />
-            <BusyButton className="btn primary small" busy={busy("browser:connect")} disabled={!row} label="Join" busyLabel="Joining…" onClick={() => row && join(row)} />
+            <button type="button" className="btn small" disabled={!row} onClick={() => row && setDetails(row.address)}>{tr("serverBrowser:serverBrowser.serverInfo")}</button>
+            <BusyButton className="btn small" busy={loading} label={tr("serverBrowser:serverBrowser.refreshAll")} busyLabel={tr("serverBrowser:serverBrowser.refreshing")} onClick={() => refresh()} />
+            <BusyButton className="btn primary small" busy={busy("browser:connect")} disabled={!row} label={tr("serverBrowser:serverBrowser.join")} busyLabel={tr("serverBrowser:serverBrowser.joining3")} onClick={() => row && join(row)} />
           </div>
         </div>
       </div>
@@ -243,27 +244,27 @@ function FilterBar({ filters, setFilters }: { filters: Filters; setFilters: (f: 
   return (
     <div className="browser-filters">
       <label className="field">
-        <span>Game</span>
+        <span>{tr("serverBrowser:filterBar.game")}</span>
         <select value={filters.game} onChange={(e) => set({ game: e.target.value as Filters["game"] })}>
-          <option value="">All</option>
-          <option value="cstrike">Counter-Strike</option>
-          <option value="czero">Condition Zero</option>
+          <option value="">{tr("serverBrowser:filterBar.all")}</option>
+          <option value="cstrike">{tr("serverBrowser:filterBar.counterStrike")}</option>
+          <option value="czero">{tr("serverBrowser:filterBar.conditionZero")}</option>
         </select>
       </label>
       <label className="field">
-        <span>Map</span>
+        <span>{tr("serverBrowser:filterBar.map")}</span>
         <input className="search" value={filters.map} onChange={(e) => set({ map: e.target.value })} placeholder="de_dust2" spellCheck={false} />
       </label>
       <label className="field">
-        <span>Latency</span>
+        <span>{tr("serverBrowser:filterBar.latency")}</span>
         <select value={filters.ping} onChange={(e) => set({ ping: Number(e.target.value) })}>
-          {PINGS.map((p) => <option key={p} value={p}>{p ? `Less than ${p} ms` : "All"}</option>)}
+          {PINGS.map((p) => <option key={p} value={p}>{p ? tr("serverBrowser:filterBar.lessThanMs", { p }) : tr("serverBrowser:filterBar.all")}</option>)}
         </select>
       </label>
       <div className="browser-checks">
-        <label><input type="checkbox" checked={filters.people} onChange={(e) => set({ people: e.target.checked })} /> Has people playing</label>
-        <label><input type="checkbox" checked={filters.notFull} onChange={(e) => set({ notFull: e.target.checked })} /> Server not full</label>
-        <label><input type="checkbox" checked={filters.noPassword} onChange={(e) => set({ noPassword: e.target.checked })} /> No password</label>
+        <label><input type="checkbox" checked={filters.people} onChange={(e) => set({ people: e.target.checked })} /> {tr("serverBrowser:filterBar.hasPeoplePlaying")}</label>
+        <label><input type="checkbox" checked={filters.notFull} onChange={(e) => set({ notFull: e.target.checked })} /> {tr("serverBrowser:filterBar.serverNotFull")}</label>
+        <label><input type="checkbox" checked={filters.noPassword} onChange={(e) => set({ noPassword: e.target.checked })} /> {tr("serverBrowser:filterBar.noPassword")}</label>
       </div>
     </div>
   );
@@ -277,10 +278,10 @@ function ServerInfo({ address, row, onClose, onConnect, joining, onFresh }: { ad
   const { run, busy } = useActions();
   const load = () =>
     run(`browser:info:${address}`, async () => {
-      const r = await getJsonAt<Reply>(`/api/browser/server?address=${encodeURIComponent(address)}`, null).catch((): Reply => ({ error: "Couldn't reach the app." }));
+      const r = await getJsonAt<Reply>(`/api/browser/server?address=${encodeURIComponent(address)}`, null).catch((): Reply => ({ error: tr("serverBrowser:serverInfo.couldntReachTheApp") }));
       setD(r);
       if (r.info && r.ping !== undefined) onFresh(r.info, r.ping);
-    }, "Asking the server…");
+    }, tr("serverBrowser:serverInfo.askingTheServer"));
   useEffect(() => {
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -288,27 +289,27 @@ function ServerInfo({ address, row, onClose, onConnect, joining, onFresh }: { ad
   const info = d?.info ?? row?.info ?? null;
   const time = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
   return (
-    <Sheet label={`Server info: ${info?.name ?? address}`} onClose={onClose} className="sheet wide">
+    <Sheet label={tr("serverBrowser:serverInfo.serverInfo", { value: info?.name ?? address })} onClose={onClose} className="sheet wide">
       <div className="sheet-body stack">
         <h2>{info?.name ?? address}</h2>
         {d?.error && <p className="err-text">{d.error}</p>}
         <dl className="browser-facts">
-          <div className="wide"><dt>Address</dt><dd className="scroll-x">{address}</dd></div>
-          {info && <div><dt>Game</dt><dd>{GAMES[info.game] ?? info.game}</dd></div>}
-          {info && <div><dt>Map</dt><dd>{info.map}</dd></div>}
-          {info && <div><dt>Players</dt><dd>{humans(info)} / {info.max_players}</dd></div>}
-          {info && <div><dt>Bots</dt><dd>{info.bots}</dd></div>}
-          {d?.ping !== undefined && <div><dt>Latency</dt><dd>{d.ping} ms</dd></div>}
-          {info && <div><dt>Valve Anti-Cheat</dt><dd>{info.secure ? "Secure" : "Not secure"}</dd></div>}
+          <div className="wide"><dt>{tr("serverBrowser:serverInfo.address")}</dt><dd className="scroll-x">{address}</dd></div>
+          {info && <div><dt>{tr("serverBrowser:serverInfo.game")}</dt><dd>{GAMES()[info.game] ?? info.game}</dd></div>}
+          {info && <div><dt>{tr("serverBrowser:serverInfo.map")}</dt><dd>{info.map}</dd></div>}
+          {info && <div><dt>{tr("serverBrowser:serverInfo.players")}</dt><dd>{humans(info)} / {info.max_players}</dd></div>}
+          {info && <div><dt>{tr("serverBrowser:serverInfo.bots")}</dt><dd>{info.bots}</dd></div>}
+          {d?.ping !== undefined && <div><dt>{tr("serverBrowser:serverInfo.latency")}</dt><dd>{tr("serverBrowser:serverInfo.ms", { ping: d.ping })}</dd></div>}
+          {info && <div><dt>{tr("serverBrowser:serverInfo.valveAntiCheat")}</dt><dd>{info.secure ? tr("serverBrowser:serverInfo.secure") : tr("serverBrowser:serverInfo.notSecure")}</dd></div>}
         </dl>
         {/* (a server that didn't answer has nobody to list: the error above says it, no empty table) */}
         {!(d?.error && !(d.players ?? []).length) && <div className="browser-table">
           <div className="browser-row head players-row" role="row">
-            <span role="columnheader">Player name</span><span role="columnheader">Score</span><span role="columnheader">Time</span>
+            <span role="columnheader">{tr("serverBrowser:serverInfo.playerName")}</span><span role="columnheader">{tr("serverBrowser:serverInfo.score")}</span><span role="columnheader">{tr("serverBrowser:serverInfo.time")}</span>
           </div>
           <div className="browser-body short">
             {!d ? <div className="browser-note"><Skeleton rows={2} /></div> : (d.players ?? []).length === 0 ? (
-              <p className="browser-note">Nobody's on right now.</p>
+              <p className="browser-note">{tr("serverBrowser:serverInfo.nobodysOnRightNow")}</p>
             ) : (
               d.players!.map((p, n) => (
                 <div key={`${p.name}:${n}`} className="browser-row players-row" role="row">
@@ -320,14 +321,14 @@ function ServerInfo({ address, row, onClose, onConnect, joining, onFresh }: { ad
         </div>}
         {info?.password && (
           <label className="field">
-            <span>Password</span>
+            <span>{tr("serverBrowser:serverInfo.password")}</span>
             <input className="search" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="off" spellCheck={false} />
           </label>
         )}
         <div className="row">
-          <BusyButton className="btn primary" busy={joining} disabled={!info || (info.password && !password.trim())} label="Join" busyLabel="Joining…" onClick={() => onConnect(row ?? { address, info, ping: d?.ping ?? null, answered: !!d?.info }, password)} />
-          <BusyButton className="btn" busy={busy(`browser:info:${address}`)} label="Refresh" busyLabel="Refreshing…" onClick={load} />
-          <button type="button" className="btn" onClick={onClose}>Close</button>
+          <BusyButton className="btn primary" busy={joining} disabled={!info || (info.password && !password.trim())} label={tr("serverBrowser:serverInfo.join")} busyLabel={tr("serverBrowser:serverInfo.joining")} onClick={() => onConnect(row ?? { address, info, ping: d?.ping ?? null, answered: !!d?.info }, password)} />
+          <BusyButton className="btn" busy={busy(`browser:info:${address}`)} label={tr("serverBrowser:serverInfo.refresh")} busyLabel={tr("serverBrowser:serverInfo.refreshing")} onClick={load} />
+          <button type="button" className="btn" onClick={onClose}>{tr("serverBrowser:serverInfo.close")}</button>
         </div>
       </div>
     </Sheet>
@@ -338,17 +339,17 @@ function AddServer({ onClose, onAdd }: { onClose: () => void; onAdd: (address: s
   const [text, setText] = useState("");
   const ok = /^[A-Za-z0-9.-]+(:\d{1,5})?$/.test(text.trim().replace(/^steam:\/\/connect\//, ""));
   return (
-    <Sheet label="Add a server" onClose={onClose}>
+    <Sheet label={tr("serverBrowser:addServer.addAServer")} onClose={onClose}>
       <form className="sheet-body stack" onSubmit={(e) => { e.preventDefault(); if (ok) onAdd(text.trim()); }}>
-        <h2>Add a server</h2>
+        <h2>{tr("serverBrowser:addServer.addAServer")}</h2>
         <label className="field">
-          <span>Server address</span>
-          <input className="search" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="play.example.com or 1.2.3.4:27015" spellCheck={false} autoComplete="off" />
-          <small>The port is 27015 unless you add another.</small>
+          <span>{tr("serverBrowser:addServer.serverAddress")}</span>
+          <input className="search" autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("serverBrowser:addServer.playExampleComOr1")} spellCheck={false} autoComplete="off" />
+          <small>{tr("serverBrowser:addServer.thePortIs27015Unless")}</small>
         </label>
         <div className="row">
-          <button type="submit" className="btn primary" disabled={!ok}>Add to favorites</button>
-          <button type="button" className="btn" onClick={onClose}>Cancel</button>
+          <button type="submit" className="btn primary" disabled={!ok}>{tr("serverBrowser:addServer.addToFavorites")}</button>
+          <button type="button" className="btn" onClick={onClose}>{tr("serverBrowser:addServer.cancel")}</button>
         </div>
       </form>
     </Sheet>

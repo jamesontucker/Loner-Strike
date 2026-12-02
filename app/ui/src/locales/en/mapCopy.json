@@ -1,0 +1,69 @@
+{
+  "post": {
+    "couldntReachTheApp": "Couldn't reach the app."
+  },
+  "useCopy": {
+    "lostTrackOfTheCopy": "Lost track of the copy. Check the server's maps to see what arrived.",
+    "copied": "Copied.",
+    "couldntCopyThoseMaps": "Couldn't copy those maps.",
+    "stopping": "Stopping…"
+  },
+  "copyProgress": {
+    "copyingMaps": "Copying maps…",
+    "stop": "Stop",
+    "stopping": "Stopping…",
+    "mapsAlreadyCopiedStayOn": "Maps already copied stay on the server."
+  },
+  "copyToServers": {
+    "couldntReachTheApp": "Couldn't reach the app.",
+    "copyToAServer": "Copy {{map}} to a server",
+    "theMapGoesWithWhat": "The map goes with what it needs (textures, sky, models, sounds, the bots' file). Files a server already has stay as they are.",
+    "lookingAtYourServers": "Looking at your servers…",
+    "youHaveNoServersThat": "You have no servers that are set up yet.",
+    "servers": "Servers",
+    "hasIt": "Has it",
+    "notInYourGame": "Not in your game",
+    "conditionZero": "Condition Zero",
+    "cs16": "CS 1.6",
+    "isAConditionZeroMap": "{{map}} is a Condition Zero map. It usually works on CS 1.6, but check it loads.",
+    "copyToServers": "Copy to {{size}} servers",
+    "copy": "Copy",
+    "copying": "Copying…",
+    "close": "Close"
+  },
+  "copyFromGame": {
+    "couldntReachTheApp": "Couldn't reach the app.",
+    "copyingMapsTo": "Copying maps to {{name}}…",
+    "copyMapsFromYourGame": "Copy maps from your game",
+    "mapsInYourGameThat": "Maps in your game that {{name}} doesn't have yet. Each goes with what it needs; files the server already has stay as they are.",
+    "lookingAtYourMaps": "Looking at your maps…",
+    "hasEveryMapYourGame": "{{name}} has every map your game has.",
+    "searchYourMaps": "Search your maps",
+    "searchMaps": "Search maps",
+    "mapType": "Map type",
+    "selectAll": "Select all",
+    "clear": "Clear",
+    "noMapsPickedYet": "No maps picked yet",
+    "yourMaps": "Your maps",
+    "conditionZero": "Condition Zero · ",
+    "noMapsMatch": "No maps match.",
+    "conditionZeroMapsUsuallyWork": "Condition Zero maps usually work on CS 1.6, but check they load.",
+    "copy": "Copy",
+    "copying": "Copying…",
+    "close": "Close"
+  },
+  "copyNote": {
+    "playersDownloadEachMapThe": "Players download each map the first time it plays. Big collections download slowly unless the server has Fast downloads (Rotation & extras, Fast downloads)."
+  },
+  "cats": {
+    "recentlyPlayed": "Recently played",
+    "bombDefusal": "Bomb defusal",
+    "hostageRescue": "Hostage rescue",
+    "arenaFun": "Arena & fun",
+    "all": "All",
+    "favorites": "Favorites",
+    "objectives": "Objectives",
+    "surf": "Surf",
+    "other": "Other"
+  }
+}

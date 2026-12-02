@@ -11,11 +11,12 @@ import { BusyButton, Info, LoadError, Switch, useConfirm, useToast } from "../ui
 import { InviteBox } from "./ShareControl";
 import { DocsLink } from "./DocsLink";
 import { actionsFor, answerPairs, codeShown, inTime, isState, sortApplications, STATE_TONE, STATE_WORD, type Application, type RolesServer, type RolesSettings } from "./communityRoles";
+import { tr, Trans, serverText } from "../i18n";
 import "./roles.css";
 
 type Answer = { ok?: boolean; error?: string };
-const post = <T extends Answer>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: "Couldn't reach the app." }) as T);
-const get = <T extends Answer>(path: string) => getJson<T>(path).catch((): T => ({ error: "Couldn't reach the app." }) as T);
+const post = <T extends Answer>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("moderation:post.couldntReachTheApp") }) as T);
+const get = <T extends Answer>(path: string) => getJson<T>(path).catch((): T => ({ error: tr("moderation:get.couldntReachTheApp") }) as T);
 
 const DISCORD = "https://discord.gg/K9eBHVVwZE";
 
@@ -23,23 +24,21 @@ const DISCORD = "https://discord.gg/K9eBHVVwZE";
 export function LinkHelp({ compact }: { compact?: boolean }) {
   return (
     <details className="panel roles-link" open={!compact}>
-      <summary>Link your Steam account to Discord</summary>
+      <summary>{tr("moderation:linkHelp.linkYourSteamAccountTo")}</summary>
       <ol>
         <li>
-          On any Loner-Strike server, say <b>/link</b> in the game chat. You get a code like <code>ABCD-EFGH</code>, good for 10 minutes.
+          <Trans t={tr} k="moderation:linkHelp.onAnyLonerStrikeServer" components={{ b: <b />, code: <code /> }} />
         </li>
         <li>
-          In the{" "}
+          {tr("moderation:linkHelp.inThe")}
           <a href={DISCORD} target="_blank" rel="noreferrer">
-            Loner-Strike Discord
+            {tr("moderation:linkHelp.lonerStrikeDiscord")}
           </a>
-          {" "}server, type <code>/link code:ABCD-EFGH</code> in any channel (not in a DM to the bot). Only you see the reply.
+          <Trans t={tr} k="moderation:linkHelp.serverTypeLinkCodeAbcd" components={{ code: <code /> }} />
         </li>
       </ol>
       <p className="muted small-note">
-        That ties your Discord account to your SteamID, one to one. Supporter VIP and applying to moderate a server need it. <code>/link</code> alone in Discord says what you're
-        linked to; <code>/unlink</code> undoes it. A server that isn't claimed, or whose owner's Loner-Strike is closed, can't make codes: use an official server then. To moderate
-        an official server, link on an official server.
+        <Trans t={tr} k="moderation:linkHelp.thatTiesYourDiscordAccount" components={{ code: <code />, code2: <code /> }} />
       </p>
     </details>
   );
@@ -70,52 +69,51 @@ export function RolesCard({ server }: { server: ServerInfo }) {
       setProblem("");
       const r = await post<Answer & { owner_code?: string; expires?: number }>(`${base}/claim`);
       if (r.error) return setProblem(r.error);
-      toast("Claimed. Finish it in the Loner-Strike Discord with the code below.");
+      toast(tr("moderation:rolesCard.claimedFinishItInThe"));
       await load();
       if (r.owner_code) setS((x) => (x ? { ...x, owner_code: r.owner_code, owner_code_expires: r.expires ?? x.owner_code_expires } : x));
-    }, "Claiming the server…");
+    }, tr("moderation:rolesCard.claimingTheServer"));
   const newCode = () =>
     run(`roles:${server.id}:code`, async () => {
       const r = await post<Answer & { owner_code?: string; expires?: number }>(`${base}/owner-code`);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       setS((x) => (x ? { ...x, owner_code: r.owner_code ?? null, owner_code_expires: r.expires ?? null } : x));
-    }, "Making a code…");
+    }, tr("moderation:rolesCard.makingACode"));
   const setSetting = (k: keyof RolesSettings, v: boolean) =>
     run(`roles:${server.id}:${k}`, async () => {
       const now = s?.settings;
       if (!now) return;
       const r = await post<Answer & { settings?: RolesSettings }>(`${base}/settings`, { ...now, [k]: v });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       setS((x) => (x ? { ...x, settings: r.settings ?? { ...now, [k]: v } } : x));
-    }, "Saving…");
+    }, tr("moderation:rolesCard.saving"));
   const unclaim = async () => {
     if (
       !(await ask(
-        `Unclaim ${server.name}? Open applications close and players can't make link codes here. Moderators you added keep their access until you remove them under People who can run it.`,
-        { ok: "Unclaim", danger: true },
+        tr("moderation:rolesCard.unclaimOpenApplicationsCloseAnd", { name: server.name }),
+        { ok: tr("moderation:rolesCard.unclaim"), danger: true },
       ))
     )
       return;
     return run(`roles:${server.id}:unclaim`, async () => {
       const r = await post(`${base}/unclaim`);
-      if (r.error) return toast(r.error, true);
-      toast(`${server.name} is unclaimed.`);
+      if (r.error) return toast(serverText({ ...r }), true);
+      toast(tr("moderation:rolesCard.isUnclaimed", { name: server.name }));
       await load();
-    }, "Unclaiming…");
+    }, tr("moderation:rolesCard.unclaiming"));
   };
-  const copyCode = async (c: string) => toast((await copyText(`/server claim code:${codeShown(c)}`)) ? "Copied. Paste it in the Loner-Strike Discord." : "Couldn't copy it.");
+  const copyCode = async (c: string) => toast((await copyText(`/server claim code:${codeShown(c)}`)) ? tr("moderation:rolesCard.copiedPasteItInThe") : tr("moderation:rolesCard.couldntCopyIt"));
 
   return (
-    <section className="panel roles-card" aria-label="Loner-Strike roles">
+    <section className="panel roles-card" aria-label={tr("moderation:rolesCard.lonerStrikeRoles")}>
       <div className="row">
-        <h3 style={{ margin: 0 }}>Loner-Strike roles</h3>
-        <DocsLink to="moderate" what="Loner-Strike roles" />
-        {s?.claimed && <span className="tag roles-chip good">Claimed</span>}
-        {s?.official && <span className="tag roles-chip">Official server</span>}
+        <h3 style={{ margin: 0 }}>{tr("moderation:rolesCard.lonerStrikeRoles")}</h3>
+        <DocsLink to="moderate" what={tr("moderation:rolesCard.lonerStrikeRoles")} />
+        {s?.claimed && <span className="tag roles-chip good">{tr("moderation:rolesCard.claimed")}</span>}
+        {s?.official && <span className="tag roles-chip">{tr("moderation:rolesCard.officialServer")}</span>}
       </div>
       <p className="muted measure">
-        Players link their Steam account to Discord with <b>/link</b> here, apply to moderate it in the Loner-Strike Discord, and supporters can get their VIP. Claiming proves
-        you run this server: Loner-Strike's list reads a setting your app puts on it for a moment.
+        <Trans t={tr} k="moderation:rolesCard.playersLinkTheirSteamAccount" components={{ b: <b /> }} />
       </p>
       {problem && (
         <p className="err-text" role="alert">
@@ -125,13 +123,13 @@ export function RolesCard({ server }: { server: ServerInfo }) {
       {!s && !problem && (
         <p className="muted small-note">
           <span className="spinner" aria-hidden="true" />
-          Reading…
+          {tr("moderation:rolesCard.reading")}
         </p>
       )}
       {s && !s.claimed && (
         <div className="row">
-          <BusyButton className="btn primary" busy={busy(`roles:${server.id}:claim`)} label="Claim this server" busyLabel="Claiming…" onClick={claim} />
-          <span className="muted small-note">The server has to be running and reachable from the internet (not LAN only).</span>
+          <BusyButton className="btn primary" busy={busy(`roles:${server.id}:claim`)} label={tr("moderation:rolesCard.claimThisServer")} busyLabel={tr("moderation:rolesCard.claiming")} onClick={claim} />
+          <span className="muted small-note">{tr("moderation:rolesCard.theServerHasToBe")}</span>
         </div>
       )}
       {s?.claimed && (
@@ -139,46 +137,46 @@ export function RolesCard({ server }: { server: ServerInfo }) {
           {!s.owner_linked && (
             <div className="roles-code">
               <p>
-                <b>One more step:</b> in the{" "}
+                <Trans t={tr} k="moderation:rolesCard.oneMoreStepInThe" components={{ b: <b /> }} />
                 <a href={DISCORD} target="_blank" rel="noreferrer">
-                  Loner-Strike Discord
+                  {tr("moderation:rolesCard.lonerStrikeDiscord")}
                 </a>
-                , type the line below, so applications reach you by DM.
+                {tr("moderation:rolesCard.typeTheLineBelowSo")}
               </p>
               {s.owner_code ? (
                 <div className="row">
                   <code className="mono">/server claim code:{codeShown(s.owner_code)}</code>
                   <button type="button" className="btn small" onClick={() => void copyCode(s.owner_code!)}>
-                    Copy
+                    {tr("moderation:rolesCard.copy")}
                   </button>
-                  <span className="muted small-note">{inTime(s.owner_code_expires) ? `Works once, ends ${inTime(s.owner_code_expires)}.` : "Works once, for 10 minutes."}</span>
-                  <BusyButton className="btn small" busy={busy(`roles:${server.id}:code`)} label="New code" busyLabel="Making…" onClick={newCode} />
+                  <span className="muted small-note">{inTime(s.owner_code_expires) ? tr("moderation:rolesCard.worksOnceEnds", { inTime: inTime(s.owner_code_expires) }) : tr("moderation:rolesCard.worksOnceFor10Minutes")}</span>
+                  <BusyButton className="btn small" busy={busy(`roles:${server.id}:code`)} label={tr("moderation:rolesCard.newCode")} busyLabel={tr("moderation:rolesCard.making")} onClick={newCode} />
                 </div>
               ) : (
-                <BusyButton className="btn small" busy={busy(`roles:${server.id}:code`)} label="Get a code" busyLabel="Making…" onClick={newCode} />
+                <BusyButton className="btn small" busy={busy(`roles:${server.id}:code`)} label={tr("moderation:rolesCard.getACode")} busyLabel={tr("moderation:rolesCard.making")} onClick={newCode} />
               )}
             </div>
           )}
-          {s.owner_linked && <p className="small-note">Your Discord account is linked as the owner: applications come to you by DM.</p>}
+          {s.owner_linked && <p className="small-note">{tr("moderation:rolesCard.yourDiscordAccountIsLinked")}</p>}
           {s.settings && (
             <div className="settings">
               <RoleSwitch
-                label="Take moderator applications"
-                note="Players can apply to moderate this server from the Loner-Strike Discord."
+                label={tr("moderation:rolesCard.takeModeratorApplications")}
+                note={tr("moderation:rolesCard.playersCanApplyToModerate")}
                 on={s.settings.applications}
                 busy={busy(`roles:${server.id}:applications`)}
                 set={(v) => setSetting("applications", v)}
               />
               <RoleSwitch
-                label="Let Loner-Strike Discord moderators decide"
-                note="Applications also go to the Discord's moderators, who can approve or deny them. You can always decide yourself."
+                label={tr("moderation:rolesCard.letLonerStrikeDiscordModerators")}
+                note={tr("moderation:rolesCard.applicationsAlsoGoToThe")}
                 on={s.settings.discord_mods_decide}
                 busy={busy(`roles:${server.id}:discord_mods_decide`)}
                 set={(v) => setSetting("discord_mods_decide", v)}
               />
               <RoleSwitch
-                label="Honor Loner-Strike supporters"
-                note="Supporters on this server get the supporter VIP (Admins › VIP & donations). Your app asks only about the players on it now."
+                label={tr("moderation:rolesCard.honorLonerStrikeSupporters")}
+                note={tr("moderation:rolesCard.supportersOnThisServerGet")}
                 on={s.settings.honor_supporters}
                 busy={busy(`roles:${server.id}:honor_supporters`)}
                 set={(v) => setSetting("honor_supporters", v)}
@@ -186,7 +184,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
             </div>
           )}
           <div className="row">
-            <BusyButton className="btn small danger" busy={busy(`roles:${server.id}:unclaim`)} label="Unclaim" busyLabel="Unclaiming…" onClick={() => void unclaim()} />
+            <BusyButton className="btn small danger" busy={busy(`roles:${server.id}:unclaim`)} label={tr("moderation:rolesCard.unclaim")} busyLabel={tr("moderation:rolesCard.unclaiming")} onClick={() => void unclaim()} />
           </div>
         </>
       )}
@@ -230,36 +228,35 @@ export function Applications({ server }: { server: ServerInfo }) {
   const invite = (a: Application) =>
     run(`roles:app:${a.id}`, async () => {
       const r = await post<Answer & { dm?: boolean; invite?: string }>(`${base}/${encodeURIComponent(a.id)}/invite`, { name: a.discord_name });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       if (r.dm === false && r.invite) {
         setHandOver((h) => ({ ...h, [a.id]: r.invite! }));
-        toast(`${a.discord_name} has Discord DMs closed. Copy the invite and send it another way.`);
-      } else toast(`Invite sent to ${a.discord_name} on Discord.`);
+        toast(tr("moderation:applications.hasDiscordDmsClosedCopy", { discord_name: a.discord_name }));
+      } else toast(tr("moderation:applications.inviteSentToOnDiscord", { discord_name: a.discord_name }));
       await load();
-    }, "Sending invite…");
+    }, tr("moderation:applications.sendingInvite"));
   const revoke = async (a: Application) => {
-    const what = a.state === "active" ? `Remove ${a.discord_name} as a Moderator? Their app access and in-game role go straight away, and the Discord role too.` : `Cancel ${a.discord_name}'s invite? It stops working.`;
-    if (!(await ask(what, { ok: a.state === "active" ? "Remove" : "Cancel the invite", danger: true }))) return;
+    const what = a.state === "active" ? tr("moderation:applications.removeAsAModeratorTheir", { discord_name: a.discord_name }) : tr("moderation:applications.cancelSInviteItStops", { discord_name: a.discord_name });
+    if (!(await ask(what, { ok: a.state === "active" ? tr("moderation:applications.remove") : tr("moderation:applications.cancelTheInvite"), danger: true }))) return;
     return run(`roles:app:${a.id}`, async () => {
       const r = await post(`${base}/${encodeURIComponent(a.id)}/revoke`, { name: a.discord_name });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       setHandOver(({ [a.id]: _gone, ...rest }) => rest);
-      toast(a.state === "active" ? `${a.discord_name} isn't a Moderator any more.` : "Invite canceled.");
+      toast(a.state === "active" ? tr("moderation:applications.isntAModeratorAnyMore", { discord_name: a.discord_name }) : tr("moderation:applications.inviteCanceled"));
       await load();
-    }, "Revoking…");
+    }, tr("moderation:applications.revoking"));
   };
 
   return (
-    <section className="panel roles-apps" aria-label="Moderator applications">
+    <section className="panel roles-apps" aria-label={tr("moderation:applications.moderatorApplications")}>
       <div className="row">
-        <h3 style={{ margin: 0 }}>Moderator applications</h3>
+        <h3 style={{ margin: 0 }}>{tr("moderation:applications.moderatorApplications")}</h3>
         <span className="push" />
-        <DocsLink to="moderate" what="moderator applications" />
-        <BusyButton className="btn small" busy={busy(`roles:apps:${server.id}`)} label="Check again" busyLabel="Checking…" onClick={() => run(`roles:apps:${server.id}`, load, "Checking applications…")} />
+        <DocsLink to="moderate" what={tr("moderation:applications.moderatorApplications2")} />
+        <BusyButton className="btn small" busy={busy(`roles:apps:${server.id}`)} label={tr("moderation:applications.checkAgain")} busyLabel={tr("moderation:applications.checking")} onClick={() => run(`roles:apps:${server.id}`, load, tr("moderation:applications.checkingApplications"))} />
       </div>
       <p className="muted measure">
-        People who applied in the Loner-Strike Discord to moderate this server. Once one is approved, <b>Create moderator invite</b> makes a Moderator invite for their SteamID
-        (one use, 24 hours) and the Discord bot sends it to them.
+        <Trans t={tr} k="moderation:applications.peopleWhoAppliedInThe" components={{ b: <b /> }} />
       </p>
       {problem && (
         <p className="err-text" role="alert">
@@ -269,10 +266,10 @@ export function Applications({ server }: { server: ServerInfo }) {
       {!list && !problem && (
         <p className="muted small-note">
           <span className="spinner" aria-hidden="true" />
-          Reading applications…
+          {tr("moderation:applications.readingApplications")}
         </p>
       )}
-      {list && list.length === 0 && <p className="muted">No applications yet.</p>}
+      {list && list.length === 0 && <p className="muted">{tr("moderation:applications.noApplicationsYet")}</p>}
       {list && list.length > 0 && (
         <ul className="roles-list">
           {list.map((a) => {
@@ -281,30 +278,30 @@ export function Applications({ server }: { server: ServerInfo }) {
             return (
               <li key={a.id} className="roles-app">
                 <div className="row">
-                  <b>{a.discord_name || "Someone"}</b>
-                  <span className={`tag roles-chip ${STATE_TONE[a.state]}`}>{STATE_WORD[a.state]}</span>
+                  <b>{a.discord_name || tr("moderation:applications.someone")}</b>
+                  <span className={`tag roles-chip ${STATE_TONE[a.state]}`}>{STATE_WORD()[a.state]}</span>
                   <span className="mono small-note">{a.steamid}</span>
                   <span className="muted small-note">
-                    {a.official_link ? "Linked on an official server" : a.linked_on ? `Linked on ${a.linked_on}` : ""}
-                    {!a.official_link && a.linked_on && <Info text="A link made on a host's server only proves what that server saw." />}
+                    {a.official_link ? tr("moderation:applications.linkedOnAnOfficialServer") : a.linked_on ? tr("moderation:applications.linkedOn", { linked_on: a.linked_on }) : ""}
+                    {!a.official_link && a.linked_on && <Info text={tr("moderation:applications.aLinkMadeOnA")} />}
                   </span>
                   <span className="push" />
-                  {can.invite && <BusyButton className="btn small primary" busy={busy(`roles:app:${a.id}`)} label="Create moderator invite" busyLabel="Sending invite…" onClick={() => invite(a)} />}
+                  {can.invite && <BusyButton className="btn small primary" busy={busy(`roles:app:${a.id}`)} label={tr("moderation:applications.createModeratorInvite")} busyLabel={tr("moderation:applications.sendingInvite")} onClick={() => invite(a)} />}
                   {can.revoke && (
-                    <BusyButton className="btn small danger" busy={busy(`roles:app:${a.id}`)} label={a.state === "active" ? "Revoke" : "Cancel invite"} busyLabel="Revoking…" onClick={() => void revoke(a)} />
+                    <BusyButton className="btn small danger" busy={busy(`roles:app:${a.id}`)} label={a.state === "active" ? tr("moderation:applications.revoke") : tr("moderation:applications.cancelInvite")} busyLabel={tr("moderation:applications.revoking")} onClick={() => void revoke(a)} />
                   )}
                 </div>
-                {a.state === "invited" && <p className="small-note muted">{left ? `Waiting for them to accept; the invite ends ${left}.` : "Waiting for them to accept."}</p>}
-                {a.state === "approved" && a.invite?.state === "expired" && <p className="small-note muted">Their last invite ran out unused. You can make another.</p>}
-                {a.decided_by && <p className="small-note muted">Decided by {a.decided_by}.</p>}
-                {handOver[a.id] && <InviteBox invite={handOver[a.id]} note="Their Discord DMs are closed: send it another way. It works once, for their SteamID, for 24 hours." />}
+                {a.state === "invited" && <p className="small-note muted">{left ? tr("moderation:applications.waitingForThemToAccept", { left }) : tr("moderation:applications.waitingForThemToAccept2")}</p>}
+                {a.state === "approved" && a.invite?.state === "expired" && <p className="small-note muted">{tr("moderation:applications.theirLastInviteRanOut")}</p>}
+                {a.decided_by && <p className="small-note muted">{tr("moderation:applications.decidedBy", { decided_by: a.decided_by })}</p>}
+                {handOver[a.id] && <InviteBox invite={handOver[a.id]} note={tr("moderation:applications.theirDiscordDmsAreClosed")} />}
                 {(a.availability || answerPairs(a.answers).length > 0) && (
                   <details>
-                    <summary>Their application</summary>
+                    <summary>{tr("moderation:applications.theirApplication")}</summary>
                     <dl className="roles-answers">
                       {a.availability && (
                         <>
-                          <dt>When they're around</dt>
+                          <dt>{tr("moderation:applications.whenTheyreAround")}</dt>
                           <dd>{a.availability}</dd>
                         </>
                       )}
@@ -344,58 +341,56 @@ export function SupporterVip() {
   const set = (p: Partial<Supporters>) =>
     run(`supporters:${Object.keys(p)[0]}`, async () => {
       const r = await post<Supporters>("/api/admins/supporters", p);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText({ ...r }), true);
       setD((x) => ({ ...x, ...p, ...r, error: undefined }));
-    }, "Saving supporter VIP…");
+    }, tr("moderation:supporterVip.savingSupporterVip"));
   const b = (k: keyof Supporters) => busy(`supporters:${k}`);
   if (!d)
     return (
       <p className="muted small-note">
         <span className="spinner" aria-hidden="true" />
-        Reading…
+        {tr("moderation:supporterVip.reading")}
       </p>
     );
   if (d.error && d.honor === undefined)
     return (
       <LoadError
-        title="The supporters' VIP settings didn't load"
-        text={d.error === "Couldn't reach the app." ? "Loner-Strike didn't answer. If it's still starting, wait a moment, then try again." : d.error}
+        title={tr("moderation:supporterVip.theSupportersVipSettingsDidnt")}
+        text={d.error === "Couldn't reach the app." ? tr("moderation:supporterVip.lonerStrikeDidntAnswerIf") : d.error}
         onRetry={() => (setD(null), setAsked((n) => n + 1))}
       />
     );
   const on = !!(d.official || d.honor);
   return (
     <div className="roles-vip">
-      <h3>Loner-Strike supporters</h3>
+      <h3>{tr("moderation:supporterVip.lonerStrikeSupporters")}</h3>
       <p className="muted measure">
-        People who support Loner-Strike get a cosmetic VIP on the official servers. You can honor it on yours too: your app asks Loner-Strike only about the players on the server
-        right now. It never gives admin powers, gear, money or abilities.
+        {tr("moderation:supporterVip.peopleWhoSupportLonerStrike")}
       </p>
       <div className="settings">
         {!d.official && (
           <div className="setting">
             <span className="name">
-              Honor Loner-Strike supporters
-              <span className="note">{d.claimed ? "Off unless you turn it on." : "Claim the server first, under Shared control › Loner-Strike roles."}</span>
+              {tr("moderation:supporterVip.honorLonerStrikeSupporters")}
+              <span className="note">{d.claimed ? tr("moderation:supporterVip.offUnlessYouTurnIt") : tr("moderation:supporterVip.claimTheServerFirstUnder")}</span>
             </span>
-            <Switch on={!!d.honor} onChange={(v) => set({ honor: v })} label="Honor Loner-Strike supporters" disabled={b("honor") || !d.claimed} />
+            <Switch on={!!d.honor} onChange={(v) => set({ honor: v })} label={tr("moderation:supporterVip.honorLonerStrikeSupporters")} disabled={b("honor") || !d.claimed} />
           </div>
         )}
-        {d.official && <p className="small-note">This is an official server: supporters always get their VIP here.</p>}
+        {d.official && <p className="small-note">{tr("moderation:supporterVip.thisIsAnOfficialServer")}</p>}
         {on && (
           <>
-            <SupPerk label="[VIP] tag" note="In chat, in front of their name." on={!!d.tag} busy={b("tag")} set={(v) => set({ tag: v })} />
-            <SupPerk label="Scoreboard mark" note="The scoreboard's VIP column." on={!!d.scoreboard} busy={b("scoreboard")} set={(v) => set({ scoreboard: v })} />
-            <SupPerk label="Join message" note={'"<name>, a Loner-Strike supporter, joined."'} on={!!d.joinmsg} busy={b("joinmsg")} set={(v) => set({ joinmsg: v })} />
+            <SupPerk label={tr("moderation:supporterVip.vipTag")} note={tr("moderation:supporterVip.inChatInFrontOf")} on={!!d.tag} busy={b("tag")} set={(v) => set({ tag: v })} />
+            <SupPerk label={tr("moderation:supporterVip.scoreboardMark")} note={tr("moderation:supporterVip.theScoreboardsVipColumn")} on={!!d.scoreboard} busy={b("scoreboard")} set={(v) => set({ scoreboard: v })} />
+            <SupPerk label={tr("moderation:supporterVip.joinMessage")} note={'"<name>, a Loner-Strike supporter, joined."'} on={!!d.joinmsg} busy={b("joinmsg")} set={(v) => set({ joinmsg: v })} />
             <div className="setting">
               <span className="name">
-                Reserved slots
-                <span className="note">Kept free for supporters and your own VIPs. Someone else who takes one is moved out, or a bot leaves to make room.</span>
+                <Trans t={tr} k="moderation:supporterVip.reservedSlotsKeptFreeFor" components={{ span: <span className="note" /> }} />
               </span>
-              <div className="seg" role="group" aria-label="Reserved slots">
+              <div className="seg" role="group" aria-label={tr("moderation:supporterVip.reservedSlots")}>
                 {[0, 1, 2].map((n) => (
                   <button key={n} type="button" aria-pressed={(d.slots ?? 0) === n} disabled={b("slots")} onClick={() => set({ slots: n, reserve: n > 0 })}>
-                    {n === 0 ? "None" : n}
+                    {n === 0 ? tr("moderation:supporterVip.none") : n}
                   </button>
                 ))}
               </div>

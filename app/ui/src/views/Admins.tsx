@@ -8,6 +8,7 @@ import { NeedsSetup } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { LinkHelp, SupporterVip } from "./Roles"; // P5: community roles
 import { useDirty, useNav } from "../store";
+import { tr, Trans, serverText } from "../i18n";
 
 type Role = "owner" | "admin" | "moderator" | "vip";
 type Person = { id: string; name: string; role: Role; expires: string | null; note: string; expired: boolean };
@@ -20,38 +21,38 @@ type RoleSettings = { donate: string; perks: Perks; abilities: Abilities };
 type Data = { people: Person[]; donate: string; perks: Perks; abilities: Abilities; bans: Ban[]; today: string; users_ini: boolean; seen: Seen[] };
 type Reply = Data | { ok: false; error: string };
 
-const ROLES: { id: Role; name: string; what: string }[] = [
-  { id: "owner", name: "Owner", what: "Everything, including server settings, console commands and the whole Game Mode Menu (F3, F4). An [OWNER] tag. Can't be kicked by other admins." },
-  { id: "admin", name: "Admin", what: "Kick, ban, slay, change maps, move players between teams, votes, admin chat and menus, and the match side of the Game Mode Menu (mode, map, bots, match settings; F4 restarts, bots, respawn, votes). A reserved slot and an [ADMIN] tag. Plus the abilities you pick below." },
-  { id: "moderator", name: "Moderator", what: "Kick, slay, move players between teams, votes, admin chat and menus, and from F4 a round restart, the bot count, peaceful bots and map or mode votes. A reserved slot and a [MOD] tag. No bans, no forced map changes." },
-  { id: "vip", name: "VIP", what: "A reserved slot, the VIP tags and the abilities you pick below. No admin powers." },
-];
-const roleName = (r: Role) => ROLES.find((x) => x.id === r)?.name ?? r;
+const ROLES = (): { id: Role; name: string; what: string }[] => ([
+  { id: "owner", name: tr("admins:roles.owner"), what: tr("admins:roles.everythingIncludingServerSettingsConsole") },
+  { id: "admin", name: tr("admins:roles.admin"), what: tr("admins:roles.kickBanSlayChangeMaps") },
+  { id: "moderator", name: tr("admins:roles.moderator"), what: tr("admins:roles.kickSlayMovePlayersBetween") },
+  { id: "vip", name: "VIP", what: tr("admins:roles.aReservedSlotTheVip") },
+]);
+const roleName = (r: Role) => ROLES().find((x) => x.id === r)?.name ?? r;
 
 /** The ability grid's columns, lowest role first. */
 const COLUMNS: Role[] = ["vip", "moderator", "admin", "owner"];
 
 /** What each ability does and how players use it. unfair: off in modes it would break. */
-const ABILITIES: { key: AbilityKey; name: string; what: string; how: string; unfair?: boolean }[] = [
-  { key: "gear", name: "Spawn gear", what: "The armor, defuse kit, grenades and money set up under VIP & donations.", how: "Given automatically" },
-  { key: "hook", name: "Grappling hook", what: "Shoots a rope and pulls them to wherever they aim.", how: "Bind a key to +hook" },
-  { key: "jump", name: "Double jump", what: "One more jump in mid-air.", how: "Press jump again in the air", unfair: true },
-  { key: "respawn", name: "Respawn", what: "Come back once a round after dying.", how: "Say /respawn while dead", unfair: true },
-  { key: "noclip", name: "Noclip", what: "Fly through walls. Ends when they die or the round restarts.", how: "Say /noclip to switch it on and off", unfair: true },
-  { key: "god", name: "God mode", what: "Nothing can hurt them. Ends when the round restarts.", how: "Say /god to switch it on and off", unfair: true },
-  { key: "tp", name: "Save and teleport", what: "Save a spot and jump back to it any time that map.", how: "Say /save, then /tp" },
-  { key: "tag", name: "Chat tag", what: "Their role in front of their name in chat: [VIP], [MOD], [ADMIN] or [OWNER].", how: "Shown automatically" },
-];
+const ABILITIES = (): { key: AbilityKey; name: string; what: string; how: string; unfair?: boolean }[] => ([
+  { key: "gear", name: tr("admins:abilities.spawnGear"), what: tr("admins:abilities.theArmorDefuseKitGrenades"), how: tr("admins:abilities.givenAutomatically") },
+  { key: "hook", name: tr("admins:abilities.grapplingHook"), what: tr("admins:abilities.shootsARopeAndPulls"), how: tr("admins:abilities.bindAKeyToHook") },
+  { key: "jump", name: tr("admins:abilities.doubleJump"), what: tr("admins:abilities.oneMoreJumpInMid"), how: tr("admins:abilities.pressJumpAgainInThe"), unfair: true },
+  { key: "respawn", name: tr("admins:abilities.respawn"), what: tr("admins:abilities.comeBackOnceARound"), how: tr("admins:abilities.sayRespawnWhileDead"), unfair: true },
+  { key: "noclip", name: tr("admins:abilities.noclip"), what: tr("admins:abilities.flyThroughWallsEndsWhen"), how: tr("admins:abilities.sayNoclipToSwitchIt"), unfair: true },
+  { key: "god", name: tr("admins:abilities.godMode"), what: tr("admins:abilities.nothingCanHurtThemEnds"), how: tr("admins:abilities.sayGodToSwitchIt"), unfair: true },
+  { key: "tp", name: tr("admins:abilities.saveAndTeleport"), what: tr("admins:abilities.saveASpotAndJump"), how: tr("admins:abilities.saySaveThenTp") },
+  { key: "tag", name: tr("admins:abilities.chatTag"), what: tr("admins:abilities.theirRoleInFrontOf"), how: tr("admins:abilities.shownAutomatically") },
+]);
 
 /** Admin powers per role (from the role's AMX Mod X flags; not changeable here). */
-const POWERS: Record<Role, string> = {
-  vip: "None",
-  moderator: "Kick, slay, votes",
-  admin: "Also bans and maps",
-  owner: "Everything",
-};
+const POWERS = (): Record<Role, string> => ({
+  vip: tr("admins:powers.none"),
+  moderator: tr("admins:powers.kickSlayVotes"),
+  admin: tr("admins:powers.alsoBansAndMaps"),
+  owner: tr("admins:powers.everything"),
+});
 
-const BAN_TIMES: [number, string][] = [[0, "For good"], [30, "30 minutes"], [180, "3 hours"], [1440, "1 day"], [10080, "1 week"]];
+const BAN_TIMES = (): [number, string][] => ([[0, tr("admins:banTimes.forGood")], [30, "30 minutes"], [180, "3 hours"], [1440, "1 day"], [10080, "1 week"]]);
 const MONEY = [0, 300, 500, 1000, 2000];
 const STEAMID = /^STEAM_[0-5]:[01]:\d{1,10}$/;
 
@@ -76,26 +77,26 @@ function expiry(p: Person, today: string) {
 
 function ago(t: number) {
   const s = Date.now() / 1000 - t;
-  if (s < 3600) return "just now";
+  if (s < 3600) return tr("admins:ago.justNow");
   if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
   if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;
   return new Date(t * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
 }
 
 /** What the "Give…" menu offers: a role, and for VIP how long. */
-const GIVE: { key: string; label: string; role: Role; days?: number }[] = [
-  { key: "vip30", label: "VIP for 30 days", role: "vip", days: 30 },
-  { key: "vip90", label: "VIP for 90 days", role: "vip", days: 90 },
-  { key: "vip", label: "VIP for good", role: "vip" },
-  { key: "moderator", label: "Moderator", role: "moderator" },
-  { key: "admin", label: "Admin", role: "admin" },
-  { key: "owner", label: "Owner", role: "owner" },
-];
+const GIVE = (): { key: string; label: string; role: Role; days?: number }[] => ([
+  { key: "vip30", label: tr("admins:give.vipFor30Days"), role: "vip", days: 30 },
+  { key: "vip90", label: tr("admins:give.vipFor90Days"), role: "vip", days: 90 },
+  { key: "vip", label: tr("admins:give.vipForGood"), role: "vip" },
+  { key: "moderator", label: tr("admins:give.moderator"), role: "moderator" },
+  { key: "admin", label: tr("admins:give.admin"), role: "admin" },
+  { key: "owner", label: tr("admins:give.owner"), role: "owner" },
+]);
 
 type Draft = { id: string; name: string; role: Role; expires: string; note: string; was?: string };
 const EMPTY: Draft = { id: "", name: "", role: "vip", expires: "", note: "" };
 
-const TABS: [Tab, string][] = [["people", "Admins & VIPs"], ["abilities", "What each role gets"], ["vip", "VIP & donations"]];
+const TABS = (): [Tab, string][] => ([["people", tr("admins:tabs.adminsVips")], ["abilities", tr("admins:tabs.whatEachRoleGets")], ["vip", tr("admins:tabs.vipDonations")]]);
 type Tab = "people" | "abilities" | "vip";
 
 export function Admins({ data, installed }: { data: Online | null; installed?: string[] }) {
@@ -111,7 +112,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
   useDirty("admins-editor", editing);
   // a dedicated server: the host has no powers there until they add themselves
   const dedicated = useNav((s) => s.server) !== null;
-  const leaveEditor = async () => !editing || (await ask("Leave without saving your changes to this person?", { ok: "Leave without saving", danger: true }));
+  const leaveEditor = async () => !editing || (await ask(tr("admins:admins.leaveWithoutSavingYourChanges"), { ok: tr("admins:admins.leaveWithoutSaving"), danger: true }));
   const openDraft = async (next: Draft) => {
     if (!(await leaveEditor())) return;
     setDraft(next);
@@ -121,7 +122,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
   const [tab, setTabRaw] = useState<Tab>(() => {
     try {
       const t = localStorage.getItem("ls.adminTab") as Tab;
-      return TABS.some(([id]) => id === t) ? t : "people";
+      return TABS().some(([id]) => id === t) ? t : "people";
     } catch {
       return "people";
     }
@@ -145,13 +146,13 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
           loaded.current = true;
           setD(r);
           setFailed("");
-        } else if (loaded.current) toast(r.error, true);
+        } else if (loaded.current) toast(serverText({ ...r }), true);
         else setFailed(r.error);
       })
       .catch((e) => {
         if (isAbort(e)) return;
-        if (loaded.current) toast("Couldn't reach the app.", true);
-        else setFailed("Couldn't reach the app.");
+        if (loaded.current) toast(tr("admins:admins.couldntReachTheApp"), true);
+        else setFailed(tr("admins:admins.couldntReachTheApp"));
       });
   useEffect(() => {
     load();
@@ -164,8 +165,8 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
   /** Posts a change; the answer is the new list. */
   const send = async (path: string, body: unknown, done?: string) => {
     const r = await postJson<Reply>(path, body).catch(() => null);
-    if (!r) return toast("Couldn't reach the app.", true), false;
-    if (!("people" in r)) return toast(r.error || "Couldn't save that. Try again.", true), false;
+    if (!r) return toast(tr("admins:admins.couldntReachTheApp"), true), false;
+    if (!("people" in r)) return toast(r.error || tr("admins:admins.couldntSaveThatTryAgain"), true), false;
     setD(r);
     // the Players page's menus read the same list
     setAdminList(r);
@@ -176,36 +177,36 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
   if (!d)
     return (
       <div className="stack narrow">
-        <SectionHead title="Admins" />
+        <SectionHead title={tr("admins:admins.admins")} />
         {failed ? <LoadError text={failed} onRetry={() => (setFailed(""), load())} /> : <Skeleton />}
       </div>
     );
 
   const save = () => act("save", async () => {
     if (!draft) return;
-    const ok = await send("/api/admins/person", { ...draft, id: draft.id.trim(), expires: draft.expires || null }, "Saved. Takes effect right away in a running game.");
+    const ok = await send("/api/admins/person", { ...draft, id: draft.id.trim(), expires: draft.expires || null }, tr("admins:admins.savedTakesEffectRightAway"));
     if (ok) setDraft(null);
   }, `Saving ${draft?.name || draft?.id.trim() || "them"}…`);
-  const remove = async (p: Person) => (await ask(`Take ${p.name || p.id} off the list?`, { ok: "Remove", danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, "Removed"), `Removing ${p.name || p.id}…`);
+  const remove = async (p: Person) => (await ask(tr("admins:admins.takeOffTheList", { value: p.name || p.id }), { ok: tr("admins:admins.remove"), danger: true })) && act(`remove:${p.id}`, () => send("/api/admins/remove", { id: p.id }, tr("admins:admins.removed")), `Removing ${p.name || p.id}…`);
   const settings = (change: (s: RoleSettings) => RoleSettings, done?: string) =>
     queue({ donate: d.donate, perks: d.perks, abilities: d.abilities }, change, (full) => send("/api/admins/settings", full, done));
   // each control is off while its own change is saving; different ones still queue up
-  const setPerks = (p: Partial<Perks>) => act(`perk:${Object.keys(p).join(",")}`, () => settings((s) => ({ ...s, perks: { ...s.perks, ...p } })), "Saving VIP perks…");
-  const saveDonate = () => act("donate", () => settings((s) => ({ ...s, donate: donate ?? s.donate }), "Saved").then((ok) => ok && setDonate(null)), "Saving the donate link…");
+  const setPerks = (p: Partial<Perks>) => act(`perk:${Object.keys(p).join(",")}`, () => settings((s) => ({ ...s, perks: { ...s.perks, ...p } })), tr("admins:admins.savingVipPerks"));
+  const saveDonate = () => act("donate", () => settings((s) => ({ ...s, donate: donate ?? s.donate }), tr("admins:admins.saved")).then((ok) => ok && setDonate(null)), tr("admins:admins.savingTheDonateLink"));
   const toggle = (key: AbilityKey, role: Role, on: boolean) =>
     act(`ability:${key}:${role}`, () => settings((s) => {
       const now = s.abilities[key].filter((r) => r !== role);
       return { ...s, abilities: { ...s.abilities, [key]: on ? [...now, role] : now } };
-    }), "Saving what each role gets…");
+    }), tr("admins:admins.savingWhatEachRoleGets"));
   const noHook = !!installed && !installed.includes("addon-hook");
 
-  const people = [...d.people].sort((a, b) => ROLES.findIndex((r) => r.id === a.role) - ROLES.findIndex((r) => r.id === b.role) || (a.name || a.id).localeCompare(b.name || b.id));
+  const people = [...d.people].sort((a, b) => ROLES().findIndex((r) => r.id === a.role) - ROLES().findIndex((r) => r.id === b.role) || (a.name || a.id).localeCompare(b.name || b.id));
 
   return (
     <div className="stack narrow">
-      <SectionHead docs="admins" title="Admins" note={<>Who has admin powers or VIP perks, and what each role gets. Bans and everyone who has joined are under <TabLink tab="moderation" sub="bans">Moderation</TabLink>.</>} />
-      <div className="chips admin-tabs" role="tablist" aria-label="Admins sections">
-        {TABS.map(([id, label]) => (
+      <SectionHead docs="admins" title={tr("admins:admins.admins")} note={<><Trans t={tr} k="admins:admins.whoHasAdminPowersOr" components={{ TabLink: <TabLink tab="moderation" sub="bans">{""}</TabLink> }} /></>} />
+      <div className="chips admin-tabs" role="tablist" aria-label={tr("admins:admins.adminsSections")}>
+        {TABS().map(([id, label]) => (
           <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>
             {label}
             {id === "people" && d.people.length > 0 && <i className="tab-n">{d.people.length}</i>}
@@ -214,11 +215,11 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
       </div>
       {tab === "people" && (
       <div>
-        <SectionHead title="Admins & VIPs" note="Give people admin powers or VIP perks on your server, like real servers do.">
-          <button className="btn primary" onClick={() => openDraft({ ...EMPTY })}>Add someone</button>
+        <SectionHead title={tr("admins:admins.adminsVips")} note={tr("admins:admins.givePeopleAdminPowersOr")}>
+          <button className="btn primary" onClick={() => openDraft({ ...EMPTY })}>{tr("admins:admins.addSomeone")}</button>
         </SectionHead>
         <ShareList list="admins" onShared={load} />
-        {!d.users_ini && <NeedsSetup className="err-text" text="AMX Mod X isn't set up for this game yet, so these can't take effect." />}
+        {!d.users_ini && <NeedsSetup className="err-text" text={tr("admins:admins.amxModXIsntSet")} />}
         {draft && <Editor draft={draft} setDraft={setDraft} today={d.today} onSave={save} saving={busy("save")} />}
         <ul className="people">
           {people.map((p) => (
@@ -238,52 +239,51 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
                 {p.role === "vip" && (
                   <BusyButton
                     busy={busy(`extend:${p.id}`)}
-                    label="+30 days"
-                    busyLabel="Saving…"
-                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, "30 more days"), `Adding 30 days for ${p.name || p.id}…`)}
+                    label={tr("admins:admins.n30Days")}
+                    busyLabel={tr("admins:admins.saving")}
+                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, "30 more days"), tr("admins:admins.adding30DaysFor", { value: p.name || p.id }))}
                   />
                 )}
-                <button className="btn" onClick={() => openDraft({ id: p.id, name: p.name, role: p.role, expires: p.expires ?? "", note: p.note, was: p.id })}>Edit</button>
-                <BusyButton className="btn danger" busy={busy(`remove:${p.id}`)} label="Remove" busyLabel="Removing…" onClick={() => remove(p)} />
+                <button className="btn" onClick={() => openDraft({ id: p.id, name: p.name, role: p.role, expires: p.expires ?? "", note: p.note, was: p.id })}>{tr("admins:admins.edit")}</button>
+                <BusyButton className="btn danger" busy={busy(`remove:${p.id}`)} label={tr("admins:admins.remove")} busyLabel={tr("admins:admins.removing")} onClick={() => remove(p)} />
               </div>
             </li>
           ))}
-          {!people.length && <li className="empty">{dedicated ? "Nobody yet. Add yourself as Owner to get admin powers on this server." : "Nobody yet. As the host you already have every power in your own game."}</li>}
+          {!people.length && <li className="empty">{dedicated ? tr("admins:admins.nobodyYetAddYourselfAs") : tr("admins:admins.nobodyYetAsTheHost")}</li>}
         </ul>
         <p className="muted small-note">
-          People are recognized by their SteamID. Admins open the admin menu with <b>amxmodmenu</b> in the console. When a VIP's time runs out they go back to
-          being a normal player.
+          <Trans t={tr} k="admins:admins.peopleAreRecognizedByTheir" components={{ b: <b /> }} />
         </p>
       </div>
       )}
 
       {tab === "abilities" && (
       <div>
-        <SectionHead title="What each role gets" note="Tick the abilities each role can use in the game. Changes reach a running game straight away." />
+        <SectionHead title={tr("admins:admins.whatEachRoleGets")} note={tr("admins:admins.tickTheAbilitiesEachRole")} />
         <div className="ability-wrap">
           <table className="ability-grid">
             <thead>
               <tr>
-                <th scope="col">Ability</th>
+                <th scope="col">{tr("admins:admins.ability")}</th>
                 {COLUMNS.map((r) => <th key={r} scope="col">{roleName(r)}</th>)}
               </tr>
             </thead>
             <tbody>
-              {ABILITIES.map((a) => (
+              {ABILITIES().map((a) => (
                 <tr key={a.key}>
                   <th scope="row">
                     <span className="ability-name">
                       {a.name}
                       {a.unfair && (
                         <>
-                          <i className="role-badge">Some modes</i>
-                          <Info text="Off in modes it would break, like Zombie or Deathrun, unless you switch on Allow in every mode below." />
+                          <i className="role-badge">{tr("admins:admins.someModes")}</i>
+                          <Info text={tr("admins:admins.offInModesItWould")} />
                         </>
                       )}
                     </span>
                     <span className="ability-what">{a.what}</span>
                     <span className="ability-how">{a.how}</span>
-                    {a.key === "hook" && noHook && <span className="ability-how err-text">The hook add-on isn't installed, so this does nothing yet. Add it from <TabLink tab="mods">Mods</TabLink>.</span>}
+                    {a.key === "hook" && noHook && <span className="ability-how err-text"><Trans t={tr} k="admins:admins.theHookAddOnIsnt" components={{ TabLink: <TabLink tab="mods">{""}</TabLink> }} /></span>}
                   </th>
                   {COLUMNS.map((r) => (
                     <td key={r}>
@@ -303,65 +303,62 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
               ))}
               <tr className="ability-powers">
                 <th scope="row">
-                  <span className="ability-name">Admin powers</span>
-                  <span className="ability-what">Kick, ban, change maps and so on. Set by the role itself; admins open the menu with amxmodmenu in the console.</span>
+                  <span className="ability-name">{tr("admins:admins.adminPowers")}</span>
+                  <span className="ability-what">{tr("admins:admins.kickBanChangeMapsAnd")}</span>
                 </th>
-                {COLUMNS.map((r) => <td key={r}>{POWERS[r]}</td>)}
+                {COLUMNS.map((r) => <td key={r}>{POWERS()[r]}</td>)}
               </tr>
             </tbody>
           </table>
         </div>
         <div className="settings">
           <Perk
-            label="Allow in every mode"
-            note="Double jump, respawn, noclip and god mode are normally off in Zombie, Hide and Seek, Deathrun, Kreedz, Knife arena, Base Builder, Soccer Jam, Paintball and Tour of Duty, where they'd spoil the game."
+            label={tr("admins:admins.allowInEveryMode")}
+            note={tr("admins:admins.doubleJumpRespawnNoclipAnd")}
             on={d.abilities.every_mode}
             busy={busy("ability:every_mode")}
-            set={(v) => act("ability:every_mode", () => settings((s) => ({ ...s, abilities: { ...s.abilities, every_mode: v } })), "Saving what each role gets…")}
+            set={(v) => act("ability:every_mode", () => settings((s) => ({ ...s, abilities: { ...s.abilities, every_mode: v } })), tr("admins:admins.savingWhatEachRoleGets"))}
           />
         </div>
         <p className="muted small-note">
-          A player counts as their highest role. Bots never get abilities. You, the host, count as an owner only with "You get the perks too" switched on under VIP & donations. Players
-          can say <b>/vip</b> in the game to see what they can use.
+          <Trans t={tr} k="admins:admins.aPlayerCountsAsTheir" components={{ b: <b /> }} />
         </p>
       </div>
       )}
 
       {tab === "vip" && (
       <div>
-        <SectionHead title="VIP & donations" note="What spawn gear gives, and where people can support your server." />
+        <SectionHead title={tr("admins:admins.vipDonations")} note={tr("admins:admins.whatSpawnGearGivesAnd")} />
         <div className="panel vip-note">
           <p>
-            Loner-Strike doesn't take payments. If you want donations, set up a page with Ko-fi, PayPal, Patreon or similar, put the link below, and players can say{" "}
-            <b>/donate</b> in the game to see it. When someone donates, give them VIP here, for as long as you like.
+            <Trans t={tr} k="admins:admins.lonerStrikeDoesntTakePayments" components={{ b: <b /> }} />
           </p>
         </div>
         <div className="settings">
           <div className="setting">
-            <span className="name">Donate link<span className="note">Shown when someone says /donate. Leave empty for none.</span></span>
+            <span className="name"><Trans t={tr} k="admins:admins.donateLinkShownWhenSomeone" components={{ span: <span className="note" /> }} /></span>
             <div className="row">
-              <input className="search" placeholder="https://ko-fi.com/yourname" value={donate ?? d.donate} onChange={(e) => setDonate(e.target.value)} aria-label="Donate link" />
-              {donate !== null && donate !== d.donate && <BusyButton className="btn primary" busy={busy("donate")} label="Save" busyLabel="Saving…" onClick={saveDonate} />}
+              <input className="search" placeholder="https://ko-fi.com/yourname" value={donate ?? d.donate} onChange={(e) => setDonate(e.target.value)} aria-label={tr("admins:admins.donateLink")} />
+              {donate !== null && donate !== d.donate && <BusyButton className="btn primary" busy={busy("donate")} label={tr("admins:admins.save")} busyLabel={tr("admins:admins.saving")} onClick={saveDonate} />}
             </div>
           </div>
-          <Perk label="Free armor and helmet" note="Every spawn." on={d.perks.armor} busy={busy("perk:armor")} set={(v) => setPerks({ armor: v })} />
-          <Perk label="Defuse kit" note="For VIPs on the CT side." on={d.perks.defuse} busy={busy("perk:defuse")} set={(v) => setPerks({ defuse: v })} />
-          <Perk label="Free grenades" note="HE, flash and smoke each spawn." on={d.perks.nades} busy={busy("perk:nades")} set={(v) => setPerks({ nades: v })} />
+          <Perk label={tr("admins:admins.freeArmorAndHelmet")} note={tr("admins:admins.everySpawn")} on={d.perks.armor} busy={busy("perk:armor")} set={(v) => setPerks({ armor: v })} />
+          <Perk label={tr("admins:admins.defuseKit")} note={tr("admins:admins.forVipsOnTheCt")} on={d.perks.defuse} busy={busy("perk:defuse")} set={(v) => setPerks({ defuse: v })} />
+          <Perk label={tr("admins:admins.freeGrenades")} note={tr("admins:admins.heFlashAndSmokeEach")} on={d.perks.nades} busy={busy("perk:nades")} set={(v) => setPerks({ nades: v })} />
           <div className="setting">
-            <span className="name">Extra money<span className="note">Added at the start of each round.</span></span>
-            <div className="seg" role="group" aria-label="Extra money">
+            <span className="name"><Trans t={tr} k="admins:admins.extraMoneyAddedAtThe" components={{ span: <span className="note" /> }} /></span>
+            <div className="seg" role="group" aria-label={tr("admins:admins.extraMoney")}>
               {MONEY.map((m) => (
-                <button key={m} type="button" aria-pressed={d.perks.money === m} disabled={busy("perk:money")} onClick={() => setPerks({ money: m })}>{m ? `$${m}` : "Off"}</button>
+                <button key={m} type="button" aria-pressed={d.perks.money === m} disabled={busy("perk:money")} onClick={() => setPerks({ money: m })}>{m ? `$${m}` : tr("admins:admins.off")}</button>
               ))}
             </div>
           </div>
-          <Perk label="VIP on the scoreboard" note="The scoreboard's VIP column." on={d.perks.tag} busy={busy("perk:tag")} set={(v) => setPerks({ tag: v })} />
-          <Perk label="Chat tags" note="A green tag in front of their name in chat: [VIP], and for staff their role ([MOD], [ADMIN], [OWNER])." on={d.perks.chat} busy={busy("perk:chat")} set={(v) => setPerks({ chat: v })} />
-          <Perk label="You get the perks too" note="As the host you're counted as an owner, for spawn gear and the abilities above." on={d.perks.host} busy={busy("perk:host")} set={(v) => setPerks({ host: v })} />
+          <Perk label={tr("admins:admins.vipOnTheScoreboard")} note={tr("admins:admins.theScoreboardsVipColumn")} on={d.perks.tag} busy={busy("perk:tag")} set={(v) => setPerks({ tag: v })} />
+          <Perk label={tr("admins:admins.chatTags")} note={tr("admins:admins.aGreenTagInFront")} on={d.perks.chat} busy={busy("perk:chat")} set={(v) => setPerks({ chat: v })} />
+          <Perk label={tr("admins:admins.youGetThePerksToo")} note={tr("admins:admins.asTheHostYoureCounted")} on={d.perks.host} busy={busy("perk:host")} set={(v) => setPerks({ host: v })} />
         </div>
         <p className="muted small-note">
-          To keep things fair, modes like Zombie, Hide and Seek, Deathrun, Kreedz and Knife arena skip the spawn perks, and deathmatch and one-weapon modes only give
-          armor and the kit. Changes reach a running game straight away; the mode check happens on the next map.
+          {tr("admins:admins.toKeepThingsFairModes")}
         </p>
         {/* P5: Loner-Strike supporters' VIP, and how /link works */}
         <SupporterVip />
@@ -394,52 +391,52 @@ function Editor({ draft, setDraft, today, onSave, saving }: { draft: Draft; setD
   }, [draft.was]);
   return (
     <div className="panel editor" ref={box}>
-      <h3>{draft.was ? `Edit ${draft.name || draft.was}` : "Add someone"}</h3>
+      <h3>{draft.was ? tr("admins:editor.edit", { value: draft.name || draft.was }) : tr("admins:editor.addSomeone")}</h3>
       <div className="editor-grid">
         <label className="field">
-          <span>SteamID<Info text="A Steam account's permanent ID. Names can change any time, so roles and bans go by this instead." /></span>
-          <input className="search mono" placeholder="STEAM_0:1:12345" value={draft.id} onChange={(e) => set({ id: e.target.value })} />
+          <span>{tr("admins:editor.steamid")}<Info text={tr("admins:editor.aSteamAccountsPermanentId")} /></span>
+          <input className="search mono" placeholder={tr("admins:editor.steam0112345")} value={draft.id} onChange={(e) => set({ id: e.target.value })} />
           <small>
-            They can find it by typing <b>status</b> in the game console, or look it up on steamid.io.
-            {draft.id && !validId && <span className="err-text"> That doesn't look like a SteamID.</span>}
+            <Trans t={tr} k="admins:editor.theyCanFindItBy" components={{ b: <b /> }} />
+            {draft.id && !validId && <span className="err-text"> {tr("admins:editor.thatDoesntLookLikeA")}</span>}
           </small>
         </label>
         <label className="field">
-          <span>Name</span>
-          <input className="search" placeholder="So you know who it is" value={draft.name} maxLength={32} onChange={(e) => set({ name: e.target.value })} />
+          <span>{tr("admins:editor.name")}</span>
+          <input className="search" placeholder={tr("admins:editor.soYouKnowWhoIt")} value={draft.name} maxLength={32} onChange={(e) => set({ name: e.target.value })} />
         </label>
       </div>
       <div className="field">
-        <span>Role</span>
-        <div className="seg" role="group" aria-label="Role">
-          {ROLES.map((r) => (
+        <span>{tr("admins:editor.role")}</span>
+        <div className="seg" role="group" aria-label={tr("admins:editor.role")}>
+          {ROLES().map((r) => (
             <button key={r.id} type="button" aria-pressed={draft.role === r.id} onClick={() => set({ role: r.id })}>{r.name}</button>
           ))}
         </div>
-        <small>{ROLES.find((r) => r.id === draft.role)?.what}</small>
+        <small>{ROLES().find((r) => r.id === draft.role)?.what}</small>
       </div>
       <div className="field">
-        <span>How long</span>
+        <span>{tr("admins:editor.howLong")}</span>
         <div className="row">
-          <div className="seg" role="group" aria-label="How long">
-            <button type="button" aria-pressed={!draft.expires} onClick={() => set({ expires: "" })}>For good</button>
+          <div className="seg" role="group" aria-label={tr("admins:editor.howLong")}>
+            <button type="button" aria-pressed={!draft.expires} onClick={() => set({ expires: "" })}>{tr("admins:editor.forGood")}</button>
             {[7, 30, 90, 365].map((n) => (
               <button key={n} type="button" aria-pressed={draft.expires === addDays(today, n)} onClick={() => set({ expires: addDays(today, n) })}>
-                {n === 365 ? "1 year" : `${n} days`}
+                {n === 365 ? tr("admins:editor.n1Year") : tr("admins:editor.days", { n })}
               </button>
             ))}
           </div>
-          <input type="date" className="search date" value={draft.expires} min={today} onChange={(e) => set({ expires: e.target.value })} aria-label="Last day" />
+          <input type="date" className="search date" value={draft.expires} min={today} onChange={(e) => set({ expires: e.target.value })} aria-label={tr("admins:editor.lastDay")} />
         </div>
-        <small>{draft.expires ? `Until the end of ${niceDate(draft.expires, today)}.` : "No end date."}</small>
+        <small>{draft.expires ? tr("admins:editor.untilTheEndOf", { niceDate: niceDate(draft.expires, today) }) : tr("admins:editor.noEndDate")}</small>
       </div>
       <label className="field">
-        <span>Note<Info text="Only for you, to remember why they have the role. Players never see it." /></span>
-        <input className="search" placeholder="Like donated $5 on Ko-fi" value={draft.note} maxLength={120} onChange={(e) => set({ note: e.target.value })} />
+        <span>{tr("admins:editor.note")}<Info text={tr("admins:editor.onlyForYouToRemember")} /></span>
+        <input className="search" placeholder={tr("admins:editor.likeDonated5OnKo")} value={draft.note} maxLength={120} onChange={(e) => set({ note: e.target.value })} />
       </label>
       <div className="row">
-        <BusyButton className="btn primary" busy={saving} disabled={!validId} label="Save" busyLabel="Saving…" onClick={onSave} />
-        <button className="btn" onClick={() => setDraft(null)}>Cancel</button>
+        <BusyButton className="btn primary" busy={saving} disabled={!validId} label={tr("admins:editor.save")} busyLabel={tr("admins:editor.saving")} onClick={onSave} />
+        <button className="btn" onClick={() => setDraft(null)}>{tr("admins:editor.cancel")}</button>
       </div>
     </div>
   );
@@ -461,14 +458,14 @@ function useModList() {
     const oops = (msg: string) => (loaded.current ? toast(msg, true) : setFailed(msg));
     return getJson<Partial<Data> | { ok: false; error: string }>(shared ? "/api/admins/bans" : "/api/admins")
       .then((r) => {
-        if (!("bans" in r) || !r.bans) return oops(("error" in r && r.error) || "Couldn't load the bans.");
+        if (!("bans" in r) || !r.bans) return oops(("error" in r && r.error) || tr("admins:useModList.couldntLoadTheBans"));
         loaded.current = true;
         setD({ bans: r.bans, seen: r.seen ?? [], people: r.people ?? [], today: r.today ?? "" });
         setFailed("");
         // the Players page's menus read the same list
         if ("people" in r && r.people) setAdminList(r as Data);
       })
-      .catch((e) => !isAbort(e) && oops("Couldn't reach the app."));
+      .catch((e) => !isAbort(e) && oops(tr("admins:useModList.couldntReachTheApp")));
   }, [shared, toast]);
   useEffect(() => {
     void load();
@@ -476,12 +473,12 @@ function useModList() {
   /** Posts a change. Your own list comes back with the answer; a shared server's owner only says it worked. */
   const send = async (path: string, body: unknown, done?: string) => {
     const r = await postJson<Data | { ok?: boolean; error?: string }>(path, body).catch(() => null);
-    if (!r) return toast("Couldn't reach the app.", true), false;
+    if (!r) return toast(tr("admins:useModList.couldntReachTheApp"), true), false;
     if ("people" in r) {
       setD({ bans: r.bans, seen: r.seen, people: r.people, today: r.today });
       setAdminList(r);
     } else if (r.ok && !r.error) void load();
-    else return toast(r.error || "Couldn't save that. Try again.", true), false;
+    else return toast(r.error || tr("admins:useModList.couldntSaveThatTryAgain"), true), false;
     if (done) toast(done);
     return true;
   };
@@ -502,11 +499,12 @@ function useBanAsk(send: (path: string, body: unknown, done?: string) => Promise
   const ask = useConfirm();
   const { act } = useAdminActions();
   return async (id: string, minutes: number, name?: string, after?: () => void) => {
-    const what = minutes ? `for ${BAN_TIMES.find((t) => t[0] === minutes)?.[1].toLowerCase() ?? `${minutes} minutes`}` : "for good";
-    const timed = minutes ? " A timed ban also ends if the server restarts." : "";
-    if (!(await ask(`Ban ${name || id} ${what}? They're kicked if they're playing.${timed}`, { ok: "Ban", danger: true }))) return;
+    const label = BAN_TIMES().find((t) => t[0] === minutes)?.[1].toLowerCase();
+    const what = minutes ? (label ? tr("admins:useBanAsk.forTime", { time: label }) : tr("admins:useBanAsk.forMinutes", { count: minutes })) : tr("admins:useBanAsk.forGood");
+    const timed = minutes ? tr("admins:useBanAsk.aTimedBanAlsoEnds") : "";
+    if (!(await ask(tr("admins:useBanAsk.banTheyreKickedIfTheyre", { value: name || id, what, timed }), { ok: tr("admins:useBanAsk.ban"), danger: true }))) return;
     await act(`ban:${id.trim()}`, async () => {
-      if (await send("/api/admins/ban", { id: id.trim(), minutes }, "Banned")) after?.();
+      if (await send("/api/admins/ban", { id: id.trim(), minutes }, tr("admins:useBanAsk.banned"))) after?.();
     }, `Banning ${name || id.trim()}…`);
   };
 }
@@ -519,10 +517,10 @@ export function BanList() {
   const ban = useBanAsk(send);
   const mod = sharedRole() === "moderator";
   // a Moderator bans for up to a week (the owner's app holds them to it)
-  const times = mod ? BAN_TIMES.filter(([m]) => m > 0) : BAN_TIMES;
+  const times = mod ? BAN_TIMES().filter(([m]) => m > 0) : BAN_TIMES();
   const [banId, setBanId] = useState("");
   const [banTime, setBanTime] = useState(times[0][0]);
-  const head = <SectionHead title="Bans" note="People who can't join. Ban someone by their SteamID, or from the Players tab, the chat log or a report." />;
+  const head = <SectionHead title={tr("admins:banList.bans")} note={tr("admins:banList.peopleWhoCantJoinBan")} />;
   if (!d)
     return (
       <section>
@@ -535,12 +533,12 @@ export function BanList() {
       {head}
       <ShareList list="bans" onShared={() => void load()} />
       <div className="row ban-form">
-        <input className="search" placeholder="SteamID, like STEAM_0:1:12345" value={banId} onChange={(e) => setBanId(e.target.value)} aria-label="SteamID to ban" />
-        <Info text="Find someone's SteamID by typing status in the game console, or in the chat log." />
-        <select value={banTime} onChange={(e) => setBanTime(Number(e.target.value))} aria-label="How long">
+        <input className="search" placeholder={tr("admins:banList.steamidLikeSteam01")} value={banId} onChange={(e) => setBanId(e.target.value)} aria-label={tr("admins:banList.steamidToBan")} />
+        <Info text={tr("admins:banList.findSomeonesSteamidByTyping")} />
+        <select value={banTime} onChange={(e) => setBanTime(Number(e.target.value))} aria-label={tr("admins:banList.howLong")}>
           {times.map(([m, l]) => <option key={m} value={m}>{l}</option>)}
         </select>
-        <BusyButton className="btn danger" busy={busy(`ban:${banId.trim()}`)} disabled={!STEAMID.test(banId.trim())} label="Ban" busyLabel="Banning…" onClick={() => ban(banId, banTime, undefined, () => setBanId(""))} />
+        <BusyButton className="btn danger" busy={busy(`ban:${banId.trim()}`)} disabled={!STEAMID.test(banId.trim())} label={tr("admins:banList.ban")} busyLabel={tr("admins:banList.banning")} onClick={() => ban(banId, banTime, undefined, () => setBanId(""))} />
       </div>
       <ul className="people">
         {d.bans.map((b) => {
@@ -549,24 +547,24 @@ export function BanList() {
             <li key={b.kind + b.value}>
               <div className="person">
                 <span className="person-name">{who?.name || <span className="mono">{b.value}</span>}</span>
-                <span className="person-sub">{b.kind === "ip" ? "IP address" : "SteamID"}{who ? <> · <span className="mono">{b.value}</span></> : null} · for good</span>
+                <span className="person-sub">{b.kind === "ip" ? tr("admins:banList.ipAddress") : tr("admins:banList.steamid")}{who ? <> · <span className="mono">{b.value}</span></> : null} {tr("admins:banList.forGood")}</span>
               </div>
               {!mod && (
                 <BusyButton
                   busy={busy(`unban:${b.value}`)}
-                  label="Unban"
-                  busyLabel="Unbanning…"
-                  onClick={async () => (await ask(`Unban ${who?.name || b.value}?`, { ok: "Unban" })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, "Unbanned"), `Unbanning ${who?.name || b.value}…`)}
+                  label={tr("admins:banList.unban")}
+                  busyLabel={tr("admins:banList.unbanning")}
+                  onClick={async () => (await ask(tr("admins:banList.unban2", { value: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), `Unbanning ${who?.name || b.value}…`)}
                 />
               )}
             </li>
           );
         })}
-        {!d.bans.length && <li className="empty">Nobody is banned for good.</li>}
+        {!d.bans.length && <li className="empty">{tr("admins:banList.nobodyIsBannedForGood")}</li>}
       </ul>
       <p className="muted small-note">
-        Bans for a set time last until they run out or the server restarts, so they aren't listed here. To lift one early, restart the game or server.
-        {mod ? " Moderators ban for up to a week; an Admin or the owner lifts bans for good." : ""}
+        {tr("admins:banList.bansForASetTime")}
+        {mod ? tr("admins:banList.moderatorsBanForUpTo") : ""}
       </p>
     </section>
   );
@@ -582,7 +580,7 @@ export function PlayerHistory() {
   const data = live?.online ? live : null;
   const role = sharedRole();
   const [q, setQ] = useState("");
-  const head = <SectionHead title="Player history" note={role ? "Everyone who's joined, newest first." : "Everyone who's joined, newest first. Give someone a role, or ban them, in one click."} />;
+  const head = <SectionHead title={tr("admins:playerHistory.playerHistory")} note={role ? tr("admins:playerHistory.everyoneWhosJoinedNewestFirst") : tr("admins:playerHistory.everyoneWhosJoinedNewestFirst2")} />;
   if (!d)
     return (
       <section>
@@ -594,12 +592,12 @@ export function PlayerHistory() {
   const grant = async (pl: { steamid: string; name: string }, r: Role, days?: number) => {
     const existing = d.people.find((p) => p.id === pl.steamid);
     // admin powers are worth a second look before they're handed out
-    if (r === "owner" && !(await ask(`Make ${pl.name} an owner? Owners can change server settings and run console commands.`, { ok: "Make owner" }))) return;
-    if (r === "admin" && !(await ask(`Make ${pl.name} an admin? Admins can kick, ban, slay and change maps.`, { ok: "Make admin" }))) return;
+    if (r === "owner" && !(await ask(tr("admins:playerHistory.makeAnOwnerOwnersCan", { name: pl.name }), { ok: tr("admins:playerHistory.makeOwner") }))) return;
+    if (r === "admin" && !(await ask(tr("admins:playerHistory.makeAnAdminAdminsCan", { name: pl.name }), { ok: tr("admins:playerHistory.makeAdmin") }))) return;
     act(`grant:${pl.steamid}`, () => send(
       "/api/admins/person",
       { id: pl.steamid, name: existing?.name || pl.name, role: r, expires: days ? addDays(d.today, days) : null, note: existing?.note ?? "", was: existing?.id },
-      r === "vip" ? (days ? `${pl.name} is a VIP for ${days} days` : `${pl.name} is now a VIP`) : `${pl.name} is now ${r === "admin" ? "an admin" : `a ${roleName(r).toLowerCase()}`}`,
+      r === "vip" ? (days ? tr("admins:vip.forDays", { name: pl.name, days }) : tr("admins:vip.now", { name: pl.name })) : r === "admin" ? tr("admins:vip.nowAdmin", { name: pl.name }) : tr("admins:vip.nowRole", { name: pl.name, role: roleName(r).toLowerCase() }),
     ), `Giving ${pl.name} a role…`);
   };
 
@@ -615,7 +613,7 @@ export function PlayerHistory() {
   return (
     <section>
       {head}
-      <input className="search full" type="search" placeholder="Search names or SteamIDs" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search players" />
+      <input className="search full" type="search" placeholder={tr("admins:playerHistory.searchNamesOrSteamids")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("admins:playerHistory.searchPlayers")} />
       <ul className="people">
         {players
           .filter((pl) => !q.trim() || `${pl.name} ${pl.aka.join(" ")} ${pl.id}`.toLowerCase().includes(q.trim().toLowerCase()))
@@ -628,14 +626,14 @@ export function PlayerHistory() {
                 <div className="person">
                   <span className="person-name">
                     {pl.name}
-                    {pl.online && <i className="role-badge online">Playing now</i>}
+                    {pl.online && <i className="role-badge online">{tr("admins:playerHistory.playingNow")}</i>}
                     {listed && <i className={`role-badge ${listed.role}`}>{roleName(listed.role)}</i>}
-                    {banned && <i className="role-badge banned">Banned</i>}
+                    {banned && <i className="role-badge banned">{tr("admins:playerHistory.banned")}</i>}
                   </span>
                   <span className="person-sub">
                     <span className="mono">{pl.id}</span>
-                    {pl.last ? ` · ${pl.online ? "joined" : "last seen"} ${ago(pl.last)} · ${pl.visits} visit${pl.visits === 1 ? "" : "s"}` : ""}
-                    {pl.aka.length > 0 && ` · also ${pl.aka.slice(0, 3).join(", ")}`}
+                    {pl.last ? tr(pl.online ? "admins:playerHistory.joined" : "admins:playerHistory.lastSeen", { ago: ago(pl.last), count: pl.visits }) : ""}
+                    {pl.aka.length > 0 && tr("admins:playerHistory.also", { join: pl.aka.slice(0, 3).join(", ") })}
                   </span>
                 </div>
                 <div className="row">
@@ -647,20 +645,20 @@ export function PlayerHistory() {
                       aria-busy={busy(`grant:${pl.id}`)}
                       aria-label={`Give ${pl.name} a role`}
                       onChange={(e) => {
-                        const g = GIVE.find((x) => x.key === e.target.value);
+                        const g = GIVE().find((x) => x.key === e.target.value);
                         if (g) grant({ steamid: pl.id, name: pl.name }, g.role, g.days);
                       }}
                     >
-                      <option value="">{listed ? "Change role" : "Give a role"}</option>
-                      {GIVE.map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
+                      <option value="">{listed ? tr("admins:playerHistory.changeRole") : tr("admins:playerHistory.giveARole")}</option>
+                      {GIVE().map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
                     </select>
                   )}
                   {!banned && (
                     <BusyButton
                       className="btn danger"
                       busy={busy(`ban:${pl.id}`)}
-                      label={role === "moderator" ? "Ban for a week" : "Ban"}
-                      busyLabel="Banning…"
+                      label={role === "moderator" ? tr("admins:playerHistory.banForAWeek") : tr("admins:playerHistory.ban")}
+                      busyLabel={tr("admins:playerHistory.banning")}
                       onClick={() => ban(pl.id, role === "moderator" ? 10080 : 0, pl.name)}
                     />
                   )}
@@ -668,10 +666,10 @@ export function PlayerHistory() {
               </li>
             );
           })}
-        {!players.length && <li className="empty">{role && !d.today ? "Who has joined is kept by the owner's Loner-Strike, which isn't sharing it here." : "Nobody has joined yet. People show up here the first time they connect."}</li>}
+        {!players.length && <li className="empty">{role && !d.today ? tr("admins:playerHistory.whoHasJoinedIsKept") : tr("admins:playerHistory.nobodyHasJoinedYetPeople")}</li>}
       </ul>
       <p className="muted small-note">
-        Only people joining through Steam have a SteamID. On a LAN or offline game they show up as STEAM_ID_LAN and can't be listed, given roles or banned here.
+        {tr("admins:playerHistory.onlyPeopleJoiningThroughSteam")}
       </p>
     </section>
   );

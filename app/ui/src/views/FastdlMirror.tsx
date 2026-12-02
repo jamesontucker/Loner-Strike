@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { copyText, getJsonAt, postJsonAt, useActions } from "../api";
 import { BusyButton, useToast } from "../ui";
+import { tr, serverText } from "../i18n";
 
 type Info = { can_upload?: boolean; url?: string; prepared?: { files: number; made: number } | null; error?: string };
 type Prepared = { ok?: boolean; files?: number; copied?: number; removed?: number; mb?: number; dir?: string; command?: string; needs_czero?: string[]; error?: string };
@@ -32,51 +33,49 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
   const on = current.replace(/\/+$/, "") === url;
   const k = (s: string) => `fastdl-mirror-${s}`;
   const toggle = () => run(k("use"), async () => {
-    await save(on ? "" : url, on ? "Fast downloads are off" : "Saved. Players download from the mirror from the next map.");
-  }, on ? "Turning the mirror off…" : "Pointing the server at the mirror…");
+    await save(on ? "" : url, on ? tr("servers:fastdlMirror.fastDownloadsAreOff") : tr("servers:fastdlMirror.savedPlayersDownloadFromThe"));
+  }, on ? tr("servers:fastdlMirror.turningTheMirrorOff") : tr("servers:fastdlMirror.pointingTheServerAtThe"));
   const prepare = () => run(k("prep"), async () => {
-    const r = await postJsonAt<Prepared>(`/api/fastdl/${encodeURIComponent(id)}/prepare`, {}, null).catch((): Prepared => ({ error: "Couldn't reach the app." }));
-    if (r.error) return toast(r.error, true);
+    const r = await postJsonAt<Prepared>(`/api/fastdl/${encodeURIComponent(id)}/prepare`, {}, null).catch((): Prepared => ({ error: tr("servers:fastdlMirror.couldntReachTheApp") }));
+    if (r.error) return toast(serverText({ ...r }), true);
     setPrep(r);
-  }, "Collecting the server's custom files…");
+  }, tr("servers:fastdlMirror.collectingTheServersCustomFiles"));
   const runCheck = () => run(k("check"), async () => {
-    const r = await postJsonAt<Checked>(`/api/fastdl/${encodeURIComponent(id)}/check`, {}, null).catch((): Checked => ({ error: "Couldn't reach the app." }));
-    if (r.error) return toast(r.error, true);
+    const r = await postJsonAt<Checked>(`/api/fastdl/${encodeURIComponent(id)}/check`, {}, null).catch((): Checked => ({ error: tr("servers:fastdlMirror.couldntReachTheApp") }));
+    if (r.error) return toast(serverText({ ...r }), true);
     setCheck(r);
-  }, "Checking the mirror against the server…");
+  }, tr("servers:fastdlMirror.checkingTheMirrorAgainstThe"));
   const copy = async (text: string) => {
-    if (await copyText(text)) toast("Copied");
-    else toast("Couldn't copy. Select the text instead.", true);
+    if (await copyText(text)) toast(tr("servers:fastdlMirror.copied"));
+    else toast(tr("servers:fastdlMirror.couldntCopySelectTheText"), true);
   };
   return (
     <div className="panel stack-tight">
-      <h3>Loner-Strike's mirror</h3>
+      <h3>{tr("servers:fastdlMirror.lonerStrikesMirror")}</h3>
       <p className="measure muted small-note">
-        For Loner-Strike's own servers: players download this server's custom files from <code>{url}</code>, on Cloudflare. Prepare the files, upload them with
-        the script on this Mac, then check.
+        {tr("servers:fastdlMirror.forLonerStrikesOwnServers")} <code>{url}</code>{tr("servers:fastdlMirror.onCloudflarePrepareTheFiles")}
       </p>
       <div className="row">
-        <BusyButton className={on ? "btn" : "btn primary"} busy={busy(k("use"))} label={on ? "Stop using the mirror" : "Use the mirror"} busyLabel="Saving…" onClick={toggle} />
-        <BusyButton busy={busy(k("prep"))} label="Prepare files" busyLabel="Collecting…" onClick={prepare} />
-        <BusyButton busy={busy(k("check"))} label="Check fast downloads" busyLabel="Checking…" onClick={runCheck} />
+        <BusyButton className={on ? "btn" : "btn primary"} busy={busy(k("use"))} label={on ? tr("servers:fastdlMirror.stopUsingTheMirror") : tr("servers:fastdlMirror.useTheMirror")} busyLabel={tr("servers:fastdlMirror.saving")} onClick={toggle} />
+        <BusyButton busy={busy(k("prep"))} label={tr("servers:fastdlMirror.prepareFiles")} busyLabel={tr("servers:fastdlMirror.collecting")} onClick={prepare} />
+        <BusyButton busy={busy(k("check"))} label={tr("servers:fastdlMirror.checkFastDownloads")} busyLabel={tr("servers:fastdlMirror.checking")} onClick={runCheck} />
       </div>
       {prep?.ok && (
         <div className="stack-tight">
           <p className="small-note">
-            {prep.files ? `${prep.files} files (${prep.mb} MB) ready, ${prep.copied} copied just now${prep.removed ? `, ${prep.removed} gone from the server` : ""}.` : "There's no custom content: everything here comes with the game."}{" "}
-            Upload them in Terminal, from the Loner-Strike repo:
+            {prep.files ? (prep.removed ? tr("servers:fastdlMirror.readyRemoved", { files: prep.files, mb: prep.mb, copied: prep.copied, removed: prep.removed }) : tr("servers:fastdlMirror.ready", { files: prep.files, mb: prep.mb, copied: prep.copied })) : tr("servers:fastdlMirror.theresNoCustomContentEverything")}{tr("servers:fastdlMirror.uploadThemInTerminalFrom")}
           </p>
           {!!prep.needs_czero?.length && (
             <p className="small-note">
-              Needs Condition Zero files: {prep.needs_czero.length} {prep.needs_czero.length === 1 ? "map" : "maps"} ({prep.needs_czero.slice(0, 8).join(", ")}
-              {prep.needs_czero.length > 8 ? ", …" : ""}). The mirror never has Valve's own files, so CS 1.6 players see missing textures on those.
+              {tr("servers:fastdlMirror.needsConditionZeroFiles", { count: prep.needs_czero.length })} {prep.needs_czero.length === 1 ? "map" : "maps"} ({prep.needs_czero.slice(0, 8).join(", ")}
+              {prep.needs_czero.length > 8 ? ", …" : ""}{tr("servers:fastdlMirror.theMirrorNeverHasValves")}
             </p>
           )}
           {prep.command && (
             <div className="copy-row">
               <div>
                 <code className="hltv-cmd">{prep.command}</code>
-                <button className="btn small" onClick={() => copy(prep.command!)}>Copy</button>
+                <button className="btn small" onClick={() => copy(prep.command!)}>{tr("servers:fastdlMirror.copy")}</button>
               </div>
             </div>
           )}
@@ -85,20 +84,20 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
       {check && (
         <div className="stack-tight">
           {check.ok ? (
-            <p className="small-note">All {check.files} files match the server and download as the game expects ({check.checked} checked{check.extra ? `, ${check.extra} extra on the mirror` : ""}).</p>
+            <p className="small-note">{tr("servers:fastdlMirror.allFilesMatchTheServer", { files: check.files, checked: check.checked })}{check.extra ? tr("servers:fastdlMirror.extraOnTheMirror", { extra: check.extra }) : ""}).</p>
           ) : (
             <>
-              <p className="small-note err-text">{(check.problems ?? []).length} to fix:</p>
+              <p className="small-note err-text">{tr("servers:fastdlMirror.toFix", { count: (check.problems ?? []).length })}</p>
               <ul className="small-note">
                 {(check.problems ?? []).slice(0, 20).map((p, i) => (
                   <li key={i}>{p.path ? <><code>{p.path}</code> {p.why}</> : p.why}</li>
                 ))}
-                {(check.problems ?? []).length > 20 && <li>…and {(check.problems ?? []).length - 20} more.</li>}
+                {(check.problems ?? []).length > 20 && <li>{tr("servers:fastdlMirror.and")} {(check.problems ?? []).length - 20} {tr("servers:fastdlMirror.more")}</li>}
               </ul>
             </>
           )}
           {check.cloudflare && Object.keys(check.cloudflare).length > 0 && (
-            <p className="muted small-note">Cloudflare cache: {Object.entries(check.cloudflare).map(([s, n]) => `${s.toLowerCase()} ${n}`).join(", ")}.</p>
+            <p className="muted small-note">{tr("servers:fastdlMirror.cloudflareCache", { join: Object.entries(check.cloudflare).map(([s, n]) => `${s.toLowerCase()} ${n}`).join(", ") })}</p>
           )}
         </div>
       )}

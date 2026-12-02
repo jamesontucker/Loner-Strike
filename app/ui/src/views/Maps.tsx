@@ -321,7 +321,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
           {/* (after Sort, so the filters Show and Sort sit together) */}
           {!currentTarget() && <CommunityLink kind="map" label="More maps from Community" />}{/* (community) */}
           <div className="chips" role="group" aria-label="Map type">
-            {CATS.map(([id, label]) => (
+            {CATS().map(([id, label]) => (
               <button key={id} className="chip" aria-pressed={cat === id} onClick={() => setCat(id)}>{label}</button>
             ))}
           </div>

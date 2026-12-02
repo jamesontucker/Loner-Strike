@@ -10,10 +10,11 @@ import type { ServerInfo } from "../types";
 import { BusyButton, Switch, useToast } from "../ui";
 import { DocsLink } from "./DocsLink"; // P5
 import { TabLink } from "./goto";
+import { tr, Trans, serverText } from "../i18n";
 
 /** How to get a Discord webhook link: the same words everywhere one is asked for (here and
  *  Website, downloads & Discord; the app's own error says the same, webstatus.rs clean_hook) */
-export const HOOK_HOWTO = "In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.";
+export const HOOK_HOWTO = () => (tr("servers:hookHowto.inDiscordOpenTheChannels"));
 
 export type Crash = {
   id: string;
@@ -66,9 +67,9 @@ export function CrashBadge({ id, inline }: { id: string; inline?: boolean }) {
     return () => window.clearInterval(t);
   }, [load]);
   if (!s || (!s.last24h && !s.warnings)) return null;
-  const parts = [s.last24h ? `${s.last24h} crash${s.last24h === 1 ? "" : "es"} in 24 h` : "", s.warnings ? "Crash-prone module" : ""].filter(Boolean);
+  const parts = [s.last24h ? `${s.last24h} crash${s.last24h === 1 ? "" : "es"} in 24 h` : "", s.warnings ? tr("servers:crashBadge.crashProneModule") : ""].filter(Boolean);
   return (
-    <span className={`live off-line crash-badge${inline ? " inline" : ""}`} title="See Health for the details">
+    <span className={`live off-line crash-badge${inline ? " inline" : ""}`} title={tr("servers:crashBadge.seeHealthForTheDetails")}>
       {parts.join(" · ")}
     </span>
   );
@@ -80,8 +81,8 @@ export function crashText(server: string, c: Crash) {
   if (c.fault) lines.push(`${c.fault}${c.address ? ` at ${c.address}` : ""}${c.module ? ` in ${c.module}${c.offset ? `+${c.offset}` : ""}` : ""}`);
   if (c.build) lines.push(`build: ${Object.entries(c.build).map(([k, v]) => `${k} ${v}`).join(", ")}`);
   if (c.stack.length) lines.push("stack:", ...c.stack.map((s) => `  ${s}`));
-  if (c.marks.length) lines.push("last marks:", ...c.marks.map((s) => `  ${s}`));
-  if (c.lastLines.length) lines.push("last log lines:", ...c.lastLines.map((s) => `  ${s}`));
+  if (c.marks.length) lines.push(tr("servers:crashText.lastMarks"), ...c.marks.map((s) => `  ${s}`));
+  if (c.lastLines.length) lines.push(tr("servers:crashText.lastLogLines"), ...c.lastLines.map((s) => `  ${s}`));
   lines.push(`(${c.source}: ${c.file})`);
   return lines.join("\n");
 }
@@ -98,14 +99,14 @@ function CrashRow({ server, c }: { server: string; c: Crash }) {
           {c.map ? ` · ${c.map}` : ""}
           {c.kind !== "crash" ? ` · ${c.kind}` : ""}
           {what ? <span className="muted"> · {what}</span> : null}
-          {c.atStop && <p className="muted small-note">{c.note ?? "At a stop: not counted."}</p>}
+          {c.atStop && <p className="muted small-note">{c.note ?? tr("servers:crashRow.atAStopNotCounted")}</p>}
         </div>
         <div className="row">
           <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Hide" : "Details"}
+            {open ? tr("servers:crashRow.hide") : tr("servers:crashRow.details")}
           </button>
-          <button type="button" className="btn small" onClick={async () => toast((await copyText(crashText(server, c))) ? "Copied." : "Couldn't copy it.", false)}>
-            Copy
+          <button type="button" className="btn small" onClick={async () => toast((await copyText(crashText(server, c))) ? tr("servers:crashRow.copied") : tr("servers:crashRow.couldntCopyIt"), false)}>
+            {tr("servers:crashRow.copy")}
           </button>
         </div>
       </div>
@@ -133,7 +134,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
       }
     } catch (e) {
       const status = (e as { status?: number })?.status;
-      setError(status === 404 || status === 403 ? "This copy of Loner-Strike can't read crashes yet. Restart it, then check again." : "Couldn't reach the app.");
+      setError(status === 404 || status === 403 ? tr("servers:crashPanel.thisCopyOfLonerStrike") : tr("servers:crashPanel.couldntReachTheApp"));
     } finally {
       setLoading(false);
     }
@@ -145,10 +146,10 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
   const alerts = async (on: boolean) => {
     setSaving(true);
     try {
-      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/alerts`, { discord: on }).catch((): Report => ({ error: "Couldn't reach the app." }) as Report);
-      if (v.error) return toast(v.error, true);
+      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/alerts`, { discord: on }).catch((): Report => ({ error: tr("servers:crashPanel.couldntReachTheApp") }) as Report);
+      if (v.error) return toast(serverText({ ...v }), true);
       setR(v);
-      toast(on ? "New crashes will be posted to the server's Discord channel." : "Crashes won't be posted to Discord.");
+      toast(on ? tr("servers:crashPanel.newCrashesWillBePosted") : tr("servers:crashPanel.crashesWontBePostedTo"));
     } finally {
       setSaving(false);
     }
@@ -159,11 +160,11 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
   const link = async (url: string | null) => {
     setLinking(true);
     try {
-      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/discord`, { url }).catch((): Report => ({ error: "Couldn't reach the app." }) as Report);
-      if (v.error) return toast(v.error, true);
+      const v = await postJson<Report>(`/api/servers/${server.id}/crashes/discord`, { url }).catch((): Report => ({ error: tr("servers:crashPanel.couldntReachTheApp") }) as Report);
+      if (v.error) return toast(serverText({ ...v }), true);
       setR(v);
       setHook("");
-      toast(url ? "Linked. Now turn on Post crashes to Discord." : "The Discord channel is unlinked.");
+      toast(url ? tr("servers:crashPanel.linkedNowTurnOnPost") : tr("servers:crashPanel.theDiscordChannelIsUnlinked"));
     } finally {
       setLinking(false);
     }
@@ -173,17 +174,17 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
   return (
     <div className="panel">
       <div className="row between">
-        <h3>Crashes</h3>
+        <h3>{tr("servers:crashPanel.crashes")}</h3>
         <span className="row">
-          <DocsLink to="crashes" what="crash tracking" />
-          <BusyButton className="btn small" busy={loading && !!r} label="Check again" busyLabel="Checking…" onClick={() => void load(true)} />
+          <DocsLink to="crashes" what={tr("servers:crashPanel.crashTracking")} />
+          <BusyButton className="btn small" busy={loading && !!r} label={tr("servers:crashPanel.checkAgain")} busyLabel={tr("servers:crashPanel.checking")} onClick={() => void load(true)} />
         </span>
       </div>
       {error && <p className="err-text small-note">{error}</p>}
       {!r && !error && (
         <p className="muted small-note">
           <span className="spinner" aria-hidden="true" />
-          {server.host ? `Reading the crash files on ${server.host}…` : "Reading the server's crash files…"}
+          {server.host ? tr("servers:crashPanel.readingTheCrashFilesOn", { host: server.host }) : tr("servers:crashPanel.readingTheServersCrashFiles")}
         </p>
       )}
       {r && (
@@ -197,8 +198,8 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
           ))}
           <p className="muted small-note">
             {r.total === 0
-              ? "No crashes recorded."
-              : `${r.last24h} in the last 24 hours, ${r.total} recorded in all${r.capture === "bot brain's crash log" ? " (from the bot brain's crash log)" : ""}.`}
+              ? tr("servers:crashPanel.noCrashesRecorded")
+              : tr(r.capture === "bot brain's crash log" ? "servers:crashPanel.inLast24hBrain" : "servers:crashPanel.inLast24h", { last24h: r.last24h, total: r.total })}
           </p>
           {shown.length > 0 && (
             <ul className="upkeep crash-list">
@@ -209,38 +210,38 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
           )}
           {r.crashes.length > 10 && (
             <button type="button" className="btn small" onClick={() => setAll(!all)}>
-              {all ? "Show the newest 10" : `Show all ${r.crashes.length}`}
+              {all ? tr("servers:crashPanel.showTheNewest10") : tr("servers:crashPanel.showAll", { count: r.crashes.length })}
             </button>
           )}
           <div className="row between">
             <div>
-              <b>Post crashes to Discord</b>
+              <b>{tr("servers:crashPanel.postCrashesToDiscord")}</b>
               <p className="muted small-note">
                 {r.alerts.discordLinked
-                  ? `New crashes go to ${local ? "the linked Discord channel" : "the server's Discord status channel"} while Loner-Strike is running.`
+                  ? (local ? tr("servers:crashPanel.newCrashesLinked") : tr("servers:crashPanel.newCrashesStatus"))
                   : local
-                    ? "Paste a channel's webhook URL below first."
-                    : <>Paste a webhook for the live status message first, under <TabLink tab="webstatus">Website, downloads & Discord</TabLink>.</>}
+                    ? tr("servers:crashPanel.pasteAChannelsWebhookUrl")
+                    : <><Trans t={tr} k="servers:crashPanel.pasteAWebhookForThe" components={{ TabLink: <TabLink tab="webstatus">{""}</TabLink> }} /></>}
               </p>
             </div>
             {saving ? (
               <span className="muted small-note">
                 <span className="spinner" aria-hidden="true" />
-                Saving…
+                {tr("servers:crashPanel.saving")}
               </span>
             ) : (
-              <Switch on={r.alerts.discord} label="Post crashes to Discord" disabled={!r.alerts.discordLinked && !r.alerts.discord} onChange={(v) => void alerts(v)} />
+              <Switch on={r.alerts.discord} label={tr("servers:crashPanel.postCrashesToDiscord")} disabled={!r.alerts.discordLinked && !r.alerts.discord} onChange={(v) => void alerts(v)} />
             )}
           </div>
           {local &&
             (r.alerts.discordLinked ? (
               <div className="row">
-                <span className="muted small-note">A Discord channel is linked.</span>
-                <BusyButton className="btn small" busy={linking} label="Unlink" busyLabel="Saving…" onClick={() => void link(null)} />
+                <span className="muted small-note">{tr("servers:crashPanel.aDiscordChannelIsLinked")}</span>
+                <BusyButton className="btn small" busy={linking} label={tr("servers:crashPanel.unlink")} busyLabel={tr("servers:crashPanel.saving")} onClick={() => void link(null)} />
               </div>
             ) : (
               <div className="stack-tight">
-                <p className="muted small-note">{HOOK_HOWTO}</p>
+                <p className="muted small-note">{HOOK_HOWTO()}</p>
                 <div className="row" style={{ flexWrap: "nowrap" }}>
                   <input
                     className="search"
@@ -248,12 +249,12 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
                     type="password"
                     autoComplete="off"
                     spellCheck={false}
-                    placeholder="Webhook URL for the channel crashes go to"
-                    aria-label="Webhook URL for crashes"
+                    placeholder={tr("servers:crashPanel.webhookUrlForTheChannel")}
+                    aria-label={tr("servers:crashPanel.webhookUrlForCrashes")}
                     value={hook}
                     onChange={(e) => setHook(e.target.value)}
                   />
-                  <BusyButton className="btn small" busy={linking} disabled={!hook.trim()} label="Link" busyLabel="Saving…" onClick={() => void link(hook)} />
+                  <BusyButton className="btn small" busy={linking} disabled={!hook.trim()} label={tr("servers:crashPanel.link")} busyLabel={tr("servers:crashPanel.saving")} onClick={() => void link(hook)} />
                 </div>
               </div>
             ))}
