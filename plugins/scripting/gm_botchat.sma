@@ -336,7 +336,11 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the trained model (gm_ai_model): which kind of request each bot has out (0 the app's, 1
 // the model's), tries (a repeat is asked again once), where the seed sits in the request,
 // the prompt (for the logs), when it was asked (ms), the first answer
-new g_pAiModel, g_pAiModelWait, g_pAiModelLog, bool:g_Regex
+new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
+// the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
+// had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
+#define WAIT_SAMPLES 24
+new Float:g_WaitT[WAIT_SAMPLES], g_WaitN, g_WaitPos
 new g_AiKind[33], g_AiTries[33], g_AiSeedAt[33], g_AiPrompt[33][1700], Float:g_AiT0[33], g_AiFirst[33][128]
 new g_LastGun[33][12]               // the gun each bot last had (the dead still "have" theirs)
 // the [game] line stays the same for a whole phase (freeze, live, after a plant, round over),
@@ -661,9 +665,12 @@ public plugin_init()
 	if (!g_pAiUrl)
 		g_pAiUrl = register_cvar("gm_ai_url", "")
 	// the trained chat model's llama-server, "127.0.0.1:port" ("" off, the default); how long
-	// to wait for a line before the written one is said; 1 logs every exchange (botchat_ai.log)
+	// to wait for a line before the written one is said (the shortest wait: the plugin times the
+	// model's answers and waits their p90 + 0.5 s, up to gm_ai_model_wait_max; a max at or below
+	// gm_ai_model_wait waits that exactly); 1 logs every exchange (botchat_ai.log)
 	g_pAiModel = register_cvar("gm_ai_model", "")
-	g_pAiModelWait = register_cvar("gm_ai_model_wait", "2.0")
+	g_pAiModelWait = register_cvar("gm_ai_model_wait", "3.5")
+	g_pAiModelWaitMax = register_cvar("gm_ai_model_wait_max", "6.0")
 	g_pAiModelLog = register_cvar("gm_ai_model_log", "0")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
@@ -9369,7 +9376,7 @@ public task_ai_poll(task)
 		return
 	}
 	new sock = g_AiSock[bot]
-	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? get_pcvar_float(g_pAiModelWait) : AI_TIMEOUT))
+	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? model_wait() : AI_TIMEOUT))
 	{
 		// (a second try that's too late: the first answer, repeat or not)
 		if (g_AiKind[bot])
@@ -9546,12 +9553,47 @@ clean_ai(text[])
 //    written line (logged as rude_off)
 //  - anything banned (filter_init): the written line instead, or nothing if that's banned
 //    too; every hit is logged (logs/botchat_ai_hits.log) for the next round of training
-//  - no answer in gm_ai_model_wait seconds: the written line
+//  - no answer in time (model_wait: gm_ai_model_wait at least, the model's own recent p90 +
+//    0.5 s up to gm_ai_model_wait_max): the written line
 
 // (the system line as trained: "cs 1.6 pub server, 2004. write the next chat line for the named
 // player, in their voice, or <silent>.")
 #define MODEL_PRE "<|im_start|>system^ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.<|im_end|>^n<|im_start|>user^n"
 #define MODEL_POST "<|im_end|>^n<|im_start|>assistant^n<think>^n^n</think>^n^n"
+
+// How long to wait for the model: the p90 of its recent answer times + 0.5 s, between
+// gm_ai_model_wait (the floor; also the wait until 5 answers are in) and gm_ai_model_wait_max
+// (a max at or below the floor turns this off: always gm_ai_model_wait)
+Float:model_wait()
+{
+	new Float:lo = get_pcvar_float(g_pAiModelWait), Float:hi = get_pcvar_float(g_pAiModelWaitMax)
+	if (hi <= lo || g_WaitN < 5)
+		return lo
+	new Float:s[WAIT_SAMPLES]
+	for (new i = 0; i < g_WaitN; i++)
+		s[i] = g_WaitT[i]
+	// (insertion sort: 24 at most)
+	for (new i = 1; i < g_WaitN; i++)
+	{
+		new Float:v = s[i], j = i - 1
+		while (j >= 0 && s[j] > v)
+		{
+			s[j + 1] = s[j]
+			j--
+		}
+		s[j + 1] = v
+	}
+	new Float:w = s[floatround(0.9 * float(g_WaitN - 1), floatround_ceil)] + 0.5
+	return w < lo ? lo : w > hi ? hi : w
+}
+
+wait_sample(Float:t)
+{
+	g_WaitT[g_WaitPos] = t
+	g_WaitPos = (g_WaitPos + 1) % WAIT_SAMPLES
+	if (g_WaitN < WAIT_SAMPLES)
+		g_WaitN++
+}
 
 bool:model_on()
 {
@@ -10208,7 +10250,7 @@ model_parse(bot)
 	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
 	// if there's time; a line that still repeats gives way to the written one
 	new bool:rep = model_repeats(said, bot)
-	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= get_pcvar_float(g_pAiModelWait) * 0.6))
+	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= model_wait() * 0.6))
 	{
 		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
 		model_done(bot, "", "repeat")
@@ -10235,6 +10277,9 @@ model_parse(bot)
 model_done(bot, const said[], const how[])
 {
 	new ms = floatround((get_gametime() - g_AiT0[bot]) * 1000.0), line[128], cat[12], outcome[24]
+	// the adaptive wait learns from every answer (a timeout: the wait it had + 0.5 s)
+	if (!equal(how, "error"))
+		wait_sample(equal(how, "timeout") || equal(how, "model-late2") ? model_wait() + 0.5 : float(ms) / 1000.0)
 	copy(line, charsmax(line), said)
 	copy(outcome, charsmax(outcome), how)
 	if (line[0] && banned(line, cat, charsmax(cat)))
@@ -10266,8 +10311,8 @@ model_done(bot, const said[], const how[])
 		replace_all(flat, charsmax(flat), "^n", " | ")
 		new bn[32]
 		model_name(bot, bn, charsmax(bn))
-		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" written=^"%s^" section=%s prompt_n=%d cache_n=%d", bn, ms, g_AiTries[bot],
-			outcome, g_AiFirst[bot], said, g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot])
+		log_to_file("botchat_ai.log", "ASK %s ms=%d tries=%d outcome=%s first=^"%s^" line=^"%s^" written=^"%s^" section=%s prompt_n=%d cache_n=%d wait=%.1f", bn, ms, g_AiTries[bot],
+			outcome, g_AiFirst[bot], said, g_AiFallback[bot], g_AiSection[bot], g_AiPromptN[bot], g_AiCacheN[bot], model_wait())
 		log_to_file("botchat_ai.log", "PROMPT %s", flat)
 	}
 	// silent: the model chose to say nothing, and so does the bot
