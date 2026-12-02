@@ -417,9 +417,9 @@ public task_joined(taskid)
 		new name[32]
 		get_user_name(id, name, charsmax(name))
 		if (role == ROLE_SUPPORTER)
-			client_print_color(0, id, "^4[%L] %L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_A_LONER_STRIKE_SUPPORTER", name)
+			client_print_color(0, id, "^4[%L]%L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_A_LONER_STRIKE_SUPPORTER", name)
 		else
-			client_print_color(0, id, "^4[%L] %L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_JOINED", name)
+			client_print_color(0, id, "^4[%L]%L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_JOINED", name)
 	}
 }
 

@@ -146,8 +146,8 @@ stock ls_chat_split(id, const prefix[], const text[], color = print_team_default
 /* A dictionary line in chat, each player in their own language, with a green [tag] (also a
  * key; "" for none), split like ls_chat_split. id 0: every person (bots skipped).
  *   ls_tell(id, print_team_red, "GC_TAG", "GC_MUTED_FOR", left)
- * Values are formatted the same for everyone: a value that needs translating too goes
- * in its own key (a sentence per case), or the caller loops over players itself. */
+ * A value that needs translating too can be a key between # signs ("#JB_ORDER_FREEDAY#"):
+ * ls_expand puts it in each player's language. */
 stock ls_tell(id, color, const tagkey[], const key[], any:...)
 {
 	new tag[48], tmpl[384], text[384]
@@ -159,9 +159,39 @@ stock ls_tell(id, color, const tagkey[], const key[], any:...)
 		if (!ls_lookup(tmpl, charsmax(tmpl), key, p))
 			copy(tmpl, charsmax(tmpl), key)
 		vformat(text, charsmax(text), tmpl, 5)
+		ls_expand(p, text, charsmax(text))
 		tag[0] = 0
 		if (tagkey[0] && !ls_lookup(tag, charsmax(tag), tagkey, p))
 			copy(tag, charsmax(tag), tagkey)
 		ls_chat_split(p, tag, text, color)
 	}
+}
+
+/* Replaces each #KEY# (capitals, digits, _) in a string with that key's text for a player
+ * (or LANG_SERVER): values that are words themselves, like a reason or an order's name. */
+stock ls_expand(id, s[], len)
+{
+	new out[512], key[48], t[160], o = 0, i = 0
+	if (contain(s, "#") == -1)
+		return
+	while (s[i] && o < charsmax(out))
+	{
+		if (s[i] == '#')
+		{
+			new j = i + 1, k = 0
+			while (k < charsmax(key) && ((s[j] >= 'A' && s[j] <= 'Z') || (s[j] >= '0' && s[j] <= '9') || s[j] == '_'))
+				key[k++] = s[j++]
+			key[k] = 0
+			if (k > 2 && s[j] == '#' && ls_lookup(t, charsmax(t), key, id))
+			{
+				o += copy(out[o], charsmax(out) - o, t)
+				i = j + 1
+				continue
+			}
+		}
+		out[o++] = s[i++]
+	}
+	out[o] = 0
+	copy(s, len, out)
+	ls_utf8_trim(s)
 }
