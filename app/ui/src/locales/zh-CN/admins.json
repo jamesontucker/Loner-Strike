@@ -20,6 +20,7 @@
     "n30Days": "+30 天",
     "saving": "保存中…",
     "adding30DaysFor": "正在给 {{player}} 加 30 天…",
+    "added30DaysFor": "已给 {{player}} 加 30 天",
     "edit": "编辑",
     "removing": "移除中…",
     "nobodyYetAddYourselfAs": "还没有人。把你自己添加为服主，就能在这台服务器上拥有管理权限。",
@@ -97,8 +98,10 @@
     "aTimedBanAlsoEnds": "限时封禁在服务器重启时也会结束。",
     "ban": "封禁",
     "banned": "已封禁",
-    "banForTime": "封禁 {{player}} {{time}}？如果对方在玩会被踢出。",
     "banForMinutes_other": "封禁 {{player}} {{count}} 分钟？如果对方在玩会被踢出。",
+    "banForHours_other": "封禁 {{player}} {{count}} 小时？如果对方在玩会被踢出。",
+    "banForDays_other": "封禁 {{player}} {{count}} 天？如果对方在玩会被踢出。",
+    "banForWeeks_other": "封禁 {{player}} {{count}} 周？如果对方在玩会被踢出。",
     "banForGood": "永久封禁 {{player}}？如果对方在玩会被踢出。"
   },
   "banList": {
@@ -145,10 +148,11 @@
     "lastSeen_other": " · 上次出现：{{ago}} · 来过 {{count}} 次"
   },
   "vip": {
-    "forDays": "{{name}} 获得 {{days}} 天 VIP",
+    "forDays_other": "{{name}} 获得 {{count}} 天 VIP",
     "now": "{{name}} 现在是 VIP",
     "nowAdmin": "{{name}} 现在是管理员",
-    "nowRole": "{{name}} 现在是{{role}}"
+    "nowOwner": "{{name}} 现在是服主",
+    "nowModerator": "{{name}} 现在是协管"
   },
   "ago": {
     "justNow": "刚刚"
@@ -195,7 +199,11 @@
     "everything": "全部"
   },
   "banTimes": {
-    "forGood": "永久"
+    "forGood": "永久",
+    "minutes_other": "{{count}} 分钟",
+    "hours_other": "{{count}} 小时",
+    "days_other": "{{count}} 天",
+    "weeks_other": "{{count}} 周"
   },
   "give": {
     "vipFor30Days": "VIP 30 天",
@@ -218,6 +226,7 @@
     "giveRole": "给 {{player}} 角色"
   },
   "roleUntil": "{{role}}，到 {{date}}",
+  "expired": "已过期",
   "removingName": "正在移除 {{name}}…",
   "nameForRole": "{{role}}：{{name}}",
   "unbanningName": "正在解封 {{name}}…"

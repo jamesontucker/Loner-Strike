@@ -19,6 +19,7 @@
     "stoppedTheServer": "Parou o servidor",
     "restartedTheServer": "Reiniciou o servidor",
     "liftedTheBanOn": "Tirou o ban de {{player}}",
+    "liftedABan": "Tirou um ban",
     "kickedAPlayer": "Kickou um jogador",
     "unmutedAPlayer": "Desmutou um jogador",
     "installedADownloadFromGamebanana": "Instalou um download do GameBanana",
@@ -40,12 +41,16 @@
     "bannedFor_one": "Baniu {{who}} por {{count}} minuto",
     "bannedFor_other": "Baniu {{who}} por {{count}} minutos",
     "bannedFor_many": "Baniu {{who}} por {{count}} minutos",
+    "bannedAPlayerFor_one": "Baniu um jogador por {{count}} minuto",
+    "bannedAPlayerFor_many": "Baniu um jogador por {{count}} minutos",
+    "bannedAPlayerFor_other": "Baniu um jogador por {{count}} minutos",
     "bannedForGood": "Baniu {{who}} para sempre",
-    "aPlayer": "um jogador",
+    "bannedAPlayerForGood": "Baniu um jogador para sempre",
     "muted": "Mutou {{who}}",
+    "mutedAPlayer": "Mutou um jogador",
     "setFor": "Definiu {{cvar}} como {{value}} em {{mode}}",
-    "aSetting": "uma configuração",
-    "aMode": "um modo"
+    "setTo": "Definiu {{cvar}} como {{value}}",
+    "changedAModeSetting": "Mudou uma configuração de modo"
   },
   "controlRoute": {
     "serviceUrl": "URL do serviço",
@@ -176,6 +181,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Funciona uma vez, para uma pessoa, por 24 horas. Ela cola em Servidores, Adicionar servidor compartilhado. Se vazar, peça para o dono cancelar."
   },
+  "listName": {
+    "admins": "Admins e VIPs",
+    "bans": "Bans",
+    "filter": "Palavras do filtro de palavrões",
+    "welcome": "Boas-vindas",
+    "messages": "Mensagens no chat"
+  },
   "shareListFor": {
     "useTheSharedByThis": "Usar \"{{label}}\" compartilhado por {{servers}}? O deste servidor é substituído pelo deles.",
     "useTheSharedList": "Usar a lista compartilhada",
@@ -199,6 +211,7 @@
     "sharingWith": "Compartilhando \"{{label}}\" com {{name}}…",
     "keepsOwn": "{{name}} agora tem \"{{label}}\" próprio",
     "stopping": "Parando de compartilhar \"{{list}}\"…",
+    "stoppingWith": "Parando de compartilhar \"{{label}}\" com {{name}}…",
     "stopped": "Parou de compartilhar \"{{list}}\"",
     "nowSharingWith": "Agora compartilhando \"{{list}}\" com {{servers}}",
     "sharingBusy": "Compartilhando \"{{list}}\"…"
@@ -256,5 +269,6 @@
   "inHours_one": "em {{count}} hora",
   "inHours_other": "em {{count}} horas",
   "inHours_many": "em {{count}} horas",
+  "untilNow": "agora",
   "memberRole": "Cargo de {{name}}"
 }

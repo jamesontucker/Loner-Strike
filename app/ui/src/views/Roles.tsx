@@ -30,11 +30,7 @@ export function LinkHelp({ compact }: { compact?: boolean }) {
           <Trans t={tr} k="moderation:linkHelp.onAnyLonerStrikeServer" components={{ b: <b />, code: <code /> }} />
         </li>
         <li>
-          {tr("moderation:linkHelp.inThe")}
-          <a href={DISCORD} target="_blank" rel="noreferrer">
-            {tr("moderation:linkHelp.lonerStrikeDiscord")}
-          </a>
-          <Trans t={tr} k="moderation:linkHelp.serverTypeLinkCodeAbcd" components={{ code: <code /> }} />
+          <Trans t={tr} k="moderation:linkHelp.inTheDiscord" components={{ link: <a href={DISCORD} target="_blank" rel="noreferrer" />, code: <code /> }} />
         </li>
       </ol>
       <p className="muted small-note">
@@ -137,11 +133,7 @@ export function RolesCard({ server }: { server: ServerInfo }) {
           {!s.owner_linked && (
             <div className="roles-code">
               <p>
-                <Trans t={tr} k="moderation:rolesCard.oneMoreStepInThe" components={{ b: <b /> }} />
-                <a href={DISCORD} target="_blank" rel="noreferrer">
-                  {tr("moderation:rolesCard.lonerStrikeDiscord")}
-                </a>
-                {tr("moderation:rolesCard.typeTheLineBelowSo")}
+                <Trans t={tr} k="moderation:rolesCard.oneMoreStep" components={{ b: <b />, link: <a href={DISCORD} target="_blank" rel="noreferrer" /> }} />
               </p>
               {s.owner_code ? (
                 <div className="row">

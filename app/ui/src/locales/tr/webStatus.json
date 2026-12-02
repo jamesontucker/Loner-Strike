@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "Sunucu ücretsiz bir HTTPS sertifikasıyla kendisi cevap verir. TCP 80 ve 443 portlarını açar.",
     "theAppOpensTcp80": "Uygulama makinede TCP 80 ve 443'ü açar. Sağlayıcının kendi güvenlik duvarı varsa (örneğin Hetzner'in Cloud Firewall'ı) orada da TCP 80 ve 443'e izin ver. Ad sunucuyu gösterince Caddy sertifikayı kendisi alır.",
     "usingTheCloudflareTunnelAlready": "Bu makinede zaten olan Cloudflare Tunnel kullanılıyor.",
-    "inCloudflareTheTunnelsPublic": "Cloudflare'de tünelin public hostname'i {{domain}} şu adrese yönlenmeli:",
+    "inCloudflareTheTunnelsPublic": "Cloudflare'de tünelin public hostname'i {{domain}} şu adrese yönlenmeli: <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "Bu makinede bir Cloudflare Tunnel var ama çalışmıyor. SSH üzerinden sudo systemctl start cloudflared ile yeniden başlat ya da yeni bir tane oluşturmak için aşağıya bir token yapıştır.",
     "inCloudflareOpenZeroTrust": "Cloudflare'de Zero Trust'ı, sonra Networks'ü, sonra Tunnels'ı aç ve Cloudflared türünde bir tünel oluştur.",
-    "addAPublicHostnameWith": "Bir public hostname ekle: {{domain}}, servis olarak",
+    "addAPublicHostnameWith": "Bir public hostname ekle: {{domain}}, servis olarak <code>{{service}}</code> gir.",
     "onTheInstallConnectorPage": "Install connector sayfasında token'ı (cloudflared service install'dan sonraki uzun metin) kopyala ve buraya yapıştır.",
     "tunnelToken": "Tünel token'ı",
     "keptOnThisComputerAnd": "Bu bilgisayarda ve sunucuda saklanır, sadece onların yöneticileri okuyabilir. Kaydedildikten sonra tekrar gösterilmez.",
@@ -74,7 +74,7 @@
     "unsavedChanges": "Kaydedilmemiş değişiklikler",
     "settingUpInstalls": "İlk seferde kurulum {{name}} yüklenirken bir iki dakika sürebilir.",
     "playingOn": "{{name}}, {{map}} haritasında {{players}}/{{max_players}} oyuncu",
-    "playingOnBots": "{{name}}, {{map}} haritasında {{players}}/{{max_players}} oyuncu ({{bots}} bot)",
+    "playingOnBots_other": "{{name}}, {{map}} haritasında {{players}}/{{max_players}} oyuncu ({{count}} bot)",
     "yourAddress": "adresin",
     "running": "Çalışıyor",
     "off": "Kapalı",
@@ -96,8 +96,7 @@
     "show": "Göster"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "{{usualPort}} portu bu makinede zaten kullanılıyor, bu yüzden bu sunucu {{port}} portunu kullanıyor. Cloudflare'de şunu kullan:",
-    "inCloudflare": "."
+    "portInUse": "{{usualPort}} portu bu makinede zaten kullanılıyor, bu yüzden bu sunucu {{port}} portunu kullanıyor. Cloudflare'de şunu kullan: <code>http://localhost:{{port}}</code>."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Cloudflare Pages önizlemelerini ekle",

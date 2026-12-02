@@ -19,6 +19,7 @@
     "stoppedTheServer": "Detuvo el servidor",
     "restartedTheServer": "Reinició el servidor",
     "liftedTheBanOn": "Levantó el ban de {{player}}",
+    "liftedABan": "Levantó un ban",
     "kickedAPlayer": "Kickeó a un jugador",
     "unmutedAPlayer": "Le quitó el silencio a un jugador",
     "installedADownloadFromGamebanana": "Instaló una descarga de GameBanana",
@@ -40,12 +41,16 @@
     "bannedFor_one": "Baneó a {{who}} por {{count}} minuto",
     "bannedFor_other": "Baneó a {{who}} por {{count}} minutos",
     "bannedFor_many": "Baneó a {{who}} por {{count}} minutos",
+    "bannedAPlayerFor_one": "Baneó a un jugador por {{count}} minuto",
+    "bannedAPlayerFor_many": "Baneó a un jugador por {{count}} minutos",
+    "bannedAPlayerFor_other": "Baneó a un jugador por {{count}} minutos",
     "bannedForGood": "Baneó a {{who}} para siempre",
-    "aPlayer": "un jugador",
+    "bannedAPlayerForGood": "Baneó a un jugador para siempre",
     "muted": "Silenció a {{who}}",
+    "mutedAPlayer": "Silenció a un jugador",
     "setFor": "Puso {{cvar}} en {{value}} para {{mode}}",
-    "aSetting": "una opción",
-    "aMode": "un modo"
+    "setTo": "Puso {{cvar}} en {{value}}",
+    "changedAModeSetting": "Cambió una opción de un modo"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -176,13 +181,20 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Funciona una vez, para una persona, durante 24 horas. La pega en Servidores, Agregar un servidor compartido. Si se filtra, pídele al dueño que la cancele."
   },
+  "listName": {
+    "admins": "Admins y VIP",
+    "bans": "Bans",
+    "filter": "Palabras del filtro de groserías",
+    "welcome": "Página de bienvenida",
+    "messages": "Mensajes en el chat"
+  },
   "shareListFor": {
-    "useTheSharedByThis": "¿Usar los {{label}} que comparte {{servers}}? Los de este se reemplazan por los suyos.",
+    "useTheSharedByThis": "¿Usar \"{{label}}\" tal como lo comparte {{servers}}? Lo de este servidor se reemplaza por lo de ellos.",
     "useTheSharedList": "Usar la lista compartida",
-    "sAreReplacedWithThis": "Los {{label}} de {{server}} se reemplazan por los de este. ¿Seguir?",
-    "shareThe": "Compartir los {{label}}",
+    "sAreReplacedWithThis": "\"{{label}}\" de {{server}} se reemplaza por lo de este servidor. ¿Seguir?",
+    "shareThe": "Compartir \"{{label}}\"",
     "shareAcrossServers": "Compartir entre servidores",
-    "changesToTheHereAre": "Los cambios en los {{label}} de aquí se copian a los servidores que marques, y los de ellos llegan aquí. Los mods, plugins y demás opciones quedan separados.",
+    "changesToTheHereAre": "Los cambios en \"{{label}}\" de aquí se copian a los servidores que marques, y los de ellos llegan aquí. Los mods, plugins y demás opciones quedan separados.",
     "tickTheServersToShare": "Marca los servidores con los que compartir.",
     "sharedBy": "Compartido por {{servers}}."
   },
@@ -195,13 +207,14 @@
     "hours_many": "hace {{count}} horas"
   },
   "shareList": {
-    "nowShares": "{{name}} ahora comparte los {{label}}",
-    "sharingWith": "Compartiendo los {{label}} con {{name}}…",
-    "keepsOwn": "{{name}} ahora tiene sus propios {{label}}",
-    "stopping": "Dejando de compartir los {{list}}…",
-    "stopped": "Se dejaron de compartir los {{list}}",
-    "nowSharingWith": "Ahora se comparten los {{list}} con {{servers}}",
-    "sharingBusy": "Compartiendo los {{list}}…"
+    "nowShares": "{{name}} ahora comparte \"{{label}}\"",
+    "sharingWith": "Compartiendo \"{{label}}\" con {{name}}…",
+    "keepsOwn": "{{name}} ya no comparte \"{{label}}\"",
+    "stopping": "Dejando de compartir \"{{list}}\"…",
+    "stoppingWith": "Dejando de compartir \"{{label}}\" con {{name}}…",
+    "stopped": "Se dejó de compartir \"{{list}}\"",
+    "nowSharingWith": "Ahora se comparte \"{{list}}\" con {{servers}}",
+    "sharingBusy": "Compartiendo \"{{list}}\"…"
   },
   "ago": {
     "justNow": "recién",
@@ -256,5 +269,6 @@
   "inHours_one": "en {{count}} hora",
   "inHours_other": "en {{count}} horas",
   "inHours_many": "en {{count}} horas",
+  "untilNow": "ahora",
   "memberRole": "Rol de {{name}}"
 }

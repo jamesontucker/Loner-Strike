@@ -45,8 +45,7 @@
     "hs": "HS",
     "acc": "Acc.",
     "played": "游戏时长",
-    "showMore": "显示更多（还剩 ",
-    "left": " 个）",
+    "showMoreLeft_other": "显示更多（还剩 {{count}} 个）",
     "updated": "更新于 {{time}}。",
     "ranksGoByPlayerName": "排名按玩家名字算，所以改名会算新条目。",
     "countGamesAgainstBots": "计入打机器人的对局",
@@ -146,9 +145,8 @@
     "saving": "保存中…",
     "undoChanges": "撤销更改",
     "removeAll": "全部移除",
-    "aWordToTakeIt": "一个词就能把它从列表里移除。保存后立即生效，不用换图。",
-    "click": "点击",
-    "tap": "轻点",
+    "clickAWordToRemove": "点击一个词就能把它从列表里移除。保存后立即生效，不用换图。",
+    "tapAWordToRemove": "轻点一个词就能把它从列表里移除。保存后立即生效，不用换图。",
     "onList_other": "列表里有 {{count}} 个词。",
     "nothing": "无",
     "unmutingBusy": "解除中…"
@@ -169,9 +167,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "把你的 Steam 账号关联到 Discord",
     "onAnyLonerStrikeServer": "在任意一台 Loner-Strike 服务器上，在游戏聊天里输入 <b>/link</b>。你会得到一个像 <code>ABCD-EFGH</code> 的验证码，10 分钟内有效。",
-    "inThe": "在 ",
-    "serverTypeLinkCodeAbcd": " 服务器的任意频道里输入 <code>/link code:ABCD-EFGH</code>（不要私信机器人）。只有你能看到回复。",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "inTheDiscord": "在 <link>Loner-Strike Discord</link> 服务器的任意频道里输入 <code>/link code:ABCD-EFGH</code>（不要私信机器人）。只有你能看到回复。",
     "thatTiesYourDiscordAccount": "这样你的 Discord 账号就和你的 SteamID 一一绑定了。支持者 VIP 和申请当服务器协管都需要它。在 Discord 里单独输入 <code>/link</code> 会显示你关联了什么；<code2>/unlink</code2> 取消关联。没被认领的服务器，或者服主的 Loner-Strike 没开着的服务器，生成不了验证码：那就去官方服务器。想当官方服务器的协管，就在官方服务器上关联。"
   },
   "rolesCard": {
@@ -192,9 +188,7 @@
     "claimThisServer": "认领这台服务器",
     "claiming": "认领中…",
     "theServerHasToBe": "服务器必须在运行，并且能从互联网访问（不能只限局域网）。",
-    "oneMoreStepInThe": "<b>还差一步：</b>在 ",
-    "typeTheLineBelowSo": " 里输入下面这行，申请就会私信发给你。",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "oneMoreStep": "<b>还差一步：</b>在 <link>Loner-Strike Discord</link> 里输入下面这行，申请就会私信发给你。",
     "copy": "复制",
     "worksOnceEnds": "只能用一次，{{when}}过期。",
     "worksOnceFor10Minutes": "只能用一次，10 分钟内有效。",
@@ -266,7 +260,7 @@
   "timeLeft": {
     "min": "剩 {{minutes}} 分钟",
     "hMin": "剩 {{hours}} 小时 {{minutes}} 分钟",
-    "days": "剩 {{count}} 天"
+    "days_other": "剩 {{count}} 天"
   },
   "left": {
     "untilRemoved": "直到手动解除"

@@ -40,9 +40,8 @@ reader is an Admin or Moderator there.
 ## Keys
 
 - `tabs.*`: tab labels on a server page, many tabs in one row: keep short (1-3 words).
-- `actionLabel.*`: a verb shown before the server name in a busy toast: "Starting" + " Friday night frags…".
-  The app adds the name and "…", so translate as a progress word that works before a name.
-  `servers.workingOn`, `sharedCard.workingOn`, `serverPage.workingOn` are the fallback for the same slot.
+- `actionLabel.*`: busy toast for an action on a server, `{{name}}` is the server's name: "Starting {{name}}…".
+  `actionLabel.working` is the one for any other action.
 - `state.*`, `stateTag.cantReach`: status badge on a server card (short).
 - `visibility.thisNetwork / anyoneWithTheAddress / listedOnSteam`: the three "Who finds it" choices
   (labels); `visibility.onlyPeopleOn...` etc. are their one-line explanations.
@@ -56,7 +55,9 @@ reader is an Admin or Moderator there.
   text before the span is the switch's label, the span is the small hint under it. Plain versions
   of the same label (`...2`) are the accessible name.
 - `newServer.myGame` / `startFresh`: options for "Set it up like" (copy your own game's setup vs the basics).
-- `newServer.portUsedBy`: "{{port}} by {{program}}" in a list of used ports; `{{program}}` is a process name (stays).
+- `newServer.portUsedBy` / `portUsedByHltv`: "{{port}} by “{{server}}”" in a list of used ports (`newServer.usedOnThisMachine`);
+  `{{server}}` is the name of another of your servers on that machine (the second: its HLTV).
+- `newServer.firstTimeFingerprint`: `<code>` is a shell command (`{{command}}`, stays).
 - `newServer.dontHaveAMachineOr`: `<button>` is a link-style button that opens the hosting guide.
 - `wholeNumber`: form validation; `{{what}}` is the field's label (already translated).
 - `crashBadge.crashes_*`: small badge, "24 h" = last 24 hours; keep short.
@@ -68,5 +69,8 @@ reader is an Admin or Moderator there.
 - `goodPractice.*`, `whereToHost.*`, `hosts.*`: help cards; normal sentences, no length limit.
 - `hookHowto.*`: steps in Discord's own UI; use the names Discord shows in your language
   (Edit Channel, Integrations, Webhooks) if Discord is translated there.
-- `here.thisComputer` / `here.theComputerRunningLonerStrike`: fills `{{thisComputer}}`.
+- Keys ending in `Remote` (`theDailyRestartOnlyHappensRemote`, `aNotificationOnWhenARemote`, `leaveEmptyToAnswerOnRemote`):
+  the same text as shown on the phone panel, where "this computer" would be wrong.
+- `servers.serverRemoved` / `serverDeleted`: toasts; removed = taken off the list (a server added from
+  your own folder), deleted = its files deleted.
 - `busy.wrongArch`: `{{arch}}` is a CPU name like aarch64 (stays).

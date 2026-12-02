@@ -46,7 +46,7 @@
     "join": "Entra no meu jogo de {{game}}.",
     "joinNamed": "Entra no meu jogo de {{game}}, \"{{name}}\".",
     "lanTab": "No jogo, abra Encontrar servidores, depois LAN, e entre. Ou abra o console (~) e digite:",
-    "browser": "Cole isto na barra de endereço do navegador e o Steam abre o jogo e entra:",
+    "browser": "Cole isto na barra de endereço do navegador e a Steam abre o jogo e entra:",
     "console": "Ou no jogo, abra o console (~) e digite:",
     "password": "Senha: {{pw}}",
     "firstTime": "Na primeira vez que você entrar ele baixa os meus mapas, o que pode levar um minuto."
@@ -171,7 +171,7 @@
     "saving": "Salvando…"
   },
   "vps": {
-    "note": "{{name}} roda em {{host}}, então os amigos conectam direto nele. Eles precisam do Counter-Strike no Steam.",
+    "note": "{{name}} roda em {{host}}, então os amigos conectam direto nele. Eles precisam do Counter-Strike na Steam.",
     "canJoin": "Os amigos já podem entrar",
     "startServer": "Inicie o servidor e os amigos podem entrar",
     "copyAddress": "Copiar endereço",
@@ -179,9 +179,9 @@
   },
   "sendThis": "Mande isto para os seus amigos",
   "copyMessage": "Copiar mensagem",
-  "note": "Eles precisam do Counter-Strike no Steam. Escolha como eles vão conectar.",
-  "noteServer": "Os amigos entram em {{name}}. Eles precisam do Counter-Strike no Steam. Escolha como eles vão conectar.",
-  "lanOnly": "Este servidor só deixa entrar quem está na sua rede. Para usar isto, escolha Qualquer um com o endereço ou Listado no Steam em Quem pode entrar, e salve.",
+  "note": "Eles precisam do Counter-Strike na Steam. Escolha como eles vão conectar.",
+  "noteServer": "Os amigos entram em {{name}}. Eles precisam do Counter-Strike na Steam. Escolha como eles vão conectar.",
+  "lanOnly": "Este servidor só deixa entrar quem está na sua rede. Para usar isto, escolha Qualquer um com o endereço ou Listado na Steam em Quem pode entrar, e salve.",
   "how": "Como os amigos conectam",
   "cantGetIn": "Os amigos não conseguem entrar? <link>O que conferir</link>.",
   "startGame": "Inicie o jogo e os amigos podem entrar",

@@ -20,6 +20,7 @@
     "n30Days": "+30 gün",
     "saving": "Kaydediliyor…",
     "adding30DaysFor": "30 gün ekleniyor: {{player}}…",
+    "added30DaysFor": "30 gün eklendi: {{player}}",
     "edit": "Düzenle",
     "removing": "Kaldırılıyor…",
     "nobodyYetAddYourselfAs": "Henüz kimse yok. Bu sunucuda admin yetkisi almak için kendini Sahip olarak ekle.",
@@ -97,8 +98,10 @@
     "aTimedBanAlsoEnds": " Süreli ban, sunucu yeniden başlarsa da biter.",
     "ban": "Banla",
     "banned": "Banlandı",
-    "banForTime": "{{player}}, {{time}} süreyle banlansın mı? Oynuyorsa kicklenir.",
     "banForMinutes_other": "{{player}} {{count}} dakika banlansın mı? Oynuyorsa kicklenir.",
+    "banForHours_other": "{{player}} {{count}} saat banlansın mı? Oynuyorsa kicklenir.",
+    "banForDays_other": "{{player}} {{count}} gün banlansın mı? Oynuyorsa kicklenir.",
+    "banForWeeks_other": "{{player}} {{count}} hafta banlansın mı? Oynuyorsa kicklenir.",
     "banForGood": "{{player}} kalıcı banlansın mı? Oynuyorsa kicklenir."
   },
   "banList": {
@@ -145,10 +148,11 @@
     "lastSeen_other": " · son görülme: {{ago}} · {{count}} ziyaret"
   },
   "vip": {
-    "forDays": "{{name}}, {{days}} gün boyunca VIP",
+    "forDays_other": "{{name}}, {{count}} gün boyunca VIP",
     "now": "{{name}} artık VIP",
     "nowAdmin": "{{name}} artık admin",
-    "nowRole": "{{name}} artık {{role}}"
+    "nowOwner": "{{name}} artık sahip",
+    "nowModerator": "{{name}} artık moderatör"
   },
   "ago": {
     "justNow": "az önce"
@@ -195,7 +199,11 @@
     "everything": "Her şey"
   },
   "banTimes": {
-    "forGood": "Kalıcı"
+    "forGood": "Kalıcı",
+    "minutes_other": "{{count}} dakika",
+    "hours_other": "{{count}} saat",
+    "days_other": "{{count}} gün",
+    "weeks_other": "{{count}} hafta"
   },
   "give": {
     "vipFor30Days": "30 gün VIP",
@@ -218,6 +226,7 @@
     "giveRole": "Rol ver: {{player}}"
   },
   "roleUntil": "{{role}}, bitiş: {{date}}",
+  "expired": "süresi doldu",
   "removingName": "Kaldırılıyor: {{name}}…",
   "nameForRole": "{{role}} için {{name}}",
   "unbanningName": "Ban kaldırılıyor: {{name}}…"

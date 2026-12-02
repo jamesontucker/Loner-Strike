@@ -20,6 +20,7 @@
     "n30Days": "+30 dias",
     "saving": "Salvando…",
     "adding30DaysFor": "Adicionando 30 dias para {{player}}…",
+    "added30DaysFor": "30 dias adicionados para {{player}}",
     "edit": "Editar",
     "removing": "Removendo…",
     "nobodyYetAddYourselfAs": "Ninguém ainda. Adicione você mesmo como Dono para ter poderes de admin neste servidor.",
@@ -99,10 +100,18 @@
     "aTimedBanAlsoEnds": " Um ban temporário também acaba se o servidor reiniciar.",
     "ban": "Banir",
     "banned": "Banido",
-    "banForTime": "Banir {{player}} por {{time}}? Se estiver jogando, é kickado.",
     "banForMinutes_one": "Banir {{player}} por {{count}} minuto? Se estiver jogando, é kickado.",
     "banForMinutes_other": "Banir {{player}} por {{count}} minutos? Se estiver jogando, é kickado.",
     "banForMinutes_many": "Banir {{player}} por {{count}} minutos? Se estiver jogando, é kickado.",
+    "banForHours_one": "Banir {{player}} por {{count}} hora? Se estiver jogando, é kickado.",
+    "banForHours_many": "Banir {{player}} por {{count}} horas? Se estiver jogando, é kickado.",
+    "banForHours_other": "Banir {{player}} por {{count}} horas? Se estiver jogando, é kickado.",
+    "banForDays_one": "Banir {{player}} por {{count}} dia? Se estiver jogando, é kickado.",
+    "banForDays_many": "Banir {{player}} por {{count}} dias? Se estiver jogando, é kickado.",
+    "banForDays_other": "Banir {{player}} por {{count}} dias? Se estiver jogando, é kickado.",
+    "banForWeeks_one": "Banir {{player}} por {{count}} semana? Se estiver jogando, é kickado.",
+    "banForWeeks_many": "Banir {{player}} por {{count}} semanas? Se estiver jogando, é kickado.",
+    "banForWeeks_other": "Banir {{player}} por {{count}} semanas? Se estiver jogando, é kickado.",
     "banForGood": "Banir {{player}} para sempre? Se estiver jogando, é kickado."
   },
   "banList": {
@@ -153,10 +162,13 @@
     "lastSeen_many": " · visto por último {{ago}} · {{count}} visitas"
   },
   "vip": {
-    "forDays": "{{name}} é VIP por {{days}} dias",
+    "forDays_one": "{{name}} é VIP por {{count}} dia",
+    "forDays_many": "{{name}} é VIP por {{count}} dias",
+    "forDays_other": "{{name}} é VIP por {{count}} dias",
     "now": "{{name}} agora é VIP",
     "nowAdmin": "{{name}} agora é admin",
-    "nowRole": "{{name}} agora é {{role}}"
+    "nowOwner": "{{name}} agora é dono",
+    "nowModerator": "{{name}} agora é moderador"
   },
   "ago": {
     "justNow": "agora mesmo"
@@ -203,7 +215,19 @@
     "everything": "Tudo"
   },
   "banTimes": {
-    "forGood": "Para sempre"
+    "forGood": "Para sempre",
+    "minutes_one": "{{count}} minuto",
+    "minutes_many": "{{count}} minutos",
+    "minutes_other": "{{count}} minutos",
+    "hours_one": "{{count}} hora",
+    "hours_many": "{{count}} horas",
+    "hours_other": "{{count}} horas",
+    "days_one": "{{count}} dia",
+    "days_many": "{{count}} dias",
+    "days_other": "{{count}} dias",
+    "weeks_one": "{{count}} semana",
+    "weeks_many": "{{count}} semanas",
+    "weeks_other": "{{count}} semanas"
   },
   "give": {
     "vipFor30Days": "VIP por 30 dias",
@@ -226,6 +250,7 @@
     "giveRole": "Dar um cargo a {{player}}"
   },
   "roleUntil": "{{role}} até {{date}}",
+  "expired": "expirado",
   "removingName": "Removendo {{name}}…",
   "nameForRole": "{{name}} para {{role}}",
   "unbanningName": "Desbanindo {{name}}…"

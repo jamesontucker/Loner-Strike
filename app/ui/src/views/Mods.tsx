@@ -7,11 +7,20 @@ import { useNav } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, SteamProgress, useConfirm, useToast } from "../ui";
-import type { Scan } from "./Setup";
+import type { Job, Scan } from "./Setup";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO } from "../games";
 import { CommunityModes, OwnModes } from "./tools/community/Hooks";
 import { SourceBadge } from "./tools/community/chip";
-import { tr, useT, serverText } from "../i18n";
+import { tr, useT, serverText, serverList } from "../i18n";
+
+/** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
+ *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
+const BUILD_NOTES = new Set(["setup.core.compilerCrashed", "setup.core.compilerCrashedCrossover", "setup.core.couldntCompile", "setup.core.couldntCompileCrossoverIsntInstalled", "setup.core.couldntCompileTheCompilerDidnt", "setup.leftOutOfModeList"]);
+function buildNotes(j: Job): string[] {
+  const r = j as Job & { notes_keys?: (string | null)[]; notes_args?: (Record<string, unknown> | null)[] };
+  const keyOf = (i: number) => (r.notes_keys?.[i] === "setup.noteForGame" ? r.notes_args?.[i]?.note_key : r.notes_keys?.[i]);
+  return serverList(j, "notes").filter((_, i) => BUILD_NOTES.has(String(keyOf(i))));
+}
 
 
 // Part of Loner-Strike's own plugin: always there once the basics are installed
@@ -143,7 +152,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       const whole = id ? "" : remove ? "All" : "Basics";
       const server = whole === "All" && game.dedicated ? "Server" : "";
       if (!j) toast(t("lostTrack"), true);
-      else if (j.state === "done" && j.failed_compiles?.length) toast(`${t("doneNotBuilt", { list: j.failed_compiles.join(", ") })}${(j.notes ?? []).filter((n) => n.includes("Couldn't compile") || n.includes("Left out of the mode list")).map((n) => ` ${n}`).join("")}`, true);
+      else if (j.state === "done" && j.failed_compiles?.length) toast([t("doneNotBuilt", { list: j.failed_compiles.join(", ") }), ...buildNotes(j)].join(" "), true);
       else if (j.state === "done" && !id && again) toast(running || !game.dedicated ? t("repairedRestart") : t("repaired"));
       else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${whole}${server}${running ? "Next" : ""}`, { what, game: gameName }));
       else toast(serverText(j) || t(`${remove ? "removeFailed" : "installFailed"}${whole}${server}`, { what, game: gameName }), true);

@@ -86,7 +86,7 @@
     "cancel": "İptal"
   },
   "count_other": "{{count}} sunucu",
-  "hidden": ", {{count}} tanesi filtrelerle gizli",
+  "hidden_other": ", {{count}} tanesi filtrelerle gizli",
   "games": {
     "conditionZero": "Condition Zero"
   },

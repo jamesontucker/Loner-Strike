@@ -19,6 +19,7 @@
     "stoppedTheServer": "Apturēja serveri",
     "restartedTheServer": "Restartēja serveri",
     "liftedTheBanOn": "Noņēma banu: {{player}}",
+    "liftedABan": "Noņēma banu",
     "kickedAPlayer": "Izmeta spēlētāju",
     "unmutedAPlayer": "Atcēla spēlētāja apklusināšanu",
     "installedADownloadFromGamebanana": "Instalēja lejupielādi no GameBanana",
@@ -40,12 +41,16 @@
     "bannedFor_zero": "Nobanoja uz {{count}} minūtēm: {{who}}",
     "bannedFor_one": "Nobanoja uz {{count}} minūti: {{who}}",
     "bannedFor_other": "Nobanoja uz {{count}} minūtēm: {{who}}",
+    "bannedAPlayerFor_zero": "Nobanoja spēlētāju uz {{count}} minūtēm",
+    "bannedAPlayerFor_one": "Nobanoja spēlētāju uz {{count}} minūti",
+    "bannedAPlayerFor_other": "Nobanoja spēlētāju uz {{count}} minūtēm",
     "bannedForGood": "Nobanoja uz visiem laikiem: {{who}}",
-    "aPlayer": "spēlētājs",
+    "bannedAPlayerForGood": "Nobanoja spēlētāju uz visiem laikiem",
     "muted": "Apklusināja: {{who}}",
+    "mutedAPlayer": "Apklusināja spēlētāju",
     "setFor": "Iestatīja {{cvar}} uz {{value}} (režīms: {{mode}})",
-    "aSetting": "iestatījumu",
-    "aMode": "kāds"
+    "setTo": "Iestatīja {{cvar}} uz {{value}}",
+    "changedAModeSetting": "Mainīja režīma iestatījumu"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -176,6 +181,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Tas der vienreiz, vienam cilvēkam, 24 stundas. Viņš to ielīmē sadaļā „Serveri”, „Pievienot kopīgotu serveri”. Ja tas nonāk nepareizās rokās, palūdz īpašniekam to atcelt."
   },
+  "listName": {
+    "admins": "Admini un VIP",
+    "bans": "Bani",
+    "filter": "Lamu filtra vārdi",
+    "welcome": "Sveiciena lapa",
+    "messages": "Čata ziņas"
+  },
   "shareListFor": {
     "useTheSharedByThis": "Izmantot kopīgoto sarakstu ({{label}}) no {{servers}}? Šī servera saraksts tiek aizstāts ar viņu.",
     "useTheSharedList": "Izmantot kopīgoto sarakstu",
@@ -199,6 +211,7 @@
     "sharingWith": "Kopīgo ({{label}}) ar {{name}}…",
     "keepsOwn": "{{name}} tagad ir savs saraksts: {{label}}",
     "stopping": "Pārtrauc kopīgot: {{list}}…",
+    "stoppingWith": "Pārtrauc kopīgot ({{label}}) ar {{name}}…",
     "stopped": "Pārtrauca kopīgot: {{list}}",
     "nowSharingWith": "Tagad kopīgo ({{list}}) ar {{servers}}",
     "sharingBusy": "Kopīgo: {{list}}…"
@@ -256,5 +269,6 @@
   "inHours_zero": "pēc {{count}} stundām",
   "inHours_one": "pēc {{count}} stundas",
   "inHours_other": "pēc {{count}} stundām",
+  "untilNow": "tagad",
   "memberRole": "{{name}} loma"
 }

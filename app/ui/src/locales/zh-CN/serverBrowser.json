@@ -86,7 +86,7 @@
     "cancel": "取消"
   },
   "count_other": "{{count}} 台服务器",
-  "hidden": "，{{count}} 台被筛选隐藏",
+  "hidden_other": "，{{count}} 台被筛选隐藏",
   "games": {
     "conditionZero": "Condition Zero"
   },

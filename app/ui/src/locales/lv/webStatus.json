@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "Serveris atbild pats, ar bezmaksas HTTPS sertifikātu. Atver TCP portus 80 un 443.",
     "theAppOpensTcp80": "Lietotne mašīnā atver TCP 80 un 443. Ja tavam pakalpojumu sniedzējam ir savs ugunsmūris (piemēram, Hetzner Cloud Firewall), atļauj TCP 80 un 443 arī tur. Caddy pats iegūst sertifikātu, tiklīdz nosaukums norāda uz serveri.",
     "usingTheCloudflareTunnelAlready": "Izmanto Cloudflare Tunnel, kas jau ir šajā mašīnā.",
-    "inCloudflareTheTunnelsPublic": "Cloudflare tuneļa public hostname {{domain}} jānorāda uz",
+    "inCloudflareTheTunnelsPublic": "Cloudflare tuneļa public hostname {{domain}} jānorāda uz <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "Šajā mašīnā ir Cloudflare Tunnel, bet tas nedarbojas. Palaid to atkal caur SSH ar sudo systemctl start cloudflared vai ielīmē žetonu zemāk, lai izveidotu jaunu.",
     "inCloudflareOpenZeroTrust": "Cloudflare atver Zero Trust, tad Networks, tad Tunnels, un izveido tuneli ar tipu Cloudflared.",
-    "addAPublicHostnameWith": "Pievieno public hostname: {{domain}} ar servisu",
+    "addAPublicHostnameWith": "Pievieno public hostname: {{domain}} ar servisu <code>{{service}}</code>.",
     "onTheInstallConnectorPage": "Lapā Install connector nokopē žetonu (garo tekstu pēc cloudflared service install) un ielīmē to šeit.",
     "tunnelToken": "Tuneļa žetons",
     "keptOnThisComputerAnd": "Glabājas šajā datorā un serverī, nolasāms tikai to administratoriem. Pēc saglabāšanas tas vairs netiek rādīts.",
@@ -74,7 +74,9 @@
     "unsavedChanges": "Nesaglabātas izmaiņas",
     "settingUpInstalls": "Pirmajā reizē uzstādīšana var aizņemt minūti vai divas, kamēr tiek instalēts {{name}}.",
     "playingOn": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}}",
-    "playingOnBots": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{bots}})",
+    "playingOnBots_zero": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
+    "playingOnBots_one": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
+    "playingOnBots_other": "{{name}}, spēlē {{players}} no {{max_players}}, karte {{map}} (boti: {{count}})",
     "yourAddress": "tava adrese",
     "running": "Darbojas",
     "off": "Izslēgts",
@@ -96,8 +98,7 @@
     "show": "Rādīt"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "Ports {{usualPort}} šajā mašīnā jau ir aizņemts, tāpēc šis serveris izmanto portu {{port}}. Izmanto",
-    "inCloudflare": "Cloudflare iestatījumos."
+    "portInUse": "Ports {{usualPort}} šajā mašīnā jau ir aizņemts, tāpēc šis serveris izmanto portu {{port}}. Izmanto <code>http://localhost:{{port}}</code> Cloudflare iestatījumos."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Pievienot Cloudflare Pages priekšskatījumus",

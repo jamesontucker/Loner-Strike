@@ -19,6 +19,7 @@
     "stoppedTheServer": "Сервер остановлен",
     "restartedTheServer": "Сервер перезапущен",
     "liftedTheBanOn": "Снят бан: {{player}}",
+    "liftedABan": "Снят бан",
     "kickedAPlayer": "Игрок кикнут",
     "unmutedAPlayer": "С игрока снят мут",
     "installedADownloadFromGamebanana": "Установлена загрузка с GameBanana",
@@ -41,12 +42,17 @@
     "bannedFor_few": "Бан на {{count}} минуты: {{who}}",
     "bannedFor_many": "Бан на {{count}} минут: {{who}}",
     "bannedFor_other": "Бан на {{count}} минуты: {{who}}",
+    "bannedAPlayerFor_one": "Игрок забанен на {{count}} минуту",
+    "bannedAPlayerFor_few": "Игрок забанен на {{count}} минуты",
+    "bannedAPlayerFor_many": "Игрок забанен на {{count}} минут",
+    "bannedAPlayerFor_other": "Игрок забанен на {{count}} минуты",
     "bannedForGood": "Бан навсегда: {{who}}",
-    "aPlayer": "игрок",
+    "bannedAPlayerForGood": "Игрок забанен навсегда",
     "muted": "Мут: {{who}}",
+    "mutedAPlayer": "Игроку дан мут",
     "setFor": "{{cvar}} = {{value}}, режим: {{mode}}",
-    "aSetting": "настройка",
-    "aMode": "неизвестный"
+    "setTo": "{{cvar}} = {{value}}",
+    "changedAModeSetting": "Изменена настройка режима"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -177,6 +183,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Оно работает один раз, для одного человека, 24 часа. Его вставляют в «Серверы», «Добавить чужой сервер». Если оно утекло, попроси владельца отменить его."
   },
+  "listName": {
+    "admins": "Админы и VIP",
+    "bans": "Баны",
+    "filter": "Слова фильтра мата",
+    "welcome": "Приветствие",
+    "messages": "Сообщения в чате"
+  },
   "shareListFor": {
     "useTheSharedByThis": "Использовать общий список «{{label}}» от {{servers}}? Список этого сервера заменится их списком.",
     "useTheSharedList": "Использовать общий список",
@@ -202,6 +215,7 @@
     "sharingWith": "Список «{{label}}» становится общим с {{name}}…",
     "keepsOwn": "У {{name}} теперь свой список «{{label}}»",
     "stopping": "Список «{{list}}» перестаёт быть общим…",
+    "stoppingWith": "Список «{{label}}» перестаёт быть общим с {{name}}…",
     "stopped": "Список «{{list}}» больше не общий",
     "nowSharingWith": "Список «{{list}}» теперь общий с {{servers}}",
     "sharingBusy": "Список «{{list}}» становится общим…"
@@ -261,5 +275,6 @@
   "inHours_few": "через {{count}} часа",
   "inHours_many": "через {{count}} часов",
   "inHours_other": "через {{count}} часа",
+  "untilNow": "сейчас",
   "memberRole": "Роль {{name}}"
 }

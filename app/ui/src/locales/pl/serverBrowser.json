@@ -92,7 +92,10 @@
   "count_few": "{{count}} serwery",
   "count_many": "{{count}} serwerów",
   "count_other": "{{count}} serwera",
-  "hidden": ", ukryte przez filtry: {{count}}",
+  "hidden_one": ", ukryte przez filtry: {{count}}",
+  "hidden_few": ", ukryte przez filtry: {{count}}",
+  "hidden_many": ", ukryte przez filtry: {{count}}",
+  "hidden_other": ", ukryte przez filtry: {{count}}",
   "games": {
     "conditionZero": "Condition Zero"
   },

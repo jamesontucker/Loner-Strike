@@ -92,7 +92,10 @@
   "count_few": "{{count}} сервера",
   "count_many": "{{count}} серверов",
   "count_other": "{{count}} сервера",
-  "hidden": ", скрыто фильтрами: {{count}}",
+  "hidden_one": ", скрыто фильтрами: {{count}}",
+  "hidden_few": ", скрыто фильтрами: {{count}}",
+  "hidden_many": ", скрыто фильтрами: {{count}}",
+  "hidden_other": ", скрыто фильтрами: {{count}}",
   "games": {
     "conditionZero": "Condition Zero"
   },

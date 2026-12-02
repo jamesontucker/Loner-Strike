@@ -26,8 +26,8 @@ their own website. Read by a host who may be new to DNS, HTTPS and Cloudflare.
 - `title.websiteDownloadsDiscord`: the tab name; must match servers:tabs.websiteDownloadsDiscord.
 - `webStatus.settingUp/turningOff/notAnswering/running/off`: short status badges.
 - `webStatus.dnsRecordAt` / `dnsRecordAtServer`: `{{domain}}` the site's address, `{{ip}}` the server's IP address.
-- `webStatus.inCloudflareTheTunnelsPublic` and `addAPublicHostnameWith`: followed by a `http://localhost:port`
-  code value.
+- `webStatus.inCloudflareTheTunnelsPublic` and `addAPublicHostnameWith`: `<code>{{service}}</code>` is a
+  `http://localhost:port` value (stays).
 - `webStatus.settingUpInstalls`: `{{name}}` is "cloudflared" or "Caddy" (program names). `secretShow.*` / `secretHide.*`: the eye button's label next to each secret field.
 - `webStatus.keepsAMessageInA`: `{{hookHowto}}` is the Discord webhook how-to sentence (servers:hookHowto).
 - `webStatus.pasteStatusAndCounter`: `pasteTheStatusPageAddress` with the visit counter's sentence added.
@@ -36,6 +36,6 @@ their own website. Read by a host who may be new to DNS, HTTPS and Cloudflare.
 - `webStatus.visitCounterCountsEachVisit`: label + `<span>` hint.
 - `hookField.webhookUrlFor`: placeholder text; `{{what}}` is `webStatus.theChannelForTheLive` or
   `webStatus.theChannelPeopleChatIn`.
-- `portNote.portIsAlreadyUsedOn` + `http://localhost:port` + `portNote.inCloudflare`: one sentence.
+- `portNote.portInUse`: `<code>` holds the `http://localhost:port` value to use in Cloudflare (stays).
 - `health.notWorking`: `{{why}}` is a reason from the check (may be English).
 - `secretInput.show/hide`: toggle on a password-like field.

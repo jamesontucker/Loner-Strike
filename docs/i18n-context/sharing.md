@@ -26,7 +26,9 @@ lists (admins, bans...) across several of your own servers. Read by hosts and by
 
 - `describe.*`: lines in the activity log "What people changed", past tense, one per action
   ("Started the server"). `{{settings}}` = list of setting names, `{{command}}` = console text, `{{who}}`
-  = player name or `describe.aPlayer`, `{{cvar}}`/`{{value}}` stay, `{{mode}}` = mode name or `describe.aMode`.
+  = a player's name or SteamID, `{{cvar}}`/`{{value}}` stay, `{{mode}}` = a mode's name. The versions without a
+  name (`bannedAPlayerFor`, `mutedAPlayer`, `liftedABan`, `setTo`, `changedAModeSetting`) are for log lines that
+  don't say who or which mode.
 - `cmdWords.*`: start of a log line, followed by the command's arguments (map name, mode, text):
   "Changed the map to de_dust2". Keep the argument at the end or make it read as a label ("Map changed: ").
 - `cmdWords.set` / `cmdWords.did`: generic "Set <cvar value>" / "Did <action>".
@@ -41,8 +43,11 @@ lists (admins, bans...) across several of your own servers. Read by hosts and by
 - `shareControl.tcp` "(TCP)" after a port number; `shareControl.onThisComputer` is a label before an address.
 - `shareControl.sharedControl2`: lowercase form used inside a sentence.
 - `shareControl.undone` (toast) vs `undone2` (badge on a log line) vs `undo` (button).
-- `shareListFor.*` / `shareList.*`: `{{label}}` / `{{list}}` is a list name already translated, plural
-  ("admins", "bans"), `{{servers}}` a list of server names.
+- `shareListFor.*` / `shareList.*`: `{{label}}` / `{{list}}` is the list's name from `listName.*`, as the
+  page calls it ("Bans", "Welcome page"), in its own form: quote it or use it as a label ("the “Bans” list",
+  "list «Bans»"), don't decline it. `{{servers}}` is a list of server names.
+- `listName.*`: the shared lists' names, capitalized like headings.
+- `untilNow`: fills `shareControl.madeByRunsOut`'s `{{until}}` like `inMinutes_*` / `inHours_*`.
 - `timeAgo.*`: "3 minutes ago"; `ago.*`: the other times shown the same way.
 - `inviteBox.inviteHidden`: accessible name when the invite text is masked.
 - `addShared.lsBusy` "LS1.…": placeholder showing how an invite starts; keep as is.

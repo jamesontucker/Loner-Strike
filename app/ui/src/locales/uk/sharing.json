@@ -19,6 +19,7 @@
     "stoppedTheServer": "Зупинено сервер",
     "restartedTheServer": "Перезапущено сервер",
     "liftedTheBanOn": "Знято бан: {{player}}",
+    "liftedABan": "Знято бан",
     "kickedAPlayer": "Кікнуто гравця",
     "unmutedAPlayer": "Знято мут з гравця",
     "installedADownloadFromGamebanana": "Встановлено завантаження з GameBanana",
@@ -41,12 +42,17 @@
     "bannedFor_few": "{{who}}: бан на {{count}} хвилини",
     "bannedFor_many": "{{who}}: бан на {{count}} хвилин",
     "bannedFor_other": "{{who}}: бан на {{count}} хвилини",
+    "bannedAPlayerFor_one": "Гравцю дано бан на {{count}} хвилину",
+    "bannedAPlayerFor_few": "Гравцю дано бан на {{count}} хвилини",
+    "bannedAPlayerFor_many": "Гравцю дано бан на {{count}} хвилин",
+    "bannedAPlayerFor_other": "Гравцю дано бан на {{count}} хвилини",
     "bannedForGood": "{{who}}: бан назавжди",
-    "aPlayer": "гравець",
+    "bannedAPlayerForGood": "Гравцю дано бан назавжди",
     "muted": "{{who}}: мут",
+    "mutedAPlayer": "Гравцю дано мут",
     "setFor": "{{cvar}} = {{value}} для {{mode}}",
-    "aSetting": "налаштування",
-    "aMode": "режим"
+    "setTo": "{{cvar}} = {{value}}",
+    "changedAModeSetting": "Змінено налаштування режиму"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -177,6 +183,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Воно спрацює один раз, для однієї людини, протягом 24 годин. Його вставляють у «Сервери», «Додати спільний сервер». Якщо воно потрапить не туди, попроси власника його скасувати."
   },
+  "listName": {
+    "admins": "Адміни й VIP",
+    "bans": "Бани",
+    "filter": "Слова фільтра матів",
+    "welcome": "Вітальна сторінка",
+    "messages": "Повідомлення в чаті"
+  },
   "shareListFor": {
     "useTheSharedByThis": "Використовувати спільний список «{{label}}» з {{servers}}? Список цього сервера буде замінено їхнім.",
     "useTheSharedList": "Використовувати спільний список",
@@ -202,6 +215,7 @@
     "sharingWith": "Спільний список «{{label}}» з {{name}}…",
     "keepsOwn": "{{name}} тепер має власний список «{{label}}»",
     "stopping": "Припинення спільного списку «{{list}}»…",
+    "stoppingWith": "Припинення спільного списку «{{label}}» з {{name}}…",
     "stopped": "Список «{{list}}» більше не спільний",
     "nowSharingWith": "Список «{{list}}» тепер спільний з {{servers}}",
     "sharingBusy": "Спільний доступ до списку «{{list}}»…"
@@ -261,5 +275,6 @@
   "inHours_few": "через {{count}} години",
   "inHours_many": "через {{count}} годин",
   "inHours_other": "через {{count}} години",
+  "untilNow": "зараз",
   "memberRole": "Роль {{name}}"
 }

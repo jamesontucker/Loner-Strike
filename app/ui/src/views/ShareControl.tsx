@@ -62,7 +62,7 @@ function made(stamp: string) {
 /** "in 23 hours", "in 40 minutes" */
 function until(unix: number) {
   const s = unix - Date.now() / 1000;
-  if (s <= 0) return "now";
+  if (s <= 0) return tr("sharing:untilNow");
   return s < 3600 ? tr("sharing:inMinutes", { count: Math.max(1, Math.round(s / 60)) }) : tr("sharing:inHours", { count: Math.round(s / 3600) });
 }
 
@@ -120,10 +120,14 @@ function describe(a: Activity) {
   if (/^\/api\/servers\/[^/]+$/.test(p)) return tr("sharing:describe.changedTheServersSettings", { settings: Object.keys(b).join(", ") || tr("sharing:describe.nothing") });
   const action = p.match(/^\/api\/servers\/[^/]+\/(start|stop|restart)$/)?.[1];
   if (action) return { start: tr("sharing:describe.startedTheServer"), stop: tr("sharing:describe.stoppedTheServer"), restart: tr("sharing:describe.restartedTheServer") }[action]!;
-  if (p === "/api/admins/ban") return Number(b.minutes) > 0 ? tr("sharing:describe.bannedFor", { who: String(b.id ?? tr("sharing:describe.aPlayer")), count: Number(b.minutes) }) : tr("sharing:describe.bannedForGood", { who: String(b.id ?? tr("sharing:describe.aPlayer")) });
-  if (p === "/api/admins/unban") return tr("sharing:describe.liftedTheBanOn", { player: String(b.id ?? tr("sharing:describe.aPlayer")) });
+  if (p === "/api/admins/ban") {
+    const minutes = Number(b.minutes);
+    if (b.id == null) return minutes > 0 ? tr("sharing:describe.bannedAPlayerFor", { count: minutes }) : tr("sharing:describe.bannedAPlayerForGood");
+    return minutes > 0 ? tr("sharing:describe.bannedFor", { who: String(b.id), count: minutes }) : tr("sharing:describe.bannedForGood", { who: String(b.id) });
+  }
+  if (p === "/api/admins/unban") return b.id == null ? tr("sharing:describe.liftedABan") : tr("sharing:describe.liftedTheBanOn", { player: String(b.id) });
   if (p === "/api/admins/kick") return tr("sharing:describe.kickedAPlayer");
-  if (p === "/api/community/gag") return tr("sharing:describe.muted", { who: String(b.name ?? tr("sharing:describe.aPlayer")) });
+  if (p === "/api/community/gag") return b.name == null ? tr("sharing:describe.mutedAPlayer") : tr("sharing:describe.muted", { who: String(b.name) });
   if (p === "/api/community/ungag") return tr("sharing:describe.unmutedAPlayer");
   if (p === "/api/gb/install") return tr("sharing:describe.installedADownloadFromGamebanana");
   if (p === "/api/gb/uninstall") return tr("sharing:describe.removedAGamebananaDownload");
@@ -131,7 +135,11 @@ function describe(a: Activity) {
   if (p === "/api/welcome") return tr("sharing:describe.changedTheWelcomePage");
   if (p.startsWith("/api/sounds")) return tr("sharing:describe.changedTheSounds");
   if (p.startsWith("/api/servercontent")) return tr("sharing:describe.changedTheSkinsAndModels");
-  if (p === "/api/app/mode-settings") return tr("sharing:describe.setFor", { cvar: String(b.cvar ?? tr("sharing:describe.aSetting")), value: String(b.value ?? ""), mode: String(b.mode ?? tr("sharing:describe.aMode")) });
+  if (p === "/api/app/mode-settings") {
+    if (b.cvar == null) return tr("sharing:describe.changedAModeSetting");
+    const vars = { cvar: String(b.cvar), value: String(b.value ?? ""), mode: String(b.mode ?? "") };
+    return tr(b.mode == null ? "sharing:describe.setTo" : "sharing:describe.setFor", vars);
+  }
   if (p === "/api/community/reports") return tr("sharing:describe.markedAReportHandledOr");
   if (p.startsWith("/api/community")) return tr("sharing:describe.changedStatsAndModeration");
   if (p === "/api/mapflag") return tr("sharing:describe.changedAMapsFavoriteOr");

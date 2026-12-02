@@ -20,13 +20,14 @@
     "n30Days": "+30 days",
     "saving": "Saving…",
     "adding30DaysFor": "Adding 30 days for {{player}}…",
+    "added30DaysFor": "Added 30 days for {{player}}",
     "edit": "Edit",
     "removing": "Removing…",
     "nobodyYetAddYourselfAs": "Nobody yet. Add yourself as Owner to get admin powers on this server.",
     "nobodyYetAsTheHost": "Nobody yet. As the host you already have every power in your own game.",
     "peopleAreRecognizedByTheir": "People are recognized by their SteamID. Admins open the admin menu with <b>amxmodmenu</b> in the console. When a VIP's time runs out they go back to being a normal player.",
     "amxmodmenu": "amxmodmenu",
-    "tickTheAbilitiesEachRole": "Tick the abilities each role can use in the game. Changes reach a running game straight away.",
+    "tickTheAbilitiesEachRole": "Check the abilities each role can use in the game. Changes reach a running game straight away.",
     "ability": "Ability",
     "someModes": "Some modes",
     "offInModesItWould": "Off in modes it would break, like Zombie or Deathrun, unless you switch on Allow in every mode below.",
@@ -98,9 +99,14 @@
     "aTimedBanAlsoEnds": " A timed ban also ends if the server restarts.",
     "ban": "Ban",
     "banned": "Banned",
-    "banForTime": "Ban {{player}} for {{time}}? They're kicked if they're playing.",
     "banForMinutes_one": "Ban {{player}} for {{count}} minute? They're kicked if they're playing.",
     "banForMinutes_other": "Ban {{player}} for {{count}} minutes? They're kicked if they're playing.",
+    "banForHours_one": "Ban {{player}} for {{count}} hour? They're kicked if they're playing.",
+    "banForHours_other": "Ban {{player}} for {{count}} hours? They're kicked if they're playing.",
+    "banForDays_one": "Ban {{player}} for {{count}} day? They're kicked if they're playing.",
+    "banForDays_other": "Ban {{player}} for {{count}} days? They're kicked if they're playing.",
+    "banForWeeks_one": "Ban {{player}} for {{count}} week? They're kicked if they're playing.",
+    "banForWeeks_other": "Ban {{player}} for {{count}} weeks? They're kicked if they're playing.",
     "banForGood": "Ban {{player}} for good? They're kicked if they're playing."
   },
   "banList": {
@@ -149,10 +155,12 @@
     "lastSeen_other": " · last seen {{ago}} · {{count}} visits"
   },
   "vip": {
-    "forDays": "{{name}} is a VIP for {{days}} days",
+    "forDays_one": "{{name}} is a VIP for {{count}} day",
+    "forDays_other": "{{name}} is a VIP for {{count}} days",
     "now": "{{name}} is now a VIP",
     "nowAdmin": "{{name}} is now an admin",
-    "nowRole": "{{name}} is now a {{role}}"
+    "nowOwner": "{{name}} is now an owner",
+    "nowModerator": "{{name}} is now a moderator"
   },
   "ago": {
     "justNow": "just now"
@@ -199,7 +207,15 @@
     "everything": "Everything"
   },
   "banTimes": {
-    "forGood": "For good"
+    "forGood": "For good",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "weeks_one": "{{count}} week",
+    "weeks_other": "{{count}} weeks"
   },
   "give": {
     "vipFor30Days": "VIP for 30 days",
@@ -222,6 +238,7 @@
     "giveRole": "Give {{player}} a role"
   },
   "roleUntil": "{{role}} until {{date}}",
+  "expired": "expired",
   "removingName": "Removing {{name}}…",
   "nameForRole": "{{name}} for {{role}}",
   "unbanningName": "Unbanning {{name}}…"

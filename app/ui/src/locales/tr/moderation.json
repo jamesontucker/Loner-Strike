@@ -45,8 +45,7 @@
     "hs": "HS",
     "acc": "İsabet",
     "played": "Süre",
-    "showMore": "Daha fazla göster (",
-    "left": "kaldı)",
+    "showMoreLeft_other": "Daha fazla göster ({{count}} kaldı)",
     "updated": "Güncellendi: {{time}}. ",
     "ranksGoByPlayerName": " Sıralama oyuncu adına göredir, yani ad değiştirmek yeni bir kayıt başlatır.",
     "countGamesAgainstBots": "Botlara karşı oyunları say",
@@ -146,9 +145,8 @@
     "saving": "Kaydediliyor…",
     "undoChanges": "Değişiklikleri geri al",
     "removeAll": "Hepsini kaldır",
-    "aWordToTakeIt": "Değişiklikler kaydettiğin anda geçerli olur, harita değişmesi gerekmez.",
-    "click": "Listeden çıkarmak için bir kelimeye tıkla.",
-    "tap": "Listeden çıkarmak için bir kelimeye dokun.",
+    "clickAWordToRemove": "Listeden çıkarmak için bir kelimeye tıkla. Değişiklikler kaydettiğin anda geçerli olur, harita değişmesi gerekmez.",
+    "tapAWordToRemove": "Listeden çıkarmak için bir kelimeye dokun. Değişiklikler kaydettiğin anda geçerli olur, harita değişmesi gerekmez.",
     "onList_other": "Listede {{count}} kelime var.",
     "nothing": "Hiçbir şey",
     "unmutingBusy": "Susturma kaldırılıyor…"
@@ -169,9 +167,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Steam hesabını Discord'a bağla",
     "onAnyLonerStrikeServer": "Herhangi bir Loner-Strike sunucusunda oyun sohbetine <b>/link</b> yaz. 10 dakika geçerli, <code>ABCD-EFGH</code> gibi bir kod alırsın.",
-    "inThe": "Sonra ",
-    "serverTypeLinkCodeAbcd": " sunucusunda herhangi bir kanala (bota DM değil) <code>/link code:ABCD-EFGH</code> yaz. Cevabı sadece sen görürsün.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "inTheDiscord": "Sonra <link>Loner-Strike Discord</link> sunucusunda herhangi bir kanala (bota DM değil) <code>/link code:ABCD-EFGH</code> yaz. Cevabı sadece sen görürsün.",
     "thatTiesYourDiscordAccount": "Bu, Discord hesabını SteamID'ne birebir bağlar. Destekçi VIP'i ve bir sunucuda moderatörlüğe başvurmak için gerekir. Discord'da tek başına <code>/link</code> neye bağlı olduğunu söyler; <code2>/unlink</code2> bağlantıyı kaldırır. Sahiplenilmemiş ya da sahibinin Loner-Strike'ı kapalı olan bir sunucu kod üretemez: o zaman resmî bir sunucu kullan. Resmî bir sunucuda moderatörlük için resmî bir sunucuda bağla."
   },
   "rolesCard": {
@@ -192,9 +188,7 @@
     "claimThisServer": "Bu sunucuyu sahiplen",
     "claiming": "Sahipleniliyor…",
     "theServerHasToBe": "Sunucunun çalışıyor ve internetten ulaşılabilir olması gerekir (sadece LAN değil).",
-    "oneMoreStepInThe": "<b>Bir adım daha:</b> ",
-    "typeTheLineBelowSo": " sunucusunda aşağıdaki satırı yaz, böylece başvurular sana DM ile gelir.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "oneMoreStep": "<b>Bir adım daha:</b> <link>Loner-Strike Discord</link> sunucusunda aşağıdaki satırı yaz, böylece başvurular sana DM ile gelir.",
     "copy": "Kopyala",
     "worksOnceEnds": "Bir kez çalışır, bitiş: {{when}}.",
     "worksOnceFor10Minutes": "Bir kez çalışır, 10 dakika geçerli.",
@@ -266,7 +260,7 @@
   "timeLeft": {
     "min": "{{minutes}} dk kaldı",
     "hMin": "{{hours}} sa {{minutes}} dk kaldı",
-    "days": "{{count}} gün kaldı"
+    "days_other": "{{count}} gün kaldı"
   },
   "left": {
     "untilRemoved": "kaldırılana kadar"

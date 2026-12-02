@@ -45,8 +45,9 @@
     "hs": "HS",
     "acc": "Prec.",
     "played": "Spēlēts",
-    "showMore": "Rādīt vēl (",
-    "left": "atlikuši)",
+    "showMoreLeft_zero": "Rādīt vēl (atlikuši {{count}})",
+    "showMoreLeft_one": "Rādīt vēl (atlicis {{count}})",
+    "showMoreLeft_other": "Rādīt vēl (atlikuši {{count}})",
     "updated": "Atjaunināts {{time}}. ",
     "ranksGoByPlayerName": " Rangi tiek skaitīti pēc spēlētāja vārda, tāpēc, mainot vārdu, sākas jauns ieraksts.",
     "countGamesAgainstBots": "Skaitīt spēles pret botiem",
@@ -152,9 +153,8 @@
     "saving": "Saglabā…",
     "undoChanges": "Atsaukt izmaiņas",
     "removeAll": "Noņemt visus",
-    "aWordToTakeIt": "uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabā, kartes maiņa nav vajadzīga.",
-    "click": "Noklikšķini",
-    "tap": "Pieskaries",
+    "clickAWordToRemove": "Noklikšķini uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabā, kartes maiņa nav vajadzīga.",
+    "tapAWordToRemove": "Pieskaries uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabā, kartes maiņa nav vajadzīga.",
     "onList_zero": "Sarakstā {{count}} vārdi.",
     "onList_one": "Sarakstā {{count}} vārds.",
     "onList_other": "Sarakstā {{count}} vārdi.",
@@ -177,9 +177,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Piesaisti savu Steam kontu Discord",
     "onAnyLonerStrikeServer": "Jebkurā Loner-Strike serverī spēles čatā raksti <b>/link</b>. Tu saņem kodu, piemēram, <code>ABCD-EFGH</code>, kas derīgs 10 minūtes.",
-    "inThe": "Serverī ",
-    "serverTypeLinkCodeAbcd": " jebkurā kanālā ieraksti <code>/link code:ABCD-EFGH</code> (ne DM botam). Atbildi redzi tikai tu.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "inTheDiscord": "Serverī <link>Loner-Strike Discord</link> jebkurā kanālā ieraksti <code>/link code:ABCD-EFGH</code> (ne DM botam). Atbildi redzi tikai tu.",
     "thatTiesYourDiscordAccount": "Tas piesaista tavu Discord kontu tavam SteamID, vienu pret vienu. Tas vajadzīgs atbalstītāja VIP un pieteikumam par servera moderatoru. <code>/link</code> vienpats Discord parāda, kam tu esi piesaistīts; <code2>/unlink</code2> to atceļ. Serveris, kas nav pieteikts vai kura īpašnieka Loner-Strike ir aizvērts, nevar izveidot kodus: tad izmanto oficiālu serveri. Lai moderētu oficiālu serveri, piesaisti kontu oficiālā serverī."
   },
   "rolesCard": {
@@ -200,9 +198,7 @@
     "claimThisServer": "Pieteikt šo serveri",
     "claiming": "Piesaka…",
     "theServerHasToBe": "Serverim jādarbojas un jābūt sasniedzamam no interneta (ne tikai LAN).",
-    "oneMoreStepInThe": "<b>Vēl viens solis:</b> serverī ",
-    "typeTheLineBelowSo": " ieraksti zemāk esošo rindu, lai pieteikumi tev nāktu DM.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "oneMoreStep": "<b>Vēl viens solis:</b> serverī <link>Loner-Strike Discord</link> ieraksti zemāk esošo rindu, lai pieteikumi tev nāktu DM.",
     "copy": "Kopēt",
     "worksOnceEnds": "Der vienreiz, beidzas {{when}}.",
     "worksOnceFor10Minutes": "Der vienreiz, 10 minūtes.",
@@ -274,7 +270,9 @@
   "timeLeft": {
     "min": "vēl {{minutes}} min",
     "hMin": "vēl {{hours}} st {{minutes}} min",
-    "days": "vēl {{count}} d"
+    "days_zero": "vēl {{count}} dienu",
+    "days_one": "vēl {{count}} diena",
+    "days_other": "vēl {{count}} dienas"
   },
   "left": {
     "untilRemoved": "līdz noņemšanai"

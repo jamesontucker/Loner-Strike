@@ -90,7 +90,9 @@
   "count_zero": "{{count}} serveri",
   "count_one": "{{count}} serveris",
   "count_other": "{{count}} serveri",
-  "hidden": ", filtri paslēpj: {{count}}",
+  "hidden_zero": ", filtri paslēpj: {{count}}",
+  "hidden_one": ", filtri paslēpj: {{count}}",
+  "hidden_other": ", filtri paslēpj: {{count}}",
   "games": {
     "conditionZero": "Condition Zero"
   },

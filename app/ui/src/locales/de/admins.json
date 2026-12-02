@@ -20,6 +20,7 @@
     "n30Days": "+30 Tage",
     "saving": "Speichern…",
     "adding30DaysFor": "Füge 30 Tage für {{player}} hinzu…",
+    "added30DaysFor": "30 Tage für {{player}} hinzugefügt",
     "edit": "Bearbeiten",
     "removing": "Entfernt…",
     "nobodyYetAddYourselfAs": "Noch niemand. Füg dich selbst als Besitzer hinzu, um auf diesem Server Admin-Rechte zu haben.",
@@ -98,9 +99,14 @@
     "aTimedBanAlsoEnds": " Ein befristeter Bann endet auch, wenn der Server neu startet.",
     "ban": "Bannen",
     "banned": "Gebannt",
-    "banForTime": "{{player}} für {{time}} bannen? Spielt er gerade, wird er gekickt.",
     "banForMinutes_one": "{{player}} für {{count}} Minute bannen? Spielt er gerade, wird er gekickt.",
     "banForMinutes_other": "{{player}} für {{count}} Minuten bannen? Spielt er gerade, wird er gekickt.",
+    "banForHours_one": "{{player}} für {{count}} Stunde bannen? Spielt er gerade, wird er gekickt.",
+    "banForHours_other": "{{player}} für {{count}} Stunden bannen? Spielt er gerade, wird er gekickt.",
+    "banForDays_one": "{{player}} für {{count}} Tag bannen? Spielt er gerade, wird er gekickt.",
+    "banForDays_other": "{{player}} für {{count}} Tage bannen? Spielt er gerade, wird er gekickt.",
+    "banForWeeks_one": "{{player}} für {{count}} Woche bannen? Spielt er gerade, wird er gekickt.",
+    "banForWeeks_other": "{{player}} für {{count}} Wochen bannen? Spielt er gerade, wird er gekickt.",
     "banForGood": "{{player}} dauerhaft bannen? Spielt er gerade, wird er gekickt."
   },
   "banList": {
@@ -149,10 +155,12 @@
     "lastSeen_other": " · zuletzt gesehen {{ago}} · {{count}} Besuche"
   },
   "vip": {
-    "forDays": "{{name}} ist {{days}} Tage lang VIP",
+    "forDays_one": "{{name}} ist {{count}} Tag lang VIP",
+    "forDays_other": "{{name}} ist {{count}} Tage lang VIP",
     "now": "{{name}} ist jetzt VIP",
     "nowAdmin": "{{name}} ist jetzt Admin",
-    "nowRole": "{{name}} ist jetzt {{role}}"
+    "nowOwner": "{{name}} ist jetzt Besitzer",
+    "nowModerator": "{{name}} ist jetzt Moderator"
   },
   "ago": {
     "justNow": "gerade eben"
@@ -199,7 +207,15 @@
     "everything": "Alles"
   },
   "banTimes": {
-    "forGood": "Dauerhaft"
+    "forGood": "Dauerhaft",
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten",
+    "hours_one": "{{count}} Stunde",
+    "hours_other": "{{count}} Stunden",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage",
+    "weeks_one": "{{count}} Woche",
+    "weeks_other": "{{count}} Wochen"
   },
   "give": {
     "vipFor30Days": "VIP für 30 Tage",
@@ -222,6 +238,7 @@
     "giveRole": "{{player}} eine Rolle geben"
   },
   "roleUntil": "{{role}} bis {{date}}",
+  "expired": "abgelaufen",
   "removingName": "Entferne {{name}}…",
   "nameForRole": "{{name}} für {{role}}",
   "unbanningName": "Entbanne {{name}}…"

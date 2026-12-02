@@ -19,6 +19,7 @@
     "stoppedTheServer": "Zatrzymano serwer",
     "restartedTheServer": "Zrestartowano serwer",
     "liftedTheBanOn": "Zdjęto bana: {{player}}",
+    "liftedABan": "Zdjęto bana",
     "kickedAPlayer": "Wyrzucono gracza",
     "unmutedAPlayer": "Zdjęto wyciszenie gracza",
     "installedADownloadFromGamebanana": "Zainstalowano pobrane z GameBanana",
@@ -41,12 +42,17 @@
     "bannedFor_few": "Zbanowano {{who}} na {{count}} minuty",
     "bannedFor_many": "Zbanowano {{who}} na {{count}} minut",
     "bannedFor_other": "Zbanowano {{who}} na {{count}} minuty",
+    "bannedAPlayerFor_one": "Zbanowano gracza na {{count}} minutę",
+    "bannedAPlayerFor_few": "Zbanowano gracza na {{count}} minuty",
+    "bannedAPlayerFor_many": "Zbanowano gracza na {{count}} minut",
+    "bannedAPlayerFor_other": "Zbanowano gracza na {{count}} minuty",
     "bannedForGood": "Zbanowano {{who}} na zawsze",
-    "aPlayer": "gracza",
+    "bannedAPlayerForGood": "Zbanowano gracza na zawsze",
     "muted": "Wyciszono {{who}}",
+    "mutedAPlayer": "Wyciszono gracza",
     "setFor": "Ustawiono {{cvar}} na {{value}} dla {{mode}}",
-    "aSetting": "ustawienie",
-    "aMode": "trybu"
+    "setTo": "Ustawiono {{cvar}} na {{value}}",
+    "changedAModeSetting": "Zmieniono ustawienie trybu"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -177,6 +183,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Działa raz, dla jednej osoby, przez 24 godziny. Wkleja się je w Serwery, Dodaj udostępniony serwer. Jeśli wycieknie, poproś właściciela, żeby je anulował."
   },
+  "listName": {
+    "admins": "Admini i VIP-y",
+    "bans": "Bany",
+    "filter": "Słowa filtra przekleństw",
+    "welcome": "Strona powitalna",
+    "messages": "Wiadomości na czacie"
+  },
   "shareListFor": {
     "useTheSharedByThis": "Użyć listy „{{label}}” udostępnianej przez {{servers}}? Lista tego serwera zostanie zastąpiona.",
     "useTheSharedList": "Użyj wspólnej listy",
@@ -202,6 +215,7 @@
     "sharingWith": "Dzielenie listy „{{label}}” z {{name}}…",
     "keepsOwn": "{{name}} ma teraz własną listę „{{label}}”",
     "stopping": "Kończenie dzielenia listy „{{list}}”…",
+    "stoppingWith": "Kończenie dzielenia listy „{{label}}” z {{name}}…",
     "stopped": "Zakończono dzielenie listy „{{list}}”",
     "nowSharingWith": "Lista „{{list}}” dzielona teraz z: {{servers}}",
     "sharingBusy": "Dzielenie listy „{{list}}”…"
@@ -261,5 +275,6 @@
   "inHours_few": "za {{count}} godziny",
   "inHours_many": "za {{count}} godzin",
   "inHours_other": "za {{count}} godziny",
+  "untilNow": "teraz",
   "memberRole": "Rola: {{name}}"
 }

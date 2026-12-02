@@ -34,7 +34,7 @@
     "newServerAndPickA": "点“新建服务器”，选“Linux 服务器（VPS）”。",
     "addressThePublicIpUser": "地址：公网 IP。用户：<code>ubuntu</code> 或 <code2>root</code2>。",
     "sshKeyBrowseToThe": "SSH 密钥：浏览选择私钥，也就是不带 .pub 的那个文件。在 Mac 上，在选择窗口里按 Cmd+Shift+G，输入 <code>~/.ssh</code>。",
-    "checkTheServerItShows": "检查服务器。它会显示机器的指纹，以及是否和你电脑的 known_hosts 一致。如果是新机器，就和服务商网页控制台里运行 <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> 显示的结果对比。",
+    "checkTheServerItShows": "检查机器。它会显示机器的指纹，以及是否和你电脑的 known_hosts 一致。如果是新机器，就和服务商网页控制台里运行 <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> 显示的结果对比。",
     "pickANameTheGame": "填名称、选游戏，以及“初始配置”：“我的游戏”或“全新开始”。",
     "whoCanJoinListedOn": "谁能加入：“在 Steam 上列出”会让它出现在服务器浏览器里；“有地址的人”则不公开列出。两种情况下，加入密码都能挡住陌生人。",
     "makeTheServer": "点“创建服务器”。",

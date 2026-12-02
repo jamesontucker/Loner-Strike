@@ -19,6 +19,7 @@
     "stoppedTheServer": "Stopped the server",
     "restartedTheServer": "Restarted the server",
     "liftedTheBanOn": "Lifted the ban on {{player}}",
+    "liftedABan": "Lifted a ban",
     "kickedAPlayer": "Kicked a player",
     "unmutedAPlayer": "Unmuted a player",
     "installedADownloadFromGamebanana": "Installed a download from GameBanana",
@@ -39,12 +40,15 @@
     "nothing": "nothing",
     "bannedFor_one": "Banned {{who}} for {{count}} minute",
     "bannedFor_other": "Banned {{who}} for {{count}} minutes",
+    "bannedAPlayerFor_one": "Banned a player for {{count}} minute",
+    "bannedAPlayerFor_other": "Banned a player for {{count}} minutes",
     "bannedForGood": "Banned {{who}} for good",
-    "aPlayer": "a player",
+    "bannedAPlayerForGood": "Banned a player for good",
     "muted": "Muted {{who}}",
+    "mutedAPlayer": "Muted a player",
     "setFor": "Set {{cvar}} to {{value}} for {{mode}}",
-    "aSetting": "a setting",
-    "aMode": "a mode"
+    "setTo": "Set {{cvar}} to {{value}}",
+    "changedAModeSetting": "Changed a mode setting"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -175,14 +179,21 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "It works once, for one person, for 24 hours. They paste it in Servers, Add a shared server. If it gets out, ask the owner to cancel it."
   },
+  "listName": {
+    "admins": "Admins and VIPs",
+    "bans": "Bans",
+    "filter": "Swear filter words",
+    "welcome": "Welcome page",
+    "messages": "Chat messages"
+  },
   "shareListFor": {
-    "useTheSharedByThis": "Use the {{label}} shared by {{servers}}? This one's are replaced with theirs.",
+    "useTheSharedByThis": "Use the “{{label}}” list shared by {{servers}}? This server's is replaced with theirs.",
     "useTheSharedList": "Use the shared list",
-    "sAreReplacedWithThis": "{{server}}'s {{label}} are replaced with this one's. Go ahead?",
-    "shareThe": "Share the {{label}}",
+    "sAreReplacedWithThis": "{{server}}'s “{{label}}” is replaced with this server's. Go ahead?",
+    "shareThe": "Share “{{label}}”",
     "shareAcrossServers": "Share across servers",
-    "changesToTheHereAre": "Changes to the {{label}} here are copied to the servers you tick, and theirs come here. Mods, plugins and other settings stay separate.",
-    "tickTheServersToShare": "Tick the servers to share with.",
+    "changesToTheHereAre": "Changes to “{{label}}” here are copied to the servers you check, and theirs come here. Mods, plugins and other settings stay separate.",
+    "tickTheServersToShare": "Check the servers to share with.",
     "sharedBy": "Shared by {{servers}}."
   },
   "timeAgo": {
@@ -192,13 +203,14 @@
     "hours_other": "{{count}} hours ago"
   },
   "shareList": {
-    "nowShares": "{{name}} now shares the {{label}}",
-    "sharingWith": "Sharing the {{label}} with {{name}}…",
-    "keepsOwn": "{{name}} keeps its own {{label}} now",
-    "stopping": "Stopping sharing the {{list}}…",
-    "stopped": "Stopped sharing the {{list}}",
-    "nowSharingWith": "Now sharing the {{list}} with {{servers}}",
-    "sharingBusy": "Sharing the {{list}}…"
+    "nowShares": "{{name}} now shares “{{label}}”",
+    "sharingWith": "Sharing “{{label}}” with {{name}}…",
+    "keepsOwn": "{{name}} keeps its own “{{label}}” now",
+    "stopping": "Stopping sharing “{{list}}”…",
+    "stoppingWith": "Stopping sharing “{{label}}” with {{name}}…",
+    "stopped": "Stopped sharing “{{list}}”",
+    "nowSharingWith": "Now sharing “{{list}}” with {{servers}}",
+    "sharingBusy": "Sharing “{{list}}”…"
   },
   "ago": {
     "justNow": "just now",
@@ -251,5 +263,6 @@
   "inMinutes_other": "in {{count}} minutes",
   "inHours_one": "in {{count}} hour",
   "inHours_other": "in {{count}} hours",
+  "untilNow": "now",
   "memberRole": "{{name}}'s role"
 }

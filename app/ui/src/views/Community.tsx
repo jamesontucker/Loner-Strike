@@ -394,7 +394,7 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
           )}
           {rows.length > shown && (
             <div className="row center">
-              <button className="btn" onClick={() => setShown(shown + PAGE)}>{tr("moderation:statsTab.showMore")}{rows.length - shown} {tr("moderation:statsTab.left")}</button>
+              <button className="btn" onClick={() => setShown(shown + PAGE)}>{tr("moderation:statsTab.showMoreLeft", { count: rows.length - shown })}</button>
             </div>
           )}
           <p className="muted small-note">
@@ -801,7 +801,7 @@ function ModTab({ d, setD, reload, onDirty }: { d: Data; setD: SetData; reload: 
             {dirty && <button className="btn" onClick={() => setDraft(null)}>{tr("moderation:modTab.undoChanges")}</button>}
             {words.length > 0 && <button className="btn danger push" onClick={() => setDraft([])}>{tr("moderation:modTab.removeAll")}</button>}
           </div>
-          <p className="muted small-note">{ON_THIS_COMPUTER ? tr("moderation:modTab.click") : tr("moderation:modTab.tap")} {tr("moderation:modTab.aWordToTakeIt")}</p>
+          <p className="muted small-note">{tr(ON_THIS_COMPUTER ? "moderation:modTab.clickAWordToRemove" : "moderation:modTab.tapAWordToRemove")}</p>
           </>}
         </div>
       </section>

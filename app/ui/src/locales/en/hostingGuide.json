@@ -34,7 +34,7 @@
     "newServerAndPickA": "New server, and pick A Linux server (VPS).",
     "addressThePublicIpUser": "Address: the public IP. User: <code>ubuntu</code> or <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH key: Browse to the private key, the file without .pub. On a Mac, press Cmd+Shift+G in the picker and type <code>~/.ssh</code>.",
-    "checkTheServerItShows": "Check the server. It shows the machine's fingerprint and whether it matches your computer's known_hosts. For a new machine, compare it with what <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> shows in your provider's web console.",
+    "checkTheServerItShows": "Check the machine. It shows the machine's fingerprint and whether it matches your computer's known_hosts. For a new machine, compare it with what <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> shows in your provider's web console.",
     "pickANameTheGame": "Pick a name, the game, and Set it up like: My game or Start fresh.",
     "whoCanJoinListedOn": "Who can join: Listed on Steam shows it in the server browser; Anyone with the address keeps it unlisted. A join password keeps strangers out either way.",
     "makeTheServer": "Make the server.",

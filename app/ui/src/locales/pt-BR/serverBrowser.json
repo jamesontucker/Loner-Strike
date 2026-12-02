@@ -90,7 +90,9 @@
   "count_one": "{{count}} servidor",
   "count_other": "{{count}} servidores",
   "count_many": "{{count}} servidores",
-  "hidden": ", {{count}} ocultos pelos filtros",
+  "hidden_one": ", {{count}} oculto pelos filtros",
+  "hidden_many": ", {{count}} ocultos pelos filtros",
+  "hidden_other": ", {{count}} ocultos pelos filtros",
   "games": {
     "conditionZero": "Condition Zero"
   },

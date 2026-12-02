@@ -34,7 +34,7 @@
     "newServerAndPickA": "Yeni sunucu, sonra Linux sunucu (VPS)'yi seç.",
     "addressThePublicIpUser": "Adres: genel IP. Kullanıcı: <code>ubuntu</code> ya da <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH anahtarı: Gözat ile özel anahtarı, yani .pub olmayan dosyayı seç. Mac'te seçicide Cmd+Shift+G'ye bas ve <code>~/.ssh</code> yaz.",
-    "checkTheServerItShows": "Sunucuyu kontrol et. Makinenin parmak izini ve bilgisayarının known_hosts kaydıyla eşleşip eşleşmediğini gösterir. Yeni bir makinede, sağlayıcının web konsolunda <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> komutunun gösterdiğiyle karşılaştır.",
+    "checkTheServerItShows": "Makineyi kontrol et. Makinenin parmak izini ve bilgisayarının known_hosts kaydıyla eşleşip eşleşmediğini gösterir. Yeni bir makinede, sağlayıcının web konsolunda <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> komutunun gösterdiğiyle karşılaştır.",
     "pickANameTheGame": "Bir ad, oyun ve Şöyle kur için Kendi oyunum ya da Sıfırdan başla seç.",
     "whoCanJoinListedOn": "Kimler girebilir: Steam'de listelenir, sunucuyu sunucu listesinde gösterir; Adresi olan herkes onu listelenmemiş tutar. Her iki durumda da giriş şifresi yabancıları dışarıda tutar.",
     "makeTheServer": "Sunucuyu oluştur.",

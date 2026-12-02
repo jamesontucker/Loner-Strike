@@ -20,6 +20,7 @@
     "n30Days": "+30 дней",
     "saving": "Сохранение…",
     "adding30DaysFor": "Добавляем 30 дней для {{player}}…",
+    "added30DaysFor": "Добавлено 30 дней для {{player}}",
     "edit": "Изменить",
     "removing": "Удаление…",
     "nobodyYetAddYourselfAs": "Пока никого. Добавь себя как владельца, чтобы получить админские права на этом сервере.",
@@ -100,11 +101,22 @@
     "aTimedBanAlsoEnds": " Временный бан также заканчивается при перезапуске сервера.",
     "ban": "Забанить",
     "banned": "Забанен",
-    "banForTime": "Забанить {{player}}? Срок: {{time}}. Если он играет, его кикнет.",
     "banForMinutes_one": "Забанить {{player}} на {{count}} минуту? Если он играет, его кикнет.",
     "banForMinutes_few": "Забанить {{player}} на {{count}} минуты? Если он играет, его кикнет.",
     "banForMinutes_many": "Забанить {{player}} на {{count}} минут? Если он играет, его кикнет.",
     "banForMinutes_other": "Забанить {{player}} на {{count}} минуты? Если он играет, его кикнет.",
+    "banForHours_one": "Забанить {{player}} на {{count}} час? Если он играет, его кикнет.",
+    "banForHours_few": "Забанить {{player}} на {{count}} часа? Если он играет, его кикнет.",
+    "banForHours_many": "Забанить {{player}} на {{count}} часов? Если он играет, его кикнет.",
+    "banForHours_other": "Забанить {{player}} на {{count}} часа? Если он играет, его кикнет.",
+    "banForDays_one": "Забанить {{player}} на {{count}} день? Если он играет, его кикнет.",
+    "banForDays_few": "Забанить {{player}} на {{count}} дня? Если он играет, его кикнет.",
+    "banForDays_many": "Забанить {{player}} на {{count}} дней? Если он играет, его кикнет.",
+    "banForDays_other": "Забанить {{player}} на {{count}} дня? Если он играет, его кикнет.",
+    "banForWeeks_one": "Забанить {{player}} на {{count}} неделю? Если он играет, его кикнет.",
+    "banForWeeks_few": "Забанить {{player}} на {{count}} недели? Если он играет, его кикнет.",
+    "banForWeeks_many": "Забанить {{player}} на {{count}} недель? Если он играет, его кикнет.",
+    "banForWeeks_other": "Забанить {{player}} на {{count}} недели? Если он играет, его кикнет.",
     "banForGood": "Забанить {{player}} навсегда? Если он играет, его кикнет."
   },
   "banList": {
@@ -157,10 +169,14 @@
     "lastSeen_other": " · был {{ago}} · {{count}} захода"
   },
   "vip": {
-    "forDays": "{{name}} — VIP на {{days}} дн.",
+    "forDays_one": "{{name}} — VIP на {{count}} дн.",
+    "forDays_few": "{{name}} — VIP на {{count}} дн.",
+    "forDays_many": "{{name}} — VIP на {{count}} дн.",
+    "forDays_other": "{{name}} — VIP на {{count}} дн.",
     "now": "{{name}} теперь VIP",
     "nowAdmin": "{{name}} теперь админ",
-    "nowRole": "{{name}} теперь {{role}}"
+    "nowOwner": "{{name}} теперь владелец",
+    "nowModerator": "{{name}} теперь модератор"
   },
   "ago": {
     "justNow": "только что"
@@ -207,7 +223,23 @@
     "everything": "Всё"
   },
   "banTimes": {
-    "forGood": "Навсегда"
+    "forGood": "Навсегда",
+    "minutes_one": "{{count}} минута",
+    "minutes_few": "{{count}} минуты",
+    "minutes_many": "{{count}} минут",
+    "minutes_other": "{{count}} минуты",
+    "hours_one": "{{count}} час",
+    "hours_few": "{{count}} часа",
+    "hours_many": "{{count}} часов",
+    "hours_other": "{{count}} часа",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дня",
+    "days_many": "{{count}} дней",
+    "days_other": "{{count}} дня",
+    "weeks_one": "{{count}} неделя",
+    "weeks_few": "{{count}} недели",
+    "weeks_many": "{{count}} недель",
+    "weeks_other": "{{count}} недели"
   },
   "give": {
     "vipFor30Days": "VIP на 30 дней",
@@ -230,6 +262,7 @@
     "giveRole": "Выдать роль {{player}}"
   },
   "roleUntil": "{{role}} до {{date}}",
+  "expired": "срок истёк",
   "removingName": "Удаление {{name}}…",
   "nameForRole": "{{name}} — {{role}}",
   "unbanningName": "Разбан {{name}}…"

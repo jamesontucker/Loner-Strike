@@ -19,6 +19,7 @@
     "stoppedTheServer": "停止了服务器",
     "restartedTheServer": "重启了服务器",
     "liftedTheBanOn": "解除了 {{player}} 的封禁",
+    "liftedABan": "解除了一个封禁",
     "kickedAPlayer": "踢出了一名玩家",
     "unmutedAPlayer": "解除了一名玩家的禁言",
     "installedADownloadFromGamebanana": "安装了一个 GameBanana 下载",
@@ -38,12 +39,14 @@
     "sent": "发送了 {{cmd}}",
     "nothing": "无",
     "bannedFor_other": "封禁了 {{who}} {{count}} 分钟",
+    "bannedAPlayerFor_other": "封禁了一名玩家 {{count}} 分钟",
     "bannedForGood": "永久封禁了 {{who}}",
-    "aPlayer": "一名玩家",
+    "bannedAPlayerForGood": "永久封禁了一名玩家",
     "muted": "禁言了 {{who}}",
+    "mutedAPlayer": "禁言了一名玩家",
     "setFor": "把 {{mode}} 的 {{cvar}} 设为 {{value}}",
-    "aSetting": "一项设置",
-    "aMode": "某个模式"
+    "setTo": "把 {{cvar}} 设为 {{value}}",
+    "changedAModeSetting": "改了一项模式设置"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -174,6 +177,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "它只能用一次，只给一个人，24 小时内有效。对方在“服务器 › 添加共享服务器”里粘贴。如果泄露了，请服主作废它。"
   },
+  "listName": {
+    "admins": "管理员和 VIP",
+    "bans": "封禁",
+    "filter": "脏话过滤词",
+    "welcome": "欢迎页",
+    "messages": "聊天消息"
+  },
   "shareListFor": {
     "useTheSharedByThis": "使用 {{servers}} 共享的{{label}}？这台的会被替换成它们的。",
     "useTheSharedList": "使用共享列表",
@@ -193,6 +203,7 @@
     "sharingWith": "正在和 {{name}} 共享{{label}}…",
     "keepsOwn": "{{name}} 现在使用自己的{{label}}",
     "stopping": "正在停止共享{{list}}…",
+    "stoppingWith": "正在停止和 {{name}} 共享{{label}}…",
     "stopped": "已停止共享{{list}}",
     "nowSharingWith": "现在和 {{servers}} 共享{{list}}",
     "sharingBusy": "正在共享{{list}}…"
@@ -246,5 +257,6 @@
   },
   "inMinutes_other": "{{count}} 分钟后",
   "inHours_other": "{{count}} 小时后",
+  "untilNow": "现在",
   "memberRole": "{{name}} 的角色"
 }

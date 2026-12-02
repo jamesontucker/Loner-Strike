@@ -45,8 +45,8 @@
     "hs": "HS",
     "acc": "Treff.",
     "played": "Gespielt",
-    "showMore": "Mehr zeigen (",
-    "left": "übrig)",
+    "showMoreLeft_one": "Mehr zeigen ({{count}} übrig)",
+    "showMoreLeft_other": "Mehr zeigen ({{count}} übrig)",
     "updated": "Aktualisiert {{time}}. ",
     "ranksGoByPlayerName": " Ränge gehen nach Spielernamen, ein Namenswechsel startet also einen neuen Eintrag.",
     "countGamesAgainstBots": "Spiele gegen Bots zählen",
@@ -149,9 +149,8 @@
     "saving": "Speichern…",
     "undoChanges": "Änderungen verwerfen",
     "removeAll": "Alle entfernen",
-    "aWordToTakeIt": "ein Wort an, um es von der Liste zu nehmen. Änderungen gelten sofort nach dem Speichern, ohne Mapwechsel.",
-    "click": "Klick",
-    "tap": "Tipp",
+    "clickAWordToRemove": "Klick ein Wort an, um es von der Liste zu nehmen. Änderungen gelten sofort nach dem Speichern, ohne Mapwechsel.",
+    "tapAWordToRemove": "Tipp ein Wort an, um es von der Liste zu nehmen. Änderungen gelten sofort nach dem Speichern, ohne Mapwechsel.",
     "onList_one": "{{count}} Wort auf der Liste.",
     "onList_other": "{{count}} Wörter auf der Liste.",
     "nothing": "Nichts",
@@ -173,9 +172,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Steam-Konto mit Discord verknüpfen",
     "onAnyLonerStrikeServer": "Schreib auf einem beliebigen Loner-Strike-Server <b>/link</b> in den Spielchat. Du bekommst einen Code wie <code>ABCD-EFGH</code>, gültig für 10 Minuten.",
-    "inThe": "Gib auf dem ",
-    "serverTypeLinkCodeAbcd": "-Server in einem beliebigen Kanal <code>/link code:ABCD-EFGH</code> ein (nicht per DM an den Bot). Nur du siehst die Antwort.",
-    "lonerStrikeDiscord": "Loner-Strike-Discord",
+    "inTheDiscord": "Gib auf dem <link>Loner-Strike-Discord</link>-Server in einem beliebigen Kanal <code>/link code:ABCD-EFGH</code> ein (nicht per DM an den Bot). Nur du siehst die Antwort.",
     "thatTiesYourDiscordAccount": "Damit ist dein Discord-Konto fest mit deiner SteamID verknüpft, eins zu eins. Supporter-VIP und Bewerbungen als Moderator brauchen das. <code>/link</code> allein zeigt in Discord, womit du verknüpft bist; <code2>/unlink</code2> hebt es auf. Ein Server, der nicht beansprucht ist oder dessen Besitzer Loner-Strike geschlossen hat, kann keine Codes erstellen: Nimm dann einen offiziellen Server. Um einen offiziellen Server zu moderieren, verknüpf dich auf einem offiziellen Server."
   },
   "rolesCard": {
@@ -196,9 +193,7 @@
     "claimThisServer": "Diesen Server beanspruchen",
     "claiming": "Beansprucht…",
     "theServerHasToBe": "Der Server muss laufen und aus dem Internet erreichbar sein (nicht nur LAN).",
-    "oneMoreStepInThe": "<b>Noch ein Schritt:</b> Gib im ",
-    "typeTheLineBelowSo": " die Zeile unten ein, damit Bewerbungen dich per DM erreichen.",
-    "lonerStrikeDiscord": "Loner-Strike-Discord",
+    "oneMoreStep": "<b>Noch ein Schritt:</b> Gib im <link>Loner-Strike-Discord</link> die Zeile unten ein, damit Bewerbungen dich per DM erreichen.",
     "copy": "Kopieren",
     "worksOnceEnds": "Gilt einmal, läuft ab {{when}}.",
     "worksOnceFor10Minutes": "Gilt einmal, 10 Minuten lang.",
@@ -270,7 +265,8 @@
   "timeLeft": {
     "min": "noch {{minutes}} Min.",
     "hMin": "noch {{hours}} h {{minutes}} Min.",
-    "days": "noch {{count}} Tage"
+    "days_one": "noch {{count}} Tag",
+    "days_other": "noch {{count}} Tage"
   },
   "left": {
     "untilRemoved": "bis zur Aufhebung"

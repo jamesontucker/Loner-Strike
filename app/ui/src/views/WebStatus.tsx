@@ -203,7 +203,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
             <>
               <dl className="hltv-facts">
                 <Fact label={tr("webStatus:webStatus.game")}>
-                  {st.live?.online ? tr(st.live.bots ? "webStatus:webStatus.playingOnBots" : "webStatus:webStatus.playingOn", { name: st.live.name, players: st.live.players, max_players: st.live.max_players, map: st.live.map, bots: st.live.bots }) : tr("webStatus:webStatus.thePageWorksTheGame")}
+                  {st.live?.online ? tr(st.live.bots ? "webStatus:webStatus.playingOnBots" : "webStatus:webStatus.playingOn", { name: st.live.name, players: st.live.players, max_players: st.live.max_players, map: st.live.map, count: st.live.bots }) : tr("webStatus:webStatus.thePageWorksTheGame")}
                 </Fact>
               </dl>
               <Health id={server.id} />
@@ -277,7 +277,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
           ) : usesExisting ? (
             <div className="hltv-addresses">
               <p className="muted">{tr("webStatus:webStatus.usingTheCloudflareTunnelAlready")}</p>
-              <p className="muted small-note">{tr("webStatus:webStatus.inCloudflareTheTunnelsPublic", { domain })} <code>{service}</code>.</p>
+              <p className="muted small-note"><Trans t={tr} k="webStatus:webStatus.inCloudflareTheTunnelsPublic" vars={{ domain, service }} components={{ code: <code /> }} /></p>
               {st.port !== USUAL_PORT && <PortNote port={st.port} />}
               <ControlRoute domain={domain} port={st.port + CONTROL_OFFSET} />
             </div>
@@ -288,7 +288,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
               )}
               <ol className="muted small-note">
                 <li>{tr("webStatus:webStatus.inCloudflareOpenZeroTrust")}</li>
-                <li>{tr("webStatus:webStatus.addAPublicHostnameWith", { domain })} <code>{service}</code>.</li>
+                <li><Trans t={tr} k="webStatus:webStatus.addAPublicHostnameWith" vars={{ domain, service }} components={{ code: <code /> }} /></li>
                 <li>{tr("webStatus:webStatus.onTheInstallConnectorPage")}</li>
               </ol>
               {st.port !== USUAL_PORT && <PortNote port={st.port} />}
@@ -381,7 +381,7 @@ function SecretInput({ id, value, onChange, placeholder, label, disabled, saved 
 }
 
 function PortNote({ port }: { port: number }) {
-  return <p className="muted small-note">{tr("webStatus:portNote.portIsAlreadyUsedOn", { usualPort: USUAL_PORT, port })} <code>http://localhost:{port}</code> {tr("webStatus:portNote.inCloudflare")}</p>;
+  return <p className="muted small-note"><Trans t={tr} k="webStatus:portNote.portInUse" vars={{ usualPort: USUAL_PORT, port }} components={{ code: <code /> }} /></p>;
 }
 
 /** Adds https://*.<project>.pages.dev, for a site on Cloudflare Pages and its previews. */

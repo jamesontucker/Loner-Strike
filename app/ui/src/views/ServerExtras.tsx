@@ -543,7 +543,7 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
               <button key={k} className="chip" title={tr("serverExtras:messages.fillsIn", { field: label })} onClick={() => insert(k)}>{k}</button>
             ))}
           </div>
-          <small>{ON_THIS_COMPUTER ? tr("serverExtras:messages.click") : tr("serverExtras:messages.tap")} {tr("serverExtras:messages.oneToAddItTo")}</small>
+          <small>{tr(ON_THIS_COMPUTER ? "serverExtras:messages.clickOneToAdd" : "serverExtras:messages.tapOneToAdd")}</small>
         </div>
         {shown.length > 0 && (
           <div className="field">
@@ -895,7 +895,7 @@ function FastDownloads({ d, saveSettings }: { d: Data; saveSettings: SaveSetting
         {ON_THIS_COMPUTER && open && !isSharedId(open) && <FastdlMirror id={open} current={d.settings.fastdl} save={(u, done) => saveSettings({ fastdl: u }, done)} />}
         {bySt ? (
           <p className="muted small-note">
-            {tr("serverExtras:fastDownloads.thisAddressWasSetBy")} {remote ? <TabLink tab="webstatus">{tr("serverExtras:fastDownloads.websiteDownloadsDiscord")}</TabLink> : tr("serverExtras:fastDownloads.websiteDownloadsDiscord")} {tr("serverExtras:fastDownloads.tabWhichServesTheFiles")}
+            <Trans t={tr} k="serverExtras:fastDownloads.setByFastDownloads" components={remote ? { tab: <TabLink tab="webstatus">{""}</TabLink> } : {}} />
           </p>
         ) : remote ? (
           <div className="stack-tight">

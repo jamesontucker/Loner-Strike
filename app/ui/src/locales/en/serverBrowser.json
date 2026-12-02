@@ -88,7 +88,8 @@
   },
   "count_one": "{{count}} server",
   "count_other": "{{count}} servers",
-  "hidden": ", {{count}} hidden by filters",
+  "hidden_one": ", {{count}} hidden by filters",
+  "hidden_other": ", {{count}} hidden by filters",
   "games": {
     "conditionZero": "Condition Zero"
   },

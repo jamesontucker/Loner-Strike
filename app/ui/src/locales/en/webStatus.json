@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "The server answers on its own, with a free HTTPS certificate. Opens TCP ports 80 and 443.",
     "theAppOpensTcp80": "The app opens TCP 80 and 443 on the machine. If your provider has its own firewall (Hetzner's Cloud Firewall, for example), allow TCP 80 and 443 there too. Caddy gets the certificate by itself once the name points at the server.",
     "usingTheCloudflareTunnelAlready": "Using the Cloudflare Tunnel already on this machine.",
-    "inCloudflareTheTunnelsPublic": "In Cloudflare, the tunnel's public hostname {{domain}} should point at",
+    "inCloudflareTheTunnelsPublic": "In Cloudflare, the tunnel's public hostname {{domain}} should point at <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "There's a Cloudflare Tunnel on this machine, but it isn't running. Start it again over SSH with sudo systemctl start cloudflared, or paste a token below to make a new one.",
     "inCloudflareOpenZeroTrust": "In Cloudflare, open Zero Trust, then Networks, then Tunnels, and create a tunnel of type Cloudflared.",
-    "addAPublicHostnameWith": "Add a public hostname: {{domain}}, with the service",
+    "addAPublicHostnameWith": "Add a public hostname: {{domain}}, with the service <code>{{service}}</code>.",
     "onTheInstallConnectorPage": "On the Install connector page, copy the token (the long text after cloudflared service install) and paste it here.",
     "tunnelToken": "Tunnel token",
     "keptOnThisComputerAnd": "Kept on this computer and on the server, readable only by their administrators. It isn't shown again after it's saved.",
@@ -74,7 +74,8 @@
     "unsavedChanges": "Unsaved changes",
     "settingUpInstalls": "Setting up can take a minute or two the first time, while it installs {{name}}.",
     "playingOn": "{{name}}, {{players}} of {{max_players}} playing on {{map}}",
-    "playingOnBots": "{{name}}, {{players}} of {{max_players}} playing on {{map}} ({{bots}} bots)",
+    "playingOnBots_one": "{{name}}, {{players}} of {{max_players}} playing on {{map}} ({{count}} bot)",
+    "playingOnBots_other": "{{name}}, {{players}} of {{max_players}} playing on {{map}} ({{count}} bots)",
     "yourAddress": "your address",
     "running": "Running",
     "off": "Off",
@@ -96,8 +97,7 @@
     "show": "Show"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "Port {{usualPort}} is already used on this machine, so this server uses port {{port}}. Use",
-    "inCloudflare": "in Cloudflare."
+    "portInUse": "Port {{usualPort}} is already used on this machine, so this server uses port {{port}}. Use <code>http://localhost:{{port}}</code> in Cloudflare."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Add Cloudflare Pages previews",

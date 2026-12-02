@@ -45,8 +45,9 @@
     "hs": "HS",
     "acc": "Prec.",
     "played": "Jugado",
-    "showMore": "Mostrar más (quedan",
-    "left": ")",
+    "showMoreLeft_one": "Mostrar más (queda {{count}})",
+    "showMoreLeft_many": "Mostrar más (quedan {{count}})",
+    "showMoreLeft_other": "Mostrar más (quedan {{count}})",
     "updated": "Actualizado a las {{time}}. ",
     "ranksGoByPlayerName": " Los rangos van por nombre de jugador, así que un cambio de nombre empieza una entrada nueva.",
     "countGamesAgainstBots": "Contar las partidas contra bots",
@@ -152,9 +153,8 @@
     "saving": "Guardando…",
     "undoChanges": "Deshacer cambios",
     "removeAll": "Quitar todas",
-    "aWordToTakeIt": "una palabra para sacarla de la lista. Los cambios cuentan apenas guardas, sin cambiar de mapa.",
-    "click": "Haz clic en",
-    "tap": "Toca",
+    "clickAWordToRemove": "Haz clic en una palabra para sacarla de la lista. Los cambios cuentan apenas guardas, sin cambiar de mapa.",
+    "tapAWordToRemove": "Toca una palabra para sacarla de la lista. Los cambios cuentan apenas guardas, sin cambiar de mapa.",
     "onList_one": "{{count}} palabra en la lista.",
     "onList_other": "{{count}} palabras en la lista.",
     "onList_many": "{{count}} palabras en la lista.",
@@ -177,9 +177,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Vincula tu cuenta de Steam con Discord",
     "onAnyLonerStrikeServer": "En cualquier servidor de Loner-Strike, di <b>/link</b> en el chat del juego. Recibes un código como <code>ABCD-EFGH</code>, válido por 10 minutos.",
-    "inThe": "En el ",
-    "serverTypeLinkCodeAbcd": ", escribe <code>/link code:ABCD-EFGH</code> en cualquier canal (no en un MD al bot). Solo tú ves la respuesta.",
-    "lonerStrikeDiscord": "Discord de Loner-Strike",
+    "inTheDiscord": "En el <link>Discord de Loner-Strike</link>, escribe <code>/link code:ABCD-EFGH</code> en cualquier canal (no en un MD al bot). Solo tú ves la respuesta.",
     "thatTiesYourDiscordAccount": "Eso une tu cuenta de Discord a tu SteamID, uno a uno. Lo necesitan el VIP de colaborador y postularse para moderar un servidor. <code>/link</code> solo, en Discord, dice con qué estás vinculado; <code2>/unlink</code2> lo deshace. Un servidor que no está reclamado, o cuyo dueño tiene Loner-Strike cerrado, no puede dar códigos: en ese caso usa un servidor oficial. Para moderar un servidor oficial, vincúlate en un servidor oficial."
   },
   "rolesCard": {
@@ -200,9 +198,7 @@
     "claimThisServer": "Reclamar este servidor",
     "claiming": "Reclamando…",
     "theServerHasToBe": "El servidor tiene que estar corriendo y ser accesible desde internet (no solo LAN).",
-    "oneMoreStepInThe": "<b>Un paso más:</b> en el ",
-    "typeTheLineBelowSo": ", escribe la línea de abajo para que las postulaciones te lleguen por MD.",
-    "lonerStrikeDiscord": "Discord de Loner-Strike",
+    "oneMoreStep": "<b>Un paso más:</b> en el <link>Discord de Loner-Strike</link>, escribe la línea de abajo para que las postulaciones te lleguen por MD.",
     "copy": "Copiar",
     "worksOnceEnds": "Funciona una vez, vence {{when}}.",
     "worksOnceFor10Minutes": "Funciona una vez, durante 10 minutos.",
@@ -274,7 +270,9 @@
   "timeLeft": {
     "min": "quedan {{minutes}} min",
     "hMin": "quedan {{hours}} h {{minutes}} min",
-    "days": "quedan {{count}} días"
+    "days_one": "queda {{count}} día",
+    "days_many": "quedan {{count}} días",
+    "days_other": "quedan {{count}} días"
   },
   "left": {
     "untilRemoved": "hasta que se quite"

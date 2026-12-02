@@ -49,7 +49,6 @@ const VISIBILITY = () => ([
 const STATE = () => ({ running: tr("servers:state.running"), stopped: tr("servers:state.stopped"), crashed: tr("servers:state.stoppedCrashed"), "setting-up": tr("servers:state.settingUp"), failed: tr("servers:state.setupDidntFinish"), checking: tr("servers:state.checking") });
 
 /** "this computer" in the app window; on the phone, which computer that is. */
-const HERE = () => (ON_THIS_COMPUTER ? tr("servers:here.thisComputer") : tr("servers:here.theComputerRunningLonerStrike"));
 /** A failed setup on the phone: what's done at the computer. */
 const FAILED_ON_COMPUTER = () => (tr("servers:failedOnComputer.tryingAgainRebuildingAndDeleting"));
 
@@ -93,7 +92,11 @@ const useRestartNeeded = create<{ at: Record<string, number>; mark: (id: string,
   }),
 }));
 
-const ACTION_LABEL = (): Record<string, string> => ({ start: tr("servers:actionLabel.starting"), stop: tr("servers:actionLabel.stopping"), restart: tr("servers:actionLabel.restarting"), join: tr("servers:actionLabel.joining"), retry: tr("servers:actionLabel.settingUp"), rebuild: tr("servers:actionLabel.rebuilding"), delete: tr("servers:actionLabel.deleting"), update: tr("servers:actionLabel.updating") });
+const ACTION_LABEL: Record<string, string> = { start: "starting", stop: "stopping", restart: "restarting", join: "joining", retry: "settingUp", rebuild: "rebuilding", delete: "deleting", update: "updating" };
+/** What prints the machine's host key fingerprints (run on the machine). */
+const FINGERPRINT_COMMAND = "for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf $f; done";
+/** The busy label for an action on a server: "Starting Friday night frags…". */
+const actionLabel = (action: string, name: string) => tr(`servers:actionLabel.${ACTION_LABEL[action] ?? "working"}`, { name });
 
 /** An unlisted server can't be joined from a game that's already open (it doesn't answer
  *  the game's lookups), so the game is closed and started again with the address. */
@@ -247,9 +250,9 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     if (action === "retry") toast(tr("servers:servers.tryingAgainItCarriesOn"));
     if (action === "rebuild") toast(tr("servers:servers.rebuildingOnItTakes5", { host: s.host }));
     if (action === "join") toast(tr("servers:servers.joining", { name: s.name }));
-    if (action === "delete") toast(r.note || `${s.name} ${s.imported ? "removed" : "deleted"}`, !!r.note);
+    if (action === "delete") toast(r.note ? serverText(r, "note") : tr(s.imported ? "servers:servers.serverRemoved" : "servers:servers.serverDeleted", { name: s.name }), !!r.note);
     onChanged();
-  }, `${ACTION_LABEL()[action] ?? tr("servers:servers.workingOn")} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
   // Loner-Strike's updates for a server: now, or (people playing) after asking
   const updateNow = useApplyUpdates(onChanged);
@@ -310,7 +313,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
             </div>
             {s.error && <p className="err-text">{s.error}</p>}
             <UpdateNote s={s} busy={busy(`${s.id}:apply-updates`)} onUpdate={() => updateNow(s)} />
-            {s.restart_needs_app && <p className="muted small-note">{tr("servers:servers.theDailyRestartOnlyHappens", { thisComputer: HERE() })}</p>}
+            {s.restart_needs_app && <p className="muted small-note">{tr(ON_THIS_COMPUTER ? "servers:servers.theDailyRestartOnlyHappens" : "servers:servers.theDailyRestartOnlyHappensRemote")}</p>}
             {s.unreachable && s.state !== "setting-up" && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? openGuide : undefined} />}
             {s.state === "setting-up" ? (
               <JobProgress server={s.id} long={!!s.host} onEnd={(ok) => { toast(ok ? tr("servers:servers.isReady", { name: s.name }) : tr("servers:servers.settingUpStoppedItSays", { name: s.name }), !ok); onChanged(); }} />
@@ -512,7 +515,7 @@ function SharedCard({ s, onOpen, onChanged }: { s: ServerInfo; onOpen: (id: stri
     if (r.error) return toast(serverText({ ...r }), true);
     toast(action === "start" ? tr("servers:sharedCard.starting", { name: s.name }) : action === "stop" ? tr("servers:sharedCard.stopped", { name: s.name }) : tr("servers:sharedCard.restarting", { name: s.name }));
     onChanged();
-  }, `${ACTION_LABEL()[action] ?? tr("servers:sharedCard.workingOn")} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
   const joinRestart = useJoinRestart();
   const join = () => run(`${s.id}:join`, async () => {
@@ -671,7 +674,7 @@ export function ServerPage(props: {
     if (action === "delete") return onBack(), onChanged();
     onChanged();
     setTimeout(refresh, 1500);
-  }, `${ACTION_LABEL()[action] ?? tr("servers:serverPage.workingOn")} ${s.name}…`);
+  }, actionLabel(action, s.name));
   };
 
   const modePick = startModes && (
@@ -1095,7 +1098,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
           <Switch on={botsShown} disabled={ro} label={tr("servers:serverDetails.botsPlayOnAnEmpty")} onChange={setBotsEmpty} />
         </div>
         {!sharedRole && <div className="setting">
-          <span className="name">{tr("servers:serverDetails.tellMeWhenSomeoneJoins")}<span className="note">{tr("servers:serverDetails.aNotificationOnWhenA", { thisComputer: HERE() })}</span></span>
+          <span className="name">{tr("servers:serverDetails.tellMeWhenSomeoneJoins")}<span className="note">{tr(ON_THIS_COMPUTER ? "servers:serverDetails.aNotificationOnWhenA" : "servers:serverDetails.aNotificationOnWhenARemote")}</span></span>
           <Switch on={joins} disabled={ro} label={tr("servers:serverDetails.tellMeWhenSomeoneJoins2")} onChange={setJoins} />
         </div>}
         {!sharedRole && !server.host && <div className="setting">
@@ -1118,7 +1121,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
               </label>
               {!server.host && (
                 <label className="field">
-                  <span>{tr("servers:serverDetails.listenAddress")}<Info text={tr("servers:serverDetails.leaveEmptyToAnswerOn", { thisComputer: HERE() })} /></span>
+                  <span>{tr("servers:serverDetails.listenAddress")}<Info text={tr(ON_THIS_COMPUTER ? "servers:serverDetails.leaveEmptyToAnswerOn" : "servers:serverDetails.leaveEmptyToAnswerOnRemote")} /></span>
                   <input className="search" disabled={ro} placeholder={tr("servers:serverDetails.allAddresses")} value={listenIp} onChange={(e) => setListenIp(e.target.value.trim())} spellCheck={false} />
                 </label>
               )}
@@ -1679,7 +1682,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const [user, setUser] = useState("");
   const [key, setKey] = useState("");
   // the machine as first seen: its fingerprint to confirm before anything is set up
-  const [probe, setProbe] = useState<{ fingerprint: string; known: boolean; arch: string; x86: boolean; used: { port: number; by: string }[] } | null>(null);
+  const [probe, setProbe] = useState<{ fingerprint: string; known: boolean; arch: string; x86: boolean; used: { port: number; by: string; hltv?: boolean }[] } | null>(null);
   // its game port on that machine: the first free one, or one the player picks
   const [port, setPort] = useState("");
   // machines the app's servers are on already: picked instead of typing it all again
@@ -1730,7 +1733,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const check = () => run("new-server:check", async () => {
     setProbe(null);
     setCheckErr("");
-    type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string }[] };
+    type Probe = { error?: string; fingerprint?: string; known?: boolean; arch?: string; x86?: boolean; port?: number | null; used?: { port: number; by: string; hltv?: boolean }[] };
     const r = await postJson<Probe>("/api/servers/remote/probe", { name, game, host, user, key }).catch((): Probe => ({ error: tr("servers:post.couldntReachTheApp") }));
     if (r.error || !r.fingerprint) return setCheckErr(r.error || tr("servers:newServer.couldntCheckTheServer"));
     setProbe({ fingerprint: r.fingerprint, known: !!r.known, arch: r.arch ?? "", x86: !!r.x86, used: r.used ?? [] });
@@ -1828,7 +1831,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
                   ) : probe.known ? (
                     <p className="muted small-note">{tr("servers:newServer.matchesWhatThisComputersSsh", { host })}</p>
                   ) : (
-                    <p className="muted small-note">{tr("servers:newServer.firstTimeThisComputerSees", { host })} <code>{tr("servers:newServer.forFInEtcSsh")}</code> {tr("servers:newServer.yourProvidersWebConsoleCan")}</p>
+                    <p className="muted small-note"><Trans t={tr} k="servers:newServer.firstTimeFingerprint" vars={{ host, command: FINGERPRINT_COMMAND }} components={{ code: <code /> }} /></p>
                   )}
                 </div>
               )}
@@ -1839,7 +1842,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
                 <input className="search narrow" inputMode="numeric" value={port} onChange={(e) => setPort(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-label={tr("servers:newServer.port")} />
                 <small>
                   {probe.used.length
-                    ? tr("servers:newServer.usedOnThisMachine", { ports: probe.used.map((u) => tr("servers:newServer.portUsedBy", { port: u.port, program: u.by })).join(", ") })
+                    ? tr("servers:newServer.usedOnThisMachine", { ports: probe.used.map((u) => tr(u.hltv ? "servers:newServer.portUsedByHltv" : "servers:newServer.portUsedBy", { port: u.port, server: u.by })).join(", ") })
                     : tr("servers:newServer.nothingElseOfYoursRuns")}
                   {portBad && port ? tr("servers:newServer.pickAFreePortFrom") : ""}
                 </small>

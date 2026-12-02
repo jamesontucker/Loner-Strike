@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "Serwer odpowiada sam, z darmowym certyfikatem HTTPS. Otwiera porty TCP 80 i 443.",
     "theAppOpensTcp80": "Aplikacja otwiera na maszynie TCP 80 i 443. Jeśli twój dostawca ma własną zaporę (np. Cloud Firewall w Hetznerze), zezwól tam też na TCP 80 i 443. Caddy sam zdobędzie certyfikat, gdy nazwa będzie wskazywać na serwer.",
     "usingTheCloudflareTunnelAlready": "Używa Cloudflare Tunnel, który już jest na tej maszynie.",
-    "inCloudflareTheTunnelsPublic": "W Cloudflare public hostname tunelu {{domain}} powinien wskazywać na",
+    "inCloudflareTheTunnelsPublic": "W Cloudflare public hostname tunelu {{domain}} powinien wskazywać na <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "Na tej maszynie jest Cloudflare Tunnel, ale nie działa. Uruchom go ponownie przez SSH poleceniem sudo systemctl start cloudflared albo wklej niżej token, żeby zrobić nowy.",
     "inCloudflareOpenZeroTrust": "W Cloudflare otwórz Zero Trust, potem Networks, potem Tunnels i utwórz tunel typu Cloudflared.",
-    "addAPublicHostnameWith": "Dodaj public hostname: {{domain}}, z usługą",
+    "addAPublicHostnameWith": "Dodaj public hostname: {{domain}}, z usługą <code>{{service}}</code>.",
     "onTheInstallConnectorPage": "Na stronie Install connector skopiuj token (długi tekst po cloudflared service install) i wklej go tutaj.",
     "tunnelToken": "Token tunelu",
     "keptOnThisComputerAnd": "Trzymany na tym komputerze i na serwerze, czytelny tylko dla ich administratorów. Po zapisaniu nie jest już pokazywany.",
@@ -74,7 +74,10 @@
     "unsavedChanges": "Niezapisane zmiany",
     "settingUpInstalls": "Za pierwszym razem konfiguracja może potrwać minutę lub dwie, bo instaluje się {{name}}.",
     "playingOn": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}}",
-    "playingOnBots": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{bots}})",
+    "playingOnBots_one": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{count}})",
+    "playingOnBots_few": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{count}})",
+    "playingOnBots_many": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{count}})",
+    "playingOnBots_other": "{{name}}, gracze: {{players}}/{{max_players}}, mapa {{map}} (boty: {{count}})",
     "yourAddress": "twój adres",
     "running": "Działa",
     "off": "Wyłączona",
@@ -96,8 +99,7 @@
     "show": "Pokaż"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "Port {{usualPort}} jest już zajęty na tej maszynie, więc ten serwer używa portu {{port}}. Wpisz",
-    "inCloudflare": "w Cloudflare."
+    "portInUse": "Port {{usualPort}} jest już zajęty na tej maszynie, więc ten serwer używa portu {{port}}. Wpisz <code>http://localhost:{{port}}</code> w Cloudflare."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Dodaj podglądy Cloudflare Pages",

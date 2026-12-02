@@ -20,6 +20,7 @@
     "n30Days": "+30 днів",
     "saving": "Збереження…",
     "adding30DaysFor": "Додавання 30 днів для {{player}}…",
+    "added30DaysFor": "Додано 30 днів для {{player}}",
     "edit": "Змінити",
     "removing": "Вилучення…",
     "nobodyYetAddYourselfAs": "Поки нікого. Додай себе як власника, щоб отримати адмінські права на цьому сервері.",
@@ -100,11 +101,22 @@
     "aTimedBanAlsoEnds": " Тимчасовий бан також закінчується, якщо сервер перезапуститься.",
     "ban": "Забанити",
     "banned": "Забанено",
-    "banForTime": "Забанити {{player}} на {{time}}? Якщо гравець зараз грає, його кікне.",
     "banForMinutes_one": "Забанити {{player}} на {{count}} хвилину? Якщо гравець зараз грає, його кікне.",
     "banForMinutes_few": "Забанити {{player}} на {{count}} хвилини? Якщо гравець зараз грає, його кікне.",
     "banForMinutes_many": "Забанити {{player}} на {{count}} хвилин? Якщо гравець зараз грає, його кікне.",
     "banForMinutes_other": "Забанити {{player}} на {{count}} хвилини? Якщо гравець зараз грає, його кікне.",
+    "banForHours_one": "Забанити {{player}} на {{count}} годину? Якщо гравець зараз грає, його кікне.",
+    "banForHours_few": "Забанити {{player}} на {{count}} години? Якщо гравець зараз грає, його кікне.",
+    "banForHours_many": "Забанити {{player}} на {{count}} годин? Якщо гравець зараз грає, його кікне.",
+    "banForHours_other": "Забанити {{player}} на {{count}} години? Якщо гравець зараз грає, його кікне.",
+    "banForDays_one": "Забанити {{player}} на {{count}} день? Якщо гравець зараз грає, його кікне.",
+    "banForDays_few": "Забанити {{player}} на {{count}} дні? Якщо гравець зараз грає, його кікне.",
+    "banForDays_many": "Забанити {{player}} на {{count}} днів? Якщо гравець зараз грає, його кікне.",
+    "banForDays_other": "Забанити {{player}} на {{count}} дня? Якщо гравець зараз грає, його кікне.",
+    "banForWeeks_one": "Забанити {{player}} на {{count}} тиждень? Якщо гравець зараз грає, його кікне.",
+    "banForWeeks_few": "Забанити {{player}} на {{count}} тижні? Якщо гравець зараз грає, його кікне.",
+    "banForWeeks_many": "Забанити {{player}} на {{count}} тижнів? Якщо гравець зараз грає, його кікне.",
+    "banForWeeks_other": "Забанити {{player}} на {{count}} тижня? Якщо гравець зараз грає, його кікне.",
     "banForGood": "Забанити {{player}} назавжди? Якщо гравець зараз грає, його кікне."
   },
   "banList": {
@@ -157,10 +169,14 @@
     "lastSeen_other": " · востаннє {{ago}} · {{count}} візиту"
   },
   "vip": {
-    "forDays": "{{name}} — VIP на {{days}} дн.",
+    "forDays_one": "{{name}} — VIP на {{count}} дн.",
+    "forDays_few": "{{name}} — VIP на {{count}} дн.",
+    "forDays_many": "{{name}} — VIP на {{count}} дн.",
+    "forDays_other": "{{name}} — VIP на {{count}} дн.",
     "now": "{{name}} тепер VIP",
     "nowAdmin": "{{name}} тепер адмін",
-    "nowRole": "{{name}} тепер {{role}}"
+    "nowOwner": "{{name}} тепер власник",
+    "nowModerator": "{{name}} тепер модератор"
   },
   "ago": {
     "justNow": "щойно"
@@ -207,7 +223,23 @@
     "everything": "Усе"
   },
   "banTimes": {
-    "forGood": "Назавжди"
+    "forGood": "Назавжди",
+    "minutes_one": "{{count}} хвилина",
+    "minutes_few": "{{count}} хвилини",
+    "minutes_many": "{{count}} хвилин",
+    "minutes_other": "{{count}} хвилини",
+    "hours_one": "{{count}} година",
+    "hours_few": "{{count}} години",
+    "hours_many": "{{count}} годин",
+    "hours_other": "{{count}} години",
+    "days_one": "{{count}} день",
+    "days_few": "{{count}} дні",
+    "days_many": "{{count}} днів",
+    "days_other": "{{count}} дня",
+    "weeks_one": "{{count}} тиждень",
+    "weeks_few": "{{count}} тижні",
+    "weeks_many": "{{count}} тижнів",
+    "weeks_other": "{{count}} тижня"
   },
   "give": {
     "vipFor30Days": "VIP на 30 днів",
@@ -230,6 +262,7 @@
     "giveRole": "Дати роль {{player}}"
   },
   "roleUntil": "{{role}} до {{date}}",
+  "expired": "термін минув",
   "removingName": "Вилучення {{name}}…",
   "nameForRole": "{{name}}: {{role}}",
   "unbanningName": "Розбан {{name}}…"

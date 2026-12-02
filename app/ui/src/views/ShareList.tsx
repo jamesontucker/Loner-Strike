@@ -4,9 +4,9 @@ import { Info, Switch, useConfirm, useToast } from "../ui";
 import { tr, serverText } from "../i18n";
 
 export type ListId = "admins" | "bans" | "filter" | "welcome" | "messages";
-type Data = { lists: Record<ListId, string[]>; names: Record<ListId, string>; targets: { id: string; name: string }[] };
+type Data = { lists: Record<ListId, string[]>; targets: { id: string; name: string }[] };
 
-/** "Share across servers" for one list: a change saved on any of the ticked servers
+/** "Share across servers" for one list: a change saved on any of the checked servers
  *  (or your game) is copied to the others. */
 export function ShareList(props: { list: ListId; onShared?: () => void }) {
   // a server a friend shared with you: its lists are its owner's to share
@@ -30,7 +30,8 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
   }, []);
   if (!data || data.targets.length < 2) return null;
 
-  const label = data.names[list].toLowerCase();
+  // the list's name as the page calls it (sharing:listName.*), quoted in the sentences
+  const label = tr(`sharing:listName.${list}`);
   const members = data.lists[list] ?? [];
   const on = members.includes(me) && members.length >= 2;
   const others = data.targets.filter((t) => t.id !== me);
@@ -79,7 +80,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
       if (await set(next, me, tr("sharing:shareList.nowShares", { name: nameOf(id), label }), tr("sharing:shareList.sharingWith", { name: nameOf(id), label }))) setPicking(false);
       return;
     }
-    set(members.filter((m) => m !== id), me, tr("sharing:shareList.keepsOwn", { name: nameOf(id), label }), tr("sharing:shareList.stopping", { name: nameOf(id) }));
+    set(members.filter((m) => m !== id), me, tr("sharing:shareList.keepsOwn", { name: nameOf(id), label }), tr("sharing:shareList.stoppingWith", { name: nameOf(id), label }));
   };
 
   const working = busy(key);

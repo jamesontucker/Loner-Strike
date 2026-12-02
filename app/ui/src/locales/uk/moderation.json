@@ -45,8 +45,10 @@
     "hs": "HS",
     "acc": "Точн.",
     "played": "Зіграно",
-    "showMore": "Показати ще (",
-    "left": "залишилось)",
+    "showMoreLeft_one": "Показати ще (залишилось {{count}})",
+    "showMoreLeft_few": "Показати ще (залишилось {{count}})",
+    "showMoreLeft_many": "Показати ще (залишилось {{count}})",
+    "showMoreLeft_other": "Показати ще (залишилось {{count}})",
     "updated": "Оновлено о {{time}}. ",
     "ranksGoByPlayerName": " Ранги ведуться за іменем гравця, тож зміна імені створює новий запис.",
     "countGamesAgainstBots": "Враховувати ігри проти ботів",
@@ -155,9 +157,8 @@
     "saving": "Збереження…",
     "undoChanges": "Скасувати зміни",
     "removeAll": "Вилучити все",
-    "aWordToTakeIt": "слово, щоб прибрати його зі списку. Зміни діють одразу після збереження, без зміни мапи.",
-    "click": "Клацни",
-    "tap": "Торкнися",
+    "clickAWordToRemove": "Клацни слово, щоб прибрати його зі списку. Зміни діють одразу після збереження, без зміни мапи.",
+    "tapAWordToRemove": "Торкнися слова, щоб прибрати його зі списку. Зміни діють одразу після збереження, без зміни мапи.",
     "onList_one": "{{count}} слово в списку.",
     "onList_few": "{{count}} слова в списку.",
     "onList_many": "{{count}} слів у списку.",
@@ -181,9 +182,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Прив'яжи свій обліковий запис Steam до Discord",
     "onAnyLonerStrikeServer": "На будь-якому сервері Loner-Strike напиши <b>/link</b> в ігровому чаті. Ти отримаєш код на кшталт <code>ABCD-EFGH</code>, дійсний 10 хвилин.",
-    "inThe": "На сервері ",
-    "serverTypeLinkCodeAbcd": " введи <code>/link code:ABCD-EFGH</code> у будь-якому каналі (не в особистих повідомленнях боту). Відповідь бачиш лише ти.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "inTheDiscord": "На сервері <link>Loner-Strike Discord</link> введи <code>/link code:ABCD-EFGH</code> у будь-якому каналі (не в особистих повідомленнях боту). Відповідь бачиш лише ти.",
     "thatTiesYourDiscordAccount": "Так твій обліковий запис Discord прив'язується до твого SteamID, один до одного. Це потрібно для VIP підтримувача й заявки на модерацію сервера. <code>/link</code> без нічого в Discord показує, до чого ти прив'язаний; <code2>/unlink</code2> скасовує прив'язку. Сервер, який не закріплено або чий власник закрив Loner-Strike, не може створювати коди: тоді скористайся офіційним сервером. Щоб модерувати офіційний сервер, прив'язуйся на офіційному сервері."
   },
   "rolesCard": {
@@ -204,9 +203,7 @@
     "claimThisServer": "Закріпити цей сервер",
     "claiming": "Закріплення…",
     "theServerHasToBe": "Сервер має працювати й бути доступним з інтернету (не лише в LAN).",
-    "oneMoreStepInThe": "<b>Ще один крок:</b> у ",
-    "typeTheLineBelowSo": " введи рядок нижче, щоб заявки надходили тобі в особисті.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "oneMoreStep": "<b>Ще один крок:</b> у <link>Loner-Strike Discord</link> введи рядок нижче, щоб заявки надходили тобі в особисті.",
     "copy": "Копіювати",
     "worksOnceEnds": "Діє один раз, спливає {{when}}.",
     "worksOnceFor10Minutes": "Діє один раз, 10 хвилин.",
@@ -278,7 +275,10 @@
   "timeLeft": {
     "min": "залишилось {{minutes}} хв",
     "hMin": "залишилось {{hours}} год {{minutes}} хв",
-    "days": "залишилось {{count}} д"
+    "days_one": "залишився {{count}} день",
+    "days_few": "залишилося {{count}} дні",
+    "days_many": "залишилося {{count}} днів",
+    "days_other": "залишилося {{count}} дня"
   },
   "left": {
     "untilRemoved": "до зняття"

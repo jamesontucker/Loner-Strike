@@ -45,8 +45,10 @@
     "hs": "HS",
     "acc": "Точн.",
     "played": "Время",
-    "showMore": "Показать ещё (",
-    "left": "осталось)",
+    "showMoreLeft_one": "Показать ещё (осталось {{count}})",
+    "showMoreLeft_few": "Показать ещё (осталось {{count}})",
+    "showMoreLeft_many": "Показать ещё (осталось {{count}})",
+    "showMoreLeft_other": "Показать ещё (осталось {{count}})",
     "updated": "Обновлено в {{time}}. ",
     "ranksGoByPlayerName": " Ранги привязаны к нику, так что смена ника начинает новую запись.",
     "countGamesAgainstBots": "Учитывать игры против ботов",
@@ -155,9 +157,8 @@
     "saving": "Сохранение…",
     "undoChanges": "Отменить изменения",
     "removeAll": "Удалить все",
-    "aWordToTakeIt": "на слово, чтобы убрать его из списка. Изменения работают сразу после сохранения, смена карты не нужна.",
-    "click": "Нажми",
-    "tap": "Коснись",
+    "clickAWordToRemove": "Нажми на слово, чтобы убрать его из списка. Изменения работают сразу после сохранения, смена карты не нужна.",
+    "tapAWordToRemove": "Коснись слова, чтобы убрать его из списка. Изменения работают сразу после сохранения, смена карты не нужна.",
     "onList_one": "В списке {{count}} слово.",
     "onList_few": "В списке {{count}} слова.",
     "onList_many": "В списке {{count}} слов.",
@@ -181,9 +182,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Привяжи аккаунт Steam к Discord",
     "onAnyLonerStrikeServer": "На любом сервере Loner-Strike напиши <b>/link</b> в игровой чат. Получишь код вида <code>ABCD-EFGH</code>, действующий 10 минут.",
-    "inThe": "На сервере ",
-    "serverTypeLinkCodeAbcd": " введи <code>/link code:ABCD-EFGH</code> в любом канале (не в личке боту). Ответ увидишь только ты.",
-    "lonerStrikeDiscord": "Loner-Strike в Discord",
+    "inTheDiscord": "На сервере <link>Loner-Strike в Discord</link> введи <code>/link code:ABCD-EFGH</code> в любом канале (не в личке боту). Ответ увидишь только ты.",
     "thatTiesYourDiscordAccount": "Это связывает твой аккаунт Discord с твоим SteamID, один к одному. Это нужно для VIP поддержавших и для заявки в модераторы сервера. <code>/link</code> без аргументов в Discord покажет, к чему ты привязан; <code2>/unlink</code2> отменяет привязку. Сервер, который не зарегистрирован или у владельца которого закрыт Loner-Strike, не может выдавать коды: тогда используй официальный сервер. Чтобы модерировать официальный сервер, привязывайся на официальном сервере."
   },
   "rolesCard": {
@@ -204,9 +203,7 @@
     "claimThisServer": "Зарегистрировать сервер",
     "claiming": "Регистрация…",
     "theServerHasToBe": "Сервер должен работать и быть доступен из интернета (не только по LAN).",
-    "oneMoreStepInThe": "<b>Ещё один шаг:</b> в ",
-    "typeTheLineBelowSo": " введи строку ниже, чтобы заявки приходили тебе в личку.",
-    "lonerStrikeDiscord": "Discord Loner-Strike",
+    "oneMoreStep": "<b>Ещё один шаг:</b> в <link>Discord Loner-Strike</link> введи строку ниже, чтобы заявки приходили тебе в личку.",
     "copy": "Копировать",
     "worksOnceEnds": "Работает один раз, истекает {{when}}.",
     "worksOnceFor10Minutes": "Работает один раз, 10 минут.",
@@ -278,7 +275,10 @@
   "timeLeft": {
     "min": "ещё {{minutes}} мин",
     "hMin": "ещё {{hours}} ч {{minutes}} мин",
-    "days": "ещё {{count}} дн."
+    "days_one": "ещё {{count}} день",
+    "days_few": "ещё {{count}} дня",
+    "days_many": "ещё {{count}} дней",
+    "days_other": "ещё {{count}} дня"
   },
   "left": {
     "untilRemoved": "до снятия"

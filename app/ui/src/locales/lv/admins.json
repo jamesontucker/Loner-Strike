@@ -20,6 +20,7 @@
     "n30Days": "+30 dienas",
     "saving": "Saglabā…",
     "adding30DaysFor": "Pievieno 30 dienas: {{player}}…",
+    "added30DaysFor": "Pievienotas 30 dienas: {{player}}",
     "edit": "Rediģēt",
     "removing": "Noņem…",
     "nobodyYetAddYourselfAs": "Vēl neviena. Pievieno sevi kā īpašnieku, lai iegūtu admina tiesības šajā serverī.",
@@ -99,10 +100,18 @@
     "aTimedBanAlsoEnds": " Termiņa bans beidzas arī tad, ja serveris restartējas.",
     "ban": "Nobanot",
     "banned": "Nobanots",
-    "banForTime": "Nobanot {{player}} ({{time}})? Ja viņš spēlē, viņš tiek izmests.",
     "banForMinutes_zero": "Nobanot {{player}} uz {{count}} minūtēm? Ja viņš spēlē, viņš tiek izmests.",
     "banForMinutes_one": "Nobanot {{player}} uz {{count}} minūti? Ja viņš spēlē, viņš tiek izmests.",
     "banForMinutes_other": "Nobanot {{player}} uz {{count}} minūtēm? Ja viņš spēlē, viņš tiek izmests.",
+    "banForHours_zero": "Nobanot {{player}} uz {{count}} stundām? Ja viņš spēlē, viņš tiek izmests.",
+    "banForHours_one": "Nobanot {{player}} uz {{count}} stundu? Ja viņš spēlē, viņš tiek izmests.",
+    "banForHours_other": "Nobanot {{player}} uz {{count}} stundām? Ja viņš spēlē, viņš tiek izmests.",
+    "banForDays_zero": "Nobanot {{player}} uz {{count}} dienām? Ja viņš spēlē, viņš tiek izmests.",
+    "banForDays_one": "Nobanot {{player}} uz {{count}} dienu? Ja viņš spēlē, viņš tiek izmests.",
+    "banForDays_other": "Nobanot {{player}} uz {{count}} dienām? Ja viņš spēlē, viņš tiek izmests.",
+    "banForWeeks_zero": "Nobanot {{player}} uz {{count}} nedēļām? Ja viņš spēlē, viņš tiek izmests.",
+    "banForWeeks_one": "Nobanot {{player}} uz {{count}} nedēļu? Ja viņš spēlē, viņš tiek izmests.",
+    "banForWeeks_other": "Nobanot {{player}} uz {{count}} nedēļām? Ja viņš spēlē, viņš tiek izmests.",
     "banForGood": "Nobanot {{player}} uz visiem laikiem? Ja viņš spēlē, viņš tiek izmests."
   },
   "banList": {
@@ -153,10 +162,13 @@
     "lastSeen_other": " · pēdējoreiz redzēts {{ago}} · {{count}} apmeklējumi"
   },
   "vip": {
-    "forDays": "{{name}} ir VIP uz {{days}} d.",
+    "forDays_zero": "{{name}} ir VIP uz {{count}} d.",
+    "forDays_one": "{{name}} ir VIP uz {{count}} d.",
+    "forDays_other": "{{name}} ir VIP uz {{count}} d.",
     "now": "{{name}} tagad ir VIP",
     "nowAdmin": "{{name}} tagad ir admins",
-    "nowRole": "{{name}} tagad ir {{role}}"
+    "nowOwner": "{{name}} tagad ir īpašnieks",
+    "nowModerator": "{{name}} tagad ir moderators"
   },
   "ago": {
     "justNow": "tikko"
@@ -203,7 +215,19 @@
     "everything": "Viss"
   },
   "banTimes": {
-    "forGood": "Uz visiem laikiem"
+    "forGood": "Uz visiem laikiem",
+    "minutes_zero": "{{count}} minūšu",
+    "minutes_one": "{{count}} minūte",
+    "minutes_other": "{{count}} minūtes",
+    "hours_zero": "{{count}} stundu",
+    "hours_one": "{{count}} stunda",
+    "hours_other": "{{count}} stundas",
+    "days_zero": "{{count}} dienu",
+    "days_one": "{{count}} diena",
+    "days_other": "{{count}} dienas",
+    "weeks_zero": "{{count}} nedēļu",
+    "weeks_one": "{{count}} nedēļa",
+    "weeks_other": "{{count}} nedēļas"
   },
   "give": {
     "vipFor30Days": "VIP uz 30 dienām",
@@ -226,6 +250,7 @@
     "giveRole": "Piešķirt lomu: {{player}}"
   },
   "roleUntil": "{{role}} līdz {{date}}",
+  "expired": "beidzies",
   "removingName": "Noņem {{name}}…",
   "nameForRole": "{{name}} – {{role}}",
   "unbanningName": "Atbano {{name}}…"

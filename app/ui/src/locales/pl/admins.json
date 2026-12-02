@@ -20,6 +20,7 @@
     "n30Days": "+30 dni",
     "saving": "Zapisywanie…",
     "adding30DaysFor": "Dodawanie 30 dni: {{player}}…",
+    "added30DaysFor": "Dodano 30 dni: {{player}}",
     "edit": "Edytuj",
     "removing": "Usuwanie…",
     "nobodyYetAddYourselfAs": "Na razie nikogo. Dodaj siebie jako Właściciela, żeby mieć uprawnienia admina na tym serwerze.",
@@ -100,11 +101,22 @@
     "aTimedBanAlsoEnds": " Ban czasowy kończy się też przy restarcie serwera.",
     "ban": "Zbanuj",
     "banned": "Zbanowano",
-    "banForTime": "Zbanować {{player}} na {{time}}? Jeśli gra, wyleci z serwera.",
     "banForMinutes_one": "Zbanować {{player}} na {{count}} minutę? Jeśli gra, wyleci z serwera.",
     "banForMinutes_few": "Zbanować {{player}} na {{count}} minuty? Jeśli gra, wyleci z serwera.",
     "banForMinutes_many": "Zbanować {{player}} na {{count}} minut? Jeśli gra, wyleci z serwera.",
     "banForMinutes_other": "Zbanować {{player}} na {{count}} minuty? Jeśli gra, wyleci z serwera.",
+    "banForHours_one": "Zbanować {{player}} na {{count}} godzinę? Jeśli gra, wyleci z serwera.",
+    "banForHours_few": "Zbanować {{player}} na {{count}} godziny? Jeśli gra, wyleci z serwera.",
+    "banForHours_many": "Zbanować {{player}} na {{count}} godzin? Jeśli gra, wyleci z serwera.",
+    "banForHours_other": "Zbanować {{player}} na {{count}} godziny? Jeśli gra, wyleci z serwera.",
+    "banForDays_one": "Zbanować {{player}} na {{count}} dzień? Jeśli gra, wyleci z serwera.",
+    "banForDays_few": "Zbanować {{player}} na {{count}} dni? Jeśli gra, wyleci z serwera.",
+    "banForDays_many": "Zbanować {{player}} na {{count}} dni? Jeśli gra, wyleci z serwera.",
+    "banForDays_other": "Zbanować {{player}} na {{count}} dnia? Jeśli gra, wyleci z serwera.",
+    "banForWeeks_one": "Zbanować {{player}} na {{count}} tydzień? Jeśli gra, wyleci z serwera.",
+    "banForWeeks_few": "Zbanować {{player}} na {{count}} tygodnie? Jeśli gra, wyleci z serwera.",
+    "banForWeeks_many": "Zbanować {{player}} na {{count}} tygodni? Jeśli gra, wyleci z serwera.",
+    "banForWeeks_other": "Zbanować {{player}} na {{count}} tygodnia? Jeśli gra, wyleci z serwera.",
     "banForGood": "Zbanować {{player}} na zawsze? Jeśli gra, wyleci z serwera."
   },
   "banList": {
@@ -157,10 +169,14 @@
     "lastSeen_other": " · ostatnio {{ago}} · {{count}} wizyty"
   },
   "vip": {
-    "forDays": "{{name}} ma VIP-a na {{days}} dni",
+    "forDays_one": "{{name}} ma VIP-a na {{count}} dzień",
+    "forDays_few": "{{name}} ma VIP-a na {{count}} dni",
+    "forDays_many": "{{name}} ma VIP-a na {{count}} dni",
+    "forDays_other": "{{name}} ma VIP-a na {{count}} dnia",
     "now": "{{name}} ma teraz VIP-a",
     "nowAdmin": "{{name}} jest teraz adminem",
-    "nowRole": "{{name}} ma teraz rolę: {{role}}"
+    "nowOwner": "{{name}} jest teraz właścicielem",
+    "nowModerator": "{{name}} jest teraz moderatorem"
   },
   "ago": {
     "justNow": "przed chwilą"
@@ -207,7 +223,23 @@
     "everything": "Wszystko"
   },
   "banTimes": {
-    "forGood": "Na zawsze"
+    "forGood": "Na zawsze",
+    "minutes_one": "{{count}} minuta",
+    "minutes_few": "{{count}} minuty",
+    "minutes_many": "{{count}} minut",
+    "minutes_other": "{{count}} minuty",
+    "hours_one": "{{count}} godzina",
+    "hours_few": "{{count}} godziny",
+    "hours_many": "{{count}} godzin",
+    "hours_other": "{{count}} godziny",
+    "days_one": "{{count}} dzień",
+    "days_few": "{{count}} dni",
+    "days_many": "{{count}} dni",
+    "days_other": "{{count}} dnia",
+    "weeks_one": "{{count}} tydzień",
+    "weeks_few": "{{count}} tygodnie",
+    "weeks_many": "{{count}} tygodni",
+    "weeks_other": "{{count}} tygodnia"
   },
   "give": {
     "vipFor30Days": "VIP na 30 dni",
@@ -230,6 +262,7 @@
     "giveRole": "Daj rolę: {{player}}"
   },
   "roleUntil": "{{role}} do {{date}}",
+  "expired": "wygasło",
   "removingName": "Usuwanie: {{name}}…",
   "nameForRole": "{{name}}: {{role}}",
   "unbanningName": "Odbanowywanie: {{name}}…"

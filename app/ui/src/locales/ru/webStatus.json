@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "Сервер отвечает сам, с бесплатным HTTPS-сертификатом. Открывает TCP-порты 80 и 443.",
     "theAppOpensTcp80": "Приложение открывает TCP 80 и 443 на машине. Если у провайдера свой брандмауэр (например, Cloud Firewall у Hetzner), разреши TCP 80 и 443 и там. Caddy сам получит сертификат, как только имя будет указывать на сервер.",
     "usingTheCloudflareTunnelAlready": "Используется Cloudflare Tunnel, который уже есть на этой машине.",
-    "inCloudflareTheTunnelsPublic": "В Cloudflare public hostname туннеля {{domain}} должен указывать на",
+    "inCloudflareTheTunnelsPublic": "В Cloudflare public hostname туннеля {{domain}} должен указывать на <code>{{service}}</code>.",
     "theresACloudflareTunnelOn": "На этой машине есть Cloudflare Tunnel, но он не запущен. Запусти его снова по SSH командой sudo systemctl start cloudflared или вставь токен ниже, чтобы создать новый.",
     "inCloudflareOpenZeroTrust": "В Cloudflare открой Zero Trust, затем Networks, затем Tunnels и создай туннель типа Cloudflared.",
-    "addAPublicHostnameWith": "Добавь public hostname: {{domain}}, с сервисом",
+    "addAPublicHostnameWith": "Добавь public hostname: {{domain}}, с сервисом <code>{{service}}</code>.",
     "onTheInstallConnectorPage": "На странице Install connector скопируй токен (длинный текст после cloudflared service install) и вставь сюда.",
     "tunnelToken": "Токен туннеля",
     "keptOnThisComputerAnd": "Хранится на этом компьютере и на сервере, читать его могут только их администраторы. После сохранения больше не показывается.",
@@ -74,7 +74,10 @@
     "unsavedChanges": "Несохранённые изменения",
     "settingUpInstalls": "В первый раз установка может занять минуту-две, пока ставится {{name}}.",
     "playingOn": "{{name}}: играют {{players}} из {{max_players}} на {{map}}",
-    "playingOnBots": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{bots}})",
+    "playingOnBots_one": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_few": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_many": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
+    "playingOnBots_other": "{{name}}: играют {{players}} из {{max_players}} на {{map}} (ботов: {{count}})",
     "yourAddress": "<твой адрес>",
     "running": "Работает",
     "off": "Выключена",
@@ -96,8 +99,7 @@
     "show": "Показать"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "Порт {{usualPort}} на этой машине уже занят, поэтому сервер использует порт {{port}}. Укажи",
-    "inCloudflare": "в Cloudflare."
+    "portInUse": "Порт {{usualPort}} на этой машине уже занят, поэтому сервер использует порт {{port}}. Укажи <code>http://localhost:{{port}}</code> в Cloudflare."
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "Добавить превью Cloudflare Pages",

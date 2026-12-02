@@ -48,10 +48,10 @@
     "theServerAnswersOnIts": "服务器自己响应，使用免费的 HTTPS 证书。会开放 TCP 端口 80 和 443。",
     "theAppOpensTcp80": "应用会在机器上开放 TCP 80 和 443。如果你的服务商有自己的防火墙（比如 Hetzner 的 Cloud Firewall），也要在那里放行 TCP 80 和 443。域名指向服务器后，Caddy 会自己申请证书。",
     "usingTheCloudflareTunnelAlready": "使用这台机器上已有的 Cloudflare Tunnel。",
-    "inCloudflareTheTunnelsPublic": "在 Cloudflare 里，隧道的 public hostname {{domain}} 应该指向",
+    "inCloudflareTheTunnelsPublic": "在 Cloudflare 里，隧道的 public hostname {{domain}} 应该指向 <code>{{service}}</code>。",
     "theresACloudflareTunnelOn": "这台机器上有 Cloudflare Tunnel，但没在运行。通过 SSH 用 sudo systemctl start cloudflared 重新启动它，或者在下面粘贴令牌新建一个。",
     "inCloudflareOpenZeroTrust": "在 Cloudflare 里打开 Zero Trust，然后 Networks，再到 Tunnels，创建一个 Cloudflared 类型的隧道。",
-    "addAPublicHostnameWith": "添加一个 public hostname：{{domain}}，service 填",
+    "addAPublicHostnameWith": "添加一个 public hostname：{{domain}}，service 填 <code>{{service}}</code>。",
     "onTheInstallConnectorPage": "在 Install connector 页面上，复制令牌（cloudflared service install 后面那一长串），粘贴到这里。",
     "tunnelToken": "隧道令牌",
     "keptOnThisComputerAnd": "保存在这台电脑和服务器上，只有它们的管理员能读取。保存后不会再显示。",
@@ -74,7 +74,7 @@
     "unsavedChanges": "有未保存的更改",
     "settingUpInstalls": "第一次安装可能要一两分钟，因为要安装 {{name}}。",
     "playingOn": "{{name}}，{{players}}/{{max_players}} 人在玩 {{map}}",
-    "playingOnBots": "{{name}}，{{players}}/{{max_players}} 人在玩 {{map}}（{{bots}} 个机器人）",
+    "playingOnBots_other": "{{name}}，{{players}}/{{max_players}} 人在玩 {{map}}（{{count}} 个机器人）",
     "yourAddress": "你的地址",
     "running": "运行中",
     "off": "已关闭",
@@ -96,8 +96,7 @@
     "show": "显示"
   },
   "portNote": {
-    "portIsAlreadyUsedOn": "端口 {{usualPort}} 在这台机器上已被占用，所以这台服务器用端口 {{port}}。请在 Cloudflare 里填",
-    "inCloudflare": "。"
+    "portInUse": "端口 {{usualPort}} 在这台机器上已被占用，所以这台服务器用端口 {{port}}。请在 Cloudflare 里填 <code>http://localhost:{{port}}</code>。"
   },
   "pagesPreviews": {
     "addCloudflarePagesPreviews": "添加 Cloudflare Pages 预览",

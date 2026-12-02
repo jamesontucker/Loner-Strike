@@ -91,7 +91,7 @@ export function FastdlMirror({ id, current, save }: { id: string; current: strin
                 {(check.problems ?? []).slice(0, 20).map((p, i) => (
                   <li key={i}>{p.path ? <><code>{p.path}</code> {p.why}</> : p.why}</li>
                 ))}
-                {(check.problems ?? []).length > 20 && <li>{tr("servers:fastdlMirror.and")} {(check.problems ?? []).length - 20} {tr("servers:fastdlMirror.more")}</li>}
+                {(check.problems ?? []).length > 20 && <li>{tr("servers:fastdlMirror.andMore", { count: (check.problems ?? []).length - 20 })}</li>}
               </ul>
             </>
           )}

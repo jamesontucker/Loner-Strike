@@ -28,8 +28,8 @@
   },
   "games": {
     "title": "Qual jogo?",
-    "steam": "Instalação do Steam",
-    "steamInfo": "O Loner-Strike encontrou mais de um Steam neste computador; no Mac, cada bottle do CrossOver com Steam conta. Escolha aquele onde está o seu Counter-Strike.",
+    "steam": "Instalação da Steam",
+    "steamInfo": "O Loner-Strike encontrou mais de uma Steam neste computador; no Mac, cada bottle do CrossOver com Steam conta. Escolha aquele onde está o seu Counter-Strike.",
     "bottle": "Bottle do CrossOver \"{{bottle}}\": {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "Não instalado neste Steam",
@@ -37,7 +37,7 @@
     "foreign": "Tem outros mods instalados; o Loner-Strike funciona junto com eles",
     "ready": "Pronto para configurar",
     "same": "Os dois usam os mesmos bots. O Condition Zero tem mais vozes de bots e versões próprias dos mapas.",
-    "mac": "No Mac, o Counter-Strike roda pelo CrossOver (o Steam de Windows numa bottle do CrossOver), e é lá que o Loner-Strike encontrou seus jogos. Se usar Parallels, use a versão de Windows do Loner-Strike dentro do Windows."
+    "mac": "No Mac, o Counter-Strike roda pelo CrossOver (a Steam de Windows numa bottle do CrossOver), e é lá que o Loner-Strike encontrou seus jogos. Se usar Parallels, use a versão de Windows do Loner-Strike dentro do Windows."
   },
   "content": {
     "title": "O que instalar",
@@ -126,8 +126,8 @@
     "unreachable": "Não foi possível falar com o app.",
     "found": "Achei. Procurando de novo…",
     "title": "Nenhum jogo encontrado",
-    "nativeMac": "Você tem a versão de Mac do Half-Life, que não roda mods. Instale a versão de Windows do Steam no CrossOver, instale o Counter-Strike 1.6 ou o Condition Zero lá e clique em Procurar de novo (<how>como</how>). Com Parallels, use a versão de Windows do Loner-Strike dentro do Windows.",
-    "needsMac": "O Loner-Strike precisa do Counter-Strike 1.6 ou do Condition Zero da Steam, instalado pelo Steam no CrossOver (ou, com Parallels, use a versão de Windows do Loner-Strike dentro do Windows). Instale um e clique em Procurar de novo (<how>como</how>).",
+    "nativeMac": "Você tem a versão de Mac do Half-Life, que não roda mods. Instale a versão de Windows da Steam no CrossOver, instale o Counter-Strike 1.6 ou o Condition Zero lá e clique em Procurar de novo (<how>como</how>). Com Parallels, use a versão de Windows do Loner-Strike dentro do Windows.",
+    "needsMac": "O Loner-Strike precisa do Counter-Strike 1.6 ou do Condition Zero da Steam, instalado pela Steam no CrossOver (ou, com Parallels, use a versão de Windows do Loner-Strike dentro do Windows). Instale um e clique em Procurar de novo (<how>como</how>).",
     "needs": "O Loner-Strike precisa do Counter-Strike 1.6 ou do Condition Zero da Steam. Instale um e clique em Procurar de novo.",
     "lookAgain": "Procurar de novo",
     "looking": "Procurando…",
@@ -135,6 +135,6 @@
     "choosing": "Escolhendo…",
     "continue": "Continuar mesmo assim",
     "hintMac": "Já tem no CrossOver, numa bottle ou pasta que o Loner-Strike não achou? Escolha essa pasta Half-Life: a que tem cstrike ou czero dentro.",
-    "hint": "Instalou num lugar diferente, como outra biblioteca do Steam ou outro disco? Escolha a pasta Half-Life: a que tem cstrike ou czero dentro."
+    "hint": "Instalou num lugar diferente, como outra biblioteca da Steam ou outro disco? Escolha a pasta Half-Life: a que tem cstrike ou czero dentro."
   }
 }

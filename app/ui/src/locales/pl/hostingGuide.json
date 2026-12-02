@@ -34,7 +34,7 @@
     "newServerAndPickA": "Nowy serwer, potem wybierz Serwer Linux (VPS).",
     "addressThePublicIpUser": "Adres: publiczne IP. Użytkownik: <code>ubuntu</code> albo <code2>root</code2>.",
     "sshKeyBrowseToThe": "Klucz SSH: wskaż klucz prywatny, plik bez .pub. Na Macu naciśnij Cmd+Shift+G w oknie wyboru i wpisz <code>~/.ssh</code>.",
-    "checkTheServerItShows": "Sprawdź serwer. Pokaże odcisk (fingerprint) maszyny i czy zgadza się z known_hosts twojego komputera. Przy nowej maszynie porównaj go z tym, co pokazuje <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> w konsoli webowej dostawcy.",
+    "checkTheServerItShows": "Sprawdź maszynę. Pokaże odcisk (fingerprint) maszyny i czy zgadza się z known_hosts twojego komputera. Przy nowej maszynie porównaj go z tym, co pokazuje <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> w konsoli webowej dostawcy.",
     "pickANameTheGame": "Wybierz nazwę, grę i Skonfiguruj jak: Moja gra albo Od zera.",
     "whoCanJoinListedOn": "Kto może dołączyć: Na liście Steam pokazuje go w przeglądarce serwerów; Każdy z adresem trzyma go poza listą. Hasło do serwera i tak zatrzyma obcych.",
     "makeTheServer": "Utwórz serwer.",

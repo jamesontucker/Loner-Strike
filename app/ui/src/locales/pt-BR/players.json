@@ -111,7 +111,7 @@
   "name": "Nome",
   "noSteamId": {
     "bot": "Bots não têm SteamID, então não podem ser banidos, mutados nem receber cargo.",
-    "lan": "Sem SteamID (aparece como STEAM_ID_LAN), então não pode ser banido, mutado nem receber cargo. Quem entra pelo Steam tem um."
+    "lan": "Sem SteamID (aparece como STEAM_ID_LAN), então não pode ser banido, mutado nem receber cargo. Quem entra pela Steam tem um."
   },
   "noVisits": "Nenhuma visita anterior registrada.",
   "nobodyYet": "Ninguém ainda",

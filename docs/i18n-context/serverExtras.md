@@ -31,8 +31,7 @@ empties, and fast downloads. Read by a host setting up how their server behaves 
 - `messages.*`: timed chat messages. `messages.server` "[Server]" is the default prefix the players see
   in game chat (an example value, can be translated). `messages.fillIns` = insertable tokens like
   `{hostname}`; `messages.fillsIn` tooltip: `{{field}}` is one of `placeholders.*`.
-  `messages.click`/`messages.tap` + `messages.oneToAddItTo`: one sentence ("Click one to add it...");
-  click on desktop, tap on the phone panel.
+  `messages.clickOneToAdd` / `tapOneToAdd`: the same note on the computer (click) and the phone panel (tap).
 - `examples.*` and `sample.fridayNightFrags`: example chat lines / server name a host can start from.
   Translate them as natural server messages; keep `{nextmap}`, `rtv`, `/donate`, `discord.gg/yourserver`.
 - `colors.*`: chat message colors (Red/Blue are the team colors in game).
@@ -41,8 +40,8 @@ empties, and fast downloads. Read by a host setting up how their server behaves 
 - `joinsVotes.*`: "Yes votes needed" is a percentage; "Players needed" is a minimum count.
 - `schedule.modeKeepTheModeOr`: label "Mode" + `<span>` hint.
 - `dailyRestartSection.atThisComputersTimePick`: "At" is the label before a time field; the span is the hint.
-- `fastDownloads.thisAddressWasSetBy` + tab name + `fastDownloads.tabWhichServesTheFiles`: one sentence
-  around a tab name ("...set by Fast downloads under the server's [Website, downloads & Discord] tab, which...").
+- `fastDownloads.setByFastDownloads`: `<tab>` wraps the tab's name (servers:tabs.websiteDownloadsDiscord, the
+  same words), a link to that tab on the phone panel.
 - `fastDownloads.copiedFilesMbUploadThat`: `{{files}}` count, `{{mb}}` size number.
 - `labels.*`: screen-reader names for icon buttons (move/remove a map or message).
 - `restartNote.*`: shown near the daily restart switch.

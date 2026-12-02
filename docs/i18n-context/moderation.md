@@ -10,7 +10,9 @@ Loner-Strike Discord so players can apply to moderate it). Read by the host and 
 - **ban**: keep someone out (by SteamID), for a time or "for good" (permanently). **kick**: remove
   now, they can rejoin. **slay**: kill the player in game. **mute / gag**: stop chat, voice or both.
   Use the words your CS community uses (many keep "ban", "kick").
-- **report**: a player's complaint made in game with `/report <name> <what happened>`.
+- **report**: a player's complaint made in game with `/report <name> <what happened>`. In
+  `reportsTab.playersReportSomeoneWithReport` and `supporterVip.joinMessageExample`, `<name>` and
+  `<what happened>` are words of an example (no closing tag, so not markup): translate them.
 - **swear filter / starred out**: bad words replaced with `*` ("Star it out") or the message dropped.
 - **stats / rank**: per-player kills, deaths etc. as shown by `/rank` and `/top15` in game.
   **K/D** = kills per death, **HS** = headshot share, **Acc.** = accuracy: keep abbreviations short.
@@ -28,7 +30,7 @@ Loner-Strike Discord so players can apply to moderate it). Read by the host and 
 - `useBan.banWeek` / `useBan.banGood`: `{{note}}` is `useBan.aTimedBanAlsoEnds` or `useBan.youCanLiftItUnder`
   or `useBan.anAdminOrTheOwner` (a full sentence).
 - `statsTab.kD/hs/acc/kills/deaths/played`: table column headers, very short.
-- `statsTab.showMore` + number + `statsTab.left`: one button "Show more (37 left)".
+- `statsTab.showMoreLeft_*`: a button "Show more (37 left)".
 - `statsTab.updated`: `{{time}}` is a clock time; trailing space, followed by `ranksGoByPlayerName`.
 - `statsTab.botsLeftOut_*`: appended after a player count, starts with ", ".
 - `statsTab.startOverClearsEveryPlayers`: label + `<span>` hint.
@@ -36,7 +38,7 @@ Loner-Strike Discord so players can apply to moderate it). Read by the host and 
 - `statDetail.head/chest/...`: body parts where shots hit.
 - `chatTab.team` "(team)": marks a team-only chat line. `chatTab.muted`: ` · muted, {{left}}` where
   `{{left}}` is from `timeLeft.*` or `left.untilRemoved`.
-- `modTab.click`/`modTab.tap` + `modTab.aWordToTakeIt`: one sentence; click on desktop, tap on phone.
+- `modTab.clickAWordToRemove` / `tapAWordToRemove`: the same note on the computer (click) and the phone (tap).
 - `modTab.isTooShortOrToo`: `{{word}}` is the word the host typed.
 - `modTab.adminsAndModeratorsInThe`: `<span>` wraps a command syntax (`amx_gag <name> <minutes> [chat|voice|both]`):
   keep the command text; `&lt;name&gt;` placeholders may be translated, the brackets stay.
@@ -44,8 +46,7 @@ Loner-Strike Discord so players can apply to moderate it). Read by the host and 
 - `reportsTab.reported`: "{{from}} reported {{about}}", both player names.
 - `status.*`: small tags on chat log lines (lowercase).
 - `stateWord.*`: status of a moderator application.
-- `rolesCard.oneMoreStepInThe` + "Loner-Strike Discord" + `typeTheLineBelowSo`: one sentence.
-- `linkHelp.inThe` + "Loner-Strike Discord" + `serverTypeLinkCodeAbcd`: one sentence; keep `<code>` content.
+- `rolesCard.oneMoreStep`, `linkHelp.inTheDiscord`: `<link>` is the link to the Loner-Strike Discord; keep `<code>` content.
 - `applications.*`: `{{discord_name}}` is a Discord user name, `{{linked_on}}` a server name,
   `{{when}}` a relative time from `time.*`, `{{decided_by}}` a name.
 - `supporterVip.reservedSlotsKeptFreeFor`: label + `<span>` hint.

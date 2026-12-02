@@ -34,7 +34,7 @@
     "newServerAndPickA": "„Jauns serveris” un izvēlies „Linux serveris (VPS)”.",
     "addressThePublicIpUser": "Adrese: publiskā IP. Lietotājs: <code>ubuntu</code> vai <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH atslēga: ar „Pārlūkot” atrodi privāto atslēgu, failu bez .pub. Uz Mac izvēles logā nospied Cmd+Shift+G un ieraksti <code>~/.ssh</code>.",
-    "checkTheServerItShows": "Pārbaudi serveri. Tiek parādīts mašīnas nospiedums un tas, vai tas sakrīt ar tava datora known_hosts. Jaunai mašīnai salīdzini to ar to, ko <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> parāda tava pakalpojumu sniedzēja tīmekļa konsolē.",
+    "checkTheServerItShows": "Pārbaudi mašīnu. Tiek parādīts mašīnas nospiedums un tas, vai tas sakrīt ar tava datora known_hosts. Jaunai mašīnai salīdzini to ar to, ko <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> parāda tava pakalpojumu sniedzēja tīmekļa konsolē.",
     "pickANameTheGame": "Izvēlies nosaukumu, spēli un „Uzstādīt kā”: „Mana spēle” vai „Sākt no nulles”.",
     "whoCanJoinListedOn": "„Kas var pievienoties”: „Steam sarakstā” to rāda serveru pārlūkā; „Ikviens ar adresi” to tur ārpus saraksta. Pievienošanās parole jebkurā gadījumā neielaiž svešos.",
     "makeTheServer": "Izveido serveri.",

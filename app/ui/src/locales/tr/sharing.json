@@ -19,6 +19,7 @@
     "stoppedTheServer": "Sunucuyu durdurdu",
     "restartedTheServer": "Sunucuyu yeniden başlattı",
     "liftedTheBanOn": "Banı kaldırdı: {{player}}",
+    "liftedABan": "Bir banı kaldırdı",
     "kickedAPlayer": "Bir oyuncuyu kickledi",
     "unmutedAPlayer": "Bir oyuncunun susturmasını kaldırdı",
     "installedADownloadFromGamebanana": "GameBanana'dan bir indirme kurdu",
@@ -38,12 +39,14 @@
     "sent": "Gönderdi: {{cmd}}",
     "nothing": "hiçbir şey",
     "bannedFor_other": "{{count}} dakika ban attı: {{who}}",
+    "bannedAPlayerFor_other": "Bir oyuncuya {{count}} dakika ban attı",
     "bannedForGood": "Kalıcı ban attı: {{who}}",
-    "aPlayer": "bir oyuncu",
+    "bannedAPlayerForGood": "Bir oyuncuya kalıcı ban attı",
     "muted": "Susturdu: {{who}}",
+    "mutedAPlayer": "Bir oyuncuyu susturdu",
     "setFor": "{{mode}} için {{cvar}} = {{value}} yaptı",
-    "aSetting": "bir ayar",
-    "aMode": "bir mod"
+    "setTo": "{{cvar}} = {{value}} yaptı",
+    "changedAModeSetting": "Bir mod ayarını değiştirdi"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -174,6 +177,13 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Bir kez, bir kişi için, 24 saat geçerli. Sunucular, Paylaşılan sunucu ekle'ye yapıştırırlar. Dışarı sızarsa sahibinden iptal etmesini iste."
   },
+  "listName": {
+    "admins": "Adminler ve VIP'ler",
+    "bans": "Banlar",
+    "filter": "Küfür filtresi kelimeleri",
+    "welcome": "Karşılama sayfası",
+    "messages": "Sohbet mesajları"
+  },
   "shareListFor": {
     "useTheSharedByThis": "{{servers}} tarafından paylaşılan liste kullanılsın mı ({{label}})? Bu sunucununkiler onlarınkiyle değiştirilir.",
     "useTheSharedList": "Paylaşılan listeyi kullan",
@@ -193,6 +203,7 @@
     "sharingWith": "Liste paylaşılıyor ({{label}}): {{name}}…",
     "keepsOwn": "{{name}} artık kendi listesini kullanıyor: {{label}}",
     "stopping": "Liste paylaşımı durduruluyor: {{list}}…",
+    "stoppingWith": "Liste paylaşımı durduruluyor ({{label}}): {{name}}…",
     "stopped": "Liste paylaşımı durduruldu: {{list}}",
     "nowSharingWith": "Liste ({{list}}) artık paylaşılıyor: {{servers}}",
     "sharingBusy": "Liste paylaşılıyor: {{list}}…"
@@ -246,5 +257,6 @@
   },
   "inMinutes_other": "{{count}} dakika içinde",
   "inHours_other": "{{count}} saat içinde",
+  "untilNow": "şimdi",
   "memberRole": "Rol: {{name}}"
 }

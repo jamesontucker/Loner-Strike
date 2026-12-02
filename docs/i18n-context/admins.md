@@ -38,11 +38,12 @@ the ban list and player history. Read by a host giving friends and supporters ro
 - `editor.*`: the add/edit person dialog. `editor.forGood` = no end date (permanent). `editor.lastDay`
   label for a date; `editor.untilTheEndOf`: `{{date}}` is a formatted date.
 - `editor.likeDonated5OnKo`, `editor.steam0112345`: input placeholders (examples).
-- `useBanAsk.banForTime`: `{{time}}` is a translated duration ("a week").
+- `useBanAsk.banForMinutes/Hours/Days/Weeks_*`: the ban question in the biggest whole unit; `banTimes.*`: the
+  choices in the ban list ("30 minutes", "1 week"). `expired`: after a role's badge when its time ran out.
   `useBanAsk.aTimedBanAlsoEnds` starts with a space and follows the question.
 - `banList.forGood` "· for good": tag after a ban entry. `banList.unban2` is the confirm question.
   `banList.moderatorsBanForUpTo` starts with a space, appended to `bansForASetTime`.
 - `playerHistory.also`: " · also {{names}}" other names the same SteamID used.
 - `playerHistory.joined_*` / `lastSeen_*`: info line pieces starting with " · "; `{{ago}}` is a relative time.
-- `vip.nowRole`: `{{role}}` is a translated role name.
+- `vip.nowOwner` / `nowModerator` / `nowAdmin` / `now`: toasts after giving a role.
 - `busy.*`: progress toasts with a player name.

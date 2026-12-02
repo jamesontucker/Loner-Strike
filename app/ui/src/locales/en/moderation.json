@@ -45,8 +45,8 @@
     "hs": "HS",
     "acc": "Acc.",
     "played": "Played",
-    "showMore": "Show more (",
-    "left": "left)",
+    "showMoreLeft_one": "Show more ({{count}} left)",
+    "showMoreLeft_other": "Show more ({{count}} left)",
     "updated": "Updated {{time}}. ",
     "ranksGoByPlayerName": " Ranks go by player name, so a name change starts a new entry.",
     "countGamesAgainstBots": "Count games against bots",
@@ -149,9 +149,8 @@
     "saving": "Saving…",
     "undoChanges": "Undo changes",
     "removeAll": "Remove all",
-    "aWordToTakeIt": "a word to take it off the list. Changes count as soon as you save, no map change needed.",
-    "click": "Click",
-    "tap": "Tap",
+    "clickAWordToRemove": "Click a word to take it off the list. Changes count as soon as you save, no map change needed.",
+    "tapAWordToRemove": "Tap a word to take it off the list. Changes count as soon as you save, no map change needed.",
     "onList_one": "{{count}} word on the list.",
     "onList_other": "{{count}} words on the list.",
     "nothing": "Nothing",
@@ -173,9 +172,7 @@
   "linkHelp": {
     "linkYourSteamAccountTo": "Link your Steam account to Discord",
     "onAnyLonerStrikeServer": "On any Loner-Strike server, say <b>/link</b> in the game chat. You get a code like <code>ABCD-EFGH</code>, good for 10 minutes.",
-    "inThe": "In the ",
-    "serverTypeLinkCodeAbcd": " server, type <code>/link code:ABCD-EFGH</code> in any channel (not in a DM to the bot). Only you see the reply.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "inTheDiscord": "In the <link>Loner-Strike Discord</link> server, type <code>/link code:ABCD-EFGH</code> in any channel (not in a DM to the bot). Only you see the reply.",
     "thatTiesYourDiscordAccount": "That ties your Discord account to your SteamID, one to one. Supporter VIP and applying to moderate a server need it. <code>/link</code> alone in Discord says what you're linked to; <code2>/unlink</code2> undoes it. A server that isn't claimed, or whose owner's Loner-Strike is closed, can't make codes: use an official server then. To moderate an official server, link on an official server."
   },
   "rolesCard": {
@@ -196,9 +193,7 @@
     "claimThisServer": "Claim this server",
     "claiming": "Claiming…",
     "theServerHasToBe": "The server has to be running and reachable from the internet (not LAN only).",
-    "oneMoreStepInThe": "<b>One more step:</b> in the ",
-    "typeTheLineBelowSo": ", type the line below, so applications reach you by DM.",
-    "lonerStrikeDiscord": "Loner-Strike Discord",
+    "oneMoreStep": "<b>One more step:</b> in the <link>Loner-Strike Discord</link>, type the line below, so applications reach you by DM.",
     "copy": "Copy",
     "worksOnceEnds": "Works once, ends {{when}}.",
     "worksOnceFor10Minutes": "Works once, for 10 minutes.",
@@ -270,7 +265,8 @@
   "timeLeft": {
     "min": "{{minutes}} min left",
     "hMin": "{{hours}} h {{minutes}} min left",
-    "days": "{{count}} days left"
+    "days_one": "{{count}} day left",
+    "days_other": "{{count}} days left"
   },
   "left": {
     "untilRemoved": "until removed"

@@ -19,6 +19,7 @@
     "stoppedTheServer": "Server gestoppt",
     "restartedTheServer": "Server neu gestartet",
     "liftedTheBanOn": "Bann von {{player}} aufgehoben",
+    "liftedABan": "Einen Bann aufgehoben",
     "kickedAPlayer": "Einen Spieler gekickt",
     "unmutedAPlayer": "Stummschaltung eines Spielers aufgehoben",
     "installedADownloadFromGamebanana": "Einen Download von GameBanana installiert",
@@ -39,12 +40,15 @@
     "nothing": "nichts",
     "bannedFor_one": "{{who}} für {{count}} Minute gebannt",
     "bannedFor_other": "{{who}} für {{count}} Minuten gebannt",
+    "bannedAPlayerFor_one": "Einen Spieler für {{count}} Minute gebannt",
+    "bannedAPlayerFor_other": "Einen Spieler für {{count}} Minuten gebannt",
     "bannedForGood": "{{who}} dauerhaft gebannt",
-    "aPlayer": "einen Spieler",
+    "bannedAPlayerForGood": "Einen Spieler dauerhaft gebannt",
     "muted": "{{who}} gemutet",
+    "mutedAPlayer": "Einen Spieler gemutet",
     "setFor": "{{cvar}} für {{mode}} auf {{value}} gesetzt",
-    "aSetting": "eine Einstellung",
-    "aMode": "einen Modus"
+    "setTo": "{{cvar}} auf {{value}} gesetzt",
+    "changedAModeSetting": "Eine Moduseinstellung geändert"
   },
   "controlRoute": {
     "serviceUrl": "Service-URL",
@@ -175,13 +179,20 @@
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Sie gilt einmal, für eine Person, 24 Stunden lang. Er fügt sie unter Server, Geteilten Server hinzufügen ein. Gerät sie in falsche Hände, bitte den Besitzer, sie zurückzuziehen."
   },
+  "listName": {
+    "admins": "Admins & VIPs",
+    "bans": "Banns",
+    "filter": "Wörter des Schimpfwortfilters",
+    "welcome": "Willkommensseite",
+    "messages": "Chatnachrichten"
+  },
   "shareListFor": {
-    "useTheSharedByThis": "Die {{label}} nutzen, die {{servers}} teilt? Die dieses Servers werden durch ihre ersetzt.",
+    "useTheSharedByThis": "„{{label}}“ von {{servers}} übernehmen? Die Version dieses Servers wird durch ihre ersetzt.",
     "useTheSharedList": "Geteilte Liste nutzen",
-    "sAreReplacedWithThis": "Die {{label}} von {{server}} werden durch die dieses Servers ersetzt. Weiter?",
-    "shareThe": "Die {{label}} teilen",
+    "sAreReplacedWithThis": "„{{label}}“ auf {{server}} wird durch die Version dieses Servers ersetzt. Weiter?",
+    "shareThe": "„{{label}}“ teilen",
     "shareAcrossServers": "Zwischen Servern teilen",
-    "changesToTheHereAre": "Änderungen an den {{label}} hier werden auf die angehakten Server kopiert, und deren Änderungen kommen hierher. Mods, Plugins und andere Einstellungen bleiben getrennt.",
+    "changesToTheHereAre": "Änderungen an „{{label}}“ hier werden auf die angehakten Server kopiert, und deren Änderungen kommen hierher. Mods, Plugins und andere Einstellungen bleiben getrennt.",
     "tickTheServersToShare": "Hak die Server an, mit denen geteilt werden soll.",
     "sharedBy": "Geteilt von {{servers}}."
   },
@@ -192,13 +203,14 @@
     "hours_other": "vor {{count}} Stunden"
   },
   "shareList": {
-    "nowShares": "{{name}} teilt jetzt die {{label}}",
-    "sharingWith": "Teile die {{label}} mit {{name}}…",
-    "keepsOwn": "{{name}} hat jetzt wieder eigene {{label}}",
-    "stopping": "Beende das Teilen der {{list}}…",
-    "stopped": "Teilen der {{list}} beendet",
-    "nowSharingWith": "Die {{list}} werden jetzt mit {{servers}} geteilt",
-    "sharingBusy": "Teile die {{list}}…"
+    "nowShares": "{{name}} teilt jetzt „{{label}}“",
+    "sharingWith": "Teile „{{label}}“ mit {{name}}…",
+    "keepsOwn": "{{name}} hat jetzt wieder eine eigene Version von „{{label}}“",
+    "stopping": "Beende das Teilen von „{{list}}“…",
+    "stoppingWith": "Beende das Teilen von „{{label}}“ mit {{name}}…",
+    "stopped": "Teilen von „{{list}}“ beendet",
+    "nowSharingWith": "„{{list}}“ wird jetzt mit {{servers}} geteilt",
+    "sharingBusy": "Teile „{{list}}“…"
   },
   "ago": {
     "justNow": "gerade eben",
@@ -251,5 +263,6 @@
   "inMinutes_other": "in {{count}} Minuten",
   "inHours_one": "in {{count}} Stunde",
   "inHours_other": "in {{count}} Stunden",
+  "untilNow": "jetzt",
   "memberRole": "Rolle von {{name}}"
 }

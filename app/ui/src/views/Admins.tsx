@@ -52,7 +52,7 @@ const POWERS = (): Record<Role, string> => ({
   owner: tr("admins:powers.everything"),
 });
 
-const BAN_TIMES = (): [number, string][] => ([[0, tr("admins:banTimes.forGood")], [30, "30 minutes"], [180, "3 hours"], [1440, "1 day"], [10080, "1 week"]]);
+const BAN_TIMES = (): [number, string][] => ([[0, tr("admins:banTimes.forGood")], [30, tr("admins:banTimes.minutes", { count: 30 })], [180, tr("admins:banTimes.hours", { count: 3 })], [1440, tr("admins:banTimes.days", { count: 1 })], [10080, tr("admins:banTimes.weeks", { count: 1 })]]);
 const MONEY = [0, 300, 500, 1000, 2000];
 const STEAMID = /^STEAM_[0-5]:[01]:\d{1,10}$/;
 
@@ -71,7 +71,7 @@ function niceDate(day: string, today: string) {
 
 function expiry(p: Person, today: string) {
   if (!p.expires) return "";
-  if (p.expired) return "expired";
+  if (p.expired) return tr("admins:expired");
   return tr("admins:roleUntil", { role: roleName(p.role), date: niceDate(p.expires, today) });
 }
 
@@ -241,7 +241,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
                     busy={busy(`extend:${p.id}`)}
                     label={tr("admins:admins.n30Days")}
                     busyLabel={tr("admins:admins.saving")}
-                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, "30 more days"), tr("admins:admins.adding30DaysFor", { player: p.name || p.id }))}
+                    onClick={() => act(`extend:${p.id}`, () => send("/api/admins/person", { ...p, expires: addDays(p.expired || !p.expires ? d.today : p.expires, 30), was: p.id }, tr("admins:admins.added30DaysFor", { player: p.name || p.id })), tr("admins:admins.adding30DaysFor", { player: p.name || p.id }))}
                   />
                 )}
                 <button className="btn" onClick={() => openDraft({ id: p.id, name: p.name, role: p.role, expires: p.expires ?? "", note: p.note, was: p.id })}>{tr("admins:admins.edit")}</button>
@@ -499,9 +499,12 @@ function useBanAsk(send: (path: string, body: unknown, done?: string) => Promise
   const ask = useConfirm();
   const { act } = useAdminActions();
   return async (id: string, minutes: number, name?: string, after?: () => void) => {
-    const label = BAN_TIMES().find((t) => t[0] === minutes)?.[1].toLowerCase();
     const player = name || id;
-    const question = minutes ? (label ? tr("admins:useBanAsk.banForTime", { player, time: label }) : tr("admins:useBanAsk.banForMinutes", { player, count: minutes })) : tr("admins:useBanAsk.banForGood", { player });
+    // in the biggest whole unit: "for 3 hours", "for 1 week"
+    const unit = !minutes ? "" : minutes % 10080 === 0 ? "Weeks" : minutes % 1440 === 0 ? "Days" : minutes % 60 === 0 ? "Hours" : "Minutes";
+    const per: Record<string, number> = { Weeks: 10080, Days: 1440, Hours: 60 };
+    const count = minutes / (per[unit] ?? 1);
+    const question = minutes ? tr(`admins:useBanAsk.banFor${unit}`, { player, count }) : tr("admins:useBanAsk.banForGood", { player });
     const timed = minutes ? tr("admins:useBanAsk.aTimedBanAlsoEnds") : "";
     if (!(await ask(question + timed, { ok: tr("admins:useBanAsk.ban"), danger: true }))) return;
     await act(`ban:${id.trim()}`, async () => {
@@ -598,7 +601,7 @@ export function PlayerHistory() {
     act(`grant:${pl.steamid}`, () => send(
       "/api/admins/person",
       { id: pl.steamid, name: existing?.name || pl.name, role: r, expires: days ? addDays(d.today, days) : null, note: existing?.note ?? "", was: existing?.id },
-      r === "vip" ? (days ? tr("admins:vip.forDays", { name: pl.name, days }) : tr("admins:vip.now", { name: pl.name })) : r === "admin" ? tr("admins:vip.nowAdmin", { name: pl.name }) : tr("admins:vip.nowRole", { name: pl.name, role: roleName(r).toLowerCase() }),
+      r === "vip" ? (days ? tr("admins:vip.forDays", { name: pl.name, count: days }) : tr("admins:vip.now", { name: pl.name })) : tr(r === "admin" ? "admins:vip.nowAdmin" : r === "owner" ? "admins:vip.nowOwner" : "admins:vip.nowModerator", { name: pl.name }),
     ), tr("admins:busy.givingRole", { player: pl.name }));
   };
 
