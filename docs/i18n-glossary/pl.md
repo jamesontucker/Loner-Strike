@@ -272,3 +272,41 @@ przenieś do świata · flip odbij · line up / spread out wyrównaj / rozłóż
 trybu · marker znacznik · creature guard strażnik stworów · camera mark znacznik kamery · Tool bar: Zaznacz,
 Przesuń, Obróć, Skaluj, Wierzchołki, Bryła (Box), Tnij (Clip), Encja, Tekstura, Miarka, Wskazówka (Hint) ·
 Shapes: walec, klin, kolec, kula, łuk, stożek, torus · Render: Z teksturami, Płaskie, Siatka drutowa, Kolizje.
+
+## Tools and Game Mode Studio (studio, tools, toolsCommon, panels, viewer; settled)
+
+Tool names: Map editor Edytor map · Game Mode Studio / Creature Studio / Plugin Studio kept · Map doctor Doktor
+map · Map simulator Symulator map · Nav fixer Naprawiacz nava · Callouts Callouty · Radar maker Kreator radaru ·
+Crosshair & config Celownik i config · Bot people Ludzie-boty · Spray maker Kreator sprayów · Map viewer Podgląd
+map · Replay Powtórka · Demos Dema · Textures & models Tekstury i modele · Community Społeczność. Tool groups:
+Twórz, Narzędzia map, Personalizacja, Oglądaj i badaj, Udostępniaj. Beta Beta · On the computer only Tylko na
+komputerze · recording nagranie · bot thoughts / trace myśli botów / ślad · camera modes Orbita, Lot, Z góry ·
+Look (viewer tab) Wygląd: Jak w grze / Jasny · units jedn. (jednostki gry) · hp HP.
+Panels: Layers Warstwy · entity encja · heat map mapa cieplna · cover osłona · wallbangs wallbangi · corners rogi ·
+angles they watch pilnowane kąty · hiding spot kryjówka · island wyspa · one-way link jednokierunkowe połączenie ·
+trigger trigger (triggery) · Set off by Odpalana przez · Leads to Prowadzi do · Follow Śledź · Color by Koloruj wg ·
+Part of Należy do · the world (killer/owner) świata / mapa.
+Shared tool parts: History & restore Historia i przywracanie · version wersja · restore przywróć · Loner-Strike's
+default domyślne Loner-Strike · focus mode tryb skupienia (button Skupienie) · Go to Idź do · spot miejsce ·
+bookmark (view) zakładka · Keep this view Zapamiętaj ten widok · frame (sprite) klatka · frame (camera) pokaż ·
+additive/glow poświata (addytywny) · map hints wskazówki mapy · hint kinds: Kampa, Pozycja snajperska, Punkt obrony,
+Przycisk, Skok, Kucnięcie, Strefa do omijania, Preferowana trasa · waypoints waypointy · Quick add Szybkie dodanie ·
+click klik (B + klik), Space Spacja, Arrows Strzałki, Scroll Kółko myszy · Got it Jasne · picture obrazek · Whole /
+Fill / Stretch Całość / Wypełnij / Rozciągnij · sizes as "{{n}} KB". Dates in history use parentheses:
+"Przywróć wersję ({{whenText}})" (avoids declining "Dzisiaj 14:30").
+Studio: node node (node'a, node'y, node'ów, na nodzie) · pin pin · wire kabel · flow przepływ (flow pins piny
+przepływu) · event zdarzenie · Custom Event Custom Event (Custom Eventy) · Event Graph kept (na Event Graphie), event
+graph in prose graf zdarzeń · graph graf · canvas płótno · Function Funkcja · Pure Function Funkcja Pure · Macro
+Makro · variable zmienna, local variable zmienna lokalna · struct struktura · enum enum (enumy) · array tablica ·
+map (collection) mapa (category „Mapy (kolekcje)”), Map from Mapa z · data table tabela danych · Timeline Timeline
+(Timeline'y), track ścieżka, key klucz, tangent styczna, Loop Pętla, Tick Tick · map marker znacznik mapy · map kit
+zestaw trybu dla map · Map advice Zalecenia dla map · game setting ustawienie gry · snippet snippet · My library Moja
+biblioteka · Starter library Biblioteka startowa · My mode (panel) Mój tryb · Details Szczegóły · reroute point punkt
+przekierowania · comment komentarz · minimap minimapa · Tidy up Uporządkuj · Promote to Variable Zamień na zmienną ·
+Collapse to Function/Macro Zwiń do Funkcji/Makra · casting rzutowanie · Context Sensitive Zależne od kontekstu ·
+Quick check / Full check Szybka kontrola / Pełna kontrola · Compile Kompiluj (Kompilacja) · Test run Test na botach
+(toolbar Test) · Playtest Playtest · Install Zainstaluj · breakpoint breakpoint · debugger debugger · component
+komponent · Make it mine Zrób własną kopię · Your modes Twoje tryby · Blank mode Pusty tryb · tour samouczek.
+Node titles (Get, Set, Call, Branch, Switch on …, Set Timer by …, Round Started, Find Marker) stay English, as the
+nodes themselves are English for now. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
+Model, Sprite, Dźwięk, Decal, Kolor, NPC, Stwór, Pocisk, Strefa triggera, Znacznik celu, Komponent, Pętla dźwięku.
