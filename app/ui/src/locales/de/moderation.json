@@ -109,7 +109,7 @@
     "removeHandledReports": "Erledigte Meldungen entfernen",
     "removing": "Wird entfernt…",
     "remove": "Entfernen",
-    "removeHandled_one": "Die {{count}} erledigte Meldung entfernen?",
+    "removeHandled_one": "Die erledigte Meldung entfernen?",
     "removeHandled_other": "Die {{count}} erledigten Meldungen entfernen?"
   },
   "modTab": {

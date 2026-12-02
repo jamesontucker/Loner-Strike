@@ -174,7 +174,7 @@
   "leave": "Verlassen",
   "dragBoxFloorPlayers": "Zieh ein Rechteck auf den Boden, wo Spieler laufen können. Es liegt auf der Höhe, auf der du anfängst, und jede Ecke wird auf den Boden abgesenkt. Ecken rasten an einem 8-Unit-Grid und an den Kanten benachbarter Areas ein (die Kante wird blau); halt Alt gedrückt, damit nichts einrastet. Mit Draufsicht (T) oder Geteilt (S) gehen enge Stellen am einfachsten. Dann verbinde es mit seinen Nachbarn.",
   "botsWalkAreaOnes": "Bots laufen von einer Area zu denen, mit denen sie verbunden ist. In beide Richtungen ist normal; Einbahn ist ein Drop, den sie nicht wieder hochklettern können.",
-  "hiddenServerComputerLoads_one": "Ein versteckter Server auf diesem Computer lädt die Map mit einem Bot; für die {{count}} Area dieser Map dauert das {{about}} (beim ersten Mal länger: er lädt Valves Server herunter, ca. 1 GB).",
+  "hiddenServerComputerLoads_one": "Ein versteckter Server auf diesem Computer lädt die Map mit einem Bot; für die einzige Area dieser Map dauert das {{about}} (beim ersten Mal länger: er lädt Valves Server herunter, ca. 1 GB).",
   "hiddenServerComputerLoads_other": "Ein versteckter Server auf diesem Computer lädt die Map mit einem Bot; für die {{count}} Areas dieser Map dauert das {{about}} (beim ersten Mal länger: er lädt Valves Server herunter, ca. 1 GB).",
   "crouch": "Ducken",
   "botsCrouchVentsLow": "Bots ducken sich hier (Schächte, niedrige Lücken).",

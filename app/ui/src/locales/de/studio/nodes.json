@@ -5630,7 +5630,7 @@
     },
     "game~run_command": {
       "title": "Serverbefehl ausführen",
-      "help": "Führt einen Befehl in der Server-Konsole aus, etwa sv_gravity 400 oder mp_restartgame 1. Befehle, die Passwörter, Dateien oder Plugins berühren oder den Server beenden, werden abgelehnt, und nur ein Befehl auf einmal (kein ; ). Community-Modi, die ihn nutzen, zeigen „Führt Serverbefehle aus“.",
+      "help": "Führt einen Befehl in der Server-Konsole aus, etwa sv_gravity 400 oder mp_restartgame 1. Befehle, die Passwörter, Dateien oder Plugins berühren oder den Server beenden, werden abgelehnt, und es geht nur ein Befehl auf einmal (kein ; ). Community-Modi, die ihn nutzen, zeigen „Führt Serverbefehle aus“.",
       "risk": "Nur Gameplay-Einstellungen und eine kurze Liste sicherer Befehle sind erlaubt; alles andere wird abgelehnt, und „Ausgeführt“ ist Nein. Ein Community-Modus mit diesem Node zeigt „Führt Serverbefehle aus“.",
       "example": "Wenn eine Runde startet, läuft „Serverbefehl ausführen“, und sein Ergebnis wird ausgegeben.",
       "in": {
@@ -7230,7 +7230,7 @@
     "player~kick": {
       "title": "Kicken",
       "help": "Kickt einen Spieler mit einem Grund vom Server. Fragt vorher nach, wenn ein Agent es tut; Community-Modi, die das nutzen, zeigen „Kann Spieler kicken“. (Bans bleiben bei den Admins der App: nimm „Admins benachrichtigen“.)",
-      "risk": "Wirft den Spieler vom Server. Ein Community-Modus damit zeigt „Kann Spieler kicken“, also nutze es nur, wenn der Modus es braucht.",
+      "risk": "Wirft den Spieler vom Server. Ein Community-Modus mit diesem Node zeigt „Kann Spieler kicken“, also nutze ihn nur, wenn der Modus ihn braucht.",
       "example": "Wenn ein Spieler spawnt, läuft „Kicken“.",
       "in": {
         "exec": {
@@ -8604,7 +8604,7 @@
     "amx~call": {
       "title": "Plugin-Funktion aufrufen",
       "help": "Ruft eine öffentliche Funktion in einem anderen AMX-Mod-X-Plugin auf (über seine Datei, etwa gm_components.amxx), mit bis zu zwei Zahlen; „Ergebnis“ ist, was sie zurückgibt. Community-Modi, die das nutzen, zeigen „ruft andere Plugins auf“.",
-      "risk": "Ruft ein anderes Plugin auf. Fehlt das Plugin oder die Funktion, ist „Aufgerufen“ Nein und nichts passiert. Ein Community-Modus damit zeigt „ruft andere Plugins auf“.",
+      "risk": "Ruft ein anderes Plugin auf. Fehlt das Plugin oder die Funktion, ist „Aufgerufen“ Nein und nichts passiert. Ein Community-Modus mit diesem Node zeigt „ruft andere Plugins auf“.",
       "example": "Wenn eine Runde startet, läuft „Plugin-Funktion aufrufen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {

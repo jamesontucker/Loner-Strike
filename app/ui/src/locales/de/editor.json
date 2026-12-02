@@ -230,7 +230,7 @@
     "botsWerentTaught": "Den Bots wurde {{map}} nicht beigebracht: {{error}}",
     "botsLearned": "Die Bots haben {{map}} gelernt.",
     "notSentToServers": "Nicht an die Server gesendet: {{error}}",
-    "usesAllCores_one": "Nutzt den {{count}} Kern, mit niedriger Priorität.",
+    "usesAllCores_one": "Nutzt den einzigen Kern, mit niedriger Priorität.",
     "usesAllCores_other": "Nutzt alle {{count}} Kerne, mit niedriger Priorität.",
     "soFar": "bisher {{time}}",
     "bigMapsLikeThisOne_one": "Große Maps wie diese ({{brushes}} Brush) können 20 Minuten oder länger dauern.",
@@ -716,7 +716,7 @@
     "corner": "Ecke bei {{map}}",
     "pushPullUnits": "{{units}} Units drücken/ziehen",
     "drawThisShape": "Zeichne diese Form in der 3D- oder Draufsicht: Sie steht aufrecht.",
-    "turnDeg": "{{deg}}° drehen",
+    "turnDeg": "Drehung {{deg}}°",
     "scaleBy": "Skalierung {{k}}",
     "slideBy": "Versatz {{du}}, {{dv}}"
   },
@@ -2010,7 +2010,7 @@
     "clickTwoPoints": "Klick erst auf zwei Punkte in einer 2D-Ansicht: Der Schnitt verläuft entlang dieser Linie",
     "oneBrushAroundAll": "Ein Brush um alle ausgewählten",
     "pickExactlyOneBrush": "Wähle genau einen Brush aus: Seine Form wird aus den anderen herausgeschnitten",
-    "pickTheThings_one": "Das {{count}} Ding darin auswählen",
+    "pickTheThings_one": "Das einzige Ding darin auswählen",
     "pickTheThings_other": "Die {{count}} Dinge darin auswählen",
     "clickAFloor": "Map-Hinweise für die Bots, wie Waypoints: Klick auf einen Boden, um die im Hinweise-Panel gewählte Art zu platzieren, klick auf einen, um ihn auszuwählen.",
     "facetsRoundTheMiddle": "Facetten um die Mitte (4-32)",
@@ -2140,7 +2140,7 @@
   "flatHandles": {
     "shear": "{{units}} Units scheren",
     "size": "Größe {{width}} × {{height}} ({{mod}}Ziehen an der Mitte einer Kante schert)",
-    "moveBy": "{{du}}, {{dv}} verschieben"
+    "moveBy": "Verschiebung {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "„{{name}}“ hat ungespeicherte Änderungen. Verwerfen und eine neue Map beginnen?",

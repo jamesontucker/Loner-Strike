@@ -114,3 +114,34 @@ pass. modeSettings.json was regenerated from loner_de.txt.
   entry was cut off in the select on a phone. `servers:newServer.pickOneOrTypeA` „Wähl eine aus
   oder trag unten eine neue Maschine ein“ → „Wähl eine aus oder trag unten eine neue ein“ (the
   field's label already says Maschine). Visual QA, area servers.
+
+## Delta review (2026-12-02)
+
+Two reviewers read the 480 keys added or reworded after the main review (18 findings each,
+heavily overlapping). Applied: all 25 distinct findings, none rejected. Picks where they
+differed: JB_SIMON_LAST_STAND (both high, reversed meaning) „Wer als Letzter aufsteht, fliegt
+raus“ (B; JB_SIMON_LAST_JUMP aligned); JB_RL_START „Bei Grün geht ihr zum Ring, bei Rot bleibt
+ihr stehen“ (B, keeps the rule order); JB_HIDE_SEEK „Ob ihr bereit seid oder nicht, wir kommen“
+(B); JB_SPECIAL_LATE „Einen Spezialtag gibt es nur, bevor die Zellen aufgehen“ (A).
+
+Patterns swept across the whole language:
+- JB_WHY_* reasons all finite now (incl. JB_WHY_OUT_OF_LR „hat keine Last Requests mehr übrig“).
+- „erstarren“ → „stehen bleiben“; „Einheiten“ → „Units“ (JB_TOSS_WIN); „Modelle“ for 3D models
+  → „Models“ (AI/voice „Modelle“ kept).
+- „dorthin, wo ich hinschaue“ → „dahin, wo ich schaue“ (JB_WM_REDLIGHT, JB_WM_GO, JB_WM_RACE,
+  GM_PACT_BRING).
+- `_one` with the number after an article: doctor allTexturesFound, editor usesAllCores and
+  pickTheThings, servers allMatch/allMatchExtra/reinstallsExtra, toolsCommon
+  replaceHintsImportedOnes, moderation removeHandled, navfix hiddenServerComputerLoads.
+- UI names after „dann“ without a verb: toolsCommon addedHintsWaypointsCheck_*,
+  theyreAddedMapsHints, wayBotsLikePaths; community fixWhatsMarkedMust, noMapProjectsEditors.
+- Node risk texts „damit … es“ → „mit diesem Node … ihn“ (player~kick, and the call-plugin node).
+- Editor drag readouts as noun + value: turnDeg „Drehung {{deg}}°“, flatHandles.moveBy
+  „Verschiebung {{du}}, {{dv}}“.
+
+Cross-language items: JB_SIMON_START was already plural throughout (checked the other
+JB_SIMON_*/JB_PLAIN_*/JB_REACT_* lines too). risk.question and trust.settingsRisky.note:
+„wirkt über seinen eigenen Spielmodus hinaus“. kits.marks already „Marker“.
+
+Checks: i18n-check de no PROBLEM, 100%; i18n-langcheck de no hits from these changes;
+i18n-studio-nodes --check passes. No GMS_* keys changed.

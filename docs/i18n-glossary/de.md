@@ -520,6 +520,12 @@ Mausrad hoch/runter, Ziffernblock.
 | vote kick / vote ban | Vote-Kick / Vote-Ban | |
 | race place | `%d.` (RC_PLACE) | |
 | seconds in values | „5 s“, „0,5 s“; minutes „10 Min.“ | |
+| freeze (red light) | stehen bleiben | never „erstarren“ |
+| last one up / last to jump | Wer als Letzter aufsteht / springt | never „Wer zuletzt steht“ (= the survivor) |
+| JB_WHY_* reasons (the `(%s)` slot) | finite verb: „hat sich bewegt“, „ist als Letzter gesprungen“, „wurde gefunden“ | no bare participles |
+| to where I'm looking | dahin, wo ich schaue | not „dorthin, wo ich hinschaue“ |
+
+Delta review rules (app): a `_one` form that would read „die 1 Datei“ drops the number („die einzige Datei“, „den Hinweis“); a UI name after „dann“ needs its verb („und klick dann auf „X““); live drag readouts in the editor are noun + value („Drehung 15°“, „Verschiebung 4, 8“, like „Skalierung“); "does more than its own game" (risky modes) = „wirkt über seinen eigenen Spielmodus hinaus“; a node's risk text says „mit diesem Node … nutze ihn“.
 
 ## Studio node titles (studio/nodes.json)
 

@@ -359,7 +359,7 @@
     "delete": "Löschen",
     "stopToRebuild": "Stopp zuerst den Server, um ihn neu aufzusetzen.",
     "stopToReinstall": "Stopp zuerst den Server, um ihn neu zu installieren.",
-    "reinstallsExtra_one": "Installiert Metamod-P, AMX Mod X, ReGameDLL und den {{count}} zusätzlichen Modus samt Add-ons darauf neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben.",
+    "reinstallsExtra_one": "Installiert Metamod-P, AMX Mod X, ReGameDLL und den zusätzlichen Modus samt Add-ons darauf neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben.",
     "reinstallsExtra_other": "Installiert Metamod-P, AMX Mod X, ReGameDLL und die {{count}} zusätzlichen Modi samt Add-ons darauf neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben.",
     "reinstallsBuiltIn": "Installiert Metamod-P, AMX Mod X, ReGameDLL und die eingebauten Modi neu. Hilft, wenn ein Server nicht startet oder seine Mods verloren hat. Einstellungen, Admins und Maps bleiben."
   },
@@ -581,9 +581,9 @@
     "readyRemoved_other": "{{count}} Dateien ({{mb}} MB) bereit, {{copied}} gerade kopiert, {{removed}} nicht mehr auf dem Server.",
     "needsCzero_one": "Braucht Condition-Zero-Dateien: {{count}} Map ({{maps}}). Der Mirror hat nie Valves eigene Dateien, also sehen CS-1.6-Spieler dort fehlende Texturen.",
     "needsCzero_other": "Braucht Condition-Zero-Dateien: {{count}} Maps ({{maps}}). Der Mirror hat nie Valves eigene Dateien, also sehen CS-1.6-Spieler dort fehlende Texturen.",
-    "allMatch_one": "Die {{count}} Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft).",
+    "allMatch_one": "Die einzige Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft).",
     "allMatch_other": "Alle {{count}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft).",
-    "allMatchExtra_one": "Die {{count}} Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror).",
+    "allMatchExtra_one": "Die einzige Datei stimmt mit dem Server überein und lädt so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror).",
     "allMatchExtra_other": "Alle {{count}} Dateien stimmen mit dem Server überein und laden so, wie das Spiel es erwartet ({{checked}} geprüft, {{extra}} zusätzlich auf dem Mirror)."
   },
   "wholeNumber": "{{what}}: eine ganze Zahl von {{min}} bis {{max}}.",

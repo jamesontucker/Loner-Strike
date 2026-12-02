@@ -139,7 +139,7 @@
   "fixChecksMarkedMust": "Behebe zuerst die Prüfungen, die mit „Muss behoben werden“ markiert sind.",
   "fixGraphFirst": "Behebe zuerst den Graphen.",
   "fixWhatsAboveFirst": "Behebe zuerst, was oben steht.",
-  "fixWhatsMarkedMust": "Behebe, was mit „Muss behoben werden“ markiert ist, dann „Erneut prüfen“.",
+  "fixWhatsMarkedMust": "Behebe, was mit „Muss behoben werden“ markiert ist, und klick dann auf „Erneut prüfen“.",
   "for": "Für {{game}}",
   "freeInstall": "Frei installierbar:",
   "file": "Aus einer Datei",
@@ -280,7 +280,7 @@
   "nextUploadGamebananasSkins": "Als Nächstes: Lade es bei GameBanana unter Skins hoch und füg es zur Community hinzu.",
   "noBotNavBots": "Keine Bot-Nav: Bots lernen die Map, wenn sie das erste Mal lädt.",
   "noGameModeStudio": "Noch keine Game-Mode-Studio-Modi",
-  "noMapProjectsEditors": "Keine Map-Projekte in der Liste der zuletzt geöffneten im Editor. Öffne das Projekt der Map einmal im Map-Editor und dann „Erneut prüfen“.",
+  "noMapProjectsEditors": "Keine Map-Projekte in der Liste der zuletzt geöffneten im Editor. Öffne das Projekt der Map einmal im Map-Editor und klick dann auf „Erneut prüfen“.",
   "noNavFitsMap": "Noch keine Nav, die zu dieser Map passt, deshalb bekommt sie das Abzeichen „Läuft mit Bots“ nicht.",
   "noOverviewRadarPicture": "Kein Übersichtsbild (Radar) für diese Map.",
   "noPictureYet": "Noch kein Bild.",
@@ -634,7 +634,7 @@
       "pluginCalls": "ruft andere Plugins auf",
       "kicksPlayers": "kann Spieler kicken"
     },
-    "question": "Dieser Modus verändert mehr als nur sein eigenes Spiel: Er {{list}}. Ein Game-Mode-Studio-Modus kann nur die Befehle ausführen, die seine Prüfungen erlauben, wirkt aber auf deinen Server, solange er läuft. Installieren?",
+    "question": "Dieser Modus wirkt über seinen eigenen Spielmodus hinaus: Er {{list}}. Ein Game-Mode-Studio-Modus kann nur die Befehle ausführen, die seine Prüfungen erlauben, wirkt aber auf deinen Server, solange er läuft. Installieren?",
     "questionDiffers": "Dieser Modus tut mehr, als sein Eintrag in der Liste sagt: Er {{list}}. Ein Game-Mode-Studio-Modus kann nur die Befehle ausführen, die seine Prüfungen erlauben, wirkt aber auf deinen Server, solange er läuft. Installieren?"
   },
   "trust": {
@@ -644,7 +644,7 @@
     },
     "content": {
       "label": "Inhalte",
-      "note": "Es werden nur Map-Inhalte installiert (Maps, Texturen, Modelle, Sounds); nichts, was Code ausführt."
+      "note": "Es werden nur Map-Inhalte installiert (Maps, Texturen, Models, Sounds); nichts, was Code ausführt."
     },
     "notListed": {
       "label": "Nicht geprüft",
@@ -656,7 +656,7 @@
     },
     "settingsRisky": {
       "label": "Nur Einstellungen",
-      "note": "Ein Game-Mode-Studio-Modus: keine eigenen Plugins, aber er verändert mehr als nur sein eigenes Spiel (siehe die Abzeichen)."
+      "note": "Ein Game-Mode-Studio-Modus: keine eigenen Plugins, aber er wirkt über seinen eigenen Spielmodus hinaus (siehe die Abzeichen)."
     },
     "plugins": {
       "label": "Plugins",
