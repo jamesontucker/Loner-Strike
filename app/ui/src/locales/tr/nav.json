@@ -1,0 +1,179 @@
+{
+  "sections": "Bölümler",
+  "section": {
+    "play": "Oyna",
+    "bots": "Botlar",
+    "match": "Kurallar",
+    "fun": "Eğlence",
+    "addons": "Eklentiler",
+    "extras": "Döngü ve ekstralar",
+    "players": "Oyuncular",
+    "community": "Moderasyon",
+    "stats": "İstatistikler",
+    "admins": "Adminler",
+    "welcome": "Karşılama sayfası",
+    "friends": "Arkadaşlarla oyna",
+    "browser": "Sunucu bul",
+    "maps": "Haritalar",
+    "mods": "Modlar",
+    "skins": "Skinler ve modeller",
+    "sounds": "Sesler",
+    "more": "Daha fazlası",
+    "servers": "Sunucular",
+    "tools": "Araçlar",
+    "settings": "Ayarlar"
+  },
+  "group": {
+    "game": "Oyun",
+    "people": "İnsanlar",
+    "online": "Çevrim içi",
+    "library": "Kütüphanem",
+    "hosting": "Sunucu",
+    "tools": "Araçlar",
+    "app": "Uygulama"
+  },
+  "beta": "Beta",
+  "funTitle": "Eğlence ve efektler",
+  "needsHostedGame": "Senin açtığın bir oyun gerekir",
+  "needsGame": "Açık bir oyun gerekir",
+  "yourGame": "Senin oyunun",
+  "gameSwitch": {
+    "back": "Kendi oyununa dön",
+    "backThenSwitch": "Kendi oyununa dön, sonra {{game}} oyununa geç"
+  },
+  "mine": {
+    "head": "Oyunum",
+    "title": "Bu sayfalar senin kendi oyunun, {{server}} değil",
+    "titleGame": "Bu sayfalar senin kendi oyunun ({{game}}), {{server}} değil",
+    "theServer": "sunucu"
+  },
+  "switchGame": {
+    "unsaved": "Değişiklikleri kaydetmeden oyun değiştirilsin mi?",
+    "ok": "Değiştir",
+    "whileOpen": "{{game}} oyununa geçilsin mi? Açık olan oyun devam eder ama sen geri dönene kadar uygulama {{game}} gösterir.",
+    "busy": "{{game}} oyununa geçiliyor…"
+  },
+  "leave": {
+    "unsaved": "Değişiklikleri kaydetmeden çıkılsın mı?",
+    "ok": "Çık"
+  },
+  "update": {
+    "checkFailed": "Güncellemeler kontrol edilemedi.",
+    "outInstall": "Loner-Strike {{version}} çıktı. Ayarlar'dan kur.",
+    "latest": "En son sürümü kullanıyorsun.",
+    "checking": "Güncellemeler kontrol ediliyor…",
+    "didntInstall": "Güncelleme kurulamadı.",
+    "installedRestarting": "Kuruldu. Yeniden başlatılıyor…",
+    "installingVersion": "Loner-Strike {{version}} kuruluyor…",
+    "out": "Loner-Strike {{version}} çıktı",
+    "details": "Ayrıntılar",
+    "install": "Kur",
+    "restarting": "Yeniden başlatılıyor…",
+    "installing": "Kuruluyor…",
+    "hide": "Sonraki güncellemeye kadar gizle"
+  },
+  "attention": {
+    "servers": "Bakılacak {{n}} şey: güncellemesi bekleyen, cevap vermeyen, çöktüğü için duran, kurulumu bitmemiş ya da yeniden başlatma bekleyen sunucular",
+    "mods": "Güncellenecek {{n}} şey: Loner-Strike'ın güncellemesi bekleyen parçaları",
+    "community": "Okunacak {{n}} şey: henüz kimsenin bakmadığı oyuncu şikâyetleri",
+    "settings": "Loner-Strike için {{n}} güncelleme"
+  },
+  "splash": {
+    "signedOut": "Oturum açık değil",
+    "notAnswering": "Loner-Strike cevap vermiyor",
+    "serverDidntStart": "Uygulamanın kendi sunucusu başlamadı. Loner-Strike'ı yeniden başlat.",
+    "cantReachComputer": "Bilgisayarına ulaşılamıyor. Açık olduğundan ve bu telefonla aynı Wi-Fi'da olduğundan emin ol.",
+    "loading": "Yükleniyor…",
+    "cantReach": "Loner-Strike'a ulaşılamıyor"
+  },
+  "phoneSetup": {
+    "title": "Kurulumu bilgisayarında bitir",
+    "text": "Loner-Strike henüz kurulmadı. Oyunun olduğu bilgisayarda aç, orada kur; bu sayfa kendiliğinden dolar.",
+    "checkAgain": "Tekrar kontrol et",
+    "useAnyway": "Yine de kullan"
+  },
+  "foot": {
+    "website": "Web sitesi",
+    "docs": "Belgeler",
+    "madeBy": "Yapan: <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Daha fazla",
+    "toLookAt": "Bakılacak {{n}} şey",
+    "sheet": "Diğer bölümler",
+    "mine": "Bunlar {{server}} değil, senin kendi oyununu açar."
+  },
+  "serverState": {
+    "unreachable": "ulaşılamıyor",
+    "running": "çalışıyor",
+    "settingUp": "kuruluyor",
+    "failed": "yarım kaldı",
+    "crashed": "çöktü",
+    "stopped": "durdu"
+  },
+  "servers": {
+    "all": "Tüm sunucular",
+    "allCount": "Tüm sunucular ({{n}})",
+    "shared": "Paylaşılan",
+    "sharedWithYou": "seninle paylaşıldı",
+    "admin": "Admin",
+    "moderator": "Moderatör",
+    "new": "Yeni sunucu"
+  },
+  "tools": {
+    "overview": "Genel bakış",
+    "updatesReady_other": "{{count}} güncelleme hazır",
+    "communityUpdatesReady_other": "{{count}} topluluk güncellemesi hazır"
+  },
+  "working": {
+    "more": "(+{{n}} tane daha)"
+  },
+  "strip": {
+    "cantReach": "Ulaşılamıyor",
+    "notHosting": "Sunucu açık değil",
+    "notRunning": "Çalışmıyor",
+    "players": "{{n}}/{{max}} oyuncu",
+    "bots_other": "({{count}} bot)",
+    "left": "{{time}} kaldı",
+    "next": "sıradaki: {{map}}",
+    "paused": "Duraklatıldı",
+    "recording": "Kaydediliyor",
+    "scoreRounds": "Kazanılan raunt: T {{t}}, CT {{ct}}",
+    "scoreKills": "Öldürme: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Takıma göre öldürme: T {{t}}, CT {{ct}}",
+    "rounds": "raunt",
+    "kills": "öldürme",
+    "updating": "Güncelleniyor…",
+    "healthTab": "Sağlık sekmesi",
+    "updateWaiting": "Güncelleme bekliyor",
+    "reconnecting": "Yeniden bağlanılıyor…",
+    "live": "Canlı"
+  },
+  "uptime": {
+    "justStarted": "yeni başladı",
+    "min": "{{m}} dk açık",
+    "hours": "{{h}} sa {{m}} dk açık",
+    "days": "{{d}} g {{h}} sa açık"
+  },
+  "where": {
+    "server": "Sunucu: <b>{{name}}</b>",
+    "sharedAdmin": "seninle admin olarak paylaşıldı",
+    "sharedModerator": "seninle moderatör olarak paylaşıldı",
+    "back": "Oyunuma dön",
+    "yourGame": "Senin oyunun"
+  },
+  "waiting": {
+    "gameOpenComputer": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama oyun açılmamış: oyunun Yeni Oyun menüsünden bir oyun başlat ya da Oyna'dan birini seç, Loner-Strike oyunu yeniden başlatır.",
+    "gameOpenPhone": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama oyun açılmamış: oyunun Yeni Oyun menüsünden bir oyun başlat ya da bilgisayarda kapatıp Oyna'dan bir oyun başlat.",
+    "start": "Bu, senin açtığın bir oyunda çalışır. Oyna'dan bir oyun başlat, bu sayfa kendiliğinden dolar.",
+    "goToPlay": "Oyna'ya git",
+    "startGame": "Oyun başlat",
+    "notSetUp": "Loner-Strike bu oyunda henüz kurulu değil, yani kontrol edecek bir şey yok.",
+    "setUp": "Kur"
+  },
+  "homeHint": {
+    "ios": "Loner-Strike'ı ana ekranına ekle: <b>Paylaş</b>'a, sonra <b>Ana Ekrana Ekle</b>'ye dokun. Uygulama gibi açılır.",
+    "android": "Loner-Strike'ı ana ekranına ekle: <b>⋮</b>'ye, sonra <b>Ana ekrana ekle</b>'ye dokun.",
+    "gotIt": "Anladım"
+  }
+}

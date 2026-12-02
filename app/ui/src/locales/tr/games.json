@@ -1,0 +1,39 @@
+{
+  "botNote": {
+    "great": "Botlar bunu iyi oynar",
+    "ok": "Botlar idare eder",
+    "weak": "Arkadaşla daha iyi",
+    "none": "Tek kişilik, bot yok"
+  },
+  "botRatingInfo": "Botların her modu ne kadar iyi oynadığı. Bazı modlar insanlar için yapılmış, orada botlar zayıf ya da hiç yok.",
+  "botStyle": {
+    "0": "Orijinal",
+    "4": "Çaylak lobisi",
+    "1": "Public sunucu",
+    "8": "Karışık lobi",
+    "9": "Net kafe",
+    "2": "Matchmaking",
+    "10": "Eski toprak",
+    "3": "Veteranlar",
+    "5": "Tam odak",
+    "7": "Tanrılar",
+    "6": "Hileciler"
+  },
+  "botStyleNote": {
+    "0": "Oyunun kendi botları, hiç değişmeden: robot gibi ve tahmin edilebilir",
+    "4": "Yeni oyuncular: geç tepki verir, tarar ve çok ıskalarlar",
+    "1": "Tipik bir public sunucu: birkaç keskin oyuncu, çoğu orta, bazıları kötü",
+    "8": "Herkes farklı, yeniden çok iyiye. Müdavimler seviyesini korur",
+    "9": "Net kafede arkadaşlar: her seviye, bol muhabbet, birlikte oynarlar",
+    "2": "Takım olarak oynayan sağlam oyuncular",
+    "3": "Tecrübeli: hızlı, isabetli, kısa seriler",
+    "10": "İyi nişan, yavaş ve sistemli. Çok kamp yaparlar, nadiren konuşurlar",
+    "5": "Çok iyi ve odaklı. Çatışmalar arasında bunny hop yaparlar",
+    "6": "Hileli sunucu: herkes hile açık (wallhack, aimbot, spinbot, triggerbot), her biri kendi tarzıyla",
+    "7": "Her şey maksimumda. Yanından geçen neredeyse her mermi HS"
+  },
+  "botsNote": {
+    "waiting": "Biri gelince botlar da katılır",
+    "playing": "{{bots}}/{{target}} bot oynuyor"
+  }
+}

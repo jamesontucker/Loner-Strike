@@ -1,0 +1,196 @@
+# Glossary: Turkish (tr)
+
+AMX Mod X code `tr`. Readers are Turkish CS 1.6 / CZ players: the net kafe generation and
+today's public server, mix and clan players. Turkish CS keeps a lot of English (bot, HS,
+kick, ban, rush, eco, clutch, frag, spawn) next to its own words (harita, sunucu, raunt,
+takım, kampçı, tarama). Write what they type in chat and on forums, not a dictionary.
+
+## Tone
+
+- **sen**, informal and direct ("Haritayı seç", "Oyunu aç"), never "siz" or "lütfen ...
+  ediniz". Loner-Strike talks like a teammate.
+- **Buttons and menu items: bare imperative** (Kaydet, İptal, Kur, Başlat, Harita değiştir),
+  like Windows and Steam in Turkish. Instructions in sentences: imperative sen.
+- **Busy labels**: passive progressive + "…": Kaydediliyor…, Yükleniyor…, Kuruluyor…,
+  Okunuyor…, Gönderiliyor…
+- **Errors**: "... yapılamadı" / "...-amadık" ("Uygulamaya ulaşılamadı.", "Dosya eklenemedi.").
+- **Placeholders and suffixes (vowel harmony)**: never glue a suffix to `{{name}}`; we can't
+  know its last vowel. Either rephrase so the placeholder needs no suffix ("{{name}} adlı
+  harita", "Harita: {{map}}", "{{game}} için" works because "için" is a separate word) or,
+  for numbers, keep them in front of a noun ("{{count}} bot", "{{n}} dk"). Never "{{map}}'de".
+- **Plurals**: Turkish has only `_other` (CLDR). A noun after a number stays singular:
+  "3 bot", "5 harita", "10 raunt" (never "3 botlar"). Ordinals: `_ordinal_other` only, written
+  with a dot ("her {{count}}. dalga").
+- **Typography**: double quotes "…", decimal comma (1,5), thousands with a dot (16.000), but
+  keep `$16,000` where it's the game's own money. No space before : ? ! Turkish letters
+  always (ı İ ş ğ ç ö ü); capital of "i" is "İ".
+- **Units**: KB, MB, GB, ms, sn (seconds), dk (minutes), sa (hours), g (days, in compact
+  spots); "{{n}} sa önce".
+- Length: Turkish runs ~20-30% longer; keep tabs, sidebar items and buttons to the shortest
+  common word.
+
+## Gameplay terms
+
+| English | Turkish | Notes |
+|---|---|---|
+| round | raunt | "raunt" (raundu, raunda); "el" only in chat-like lines ("bu eli aldık") |
+| match | maç | |
+| map | harita | map names never translated |
+| game mode / mode | oyun modu / mod | |
+| bot / bots | bot / botlar | |
+| bomb | bomba (C4) | "bombayı kurmak" (plant) |
+| defuse | bombayı çözmek (defuse) | defuse kit = defuse kiti |
+| bomb site | A / B bölgesi | "A bölgesi", players say "A'ya" |
+| hostage | rehine | rescue = kurtarmak |
+| team | takım | |
+| Terrorist / T | Terörist / T | |
+| Counter-Terrorist / CT | Anti-Terörist / CT | short form CT everywhere |
+| frag | frag | |
+| kill | öldürme (stats), leş (chat-like) | "kill" in compact labels is fine |
+| death | ölüm | |
+| headshot | HS / kafa | "headshot (HS)" in explanations |
+| spawn / respawn | spawn / yeniden doğma | "doğma noktası" in long explanations |
+| buy / buy menu | satın al / satın alma menüsü | |
+| freeze time | donma süresi (freeze time) | |
+| knife | bıçak | knife round = bıçak raundu |
+| AWP, Scout, Deagle, AK, M4 | same | weapon names as the game shows |
+| HE grenade | HE bombası | flash = flaş, smoke = sis |
+| primaries | birincil silahlar | |
+| friendly fire | dost ateşi (FF) | |
+| bunnyhop / bhop | bunny hop / bhop | |
+| spray (logo) | spray | spraying bullets = tarama / taramak |
+| clutch, eco, rush, camp | clutch, eko, rush, kamp | camper = kampçı, "kamp yapmak" |
+| AFK, ping, lag | AFK, ping, lag | |
+| scoreboard | skor tablosu | |
+| clan tag | klan tagı | |
+| warmup | ısınma | |
+| half-time / overtime | devre arası / uzatma | |
+| side | taraf | |
+| draw | berabere / beraberlik | |
+| captain | kaptan | |
+| ready / not ready | hazır / hazır değil | commands like `/ready` kept |
+| scrim / mix | scrim / mix | |
+| pub server | public sunucu / pub | |
+| God mode | god mode (ölümsüzlük) | |
+| noclip | noclip | |
+| wallhack, aimbot, spinbot, triggerbot | wallhack (WH), aimbot, spinbot, triggerbot | |
+| hacker / cheater | hileci | "hile" = cheat |
+| teabag | teabag | |
+| tilt | tilt olmak | |
+| callouts | callout'lar (bölge isimleri) | |
+| rock the vote / rtv | harita oylaması (rtv) | keep `rtv`, `rtm` |
+| nominate | aday göstermek | |
+| demo (.dem) | demo | |
+| kill feed | kill feed | |
+| difficulty | zorluk | Kolay, Normal, Zor, Uzman |
+| personality | kişilik | |
+| regular (bot/player) | müdavim | a bot that keeps coming back |
+| radio commands | telsiz komutları | |
+
+## App terms
+
+| English | Turkish | Notes |
+|---|---|---|
+| app | uygulama | |
+| game | oyun | |
+| Play (page/button) | Oyna | |
+| server | sunucu | |
+| dedicated server | dedicated sunucu | |
+| host / hosting | sunucu açmak / host etmek | "a game you host" = senin açtığın oyun |
+| setup / set up | kurulum / kurmak | "Run full setup" = Tam kurulumu çalıştır |
+| install / reinstall | kur / yeniden kur | not "yükle" (that's upload) |
+| mods | modlar | page name "Modlar" |
+| add-ons | eklentiler | page name "Eklentiler" |
+| plugin | plugin | AMXX plugin; "eklenti" is taken by add-ons |
+| Rules (page) | Kurallar | match settings |
+| Fun & effects | Eğlence ve efektler; sidebar "Eğlence" | |
+| settings | ayarlar | page name "Ayarlar" |
+| preset | hazır ayar | |
+| admin | admin | roles: Sahip, Admin, Moderatör, VIP |
+| moderation | moderasyon | page name "Moderasyon" |
+| ban / kick / mute | banla / kickle / sustur; noun ban, kick, susturma | |
+| slay / slap | slay (öldür) / slap (tokat) | |
+| map rotation | harita döngüsü | |
+| Tools | Araçlar | page name |
+| editor | editör | |
+| Studio / Game Mode Studio | Studio / Game Mode Studio | name, keep |
+| Game Mode Menu | Game Mode Menu | name of in-game menu, keep; F3 |
+| nav / nav file | nav / .nav dosyası | |
+| learn (a map) | öğrenmek | Re-learn = Yeniden öğren |
+| waypoint | waypoint | |
+| build / compile | derlemek | "didn't build" = derlenmedi |
+| Repair | Onar | |
+| Get more | Daha fazlası | page name |
+| Skins & models | Skinler ve modeller | |
+| player model | oyuncu modeli | |
+| sound pack | ses paketi | |
+| pack (maps) | paket | |
+| favorite | favori | |
+| hidden | gizli | |
+| Community | Topluluk | page name |
+| backup / restore | yedek / geri yükle | |
+| defaults | varsayılanlar | "Restore defaults" = Varsayılanlara dön |
+| phone / phone panel | telefon / telefon paneli | |
+| QR code | QR kod | |
+| token | token | |
+| port | port | |
+| router | modem (router) | Turkish homes call it modem |
+| firewall | güvenlik duvarı | |
+| Find servers | Sunucu bul | |
+| player slots | slot | |
+| upload / download | yükle / indir | |
+| update | güncelleme / güncelle | |
+| next map | sonraki harita | |
+| map restart | harita yeniden başlatma (restart) | |
+| Stats | İstatistikler | |
+| Welcome page | Karşılama sayfası | |
+| Play with friends | Arkadaşlarla oyna | |
+| Servers | Sunucular | |
+| Maps | Haritalar | |
+| Sounds | Sesler | |
+| My library | Kütüphanem | |
+| AI agent | AI ajanı | |
+| console | konsol | |
+| cvar | cvar | |
+| log | log / kayıt | |
+
+## UI verbs
+
+| English | Turkish |
+|---|---|
+| Save / Saving… | Kaydet / Kaydediliyor… |
+| Cancel | İptal |
+| Close | Kapat |
+| Back | Geri |
+| Try again | Tekrar dene |
+| Delete / Remove | Sil / Kaldır |
+| Install / Reinstall | Kur / Yeniden kur |
+| Start / Stop | Başlat / Durdur |
+| Restart | Yeniden başlat |
+| Open | Aç |
+| Add | Ekle |
+| Copy / Copied | Kopyala / Kopyalandı |
+| Undo / Redo | Geri al / Yinele |
+| Import / Export | İçe aktar / Dışa aktar |
+| Rename | Yeniden adlandır |
+| Search | Ara |
+| Show / Hide | Göster / Gizle |
+| Switch (game) | Değiştir / Geç |
+| Got it | Anladım |
+| Couldn't … | … yapılamadı / -amadık |
+
+## Setting option labels (quoted in rules notes)
+
+Fixed = Sabit, Fill server = Sunucuyu doldur, Per human = İnsan başına, Minimal = Minimum,
+Radio = Telsiz, None = Yok, Remove = Kaldır, Players vote = Oyuncular oylar,
+Next on the list = Listedeki sonraki, Random from the list = Listeden rastgele,
+Toxic = Toksik, Friendly = Dostça, Plain = Sade, Closet / Mixed / Rage =
+Gizli / Karışık / Rage, Mostly = Çoğunlukla, Always = Her zaman, Their own way = Kendi
+tarzıyla, "Bots can be rude" = Botlar kaba olabilir, "Spawn protection" = Spawn koruması,
+"Bots answer you" = Botlar sana cevap verir, "Welcome screen" = Karşılama ekranı,
+Random (spawns) = Rastgele.
+
+## Bot styles
+
+Orijinal, Çaylak lobisi, Public sunucu, Karışık lobi, Net kafe (LAN party), Matchmaking,
+Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler.

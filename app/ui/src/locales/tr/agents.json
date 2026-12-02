@@ -1,0 +1,62 @@
+{
+  "aiAgents": "AI ajanları",
+  "changeFailed": "Bu ayar değiştirilemedi.",
+  "changes": {
+    "ask": "AI ajanları bir şeyleri değiştirebilsin mi? O zaman araçlarda haritaları ve nav'ları düzenleyebilir, sunucularını başlatıp durdurabilir ve değiştirebilirler. Bir dosyanın üstüne yazan ya da insanların oyununu kesen her şeyden önce burada sana sorulur.",
+    "label": "AI ajanlarının değişiklik yapmasına izin ver",
+    "note": "Harita ve nav düzenleme, sunucu başlatma ve durdurma. Bir dosyanın üstüne yazan ya da insanların oyununu kesen her şeyden önce sana sorulur.",
+    "title": "Değişikliklere izin ver"
+  },
+  "clear": "Temizle",
+  "clearing": "Temizleniyor…",
+  "connect": {
+    "note": "Sen açmadıkça kapalı. Değişikliklere de izin verene kadar ajanlar sadece bakabilir.",
+    "title": "AI ajanlarının bağlanmasına izin ver"
+  },
+  "copiedInto": "Kopyalandı. Şuraya yapıştır: {{where}}.",
+  "copiedTerminal": "Kopyalandı. Bir terminale yapıştır.",
+  "copy": "Kopyala",
+  "copyFailed": "Kopyalanamadı. Metni seçip elle kopyala.",
+  "didnTWork": "Olmadı",
+  "done": "Tamam",
+  "intro": "Claude Code gibi kodlama ajanlarının Loner-Strike'ın Araçlar'ını (Beta) kullanmasına izin ver: haritaları okumak, botlar için kontrol etmek, harita editöründe yapı kurmak, nav'ları düzeltmek, sunucularını yönetmek. Sadece bu bilgisayarda token'ı olan programlar bağlanabilir.",
+  "limits": {
+    "secrets": "Şifreler, token'lar ve anahtarlar ajanlara asla gösterilmez.",
+    "text": "Ajanlar uygulamada senin yapabildiklerini, aynı sayfaların kurallarıyla yapabilir. Silen, kaldıran, kickleyen ya da banlayan, içinde insan olan bir sunucuyu durduran, oyununu kapatan ya da herkese açık veya çevrim içi olan her şeyden önce burada sana sorulur. Bunlar sadece sende kalır:",
+    "title": "Ajanların yapamadıkları"
+  },
+  "loadFailed": "Bu ayar yüklenemedi.",
+  "log": {
+    "note": "Loner-Strike açıldığından beri, en yenisi önce.",
+    "title": "Ajanların yaptıkları"
+  },
+  "making": "Oluşturuluyor…",
+  "notAllowed": "İzin yok",
+  "nothingYet": "Henüz bir şey yok.",
+  "saving": "Ayar kaydediliyor…",
+  "setup": {
+    "agent": "Ajanın",
+    "http": "Program başlatamayan ajanlar için ya da HTTP'yi tercih ediyorsan. Adres ve token kurulumun içinde: aşağıdan yeniden başlatmalarda aynı token'ı koru ya da her yeniden başlatmadan sonra tekrar kopyala.",
+    "movingPort": "Yeni porta geçiliyor…",
+    "note": "Bir kez kur. Normal kurulum, uygulamayı kendisi bulan Loner-Strike köprüsünü başlatır; böylece yeniden başlatmalardan sonra da çalışmaya devam eder.",
+    "port": "AI ajanları için port",
+    "portRange": "1024 ile 65535 arasında bir port seç.",
+    "title": "Bir ajan bağla",
+    "httpInstead": "Bunun yerine token ile HTTP üzerinden bağlan"
+  },
+  "token": {
+    "keep": "Yeniden başlatmalarda aynı token'ı koru",
+    "keepNote": "HTTP kurulumları için. Kapalı: Loner-Strike her açıldığında yeni bir token, yani eskisi kendiliğinden çalışmaz olur.",
+    "made": "Yeni token oluşturuldu.",
+    "makingLong": "Yeni token oluşturuluyor…",
+    "new": "Yeni token",
+    "newAsk": "Yeni token oluşturulsun mu? Eskisini kullanan HTTP kurulumları, kurulumu tekrar kopyalayana kadar çalışmaz. stdio köprüsü yenisini kendisi alır.",
+    "portLabel": "Port",
+    "tokenLabel": "Token:",
+    "hide": "Gizle",
+    "show": "Göster"
+  },
+  "turningOff": "AI ajanları kapatılıyor…",
+  "turningOn": "AI ajanları açılıyor…",
+  "unreachable": "Uygulamaya ulaşılamadı."
+}
