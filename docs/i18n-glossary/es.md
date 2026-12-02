@@ -565,3 +565,26 @@ choice is named in straight double quotes exactly as translated: "Para cada juga
   (creatures) "manada" · tier "nivel" · modifier "modificador" · handle "handle" · keys
   (component key=value) "keys" · hitgroup "hitgroup" · shrinking zone "zona que se achica" ·
   HUD slot "espacio del HUD" · squad "escuadrón", side "bando".
+- **Part 2 (world~alltalk … vec~make)**: world cvars Alltalk, Límite de tiempo / victorias /
+  frags · Steam ID, Ping "Ping del jugador", Is Supporter "¿Es colaborador?" · downed (the
+  components' revive: Make Downed "Dejar caído", Is Downed "¿Está caído?", Downed Player Out
+  "Caído sin revivir") is **caído**, kept apart from knocked down "derribado" (kd~ nodes) ·
+  Bots: X "Bots: <minúscula>" (Bots: fase, Bots: objetivo, Bots: etiqueta), single-bot nodes
+  "Bot: ir a / quedarse / seguir / liberar", Bot Nature/Trait "Naturaleza/Rasgo del bot" ·
+  Creature X verbs "Criatura: ir a / atacar / quedarse / huir a / volver a su IA" · Personality
+  influence "Influencia de la personalidad" · tag (Bots) "etiqueta" · layer of the map "nivel
+  del mapa" · squad "escuadrón" (Set Squad "Fijar escuadrón") · round clock "reloj de ronda" ·
+  Blueprint flow: Sequence "Secuencia", Do Once "Hacer una vez", Do N "Hacer N veces", Gate
+  "Compuerta", Flip Flop "Alternar", For Loop (with Break) "Bucle For (con corte)", While Loop
+  "Bucle While", For Each (array) "Para cada", Switch on Number/Text/Enum "Switch por
+  número/texto/enum", Retriggerable Delay "Espera reiniciable", Set Timer by Function/Event
+  "Fijar timer por Función/evento", Call Custom Event "Llamar evento personalizado", Fire Custom
+  Event (amx) "Lanzar evento personalizado", On Custom Event "Evento personalizado recibido",
+  Function Entry "Entrada de Función", Return Node "Nodo de retorno", Macro Entry/Exit
+  "Entrada/Salida de Macro", Print String "Imprimir texto", Clamp "Limitar", Lerp "Interpolar
+  (lerp)", Append "Unir texto", Make Vector "Crear vector" · pins: Loop Body "Cuerpo del bucle",
+  Completed "Completado", Enter/Exit "Entrada/Salida", Default "Por defecto", Holds "Contiene",
+  Item "Elemento", Looping "En bucle", Key (table) "Clave" but marker/component key "Key" ·
+  Casting nodes keep "Casting:" in help; As Player/Creature "Como jugador/criatura".
+- **Part-3 titles fixed by part 2's help**: Play Sound at Location "Reproducir sonido en un
+  lugar" (part 2's Play Sound At is "Reproducir sonido en posición").
