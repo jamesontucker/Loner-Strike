@@ -428,3 +428,80 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | compass | N, NE, L, SE, S, SO, O, NO | |
 | meeting / voted out | reunião / expulso na votação | |
 | race place | %dº | RC_PLACE |
+
+## Studio node titles (studio/nodes.json)
+
+Node titles are translated, short, sentence case (acronyms stay: HUD, NPC, C4). In help
+text a node, pin, setting or choice is named in straight double quotes as translated:
+"Para cada jogador", "Então", "Sim". Help is "Roda…" (runs), "Segue…" (goes on).
+
+- **Events**: short past-tense statement: Round Started "Round começou" (matches
+  canvas.start), Round Ended "Round terminou", Player Killed "Jogador morto", Player Spawned
+  "Jogador deu spawn", Player Joined/Left "Jogador entrou/saiu", Player Hurt "Jogador ferido",
+  Bomb Planted/Defused "Bomba plantada/desarmada", Bomb Exploded "Bomba explodiu", Point
+  Captured "Ponto capturado", Wave Started "Onda começou", Creature Killed "Criatura morta",
+  Team Changed "Trocou de time", Map Started "Mapa começou", New Round "Novo round",
+  Knocked Down "Jogador caiu", Got Up "Levantou", Bled Out "Sangrou até morrer", Landed
+  "Pousou", Perk Bought "Perk comprado", Chat Command "Comando no chat".
+- **Actions**: infinitive + object: Set X "Definir X" (Set Health "Definir vida", Set
+  Variable "Definir variável", Set Setting "Definir configuração"), Get X "Obter X" (Get
+  Variable "Obter variável", Get Setting "Obter configuração", Get Transform "Obter
+  transform"), Give X "Dar X", Spawn X / Create X / Make X "Criar X" (Criar criatura, Criar
+  NPC, Criar projétil, Criar componente, Criar caixa), Remove X "Remover X", Find X
+  "Encontrar X", Start/Stop "Iniciar/Parar", Add To Variable "Somar à variável", Add Score
+  "Somar pontos", Call Function "Chamar Função", Drop Weapon "Dropar arma", Respawn "Dar
+  respawn", Kill "Matar", Knock Down "Derrubar", Get Up "Levantar".
+- **Getters**: a noun: Health Of "Vida do jogador", Team Of "Time do jogador", Name Of "Nome
+  do jogador", Money Of "Dinheiro do jogador", Score Of "Pontos do jogador" (score = pontos,
+  frags), Deaths Of "Mortes do jogador". World settings: the setting's name (Gravity
+  "Gravidade", Round Time "Tempo do round", Freeze Time "Freeze time", Friction "Atrito");
+  setters "Definir …".
+- **Questions** end with "?": Is Team "Está no time?", Is Alive "Está vivo?", Is Bot "É
+  bot?", Is Role "Tem o papel?", Has Perk "Tem o perk?", Is Knocked Down "Está caído?", Text
+  Is "Texto é igual?", Is Freeze Time "É freeze time?", Is Valid "É válido?".
+- **Blueprint nodes**: Branch "Ramificação", Compare "Comparar", And / Or "E / Ou", Not "Não
+  lógico", Math "Matemática", Random Number "Número aleatório", Delay "Esperar", Repeat
+  "Repetir", Countdown "Contagem regressiva", Function "Função", For Each Player "Para cada
+  jogador", For Each Entity "Para cada entidade", For Each Creature "Para cada criatura",
+  Arrays > For Each "Arrays > Para cada", Pick Random Player/Entity "Jogador/Entidade
+  aleatório(a)", Select "Selecionar", Make Color "Criar cor", Color (node) "Cor".
+- Named in part 1's help, to use as titles in parts 2-3: Switch To Weapon "Trocar para
+  arma", Remove Weapon "Remover arma", Play Sound 2D "Tocar som 2D", Kill Feed Line "Linha no
+  kill feed", Player About To Be Hurt "Jogador vai ser ferido", Players In Radius "Jogadores
+  no raio", Find Entities "Encontrar entidades", Entities In Radius "Entidades no raio", Get
+  Entity Transform "Obter transform da entidade".
+- **Pins**: Then "Então" · True / False "Sim" / "Não" (as the Yes/No type "Sim/Não") · Each
+  (loop body, Repeat tick) "A cada vez" · Break "Interromper" · Index "Índice" · Done
+  "Concluído" · Found "Encontrado" · None "Nenhum" · Result "Resultado" · Value "Valor" ·
+  Condition "Condição" · Who "Quem" · Only these "Só estes" · Spawned / Failed "Criado" /
+  "Falhou" · Success "Sucesso" · Moved "Movido" · Failure reason "Motivo da falha" · At
+  entity / At position "Na entidade" / "Na posição" · Local offset "Deslocamento local" ·
+  Rotation offset "Deslocamento da rotação" · Velocity and Speed both "Velocidade" ·
+  Direction "Direção" · Scale "Escala" · Hit Position "Posição do acerto" · Attacker
+  "Atacante" · Victim "Vítima" · Killer "Quem matou" · On Hit / On Expired "Ao acertar" / "Ao
+  expirar" · Owner "Dono".
+- **Stock help phrases**: "Runs this node." "Roda este node." · "Goes on when it's done."
+  "Segue quando termina." · "Runs on X." "Roda no caso "X"." · "Leave it empty to use the
+  setting." "Deixe vazio para usar o valor escolhido no node." · "A wire into the pin of
+  the same name is used instead." "Um fio ligado ao pin de mesmo nome tem prioridade." ·
+  "Needs a wire." "Precisa de um fio." · "Optional." "Opcional." · "On or off." "Ligado ou
+  desligado." · "A number from 0.1 to 60." "Um número de 0,1 a 60." (decimal comma, digits
+  otherwise as typed) · "Pick one: a, b." "Escolha: a; b." · "<Label>: a number / yes or
+  no / text / an entity (a thing in the map) / a position or direction (X, Y, Z)" "<Rótulo>:
+  um número / sim ou não / texto / uma entidade (algo no mapa) / uma posição ou direção (X,
+  Y, Z)" · examples: "Quando um round começa, "X" roda." / "Quando um jogador dá spawn,
+  "X" é lido e mostrado no console do servidor." / ""X" mostra no console do servidor o
+  que entrega."
+- **Spawn collision choices** (Unreal names stay in parentheses in help): "Sempre criar,
+  ignorar colisões" · "Tentar um lugar perto, mas sempre criar" · "Tentar um lugar perto,
+  não criar se seguir ocupado" · "Não criar se estiver ocupado" · "Tentar de novo a cada N
+  segundos, até M vezes"; If the spot is blocked "Se o lugar estiver ocupado"; Face the way
+  At entity faces "Olhar para onde a entidade olha". Failure reason values (Blocked, Out of
+  entity slots…) stay English (runtime text).
+- **Mode words**: role (in a mode: traitor, medic) "papel" (not "cargo", which is server
+  roles) · perk "o perk" · pickup "pickup" · supply drop "drop de suprimentos" · spawner
+  "spawner" (wave spawner "spawner de ondas") · turret "torreta" · interactable "interagível" ·
+  knocked down / down "caído", knock down "derrubar" · bleed out "sangrar até morrer" ·
+  mystery box "caixa misteriosa" (roll = girar) · loot roll "sortear" · round table "tabela
+  de rounds" · pack (creatures) "bando" · modifier "modificador" (Times = Multiplicador) ·
+  handle "handle" · keys (component key=value) "keys".
