@@ -366,3 +366,32 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | regular (bot) / passing through | завсегдатай / залётный | |
 | play styles: rusher, roamer, lurker, camper, knifer | рашер, бродяга, люркер, кемпер, ножевик | |
 | skill | скилл | |
+
+## Map tools, Plugin Studio, crosshair builder (navfix, doctor, health, callouts, overview, assets, demos, plugins, playercfg)
+
+| English | Russian | Note |
+|---|---|---|
+| nav area / link / both ways / one way / drop | область / связь / в обе стороны / в одну сторону / спуск | Nav fixer |
+| reach check | проверка доступности | |
+| hiding spot | укрытие | |
+| crouch / jump / precise / no jump (area flags) | Присед / Прыжок / Точно / Без прыжков | |
+| snap to floor | опустить на пол | |
+| bot knowledge | знания ботов | = map knowledge |
+| safe fix / Fix all safe | безопасное исправление / «Исправить безопасное» | Map doctor |
+| download list (.res) | список загрузки (.res) | |
+| bot-minute | бот-минута | Map simulator |
+| deaths to the map | смерти от карты | |
+| floor (story) | этаж | |
+| Paint / Erase / Pick (callouts tools) | Кисть / Ластик / Выбор | |
+| decal / props / wireframe | декаль / объекты / каркас | Textures & models |
+| look (model skin) | вариант (скин) | |
+| My plugins | «Мои плагины» | |
+| native / forward / stock | native / forward / stock | kept in sentences |
+| debug mode | режим отладки | |
+| Try it in my game | «Попробовать в игре» | |
+| crosshair / sensitivity / zoomed sensitivity | прицел / сенса / сенса в прицеле | |
+| quick switch | квик-свитч | |
+| net graph / raw input / rates | net graph / raw input / рейты | |
+| Take out (Loner-Strike's lines) | убрать | |
+| the builder (config) | конструктор | |
+| cut short (demo) | оборвана | |
