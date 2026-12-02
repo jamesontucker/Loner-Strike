@@ -134,7 +134,7 @@
     "sec": "{{n}} s",
     "min": "{{n}} min",
     "minSec": "{{min}} min {{sec}} s",
-    "hMin": "{{h}} godz. {{min}} min",
+    "hMin": "{{h}} h {{min}} min",
     "hAgo": "{{n}} godz. temu",
     "dAgo": "{{n}} d temu",
     "h": "{{n}} godz."

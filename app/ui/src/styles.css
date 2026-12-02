@@ -773,7 +773,7 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .pick[aria-pressed="true"] { color: var(--bone); border-color: rgba(196,181,80,.6); background: var(--panel-2); }
 .pick:disabled { cursor: default; }
 .pick-name { font-weight: 700; }
-.pick-name small { margin-inline-start: 6px; color: var(--bone-faint); font-weight: 600; font-size: 12px; }
+.pick-name small { unicode-bidi: isolate; margin-inline-start: 6px; color: var(--bone-faint); font-weight: 600; font-size: 12px; }
 .pick-desc { font-size: 13px; color: var(--bone-faint); line-height: 1.3; }
 .pick .bots-note { grid-column: 2; margin-top: 2px; }
 .review { margin: 0 0 12px; padding-inline-start: 18px; display: grid; gap: 6px; }
@@ -800,7 +800,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 
 /* ---- ways to play with friends ----------------------------------------------- */
 .methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
-.method { text-align: start; display: grid; gap: 3px; padding: 10px 12px; border: 1px solid transparent; border-radius: 3px; background: var(--panel); box-shadow: var(--raised); }
+.method { text-align: start; display: grid; align-content: start; gap: 3px; padding: 10px 12px; border: 1px solid transparent; border-radius: 3px; background: var(--panel); box-shadow: var(--raised); }
 .method:hover { background: var(--panel-2); }
 .method[aria-checked="true"] { border-color: var(--signal); background: var(--panel-2); }
 .method-name { font-weight: 700; display: flex; align-items: center; gap: 6px; }
@@ -1041,6 +1041,8 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
   .server-tabs::-webkit-scrollbar-thumb { background: var(--signal); border-radius: 2px; }
   /* 44px touch targets, and 16px text so phones don't zoom into fields */
   .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
+  /* a link styled as a button: its label centered in the taller box, like a real button's */
+  a.btn { display: inline-flex; align-items: center; justify-content: center; }
   .chip { padding: 8px 12px; }
   input, textarea, select { font-size: 16px; }
   .upkeep li { flex-direction: column; align-items: stretch; }
@@ -1049,6 +1051,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 /* touch screens of any size (tablets are wider than the phone layout): 44px targets */
 @media (pointer: coarse) {
   .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; }
   .link.inline { padding: 10px 4px; margin: -10px -4px; }
 }
 /* a section jumped to clears the sticky top bar */
@@ -1220,7 +1223,7 @@ a.btn.primary { color: var(--signal-ink); }
 }
 
 /* ---- setup: the Radio button sits top right (see .setup-radio) -------------------- */
-.setup-card { position: relative; }
+.setup-card { position: relative; min-width: 0; }
 /* setup's first screen: the language, before anything else */
 .setup-lang { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; color: var(--bone-dim); }
 .setup-lang select { min-width: 200px; }
@@ -1901,6 +1904,8 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .browser-row .c-lock, .browser-row .c-vac { display: grid; place-items: center; color: var(--bone-dim); }
 .browser-table:focus-within .browser-row[aria-selected="true"] .c-lock, .browser-table:focus-within .browser-row[aria-selected="true"] .c-vac { color: #fff; }
 .browser-row .c-players, .browser-row .c-bots, .browser-row .c-ping { text-align: end; font-variant-numeric: tabular-nums; }
+/* "No reply" can be longer than the column in other languages: two lines, never cut */
+.browser-row .c-ping { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; }
 .browser-row:not(.head) .c-bots { color: var(--bone-dim); }
 .browser-row.players-row { grid-template-columns: minmax(140px, 1fr) 70px 80px; }
 .browser-body .browser-row:not(:last-child) { border-bottom: 1px solid rgba(0, 0, 0, .12); }
@@ -1964,6 +1969,8 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 /* Get more: a search on its way */
 .gb-search { display: flex; gap: 6px; flex: 1; min-width: 0; }
 .gb-search .search { flex: 1; min-width: 0; }
+.gb-search > .btn { white-space: nowrap; }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .gb-search { flex-basis: 100%; } }
 .search-status { display: inline-flex; align-items: center; gap: 6px; color: var(--bone-dim); font-size: 13px; white-space: nowrap; }
 .maps.grid.stale { opacity: .45; transition: opacity .15s; pointer-events: none; }
 .setting .style-pick { justify-self: start; }

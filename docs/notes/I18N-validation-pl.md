@@ -91,3 +91,7 @@ Stary wyjadacz, Szpaner, Zamknij, Info, Daj rolę X, Twój nick, Styl cziterów,
 
 No findings pointed at English hardcoded in code. The Studio Limits setting names (limits.ts)
 are still English-only in the app, as before.
+
+## QA
+
+- App (visual QA): `common:units.hMin` „{{h}} godz. {{min}} min” → „{{h}} h {{min}} min” (SI symbol, fits any number): the Played column on Stats wrapped to two lines.

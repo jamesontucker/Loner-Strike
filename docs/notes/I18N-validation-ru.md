@@ -90,3 +90,7 @@ new. `i18n-studio-nodes.py --check` passes. modeSettings.json regenerated from l
 
 - editor `iOPanel.nothingHasThisName` starts with a closing ” because IOPanel.tsx hardcodes
   the opening “; languages that use «» can't fix the pair. The quotes belong in the string.
+
+## QA
+
+- App (visual QA): `settings:game.switchTo` and `switchToNotSetUp` „Переключиться на …” → „Перейти на …”: the button wrapped to two lines at phone width (Settings, Game).

@@ -78,8 +78,8 @@
   "game": {
     "title": "Игра",
     "notFound": "Не удалось найти Condition Zero или Counter-Strike 1.6 на этом компьютере.",
-    "switchTo": "Переключиться на {{game}}",
-    "switchToNotSetUp": "Переключиться на {{game}} (не установлено)",
+    "switchTo": "Перейти на {{game}}",
+    "switchToNotSetUp": "Перейти на {{game}} (не установлено)",
     "switching": "Переключение…",
     "switchOnComputer": "Переключать игры можно только на компьютере, где запущен Loner-Strike.",
     "forget": "Забыть",
