@@ -283,3 +283,17 @@ ones that changed the most).
   a third of the way, with the doors there opened (~35 s); they're caught on the way (0/5). Nothing blocks the
   route on the nav (1910 of 1942 areas walked to) - it's distance and survival.
 - Boost skill: not started.
+
+## Round 9: boosts
+
+- Learning with `bot_ls_nav_boost 1` adds the floors a player's body reaches off a teammate's head (crouched +92,
+  standing +128). In play a nav link up more than a crouch-jump is a boost link (counted on load): dear in the
+  paths, no way for zombies or a lone human. At its foot the first human crouches as the base; the next walks on,
+  jumps onto its head and crouch-jumps up; the base stays (ls-ze2 `c8fdaec`).
+- moon_palace: 232 boost links; walked to from the spawn 247 -> 1510 of 2179 areas. safe_base4: 164 boost links,
+  1891 of 1999, the escape reached. Sims (15 min): boosts done in play (moon 10 climbs up, safe 4), humans across
+  moon's barrier (2909 samples past it, as far as y 1728); wins moon 0/2, safe 0/5 - the rest of each route
+  (moon's escape train, safe's last train) not worked on yet.
+- Navs: `~/loner-strike-sim/navpack/ze-relearn-20261202d/` (moon_palace, safe_base4), copied into raw/ (the old ones
+  in raw.before-ze-20261202d), package.py dry run fine (134 maps). These navs carry boost links: with a brain
+  without the boost skill, bots path up ledges they can't climb - ship them with the ls-ze2 brain, not before.
