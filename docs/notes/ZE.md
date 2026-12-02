@@ -297,3 +297,33 @@ ones that changed the most).
 - Navs: `~/loner-strike-sim/navpack/ze-relearn-20261202d/` (moon_palace, safe_base4), copied into raw/ (the old ones
   in raw.before-ze-20261202d), package.py dry run fine (134 maps). These navs carry boost links: with a brain
   without the boost skill, bots path up ledges they can't climb - ship them with the ls-ze2 brain, not before.
+
+## Round 10: long runs (blackmesa), moon and safe
+
+Brain ls-ze2 `db28a4f`, `7a1785c` (sims on v58/v59, 12 bots, 15 min a run):
+
+- Barricades: a breakable across the way (wall-like, not a slab or glass floor, not trigger-only) is shot by every
+  human with it in sight, every frame. Before, nobody ever "saw" one (the visibility test stopped on the brush's own
+  face), so it waited for the stock stuck handler. blackmesa's 1000-health boards: 10-20 s -> about 4. Trigger-only
+  breakables are no longer switches to shoot (blackmesa's humans stood at its blast wall).
+- Covering (leapfrog): with a zombie coming up behind in sight and another human by it, a human at the back holds
+  3-5 s, then runs on and the next at the back covers (`bot_ls_ze_cover`, default 1). `ls_mode ze pack` shows each
+  player's walk left to the goal. A/B on glacial_dp: on 2/7, off 2/6 - no clear gain or loss.
+- The walk to a far escape ride (blackmesa's heli) is now a run: kept to in fights, the pack waits and covers on the
+  way, and the walk gives up after 300 s, not 90. Humans caught alone on blackmesa: 50-64% -> 28-44%.
+- A climb a human gave up on twice (mid-fight too) takes that link and the rest onto the same ledge out of every
+  path for two minutes.
+- Boosts: one climber at a time, the rest a step back; one base shared along a ledge; a ledge on a raised block in a
+  big floor area gets its foot outside the block.
+- Results:
+  - blackmesa 0 (8 rounds a run, several runs). The pack is now at the balcony in 40-50 s (was 80+), but it stops
+    there: the nav has bogus links up the 350-unit wall under the balcony, and once they're out of the paths there's
+    no walkable way up from that side. The ladder at (-660 -670) is in a pit reached only from above. Best progress
+    is about 6,250 of the 17,500-unit route. The next step is the nav (where the map's real way up is), not survival.
+  - keep_surviving 3/3 (was 3/8). glacial_dp 2/7 and 2/6. glacial_1 2/5 (was 1/4, 2/6). No regressions.
+  - moon 0 (time runs out, 167 boosts climbed in a run). The humans stop at (1100 1700 0): what's walked to ends
+    there (1510 of 2179 areas), a ledge 134 up (past a standing boost). The escape button and train lie beyond, so
+    the train isn't the blocker yet.
+  - safe 0: the boosts on its route still fail (400 tries, 1 climb), humans caught at (-500 -1100) and (1200 -300).
+    Its last "train" is a gate that drops 64 units 20 s after the call button, and the end's hurt comes at 25 s.
+- No new navs this round. Servers A and B restored (0 extra files).
