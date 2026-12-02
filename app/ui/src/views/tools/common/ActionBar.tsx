@@ -128,7 +128,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
       </span>
     ) : errors > 0 ? (
       <span className="tl-ab-state error">
-        <Trans t={tx} k="thingToFixBeforeSaving" vars={{ errors, v2: errors === 1 ? "" : "s" }} />
+        <Trans t={tx} k="thingToFixBeforeSaving" vars={{ errors, count: errors }} />
       </span>
     ) : dirty ? (
       <span className="tl-ab-state dirty">

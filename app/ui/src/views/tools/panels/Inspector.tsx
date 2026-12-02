@@ -165,7 +165,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
                   ) : (
                     v
                   )}
-                  {to && to.length > 1 && <span className="muted"> {" "}<Trans t={tx} k="more" vars={{ v1: to.length - 1 }} /></span>}
+                  {to && to.length > 1 && <span className="muted"> {" "}<Trans t={tx} k="more" vars={{ count: to.length - 1 }} /></span>}
                 </dd>
               </div>
             );

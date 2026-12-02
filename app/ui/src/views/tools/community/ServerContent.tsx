@@ -87,7 +87,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
       <div className="section-head">
         <div className="section-title"><h2>{tx("communityContent")}</h2></div>
         <p>
-          <Trans t={tx} k="mapsAndGameModeStudio2" vars={{ name: server.name, v2: q.data.server.remote ? tx("uploaded") : "" }} />
+          <Trans t={tx} k="mapsAndGameModeStudio2" vars={{ name: server.name, uploaded: q.data.server.remote ? tx("uploaded") : "" }} />
         </p>
       </div>
       {copying && (

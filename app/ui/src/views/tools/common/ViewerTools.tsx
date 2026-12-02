@@ -127,7 +127,7 @@ export function ViewerTools({ map }: { map: string }) {
   const addBookmark = () => {
     const p = control.pose?.();
     if (!p) return toast(tx("n3dViewIsntYet"), true);
-    const name = tx("spot", { v1: marks.length + 1 });
+    const name = tx("spot", { number: marks.length + 1 });
     const next = [...marks, { name, pos: round(p.pos), target: round(p.target) }].slice(-MAX_BOOKMARKS);
     setMarks(next);
     saveBookmarks(map, next);

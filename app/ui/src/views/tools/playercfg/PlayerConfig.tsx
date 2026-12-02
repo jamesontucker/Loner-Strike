@@ -77,7 +77,7 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
   }, [waiting, onPick]);
   return (
     <span className="pc-key">
-      <button ref={btn} type="button" className={`btn small pc-key-btn${waiting ? " waiting" : ""}`} aria-label={tx("pressChooseKey", { label, v2: value ? keyLabel(value) : tx("noKey") })} onClick={() => setWaiting((w) => !w)}>
+      <button ref={btn} type="button" className={`btn small pc-key-btn${waiting ? " waiting" : ""}`} aria-label={tx("pressChooseKey", { label, key: value ? keyLabel(value) : tx("noKey") })} onClick={() => setWaiting((w) => !w)}>
         {waiting ? tx("pressKey") : value ? keyLabel(value) : tx("chooseKey")}
       </button>
       {value && !waiting && (

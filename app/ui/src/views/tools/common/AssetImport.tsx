@@ -194,7 +194,7 @@ export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: Return
     <p className="muted cs-none ai-empty">
       {tx("no")} {what} matches.{" "}
       <button type="button" className="link inline" disabled={!!imp.busy} onClick={() => void imp.importFile()}>
-        <Trans t={tx} k="importAFile" vars={{ v1: EXT[kind] }} />
+        <Trans t={tx} k="importAFile" vars={{ ext: EXT[kind] }} />
       </button>
     </p>
   );

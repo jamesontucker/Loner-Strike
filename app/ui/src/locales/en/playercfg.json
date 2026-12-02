@@ -41,7 +41,7 @@
   "presets": "Presets",
   "pressKey": "Press a key…",
   "pressKeysButtonKey": "Press a key's button, then the key, mouse button or wheel. Esc stops. F3 and F4 stay Loner-Strike's menus.",
-  "pressChooseKey": "{{label}}: {{v2}}. Press to choose a key",
+  "pressChooseKey": "{{label}}: {{key}}. Press to choose a key",
   "putBack": "Put back",
   "putBack2": "Put back.",
   "putBackPreviousFile": "Put back the previous file",

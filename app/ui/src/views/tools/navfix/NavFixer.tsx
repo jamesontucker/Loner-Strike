@@ -460,7 +460,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                         <Check checked={oneWay} onChange={setOneWay} label={tx("oneWayDrop")} title={tx("dropBotsCantClimb")} />
                       </>
                     ) : (
-                      <p className="small-note"><Trans t={tx} k="dragOnTheFloorCorners" vars={{ v1: fly && layout !== "top" ? tx("middle") : tx("right") }} /></p>
+                      <p className="small-note"><Trans t={tx} k="dragOnTheFloorCorners" vars={{ button: fly && layout !== "top" ? tx("middle") : tx("right") }} /></p>
                     )}
                   </section>
                 )}
@@ -511,7 +511,7 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
     : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linking2", { linkFrom, v2: oneWay ? tx("oneWay") : "" }) : ""}</span>
+      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linking2", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</span>
       <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
       <span className="tools-hint">{hint}</span>
     </div>
@@ -526,7 +526,7 @@ function ModeChip({ mode, linkFrom, oneWay, setOneWay, onDone, fly }: { mode: Mo
       <strong>{mode === "draw" ? tx("drawingAreas") : mode === "hints" ? tx("mapHints") : tx("linking")}</strong>
       <span className="navfix-chip-text">
         {mode === "draw"
-          ? tx("dragFloorDragPans", { v1: fly ? "middle" : "right" })
+          ? tx("dragFloorDragPans", { button: fly ? tx("middle") : tx("right") })
           : mode === "hints"
             ? tx("likeWaypointsTopNav")
             : linkFrom === null
@@ -557,7 +557,7 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
   let tone = "";
   if (mode === "draw") {
     if (draft && (draft.w || draft.h)) {
-      text = tx("text", { round: Math.round(draft.w), round2: Math.round(draft.h), v3: draft.snapped ? tx("linedAreaNext") : "" });
+      text = tx("text", { round: Math.round(draft.w), round2: Math.round(draft.h), snapped: draft.snapped ? tx("linedAreaNext") : "" });
       tone = draft.snapped ? "snap" : "";
     } else text = tx("dragDrawArea");
   } else if (linkFrom === null) text = area !== null ? tx("linkArea", { area }) : tx("clickAreaStart");
@@ -567,7 +567,7 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
     const there = !!a?.conns.flat().includes(area);
     const back = !!st.nav.areas[st.nav.index.get(area) ?? -1]?.conns.flat().includes(linkFrom);
     const one = oneWay || shift;
-    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, v2: one ? "→" : "↔", area, v4: one ? tx("oneWayDrop2") : tx("bothWays2") });
+    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, arrow: one ? "→" : "↔", area, direction: one ? tx("oneWayDrop2") : tx("bothWays2") });
     tone = one ? "out" : "link";
   }
   const host = document.querySelector(".navfix-canvas")?.getBoundingClientRect();
@@ -687,7 +687,7 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
   return (
     <>
       <p className="small-note muted">
-        <Trans t={tx} k="unitsFloorAt" vars={{ round: Math.round(a.se[0] - a.nw[0]), round2: Math.round(a.se[1] - a.nw[1]), round3: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), v4: a.place ? ` · ${st.nav.places[a.place - 1]}` : "", v5: reach === REACH_NEVER ? tx("botsCantGet") : reach === REACH_TRAP ? tx("botsCantGetBack") : reach === REACH_FALLS ? tx("botsGetFallingNo") : "", v6: a.hiding.length ? tx("hidingSpot", { count: a.hiding.length, v2: a.hiding.length === 1 ? "" : "s" }) : "" }} />
+        <Trans t={tx} k="unitsFloorAt" vars={{ round: Math.round(a.se[0] - a.nw[0]), round2: Math.round(a.se[1] - a.nw[1]), round3: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), place: a.place ? ` · ${st.nav.places[a.place - 1]}` : "", reach: reach === REACH_NEVER ? tx("botsCantGet") : reach === REACH_TRAP ? tx("botsCantGetBack") : reach === REACH_FALLS ? tx("botsGetFallingNo") : "", hiding: a.hiding.length ? tx("hidingSpot", { count: a.hiding.length }) : "" }} />
       </p>
       <h4>
         {tx("links")} <Info text={tx("botsWalkAreaOnes")} />

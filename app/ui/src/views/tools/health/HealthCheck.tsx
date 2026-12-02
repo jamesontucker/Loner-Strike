@@ -41,7 +41,7 @@ const BOTS = ["6", "12", "20"];
 function duration(secs: number) {
   const s = Math.max(0, Math.round(secs));
   if (s < 60) return `${s} s`;
-  return s % 60 ? tx("minS", { floor: Math.floor(s / 60), v2: s % 60 }) : tx("min", { v1: s / 60 });
+  return s % 60 ? tx("minS", { floor: Math.floor(s / 60), sec: s % 60 }) : tx("min", { min: s / 60 });
 }
 
 const when = (unix: number) => new Date(unix * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -123,7 +123,7 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
         <span className="health-row-map">
           <strong>{r.map}</strong>
           <span className="muted">
-            <Trans t={tx} k="botsMin" vars={{ v1: r.modeName || r.mode, bots: r.bots, minutes: r.minutes, when: when(r.when) }} />
+            <Trans t={tx} k="botsMin" vars={{ mode: r.modeName || r.mode, bots: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
         <span className="health-row-head">{r.headline}</span>
@@ -242,7 +242,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
         <BusyButton className="btn primary" busy={starting} disabled={!o || !!blocked} label={tx("runSimulation")} busyLabel={tx("starting")} onClick={go} />
         {o && !blocked && (
           <span className="muted">
-            <Trans t={tx} k="about" vars={{ duration: duration(Number(minutes) * 60 + 60), v2: o.fromGame ? tx("plusFewMinutesSet") : "", v3: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
+            <Trans t={tx} k="about" vars={{ duration: duration(Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
           </span>
         )}
         {!map && <span className="muted">{tx("chooseMapFirst")}</span>}
@@ -280,7 +280,7 @@ function Running({ p }: { p: Progress }) {
       />
       <div className="row between health-running-foot">
         <span className="muted">
-          <Trans t={tx} k="botsForMinYouCan" vars={{ v1: PHASE()[run.phase] ?? "", bots: run.bots, minutes: run.minutes, v4: run.server === FROM_GAME_NAME ? tx("hiddenTemporaryServerMade") : tx("hiddenCopy", { server: run.server }) }} />
+          <Trans t={tx} k="botsForMinYouCan" vars={{ phase: PHASE()[run.phase] ?? "", bots: run.bots, minutes: run.minutes, server: run.server === FROM_GAME_NAME ? tx("hiddenTemporaryServerMade") : tx("hiddenCopy", { server: run.server }) }} />
         </span>
         <BusyButton className="btn" busy={stopping} label={tx("stop")} busyLabel={tx("stopping")} onClick={stop} />
       </div>
@@ -422,7 +422,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
               {r.map} <Verdict v={r.verdict} />
             </h3>
             <p className="muted">
-              <Trans t={tx} k="botsRecorded" vars={{ v1: r.modeName || r.mode, botsWanted: r.botsWanted, duration: duration(r.seconds), when: when(r.when), v5: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModes2", { server: r.server })) : "" }} />
+              <Trans t={tx} k="botsRecorded" vars={{ mode: r.modeName || r.mode, botsWanted: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModes2", { server: r.server })) : "" }} />
             </p>
           </div>
           <div className="row">
@@ -462,12 +462,12 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("botsLearnedAboutMaps")} />
           <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
-        {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ v1: r.modeName || r.mode }} /></p>}
+        {r.compared.length > 0 && <p className="muted health-compared"><Trans t={tx} k="comparedWithOtherMapsSimulated" vars={{ mode: r.modeName || r.mode }} /></p>}
       </div>
 
       <SpotList title={tx("botsFell")} recording={r.recording} spots={r.fallSpots} map={r.map} what={(s) => `${s.count} ${s.count === 1 ? "time" : "times"}${s.drop > 0 ? ` · drops of up to ${Math.round(s.drop)} units` : ""}`} />
-      <SpotList title={tx("botsGotStuck")} recording={r.recording} spots={r.stuckSpots} map={r.map} what={(s) => tx("all", { duration: duration(s.seconds), count: s.count, v3: s.count === 1 ? "time" : "times" })} />
-      <SpotList title={tx("mapKilledBots")} recording={r.recording} spots={r.hurtSpots} map={r.map} what={(s) => tx("hurtAreasCrushersExplosions", { count: s.count, v2: s.count === 1 ? "time" : "times" })} />
+      <SpotList title={tx("botsGotStuck")} recording={r.recording} spots={r.stuckSpots} map={r.map} what={(s) => tx("stuckAll", { duration: duration(s.seconds), count: s.count })} />
+      <SpotList title={tx("mapKilledBots")} recording={r.recording} spots={r.hurtSpots} map={r.map} what={(s) => tx("hurtAreasCrushersExplosions", { count: s.count })} />
 
       {(r.pluginErrorList.length > 0 || r.fatal.length > 0) && (
         <div className="panel">
@@ -514,7 +514,7 @@ function RoundsPanel({ r }: { r: Report }) {
           </span>
         </div>
       ) : (
-        <p className="muted"><Trans t={tx} k="whoWonEachRoundWasn" vars={{ v1: rounds.length ? "" : tx("noRoundFinished"), v2: rounds.length ? tx("reportsBeforeVersionModes") : "" }} /></p>
+        <p className="muted"><Trans t={tx} k="whoWonEachRoundWasn" vars={{ reason: rounds.length ? "" : tx("noRoundFinished"), older: rounds.length ? tx("reportsBeforeVersionModes") : "" }} /></p>
       )}
       <div className="health-stats sim-round-stats">
         {decided > 0 && <Stat label={tx("roundsWon")} value={tx("tCt", { t, ct })} note={tx("terrorists", { round: Math.round((100 * t) / decided) })} help={tx("botsBothSidesBig")} />}

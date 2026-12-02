@@ -527,7 +527,7 @@ export default function PluginStudio(_: ToolProps) {
           <div className="ps-bottom panel">
             <div className="ps-tabs" role="tablist">
               <button role="tab" className="chip" aria-selected={tab === "problems"} onClick={() => setTab("problems")}>
-                <Trans t={tx} k="problems" vars={{ v1: diags.length ? ` (${diags.length})` : "" }} />
+                <Trans t={tx} k="problems" vars={{ count: diags.length ? ` (${diags.length})` : "" }} />
               </button>
               <button role="tab" className="chip" aria-selected={tab === "log"} onClick={() => setTab("log")}>
                 {tx("gameLog")}
@@ -608,7 +608,7 @@ export default function PluginStudio(_: ToolProps) {
         <Sheet className="sheet wide hist-sheet" label={tx("historyRestore")} onClose={() => setHistory(null)}>
           <div className="sheet-body">
             <h2>{tx("historyRestore")}</h2>
-            <p className="muted"><Trans t={tx} k="everyTimeIsSavedThe" vars={{ v1: open?.name ?? tx("file") }} /></p>
+            <p className="muted"><Trans t={tx} k="everyTimeIsSavedThe" vars={{ file: open?.name ?? tx("file") }} /></p>
             <HistoryPanel match={[history]} none="No earlier versions yet: they're kept from the first time the file is saved here." />
             <div className="row">
               <button className="btn" onClick={() => setHistory(null)}>{tx("close")}</button>
@@ -668,13 +668,13 @@ function FolderList(p: {
           {p.files.length === 0 && <p className="muted ps-folder-empty">{p.empty}</p>}
           {p.hidden > 0 && (
             <p className="muted ps-folder-empty" title={p.path}>
-              <Trans t={tx} k="renameToUseLettersNumbers" vars={{ v1: p.hidden === 1 ? tx("n1FileHidden") : tx("filesHidden", { hidden: p.hidden }), v2: p.hidden === 1 ? "it" : "them" }} />
+              <Trans t={tx} k="renameToUseLettersNumbers" vars={{ hidden: p.hidden === 1 ? tx("n1FileHidden") : tx("filesHidden", { hidden: p.hidden }), count: p.hidden }} />
             </p>
           )}
           <ul className="ps-file-list">
             {list.map(({ name: n, readOnly, changed }) => (
               <li key={n} className={n === p.current ? "on" : undefined}>
-                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? tx("read2", { n, v2: changed ? tx("changedLonerStrikesVersion") : "" }) : n}>
+                <button className="ps-file" onClick={() => p.onOpen(n)} aria-current={n === p.current ? "true" : undefined} title={readOnly ? tx("read2", { n, changed: changed ? tx("changedLonerStrikesVersion") : "" }) : n}>
                   <span className="ps-file-name">{n}</span>
                   {p.dirty(n) && <span className="ps-dirty" role="img" aria-label={tx("notSaved")} />}
                   {changed && <span className="ps-changed" role="img" aria-label={tx("changedLonerStrikesVersion2")} title={tx("changedLonerStrikesVersion2")}>●</span>}
@@ -731,7 +731,7 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
             {error}
           </small>
         ) : (
-          <small><Trans t={tx} k="lettersNumbersAndItBecomes" vars={{ v1: name.trim() || "name" }} /></small>
+          <small><Trans t={tx} k="lettersNumbersAndItBecomes" vars={{ file: name.trim() || tx("nameWord") }} /></small>
         )}
       </label>
       <label className="field">
@@ -820,7 +820,7 @@ function GameLog({ name, trying, running }: { name: string | null; trying: boole
       <div className="ps-log" ref={box} role="log" aria-live="polite">
         {slow > 0 && (
           <p className="muted ps-log-slow">
-            <Trans t={tx} k="thatAFunctionTookOver" vars={{ v1: slow === 1 ? tx("n1Note") : tx("notes", { slow }), v2: slow === 1 ? "is" : "are" }} />
+            <Trans t={tx} k="thatAFunctionTookOver" vars={{ notes: slow === 1 ? tx("n1Note") : tx("notes", { slow }), count: slow }} />
           </p>
         )}
         {shown.length === 0 ? (

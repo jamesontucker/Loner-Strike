@@ -49,7 +49,7 @@ export function CommunityChip({ chip }: { chip?: Chip | null }) {
       title={tx("communityOpensPage", { name: chip.name, part: chip.author ? ` by ${chip.author}` : "" })}
       onClick={(e) => e.stopPropagation()}
     >
-      <Trans t={tx} k="community" vars={{ v1: chip.author ? ` · ${chip.author}` : "" }} />
+      <Trans t={tx} k="community" vars={{ author: chip.author ? ` · ${chip.author}` : "" }} />
     </a>
   );
 }
@@ -85,7 +85,7 @@ export function useCommunityUpdateNotice(n: number) {
   useEffect(() => {
     if (n > told) {
       told = n;
-      toast(tx("communityUpdateReadyTools", { n, v2: n === 1 ? "" : "s" }));
+      toast(tx("communityUpdateReadyTools", { n, count: n }));
     }
   }, [n, toast]);
 }

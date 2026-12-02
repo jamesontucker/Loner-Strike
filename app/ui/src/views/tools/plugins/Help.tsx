@@ -109,7 +109,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
         </ul>
         {words && (
           <p className="muted small-note">
-            <Trans t={tx} k="fromIncludeFilesInYour" vars={{ v1: words.files ?? "your", v2: words.empty?.length ? tx("nothingList", { join: words.empty.join(", "), v2: words.empty.length === 1 ? "it" : "them" }) : "" }} />
+            <Trans t={tx} k={words.files != null ? "fromIncludeFilesCount" : "fromYourIncludeFiles"} vars={{ count: words.files ?? 0, nothing: words.empty?.length ? tx("nothingList", { join: words.empty.join(", "), count: words.empty.length }) : "" }} />
           </p>
         )}
       </section>

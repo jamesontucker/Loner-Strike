@@ -62,7 +62,7 @@ function MapPicker({ maps }: { maps: MapInfo[] }) {
       )}
       {shown.length > limit && (
         <div className="row center">
-          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}><Trans t={tx} k="showMoreLeft" vars={{ v1: shown.length - limit }} /></button>
+          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}><Trans t={tx} k="showMoreLeft" vars={{ left: shown.length - limit }} /></button>
         </div>
       )}
     </div>

@@ -68,7 +68,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
       <p className="small-note hints-help">{info.help}</p>
       {s.route.length > 0 && (
         <div className="hints-row">
-          <span className="small-note"><Trans t={tx} k="routePoint" vars={{ count: s.route.length, v2: s.route.length === 1 ? "" : "s" }} /></span>
+          <span className="small-note"><Trans t={tx} k="routePoint" vars={{ count: s.route.length }} /></span>
           <button type="button" className="btn small primary" disabled={s.route.length < 2} onClick={s.finishRoute} title={tx("enter")}>
             {tx("finishRoute")}
           </button>
@@ -180,7 +180,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
       <div className="hints-import">
         <h3>{tx("waypointsHints")}</h3>
         <p className="small-note">
-          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, v3: got.map ? tx("for", { map: got.map }) : "", v4: got.author ? tx("by2", { author: got.author }) : "", nodes: got.nodes }} />
+          <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, map: got.map ? tx("for", { map: got.map }) : "", author: got.author ? tx("by2", { author: got.author }) : "", nodes: got.nodes }} />
         </p>
         {got.hints.length ? (
           <ul className="hints-import-list">

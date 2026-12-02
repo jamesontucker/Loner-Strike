@@ -135,7 +135,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
           <p className="small-note muted">{tx("yellowLineHeadingYellow")}</p>
         </>
       ) : (
-        <p className="small-note muted"><Trans t={tx} k="noTraceForThisMoment" vars={{ v1: trace.matches ? "" : tx("traceDoesntMatchRecording") }} /></p>
+        <p className="small-note muted"><Trans t={tx} k="noTraceForThisMoment" vars={{ mismatch: trace.matches ? "" : tx("traceDoesntMatchRecording") }} /></p>
       )}
       {notes.length > 0 && (
         <>

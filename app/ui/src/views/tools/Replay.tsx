@@ -26,7 +26,7 @@ function when(v: number | string) {
 const mins = (s: number) => {
   const t = Math.max(0, Math.round(s));
   if (t < 60) return `${t} s`;
-  if (t < 600 && t % 60) return tx("minS", { floor: Math.floor(t / 60), v2: t % 60 });
+  if (t < 600 && t % 60) return tx("minS", { floor: Math.floor(t / 60), sec: t % 60 });
   return tx("min", { round: Math.round(t / 60) });
 };
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -80,7 +80,7 @@ function RecordingList() {
       ) : (
         <>
           <div className="tl-head">
-            <span className="muted small-note"><Trans t={tx} k="recordingNewestFirstClickOne" vars={{ count: recs.length, v2: recs.length === 1 ? "" : "s" }} /></span>
+            <span className="muted small-note"><Trans t={tx} k="recordingNewestFirstClickOne" vars={{ count: recs.length }} /></span>
             <div className="tl-head-actions">{openButton}</div>
           </div>
         <div className="tools-recs">
@@ -134,7 +134,7 @@ function ReplayOpen({ id }: { id: string }) {
   }
   if (!rec.data.map || !rec.data.mapInstalled)
     return (
-      <Empty title={tx("mapIsntComputer")} text={tx("recordingGetMapOpen", { v1: rec.data.map || tx("mapGameDoesnt") })}>
+      <Empty title={tx("mapIsntComputer")} text={tx("recordingGetMapOpen", { map: rec.data.map || tx("mapGameDoesnt") })}>
         <button className="btn primary" onClick={() => useNav.getState().go("maps")}>{tx("getMap")}</button>
         <button className="btn" onClick={back}>{tx("backRecordings")}</button>
       </Empty>
@@ -147,7 +147,7 @@ function ReplayOpen({ id }: { id: string }) {
         data: rec.data,
         trace: trace.data ?? null,
         title: rec.data.map,
-        note: tx("text", { count: count(rec.data.players.length, "player", "players"), mins: mins(rec.data.end - rec.data.start), v3: rec.data.hasTrace ? tx("botThoughts") : "" }),
+        note: tx("text", { count: count(rec.data.players.length, "player", "players"), mins: mins(rec.data.end - rec.data.start), thoughts: rec.data.hasTrace ? tx("botThoughts") : "" }),
         onBack: back,
       }}
       key={`${file}:${rec.data.map}`}

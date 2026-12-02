@@ -42,7 +42,7 @@ export default function Callouts({ maps }: ToolProps) {
         action="Name places"
         filter={(m, f) => !!(f ? f.nav : m.nav)}
         none="None of your maps has a bot nav yet. The map doctor can teach bots a map; then you can name its places here."
-        badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: tx("place", { places: f.nav.places, v2: f.nav.places === 1 ? "" : "s" }), tone: "ok" }] : [{ text: tx("noPlacesYet"), tone: "warn" }])}
+        badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: tx("placeCount", { count: f.nav.places }), tone: "ok" }] : [{ text: tx("noPlacesYet"), tone: "warn" }])}
       />
     );
   return <Editor map={map} onBack={() => setMap(null)} />;
@@ -207,7 +207,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       push(next, from === "marks" ? "names from bomb sites and spawns" : from === "usual" ? "the usual callouts" : "names from the other game's nav");
       showAreas(c.map((x) => x.id));
     }
-    toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, v2: kept === 1 ? "" : "s", v3: kept === 1 ? tx("name3") : tx("names") }) : ""));
+    toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, names: kept === 1 ? tx("name3") : tx("names"), count: kept }) : ""));
   };
 
   const save = async () => {
@@ -221,7 +221,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
   };
 
   const back = async () => {
-    if (changes.length && !(await confirm(tx("unsavedNameChangeLeave", { count: changes.length, v2: changes.length === 1 ? "" : "s" }), { ok: tx("leave"), danger: true }))) return;
+    if (changes.length && !(await confirm(tx("unsavedNameChangeLeave", { count: changes.length }), { ok: tx("leave"), danger: true }))) return;
     onBack();
   };
 
@@ -239,7 +239,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       out.push({
         key: `spell-${keep}`,
         tone: "bad",
-        text: tx("lookLikeOnePlace", { join: names.join(" and "), v2: names.length === 2 ? "two" : "different" }),
+        text: tx(names.length === 2 ? "lookLikeOnePlaceTwo" : "lookLikeOnePlaceMany", { names: names.join(", ") }),
         areas: areas.filter((a) => names.includes(a.place)).map((a) => a.id),
         fix: { label: tx("use", { keep }), run: () => setNames(areas.filter((a) => others.includes(a.place)).map((a) => a.id), keep, `use ${keep} for ${others.join(", ")}`) },
       });
@@ -250,7 +250,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       if (parts.length > 1) out.push({ key: `split-${p}`, tone: "warn", text: tx("spotsFarApart", { p, count: parts.length }), areas: mine.map((a) => a.id) });
       else if (n === 1 && mine[0] && (mine[0].x1 - mine[0].x0) * (mine[0].y1 - mine[0].y0) < 128 * 128) out.push({ key: `one-${p}`, tone: "info", text: tx("namesOneSmallArea", { p }), areas: mine.map((a) => a.id) });
     }
-    if (unnamed && counts.length) out.push({ key: "unnamed", tone: "info", text: tx("areaWithoutName", { unnamed, v2: unnamed === 1 ? "" : "s" }), areas: areas.filter((a) => !a.place).map((a) => a.id) });
+    if (unnamed && counts.length) out.push({ key: "unnamed", tone: "info", text: tx("areaWithoutName", { unnamed, count: unnamed }), areas: areas.filter((a) => !a.place).map((a) => a.id) });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [areas, counts, unnamed, lang]);
@@ -311,7 +311,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </div>
           <div className="tools-status">
             {/* the pick count stays while the pointer is over the map (QA4-T2 L8) */}
-            <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ count: areas.length, count2: counts.length, v3: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
+            <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ count: areas.length, count2: counts.length, picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
             <span className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</span>
             <span className="tools-hint">{TOOL_HINT()[tool]}</span>
           </div>
@@ -319,7 +319,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
 
         <aside className="tools-side">
           <section className="tools-panel">
-            <h3>{tool === "pick" ? (picked.length ? tx("namePickedArea", { count: picked.length, v2: picked.length === 1 ? "" : "s" }) : tx("name")) : tool === "paint" ? tx("brush") : tx("erase")}</h3>
+            <h3>{tool === "pick" ? (picked.length ? tx("namePickedArea", { count: picked.length }) : tx("name")) : tool === "paint" ? tx("brush") : tx("erase")}</h3>
             <form
               className="co-name"
               onSubmit={(e) => {
@@ -335,7 +335,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
               </datalist>
               {tool === "pick" && (
                 <div className="row">
-                  <button className="btn primary small" type="submit" disabled={!picked.length || !nameOk}><Trans t={tx} k="name2" vars={{ v1: picked.length > 1 ? "them" : "it" }} /></button>
+                  <button className="btn primary small" type="submit" disabled={!picked.length || !nameOk}>{tx("namePicked", { count: picked.length })}</button>
                   <button className="btn small" type="button" disabled={!picked.length} onClick={clearName}>{tx("removeName")}</button>
                 </div>
               )}
@@ -383,7 +383,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
             <div className="co-suggest">
               <BusyButton className="btn small" busy={suggesting === "marks"} label={tx("bombSitesSpawns")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("marks")} />
               {nav.usual && <BusyButton className="btn small" busy={suggesting === "usual"} label={tx("usualCallouts")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("usual")} />}
-              {nav.other && <BusyButton className="btn small" busy={suggesting === "other"} label={tx("nav", { v1: nav.other === "czero" ? tx("conditionZeros") : tx("cs16s") })} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("other")} />}
+              {nav.other && <BusyButton className="btn small" busy={suggesting === "other"} label={tx("nav", { game: nav.other === "czero" ? tx("conditionZeros") : tx("cs16s") })} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("other")} />}
             </div>
           </section>
 
@@ -422,7 +422,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       <ActionBar
         dirty={changes.length > 0}
         working={saving ? tx("saving") : null}
-        where={changes.length ? tx("areaRenamed", { count: changes.length, v2: changes.length === 1 ? "" : "s", file: nav.file }) : nav.file}
+        where={changes.length ? tx("areaRenamed", { count: changes.length, file: nav.file }) : nav.file}
         info={tx("oldNavKeptBak", { file: nav.file })}
         save={{ label: tx("saveNames"), onClick: save, disabled: !changes.length || locked, title: locked ? tx("gameMapLoaded") : undefined }}
         undo={() => push({}, "put every name back")}

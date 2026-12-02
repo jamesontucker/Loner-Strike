@@ -26,7 +26,7 @@ function length(s?: number) {
   if (!s || !Number.isFinite(s) || s <= 0) return "";
   const m = Math.floor(s / 60);
   const sec = Math.round(s % 60);
-  return m >= 60 ? tx("hMin", { floor: Math.floor(m / 60), v2: m % 60 }) : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : `${sec} s`;
+  return m >= 60 ? tx("hMin", { floor: Math.floor(m / 60), min: m % 60 }) : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : `${sec} s`;
 }
 
 const full = (t: number) => (t ? new Date(t * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "");
@@ -461,7 +461,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
       {d && d.names.length > 0 && (
         <div className="dm-players">
           <span className="dm-label">
-            <Trans t={tx} k="playersSeen" vars={{ count: d.names.length, v2: d.names.length >= 64 ? tx("first64") : "" }} />
+            <Trans t={tx} k="playersSeen" vars={{ count: d.names.length, limit: d.names.length >= 64 ? tx("first64") : "" }} />
           </span>
           <ul>
             {d.names.map((n, i) => (

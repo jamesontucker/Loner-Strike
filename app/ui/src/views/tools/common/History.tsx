@@ -103,10 +103,10 @@ export function whenText(secs: number): string {
 }
 
 export function sizeText(n: number): string {
-  if (n < 1024) return tx("byte", { n, v2: n === 1 ? "" : "s" });
+  if (n < 1024) return tx("byte", { n, count: n });
   if (n < 1024 * 1024) return tx("kb", { toFixed: (n / 1024).toFixed(n < 10240 ? 1 : 0) });
   // a round limit like 2,000,000,000 bytes reads as "2 GB", not "1907.3 MB" (QA4-CORE)
-  if (n >= 1e9 && n % 1e8 === 0) return tx("gb", { v1: +(n / 1e9).toFixed(1) });
+  if (n >= 1e9 && n % 1e8 === 0) return tx("gb", { n: +(n / 1e9).toFixed(1) });
   if (n >= 1024 ** 3) return tx("gb2", { toFixed: (n / 1024 ** 3).toFixed(1) });
   return tx("mb", { toFixed: (n / 1024 / 1024).toFixed(1) });
 }
@@ -210,7 +210,7 @@ function Compare({ file, v, onClose }: { file: SafetyFile; v: SafetyVersion; onC
         </p>
         {q.isPending && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {tx("readingBothVersions")}</p>}
         {q.isError && <p className="hist-error" role="alert">{(q.error as Error).message}</p>}
-        {q.data && q.data.binary && <p className="muted"><Trans t={tx} k="thisIsnTAText" vars={{ sizeText: sizeText(v.size), v2: file.exists ? tx("now", { sizeText: sizeText(file.size ?? 0) }) : tx("notNow") }} /></p>}
+        {q.data && q.data.binary && <p className="muted"><Trans t={tx} k="thisIsnTAText" vars={{ sizeText: sizeText(v.size), now: file.exists ? tx("now", { sizeText: sizeText(file.size ?? 0) }) : tx("notNow") }} /></p>}
         {q.data && !q.data.binary && !q.data.thenExists && <p className="muted">{tx("fileWasntRestoringVersion")}</p>}
         {q.data && !q.data.binary && q.data.thenExists && !diff && <p className="muted">{tx("versionsTooBigCompare")}</p>}
         {diff && changes === 0 && <p className="muted">{tx("versionSameFileNow")}</p>}
@@ -218,7 +218,7 @@ function Compare({ file, v, onClose }: { file: SafetyFile; v: SafetyVersion; onC
           <pre className="hist-diff" tabIndex={0} aria-label={tx("differences")}>
             {folded(diff).map((l, i) =>
               "fold" in l ? (
-                <span key={i} className="hist-fold"><Trans t={tx} k="lineTheSame" vars={{ fold: l.fold, v2: l.fold === 1 ? "" : "s" }} /></span>
+                <span key={i} className="hist-fold"><Trans t={tx} k="lineTheSame" vars={{ fold: l.fold, count: l.fold }} /></span>
               ) : (
                 <span key={i} className={l.kind === "+" ? "hist-add" : l.kind === "-" ? "hist-del" : undefined}>
                   {l.kind === " " ? "  " : `${l.kind === "+" ? "+" : "−"} `}
@@ -281,7 +281,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
         {!f.exists && <span className="tag hist-gone">{tx("notNow2")}</span>}
         {f.changed && f.default === "shipped" && <span className="tag">{tx("changedLonerStrikesDefault")}</span>}
         {f.changed && f.default === "original" && <span className="tag">{tx("changed")}</span>}
-        <span className="muted hist-count"><Trans t={tx} k="earlierVersion" vars={{ count: f.versions.length, v2: f.versions.length === 1 ? "" : "s" }} /></span>
+        <span className="muted hist-count"><Trans t={tx} k="earlierVersion" vars={{ count: f.versions.length }} /></span>
       </summary>
       <p className="muted mono hist-rel">{f.rel}</p>
       {f.changed && f.default && (

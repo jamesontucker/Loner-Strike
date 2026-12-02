@@ -83,7 +83,7 @@ export function Models() {
             </li>
           ))}
           {list.length > shown && (
-            <li><button className="btn assets-more" onClick={() => setShown((n) => n + PAGE)}><Trans t={tx} k="showMoreLeft" vars={{ v1: list.length - shown }} /></button></li>
+            <li><button className="btn assets-more" onClick={() => setShown((n) => n + PAGE)}><Trans t={tx} k="showMoreLeft" vars={{ left: list.length - shown }} /></button></li>
           )}
         </ul>
       </div>
@@ -180,14 +180,14 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
             {skins > 1 && (
               <Row name={tx("skin")} note={tx("looks", { skins })}>
                 <select value={skin} onChange={(e) => setSkin(Number(e.target.value))} aria-label={tx("skin")}>
-                  {Array.from({ length: skins }, (_, i) => <option key={i} value={i}><Trans t={tx} k="skin2" vars={{ v1: i + 1 }} /></option>)}
+                  {Array.from({ length: skins }, (_, i) => <option key={i} value={i}><Trans t={tx} k="skin2" vars={{ number: i + 1 }} /></option>)}
                 </select>
               </Row>
             )}
             {b.bodyparts.map((p, pi) => p.models.length > 1 && (
-              <Row key={pi} name={p.name || tx("part", { v1: pi + 1 })}>
-                <select value={body[pi] ?? 0} onChange={(e) => setBody((old) => old.map((v, k) => (k === pi ? Number(e.target.value) : v)))} aria-label={p.name || tx("part", { v1: pi + 1 })}>
-                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { v1: mi + 1 }) : tx("empty", { name: m.name || "Nothing" })}</option>)}
+              <Row key={pi} name={p.name || tx("part", { number: pi + 1 })}>
+                <select value={body[pi] ?? 0} onChange={(e) => setBody((old) => old.map((v, k) => (k === pi ? Number(e.target.value) : v)))} aria-label={p.name || tx("part", { number: pi + 1 })}>
+                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { number: mi + 1 }) : tx("empty", { name: m.name || "Nothing" })}</option>)}
                 </select>
               </Row>
             ))}

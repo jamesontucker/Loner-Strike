@@ -121,7 +121,7 @@ export function Timeline({ replay }: { replay: Replay }) {
                   setTime(Math.max(replay.start, (k.fall?.fromT ?? k.t) - 2));
                   useTools.getState().look(k.at, 200);
                 }}>
-                  {k.fall ? tx("fellUnits", { v1: name.get(k.victim) ?? "?", drop: Math.round(k.fall.drop) }) : k.cause === "world" || k.cause === "trigger_hurt" ? tx("diedMap", { v1: name.get(k.victim) ?? "?" }) : tx("killed", { v1: name.get(k.killer) ?? "?", v2: name.get(k.victim) ?? "?" })}
+                  {k.fall ? tx("fellUnits", { victim: name.get(k.victim) ?? "?", drop: Math.round(k.fall.drop) }) : k.cause === "world" || k.cause === "trigger_hurt" ? tx("diedMap", { victim: name.get(k.victim) ?? "?" }) : tx("killed", { killer: name.get(k.killer) ?? "?", victim: name.get(k.victim) ?? "?" })}
                 </button>
               </li>
             ))}

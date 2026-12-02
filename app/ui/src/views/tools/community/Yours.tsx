@@ -14,7 +14,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "community");
 function MineState({ m }: { m: Mine }) {
   if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">{tx("listedCommunityShowsOnce")}</span>;
   if (m.state === "pending") return <span className="cm-warn">{tx("waitingModeratorLook")}</span>;
-  if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ v1: m.error || tx("lonerStrikeListTurned") }} /></span>;
+  if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ reason: m.error || tx("lonerStrikeListTurned") }} /></span>;
   return <span className="cm-warn">{tx("waitingSentLonerStrike")}</span>;
 }
 

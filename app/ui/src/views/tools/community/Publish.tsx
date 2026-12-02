@@ -306,7 +306,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
     maker !== null
       ? { state: "warn", title: tx("creditsPermissions"), why: tx("mapSharePermissionCredit", { part: maker ? `by ${maker}` : tx("someoneElses") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length
-        ? { state: creditNo ? "bad" : "warn", title: tx("creditsPermissions"), why: tx("file", { count: credit.length, v2: credit.length === 1 ? "" : "s", v3: creditNo ? tx("mayNotSharedWithout") : tx("askPermissionFirst") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
+        ? { state: creditNo ? "bad" : "warn", title: tx("creditsPermissions"), why: tx(creditNo ? "creditFilesNotShareable" : "creditFilesAskFirst", { count: credit.length }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
         : { state: "ok", title: tx("creditsPermissions"), why: tx("everyoneWhoseFilesUses") },
   );
   const cr = creatureCheck(r.creatures);
@@ -445,7 +445,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
         {ask && origin && <MadeIt origin={origin} maker={otherMaker} mine={mine} setMine={setMine} allowed={allowed} setAllowed={setAllowed} />}
         <Checks rows={mapChecks(map, r, theirs ? otherMaker : null)} />
         <p className="muted small-note cm-ships">
-          <Trans t={tx} k="inThePackageTheMap" vars={{ v1: r.map.nav ? tx("botNav2") : "", v2: r.map.lsv ? tx("botMapKnowledge2") : "", v3: r.files.length ? tx("fileUses", { count: r.files.length, v2: r.files.length === 1 ? "" : "s" }) : "" }} />
+          <Trans t={tx} k="inThePackageTheMap" vars={{ nav: r.map.nav ? tx("botNav2") : "", knowledge: r.map.lsv ? tx("botMapKnowledge2") : "", files: r.files.length ? tx("fileUses", { count: r.files.length }) : "" }} />
         </p>
       </Step>
       <Step n={2} title={tx("details")}>
@@ -518,7 +518,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const tags = [
     ...(q.data?.requirements?.known?.creatures?.length ? ["Creatures"] : []),
     ...(bots && bots !== "none" ? [tx("bots2")] : []),
-    ...(q.data?.requirements?.maps?.length ? [tx("map", { count: q.data.requirements.maps.length, v2: q.data.requirements.maps.length === 1 ? "" : "s" })] : []),
+    ...(q.data?.requirements?.maps?.length ? [tx("mapCount", { count: q.data.requirements.maps.length })] : []),
   ];
   useEffect(() => {
     let gone = false;
@@ -694,7 +694,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
         <Checks rows={[
           { state: "ok", title: tx("prefab2"), why: tx("brushesPlainMapGoldsrc", { brushes: r.brushes, part: r.entities ? tx("entities", { entities: r.entities }) : "" }) },
           r.credits.length
-            ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length, v2: r.credits.length === 1 ? "" : "s" }) }
+            ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length }) }
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
           ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...[creatureCheck(r.creatures)].filter((c): c is Check => !!c),
@@ -775,7 +775,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("creature2"), why: tx("sharedUnderGamebananaAccount", { v1: r.includes.join(", ") || name }) },
+          { state: "ok", title: tx("creature2"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
           ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />

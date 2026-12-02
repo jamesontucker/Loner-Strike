@@ -100,7 +100,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
         })}
       </div>
       <p className="cs-note">
-        {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, v2: runIsWalk ? tx("spedModelNoRun") : look.picks?.[move]?.how === "activity" ? tx("picked") : look.picks?.[move]?.how === "player" ? tx("playerModelName") : "" }} /></> : tx("nothingPlay")}
+        {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, how: runIsWalk ? tx("spedModelNoRun") : look.picks?.[move]?.how === "activity" ? tx("picked") : look.picks?.[move]?.how === "player" ? tx("playerModelName") : "" }} /></> : tx("nothingPlay")}
         {look.noRun && move !== 2 && tx("noRunAnimationRuns")}
         {color && (on(glow) ? tx("tintedGame") : tx("tintedStandModelPlays"))}
         {scale !== 1 && tx("drawn", { scale })}

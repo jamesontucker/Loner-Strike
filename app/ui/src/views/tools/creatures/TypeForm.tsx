@@ -339,7 +339,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             <Field key={a} name={tx("animation", { a })} note={look?.picks?.[i]?.seq != null && !t.anim[i] ? tx("gamePlays", { name: look.sequences?.[look.picks[i].seq!]?.name ?? "" }) : undefined} problems={p(ANIM_KEYS[i])}>
               <select value={t.anim[i]} aria-label={tx("animation", { a })} onChange={(e) => onChange({ ...t, anim: t.anim.map((x, j) => (j === i ? e.target.value : x)) })}>
                 <option value="">{tx("pickedGame")}</option>
-                {t.anim[i] && !seqNames.includes(t.anim[i]) && <option value={t.anim[i]}><Trans t={tx} k="notInThisModel" vars={{ v1: t.anim[i] }} /></option>}
+                {t.anim[i] && !seqNames.includes(t.anim[i]) && <option value={t.anim[i]}><Trans t={tx} k="notInThisModel" vars={{ animation: t.anim[i] }} /></option>}
                 {seqNames.map((s, k) => (
                   <option key={s + k} value={s}>
                     {s}

@@ -149,7 +149,7 @@ export default function Creatures() {
         .slice(0, 31);
     // (the dialog stays open, with what was typed, while the name can't be used)
     const typed = await askText(
-      tx("nameNewTypeSmall", { v1: from.display || from.name, suggested }),
+      tx("nameNewTypeSmall", { from: from.display || from.name, suggested }),
       { label: tx("typeName"), placeholder: suggested, max: 31 },
       { ok: tx("make"), check: (v) => (!cleanName(v) ? tx("useLeastOneLetter") : types.some((x) => x.name === cleanName(v)) ? tx("theresAlreadyTypeCalled", { cleanName: cleanName(v) }) : null) },
     );
@@ -180,12 +180,12 @@ export default function Creatures() {
   const remove = async () => {
     if (!t) return;
     if (isBuiltin(t.name)) {
-      if (!(await ask(tx("putBackGameChanges", { v1: t.display || t.name }), { ok: tx("putBack") }))) return;
+      if (!(await ask(tx("putBackGameChanges", { type: t.display || t.name }), { ok: tx("putBack") }))) return;
       const b = st.templates.find((x) => x.name === t.name)!;
       setTypes(types.map((x) => (x.name === t.name ? clone(plain(b)) : x)));
       return;
     }
-    if (!(await ask(tx("removeModesMapsSpawn", { v1: t.display || t.name, name: t.name }), { ok: tx("remove"), danger: true }))) return;
+    if (!(await ask(tx("removeModesMapsSpawn", { type: t.display || t.name, name: t.name }), { ok: tx("remove"), danger: true }))) return;
     setTypes(types.filter((x) => x.name !== t.name));
     setSel(Math.max(0, sel - 1));
   };
@@ -443,7 +443,7 @@ export default function Creatures() {
                       shellOver={as === "2" ? LOOKS.tier2 : as === "3" ? LOOKS.tier3 : as === "rage" ? LOOKS.enraged : null}
                       animScale={as === "rage" ? t!.enrage_anim : 1}
                     />
-                    <Segmented label={tx("show")} values="1 2 3 rage" labels={tx("tier1Tier2", { v1: t!.enrage_below > 0 ? "Enraged" : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
+                    <Segmented label={tx("show")} values="1 2 3 rage" labels={tx("tier1Tier2", { rage: t!.enrage_below > 0 ? tx("enraged") : tx("enragedOff") })} current={as} onPick={(v) => setAs(v as typeof as)} />
                   </>
                 )}
               </Suspense>
@@ -576,7 +576,7 @@ export function InstalledView({ t, onRemix }: { t: { name: string; label?: strin
       <h3>{t.label ?? t.name}</h3>
       <p className="cs-summary">{t.summary}</p>
       <p className="banner cs-placed-how">
-        <Trans t={tx} k="fromCommunityReadOnlyIt" vars={{ v1: t.from.length === 1 ? tx("item") : tx("items", { count: t.from.length }), v2: t.from.length === 1 ? "it's" : tx("theyreAll"), v3: t.base ? tx("starts", { base: t.base }) : "" }} components={{ strong: <strong /> }} />
+        <Trans t={tx} k="fromCommunityReadOnly" vars={{ count: t.from.length, base: t.base ? tx("starts", { base: t.base }) : "" }} components={{ strong: <strong /> }} />
       </p>
       <UsedBy name={t.name} />
       {onRemix && (

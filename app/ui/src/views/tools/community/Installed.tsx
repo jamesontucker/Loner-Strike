@@ -92,7 +92,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
           <button className="btn" disabled={working !== null} onClick={() => setSure(true)}>{tx("remove")}</button>
         ) : (
           <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("remove3")}>
-            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, v2: it.kind === "map" ? tx("files2") : "" }} /></>}</span>
+            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, files: it.kind === "map" ? tx("files2") : "" }} /></>}</span>
             <BusyButton className="btn danger" busy={working === "Removing…"} busyLabel={tx("removing")} label={tx("remove")} onClick={remove} />
             <button className="btn" onClick={() => setSure(false)}>{tx("keep")}</button>
           </span>
@@ -188,7 +188,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
               <div className="cm-lib-main">
                 <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openPage2")}>{it.name}</button>
                 <span className="muted small-note">
-                  <Trans t={tx} k="installed2" vars={{ v1: KIND_LABEL()[it.kind], v2: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
+                  <Trans t={tx} k="installed2" vars={{ kind: KIND_LABEL()[it.kind], author: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
                 </span>
                 <span className="small-note">{where(it)}</span>
                 {it.update && <span className="tag cm-badge cm-badge-update">{tx("updateAvailable")}</span>}

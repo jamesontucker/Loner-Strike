@@ -208,7 +208,7 @@ function SourceNote({ data }: { data: { index: string; gamebanana: string } }) {
   if (data.gamebanana === "offline" && data.index === "none")
     return <Banner>{tx("couldntReachGamebananaLoner")}</Banner>;
   if (data.gamebanana === "offline") return <Banner>{tx("gamebananaDidntAnswerLoner")}</Banner>;
-  if (data.index === "newer") return <Banner><Trans t={tx} k="updateLonerStrikeToSee" vars={{ v1: data.gamebanana === "offline" ? "." : tx("badgesMayMissingEarlier") }} /></Banner>;
+  if (data.index === "newer") return <Banner><Trans t={tx} k="updateLonerStrikeToSee" vars={{ ending: data.gamebanana === "offline" ? "." : tx("badgesMayMissingEarlier") }} /></Banner>;
   if (data.index === "none") return <p className="muted small-note">{tx("lonerStrikeListCouldnt")}</p>;
   if (data.index === "cached") return <p className="muted small-note">{tx("showingLonerStrikeList")}</p>;
   return null;
@@ -228,17 +228,17 @@ function BrainNeedsList({ b }: { b: BrainNeeds }) {
       <ul data-testid="cm-brain-needs">
         {(b.componentsPlugin || b.components.length > 0) && (
           <li>
-            <Trans t={tx} k="lonerStrikeSComponentsThey" vars={{ v1: b.components.length ? `: ${b.components.join(", ")}` : "" }} components={{ mark: mark(true), span: <span className="muted small-note" /> }} />
+            <Trans t={tx} k="lonerStrikeSComponentsThey" vars={{ components: b.components.length ? `: ${b.components.join(", ")}` : "" }} components={{ mark: mark(true), span: <span className="muted small-note" /> }} />
           </li>
         )}
         {b.creatures.length > 0 && (
           <li>
-            <Trans t={tx} k="creatures" vars={{ v1: b.creatures.includes("all") ? tx("waveSpawnersTypes") : b.creatures.join(", ") }} components={{ mark: mark(b.creaturesHave) }} />
+            <Trans t={tx} k="creatures" vars={{ types: b.creatures.includes("all") ? tx("waveSpawnersTypes") : b.creatures.join(", ") }} components={{ mark: mark(b.creaturesHave) }} />
           </li>
         )}
         {b.features.map((f) => (
           <li key={f.id}>
-            {f.name} <span className="muted small-note"><Trans t={tx} k="botBrainVersionOrNewer" vars={{ v1: f.brain === "creature" ? "creatures" : "bots", ver: f.ver }} /></span> {mark(f.have)}
+            {f.name} <span className="muted small-note"><Trans t={tx} k={f.brain === "creature" ? "creatureBrainVersionOrNewer" : "botBrainVersionOrNewer"} vars={{ version: f.ver }} /></span> {mark(f.have)}
           </li>
         ))}
       </ul>
@@ -318,11 +318,11 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
         {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
         {(e.creatures ?? 0) > 0 && (
           <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeGo")}>
-            <Trans t={tx} k="includesCreature" vars={{ creatures: e.creatures, v2: e.creatures === 1 ? "" : "s" }} />
+            <Trans t={tx} k="includesCreature" vars={{ creatures: e.creatures, count: e.creatures }} />
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
-        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ v1: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike16") }} /></span>}
+        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike16") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
     </button>
@@ -488,11 +488,11 @@ function Creation({ d }: { d: Details }) {
       <div className="cm-media">
         {d.images.length > 0 ? (
           <>
-            <img className="cm-shot" src={d.images[pic]} alt={tx("picture", { name: d.name, v2: pic + 1 })} referrerPolicy="no-referrer" />
+            <img className="cm-shot" src={d.images[pic]} alt={tx("picture", { name: d.name, number: pic + 1 })} referrerPolicy="no-referrer" />
             {d.images.length > 1 && (
               <div className="cm-thumbs" role="group" aria-label={tx("pictures")}>
                 {d.images.map((u, i) => (
-                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={tx("picture2", { v1: i + 1 })}>
+                  <button key={u} aria-pressed={i === pic} onClick={() => setPic(i)} aria-label={tx("picture2", { number: i + 1 })}>
                     <img src={u} alt="" referrerPolicy="no-referrer" />
                   </button>
                 ))}
@@ -516,7 +516,7 @@ function Creation({ d }: { d: Details }) {
               {d.item!.creatures!.map((c) => (
                 <li key={c.name}>
                   {c.name}
-                  {c.model || c.sounds ? <span className="muted small-note"> {" "}<Trans t={tx} k="withIts" vars={{ join: [c.model ? "model" : "", c.sounds ? tx("sound", { sounds: c.sounds, v2: c.sounds === 1 ? "" : "s" }) : ""].filter(Boolean).join(" and ") }} /></span> : null}
+                  {c.model || c.sounds ? <span className="muted small-note"> {" "}{c.model && c.sounds ? tx("withModelAndSounds", { count: c.sounds }) : c.model ? tx("withModel") : tx("withSounds", { count: c.sounds })}</span> : null}
                 </li>
               ))}
             </ul>
@@ -548,7 +548,7 @@ function Creation({ d }: { d: Details }) {
                 ))}
               </div>
               {wanted.length > playable.length && modes.data && (
-                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), v2: wanted.length - playable.length === 1 ? tx("mode3") : tx("modes5"), v3: wanted.length - playable.length === 1 ? "it" : "them" }} /></p>
+                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), modes: wanted.length - playable.length === 1 ? tx("mode3") : tx("modes5"), count: wanted.length - playable.length }} /></p>
               )}
             </div>
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
@@ -574,7 +574,7 @@ function Creation({ d }: { d: Details }) {
               </div>
             </div>
           ) : done ? (
-            <p className="cm-ok"><Trans t={tx} k="installed" vars={{ v1: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
+            <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
               <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("mode2") : d.kind === "creature" ? tx("get") : tx("try")}</button>
@@ -625,7 +625,7 @@ function Creation({ d }: { d: Details }) {
             </ul>
           </details>
         )}
-        <p className="muted small-note"><Trans t={tx} k="likesDownloads" vars={{ likes: d.likes, downloads: d.downloads, v3: d.category ? ` · ${d.category}` : "" }} /></p>
+        <p className="muted small-note"><Trans t={tx} k="likesDownloads" vars={{ likes: d.likes, downloads: d.downloads, category: d.category ? ` · ${d.category}` : "" }} /></p>
       </div>
     </div>
   );
@@ -650,7 +650,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
   if (sent)
     return (
       <div className="cm-report" role="status">
-        <p className="cm-line ok"><Trans t={tx} k="thanksTheLonerStrikeModerators" vars={{ v1: name ? tx("about", { name }) : "" }} /></p>
+        <p className="cm-line ok"><Trans t={tx} k="thanksTheLonerStrikeModerators" vars={{ about: name ? tx("about", { name }) : "" }} /></p>
         <div className="row"><button className="btn" onClick={onClose}>{tx("close")}</button></div>
       </div>
     );
@@ -666,7 +666,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
         ))}
       </fieldset>
       <label className="cm-report-note">
-        <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ v1: NOTE_MAX - note.length }} /></span>
+        <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ left: NOTE_MAX - note.length }} /></span>
         <textarea rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
       <p className="muted small-note">{tx("pageReasonNoteSent")}</p>
@@ -712,7 +712,7 @@ function BotFacts({ d }: { d: Details }) {
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, v3: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), v4: h.falls ? tx("falls", { falls: h.falls }) : "", toFixed: h.stuckPct.toFixed(1), v6: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { falls: h.falls }) : "", toFixed: h.stuckPct.toFixed(1), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>

@@ -50,7 +50,7 @@ export const MAP_FILTERS = (): MapFilter[] => ([
 /** Missing textures or a nav made for another version of the map. */
 export function defaultProblem(_m: MapInfo, f: MapFacts | undefined): string | null {
   if (!f) return null;
-  if (f.missingWads?.length) return tx("textureFileMissing", { count: f.missingWads.length, v2: f.missingWads.length === 1 ? "" : "s" });
+  if (f.missingWads?.length) return tx("textureFilesMissing", { count: f.missingWads.length });
   if (f.nav && f.nav.matchesMap === false) return "nav made for another version";
   return null;
 }
@@ -295,7 +295,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       {shown.length ? (
         <Windowed ref={grid} items={shown} view={view} current={current} onPick={pick} render={(m) => ({ facts: factOf(m), badges: badges?.(m, factOf(m)) ?? [], problem: problem(m, factOf(m)), action: actionOf(m) })} />
       ) : (
-        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), v2: on.length || kind ? tx("filters2") : "" }) : tx("noMapsFilters")}>
+        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), filters: on.length || kind ? tx("filters2") : "" }) : tx("noMapsFilters")}>
           <button type="button" className="btn" onClick={() => (setQ(""), setOn([]), setKind(""))}>
             {tx("showAllMaps")}
           </button>

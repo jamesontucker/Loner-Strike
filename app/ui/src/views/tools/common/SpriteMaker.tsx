@@ -167,8 +167,8 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               <ol className="sm-frames" aria-label={tx("frames")}>
                 {frames.map((f, i) => (
                   <li key={i}>
-                    <img src={f.url} alt={tx("frame", { v1: i + 1 })} />
-                    <button type="button" className="btn small icon" aria-label={tx("removeFrame", { v1: i + 1 })} onClick={() => setFrames(frames.filter((_, j) => j !== i))}>
+                    <img src={f.url} alt={tx("frame", { number: i + 1 })} />
+                    <button type="button" className="btn small icon" aria-label={tx("removeFrame", { number: i + 1 })} onClick={() => setFrames(frames.filter((_, j) => j !== i))}>
                       ×
                     </button>
                   </li>
@@ -185,7 +185,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             </div>
             {built?.ok && (
               <p className="muted sm-facts" role="status">
-                <Trans t={tx} k="frameColorsKb" vars={{ frames: built.frames, v2: built.frames === 1 ? "" : "s", width: built.width, height: built.height, colors: built.colors, max: Math.max(1, Math.round((built.size ?? 0) / 1024)) }} />
+                <Trans t={tx} k="frameColorsKb" vars={{ frames: built.frames, width: built.width, height: built.height, colors: built.colors, max: Math.max(1, Math.round((built.size ?? 0) / 1024)), count: built.frames }} />
               </p>
             )}
             {count > 1 && (
@@ -231,7 +231,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               {(["x", "y", "w", "h"] as const).map((k) => (
                 <label key={k} className="sm-crop-row">
                   <span>{{ x: tx("left"), y: tx("top"), w: "Width", h: "Height" }[k]}</span>
-                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { v1: { x: tx("left2"), y: tx("top2"), w: "width", h: "height" }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
+                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { side: { x: tx("left2"), y: tx("top2"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
                   <span className="muted">{crop[k]}%</span>
                 </label>
               ))}

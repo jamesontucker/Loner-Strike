@@ -72,7 +72,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
                 <span>{tx("color")}</span>
                 <select value={navColour} onChange={(e) => setNavColour(e.target.value as NavColour)}>
                   <option value="island">{tx("connectedCutOff")}</option>
-                  <option value="place" disabled={!nav.places.length}><Trans t={tx} k="placeNames" vars={{ v1: nav.places.length ? "" : " (none)" }} /></option>
+                  <option value="place" disabled={!nav.places.length}>{nav.places.length ? tx("placeNames") : tx("placeNamesNone")}</option>
                   <option value="moves">{tx("crouchJumpSpots")}</option>
                 </select>
               </label>

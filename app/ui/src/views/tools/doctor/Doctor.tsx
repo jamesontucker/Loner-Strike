@@ -44,7 +44,7 @@ export default function Doctor({ maps }: ToolProps) {
         problem={() => null}
         badges={(m, f) => {
           const b: MapBadge[] = [];
-          if (f?.missingWads?.length) b.push({ text: tx("textureFileMissing", { count: f.missingWads.length, v2: f.missingWads.length === 1 ? "" : "s" }), tone: "bad" });
+          if (f?.missingWads?.length) b.push({ text: tx("textureFilesMissing", { count: f.missingWads.length }), tone: "bad" });
           if (f?.nav?.matchesMap === false) b.push({ text: tx("navAnotherVersion"), tone: "warn" });
           if (!(f ? f.nav : m.nav)) b.push({ text: tx("noBotNav"), tone: "warn" });
           return b.length ? b : f ? [{ text: tx("looksOk"), tone: "ok" }] : [];
@@ -297,7 +297,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
           {missing.length > 0 && (
             <section className="tools-panel">
               <h3>{tx("missingFiles")}</h3>
-              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "file isn't", "files aren't"), v2: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
+              <p className="small-note"><Trans t={tx} k="onThisComputerGettingThe" vars={{ plural: plural(missing.length, "file isn't", "files aren't"), source: r.gamebanana ? `("${r.gamebanana.name}")` : tx("found") }} /></p>
               <div className="row">{actions.get}</div>
             </section>
           )}
@@ -400,7 +400,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
       group: "res",
       tone: "warn",
       title: r.res.exists ? tx("resMissing", { name: r.name, missingCount: plural(r.res.missing.length, "file") }) : tx("theresNoRes", { name: r.name }),
-      detail: tx("playersJoiningServerMay", { v1: r.res.exists ? tx("wontGet") : tx("getMapItself") }),
+      detail: tx("playersJoiningServerMay", { what: r.res.exists ? tx("wontGet") : tx("getMapItself") }),
       more: <ul className="doc-files">{r.res.missing.map((p) => <li key={p}><code>{p}</code></li>)}</ul>,
     });
   else add({ id: "res", group: "res", tone: "ok", title: tx("resLists", { name: r.name, listed: plural(r.res.listed, "file") }), detail: r.res.wanted ? tx("everythingPlayersMayNot") : undefined });
@@ -411,7 +411,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   if (!r.nav.exists) add({ id: "nav-none", group: "nav", tone: "warn", title: tx("noBotNav"), detail: tx("botsCantFindWay") });
   else if (r.nav.error) add({ id: "nav-damaged", group: "nav", tone: "bad", title: tx("botNavDamaged"), detail: `${r.nav.file}: ${r.nav.error}` });
   else {
-    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("navAnotherVersionMap"), detail: tx("botsMayWalkWalls", { v1: r.nav.namedAreas ? tx("placeNamesWouldNeed") : "" }) });
+    if (r.nav.matchesMap === false) add({ id: "nav-old", group: "nav", tone: "warn", title: tx("navAnotherVersionMap"), detail: tx("botsMayWalkWalls", { placeNames: r.nav.namedAreas ? tx("placeNamesWouldNeed") : "" }) });
     else add({ id: "nav-ok", group: "nav", tone: "ok", title: tx("botsNav", { plural: plural(r.nav.areas ?? 0, "area") }) });
     add(r.nav.places
       ? { id: "places", group: "nav", tone: "ok", title: tx("named", { plural: plural(r.nav.places, "place") }), detail: tx("areasBotsUseRadio", { namedAreas: r.nav.namedAreas, areas: r.nav.areas }) }

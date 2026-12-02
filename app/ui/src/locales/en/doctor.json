@@ -14,7 +14,7 @@
   "botsNav": "Bots have a nav ({{plural}})",
   "botsKnowSightlinesCover": "Bots know the sightlines and cover",
   "botsLearnedMap": "Bots learned the map.",
-  "botsMayWalkWalls": "Bots may walk into walls. Teaching them again makes a new one{{v1}}.",
+  "botsMayWalkWalls": "Bots may walk into walls. Teaching them again makes a new one{{placeNames}}.",
   "botsNavPlacesKnowledge": "Bots: nav, places, knowledge",
   "botsWorkSightlinesCover": "Bots work out sightlines and cover the first time they play the map.",
   "built": " ({{embedded}} built in)",
@@ -83,7 +83,7 @@
   "notGameLooks": "{{label}}: {{count}} of {{count2}} not where the game looks",
   "wadFilesNotGame": "{{count}} of {{count2}} WAD files not where the game looks",
   "computer": "{{plural}} on this computer",
-  "onThisComputerGettingThe": "{{plural}} on this computer. Getting the map again {{v2}} usually brings them.",
+  "onThisComputerGettingThe": "{{plural}} on this computer. Getting the map again {{source}} usually brings them.",
   "oneGamesOwnMaps": "One of the game's own maps",
   "getMapItself": "only get the map itself",
   "openNavFixer": "Open in Nav fixer",
@@ -94,7 +94,7 @@
   "overviewRadar": "Overview (radar)",
   "pickMapCheck": "Pick a map to check",
   "placeNamesWouldNeed": " (place names would need naming again)",
-  "playersJoiningServerMay": "Players joining your server {{v1}} and may see missing textures or crash.",
+  "playersJoiningServerMay": "Players joining your server {{what}} and may see missing textures or crash.",
   "radarMaker": "Radar maker",
   "safeFixes": "{{count}} safe fixes: {{join}}",
   "saving": "Saving…",
@@ -107,7 +107,6 @@
   "teachBotsAgain": "Teach bots again",
   "teachBotsMap": "Teach bots this map",
   "teachingBotsMap": "Teaching bots the map…",
-  "textureFileMissing": "{{count}} texture file{{v2}} missing",
   "textures": "Textures",
   "texturesWads": "Textures and WADs",
   "botNavDamaged": "The bot nav is damaged",
@@ -144,5 +143,7 @@
   "onlyIn": "only in {{folder}}",
   "notComputer": "not on this computer",
   "cantRead": " · can't be read: {{error}}",
-  "allGood2": "✓ All good"
+  "allGood2": "✓ All good",
+  "textureFilesMissing_one": "{{count}} texture file missing",
+  "textureFilesMissing_other": "{{count}} texture files missing"
 }

@@ -47,7 +47,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
     const modes = unlisted(servers.find((x) => x.id === id), sentNames);
     return modes.length ? tx("loadTypesListAdd", { join: modes.map((m) => m.name).join(", "), join2: sentNames.join(", ") }) : "";
   };
-  const sending = tx("sendingServer", { count: picked.length, v2: picked.length === 1 ? "" : "s" });
+  const sending = tx("sendingServer", { count: picked.length });
 
   return (
     <Sheet className="sheet wide cs-send" label={tx("sendMyCreatures")} onClose={busy ? undefined : onClose}>
@@ -139,7 +139,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
               return (
                 <div className="cs-send-waves" role="note">
                   <p>
-                    <Trans t={tx} k="theseModesOnOnlyLoad" vars={{ name: s.name, join: modes.map((m) => m.name).join(", "), join2: names.join(", "), v4: names.length === 1 ? "it" : "them" }} />
+                    <Trans t={tx} k="theseModesOnOnlyLoad" vars={{ name: s.name, join: modes.map((m) => m.name).join(", "), join2: names.join(", "), count: names.length }} />
                   </p>
                   <div className="row">
                     {modes.map((m) => (

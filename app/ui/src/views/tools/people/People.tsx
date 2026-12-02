@@ -92,7 +92,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { v1: share < 1 ? share.toFixed(1) : Math.round(share) })}>
+        <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { share: share < 1 ? share.toFixed(1) : Math.round(share) })}>
           <span className="pp-num">
             <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
             <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label={tx("weightNumber")} onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
@@ -154,7 +154,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
       </Rows>
       {examples.length > 0 && (
         <p className="muted pp-examples">
-          <Trans t={tx} k="regularsOfThisKind" vars={{ join: examples.map((w) => w.name).join(", "), v2: examples.length === 8 ? "…" : "" }} />
+          <Trans t={tx} k="regularsOfThisKind" vars={{ join: examples.map((w) => w.name).join(", "), more: examples.length === 8 ? "…" : "" }} />
         </p>
       )}
     </div>

@@ -99,7 +99,7 @@ export function Textures() {
         {unreadable.length > 0 && (
           <details className="assets-unreadable">
             <summary className="muted">
-              <Trans t={tx} k="textureFileCanTBe" vars={{ count: unreadable.length, v2: unreadable.length === 1 ? "" : "s" }} />
+              <Trans t={tx} k="textureFileCanTBe" vars={{ count: unreadable.length }} />
             </summary>
             <ul>
               {unreadable.map((w) => (
@@ -144,7 +144,7 @@ export function Textures() {
             </ul>
             {found.length > shown && (
               <div className="row assets-more">
-                <button className="btn" onClick={() => setShown((n) => n + PAGE)}><Trans t={tx} k="showMoreLeft" vars={{ v1: found.length - shown }} /></button>
+                <button className="btn" onClick={() => setShown((n) => n + PAGE)}><Trans t={tx} k="showMoreLeft" vars={{ left: found.length - shown }} /></button>
               </div>
             )}
           </>
@@ -198,7 +198,7 @@ function TextureDetail({ item }: { item: Item | null }) {
         <BusyButton className="btn" busy={saving} label={tx("savePicture")} busyLabel={tx("saving")} onClick={save} />
       </div>
       <h4>
-        {tx("used")} {usage.isLoading ? "…" : tx("map", { count: maps.length, v2: maps.length === 1 ? "" : "s" })}{" "}
+        {tx("used")} {usage.isLoading ? "…" : tx("mapCount", { count: maps.length })}{" "}
         <Info text={tx("mapsWhoseTexturesInclude")} />
       </h4>
       {usage.isLoading ? <p className="muted">{tx("lookingThroughMaps")} <span className="spinner" aria-hidden /></p> : maps.length === 0 ? (

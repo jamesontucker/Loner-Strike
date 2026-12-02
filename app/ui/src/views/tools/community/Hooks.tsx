@@ -43,7 +43,7 @@ function Rows({ rows, what }: { rows: Row[]; what: string }) {
         <li key={r.key} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px" }}>
           <strong>{r.name}</strong>
           <a className="tag" style={{ fontSize: 11, padding: "0 6px", textDecoration: "none" }} href={r.url} target="_blank" rel="noreferrer" title={tx("opensPage")}>
-            <Trans t={tx} k="community" vars={{ v1: r.author ? ` · ${r.author}` : "" }} />
+            <Trans t={tx} k="community" vars={{ author: r.author ? ` · ${r.author}` : "" }} />
           </a>
           {r.update && <span className="tag" style={{ fontSize: 11, padding: "0 6px" }}>{tx("updateAvailable")}</span>}
           <span style={{ flex: 1 }} />

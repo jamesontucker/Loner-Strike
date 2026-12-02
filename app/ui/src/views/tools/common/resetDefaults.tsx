@@ -98,7 +98,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
           ))}
         </ul>
         <p className="muted">
-          <Trans t={tx} k="keptFirstHistoryAtThe" vars={{ v1: opts.dirty ? tx("changesHaventSavedDropped") : "", v2: files.length === 1 ? tx("fileNow") : tx("filesNow"), v3: files.length === 1 ? "it" : "them" }} />
+          <Trans t={tx} k="keptFirstHistoryAtThe" vars={{ dropped: opts.dirty ? tx("changesHaventSavedDropped") : "", files: files.length === 1 ? tx("fileNow") : tx("filesNow"), count: files.length }} />
         </p>
         <div className="row ask-buttons">
           <button type="button" className="btn" autoFocus onClick={() => setFiles(null)}>

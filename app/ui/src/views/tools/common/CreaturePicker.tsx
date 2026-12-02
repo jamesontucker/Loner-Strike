@@ -113,7 +113,7 @@ export function CreaturePicker({
       {!list && names?.installed.find((t) => t.name === value)?.label && <span className="creature-picker-shown muted">{names.installed.find((t) => t.name === value)!.label}</span>}
       {unknown.length > 0 && (
         <span className="creature-picker-warn" role="status">
-          <Trans t={tx} k="makeItInTheCreature" vars={{ v1: unknown.length === 1 ? tx("gameNoCreatureType", { v1: unknown[0] }) : tx("gameNoCreatureTypes", { join: unknown.join(", ") }) }} />
+          <Trans t={tx} k="makeItInTheCreature" vars={{ missing: unknown.length === 1 ? tx("gameNoCreatureType", { type: unknown[0] }) : tx("gameNoCreatureTypes", { join: unknown.join(", ") }) }} />
         </span>
       )}
     </span>
