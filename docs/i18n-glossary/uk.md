@@ -286,3 +286,48 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | firewall / router / forward a port | фаєрвол / роутер / прокинути порт | |
 | upload speed | вихідна швидкість | |
 | passphrase (SSH) | passphrase | provider UI names (Shape, security list, droplet) stay English |
+
+### Backend messages (`server`) and the map editor
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Couldn't X ({{reason}}) | Не вдалося X ({{reason}}) | reason stays English in the parenthesis |
+| hidden server | прихований сервер | |
+| setup (the install job) | налаштування гри | "Run full setup" = Повне налаштування |
+| install record | запис встановлення | |
+| locked with a password (backup) | захищено паролем | |
+| catalog (Loner-Strike's) | каталог | |
+| unpack / unpacker | розпакувати / розпаковувач | |
+| compile / compiler / build (plugin, mode) | компілювати / компілятор / зібрати | "the compiler crashed" = компілятор упав |
+| source (.sma) / editable source (map) | вихідний код, вихідник / редагований вихідник | |
+| include file | include-файл | |
+| remix | ремікс | |
+| creation (community) / package | творіння / пакет | |
+| credit (authorship) | авторство | |
+| creature / creature type / NPC | істота / тип істоти / NPC | Creature Studio stays English |
+| kinds of people (people.ini) | типи людей | |
+| graph (Studio) / node | граф / вузол | Timeline, Tick, Update stay English |
+| data table / cell | таблиця даних / клітинка | |
+| mode map kit | набір мап режиму | |
+| nav area / place name | зона / назва місця | callouts like BombsiteA stay |
+| nav fixer | nav-фіксер | |
+| map knowledge (file) | знання про мапу / файл знань | |
+| simulation | симуляція | |
+| recorder (gm_simrec) | рекордер | |
+| brush / face / entity | браш / грань / ентіті | entity is indeclinable |
+| vertex / corner (editor) | вершина | |
+| texture / WAD | текстура / WAD | |
+| prefab / component | префаб / компонент | |
+| visgroup | visgroup | |
+| grid / snap to grid | сітка / прив'язка до сітки | |
+| extrude / hollow / shear / carve | витягнути / hollow / зсув / вирізати | |
+| arch, ring, cone, tube, sphere, spike | арка, кільце, конус, труба, сфера, шип | |
+| overview (map radar picture) | огляд мапи | |
+| screenshot | скриншот | |
+| design (spray) | дизайн | |
+| render format (sprite) | формат рендеру | values (normal, additive…) stay English |
+| waypoint file | файл вейпоінтів | |
+| status page / visit counter / tunnel token | сторінка статусу / лічильник відвідувань / токен тунелю | from webStatus |
+| Maintenance (server Overview section) | Обслуговування | |
+| Phone access | Доступ із телефона | |
+| Security and health | Безпека й стан | |
