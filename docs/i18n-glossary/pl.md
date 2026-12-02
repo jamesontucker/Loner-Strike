@@ -255,3 +255,20 @@ WAD WAD (WAD-u) · prefab prefab · visgroup visgroupa · grid siatka · corner/
 extrude wyciągnąć · hollow wydrążyć · Line {{line}}: Wiersz {{line}}: · expected oczekiwano.
 `{{what}}` nouns (caps.what.*, tools.editor.what.*) go in colon form ("Za duże: {{what}}", "{{what}}: wartość poza
 zakresem") so any noun's gender fits.
+
+## Map editor (editor namespace, settled)
+
+pick / select zaznacz, what's picked zaznaczenie · frame (camera) pokaż · pane widok · dock / float przypnij /
+odepnij · Content browser / drawer Przeglądarka / Szuflada zasobów (tab Zasoby), Mine Moje · Outline Struktura ·
+Inspect Inspektor · Checks Kontrola · Budget Budżet · Compile Kompilacja / Kompiluj · Playtest Playtest ·
+Publish Opublikuj / Publikacja · tour samouczek · key (entity) klucz · point entity encja punktowa · brush entity
+brush-encja · world brushes brushe świata · set off / trigger odpalić (Sets off Odpala, Set off by Odpalana przez) ·
+link połączenie (broken zerwane) · leak leak (linia leaka), gap szpara · cordon kordon, cordon box ramka, seal
+zamknięcie · marquee box ramka (fully inside całe w środku, touching dotykane) · transform transformacja ·
+roll / pitch / yaw kept · texture lock / scale lock blokada tekstur / skali · snap przyciąganie (Bez
+przyciągania) · align wyrównaj · fit dopasuj · across / down poziom / pion · paint (texture) malować · pick up
+(texture) pobierz · hollow wydrąż · carve wykrój · merge scal · tie to entity przypnij do encji · move to world
+przenieś do świata · flip odbij · line up / spread out wyrównaj / rozłóż · component komponent · mode kit zestaw
+trybu · marker znacznik · creature guard strażnik stworów · camera mark znacznik kamery · Tool bar: Zaznacz,
+Przesuń, Obróć, Skaluj, Wierzchołki, Bryła (Box), Tnij (Clip), Encja, Tekstura, Miarka, Wskazówka (Hint) ·
+Shapes: walec, klin, kolec, kula, łuk, stożek, torus · Render: Z teksturami, Płaskie, Siatka drutowa, Kolizje.
