@@ -408,3 +408,25 @@ Brain ls-ze2 `981982b`, `883c65c`:
   teleport landings and map I/O worked out again; keep has a teleport) and v62 (14 links cut on keep, all up out of
   a pit at z -1864 near (-300 2650)). Settle this before the next ride work.
 - Servers restored. No new navs.
+
+## Round 14: keep settled, heli boarded, pack wait
+
+- keep_surviving: no regression. In 45-minute runs side by side, v58 won 1/10 and v75 2/10. The earlier 5/7 was
+  luck; keep wins about 10-20% of rounds with 12 bots. Regression set per change from now on: glacial_dp,
+  glacial_1, keep.
+  - v76: glacial_dp 2/7, glacial_1 0/5, keep 0/2.
+  - v78: glacial_dp 0/10, glacial_1 2/8, keep 0/4.
+  These maps swing a lot between runs (glacial_dp has ranged 0/10 to 2/4 on the same builds), so a run or two
+  doesn't tell a change apart.
+- blackmesa heli (ls-ze2 `b172690`). With humans put on its pad: `mhe` is pressed by the starter rule (15 s in),
+  the bots now board, and they ride in the cabin. Two causes found:
+  - The crouch test used the roof as the floor, so the bots never crouched. It now uses the floor got onto from
+    where the bot stands (the cabin floor).
+  - The cabin has a door lip about 53 units up. A bot held at a ride's side now crouch-jumps over it.
+  In full runs no human has reached the pad since (best 10,900 of 17,500); v68 and v69 had one there each.
+- moon: the pack wait now uses walk distance to the goal and leaves out humans more than 3000 behind, or with no
+  walk there at all (behind the portal). It never waits with under 150 s left. In the v76 sim the humans across the
+  portal stalled at (2500 0), the stair of 30-unit steps (hop links, needs jumps), and at (2500 -1500). They gave up
+  on the train after 300 s. Next: the jump-up stair, and the spawn hall's boosts (45 tries vs 9 up in this run).
+- safe: a walk trigger is now walked into from a spot where a standing body reaches it. Its humans got up to
+  (1800 -300, z 250), by the trigger-broken wall at (1904 -312). Not confirmed that the wall went.
