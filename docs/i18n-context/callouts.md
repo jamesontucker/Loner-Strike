@@ -19,8 +19,8 @@ who want bots to talk about a custom map.
   identifiers the game and bots use (letters, digits, _; max 31). `{{file}}` / `.bak`, map names.
 
 ## Placeholders
-- `areaNamedYourselfKept_*`: `{{kept}}` a number, `{{names}}` is `nameAlt` ("its name") or `names`
-  ("their names"). The text starts with a space: it's added after another message.
+- `areaNamedYourselfKept_*`: `{{count}}` a number. The text starts with a space: it's added after
+  another message (`done`, or the app's own message).
 - `areasPlaces`: `{{picked}}` is empty or `picked` (" · N picked").
 - `nav`: "From {{game}} nav": `{{game}}` is `cs16s` ("CS 1.6's") or `conditionZeros` ("Condition
   Zero's"): the possessive is in those two keys, so word them to fit "From … nav".

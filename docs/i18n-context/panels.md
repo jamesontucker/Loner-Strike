@@ -30,9 +30,9 @@ did something). Used by map makers and curious players.
 - `placeNames` / `placeNamesNone`: a layer option, the second when the nav has no names.
 - `copied.*`: toast after copying a position; `{{xyz}}` is "x y z" numbers.
 - `stillLearningStage`: `{{stageName}}` a short status word from the game (English).
-- `cutOffRest`, `oneWayLinks`, `ladders2`: fragments starting with ", " appended to a nav summary.
+- `cutOffRest_*`, `oneWayLinks_*`, `laddersAlt_*` (`{{count}}` a number): fragments starting with ", " appended to a nav summary.
 - `range`: "{{from}} to {{to}}" (numbers). `andMore`: list ending. `unitsValue`: a distance.
-- `sAgo`, `sAgo2`: seconds. `hp`, `dead`, `dropped`, `attacking`: fragments after a player name.
+- `sAgo`, `sAgoAlt`: seconds. `hp`, `dead`, `dropped`, `attacking`: fragments after a player name.
 
 ## Keys
 - Short labels: everything in the Layers list (`entities`, `botsNav`, `heatMap`, `textures`,

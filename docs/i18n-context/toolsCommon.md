@@ -43,7 +43,7 @@ Readers are map makers, mode makers and players, depending on the tool around it
 - `versionWaypoints`: `{{format}}` program name, `{{version}}` number, `{{map}}` is `for`
   (" for de_dust2") or empty, `{{author}}` is `byAlt` (", by Someone") or empty, `{{nodes}}` a number.
 - `makeItInTheCreature`: `{{missing}}` is `gameNoCreatureType` or `gameNoCreatureTypes`.
-- `noMapsMatchAlt`: `{{filters}}` is `theseFilters` (" with these filters") or empty.
+- `noMapsMatch`, `noMapsMatchFiltered`, `noMapsFilters`: `{{query}}` the search text.
 - `keysAlt`: `{{entry}}` is " · tool name" or empty (heading of the shortcut sheet).
 - `gameNow` / `gameNowConverted`: `{{file}}` a file name, `{{converted}}` what it was converted from. `noMapsMatch` / `noMapsMatchFiltered`: `{{query}}` the search text.
 - `putBackWayWas`, `removeWasntThereBefore`: `{{reason}}` is a short description of the change

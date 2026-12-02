@@ -41,5 +41,5 @@ from the Map simulator) and messages shared by the 3D views. Everyone sees this 
   control hints in the 3D view's corner (short, " · " separated).
 - `cameraOrbit`, `cameraFly`, `cameraTop`: camera mode buttons (short). `atPoint`: "at x y z" fragment.
 - `camera` / `cameraGameUnitsX`: label and tooltip of the camera position readout.
-- `showMagentaChecker`: continues the previous sentence (starts with ". ").
+- `texturesMissingList_*`: `{{list}}` texture names, `{{more}}` is "…" when there are more.
 - `n3dViewStopped`, `computersGraphicsStoppedDrawing`, `systemCantShow3d`, `lonerStrikeCouldntStart`: 3D errors.
