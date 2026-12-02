@@ -2823,7 +2823,7 @@ game_begin(order)
 	{
 		case O_SIMON:
 		{
-			g_GCmds = random_num(5, 7)
+			g_GCmds = urgent() ? random_num(3, 4) : random_num(4, 6)
 			g_GNext = now + 3.5
 			say_all(TX[TX_SIMON_START])
 		}
@@ -3331,7 +3331,7 @@ hide_tick(Float:now)
 			return
 		}
 		g_GStep = 1
-		g_GNext = now + 45.0
+		g_GNext = now + 35.0
 		say_all(TX[TX_HIDE_SEEK])
 		big_call(255, 220, 80, TX[TX_HIDE_SEEK])
 		for (new id = 1; id <= g_MaxPlayers; id++)

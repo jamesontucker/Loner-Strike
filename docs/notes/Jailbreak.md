@@ -165,10 +165,10 @@ has a cvar to turn it off (jailbreak.cfg lists them).
 
 - **Warden games that put prisoners out** (`gm_jb_games`): Simon Says (a call every 2-5 s, 3 s to do
   it; with "Simon says" everyone must, without it nobody may; crouch / stand up / jump; nobody out
-  after 5-7 calls: "the last one to jump is out"), red light green light (walk to the ring on green;
+  after 4-6 calls (3-4 when time's short): "the last one to jump is out"), red light green light (walk to the ring on green;
   walking (90 u/s, two checks half a second apart) from 0.9 s after "red" is out; in the ring is safe; over at a third out; the last in, or the
   furthest off at 75 s, is out), last to react ("get ready", 3.5-7 s, then crouch or jump: the slowest
-  is out), hide and seek (guards frozen with a black screen 25 s, then seek 45 s: a guard looking
+  is out), hide and seek (guards frozen with a black screen 25 s, then seek 35 s: a guard looking
   your way within 800 units with nothing between finds you), plus race and boxing. Losers are KOS;
   the guards shoot them. A game never puts out the last prisoner doing as told (he's the round's
   last request), stops at a third of the players out (Simon, hide), and stops when the last request
