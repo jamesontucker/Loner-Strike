@@ -860,3 +860,62 @@ JB_HUD_DAY_FREEDAY = Day %d (freeday)
 JB_HUD_OPEN = %s  |  Warden: %s^nOrder: %s^nCells: open
 JB_HUD_SHUT = %s  |  Warden: %s^nOrder: %s^nCells: shut
 JB_HUD_REBELS = Rebels: %s
+
+; gm_extras.sma (EX_): server extras (AFK, ping, vote kick/ban, /link, restarts)
+EX_LONER_STRIKE_THIS_SERVER = ^4[Loner-Strike]^1 This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at ^4lonerstrike.com
+EX_LONER_STRIKE_LINKING_NEEDS = ^4[Loner-Strike]^1 Linking needs a Steam account the server can see (yours shows as %s).
+EX_LONER_STRIKE_WAIT_A = ^4[Loner-Strike]^1 Wait a few seconds before asking again.
+EX_LONER_STRIKE_THIS_SERVER_2 = ^4[Loner-Strike]^1 This server can't make link codes right now. Type /link on an official Loner-Strike server.
+EX_LONER_STRIKE_GETTING_YOUR = ^4[Loner-Strike]^1 Getting your link code... It will also be in your console: press ~.
+EX_LONER_STRIKE_YOUR_LINK = ^4[Loner-Strike]^1 Your link code is ^4%s^1. In the Loner-Strike Discord type ^4/link %s^1 (10 minutes). It's also in your console: press ~.
+EX_LINK_CODE_IN_THE = Link code: %s^nIn the Loner-Strike Discord: /link %s
+EX_LONER_STRIKE_THE_LIST = ^4[Loner-Strike]^1 The list service didn't see you on this server yet. Stay a moment and try /link again.
+EX_LONER_STRIKE_TOO_MANY = ^4[Loner-Strike]^1 Too many link codes for now. Use your newest code, or try again later.
+EX_LONER_STRIKE_THIS_SERVER_3 = ^4[Loner-Strike]^1 This server can't make link codes. Type /link on an official Loner-Strike server.
+EX_LONER_STRIKE_YOUR_STEAMID = ^4[Loner-Strike]^1 Your SteamID can't be linked (bots, LAN and pending ids can't).
+EX_LONER_STRIKE_COULDN_T = ^4[Loner-Strike]^1 Couldn't get a link code right now. Try again in a minute.
+EX_TAG = Server
+EX_WAS_MOVED_TO_SPECTATOR = ^3%s^1 was moved to spectator for being away.
+EX_PICK_A_TEAM_WITHIN = Pick a team within %d seconds to stay on the server.
+EX_ARE_YOU_THERE_MOVE = ^3Are you there?^1 Move, or you'll be moved to spectator in %d seconds.
+EX_PICK_A_TEAM_OR = ^3Pick a team^1 or you'll be kicked for being away in %d seconds.
+EX_YOUR_PING_IS_HIGH = Your ping is high: ^3%d ms^1 (the limit is %d). Warning %d of %d before a kick.
+EX_JOINED = ^3%s^1 (%s) joined.
+EX_JOINED_2 = ^3%s^1 joined.
+EX_LEFT = ^3%s^1 left.
+EX_VOTE_IS_OFF_ON = Vote %s is off on this server.
+EX_A_VOTE_IS_GOING = A vote is going on already.
+EX_VOTE_NEEDS_AT_LEAST = Vote %s needs at least %d players on the server.
+EX_THE_NEXT_VOTE_CAN = The next vote can start in %d:%02d.
+EX_THAT_PLAYER_CAN_T = That player can't be voted on any more.
+EX_LEFT_SO_THE_VOTE = ^3%s^1 left, so the vote is over.
+EX_THE_VOTE_FAILED_OF = The vote failed: %d of %d voted yes, %d needed. ^3%s^1 stays.
+EX_THE_VOTE_PASSED_OF = The vote passed (%d of %d). ^3%s^1 is banned for %d minutes.
+EX_THE_VOTE_PASSED_BUT = The vote passed, but ^3%s^1 left already.
+EX_THE_VOTE_PASSED_OF_2 = The vote passed (%d of %d). ^3%s^1 was kicked.
+
+; gm_extras.sma (EX_), more: votes, kick reasons, restart warnings
+EX_VOTE_BAN_TITLE = \yBan %s for %d minutes?
+EX_VOTE_KICK_TITLE = \yKick %s?
+EX_YES = Yes
+EX_NO = No
+EX_VOTE_BAN_OFF = Vote ban is off on this server.
+EX_VOTE_KICK_OFF = Vote kick is off on this server.
+EX_VOTE_BAN_NEEDS = Vote ban needs at least %d players on the server.
+EX_VOTE_KICK_NEEDS = Vote kick needs at least %d players on the server.
+EX_NOBODY_BAN = There's nobody here you can vote to ban.
+EX_NOBODY_KICK = There's nobody here you can vote to kick.
+EX_VOTE_BAN_STARTED = ^3%s^1 started a vote to ban ^3%s^1. Vote in the menu.
+EX_VOTE_KICK_STARTED = ^3%s^1 started a vote to kick ^3%s^1. Vote in the menu.
+EX_KICK_AFK = You were away too long (AFK). Come back any time!
+EX_KICK_PING = Your ping was too high (%d ms, the limit here is %d ms)
+EX_KICK_BANNED = Banned for %d minutes by a vote of the players
+EX_KICK_VOTED = Kicked by a vote of the players
+EX_RESTART_NOW = The server is restarting now. Rejoin in a minute.
+EX_RESTART_1 = The server restarts in 1 minute.
+EX_RESTART_IN = The server restarts in %d minutes.
+
+; gm_extras.sma (EX_), the vote menu and the link code in the console
+EX_VOTE_BAN_WHO = \yVote to ban who?
+EX_VOTE_KICK_WHO = \yVote to kick who?
+EX_LINK_CONSOLE = ^n[Loner-Strike] Your link code is %s^n[Loner-Strike] In the Loner-Strike Discord type:  /link %s^n[Loner-Strike] (It works for 10 minutes.)^n
