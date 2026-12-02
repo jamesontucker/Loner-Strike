@@ -1,0 +1,16 @@
+{
+  "anglesWatched": "Vērotie leņķi",
+  "areas": "Redzamās zonas: {{sees}}",
+  "hp": "{{name}} · {{hp}} HP",
+  "likeGameLightColors": "Kā spēlē: gaisma, krāsas, debesis, ūdens un caurspīdīgās daļas tā, kā tās zīmē Counter-Strike, ar tavas spēles spilgtuma un gammas iestatījumiem. Gaišs: tas pats, tikai gaišāk, lai ieskatītos tumšos stūros.",
+  "look": "Izskats",
+  "openAround": "Atvērt šeit",
+  "reading": "Nolasa {{map}}…",
+  "preparedNewerLonerStrike": "To sagatavoja jaunāka Loner-Strike versija. Atjaunini lietotni, lai to apskatītu.",
+  "unitsAverage": "Vidēji {{round}} vienības",
+  "damagedMap": "Neizdevās nolasīt šīs kartes 3D datus. Kartes fails var būt bojāts.",
+  "navArea": "Nav zona {{id}}",
+  "navAreaPlace": "Nav zona {{id}} · {{place}}",
+  "lookGame": "Kā spēlē",
+  "lookBright": "Gaišs"
+}
