@@ -152,7 +152,7 @@ impl Record {
     }
 
     pub fn full(&self, rel: &str) -> Result<PathBuf, String> {
-        inside(&self.game, rel).ok_or_else(|| format!("Refused to write outside the game folder ({rel})."))
+        inside(&self.game, rel).ok_or_else(|| crate::i18n::Msg::new("setup.record.refusedToWriteOutsideThe", "Refused to write outside the game folder ({{path}}).").arg("path", &rel).en())
     }
 
     // ---- writing files --------------------------------------------------

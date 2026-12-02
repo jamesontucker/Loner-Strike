@@ -89,14 +89,21 @@ pub async fn log_errors(req: axum::extract::Request, next: axum::middleware::Nex
     if !json || !small {
         return res;
     }
-    let (parts, body) = res.into_parts();
-    let Ok(bytes) = axum::body::to_bytes(body, 64 * 1024).await else {
+    let (mut parts, body) = res.into_parts();
+    let Ok(mut bytes) = axum::body::to_bytes(body, 64 * 1024).await else {
         return axum::response::Response::from_parts(parts, Body::empty());
     };
-    if let Ok(v) = serde_json::from_slice::<serde_json::Value>(&bytes) {
+    if let Ok(mut v) = serde_json::from_slice::<serde_json::Value>(&bytes) {
         if let Some(e) = v.get("error").and_then(|e| e.as_str()).filter(|e| !e.is_empty() && *e != "forbidden") {
             let (place, e) = (place.clone(), e.to_string());
             tokio::task::spawn_blocking(move || log_error(&place, &e));
+        }
+        // the messages' keys, so the panel can show them in the player's language (i18n.rs)
+        if crate::i18n::annotate(&mut v) {
+            if let Ok(b) = serde_json::to_vec(&v) {
+                bytes = b.into();
+                parts.headers.remove(axum::http::header::CONTENT_LENGTH);
+            }
         }
     }
     axum::response::Response::from_parts(parts, Body::from(bytes))

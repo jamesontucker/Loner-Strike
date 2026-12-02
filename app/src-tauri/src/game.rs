@@ -20,7 +20,10 @@ const ALLOWED: &[&str] = &[
     "gm_player", "gm_nav", "gm_pause", "gm_team", "gm_preset", "gm_presetsave", "gm_presetdel", "gm_pos",
     "gm_crash", "gm_do", "gm_announce", "gm_votemode",
 ];
-const OFFLINE: &str = "No game is loaded. Start one from Play.";
+/// (the panel compares the key, game.offline, so keep it when changing the text)
+fn offline() -> crate::i18n::Msg {
+    crate::i18n::Msg::new("game.offline", "No game is loaded. Start one from Play.")
+}
 const BAD_PASSWORD: &str = "The game didn't accept Loner-Strike's console password. Restart the map once.";
 
 /// Why a command failed: the request was wrong (HTTP 400) or the game didn't take it (503).
@@ -183,7 +186,7 @@ impl Game {
         // a dedicated server on the game's port isn't the game: don't knock with the wrong password
         if !self.dedicated {
             if let Some(name) = crate::servers::running_on(self.port) {
-                return json!({"online": false, "reason": format!("The server \"{name}\" is using your game's port ({}). Stop it to host from your game.", self.port)});
+                return json!({"online": false, "reason": crate::i18n::Msg::new("game.theServerIsUsingYour", "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.").arg("name", &name).arg("port", &self.port).en()});
             }
         }
         // on another machine the plugin writes status.json there: it comes back with the
@@ -198,7 +201,11 @@ impl Game {
             Err(RconError::BadPassword) => return json!({"online": false, "reason": self.bad_password_reason_cached()}),
             // game_open: the game is open on this computer but not hosting a map (main menu,
             // or playing on someone else's server)
-            Err(RconError::Offline | RconError::Refused) => return json!({"online": false, "reason": OFFLINE, "game_open": !self.dedicated && game_open()}),
+            Err(RconError::Offline | RconError::Refused) => {
+                let mut v = json!({"online": false, "game_open": !self.dedicated && game_open()});
+                offline().put(&mut v, "reason");
+                return v;
+            }
         };
         let path = self.data.join("status.json");
         if let (Some(bytes), true) = (file, reply.contains("GM status written")) {
@@ -210,7 +217,7 @@ impl Game {
             reply.lines().filter_map(|l| l.strip_prefix("GM ").map(String::from)).collect()
         };
         if lines.is_empty() {
-            return json!({"online": false, "reason": "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair."});
+            return json!({"online": false, "reason": crate::i18n::Msg::new("game.theGameIsRunningBut", "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair.").en()});
         }
         let mut out = json!({"online": true, "modes": [], "settings": [], "addons": [], "addonsets": [],
                              "players": [], "presets": [], "events": [], "me": {}});
@@ -267,7 +274,7 @@ impl Game {
             }
             Ok(reply) => Ok(reply.lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect()),
             Err(RconError::BadPassword) => Err(CmdError::Game(BAD_PASSWORD.into())),
-            Err(RconError::Offline) => Err(CmdError::Game(OFFLINE.into())),
+            Err(RconError::Offline) => Err(CmdError::Game(offline().en())),
             Err(RconError::Refused) => Err(CmdError::Game("That has characters the game's console can't take (emoji, other alphabets or line breaks).".into())),
         }
     }

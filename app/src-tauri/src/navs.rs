@@ -379,7 +379,7 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     }
     let list: Vec<Entry> = servers::load().into_iter().filter(|e| e.ready).collect();
     if list.is_empty() {
-        return Err("You have no servers yet.".into());
+        return Err(crate::i18n::Msg::new("navs.youHaveNoServersYet", "You have no servers yet.").en().into());
     }
     let (mut sent, mut had, mut other, mut failed) = (vec![], vec![], vec![], vec![]);
     for e in list {
@@ -488,7 +488,7 @@ const KNOWN: &str = "known";
 /// the job id.
 pub fn start_learning(client: Install, maps: Vec<String>, relearn: bool) -> Result<String, String> {
     if client.kind == "crossover" && !Path::new(servers::CROSSOVER_WINE).is_file() {
-        return Err("CrossOver isn't installed in Applications. The hidden server runs through it, like the game.".into());
+        return Err(crate::i18n::Msg::new("navs.crossoverIsntInstalledInApplications", "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.").en().into());
     }
     let hl = client.hl.clone();
     let mut todo: Vec<LocalMap> = Vec::new();
@@ -689,7 +689,7 @@ pub const LEARN_MAP_CFG: &str = "ls_learn_map.cfg";
 
 /// Writes LEARN_MAP_CFG into the hidden server's game folder, naming `map`.
 pub fn write_learn_map(game_dir: &Path, map: &str) -> Result<(), String> {
-    std::fs::write(game_dir.join(LEARN_MAP_CFG), format!("// Written by Loner-Strike: the map the hidden server learns\nmap \"{map}\"\n")).map_err(|e| format!("The hidden server's start file couldn't be written ({e})."))
+    std::fs::write(game_dir.join(LEARN_MAP_CFG), format!("// Written by Loner-Strike: the map the hidden server learns\nmap \"{map}\"\n")).map_err(|e| crate::i18n::Msg::new("navs.theHiddenServersStartFile", "The hidden server's start file couldn't be written ({{reason}}).").arg("reason", &e).en())
 }
 
 /// server.cfg of the hidden server (run at every map start): one bot, joining with nobody
@@ -732,17 +732,17 @@ impl LocalLearner {
     fn spawn(&self, args: &[String], log: std::fs::File) -> Result<Child, String> {
         let hlds = servers::hlds_in(&self.dir);
         if !hlds.is_file() {
-            return Err("The hidden server's files are missing.".into());
+            return Err(crate::i18n::Msg::new("navs.theHiddenServersFilesAre", "The hidden server's files are missing.").en().into());
         }
         let mut cmd = servers::hlds_command(&self.client.kind, self.client.bottle.as_deref(), &self.dir, servers::game_in_args(args), true)
-            .map_err(|_| "The hidden server has to be inside the game's CrossOver bottle.".to_string())?;
+            .map_err(|_| crate::i18n::Msg::new("navs.theHiddenServerHasTo", "The hidden server has to be inside the game's CrossOver bottle.").en())?;
         low_priority(&mut cmd);
         cmd.args(args)
             .current_dir(&self.dir)
             .stdin(Stdio::null())
             .stdout(log.try_clone().map_err(|e| e.to_string())?)
             .stderr(log);
-        cmd.spawn().map_err(|e| format!("The hidden server didn't start ({e})."))
+        cmd.spawn().map_err(|e| crate::i18n::Msg::new("navs.theHiddenServerDidntStart", "The hidden server didn't start ({{reason}}).").arg("reason", &e).en())
     }
 
     /// The models and sprites the map names that the hidden server doesn't have, from
@@ -794,16 +794,16 @@ pub(crate) fn bring_bots(game: &Path, gdir: &Path) -> Result<(), String> {
             "Your game's bot brain isn't installed. Open Mods and click Repair, then try again.".into()
         });
     };
-    let bytes = std::fs::read(src_game.join(dll_rel)).map_err(|e| format!("The bot brain couldn't be read ({e})."))?;
+    let bytes = std::fs::read(src_game.join(dll_rel)).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
     let dest = gdir.join(dll_rel);
     if let Some(d) = dest.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
     }
-    std::fs::write(&dest, &bytes).map_err(|e| format!("The bot brain couldn't be copied ({e})."))?;
+    std::fs::write(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("navs.theBotBrainCouldntBe2", "The bot brain couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
     for name in ["botprofile", "botchatter"] {
         if let Some(p) = find_file(game, name, "db") {
             let file = p.file_name().map(|f| f.to_owned()).unwrap_or_default();
-            std::fs::copy(&p, gdir.join(file)).map_err(|e| format!("The bot files couldn't be copied ({e})."))?;
+            std::fs::copy(&p, gdir.join(file)).map_err(|e| crate::i18n::Msg::new("navs.theBotFilesCouldntBe", "The bot files couldn't be copied ({{reason}}).").arg("reason", &e).en())?;
         }
     }
     Ok(())
@@ -833,7 +833,7 @@ fn free_port() -> Result<u16, String> {
     let taken: HashSet<u16> = servers::load().iter().filter(|e| e.remote.is_none()).map(|e| e.port).collect();
     (27090..27140)
         .find(|p| !taken.contains(p) && std::net::UdpSocket::bind(("0.0.0.0", *p)).is_ok())
-        .ok_or_else(|| "No free port for the hidden server.".to_string())
+        .ok_or_else(|| crate::i18n::Msg::new("navs.noFreePortForThe", "No free port for the hidden server.").en())
 }
 
 /// New text in a log since `from` (moved on to its end).
@@ -862,7 +862,7 @@ impl Learner for LocalLearner {
             }
         }
         job.detail("Copying the server's files");
-        std::fs::create_dir_all(&self.dir).map_err(|e| format!("Couldn't make the hidden server's folder ({e})."))?;
+        std::fs::create_dir_all(&self.dir).map_err(|e| crate::i18n::Msg::new("navs.couldntMakeTheHiddenServers", "Couldn't make the hidden server's folder ({{reason}}).").arg("reason", &e).en())?;
         let _ = std::fs::write(self.dir.join(".loner-strike-learner"), "bots learn maps here");
         servers::copy_tree(&self.base, &self.dir, false, &|rel: &Path| rel.components().next().is_some_and(|c| c.as_os_str() != "steamapps"))?;
         for g in games {
@@ -875,7 +875,7 @@ impl Learner for LocalLearner {
                 bring_bots(&self.client.hl.join(g), &gdir)?;
             }
             if !has_bot_profile(&gdir) {
-                return Err(format!("Valve's server for {} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.", setup::game_name(g)));
+                return Err(crate::i18n::Msg::new("navs.valvesServerForCameWithout", "Valve's server for {{value}} came without bots and your game has none to lend it. Open Mods and click Repair, then try again.").arg("value", &(setup::game_name(g))).en());
             }
             std::fs::write(gdir.join("server.cfg"), LEARN_CFG).map_err(|e| e.to_string())?;
             // ReGameDLL lets bots into a CS 1.6 dedicated server only with bot_enable 1 when the
@@ -1043,10 +1043,10 @@ async fn api_send(State(st): State<Shared>, headers: HeaderMap, on: Option<axum:
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
-    let Some(game) = st.local_game() else { return answer(Err("Set up the game first.".into())) };
+    let Some(game) = st.local_game() else { return answer(Err(crate::i18n::Msg::new("navs.setUpTheGameFirst", "Set up the game first.").en().into())) };
     let r = tokio::task::spawn_blocking(move || {
         if !servers::safe_map(&req.map) {
-            return Err("That isn't a map name.".to_string());
+            return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en());
         }
         send_map(&game.hl, &req.map)
     })
@@ -1081,7 +1081,7 @@ async fn api_learn_stop(headers: HeaderMap, on: Option<axum::Extension<crate::se
     }
     let job = setup::current();
     if job.kind != JOB_KIND || job.state != "running" {
-        return answer(Err("Bots aren't learning maps right now.".into()));
+        return answer(Err(crate::i18n::Msg::new("navs.botsArentLearningMapsRight", "Bots aren't learning maps right now.").en().into()));
     }
     STOP.store(true, Ordering::SeqCst);
     answer(Ok(json!({"ok": true})))

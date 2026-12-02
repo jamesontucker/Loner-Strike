@@ -196,7 +196,7 @@ async fn with_target(req: Request, next: Next) -> Response {
         return res;
     };
     if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || id.len() > 48 {
-        return (StatusCode::BAD_REQUEST, axum::Json(serde_json::json!({"error": "Unknown server."}))).into_response();
+        return (StatusCode::BAD_REQUEST, axum::Json(serde_json::json!({"error": crate::i18n::Msg::new("fastdl.unknownServer", "Unknown server.").en()}))).into_response();
     }
     // nothing changes on a server while a backup is put back on it
     if post && writes_files(path) && crate::backup::restoring_server(&id) {
@@ -226,7 +226,7 @@ async fn with_target(req: Request, next: Next) -> Response {
             }
             res
         }
-        None => (StatusCode::NOT_FOUND, axum::Json(serde_json::json!({"online": false, "error": "That server isn't there any more, or isn't set up yet.", "reason": "That server isn't there any more."}))).into_response(),
+        None => (StatusCode::NOT_FOUND, axum::Json(serde_json::json!({"online": false, "error": crate::i18n::Msg::new("server.thatServerIsntThereAny", "That server isn't there any more, or isn't set up yet.").en(), "reason": crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en()}))).into_response(),
     }
 }
 
@@ -574,7 +574,9 @@ mod tests {
             ("/api/servers/nosuchserver/hltv-folder", "Do that from the computer running Loner-Strike."),
         ] {
             let (_, t) = status_and_text(router(st.clone(), Listener::Lan), phone_post(uri, body)).await;
-            assert_eq!(t, serde_json::json!({ "error": expect }).to_string(), "{uri}");
+            // (the reply also has the message's key, error_key/error_args: i18n.rs)
+            let v: serde_json::Value = serde_json::from_str(&t).unwrap_or_default();
+            assert_eq!(v["error"], expect, "{uri}: {t}");
         }
         // computer-only routes the phone listener doesn't serve at all
         for uri in [
@@ -647,7 +649,8 @@ mod tests {
         }
         // an Admin helper still changes the server's basics (answered by the handler)
         let (s, t) = status_and_text(as_helper(st.clone()), helper_req("POST", "/api/servers/nosuchserver", r#"{"name": "New name"}"#)).await;
-        assert_eq!((s, t), (StatusCode::OK, serde_json::json!({ "error": GONE }).to_string()));
+        assert_eq!(s, StatusCode::OK);
+        assert_eq!(serde_json::from_str::<serde_json::Value>(&t).unwrap_or_default()["error"], GONE, "{t}");
     }
 
     #[test]

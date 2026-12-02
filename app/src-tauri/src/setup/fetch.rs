@@ -86,7 +86,7 @@ pub fn download(url: &str, sha: Option<&str>, what: &str, p: &dyn Progress) -> R
 /// Downloads `from` into the cache as `url`'s file (a few tries apart if `retry`).
 fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn Progress, retry: bool) -> Result<PathBuf, String> {
     let cache = cache_dir();
-    std::fs::create_dir_all(&cache).map_err(|e| format!("Couldn't make the download folder {} ({e}).", cache.display()))?;
+    std::fs::create_dir_all(&cache).map_err(|e| crate::i18n::Msg::new("setup.fetch.couldntMakeTheDownloadFolder", "Couldn't make the download folder {{cache}} ({{reason}}).").arg("cache", &cache.display()).arg("reason", &e).en())?;
     let name = cache_name(url);
     let path = cache.join(&name);
     if matches(&path, sha) {
@@ -97,7 +97,7 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
             return Ok(path);
         }
     }
-    p.detail(&format!("Downloading {what}"));
+    p.detail(&crate::i18n::Msg::new("setup.fetch.downloading", "Downloading {{what}}").arg("what", &what).en());
     let tmp = cache.join(format!("{name}.part"));
     let fail = |e: String| {
         if e == DISK_FULL {
@@ -116,7 +116,7 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
     let mut have: u64 = 0;
     loop {
         let again = |tries: usize| {
-            p.detail(&format!("Downloading {what} (trying again)"));
+            p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingTryingAgain", "Downloading {{what}} (trying again)").arg("what", &what).en());
             std::thread::sleep(Duration::from_secs(WAITS[tries]));
         };
         let mut req = crate::sys::http_download().get(from).header("User-Agent", USER_AGENT);
@@ -172,10 +172,10 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
                 last_shown = got;
                 let mb = |b: u64| b as f64 / 1_048_576.0;
                 if size > 0 {
-                    p.detail(&format!("Downloading {what} ({:.1} of {:.1} MB)", mb(got), mb(size)));
+                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingOfMb", "Downloading {{what}} ({{got}} of {{size}} MB)").arg("what", &what).arg("got", format!("{:.1}", mb(got))).arg("size", format!("{:.1}", mb(size))).en());
                     p.fraction(got as f64 / size as f64);
                 } else {
-                    p.detail(&format!("Downloading {what} ({:.1} MB)", mb(got)));
+                    p.detail(&crate::i18n::Msg::new("setup.fetch.downloadingMb", "Downloading {{what}} ({{got}} MB)").arg("what", &what).arg("got", format!("{:.1}", mb(got))).en());
                 }
             }
         };
@@ -198,9 +198,7 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
     if let Some(s) = sha {
         if !sha256(&tmp).map(|h| h.eq_ignore_ascii_case(s)).unwrap_or(false) {
             let _ = std::fs::remove_file(&tmp);
-            return Err(format!(
-                "The download of {what} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later."
-            ));
+            return Err(crate::i18n::Msg::new("setup.fetch.theDownloadOfIsntThe", "The download of {{what}} isn't the file Loner-Strike was tested with, so setup stopped to keep your game safe. Check for a Loner-Strike update in Settings, or try again later.").arg("what", &what).en());
         }
     }
     std::fs::rename(&tmp, &path).map_err(|e| fail(e.to_string()))?;

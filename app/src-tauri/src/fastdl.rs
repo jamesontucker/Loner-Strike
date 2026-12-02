@@ -151,7 +151,7 @@ pub fn open_inside(root: &Path, rel: &str) -> Result<std::fs::File, String> {
         // to a File exactly once
         let mut dir = unsafe { libc::open(root_c.as_ptr(), libc::O_RDONLY | libc::O_DIRECTORY | libc::O_CLOEXEC) };
         if dir < 0 {
-            return Err(format!("Couldn't open the game folder ({}).", std::io::Error::last_os_error()));
+            return Err(crate::i18n::Msg::new("fastdl.couldntOpenTheGameFolder", "Couldn't open the game folder ({{reason}}).").arg("reason", &std::io::Error::last_os_error()).en());
         }
         let parts: Vec<&str> = rel.split('/').collect();
         for (i, part) in parts.iter().enumerate() {
@@ -196,7 +196,7 @@ pub fn open_inside(root: &Path, rel: &str) -> Result<std::fs::File, String> {
 fn read_inside(root: &Path, rel: &str) -> Result<(Vec<u8>, String), String> {
     let mut f = open_inside(root, rel)?;
     let mut data = Vec::new();
-    (&mut f).take(MAX_FILE + 1).read_to_end(&mut data).map_err(|e| format!("Couldn't read {rel} ({e})."))?;
+    (&mut f).take(MAX_FILE + 1).read_to_end(&mut data).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     if data.len() as u64 > MAX_FILE {
         return Err(format!("{rel} is too big to offer."));
     }
@@ -210,7 +210,7 @@ fn sha_inside(root: &Path, rel: &str) -> Result<(u64, String), String> {
     let mut buf = vec![0u8; 1 << 16];
     let mut n_all = 0u64;
     loop {
-        let n = f.read(&mut buf).map_err(|e| format!("Couldn't read {rel} ({e})."))?;
+        let n = f.read(&mut buf).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         if n == 0 {
             break;
         }
@@ -491,7 +491,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
             );
             let (code, out) = crate::remote::exec(r, &list)?;
             if code == 3 {
-                return Err("The server's game folder isn't on that machine.".into());
+                return Err(crate::i18n::Msg::new("fastdl.theServersGameFolderIsnt", "The server's game folder isn't on that machine.").en().into());
             }
             let mut present = Vec::new();
             for l in out.lines() {
@@ -509,7 +509,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
                 let mut text = String::new();
                 let code = crate::remote::exec_stream(r, &needs_cmd(&q), names.join("\n").as_bytes(), |l| text.push_str(l))?;
                 if code != 0 {
-                    return Err("Couldn't read the server's maps on that machine (it needs python3, which Loner-Strike's setup installs).".into());
+                    return Err(crate::i18n::Msg::new("fastdl.couldntReadTheServersMaps", "Couldn't read the server's maps on that machine (it needs python3, which Loner-Strike's setup installs).").en().into());
                 }
                 if let Ok(v) = serde_json::from_str::<BTreeMap<String, Value>>(&text) {
                     for (m, info) in v {
@@ -532,7 +532,7 @@ pub fn collect_all(g: &Game, game: &str) -> Result<(Vec<File>, Vec<String>), Str
                 out.push('\n');
             })?;
             if code != 0 {
-                return Err("Couldn't read the server's files on that machine (it needs python3, which Loner-Strike's setup installs).".into());
+                return Err(crate::i18n::Msg::new("fastdl.couldntReadTheServersFiles", "Couldn't read the server's files on that machine (it needs python3, which Loner-Strike's setup installs).").en().into());
             }
             let (got, _refused) = parse_hashes(&out, &asked);
             files.extend(got.into_iter().filter(|f| f.size > 0 && f.size <= MAX_FILE));
@@ -557,7 +557,7 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
     let (files, needs_cz) = collect_all(g, game)?;
     let dir = stage_dir(id);
     let out = dir.join("files");
-    std::fs::create_dir_all(&out).map_err(|e| format!("Couldn't make {} ({e}).", out.display()))?;
+    std::fs::create_dir_all(&out).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMake", "Couldn't make {{output}} ({{reason}}).").arg("output", &out.display()).arg("reason", &e).en())?;
     let before: BTreeMap<String, String> = read_manifest(&dir.join("manifest.json")).map(|m| m.files.into_iter().map(|f| (f.path, f.sha256)).collect()).unwrap_or_default();
     let (mut copied, mut bytes) = (0usize, 0u64);
     for f in &files {
@@ -584,9 +584,9 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
             return Err(format!("{} changed while it was being copied. Try again.", f.path));
         }
         if let Some(d) = dst.parent() {
-            std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make a folder for {} ({e}).", f.path))?;
+            std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeAFolderFor", "Couldn't make a folder for {{value}} ({{reason}}).").arg("value", &f.path).arg("reason", &e).en())?;
         }
-        std::fs::write(&dst, &data).map_err(|e| format!("Couldn't write {} ({e}).", f.path))?;
+        std::fs::write(&dst, &data).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{value}} ({{reason}}).").arg("value", &f.path).arg("reason", &e).en())?;
         copied += 1;
     }
     // files the server doesn't have any more leave the folder (the script deletes them from
@@ -601,7 +601,7 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
     let made = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let m = Manifest { server: id.to_string(), game: game.to_string(), made, files };
     let text = serde_json::to_string_pretty(&m).map_err(|e| e.to_string())?;
-    std::fs::write(dir.join("manifest.json"), text).map_err(|e| format!("Couldn't write the manifest ({e})."))?;
+    std::fs::write(dir.join("manifest.json"), text).map_err(|e| crate::i18n::Msg::new("fastdl.couldntWriteTheManifest", "Couldn't write the manifest ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({
         "ok": true, "files": m.files.len(), "copied": copied, "removed": removed, "needs_czero": needs_cz,
         "mb": (bytes as f64 / 1_048_576.0 * 10.0).round() / 10.0,
@@ -727,7 +727,7 @@ type Reply = (StatusCode, Json<Value>);
 
 fn server(id: &str) -> Result<(crate::servers::Entry, std::sync::Arc<Game>), String> {
     if !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-') || id.is_empty() || id.len() > 48 {
-        return Err("Unknown server.".into());
+        return Err(crate::i18n::Msg::new("fastdl.unknownServer", "Unknown server.").en().into());
     }
     let e = crate::servers::get(id).filter(|e| e.ready).ok_or("That server isn't there any more, or isn't set up yet.")?;
     let g = crate::servers::game_for(id, || None).ok_or("That server isn't there any more, or isn't set up yet.")?;
@@ -738,7 +738,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
     match tokio::task::spawn_blocking(f).await {
         Ok(Ok(v)) => (StatusCode::OK, Json(v)),
         Ok(Err(e)) => (StatusCode::BAD_REQUEST, Json(json!({"ok": false, "error": e}))),
-        Err(_) => (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"ok": false, "error": "Loner-Strike hit an internal error. Try again."}))),
+        Err(_) => (StatusCode::INTERNAL_SERVER_ERROR, Json(json!({"ok": false, "error": crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en()}))),
     }
 }
 
@@ -757,7 +757,7 @@ async fn api_prepare(headers: HeaderMap, UrlPath(id): UrlPath<String>) -> Reply 
     }
     blocking(move || {
         if !can_upload() {
-            return Err("Only Loner-Strike's own servers use its mirror.".into());
+            return Err(crate::i18n::Msg::new("fastdl.onlyLonerStrikesOwnServers", "Only Loner-Strike's own servers use its mirror.").en().into());
         }
         let (e, g) = server(&id)?;
         prepare(&id, &g, &e.game)

@@ -108,16 +108,16 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
     s.name = clean_name(&s.name);
     s.password = s.password.trim().to_string();
     if !s.password.is_empty() && !safe_password(&s.password) {
-        return Err("Use up to 32 letters, numbers, dots, dashes or underscores for the spectator password.".into());
+        return Err(crate::i18n::Msg::new("hltv.useUpToLettersNumbers", "Use up to 32 letters, numbers, dots, dashes or underscores for the spectator password.").en().into());
     }
     if s.delay > 600 {
-        return Err("Pick a delay from 0 to 600 seconds.".into());
+        return Err(crate::i18n::Msg::new("hltv.pickADelayFromTo", "Pick a delay from 0 to 600 seconds.").en().into());
     }
     if s.max_spectators > 255 {
-        return Err("HLTV takes at most 255 spectators.".into());
+        return Err(crate::i18n::Msg::new("hltv.hltvTakesAtMostSpectators", "HLTV takes at most 255 spectators.").en().into());
     }
     if s.max_spectators == 0 && !s.record {
-        return Err("Allow at least one spectator, or turn on recording.".into());
+        return Err(crate::i18n::Msg::new("hltv.allowAtLeastOneSpectator", "Allow at least one spectator, or turn on recording.").en().into());
     }
     // the default port follows the server's port
     if s.port == Some(default_port(me)) {
@@ -143,7 +143,7 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
 fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
     if let Some(r) = &me.remote {
         if !(27015..=REMOTE_PORT).contains(&p) || p == me.port {
-            return Err(format!("On a Linux server HLTV uses a port from 27015 to 27020 that the server doesn't (27020 if the server is on {}).", me.port));
+            return Err(crate::i18n::Msg::new("hltv.onALinuxServerHltv", "On a Linux server HLTV uses a port from 27015 to 27020 that the server doesn't (27020 if the server is on {{port}}).").arg("port", &me.port).en());
         }
         // (by address or SSH identity: one machine can be saved as its IP and as a host name)
         let same = |o: &&Entry| o.id != me.id && o.remote.as_ref().is_some_and(|x| crate::remote::same_machine(x, r));
@@ -153,19 +153,19 @@ fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
         return Ok(());
     }
     if !(1024..=65000).contains(&p) {
-        return Err("Pick an HLTV port from 1024 to 65000.".into());
+        return Err(crate::i18n::Msg::new("hltv.pickAnHltvPortFrom", "Pick an HLTV port from 1024 to 65000.").en().into());
     }
     if RESERVED.contains(&p) {
-        return Err(format!("Port {p} is used by the game itself. Pick another HLTV port."));
+        return Err(crate::i18n::Msg::new("hltv.portIsUsedByThe", "Port {{value}} is used by the game itself. Pick another HLTV port.").arg("value", &p).en());
     }
     if p == me.port {
-        return Err("HLTV needs a port of its own, not the server's.".into());
+        return Err(crate::i18n::Msg::new("hltv.hltvNeedsAPortOf", "HLTV needs a port of its own, not the server's.").en().into());
     }
     if let Some(o) = all.iter().find(|o| o.id != me.id && o.port == p) {
         return Err(format!("\"{}\" uses port {p}. Pick another HLTV port.", o.name));
     }
     if let Some(o) = all.iter().find(|o| o.id != me.id && o.hltv.enabled && port_of(o) == p) {
-        return Err(format!("HLTV on \"{}\" uses port {p}. Pick another one.", o.name));
+        return Err(crate::i18n::Msg::new("hltv.hltvOnUsesPortPick", "HLTV on \"{{name}}\" uses port {{value}}. Pick another one.").arg("name", &o.name).arg("value", &p).en());
     }
     Ok(())
 }
@@ -269,9 +269,9 @@ pub(crate) fn remote_apply(e: &Entry, on: bool) -> Result<(), String> {
     match code {
         // the copy here only once the machine has it: refresh_remote compares with it, so
         // a write that didn't reach the machine is tried again
-        0 => std::fs::write(e.dir.join(CFG), &cfg).map_err(|err| format!("HLTV is set up on the server, but its settings couldn't be saved here ({err}).")),
-        3 => Err("HLTV isn't in this server's files. Stop the server and press Update in Overview, Maintenance, then try again.".into()),
-        _ => Err("Couldn't set up HLTV on the server.".into()),
+        0 => std::fs::write(e.dir.join(CFG), &cfg).map_err(|err| crate::i18n::Msg::new("hltv.hltvIsSetUpOn", "HLTV is set up on the server, but its settings couldn't be saved here ({{reason}}).").arg("reason", &err).en()),
+        3 => Err(crate::i18n::Msg::new("hltv.hltvIsntInThisServers", "HLTV isn't in this server's files. Stop the server and press Update in Overview, Maintenance, then try again.").en().into()),
+        _ => Err(crate::i18n::Msg::new("hltv.couldntSetUpHltvOn", "Couldn't set up HLTV on the server.").en().into()),
     }
 }
 
@@ -324,7 +324,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
         return remote_apply(e, true);
     }
     if !exe(e).is_file() {
-        return Err("This server's folder doesn't have HLTV. Update Valve's server files in Overview, under Maintenance, to get it.".into());
+        return Err(crate::i18n::Msg::new("hltv.thisServersFolderDoesntHave", "This server's folder doesn't have HLTV. Update Valve's server files in Overview, under Maintenance, to get it.").en().into());
     }
     let id = e.id.clone();
     let gen = with_runs(|r| {
@@ -352,7 +352,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
             std::thread::sleep(Duration::from_secs(2));
         }
         let result = if !up {
-            Err("The server didn't come up, so HLTV wasn't started.".to_string())
+            Err(crate::i18n::Msg::new("hltv.theServerDidntComeUp", "The server didn't come up, so HLTV wasn't started.").en())
         } else {
             match servers::get(&id) {
                 Some(e) => {
@@ -368,7 +368,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
                         })
                     })
                 }
-                None => Err("That server isn't there any more.".into()),
+                None => Err(crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en().into()),
             }
         };
         with_runs(|r| {
@@ -396,11 +396,11 @@ fn spawn(e: &Entry) -> Result<Child, String> {
     let port = port_of(e);
     // anything else on the port (another program) would make HLTV give up quietly
     if std::net::UdpSocket::bind(("0.0.0.0", port)).is_err() {
-        return Err(format!("Port {port} is in use by another program. Pick another HLTV port."));
+        return Err(crate::i18n::Msg::new("hltv.portIsInUseBy", "Port {{port}} is in use by another program. Pick another HLTV port.").arg("port", &port).en());
     }
     let admin = new_admin();
     let cfg = config(e, &admin, server_password(e).as_deref());
-    std::fs::write(e.dir.join(CFG), cfg).map_err(|err| format!("Couldn't write HLTV's settings ({err})."))?;
+    std::fs::write(e.dir.join(CFG), cfg).map_err(|err| crate::i18n::Msg::new("hltv.couldntWriteHltvsSettings", "Couldn't write HLTV's settings ({{reason}}).").arg("reason", &err).en())?;
     let log = std::fs::File::create(e.dir.join(OUT_LOG)).map_err(|err| err.to_string())?;
     let mut cmd = if e.kind == "crossover" {
         let mut c = sys::command(servers::CROSSOVER_WINE);
@@ -415,7 +415,7 @@ fn spawn(e: &Entry) -> Result<Child, String> {
         .stdin(Stdio::null())
         .stdout(log.try_clone().map_err(|err| err.to_string())?)
         .stderr(log);
-    let child = cmd.spawn().map_err(|err| format!("HLTV didn't start ({err})."))?;
+    let child = cmd.spawn().map_err(|err| crate::i18n::Msg::new("hltv.hltvDidntStart", "HLTV didn't start ({{reason}}).").arg("reason", &err).en())?;
     // like its server: stopped with it when the app quits, unless servers are kept running
     Ok(child)
 }
@@ -695,11 +695,11 @@ fn answer(r: Result<Value, String>) -> (StatusCode, Json<Value>) {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> (StatusCode, Json<Value>) {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into())))
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::get(id).ok_or_else(|| "That server isn't there any more.".to_string())
+    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
 }
 
 async fn api_status(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {
@@ -744,7 +744,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             // turned on, or on another port: nothing else may listen on it there now
             let p = port_of(&Entry { hltv: s.clone(), ..e.clone() });
             if s.enabled && (!e.hltv.enabled || port_of(&e) != p) && crate::remote::listening(r)?.0.contains(&p) {
-                return Err(format!("Port {p} is already used on this machine by another program. Pick another."));
+                return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by another program. Pick another.").arg("value", &p).en());
             }
             if changed || s.enabled {
                 remote_apply(&Entry { hltv: s.clone(), ..e.clone() }, s.enabled)?;
@@ -787,10 +787,10 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
         match action.as_str() {
             "start" => {
                 if !e.hltv.enabled {
-                    return Err("Turn HLTV on first.".into());
+                    return Err(crate::i18n::Msg::new("hltv.turnHltvOnFirst", "Turn HLTV on first.").en().into());
                 }
                 if !servers::running(&id) {
-                    return Err("Start the server first. HLTV starts with it.".into());
+                    return Err(crate::i18n::Msg::new("hltv.startTheServerFirstHltv", "Start the server first. HLTV starts with it.").en().into());
                 }
                 start(&e).map(|_| json!({"ok": true}))
             }
@@ -807,11 +807,11 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 let path = (safe_demo(&req.name)).then(|| crate::remote::find_demo(r, &e.id, &e.game, &req.name)).flatten().ok_or("That demo isn't there any more.")?;
                 let busy = admin(&e).and_then(|a| a.send("status").ok()).map(|t| parse_status(&t).recording.as_deref() == Some(req.name.as_str())).unwrap_or(false);
                 if busy {
-                    return Err("HLTV is still recording that demo. Stop HLTV first.".into());
+                    return Err(crate::i18n::Msg::new("hltv.hltvIsStillRecordingThat", "HLTV is still recording that demo. Stop HLTV first.").en().into());
                 }
                 let (code, out) = crate::remote::exec(r, &format!("rm -f -- \"$HOME/\"{}", crate::remote::shell_quote(&path)))?;
                 if code != 0 {
-                    return Err(format!("Couldn't delete it ({}).", out.trim()));
+                    return Err(crate::i18n::Msg::new("hltv.couldntDeleteIt", "Couldn't delete it ({{output}}).").arg("output", &out.trim()).en());
                 }
                 Ok(json!({"ok": true}))
             }
@@ -823,7 +823,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 // (a server running from the game's own folder: it's there already)
                 let same = std::fs::canonicalize(&from).ok().zip(std::fs::canonicalize(&to).ok()).is_some_and(|(a, b)| a == b);
                 if !same {
-                    std::fs::copy(&from, &to).map_err(|err| format!("Couldn't copy it ({err})."))?;
+                    std::fs::copy(&from, &to).map_err(|err| crate::i18n::Msg::new("hltv.couldntCopyIt", "Couldn't copy it ({{reason}}).").arg("reason", &err).en())?;
                 }
                 Ok(json!({"ok": true}))
             }
@@ -834,7 +834,7 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 let game = st.local_game().ok_or("Set up the game on this computer first.")?;
                 let data = crate::remote::read_file(r, &path)?;
                 let to = game.hl.join(&e.game).join(&req.name);
-                std::fs::write(&to, data).map_err(|err| format!("Couldn't save it ({err})."))?;
+                std::fs::write(&to, data).map_err(|err| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &err).en())?;
                 Ok(json!({"ok": true}))
             }
             "delete-demo" => {
@@ -842,12 +842,12 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
                 let busy = with_runs(|r| alive(r, &id))
                     && admin(&e).and_then(|r| r.send("status").ok()).map(|t| parse_status(&t).recording.as_deref() == Some(req.name.as_str())).unwrap_or(false);
                 if busy {
-                    return Err("HLTV is still recording that demo. Stop HLTV first.".into());
+                    return Err(crate::i18n::Msg::new("hltv.hltvIsStillRecordingThat", "HLTV is still recording that demo. Stop HLTV first.").en().into());
                 }
-                std::fs::remove_file(path).map_err(|err| format!("Couldn't delete it ({err})."))?;
+                std::fs::remove_file(path).map_err(|err| crate::i18n::Msg::new("hltv.couldntDeleteIt2", "Couldn't delete it ({{reason}}).").arg("reason", &err).en())?;
                 Ok(json!({"ok": true}))
             }
-            _ => Err("Unknown action.".into()),
+            _ => Err(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en().into()),
         }
     })
     .await
@@ -887,7 +887,7 @@ async fn api_folder(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     blocking(move || {
         let e = entry(&id)?;
         if e.remote.is_some() {
-            return Err("The demos are on the server. Use Copy to my game to copy one to your game.".into());
+            return Err(crate::i18n::Msg::new("hltv.theDemosAreOnThe", "The demos are on the server. Use Copy to my game to copy one to your game.").en().into());
         }
         let demo = (!req.name.is_empty()).then(|| find_demo(&e, &req.name)).flatten();
         let dir = demos(&e)
@@ -907,7 +907,7 @@ async fn api_folder(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
         };
         #[cfg(not(any(target_os = "macos", windows)))]
         let r = std::process::Command::new("xdg-open").arg(demo.as_ref().and_then(|p| p.parent()).unwrap_or(&dir)).spawn().map(crate::sys::reap);
-        r.map(|_| json!({"ok": true})).map_err(|err| format!("Couldn't open the folder ({err})."))
+        r.map(|_| json!({"ok": true})).map_err(|err| crate::i18n::Msg::new("hltv.couldntOpenTheFolder", "Couldn't open the folder ({{reason}}).").arg("reason", &err).en())
     })
     .await
 }

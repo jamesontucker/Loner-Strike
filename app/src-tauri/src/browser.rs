@@ -273,7 +273,7 @@ fn load() -> Saved {
 
 fn store(s: &Saved) -> Result<(), String> {
     let text = serde_json::to_string_pretty(s).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&saved_path(), text.as_bytes()).map_err(|e| format!("Couldn't save it ({e})."))
+    crate::sys::write_atomic(&saved_path(), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveIt", "Couldn't save it ({{reason}}).").arg("reason", &e).en())
 }
 
 fn now() -> u64 {
@@ -310,7 +310,7 @@ fn rows(addresses: Vec<(String, Option<Value>)>) -> Vec<Value> {
 }
 
 fn internet() -> Result<Vec<Value>, String> {
-    let r = crate::sys::http().get(format!("{LIST_URL}/servers")).timeout(Duration::from_secs(8)).send().map_err(|_| "Couldn't reach the Loner-Strike server list. Check your internet connection.".to_string())?;
+    let r = crate::sys::http().get(format!("{LIST_URL}/servers")).timeout(Duration::from_secs(8)).send().map_err(|_| crate::i18n::Msg::new("browser.couldntReachTheLonerStrike", "Couldn't reach the Loner-Strike server list. Check your internet connection.").en())?;
     let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("The server list sent something unexpected. Try again in a minute.")?;
     let list = v["servers"].as_array().cloned().unwrap_or_default();
     let addresses = list
@@ -345,11 +345,11 @@ async fn api_list(Query(q): Query<ListQuery>) -> (StatusCode, Json<Value>) {
                 }
                 Ok(list)
             }
-            _ => Err("Unknown tab.".into()),
+            _ => Err(crate::i18n::Msg::new("browser.unknownTab", "Unknown tab.").en().into()),
         }
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));
     let favorites = load().favorites;
     match r {
         Ok(list) => (StatusCode::OK, Json(json!({"servers": list, "favorites": favorites}))),
@@ -363,17 +363,17 @@ struct AddressQuery {
 }
 
 async fn api_server(Query(q): Query<AddressQuery>) -> (StatusCode, Json<Value>) {
-    let Some(address) = clean_address(&q.address) else { return (StatusCode::OK, Json(json!({"error": "That isn't a server address."}))) };
+    let Some(address) = clean_address(&q.address) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("browser.thatIsntAServerAddress", "That isn't a server address.").en()}))) };
     let v = tokio::task::spawn_blocking(move || {
         let found = info(&address);
         let players = found.as_ref().and_then(|_| players(&address));
         match found {
             Some((i, ping)) => json!({"address": address, "info": i, "ping": ping, "players": players}),
-            None => json!({"address": address, "error": "The server didn't answer."}),
+            None => json!({"address": address, "error": crate::i18n::Msg::new("browser.theServerDidntAnswer", "The server didn't answer.").en()}),
         }
     })
     .await
-    .unwrap_or_else(|_| json!({"error": "Loner-Strike hit an internal error. Try again."}));
+    .unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en()}));
     (StatusCode::OK, Json(v))
 }
 
@@ -387,13 +387,13 @@ async fn api_favorite(headers: HeaderMap, Json(req): Json<FavoriteReq>) -> (Stat
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let Some(address) = clean_address(&req.address) else { return (StatusCode::OK, Json(json!({"error": "Type an address like play.example.com or 1.2.3.4:27015."}))) };
+    let Some(address) = clean_address(&req.address) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("browser.typeAnAddressLikePlay", "Type an address like play.example.com or 1.2.3.4:27015.").en()}))) };
     let _l = FILE.lock().unwrap_or_else(|e| e.into_inner());
     let mut s = load();
     s.favorites.retain(|a| *a != address);
     if req.on {
         if s.favorites.len() >= MAX_FAVORITES {
-            return (StatusCode::OK, Json(json!({"error": format!("Keep it to {MAX_FAVORITES} favorites.")})));
+            return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("browser.keepItToFavorites", "Keep it to {{max}} favorites.").arg("max", &MAX_FAVORITES).en()})));
         }
         s.favorites.push(address);
     }
@@ -422,12 +422,12 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
         let address = clean_address(&req.address).ok_or("That isn't a server address.")?;
         let password = req.password.trim().to_string();
         if !password.is_empty() && !crate::sharing::password_ok(&password) {
-            return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+            return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
         let install = crate::servers::client(&st).ok_or("Couldn't find the game to join with.")?;
         let game = if req.game == "czero" { "czero" } else { "cstrike" };
         if !install.games.iter().any(|g| g == game) {
-            return Err(format!("This server runs {}, which isn't installed here.", if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" }));
+            return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{detail}}, which isn't installed here.").arg("detail", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
         }
         remember(&address);
         if crate::sys::game_running() {
@@ -444,7 +444,7 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
         Ok(json!({"ok": true}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
@@ -462,7 +462,7 @@ pub fn register(address: &str) -> Result<(), String> {
         .header("Content-Type", "application/json")
         .body(json!({"address": address}).to_string())
         .send()
-        .map_err(|_| "Couldn't reach the Loner-Strike server list.".to_string())?;
+        .map_err(|_| crate::i18n::Msg::new("browser.couldntReachTheLonerStrike2", "Couldn't reach the Loner-Strike server list.").en())?;
     let v: Value = r.text().ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or("The server list sent something unexpected.")?;
     if v["ok"].as_bool() == Some(true) {
         Ok(())

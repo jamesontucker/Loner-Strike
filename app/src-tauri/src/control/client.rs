@@ -53,10 +53,10 @@ fn read_all() -> Result<Vec<Shared>, String> {
     match std::fs::read_to_string(path()) {
         Ok(t) => {
             crate::sys::tighten(&path());
-            serde_json::from_str(&t).map_err(|_| "Your list of shared servers is damaged.".to_string())
+            serde_json::from_str(&t).map_err(|_| crate::i18n::Msg::new("control.client.yourListOfSharedServers", "Your list of shared servers is damaged.").en())
         }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(vec![]),
-        Err(e) => Err(format!("Couldn't read your list of shared servers ({e}).")),
+        Err(e) => Err(crate::i18n::Msg::new("control.client.couldntReadYourListOf", "Couldn't read your list of shared servers ({{reason}}).").arg("reason", &e).en()),
     }
 }
 
@@ -66,7 +66,7 @@ pub fn load() -> Vec<Shared> {
 
 fn save(all: &[Shared]) -> Result<(), String> {
     let _ = std::fs::create_dir_all(crate::sys::app_dir());
-    crate::sys::write_private(&path(), serde_json::to_string_pretty(all).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the shared server ({e})."))
+    crate::sys::write_private(&path(), serde_json::to_string_pretty(all).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("control.client.couldntSaveTheSharedServer", "Couldn't save the shared server ({{reason}}).").arg("reason", &e).en())
 }
 
 pub fn get(id: &str) -> Option<Shared> {
@@ -185,7 +185,7 @@ fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqw
     let host_ok = !host.is_empty() && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
     let port_ok = at.is_empty() || at.parse::<u16>().is_ok_and(|p| p > 0);
     if !host_ok || !port_ok {
-        return Err("That invite has an address that isn't a computer's name or IP.".into());
+        return Err(crate::i18n::Msg::new("control.client.thatInviteHasAnAddress", "That invite has an address that isn't a computer's name or IP.").en().into());
     }
     if address.starts_with("https://") {
         // a tunnel's own name, or a server's website status address, with a real
@@ -194,7 +194,7 @@ fn endpoint(address: &str, port: u16, fingerprint: &str) -> Result<(String, reqw
         return Ok((format!("https://{bare}{path}"), tunnel_client()?));
     }
     if address.matches(':').count() > 1 || address.starts_with('[') {
-        return Err("IPv6 addresses aren't used for sharing yet.".into());
+        return Err(crate::i18n::Msg::new("control.client.ipvAddressesArentUsedFor", "IPv6 addresses aren't used for sharing yet.").en().into());
     }
     let hostport = if address.contains(':') { address.to_string() } else { format!("{address}:{port}") };
     Ok((format!("https://{hostport}"), client(fingerprint)?))
@@ -214,7 +214,7 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
         let r = c.post(format!("{base}/api/control/redeem")).json(&json!({"invite": t.c, "name": name, "version": VERSION})).send();
         let v: Value = match r {
             // [Caps] an answer is a few KB
-            Ok(r) => crate::caps::read_up_to(r, "answer", 1 << 20).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or_else(|| "The owner's Loner-Strike answered strangely. Try again.".to_string())?,
+            Ok(r) => crate::caps::read_up_to(r, "answer", 1 << 20).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or_else(|| crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAnswered", "The owner's Loner-Strike answered strangely. Try again.").en())?,
             // only when it never got there is the next address tried: an invite works once
             Err(e) if not_owner(&e) => {
                 last = format!("Something answered at {a}, but it isn't the Loner-Strike that made this invite. Ask the owner for a new invite.");
@@ -224,7 +224,7 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
                 last = format!("Couldn't reach the owner's Loner-Strike at {a}. It has to be open, and reachable from here.");
                 continue;
             }
-            Err(_) => return Err(format!("The owner's Loner-Strike at {a} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.")),
+            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAt", "The owner's Loner-Strike at {{value}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("value", &a).en()),
         };
         if let Some(e) = v["error"].as_str() {
             return Err(e.to_string());
@@ -260,7 +260,7 @@ pub fn leave(id: &str) -> Result<(), String> {
     let n = all.len();
     all.retain(|s| s.id != id);
     if all.len() == n {
-        return Err("That shared server isn't in your list.".into());
+        return Err(crate::i18n::Msg::new("control.client.thatSharedServerIsntIn", "That shared server isn't in your list.").en().into());
     }
     save(&all)
 }
@@ -301,7 +301,7 @@ pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option
                 continue;
             }
             Err(e) if e.is_connect() => continue,
-            Err(_) => return Err(format!("The owner's Loner-Strike for {} didn't answer in time.", s.name)),
+            Err(_) => return Err(crate::i18n::Msg::new("control.client.theOwnersLonerStrikeFor", "The owner's Loner-Strike for {{name}} didn't answer in time.").arg("name", &s.name).en()),
         }
     }
     Err(last)
@@ -312,18 +312,18 @@ pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option
 /// mention of the local id swapped for the owner's id for it.
 pub async fn forward(local_id: String, method: axum::http::Method, path_and_query: String, headers: HeaderMap, body: Body) -> Response {
     let Some(s) = get(&local_id) else {
-        return (StatusCode::NOT_FOUND, axum::Json(json!({"error": "That shared server isn't in your list any more."}))).into_response();
+        return (StatusCode::NOT_FOUND, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.thatSharedServerIsntIn2", "That shared server isn't in your list any more.").en()}))).into_response();
     };
     if method != axum::http::Method::GET && method != axum::http::Method::POST {
-        return (StatusCode::METHOD_NOT_ALLOWED, axum::Json(json!({"error": "Not allowed."}))).into_response();
+        return (StatusCode::METHOD_NOT_ALLOWED, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.notAllowed", "Not allowed.").en()}))).into_response();
     }
     let Ok(bytes) = axum::body::to_bytes(body, 8 * 1024 * 1024).await else {
-        return (StatusCode::PAYLOAD_TOO_LARGE, axum::Json(json!({"error": "That's too big to send."}))).into_response();
+        return (StatusCode::PAYLOAD_TOO_LARGE, axum::Json(json!({"error": crate::i18n::Msg::new("control.client.thatsTooBigToSend", "That's too big to send.").en()}))).into_response();
     };
     let path = path_and_query.replacen(&format!("/api/servers/{local_id}"), &format!("/api/servers/{}", s.remote), 1);
     let ct = headers.get("content-type").and_then(|v| v.to_str().ok()).map(String::from);
     let m = method.as_str().to_string();
-    let r = tokio::task::spawn_blocking(move || call(&s, &m, &path, ct.as_deref(), bytes)).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error.".into()));
+    let r = tokio::task::spawn_blocking(move || call(&s, &m, &path, ct.as_deref(), bytes)).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("control.client.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error.").en().into()));
     match r {
         Ok((status, ct, bytes)) => {
             // refused (taken away, another version, not this role): the owner's reason, as the

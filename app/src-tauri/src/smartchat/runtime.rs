@@ -61,7 +61,7 @@ pub fn tidy_old() {
 /// Downloads url to dest, checking sha256 as it goes. `progress(bytes so far)`.
 pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u64)) -> Result<(), String> {
     if let Some(d) = dest.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make the folder for {what} ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntMakeTheFolderFor", "Couldn't make the folder for {{what}} ({{reason}}).").arg("what", &what).arg("reason", &e).en())?;
     }
     let part = dest.with_extension("part");
     let fail = |e: String| format!("Couldn't download {what} ({e}). Check your internet connection and try again.");
@@ -100,7 +100,7 @@ pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn
         if hex.eq_ignore_ascii_case(sha) {
             Ok(())
         } else {
-            Err(format!("The download of {what} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept."))
+            Err(crate::i18n::Msg::new("smartchat.runtime.theDownloadOfIsntThe", "The download of {{what}} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept.").arg("what", &what).en())
         }
     });
     match result {
@@ -131,10 +131,10 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     let _ = std::fs::remove_dir_all(&tmp);
     if let Err(e) = unpacked {
         let _ = std::fs::remove_dir_all(&dest);
-        return Err(format!("Couldn't unpack llama.cpp ({e})."));
+        return Err(crate::i18n::Msg::new("smartchat.runtime.couldntUnpackLlamaCpp", "Couldn't unpack llama.cpp ({{reason}}).").arg("reason", &e).en());
     }
     tidy_old();
-    server_exe().ok_or_else(|| "The llama.cpp download is missing llama-server.".into())
+    server_exe().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.theLlamaCppDownloadIs", "The llama.cpp download is missing llama-server.").en().into())
 }
 
 /// Unpacks a .tar.gz into dest: files keep their permissions, and the links between
@@ -234,7 +234,7 @@ impl Server {
         if let Ok(n) = std::env::var("LONER_STRIKE_AI_NGL") {
             cmd.args(["-ngl", &n]);
         }
-        let mut child = cmd.spawn().map_err(|e| format!("Couldn't start llama-server ({e})."))?;
+        let mut child = cmd.spawn().map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
         crate::sys::tie_to_app(&child);
         let log = Arc::new(Mutex::new(VecDeque::new()));
         for pipe in [child.stdout.take().map(|p| Box::new(p) as Box<dyn Read + Send>), child.stderr.take().map(|p| Box::new(p) as Box<dyn Read + Send>)].into_iter().flatten() {

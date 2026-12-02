@@ -169,7 +169,7 @@ fn each_other(from: &str, members: &[String], f: impl Fn(&Game) -> Result<(), St
         }
     }
     if !failed.is_empty() {
-        return Err(format!("Couldn't copy it to {}.", failed.join(", ")));
+        return Err(crate::i18n::Msg::new("lists.couldntCopyItTo", "Couldn't copy it to {{failed}}.").arg("failed", &(failed.join(", "))).en());
     }
     Ok(())
 }
@@ -358,19 +358,19 @@ async fn api_set(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
     }
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         if !LISTS.iter().any(|(id, _)| *id == req.list) {
-            return Err("Unknown list.".into());
+            return Err(crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en().into());
         }
         let mut members: Vec<String> = Vec::new();
         for m in req.members {
             if !m.starts_with("local:") && !crate::servers::get(&m).is_some_and(|e| e.ready) {
-                return Err("One of those servers isn't there any more, or isn't set up yet.".into());
+                return Err(crate::i18n::Msg::new("lists.oneOfThoseServersIsnt", "One of those servers isn't there any more, or isn't set up yet.").en().into());
             }
             if !members.contains(&m) {
                 members.push(m);
             }
         }
         if members.len() >= 2 && !members.contains(&req.from) {
-            return Err("Pick which list to share.".into());
+            return Err(crate::i18n::Msg::new("lists.pickWhichListToShare", "Pick which list to share.").en().into());
         }
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = load();
@@ -390,7 +390,7 @@ async fn api_set(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
         Ok(json!({"ok": true}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),

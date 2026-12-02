@@ -80,14 +80,14 @@ pub fn check(ids: &[String], installed: &[(String, String)]) -> Result<Vec<Strin
     for id in ids {
         let id = id.trim().to_lowercase();
         if !valid_id(&id) || !installed.iter().any(|(m, _)| *m == id) {
-            return Err("That game mode isn't installed.".into());
+            return Err(crate::i18n::Msg::new("extras.thatGameModeIsntInstalled", "That game mode isn't installed.").en().into());
         }
         if !out.contains(&id) {
             out.push(id);
         }
     }
     if out.len() < 2 && installed.len() >= 2 {
-        return Err("Pick at least two modes for the vote.".into());
+        return Err(crate::i18n::Msg::new("modevote.pickAtLeastTwoModes", "Pick at least two modes for the vote.").en().into());
     }
     Ok(out)
 }
@@ -123,8 +123,8 @@ fn bad(msg: impl Into<String>) -> Reply {
 }
 
 async fn api_get(State(st): State<Shared>) -> Reply {
-    let Some(g) = st.game() else { return bad("No game found.") };
-    let v = tokio::task::spawn_blocking(move || listing(&g.data, &g.dir)).await.unwrap_or_else(|_| json!({"error": "Couldn't read the list."}));
+    let Some(g) = st.game() else { return bad(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
+    let v = tokio::task::spawn_blocking(move || listing(&g.data, &g.dir)).await.unwrap_or_else(|_| json!({"error": crate::i18n::Msg::new("modevote.couldntReadTheList", "Couldn't read the list.").en()}));
     (StatusCode::OK, Json(v))
 }
 
@@ -132,24 +132,24 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
-    let Some(g) = st.game() else { return bad("No game found.") };
+    let Some(g) = st.game() else { return bad(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let path = g.data.join(FILE);
         crate::safety::before("Settings", if req.reset { "Reset the mode vote list" } else { "Changed the mode vote list" }, &path);
         if req.reset {
             match std::fs::remove_file(&path) {
-                Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(format!("Couldn't reset the list ({e}).")),
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(crate::i18n::Msg::new("modevote.couldntResetTheList", "Couldn't reset the list ({{reason}}).").arg("reason", &e).en()),
                 _ => {}
             }
         } else {
             let ids = check(&req.modes, &installed(&g.dir))?;
             std::fs::create_dir_all(&g.data).map_err(|e| e.to_string())?;
-            crate::sys::write_latin1(&path, &render(&ids)).map_err(|e| format!("Couldn't save the list ({e})."))?;
+            crate::sys::write_latin1(&path, &render(&ids)).map_err(|e| crate::i18n::Msg::new("modevote.couldntSaveTheList", "Couldn't save the list ({{reason}}).").arg("reason", &e).en())?;
         }
         Ok(listing(&g.data, &g.dir))
     })
     .await
-    .unwrap_or_else(|_| Err("Couldn't save the list.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("modevote.couldntSaveTheList2", "Couldn't save the list.").en().into()));
     match r {
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => bad(e),

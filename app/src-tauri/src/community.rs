@@ -103,14 +103,14 @@ pub fn tidy_words(words: &[String]) -> Result<Vec<String>, String> {
             return Err(format!("\"{}\" is too short or too long. Words are 2 to {MAX_WORD} letters.", clean(&w, 40)));
         }
         if w.starts_with(';') {
-            return Err("A word can't start with ;.".into());
+            return Err(crate::i18n::Msg::new("community.aWordCantStartWith", "A word can't start with ;.").en().into());
         }
         if !out.contains(&w) {
             out.push(w);
         }
     }
     if out.len() > MAX_WORDS {
-        return Err(format!("Keep the list to {MAX_WORDS} words."));
+        return Err(crate::i18n::Msg::new("community.keepTheListToWords", "Keep the list to {{max}} words.").arg("max", &MAX_WORDS).en());
     }
     out.sort();
     Ok(out)
@@ -148,10 +148,10 @@ fn load(data: &Path) -> Settings {
 fn save(data: &Path, s: &Settings) -> Result<(), String> {
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
     let text = serde_json::to_string_pretty(s).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&data.join("community.json"), text.as_bytes()).map_err(|e| format!("Couldn't save the settings ({e})."))?;
-    std::fs::write(data.join("community.cfg"), cfg(s)).map_err(|e| format!("Couldn't write community.cfg ({e})."))?;
+    crate::sys::write_atomic(&data.join("community.json"), text.as_bytes()).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheSettings", "Couldn't save the settings ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(data.join("community.cfg"), cfg(s)).map_err(|e| crate::i18n::Msg::new("community.couldntWriteCommunityCfg", "Couldn't write community.cfg ({{reason}}).").arg("reason", &e).en())?;
     // chat arrives as UTF-8, so the words are written that way too
-    std::fs::write(data.join("filter.txt"), filter_txt(&s.words)).map_err(|e| format!("Couldn't write the word list ({e})."))
+    std::fs::write(data.join("filter.txt"), filter_txt(&s.words)).map_err(|e| crate::i18n::Msg::new("community.couldntWriteTheWordList", "Couldn't write the word list ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The settings files exist from the start, so the plugin's defaults never apply alone.
@@ -212,12 +212,12 @@ const DATA: &str = "addons/amxmodx/data/gamemodes";
 /// in the game adds to it there). A failed read is an error, never an empty list (it
 /// would be written back over the real one).
 fn read_gags(g: &Game) -> Result<Vec<Gag>, String> {
-    let bytes = crate::remote::game_file(g, &format!("{DATA}/gags.txt")).map_err(|e| format!("Couldn't read the mutes ({e})."))?;
+    let bytes = crate::remote::game_file(g, &format!("{DATA}/gags.txt")).map_err(|e| crate::i18n::Msg::new("community.couldntReadTheMutes", "Couldn't read the mutes ({{reason}}).").arg("reason", &e).en())?;
     Ok(parse_gags(&decode(&bytes.unwrap_or_default()), now()))
 }
 
 fn write_gags(g: &Game, gags: &[Gag]) -> Result<(), String> {
-    crate::remote::put_game_file(g, &format!("{DATA}/gags.txt"), gags_txt(gags).as_bytes()).map_err(|e| format!("Couldn't save the mutes ({e})."))
+    crate::remote::put_game_file(g, &format!("{DATA}/gags.txt"), gags_txt(gags).as_bytes()).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheMutes", "Couldn't save the mutes ({{reason}}).").arg("reason", &e).en())
 }
 
 // ---- stats ------------------------------------------------------------------------------
@@ -399,24 +399,24 @@ const STATS_MARK: &str = "\n@@LS-STATS-FILE@@\n";
 
 fn reset_stats(g: &Game) -> Result<Value, String> {
     match g.rcon.send(RESET) {
-        Ok(_) => Ok(json!({"ok": true, "message": "Stats clear when the map changes."})),
-        Err(RconError::BadPassword) => Err("The game didn't accept Loner-Strike's console password. Restart the map once.".into()),
-        Err(RconError::Refused) => Err("That has characters the game's console can't take.".into()),
+        Ok(_) => Ok(json!({"ok": true, "message": crate::i18n::Msg::new("community.statsClearWhenTheMap", "Stats clear when the map changes.").en()})),
+        Err(RconError::BadPassword) => Err(crate::i18n::Msg::new("admins.theGameDidntAcceptLoner", "The game didn't accept Loner-Strike's console password. Restart the map once.").en().into()),
+        Err(RconError::Refused) => Err(crate::i18n::Msg::new("admins.thatHasCharactersTheGames", "That has characters the game's console can't take.").en().into()),
         // the ranks are on the machine: the server clears them itself, so it has to be up
-        Err(RconError::Offline) if g.remote.is_some() => Err("Start the server to reset its stats: it clears them itself when the map changes.".into()),
+        Err(RconError::Offline) if g.remote.is_some() => Err(crate::i18n::Msg::new("community.startTheServerToReset", "Start the server to reset its stats: it clears them itself when the map changes.").en().into()),
         Err(RconError::Offline) => {
             // the game is off, so nothing holds the ranks in memory
             let core = crate::sys::read_latin1(&g.dir.join("addons/amxmodx/configs/core.ini")).unwrap_or_default();
             if let Some(p) = crate::setup::record::inside(&g.dir, &csstats_path(&core)) {
                 match std::fs::remove_file(&p) {
-                    Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(format!("Couldn't delete the stats file ({e}).")),
+                    Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(crate::i18n::Msg::new("community.couldntDeleteTheStatsFile", "Couldn't delete the stats file ({{reason}}).").arg("reason", &e).en()),
                     _ => {}
                 }
             }
             for f in ["stats.json", "playtime.txt"] {
                 let _ = std::fs::remove_file(g.data.join(f));
             }
-            Ok(json!({"ok": true, "message": "Stats cleared."}))
+            Ok(json!({"ok": true, "message": crate::i18n::Msg::new("community.statsCleared", "Stats cleared.").en()}))
         }
     }
 }
@@ -469,7 +469,7 @@ fn chat(g: &Game, q: &str, limit: usize) -> Value {
         // on another machine: both logs in one SSH command
         Some((r, dir)) => match crate::remote::cat_files(r, &format!("{dir}/{DATA}"), &["chat.old.log", "chat.log"]) {
             Ok(files) => files.into_iter().flat_map(|f| split_lines(&f.unwrap_or_default())).collect(),
-            Err(e) => return json!({"lines": [], "total": 0, "more": false, "error": format!("Couldn't read the chat log from the server ({e}).")}),
+            Err(e) => return json!({"lines": [], "total": 0, "more": false, "error": crate::i18n::Msg::new("community.couldntReadTheChatLog", "Couldn't read the chat log from the server ({{reason}}).").arg("reason", &e).en()}),
         },
         None => {
             let mut l = read_lines(&g.data.join("chat.old.log"));
@@ -525,7 +525,7 @@ pub fn fold_reports(mut list: Vec<Report>, log: &[String]) -> Vec<Report> {
 }
 
 fn save_reports(data: &Path, list: &[Report]) -> Result<(), String> {
-    crate::sys::write_atomic(&data.join("reports.json"), serde_json::to_string(list).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the reports ({e})."))
+    crate::sys::write_atomic(&data.join("reports.json"), serde_json::to_string(list).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheReports", "Couldn't save the reports ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The reports, after taking in what the plugin wrote since last time (on another
@@ -601,7 +601,7 @@ fn forbidden() -> Reply {
 
 fn answer(r: Option<Result<Value, String>>) -> Reply {
     match r {
-        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": "No game found."}))),
+        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))),
         Some(Ok(v)) => (StatusCode::OK, Json(v)),
         Some(Err(e)) => bad(e),
     }
@@ -617,8 +617,8 @@ fn tell(g: &Game, cmd: &str) -> Result<bool, String> {
     match g.rcon.send(cmd) {
         Ok(_) => Ok(true),
         Err(RconError::Offline) => Ok(false),
-        Err(RconError::BadPassword) => Err("The game didn't accept Loner-Strike's console password. Restart the map once.".into()),
-        Err(RconError::Refused) => Err("That has characters the game's console can't take.".into()),
+        Err(RconError::BadPassword) => Err(crate::i18n::Msg::new("admins.theGameDidntAcceptLoner", "The game didn't accept Loner-Strike's console password. Restart the map once.").en().into()),
+        Err(RconError::Refused) => Err(crate::i18n::Msg::new("admins.thatHasCharactersTheGames", "That has characters the game's console can't take.").en().into()),
     }
 }
 
@@ -709,7 +709,7 @@ async fn api_report(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         return forbidden();
     }
     if !["done", "open", "delete", "clear_done"].contains(&req.action.as_str()) {
-        return bad("Unknown action.");
+        return bad(crate::i18n::Msg::new("community.unknownAction", "Unknown action.").en());
     }
     answer(
         with_game(&st, move |g| {
@@ -754,13 +754,13 @@ fn yes() -> bool {
 pub fn make_gag(id: &str, name: &str, minutes: u32, chat: bool, voice: bool, now: i64) -> Result<Gag, String> {
     let id = id.trim().to_uppercase();
     if !valid_steamid(&id) {
-        return Err("That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.".into());
+        return Err(crate::i18n::Msg::new("community.thatIsntASteamidIt", "That isn't a SteamID. It looks like STEAM_0:1:12345. Bots and LAN players can't be muted from here.").en().into());
     }
     if !chat && !voice {
-        return Err("Pick chat, voice or both.".into());
+        return Err(crate::i18n::Msg::new("community.pickChatVoiceOrBoth", "Pick chat, voice or both.").en().into());
     }
     if minutes > MAX_GAG_MINUTES {
-        return Err("A mute can last a year at most. Pick \"until removed\" for longer.".into());
+        return Err(crate::i18n::Msg::new("community.aMuteCanLastA", "A mute can last a year at most. Pick \"until removed\" for longer.").en().into());
     }
     let until = if minutes == 0 { 0 } else { now + minutes as i64 * 60 };
     Ok(Gag { id, name: clean(name, 31), until, chat, voice })

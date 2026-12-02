@@ -234,24 +234,24 @@ const CONSOLE_MOD: &[&str] = &[
 pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     let line = line.trim();
     if line.is_empty() || line.len() > 200 || line.chars().any(|c| c.is_control()) {
-        return Err("That command can't be sent.".into());
+        return Err(crate::i18n::Msg::new("control.rules.thatCommandCantBeSent", "That command can't be sent.").en().into());
     }
     if line.contains(';') {
-        return Err("One command at a time (no ;).".into());
+        return Err(crate::i18n::Msg::new("control.rules.oneCommandAtATime", "One command at a time (no ;).").en().into());
     }
     // the game reads a quoted name ("exec") as the command itself, and may read letters
     // outside plain ASCII as spaces: the command has to be a plain word, the line plain text
     if !line.chars().all(|c| c.is_ascii_graphic() || c == ' ') {
-        return Err("Only plain letters, numbers and symbols can be sent.".into());
+        return Err(crate::i18n::Msg::new("control.rules.onlyPlainLettersNumbersAnd", "Only plain letters, numbers and symbols can be sent.").en().into());
     }
     let words: Vec<&str> = line.split_whitespace().collect();
     let cmd = words[0].to_ascii_lowercase();
     if !cmd.chars().all(|c| c.is_ascii_alphanumeric() || "_+-.".contains(c)) {
-        return Err("Start with the command's plain name (no quotes).".into());
+        return Err(crate::i18n::Msg::new("control.rules.startWithTheCommandsPlain", "Start with the command's plain name (no quotes).").en().into());
     }
     // quotes could make the game see other words than these (a ban's length)
     if role == Role::Moderator && line.contains('"') {
-        return Err("Moderators send commands without quotes.".into());
+        return Err(crate::i18n::Msg::new("control.rules.moderatorsSendCommandsWithoutQuotes", "Moderators send commands without quotes.").en().into());
     }
     let starts = ["log", "logaddress", "sv_log", "sv_rcon", "rcon", "amx_plugin", "amx_pause", "amx_unpause"];
     if CONSOLE_NEVER.contains(&cmd.as_str()) || starts.iter().any(|p| cmd.starts_with(p)) || secret_setting(&cmd) {
@@ -259,7 +259,7 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     }
     // a setting named in the line (amx_cvar is out already): no keys or passwords either
     if words.iter().skip(1).any(|w| secret_setting(w.trim_matches('"'))) {
-        return Err("Passwords and keys stay with the server's owner.".into());
+        return Err(crate::i18n::Msg::new("control.rules.passwordsAndKeysStayWith", "Passwords and keys stay with the server's owner.").en().into());
     }
     if role == Role::Admin {
         return Ok(());
@@ -277,16 +277,16 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
     // kicks, slaps and slays by SteamID too, so the guard can tell who it is (plain kick
     // takes a name or #userid: the Players page kicks for them instead)
     if matches!(cmd.as_str(), "amx_kick" | "amx_slap" | "amx_slay") && mod_target(line).is_none() {
-        return Err("Moderators kick, slap and slay by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.".into());
+        return Err(crate::i18n::Msg::new("control.rules.moderatorsKickSlapAndSlay", "Moderators kick, slap and slay by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.").en().into());
     }
     if let Some(m) = minutes {
         let ok = m.and_then(|m| m.parse::<u64>().ok()).is_some_and(|m| (1..=MOD_BAN_MINUTES).contains(&m));
         if !ok {
-            return Err("Moderators ban for 1 minute to 7 days (10080 minutes).".into());
+            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanForMinuteTo", "Moderators ban for 1 minute to 7 days (10080 minutes).").en().into());
         }
         // by SteamID, so the owner's app can tell it isn't the owner, an Admin or a helper
         if mod_target(line).is_none() {
-            return Err("Moderators ban and mute by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.".into());
+            return Err(crate::i18n::Msg::new("control.rules.moderatorsBanAndMuteBy", "Moderators ban and mute by SteamID here (STEAM_0:1:12345). For a player in the game, use the Players page.").en().into());
         }
     }
     Ok(())

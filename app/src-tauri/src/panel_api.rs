@@ -13,7 +13,7 @@ use serde_json::{json, Value};
 use std::collections::HashMap;
 
 fn no_game() -> Value {
-    json!({"online": false, "reason": "Couldn't find Condition Zero or Counter-Strike 1.6 on this computer."})
+    json!({"online": false, "reason": crate::i18n::Msg::new("panelApi.couldntFindConditionZeroOr", "Couldn't find Condition Zero or Counter-Strike 1.6 on this computer.").en()})
 }
 
 fn reply(code: StatusCode, v: Value) -> Response {
@@ -25,7 +25,7 @@ fn forbidden() -> Response {
 }
 
 fn no_game_found() -> Response {
-    reply(StatusCode::SERVICE_UNAVAILABLE, json!({"ok": false, "error": "No game found."}))
+    reply(StatusCode::SERVICE_UNAVAILABLE, json!({"ok": false, "error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))
 }
 
 /// Runs f with the game on a blocking thread (file scans, RCON and HTTPS all block).

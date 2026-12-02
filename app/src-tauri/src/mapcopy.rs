@@ -684,11 +684,11 @@ pub fn start_with(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids
     let mut seen = HashSet::new();
     let maps: Vec<String> = maps.into_iter().filter(|m| servers::safe_map(m) && seen.insert(m.to_lowercase())).take(MAX_MAPS).collect();
     if maps.is_empty() {
-        return Err("Pick the maps to copy.".into());
+        return Err(crate::i18n::Msg::new("mapcopy.pickTheMapsToCopy", "Pick the maps to copy.").en().into());
     }
     let list: Vec<Entry> = servers::load().into_iter().filter(|e| e.ready && ids.contains(&e.id)).collect();
     if list.is_empty() {
-        return Err("Pick a server that's set up.".into());
+        return Err(crate::i18n::Msg::new("mapcopy.pickAServerThatsSet", "Pick a server that's set up.").en().into());
     }
     let n = maps.len();
     let steps: Vec<setup::Step> = list
@@ -885,7 +885,7 @@ async fn api_stop(headers: HeaderMap) -> (StatusCode, Json<Value>) {
     }
     let job = setup::current();
     if job.kind != JOB_KIND || job.state != "running" {
-        return answer(Err("No maps are being copied right now.".into()));
+        return answer(Err(crate::i18n::Msg::new("mapcopy.noMapsAreBeingCopied", "No maps are being copied right now.").en().into()));
     }
     STOP.store(true, Ordering::SeqCst);
     answer(Ok(json!({"ok": true})))
@@ -911,7 +911,7 @@ async fn api_servers(State(st): State<Shared>, Query(q): Query<HashMap<String, S
     let Some(game) = st.local_game() else { return answer(Err(NO_GAME.into())) };
     let map = q.get("map").cloned().unwrap_or_default();
     if !servers::safe_map(&map) {
-        return answer(Err("That isn't a map name.".into()));
+        return answer(Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into()));
     }
     let r = tokio::task::spawn_blocking(move || Ok(servers_for_map(&game, &map))).await.unwrap_or_else(|_| Err(INTERNAL.into()));
     answer(r)

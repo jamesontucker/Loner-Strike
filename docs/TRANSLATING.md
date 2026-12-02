@@ -114,6 +114,20 @@ them into `locales/en/server.json` (`--check` fails when it's out of date). The 
 UI translates instead). Code that passes errors as `String` keeps working: `Msg` turns
 into its English text, so a function can move to `Result<T, Msg>` one at a time.
 
+Most messages are written as a drop-in String, where a `format!` was:
+
+```rust
+Err(Msg::new("servers.portInUse", "Port {{port}} is already used.").arg("port", &p).en())
+```
+
+The key travels as English text, and the reply middleware (`i18n::annotate`, run by
+`diagnostics::log_errors`) recognizes it against the templates in server.json and adds
+`<field>_key`/`<field>_args` to the fields `error`, `message`, `note`, `warning`, `detail`,
+`label`, `reason` (at any depth), and `<field>_keys`/`<field>_args` (one entry per item,
+null when unknown) to the lists `notes`, `warnings`, `errors`. In the panel:
+`serverText(reply, "message")`. Don't compare backend English in the UI; compare the key
+(`state.reason_key === "game.offline"`).
+
 ### In game (AMX Mod X)
 
 See [notes/I18N-plugins.md](notes/I18N-plugins.md) for the dictionary layout, the helper

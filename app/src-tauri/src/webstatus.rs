@@ -155,7 +155,7 @@ pub fn clean_origin(text: &str) -> Result<String, String> {
     let local = host == "localhost" || host == "127.0.0.1";
     if let Some(suffix) = host.strip_prefix("*.") {
         if scheme != "https" {
-            return Err(format!("Use https:// for {host}."));
+            return Err(crate::i18n::Msg::new("webstatus.useHttpsFor", "Use https:// for {{host}}.").arg("host", &host).en());
         }
         clean_domain(suffix).map_err(|_| bad())?;
         return Ok(match port {
@@ -166,7 +166,7 @@ pub fn clean_origin(text: &str) -> Result<String, String> {
     match scheme {
         "https" => {}
         "http" if local => {}
-        "http" => return Err(format!("Use https:// for {host}. Only a site on your own computer (localhost) can use http://.")),
+        "http" => return Err(crate::i18n::Msg::new("webstatus.useHttpsForOnlyA", "Use https:// for {{host}}. Only a site on your own computer (localhost) can use http://.").arg("host", &host).en()),
         _ => return Err(bad()),
     }
     if !local {
@@ -184,7 +184,7 @@ pub fn clean_token(text: &str) -> Result<String, String> {
     let t = text.split_whitespace().last().unwrap_or("");
     let ok = (40..=4096).contains(&t.len()) && t.chars().all(|c| c.is_ascii_alphanumeric() || "+/=_-".contains(c));
     if !ok {
-        return Err("That doesn't look like a tunnel token. Copy it from the tunnel's Install connector page in Cloudflare: the long text after cloudflared service install.".into());
+        return Err(crate::i18n::Msg::new("webstatus.thatDoesntLookLikeA", "That doesn't look like a tunnel token. Copy it from the tunnel's Install connector page in Cloudflare: the long text after cloudflared service install.").en().into());
     }
     Ok(t.to_string())
 }
@@ -242,7 +242,7 @@ fn needs_something(s: &Settings, discord: bool) -> bool {
 /// Checks and tidies new settings for server `me` (`all`: every server).
 pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, String> {
     if me.remote.is_none() {
-        return Err("Website, downloads & Discord is for servers on a Linux machine.".into());
+        return Err(crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordIsFor", "Website, downloads & Discord is for servers on a Linux machine.").en().into());
     }
     if s.mode != "tunnel" {
         s.mode = "caddy".into();
@@ -256,7 +256,7 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
         }
     }
     if origins.len() > MAX_ORIGINS {
-        return Err(format!("Enter at most {MAX_ORIGINS} sites."));
+        return Err(crate::i18n::Msg::new("webstatus.enterAtMostSites", "Enter at most {{max}} sites.").arg("max", &MAX_ORIGINS).en());
     }
     s.origins = origins;
     if s.enabled {
@@ -265,14 +265,14 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
         // address when there is one). Discord messages go out from the server on their own.
         if s.domain.is_empty() {
             if s.fastdl {
-                return Err("Fast downloads need an address, like files.example.com. Players' games download from it.".into());
+                return Err(crate::i18n::Msg::new("webstatus.fastDownloadsNeedAnAddress", "Fast downloads need an address, like files.example.com. Players' games download from it.").en().into());
             }
             if s.counter || !s.origins.is_empty() {
-                return Err("Showing the status on your website needs an address, like status.example.com.".into());
+                return Err(crate::i18n::Msg::new("webstatus.showingTheStatusOnYour", "Showing the status on your website needs an address, like status.example.com.").en().into());
             }
         }
         if s.counter && s.origins.is_empty() {
-            return Err("The visit counter counts visits to your website. Enter your site under Sites that may show it, like https://example.com.".into());
+            return Err(crate::i18n::Msg::new("webstatus.theVisitCounterCountsVisits", "The visit counter counts visits to your website. Enter your site under Sites that may show it, like https://example.com.").en().into());
         }
         if let Some(o) = all.iter().find(|o| o.id != me.id && o.web_status.enabled && o.web_status.domain == s.domain) {
             return Err(format!("\"{}\" already uses {}. Pick another address.", o.name, s.domain));
@@ -307,9 +307,9 @@ fn token_path(id: &str) -> PathBuf {
 pub(crate) fn save_token(id: &str, token: &str) -> Result<(), String> {
     let p = token_path(id);
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save the token ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheToken", "Couldn't save the token ({{reason}}).").arg("reason", &e).en())?;
     }
-    std::fs::write(&p, token).map_err(|e| format!("Couldn't save the token ({e})."))?;
+    std::fs::write(&p, token).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheToken", "Couldn't save the token ({{reason}}).").arg("reason", &e).en())?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -351,9 +351,9 @@ pub(crate) fn save_hook(kind: &str, id: &str, url: Option<&str>) -> Result<(), S
         return Ok(());
     };
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save the Discord link ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en())?;
     }
-    std::fs::write(&p, url).map_err(|e| format!("Couldn't save the Discord link ({e})."))?;
+    std::fs::write(&p, url).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en())?;
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -780,8 +780,8 @@ pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
     match code {
         0 => Ok(()),
         _ if !failed.is_empty() => Err(failed),
-        _ if on => Err(format!("Couldn't set up the status page on the server{}.", if last.is_empty() { String::new() } else { format!(" ({last})") })),
-        _ => Err("Couldn't turn the status page off on the server.".into()),
+        _ if on => Err(crate::i18n::Msg::new("webstatus.couldntSetUpTheStatus", "Couldn't set up the status page on the server{{detail}}.").arg("detail", &(if last.is_empty() { String::new() } else { format!(" ({last})") })).en()),
+        _ => Err(crate::i18n::Msg::new("webstatus.couldntTurnTheStatusPage", "Couldn't turn the status page off on the server.").en().into()),
     }
 }
 
@@ -942,11 +942,11 @@ fn answer(r: Result<Value, String>) -> (StatusCode, Json<Value>) {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> (StatusCode, Json<Value>) {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into())))
 }
 
 fn entry(id: &str) -> Result<Entry, String> {
-    servers::get(id).ok_or_else(|| "That server isn't there any more.".to_string())
+    servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
 }
 
 /// Whether the rest works from outside, asked when the page opens (not with every status
@@ -983,8 +983,8 @@ fn health(e: &Entry) -> Value {
             // a GET only reads the webhook: nothing is posted
             let r = match http.get(&url).timeout(Duration::from_secs(6)).send() {
                 Ok(r) if r.status().is_success() => Ok(()),
-                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err("Discord says this webhook was deleted. Make a new one and paste it here".to_string()),
-                Ok(r) => Err(format!("Discord answered HTTP {}. Discord may be having trouble: check again in a few minutes", r.status().as_u16())),
+                Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysThisWebhookWas", "Discord says this webhook was deleted. Make a new one and paste it here").en()),
+                Ok(r) => Err(crate::i18n::Msg::new("webstatus.discordAnsweredHttpDiscordMay", "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes").arg("status", &r.status().as_u16()).en()),
                 // (never the error itself: it carries the webhook's address, token and all)
                 Err(err) => Err(if err.is_timeout() { "Discord didn't answer in time. Check again in a few minutes".to_string() } else { "couldn't reach Discord from this computer. Check your internet connection, then check again".to_string() }),
             };
@@ -1045,7 +1045,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
     blocking(move || {
         let e = entry(&id)?;
         if !e.ready {
-            return Err("Wait for the server's setup to finish first.".into());
+            return Err(crate::i18n::Msg::new("webstatus.waitForTheServersSetup", "Wait for the server's setup to finish first.").en().into());
         }
         let wanted = Settings { enabled: req.enabled, domain: req.domain, origins: req.origins, counter: req.counter, mode: req.mode, port: e.web_status.port, own_tunnel: e.web_status.own_tunnel, fastdl: req.fastdl };
         let all = servers::load();
@@ -1067,7 +1067,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             if s.enabled && s.public() && !s.own_tunnel {
                 let r = e.remote.as_ref().ok_or("Website, downloads & Discord is for servers on a Linux machine.")?;
                 if existing_tunnel(r)? != Some("running") {
-                    return Err("There's no Cloudflare Tunnel running on this machine. Paste the tunnel's token from Cloudflare.".into());
+                    return Err(crate::i18n::Msg::new("webstatus.theresNoCloudflareTunnelRunning", "There's no Cloudflare Tunnel running on this machine. Paste the tunnel's token from Cloudflare.").en().into());
                 }
             }
         } else {
@@ -1084,7 +1084,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             None => read_hook(k, &id).is_some(),
         });
         if s.enabled && !needs_something(&s, discord_after) {
-            return Err("There's nothing to set up yet. Paste a Discord webhook, or enter an address for fast downloads or your website.".into());
+            return Err(crate::i18n::Msg::new("webstatus.theresNothingToSetUp", "There's nothing to set up yet. Paste a Discord webhook, or enter an address for fast downloads or your website.").en().into());
         }
         if let Some(t) = &token {
             save_token(&id, t)?;
@@ -1143,7 +1143,7 @@ async fn api_secret(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
     let value = match req.kind.as_str() {
         "token" => read_token(&id),
         k if HOOKS.contains(&k) => read_hook(k, &id),
-        _ => return (StatusCode::BAD_REQUEST, Json(json!({"error": "Unknown setting."}))),
+        _ => return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("webstatus.unknownSetting", "Unknown setting.").en()}))),
     };
     (StatusCode::OK, Json(json!({"value": value})))
 }

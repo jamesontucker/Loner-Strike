@@ -363,7 +363,7 @@ impl Records {
                     }
                     let b = broot.join(&actual);
                     std::fs::create_dir_all(b.parent().unwrap()).map_err(|e| e.to_string())?;
-                    std::fs::copy(&target, &b).map_err(|e| format!("Couldn't back up {actual} ({e})."))?;
+                    std::fs::copy(&target, &b).map_err(|e| crate::i18n::Msg::new("content.couldntBackUp", "Couldn't back up {{actual}} ({{reason}}).").arg("actual", &actual).arg("reason", &e).en())?;
                     // and in the app-wide history (safety.rs), so History can put it back later too
                     crate::safety::before("Downloads", &format!("Replaced {actual} with a download"), &target);
                     backup = json!(format!("{}/{actual}", key.replace(':', "-")));
@@ -373,7 +373,7 @@ impl Records {
                 }
                 // pushed before the copy so a half-written file is undone too
                 done.push(json!({"path": actual, "backup": backup}));
-                replace_with(src, &target).map_err(|e| format!("Couldn't write {actual} ({e})."))?;
+                replace_with(src, &target).map_err(|e| crate::i18n::Msg::new("content.couldntWrite", "Couldn't write {{actual}} ({{reason}}).").arg("actual", &actual).arg("reason", &e).en())?;
                 if exists {
                     replaced.push(actual);
                 }

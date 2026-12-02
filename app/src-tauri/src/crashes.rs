@@ -122,7 +122,7 @@ fn read_remote(r: &crate::remote::RemoteInfo, id: &str, game: &str) -> Result<Ra
     );
     let (code, out) = crate::remote::exec_quick(r, &cmd)?;
     if code != 0 {
-        return Err(format!("Couldn't read the server's crash files ({}).", out.trim()));
+        return Err(crate::i18n::Msg::new("crashes.couldntReadTheServersCrash", "Couldn't read the server's crash files ({{output}}).").arg("output", &out.trim()).en());
     }
     let mut ham = None;
     let mut list: Vec<(u64, String)> = vec![];
@@ -404,7 +404,7 @@ fn warnings(raw: &Raw, remote: bool) -> Vec<Value> {
                 "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now with Repair, Reinstall (Health)."
             };
             w.push(json!({"id": "hamsandwich", "module": "Ham Sandwich", "file": ham_rel(raw.os),
-                "message": "This server runs a Ham Sandwich module that isn't Loner-Strike's fixed one. The official module uses freed memory when the map changes, and servers crash on it.", "fix": fix}));
+                "message": crate::i18n::Msg::new("crashes.thisServerRunsAHam", "This server runs a Ham Sandwich module that isn't Loner-Strike's fixed one. The official module uses freed memory when the map changes, and servers crash on it.").en(), "fix": fix}));
         }
     }
     if let Some(v) = raw.modules.as_deref().and_then(|b| serde_json::from_slice::<Value>(b).ok()).filter(|v| v["schema"] == "loner-strike/modules") {
@@ -527,8 +527,8 @@ fn load_alerts() -> Alerts {
 }
 
 fn save_alerts(a: &Alerts) -> Result<(), String> {
-    let text = serde_json::to_vec_pretty(a).map_err(|_| "Couldn't save the setting.".to_string())?;
-    crate::sys::write_atomic(&alerts_file(), &text).map_err(|e| format!("Couldn't save the setting ({e})."))
+    let text = serde_json::to_vec_pretty(a).map_err(|_| crate::i18n::Msg::new("crashes.couldntSaveTheSetting", "Couldn't save the setting.").en())?;
+    crate::sys::write_atomic(&alerts_file(), &text).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveTheSetting2", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
 }
 
 fn alerts_for(id: &str) -> bool {
@@ -644,12 +644,12 @@ struct FreshQ {
 
 /// Only the player's own servers (not ones shared with them: their files aren't here).
 fn own(id: &str) -> Result<Entry, String> {
-    crate::servers::get(id).ok_or_else(|| "That server isn't there any more.".to_string())
+    crate::servers::get(id).ok_or_else(|| crate::i18n::Msg::new("crashes.thatServerIsntThereAny", "That server isn't there any more.").en())
 }
 
 async fn api_crashes(UrlPath(id): UrlPath<String>, q: Option<Query<FreshQ>>) -> (StatusCode, Json<Value>) {
     let force = q.and_then(|q| q.0.fresh).unwrap_or(0) == 1;
-    answer(tokio::task::spawn_blocking(move || own(&id).and_then(|e| current(&e, force))).await.unwrap_or_else(|_| Err("The check didn't finish.".into())))
+    answer(tokio::task::spawn_blocking(move || own(&id).and_then(|e| current(&e, force))).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.theCheckDidntFinish", "The check didn't finish.").en().into())))
 }
 
 #[derive(Deserialize)]
@@ -668,7 +668,7 @@ async fn api_alerts(UrlPath(id): UrlPath<String>, h: HeaderMap, Json(req): Json<
             with_alerts(&e, current(&e, false)?)
         })
         .await
-        .unwrap_or_else(|_| Err("That didn't finish.".into())),
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en().into())),
     )
 }
 
@@ -697,7 +697,7 @@ async fn api_hook(UrlPath(id): UrlPath<String>, h: HeaderMap, Json(req): Json<Ho
         tokio::task::spawn_blocking(move || {
             let e = own(&id)?;
             if e.remote.is_some() {
-                return Err("Link this server's Discord channel in Website, downloads & Discord.".into());
+                return Err(crate::i18n::Msg::new("crashes.linkThisServersDiscordChannel", "Link this server's Discord channel in Website, downloads & Discord.").en().into());
             }
             match req.url.as_deref().map(str::trim).filter(|u| !u.is_empty()) {
                 Some(u) => crate::webstatus::save_hook("live", &e.id, Some(&crate::webstatus::clean_hook(u)?))?,
@@ -711,7 +711,7 @@ async fn api_hook(UrlPath(id): UrlPath<String>, h: HeaderMap, Json(req): Json<Ho
             with_alerts(&e, current(&e, false)?)
         })
         .await
-        .unwrap_or_else(|_| Err("That didn't finish.".into())),
+        .unwrap_or_else(|_| Err(crate::i18n::Msg::new("crashes.thatDidntFinish", "That didn't finish.").en().into())),
     )
 }
 

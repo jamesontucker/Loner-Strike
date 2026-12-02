@@ -191,7 +191,7 @@ pub fn tidy(mut s: Settings) -> Result<Settings, String> {
     s.ads.minutes = s.ads.minutes.clamp(1, 60);
     s.ads.prefix = one_line(&s.ads.prefix, MAX_PREFIX);
     if s.ads.messages.len() > MAX_ADS {
-        return Err(format!("Keep it to {MAX_ADS} messages."));
+        return Err(crate::i18n::Msg::new("extras.keepItToMessages", "Keep it to {{max}} messages.").arg("max", &MAX_ADS).en());
     }
     s.ads.messages = s
         .ads
@@ -208,7 +208,7 @@ pub fn tidy(mut s: Settings) -> Result<Settings, String> {
     s.ping.checks = s.ping.checks.clamp(2, 20);
     s.fastdl = s.fastdl.trim().to_string();
     if !s.fastdl.is_empty() && !valid_url(&s.fastdl) {
-        return Err("The download address has to start with http:// or https://, with no spaces or quotes.".into());
+        return Err(crate::i18n::Msg::new("extras.theDownloadAddressHasTo", "The download address has to start with http:// or https://, with no spaces or quotes.").en().into());
     }
     s.votes.percent = s.votes.percent.clamp(30, 100);
     s.votes.min_players = s.votes.min_players.clamp(2, 32);
@@ -218,13 +218,13 @@ pub fn tidy(mut s: Settings) -> Result<Settings, String> {
     s.empty.map = s.empty.map.trim().to_string();
     s.empty.mode = s.empty.mode.trim().to_string();
     if !s.empty.map.is_empty() && !valid_map(&s.empty.map) {
-        return Err("That isn't a map name.".into());
+        return Err(crate::i18n::Msg::new("extras.thatIsntAMapName", "That isn't a map name.").en().into());
     }
     if !s.empty.mode.is_empty() && !valid_mode(&s.empty.mode) {
-        return Err("Unknown game mode.".into());
+        return Err(crate::i18n::Msg::new("extras.unknownGameMode", "Unknown game mode.").en().into());
     }
     if s.empty.on && s.empty.map.is_empty() {
-        return Err("Pick the map to go back to.".into());
+        return Err(crate::i18n::Msg::new("extras.pickTheMapToGo", "Pick the map to go back to.").en().into());
     }
     Ok(s)
 }
@@ -293,10 +293,10 @@ fn load(data: &Path) -> Settings {
 fn save(data: &Path, s: &Settings) -> Result<(), String> {
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
     let text = serde_json::to_string_pretty(s).map_err(|e| e.to_string())?;
-    std::fs::write(data.join("extras.json"), text).map_err(|e| format!("Couldn't save the settings ({e})."))?;
-    std::fs::write(data.join("extras.cfg"), cfg(s)).map_err(|e| format!("Couldn't write extras.cfg ({e})."))?;
+    std::fs::write(data.join("extras.json"), text).map_err(|e| crate::i18n::Msg::new("community.couldntSaveTheSettings", "Couldn't save the settings ({{reason}}).").arg("reason", &e).en())?;
+    std::fs::write(data.join("extras.cfg"), cfg(s)).map_err(|e| crate::i18n::Msg::new("extras.couldntWriteExtrasCfg", "Couldn't write extras.cfg ({{reason}}).").arg("reason", &e).en())?;
     // the plugin reads Latin-1, like everything the game shows
-    crate::sys::write_latin1(&data.join("ads.txt"), &ads_txt(s)).map_err(|e| format!("Couldn't write the chat messages ({e})."))
+    crate::sys::write_latin1(&data.join("ads.txt"), &ads_txt(s)).map_err(|e| crate::i18n::Msg::new("extras.couldntWriteTheChatMessages", "Couldn't write the chat messages ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The download address a game or server has set (sv_downloadurl through gm_extras).
@@ -398,10 +398,10 @@ fn rotation_path(g: &Game, mode: &str) -> PathBuf {
 /// installed spelling.
 pub fn check_rotation(maps: &[String], installed: &BTreeMap<String, String>, main: bool) -> Result<Vec<String>, String> {
     if maps.len() > MAX_ROTATION {
-        return Err(format!("Keep the rotation to {MAX_ROTATION} maps."));
+        return Err(crate::i18n::Msg::new("extras.keepTheRotationToMaps", "Keep the rotation to {{max}} maps.").arg("max", &MAX_ROTATION).en());
     }
     if main && maps.is_empty() {
-        return Err("Keep at least one map in the rotation.".into());
+        return Err(crate::i18n::Msg::new("extras.keepAtLeastOneMap", "Keep at least one map in the rotation.").en().into());
     }
     let mut seen = HashSet::new();
     let mut out = Vec::new();
@@ -436,7 +436,7 @@ pub fn write_rotation(path: &Path, data: &Path, maps: &[String], main: bool) -> 
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    std::fs::write(path, text).map_err(|e| format!("Couldn't write {} ({e}).", path.file_name().unwrap_or_default().to_string_lossy()))
+    std::fs::write(path, text).map_err(|e| crate::i18n::Msg::new("extras.couldntWrite", "Couldn't write {{value}} ({{reason}}).").arg("value", &path.file_name().unwrap_or_default().to_string_lossy()).arg("reason", &e).en())
 }
 
 /// A rotation file's new text: one map a line, in the line endings the old one had. For the
@@ -705,9 +705,9 @@ fn export_to(g: &Game, dest: &Path) -> Result<(usize, u64), String> {
         // already there from an earlier export
         if std::fs::metadata(&dst).map(|m| m.len()).ok() != Some(size) {
             if let Some(d) = dst.parent() {
-                std::fs::create_dir_all(d).map_err(|e| format!("Couldn't make a folder there ({e})."))?;
+                std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntMakeAFolderThere", "Couldn't make a folder there ({{reason}}).").arg("reason", &e).en())?;
             }
-            std::fs::copy(&src, &dst).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+            std::fs::copy(&src, &dst).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         }
         files += 1;
         bytes += size;
@@ -729,7 +729,7 @@ fn forbidden() -> Reply {
 
 fn answer(r: Option<Result<Value, String>>) -> Reply {
     match r {
-        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": "No game found."}))),
+        None => (StatusCode::SERVICE_UNAVAILABLE, Json(json!({"ok": false, "error": crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()}))),
         Some(Ok(v)) => (StatusCode::OK, Json(v)),
         Some(Err(e)) => bad(e),
     }
@@ -774,7 +774,7 @@ async fn api_settings(State(st): State<Shared>, headers: HeaderMap, helper: Opti
                 s.empty.map = installed_maps(g).get(&s.empty.map.to_lowercase()).cloned().ok_or(format!("{} isn't installed.", s.empty.map))?;
             }
             if !s.empty.mode.is_empty() && !modes(g).iter().any(|(id, _)| *id == s.empty.mode) {
-                return Err("That game mode isn't installed.".to_string());
+                return Err(crate::i18n::Msg::new("extras.thatGameModeIsntInstalled", "That game mode isn't installed.").en());
             }
             let _l = LOCK.lock().unwrap();
             save(&g.data, &s)?;
@@ -800,12 +800,12 @@ async fn api_rotation(State(st): State<Shared>, headers: HeaderMap, helper: Opti
     }
     let mode = req.mode.trim().to_string();
     if !mode.is_empty() && !valid_mode(&mode) {
-        return bad("Unknown game mode.");
+        return bad(crate::i18n::Msg::new("extras.unknownGameMode", "Unknown game mode.").en());
     }
     answer(
         with_game(&st, move |g| {
             if !mode.is_empty() && !modes(g).iter().any(|(id, _)| *id == mode) {
-                return Err("That game mode isn't installed.".to_string());
+                return Err(crate::i18n::Msg::new("extras.thatGameModeIsntInstalled", "That game mode isn't installed.").en());
             }
             let maps = check_rotation(&req.maps, &installed_maps(g), mode.is_empty())?;
             let _l = LOCK.lock().unwrap();
@@ -834,11 +834,11 @@ async fn api_schedule(State(st): State<Shared>, headers: HeaderMap, helper: Opti
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some((hour, minute)) = crate::servers::parse_time(&req.time) else { return bad("Pick a time like 05:00.") };
+    let Some((hour, minute)) = crate::servers::parse_time(&req.time) else { return bad(crate::i18n::Msg::new("extras.pickATimeLike", "Pick a time like 05:00.").en()) };
     answer(
         with_game(&st, move |g| {
             if !g.dedicated {
-                return Err("Only dedicated servers restart on a schedule.".to_string());
+                return Err(crate::i18n::Msg::new("extras.onlyDedicatedServersRestartOn", "Only dedicated servers restart on a schedule.").en());
             }
             crate::servers::set_restart(&g.hl, &g.name, crate::servers::DailyRestart { on: req.on, hour, minute })?;
             Ok(for_helper(listing(g), helper))
@@ -853,20 +853,20 @@ async fn api_export(State(st): State<Shared>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
-    let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else { return bad("No game found.") };
+    let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else { return bad(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let r = tokio::task::spawn_blocking(move || {
         let Some(picked) = app.dialog().file().set_title("Pick a folder for your web server's files").blocking_pick_folder() else {
             return Ok(json!({"cancelled": true}));
         };
         let dest = picked.into_path().map_err(|e| e.to_string())?;
         if dest.starts_with(&g.hl) {
-            return Err("Pick a folder outside the game's folder.".to_string());
+            return Err(crate::i18n::Msg::new("extras.pickAFolderOutsideThe", "Pick a folder outside the game's folder.").en());
         }
         let (files, bytes) = export_to(&g, &dest)?;
         Ok(json!({"ok": true, "files": files, "mb": (bytes as f64 / 1_048_576.0 * 10.0).round() / 10.0, "dir": dest.to_string_lossy()}))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     answer(Some(r))
 }
 

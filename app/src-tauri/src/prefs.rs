@@ -296,7 +296,7 @@ async fn api_servers_dir_set(State(st): State<Shared>, headers: HeaderMap, Json(
         Ok(servers_dir_info(&st))
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));
     match r {
         Ok(v) => ok(v),
         Err(e) => err(e),
@@ -394,7 +394,7 @@ async fn api_add_file(State(st): State<Shared>, headers: HeaderMap, Json(req): J
         g.store.start_local_install(sec.key, &path).map(|job| json!({"ok": true, "job": job})).map_err(|e| e.message())
     })
     .await
-    .unwrap_or_else(|_| Err("Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+    .unwrap_or_else(|_| Err(crate::i18n::Msg::new("extras.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
     match r {
         Ok(v) => ok(v),
         Err(e) => err(e),

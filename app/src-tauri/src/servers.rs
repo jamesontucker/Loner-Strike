@@ -483,13 +483,13 @@ pub(crate) fn suggest_remote_port(r: &crate::remote::RemoteInfo, all: &[Entry], 
 /// the app doesn't know). The check over SSH is skipped only when `live` is None.
 pub(crate) fn remote_port_free(p: u16, r: &crate::remote::RemoteInfo, all: &[Entry], except: &str, live: Option<&std::collections::BTreeSet<u16>>) -> Result<(), String> {
     if !REMOTE_PORTS.contains(&p) {
-        return Err("Pick a port from 27015 to 27019 (27020 is for HLTV).".into());
+        return Err(crate::i18n::Msg::new("servers.pickAPortFromTo", "Pick a port from 27015 to 27019 (27020 is for HLTV).").en().into());
     }
     if let Some((_, who)) = machine_ports(r, all, except).into_iter().find(|(u, _)| *u == p) {
-        return Err(format!("Port {p} is already used on this machine by {who}. Pick another."));
+        return Err(crate::i18n::Msg::new("servers.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by {{who}}. Pick another.").arg("value", &p).arg("who", &who).en());
     }
     if live.is_some_and(|l| l.contains(&p)) {
-        return Err(format!("Port {p} is already used on this machine by another program. Pick another."));
+        return Err(crate::i18n::Msg::new("hltv.portIsAlreadyUsedOn", "Port {{value}} is already used on this machine by another program. Pick another.").arg("value", &p).en());
     }
     Ok(())
 }
@@ -504,7 +504,7 @@ const OWN_ARGS: &[&str] = &[
 pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
     let words: Vec<String> = text.split_whitespace().map(String::from).collect();
     if text.len() > 300 || words.len() > 30 {
-        return Err("That's too many start options.".into());
+        return Err(crate::i18n::Msg::new("servers.thatsTooManyStartOptions", "That's too many start options.").en().into());
     }
     for w in &words {
         if !w.chars().all(|c| c.is_ascii_alphanumeric() || "+-_.:/".contains(c)) {
@@ -515,7 +515,7 @@ pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
         }
     }
     if words.first().is_some_and(|w| !w.starts_with(['-', '+'])) {
-        return Err("Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.".into());
+        return Err(crate::i18n::Msg::new("servers.startOptionsBeginWithOr", "Start options begin with - or +, like -pingboost 2. Game settings (gravity, round time) belong in the Game Mode Menu: the server sets them again on every map.").en().into());
     }
     Ok(words)
 }
@@ -536,7 +536,7 @@ pub(crate) fn join_password(e: &Entry) -> String {
 /// to 1 on every map, and this runs after it.
 pub(crate) fn write_join(data: &Path, name: &str, password: &str, bots_empty: bool, listed: bool) -> Result<(), String> {
     if !crate::sharing::password_ok(password) {
-        return Err("Passwords can use letters, numbers, - and _ (up to 24).".into());
+        return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
     }
     let name = crate::sharing::clean_name(name);
     std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
@@ -610,7 +610,7 @@ fn write_bots_line(e: &Entry) -> Result<bool, String> {
         return Ok(false);
     }
     std::fs::create_dir_all(&data).map_err(|err| err.to_string())?;
-    std::fs::write(&path, new).map_err(|err| format!("Couldn't write friends.cfg ({err})."))?;
+    std::fs::write(&path, new).map_err(|err| crate::i18n::Msg::new("servers.couldntWriteFriendsCfg", "Couldn't write friends.cfg ({{reason}}).").arg("reason", &err).en())?;
     Ok(true)
 }
 
@@ -632,7 +632,7 @@ fn load_checked() -> Result<Vec<Entry>, String> {
             Vec::new()
         }),
         Ok(None) => Vec::new(),
-        Err(e) => return Err(format!("Couldn't read the server list ({e}). Try again in a moment.")),
+        Err(e) => return Err(crate::i18n::Msg::new("servers.couldntReadTheServerList", "Couldn't read the server list ({{reason}}). Try again in a moment.").arg("reason", &e).en()),
     };
     // servers made before they started at 27016 shared the game's port: move them
     // (saved with the next change)
