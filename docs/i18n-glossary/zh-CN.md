@@ -1,0 +1,184 @@
+# Simplified Chinese (zh-CN) glossary
+
+AMX Mod X code: `cn`. Readers: Chinese CS 1.6 / CZ players (网吧 generation, 5E/完美 old-timers,
+private-server hosts). Write what they say in game and on forums, not textbook Chinese.
+
+## Tone and typography
+
+- Address the user as **你** (never 您). Short, plain, friendly; a button is a verb, 2-4 characters
+  when possible (保存, 取消, 开始游戏).
+- Full-width punctuation in Chinese text: ，。：；？！（）“”、. Lists use 、 between short items
+  (`common:listSep` is "、", `listLastSep` is "和"). `sentenceSep` is "。".
+- Put a half-width space between Chinese and Latin words or numbers (`在 de_dust2 上`, `5 分钟`,
+  `Loner-Strike 已更新`), but not next to full-width punctuation. Placeholders follow the same
+  rule (`{{n}} 个机器人`).
+- Busy labels end with "…" (保存中…). Where the code adds "…" itself (match `busy.*`), don't.
+- No plural forms: write `_other` only (and `_ordinal_other`). Measure words: 个 (bots, players,
+  files), 张 (maps), 局 (rounds/matches), 条 (lines, messages), 首 (tracks).
+- Ordinals: 第 {{count}} (第 3 波).
+- Names stay as they are: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver,
+  AMX Mod X, ReGameDLL, GameBanana, Discord, map names, console commands, cvars, file names.
+- In game: a CJK character is 3 bytes in UTF-8; chat lines stop at ~190 bytes (~55 characters).
+
+## CS gameplay
+
+| English | 中文 | Notes |
+|---|---|---|
+| round | 回合 / 局 | 回合 in settings; 局 in counts (“第 5 局”) and casual lines |
+| match | 比赛 | a single game; Match mode = 比赛模式 |
+| map | 地图 | map names untranslated |
+| mode / game mode | 模式 / 游戏模式 | |
+| bot | 机器人 | players also say 电脑/BOT; the app uses 机器人 |
+| bot style | 机器人风格 | |
+| difficulty | 难度 | Easy 简单, Normal 普通, Hard 困难, Expert 专家 |
+| Terrorists / T | 恐怖分子 / T（匪） | official CS name; short form T |
+| Counter-Terrorists / CT | 反恐精英 / CT（警） | official CS name; short form CT |
+| team | 队伍 / 阵营 | 阵营 for T/CT sides |
+| side | 阵营 / 边 | “选边” = pick a side |
+| bomb | C4 / 炸弹 | C4 in casual text |
+| plant | 下包 | |
+| defuse | 拆包 | 拆弹 in formal sentences |
+| bomb site | 包点 | A 点 / B 点 |
+| hostage | 人质 | |
+| frag / kill | 击杀 | “杀了”, “人头” in casual chat |
+| death | 死亡 | |
+| headshot | 爆头 | |
+| spawn / respawn | 出生 / 复活 | spawn point 出生点; spawn protection 出生保护 |
+| buy / buy time | 购买 / 购买时间 | buy menu 购买菜单 |
+| money | 金钱 | $16,000 kept |
+| freeze time | 冻结时间 | |
+| round time / time limit | 回合时间 / 时间限制 | |
+| friendly fire | 友军伤害 | “队友伤害” is also understood |
+| knife | 刀 | knife round 刀局; knife arena 刀战 |
+| AWP | AWP / 大狙 | AWP in names and weapon lists |
+| Scout | 鸟狙 | Scoutz & Knivez kept as mode name |
+| Deagle / Desert Eagle | 沙鹰 | game shows Desert Eagle |
+| HE grenade / flashbang / smoke | 手雷 / 闪光弹 / 烟雾弹 | |
+| Kevlar | 防弹衣 | Kevlar + helmet 防弹衣 + 头盔 |
+| primary weapons | 主武器 | |
+| bunnyhop / bhop | 连跳 | |
+| camp | 蹲点 | |
+| rush | 冲 / rush | “rush b” kept as typed |
+| eco | ECO / 经济局 | |
+| clutch | 残局 | |
+| spray (logo) | 喷漆 | spraying bullets: 扫射 |
+| warmup | 热身 | |
+| half-time / overtime | 半场 / 加时 | |
+| ready | 准备 | `/ready` kept |
+| pause / tactical pause | 暂停 / 战术暂停 | |
+| scrim | 约战 | |
+| draw | 平局 | |
+| scoreboard | 计分板 | |
+| spectate / spectators | 观战 / 观察者 | |
+| ping | 延迟 / ping | |
+| AFK | 挂机 | |
+| lobby | 房间里的人 / 对局 | the players on a server |
+| regular (player) | 常客 | |
+| teabagging | 蹲尸 | |
+| tilt | 上头 | playing worse after a bad run |
+| hacker / cheater | 挂 / 开挂的 | closet 暗挂, rage 暴力挂; aimbot 自瞄, wallhack 透视 |
+| God mode | 无敌模式 | |
+| noclip | 穿墙（noclip） | |
+| callouts | 报点 | |
+| rock the vote / rtv | 投票换图（rtv） | rtm 投票换模式 |
+| nominate | 提名 | |
+| map vote | 地图投票 | |
+| next map | 下一张地图 | |
+| map restart | 重启地图 | |
+| zombie modes | 僵尸模式 | Zombie Plague kept |
+| demo | demo（录像） | |
+
+## The app
+
+| English | 中文 | Notes |
+|---|---|---|
+| Play (page / button) | 开始游戏 / 开始 | sidebar: 开始游戏 |
+| Rules (page) | 规则 | match settings |
+| Fun & effects | 娱乐和特效 | sidebar: 娱乐 |
+| Add-ons | 扩展 | extras on top of any mode |
+| Mods (page) | 模组 | anything installed: modes + add-ons |
+| plugin (AMXX) | 插件 | |
+| Get more | 获取更多 | |
+| Community | 社区 | |
+| Moderation | 管理 | reports, bans, mutes |
+| Players | 玩家 | |
+| Admins | 管理员 | |
+| Servers / server | 服务器 | |
+| dedicated server | 独立服务器 | |
+| host / hosting | 开服 / 主持 | “你开的游戏” = a game you host |
+| machine (rented Linux) | 机器 | |
+| setup / set it up | 安装 / 设置好 | Run full setup = 运行完整安装 |
+| Repair | 修复 | |
+| settings | 设置 | |
+| preset | 预设 | |
+| rotation | 地图轮换 | Rotation & extras = 轮换和额外 |
+| Tools | 工具 | |
+| editor / map editor | 编辑器 / 地图编辑器 | |
+| Game Mode Studio / Studio | Game Mode Studio / Studio | name kept |
+| Game Mode Menu | 模式菜单 | F3 |
+| Quick bar | 快捷栏 | |
+| nav (file) | 导航文件（.nav） | |
+| learn a map | 学习地图 | bots build the .nav |
+| waypoint | 路点 | |
+| sprite | 贴图（sprite） | |
+| skin / player model | 皮肤 / 人物模型 | |
+| texture pack | 材质包 | |
+| sound pack | 音效包 | |
+| round-end music | 回合结束音乐 | |
+| track | 曲目 | |
+| backup / restore | 备份 / 恢复 | |
+| defaults | 默认 | |
+| kick / ban / mute | 踢出 / 封禁 / 禁言 | |
+| slay / slap / freeze | 处死 / 掌掴 / 冻结 | |
+| role: Owner, Admin, Moderator, VIP | 服主、管理员、协管、VIP | |
+| phone panel | 手机面板 | |
+| sign out (phones) | 退出登录 | |
+| update | 更新 | |
+| personality | 个性 | |
+| Smarter chat | 更聪明的聊天 | |
+| model (AI) | 模型 | |
+| AI agent | AI 智能体 | |
+| token | 令牌 | |
+| port / router / firewall | 端口 / 路由器 / 防火墙 | |
+| relay | 中继 | |
+| invite | 邀请 | |
+| player slots | 玩家位 | |
+| Save / Cancel / Close / Back | 保存 / 取消 / 关闭 / 返回 | |
+| Undo / Redo | 撤销 / 重做 | |
+| Try again | 重试 | |
+| Remove / Delete | 移除 / 删除 | 移除 keeps files elsewhere; 删除 deletes |
+| Install / Reinstall | 安装 / 重新安装 | |
+| Show / Sort | 显示 / 排序 | |
+| Search | 搜索 | |
+| Copy | 复制 | |
+| Loading… / Saving… / Working… | 加载中… / 保存中… / 处理中… | |
+
+## Mode names
+
+Classic 经典 · Deathmatch 死亡竞赛 · Free for all 个人混战 · Jailbreak 越狱 · Surf 冲浪 ·
+Racing 竞速 · Fun 娱乐 · Last Stand 坚守到底 · Battle Royale 大逃杀 (Duos 双人, Squads 四人小队) ·
+Match (5v5) 比赛（5v5） · Knife arena 刀战 · Grenade War 手雷大战 · Quake sounds Quake 音效 ·
+kept in English: Scoutz & Knivez, Zombie Plague, Deathrun, Base Builder, Paintball, Hide and Seek,
+Superhero, Warcraft 3, Nemesis, Survivor, Chameleon.
+
+## Bot styles (games:botStyle)
+
+Original 原版 · Newbie lobby 新手房 · Pub server 路人服 · Mixed lobby 混合房间 · LAN party 网吧开黑 ·
+Matchmaking 天梯匹配 · Old-timers 老玩家 · Veterans 老兵 · Locked in 全神贯注 · Gods 神仙 · Hackers 外挂
+
+## Option labels quoted in notes (keep identical wherever they appear)
+
+bot_quota_mode: Fixed 固定 · Fill server 填满服务器 · Per human 每个真人 ·
+bot_chatter: Minimal 精简 · Radio 无线电 · None 无 · Remove 移除 ·
+gm_moderotate: Players vote 玩家投票 · Next on the list 列表下一个 · Random from the list 列表随机 ·
+gm_mood: Toxic 暴躁 · Friendly 友好 · personality Plain 平淡 (Mild 温和, Normal 正常, Strong 强烈,
+Exaggerated 夸张) · "Bots can be rude" 机器人可以粗鲁 · "Spawn protection" 出生保护 ·
+gm_botchat_obey: Their own way 各随己意 · Mostly 大多会 · Always 总是 ·
+gm_hack_level: Closet 暗挂 · Mixed 混合 · Rage 暴力 · Random (spawns) 随机 ·
+"Welcome screen" 欢迎界面 · "Bots answer you" 机器人回应你
+
+## Page and game labels
+
+Health tab 运行状况 · Overview 概览 · Shared control 共享控制 · Who can join 谁能加入 ·
+Backups & defaults 备份和默认 · My library 我的库 · Find servers 查找服务器 (the game's Find
+Servers window too) · LAN tab 局域网 · New Game menu 新游戏 · Menu paths: “设置 > 帮助” style.
