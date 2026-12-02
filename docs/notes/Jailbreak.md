@@ -235,9 +235,52 @@ has a cvar to turn it off (jailbreak.cfg lists them).
 - Tests: `gm_jb_test_game <order>` (6 race .. 11 hide), `gm_jb_test_lr <duel+1>`,
   `gm_jb_test_special 1|2`, `jb_lastone`, `jb_killwarden` (server commands).
 
-ROUND3_NUMBERS
+### Round 3 numbers (testbench_ubuntu, ~/sim/JB port 27240, 12 bots, first freeday off)
+Before = main's gm_jail (round 2), 1 run x 1500 s a map (26 days); after = jailbreak3, 2 runs x 1200 s a
+map (41 days; the second and third passes - the first pass was the build being tuned; jail_rehab's
+third run predates the vent fix). Both on the same brain (cs-j2c.so = ls24's Jailbreak work).
+Analyzers: ~/sim/jb3an.py, ~/sim/jb3table.py on the bench (results in ~/sim/jb3res).
+
+| Map | Days | Days ending in a last request | Games a day | Obey | Freekills | KOS kills: disobey / game / vent+area / hit+gun | Guards near the warden | Round (s) | Won guards / prisoners |
+|---|---|---|---|---|---|---|---|---|---|
+| jb_oasis | 5 -> 6 | 0% -> 67% | 1.4 -> 6.7 | 91% -> 99% | 0 -> 0 | 11/6/0/2 -> 0/44/8/1 | 5% -> 15% | 280 -> 314 | 3/2 -> 6/0 |
+| jail_rehab | 4 -> 7 | 0% -> 57% | 2.8 -> 5.7 | 93% -> 99% | 0 -> 0 | 8/8/0/3 -> 0/40/0/7 | 4% -> 20% | 360 -> 273 | 4/0 -> 6/1 |
+| jail_healbrake | 5 -> 7 | 20% -> 29% | 2.2 -> 5.9 | 87% -> 99% | 0 -> 0 | 4/5/0/4 -> 2/37/1/4 | 15% -> 25% | 270 -> 250 | 3/2 -> 4/3 |
+| jail_xgames | 4 -> 7 | 0% -> 86% | 3.0 -> 5.9 | 95% -> 100% | 0 -> 0 | 4/8/0/1 -> 1/43/1/5 | 6% -> 19% | 360 -> 268 | 4/0 -> 5/2 |
+| jb_snow | 4 -> 8 | 25% -> 62% | 3.5 -> 5.2 | 95% -> 100% | 0 -> 0 | 6/10/0/4 -> 0/46/4/7 | 10% -> 21% | 345 -> 221 | 4/0 -> 6/2 |
+| jb_temple | 4 -> 6 | 0% -> 100% | 2.8 -> 6.3 | 90% -> 100% | 0 -> 0 | 14/7/0/2 -> 0/39/6/6 | 8% -> 22% | 302 -> 309 | 3/1 -> 3/3 |
+| total | 26 -> 41 | 8% -> 66% | 2.5 -> 5.9 | 92% -> 99% | 0 -> 0 | 47/44/0/16 -> 3/249/20/30 | 7% -> 20% | 316 -> 269 | 21/5 -> 30/11 |
+
+(Obey: prisoners still in at each stay/follow/go-to/race's end; after, game losers aren't counted as
+disobeying - raw 94%. Before, the race's loser counted. "Near the warden": within 400, every 10 s,
+guards not hunting.)
+
+- Games, after: react 53, Simon 45, red light 44, race 40, hide and seek 31, boxing 29; out of them:
+  Simon 63, hide and seek 56, react 51, red light 43, race 38 (boxing's are its deaths). Before: race 47,
+  boxing 19 (the only two).
+- Last requests, after: knife 8, deagle 7, shot for shot 7, dodgeball 6, gun toss 5, shotgun 4,
+  scout 4, no-scope 3, roulette 3 (the race duel only in the tuning pass, 2 of 21) - won 23 prisoner /
+  23 guard. Before: 4 in 26 days.
+- KOS from warnings: 44 disobedience warnings and 43 restricted-area warnings gave 3 disobedience and
+  3 area KOS kills. Vents: 17 KOS kills (gun and vent plans, and before the fix bots doing as told).
+- Guards: 98% of samples escorting (the rest at a post: 2-3 guards on these maps, so mostly none),
+  56% within 700 of the prisoners; near the warden (400) 7% -> 20% - the warden stands at the finish or
+  in front of the prisoners, the escort on their side 300-600 off. Bot shots that hit a non-KOS
+  prisoner and were stopped: 60 -> 150 (more KOS shot in a crowd); freekills stay 0.
+- Auto-freedays: 6 (the warden died and nobody took over); none for want of orders (bot wardens give
+  them). Special days: 3 hide and seek, 1 warday in 41 days (at most 2 a map).
+- Rounds the prisoners won 5 -> 11 of 26 -> 41 (guards killed 23 -> 38): rebels with only 2-3 guards.
+- Function checks (forced): every duel kind (jb_lastone + gm_jb_test_lr); Simon, red light, hide and
+  seek, warday, hide and seek day (gm_jb_test_game / _special); the takeover (jb_killwarden: a guard bot
+  took over after 6.5 s).
 
 ## Weak / open
+- Round 3: hide and seek's "found" is the plugin's look (a guard's view cone, 800 units, a clear
+  line), not the brain's sight; bots aim grenades poorly in dodgeball (50 HP, a timeout goes to the one
+  hurt less); the race duel is rarely picked; Simon with 2-4 bots rarely puts one out (the warden
+  leans to react and race then); people-only paths (the order deadline's freeday, the menus' games and
+  special days, a person's Simon presses) were checked in code, not played; warday balance seen once
+  in the measured runs; area detection is a heuristic (jb_oasis: 4 armories and a control room).
 - Vents and secret ways are rare in normal play (see Round 2); most maps have no fake wall the nav
   walks through (jail_xgames, jail_healbrake, jail_rehab, jb_snow: none found), jb_temple's are far
   from the cells (a hide plan there is usually marked "moved off" on the way), and a vent only matters to the prisoner whose cell has one. A vent high in a wall
