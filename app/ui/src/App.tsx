@@ -917,7 +917,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
   if (!data) {
     return (
       <header className="strip" data-tauri-drag-region>
-        <div className="strip-meta idle" data-tauri-drag-region>
+        <div className="strip-meta idle" data-tauri-drag-region title={(lost ? reason : server || app?.game ? "" : reason) || undefined}>
           {/* the bar under this names the game or server, and the badge on the right says Not
               running / Not hosting: only what neither says goes here */}
           {lost ? reason : server || app?.game ? "" : reason}
@@ -940,16 +940,23 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
   const ctScore = (byRounds ? st.rounds_ct : score("CT")) ?? 0;
   // the map and the players open that page, for your game or the open server
   const openPage = (p: "maps" | "players") => (useNav.getState().server ? useNav.getState().openServerTab(p as Section) : useNav.getState().go(p));
+  // the line below the map trims on a narrow window: its whole text on hover
+  const playersText = t("strip.players", { n: st.humans + st.bots, max: st.maxplayers, count: st.maxplayers });
+  const metaTitle = [
+    `${mode} · ${playersText}${st.bots > 0 ? ` ${t("strip.bots", { count: st.bots })}` : ""}`,
+    st.timelimit > 0 && st.timeleft >= 0 ? t("strip.left", { time: clock(st.timeleft) }) : "",
+    st.nextmap ? t("strip.next", { map: st.nextmap }) : "",
+  ].filter(Boolean).join(" · ");
   return (
     <header className="strip" data-tauri-drag-region>
       <div className="strip-map">
         <StripThumb key={st.map} map={st.map} />
         <div>
           <button type="button" className="map-name strip-link" title={t("section.maps")} onClick={() => openPage("maps")}>{st.map}</button>
-          <div className="strip-meta">
+          <div className="strip-meta" title={metaTitle}>
             {mode} ·{" "}
             <button type="button" className="strip-link" title={t("section.players")} onClick={() => openPage("players")}>
-              {t("strip.players", { n: st.humans + st.bots, max: st.maxplayers, count: st.maxplayers })}
+              {playersText}
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}
@@ -974,7 +981,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
           : srv && !srv.shared && (srv.outdated?.length ?? 0) > 0 ? (
             <button type="button" className="strip-pill strip-pill-btn" title={t("strip.healthTab")} onClick={() => useNav.getState().openServerTab("health" as Section)}>{t("strip.updateWaiting")}</button>
           ) : null}
-        {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up">{srvUptime(srv.uptime)}</span>}
+        {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up" title={srvUptime(srv.uptime)}>{srvUptime(srv.uptime)}</span>}
         {ON_THIS_COMPUTER && <RadioButton />}
         <Working />
         <span className={`live${reconnecting ? "" : " on"}`}>{reconnecting ? t("strip.reconnecting") : t("strip.live")}</span>
@@ -1010,7 +1017,7 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
     return (
       <div className="where away">
         <Icon name="server" size={16} />
-        <span className="where-text">
+        <span className="where-text" title={`${t("where.server", { name: server.name }).replace(/<\/?b>/g, "")}${server.shared ? ` · ${server.shared.role === "admin" ? t("where.sharedAdmin") : t("where.sharedModerator")}` : ""}`}>
           <Trans t={t} k="where.server" vars={{ name: server.name }} components={{ b: <b /> }} />
           {server.shared && <span className="where-note"> · {server.shared.role === "admin" ? t("where.sharedAdmin") : t("where.sharedModerator")}</span>}
         </span>
@@ -1023,14 +1030,14 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
     return (
       <div className="where">
         <Icon name="server" size={16} />
-        <span className="where-text"><b>{t("servers.all")}</b></span>
+        <span className="where-text" title={t("servers.all")}><b>{t("servers.all")}</b></span>
       </div>
     );
   }
   return (
     <div className="where">
       <Icon name="play" size={16} />
-      <span className="where-text">
+      <span className="where-text" title={game ? `${t("where.yourGame")} · ${game}` : t("where.yourGame")}>
         {t("where.yourGame")}{game && <> · <b>{game}</b></>}
       </span>
     </div>

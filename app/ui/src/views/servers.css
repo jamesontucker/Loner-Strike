@@ -10,25 +10,7 @@
   .server-tabs .chips { gap: 6px; }
 }
 
-/* The Overview's console head: a longer "Follow new lines" (ru, de...) drops the tools under
-   the heading instead of squeezing the label to three lines. English fits on one line, as before. */
-.panel > .row.between:has(> .console-tools) { flex-wrap: wrap; row-gap: 8px; }
-.console-tools { flex-wrap: wrap; row-gap: 6px; }
-.console-tools .follow-toggle { white-space: nowrap; }
-
 /* The line under a server's name ("Linux server · Counter-Strike 1.6 · address · Running"): each
    part stays whole (nowrap, its " ·" after it), and may start a new line after its separator, so
    a narrow window (a phone) wraps it instead of pushing the page wider. */
 .server-top p.muted > span::after { content: "\200b"; white-space: normal; }
-
-/* Website, downloads & Discord > Cloudflare Tunnel: each value's Copy keeps its word whole on a
-   phone; the value beside it wraps instead (it could break inside "Copy" before). */
-.control-route dd code { flex: 1 1 auto; min-width: 0; }
-.control-route dd .btn { flex: none; white-space: nowrap; }
-
-/* Spectators & demos > Demos on a phone: the two buttons share the row equally as before, but a
-   longer "Copy to my game" (ru: "Копировать в мою игру") takes the width it needs rather than
-   wrapping to two lines; with no room for both, the row wraps. */
-@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
-  .hltv-demos li .row .btn { white-space: nowrap; }
-}

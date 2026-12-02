@@ -206,7 +206,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strip-slots { color: var(--bone-faint); }
 /* one line that trims, and the extras give way first on a narrower window */
 .strip-map > div { min-width: 0; }
+.strip-map > div:not(.thumb) { flex: 1; }
 .strip-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the map name never goes under the score: the map column is at least as wide as the name
+   (the line under it adds nothing to that width, it trims), and the uptime gives way instead */
+.strip-map { min-width: min-content; }
+.strip-map .strip-meta { width: 0; min-width: 100%; }
+.strip-actions { min-width: 0; }
+.strip-actions > * { flex-shrink: 0; }
+.strip-actions > .strip-up { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1180px) { .strip-next { display: none; } }
 @media (max-width: 1020px) { .strip-up { display: none; } }
 .strip-next { color: var(--bone-faint); }
@@ -649,6 +657,9 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   .thumb { width: 52px; height: 32px; }
   .map-name { font-size: 20px; }
   .strip-meta { font-size: 13px; }
+  /* (the score stays beside the map on a phone: the line under the map trims, its title has it all) */
+  .strip-map { min-width: 0; }
+  .strip-map .strip-meta { width: auto; min-width: 0; }
   .score { font-size: 19px; }
   .strip-actions { display: none; }
 
@@ -872,7 +883,11 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .console .cl-sys { color: var(--bone-faint); }
 .console .cl-map { display: flex; align-items: center; gap: 10px; margin: 8px -6px 6px; color: var(--signal); font-weight: 700; }
 .console .cl-map::before, .console .cl-map::after { content: ""; flex: 1; height: 1px; background: rgba(196,181,80,.25); }
-.console-tools { display: flex; align-items: center; gap: 14px; }
+.console-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; row-gap: 6px; }
+/* a longer "Follow new lines" (ru, de...) drops the tools under the heading instead of
+   squeezing the label to three lines; English fits on one line */
+.panel > .row.between:has(> .console-tools) { flex-wrap: wrap; row-gap: 8px; }
+.console-tools .follow-toggle { white-space: nowrap; }
 .console-input { position: relative; flex: 1 1 260px; display: flex; flex-direction: column; min-width: 0; }
 .console-form { align-items: flex-start; }
 .console-input > .search { width: 100%; max-width: none; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
@@ -1338,7 +1353,9 @@ a.btn.primary { color: var(--signal-ink); }
 @media (max-width: 900px) { .hltv-grid { grid-template-columns: 1fr; } }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .hltv-demos li { flex-direction: column; align-items: stretch; }
-  .hltv-demos li .row .btn { flex: 1; min-height: 44px; }
+  /* the two buttons share the row; a longer "Copy to my game" (ru) takes the width it needs
+     rather than wrapping to two lines, and with no room for both the row wraps */
+  .hltv-demos li .row .btn { flex: 1; min-height: 44px; white-space: nowrap; }
   .hltv-facts > div { grid-template-columns: 1fr; gap: 2px; }
   .hltv .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
 }
@@ -1964,7 +1981,9 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .control-route dl > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; }
 .control-route dt { color: var(--bone-faint); font-weight: 600; }
 .control-route dd { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; }
-.control-route dd code { overflow-wrap: anywhere; }
+.control-route dd code { overflow-wrap: anywhere; flex: 1 1 auto; min-width: 0; }
+/* each value's Copy keeps its word whole on a phone; the value beside it wraps instead */
+.control-route dd .btn { flex: none; white-space: nowrap; }
 
 /* Get more: a search on its way */
 .gb-search { display: flex; gap: 6px; flex: 1; min-width: 0; }
