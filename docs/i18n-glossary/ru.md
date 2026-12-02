@@ -264,10 +264,41 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | package (community) | пакет | |
 | brush / face / entity / corner (vertex) | браш / грань / энтити / вершина | mapper words |
 | prefab / visgroup / WAD / classname | префаб / visgroup / WAD / classname | |
-| shear / extrude / hollow / carve | скос / вытянуть / полость (hollow) / вырезать | |
+| shear / extrude / hollow / carve | скос / вытянуть / полость (hollow) / вычесть (carve) | «Вырезать» is clipboard Cut |
 | grid / snapping | сетка / привязка к сетке | |
 | include file | include-файл | |
 | compile / compiler / warning | компилировать / компилятор / предупреждение | |
 | waypoint file | файл вейпоинтов | |
 | voice (bot voice commands) | голос / голосовые команды ботам | |
 | checksum | контрольная сумма | |
+
+## Map editor (editor)
+
+| English | Russian | Note |
+|---|---|---|
+| pick / select, what's picked | выделить, выделение / выделенное | «Сначала выдели…» |
+| world brush / brush entity / point entity | браш мира / браш-энтити / точечная энтити | энтити is indeclinable, feminine |
+| edge / corner (vertex) | ребро / вершина | |
+| texture lock / scale lock | фиксация текстур / фиксация масштаба | |
+| leak / leak line / pointfile | утечка / линия утечки / pointfile | |
+| cordon / box / seal | кордон / коробка / оболочка (небо, чёрная) | |
+| playtest | плейтест (button «Плейтест») | «тестить» as a verb |
+| publish | опубликовать / публикация | |
+| compile panel / Budget / Checks | «Компиляция» / «Бюджет» / «Проверки» | panel names |
+| Inspect / Outline / Content | «Свойства» / «Структура» / «Контент» | dock tabs |
+| Content browser / drawer, Mine | браузер контента / ящик контента, «Моё» | |
+| precache | прекеш | |
+| frame (camera) | показать (в виде) | |
+| pane / view | вид | «3D-вид», «вид сверху» |
+| dock / float | закрепить / открепить | |
+| Top / Front / Side | Сверху / Спереди / Сбоку | |
+| tools: Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Выбор, Сдвиг, Поворот, Масштаб, Вершины, Блок, Разрез, Энтити, Текстура, Линейка, Подсказка | tool bar |
+| Tie to entity / Move to world / Merge | Привязать к энтити / Вернуть в мир / Объединить | |
+| Paste special | Спецвставка | |
+| roll / pitch / yaw | крен / тангаж / рыскание | |
+| set off (trigger) | запускать; Sets off / Set off by = Запускает / Запускается от | |
+| key / value (entity) | ключ / значение | |
+| orbit / pan / zoom / fly | орбита / панорама / зум / полёт | |
+| unit(s) | юнит(ы), «юн.» after numbers | |
+| mode kit / component / marker | набор режима / компонент / маркер | |
+| hint (bot map hint) | подсказка (карты) | |
