@@ -283,3 +283,24 @@ one color / full color 单色 / 全彩 · snap 吸附 · read-only 只读 · YOU
 Bot people: kind of people 玩家类型 · trait 特征 · value 值 · fixed / random 固定 / 随机 · weight 权重 · regular 常客 ·
 Never together 互斥特征 · Fresh name 换新名字 · play styles: Rusher Rush 型 · Roamer 游走型 · Lurker 偷人型 · Careful 谨慎型 ·
 Camper 蹲点型 · Knifer 刀狂 · Nade thrower 雷王 · Ex-clan pro 前战队高手 · tilty 易上头 · chill 淡定 · troll 喷子 · spammer 刷屏.
+
+## Map tools, crosshair, plugins, demos (added with navfix/playercfg/plugins/doctor/health/assets/callouts/overview/demos)
+
+Nav fixer: link 连接 (Unlink 断开连接) · both ways / one way 双向 / 单向 · drop 落差 · reach check 可达检查 ·
+Draw area 画区域 · Snap to floor 贴到地面 · Split 拆分 · Start over 重新开始 · attributes Crouch 下蹲 · Jump 跳跃 ·
+Precise 精确 · No jump 禁止跳 · Can't get there / Can't get back 到不了 / 回不去. Callouts: brush 画笔 ·
+Pick / Paint / Erase 选择 / 涂刷 / 擦除 · floor (story) 楼层 · radio voice line 无线电语音 · the usual callouts 常用报点.
+Map doctor: Fix all safe 一键安全修复 · safe fix 安全修复 · download list (.res) 下载列表 · Teach bots this map
+让机器人学习这张地图 · checkerboard 棋盘格 · Needs a look / Worth a look 需要关注 / 值得一看.
+Map simulator: simulation 模拟 · hidden server 隐藏服务器 · bot-minute 机器人分钟 · fights 交火 · fall 摔落 ·
+stuck 卡住 · Deaths to the map 被地图杀死 · Map used 地图利用率 · choke point 咽喉要道 · median 中位数.
+Radar maker: overview 俯视图 (not “雷达”, except “俯视图（雷达）”) · roof 屋顶 · buy zone 购买区 ·
+hostage rescue 人质救援点 · VIP escape VIP 逃脱点 · Put (it) back 还原 · styles Game / Clean / Simple 游戏 / 清晰 / 简单.
+Textures & models: decal 贴花 · skin 皮肤 · look (a skin) 外观 · part (body group) 部件 · bones 骨骼 · props 道具 ·
+see-through where it's blue 蓝色部分透明 · Inside maps 地图内置.
+Crosshair & config: crosshair 准星 · opens up (dynamic) 扩散 · builder 生成器 · Take out 移除 · Put back 还原 ·
+sensitivity / zoomed sensitivity 灵敏度 / 开镜灵敏度 · raw mouse input 原始鼠标输入 · fast weapon switch 快速切枪 ·
+AWP quick switch AWP 快切 · walk quietly 静步 · quick menu (F4) 快捷菜单 · net graph, rate, cvars kept.
+Plugin Studio: My plugins 我的插件 · Try it in my game 在游戏里试试 · compile 编译 · compiler output 编译输出 ·
+game log 游戏日志 · include file include 文件 · native / forward / stock kept · deprecated 已弃用 · debug mode 调试模式.
+Demos: Watch 观看 · Cut short 未录完 · Recorded in game 游戏中录制.
