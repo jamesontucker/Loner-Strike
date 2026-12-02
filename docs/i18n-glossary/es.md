@@ -588,3 +588,17 @@ choice is named in straight double quotes exactly as translated: "Para cada juga
   Casting nodes keep "Casting:" in help; As Player/Creature "Como jugador/criatura".
 - **Part-3 titles fixed by part 2's help**: Play Sound at Location "Reproducir sonido en un
   lugar" (part 2's Play Sound At is "Reproducir sonido en posición").
+- **Part 3 (vec~break … asset~decal)**: Break X (Blueprint) "Separar X" (Separar vector /
+  struct / transform / color), Make X "Crear X" · array nodes: Item "Elemento", Items
+  "Elementos", Clear "Vaciar", Length "Largo", Contains "¿Contiene?" · map (collection)
+  nodes "Map: <verbo>" (Map: agregar, Map: ¿contiene?, Map: claves), map Key/Keys "Clave/
+  Claves" · cooldown "cooldown" · trigger volume "volumen trigger", Begin/End Overlap
+  "Inicio/Fin de superposición" · NPC X "NPC: ir a / seguir ruta / detenerse", Hostage X
+  "Rehén: seguir / detenerse", Bots Avoid Area "Bots: evitar zona" · view model "modelo en
+  primera persona" · scoreboard "la tabla" (Etiqueta en la tabla) · Pitch: sound "Tono",
+  angle "Pitch" (yaw, roll kept) · Hue "Matiz" · attachment (model point) "attachment" ·
+  Activator / Caller "Activador / Emisor" · Fire Rate "Cadencia de disparo", Recoil
+  "Retroceso" · On Tick "Cada tick" · debug draw "Dibujar ... de debug" · radio lines and
+  announcer ("Locutor:") translated as the Spanish game shows them; Half-Life soundtrack
+  track names translated descriptively, number kept · Clear (weather, line of sight)
+  "Despejado".

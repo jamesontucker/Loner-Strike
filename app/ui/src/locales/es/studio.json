@@ -158,8 +158,8 @@
         "heading": "¿Borrar la variable “{{name}}”?",
         "replaceWhich": "Reemplazar por qué variable",
         "noOther": "Ninguna otra variable encaja (el mismo tipo y alcance).",
-        "switch": "Sus nodos Get, Set y Add pasan a la que elijas, con cables y todo.",
-        "goToo": "Sus nodos Get, Set y Add también se van. El flujo se une alrededor de ellos; las entradas que alimentaban muestran un problema a arreglar."
+        "switch": "Sus nodos Get, Set y \"Sumar a variable\" pasan a la que elijas, con cables y todo.",
+        "goToo": "Sus nodos Get, Set y \"Sumar a variable\" también se van. El flujo se une alrededor de ellos; las entradas que alimentaban muestran un problema a arreglar."
       },
       "fn": {
         "title": "Borrar la Función",
@@ -174,8 +174,8 @@
         "heading": "¿Borrar el Evento personalizado “{{name}}”?",
         "replaceWhich": "Reemplazar por qué Evento personalizado",
         "noOther": "Ningún otro Evento personalizado encaja (el mismo tipo y alcance, los mismos pines).",
-        "switch": "Sus nodos Call, timers y nodos Custom Event pasan al que elijas, con cables y todo.",
-        "goToo": "Sus nodos Call, timers y nodos Custom Event también se van. El flujo se une alrededor de ellos; las entradas que alimentaban muestran un problema a arreglar."
+        "switch": "Sus nodos \"Llamar\", sus timers y sus nodos \"Evento personalizado\" pasan al que elijas, con cables y todo.",
+        "goToo": "Sus nodos \"Llamar\", sus timers y sus nodos \"Evento personalizado\" también se van. El flujo se une alrededor de ellos; las entradas que alimentaban muestran un problema a arreglar."
       }
     },
     "whatHappens": "Qué pasa con ellos",
@@ -272,7 +272,7 @@
     "removeTheKey": "Quitar la clave {{name}}",
     "removeTheMapMarkerNodes": "¿Quitar el marcador de mapa “{{label}}”? Los nodos que lo usan muestran un problema hasta que los cambies.",
     "mapsUseThemselvesPickAnother": "Los mapas usan “{{name}}” ellos mismos: elige otro nombre.",
-    "addACustomEventNode": "Agrega un nodo Custom Event para él en cualquier grafo de eventos (lo que se ejecuta), y Call {{name}} o Set Timer by {{name}} donde deba ejecutarse. Los encuentras en la búsqueda de nodos.",
+    "addACustomEventNode": "Agrega un nodo \"Evento personalizado\" para él en cualquier grafo de eventos (lo que se ejecuta), y \"Llamar {{name}}\" o \"Fijar timer por {{name}}\" donde deba ejecutarse. Los encuentras en la búsqueda de nodos.",
     "startsWithEveryFieldEmpty": "Empieza con todos los campos vacíos",
     "startsAsNothing": "Empieza como nada",
     "newDataTable": "Nueva tabla de datos…",
@@ -284,7 +284,7 @@
     "noMacrosYetTheNext": "Todavía no hay Macros: el + junto a Macros, en el panel Mi modo a la izquierda",
     "noStructsYetNewStruct": "Todavía no hay structs: Nuevo struct…, o el + junto a Structs a la izquierda",
     "noEnumsYetNewEnum": "Todavía no hay enums: Nuevo enum…, o el + junto a Enums a la izquierda",
-    "addAFunctionNodeFirst": "Primero agrega un nodo Function",
+    "addAFunctionNodeFirst": "Primero agrega un nodo \"Función\"",
     "addATimerFirst": "Primero agrega un timer",
     "aModeHasAtMost": "Un modo tiene como máximo 32 opciones.",
     "anEnumNeedsAtLeast": "Un enum necesita al menos un valor.",
@@ -339,12 +339,12 @@
     "usedByGetSet_many": "La usan {{count}} nodos. Arrástrala desde la izquierda al lienzo para Get o Set.",
     "usedByGetSet_other": "La usan {{count}} nodos. Arrástrala desde la izquierda al lienzo para Get o Set.",
     "libraryNewer": "Tu biblioteca tiene un “{{name}}” más nuevo (versión {{version}}; esta copia es la versión {{current}}).",
-    "markerHelp_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usa {{count}} nodo; arrástralo al lienzo para Find Marker.",
+    "markerHelp_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usa {{count}} nodo; arrástralo al lienzo para \"Buscar marcador\".",
     "markerHelp_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
-    "markerHelp_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
-    "markerHelpPath_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usa {{count}} nodo; arrástralo al lienzo para Find Marker.",
+    "markerHelp_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
+    "markerHelpPath_one": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usa {{count}} nodo; arrástralo al lienzo para \"Buscar marcador\".",
     "markerHelpPath_many": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
-    "markerHelpPath_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para Find Marker.",
+    "markerHelpPath_other": "En el mapa: un <code>ls_marker</code> con <code>kind</code> “{{id}}”, uno por punto con order 1, 2, 3…. Lo usan {{count}} nodos; arrástralo al lienzo para \"Buscar marcador\".",
     "seconds": "{{seconds}} s",
     "looping": "en bucle",
     "autoplays": "se reproduce al inicio de cada ronda",
@@ -381,7 +381,7 @@
     "everySettingIsAlready": "Todas las opciones ya están en la lista.",
     "arraysMapsAndStructs": "Los arrays, maps y structs se guardan para todo el modo",
     "noLonger": " (ya no está)",
-    "pureNoFlowPins": "Pura: sin pines de flujo donde se llama; se calcula donde se usan sus salidas (sin Delays)",
+    "pureNoFlowPins": "Pura: sin pines de flujo donde se llama; se calcula donde se usan sus salidas (sin \"Esperar\")",
     "calledFromPlaces_one": "Se llama desde {{count}} lugar.",
     "calledFromPlaces_many": "Se llama desde {{count}} lugares.",
     "calledFromPlaces_other": "Se llama desde {{count}} lugares.",
@@ -389,7 +389,7 @@
     "usedByNodes_many": "Lo usan {{count}} nodos.",
     "usedByNodes_other": "Lo usan {{count}} nodos.",
     "startsAt00": "Empieza en 0 0 0",
-    "drag": "Arrástralo desde la izquierda al lienzo para Make; Break, Set Field y sus arrays están en la búsqueda de nodos.",
+    "drag": "Arrástralo desde la izquierda al lienzo para Make; Break, \"Fijar campo\" y sus arrays están en la búsqueda de nodos.",
     "makeANewOne": {
       "struct": "Crear uno nuevo y usarlo aquí (también: el + junto a Structs en el panel Mi modo a la izquierda)",
       "enum": "Crear uno nuevo y usarlo aquí (también: el + junto a Enums en el panel Mi modo a la izquierda)",
@@ -554,7 +554,7 @@
     "clickOrDrag": "{{description}} (haz clic o arrástralo)",
     "addAnEventGraph": "Agregar un grafo de eventos (para organizar: Rondas, Tienda, Bots...)",
     "comesWithTheApp": "{{description}} · viene con la app (doble clic o arrástralo)",
-    "findMarker": "Arrastra al lienzo para Find Marker"
+    "findMarker": "Arrastra al lienzo para \"Buscar marcador\""
   },
   "nodeHelp": {
     "nodeHelp": "Ayuda de nodos",
@@ -607,7 +607,7 @@
     "collapseToFunction": "Contraer en Función",
     "collapseToMacro": "Contraer en Macro",
     "playsItsTracksValuesEvery": "Reproduce {{name}}: los valores de sus pistas en cada tick, sus eventos en su momento.",
-    "runsAfterSomeSecondsAgain": "Ejecuta {{name}} después de unos segundos (una y otra vez si está en Looping).",
+    "runsAfterSomeSecondsAgain": "Ejecuta {{name}} después de unos segundos (una y otra vez si \"En bucle\" está activado).",
     "aFromItsFields": "Un {{name}} a partir de sus campos.",
     "nodesForThisWire": "Nodos para este cable {{type}}…",
     "takeOutOfFavorites": "Sacar {{title}} de Favoritos",
@@ -618,18 +618,18 @@
     "wire": " este cable",
     "callFunction": "Llamar a la Función de este modo.",
     "callFunctionPure": "Llamar a la Función de este modo (pura).",
-    "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "customEvent": "Evento personalizado: {{name}}",
+    "callEvent": "Llamar {{name}}",
     "runsNow": "Ejecuta {{name}} ahora.",
     "enumValue": "El valor {{value}} de {{name}}.",
     "recentlyUsed": "Usados hace poco",
     "theSelectedNodesBecome": "Los nodos seleccionados se vuelven una Función propia, llamada desde aquí.",
     "runsWhenIsCalled": "Se ejecuta cuando se llama a {{name}} (o el mapa lo dispara).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "Fijar timer por {{name}}",
+    "switch": "Switch por {{name}}",
     "goesToTheOutput": "Va a la salida de {{name}}.",
     "runsNowWithThese": "Ejecuta {{name}} ahora con estos valores.",
-    "selectedNodesBecome": "Los nodos seleccionados se vuelven una Macro (varios flujos de entrada y salida, se permiten Delays).",
+    "selectedNodesBecome": "Los nodos seleccionados se vuelven una Macro (varios flujos de entrada y salida, se permite \"Esperar\").",
     "outOfFavorites": "Sacar de Favoritos",
     "titleToFavorites": "Agregar {{title}} a Favoritos",
     "category": {
@@ -942,7 +942,7 @@
     "import": "Importar",
     "column": "+ Columna",
     "row2": "+ Fila",
-    "rowsCountFrom0Get": "Las filas se cuentan desde 0 (el Row de Get Cell). Get Row encuentra una fila por su clave.",
+    "rowsCountFrom0Get": "Las filas se cuentan desde 0 (la Fila de \"Obtener celda\"). \"Obtener fila\" encuentra una fila por su clave.",
     "deleteTable": "Borrar tabla",
     "done": "Listo",
     "copiedAsCsv": "Copiado como CSV.",
@@ -1038,8 +1038,8 @@
     "playtest": "Probar",
     "saveAndInstall": "Guardar e Instalar",
     "help": "Ayuda",
-    "eachBoxIsANode": "Cada caja es un nodo y los cables llevan el flujo (blanco) y los valores (de color según el tipo) entre ellos. Los pines cuadrados llevan archivos, una letra en un pin dice qué clase de cosa es (C una criatura), y un cable Entity soltado sobre un pin Creature ofrece el cast (As Creature). Arrastra para mover, usa la rueda para zoom, arrastra un espacio vacío para desplazarte. Las cajas de colores son notas que explican cada parte.",
-    "rightClickEmptySpacePress": "Haz clic derecho en un espacio vacío, presiona Espacio, o arrastra un cable desde un pin y suéltalo: se abre la lista de nodos, y puedes buscar en ella. Al soltar un cable solo se listan los nodos que encajan. Atajos: mantén B (Branch), S (Sequence), D (Delay) o F (For Each Player) y haz clic en un espacio vacío.",
+    "eachBoxIsANode": "Cada caja es un nodo y los cables llevan el flujo (blanco) y los valores (de color según el tipo) entre ellos. Los pines cuadrados llevan archivos, una letra en un pin dice qué clase de cosa es (C una criatura), y un cable de Entidad soltado sobre un pin de Criatura ofrece el casting (\"Como criatura\"). Arrastra para mover, usa la rueda para zoom, arrastra un espacio vacío para desplazarte. Las cajas de colores son notas que explican cada parte.",
+    "rightClickEmptySpacePress": "Haz clic derecho en un espacio vacío, presiona Espacio, o arrastra un cable desde un pin y suéltalo: se abre la lista de nodos, y puedes buscar en ella. Al soltar un cable solo se listan los nodos que encajan. Atajos: mantén B (\"Bifurcación\"), S (\"Secuencia\"), D (\"Esperar\") o F (\"Para cada jugador\") y haz clic en un espacio vacío.",
     "pickANodeToSee": "Selecciona un nodo para ver y cambiar sus opciones aquí. El nombre del modo, su descripción y sus opciones están aquí cuando no hay nada seleccionado.",
     "saveKeepsTheGraphInstall": "Guardar conserva el grafo. Instalar lo compila y lo agrega a los modos del juego, así aparece en la página Jugar y en el menú del juego.",
     "nodeHelpExplainsEveryNode": "La ayuda de nodos explica cada nodo, con un ejemplo que puedes soltar en el lienzo (o presiona F1 sobre un nodo seleccionado). Este tour también está aquí. ¡Diviértete haciendo modos!",
@@ -1179,7 +1179,7 @@
   "pins": {
     "array": "Array de {{type}}",
     "map": "Map de {{key}} a {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch por {{name}}"
   },
   "curves": {
     "ease": {
