@@ -35,7 +35,8 @@
   --raised: inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
   --sunken: inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
   --stencil: "Counter-Strike", "Big Shoulders Stencil Display", Impact, sans-serif;
-  --text: "Barlow Semi Condensed", "Bahnschrift SemiCondensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  /* (Roboto Condensed only has Cyrillic and Greek here: Barlow has neither) */
+  --text: "Barlow Semi Condensed", "Roboto Condensed", "Bahnschrift SemiCondensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
   --side-w: 224px;
   --strip-h: 64px;
   /* the page's side margin: the top bar, the quick bar and the page line up on it */
@@ -44,7 +45,7 @@
 /* the Counter-Strike font has English letters only: a translation's headings would mix it
    with a fallback letter by letter (docs/TRANSLATING.md, Scripts other than Latin). Names
    (the logo, maps, addresses) keep it. */
-html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Big Shoulders Stencil Display", Impact, sans-serif; }
+html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Play", "Big Shoulders Stencil Display", Impact, sans-serif; font-weight: 700; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
