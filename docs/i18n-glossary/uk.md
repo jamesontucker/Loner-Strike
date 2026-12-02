@@ -480,6 +480,33 @@ namespace's own strings). Keep them short, sentence case, no final period.
 | Loner-Strike bot brain | «мозок ботів» Loner-Strike | |
 | CS player models, radio lines, weapon names | unchanged (SEAL Team 6, Go go go, AK-47) | "Radio:" = «Радіо:»; M3 shotgun «Дробовик M3» |
 
+Part 2 (nodes 222-442) settled:
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| world limits: All Talk, Time / Win / Frag Limit | Голос для всіх, Ліміт часу / перемог / фрагів | setters «Задати …» |
+| player getters: Armor Of, Ammo Of, Gravity Of, Speed Of, Model Of, Squad Of, Weapon Held | Броня гравця, Набої гравця, Гравітація гравця, Швидкість гравця, Модель гравця, Загін гравця, Зброя в руках | |
+| questions: Is Admin, Is VIP, Is Spectator, Is Supporter, Has Weapon, Is Downed, Is In Zone, Is Player, Is Creature, Is NPC, Is Component | Адмін?, VIP?, Глядач?, Підтримувач?, Має зброю?, Лежить?, У зоні?, Гравець?, Істота?, NPC?, Компонент? | |
+| Player By Name / Index / Steam ID | Гравець за ім'ям / індексом / Steam ID | |
+| casting: As Player / As Creature; Kind Of; Component Kind Of | каст: Як гравець / Як істота; Вид ентіті; Вид компонента | enum names (Entity Kind, Component Kind) and their values stay English |
+| flow: Sequence, Do Once, Do N, Gate, Flip Flop, For Loop (with Break), While Loop, For Each, Switch on Number / Text / Enum, Is Valid?, Retriggerable Delay | Послідовність, Один раз, N разів, Шлюз, Перемикач, Цикл For (із перериванням), Цикл While, Для кожного, Switch за числом / текстом / переліком, Існує?, Затримка з перезапуском | |
+| flow pins: Completed, Loop Body, First / Last, Exit, Counter, Enter, Toggle, Is A, Selection, Cases, Default, Then 0 | Завершено, Тіло циклу, Перше / Останнє, Вихід, Лічильник, Вхід, Перемкнути, Це A, Вибір, Варіанти, За замовчуванням, Далі 0 | out-pin help "Runs on X." = «Виконується через «X».» |
+| Function Entry / Return Node / Call / Call Pure; Macro Entry / Exit | Вхід функції / Вузол повернення / Викликати / Викликати чисту; Вхід / Вихід макросу | |
+| Custom Event / Call Custom Event / Set Timer by Function / by Event | Власна подія / Викликати власну подію / Таймер на функцію / Таймер на подію | Fire Custom Event «Запустити власну подію», On Custom Event «Власна подія надійшла» |
+| Timeline node pins: Play, Play from Start, Stop, Reverse (from End), Set New Time, Update, Finished, Forward | Відтворити, Відтворити з початку, Зупинити, Назад (з кінця), Задати новий час, Update, Скінчився, Уперед | |
+| Bots: Phase / Don't Buy / Friends / Tag / Prefer Layer / Fight Creatures / Goal / Clear Goals / Offer / Clear Offer | Боти: фаза / не купувати / друзі / тег / бажаний рівень / битися з істотами / ціль / скинути цілі / пропозиція / скинути пропозицію | |
+| Bot Go To / Hold / Follow / Free; Bot Nature / Trait | Бот: іти до / тримати позицію / слідувати / вільно; Вдача бота / Риса бота | Personality influence «Вплив характеру»; Skill, Aggression, Teamwork, Greed «Вміння, Агресія, Командність, Жадібність» |
+| Creature Go To / Attack / Hold / Flee To / Resume AI | Істота: іти до / атакувати / тримати місце / тікати до / власний AI | |
+| downed (components: Last Stand, BR) / revive | лежить, лежачий / реанімувати | Make Downed «Лежати після смерті», Player Revived «Гравця реанімовано», Downed Player Out «Лежачий вибув»; knocked down (part 1) stays «упав» |
+| prop / Spawn Prop | проп / Заспавнити проп | |
+| Objective Marker / Remove Marker; map marker | Маркер цілі / Вилучити маркер; маркер | Find Marker «Знайти маркер», For Each Marker «Для кожного маркера» |
+| camera: Set Camera, View From, Return View, Drunk View; third / first person | Задати камеру, Вид звідки, Повернути вид, П'яний вид; третя / перша особа | |
+| fun: Set On Fire, Put Out Fire, Bury, Unbury, Swap Places, Effect Burst, Screen Fade / Shake, God Mode, No Clip, Slap | Підпалити, Загасити вогонь, Закопати, Відкопати, Обміняти місцями, Спалах ефекту, Заливка / Трясіння екрана, Режим бога, Noclip, Ляпас | |
+| round clock: Set Round Clock, Add Round Time, Pause Round Clock, Round Time Left, Round Time Up | Задати годинник раунду, Додати час раунду, Пауза годинника раунду, Залишок часу раунду, Час раунду вийшов | |
+| data table nodes: Get Row, Get Cell, For Each Row, Find Rows, Row Count, Row Keys | Отримати рядок, Отримати клітинку, Для кожного рядка, Знайти рядки, Кількість рядків, Ключі рядків | column = стовпець |
+| text/math: Append, Format Text, Contains Text, Text Length, Text To Number, To Text, Math Function, Clamp, Lerp, In Range, Equal, Select, Make Vector | Дописати, Форматувати текст, Містить текст?, Довжина тексту, Текст у число, У текст, Математична функція, Обмежити, Lerp, У діапазоні?, Дорівнює, Вибрати, Створити вектор | |
+| Part 3 titles named in part 2 help | Play Sound at Location «Відтворити звук у позиції» | |
+
 ### Community, Creature Studio, spray maker, bot people (`community`, `creatures`, `spray`, `people`)
 
 | English | Ukrainian | Notes |
