@@ -275,3 +275,39 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | Find servers / favorites / latency | Buscar servidores / favoritos / latencia | |
 | Cloudflare UI names | kept in English | Zero Trust, Networks, Tunnels, public hostname, DNS only |
 | provider UI names | kept in English | security list, instance, droplet, shape |
+
+## Backend messages and map editor (server namespace)
+
+| English | es | Notes |
+|---|---|---|
+| Couldn't X ({{reason}}). | No se pudo X ({{reason}}). | "No se pudieron" for plural objects; reason stays at the end |
+| Try again | Intenta de nuevo | in sentences; button stays Reintentar |
+| Couldn't reach {{host}} | No se pudo conectar con {{host}} | |
+| hidden server | servidor oculto | bot training / test runs |
+| install record | registro de instalación | |
+| put back (files) | reponer | "Put back 3 mod files" = Se repusieron 3 archivos de mod |
+| locked with a password | protegido con una contraseña | |
+| claim / claim token | reclamo / token de reclamo | |
+| unpack / unpacker | descomprimir / descompresor | |
+| package (community) | paquete | |
+| remix | remix / remixar | |
+| creature / NPC | criatura / NPC | Creature Studio, Plugin Studio kept |
+| graph (Studio) | grafo | Timeline, Tick, Update node names kept |
+| map kit | kit de mapas | |
+| screenshot | captura | |
+| source (.sma / editable) | código fuente | |
+| include (.inc) | include | |
+| brush / face / entity | brush / cara / entidad | brushes; classname, key kept |
+| vertex / corner | vértice | |
+| grid | cuadrícula | |
+| shear / extrude / hollow | inclinar / extruir / vaciar | |
+| prefab, visgroup, WAD | prefab, visgroup, WAD | |
+| texture | textura | |
+| overview (map) | overview | |
+| place name (nav) | nombre de lugar | BombsiteA etc. kept |
+| map knowledge | conocimiento del mapa | |
+| waypoint file | archivo de waypoints | |
+| report (Health) | reporte | |
+| status page | página de estado | |
+| run (a command/program) | ejecutar | servers/programs "corren" |
+| crashed (compiler) | crasheó | |
