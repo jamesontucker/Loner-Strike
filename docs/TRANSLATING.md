@@ -33,7 +33,8 @@ What the work on the system left to convert, and the plumbing notes, are in
 
 2. **In game.** Copy `loner_en.txt` to `loner_<code>.txt` in the same folder, change the
    `[en]` line to `[<code>]` and translate the text after each `=`. UTF-8 without a byte
-   order mark. Players get it when their game's `lang` setting is that code (setinfo lang),
+   order mark, and no comment lines (AMX Mod X rejects them). Keep lines short: chat
+   stops at about 190 bytes (about 85 Cyrillic or 55 Chinese letters), menus at 512 per page. Players get it when their game's `lang` setting is that code (setinfo lang),
    with `amx_client_languages 1` (AMX Mod X's default). When the player picked a language
    in the app (not Automatic), Play starts the game with `+setinfo lang <code>` so the
    in-game text follows the app; Automatic leaves the game's own setting alone.

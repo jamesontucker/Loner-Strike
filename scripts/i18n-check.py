@@ -21,7 +21,7 @@ APP = os.path.join(ROOT, "app", "ui", "src", "locales")
 GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
 PLURAL = re.compile(r"_(zero|one|two|few|many|other)$")
 APP_MARKS = re.compile(r"\{\{\s*[\w.]+\s*\}\}|</?\w+\s*/?>")
-GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXL%]|\^[nt]")
+GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXL%]|\^[0-9nt]")
 
 
 def flat(d, pre=""):
