@@ -182,3 +182,37 @@ nav), `ls_mode ze groundh` (the ground under a player's hull: player clips count
 
 Relearned navs, Round 3: `~/loner-strike-sim/navpack/ze-relearn-20261202/` - 10 maps relearned with the body seeds
 (the two glacial files are the 20261201b ones, unchanged).
+
+## Round 4: rides (e, f), boosts, the jump executor
+
+- ZP 5.0's human class (ze.plugins.ini loads only zp50_class_human_classic): gravity 1.0, no jump bonus - ZE humans
+  jump like anyone.
+- Boosts: `ls_mode ze floodboost` (the body flood allowed onto a crouched teammate, +92, or a standing one, +128).
+  moon_palace: with boosts a body reaches the whole map and the escape (36 units off); without, never out of the
+  spawn hall - moon_palace is a boost map. safe_base4: boosts take a body on to y 4000 (the end region's edge,
+  1727 from its middle; the rest is the "last train"). keep_surviving and HTC_level2: boosts don't help.
+  Feasibility of a boost skill: the learner can mark boost links from the boosted flood (cells reached only by a
+  boost), and two bots work it through the bot API - one goes to the ledge foot and crouches, the next walks on
+  (a jump onto 36 units) and crouch-jumps up; the base follows by the same link with the next one, the last one
+  stays or goes round. Moderate work; it unlocks moon_palace (and helps safe_base4). Not built yet.
+- (e) moving rides: every stop gets its boarding spots (not only the ones it rests at); a bot waiting for a ride
+  gets on as it passes within reach (slow, its floor a jump up or a drop down) and doesn't count it missed while
+  it's still in reach. atix's heli: the brain reads only its roof as a floor (+105) and no nav is within a jump of
+  it anywhere along its path (its cabin isn't a floor a player stands in by the traces), so it still can't be
+  boarded - needs a look at how players get into it.
+- (f) ride escapes: when the escape's floor isn't walked to from the spawn, the ride with a stop near the escape,
+  the end's switch, or a teleport into the escape is the escape (nuke's train and mario's cloud are read as such
+  now; blackmesa's heli was already), got off once it stands still at the far end, and what sets it going (mario's
+  cloud button, nuke's train button) is pressed by the nearest human while it stands elsewhere.
+- The body flood also jumps gaps on the run (2-8 steps, a little up at most): mario_tower is a platformer - with it
+  the body reaches the base and the cloud's button; the relearn seeds there (walked to from the spawn: 1045 ->
+  1471 of 1549 areas; the cloud button's spot within 33 units). The deathrun runner's timed gap jumps now run for
+  Zombie Escape humans on the repaired nav too (course tables sized, bounds-checked, only on the nav they were
+  built for).
+- Sims (12 bots, 15 min, latest build): mario 0/5 (one round ran the clock out with humans alive: they survive
+  longer, but no human got down to the cloud's button in time), blackmesa 0/8 (humans head for the heli, die on
+  the way), nuke 0/4 (they head for the train's stop; "it isn't coming" - the train's button wasn't pressed),
+  glacial 0/6 on this build (earlier builds 2/23).
+- Weakest link now on every map whose way is learned: the humans die on the way (zombies catch them 30-150 s in).
+
+Relearned navs, Round 4: `~/loner-strike-sim/navpack/ze-relearn-20261202b/` (8 maps, with the gap-jump flood).
