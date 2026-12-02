@@ -87,7 +87,8 @@ def game_catalog(path):
 
 def compare(name, en, other, rx, problems):
     en_bases = {base(k) for k in en}
-    done = {base(k) for k in other if other[k] != ""}
+    # (an empty value counts: a piece the language doesn't need)
+    done = {base(k) for k in other if other[k] != "" or en.get(k) == ""} | {base(k) for k in other if other[k] == ""}
     stale = sorted(k for k in other if base(k) not in en_bases)
     groups = {}
     for f in en:

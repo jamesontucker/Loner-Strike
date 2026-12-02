@@ -217,7 +217,8 @@ function lookup(lang: string, ns: string, key: string, vars?: Vars): string {
   const chain = [lang, lang.includes("-") ? lang.split("-")[0] : null, SOURCE].filter((l): l is string => !!l);
   for (const l of chain) {
     const s = template(l, ns, key, vars);
-    if (s !== undefined && s !== "") return s;
+    // (an empty translation is deliberate: a piece a language doesn't need, like "more")
+    if (s !== undefined && (s !== "" || l !== SOURCE)) return s;
   }
   if (import.meta.env?.DEV && !missing.has(`${ns}:${key}`)) {
     missing.add(`${ns}:${key}`);
