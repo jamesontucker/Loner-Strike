@@ -376,3 +376,40 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | play styles | Rusher, Gezgin, Lurker, Temkinli, Kampçı, Bıçakçı, Ninja, Bombacı, Görev oyuncusu | |
 | talk / temper / warmth | Konuşma (Sessiz, Az konuşan, Geveze, Spamcı) / Sinir (Sakin, Tiltçi) / Sıcaklık | |
 | admin wannabe / passing through / often away | admin özentisi / uğrayıp geçen / sık sık AFK | |
+
+## Map tools, config, plugins, demos (added with navfix/playercfg/plugins/doctor/health/assets/callouts/overview/demos)
+
+| English | Turkish | Notes |
+|---|---|---|
+| reach check | erişim kontrolü | "botlar oraya gidemiyor / geri dönemiyor" |
+| link / unlink (nav) | bağlantı, bağla / bağlantıyı kopar | both ways / one way = iki yönlü / tek yön |
+| drop (one-way) | düşüş | |
+| hiding spot | saklanma noktası | |
+| crouch / jump / precise / no jump | Eğil / Zıpla / Hassas / Zıplama yok | nav attributes |
+| bot knowledge | bot bilgisi | = harita bilgisi; "yeniden oluştur" (rebuild) |
+| place (callout area) | bölge | place name = bölge adı; callouts kept as callout'lar |
+| floor (zemin / kat) | zemin (height), kat (building story) | |
+| paint / erase / brush (Callouts) | Boya / Sil / Fırça | |
+| overview (radar) | overview | suffixes overview'u, overview'lar; "Overview (radar)" |
+| roof | çatı | |
+| download list (.res) | indirme listesi (.res) | |
+| safe fix | güvenli düzeltme | Fix all safe = Güvenli olanları düzelt |
+| Teach bots this map | Botlara bu haritayı öğret | |
+| simulation / bot-minute | simülasyon / bot-dakika | |
+| choke point | darboğaz | |
+| kill (stats in simulator) | leş | |
+| crosshair (opens up) | nişangâh (açılır) | |
+| sensitivity / zoomed sensitivity | hassasiyet / zoom hassasiyeti | |
+| net graph, rate, raw mouse input, quick switch | same | cvar names kept |
+| frame rate | FPS | |
+| duck | eğil | |
+| compile / compiler output | derle / derleyici çıktısı | |
+| include file | include dosyası | |
+| native / forward / stock | same | |
+| docs | dokümanlar | |
+| read only | salt okunur | |
+| Try it in my game | Oyunumda dene | |
+| skin / part / bones / props | skin / parça / kemikler / objeler | |
+| wireframe | tel kafes | |
+| decal | decal | |
+| Cut short (demo) | Yarım kalmış | |
