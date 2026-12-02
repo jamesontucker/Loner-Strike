@@ -437,3 +437,34 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | kind of people / trait / regular | тип людей / риса / постійний | |
 | salty / tilty / chill | бісується / тілтовий / спокійний | |
 | rusher, roamer, lurker, camper | рашер, роумер, луркер, кемпер | |
+
+### Map tools, player config, Plugin Studio, demos (`navfix`, `callouts`, `doctor`, `health`, `overview`, `assets`, `playercfg`, `plugins`, `demos`)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| link (nav) / link areas / unlink | зв'язок / з'єднати зони / роз'єднати | tool button: Зв'язок |
+| both ways / one way | в обидва боки / в один бік | |
+| drop (one-way, nav) | спуск | "a drop bots can't climb back up" = спуск, на який боти не залізуть назад |
+| hiding spot | схованка | |
+| reach check | перевірка досяжності | legend: Не дістаються / Не повертаються / Лише падінням |
+| area attributes: crouch / jump / precise / no jump | Присід / Стрибок / Точно / Без стрибків | |
+| Start over (reload file) | Почати заново | |
+| bot knowledge | знання ботів | "Rebuild bot knowledge" = Перебудувати знання ботів |
+| Teach bots this map | Навчити ботів мапі | busy: Навчаємо ботів мапі… |
+| download list (.res) | список завантажень (.res) | |
+| Fix all safe / safe fix | Виправити безпечне / безпечне виправлення | |
+| checkerboard (missing texture) | шахівниця | |
+| run (simulation) / bot-minute | запуск / бот-хвилина | |
+| hurt areas, crushers | зони шкоди, преси | |
+| floor (story) | поверх | |
+| brush / erase (callouts tools) | Пензель / Гумка; tool buttons Виділити / Малювати / Стерти | |
+| radio voice line | озвучка для радіо | |
+| overview styles Game / Clean / Simple | Як у грі / Чистий / Простий | roofs = дахи |
+| decal / props / wireframe | декаль / об'єкти / каркас | model skin = скін; look (skin set) = варіант |
+| crosshair / sensitivity / zoomed sensitivity | приціл / чутливість / чутливість у прицілі | dynamic crosshair "opens up" = розходиться |
+| quick switch / rates | квік-світч / рейти | net graph, cvars stay |
+| raw mouse input / smoothing | сирий ввід миші / згладжування | |
+| My plugins | Мої плагіни | in sentences «Мої плагіни» |
+| Take it out (plugin, config lines) | Прибрати з гри / Прибрати | |
+| native, forward, stock | native, forward, stock | Pawn API words stay English |
+| Cut short (demo) | Обірване | Watch (demo) = Переглянути |
