@@ -239,3 +239,21 @@ Relearned navs, Round 4: `~/loner-strike-sim/navpack/ze-relearn-20261202b/` (8 m
 
 Relearned navs, Round 5: `~/loner-strike-sim/navpack/ze-relearn-20261202c/` (9 maps; keep and HTC_level2 are the
 ones that changed the most).
+
+## Round 6: humans keep moving
+
+- What the deaths showed (a, b): humans were caught standing (moved under 100 units in their last 5 s in about
+  half the cases, ~70 u/s), shooting, often alone, and some running off to "reload-hide" (the Hide state) or
+  stepping aside ("spacing out"). Not stuck on geometry, not waiting at holds or for rides (under 10% had a hold or
+  ride in their last 8 s). The cause: the run goal is refreshed only between fights, so 1.5 s into a fight it
+  lapsed and the human stood and traded.
+- Now (ls-ze2 `f5bad66`, `34dc92e`): a human keeps the run it was on through a fight; it stands and fights only with
+  two or more others within reach (a crowd) when the zombie is in the way, or at a hold with others; otherwise it
+  keeps moving and shoots as it goes - on along its way with the zombie behind or beside it, back toward the others
+  with one in the way or after someone turned near it. It reloads on the move (no hiding) and doesn't step out of
+  the pack.
+- Also seen: humans land few hits (about 1.2 a second of fighting per human on glacial), so knockback rarely shows
+  (zombies over 300 u/s in under 1% of samples); not worked on yet.
+- Sims (12 bots, 15 min, navs 20261202c): glacial_facility_dp 2/3, glacial_facility_1_dp 1/4 (a real escape, no
+  rescue), keep_surviving 0/4 (the vents button pressed 3 times, the end set off once, nobody in the escape room
+  when it went), blackmesa 0/6.
