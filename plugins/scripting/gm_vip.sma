@@ -54,6 +54,7 @@
 */
 
 #include <amxmodx>
+#include <ls_lang>
 #include <amxmisc>
 #include <cstrike>
 #include <fakemeta>
@@ -86,7 +87,8 @@ enum { AB_GEAR, AB_HOOK, AB_JUMP, AB_RESPAWN, AB_NOCLIP, AB_GOD, AB_TP, AB_COUNT
 new const AB_CVAR[AB_COUNT][] = { "gm_vip_gear", "gm_vip_hook", "gm_vip_jump", "gm_vip_respawn", "gm_vip_noclip", "gm_vip_god", "gm_vip_tp" }
 // defaults: gear and hook VIP and up, noclip and save/teleport admins and up, god owner only
 new const AB_DEFAULT[AB_COUNT][] = { "15", "15", "0", "0", "12", "8", "12" }
-new const AB_NAME[AB_COUNT][] = { "Spawn gear", "The grappling hook", "Double jump", "Respawning", "Noclip", "God mode", "Save and teleport" }
+// (names in data/lang: VP_AB_*)
+new const AB_NAME[AB_COUNT][] = { "VP_AB_GEAR", "VP_AB_HOOK", "VP_AB_JUMP", "VP_AB_RESPAWN", "VP_AB_NOCLIP", "VP_AB_GOD", "VP_AB_TP" }
 // the ones that break modes like zombie, hide and seek or deathrun
 new const bool:AB_UNFAIR[AB_COUNT] = { false, false, true, true, true, true, false }
 
@@ -103,6 +105,7 @@ new g_AirJumps[33], bool:g_DoJump[33]
 
 public plugin_init()
 {
+	ls_register_dictionaries()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pArmor  = register_cvar("gm_vip_armor", "1")
 	g_pDefuse = register_cvar("gm_vip_defuse", "1")
@@ -212,12 +215,12 @@ public srv_reload()
 		if (g_Noclip[id] && !can_use(id, AB_NOCLIP))
 		{
 			set_noclip(id, false)
-			client_print_color(id, print_team_default, "%s Noclip was switched off by the host.", TAG)
+			client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_NOCLIP_WAS_SWITCHED_OFF")
 		}
 		if (g_God[id] && !can_use(id, AB_GOD))
 		{
 			set_god(id, false)
-			client_print_color(id, print_team_default, "%s God mode was switched off by the host.", TAG)
+			client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_GOD_MODE_WAS_SWITCHED")
 		}
 	}
 	apply_slots()
@@ -405,7 +408,7 @@ public task_joined(taskid)
 			server_cmd("kick #%d ^"Making room^"", get_user_userid(bot))
 		else if (!(get_pcvar_num(g_pReserve) & role))
 		{
-			server_cmd("kick #%d ^"That slot is kept for supporters.^"", get_user_userid(id))
+			server_cmd("kick #%d ^"%L^"", get_user_userid(id), id, "VP_SLOT_KEPT")
 			return
 		}
 	}
@@ -414,9 +417,9 @@ public task_joined(taskid)
 		new name[32]
 		get_user_name(id, name, charsmax(name))
 		if (role == ROLE_SUPPORTER)
-			client_print_color(0, id, "^4[VIP]^3 %s^1, a Loner-Strike supporter, joined. Thank you!", name)
+			client_print_color(0, id, "^4[%L] %L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_A_LONER_STRIKE_SUPPORTER", name)
 		else
-			client_print_color(0, id, "^4[VIP]^3 %s^1 joined.", name)
+			client_print_color(0, id, "^4[%L] %L", LANG_PLAYER, "VP_VIP", LANG_PLAYER, "VP_JOINED", name)
 	}
 }
 
@@ -522,12 +525,12 @@ bool:check(id, ab)
 {
 	if (!has_ability(id, ab))
 	{
-		client_print_color(id, print_team_default, "%s %s isn't available to you on this server.", TAG, AB_NAME[ab])
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_ISN_T_AVAILABLE_TO", fmt("%L", id, AB_NAME[ab]))
 		return false
 	}
 	if (!mode_allows(ab))
 	{
-		client_print_color(id, print_team_default, "%s %s is off in this mode, to keep it fair.", TAG, AB_NAME[ab])
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_IS_OFF_IN_THIS", fmt("%L", id, AB_NAME[ab]))
 		return false
 	}
 	return true
@@ -539,14 +542,14 @@ cmd_noclip(id)
 		return
 	if (!is_user_alive(id))
 	{
-		client_print_color(id, print_team_default, "%s You need to be alive to use noclip.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_NEED_TO_BE")
 		return
 	}
 	set_noclip(id, !g_Noclip[id])
 	if (g_Noclip[id])
-		client_print_color(id, print_team_default, "%s Noclip ^3on^1: fly through walls. Say ^3/noclip^1 again to stop.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_NOCLIP_ON_FLY_THROUGH")
 	else
-		client_print_color(id, print_team_default, "%s Noclip ^3off^1.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_NOCLIP_OFF")
 }
 
 cmd_god(id)
@@ -555,14 +558,14 @@ cmd_god(id)
 		return
 	if (!is_user_alive(id))
 	{
-		client_print_color(id, print_team_default, "%s You need to be alive to use god mode.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_NEED_TO_BE_2")
 		return
 	}
 	set_god(id, !g_God[id])
 	if (g_God[id])
-		client_print_color(id, print_team_default, "%s God mode ^3on^1: nothing can hurt you. Say ^3/god^1 again to stop.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_GOD_MODE_ON_NOTHING")
 	else
-		client_print_color(id, print_team_default, "%s God mode ^3off^1.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_GOD_MODE_OFF")
 }
 
 // ---- respawn once a round ---------------------------------------------------------------
@@ -574,22 +577,22 @@ cmd_respawn(id)
 	new CsTeams:team = cs_get_user_team(id)
 	if (team != CS_TEAM_T && team != CS_TEAM_CT)
 	{
-		client_print_color(id, print_team_default, "%s Join a team first.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_JOIN_A_TEAM_FIRST")
 		return
 	}
 	if (is_user_alive(id))
 	{
-		client_print_color(id, print_team_default, "%s You're still alive. Say ^3/respawn^1 after you die.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_RE_STILL_ALIVE")
 		return
 	}
 	if (g_Respawned[id])
 	{
-		client_print_color(id, print_team_default, "%s You've already respawned this round.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_VE_ALREADY_RESPAWNED")
 		return
 	}
 	g_Respawned[id] = true
 	ExecuteHamB(Ham_CS_RoundRespawn, id)
-	client_print_color(id, print_team_default, "%s Back in! You can respawn once a round.", TAG)
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_BACK_IN_YOU_CAN")
 }
 
 // ---- save a spot, teleport back ---------------------------------------------------------
@@ -600,14 +603,14 @@ cmd_save(id)
 		return
 	if (!is_user_alive(id))
 	{
-		client_print_color(id, print_team_default, "%s You need to be alive to save a spot.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_NEED_TO_BE_3")
 		return
 	}
 	pev(id, pev_origin, g_SavePos[id])
 	pev(id, pev_v_angle, g_SaveAng[id])
 	g_SaveDuck[id] = (pev(id, pev_flags) & FL_DUCKING) != 0
 	g_Saved[id] = true
-	client_print_color(id, print_team_default, "%s Spot saved. Say ^3/tp^1 to come back here.", TAG)
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_SPOT_SAVED_SAY_TP")
 }
 
 cmd_tp(id)
@@ -616,12 +619,12 @@ cmd_tp(id)
 		return
 	if (!is_user_alive(id))
 	{
-		client_print_color(id, print_team_default, "%s You need to be alive to teleport.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_YOU_NEED_TO_BE_4")
 		return
 	}
 	if (!g_Saved[id])
 	{
-		client_print_color(id, print_team_default, "%s Say ^3/save^1 first to save a spot.", TAG)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_SAY_SAVE_FIRST_TO")
 		return
 	}
 	if (g_SaveDuck[id])
@@ -636,7 +639,7 @@ cmd_tp(id)
 	set_pev(id, pev_angles, g_SaveAng[id])
 	set_pev(id, pev_v_angle, g_SaveAng[id])
 	set_pev(id, pev_fixangle, 1)
-	client_print_color(id, print_team_default, "%s Teleported to your saved spot.", TAG)
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_TAG", id, "VP_TELEPORTED_TO_YOUR_SAVED")
 }
 
 // ---- scoreboard: the "VIP" mark ---------------------------------------------------
@@ -761,44 +764,44 @@ show_donate(id)
 	get_pcvar_string(g_pDonate, url, charsmax(url))
 	if (!url[0])
 	{
-		client_print_color(id, print_team_default, "^4[VIP]^1 This server doesn't take donations.")
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_THIS_SERVER_DOESN_T")
 		return
 	}
-	client_print_color(id, print_team_default, "^4[VIP]^1 Like the server? You can support it here:")
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_LIKE_THE_SERVER_YOU")
 	client_print_color(id, print_team_default, "^3%s", url)
-	client_print_color(id, print_team_default, "^4[VIP]^1 The host gives supporters VIP by hand. Say ^3/vip^1 to see the perks.")
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_THE_HOST_GIVES_SUPPORTERS")
 	client_print(id, print_console, "Donate: %s", url)
 }
 
 show_vip(id)
 {
-	new list[160]
+	new list[320]
 	if (get_pcvar_num(g_pArmor))
-		add(list, charsmax(list), "armor + helmet, ")
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_ARMOR"))
 	if (get_pcvar_num(g_pDefuse))
-		add(list, charsmax(list), "defuse kit, ")
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_DEFUSE"))
 	if (get_pcvar_num(g_pNades))
-		add(list, charsmax(list), "grenades, ")
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_NADES"))
 	if (get_pcvar_num(g_pMoney) > 0)
-		add(list, charsmax(list), fmt("+$%d a round, ", get_pcvar_num(g_pMoney)))
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_MONEY", get_pcvar_num(g_pMoney)))
 	if (get_pcvar_num(g_pTag))
-		add(list, charsmax(list), "VIP on the scoreboard, ")
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_SCOREBOARD"))
 	if (get_pcvar_num(g_pChat))
-		add(list, charsmax(list), "[VIP] chat tag, ")
+		add(list, charsmax(list), fmt("%L, ", id, "VP_LIST_CHATTAG"))
 	new len = strlen(list)
 	if (len >= 2)
 		list[len - 2] = 0
 	else
-		copy(list, charsmax(list), "nothing right now")
+		formatex(list, charsmax(list), "%L", id, "VP_LIST_NOTHING")
 
-	client_print_color(id, print_team_default, "^4[VIP]^1 VIPs get: %s.", list)
+	client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_VIPS_GET", list)
 	if (g_Perks == PERKS_LIGHT)
-		client_print_color(id, print_team_default, "^4[VIP]^1 This mode only allows armor and the defuse kit.")
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_THIS_MODE_ONLY_ALLOWS")
 	else if (g_Perks == PERKS_NONE)
-		client_print_color(id, print_team_default, "^4[VIP]^1 This mode has no spawn perks, to keep it fair.")
-	new mine[160]
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_THIS_MODE_HAS_NO")
+	new mine[320]
 	if (can_use(id, AB_JUMP))
-		add(mine, charsmax(mine), "double jump, ")
+		add(mine, charsmax(mine), fmt("%L, ", id, "VP_MINE_JUMP"))
 	if (can_use(id, AB_RESPAWN))
 		add(mine, charsmax(mine), "/respawn, ")
 	if (can_use(id, AB_NOCLIP))
@@ -806,24 +809,24 @@ show_vip(id)
 	if (can_use(id, AB_GOD))
 		add(mine, charsmax(mine), "/god, ")
 	if (can_use(id, AB_TP))
-		add(mine, charsmax(mine), "/save and /tp, ")
+		add(mine, charsmax(mine), fmt("%L, ", id, "VP_MINE_TP"))
 	if (has_ability(id, AB_HOOK) && cvar_exists("csb_hook_enabled"))
-		add(mine, charsmax(mine), "the hook (bind a key to +hook), ")
+		add(mine, charsmax(mine), fmt("%L, ", id, "VP_MINE_HOOK"))
 	len = strlen(mine)
 	if (len >= 2)
 	{
 		mine[len - 2] = 0
-		client_print_color(id, print_team_default, "^4[VIP]^1 You can use: %s.", mine)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_YOU_CAN_USE", mine)
 	}
 	if (is_vip(id))
-		client_print_color(id, print_team_default, "^4[VIP]^1 You're a VIP. Thanks for the support!")
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_YOU_RE_A_VIP")
 	else if (role_bit(id) == ROLE_SUPPORTER)
-		client_print_color(id, print_team_default, "^4[VIP]^1 You support Loner-Strike: thank you!")
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_YOU_SUPPORT_LONER_STRIKE")
 	else
 	{
 		new url[8]
 		get_pcvar_string(g_pDonate, url, charsmax(url))
 		if (url[0])
-			client_print_color(id, print_team_default, "^4[VIP]^1 Say ^3/donate^1 to support the server.")
+			client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "VP_VIP", id, "VP_SAY_DONATE_TO_SUPPORT")
 	}
 }
