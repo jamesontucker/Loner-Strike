@@ -28,6 +28,23 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
   spots); "{{n}} sa önce".
 - Length: Turkish runs ~20-30% longer; keep tabs, sidebar items and buttons to the shortest
   common word.
+- **UI names inside sentences** (pages, tabs, buttons, settings, options, pins): in double quotes,
+  the suffix after the closing quote ("Ayarlar"da, "Kur"a bas, "Hepsi"ni seç) or on a helper noun
+  ("Onar" düğmesine tıkla, "Demo kaydet" ayarını aç, "Kimler girebilir" sekmesinde, "Yok"
+  seçeneği). Never a bare name with an apostrophe (Ayarlar'da, Kur'a, Şimdi güncelle'ye): a
+  common Turkish word takes no apostrophe, and a bare imperative reads as a command to the user.
+  Paths: "Ayarlar › Yardım", "Araçlar › Topluluk" bölümünde. Short buttons and links use a helper
+  noun without quotes (Modlar sayfasını aç, Sesler sayfasından açıp kapat, Modum panelini katla).
+  The Community page declines as a common noun: topluluğa ekle, topluluktan kuruldu, toplulukta
+  görünür. Button = "düğme" ("düğmesine bas"), not "buton".
+- **Things, not people**: "another one" = başkası / başka bir X, never "başka biri" (someone else);
+  "X's own" = X'in kendi Y'si (oyunun kendi sesi, türün kendi ayarı), never "kendisi" (itself).
+- **Busy / done**: Working… = İşleniyor… (not Çalışıyor…, which reads "it's running"); Done. =
+  Bitti. (not Tamam., which is "OK"); putting back = geri konuluyor / geri yükleniyor (restore).
+- **Lost track of X**: "X'in izini kaybettik." (İndirmenin izini kaybettik.), never "takip
+  edilemedi".
+- **Game and OS menus** keep the names the user sees: CS 1.6 has no Turkish UI ("New Game",
+  "Find Servers"); Windows/macOS in Turkish ("Ağ ve İnternet", "İzin Ver", "Çöp Sepeti").
 
 ## Gameplay terms
 
@@ -38,7 +55,7 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | map | harita | map names never translated |
 | game mode / mode | oyun modu / mod | |
 | bot / bots | bot / botlar | |
-| bomb | bomba (C4) | "bombayı kurmak" (plant) |
+| bomb | bomba (C4 only) | "bombayı kurmak" (plant); never for a grenade |
 | defuse | bombayı çözmek (defuse) | defuse kit = defuse kiti |
 | bomb site | A / B bölgesi | "A bölgesi", players say "A'ya" |
 | hostage | rehine | rescue = kurtarmak |
@@ -49,12 +66,13 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | kill | öldürme (stats), leş (chat-like) | "kill" in compact labels is fine |
 | death | ölüm | |
 | headshot | HS / kafa | "headshot (HS)" in explanations |
-| spawn / respawn | spawn / yeniden doğma | "doğma noktası" in long explanations |
+| spawn / respawn | spawn / respawn | spawn point = spawn noktası; respawn: noun "respawn", intransitive "respawn olmak" (Respawn ol, respawn oldun, respawn olunca), transitive "respawn etmek" (Ölüleri respawn et, node "Respawn et", busy "Respawn ediliyor…"); respawn delay = respawn gecikmesi. Never "doğur" (give birth) or "yeniden doğ" |
 | buy / buy menu | satın al / satın alma menüsü | |
 | freeze time | donma süresi (freeze time) | |
 | knife | bıçak | knife round = bıçak raundu |
 | AWP, Scout, Deagle, AK, M4 | same | weapon names as the game shows |
-| HE grenade | HE bombası | flash = flaş, smoke = sis |
+| grenade / HE grenade | el bombası / HE bombası | flash = flaş, smoke = sis bombası; grenades = el bombaları; "bomba" alone is the C4 |
+| bullet (hit, impact) / ammo | kurşun / mermi | bullets that hit = kurşun (Kurşun isabet etti, kurşun delikleri); ammo counts = mermi (yedek mermi); tracers = mermi izleri; projectile (Studio) = mermi |
 | primaries | birincil silahlar | |
 | friendly fire | dost ateşi (FF) | |
 | bunnyhop / bhop | bunny hop / bhop | |
@@ -98,7 +116,7 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | dedicated server | dedicated sunucu | |
 | host / hosting | sunucu açmak / host etmek | "a game you host" = senin açtığın oyun |
 | setup / set up | kurulum / kurmak | "Run full setup" = Tam kurulumu çalıştır |
-| install / reinstall | kur / yeniden kur | not "yükle" (that's upload) |
+| install / reinstall | kur / yeniden kur | not "yükle" (that's upload); updates going in = "güncellemeler kuruluyor" |
 | mods | modlar | page name "Modlar" |
 | add-ons | eklentiler | page name "Eklentiler" |
 | plugin | plugin | AMXX plugin; "eklenti" is taken by add-ons |
@@ -114,6 +132,11 @@ takım, kampçı, tarama). Write what they type in chat and on forums, not a dic
 | Tools | Araçlar | page name |
 | editor | editör | |
 | Studio / Game Mode Studio | Studio / Game Mode Studio | name, keep |
+| built in | yerleşik | never "dahili" or "hazır" |
+| docs | dokümanlar | |
+| bot −/+ buttons | Bir bot çıkar / Bir bot ekle | |
+| star it out / don't send (swear filter) | Yıldızla / Gönderme | "Gönderme" blocks the message ("mesajın tamamını engeller"), never "mesajı atar" |
+| revoke (access) | yetkiyi al | "Geri al" is Undo only |
 | Game Mode Menu | Game Mode Menu | name of in-game menu, keep; F3 |
 | nav / nav file | nav / .nav dosyası | |
 | learn (a map) | öğrenmek | Re-learn = Yeniden öğren |
@@ -193,7 +216,8 @@ Random (spawns) = Rastgele.
 ## Bot styles
 
 Orijinal, Çaylak lobisi, Public sunucu, Karışık lobi, Net kafe (LAN party), Matchmaking,
-Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler.
+Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler. One old-timer
+= "Eski toprak" (not "Eski kurt").
 
 ## Servers, sharing and moderation (added with servers/sharing/moderation)
 
@@ -365,8 +389,8 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
   süresi ayarla"), Give X "X ver" (Silah ver, Para ver, Perk ver), Spawn/Create/Make X "X
   oluştur" (Bileşen oluştur, Yaratık oluştur, Mermi oluştur, Sandık oluştur), Remove X "X'i
   kaldır" (Mermiyi kaldır), Find X "X bul", Strip Weapons "Silahları al", Add To Variable
-  "Değişkene ekle", Call Function "Fonksiyon çağır", Teleport "Işınla", Respawn "Yeniden
-  doğur", Kill "Öldür", Freeze "Dondur", End Round "Raundu bitir", Restart Round "Raundu
+  "Değişkene ekle", Call Function "Fonksiyon çağır", Teleport "Işınla", Respawn "Respawn
+  et" (Respawn At Point "Noktada respawn et"), Kill "Öldür", Freeze "Dondur", End Round "Raundu bitir", Restart Round "Raundu
   yeniden başlat", Change Map "Harita değiştir", Run Server/AMX Command "Sunucu/AMX komutu
   çalıştır".
 - **Getters**: noun phrase: Health Of "Oyuncunun canı", Team Of "Oyuncunun takımı", Name Of
@@ -418,6 +442,22 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
   yolda yürüt / NPC'yi durdur" · Start Vote "Oylama başlat", Tie "Berabere" · radio lines and
   soundtrack names stay English (the game's audio), "Announcer" "Spiker" · casts "NPC olarak,
   Mermi olarak, Tetikleme alanı olarak, Hedef işareti olarak, Bileşen olarak".
+- **Validation fixes (2026-12)**: Creature Attack "Yaratığı saldırt" (accusative: the creature
+  attacks; "Yaratığa" would mean attacking it) · cast pins: Success "Entity bu türdeyse çalışır.",
+  Failed "Entity bu türde değilse çalışır." · array nodes name the array like the map nodes:
+  "Array'e ekle, Array'de araya ekle, Array'i temizle / karıştır / sırala / ters çevir, Array'den al,
+  Array uzunluğu, Array'de var mı?, Array'de bul, Array'den dilim al" · Detach "Bağlantıyı çöz" ·
+  Next Zone Stage Now "Sonraki bölge aşamasına geç", Zone Next "Bölgenin sonraki hareketi" · counts
+  are named as counts: "Hayatta kalan" (pin), "Hayattaki yaratık sayısı", "Hayatta kalan taraf
+  sayısı", Alive Cap "Aynı anda yaratık sınırı", choice Alive "Hayatta olanlar" · Direction To
+  "Aradaki yön" · weather Clear "Açık hava" · Cross (vector) "Çapraz çarpım" · damage kind Freeze
+  "Donma" · yes/no result Done "Yapıldı", Hit (Aim Point) "İsabet", Clear (line of sight) "Görüş
+  açık", Open (state) "Açık", Knocked Down's By "Düşüren" (Kaldıran is the reviver) · Which (match
+  by) "Neye göre" · Bounces "Sekme sayısı" · Retry every "Deneme aralığı (sn)" · In/Out Min/Max
+  "Giriş/Çıkış min/max" · Compare's Is "Karşılaştırma", Or "en az biri (Veya)" · Off again (fall
+  damage) "Kapat (normale dön)" · Trigger Volume is always "Tetikleme alanı" (never "tetik hacmi"),
+  Limits names in help match studio.json limits.* exactly · pins named in help are always quoted
+  ("Evet" ya da "Hayır" çıkışına gider, "Döngü gövdesi" çıkışını, "Hedef" pin'ine bağlanan).
 - **studio.json patterns**: "Call {{name}}" "{{name}} çağır" · "Set Timer by {{name}}" "{{name}}
   ile zamanlayıcı kur" · "Switch on {{name}}" "Switch: {{name}}" (no suffix on the placeholder).
 - **Part 2 pins**: Loop Body "Döngü gövdesi" · Completed "Tamamlandı" · First / Last "İlk"
@@ -505,7 +545,7 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 | lettering / words (layer) | yazı stili / yazı | |
 | one color / full color | tek renk / tam renk | |
 | kind of people / trait / value | insan tipi / özellik / değer | fixed = sabit |
-| play styles | Rusher, Gezgin, Lurker, Temkinli, Kampçı, Bıçakçı, Ninja, Bombacı, Görev oyuncusu | |
+| play styles | Rusher, Gezgin, Lurker, Temkinli, Kampçı, Bıçakçı, Ninja, El bombası meraklısı (nade thrower), Görev oyuncusu | |
 | talk / temper / warmth | Konuşma (Sessiz, Az konuşan, Geveze, Spamcı) / Sinir (Sakin, Tiltçi) / Sıcaklık | |
 | admin wannabe / passing through / often away | admin özentisi / uğrayıp geçen / sık sık AFK | |
 
@@ -517,7 +557,7 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 | link / unlink (nav) | bağlantı, bağla / bağlantıyı kopar | both ways / one way = iki yönlü / tek yön |
 | drop (one-way) | düşüş | |
 | hiding spot | saklanma noktası | |
-| crouch / jump / precise / no jump | Eğil / Zıpla / Hassas / Zıplama yok | nav attributes |
+| crouch / jump / precise / no jump | Eğil / Zıpla / Hassas / Zıplama yok | nav attributes; crouch/duck is "eğil" everywhere (eğilmiş, eğilme), never "çömel" (only in the teabag "çömel-kalk") |
 | bot knowledge | bot bilgisi | = harita bilgisi; "yeniden oluştur" (rebuild) |
 | place (callout area) | bölge | place name = bölge adı; callouts kept as callout'lar |
 | floor (zemin / kat) | zemin (height), kat (building story) | |
