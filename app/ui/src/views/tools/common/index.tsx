@@ -8,6 +8,8 @@ import type { MapInfo } from "../../../types";
 import { Info } from "../../../ui";
 import { COLLATOR } from "../../Maps";
 import { matches, searchWords } from "./search";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 // ---- setting rows, like the app's Settings page: the name (and a line of
 // help, or a "?" for more) on the left, the control on the right at its natural width. When
@@ -108,11 +110,11 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
       .sort((a, b) => (order ? order(a) - order(b) : 0) || COLLATOR.compare(a.name, b.name));
   }, [all, q, order]);
   if (!all.length)
-    return <Empty title="No maps here yet" text={maps.length && none ? none : "Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page."} />;
+    return <Empty title={tx("noMapsHereYet")} text={maps.length && none ? none : tx("lonerStrikeCanTFind")} />;
   return (
     <div className="stack-tight">
       <div className="toolbar">
-        <input className="search" type="search" aria-label="Search maps" placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="search" type="search" aria-label={tx("searchMaps")} placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="muted small-note tl-count" aria-live="polite">{shown.length} map{shown.length === 1 ? "" : "s"}</span>
       </div>
       {shown.length ? (
@@ -124,8 +126,8 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
                 <button className="tl-map" onClick={() => onPick(m.name)}>
                   <span className="tl-map-name">{m.name}</span>
                   {m.title && m.title !== m.name && <span className="muted tl-map-title">{m.title}</span>}
-                  {m.source === "download" && <span className="tag">Downloaded</span>}
-                  {m.source === "server" && <span className="tag">From a server</span>}
+                  {m.source === "download" && <span className="tag">{tx("downloaded")}</span>}
+                  {m.source === "server" && <span className="tag">{tx("fromAServer")}</span>}
                   {n && <span className="muted small-note push">{n}</span>}
                 </button>
               </li>
@@ -133,11 +135,11 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
           })}
         </ul>
       ) : (
-        <Empty plain text={`No maps match “${q.trim()}”.`} />
+        <Empty plain text={tx("noMapsMatch", { trim: q.trim() })} />
       )}
       {shown.length > limit && (
         <div className="row center">
-          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}>Show more ({shown.length - limit} left)</button>
+          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}><Trans t={tx} k="showMoreLeft" vars={{ v1: shown.length - limit }} /></button>
         </div>
       )}
     </div>

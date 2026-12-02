@@ -6,6 +6,8 @@
 import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import { post, tryGet } from "./api";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type HintKind = "camp" | "sniper" | "hold" | "use" | "jump" | "duck" | "avoid" | "route";
 export type Hint = { kind: HintKind; pts: Vec3[]; r?: number; yaw?: number; team?: "t" | "ct"; ent?: string; note?: string };
@@ -56,7 +58,7 @@ export async function saveHints(map: string, hints: Hint[]): Promise<Loaded> {
 }
 
 export async function importWaypoints(map: string, file: File): Promise<Imported> {
-  if (file.size > 16 << 20) throw new Error("That file is too big to be a waypoint file.");
+  if (file.size > 16 << 20) throw new Error(tx("thatFileIsTooBig"));
   const buf = new Uint8Array(await file.arrayBuffer());
   let bin = "";
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
@@ -136,7 +138,7 @@ export const useHints = create<HintsState>((set, get) => ({
   error: null,
   load: async (map, force) => {
     if (!force && get().map === map) return;
-    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: "Reading the hints…", error: null });
+    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: tx("readingTheHints"), error: null });
     try {
       const r = await loadHints(map);
       if (get().map !== map) return;
@@ -212,7 +214,7 @@ export const useHints = create<HintsState>((set, get) => ({
     try {
       const r = await saveHints(map, hints);
       if (get().map === map) set({ file: r.file, savedJson: JSON.stringify(hints), busy: null });
-      return r.message ?? "Saved.";
+      return r.message ?? tx("saved2");
     } catch (e) {
       set({ busy: null });
       throw e;

@@ -27,9 +27,9 @@ import { Welcome } from "./views/Welcome";
 import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // the list of tools only (each tool's page is its own lazy chunk)
-import { TOOL_GROUPS, TOOLS } from "./views/tools/registry";
+import { TOOL_GROUPS, toolGroupLabel, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
-import { tr, Trans, useT } from "./i18n";
+import { serverText, tr, Trans, useT } from "./i18n";
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -498,7 +498,7 @@ function Shell() {
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
             <>
-              <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online ? "" : state.reason} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
+              <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
               {/* set up and try Smarter chat before a game is running */}
               {SMARTER_CHAT && section === "bots" && !openServer && (
                 <SmarterChat />
@@ -831,8 +831,8 @@ function ToolsNav({ section, onOpen }: { section: Section; onOpen: (focus: strin
         <div id="side-tools">
           {item("overview", t("tools.overview"), "tool-overview", here && !tool)}
           {TOOL_GROUPS.map((g) => (
-            <div key={g} role="group" aria-label={g}>
-              <div className="nav-subgroup">{g}</div>
+            <div key={g} role="group" aria-label={toolGroupLabel(g)}>
+              <div className="nav-subgroup">{toolGroupLabel(g)}</div>
               {TOOLS.filter((x) => x.group === g).map((x) => item(x.id, x.label, x.icon ?? "tools", here && tool === x.id, x.blurb))}
             </div>
           ))}
@@ -1049,8 +1049,8 @@ function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { 
               ? t(ON_THIS_COMPUTER ? "waiting.gameOpenComputer" : "waiting.gameOpenPhone", { game })
               : t("waiting.start")}
           </p>
-          {/* the plain "nothing loaded" reason only repeats the line above */}
-          {reason && !gameOpen && !reason.startsWith("No game is loaded") && <p className="muted small-note">{reason}</p>}
+          {/* (the plain "nothing loaded" reason, game.offline, isn't passed: it only repeats the line above) */}
+          {reason && !gameOpen && <p className="muted small-note">{reason}</p>}
           <button className={gameOpen ? "btn" : "btn primary"} onClick={onPlay}>{gameOpen ? t("waiting.goToPlay") : t("waiting.startGame")}</button>
         </>
       ) : (

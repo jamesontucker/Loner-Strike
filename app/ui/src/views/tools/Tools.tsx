@@ -11,17 +11,21 @@ import { useToolPage } from "../../stores/toolPage";
 import type { MapInfo } from "../../types";
 import { Icon } from "../../icons";
 import { lazyPage, SectionHead, Skeleton } from "../../ui";
-import { TOOL_GROUPS, TOOL_GROUP_BLURBS, TOOLS } from "./registry";
+import { TOOL_GROUPS, TOOL_GROUP_BLURBS, toolGroupLabel, TOOLS } from "./registry";
 import { lastTool, rememberWhereYouAre, useReportedAddress } from "./common/address";
 import { Breadcrumbs, FocusButton, FocusPill, openAddress, useShell, useToolsShell } from "./common/shell";
 import { ToolKeys } from "./common/Shortcuts";
 import { ToolHistory } from "./common/History";
 import "./tools.css";
 import "./common/common.css";
+import { tr, useLang, type Vars } from "../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 const PAGES = new Map(TOOLS.map((t) => [t.id, lazyPage(t.load)]));
 
 export default function Tools({ maps }: { maps: MapInfo[] }) {
+  // a language picked while a tool is open: the whole page re-renders in it
+  useLang((s) => s.lang);
   const focus = useNav((s) => s.focus);
   const tool = useToolPage((s) => s.tool);
   const entry = TOOLS.find((t) => t.id === tool);
@@ -48,10 +52,10 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
   if (!ON_THIS_COMPUTER)
     return (
       <>
-        <SectionHead title="Tools" />
+        <SectionHead title={tx("tools")} />
         <div className="panel">
-          <h3>On the computer only</h3>
-          <p className="muted measure">Tools work on the computer running Loner-Strike.</p>
+          <h3>{tx("onTheComputerOnly")}</h3>
+          <p className="muted measure">{tx("toolsWorkOnTheComputer")}</p>
         </div>
       </>
     );
@@ -78,7 +82,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           </div>
         </div>
         <p>
-          {entry.beta && <span className="tag tools-beta">Beta</span>} {entry.blurb}
+          {entry.beta && <span className="tag tools-beta">{tx("beta")}</span>} {entry.blurb}
         </p>
       </div>
       <FocusPill label={entry.label} />
@@ -96,16 +100,16 @@ function Overview() {
   return (
     <>
       <SectionHead
-        title="Tools"
+        title={tx("tools")}
         note={
           <>
-            Make your own maps and modes, get any map ready for bots, and make the game yours. The map editor and the studios are in beta.
+            {tx("makeYourOwnMapsAnd")}
           </>
         }
       />
       {TOOL_GROUPS.map((g) => (
         <section key={g} className="tools-cards-group">
-          <h3 className="tools-cards-head">{g}</h3>
+          <h3 className="tools-cards-head">{toolGroupLabel(g)}</h3>
           <p className="tools-cards-blurb">{TOOL_GROUP_BLURBS[g]}</p>
           <div className="tools-cards">
             {TOOLS.filter((t) => t.group === g).map((t) => (
@@ -115,7 +119,7 @@ function Overview() {
                 </span>
                 <span className="tools-card-title">
                   {t.label}
-                  {t.beta && <span className="tag tools-beta">Beta</span>}
+                  {t.beta && <span className="tag tools-beta">{tx("beta")}</span>}
                 </span>
                 <span className="tools-card-blurb">{t.blurb}</span>
               </button>

@@ -23,6 +23,8 @@ import { get } from "./api";
 import { Empty } from "./index";
 import { matches, searchWords } from "./search";
 import "./ux.css";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** What /api/tools/maps knows about a map. */
 export type MapFacts = {
@@ -37,18 +39,18 @@ export type MapFilter = { id: string; label: string; test: (m: MapInfo, f: MapFa
 
 /** The filters every map browser offers (pass `filters` to change them). */
 export const MAP_FILTERS: MapFilter[] = [
-  { id: "recent", label: "Recently used", test: (m, _f, c) => c.recent.has(m.name) },
-  { id: "nav", label: "Has bot nav", test: (m, f) => !!(f ? f.nav : m.nav) },
-  { id: "nonav", label: "No nav yet", test: (m, f) => !(f ? f.nav : m.nav) },
-  { id: "overview", label: "Has overview", test: (m) => m.thumb === "radar" },
-  { id: "callouts", label: "Has callouts", test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
-  { id: "problems", label: "Problems found", test: (m, f) => !!defaultProblem(m, f) },
+  { id: "recent", label: tx("recentlyUsed"), test: (m, _f, c) => c.recent.has(m.name) },
+  { id: "nav", label: tx("hasBotNav"), test: (m, f) => !!(f ? f.nav : m.nav) },
+  { id: "nonav", label: tx("noNavYet"), test: (m, f) => !(f ? f.nav : m.nav) },
+  { id: "overview", label: tx("hasOverview"), test: (m) => m.thumb === "radar" },
+  { id: "callouts", label: tx("hasCallouts"), test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
+  { id: "problems", label: tx("problemsFound"), test: (m, f) => !!defaultProblem(m, f) },
 ];
 
 /** Missing textures or a nav made for another version of the map. */
 export function defaultProblem(_m: MapInfo, f: MapFacts | undefined): string | null {
   if (!f) return null;
-  if (f.missingWads?.length) return `${f.missingWads.length} texture file${f.missingWads.length === 1 ? "" : "s"} missing`;
+  if (f.missingWads?.length) return tx("textureFileMissing", { count: f.missingWads.length, v2: f.missingWads.length === 1 ? "" : "s" });
   if (f.nav && f.nav.matchesMap === false) return "nav made for another version";
   return null;
 }
@@ -131,7 +133,7 @@ const LIST_H = 44; // list row, px
 const MIN_CARD = 210;
 const GAP = 12;
 
-export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Search maps", action = "Open", filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS, facts: ownFacts, extra, current }: MapBrowserProps) {
+export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("searchMaps"), action = "Open", filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS, facts: ownFacts, extra, current }: MapBrowserProps) {
   const factsQ = useMapFacts(!ownFacts);
   const facts = ownFacts ?? factsQ.data;
   const factOf = useCallback((m: MapInfo) => facts?.get(m.name.toLowerCase()), [facts]);
@@ -169,10 +171,10 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
   const recentRow = useMemo(() => {
     const byName = new Map(all.map((m) => [m.name, m]));
     let list = recent.map((n) => byName.get(n)).filter((m): m is MapInfo => !!m);
-    let label = "Recently used";
+    let label = tx("recentlyUsed");
     if (!list.length) {
       list = all.filter((m) => m.recent > 0).sort((a, b) => b.recent - a.recent);
-      label = "Played lately";
+      label = tx("playedLately");
     }
     return { list: list.slice(0, 6), label };
   }, [all, recent]);
@@ -199,7 +201,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
     return (
       <div className="tl-mb">
         {title && <h3 className="tl-mb-title">{title}</h3>}
-        <Empty title="No maps here yet" text={maps.length && none ? none : "Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page."} />
+        <Empty title={tx("noMapsHereYet")} text={maps.length && none ? none : tx("lonerStrikeCanTFind")} />
       </div>
     );
 
@@ -216,7 +218,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
         <input
           className="search tl-mb-search"
           type="search"
-          aria-label="Search maps"
+          aria-label={tx("searchMaps")}
           placeholder={placeholder}
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -231,20 +233,20 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
           }}
         />
         <span className="muted tl-mb-count" aria-live="polite">
-          {shown.length === all.length ? `${all.length} maps` : `${shown.length} of ${all.length}`}
+          {shown.length === all.length ? tx("maps", { count: all.length }) : tx("of", { count: shown.length, count2: all.length })}
         </span>
-        <div className="seg tl-mb-view" role="group" aria-label="Show as">
-          <button type="button" aria-pressed={view === "grid"} onClick={() => setViewSaved("grid")} title="Cards">
-            <GridIcon /> <span className="tl-mb-view-word">Cards</span>
+        <div className="seg tl-mb-view" role="group" aria-label={tx("showAs")}>
+          <button type="button" aria-pressed={view === "grid"} onClick={() => setViewSaved("grid")} title={tx("cards")}>
+            <GridIcon /> <span className="tl-mb-view-word">{tx("cards")}</span>
           </button>
-          <button type="button" aria-pressed={view === "list"} onClick={() => setViewSaved("list")} title="List">
-            <ListIcon /> <span className="tl-mb-view-word">List</span>
+          <button type="button" aria-pressed={view === "list"} onClick={() => setViewSaved("list")} title={tx("list")}>
+            <ListIcon /> <span className="tl-mb-view-word">{tx("list")}</span>
           </button>
         </div>
         {extra}
       </div>
 
-      <div className="tl-mb-filters" role="group" aria-label="Filters">
+      <div className="tl-mb-filters" role="group" aria-label={tx("filters")}>
         {filters.map((f) => (
           <button key={f.id} type="button" className="tl-chip" aria-pressed={on.includes(f.id)} onClick={() => toggle(f.id)}>
             {f.label}
@@ -254,23 +256,23 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
           <>
             <span className="tl-mb-sep" aria-hidden="true" />
             <button type="button" className="tl-chip" aria-pressed={kind === ""} onClick={() => setKind("")}>
-              All types
+              {tx("allTypes")}
             </button>
             {kinds.big.map(([k, c]) => (
-              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={`${c} maps`}>
+              <button key={k} type="button" className="tl-chip" aria-pressed={kind === k} onClick={() => setKind(kind === k ? "" : k)} title={tx("maps2", { c })}>
                 {k}_
               </button>
             ))}
             {kinds.other > 0 && (
-              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={`${kinds.other} maps`}>
-                Other
+              <button type="button" className="tl-chip" aria-pressed={kind === "~"} onClick={() => setKind(kind === "~" ? "" : "~")} title={tx("maps3", { other: kinds.other })}>
+                {tx("other")}
               </button>
             )}
           </>
         )}
         {searching && (
           <button type="button" className="tl-chip clear" onClick={() => (setQ(""), setOn([]), setKind(""))}>
-            Clear
+            {tx("clear")}
           </button>
         )}
       </div>
@@ -292,9 +294,9 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = "Sea
       {shown.length ? (
         <Windowed ref={grid} items={shown} view={view} current={current} onPick={pick} render={(m) => ({ facts: factOf(m), badges: badges?.(m, factOf(m)) ?? [], problem: problem(m, factOf(m)), action: actionOf(m) })} />
       ) : (
-        <Empty plain text={q.trim() ? `No maps match “${q.trim()}”${on.length || kind ? " with these filters" : ""}.` : "No maps with these filters."}>
+        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), v2: on.length || kind ? tx("withTheseFilters") : "" }) : tx("noMapsWithTheseFilters")}>
           <button type="button" className="btn" onClick={() => (setQ(""), setOn([]), setKind(""))}>
-            Show all maps
+            {tx("showAllMaps")}
           </button>
         </Empty>
       )}
@@ -411,7 +413,7 @@ const Windowed = forwardRef<HTMLDivElement, { items: MapInfo[]; view: "grid" | "
       ref={setRefs}
       className={`tl-mb-win ${view}`}
       role="listbox"
-      aria-label="Maps"
+      aria-label={tx("maps4")}
       style={{ height: rows * rowH }}
       onKeyDown={keys}
     >
@@ -445,8 +447,8 @@ const Card = memo(function Card({ m, i, id, view, tab, here, bits, onPick }: { m
           {m.title && m.title !== m.name && <span className="muted tl-mb-sub">{m.title}</span>}
         </span>
         <span className="tl-mb-badges">
-          {m.source === "download" && <span className="tl-badge">Downloaded</span>}
-          {m.source === "server" && <span className="tl-badge" title="The game got it from a server you joined (in its _downloads folder)">From a server</span>}
+          {m.source === "download" && <span className="tl-badge">{tx("downloaded")}</span>}
+          {m.source === "server" && <span className="tl-badge" title={tx("theGameGotItFrom")}>{tx("fromAServer")}</span>}
           {bits.badges.map((b, k) => (
             <span key={k} className={`tl-badge${b.tone ? ` ${b.tone}` : ""}`} title={b.title}>
               {b.text}

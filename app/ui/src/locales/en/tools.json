@@ -1,0 +1,152 @@
+{
+  "aMapYourGameDoesn": "a map your game doesn't have",
+  "aRecordingIsACsv": "A recording is a .csv file per match, written by the gm_simrec plugin while the simulator runs. Open one with Open a recording…",
+  "andTheyShowUpHere": "and they show up here",
+  "backToRecordings": "Back to recordings",
+  "beta": "Beta",
+  "camera": "Camera",
+  "clickToWatchIt": "{{file}}: click to watch it",
+  "couldnTListTheRecordings": "Couldn't list the recordings.",
+  "couldnTOpen": "Couldn't open {{map}}",
+  "couldnTOpenThatFile": "Couldn't open that file.",
+  "couldnTOpenThisRecording": "Couldn't open this recording",
+  "facing": "{{fmtVec}} · facing {{round}}°",
+  "getTheMap": "Get the map",
+  "groups": {
+    "create": {
+      "label": "Create",
+      "blurb": "Build your own maps, game modes, creatures and plugins."
+    },
+    "mapTools": {
+      "label": "Map tools",
+      "blurb": "Get any map ready for bots and players: fix what's missing, teach the bots, name places, make its radar."
+    },
+    "personalize": {
+      "label": "Personalize",
+      "blurb": "Make the game yours: your crosshair and keys, who the bots are, your spray."
+    },
+    "watch": {
+      "label": "Watch & inspect",
+      "blurb": "Look around maps, watch bot matches and demos, browse textures and models."
+    },
+    "share": {
+      "label": "Share",
+      "blurb": "Find what others made with Loner-Strike and share your own."
+    }
+  },
+  "lonerStrikeCanTFind": "Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page, then come back to look inside them.",
+  "makeYourOwnMapsAnd": "Make your own maps and modes, get any map ready for bots, and make the game yours. The map editor and the studios are in beta.",
+  "min": "{{round}} min",
+  "minS": "{{floor}} min {{v2}} s",
+  "noMapsMatch": "No maps match “{{trim}}”.",
+  "noMapsYet": "No maps yet",
+  "noRecordingsYet": "No recordings yet",
+  "notAvailable": "Not available.",
+  "nothingToShow": "Nothing to show",
+  "onTheComputerOnly": "On the computer only",
+  "openARecording": "Open a recording…",
+  "openTheMapSimulator": "Open the map simulator",
+  "opening": "Opening…",
+  "openingARecording": "Opening a recording…",
+  "orPutThemIn": ", or put them in",
+  "otherMap": "Other map",
+  "otherRecording": "Other recording",
+  "pickAMapToLook": "Pick a map to look inside",
+  "readingTheMap": "Reading the map…",
+  "readingTheRecording": "Reading the recording…",
+  "recordingNewestFirstClickOne": "{{count}} recording{{v2}}, newest first. Click one to watch it.",
+  "registry": {
+    "editor": {
+      "label": "Map editor",
+      "blurb": "Build your own maps with brushes, like Hammer, in one 3D view."
+    },
+    "studio": {
+      "label": "Game Mode Studio",
+      "blurb": "Make a game mode from nodes and wires, then playtest it with bots and watch it run."
+    },
+    "creatures": {
+      "label": "Creature Studio",
+      "blurb": "Make the creatures that modes throw at you: zombies, aliens, turrets and bosses, with their waves."
+    },
+    "plugins": {
+      "label": "Plugin Studio",
+      "blurb": "Write AMX Mod X plugins with suggestions and docs, then try them in your game in a click."
+    },
+    "doctor": {
+      "label": "Map doctor",
+      "blurb": "Find a map's missing textures, models, sounds, download list or nav without playing it, and fix them."
+    },
+    "health": {
+      "label": "Map simulator",
+      "blurb": "Bots play a match on a map for a few minutes; a report shows where they fight, fall, get stuck or never go."
+    },
+    "navfix": {
+      "label": "Nav fixer",
+      "blurb": "Fix where bots can walk: add the beams and ledges they missed, link areas, mark drops."
+    },
+    "callouts": {
+      "label": "Callouts",
+      "blurb": "Name places on a map, so bots say where they are and understand where you mean."
+    },
+    "radar": {
+      "label": "Radar maker",
+      "blurb": "Make a map's overview: the top-down picture spectators and HLTV viewers see, drawn from the map."
+    },
+    "playercfg": {
+      "label": "Crosshair & config",
+      "blurb": "Make your crosshair, keys, mouse and connection settings, with the crosshair drawn live."
+    },
+    "people": {
+      "label": "Bot people",
+      "blurb": "Decide who the bots are: kinds of people, how they play and talk, and the regulars' names."
+    },
+    "spray": {
+      "label": "Spray maker",
+      "blurb": "Make your in-game spray from pictures, words and stickers, and see it as the game draws it."
+    },
+    "map": {
+      "label": "Map viewer",
+      "blurb": "Walk around a map: spawns, doors, triggers, the bots' nav and what they learned."
+    },
+    "replay": {
+      "label": "Replay",
+      "blurb": "Watch a recorded bot match: where every bot went, why, and where it fell."
+    },
+    "demos": {
+      "label": "Demos",
+      "blurb": "Your recorded demos and your servers' HLTV ones: what's in them, rename, delete, watch."
+    },
+    "assets": {
+      "label": "Textures & models",
+      "blurb": "Browse every texture and model in your game, add your own or get more."
+    },
+    "community": {
+      "label": "Community",
+      "blurb": "Find maps, modes and more made with Loner-Strike and try them in a click; publish your own."
+    }
+  },
+  "replaysComeFromTheMap": "Replays come from the Map simulator: bots play a map and you watch where they went.",
+  "searchMaps": "Search maps",
+  "showMoreLeft": "Show more ({{v1}} left)",
+  "somethingWentWrong": "Something went wrong.",
+  "somethingWentWrongReadingThis": "Something went wrong reading this map.",
+  "text": "{{count}} · {{mins}}{{v3}}",
+  "texturesAreMissing": "{{count}} textures are missing",
+  "thatMapIsnTIn": "That map isn't in your game any more.",
+  "thatMapIsnTOn": "That map isn't on this computer",
+  "the3dViewStopped": "The 3D view stopped",
+  "theFileIsnTIn": "The file {{v1}} isn't in your game.",
+  "theTestRoomHasNo": "The test room has no nav.",
+  "theTestRoomHasNo2": "The test room has no knowledge.",
+  "theseFilesArenTIn": "These files aren't in your game: {{join}}.",
+  "theyShowAsAMagenta": ". They show as a magenta checker.",
+  "thisMapFileHasNo": "This map file has no surfaces to draw. It may be unfinished or damaged.",
+  "thisMapSEntitiesCouldn": "This map's entities couldn't be read, so spawns and doors aren't shown.",
+  "thisRecordingIsOfGet": "This recording is of {{v1}}. Get the map, then open the recording again.",
+  "tools": "Tools",
+  "toolsWorkOnTheComputer": "Tools work on the computer running Loner-Strike.",
+  "wasdToMoveShiftFaster": "WASD to move · Shift faster · Click to pick · Esc to let go",
+  "whereTheCameraIsIn": "Where the camera is, in game units (x y z), and which way it faces",
+  "withBotThoughts": " · with bot thoughts",
+  "yourComputerSGraphicsStopped": "Your computer's graphics stopped drawing the map. This can happen after sleep or a driver update."
+}

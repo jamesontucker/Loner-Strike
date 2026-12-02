@@ -23,6 +23,8 @@ import type { Vec3 } from "../viewer/coords";
 import { TOOLS } from "../registry";
 import { currentAddress, lastAddress, parseAddress, subscribeAddress } from "./address";
 import "./shell.css";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** One step of the trail. With an address it's a link; the last one is where you are. */
 export type Crumb = { label: string; address?: string; title?: string };
@@ -213,7 +215,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
       if (to.tools === now) return;
       if (hasUnsavedEdits() && !sameEdits(to.tools, now)) {
         asking = true;
-        const leave = await ask("Leave without saving your changes?", { ok: "Leave", danger: true });
+        const leave = await ask(tx("leaveWithoutSavingYourChanges"), { ok: "Leave", danger: true });
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
         if (!leave) {
@@ -308,15 +310,15 @@ function useTrail(): Crumb[] {
   const addr = useHere();
   return useMemo(() => {
     const entry = TOOLS.find((t) => t.id === tool);
-    if (!entry) return [{ label: "Tools" }];
+    if (!entry) return [{ label: tx("tools") }];
     const trail: Crumb[] = [
-      { label: "Tools", address: "overview", title: "Every tool" },
-      { label: entry.label, address: tool, title: `${entry.label}: back to the start` },
+      { label: tx("tools"), address: "overview", title: tx("everyTool") },
+      { label: entry.label, address: tool, title: tx("backToTheStart", { label: entry.label }) },
     ];
     if (reported) trail.push(...reported);
     else {
       const a = parseAddress(addr);
-      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? `Recording on ${replayMap}` : "Recording") : a.map });
+      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recordingOn", { replayMap }) : "Recording") : a.map });
     }
     // the last one is where you are, not a link
     const last = trail[trail.length - 1];
@@ -344,12 +346,12 @@ export function Breadcrumbs() {
   if (trail.length < 2) return null;
   const up = [...trail].reverse().find((c) => c.address)?.address ?? null;
   return (
-    <nav className="tools-crumbs" aria-label="Where you are in Tools">
-      <button type="button" className="tools-back" title={`Back (${BACK_KEY}, or the mouse's back button)`} aria-label="Back" onClick={() => goBack(up, ask)}>
+    <nav className="tools-crumbs" aria-label={tx("whereYouAreInTools")}>
+      <button type="button" className="tools-back" title={tx("backOrTheMouseS", { BACK_KEY })} aria-label={tx("back")} onClick={() => goBack(up, ask)}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />
         </svg>
-        Back
+        {tx("back")}
       </button>
       <ol>
         {trail.map((c, i) => (
@@ -424,15 +426,15 @@ export function FocusButton() {
         }}
       >
         <FocusIcon on={focus} />
-        {focus ? "Exit focus" : "Focus"}
+        {focus ? tx("exitFocus") : tx("focus")}
       </button>
       {hint && (
         <span className="tools-focus-hint" role="status">
           <span className="tools-focus-hint-text">
-            Need more room? <b>Focus</b> fills the window with this tool <span className="tools-focus-hint-key">({FOCUS_KEY})</span>.
+            {tx("needMoreRoom")} <b>{tx("focus")}</b> {tx("fillsTheWindowWithThis")} <span className="tools-focus-hint-key">({FOCUS_KEY})</span>.
           </span>
           <button type="button" className="btn small tools-focus-hint-x" onClick={close}>
-            Got it
+            {tx("gotIt")}
           </button>
         </span>
       )}
@@ -449,9 +451,9 @@ export function FocusPill({ label }: { label?: string }): ReactNode {
   return (
     <div className="tools-focus-bar">
       <span className="tools-focus-bar-name">{label}</span>
-      <button type="button" className="tools-focus-pill" title={`Show the app around the tool again (${FOCUS_KEY})`} onClick={() => toggleFocus(false)}>
+      <button type="button" className="tools-focus-pill" title={tx("showTheAppAroundThe", { FOCUS_KEY })} onClick={() => toggleFocus(false)}>
         <FocusIcon on />
-        Exit focus <kbd>{FOCUS_KEY}</kbd>
+        {tx("exitFocus")} <kbd>{FOCUS_KEY}</kbd>
       </button>
     </div>
   );

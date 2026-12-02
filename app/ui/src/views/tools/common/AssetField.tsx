@@ -7,6 +7,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { assetList, keyValue, type AssetItem } from "../editor/contentApi";
 import { matches, searchWords } from "./search";
 import { CreditLine, EmptyImport, ImportBar, ImportZone, ProjectFilesGroup, useAssetImport, useFocusRefresh, type AssetCredit, type ImportKind } from "./AssetImport";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** The kind a path names, by its extension ("" when it isn't one of ours). */
 export function assetKindOf(path: string): ImportKind | null {
@@ -67,17 +69,17 @@ export function AssetField({ kind, value, onChange, allowed, max = 64, className
   return (
     <div className="ai-field" ref={box} {...imp.dropProps}>
       <input className={className} value={value} maxLength={max} aria-label={label} onChange={(e) => set(e.target.value)} />
-      <button type="button" className="btn small" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} title={`Pick a ${WORD[kind]}, or import one`}>
-        Choose…
+      <button type="button" className="btn small" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} title={tx("pickAOrImportOne", { v1: WORD[kind] })}>
+        {tx("choose")}
       </button>
       {open && (
-        <div className="ai-pop panel" role="dialog" aria-label={`Choose a ${WORD[kind]}`}>
+        <div className="ai-pop panel" role="dialog" aria-label={tx("chooseA", { v1: WORD[kind] })}>
           <ImportZone imp={imp}>
-            <input className="search" type="search" autoFocus placeholder={`Search ${WORD[kind]}s`} value={q} aria-label={`Search ${WORD[kind]}s`} onChange={(e) => setQ(e.target.value)} />
+            <input className="search" type="search" autoFocus placeholder={tx("searchS", { v1: WORD[kind] })} value={q} aria-label={tx("searchS", { v1: WORD[kind] })} onChange={(e) => setQ(e.target.value)} />
             <ImportBar kind={kind} imp={imp} onRefresh={rescan} refreshing={fetching} />
             {!items ? (
               <p className="muted" role="status">
-                <span className="spinner" aria-hidden="true" /> Reading the game's folders…
+                <span className="spinner" aria-hidden="true" /> {tx("readingTheGameSFolders")}
               </p>
             ) : (
               <ul className="cs-pop-list" role="listbox" aria-label={`${WORD[kind]}s`}>

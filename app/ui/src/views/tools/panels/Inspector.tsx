@@ -12,83 +12,85 @@ import type { ModelMesh } from "../viewer/World";
 import type { Overlays } from "../MapViewer";
 import { AreaPanel, BotPanel } from "./OverlayPanels";
 import { matches, searchWords } from "../common/search";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 /** Keys whose value names another entity's targetname. */
 const LINK_KEYS = new Set(["target", "killtarget", "master", "netname"]);
 
 /** "In this map": what each class is, in words (the classname stays beside it, small). */
 const CLASS_WORDS: Record<string, string> = {
-  info_player_start: "CT spawns",
-  info_player_deathmatch: "T spawns",
-  info_vip_start: "VIP start",
-  func_bomb_target: "Bomb sites",
-  info_bomb_target: "Bomb sites (points)",
-  func_buyzone: "Buy zones",
-  func_hostage_rescue: "Hostage rescue zones",
-  info_hostage_rescue: "Hostage rescue points",
+  info_player_start: tx("ctSpawns"),
+  info_player_deathmatch: tx("tSpawns"),
+  info_vip_start: tx("vipStart"),
+  func_bomb_target: tx("bombSites"),
+  info_bomb_target: tx("bombSitesPoints"),
+  func_buyzone: tx("buyZones"),
+  func_hostage_rescue: tx("hostageRescueZones"),
+  info_hostage_rescue: tx("hostageRescuePoints"),
   hostage_entity: "Hostages",
-  func_vip_safetyzone: "VIP escape zones",
-  func_escapezone: "Escape zones",
-  armoury_entity: "Weapons on the floor",
-  game_player_equip: "Starting gear",
-  info_map_parameters: "Map rules",
+  func_vip_safetyzone: tx("vipEscapeZones"),
+  func_escapezone: tx("escapeZones"),
+  armoury_entity: tx("weaponsOnTheFloor"),
+  game_player_equip: tx("startingGear"),
+  info_map_parameters: tx("mapRules"),
   func_breakable: "Breakables",
   func_pushable: "Pushables",
   func_door: "Doors",
-  func_door_rotating: "Rotating doors",
+  func_door_rotating: tx("rotatingDoors"),
   func_button: "Buttons",
-  func_rot_button: "Rotating buttons",
-  func_wall: "Solid walls (entities)",
-  func_wall_toggle: "Walls that turn on and off",
-  func_illusionary: "Not solid",
+  func_rot_button: tx("rotatingButtons"),
+  func_wall: tx("solidWallsEntities"),
+  func_wall_toggle: tx("wallsThatTurnOnAnd"),
+  func_illusionary: tx("notSolid"),
   func_water: "Water",
   func_ladder: "Ladders",
-  func_rotating: "Spinning parts",
-  func_train: "Moving trains",
-  func_tracktrain: "Drivable trains",
+  func_rotating: tx("spinningParts"),
+  func_train: tx("movingTrains"),
+  func_tracktrain: tx("drivableTrains"),
   func_conveyor: "Conveyors",
   func_plat: "Lifts",
-  func_mortar_field: "Mortar fields",
-  func_friction: "Slippery areas",
+  func_mortar_field: tx("mortarFields"),
+  func_friction: tx("slipperyAreas"),
   light: "Lights",
   light_spot: "Spotlights",
   light_environment: "Sun",
   ambient_generic: "Sounds",
-  env_sound: "Echo zones",
+  env_sound: tx("echoZones"),
   env_sprite: "Sprites",
   env_glow: "Glows",
   env_beam: "Beams",
   env_laser: "Lasers",
   env_spark: "Sparks",
-  env_shake: "Screen shakes",
-  env_fade: "Screen fades",
+  env_shake: tx("screenShakes"),
+  env_fade: tx("screenFades"),
   env_explosion: "Explosions",
-  env_render: "Look changers",
+  env_render: tx("lookChangers"),
   env_fog: "Fog",
   cycler_sprite: "Models",
   cycler: "Models",
-  info_target: "Target points",
-  info_null: "Spot markers",
-  info_teleport_destination: "Teleport exits",
-  info_intermission: "End-of-map cameras",
-  path_corner: "Path points",
-  path_track: "Track points",
+  info_target: tx("targetPoints"),
+  info_null: tx("spotMarkers"),
+  info_teleport_destination: tx("teleportExits"),
+  info_intermission: tx("endOfMapCameras"),
+  path_corner: tx("pathPoints"),
+  path_track: tx("trackPoints"),
   trigger_multiple: "Triggers",
-  trigger_once: "One-time triggers",
-  trigger_hurt: "Hurt zones",
-  trigger_push: "Push zones",
+  trigger_once: tx("oneTimeTriggers"),
+  trigger_hurt: tx("hurtZones"),
+  trigger_push: tx("pushZones"),
   trigger_teleport: "Teleports",
-  trigger_gravity: "Gravity zones",
+  trigger_gravity: tx("gravityZones"),
   trigger_camera: "Cameras",
   trigger_relay: "Relays",
-  trigger_changetarget: "Target changers",
-  trigger_auto: "Start-of-map triggers",
-  multi_manager: "Event timers",
-  multisource: "Locks (all of)",
-  game_text: "On-screen messages",
-  game_end: "Map enders",
-  game_score: "Score givers",
-  weaponbox: "Dropped weapons",
+  trigger_changetarget: tx("targetChangers"),
+  trigger_auto: tx("startOfMapTriggers"),
+  multi_manager: tx("eventTimers"),
+  multisource: tx("locksAllOf"),
+  game_text: tx("onScreenMessages"),
+  game_end: tx("mapEnders"),
+  game_score: tx("scoreGivers"),
+  weaponbox: tx("droppedWeapons"),
 };
 const classWords = (cls: string) => CLASS_WORDS[cls] ?? cls;
 
@@ -104,7 +106,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
     return m;
   }, [entities]);
 
-  const copy = async (what: string, v: Vec3) => toast((await copyText(fmtVec(v))) ? `${what} copied: ${fmtVec(v)}` : "Couldn't copy.", false);
+  const copy = async (what: string, v: Vec3) => toast((await copyText(fmtVec(v))) ? tx("copied", { what, fmtVec: fmtVec(v) }) : tx("couldnTCopy"), false);
   const goTo = (e: MapEntity) => {
     select({ kind: "entity", index: e.index });
     const c = entityCentre(e, meshes);
@@ -117,19 +119,19 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
   if (sel?.kind === "face") {
     const brush = sel.model ? meshes.find((m) => m.model === sel.model)?.entity : null;
     return (
-      <section className="tools-panel" aria-label="Picked">
-        <h3>Surface</h3>
+      <section className="tools-panel" aria-label={tx("picked")}>
+        <h3>{tx("surface")}</h3>
         <dl className="tools-keys">
-          <dt>Texture</dt>
+          <dt>{tx("texture")}</dt>
           <dd className="mono">{sel.texture}</dd>
-          <dt>Part of</dt>
+          <dt>{tx("partOf")}</dt>
           <dd>{brush ? <button type="button" className="link inline" onClick={() => goTo(brush)}>{brush.classname}</button> : "the world"}</dd>
-          <dt>Point</dt>
+          <dt>{tx("point")}</dt>
           <dd className="mono">{fmtVec(sel.point)}</dd>
         </dl>
         <div className="row">
-          <button className="btn small" onClick={() => copy("Point", sel.point)}>Copy point</button>
-          <button className="btn small" onClick={() => select(null)}>Clear</button>
+          <button className="btn small" onClick={() => copy("Point", sel.point)}>{tx("copyPoint")}</button>
+          <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
         </div>
       </section>
     );
@@ -142,13 +144,13 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
   const usedBy = ent.keys.targetname ? entities.filter((o) => o !== ent && Object.entries(o.keys).some(([k, v]) => LINK_KEYS.has(k) && v === ent.keys.targetname)) : [];
   const keys = Object.entries(ent.keys).filter(([k]) => k !== "classname");
   return (
-    <section className="tools-panel" aria-label="Picked">
-      <h3 className="tools-class">{ent.classname || "(no class)"}</h3>
-      {ent.keys.targetname && <p className="small-note muted">Named “{ent.keys.targetname}”</p>}
+    <section className="tools-panel" aria-label={tx("picked")}>
+      <h3 className="tools-class">{ent.classname || tx("noClass")}</h3>
+      {ent.keys.targetname && <p className="small-note muted"><Trans t={tx} k="named" vars={{ targetname: ent.keys.targetname }} /></p>}
       <div className="row">
-        {centre && <button className="btn small" onClick={() => look(centre.point, centre.size)}>Look at</button>}
-        {centre && <button className="btn small" onClick={() => copy(ent.origin ? "Origin" : "Center", ent.origin ?? centre.point)}>{ent.origin ? "Copy origin" : "Copy center"}</button>}
-        <button className="btn small" onClick={() => select(null)}>Clear</button>
+        {centre && <button className="btn small" onClick={() => look(centre.point, centre.size)}>{tx("lookAt")}</button>}
+        {centre && <button className="btn small" onClick={() => copy(ent.origin ? "Origin" : "Center", ent.origin ?? centre.point)}>{ent.origin ? tx("copyOrigin") : tx("copyCenter")}</button>}
+        <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
       </div>
       {keys.length > 0 && (
         <dl className="tools-keys">
@@ -159,11 +161,11 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
                 <dt>{k}</dt>
                 <dd className="mono">
                   {to?.length ? (
-                    <button type="button" className="link inline" title={`Go to ${to[0].classname}`} onClick={() => goTo(to[0])}>{v}</button>
+                    <button type="button" className="link inline" title={tx("goTo", { classname: to[0].classname })} onClick={() => goTo(to[0])}>{v}</button>
                   ) : (
                     v
                   )}
-                  {to && to.length > 1 && <span className="muted"> (+{to.length - 1} more)</span>}
+                  {to && to.length > 1 && <span className="muted"> {" "}<Trans t={tx} k="more" vars={{ v1: to.length - 1 }} /></span>}
                 </dd>
               </div>
             );
@@ -172,7 +174,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
       )}
       {usedBy.length > 0 && (
         <>
-          <h4>Set off by</h4>
+          <h4>{tx("setOffBy")}</h4>
           <ul className="tools-links">
             {usedBy.map((o) => (
               <li key={o.index}>
@@ -202,10 +204,10 @@ function EntityList({ entities, onPick }: { entities: MapEntity[]; onPick: (e: M
     return [...m.entries()].sort((a, b) => Number(!(a[0] in CLASS_WORDS)) - Number(!(b[0] in CLASS_WORDS)) || classWords(a[0]).localeCompare(classWords(b[0])));
   }, [entities, q]);
   return (
-    <section className="tools-panel" aria-label="Entities">
-      <h3>In this map</h3>
-      <p className="small-note muted">Click something in the view to see what it is, or find it here.</p>
-      <input className="search" type="search" aria-label="Find entities" placeholder="Find, like “spawn” or “door”" value={q} onChange={(e) => setQ(e.target.value)} />
+    <section className="tools-panel" aria-label={tx("entities")}>
+      <h3>{tx("inThisMap")}</h3>
+      <p className="small-note muted">{tx("clickSomethingInTheView")}</p>
+      <input className="search" type="search" aria-label={tx("findEntities")} placeholder={tx("findLikeSpawnOrDoor")} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="tools-groups">
         {groups.map(([cls, list]) => (
           <details key={cls} open={!!q.trim() && groups.length <= 3}>
@@ -230,7 +232,7 @@ function EntityList({ entities, onPick }: { entities: MapEntity[]; onPick: (e: M
             </ul>
           </details>
         ))}
-        {!groups.length && <p className="small-note muted">{entities.length ? "Nothing matches." : "No entities in this map."}</p>}
+        {!groups.length && <p className="small-note muted">{entities.length ? tx("nothingMatches") : tx("noEntitiesInThisMap")}</p>}
       </div>
     </section>
   );

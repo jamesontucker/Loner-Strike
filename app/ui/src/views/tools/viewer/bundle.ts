@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 // The LSMB mesh bundle (plan 3.3), decoded into typed arrays that look straight into the
 // downloaded bytes (no copies).
 //
@@ -86,7 +88,7 @@ export function readLsmb(buf: ArrayBuffer, damaged = DAMAGED): Lsmb {
   const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
   if (magic !== "LSMB") throw new BundleError(damaged);
   const version = dv.getUint32(4, true);
-  if (version > LSMB_VERSION) throw new BundleError("This was prepared by a newer Loner-Strike. Update the app to view it.");
+  if (version > LSMB_VERSION) throw new BundleError(tx("thisWasPreparedByA"));
   const jsonLen = dv.getUint32(8, true);
   if (12 + jsonLen > buf.byteLength) throw new BundleError(damaged);
   let header: Record<string, unknown>;

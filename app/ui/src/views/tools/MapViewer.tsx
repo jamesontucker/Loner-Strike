@@ -18,6 +18,8 @@ import { canDraw3d, Scene, SceneBoundary } from "./viewer/Scene";
 import { useModelMeshes } from "./viewer/World";
 import { ViewerControl, ViewerTools } from "./common/ViewerTools";
 import { matches, searchWords } from "./common/search";
+import { tr, Trans, type Vars } from "../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 const NO_3D = (
   <LoadError
@@ -48,19 +50,19 @@ function MapPicker({ maps }: { maps: MapInfo[] }) {
   return (
     <div className="stack-tight">
       <div className="toolbar">
-        <input className="search" type="search" aria-label="Search maps" placeholder="Pick a map to look inside" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="search" type="search" aria-label={tx("searchMaps")} placeholder={tx("pickAMapToLook")} value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {!maps.length ? (
-        <Empty title="No maps yet" text="Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page, then come back to look inside them." />
+        <Empty title={tx("noMapsYet")} text={tx("lonerStrikeCanTFind")} />
       ) : (
         <div className="maps grid">
           {shown.slice(0, limit).map((m) => <MapCard key={m.name} map={m} onClick={pick} />)}
-          {!shown.length && <Empty plain text={`No maps match “${q.trim()}”.`} />}
+          {!shown.length && <Empty plain text={tx("noMapsMatch", { trim: q.trim() })} />}
         </div>
       )}
       {shown.length > limit && (
         <div className="row center">
-          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}>Show more ({shown.length - limit} left)</button>
+          <button className="btn" onClick={() => setLimit(limit + PAGE * 2)}><Trans t={tx} k="showMoreLeft" vars={{ v1: shown.length - limit }} /></button>
         </div>
       )}
     </div>
@@ -110,29 +112,29 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
   const missing = (info.data?.textures ?? []).filter((t) => t.from === "missing").map((t) => t.name);
   const wads = Array.isArray(info.data?.missingWads) ? (info.data.missingWads as string[]) : [];
   const loading = mesh.isLoading || (mesh.isSuccess && ents.isLoading);
-  const failed = mesh.error instanceof Error ? mesh.error.message || "Something went wrong reading this map." : null;
+  const failed = mesh.error instanceof Error ? mesh.error.message || tx("somethingWentWrongReadingThis") : null;
 
   return (
     <div className="tools-page">
       <div className="tools-bar">
         <span className="map-title">{replay ? replay.title : map}</span>
         {replay?.note ? <span className="muted small-note">{replay.note}</span> : null}
-        <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? "Other recording" : "Other map"}</button>
+        <button className="btn small" onClick={() => (replay ? replay.onBack() : openMap(null))}>{replay ? tx("otherRecording") : tx("otherMap")}</button>
         <span className="push" />
-        <Segmented values="orbit fly top" labels="Orbit|Fly|Top-down" current={camera} onPick={(v) => setCamera(v as CameraMode)} label="Camera" />
+        <Segmented values="orbit fly top" labels="Orbit|Fly|Top-down" current={camera} onPick={(v) => setCamera(v as CameraMode)} label={tx("camera")} />
       </div>
       {missing.length > 0 && (
         <Banner>
-          {missing.length === 1 ? "1 texture is missing" : `${missing.length} textures are missing`}: {missing.slice(0, 6).join(", ")}
-          {missing.length > 6 ? "…" : ""}. They show as a magenta checker.
-          {wads.length > 0 && <> {wads.length === 1 ? `The file ${wads[0]} isn't in your game.` : `These files aren't in your game: ${wads.join(", ")}.`}</>}
+          {missing.length === 1 ? "1 texture is missing" : tx("texturesAreMissing", { count: missing.length })}: {missing.slice(0, 6).join(", ")}
+          {missing.length > 6 ? "…" : ""}{tx("theyShowAsAMagenta")}
+          {wads.length > 0 && <> {wads.length === 1 ? tx("theFileIsnTIn", { v1: wads[0] }) : tx("theseFilesArenTIn", { join: wads.join(", ") })}</>}
         </Banner>
       )}
-      {ents.isError && <Banner>This map's entities couldn't be read, so spawns and doors aren't shown.</Banner>}
+      {ents.isError && <Banner>{tx("thisMapSEntitiesCouldn")}</Banner>}
       {!webgl ? (
         NO_3D
       ) : failed ? (
-        <LoadError title={`Couldn't open ${map}`} text={failed} onRetry={() => void mesh.refetch()} />
+        <LoadError title={tx("couldnTOpen", { map })} text={failed} onRetry={() => void mesh.refetch()} />
       ) : (
         <Loaded bundle={!loading ? mesh.data ?? null : null} entities={ents.data ?? []} map={map} overlays={overlays} />
       )}
@@ -156,7 +158,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
   };
   const stopped = (
     <div className="tools-overlay">
-      <LoadError title="The 3D view stopped" text="Your computer's graphics stopped drawing the map. This can happen after sleep or a driver update." onRetry={restart} />
+      <LoadError title={tx("the3dViewStopped")} text={tx("yourComputerSGraphicsStopped")} onRetry={restart} />
     </div>
   );
   return (
@@ -165,7 +167,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
         <div className="tools-canvas">
           {bundle && !bundle.draws.length ? (
             <div className="tools-overlay">
-              <LoadError title="Nothing to show" text="This map file has no surfaces to draw. It may be unfinished or damaged." />
+              <LoadError title={tx("nothingToShow")} text={tx("thisMapFileHasNo")} />
             </div>
           ) : bundle && lost ? (
             stopped
@@ -177,7 +179,7 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
             </SceneBoundary>
           ) : (
             <div className="tools-overlay">
-              <Loading text="Reading the map…" />
+              <Loading text={tx("readingTheMap")} />
             </div>
           )}
           {looking && <div className="tools-crosshair" aria-hidden="true" />}
@@ -205,11 +207,11 @@ function StatusBar() {
   const hover = useTools((s) => s.hover);
   const camera = useTools((s) => s.camera);
   const looking = useTools((s) => s.looking);
-  const hint = camera === "fly" && looking ? "WASD to move · Shift faster · Click to pick · Esc to let go" : HINTS[camera];
+  const hint = camera === "fly" && looking ? tx("wasdToMoveShiftFaster") : HINTS[camera];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono" title="Where the camera is, in game units (x y z), and which way it faces">
-        {status ? <>{fmtVec(status.pos)} · facing {Math.round(status.yaw)}°</> : "—"}
+      <span className="mono" title={tx("whereTheCameraIsIn")}>
+        {status ? <><Trans t={tx} k="facing" vars={{ fmtVec: fmtVec(status.pos), round: Math.round(status.yaw) }} /></> : "—"}
       </span>
       <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
       <span className="tools-hint" title={hint}>{hint}</span>

@@ -15,6 +15,8 @@ import { fileData } from "../editor/contentApi";
 import { MakeSpriteButton } from "./SpriteMaker"; // T1fix: the Sprite maker
 import { SOUND_ACCEPT, SOUND_EXT, SoundOptions, soundOptions } from "./SoundOptions";
 import "./assetImport.css";
+import { tr, Trans, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type ImportKind = "model" | "sprite" | "sound";
 /** What's known about where a file came from and what it allows. */
@@ -49,16 +51,16 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
       if (r.taken) {
         const ext = EXT[kind];
         const typed = await askText(
-          `There's already a ${r.taken.name} in your game. Bring it in under another name (it never replaces a file).`,
-          { label: "New name", value: r.taken.suggestion, max: 60 },
+          tx("thereSAlreadyAIn", { name: r.taken.name }),
+          { label: tx("newName"), value: r.taken.suggestion, max: 60 },
           {
-            ok: "Use this name",
+            ok: tx("useThisName"),
             check: (v) => {
               const n = v.trim();
-              if (!n) return "Type a name.";
-              if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n.replace(/\.(mdl|spr|wav)$/i, ""))) return "Use letters, numbers, - and _.";
+              if (!n) return tx("typeAName");
+              if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n.replace(/\.(mdl|spr|wav)$/i, ""))) return tx("useLettersNumbersAnd");
               const full = n.toLowerCase().endsWith(ext) ? n : `${n}${ext}`;
-              if (full.toLowerCase() === r.taken!.name.toLowerCase()) return `${full} is taken.`;
+              if (full.toLowerCase() === r.taken!.name.toLowerCase()) return tx("isTaken", { full });
               return null;
             },
           },
@@ -67,7 +69,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
         rename = typed.trim().toLowerCase().endsWith(ext) ? typed.trim() : `${typed.trim()}${ext}`;
         continue;
       }
-      if (r.error || !r.ok || !r.path) return void toast(r.error || "Couldn't bring that file in.", true);
+      if (r.error || !r.ok || !r.path) return void toast(r.error || tx("couldnTBringThatFile"), true);
       onPicked(r.path, r.credit);
       onRescan?.();
       void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });
@@ -78,7 +80,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
 
   const importFile = async (f?: File) => {
     if (busy) return;
-    if (f && !(kind === "sound" ? SOUND_EXT.test(f.name) : f.name.toLowerCase().endsWith(EXT[kind]))) return void toast(kind === "sound" ? "That isn't a sound file (WAV, MP3, Ogg or FLAC)." : `That isn't a ${EXT[kind]} file.`, true);
+    if (f && !(kind === "sound" ? SOUND_EXT.test(f.name) : f.name.toLowerCase().endsWith(EXT[kind]))) return void toast(kind === "sound" ? tx("thatIsnTASound") : tx("thatIsnTAFile", { v1: EXT[kind] }), true);
     setBusy("import");
     try {
       const data = f ? await fileData(f) : null;
@@ -138,7 +140,7 @@ export function useFocusRefresh(refresh: () => void) {
 export function ImportBar({ kind, imp, onRefresh, refreshing }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport>; onRefresh: () => void; refreshing?: boolean }) {
   return (
     <div className="ai-bar">
-      <BusyButton className="btn small" busy={imp.busy === "import"} disabled={!!imp.busy} label="Import…" busyLabel="Importing…" onClick={() => void imp.importFile()} title={`Add a ${EXT[kind]} file from your computer (or drop one here)`} />
+      <BusyButton className="btn small" busy={imp.busy === "import"} disabled={!!imp.busy} label={tx("import")} busyLabel={tx("importing")} onClick={() => void imp.importFile()} title={tx("addAFileFromYour", { v1: EXT[kind] })} />
       {kind === "sprite" && (
         <MakeSpriteButton
           onMade={async (f) => {
@@ -147,12 +149,12 @@ export function ImportBar({ kind, imp, onRefresh, refreshing }: { kind: ImportKi
           }}
         />
       )}
-      <button type="button" className="btn small icon ai-refresh" aria-label="Refresh the list" title="Look again" disabled={refreshing} onClick={onRefresh}>
+      <button type="button" className="btn small icon ai-refresh" aria-label={tx("refreshTheList")} title={tx("lookAgain")} disabled={refreshing} onClick={onRefresh}>
         {refreshing ? <span className="spinner" aria-hidden="true" /> : "↻"}
       </button>
       {imp.busy === "copy" && (
         <span className="muted ai-busy" role="status">
-          <span className="spinner" aria-hidden="true" /> Copying into the game…
+          <span className="spinner" aria-hidden="true" /> {tx("copyingIntoTheGame")}
         </span>
       )}
       {kind === "sound" && <SoundOptions />}
@@ -170,12 +172,12 @@ export function ProjectFilesGroup({ kind, q, imp }: { kind: ImportKind; q: strin
   }, [files.data, q]);
   if (!shown.length) return null;
   return (
-    <div className="ai-projects" role="group" aria-label="From your map projects">
-      <h5 className="ai-group">From your map projects</h5>
+    <div className="ai-projects" role="group" aria-label={tx("fromYourMapProjects")}>
+      <h5 className="ai-group">{tx("fromYourMapProjects")}</h5>
       <ul className="cs-pop-list">
         {shown.map((f) => (
           <li key={`${f.project}/${f.path}`}>
-            <button type="button" className="cs-pick" disabled={!!imp.busy} onClick={() => void imp.adopt(f)} title={`Copies ${f.path} from ${f.projectName ?? f.project} into your game`}>
+            <button type="button" className="cs-pick" disabled={!!imp.busy} onClick={() => void imp.adopt(f)} title={tx("copiesFromIntoYourGame", { path: f.path, v2: f.projectName ?? f.project })}>
               <span>{f.path.replace(/^(models|sprites|sound)\//, "")}</span>
               <span className="muted">{f.projectName ?? f.project.split(/[\\/]/).pop()}</span>
             </button>
@@ -190,9 +192,9 @@ export function ProjectFilesGroup({ kind, q, imp }: { kind: ImportKind; q: strin
 export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport>; what: string }) {
   return (
     <p className="muted cs-none ai-empty">
-      No {what} matches.{" "}
+      {tx("no")} {what} matches.{" "}
       <button type="button" className="link inline" disabled={!!imp.busy} onClick={() => void imp.importFile()}>
-        Import a {EXT[kind]} file
+        <Trans t={tx} k="importAFile" vars={{ v1: EXT[kind] }} />
       </button>
     </p>
   );
@@ -205,7 +207,7 @@ export function CreditLine({ credit }: { credit?: AssetCredit }) {
   const who = credit.authors?.map((a) => a.name).filter(Boolean).join(", ");
   const parts: ReactNode[] = [];
   if (credit.verdict) parts.push(<strong key="v">{VERDICT[credit.verdict] ?? credit.verdict}</strong>);
-  if (who) parts.push(<span key="w"> · by {who}</span>);
+  if (who) parts.push(<span key="w"> {" "}<Trans t={tx} k="by" vars={{ who }} /></span>);
   if (credit.page?.url)
     parts.push(
       <span key="p">
