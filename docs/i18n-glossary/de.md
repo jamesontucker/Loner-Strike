@@ -546,3 +546,31 @@ Part 2 (world~alltalk … vec~make) settled:
   der Persönlichkeit“, downed „am Boden“ (Make Downed „Zu Boden bringen“), Casting stays.
 - Part-3 titles already used in part 2's help (use these): Play Sound at Location „Sound an
   Ort abspielen“.
+
+Part 3 (vec~break … asset~decal) settled:
+
+- Break/Make: Break Vector/Struct/Color „Vektor/Struct/Farbe aufteilen“, Make Struct/Array
+  „Struct/Array erstellen“ (Make/Break Transform „Transform erstellen/aufteilen“).
+- Arrays: an array's item is „Element“ (titles and pins: „Element entfernen“, „Element lesen“,
+  „Zufälliges Element“, „Array-Element setzen“; game items stay „Item“). Map (collection)
+  nodes use a prefix: „Map: Hinzufügen“, „Map: Finden“, „Map: Schlüssel“, „Map: Werte“.
+- Distance „Entfernung“ (pin and title; Max distance stays „Max. Abstand“), Direction To
+  „Richtung zu“, Get Entity Position/Rotation „Entity-Position/-Rotation lesen“, Set Entity
+  Transform „Entity-Transform setzen“, To Local/World Space „Zu lokalen Koordinaten /
+  Zu Weltkoordinaten“.
+- Trigger volume „Trigger-Volume“ (das; pin „Volume“, never „Lautstärke“), Begin/End Overlap
+  „Überlappung beginnt/endet“, Players Pass Through Each Other „Spieler durchlässig“
+  (semiclip), Bullet Hit „Schuss eingeschlagen“, On Tick „Bei Tick“, On Map Entity Fired
+  „Map-Entity ausgelöst“.
+- NPC/hostage orders use the prefix: „NPC: Gehe zu“, „NPC: Pfad folgen“, „NPC: Anhalten“,
+  „Geisel: Folgen“, „Geisel: Warten“; „Bots: Bereich meiden“, „Bots: Nicht mehr meiden“.
+- Sound: Volume „Lautstärke“, Pitch (sound) „Tonhöhe“ (angle pitch stays „Pitch“), Loop
+  Sound „Sound-Loop abspielen“ (type „Sound-Loop“), Handle stays.
+- Two English nodes are titled „Decal“: the action fx.decal is „Decal platzieren“ (the help
+  calls it Place Decal), the asset value stays „Decal“.
+- Keyboard button (in~ nodes) „Taste“ (map button stays „Knopf“); a „Do“ setting on non-math
+  nodes is „Aktion“; VIP safety zone „VIP-Sicherheitszone“, escape zone „Fluchtzone“,
+  bomb site „Bombenplatz“.
+- Pattern names in studio.json: Call {{name}} „{{name}} aufrufen“, Set Timer by {{name}}
+  „Timer per {{name}} setzen“, Switch on {{name}} „Switch nach {{name}}“, Custom Event:
+  {{name}} stays.

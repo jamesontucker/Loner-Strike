@@ -157,8 +157,8 @@
         "heading": "Die Variable „{{name}}“ löschen?",
         "replaceWhich": "Durch welche Variable ersetzen",
         "noOther": "Keine andere Variable passt (gleicher Typ und Gültigkeitsbereich).",
-        "switch": "Ihre Get-, Set- und Add-Nodes wechseln zu der, die du wählst, samt Verbindungen.",
-        "goToo": "Ihre Get-, Set- und Add-Nodes fallen auch weg. Der Ablauf wird um sie herum verbunden; Eingänge, die sie gespeist haben, zeigen ein Problem zum Beheben."
+        "switch": "Ihre Nodes „Variable lesen“, „Variable setzen“ und „Zu Variable addieren“ wechseln zu der, die du wählst, samt Verbindungen.",
+        "goToo": "Ihre Nodes „Variable lesen“, „Variable setzen“ und „Zu Variable addieren“ fallen auch weg. Der Ablauf wird um sie herum verbunden; Eingänge, die sie gespeist haben, zeigen ein Problem zum Beheben."
       },
       "fn": {
         "title": "Funktion löschen",
@@ -173,8 +173,8 @@
         "heading": "Das Custom Event „{{name}}“ löschen?",
         "replaceWhich": "Durch welches Custom Event ersetzen",
         "noOther": "Kein anderes Custom Event passt (gleicher Typ und Gültigkeitsbereich, gleiche Pins).",
-        "switch": "Seine Call-Nodes, Timer und Custom-Event-Nodes wechseln zu dem, das du wählst, samt Verbindungen.",
-        "goToo": "Seine Call-Nodes, Timer und Custom-Event-Nodes fallen auch weg. Der Ablauf wird um sie herum verbunden; Eingänge, die sie gespeist haben, zeigen ein Problem zum Beheben."
+        "switch": "Seine Aufruf-Nodes, Timer und „Custom Event“-Nodes wechseln zu dem, das du wählst, samt Verbindungen.",
+        "goToo": "Seine Aufruf-Nodes, Timer und „Custom Event“-Nodes fallen auch weg. Der Ablauf wird um sie herum verbunden; Eingänge, die sie gespeist haben, zeigen ein Problem zum Beheben."
       }
     },
     "whatHappens": "Was mit ihnen passiert",
@@ -271,7 +271,7 @@
     "removeTheKey": "Key {{name}} entfernen",
     "removeTheMapMarkerNodes": "Den Map-Marker „{{label}}“ entfernen? Nodes, die ihn nutzen, zeigen ein Problem, bis sie geändert sind.",
     "mapsUseThemselvesPickAnother": "Maps nutzen „{{name}}“ selbst: Wähl einen anderen Namen.",
-    "addACustomEventNode": "Füg dafür einen Custom-Event-Node in einem Event Graph hinzu (was läuft) und Call {{name}} oder Set Timer by {{name}} dort, wo es laufen soll. Du findest sie in der Node-Suche.",
+    "addACustomEventNode": "Füg dafür einen „Custom Event“-Node in einem Event Graph hinzu (was läuft) und „{{name}} aufrufen“ oder „Timer per {{name}} setzen“ dort, wo es laufen soll. Du findest sie in der Node-Suche.",
     "startsWithEveryFieldEmpty": "Startet mit allen Feldern leer",
     "startsAsNothing": "Startet als nichts",
     "newDataTable": "Neue Datentabelle…",
@@ -334,13 +334,13 @@
       "output": "Ausgang hinzufügen",
       "field": "Feld hinzufügen"
     },
-    "usedByGetSet_one": "Von {{count}} Node verwendet. Zieh sie von links auf die Canvas für Get oder Set.",
-    "usedByGetSet_other": "Von {{count}} Nodes verwendet. Zieh sie von links auf die Canvas für Get oder Set.",
+    "usedByGetSet_one": "Von {{count}} Node verwendet. Zieh sie von links auf die Canvas für „Variable lesen“ oder „Variable setzen“.",
+    "usedByGetSet_other": "Von {{count}} Nodes verwendet. Zieh sie von links auf die Canvas für „Variable lesen“ oder „Variable setzen“.",
     "libraryNewer": "Deine Bibliothek hat ein neueres „{{name}}“ (Version {{version}}; diese Kopie ist Version {{current}}).",
-    "markerHelp_one": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“. Von {{count}} Node verwendet; zieh ihn auf die Canvas für Find Marker.",
-    "markerHelp_other": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“. Von {{count}} Nodes verwendet; zieh ihn auf die Canvas für Find Marker.",
-    "markerHelpPath_one": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“, einer pro Stelle mit order 1, 2, 3…. Von {{count}} Node verwendet; zieh ihn auf die Canvas für Find Marker.",
-    "markerHelpPath_other": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“, einer pro Stelle mit order 1, 2, 3…. Von {{count}} Nodes verwendet; zieh ihn auf die Canvas für Find Marker.",
+    "markerHelp_one": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“. Von {{count}} Node verwendet; zieh ihn auf die Canvas für „Marker finden“.",
+    "markerHelp_other": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“. Von {{count}} Nodes verwendet; zieh ihn auf die Canvas für „Marker finden“.",
+    "markerHelpPath_one": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“, einer pro Stelle mit order 1, 2, 3…. Von {{count}} Node verwendet; zieh ihn auf die Canvas für „Marker finden“.",
+    "markerHelpPath_other": "In der Map: ein <code>ls_marker</code> mit <code>kind</code> „{{id}}“, einer pro Stelle mit order 1, 2, 3…. Von {{count}} Nodes verwendet; zieh ihn auf die Canvas für „Marker finden“.",
     "seconds": "{{seconds}} s",
     "looping": "in Schleife",
     "autoplays": "läuft zu jedem Rundenstart",
@@ -382,7 +382,7 @@
     "usedByNodes_one": "Von {{count}} Node verwendet.",
     "usedByNodes_other": "Von {{count}} Nodes verwendet.",
     "startsAt00": "Startet bei 0 0 0",
-    "drag": "Zieh es von links auf die Canvas für Make; Break, Set Field und Arrays davon findest du in der Node-Suche.",
+    "drag": "Zieh es von links auf die Canvas für „Struct erstellen“; „Struct aufteilen“, „Feld setzen“ und Arrays davon findest du in der Node-Suche.",
     "makeANewOne": {
       "struct": "Neues erstellen und hier nutzen (auch: + neben Structs im Panel „Mein Modus“ links)",
       "enum": "Neues erstellen und hier nutzen (auch: + neben Enums im Panel „Mein Modus“ links)",
@@ -544,7 +544,7 @@
     "clickOrDrag": "{{description}} (anklicken oder hineinziehen)",
     "addAnEventGraph": "Event Graph hinzufügen (zum Ordnen: Runden, Shop, Bots...)",
     "comesWithTheApp": "{{description}} · kommt mit der App (Doppelklick oder hineinziehen)",
-    "findMarker": "Auf die Canvas ziehen für Find Marker"
+    "findMarker": "Auf die Canvas ziehen für „Marker finden“"
   },
   "nodeHelp": {
     "nodeHelp": "Node-Hilfe",
@@ -575,7 +575,7 @@
     "breakpoint": "Breakpoint",
     "removeTheLastPinOnly": "Letzten Pin entfernen (nur wenn nichts mit ihm verbunden ist)",
     "removeLastPin": "Letzten Pin entfernen",
-    "reroute": "Umleitung",
+    "reroute": "Umleitungspunkt",
     "doubleClickToEdit": "Doppelklick zum Bearbeiten",
     "pausedHere": "Hier pausiert",
     "addPin": "+ Pin",
@@ -609,17 +609,17 @@
     "callFunction": "Funktion dieses Modus aufrufen.",
     "callFunctionPure": "Funktion dieses Modus aufrufen (pure).",
     "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "callEvent": "{{name}} aufrufen",
     "runsNow": "Führt {{name}} jetzt aus.",
     "enumValue": "Der {{name}}-Wert {{value}}.",
     "recentlyUsed": "Zuletzt verwendet",
     "theSelectedNodesBecome": "Die ausgewählten Nodes werden zu einer eigenen Funktion, die von hier aufgerufen wird.",
     "runsWhenIsCalled": "Läuft, wenn {{name}} aufgerufen wird (oder die Map es auslöst).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "Timer per {{name}} setzen",
+    "switch": "Switch nach {{name}}",
     "goesToTheOutput": "Geht zum Ausgang für {{name}}.",
     "runsNowWithThese": "Führt {{name}} jetzt mit diesen Werten aus.",
-    "selectedNodesBecome": "Die ausgewählten Nodes werden zu einem Makro (mehrere Abläufe rein und raus, Delays erlaubt).",
+    "selectedNodesBecome": "Die ausgewählten Nodes werden zu einem Makro (mehrere Abläufe rein und raus, Verzögerungen erlaubt).",
     "outOfFavorites": "Aus den Favoriten nehmen",
     "titleToFavorites": "{{title}} zu Favoriten hinzufügen",
     "category": {
@@ -930,7 +930,7 @@
     "import": "Importieren",
     "column": "+ Spalte",
     "row2": "+ Zeile",
-    "rowsCountFrom0Get": "Zeilen zählen ab 0 (Row von Get Cell). Get Row findet eine Zeile über ihren Key.",
+    "rowsCountFrom0Get": "Zeilen zählen ab 0 („Zeile“ bei „Zelle lesen“). „Zeile lesen“ findet eine Zeile über ihren Key.",
     "deleteTable": "Tabelle löschen",
     "done": "Fertig",
     "copiedAsCsv": "Als CSV kopiert.",
@@ -1024,8 +1024,8 @@
     "playtest": "Playtest",
     "saveAndInstall": "Speichern und Installieren",
     "help": "Hilfe",
-    "eachBoxIsANode": "Jede Box ist ein Node, und die Verbindungen tragen den Ablauf (weiß) und Werte (nach Typ gefärbt) zwischen ihnen. Eckige Pins halten Dateien, ein Buchstabe auf einem Pin sagt, was für ein Ding es ist (C eine Kreatur), und eine Entity-Verbindung auf einem Creature-Pin bietet den Cast an (As Creature). Ziehen bewegt, Scrollen zoomt, Ziehen auf freier Fläche schwenkt. Die farbigen Boxen sind Notizen, die jeden Teil erklären.",
-    "rightClickEmptySpacePress": "Rechtsklick auf eine freie Fläche, Leertaste drücken oder eine Verbindung aus einem Pin ziehen und loslassen: Die Node-Liste öffnet sich, und du kannst sie durchsuchen. Beim Loslassen einer Verbindung stehen nur passende Nodes in der Liste. Abkürzungen: B (Branch), S (Sequence), D (Delay) oder F (For Each Player) halten und auf eine freie Fläche klicken.",
+    "eachBoxIsANode": "Jede Box ist ein Node, und die Verbindungen tragen den Ablauf (weiß) und Werte (nach Typ gefärbt) zwischen ihnen. Eckige Pins halten Dateien, ein Buchstabe auf einem Pin sagt, was für ein Ding es ist (C eine Kreatur), und eine Entity-Verbindung auf einem Kreatur-Pin bietet den Cast an („Als Kreatur“). Ziehen bewegt, Scrollen zoomt, Ziehen auf freier Fläche schwenkt. Die farbigen Boxen sind Notizen, die jeden Teil erklären.",
+    "rightClickEmptySpacePress": "Rechtsklick auf eine freie Fläche, Leertaste drücken oder eine Verbindung aus einem Pin ziehen und loslassen: Die Node-Liste öffnet sich, und du kannst sie durchsuchen. Beim Loslassen einer Verbindung stehen nur passende Nodes in der Liste. Abkürzungen: B („Verzweigung“), S („Sequenz“), D („Verzögerung“) oder F („Für jeden Spieler“) halten und auf eine freie Fläche klicken.",
     "pickANodeToSee": "Wähl einen Node, um hier seine Einstellungen zu sehen und zu ändern. Name, Beschreibung und Spieleinstellungen des Modus stehen hier, wenn nichts ausgewählt ist.",
     "saveKeepsTheGraphInstall": "Speichern sichert den Graph. „Installieren“ kompiliert ihn und fügt ihn den Modi des Spiels hinzu, damit er auf der Spielen-Seite und im Menü im Spiel steht.",
     "nodeHelpExplainsEveryNode": "Die Node-Hilfe erklärt jeden Node, mit einem Beispiel zum Einfügen (oder drück F1 auf einem ausgewählten Node). Diese Tour ist auch hier drin. Viel Spaß beim Modi-Bauen!",
@@ -1033,7 +1033,7 @@
     "inHelpMenu": "Sie ist jederzeit im ?-Menü.",
     "aOneMinuteTour": "Eine einminütige Tour durch einen Beispielmodus: die Canvas, Nodes hinzufügen, die Prüfungen, Playtest und Installieren.",
     "thisIsInfectionOne": "Das ist Infection, einer der Beispielmodi. Ein Modus besteht aus Nodes: Wenn etwas passiert (eine Runde startet, ein Spieler stirbt), Dinge prüfen und Dinge tun. Schauen wir uns um. Das dauert etwa eine Minute.",
-    "theModesOwnPieces": "Die eigenen Teile des Modus: seine Variablen (hier Infection Started), Funktionen (Infect: was einen Zombie macht), Graphen und Snippets. Zieh jedes davon auf die Canvas: eine Variable mit gehaltenem Strg (⌘) ergibt ein Get, mit Alt (⌥) ein Set. Doppelklick auf eine Funktion öffnet ihren Graph.",
+    "theModesOwnPieces": "Die eigenen Teile des Modus: seine Variablen (hier Infection Started), Funktionen (Infect: was einen Zombie macht), Graphen und Snippets. Zieh jedes davon auf die Canvas: eine Variable mit gehaltenem Strg (⌘) ergibt „Variable lesen“, mit Alt (⌥) „Variable setzen“. Doppelklick auf eine Funktion öffnet ihren Graph.",
     "theQuickCheckRuns": "Die Schnellprüfung läuft beim Bearbeiten und listet alles, was nicht funktioniert, etwa einen Node, den nichts ausführt, oder eine fehlende Verbindung. Klick auf ein Problem, um zu seinem Node zu springen.",
     "runsTheRealCompiler": "Lässt den echten Compiler über den Modus laufen, ohne ihn zu installieren oder das Spiel zu starten. Das Symbol daneben wird grün, wenn alles passt.",
     "playsTheMode": "Spielt den Modus etwa zwei Minuten mit Bots auf einem versteckten Server und berichtet, was passiert ist: Fehler samt ihren Nodes, wie schwer er ist und welche Nodes nie gelaufen sind. Dein Spiel bleibt unberührt.",
@@ -1064,7 +1064,7 @@
       "volume": "Trigger-Volumen",
       "objmarker": "Zielmarker",
       "component": "Komponente",
-      "soundloop": "Sound-Schleife"
+      "soundloop": "Sound-Loop"
     },
     "group": {
       "Basic": "Grundlegend",
@@ -1157,7 +1157,7 @@
   "pins": {
     "array": "Array von {{type}}",
     "map": "Map von {{key}} nach {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch nach {{name}}"
   },
   "curves": {
     "ease": {
