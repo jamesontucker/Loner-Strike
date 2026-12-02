@@ -7,6 +7,7 @@ import { BusyButton, LoadError, SectionHead, useConfirm, useToast } from "../ui"
 import { get, post, useBusy } from "./tools/common/api";
 import { HistoryButton, sizeText, type SafetyFile } from "./tools/common/History";
 import "./tools/common/history.css";
+import { tr } from "../i18n";
 
 type Changed = { files: SafetyFile[]; usage: { bytes: number; files: number; versions: number; cap: number } };
 
@@ -31,29 +32,29 @@ export default function BackupsDefaults() {
     const names = list.map((f) => f.rel);
     const text =
       list.length === 1
-        ? `Put ${names[0]} back to Loner-Strike's default? ${list[0].default === "original" ? (list[0].defaultGone ? "It wasn't there before Loner-Strike's tools made it, so it's removed." : "That's how it was before Loner-Strike's tools first changed it.") : "That's how Loner-Strike ships it."} The file as it is now is kept in its history, so you can undo this.`
-        : `Put these ${list.length} files back to Loner-Strike's defaults? ${names.join(", ")}. Each one as it is now is kept in its history, so you can undo this.`;
-    if (!(await ask(text, { ok: list.length === 1 ? "Restore default" : "Restore defaults", danger: true }))) return;
+        ? tr(list[0].default === "original" ? (list[0].defaultGone ? "backup:defaults.askOneOriginalGone" : "backup:defaults.askOneOriginal") : "backup:defaults.askOneShipped", { name: names[0] })
+        : tr("backup:defaults.askMany", { count: list.length, names: names.join(", ") });
+    if (!(await ask(text, { ok: list.length === 1 ? tr("backup:defaults.restoreDefault") : tr("backup:defaults.restoreDefaults"), danger: true }))) return;
     await run(label, async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
   };
   const restoreAll = async () => {
-    if (!(await ask(`Put all ${files.length} changed files back to Loner-Strike's defaults? That's every bot people file, setting, plugin list, map file and mode setting listed here. Each one as it is now is kept in its history.`, { ok: "Continue", danger: true }))) return;
-    if (!(await ask(`Are you sure? ${files.length} file${files.length === 1 ? "" : "s"} change now: ${files.map((f) => f.name).slice(0, 12).join(", ")}${files.length > 12 ? ` and ${files.length - 12} more` : ""}.`, { ok: "Restore all defaults", danger: true }))) return;
-    await run("Restoring all defaults…", async () => done(await post("/api/safety/defaults", { ids: files.map((f) => f.id) })));
+    if (!(await ask(tr("backup:defaults.askAll", { count: files.length }), { ok: tr("backup:defaults.continue"), danger: true }))) return;
+    if (!(await ask(tr("backup:defaults.sure", { count: files.length, names: files.length > 12 ? tr("backup:defaults.andMore", { names: files.map((f) => f.name).slice(0, 12).join(", "), count: files.length - 12 }) : files.map((f) => f.name).join(", ") }), { ok: tr("backup:defaults.restoreAll"), danger: true }))) return;
+    await run(tr("backup:defaults.restoringAll"), async () => done(await post("/api/safety/defaults", { ids: files.map((f) => f.id) })));
   };
   const clear = async () => {
-    if (!(await ask("Clear old backups? Every file keeps its original and its newest version; the versions in between are deleted for good.", { ok: "Clear old backups", danger: true }))) return;
-    await run("Clearing…", async () => done(await post("/api/safety/clear")));
+    if (!(await ask(tr("backup:defaults.clearAsk"), { ok: tr("backup:defaults.clear"), danger: true }))) return;
+    await run(tr("backup:defaults.clearing"), async () => done(await post("/api/safety/clear")));
   };
 
   return (
     <section>
-      <SectionHead docs="backups" title="Backups & defaults" note="Each time Loner-Strike or one of its tools changes a file in your game, the version before is kept: the last 20, and always the first one. Here's everything that's different from Loner-Strike's defaults. Each tool's own History button has the rest." />
+      <SectionHead docs="backups" title={tr("backup:defaults.title")} note={tr("backup:defaults.note")} />
       <div className="panel settings-list">
-        {q.isError && !q.data && <LoadError text="Couldn't read the backups." onRetry={() => q.refetch()} />}
+        {q.isError && !q.data && <LoadError text={tr("backup:defaults.readFailed")} onRetry={() => q.refetch()} />}
         {q.isPending && (
           <p className="muted" role="status">
-            <span className="spinner" aria-hidden="true" /> Checking your files against Loner-Strike's defaults…
+            <span className="spinner" aria-hidden="true" /> {tr("backup:defaults.checking")}
           </p>
         )}
         {working && (
@@ -61,14 +62,14 @@ export default function BackupsDefaults() {
             <span className="spinner" aria-hidden="true" /> {working}
           </p>
         )}
-        {q.data && !files.length && <p className="muted">Everything is the way Loner-Strike ships it.</p>}
+        {q.data && !files.length && <p className="muted">{tr("backup:defaults.allShipped")}</p>}
         {groups.map(([area, list]) => (
           <div key={area} className="bk-group setting-line">
             <div className="row between">
-              <h4>{area}</h4>
+              <h4>{tr(`backup:defaults.area.${area}`)}</h4>
               {list.length > 1 && (
-                <button className="btn small" disabled={!!working} onClick={() => restore(list, `Restoring ${area.toLowerCase()}…`)}>
-                  Restore all {list.length}
+                <button className="btn small" disabled={!!working} onClick={() => restore(list, tr("backup:defaults.restoringArea", { area: tr(`backup:defaults.area.${area}`).toLowerCase() }))}>
+                  {tr("backup:defaults.restoreAllN", { count: list.length })}
                 </button>
               )}
             </div>
@@ -80,9 +81,9 @@ export default function BackupsDefaults() {
                     <p className="muted mono">{f.rel}</p>
                   </div>
                   <div className="row nowrap">
-                    {f.versions.length > 0 && <HistoryButton match={[f.rel]} label="History" title={`History of ${f.name}`} />}
-                    <button className="btn" disabled={!!working} onClick={() => restore([f], "Restoring…")}>
-                      Restore default
+                    {f.versions.length > 0 && <HistoryButton match={[f.rel]} label={tr("backup:defaults.history")} title={tr("backup:defaults.historyOf", { name: f.name })} />}
+                    <button className="btn" disabled={!!working} onClick={() => restore([f], tr("backup:defaults.restoring"))}>
+                      {tr("backup:defaults.restoreDefault")}
                     </button>
                   </div>
                 </li>
@@ -93,20 +94,20 @@ export default function BackupsDefaults() {
         {files.length > 1 && (
           <div className="row between setting-line">
             <div>
-              <b>Restore all defaults</b>
-              <p className="muted">Every file listed above, at once. Asks twice.</p>
+              <b>{tr("backup:defaults.restoreAll")}</b>
+              <p className="muted">{tr("backup:defaults.allNote")}</p>
             </div>
-            <button className="btn danger" disabled={!!working} onClick={restoreAll}>Restore all defaults</button>
+            <button className="btn danger" disabled={!!working} onClick={restoreAll}>{tr("backup:defaults.restoreAll")}</button>
           </div>
         )}
         <div className="row between setting-line">
           <div>
-            <b>Backups</b> {usage && <span className="muted">{sizeText(usage.bytes)}</span>}
+            <b>{tr("backup:defaults.backups")}</b> {usage && <span className="muted">{sizeText(usage.bytes)}</span>}
             <p className="muted">
-              {usage ? `${usage.files} file${usage.files === 1 ? "" : "s"}, ${usage.versions} version${usage.versions === 1 ? "" : "s"} kept. The oldest go by themselves past ${sizeText(usage.cap)}.` : "Earlier versions of the files Loner-Strike changed."}
+              {usage ? tr("backup:defaults.usage", { files: tr("backup:defaults.files", { count: usage.files }), versions: tr("backup:defaults.versions", { count: usage.versions }), cap: sizeText(usage.cap) }) : tr("backup:defaults.usageNone")}
             </p>
           </div>
-          <BusyButton busy={working === "Clearing…"} disabled={!usage?.versions || !!working} label="Clear old backups" busyLabel="Clearing…" onClick={clear} />
+          <BusyButton busy={working === tr("backup:defaults.clearing")} disabled={!usage?.versions || !!working} label={tr("backup:defaults.clear")} busyLabel={tr("backup:defaults.clearing")} onClick={clear} />
         </div>
       </div>
     </section>
