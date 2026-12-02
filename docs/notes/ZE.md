@@ -1,0 +1,114 @@
+# Zombie Escape bots (1.1.1): getting the humans out
+
+Brain branch `ls-ze2` (worktree ~/regamedll-ze2, off ls24), app branch `ze-escape` (worktree ~/loner-strike-ze2,
+off main). Sims on testbench_ubuntu, servers A and B only (backed up first to ~/sim/ze2/A-pre.tgz, B-pre.tgz with
+file lists; tools and results in ~/sim/ze2).
+
+## What changed
+
+Brain (`cs_bot_ls_ze.cpp`, `cs_bot_learn.cpp`, `cs_bot_ls_deathrun.cpp`, `cs_bot_ls_mapio.cpp`, the attack state):
+- Nav learning with `bot_ls_nav_drop` set now follows drops that deep in the learner's walk too (before, only the
+  jump-down links went deeper; the walk itself still stopped at 200, so nothing below was ever learned), and a
+  landing in water counts as no fall at any depth.
+- Each new nav in Zombie Escape gets the deathrun course repairs (ledges a jump climbs, walkable seams, gaps a
+  running jump clears), floors either side of a door, a wall the map breaks or a toggled wall joined across it
+  (ze_blackmesa_cave's wall that a trigger blows open), and drops a crouch-jump climbs linked back up.
+- The escape read right: floor the end spares beats the end trigger's own floor (ze_keep_surviving: the trigger
+  is in the kill, the room beside it isn't); no "escape" in a void under the kill box (a deeper-learned nav has a
+  floor there) or on scraps of floor.
+- Presses kept to: a human on its way to a button or trigger no longer flips between the run and the switch each
+  think (ze_glacial_facility's humans turned on the spot by its first trigger); a door a trigger at it opens is
+  walked into, not held 140-320 units back from (it shut again before they got there).
+- Crates the path steps onto aren't shot (any mode: a stack of crates is the way up).
+- Zombie Escape humans never stop dead to shoot, and back away from a zombie inside 750 units while firing,
+  wherever there's floor behind (`LsMayBackOff(..., true)`: everyone, not only the bots whose nature backs off).
+  On the run for the escape (no hold, press or ride) a human in a fight keeps running its path with the zombie
+  behind or beside it, shooting as it goes (`LsZeRunWhileFighting`); one in the way close ahead is fought.
+- `ze.cfg`: `bot_ls_mapio 2` (teleports in the paths), and in Zombie Escape the teleports-only map I/O keeps
+  players out of deadly floors (ze_atix_apocalyptic_dp's fire by the spawn killed about half the humans in the
+  first 10 s of every round).
+- `bot_ls_ze_safe` (read only): 1 when the end spares floor on the nav, 0 when it kills everywhere the nav goes.
+- Tests (server console): `ls_mode ze reach <x y z>` (how much of the nav a human walks to from its spawn and where
+  that walk stops, nearest that point first), `hurtat`, `ground` (traces along a line), `fire <name>`,
+  `put <x y z>` (every live human there). Each round's reading prints the reach and the walk's stopping points.
+
+gm_ze:
+- A map whose end kills everywhere (`bot_ls_ze_safe 0`) rescues the humans within `gm_ze_rescue` units (900) of
+  whoever set the end off (the activator, else the last human press or trigger in the 150 s before): they take
+  no damage till the round is over, the zombies die, the humans win. ze_glacial_facility_dp and _1_dp fire a
+  "copter" at their end that isn't in the map: their kill covers every point of the map (checked with
+  `ls_mode ze hurtat`), so before this nobody could ever escape on them, people included.
+
+## Sim numbers (12 bots, ZE, testbench_ubuntu)
+
+Before (ls24 brain, shipped navs, 15 min a map): 0 human wins in 42 rounds - atix 0/8, keep 0/3, blackmesa 0/6,
+HTC_level1 0/5, HTC_level2 0/6, glacial 0/6, glacial_1 0/8.
+
+After (ls-ze2 brain, relearned navs, gm_ze with the rescue; 10-15 min runs):
+
+| Map | Before | After | Notes |
+|---|---|---|---|
+| ze_glacial_facility_dp | 0/6 | 2/23 (by build: 1/5, 1/7, then 0/11 on the final one) | end pressed in about a third of the rounds now (was never); the rescue does the rest |
+| ze_glacial_facility_1_dp | 0/8 | 2/14 (final build) | its end room really is spared: a win there is the map's own |
+| ze_keep_surviving_dp_v2 | 0/3 | 0/2 | the escape room is read right now; the way to it isn't on the nav (below) |
+| ze_atix_apocalyptic_dp | 0/8 | 0/5 | nobody burns at the spawn now; the heli can't be boarded (below) |
+| ze_blackmesa_cave | 0/6 | 0/5 | half the nav walked to (was 170 areas offline); the pool section cuts it (below) |
+| ze_HTC_level1 | 0/5 | 0/6 | 68 of 787 areas walked to from the spawn (below) |
+| ze_HTC_level2 | 0/6 | 0/3 | the nav stops at x -900; the end is at x 1468 (below) |
+| ze_jurassicpark4 (new) | - | 0/4 | 65 of 1575 areas walked to |
+| ze_mario_tower_lg (new) | - | 0/6 | the escape is the cloud ride; not read as a ride |
+| ze_nuke_v1 (new) | - | 0/3 | 650 of 1254 areas walked to |
+| ze_moon_palace_b3 (new) | - | 0/6 | 247 of 2228 areas walked to |
+| ze_safe_base4 (new) | - | 0/4 | 400 of 1036 areas walked to |
+
+Before these changes the humans never pressed glacial's end; now a bot presses it in about half the rounds
+(42-191 s in), and how many make it is mostly how many the zombies catch on the way (the human bots used to stop
+to fight; now they run on with a zombie behind them, which got them about twice as far by 50 s).
+
+## What each map still runs into (traced with `ls_mode ze reach` and the nav tools)
+
+- ze_glacial_facility_dp / _1_dp: playable. Weak spot: the humans still bunch at the doorway triggers (a toggled
+  door in a trigger: each walk-in flips it) and at the generator wall (`wall_human_g`, opened by shooting
+  `multi_amelmap_ns`'s breakable); most rounds are lost there to the first two zombies, 30-90 s in.
+- ze_keep_surviving_dp_v2: the escape is the room past the water curtains (spared floor, read right now). The way
+  there is down to the vents level (z -1950: the button at -1183 1286 opens dr1, dr1_1 and the vents) and into
+  the pool whose water teleports you to -2780 1377 -1186. Neither is on any nav: from the spawn side the nav stops
+  at the ledge at x -1050 (a solid wall from x -1128 to -1370 below the curtains), and the 800-unit drop to the
+  vents level isn't learned. Needs: a hand nav edit (vents level, pool floor) or a map hint - user decision.
+- ze_atix_apocalyptic_dp: the route is button (624 -371) -> teleport -> teleport to the rooftop (-891 1341 1799)
+  -> the heli call trigger (511..2834, -563..1493, z 837..1353). The relearned nav has the teleport destinations
+  (1396 of 1510 areas walked to). The heli is a track train that never stops where people are: it passes the roof
+  at 45 u/s between path_tracks heli_move_3 and _4 and is boarded on the move, then a ladder (break_ladder_heli)
+  breaks 90 s after the call. The ride code only boards at stops. Needs: boarding a moving ride where it passes
+  slowest over a floor - brain work not done in this round.
+- ze_blackmesa_cave: the spawn side walks to 931 of 1942 areas. The way on crosses a pool (water 928-1088) on a
+  grate floor (func_wall *3 at z 1104, alpha texture) between two bridges (z 1152-1187, x 1250-1400 and 1800-1950):
+  the learner only put scraps of nav on the grate, each linked down into the water, and the far bridge isn't linked
+  from it. Then a lab with doors and buttons to the heli (stop 0 at 2608 2208), ridden to x 1536, the end trigger at
+  x 1276. Needs: a hand nav edit on the grate - user decision (or learner work on alpha-tested brush floors).
+- ze_HTC_level1: the way out of the spawn is up a stack of crates (func_breakable *7/*6, 48 and 64 units) onto a
+  spiral stair; the generation walks through crates (breakables are walk-through for it) and leaves the stair in
+  25-unit fragments with no links between them (it climbs 77 units at one point). Learning crate tops as floors
+  (tried: a trace started inside a crate no longer ignores it) lost the stair entirely, so it was reverted.
+  Needs: a hand nav edit on the stair - user decision.
+- ze_HTC_level2: the nav covers x -3850..-900 only (265 areas); the map goes on to x 2560. The elevator buttons
+  at (-1075 -1266) and (-913 -1296) have no target (the lift isn't in the map) and the door by them is one nothing
+  opens (`impassable_door1`). How people get down past it couldn't be traced from the entities. Needs a look in
+  game - user decision.
+- ze_jurassicpark4: the spawn sits in a func_wall box (2176..3840, -3968..-2160, z 30..258, rendermode 4); nav
+  inside it doesn't join the rest (65 areas). Needs a look in game.
+- ze_mario_tower_lg: the escape is the cloud (track train `nube_escape_final`, called by the button that fires
+  `mario_escape_final_001`); its stops aren't within 900 of the end, so it isn't read as the escape ride.
+- ze_nuke_v1, ze_moon_palace_b3, ze_safe_base4: the walk from the spawn stops early (650/1254, 247/2228,
+  400/1036). moon_palace: the spawn hall's way out is a 64-unit step then a 144-unit sill with a func_wall over it
+  (y -1940); safe_base4 stops at (-888 -888) beside unlinked floor at the same height. Not traced further.
+- Zombie play: unchanged (the run-while-fighting, kiting and holds are human-only; zombies keep out of deadly
+  floors now, like the humans).
+
+## Relearned navs (not uploaded)
+
+On testbench_ubuntu: `~/sim/ze2/nav3/` (the 7 shipped ZE maps) and `~/sim/ze2/nav4/` (the 5 new ones), each
+`.nav` + `.lsv`, learned with the ls-ze2 brain, `bot_ls_nav_course 2`, `bot_ls_nav_drop 450`, `bot_ls_mapio 1`
+(script `~/sim/ze2/zelearn.sh`). Copies on the Mac: `~/loner-strike-sim/navpack/ze-relearn-20261201/` (24 files). Worth uploading where they walk further than
+the shipped ones: ze_atix_apocalyptic_dp (teleport destinations), ze_blackmesa_cave, ze_glacial_facility_dp and _1_dp,
+ze_keep_surviving_dp_v2 (a few more areas); HTC_level1/2 learn the same as shipped. The 5 new maps have no shipped navs.
