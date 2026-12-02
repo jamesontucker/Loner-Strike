@@ -1,0 +1,185 @@
+# Glossary: Brazilian Portuguese (pt-BR)
+
+AMX Mod X code `bp`. Readers are Brazilian CS 1.6 / CZ players (lan house generation and
+today's pub/mix players). Brazilian CS keeps a lot of English; write what they say, not
+what a dictionary says.
+
+## Tone
+
+- **você**, informal and direct, never "o senhor" and never "tu" conjugations.
+- Short, friendly, gamer tone. Imperative for buttons and instructions: "Salvar",
+  "Clique em", "Abra o jogo" (not "Por favor, abra").
+- Buttons are infinitives (Salvar, Cancelar, Instalar); busy labels are gerunds with "…"
+  (Salvando…, Instalando…).
+- Typography: double quotes "…", decimal comma (1,5), thousands with a dot (16.000), but
+  keep `$16,000` as the game prints it. No space before : ? !
+- Brazilian spelling (Acordo Ortográfico): "ação", "registro", "arquivo", "tela",
+  "celular" (not "telemóvel"), "baixar" (not "descarregar"), "usuário".
+- Plurals: `_one`, `_many`, `_other` (`_many` = `_other` text). Ordinals: `_ordinal_other`
+  only (3ª onda / 3º round written with º/ª where needed).
+
+## Gameplay terms
+
+| English | pt-BR | Notes |
+|---|---|---|
+| round | round | always "round" (os rounds), never "rodada" in CS context |
+| match | partida | a match/game; "Match mode" = modo Match |
+| map | mapa | map names never translated |
+| game mode / mode | modo de jogo / modo | |
+| bot / bots | bot / bots | |
+| bomb | bomba (C4) | "plantar a bomba", "desarmar a bomba" |
+| bomb site | bomb / site (A, B) | "bomb A", "site B" |
+| defuse | desarmar | defuse kit = kit de desarme |
+| hostage | refém | rescue = resgatar |
+| team | time | "time" (BR), not "equipa" |
+| Terrorist / T | Terrorista / TR | Brazilians write TR; in-game official name Terroristas |
+| Counter-Terrorist / CT | Contra-Terrorista / CT | |
+| frag | frag | |
+| kill | kill / abate | "kills" in scores; "matar" as verb |
+| death | morte | |
+| headshot | headshot (HS) | |
+| spawn / respawn | spawn / respawn | "renascer" only in long explanations |
+| buy / buy menu | comprar / menu de compra | |
+| freeze time | freeze time | |
+| knife | faca | knife round = round de faca |
+| AWP, Scout, Deagle, AK, M4 | AWP, Scout, Deagle, AK, M4 | keep weapon names as the game shows |
+| HE grenade | granada HE | |
+| primaries | armas primárias | |
+| friendly fire | fogo amigo (FF) | |
+| bunnyhop / bhop | bunny hop / bhop | |
+| spray (logo) | spray | also "spray" for spraying bullets |
+| clutch, eco, rush, camp, lurker | clutch, eco, rush, camperar, lurker | |
+| AFK, ping, lag | AFK, ping, lag | |
+| scoreboard | placar | |
+| clan tag | tag do clã | |
+| warmup | aquecimento (warmup) | |
+| half-time / overtime | intervalo / prorrogação (overtime) | |
+| knife round | round de faca | |
+| tactical pause | pause tático | |
+| side | lado | |
+| draw | empate | |
+| captain | capitão | |
+| ready / not ready | pronto / não pronto | commands like `/ready` kept |
+| scrim | scrim / mix | |
+| pub server | servidor pub / pub | |
+| God mode | modo Deus (god mode) | tag: "god" |
+| noclip | noclip | |
+| wallhack, aimbot, spinbot, triggerbot | wallhack, aimbot, spinbot, triggerbot | |
+| hacker | hacker / cheater | |
+| teabag | teabag | |
+| tilt | tiltar / tiltado | |
+| callouts | callouts | |
+| rock the vote / rtv | votação de mapa (rtv) | keep `rtv`, `rtm` |
+| nominate | indicar | |
+| demo (.dem) | demo | |
+| kill feed | kill feed | |
+| difficulty | dificuldade | Fácil, Normal, Difícil, Expert |
+| personality | personalidade | |
+| regular (bot/player) | frequentador / regular | "os regulares" = recurring players |
+
+## App terms
+
+| English | pt-BR | Notes |
+|---|---|---|
+| app | app | |
+| game | jogo | |
+| Play (page/button) | Jogar | |
+| server | servidor | |
+| dedicated server | servidor dedicado | |
+| host / hosting | hospedar / hospedagem; "criar o servidor" | "a game you host" = um jogo hospedado por você |
+| setup / set up | instalação / configurar | "Run full setup" = Rodar instalação completa |
+| mods | mods | page name "Mods" |
+| add-ons | add-ons | page name "Add-ons" |
+| Rules (page) | Regras | match settings |
+| Fun & effects | Diversão e efeitos; sidebar "Diversão" | |
+| settings | configurações | page name "Configurações" |
+| preset | preset | |
+| admin | admin | roles: Dono, Admin, Moderador, VIP |
+| moderation | moderação | |
+| ban / kick / mute | banir / kickar / mutar; noun ban, kick, mute | "kickar" is what BR admins say |
+| slay / slap | slay / slap (matar / dar tapa) | menu items: "Slay (matar)", "Slap (tapa)" |
+| rotation | rotação (de mapas) | |
+| Tools | Ferramentas | page name |
+| editor | editor | |
+| Studio / Game Mode Studio | Studio / Game Mode Studio | name, keep |
+| Game Mode Menu | Game Mode Menu (menu do jogo) | name of in-game menu, keep; F3 |
+| nav / nav file | nav / arquivo .nav | "ensinar o mapa aos bots" = learn a map |
+| learn (a map) | aprender | Re-learn = Reaprender |
+| waypoint | waypoint | |
+| plugin | plugin | |
+| build / compile | compilar | "didn't build" = não compilou |
+| Repair | Reparar | |
+| Get more | Baixar mais | page name |
+| Skins & models | Skins e modelos | |
+| player model | modelo de jogador | |
+| sound pack | pacote de sons | |
+| pack (maps) | pack | |
+| favorite | favorito | |
+| hidden | oculto | |
+| Community | Comunidade | page name |
+| backup / restore | backup / restaurar | |
+| defaults | padrões | "Restore defaults" = Restaurar padrões |
+| phone / phone panel | celular / painel do celular | |
+| QR code | QR code | |
+| token | token | |
+| port | porta | |
+| router | roteador | |
+| firewall | firewall | |
+| Find servers | Procurar servidores | page name; game's own "Find Servers" = "Encontrar servidores" (HL BR) |
+| player slots | slots | |
+| upload / download | enviar / baixar | |
+| update | atualização / atualizar | |
+| next map | próximo mapa | |
+| map restart | reinício do mapa | |
+| Moderation (page) | Moderação | |
+| Stats | Estatísticas | |
+| Welcome page | Página de boas-vindas | |
+| Play with friends | Jogar com amigos | |
+| Servers | Servidores | |
+| Maps | Mapas | |
+| Sounds | Sons | |
+| My library | Minha biblioteca | |
+| AI agent | agente de IA | |
+| Smarter chat | Chat mais esperto | |
+
+## UI verbs
+
+| English | pt-BR |
+|---|---|
+| Save / Saving… | Salvar / Salvando… |
+| Cancel | Cancelar |
+| Close | Fechar |
+| Back | Voltar |
+| Try again | Tentar de novo |
+| Delete / Remove | Excluir / Remover |
+| Install / Reinstall | Instalar / Reinstalar |
+| Start / Stop | Iniciar / Parar |
+| Restart | Reiniciar |
+| Open | Abrir |
+| Add | Adicionar |
+| Copy / Copied | Copiar / Copiado |
+| Undo / Redo | Desfazer / Refazer |
+| Import / Export | Importar / Exportar |
+| Rename | Renomear |
+| Search | Buscar |
+| Show / Hide | Mostrar / Ocultar |
+| Switch (game) | Trocar |
+| Got it | Entendi |
+| Couldn't … | Não foi possível … |
+
+## Setting option labels (quoted in rules notes)
+
+These labels aren't in a catalog yet; when they are, use these so the notes match:
+Fixed = Fixo, Fill server = Completar servidor, Per human = Por humano, Minimal = Mínimo,
+Radio = Rádio, None = Nenhum, Remove = Remover, Players vote = Votação dos jogadores,
+Next on the list = Próximo da lista, Random from the list = Aleatório da lista,
+Toxic = Tóxico, Friendly = Amigável, Plain = Simples, Closet / Mixed / Rage =
+Disfarçado / Misto / Rage, Mostly = Quase sempre, Always = Sempre, Their own way = Do jeito
+deles, "Bots can be rude" = Bots podem ser grosseiros, "Spawn protection" = Proteção de
+spawn, "Bots answer you" = Bots respondem você, "Welcome screen" = Tela de boas-vindas,
+Random (spawns) = Aleatório.
+
+## Bot styles
+
+Original, Lobby de noob, Servidor pub, Lobby misto, Lan house (LAN party), Matchmaking,
+Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
