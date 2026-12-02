@@ -119,7 +119,7 @@ function Picked({ i, h }: { i: number; h: Hint }) {
         </strong>
         <span className="mono small-note">
           {Math.round(p[0])} {Math.round(p[1])} {Math.round(p[2])}
-          {h.kind === "route" ? ` · ${h.pts.length} points` : ""}
+          {h.kind === "route" ? tx("points", { ptsCount: h.pts.length }) : ""}
         </span>
       </div>
       <div className="hints-fields">

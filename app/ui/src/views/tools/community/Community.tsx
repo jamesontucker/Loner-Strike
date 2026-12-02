@@ -258,7 +258,7 @@ function ModeNeeds({ needs }: { needs: Needs }) {
             {needs.maps.map((m) => (
               <li key={m.name}>
                 {m.name}
-                {m.name === needs.defaultMap ? " (default)" : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">{tx("notSharedOnTheCommunity")}</span>}
+                {m.name === needs.defaultMap ? tx("default") : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">{tx("notSharedOnTheCommunity")}</span>}
               </li>
             ))}
           </ul>
@@ -313,7 +313,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
           {KIND_LABEL()[e.kind]}
           {e.author ? ` · ${e.author}` : ""}
           {e.updated || e.added ? ` · ${ago(e.updated || e.added)}` : ""}
-          {e.have ? " · in your game" : ""}
+          {e.have ? tx("game") : ""}
         </span>
         {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
         {(e.creatures ?? 0) > 0 && (
@@ -617,8 +617,8 @@ function Creation({ d }: { d: Details }) {
                   <code>{f.file}</code>
                   <span className="muted small-note">
                     {sizeText(f.size)} · {ago(f.added)}
-                    {!f.clean ? " · flagged by GameBanana's virus check" : !f.supported ? " · not something the app installs" : ""}
-                    {d.item?.file === f.id ? " · the one Loner-Strike lists" : ""}
+                    {!f.clean ? tx("flaggedGamebananasVirusCheck") : !f.supported ? tx("notSomethingAppInstalls") : ""}
+                    {d.item?.file === f.id ? tx("oneLonerStrikeLists") : ""}
                   </span>
                 </li>
               ))}
@@ -707,7 +707,7 @@ function BotFacts({ d }: { d: Details }) {
   const h = d.item!.health;
   return (
     <ul className="cm-facts">
-      <li>{m.nav ? (m.lsv ? tx("botsKnowThisMapFrom") : "Comes with a bot nav; their map knowledge fills in as you play.") : tx("noBotNavBotsLearn")}</li>
+      <li>{m.nav ? (m.lsv ? tx("botsKnowThisMapFrom") : tx("comesBotNavMap")) : tx("noBotNavBotsLearn")}</li>
       {m.nav && m.places && <li>{tx("placesAreNamedSoBots")}</li>}
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (

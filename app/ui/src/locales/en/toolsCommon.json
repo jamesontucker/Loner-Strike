@@ -499,5 +499,11 @@
   "leave": "Leave",
   "recording": "Recording",
   "leaveFocusMode": "Leave focus mode",
-  "focusToolFillsWindow": "Focus: the tool fills the window"
+  "focusToolFillsWindow": "Focus: the tool fills the window",
+  "page": "its page",
+  "points": " · {{ptsCount}} points",
+  "line_one": "+{{count}} line",
+  "line_other": "+{{count}} lines",
+  "line2_one": "−{{count}} line",
+  "line2_other": "−{{count}} lines"
 }

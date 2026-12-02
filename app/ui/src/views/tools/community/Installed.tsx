@@ -174,8 +174,8 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
       <div className="toolbar cm-toolbar">
         <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels="All Maps Modes Prefabs Sprays Textures" current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
-          {q.data.items.length} installed{updates ? ` · ${updates} update${updates === 1 ? "" : "s"} available` : ""}
-          {q.data.waiting ? ` · ${q.data.waiting} waiting for the next map change` : ""}
+          {q.data.items.length} installed{updates ? tx("updateAvailable2", { count: updates }) : ""}
+          {q.data.waiting ? tx("waitingNextMapChange2", { waiting: q.data.waiting }) : ""}
         </span>
         {updates > 1 && <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("updating")} label={tx("updateAll")} onClick={all} />}
       </div>

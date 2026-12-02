@@ -131,7 +131,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
   const setNames = (ids: number[], place: string, what?: string) => {
     const next = { ...edits };
     for (const id of ids) next[id] = place;
-    push(next, what ?? (place ? `name ${ids.length} area${ids.length === 1 ? "" : "s"} ${place}` : `take the name off ${ids.length} area${ids.length === 1 ? "" : "s"}`));
+    push(next, what ?? (place ? tx("nameArea", { count: ids.length, place }) : tx("takeNameOffArea", { count: ids.length })));
   };
   const undo = () => at > 0 && setAt(at - 1);
   const redo = () => at < history.length - 1 && setAt(at + 1);
@@ -330,7 +330,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
               <input className="search" list="co-names" placeholder={tx("placeNameEGCatwalk")} aria-label={tx("placeName")} maxLength={31} value={name} onChange={(e) => setName(e.target.value.replace(/\s+/g, ""))} />
               <datalist id="co-names">
                 {[...new Set([...counts.map((c) => c[0]), ...nav.voice, ...nav.chat])].map((n) => (
-                  <option key={n} value={n}>{voice.has(n) ? "bots say it on the radio" : "in chat"}</option>
+                  <option key={n} value={n}>{voice.has(n) ? tx("botsSayRadio") : tx("chat")}</option>
                 ))}
               </datalist>
               {tool === "pick" && (
@@ -341,7 +341,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
               )}
             </form>
             {trimmed && !nameOk && <p className="co-bad small-note">{tx("lettersAndNumbersAndStarting")}</p>}
-            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? "🔊 Said on the radio" : tx("inChatOnly")}: “{spoken(trimmed)}”</p>}
+            {nameOk && <p className="muted small-note">{voice.has(trimmed) ? tx("saidRadio") : tx("inChatOnly")}: “{spoken(trimmed)}”</p>}
             {known.length > 0 && (
               <details className="co-known">
                 <summary>{tx("namesBotsKnow")}</summary>
@@ -414,7 +414,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </section>
 
           <p className="small-note muted co-foot">
-            {nav.knowledge === false ? "The bots' map knowledge is for another nav; they work it out again when they next play the map. " : tx("namesDonTMoveAreas")}
+            {nav.knowledge === false ? tx("botsMapKnowledgeAnother") : tx("namesDonTMoveAreas")}
             <button className="linkish" onClick={() => useNav.getState().go("tools", `doctor:${map}`)}>{tx("checkTheMapInThe")}</button>
           </p>
         </aside>

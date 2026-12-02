@@ -532,5 +532,17 @@
   "textures": "Textures",
   "creature": "Creature",
   "other": "Other",
-  "featured": "Featured"
+  "featured": "Featured",
+  "default": " (default)",
+  "game": " · in your game",
+  "flaggedGamebananasVirusCheck": " · flagged by GameBanana's virus check",
+  "notSomethingAppInstalls": " · not something the app installs",
+  "oneLonerStrikeLists": " · the one Loner-Strike lists",
+  "comesBotNavMap": "Comes with a bot nav; their map knowledge fills in as you play.",
+  "updateAvailable2_one": " · {{count}} update available",
+  "updateAvailable2_other": " · {{count}} updates available",
+  "waitingNextMapChange2": " · {{waiting}} waiting for the next map change",
+  "makers": "the maker's",
+  "mode": "mode \"{{mode}}\"",
+  "by2": " · by {{author}}"
 }

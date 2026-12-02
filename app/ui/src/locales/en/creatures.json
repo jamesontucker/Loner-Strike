@@ -427,5 +427,9 @@
   "walk": "Walk",
   "run": "Run",
   "flinch": "Flinch",
-  "die": "Die"
+  "die": "Die",
+  "creatureAbout_one": " with {{count}} creature about",
+  "creatureAbout_other": " with {{count}} creatures about",
+  "gameRunning": "Your game is running{{part}}.",
+  "built": "built in"
 }

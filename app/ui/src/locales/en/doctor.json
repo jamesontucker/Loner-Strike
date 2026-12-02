@@ -139,5 +139,10 @@
   "resMissing": "{{name}}.res is missing {{missingCount}}",
   "theresNoRes": "There's no {{name}}.res",
   "resLists": "{{name}}.res lists {{listed}}",
-  "resNamesNotComputer": "{{name}}.res names {{brokenCount}} not on this computer"
+  "resNamesNotComputer": "{{name}}.res names {{brokenCount}} not on this computer",
+  "player": " (every player has it)",
+  "onlyIn": "only in {{folder}}",
+  "notComputer": "not on this computer",
+  "cantRead": " · can't be read: {{error}}",
+  "allGood2": "✓ All good"
 }

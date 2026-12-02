@@ -140,5 +140,8 @@
   "tWin_other": ", CT win",
   "round": "Round {{value}}: {{duration}}{{part}}",
   "falls": "Falls",
-  "fights": "Fights"
+  "fights": "Fights",
+  "dropsUnits": " · drops of up to {{drop}} units",
+  "fall_one": "{{placeOr}}: {{count}} fall",
+  "fall_other": "{{placeOr}}: {{count}} falls"
 }

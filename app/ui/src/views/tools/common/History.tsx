@@ -119,8 +119,8 @@ function changeText(v: SafetyVersion, afterSize: number | null): string {
   if (v.same) return tx("noVisibleChange");
   if (v.added !== undefined && v.removed !== undefined) {
     const parts = [];
-    if (v.added) parts.push(`+${v.added} line${v.added === 1 ? "" : "s"}`);
-    if (v.removed) parts.push(`−${v.removed} line${v.removed === 1 ? "" : "s"}`);
+    if (v.added) parts.push(tx("line", { count: v.added }));
+    if (v.removed) parts.push(tx("line2", { count: v.removed }));
     return parts.length ? parts.join(", ") : tx("linesMoved");
   }
   if (afterSize !== null && afterSize !== v.size) {

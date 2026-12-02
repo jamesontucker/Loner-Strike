@@ -696,7 +696,7 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
         <ul className="tools-links navfix-links">
           {out.map((l) => (
             <li key={`${l.id}-${l.d}`}>
-              <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : ", one way"})</span></span>
+              <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : tx("oneWay3")})</span></span>
               <button className="btn small" disabled={busy} title={tx("removeThisLinkBothWays")} onClick={() => void edit("Unlinking…", { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
             </li>
           ))}

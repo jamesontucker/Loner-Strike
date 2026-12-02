@@ -60,7 +60,7 @@ function pinsOf(r: Report): Pin[] {
   const p: Pin[] = [];
   const add = (kind: Pin["kind"], list: Spot[], text: (s: Spot) => string) =>
     list.forEach((s) => p.push({ kind, at: [s.at[0], s.at[1]], text: text(s), size: s.count }));
-  add("fall", r.fallSpots, (s) => `${placeOr(s)}: ${s.count} ${s.count === 1 ? "fall" : "falls"}`);
+  add("fall", r.fallSpots, (s) => tx("fall", { count: s.count, placeOr: placeOr(s) }));
   add("stuck", r.stuckSpots, (s) => tx("stuckSInAll", { placeOr: placeOr(s), round: Math.round(s.seconds) }));
   add("hurt", r.hurtSpots, (s) => tx("theMapKilled", { placeOr: placeOr(s), count: s.count }));
   (r.fightSpots ?? []).forEach((s) =>

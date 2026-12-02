@@ -214,7 +214,7 @@ export function CreditLine({ credit }: { credit?: AssetCredit }) {
         {" "}
         ·{" "}
         <a href={credit.page.url} target="_blank" rel="noreferrer">
-          {credit.page.name || "its page"} ↗
+          {credit.page.name || tx("page")} ↗
         </a>
       </span>,
     );

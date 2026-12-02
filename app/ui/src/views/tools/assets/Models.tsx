@@ -78,7 +78,7 @@ export function Models() {
             <li key={`${m.folder}/${m.path}`}>
               <button className="assets-list-item" aria-pressed={picked?.folder === m.folder && picked.path === m.path} onClick={() => setPicked(m)} title={`${m.folder}/${m.path}`}>
                 <span className="assets-list-name">{m.name}</span>
-                <span className="muted assets-list-where">{m.folder}{m.imported ? " · yours" : ""}</span>
+                <span className="muted assets-list-where">{m.folder}{m.imported ? tx("yours") : ""}</span>
               </button>
             </li>
           ))}

@@ -86,7 +86,7 @@ function RecordingList() {
         <div className="tools-recs">
           {recs.map((r) => (
             <button key={r.id} className="tools-rec" disabled={!!r.error} title={r.error ?? tx("clickToWatchIt", { file: r.file })} onClick={() => openReplay(r.id, r.map)}>
-              <span className="tools-rec-map">{r.map || "unknown map"}</span>
+              <span className="tools-rec-map">{r.map || tx("unknownMap")}</span>
               {r.source && <span className="small-note tools-rec-source">{r.source}</span>}
               <span className="muted small-note">{when(r.when)}</span>
               {r.error ? (
@@ -95,7 +95,7 @@ function RecordingList() {
                 <span className="small-note">
                   {mins(r.seconds)} · {who(r)}
                   {r.kills > 0 ? ` · ${count(r.kills, "kill", "kills")}` : ""}
-                  {r.hasTrace ? " · with bot thoughts" : ""}
+                  {r.hasTrace ? tx("withBotThoughts") : ""}
                 </span>
               )}
             </button>

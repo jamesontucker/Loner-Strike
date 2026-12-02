@@ -47,7 +47,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
         <dt>{tx("moves")}</dt>
         <dd>{moves.length ? moves.join(", ") : "walk"}</dd>
         <dt>{tx("group")}</dt>
-        <dd>{nav.island[index] === 0 ? "connected to the rest" : <span className="tools-warn">{tx("cutOffFromTheRest2")}</span>}</dd>
+        <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffFromTheRest2")}</span>}</dd>
         <dt>{tx("hidingSpots")}</dt>
         <dd>{a.hiding.length}</dd>
         {knowOk && knowFacts(know, index).map(([k, v]) => (
@@ -99,7 +99,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
   return (
     <section className="tools-panel" aria-label={tx("picked")}>
       <h3 style={{ color: TEAM_COLOUR[p.team] }}>{p.name}</h3>
-      <p className="small-note muted">{p.bot ? tx("bot") : tx("player")} · {p.team === 1 ? tx("terrorist") : p.team === 2 ? "Counter-Terrorist" : "no team"}{s ? ` · ${s.hp} hp` : " · dead"}</p>
+      <p className="small-note muted">{p.bot ? tx("bot") : tx("player")} · {p.team === 1 ? tx("terrorist") : p.team === 2 ? "Counter-Terrorist" : tx("noTeam")}{s ? tx("hp", { hp: s.hp }) : tx("dead")}</p>
       <div className="row">
         {s && <button className="btn small" onClick={() => look(s.pos, 120)}>{tx("lookAt")}</button>}
         {s && <button className="btn small" onClick={() => setFollow(id)}>{tx("follow")}</button>}
@@ -128,7 +128,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
             {Number(row.enemy) > 0 && (
               <div className="tools-key">
                 <dt>{tx("enemy")}</dt>
-                <dd>{replay.players.find((x) => x.id === Number(row.enemy))?.name ?? `#${row.enemy}`}{Number(row.attacking) ? " (attacking)" : ""}</dd>
+                <dd>{replay.players.find((x) => x.id === Number(row.enemy))?.name ?? `#${row.enemy}`}{Number(row.attacking) ? tx("attacking") : ""}</dd>
               </div>
             )}
           </dl>

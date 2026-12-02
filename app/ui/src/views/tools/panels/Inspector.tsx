@@ -125,7 +125,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
           <dt>{tx("texture")}</dt>
           <dd className="mono">{sel.texture}</dd>
           <dt>{tx("partOf")}</dt>
-          <dd>{brush ? <button type="button" className="link inline" onClick={() => goTo(brush)}>{brush.classname}</button> : "the world"}</dd>
+          <dd>{brush ? <button type="button" className="link inline" onClick={() => goTo(brush)}>{brush.classname}</button> : tx("world")}</dd>
           <dt>{tx("point")}</dt>
           <dd className="mono">{fmtVec(sel.point)}</dd>
         </dl>

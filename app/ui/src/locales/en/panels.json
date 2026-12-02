@@ -175,5 +175,15 @@
   "corners": "Corners",
   "pickAreaAnglesBots": "Pick an area for the angles bots watch from it; brighter = more important.",
   "mapWalkableAreasBots": "The map of walkable areas bots use to get around. Areas no other area leads to (islands) show in red; one-way links in orange.",
-  "yellowLineHeadingYellow": "The yellow line is where it's heading; a yellow post is a noise it heard."
+  "yellowLineHeadingYellow": "The yellow line is where it's heading; a yellow post is a noise it heard.",
+  "world": "the world",
+  "cutOffRest": ", {{value}} cut off from the rest",
+  "oneWayLinks": ", {{oneWayCount}} one-way links",
+  "ladders2": ", {{laddersCount}} ladders",
+  "connectedRest": "connected to the rest",
+  "noTeam": "no team",
+  "hp": " · {{hp}} hp",
+  "dead": " · dead",
+  "attacking": " (attacking)",
+  "dropped": " · dropped {{drop}}"
 }

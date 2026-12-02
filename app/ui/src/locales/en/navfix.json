@@ -175,5 +175,7 @@
   "precise": "Precise",
   "botsWalkCarefullyDont": "Bots walk carefully and don't cut corners (narrow beams, ledges).",
   "noJump": "No jump",
-  "botsNeverJump": "Bots never jump here."
+  "botsNeverJump": "Bots never jump here.",
+  "last": " · last: {{did}}",
+  "oneWay3": ", one way"
 }

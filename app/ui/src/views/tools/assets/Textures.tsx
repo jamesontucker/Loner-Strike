@@ -88,7 +88,7 @@ export function Textures() {
             <option value="maps">{tx("insideMaps")}</option>
             {list.map((w) => (
               <option key={wadKey(w)} value={wadKey(w)} disabled={!!w.error} title={w.error || undefined}>
-                {w.name} ({w.folder}){w.custom ? " · yours" : ""}{w.error ? " · can't be read" : w.textures != null ? ` · ${w.textures}` : ""}
+                {w.name} ({w.folder}){w.custom ? tx("yours") : ""}{w.error ? tx("cantRead") : w.textures != null ? ` · ${w.textures}` : ""}
               </option>
             ))}
           </select>

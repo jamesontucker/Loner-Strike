@@ -75,8 +75,8 @@ function FileList({ rows }: { rows: FileRow[] }) {
         <li key={f.path} className={f.status}>
           <code>{f.path}</code>
           <span className="muted small-note">
-            {f.status === "ok" ? `in ${f.folder}${f.stock ? " (every player has it)" : ""}` : f.status === "elsewhere" ? `only in ${f.folder}` : "not on this computer"}
-            {f.error ? ` · can't be read: ${f.error}` : ""}
+            {f.status === "ok" ? `in ${f.folder}${f.stock ? " (every player has it)" : ""}` : f.status === "elsewhere" ? tx("onlyIn", { folder: f.folder }) : tx("notComputer")}
+            {f.error ? tx("cantRead", { error: f.error }) : ""}
           </span>
         </li>
       ))}
@@ -320,7 +320,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
       <ActionBar
         dirty={false}
         working={busy === "all" ? tx("fixing") : busy === "copy" ? tx("copying") : busy === "res" ? tx("saving") : busy === "learn" ? tx("starting") : null}
-        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("toLookAt", { todo }) : "✓ All good"}</span>}
+        status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("toLookAt", { todo }) : tx("allGood2")}</span>}
         where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
         info="Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
         save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: tx("fixing"), onClick: fixAll, disabled: off } : null}

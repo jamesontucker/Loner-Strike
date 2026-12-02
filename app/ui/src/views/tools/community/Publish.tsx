@@ -236,7 +236,7 @@ function PrefabList({ onPick }: { onPick: (id: string) => void }) {
           <li key={p.id}>
             <button className="tl-map" onClick={() => onPick(p.id)}>
               <span className="tl-map-name">{p.name}</span>
-              <span className="muted small-note">{p.brushes} brushes{p.entities ? `, ${p.entities} entities` : ""}</span>
+              <span className="muted small-note">{p.brushes} brushes{p.entities ? tx("entities", { entities: p.entities }) : ""}</span>
             </button>
           </li>
         ))}
@@ -330,7 +330,7 @@ function MadeIt({ origin, maker, mine, setMine, allowed, setAllowed }: { origin:
       <Segmented label={tx("didYouMakeThisMap")} values="yes no" labels="Yes, I made it|No, someone else did" current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
       {mine === "no" && (
         <label className="cm-wide-check">
-          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {tx("iHave")} {maker ? `${maker}'s` : "the maker's"} {tx("permissionToShareIt")}
+          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {tx("iHave")} {maker ? `${maker}'s` : tx("makers")} {tx("permissionToShareIt")}
         </label>
       )}
     </div>
@@ -474,7 +474,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       <Step n={5} title={tx("creditsAndPermissions")} id="cm-credits" note={tx("whereEachFileTheMap")}>
         {theirs && (
           <p className="small-note" data-testid="cm-map-maker">
-            {tx("theMapItselfIs")} {otherMaker ? <>by <b>{otherMaker}</b></> : "someone else's"}{tx("nameThemInAboutIt")}
+            {tx("theMapItselfIs")} {otherMaker ? <>by <b>{otherMaker}</b></> : tx("someoneElses")}{tx("nameThemInAboutIt")}
           </p>
         )}
         {(r.assets ?? []).some((a) => a.source !== "stock" && a.source !== "mine") ? (

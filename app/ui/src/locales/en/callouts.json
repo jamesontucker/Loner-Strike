@@ -93,5 +93,13 @@
   "leave": "Leave",
   "navMadeAnotherVersion": "This nav was made for another version of the map. Names still work; the map doctor can teach bots the map again.",
   "clickPlacePickAreas": "Click a place to pick its areas (Shift adds) and make it the brush. Names with 🔊 have a radio voice line; any other name works in bot chat and voice commands (capitals and _ become spaces: UpperTunnel is 'upper tunnel'). Saving adds new names to the game's place list (BotChatter.db), which it needs to keep them.",
-  "suggestionsFillNamesMap": "Suggestions only fill in names on the map; nothing is saved until you save, and Undo takes them back."
+  "suggestionsFillNamesMap": "Suggestions only fill in names on the map; nothing is saved until you save, and Undo takes them back.",
+  "nameArea_one": "name {{count}} area {{place}}",
+  "nameArea_other": "name {{count}} areas {{place}}",
+  "takeNameOffArea_one": "take the name off {{count}} area",
+  "takeNameOffArea_other": "take the name off {{count}} areas",
+  "botsSayRadio": "bots say it on the radio",
+  "chat": "in chat",
+  "saidRadio": "🔊 Said on the radio",
+  "botsMapKnowledgeAnother": "The bots' map knowledge is for another nav; they work it out again when they next play the map. "
 }

@@ -148,7 +148,7 @@ function FallList({ replay, names }: { replay: Replay; names: Map<number, string
               s.setPlaying(false);
               s.setTime(Math.max(replay.start, (k.fall?.fromT ?? k.t) - 2));
               s.look(k.fall?.from ?? k.at, 300);
-            }}>{clock(Math.floor(Math.max(0, k.t - replay.start)))} {names.get(k.victim) ?? "?"}{k.fall ? ` · dropped ${Math.round(k.fall.drop)}` : ` · ${k.cause}`}</button>
+            }}>{clock(Math.floor(Math.max(0, k.t - replay.start)))} {names.get(k.victim) ?? "?"}{k.fall ? tx("dropped", { drop: Math.round(k.fall.drop) }) : ` · ${k.cause}`}</button>
           </li>
         ))}
       </ul>

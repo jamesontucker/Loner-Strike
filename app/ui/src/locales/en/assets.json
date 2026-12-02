@@ -112,5 +112,8 @@
   "weaponsGround": "Weapons on the ground",
   "hostages": "Hostages",
   "props": "Props",
-  "remove": "Remove"
+  "remove": "Remove",
+  "yours": " · yours",
+  "cantRead": " · can't be read",
+  "matching": " matching \"{{q}}\" in {{inWords}}"
 }

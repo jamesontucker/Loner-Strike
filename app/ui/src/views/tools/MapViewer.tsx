@@ -125,7 +125,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
       </div>
       {missing.length > 0 && (
         <Banner>
-          {missing.length === 1 ? "1 texture is missing" : tx("texturesAreMissing", { count: missing.length })}: {missing.slice(0, 6).join(", ")}
+          {missing.length === 1 ? tx("n1TextureMissing") : tx("texturesAreMissing", { count: missing.length })}: {missing.slice(0, 6).join(", ")}
           {missing.length > 6 ? "…" : ""}{tx("theyShowAsAMagenta")}
           {wads.length > 0 && <> {wads.length === 1 ? tx("theFileIsnTIn", { v1: wads[0] }) : tx("theseFilesArenTIn", { join: wads.join(", ") })}</>}
         </Banner>

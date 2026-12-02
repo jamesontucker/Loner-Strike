@@ -228,7 +228,7 @@ export default function Creatures() {
       ? tx("yourGameIsnTRunning")
       : !live.data.creatures
         ? tx("theRunningGameHasNo")
-        : `Your game is running${live.data.alive ? ` with ${live.data.alive} creature${live.data.alive === 1 ? "" : "s"} about` : ""}.`
+        : tx("gameRunning", { part: live.data.alive ? tx("creatureAbout", { count: live.data.alive }) : "" })
     : tx("checkingYourGame");
   const liveType = t && live.data?.types?.find((x) => x.name === t.name);
   const canSpawn = !!t && !!live.data?.creatures && !dirty && savedNames.includes(t.name);
@@ -306,7 +306,7 @@ export default function Creatures() {
                           {x.name} · {CATEGORY_WORDS()[x.category] ?? x.category}
                         </span>
                       </span>
-                      {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : "built in"}</span> : <span className="cs-tag own">yours</span>}
+                      {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : tx("built")}</span> : <span className="cs-tag own">yours</span>}
                     </button>
                   </li>
                 );

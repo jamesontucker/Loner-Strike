@@ -71,8 +71,8 @@ export default function ServerContent({ server }: { server: { id: string; name: 
             <strong>{i.name}</strong>
             <span className="muted small-note">
               {" "}
-              {i.kind === "map" ? (i.maps.length ? i.maps.join(", ") : "map") : `mode "${i.mode}"`}
-              {i.author ? ` · by ${i.author}` : ""}
+              {i.kind === "map" ? (i.maps.length ? i.maps.join(", ") : "map") : tx("mode", { mode: i.mode })}
+              {i.author ? tx("by2", { author: i.author }) : ""}
             </span>
           </span>
         </label>
