@@ -343,3 +343,36 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | units (game) | birim | |
 | see-through / clear (color) | saydam | |
 | click (in key combos) | tık | "B + tık", "Shift+tık" |
+
+## Community, creatures, spray, people (added with community/creatures/spray/people)
+
+| English | Turkish | Notes |
+|---|---|---|
+| creation (Community) | eser / eserler | |
+| credits / credit (verb) | emeği geçenler / emeğini belirtmek | GameBanana's Credits/Authors kept in English |
+| publish / unlist / list again | yayınla / listeden kaldır / yeniden listele | |
+| package | paket | "Paketi hazırla" |
+| entry (Community listing) | kayıt | |
+| Try it / Get / Get everything | Dene / Al / Hepsini al | |
+| badges | Botlarla çalışır, Botlarla kontrol edildi, Öne çıkan, Loner-Strike ile yapıldı | Must fix = Düzeltilmeli, Worth a look = Bakmaya değer |
+| maker / by X | yapımcı / " · yapan: X" | never a suffix on the name |
+| permission choices | Evet / Önce sor / Sadece aynı hakları verirsen / Hayır | |
+| ported | port edilmiş | |
+| report (creation) | şikâyet et | |
+| cover card | kapak kartı | |
+| type (creature type) / built in / template | tür / yerleşik / şablon | "Şablondan yeni" |
+| wave / mix / weight / lineup | dalga / karışım / ağırlık / dalga listesi | |
+| tier / enrage, enraged | kademe ("Kademe 2") / öfke, öfkeli | |
+| pack round | sürü dalgası | |
+| stand-in (model) | yedek model | |
+| aggression / home range / flee point | saldırganlık / ev alanı / kaçış noktası | |
+| behaviors | Avla, Koru, Devriye gez, Dolaş, Sabit dur, Uzak dur | |
+| creature names | headcrab, garg, gonarch, vortigaunt, hound, snark kept; templates Zombi, Koşucu, Dev (Brute), Tükürücü (Spitter), Suikastçı, Asker, Taret | |
+| spray suffixes | sprayi, sprayin, sprayler (no apostrophe, as in tools) | |
+| design / layer / canvas / sticker | tasarım / katman / kanvas / çıkartma | template = şablon |
+| lettering / words (layer) | yazı stili / yazı | |
+| one color / full color | tek renk / tam renk | |
+| kind of people / trait / value | insan tipi / özellik / değer | fixed = sabit |
+| play styles | Rusher, Gezgin, Lurker, Temkinli, Kampçı, Bıçakçı, Ninja, Bombacı, Görev oyuncusu | |
+| talk / temper / warmth | Konuşma (Sessiz, Az konuşan, Geveze, Spamcı) / Sinir (Sakin, Tiltçi) / Sıcaklık | |
+| admin wannabe / passing through / often away | admin özentisi / uğrayıp geçen / sık sık AFK | |
