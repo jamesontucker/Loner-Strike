@@ -1,0 +1,212 @@
+# Latvian (lv) glossary
+
+Locale `lv`, AMX Mod X code `lv`. Read this before translating anything into Latvian, and add
+to it when you settle a new term.
+
+## Tone
+
+- **tu, not jūs.** Loner-Strike talks like a teammate: short, friendly, direct. Latvian CS
+  players (Discord, forums, in-game chat) use tu between players; formal jūs reads like a bank.
+  So: "Pārbaudi, vai dators ir ieslēgts", "Izvēlies karti", "Mēģini vēlreiz".
+- **Buttons, menu items, tabs: infinitive or noun**, as Latvian software does: "Saglabāt",
+  "Atcelt", "Lietot", "Restartēt". Sentences that ask the player to do something use the tu
+  imperative: "Mēģini vēlreiz", "Atver iestatījumus".
+- Busy labels: 3rd person present + "…": "Saglabā…", "Ielādē…", "Instalē…", "Sūta…".
+- Results: passive/impersonal: "Saglabāts.", "Neizdevās sasniegt spēli." "Couldn't X" =
+  "Neizdevās X" (never "Es nevarēju").
+- Gamers mix Latvian with English loanwords, with Latvian endings: karte, serveris, bots,
+  raunds, mods, skins, frags, hedšots, kempot, rašs, klačs, eko. Use them; don't invent
+  purist words players never say. But write real Latvian grammar on top and always use the
+  diacritics (ā č ē ģ ī ķ ļ ņ š ū ž), never "translit" (no "speletajs").
+- Quotes: „…”. Ellipsis "…". Dash " – ". Decimal comma (44,1 kHz). Space before units (5 min).
+- Sentence case for labels and headings ("Spēles režīms", not "Spēles Režīms").
+- `common:listSep` ", ", `listLastSep` " un ", `sentenceSep` ". ".
+
+## Names (never translated)
+
+Loner-Strike, Counter-Strike, CS 1.6, Condition Zero, CZ, Steam, CrossOver, Wine, AMX Mod X,
+AMXX, ReGameDLL, ReHLDS, Metamod, GameBanana, Discord, YaPB, PODBot, SyPB, E-Bot, HLTV,
+nanoshrine, playit.gg, map names (de_dust2), chat commands (/rtv, /menu), console commands,
+cvars, file names, F-keys (F3), game menu labels (Find Servers, LAN, New Game: CS 1.6 has no
+Latvian UI).
+
+## CS gameplay
+
+| English | Latvian | Notes |
+|---|---|---|
+| round | raunds | |
+| match | mačs | "spēle" when it means a running game |
+| game (running) | spēle | "your game" = tava spēle |
+| map | karte | pl. kartes |
+| map rotation / cycle | karšu rotācija | |
+| next map | nākamā karte | |
+| mode, game mode | režīms, spēles režīms | mode names stay English |
+| bot / bots | bots / boti | gen. pl. botu |
+| bot difficulty | botu grūtība | Easy/Normal/Hard/Expert = Viegla/Normāla/Grūta/Eksperts |
+| bot style | botu stils | style names below |
+| player | spēlētājs | |
+| team | komanda | |
+| Terrorists / Counter-Terrorists | teroristi / pretteroristi | short T / CT stay Latin |
+| spectator | skatītājs | |
+| bomb | bumba (C4) | |
+| plant / defuse | nolikt (plantot) / atmīnēt (defjūzot) | slang forms only in chat-like lines |
+| bomb site | bumbas punkts (A/B) | |
+| hostage / rescue | ķīlnieks / izglābt | |
+| frag / kill | frags / nogalinājums | "kills" stat = nogalinājumi (kili in slangy lines) |
+| death | nāve | pl. nāves |
+| headshot | hedšots | |
+| knife / knife round | nazis / nažu raunds | |
+| grenade, HE / flash / smoke | granāta, HE / flešs / smoks | |
+| spawn / respawn | spawns / atdzimšana | spawn protection = spawna aizsardzība |
+| buy / buy menu / buy time | pirkt / pirkšanas izvēlne / pirkšanas laiks | |
+| money / start money | nauda / sākuma nauda | |
+| friendly fire | uguns pa savējiem | |
+| time limit / round time | laika limits / raunda laiks | |
+| freeze time | sasalšanas laiks | |
+| win / lose / draw | uzvara / zaudējums / neizšķirts | |
+| score | rezultāts | |
+| clutch, eco, rush, camp | klačs, eko, rašs, kempot | |
+| warmup / overtime | iesildīšanās / papildlaiks | |
+| zombie / human | zombijs / cilvēks | |
+| gravity | gravitācija | |
+| ping / lag | pings / lags | |
+| slots | sloti / vietas | "player slot" = spēlētāja vieta |
+| AWP, AK-47, M4A1, Deagle | unchanged | |
+
+## App
+
+| English | Latvian | Notes |
+|---|---|---|
+| app | lietotne | |
+| computer | dators | |
+| phone, phone panel | telefons, telefona panelis | |
+| Play (page) | Spēlēt | |
+| Rules (page) | Noteikumi | match settings |
+| Bots | Boti | |
+| Fun / Fun & effects | Izklaide / Izklaide un efekti | |
+| Add-ons | Papildinājumi | extras on top of any mode |
+| Mods | Modi | sg. mods |
+| Get more | Iegūt vairāk | |
+| Moderation | Moderācija | |
+| Stats | Statistika | |
+| Settings | Iestatījumi | |
+| Setup / set up | uzstādīšana / uzstādīt | "Run full setup" = Pilna uzstādīšana |
+| install / uninstall | instalēt / atinstalēt | remove = noņemt |
+| update | atjauninājums / atjaunināt | |
+| server / dedicated server | serveris / dedikētais serveris | |
+| host / hosting | hostēt / hostings | "a game you host" = tevis hostēta spēle |
+| admin / moderator | admins / moderators | |
+| ban / kick / mute | bans / kiks / mute; nobanot / izmest (kikot) / apklusināt | |
+| report | sūdzība | |
+| preset | sagatave | |
+| plugin | spraudnis | |
+| nav | nav fails | |
+| waypoints | waypointi | other bots' path files |
+| hint (bot) | norāde | |
+| Tools | Rīki | |
+| map editor | karšu redaktors | |
+| Game Mode Studio / Studio | Game Mode Studio / Studija | |
+| Game Mode Menu | Game Mode Menu | in-game menu name, F3 |
+| sprite / spray | spraits / sprejs | |
+| skin / player model | skins / spēlētāja modelis | |
+| backup / restore | rezerves kopija / atjaunot | |
+| friends / invite | draugi / uzaicināt | |
+| agent / AI agents | aģents / MI aģenti | MI = mākslīgais intelekts |
+| console / log | konsole / žurnāls | |
+| download / upload | lejupielādēt / augšupielādēt | |
+| folder / file | mape / fails | |
+| beta / preview | beta / priekšskatījums | |
+| demo | demo (ieraksts) | |
+| sound pack / texture pack | skaņu paka / tekstūru paka | |
+| favorite / hidden | izlase / paslēptās | |
+| token / bridge / port | žetons (tokens) / tilts / ports | |
+| bottle (CrossOver) | CrossOver „pudele” | |
+
+## UI verbs and words
+
+| English | Latvian |
+|---|---|
+| Save / Saving… / Saved | Saglabāt / Saglabā… / Saglabāts |
+| Cancel / Close / Back / OK | Atcelt / Aizvērt / Atpakaļ / Labi |
+| Apply / Restart | Lietot / Restartēt |
+| Remove / Delete / Add | Noņemt / Dzēst / Pievienot |
+| Edit / Rename / Open | Rediģēt / Pārdēvēt / Atvērt |
+| Start / Stop | Palaist / Apturēt |
+| Undo / Redo | Atsaukt / Atcelt atsaukšanu |
+| Try again / Look again | Mēģināt vēlreiz / Meklēt vēlreiz |
+| Copy / Import / Export | Kopēt / Importēt / Eksportēt |
+| Enable / Disable; On / Off | Ieslēgt / Izslēgt; Iesl. / Izsl. |
+| Loading… / Working… | Ielādē… / Strādā… |
+| Search / Show all / More | Meklēt / Rādīt visu / Vēl |
+| Default / Restore defaults | Noklusējums / Atjaunot noklusējumus |
+| Unsaved changes | Nesaglabātas izmaiņas |
+| Leave (page) | Iziet |
+| Details / Check again | Sīkāk / Pārbaudīt vēlreiz |
+
+## Units and keys
+
+h / min / sec / d = st / min / s / d; KB/MB/GB, kHz, ms unchanged. Latvian keyboards print
+the English labels: Ctrl, Shift, Alt, Delete, Enter, Esc, Tab stay; Space = Atstarpe; arrows
+= Augšup / Lejup / Pa kreisi / Pa labi; mouse = Kreisā peles poga / Labā / Vidējā, Peles poga
+4; wheel = Ritenis augšup / lejup; keypad = Cipartastatūra.
+
+## Plurals
+
+CLDR lv: `_zero` (0, 10-20, 30, 40… and 11-19 endings), `_one` (1, 21, 31… not 11),
+`_other` (2-9, 22-29…, fractions). Write all three. One takes the singular ("21 bots");
+zero and other take the plural nominative ("10 boti", "2 boti"): Latvian accepts it after
+numbers and it keeps sentences simple. Ordinals: `_ordinal_other` only ("katrs {{count}}.
+vilnis").
+
+## Settled while translating (app namespaces)
+
+| English | Latvian |
+|---|---|
+| Bot style names (`games:botStyle.*`) | Oriģināls, Iesācēju lobijs, Publiskais serveris, Jaukts lobijs, LAN ballīte, Mačmeikings, Vecie vilki, Veterāni, Pilnā fokusā, Dievi, Hakeri |
+| Personality (bots) | Raksturs (levels: Vienkāršs / Viegls / Normāls / Spēcīgs / Pārspīlēts) |
+| Smarter chat | Gudrāks čats |
+| written lines (bot chat) | uzrakstītās frāzes |
+| learn / teach a map | iemācīties karti / mācīt botiem kartes |
+| Kill all / Kick all | Nogalināt visus / Izmest visus |
+| Repair / Run full setup | Salabot / Pilna uzstādīšana |
+| the basics (setup) | pamati |
+| sharing (playit.gg) / relay | koplietošana / relejs |
+| router | maršrutētājs |
+| callouts | kolauti |
+| track (music) | treks |
+| primaries | primārie ieroči |
+| Direct (friends method) | Tieši |
+| Health (server tab) / Overview | Stāvoklis / Pārskats |
+| Shared control | Kopīga vadība |
+| AWP only / Knives only / Pistols only | Tikai AWP / Tikai naži / Tikai pistoles |
+| Who can join | Kas var pievienoties |
+| Anyone with the address / Listed on Steam | Ikviens ar adresi / Steam sarakstā |
+| join password | pievienošanās parole |
+| God mode / Noclip | Dieva režīms / Noclip |
+| slay / slap / freeze | nogalināt / iepļaukāt / sasaldēt |
+| regulars | pastāvīgie spēlētāji / boti |
+| round-end music | raunda beigu mūzika |
+| announcer | diktors (Quake lines stay English) |
+| scrim / captain / tactical pause | skrims / kapteinis / taktiskā pauze |
+| Backups & defaults | Rezerves kopijas un noklusējumi |
+| Use on your phone | Telefonā |
+| sign out (phone) | atvienot |
+
+### In-game option labels (for `loner_lv.txt`; app notes quote them)
+
+| English | Latvian |
+|---|---|
+| Fixed / Fill server / Per human | Fiksēts / Aizpildīt serveri / Uz katru cilvēku |
+| Minimal / Radio (bot_chatter) | Minimāli / Radio |
+| None | Nav |
+| Remove (map weapons) | Noņemt |
+| Players vote / Next on the list / Random from the list | Spēlētāji balso / Nākamā sarakstā / Nejauša no saraksta |
+| Friendly / Normal / Toxic | Draudzīgs / Normāls / Toksisks |
+| Closet / Mixed / Rage | Slēpts / Jaukts / Reidžs |
+| Rarely / Their own way / Mostly / Always | Reti / Pa savam / Lielākoties / Vienmēr |
+| Spawn protection | Spawna aizsardzība |
+| Bots can be rude | Boti drīkst būt rupji |
+| Bots answer you | Boti atbild tev |
+| Plain (personality) | Vienkāršs |
+| Random (spawns) | Nejauši |
+| Welcome screen | Sveiciena ekrāns |

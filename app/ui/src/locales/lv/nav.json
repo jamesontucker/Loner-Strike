@@ -1,0 +1,185 @@
+{
+  "sections": "Sadaļas",
+  "section": {
+    "play": "Spēlēt",
+    "bots": "Boti",
+    "match": "Noteikumi",
+    "fun": "Izklaide",
+    "addons": "Papildinājumi",
+    "extras": "Rotācija un papildus",
+    "players": "Spēlētāji",
+    "community": "Moderācija",
+    "stats": "Statistika",
+    "admins": "Admini",
+    "welcome": "Sveiciena lapa",
+    "friends": "Spēlēt ar draugiem",
+    "browser": "Atrast serverus",
+    "maps": "Kartes",
+    "mods": "Modi",
+    "skins": "Skini un modeļi",
+    "sounds": "Skaņas",
+    "more": "Iegūt vairāk",
+    "servers": "Serveri",
+    "tools": "Rīki",
+    "settings": "Iestatījumi"
+  },
+  "group": {
+    "game": "Spēle",
+    "people": "Cilvēki",
+    "online": "Tiešsaistē",
+    "library": "Mana bibliotēka",
+    "hosting": "Hostings",
+    "tools": "Rīki",
+    "app": "Lietotne"
+  },
+  "beta": "Beta",
+  "funTitle": "Izklaide un efekti",
+  "needsHostedGame": "Vajag tevis hostētu spēli",
+  "needsGame": "Vajag spēli",
+  "yourGame": "Tava spēle",
+  "gameSwitch": {
+    "back": "Atpakaļ uz tavu spēli",
+    "backThenSwitch": "Atpakaļ uz tavu spēli, tad pārslēgties uz {{game}}"
+  },
+  "mine": {
+    "head": "Mana spēle",
+    "title": "Šīs lapas ir tavai spēlei, nevis {{server}}",
+    "titleGame": "Šīs lapas ir tavai spēlei ({{game}}), nevis {{server}}",
+    "theServer": "serverim"
+  },
+  "switchGame": {
+    "unsaved": "Pārslēgt spēli, nesaglabājot izmaiņas?",
+    "ok": "Pārslēgt",
+    "whileOpen": "Pārslēgties uz {{game}}? Atvērtā spēle turpinās darboties, bet lietotne rāda {{game}}, līdz pārslēgsies atpakaļ.",
+    "busy": "Pārslēdzas uz {{game}}…"
+  },
+  "leave": {
+    "unsaved": "Iziet, nesaglabājot izmaiņas?",
+    "ok": "Iziet"
+  },
+  "update": {
+    "checkFailed": "Neizdevās pārbaudīt atjauninājumus.",
+    "outInstall": "Iznācis Loner-Strike {{version}}. Instalē to iestatījumos.",
+    "latest": "Tev ir jaunākā versija.",
+    "checking": "Meklē atjauninājumus…",
+    "didntInstall": "Atjauninājums netika instalēts.",
+    "installedRestarting": "Instalēts. Restartē…",
+    "installingVersion": "Instalē Loner-Strike {{version}}…",
+    "out": "Iznācis Loner-Strike {{version}}",
+    "details": "Sīkāk",
+    "install": "Instalēt",
+    "restarting": "Restartē…",
+    "installing": "Instalē…",
+    "hide": "Paslēpt līdz nākamajam atjauninājumam"
+  },
+  "attention": {
+    "servers": "Jāapskata: {{n}}. Serveri, kam gaida atjauninājumi, kas neatbild, ko apturējis crash, kam nav pabeigta uzstādīšana vai kas gaida restartu",
+    "mods": "Jāatjaunina: {{n}}. Loner-Strike daļas, kam gaida atjauninājumi",
+    "community": "Jāizlasa: {{n}}. Spēlētāju sūdzības, ko vēl neviens nav skatījis",
+    "settings": "Loner-Strike atjauninājumi: {{n}}"
+  },
+  "splash": {
+    "signedOut": "Nav pierakstījies",
+    "notAnswering": "Loner-Strike neatbild",
+    "serverDidntStart": "Lietotnes serveris nepalaidās. Restartē Loner-Strike.",
+    "cantReachComputer": "Neizdodas sasniegt tavu datoru. Pārbaudi, vai tas ir ieslēgts un tajā pašā Wi-Fi tīklā, kur šis telefons.",
+    "loading": "Ielādē…",
+    "cantReach": "Neizdodas sasniegt Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Pabeidz uzstādīšanu datorā",
+    "text": "Loner-Strike vēl nav uzstādīts. Atver to datorā, kurā ir spēle, uzstādi tur, un šī lapa aizpildīsies.",
+    "checkAgain": "Pārbaudīt vēlreiz",
+    "useAnyway": "Tik un tā lietot"
+  },
+  "foot": {
+    "website": "Mājaslapa",
+    "docs": "Dokumentācija",
+    "madeBy": "Veidoja <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Vēl",
+    "toLookAt": "Jāapskata: {{n}}",
+    "sheet": "Citas sadaļas",
+    "mine": "Šīs atver tavu spēli, nevis {{server}}."
+  },
+  "serverState": {
+    "unreachable": "nevar sasniegt",
+    "running": "darbojas",
+    "settingUp": "uzstāda",
+    "failed": "nav pabeigts",
+    "crashed": "nogāzies",
+    "stopped": "apturēts"
+  },
+  "servers": {
+    "all": "Visi serveri",
+    "allCount": "Visi serveri ({{n}})",
+    "shared": "Kopīgotie",
+    "sharedWithYou": "kopīgots ar tevi",
+    "admin": "Admins",
+    "moderator": "Moderators",
+    "new": "Jauns serveris"
+  },
+  "tools": {
+    "overview": "Pārskats",
+    "updatesReady_zero": "{{count}} atjauninājumi gatavi",
+    "updatesReady_one": "{{count}} atjauninājums gatavs",
+    "updatesReady_other": "{{count}} atjauninājumi gatavi",
+    "communityUpdatesReady_zero": "{{count}} kopienas atjauninājumi gatavi",
+    "communityUpdatesReady_one": "{{count}} kopienas atjauninājums gatavs",
+    "communityUpdatesReady_other": "{{count}} kopienas atjauninājumi gatavi"
+  },
+  "working": {
+    "more": "(+{{n}} vēl)"
+  },
+  "strip": {
+    "cantReach": "Nevar sasniegt",
+    "notHosting": "Nehostē",
+    "notRunning": "Nedarbojas",
+    "players": "{{n}}/{{max}} spēlētāji",
+    "bots_zero": "({{count}} boti)",
+    "bots_one": "({{count}} bots)",
+    "bots_other": "({{count}} boti)",
+    "left": "atlicis {{time}}",
+    "next": "nākamā {{map}}",
+    "paused": "Pauze",
+    "recording": "Ieraksta",
+    "scoreRounds": "Uzvarētie raundi: T {{t}}, CT {{ct}}",
+    "scoreKills": "Nogalinājumi: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Nogalinājumi pa komandām: T {{t}}, CT {{ct}}",
+    "rounds": "raundi",
+    "kills": "kili",
+    "updating": "Atjaunina…",
+    "healthTab": "Tā cilne „Stāvoklis”",
+    "updateWaiting": "Gaida atjauninājums",
+    "reconnecting": "Savienojas no jauna…",
+    "live": "Tiešraidē"
+  },
+  "uptime": {
+    "justStarted": "tikko palaists",
+    "min": "darbojas {{m}} min",
+    "hours": "darbojas {{h}} st {{m}} min",
+    "days": "darbojas {{d}} d {{h}} st"
+  },
+  "where": {
+    "server": "Serveris: <b>{{name}}</b>",
+    "sharedAdmin": "kopīgots ar tevi kā adminu",
+    "sharedModerator": "kopīgots ar tevi kā moderatoru",
+    "back": "Atpakaļ uz manu spēli",
+    "yourGame": "Tava spēle"
+  },
+  "waiting": {
+    "gameOpenComputer": "Tas darbojas tevis hostētā spēlē. {{game}} ir atvērts, bet nehostē spēli: sāc spēli no tā New Game izvēlnes vai izvēlies to sadaļā „Spēlēt”, un Loner-Strike to restartēs.",
+    "gameOpenPhone": "Tas darbojas tevis hostētā spēlē. {{game}} ir atvērts, bet nehostē spēli: sāc spēli no tā New Game izvēlnes vai aizver to datorā un sāc spēli sadaļā „Spēlēt”.",
+    "start": "Tas darbojas tevis hostētā spēlē. Sāc to sadaļā „Spēlēt”, un šī lapa aizpildīsies.",
+    "goToPlay": "Uz „Spēlēt”",
+    "startGame": "Sākt spēli",
+    "notSetUp": "Loner-Strike šajā spēlē vēl nav uzstādīts, tāpēc nav ko vadīt.",
+    "setUp": "Uzstādīt"
+  },
+  "homeHint": {
+    "ios": "Pievieno Loner-Strike sākuma ekrānam: pieskaries <b>Kopīgot</b>, tad <b>Pievienot sākuma ekrānam</b>. Tas atveras kā lietotne.",
+    "android": "Pievieno Loner-Strike sākuma ekrānam: pieskaries <b>⋮</b>, tad <b>Pievienot sākuma ekrānam</b>.",
+    "gotIt": "Skaidrs"
+  }
+}
