@@ -301,3 +301,42 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | shapes | cilindro, cunha, espigão, esfera, arco, cone, toro | |
 | render modes | Texturizado, Chapado, Wireframe, Colisão | |
 | key set | conjunto de teclas | keys cheat sheet = cola de teclas |
+
+## Game Mode Studio and Tools (studio, tools, toolsCommon, panels, viewer)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| tool names | Editor de mapas, Game Mode Studio, Creature Studio, Plugin Studio, Doutor de mapas, Simulador de mapas, Corretor de nav, Callouts, Criador de radar, Mira e config, Perfis dos bots, Criador de spray, Visualizador de mapas, Replay, Demos, Texturas e modelos, Comunidade | registry.*.label; same words everywhere |
+| Tool groups | Criar, Ferramentas de mapa, Personalizar, Assistir e inspecionar, Compartilhar | |
+| node / pin / wire / flow | node / pin / fio / fluxo | flow pins = pins de fluxo |
+| Event Graph / graph | Event Graph / grafo | event graph lowercase = event graph |
+| Function / Pure Function / Macro | Função / Função pura / Macro (a Macro) | capitalized as Blueprint names |
+| Custom Event | Evento personalizado | |
+| variable / local variable / scope | variável / variável local / escopo | |
+| struct / enum / array / map (collection) | struct / enum / array / map | "Array de", "Map de {{key}} para {{type}}" |
+| data table / key column | tabela de dados / coluna-chave | |
+| Timeline / track / lane / key (keyframe) | Timeline / trilha / faixa / key | tangent = tangente; Ease In/Out stay |
+| Promote to Variable / Collapse to Function | Promover para variável / Recolher em Função | |
+| Context Sensitive | Sensível ao contexto | |
+| snippet / reroute / breakpoint / comment | snippet / reroute / breakpoint / comentário | |
+| bookmark (view) | favorito | "Guardar esta vista como favorito" |
+| My mode / Your modes / My library / Starter library | Meu modo / Seus modos / Minha biblioteca / Biblioteca inicial | |
+| map marker / map kit / map advice | marcador de mapa / kit de mapa / recomendação de mapa | |
+| game settings / mode settings | configurações do jogo / configurações do modo | "Setting (hosts can change it)" = Configuração (quem hospeda pode mudar) |
+| Quick check / Full check | Verificação rápida / Verificação completa | |
+| Test run | Testar (button) / teste | Playtest stays Playtest |
+| Make it mine | Tornar meu | |
+| Details (panel) | Detalhes | "Detalhes · Modo" |
+| debugger / debugging | debugger / debug | "Parar o debug" |
+| Quick add: X | Adição rápida: X | node names stay English |
+| canvas | canvas | |
+| History & restore / version | Histórico e restauração / versão | Loner-Strike's default = padrão do Loner-Strike |
+| focus mode | modo foco | |
+| spot / Go to | ponto / Ir para | |
+| sprite frame | frame | frame (camera verb) = enquadrar |
+| hint kinds | Ponto de camp, Ponto de sniper, Ponto de defesa, Botão, Pulo, Agachar, Zona a evitar, Rota preferida | map hints = dicas do mapa |
+| Layers / heat map / cover / corners | Camadas / mapa de calor / cobertura / quinas | wallbangs stay |
+| one-way (link) / island | mão única / ilha | cut off = isolada |
+| trace / bot thoughts | trace / pensamentos dos bots | |
+| camera Orbit / Fly / Top-down | Órbita / Voar / De cima | |
+| units (game) | unidades | |
