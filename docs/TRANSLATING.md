@@ -47,7 +47,8 @@ What the work on the system left to convert, and the plumbing notes, are in
 ### Rules for translators
 
 - Keep `{{name}}` placeholders and `<tag>…</tag>` markup exactly (translate the words
-  between the tags, move them where the sentence needs them). In game, keep `%s`, `%d` and
+  between the tags, move them where the sentence needs them). A lone `<name>` without a closing
+  tag isn't markup: it's part of an example (`/report <name> <what happened>`), translate the word. In game, keep `%s`, `%d` and
   `^n` in the same order as English (AMX Mod X fills them by position).
 - Plurals: English has `key_one` and `key_other`. Write the forms your language needs
   (`_one`, `_few`, `_many`, `_other` for Ukrainian; `_zero`, `_one`, `_other` for Latvian),

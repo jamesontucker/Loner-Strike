@@ -10,7 +10,8 @@ so it's left out here; `python3 scripts/i18n-game-to-app.py --check` checks it.
 
 For each language: how much is translated, keys English doesn't have (stale), and texts
 whose {{placeholders}} / <tags> (app) or %s %d %n (game) differ from English's, which would
-break at run time, or whose "|"-separated choices (GMS_*_V and the like) aren't as many as
+break at run time (a tag is markup when Trans reads it: <br/>, or <b>...</b> with its closing
+tag; a lone <name> in an example command is text the translator may translate), or whose "|"-separated choices (GMS_*_V and the like) aren't as many as
 English's. Plural forms (key_one, key_few ...; key_ordinal_two ...) count as their base key.
 A one-character English value is a setting, not text (RC_PLACE "-": keep English's way);
 a translation may set it to its own pattern (RC_PLACE "%d."), so it isn't compared.
@@ -46,7 +47,13 @@ def base(key):
 
 
 def marks(rx, s):
-    return sorted(m.strip() for m in rx.findall(s) if m.strip() != "%%")
+    found = [m.strip() for m in rx.findall(s) if m.strip() != "%%"]
+    if rx is APP_MARKS:
+        # an opening tag without its closing tag ("/report <name> <what happened>") isn't
+        # markup: Trans shows it as text
+        found = [m for m in found if not re.fullmatch(r"<(\w+)>", m) or f"</{m[1:-1]}>" in s]
+        found = [m for m in found if not re.fullmatch(r"</(\w+)>", m) or f"<{m[2:-1]}>" in s]
+    return sorted(found)
 
 
 def app_catalog(lang):
