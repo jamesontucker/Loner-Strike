@@ -385,6 +385,21 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
   marker stays «маркер»), array item «элемент», Holds «Хранит».
 - Part-3 title fixed in part 2's help: Play Sound at Location «Проиграть звук в точке» (the
   older Play Sound At is «Проиграть звук у позиции»).
+- Part 3 (nodes 443-662): Break X «Разбить X» (Break Vector/Struct/Color), Make X «Создать X»;
+  map collection nodes «Словарь: добавить / убрать / найти / ключи…» (pin «Словарь»); array item
+  «Элемент» (game item stays «Предмет»); trigger volume «триггер-зона» (Spawn Trigger Volume «Создать
+  триггер-зону»), Begin / End Overlap «Начало / Конец перекрытия», Is Overlapping «Внутри зоны?»;
+  shape Box «коробка» (debug: «Отладка: коробка / линия / точка»); cooldown «кулдаун» (Is Ready
+  «Кулдаун готов?»), ability «способность»; Reroute «Точка перенаправления»; Multi Gate
+  «Мульти-шлюз»; On Tick «Каждый тик»; Player Command «Команда игрока», Tell Player To Bind
+  «Подсказать бинд»; Voice Rules / Voice Override «Правила голосового чата» / «Голос: исключение»;
+  NPC Move To / Follow Path / Stop «NPC: идти к / идти по пути / стоять»; Hostage X «Заложник: x»;
+  Bots Avoid Area «Боты: избегать места»; Set Field of View «Задать угол обзора»; attachment
+  (model) «точка крепления»; sequence (animation) kept «sequence»; surface normal «нормаль»;
+  Volume / Pitch (sound) «Громкость» / «Высота тона», Handle «Дескриптор»; Casting «Приведение
+  типа:». Limits setting names (Limits group) stay English in quotes: «Player Command uses a
+  second», «Top Players places», «Trigger volumes at once». Radio lines as in the Russian game
+  («Вперёд, вперёд, вперёд!», «Граната!»), Half-Life track names stay English.
 - **Pins**: Then «Затем» · True / False «Да» / «Нет» (Yes/No type is «Да/Нет») · Each (loop
   body and Repeat tick) «Каждый раз» · Break «Прервать» · Index «Индекс» · Done «Готово» ·
   Found «Найден» · None (nothing found) «Никого» (players) / «Ничего» (entities) · Result

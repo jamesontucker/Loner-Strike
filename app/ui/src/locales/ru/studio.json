@@ -82,9 +82,9 @@
     "bookmarkSet": "Закладка {{number}} задана ({{mod}}{{number}} вернёт сюда).",
     "noBookmark": "Закладки {{number}} пока нет: {{mod}}Shift+{{number}} запоминает вид.",
     "start": {
-      "roundStarted": "Round Started",
-      "playerKilled": "Player Killed",
-      "playerSpawned": "Player Spawned"
+      "roundStarted": "Раунд начался",
+      "playerKilled": "Игрок убит",
+      "playerSpawned": "Игрок возродился"
     },
     "thatCantGo": "Это нельзя поместить на холст.",
     "selectWhatFeeds": "Выделить то, что её питает",
@@ -175,8 +175,8 @@
         "heading": "Удалить Custom Event «{{name}}»?",
         "replaceWhich": "Заменить каким Custom Event",
         "noOther": "Нет другого подходящего Custom Event (того же типа и области, с теми же пинами).",
-        "switch": "Его ноды Call, таймеры и ноды Custom Event переключатся на выбранный, вместе с проводами.",
-        "goToo": "Его ноды Call, таймеры и ноды Custom Event тоже удалятся. Поток соединится в обход них; входы, которые они питали, покажут проблему, которую нужно исправить."
+        "switch": "Его ноды вызова, таймеры и ноды Custom Event переключатся на выбранный, вместе с проводами.",
+        "goToo": "Его ноды вызова, таймеры и ноды Custom Event тоже удалятся. Поток соединится в обход них; входы, которые они питали, покажут проблему, которую нужно исправить."
       }
     },
     "whatHappens": "Что с ними будет",
@@ -273,7 +273,7 @@
     "removeTheKey": "Удалить ключ {{name}}",
     "removeTheMapMarkerNodes": "Удалить маркер карты «{{label}}»? Ноды, которые его используют, будут показывать проблему, пока их не изменишь.",
     "mapsUseThemselvesPickAnother": "Карты сами используют «{{name}}»: выбери другое имя.",
-    "addACustomEventNode": "Добавь для него ноду Custom Event в любой Event Graph (то, что выполняется), а Call {{name}} или Set Timer by {{name}} — там, где он должен запускаться. Найди их в поиске нод.",
+    "addACustomEventNode": "Добавь для него ноду Custom Event в любой Event Graph (то, что выполняется), а «Вызвать {{name}}» или «Таймер на {{name}}» — там, где он должен запускаться. Найди их в поиске нод.",
     "startsWithEveryFieldEmpty": "Все поля сначала пустые",
     "startsAsNothing": "Сначала ничего",
     "newDataTable": "Новая таблица данных…",
@@ -629,14 +629,14 @@
     "callFunction": "Вызвать функцию этого режима.",
     "callFunctionPure": "Вызвать функцию этого режима (pure).",
     "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "callEvent": "Вызвать {{name}}",
     "runsNow": "Запускает {{name}} сейчас.",
     "enumValue": "Значение {{value}} из {{name}}.",
     "recentlyUsed": "Недавние",
     "theSelectedNodesBecome": "Выделенные ноды становятся отдельной функцией, которая вызывается отсюда.",
     "runsWhenIsCalled": "Выполняется, когда вызывают {{name}} (или его вызывает карта).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "Таймер на {{name}}",
+    "switch": "Switch по {{name}}",
     "goesToTheOutput": "Идёт в выход, соответствующий {{name}}.",
     "runsNowWithThese": "Запускает {{name}} сейчас с этими значениями.",
     "selectedNodesBecome": "Выделенные ноды становятся макросом (несколько потоков на входе и выходе, Delay можно).",
@@ -1201,7 +1201,7 @@
   "pins": {
     "array": "Массив: {{type}}",
     "map": "Словарь: {{key}} → {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch по {{name}}"
   },
   "curves": {
     "ease": {
