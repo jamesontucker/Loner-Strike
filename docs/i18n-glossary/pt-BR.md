@@ -378,3 +378,36 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | never together | nunca juntos | |
 | salty / tilty / chill | salty / tiltado / tranquilo | |
 | play styles | Rusher, Roamer, Lurker, Camper, Ninja kept; Careful = Cauteloso, Knifer = Faqueiro, Nade thrower = Granadeiro | |
+
+## Map tools, Plugin Studio, crosshair builder (navfix, doctor, health, callouts, overview, assets, plugins, playercfg, demos)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| link (nav) / unlink | ligação / ligar / desligar | broken links = ligações quebradas |
+| both ways / one way (link) | mão dupla / mão única | one-way drop = queda de mão única |
+| drop (nav) | queda | |
+| reach check | checagem de alcance | |
+| hiding spot | esconderijo | |
+| bot knowledge | conhecimento dos bots | map knowledge = conhecimento do mapa; rebuild = refazer |
+| teach bots this map | Ensinar o mapa aos bots | Teach again = Ensinar de novo |
+| overview (radar) | overview (o overview) | heading "Overview (radar)"; tool = Criador de radar |
+| download list (.res) | lista de download (.res) | |
+| safe fix | correção segura | Fix all safe = Corrigir tudo (seguro) |
+| check / passed / worth a look | verificação / aprovado / vale conferir | |
+| fight(s) (heat map, report) | troca(s) de tiro | |
+| stuck | preso | |
+| bot-minute | bot-minuto | |
+| choke point | estrangulamento | |
+| place / floor (building) | lugar / andar | callouts stay "callouts" |
+| paint / erase / pick (tools) | Pintar / Apagar / Selecionar | brush = pincel |
+| roof | teto | |
+| crosshair | mira | crosshair builder tab "Mira" |
+| frame rate | FPS | net graph / rate / raw input stay |
+| duck | agachar | |
+| quick switch | quick switch | |
+| Take out (lines/plugin) | Tirar | Put back = Recolocar |
+| template (plugin) | modelo | snippet stays |
+| warning (compiler) | warning | "aviso" for app notices |
+| native / forward / stock / include | native / forward / stock / include | kept |
+| decal / skin / props | decal / skin / props | look (skin) = visual |
+| demo cut short | interrompida | demo is feminine (a demo) |
