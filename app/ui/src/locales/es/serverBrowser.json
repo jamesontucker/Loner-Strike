@@ -1,6 +1,6 @@
 {
   "ago": {
-    "justNow": "Recién",
+    "justNow": "Hace un momento",
     "min": "hace {{count}} min",
     "h": "hace {{count}} h",
     "d": "hace {{count}} d"
@@ -15,7 +15,7 @@
     "removingFromFavorites": "Quitando de favoritos…",
     "findServers": "Buscar servidores",
     "findServersIsOnThe": "Buscar servidores está en la computadora, donde está el juego.",
-    "serversOtherLonerStrikePlayers": "Los servidores que comparten otros jugadores de Loner-Strike, tus favoritos y en los que jugaste, y las partidas en tu propia red. Haz doble clic en un servidor para entrar.",
+    "serversOtherLonerStrikePlayers": "Los servidores que comparten otros jugadores de Loner-Strike, tus favoritos, los servidores en los que jugaste y las partidas en tu propia red. Haz doble clic en un servidor para entrar.",
     "serverLists": "Listas de servidores",
     "password": "Contraseña",
     "valveAntiCheat": "Valve Anti-Cheat",
@@ -51,7 +51,7 @@
     "latency": "Latencia",
     "lessThanMs": "Menos de {{ping}} ms",
     "hasPeoplePlaying": "Con gente jugando",
-    "serverNotFull": "Servidor no lleno",
+    "serverNotFull": "Con lugar libre",
     "noPassword": "Sin contraseña"
   },
   "serverInfo": {
@@ -69,7 +69,7 @@
     "secure": "Seguro",
     "notSecure": "No seguro",
     "playerName": "Nombre del jugador",
-    "score": "Puntaje",
+    "score": "Puntos",
     "time": "Tiempo",
     "nobodysOnRightNow": "No hay nadie ahora mismo.",
     "password": "Contraseña",
@@ -107,5 +107,5 @@
     "favorites": "Favoritos",
     "history": "Historial"
   },
-  "tableLabel": "Servidores de {{tab}}"
+  "tableLabel": "Servidores: {{tab}}"
 }

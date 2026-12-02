@@ -34,7 +34,7 @@
       "blurb": "Encuentra lo que otros hicieron con Loner-Strike y comparte lo tuyo."
     }
   },
-  "lonerStrikeCantFind": "Loner-Strike todavía no encuentra mapas en tu juego. Agrega algunos desde Descargar más o la página Mapas, y vuelve para mirar adentro.",
+  "lonerStrikeCantFind": "Loner-Strike todavía no encuentra mapas en tu juego. Agrega algunos desde Descargar más o la página Mapas, y vuelve para mirar dentro.",
   "makeOwnMapsModes": "Haz tus propios mapas y modos, deja cualquier mapa listo para bots y haz tuyo el juego. El editor de mapas y los studios están en beta.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
@@ -45,10 +45,10 @@
   "playersCount_one": "{{n}} jugador",
   "playersCount_many": "{{n}} jugadores",
   "playersCount_other": "{{n}} jugadores",
-  "killsPart_one": " · {{n}} baja",
-  "killsPart_many": " · {{n}} bajas",
-  "killsPart_other": " · {{n}} bajas",
-  "noMapsMatch": "Ningún mapa coincide con “{{query}}”.",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_many": " · {{n}} kills",
+  "killsPart_other": " · {{n}} kills",
+  "noMapsMatch": "Ningún mapa coincide con \"{{query}}\".",
   "noMapsYet": "Todavía no hay mapas",
   "noRecordingsYet": "Todavía no hay grabaciones",
   "notAvailable": "No disponible.",
@@ -60,7 +60,7 @@
   "openingRecording": "Abriendo una grabación…",
   "otherMap": "Otro mapa",
   "otherRecording": "Otra grabación",
-  "pickMapLookInside": "Elige un mapa para mirar adentro",
+  "pickMapLookInside": "Elige un mapa para mirar dentro",
   "readingMap": "Leyendo el mapa…",
   "readingRecording": "Leyendo la grabación…",
   "recordingNewestFirstClickOne_one": "{{count}} grabación, la más nueva primero. Haz clic en una para verla.",
@@ -101,7 +101,7 @@
     },
     "radar": {
       "label": "Creador de radar",
-      "blurb": "Haz el overview de un mapa: la imagen desde arriba que ven los espectadores y HLTV, dibujada desde el mapa."
+      "blurb": "Haz el overview de un mapa: la imagen desde arriba que ven los espectadores, también en HLTV, dibujada a partir del mapa."
     },
     "playercfg": {
       "label": "Mira y config",
@@ -160,9 +160,9 @@
   "wasdMoveShiftFaster": "WASD para moverte · Shift más rápido · Clic para seleccionar · Esc para soltar",
   "cameraGameUnitsX": "Dónde está la cámara, en unidades del juego (x y z), y hacia dónde mira",
   "botThoughts": " · con pensamientos de los bots",
-  "computersGraphicsStoppedDrawing": "La gráfica de tu computadora dejó de dibujar el mapa. Puede pasar después de suspenderla o de actualizar un driver.",
+  "computersGraphicsStoppedDrawing": "La tarjeta gráfica de tu computadora dejó de dibujar el mapa. Puede pasar después de suspender la computadora o de actualizar un driver.",
   "systemCantShow3d": "Tu sistema no puede mostrar 3D",
-  "lonerStrikeCouldntStart": "Loner-Strike no pudo iniciar el dibujo 3D en esta computadora. Actualizar tu sistema o los drivers de la gráfica suele arreglarlo.",
+  "lonerStrikeCouldntStart": "Loner-Strike no pudo iniciar el dibujo 3D en esta computadora. Actualizar tu sistema o los drivers de video suele arreglarlo.",
   "dragTurnRightDrag": "Arrastra para girar · Arrastre derecho para moverte · Rueda para zoom · Clic para seleccionar",
   "clickViewLookAround": "Haz clic en la vista para mirar alrededor",
   "dragMoveScrollZoom": "Arrastra para moverte · Rueda para zoom · Clic para seleccionar",

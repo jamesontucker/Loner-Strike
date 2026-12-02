@@ -17,7 +17,7 @@
     "madeByMe": "Tú hiciste este mapa (compilado o publicado desde Loner-Strike)",
     "notLearned": "Los bots no lo aprendieron",
     "originalUpdated": "El mapa que remixaste se actualizó en Comunidad. Abre el mapa para ver qué cambió.",
-    "sendNav": "Envía ahora a todos tus servidores lo que los bots aprendieron de este mapa (su archivo .nav). Solo va ese archivo: un servidor que no tenga el mapa igual necesita el mapa.",
+    "sendNav": "Envía ahora a todos tus servidores lo que los bots aprendieron de este mapa (su archivo .nav). Solo se envía ese archivo: un servidor que no tenga el mapa todavía lo necesita.",
     "startServer": "Inicia el servidor para jugarlo."
   },
   "changing": "Cambiando…",
@@ -38,7 +38,7 @@
   "fromCommunity": "De la Comunidad",
   "getMaps": "Conseguir mapas",
   "hidden": "Ocultos",
-  "hiddenNote": "Los mapas ocultos siguen instalados, pero quedan afuera de las listas, del menú de mapas del juego y de las votaciones de mapa. Los bots tardan unos minutos en aprender un mapa la primera vez que se juega. En Counter-Strike 1.6, los mapas propios de Condition Zero (que 1.6 no puede cargar) solo aparecen si los eliges aquí.",
+  "hiddenNote": "Los mapas ocultos siguen instalados, pero quedan fuera de las listas, del menú de mapas del juego y de las votaciones de mapa. Los bots tardan unos minutos en aprender un mapa la primera vez que se juega. En Counter-Strike 1.6, los mapas propios de Condition Zero (que 1.6 no puede cargar) solo aparecen si los eliges aquí.",
   "hiding": "Ocultando…",
   "hint": {
     "playNow": "Elige un mapa para jugarlo en el modo actual.",
@@ -108,7 +108,7 @@
     "done": "Los bots aprendieron los mapas.",
     "failed": "Los bots no pudieron aprender esos mapas.",
     "how": "Un servidor oculto en esta computadora carga cada mapa y un bot lo recorre entero, unos minutos por mapa. Corre en segundo plano con baja prioridad; no hace falta tener el juego abierto. Lo que aprenden los bots también va a tus servidores.",
-    "lostTrack": "Se perdió el seguimiento de los bots aprendiendo mapas. Revisa la lista de mapas para ver cuáles aprendieron.",
+    "lostTrack": "Se perdió el rastro del aprendizaje de mapas. Revisa la lista de mapas para ver cuáles aprendieron los bots.",
     "nonePicked": "Todavía no elegiste mapas.",
     "pickUnknown": "Elegir los que los bots no conocen",
     "relearn": "Volver a aprender mapas que los bots ya conocen",

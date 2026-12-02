@@ -58,7 +58,7 @@
     "modesFailed": "No se pudieron cargar los modos",
     "retry": "Reintentar",
     "loadingModes": "Cargando modos…",
-    "modeInfo": "El modo con el que arranca el juego. Cada modo recuerda su propia configuración, y puedes cambiar una vez adentro.",
+    "modeInfo": "El modo con el que arranca el juego. Cada modo recuerda su propia configuración, y puedes cambiar una vez dentro.",
     "map": "Mapa",
     "mapInfo": "Primero van los mapas jugados hace poco y los favoritos, después los mapas hechos para este modo. Abre la lista y escribe para buscar.",
     "timeLimit": "Tiempo límite",

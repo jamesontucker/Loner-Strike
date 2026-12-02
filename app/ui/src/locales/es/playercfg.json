@@ -67,7 +67,7 @@
   "solidRadar": "Radar sólido",
   "soundVoice": "Sonido y voz",
   "switchGameChangesHavent": "¿Cambiar de juego? Se descartan los cambios que no guardaste.",
-  "switchBetterWeaponsPick": "Cambiar a las mejores armas que recoges",
+  "switchBetterWeaponsPick": "Cambiar a un arma mejor al recogerla",
   "take": "Quitar",
   "takeLonerStrikesLines": "Quitar las líneas de Loner-Strike",
   "takeKeyOff": "Quitar la tecla de {{label}}",

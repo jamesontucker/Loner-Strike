@@ -49,7 +49,7 @@
     "browser": "Pega esto en la barra de direcciones de tu navegador y Steam abre el juego y entra:",
     "console": "O en el juego, abre la consola (~) y escribe:",
     "password": "Contraseña: {{pw}}",
-    "firstTime": "La primera vez que entres se descargan mis mapas, puede tardar un minuto."
+    "firstTime": "La primera vez que entres se descargan mis mapas, lo que puede tardar un minuto."
   },
   "copied": "Copiado",
   "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo tú.",
@@ -78,7 +78,7 @@
     "start": "Inicia tu partida",
     "seeLan": "En la misma red de {{app}}, tus amigos ven tu servidor en la pestaña <b>LAN</b> de <b>Buscar servidores</b>, o usan la dirección de abajo.",
     "zerotierHint": "Crea una red gratis en my.zerotier.com, únete desde la app de ZeroTier con su Network ID y mándales el ID a tus amigos. Apruébalos en la lista de miembros de la red cuando se unan.",
-    "radminMac": "Radmin VPN solo funciona en Windows, así que no sirve desde una Mac.",
+    "radminMac": "Radmin VPN solo funciona en Windows, así que no sirve en Mac.",
     "radminHint": "En Radmin VPN, elige Crear red en el menú Red, ponle un nombre y una contraseña, y mándales los dos a tus amigos para que se unan.",
     "hamachiFree": "El plan gratis permite 5 personas por red.",
     "hamachiHint": "En Hamachi, crea una red nueva con un ID y una contraseña, y mándales los dos a tus amigos para que se unan."
@@ -89,7 +89,7 @@
     "startServer": "Inicia el servidor",
     "startGame": "Inicia tu partida",
     "mac": "La primera vez que entre un amigo, tu Mac puede preguntar si permite conexiones entrantes para el juego (CrossOver): haz clic en Permitir.",
-    "windows": "La primera vez, Windows puede preguntar si deja pasar el juego por su firewall: permítelo en redes privadas. Si tus amigos igual no lo ven, puede que Windows crea que esta Wi-Fi es pública: en Configuración, Red e Internet, abre tu Wi-Fi y elige Red privada.",
+    "windows": "La primera vez, Windows puede preguntar si deja pasar el juego por su firewall: permítelo en redes privadas. Si tus amigos todavía no lo ven, puede que Windows crea que esta Wi-Fi es pública: en Configuración, Red e Internet, abre tu Wi-Fi y elige Red privada.",
     "join": "Tus amigos entran desde la pestaña LAN",
     "joinNote": "En Counter-Strike, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor.",
     "joinNoteNamed": "En Counter-Strike, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor como \"{{name}}\"."
@@ -97,7 +97,7 @@
   "direct": {
     "open": "Abre el puerto en tu router",
     "openInfo": "Tus amigos se conectan directo a tu computadora, así que el ping es lo más bajo posible. Necesita UPnP activado en tu router, y no funciona si tu proveedor de internet comparte una misma dirección entre clientes.",
-    "note": "Loner-Strike le pide a tu router que mande el tráfico del juego a esta computadora (UPnP), y lo vuelve a cerrar cuando lo detienes o sales.",
+    "note": "Loner-Strike le pide a tu router que mande el tráfico del juego a esta computadora (UPnP), y vuelve a cerrar el puerto cuando lo detienes o sales.",
     "elsewhereServer": "Directo está abierto para el puerto {{port}} ahora mismo. Iniciarlo aquí lo pasa a este servidor.",
     "elsewhereGame": "Directo está abierto para el puerto {{port}} ahora mismo. Iniciarlo aquí lo pasa a esta partida.",
     "stop": "Detener",
@@ -161,7 +161,7 @@
     "title": "Tu servidor",
     "name": "Nombre del servidor",
     "nameInfo": "Se muestra en el buscador de servidores y en la tabla.",
-    "namePlaceholder": "Como Frags del viernes a la noche",
+    "namePlaceholder": "Por ejemplo: Frags del viernes por la noche",
     "pw": "Contraseña para entrar",
     "pwInfo": "Todos los que entren la necesitan, se conecten como se conecten. El mensaje de invitación la incluye.",
     "pwPlaceholder": "Sin contraseña",

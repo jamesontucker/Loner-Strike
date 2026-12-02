@@ -17,7 +17,7 @@
     "score": "el marcador hasta ahora",
     "pause": "capitanes y admins; la pausa empieza en el siguiente freeze time",
     "start": "admins: empezar sin esperar a todos",
-    "restart": "admins: la partida de nuevo desde 0 - 0",
+    "restart": "admins: reiniciar la partida desde 0 - 0",
     "warmup": "admins: detener la partida"
   },
   "counterTerrorists": "Antiterroristas",
@@ -48,7 +48,7 @@
   "notRunningServer": "El servidor no está corriendo, o el modo Match todavía no respondió.",
   "now": "Ahora",
   "off": {
-    "text": "El modo Match no está activado. Cámbialo cuando tus jugadores estén en el servidor; todos tienen calentamiento hasta que escriban /ready."
+    "text": "El modo Match no está activado. Cambia a este modo cuando tus jugadores estén en el servidor; todos juegan el calentamiento hasta que escriban /ready."
   },
   "openMods": "Abrir Mods",
   "overtime": "Tiempo extra",
@@ -77,7 +77,7 @@
     "lengthNote": "El primero en llegar a 16 (MR15) o a 13 (MR12). Los equipos cambian de lado en el medio tiempo.",
     "mr12": "MR12, 24 rondas",
     "note": "Se aplican desde la siguiente partida. El tiempo de ronda, el dinero inicial, el freeze time y el fuego amigo son opciones propias del modo, como en cualquier otro: $800, 1:45 y fuego amigo activado para empezar.",
-    "overtimeNote": "Si hay empate: bloques de 6 rondas con $10,000, gana el primero en llegar a 4. Desactivado: el empate queda en empate.",
+    "overtimeNote": "Si hay empate: bloques de 6 rondas con $10,000, gana el primero en llegar a 4. Desactivado: la partida termina en empate.",
     "pauseLength": "Duración de la pausa",
     "pauseLengthNote": "Después de esto, cualquiera puede terminar la pausa de un equipo escribiendo /unpause.",
     "pauses": "Pausas por equipo",
@@ -120,7 +120,7 @@
   "roundSecondHalf": "Ronda {{round}} de {{max}}, segunda mitad",
   "roundOvertime": "Ronda {{round}} de {{max}}, tiempo extra",
   "scoreLabel": "CT {{ct}}, T {{t}}",
-  "watching": "Mirando: {{names}}",
+  "watching": "Espectando: {{names}}",
   "dateOvertime": "{{date}}, tiempo extra",
   "teamCaptain": "Equipo {{name}}",
   "teamNumber": "Equipo {{n}}"

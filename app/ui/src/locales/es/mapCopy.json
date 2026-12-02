@@ -3,7 +3,7 @@
     "couldntReachTheApp": "No se pudo conectar con la app."
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "Se perdió el seguimiento de la copia. Revisa los mapas del servidor para ver qué llegó.",
+    "lostTrackOfTheCopy": "Se perdió el rastro de la copia. Revisa los mapas del servidor para ver qué llegó.",
     "copied": "Copiado.",
     "couldntCopyThoseMaps": "No se pudieron copiar esos mapas.",
     "stopping": "Deteniendo…"

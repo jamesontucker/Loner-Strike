@@ -67,7 +67,7 @@
   "first": ", los primeros 64",
   "gameToldPlayDemo": "Al juego solo se le puede pedir que reproduzca una demo con un nombre de letras simples, números y - _ . ( ) [ ].",
   "gameOpenOpenConsole": "El juego está abierto. Abre su consola (la tecla ~) y escribe:",
-  "gameOpenWatchTells": "El juego está abierto. Ver te dice qué escribir en su consola en vez de iniciarlo de nuevo.",
+  "gameOpenWatchTells": "El juego está abierto. El botón Ver te dice qué escribir en su consola en vez de iniciarlo de nuevo.",
   "typeName": "Escribe un nombre.",
   "watch": "Ver {{name}}",
   "watchAlt": "Ver",

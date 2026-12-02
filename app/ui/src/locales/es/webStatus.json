@@ -57,7 +57,7 @@
     "keptOnThisComputerAnd": "Se guarda en esta computadora y en el servidor, y solo lo pueden leer sus administradores. No se vuelve a mostrar después de guardarlo.",
     "saved": "Guardado",
     "pasteTheToken": "Pega el token",
-    "playersGetMissingMapsSounds": "Los jugadores descargan de aquí en segundos los mapas, sonidos y modelos que les faltan, en lugar de descargarlos lento desde el juego. Configura por ti la dirección de descarga del servidor",
+    "playersGetMissingMapsSounds": "Los jugadores descargan de aquí en segundos los mapas, sonidos y modelos que les faltan, en vez de esperar la descarga lenta del juego. Configura por ti la dirección de descarga del servidor",
     "playersGetMissingMapsSounds2": "Los jugadores descargan en segundos los mapas, sonidos y modelos que les faltan, en lugar de descargarlos lento desde el juego. Primero pon una dirección arriba",
     "sitesThatMayShowIt": "Sitios que pueden mostrarlo (opcional)",
     "yourSitesAddressBrowsersOnly": "La dirección de tu sitio. Los navegadores solo dejan que estos sitios lean el estado en vivo del servidor. Uno por línea.",
@@ -111,7 +111,7 @@
     "fastDownloads": "Descargas rápidas",
     "discordLiveMessage": "Mensaje en vivo de Discord",
     "discordPosts": "Publicaciones en Discord",
-    "checkingTheRestFromOutside": "Comprobando el resto desde afuera…",
+    "checkingTheRestFromOutside": "Comprobando el resto desde fuera…",
     "working": "Funciona",
     "notWorking": "No funciona: {{why}}",
     "checkAgain": "Comprobar de nuevo",
@@ -130,8 +130,8 @@
   },
   "secretShow": {
     "token": "Mostrar el token del túnel",
-    "live": "Mostrar el mensaje de estado en vivo",
-    "busy": "Mostrar cuando la gente se conecta"
+    "live": "Mostrar el webhook del mensaje de estado en vivo",
+    "busy": "Mostrar el webhook de \"Cuando la gente se conecta\""
   },
   "secretHide": {
     "token": "Ocultar el token del túnel",

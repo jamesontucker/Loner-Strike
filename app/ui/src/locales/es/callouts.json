@@ -77,7 +77,7 @@
   "showAreasBetweenTwo": "Muestra solo las áreas entre dos alturas, para nombrar un piso de un edificio a la vez. Las demás se dibujan tenues y no se pueden seleccionar.",
   "suggestions": "Sugerencias",
   "botNavSeenAbove": "El nav de los bots visto desde arriba, coloreado por lugar",
-  "theGameHasLoadedYou": "El juego tiene {{map}} cargado. Puedes nombrar lugares, pero el guardado espera hasta que cambies de mapa (o cierres el juego).",
+  "theGameHasLoadedYou": "El juego tiene {{map}} cargado. Puedes nombrar lugares, pero no podrás guardar hasta que cambies de mapa (o cierres el juego).",
   "gameMapLoaded": "El juego tiene este mapa cargado",
   "navNoAreas": "El nav no tiene áreas",
   "oldNavKeptBak": "El nav anterior se guarda como {{file}}.bak la primera vez, y cada guardado queda en el Historial. Los nombres no mueven las áreas, así que el conocimiento del mapa de los bots sigue sirviendo.",

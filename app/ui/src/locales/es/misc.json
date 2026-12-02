@@ -24,7 +24,7 @@
     "added": "Agregado a la votación de modos",
     "removed": "Quitado de la votación de modos",
     "title": "Modos en la votación",
-    "info": "Los jugadores eligen entre estos cuando votan cambio (escribiendo rtv en el chat) y al final de cada mapa. Aparecen hasta cuatro cada vez, primero los que nominaron los jugadores. Con la rotación de modos activada, estos son los modos que recorre, en este orden. Un modo que necesita sus propios mapas, como Deathrun o Base Builder, queda afuera mientras no haya un mapa instalado para él.",
+    "info": "Los jugadores eligen entre estos cuando votan cambio (escribiendo rtv en el chat) y al final de cada mapa. Aparecen hasta cuatro cada vez, primero los que nominaron los jugadores. Con la rotación de modos activada, estos son los modos que recorre, en este orden. Un modo que necesita sus propios mapas, como Deathrun o Base Builder, queda fuera mientras no haya un mapa instalado para él.",
     "savingShort": "Guardando…",
     "off": "La votación de modos está desactivada, así que el rtv solo elige un mapa.",
     "loadFailed": "No se pudo cargar la lista de modos.",
@@ -37,8 +37,8 @@
     "saveFailed": "No se pudo guardar esa opción.",
     "title": "Configuración del modo",
     "what": "configuración del modo",
-    "infoServer": "El creador del modo la dejó para que los hosts la cambien. Este servidor guarda sus propios valores; el modo los usa desde el siguiente mapa o la siguiente ronda. Los admins también la encuentran en el menú de modos del juego (opciones).",
-    "infoGame": "El creador del modo la dejó para que los hosts la cambien. Este juego guarda sus propios valores; el modo los usa desde el siguiente mapa. Los admins también la encuentran en el menú de modos del juego (opciones).",
+    "infoServer": "El creador del modo dejó estas opciones para que los hosts las cambien. Este servidor guarda sus propios valores; el modo los usa desde el siguiente mapa o la siguiente ronda. Los admins también las encuentran en el menú de modos del juego (opciones).",
+    "infoGame": "El creador del modo dejó estas opciones para que los hosts las cambien. Este juego guarda sus propios valores; el modo los usa desde el siguiente mapa. Los admins también las encuentran en el menú de modos del juego (opciones).",
     "saving": "Guardando…",
     "resetAll": "Restablecer todo a lo predeterminado del modo ({{count}} cambiados)",
     "notDefault": "No es lo predeterminado del modo ({{value}})",
@@ -53,7 +53,7 @@
     "copying": "Copiando {{done}} de {{total}}",
     "uploading": "Subiendo {{done}} de {{total}}",
     "underMinute": "queda menos de un minuto",
-    "minutesLeft_one": "queda alrededor de {{count}} minuto",
+    "minutesLeft_one": "queda más o menos {{count}} minuto",
     "minutesLeft_many": "quedan unos {{count}} minutos",
     "minutesLeft_other": "quedan unos {{count}} minutos",
     "bigBatches": "Los lotes grandes tardan unos minutos.",
@@ -109,7 +109,7 @@
   },
   "botCommands": {
     "title": "Lo que les puedes decir a los bots",
-    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con Los bots te responden activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
+    "note": "Funciona cualquier frase parecida a estas, en el chat de equipo, con \"Los bots te responden\" activado. Empieza con el nombre de un bot para pedírselo solo a él. Cada bot decide según su personalidad: un lurker puede ignorar una call, uno con dinero puede comprarte esa AWP, y casi siempre alguien responde.",
     "group": {
       "moving": "Moverse",
       "buying": "Comprar",
@@ -190,7 +190,7 @@
     "size": "{{size}} de {{max}} bytes.",
     "sizeTooLong": "{{size}} de {{max}} bytes. El juego corta las páginas más largas, así que acórtala, o alójala como página web.",
     "previewTitle": "Vista previa",
-    "sampleServer": "Frags del viernes a la noche"
+    "sampleServer": "Frags del viernes por la noche"
   },
   "voice": {
     "unreachable": "No se pudo conectar con la app.",
@@ -273,7 +273,7 @@
     "restartRound": "Reiniciar ronda",
     "endRound": "Terminar ronda",
     "addTime": "Sumar 10 minutos",
-    "modeVote": "Votar modo",
+    "modeVote": "Iniciar votación de modo",
     "startingVote": "Iniciando una votación de modo…",
     "modeVoteInfo": "Todos votan el siguiente modo y luego un mapa para él",
     "peaceful": "Bots pacíficos",

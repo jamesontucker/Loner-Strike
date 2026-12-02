@@ -22,7 +22,7 @@
   "intro": "Deja que agentes de programación como Claude Code usen las Herramientas (Beta) de Loner-Strike: leer mapas, revisarlos para los bots, construir en el editor de mapas, arreglar navs, manejar tus servidores. Solo se pueden conectar programas de esta computadora que tengan el token.",
   "limits": {
     "secrets": "Las contraseñas, tokens y claves nunca se les muestran a los agentes.",
-    "text": "Los agentes pueden hacer lo mismo que tú en la app, con las mismas reglas de cada página. Aquí se te pregunta antes de cualquier cosa que borre, quite, kickee o banee, detenga un servidor con gente adentro, cierre tu juego, o publique algo o lo ponga online. Esto queda solo en tus manos:",
+    "text": "Los agentes pueden hacer lo mismo que tú en la app, con las mismas reglas de cada página. Aquí se te pregunta antes de cualquier cosa que borre, quite, kickee o banee, detenga un servidor con gente dentro, cierre tu juego, o publique algo o lo ponga online. Esto queda solo en tus manos:",
     "title": "Lo que los agentes no pueden hacer"
   },
   "loadFailed": "No se pudo cargar esta opción.",

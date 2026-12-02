@@ -88,9 +88,9 @@
   },
   "phoneSetup": {
     "title": "Termina la instalación en tu computadora",
-    "text": "Loner-Strike todavía no está instalado. Ábrelo en la computadora donde está el juego, configúralo ahí y esta página se completa sola.",
+    "text": "Loner-Strike todavía no está instalado. Ábrelo en la computadora donde está el juego, instálalo ahí y esta página se completa sola.",
     "checkAgain": "Revisar de nuevo",
-    "useAnyway": "Usar igual"
+    "useAnyway": "Usar de todos modos"
   },
   "foot": {
     "website": "Sitio web",
@@ -156,7 +156,7 @@
     "live": "En vivo"
   },
   "uptime": {
-    "justStarted": "recién arrancó",
+    "justStarted": "acaba de arrancar",
     "min": "activo {{m}} min",
     "hours": "activo {{h}} h {{m}} min",
     "days": "activo {{d}} d {{h}} h"
@@ -178,7 +178,7 @@
     "setUp": "Instalarlo"
   },
   "homeHint": {
-    "ios": "Pon Loner-Strike en tu pantalla de inicio: toca <b>Compartir</b> y luego <b>Agregar a inicio</b>. Se abre como una app.",
+    "ios": "Pon Loner-Strike en tu pantalla de inicio: toca <b>Compartir</b> y luego <b>Agregar a pantalla de inicio</b>. Se abre como una app.",
     "android": "Pon Loner-Strike en tu pantalla de inicio: toca <b>⋮</b> y luego <b>Agregar a la pantalla principal</b>.",
     "gotIt": "Entendido"
   }

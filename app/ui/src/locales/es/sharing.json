@@ -83,12 +83,12 @@
     "changingSRole": "Cambiando el rol de {{name}}…",
     "takeAwaySAccessTo": "¿Quitarle a {{helper}} el acceso a {{server}}? Su app deja de funcionar con él al instante.",
     "takeAwayAccess": "Quitar el acceso",
-    "noLongerHasAccessStopped": "{{helper}} ya no tiene acceso. {{server}} dejó de compartir los bans con tus otros servidores, así que los cambios hechos mientras lo manejaban los ayudantes quedan ahí; vuelve a activar el compartir en Moderación, Bans.",
+    "noLongerHasAccessStopped": "{{helper}} ya no tiene acceso. {{server}} dejó de compartir los bans con tus otros servidores, así que los cambios hechos mientras lo manejaban los ayudantes quedan ahí; vuelve a activarlo en Moderación, Bans.",
     "noLongerHasAccess": "{{name}} ya no tiene acceso",
     "takingAwaySAccess": "Quitándole el acceso a {{name}}…",
     "changeSJoinPasswordToo": "¿Cambiar también la contraseña para entrar a {{server}}? Puede que el juego de {{helper}} todavía tenga la vieja.",
     "makeANewPassword": "Crear una contraseña nueva",
-    "newJoinPasswordJoinIn": "Nueva contraseña para entrar: {{pw}}. Entrar en esta app la usa por ti; avísale a la gente con la que juegas.",
+    "newJoinPasswordJoinIn": "Nueva contraseña para entrar: {{pw}}. El botón Entrar de esta app la usa por ti; avísale a la gente con la que juegas.",
     "copy": "Copiar",
     "makingANewPassword": "Creando una contraseña nueva…",
     "cancelThisInviteWhoeverHas": "¿Cancelar esta invitación? Quien la tenga ya no puede usarla.",
@@ -189,9 +189,9 @@
     "messages": "Mensajes en el chat"
   },
   "shareListFor": {
-    "useTheSharedByThis": "¿Usar \"{{label}}\" tal como lo comparte {{servers}}? Lo de este servidor se reemplaza por lo de ellos.",
+    "useTheSharedByThis": "¿Usar la lista \"{{label}}\" que comparte {{servers}}? La de este servidor se reemplaza por la suya.",
     "useTheSharedList": "Usar la lista compartida",
-    "sAreReplacedWithThis": "\"{{label}}\" de {{server}} se reemplaza por lo de este servidor. ¿Seguir?",
+    "sAreReplacedWithThis": "La lista \"{{label}}\" de {{server}} se reemplaza por la de este servidor. ¿Seguir?",
     "shareThe": "Compartir \"{{label}}\"",
     "shareAcrossServers": "Compartir entre servidores",
     "changesToTheHereAre": "Los cambios en \"{{label}}\" de aquí se copian a los servidores que marques, y los de ellos llegan aquí. Los mods, plugins y demás opciones quedan separados.",
@@ -217,7 +217,7 @@
     "sharingBusy": "Compartiendo \"{{list}}\"…"
   },
   "ago": {
-    "justNow": "recién",
+    "justNow": "hace un momento",
     "yesterday": "ayer",
     "never": "nunca"
   },
@@ -227,7 +227,7 @@
   },
   "roleCan": {
     "changeTheSettingsModesRules": "Cambiar la configuración, los modos, las reglas y los bots",
-    "addMapsAndSoundsAnd": "Agregar mapas y sonidos, y armar la rotación de mapas",
+    "addMapsAndSoundsAnd": "Agregar mapas y sonidos, y configurar la rotación de mapas",
     "startStopAndRestartThe": "Iniciar, detener y reiniciar el servidor",
     "kickBanAndMutePlayers": "Kickear, banear y silenciar jugadores, y levantar bans",
     "inviteModerators": "Invitar Moderadores",

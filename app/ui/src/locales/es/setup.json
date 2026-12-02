@@ -29,7 +29,7 @@
   "games": {
     "title": "¿Qué juego?",
     "steam": "Instalación de Steam",
-    "steamInfo": "Loner-Strike encontró más de un Steam en esta computadora; en una Mac cuenta cada bottle de CrossOver con Steam. Elige en cuál está tu Counter-Strike.",
+    "steamInfo": "Loner-Strike encontró más de un Steam en esta computadora; en Mac cuenta cada bottle de CrossOver con Steam. Elige en cuál está tu Counter-Strike.",
     "bottle": "Bottle de CrossOver \"{{bottle}}\": {{path}}",
     "plainSteam": "Steam: {{path}}",
     "notInstalled": "No está instalado en este Steam",
@@ -37,7 +37,7 @@
     "foreign": "Tiene otros mods instalados; Loner-Strike funciona junto a ellos",
     "ready": "Listo para instalar",
     "same": "Los dos usan los mismos bots. Condition Zero agrega más voces de bots y sus propias versiones de los mapas.",
-    "mac": "En una Mac, Counter-Strike corre a través de CrossOver (el Steam de Windows en una bottle de CrossOver), que es donde Loner-Strike encontró tus juegos. Si usas Parallels, usa la versión de Windows de Loner-Strike dentro de Windows."
+    "mac": "En Mac, Counter-Strike corre a través de CrossOver (el Steam de Windows en una bottle de CrossOver), que es donde Loner-Strike encontró tus juegos. Si usas Parallels, usa la versión de Windows de Loner-Strike dentro de Windows."
   },
   "content": {
     "title": "Qué instalar",
@@ -85,15 +85,15 @@
     "progressTitle": "Instalando Loner-Strike…",
     "gettingReady": "Preparando…",
     "foot": "Esto puede tardar unos minutos. Como en los viejos tiempos.",
-    "errorHelp": "No se pierde nada de lo que terminó. Vuelve a revisar e instala de nuevo para continuar. ¿Sigue fallando? <docs>La documentación</docs> cubre las causas más comunes.",
-    "backToReview": "Volver a revisar"
+    "errorHelp": "No se pierde nada de lo que terminó. Vuelve a la revisión e instala de nuevo para continuar. ¿Sigue fallando? <docs>La documentación</docs> cubre las causas más comunes.",
+    "backToReview": "Volver a la revisión"
   },
   "done": {
     "title": "Todo listo",
     "text": "Inicia el juego y Loner-Strike se conecta solo.",
     "f3": "En el juego: modos, mapas, bots y configuración. <b>F4</b> es el menú rápido.",
     "mapsKey": "Mapas",
-    "maps": "La mayoría de los mapas ya vienen listos para los bots. A uno nuevo tardan unos minutos en aprenderlo.",
+    "maps": "La mayoría de los mapas ya vienen listos para los bots. Con uno nuevo, tardan unos minutos en aprenderlo.",
     "makeKey": "Crear",
     "make": "Construye mapas y modos de juego, o hostea un servidor, en Herramientas y Servidores.",
     "phoneKey": "Teléfono",
@@ -133,8 +133,8 @@
     "looking": "Buscando…",
     "choose": "Elegir la carpeta del juego",
     "choosing": "Eligiendo…",
-    "continue": "Continuar igual",
-    "hintMac": "¿Ya lo tienes en CrossOver, en una bottle o carpeta que Loner-Strike no encontró? Elige esa carpeta Half-Life: la que tiene cstrike o czero adentro.",
-    "hint": "¿Lo instalaste en un lugar raro, como otra biblioteca de Steam u otro disco? Elige la carpeta Half-Life: la que tiene cstrike o czero adentro."
+    "continue": "Continuar de todos modos",
+    "hintMac": "¿Ya lo tienes en CrossOver, en una bottle o carpeta que Loner-Strike no encontró? Elige esa carpeta de Half-Life: la que tiene cstrike o czero dentro.",
+    "hint": "¿Lo instalaste en un lugar poco común, como otra biblioteca de Steam u otro disco? Elige la carpeta de Half-Life: la que tiene cstrike o czero dentro."
   }
 }

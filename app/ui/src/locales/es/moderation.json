@@ -2,7 +2,7 @@
   "community": {
     "leaveWithoutSavingYourChanges": "¿Salir sin guardar tus cambios en la lista de palabras?",
     "leave": "Salir",
-    "thisGameIsMissingThe": "A esta partida le falta el plugin de Loner-Strike para estadísticas y moderación."
+    "thisGameIsMissingThe": "A este juego le falta el plugin de Loner-Strike para estadísticas y moderación."
   },
   "useBan": {
     "onlyPlayersWithASteamid": "Solo se puede banear a jugadores con SteamID. A los jugadores LAN y a los bots, no.",
@@ -29,11 +29,11 @@
     "refresh": "Actualizar",
     "refreshing": "Actualizando…",
     "statsClearWhenTheMap": "Las estadísticas se borran cuando cambia el mapa. Hasta entonces se muestran aquí las anteriores.",
-    "statsNeedAmxModXs": "Las estadísticas necesitan el módulo de stats de AMX Mod X, y a esta partida le falta.",
+    "statsNeedAmxModXs": "Las estadísticas necesitan el módulo de stats de AMX Mod X, y a este juego le falta.",
     "searchNamesOrSteamids": "Buscar nombres o SteamIDs",
     "searchPlayers": "Buscar jugadores",
     "sortBy": "Ordenar por",
-    "rankIsTheOrderRank": "El rango es el orden que usan /rank y /top15: kills menos muertes y kills a compañeros. HS es la parte de los kills que fueron headshots; Prec., la parte de los disparos que acertaron.",
+    "rankIsTheOrderRank": "El rango es el orden que usan /rank y /top15: kills menos muertes y kills a compañeros. HS es la parte de las kills que fueron headshots; Prec., la parte de los disparos que acertaron.",
     "nobodyMatchesThat": "Nadie coincide con eso.",
     "noRankedPlayersYetStats": "Todavía no hay jugadores en el ranking. Las estadísticas cuentan cuando alguien jugó una ronda.",
     "noStatsYetTheyShow": "Todavía no hay estadísticas. Aparecen cuando termina un mapa, o al presionar Actualizar mientras el juego está corriendo.",
@@ -51,7 +51,7 @@
     "updated": "Actualizado a las {{time}}. ",
     "ranksGoByPlayerName": " Los rangos van por nombre de jugador, así que un cambio de nombre empieza una entrada nueva.",
     "countGamesAgainstBots": "Contar las partidas contra bots",
-    "killsAndDeathsAgainstBots": "Los kills y muertes contra bots cuentan para las estadísticas de todos. Desactívalo para rankear solo las partidas entre personas. Desde el siguiente mapa.",
+    "killsAndDeathsAgainstBots": "Las kills y muertes contra bots cuentan para las estadísticas de todos. Desactívalo para rankear solo las partidas entre personas. Desde el siguiente mapa.",
     "startOverClearsEveryPlayers": "Empezar de cero<span>Borra las estadísticas y el rango de todos los jugadores, aquí y en /rank y /top15 del juego.</span>",
     "resetting": "Restableciendo…",
     "botsLeftOut_one": ", {{count}} entrada de bot fuera",
@@ -98,9 +98,9 @@
     "markingTheReportHandled": "Marcando el reporte como resuelto…",
     "reopeningTheReport": "Reabriendo el reporte…",
     "reports": "Reportes",
-    "playersReportSomeoneWithReport": "Los jugadores reportan a alguien con /report <name> <qué pasó>. Cada reporte también aparece como notificación en la computadora donde corre Loner-Strike.",
+    "playersReportSomeoneWithReport": "Los jugadores reportan a alguien con /report <nombre> <qué pasó>. Cada reporte también aparece como notificación en la computadora donde corre Loner-Strike.",
     "letPlayersReport": "Dejar que los jugadores reporten",
-    "sayReportInTheGame": "Di /report en el juego. Un reporte por minuto por jugador. Los admins que están jugando también los ven.",
+    "sayReportInTheGame": "Escribe /report en el juego. Un reporte por minuto por jugador. Los admins que están jugando también los ven.",
     "noReports": "No hay reportes.",
     "reported": "{{from}} reportó a {{about}}",
     "handled": "Resuelto",
@@ -112,13 +112,13 @@
     "removeHandledReports": "Quitar los reportes resueltos",
     "removing": "Quitando…",
     "remove": "Quitar",
-    "removeHandled_one": "¿Quitar el {{count}} reporte resuelto?",
+    "removeHandled_one": "¿Quitar el reporte resuelto?",
     "removeHandled_other": "¿Quitar los {{count}} reportes resueltos?",
     "removeHandled_many": "¿Quitar los {{count}} reportes resueltos?"
   },
   "modTab": {
     "unmute": "¿Quitarle el silencio a {{player}}?",
-    "unmute2": "Quitar silencio",
+    "unmute2": "Quitar el silencio",
     "canTalkAgain": "{{player}} puede volver a hablar",
     "unmuting": "Quitándole el silencio a {{player}}…",
     "isTooShortOrToo": "\"{{word}}\" es muy corta o muy larga. Las palabras tienen de 2 a 31 letras.",
@@ -131,7 +131,7 @@
     "anAdminOrTheOwner": "Un admin o el dueño quita los silencios",
     "nobodyIsMuted": "No hay nadie silenciado.",
     "muteBySteamid": "Silenciar por SteamID",
-    "mutesThemForEveryoneOn": "Lo silencia para todos en el servidor. Los jugadores igual pueden silenciar a alguien solo para ellos desde la tabla.",
+    "mutesThemForEveryoneOn": "Lo silencia para todos en el servidor. Los jugadores aun así pueden silenciar a alguien solo para ellos desde la tabla.",
     "steamidLikeSteam01": "SteamID, como STEAM_0:1:12345",
     "orSelectSomeoneOnThe": "O selecciona a alguien en la pestaña <TabLink>Jugadores</TabLink>, en el registro del chat o en las estadísticas.",
     "thatIsntASteamidYet": "Eso todavía no es un SteamID. Se ve así: STEAM_0:1:12345.",
@@ -139,7 +139,7 @@
     "swearFilter": "Filtro de groserías",
     "wordsThatGetStarredOut": "Palabras que se tapan con asteriscos, o que frenan el mensaje. Una palabra también atrapa las más largas que empiezan con ella, así que mierda atrapa mierdas. Los comandos como /rtv nunca se tocan.",
     "whenSomeoneSwears": "Cuando alguien dice una grosería",
-    "starItOutStillSends": "Tapar con asteriscos igual envía el mensaje, con la palabra escondida detrás de asteriscos. No enviarlo descarta el mensaje entero y le dice al que lo mandó por qué.",
+    "starItOutStillSends": "Tapar con asteriscos aun así envía el mensaje, con la palabra escondida detrás de asteriscos. No enviarlo descarta el mensaje entero y le dice al que lo mandó por qué.",
     "addWordsBelowFirst": "Primero agrega palabras abajo.",
     "starItOut": "Tapar con asteriscos",
     "dontSendIt": "No enviarlo",
@@ -153,13 +153,13 @@
     "saving": "Guardando…",
     "undoChanges": "Deshacer cambios",
     "removeAll": "Quitar todas",
-    "clickAWordToRemove": "Haz clic en una palabra para sacarla de la lista. Los cambios cuentan apenas guardas, sin cambiar de mapa.",
-    "tapAWordToRemove": "Toca una palabra para sacarla de la lista. Los cambios cuentan apenas guardas, sin cambiar de mapa.",
+    "clickAWordToRemove": "Haz clic en una palabra para sacarla de la lista. Los cambios cuentan en cuanto guardas, sin cambiar de mapa.",
+    "tapAWordToRemove": "Toca una palabra para sacarla de la lista. Los cambios cuentan en cuanto guardas, sin cambiar de mapa.",
     "onList_one": "{{count}} palabra en la lista.",
     "onList_other": "{{count}} palabras en la lista.",
     "onList_many": "{{count}} palabras en la lista.",
     "nothing": "Nada",
-    "unmutingBusy": "Quitando silencio…"
+    "unmutingBusy": "Quitando el silencio…"
   },
   "describeRoles": {
     "madeAModeratorInviteFor": "Creó una invitación de Moderador para {{who}}",
@@ -176,9 +176,9 @@
   },
   "linkHelp": {
     "linkYourSteamAccountTo": "Vincula tu cuenta de Steam con Discord",
-    "onAnyLonerStrikeServer": "En cualquier servidor de Loner-Strike, di <b>/link</b> en el chat del juego. Recibes un código como <code>ABCD-EFGH</code>, válido por 10 minutos.",
+    "onAnyLonerStrikeServer": "En cualquier servidor de Loner-Strike, escribe <b>/link</b> en el chat del juego. Recibes un código como <code>ABCD-EFGH</code>, válido por 10 minutos.",
     "inTheDiscord": "En el <link>Discord de Loner-Strike</link>, escribe <code>/link code:ABCD-EFGH</code> en cualquier canal (no en un MD al bot). Solo tú ves la respuesta.",
-    "thatTiesYourDiscordAccount": "Eso une tu cuenta de Discord a tu SteamID, uno a uno. Lo necesitan el VIP de colaborador y postularse para moderar un servidor. <code>/link</code> solo, en Discord, dice con qué estás vinculado; <code2>/unlink</code2> lo deshace. Un servidor que no está reclamado, o cuyo dueño tiene Loner-Strike cerrado, no puede dar códigos: en ese caso usa un servidor oficial. Para moderar un servidor oficial, vincúlate en un servidor oficial."
+    "thatTiesYourDiscordAccount": "Eso une tu cuenta de Discord a tu SteamID (una cuenta por SteamID). Lo necesitan el VIP de colaborador y postularse para moderar un servidor. <code>/link</code> solo, en Discord, dice con qué estás vinculado; <code2>/unlink</code2> lo deshace. Un servidor que no está reclamado, o cuyo dueño tiene Loner-Strike cerrado, no puede dar códigos: en ese caso usa un servidor oficial. Para moderar un servidor oficial, vincúlate en un servidor oficial."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Reclamado. Termina en el Discord de Loner-Strike con el código de abajo.",
@@ -264,7 +264,7 @@
     "reservedSlotsKeptFreeFor": "Slots reservados <span>Se mantienen libres para los colaboradores y tus propios VIP. Si otro ocupa uno, se lo saca, o se va un bot para hacer lugar.</span>",
     "reservedSlots": "Slots reservados",
     "none": "Ninguno",
-    "joinMessageExample": "\"<name>, colaborador de Loner-Strike, entró.\"",
+    "joinMessageExample": "\"<nombre>, colaborador de Loner-Strike, entró.\"",
     "supportersLabel": "Colaboradores: {{label}}"
   },
   "timeLeft": {

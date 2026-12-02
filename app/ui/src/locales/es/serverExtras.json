@@ -5,7 +5,7 @@
     "couldntReachTheApp": "No se pudo conectar con la app.",
     "rotationExtras": "Rotación y extras",
     "mapRotationChatMessagesAway": "Rotación de mapas, mensajes en el chat, kicks por AFK y por ping, entradas y votaciones de jugadores, qué pasa cuando el servidor se vacía, y descargas rápidas.",
-    "thisGameIsMissingThe": "A esta partida le falta el plugin de Loner-Strike para estas opciones.",
+    "thisGameIsMissingThe": "A este juego le falta el plugin de Loner-Strike para estas opciones.",
     "rotationAndChatSections": "Secciones de rotación y chat"
   },
   "rotation": {
@@ -16,7 +16,7 @@
     "remove": "Quitar",
     "removingSOwnRotation": "Quitando la rotación propia de {{modeName}}…",
     "mapRotation": "Rotación de mapas",
-    "aMapVoteStillWins": "Una votación de mapa sigue ganando, y los presets de mapas siguen eligiendo el modo (un mapa surf_ juega Surf). Los jugadores pueden decir <b>nextmap</b> para ver qué viene.",
+    "aMapVoteStillWins": "Una votación de mapa sigue teniendo prioridad, y los presets de mapas siguen eligiendo el modo (en un mapa surf_ se juega Surf). Los jugadores pueden decir <b>nextmap</b> para ver qué viene.",
     "whenAMapsTimeRuns": "Cuando se acaba el tiempo de un mapa, el siguiente se elige al azar de esta lista (Orden aleatorio está activado).",
     "whenAMapsTimeRuns2": "Cuando se acaba el tiempo de un mapa, el siguiente sale de esta lista, en orden.",
     "whichRotation": "Qué rotación",
@@ -70,7 +70,7 @@
     "showMessages": "Mostrar mensajes",
     "writeSomeBelowFirst": "Primero escribe algunos abajo.",
     "mentionLonerStrike": "Mencionar Loner-Strike",
-    "every20MinutesWhileOther": "Cada 20 minutos mientras otra gente está jugando: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. Aparte de tus propios mensajes.",
+    "every20MinutesWhileOther": "Cada 20 minutos mientras otra gente está jugando: \"Este servidor corre con Loner-Strike, gratis para CS 1.6 y Condition Zero en lonerstrike.com\". Aparte de tus propios mensajes.",
     "howOftenOneMessageEach": "Cada cuánto<span>Un mensaje cada vez.</span>",
     "howOften": "Cada cuánto",
     "min": "{{minutes}} min",
@@ -111,8 +111,8 @@
     "awayPlayers": "Jugadores AFK",
     "someoneWhoDoesntPressA": "Quien no presiona una tecla ni mueve el mouse por un rato pasa a espectador, y después puede ser kickeado.",
     "moveToSpectatorAfter": "Pasar a espectador después de",
-    "ofDoingNothingWhileAlive": "Sin hacer nada estando vivo. Antes recibe un aviso.",
-    "thenKickAfter": "Después kickear tras",
+    "ofDoingNothingWhileAlive": "De no hacer nada estando vivo. Antes recibe un aviso.",
+    "thenKickAfter": "Luego, kickear después de",
     "unlessTheyJoinATeam": "Salvo que vuelva a unirse a un equipo. Quien nunca elige equipo espera los dos tiempos.",
     "highPing": "Ping alto",
     "someoneWhoseConnectionStaysSlow": "Quien sigue con la conexión lenta recibe avisos y después un kick. No mientras carga un mapa, ni justo después de entrar.",
@@ -130,7 +130,7 @@
     "showTheCountry": "Mostrar el país",
     "playersOnYourOwnNetwork": "Los jugadores de tu propia red no muestran ninguno, y quienes entran por playit.gg puede que tampoco.",
     "country": "País",
-    "thisGameDoesntHaveAmx": "Esta partida no tiene la base de datos de países de AMX Mod X, así que los mensajes salen sin país. {{setupPlace}}",
+    "thisGameDoesntHaveAmx": "Este juego no tiene la base de datos de países de AMX Mod X, así que los mensajes salen sin país. {{setupPlace}}",
     "leaveOutBots": "Dejar fuera a los bots",
     "botsComeAndGoA": "Los bots entran y salen mucho. Deja esto activado para mantener el chat tranquilo.",
     "playerVotes": "Votaciones de jugadores",
@@ -138,7 +138,7 @@
     "voteKick": "Votar kick",
     "someoneKickedThisWayCan": "Quien es kickeado así puede volver a entrar enseguida.",
     "voteBan": "Votar ban",
-    "keepsThemOutForA": "Lo deja afuera por un tiempo. Nunca para siempre: eso lo decides tú.",
+    "keepsThemOutForA": "Lo deja fuera por un tiempo. Nunca para siempre: eso lo decides tú.",
     "yesVotesNeeded": "Votos a favor necesarios",
     "outOfEveryoneWhoCan": "Sobre todos los que pueden votar, sin contar al jugador votado.",
     "playersNeeded": "Jugadores necesarios",
@@ -204,7 +204,7 @@
     "setByFastDownloads": "Esta dirección la puso Descargas rápidas, en la pestaña <tab>Web, descargas y Discord</tab> del servidor, que entrega los archivos desde el propio servidor. No hay nada que subir.",
     "thisServerIsOnA": "Este servidor está en una máquina Linux, así que no necesita un servidor web propio. Activa Descargas rápidas en su pestaña Web, descargas y Discord: el servidor entrega los archivos y completa esta dirección. Necesita una dirección en un dominio tuyo, pero no un sitio web.",
     "setUpFastDownloads": "Configurar descargas rápidas",
-    "forAServerOnA": "Para un servidor en una máquina Linux no hace falta un servidor web propio: activa Descargas rápidas en su pestaña Web, descargas y Discord, y entrega los archivos y completa esta dirección."
+    "forAServerOnA": "Para un servidor en una máquina Linux no hace falta un servidor web propio: activa Descargas rápidas en su pestaña Web, descargas y Discord, y el servidor entregará los archivos y completará esta dirección."
   },
   "toggle": {
     "savingTheSetting": "Guardando la opción…"
@@ -215,13 +215,13 @@
   "examples": {
     "joinOurDiscordDiscordGg": "Únete a nuestro Discord: discord.gg/yourserver",
     "rulesNoCheatingNoSpawn": "Reglas: nada de cheats, nada de campear el spawn, respeto ante todo.",
-    "sayRtvToVoteFor": "Di rtv para votar un mapa nuevo. Sigue: {nextmap}",
+    "sayRtvToVoteFor": "Di rtv para votar un mapa nuevo. Siguiente mapa: {nextmap}",
     "likeTheServerSayDonate": "¿Te gusta el servidor? Di /donate para ayudar a mantenerlo."
   },
   "extrasTabs": {
     "mapRotation": "Rotación de mapas",
     "chatMessages": "Mensajes en el chat",
-    "joinsVotes": "Entradas y votos",
+    "joinsVotes": "Entradas y votaciones",
     "whenItEmpties": "Cuando se vacía",
     "fastDownloads": "Descargas rápidas"
   },

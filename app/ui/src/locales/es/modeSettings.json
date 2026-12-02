@@ -37,7 +37,7 @@
     }
   },
   "bot_join_team": {
-    "name": "Los bots entran a",
+    "name": "Equipo de los bots",
     "options": {
       "0": "Cualquiera",
       "1": "Terroristas",
@@ -291,7 +291,7 @@
     }
   },
   "gm_bf_spawn": {
-    "name": "Bots hacen el tonto en el spawn",
+    "name": "Bots hacen payasadas en el spawn",
     "options": {
       "0": "Activado",
       "1": "Desactivado"
@@ -377,7 +377,7 @@
     }
   },
   "gm_botchat_stop": {
-    "name": "Bots se paran a escribir",
+    "name": "Bots se detienen a escribir",
     "options": {
       "0": "Activado",
       "1": "Desactivado"
@@ -400,7 +400,7 @@
     }
   },
   "gm_botjoin": {
-    "name": "Bots entran de a poco",
+    "name": "Bots entran poco a poco",
     "options": {
       "0": "Activado",
       "1": "Desactivado"
@@ -467,7 +467,7 @@
     }
   },
   "gm_atmo_spec": {
-    "name": "Bots se quedan de espectador",
+    "name": "Bots se quedan de espectadores",
     "options": {
       "0": "Activado",
       "1": "Desactivado"
@@ -495,11 +495,11 @@
     "name": "Razas",
     "options": {
       "0": "Las 8 estándar",
-      "1": "Más Camaleón"
+      "1": "Más Chameleon"
     }
   },
   "wc3_ult_cooldown": {
-    "name": "Recarga de la definitiva",
+    "name": "Cooldown de la ultimate",
     "options": {
       "0": "Corta",
       "1": "Normal",
@@ -511,16 +511,16 @@
     "options": {
       "0": "Nunca",
       "1": "A veces",
-      "2": "Seguido",
+      "2": "A menudo",
       "3": "Siempre"
     }
   },
   "zp_sniper_chance": {
     "name": "Rondas de Sniper",
     "options": {
-      "0": "Seguido",
+      "0": "A menudo",
       "1": "A veces",
-      "2": "Raras"
+      "2": "Rara vez"
     }
   },
   "zp_assassin_enable": {
@@ -1269,7 +1269,7 @@
   "gm_zp_specials": {
     "name": "Rondas especiales",
     "options": {
-      "0": "Seguido",
+      "0": "A menudo",
       "1": "A veces",
       "2": "Rara vez"
     }

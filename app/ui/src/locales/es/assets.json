@@ -1,6 +1,6 @@
 {
   "decal": "· un decal",
-  "pictureBecomesTextureWad": "Una imagen se convierte en una textura dentro de un WAD tuyo en la carpeta cstrike, lista para los mapas que hagas. Empieza el nombre con { para que sus partes claras sean transparentes.",
+  "pictureBecomesTextureWad": "Una imagen se convierte en una textura dentro de un WAD tuyo en la carpeta cstrike, lista para los mapas que hagas. Empieza el nombre con { para que las partes transparentes de la imagen se vean transparentes en el juego.",
   "wadMadeNewOne": "Un WAD que hiciste aquí, o uno nuevo",
   "addModel": "Agregar un modelo…",
   "addWad": "Agregar un WAD…",
@@ -111,7 +111,7 @@
   "all": "Todos",
   "playerModels": "Modelos de jugador",
   "weaponsHand": "Armas en la mano",
-  "weaponsCarried": "Armas cargadas",
+  "weaponsCarried": "Armas en el jugador",
   "weaponsGround": "Armas en el suelo",
   "hostages": "Rehenes",
   "props": "Props",

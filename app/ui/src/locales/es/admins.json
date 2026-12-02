@@ -1,6 +1,6 @@
 {
   "admins": {
-    "leaveWithoutSavingYourChanges": "¿Salir sin guardar tus cambios en esta persona?",
+    "leaveWithoutSavingYourChanges": "¿Salir sin guardar los cambios de esta persona?",
     "leaveWithoutSaving": "Salir sin guardar",
     "couldntReachTheApp": "No se pudo conectar con la app.",
     "couldntSaveThatTryAgain": "No se pudo guardar. Intenta de nuevo.",
@@ -16,7 +16,7 @@
     "adminsSections": "Secciones de admins",
     "givePeopleAdminPowersOr": "Dale a la gente poderes de admin o beneficios VIP en tu servidor, como en los servidores de verdad.",
     "addSomeone": "Agregar a alguien",
-    "amxModXIsntSet": "AMX Mod X todavía no está instalado para esta partida, así que esto no puede aplicarse.",
+    "amxModXIsntSet": "AMX Mod X todavía no está instalado para este juego, así que esto no puede aplicarse.",
     "n30Days": "+30 días",
     "saving": "Guardando…",
     "adding30DaysFor": "Sumando 30 días a {{player}}…",
@@ -37,7 +37,7 @@
     "kickBanChangeMapsAnd": "Kickear, banear, cambiar mapas, etc. Lo define el rol mismo; los admins abren el menú con amxmodmenu en la consola.",
     "allowInEveryMode": "Permitir en todos los modos",
     "doubleJumpRespawnNoclipAnd": "El doble salto, el respawn, el noclip y el modo Dios normalmente están desactivados en Zombie, Hide and Seek, Deathrun, Kreedz, Arena de cuchillos, Base Builder, Soccer Jam, Paintball y Tour of Duty, donde arruinarían la partida.",
-    "aPlayerCountsAsTheir": "Un jugador cuenta con su rol más alto. Los bots nunca reciben habilidades. Tú, como host, cuentas como dueño solo con \"Tú también recibes los beneficios\" activado en VIP y donaciones. Los jugadores pueden decir <b>/vip</b> en el juego para ver qué pueden usar.",
+    "aPlayerCountsAsTheir": "A cada jugador se le aplica su rol más alto. Los bots nunca reciben habilidades. Tú, como host, cuentas como dueño solo con \"Tú también recibes los beneficios\" activado en VIP y donaciones. Los jugadores pueden decir <b>/vip</b> en el juego para ver qué pueden usar.",
     "vip": "/vip",
     "whatSpawnGearGivesAnd": "Qué da el equipo al spawnear, y dónde puede la gente apoyar tu servidor.",
     "lonerStrikeDoesntTakePayments": "Loner-Strike no recibe pagos. Si quieres donaciones, arma una página con Ko-fi, PayPal, Patreon o similar, pon el enlace abajo, y los jugadores pueden decir <b>/donate</b> en el juego para verlo. Cuando alguien done, dale VIP aquí por el tiempo que quieras.",
@@ -86,7 +86,7 @@
     "noEndDate": "Sin fecha de fin.",
     "note": "Nota",
     "onlyForYouToRemember": "Solo para ti, para recordar por qué tiene el rol. Los jugadores nunca la ven.",
-    "likeDonated5OnKo": "Como donó $5 en Ko-fi",
+    "likeDonated5OnKo": "Ej.: donó $5 en Ko-fi",
     "save": "Guardar",
     "cancel": "Cancelar",
     "days_one": "{{count}} día",
@@ -151,9 +151,9 @@
     "giveARole": "Dar un rol",
     "banForAWeek": "Banear por una semana",
     "ban": "Banear",
-    "whoHasJoinedIsKept": "Quién entró lo guarda el Loner-Strike del dueño, que no lo comparte aquí.",
+    "whoHasJoinedIsKept": "El registro de quién entró lo guarda el Loner-Strike del dueño, que no lo comparte aquí.",
     "nobodyHasJoinedYetPeople": "Todavía no entró nadie. La gente aparece aquí la primera vez que se conecta.",
-    "onlyPeopleJoiningThroughSteam": "Solo quienes entran por Steam tienen SteamID. En una partida LAN u offline aparecen como STEAM_ID_LAN y no se los puede listar, darles roles ni banear desde aquí.",
+    "onlyPeopleJoiningThroughSteam": "Solo quienes entran por Steam tienen SteamID. En una partida LAN u offline aparecen como STEAM_ID_LAN y desde aquí no se pueden listar, ni darles roles, ni banearlos.",
     "joined_one": " · entró {{ago}} · {{count}} visita",
     "joined_other": " · entró {{ago}} · {{count}} visitas",
     "joined_many": " · entró {{ago}} · {{count}} visitas",
@@ -171,7 +171,7 @@
     "nowModerator": "{{name}} ahora es moderador"
   },
   "ago": {
-    "justNow": "recién"
+    "justNow": "hace un momento"
   },
   "roles": {
     "everythingIncludingServerSettingsConsole": "Todo, incluida la configuración del servidor, los comandos de consola y todo el Game Mode Menu (F3, F4). Un tag [OWNER]. Otros admins no lo pueden kickear.",
