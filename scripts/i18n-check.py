@@ -95,13 +95,11 @@ def main(argv):
             continue
         meta_path = os.path.join(APP, lang, "_meta.json")
         try:
-            meta = json.load(open(meta_path, encoding="utf-8"))
-            status = meta.get("status", "?")
+            json.load(open(meta_path, encoding="utf-8"))
         except (OSError, ValueError) as e:
             problems.append(f"{lang}: no readable _meta.json ({e})")
-            status = "?"
         try:
-            compare(f"{lang} [{status}]", en, app_catalog(lang), APP_MARKS, problems)
+            compare(lang, en, app_catalog(lang), APP_MARKS, problems)
         except ValueError as e:
             problems.append(f"{lang}: {e}")
     if os.path.isdir(GAME):

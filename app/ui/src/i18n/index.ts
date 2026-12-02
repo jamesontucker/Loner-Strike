@@ -29,11 +29,6 @@ export type LangMeta = {
   english: string;
   /** right-to-left scripts (Arabic, Hebrew, Persian) */
   dir?: "ltr" | "rtl";
-  /** "source" (en), "draft" (machine or first pass, not checked by a native speaker),
-   *  "reviewed" (a native speaker went over all of it) */
-  status: "source" | "draft" | "reviewed";
-  /** namespaces a native speaker has checked while the language as a whole is a draft */
-  reviewed?: string[];
   /** the language code AMX Mod X uses for it in game (data/lang), when it isn't the same */
   amxx?: string;
 };
@@ -56,7 +51,7 @@ for (const [path, meta] of Object.entries(METAS)) {
 }
 export const SOURCE = "en";
 // (layout testing: accented, longer English; listed in development, or with ls.pseudo=1)
-LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)", status: "draft" };
+LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)" };
 export const showPseudo = () => {
   if (import.meta.env.DEV) return true;
   try {

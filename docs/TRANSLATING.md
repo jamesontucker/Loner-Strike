@@ -19,7 +19,7 @@ What the work on the system left to convert, and the plumbing notes, are in
 1. **The app.** Make `app/ui/src/locales/<lang>/` with a `_meta.json`:
 
    ```json
-   { "name": "Українська", "english": "Ukrainian", "status": "draft", "amxx": "ua" }
+   { "name": "Українська", "english": "Ukrainian", "amxx": "ua" }
    ```
 
    `<lang>` is the BCP 47 code (`uk`, `lv`, `pt-BR`, `zh-CN`). `name` is what the language
@@ -55,19 +55,22 @@ What the work on the system left to convert, and the plumbing notes, are in
 - Match the app's voice: short, plain, friendly; say what happened and what to do.
 - Longer text is fine, but buttons and tabs are tight: check them with the app open.
 
-## Draft and reviewed
+## Quality: translate meaning, then validate twice
 
-Every language has a `status` in its `_meta.json`:
+Every language ships as a finished translation: there is no "draft" mark. Quality comes
+from how it's written and checked:
 
-- `draft`: a first pass (often machine-made) no native speaker has checked. The picker
-  shows "(draft)" after its name, and Settings says so under it.
-- `reviewed`: a native speaker went over all of it. The marks go away.
-
-While a language is a draft, namespaces a reviewer has finished can be listed in
-`"reviewed": ["common", "settings"]`, so the next reviewer knows where to start. A language
-moves to `reviewed` when every namespace is. In game the same status applies to the
-dictionary of that language (tracked in the `_meta.json`, since the AMX Mod X file has no
-room for it).
+- **Translate meaning in context, never word for word.** Read the namespace's context note
+  first (`docs/i18n-context/<namespace>.md`: what the page is for, what each ambiguous
+  word means there; "Play" starts a match, "round" is a CS round). Write what a CS player
+  in that language would expect to read on that button or in that sentence.
+- **Gaming tone.** Keep the terms players actually use (bomb, AWP, de_dust2, clutch, eco,
+  frag, if that's what the community says) and follow the language's glossary
+  (`docs/i18n-glossary/<lang>.md`) so the same thing is called the same everywhere.
+- **Two separate validators** go over each language afterwards (does it make sense, does it
+  read naturally, is it consistent with the glossary, are placeholders and markup intact),
+  and their findings are fixed before it ships.
+- **Players' reports** after release are fixed like any bug.
 
 ## For developers
 
@@ -188,8 +191,9 @@ Nothing is set up yet. What either would need:
     component.
 - **Language codes**: the app's folders use BCP 47 (`pt-BR`); the AMX Mod X file names use
   its codes, mapped in `_meta.json` (`amxx`).
-- **Review workflow**: both have "needs review" / "approved" per string. Approvals done
-  there can set `status` and `reviewed` in `_meta.json` by hand at merge time.
+- **Review workflow**: both have "needs review" / "approved" per string; that can carry the
+  validators' and players' fixes. The context notes (`docs/i18n-context/`) can be loaded as
+  string descriptions (Weblate: "Explanation"; Crowdin: "Context").
 - **A free plan for open source**: Hosted Weblate has a free Libre plan for GPL projects,
   Crowdin an open source plan; both need a public repo and an application.
 - **Glossary**: CS terms that stay English in most communities (bomb site, AWP, clutch,
