@@ -129,17 +129,25 @@ translatable yet, text cut off or overflowing will be in German or Russian too.
 
 ## Scripts other than Latin
 
-- **The app** uses the system's fonts, so Cyrillic, Greek, Arabic, Hebrew, Chinese,
-  Japanese and Korean render as long as the system has a font for them (every current
-  macOS, Windows and desktop Linux with Noto does). `_meta.json`'s `dir: "rtl"` sets
-  `<html dir="rtl">`; the stylesheets use left/right in many places, so a right-to-left
-  language needs a pass over the CSS (logical properties) before it ships. The headings'
-  Counter-Strike font has English letters only, so in any other language headings use Big
-  Shoulders Stencil (Latin with diacritics), then Impact (Cyrillic, Greek) and the system's
-  fallback (CJK); names (the logo, maps) keep the Counter-Strike font. The body font
-  (Barlow) is Latin only; Cyrillic and CJK come from the system's condensed sans or default
-  font. Checked 2026-12-01 with Ukrainian, Latvian, Chinese, Japanese, Korean and Hebrew
-  sample text in Chromium: all render.
+- **The app** bundles its fonts. In English, titles use the Counter-Strike font, which has
+  English letters only; in every other language headings use Play Bold (Latin with
+  diacritics incl. Latvian, Cyrillic, Greek; `public/fonts/play-bold.ttf`, OFL, the original
+  file since 'Play' is a Reserved Font Name), while names (the logo, maps) keep the
+  Counter-Strike font. Body text is Barlow (Latin only) with Roboto Condensed for Cyrillic
+  and Greek (only those subsets, fetched when a page has such letters). Anything else
+  (Chinese, Japanese, Korean, Arabic, Hebrew, Thai) uses the system's fonts, which every
+  current macOS, Windows and desktop Linux with Noto has. Checked 2026-12-01 in Chromium with
+  Ukrainian, Latvian, Greek, Chinese, Japanese, Korean and Hebrew sample text.
+- **Right to left**: `_meta.json`'s `dir: "rtl"` sets `<html dir="rtl">`. The app's
+  stylesheets use logical properties (`margin-inline-start`, `inset-inline-end`,
+  `text-align: start`), so the layout mirrors by itself; write new CSS that way too (never
+  `margin-left`, `left:` or `text-align: left` for layout). The few things drawn with a
+  physical side have `[dir="rtl"]` rules at the end of `styles.css`. Play icons and the
+  play triangle don't flip (they don't in RTL apps either); switches do. The Tools pages
+  (3D views, node graphs, the code editor) stay left to right. Arrows inside translated
+  text (→, ›) are the translator's to turn around. Checked 2026-12-01 with Hebrew sample
+  text: the sidebar, Play and Settings mirror; English (LTR) renders pixel-identical before
+  and after the pass. Known gaps are listed in notes/I18N.md (RTL).
 - **In game**, the Steam version of Half-Life (since 2013) shows UTF-8 chat, menus and HUD
   text with the system fonts, so Cyrillic and Latin with diacritics (Latvian ā č ē ģ ī ķ ļ
   ņ š ū ž) work there. To check before shipping a language: the chat, a menu (`/menu`), a
