@@ -16,7 +16,7 @@
     "startingOn": "Palaiž {{game}} kartē {{map}}…",
     "restarting": "Restartē {{game}}…",
     "restartingOn": "Restartē {{game}} kartē {{map}}…",
-    "startAgain": "Joprojām nav atvērts? Sākt vēlreiz",
+    "startAgain": "Joprojām nav atvērts? Palaist vēlreiz",
     "restartPlayMode": "Restartēt {{game}} un spēlēt {{mode}} kartē {{map}}",
     "restartPlay": "Restartēt {{game}} un spēlēt {{map}}",
     "playMode": "Spēlēt {{mode}} kartē {{map}}",
@@ -43,7 +43,7 @@
   "start": {
     "title": "Sākt spēli",
     "openOnComputer": "{{game}} ir atvērts datorā. Sāc spēli tur no New Game izvēlnes vai aizver to un sāc spēli šeit.",
-    "openNotHosting": "{{game}} ir atvērts, bet nehostē spēli. Izvēlies visu šeit, un Loner-Strike to restartēs tavā spēlē, vai sāc spēli no tā New Game izvēlnes.",
+    "openNotHosting": "{{game}} ir atvērts, bet nehostē spēli. Izvēlies visu šeit, un Loner-Strike to restartēs jau ar tavu spēli, vai arī sāc spēli tā izvēlnē New Game.",
     "intro": "Izvēlies režīmu, karti un botus. Loner-Strike palaiž spēli un pieslēdzas pats.",
     "openMods": "Atvērt modus",
     "stuck": "Joprojām nepieslēdzas? Salabo to sadaļā „Modi”.",
@@ -62,7 +62,7 @@
     "map": "Karte",
     "mapInfo": "Vispirms nesen spēlētās un izlases kartes, tad šim režīmam veidotās kartes. Atver sarakstu un raksti, lai meklētu.",
     "timeLimit": "Laika limits",
-    "timeLimitInfo": "Cik ilgi ilgst karte līdz nākamajai. „Nav” – spēlē, līdz pats to nomaini.",
+    "timeLimitInfo": "Cik ilgi spēlē vienu karti līdz nākamajai. „Nav” – spēle turpinās, līdz to nomaini.",
     "asMode": "Kā režīmā",
     "none": "Nav",
     "minutes": "{{n}} min",
@@ -73,7 +73,7 @@
     "bots": "Boti",
     "botsInfo": "Cik botu spēlē. Katrs aizņem spēlētāja vietu, tāpēc atstāj vietu draugiem.",
     "difficulty": "Botu grūtība",
-    "difficultyInfo": "Cik gudri ir boti: cik uzmanīgi viņi ir, viņu taktika, kā viņi kustas kā komanda. Aims un reakcija nāk no botu stila. Lielākajai daļai stilu der „Grūta”.",
+    "difficultyInfo": "Cik gudri ir boti: cik uzmanīgi viņi ir, viņu taktika, kā viņi kustas kā komanda. Tēmēšanu un reakciju nosaka botu stils. Lielākajai daļai stilu der „Grūta”.",
     "level": {
       "easy": "Viegla",
       "normal": "Normāla",
@@ -84,8 +84,8 @@
     "styleInfo": "Kā boti tēmē, reaģē un uzvedas: no iesācējiem līdz aizdomīgi labiem. „Jaukts lobijs” katram botam dod savu līmeni, kā īstā serverī."
   },
   "jump": {
-    "title": "Uzreiz spēlē",
-    "note": "Sāk uzreiz ar iestatījumiem augstāk."
+    "title": "Sākt uzreiz",
+    "note": "Sāk uzreiz ar augstāk izvēlētajiem iestatījumiem."
   },
   "live": {
     "changingMap": "Maina karti uz {{map}}…",
@@ -109,14 +109,14 @@
     "forThisMode": "Kartes šim režīmam",
     "search": "Meklēt kartes",
     "label": "Kartes",
-    "noMatchGetMore": "Neviena karte neatbilst. Atrodi vairāk sadaļā <link>Iegūt vairāk</link>.",
+    "noMatchGetMore": "Neviena karte neatbilst. Atrodi vairāk sadaļā „<link>Iegūt vairāk</link>”.",
     "favorite": "izlasē",
     "recentShort": "Nesenās"
   },
   "switch": {
     "noFavorites": "Vēl nav izlases karšu. Atzīmē kartes ar zvaigznīti <link>Karšu lapā</link>.",
     "noRecent": "Vēl nav spēlētu karšu.",
-    "noMaps": "Vēl nav karšu. Iegūsti dažas sadaļā <link>Iegūt vairāk</link>.",
+    "noMaps": "Vēl nav karšu. Iegūsti dažas sadaļā „<link>Iegūt vairāk</link>”.",
     "label": "Spēlēt {{mode}}",
     "same": "Tu jau spēlē šo režīmu. Izvēlies karti, uz kuru pāriet.",
     "pick": "Izvēlies karti, kurā to spēlēt. Režīms atceras savus iestatījumus.",

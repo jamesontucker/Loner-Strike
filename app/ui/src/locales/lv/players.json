@@ -8,8 +8,8 @@
   "all": {
     "heal": "Izārstēt visus",
     "healing": "Ārstē visus…",
-    "respawn": "Atdzīvināt mirušos",
-    "respawning": "Atdzīvina mirušos…",
+    "respawn": "Respawnot mirušos",
+    "respawning": "Respawno mirušos…",
     "swap": "Samainīt komandas",
     "swapAsk": "Pārcelt visus uz otru komandu? Raunds restartēsies.",
     "swapping": "Maina komandas…"
@@ -34,8 +34,8 @@
     "forever": "Nobanots {{name}} uz visiem laikiem"
   },
   "banNote": {
-    "lift": "Admins vai īpašnieks to var noņemt sadaļā Moderācija, Bani.",
-    "liftYou": "Tu vari to noņemt sadaļā Moderācija, Bani.",
+    "lift": "Admins vai īpašnieks to var noņemt sadaļā „Moderācija” → „Bani”.",
+    "liftYou": "Tu vari to noņemt sadaļā „Moderācija” → „Bani”.",
     "timed": "Terminēts bans beidzas arī tad, ja spēle vai serveris restartējas."
   },
   "banning": "Nobano…",
@@ -45,13 +45,13 @@
     "noclip": "Pārslēdz noclip spēlētājam {{name}}…",
     "heal": "Ārstē {{name}}…",
     "money": "Dod $16,000 spēlētājam {{name}}…",
-    "respawn": "Atdzīvina {{name}}…",
+    "respawn": "Respawno: {{name}}…",
     "team": "Maina komandu spēlētājam {{name}}…",
     "weapon": "Dod ieroci spēlētājam {{name}}…",
     "bring": "Atved {{name}}…",
     "goTo": "Dodas pie {{name}}…",
     "freeze": "Sasaldē {{name}}…",
-    "unfreeze": "Atkausē {{name}}…",
+    "unfreeze": "Atsaldē {{name}}…",
     "slap": "Iepļaukā {{name}}…",
     "slay": "Nogalina {{name}}…",
     "kick": "Izmet {{name}}…",
@@ -68,7 +68,7 @@
   "godModeOff": "Dieva režīms izslēgts",
   "going": "Dodas…",
   "healing": "Ārstē…",
-  "health": "Dzīvība",
+  "health": "Veselība",
   "info": "Info",
   "join": {
     "ct": "Pievienoties pretteroristiem",
@@ -91,8 +91,8 @@
     "bring": "Atvest pie manis",
     "copySteamId": "Kopēt SteamID",
     "goTo": "Doties pie viņa",
-    "heal": "Dzīvība un bruņas",
-    "help": "Palīdzība un jautrība",
+    "heal": "Veselība un bruņas",
+    "help": "Palīdzība un izklaide",
     "money": "Iedot $16,000",
     "team": "Mainīt komandu"
   },
@@ -101,8 +101,8 @@
   "moreActions": "Citas darbības: {{name}}",
   "moving": "Pārvieto…",
   "mute": {
-    "hour": "Apklusināt čatu uz 1 stundu",
-    "map": "Apklusināt čatu līdz kartes beigām",
+    "hour": "Apklusināt čatā uz 1 stundu",
+    "map": "Apklusināt čatā līdz kartes beigām",
     "mapDone": "{{name}} nevar čatot līdz šīs kartes beigām",
     "hourDone": "{{name}} nevar čatot stundu",
     "busy": "Apklusina {{name}}…"
@@ -120,7 +120,7 @@
   "removeRole": "Noņemt lomu",
   "removeRoleAsk": "Noņemt spēlētājam {{name}} lomu „{{role}}”? Viņš atkal būs parasts spēlētājs.",
   "removing": "Noņem…",
-  "respawning": "Atdzīvina…",
+  "respawning": "Respawno…",
   "roleAdmin": "Admins",
   "roleIs": "{{role}}.",
   "roleModerator": "Moderators",
@@ -135,7 +135,7 @@
   "seen_zero": "Redzēts {{count}} reizes, pirmo reizi {{date}}.",
   "seen_one": "Redzēts {{count}} reizi, pirmo reizi {{date}}.",
   "seen_other": "Redzēts {{count}} reizes, pirmo reizi {{date}}.",
-  "selectNote": "Izvēlies kādu dieva režīmam, ieročiem un teleportēšanai. Izmešana, bans, lomas un pārējais ir zem … viņa rindā.",
+  "selectNote": "Izvēlies kādu dieva režīmam, ieročiem un teleportēšanai. Izmešana, bans, lomas un pārējais ir izvēlnē „…” viņa rindā.",
   "sending": "Sūta…",
   "show": "Rādīt",
   "slapping": "Iepļaukā…",
@@ -144,7 +144,7 @@
   "steamidCopied": "SteamID nokopēts",
   "swapping": "Maina…",
   "switching": "Pārslēdz…",
-  "unfreezing": "Atkausē…",
+  "unfreezing": "Atsaldē…",
   "unreachable": "Neizdevās sasniegt lietotni.",
   "vip": {
     "days30": "Piešķirt VIP uz 30 dienām",
@@ -152,7 +152,7 @@
   },
   "weapon": "Ierocis",
   "weapons": {
-    "armor": "Kevlar un ķivere",
+    "armor": "Kevlārs un ķivere",
     "autoShotgun": "Automātiskā bise",
     "deagle": "Desert Eagle",
     "elites": "Dual Elites",
@@ -189,5 +189,5 @@
     "headshot": "hedšots",
     "team": "(komanda)"
   },
-  "reportsUnder": "Sūdzības, čata žurnāls un bani ir sadaļā <tab>Moderācija</tab>."
+  "reportsUnder": "Sūdzības, čata žurnāls un bani ir sadaļā „<tab>Moderācija</tab>”."
 }

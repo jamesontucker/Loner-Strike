@@ -16,7 +16,7 @@
     "hiddenNote": "Parādi to atkal, lai sāktu tajā spēli.",
     "madeByMe": "Tu izveidoji šo karti (nokompilēta vai publicēta no Loner-Strike)",
     "notLearned": "Boti to nav iemācījušies",
-    "originalUpdated": "Karte, kuru tu remiksēji, kopienā tika atjaunināta. Atver karti, lai redzētu, kas mainījies.",
+    "originalUpdated": "Karte, kuru tu remiksēji, tika atjaunināta sadaļā „Kopiena”. Atver karti, lai redzētu, kas mainījies.",
     "sendNav": "Tagad nosūta visiem taviem serveriem to, ko boti iemācījās par šo karti (tās .nav failu). Tiek sūtīts tikai šis fails: serverim bez pašas kartes karte joprojām vajadzīga.",
     "startServer": "Palaid serveri, lai to spēlētu."
   },
@@ -38,7 +38,7 @@
   "fromCommunity": "No kopienas",
   "getMaps": "Iegūt kartes",
   "hidden": "Paslēptās",
-  "hiddenNote": "Paslēptās kartes paliek instalētas, bet netiek rādītas sarakstos, spēles karšu izvēlnē un karšu balsojumos. Kad karti spēlē pirmo reizi, boti dažas minūtes to mācās. Counter-Strike 1.6 Condition Zero kartes (ko 1.6 nevar ielādēt) rādās tikai tad, ja izvēlies tās šeit.",
+  "hiddenNote": "Paslēptās kartes paliek instalētas, bet netiek rādītas sarakstos, spēles karšu izvēlnē un karšu balsojumos. Kad karti spēlē pirmo reizi, boti dažas minūtes to mācās. Spēlē Counter-Strike 1.6 Condition Zero kartes (ko 1.6 nevar ielādēt) rādās tikai tad, ja izvēlies tās šeit.",
   "hiding": "Paslēpj…",
   "hint": {
     "playNow": "Izvēlies karti, lai spēlētu to pašreizējā režīmā.",
@@ -54,7 +54,7 @@
   "noMapsMatch": "Neviena karte neatbilst.",
   "noMapsYet": "Vēl nav karšu",
   "noOtherMatch": "Neviena cita karte neatbilst šiem filtriem.",
-  "nowHidden": "{{name}} ir paslēpta. Atrodi to ar Rādīt: Paslēptās.",
+  "nowHidden": "{{name}} ir paslēpta. Atrodi to ar filtru „Rādīt: Paslēptās”.",
   "openInTools": "Atvērt rīkos",
   "origin": {
     "cs16": "No Counter-Strike 1.6. Parasti darbojas Condition Zero",
@@ -108,7 +108,7 @@
     "done": "Boti iemācījās kartes.",
     "failed": "Boti nespēja iemācīties šīs kartes.",
     "how": "Slēpts serveris šajā datorā ielādē katru karti, un bots to visu izstaigā – dažas minūtes uz karti. Tas darbojas fonā ar zemu prioritāti; spēlei nav jābūt atvērtai. Ko boti iemācās, nonāk arī tavos serveros.",
-    "lostTrack": "Zaudēta saikne ar karšu mācīšanos. Karšu sarakstā pārbaudi, ko boti iemācījās.",
+    "lostTrack": "Vairs nav zināms, kā botiem veicas ar karšu mācīšanos. Karšu sarakstā pārbaudi, ko viņi iemācījās.",
     "nonePicked": "Vēl nav izvēlētu karšu.",
     "pickUnknown": "Izvēlēties tās, ko boti nezina",
     "relearn": "Mācīties no jauna kartes, ko boti jau zina",
@@ -138,7 +138,7 @@
   "removingName": "Noņem {{name}}…",
   "byAuthor": "autors {{author}}",
   "notLearnedSuffix": " · Boti šo karti vēl nav iemācījušies. Viņi to iemācās, kad to spēlē pirmo reizi (dažas minūtes).",
-  "remixUpdated": "{{original}} remikss. Oriģināls tika atjaunināts.",
+  "remixUpdated": "Kartes {{original}} remikss. Oriģināls tika atjaunināts.",
   "yourMapStays": "Tava karte paliek, kāda ir.",
   "playName": "Spēlēt {{name}}"
 }

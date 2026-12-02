@@ -44,7 +44,7 @@
     "howMuch": "Cik daudz",
     "everything": "Visu ({{count}})",
     "basicsOnly": "Tikai pamatus",
-    "pick": "Izvēlēšos pats",
+    "pick": "Izvēlēties manuāli",
     "basicsNote": "Pamati vienmēr ir iekļauti: {{basics}}. Vēlāk jebko vari pievienot vai noņemt sadaļā „Modi”.",
     "selected": "Izvēlēti <b>{{count}}</b> no {{total}}",
     "selectAll": "Izvēlēties visu",
@@ -53,7 +53,7 @@
     "mode": "Spēles režīms"
   },
   "review": {
-    "title": "Gatavs instalēšanai",
+    "title": "Viss gatavs instalēšanai",
     "game_zero": "Spēles:",
     "game_one": "Spēle:",
     "game_other": "Spēles:",
@@ -75,7 +75,7 @@
   },
   "install": {
     "lost": "Zaudēts savienojums ar uzstādīšanu",
-    "lostText": "Loner-Strike pārstāja atbildēt, tāpēc nav zināms, cik tālu uzstādīšana tika.",
+    "lostText": "Loner-Strike pārstāja atbildēt, tāpēc nav zināms, cik tālu uzstādīšana paguva tikt.",
     "lostHelp": "Mēģini vēlreiz, lai to pārbaudītu. Ja lietotne restartējās, palaid uzstādīšanu vēlreiz: viss pabeigtais saglabāsies.",
     "tryAgain": "Mēģināt vēlreiz",
     "close": "Aizvērt",
@@ -100,10 +100,10 @@
     "phone": "Vadi visu no šejienes vai no telefona (skat. „Telefonā” iestatījumos).",
     "gamesKey": "Spēles",
     "games": "Divas spēles: pārslēdzies starp tām ar pogām CS 1.6 un CZ augšā.",
-    "failedCompiles": "Šie netika uzbūvēti, tāpēc neielādēsies: {{list}}. Lai mēģinātu vēlreiz, iestatījumos palaid pilno uzstādīšanu. Ja joprojām neizdodas, izmanto „Kopēt diagnostiku” sadaļā Iestatījumi, Palīdzība.",
+    "failedCompiles": "Šie netika uzbūvēti, tāpēc neielādēsies: {{list}}. Lai mēģinātu vēlreiz, iestatījumos palaid pilno uzstādīšanu. Ja joprojām neizdodas, izmanto „Kopēt diagnostiku” sadaļā „Iestatījumi” → „Palīdzība”.",
     "start": "Sākt spēlēt",
     "opening": "Atver…",
-    "links": "Atrodi, ar ko spēlēt, <discord>mūsu Discord</discord>, un jaunumus lapā <site>lonerstrike.com</site>."
+    "links": "Atrodi, ar ko spēlēt, <discord>mūsu Discord serverī</discord>, un jaunumus lapā <site>lonerstrike.com</site>."
   },
   "brain": {
     "unreachable": "Neizdevās sasniegt lietotni.",

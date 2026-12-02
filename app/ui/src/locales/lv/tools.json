@@ -19,7 +19,7 @@
     },
     "mapTools": {
       "label": "Karšu rīki",
-      "blurb": "Sagatavo jebkuru karti botiem un spēlētājiem: salabo, kā trūkst, iemāci botiem, nosauc vietas, uztaisi radaru."
+      "blurb": "Sagatavo jebkuru karti botiem un spēlētājiem: salabo trūkstošo, iemāci botiem, nosauc vietas, uztaisi radaru."
     },
     "personalize": {
       "label": "Personalizēt",
@@ -39,15 +39,15 @@
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
   "sec": "{{sec}} s",
-  "botsCount_zero": "{{n}} botu",
+  "botsCount_zero": "{{n}} boti",
   "botsCount_one": "{{n}} bots",
   "botsCount_other": "{{n}} boti",
-  "playersCount_zero": "{{n}} spēlētāju",
+  "playersCount_zero": "{{n}} spēlētāji",
   "playersCount_one": "{{n}} spēlētājs",
   "playersCount_other": "{{n}} spēlētāji",
-  "killsPart_zero": " · {{n}} nogalināšanu",
-  "killsPart_one": " · {{n}} nogalināšana",
-  "killsPart_other": " · {{n}} nogalināšanas",
+  "killsPart_zero": " · {{n}} kili",
+  "killsPart_one": " · {{n}} kils",
+  "killsPart_other": " · {{n}} kili",
   "noMapsMatch": "Nav karšu, kas atbilst „{{query}}”.",
   "noMapsYet": "Vēl nav karšu",
   "noRecordingsYet": "Vēl nav ierakstu",
@@ -77,7 +77,7 @@
     },
     "creatures": {
       "label": "Radību studija",
-      "blurb": "Taisi radības, ko režīmi met tev virsū: zombijus, citplanētiešus, turretes un bosus, kopā ar viļņiem."
+      "blurb": "Taisi radības, ko režīmi met tev virsū: zombijus, citplanētiešus, torņus un bosus, kopā ar viļņiem."
     },
     "plugins": {
       "label": "Spraudņu studija",
@@ -85,7 +85,7 @@
     },
     "doctor": {
       "label": "Karšu ārsts",
-      "blurb": "Atrodi kartē trūkstošās tekstūras, modeļus, skaņas, lejupielāžu sarakstu vai nav, nespēlējot to, un salabo."
+      "blurb": "Atrodi kartē trūkstošās tekstūras, modeļus, skaņas, lejupielāžu sarakstu vai nav failu, nespēlējot to, un salabo."
     },
     "health": {
       "label": "Karšu simulators",
@@ -117,7 +117,7 @@
     },
     "map": {
       "label": "Karšu skatītājs",
-      "blurb": "Pastaigā pa karti: spawni, durvis, trigeri, botu nav un tas, ko viņi iemācījušies."
+      "blurb": "Pastaigā pa karti: spawni, durvis, trigeri, botu nav fails un tas, ko viņi iemācījušies."
     },
     "replay": {
       "label": "Atkārtojums",
@@ -149,7 +149,7 @@
   "texturesMissingList_zero": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
   "texturesMissingList_one": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
   "texturesMissingList_other": "Trūkst tekstūru: {{count}} ({{list}}{{more}}). Tās tiek rādītas kā fuksīna rūtojums.",
-  "testRoomNoNav": "Testa istabai nav nav faila.",
+  "testRoomNoNav": "Testa istabai trūkst nav faila.",
   "testRoomNoKnowledge": "Testa istabai nav zināšanu.",
   "filesArentGame": "Šo failu tavā spēlē nav: {{list}}.",
   "mapFileNoSurfaces": "Šajā kartes failā nav virsmu, ko zīmēt. Tas var būt nepabeigts vai bojāts.",
@@ -163,7 +163,7 @@
   "computersGraphicsStoppedDrawing": "Tava datora grafika pārstāja zīmēt karti. Tā var gadīties pēc miega režīma vai draivera atjauninājuma.",
   "systemCantShow3d": "Tava sistēma nevar rādīt 3D",
   "lonerStrikeCouldntStart": "Loner-Strike šajā datorā neizdevās palaist 3D zīmēšanu. Parasti palīdz sistēmas vai grafikas draiveru atjaunināšana.",
-  "dragTurnRightDrag": "Velc – griezt · Velc ar labo – pārvietot · Ritini – tālummaiņa · Klikšķis – atlasīt",
+  "dragTurnRightDrag": "Velc – griezt · Velc ar labo pogu – pārvietot · Ritini – tālummaiņa · Klikšķis – atlasīt",
   "clickViewLookAround": "Noklikšķini uz skata, lai paskatītos apkārt",
   "dragMoveScrollZoom": "Velc – pārvietot · Ritini – tālummaiņa · Klikšķis – atlasīt",
   "unknownMap": "nezināma karte",

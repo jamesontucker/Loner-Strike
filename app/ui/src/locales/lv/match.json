@@ -13,7 +13,7 @@
   "commands": {
     "note": "Spēlētāji raksta šīs komandas čatā. Der arī punkts, piemēram, .ready",
     "title": "Komandas spēlē",
-    "ready": "gatavs sākt (/notready to atsauc)",
+    "ready": "atzīmē gatavību sākt (/notready to atsauc)",
     "score": "pašreizējais rezultāts",
     "pause": "kapteiņi un admini; pauze sākas nākamajā sasalšanas laikā",
     "start": "admini: sākt, negaidot visus",
@@ -74,7 +74,7 @@
     "botsNote": "Ieslēgts: boti spēlē, kā noteikts tavos botu iestatījumos (cik daudz, un „Fiksēts”, „Aizpildīt serveri” vai „Uz katru cilvēku”), kā jebkurā citā režīmā, un vienmēr skaitās gatavi. Izslēgts: tikai cilvēki. Mainās uzreiz.",
     "kept": "Tavi iestatījumi šeit saglabājas līdz tam.",
     "knifeNote": "Pirms mača tikai naži. Uzvarētāji balso, vai palikt vai mainīt puses.",
-    "lengthNote": "Līdz 16 (MR15) vai līdz 13 (MR12). Puslaikā komandas mainās pusēm.",
+    "lengthNote": "Līdz 16 (MR15) vai līdz 13 (MR12). Puslaikā komandas maina puses.",
     "mr12": "MR12, 24 raundi",
     "note": "Tie stājas spēkā no nākamā mača. Raunda laiks, sākuma nauda, sasalšanas laiks un uguns pa savējiem ir paša režīma iestatījumi, kā jebkurā citā režīmā: sākumā $800, 1:45 un ieslēgta uguns pa savējiem.",
     "overtimeNote": "Neizšķirta gadījumā: bloki pa 6 raundiem ar $10,000, uzvar pirmais, kas sasniedz 4. Izslēgts: neizšķirts paliek neizšķirts.",
@@ -83,7 +83,7 @@
     "pauses": "Pauzes komandai",
     "pausesNote": "Taktiskās pauzes, ko kapteinis var izsaukt vienā mačā. Admini var pauzēt vienmēr.",
     "playersNote": "Abas komandas kopā. Ar ieslēgtiem botiem mačs sākas, kad visi spēlējošie ir gatavi (boti vienmēr ir), līdz šim skaitam.",
-    "playersToStart": "Spēlētāji sākšanai",
+    "playersToStart": "Spēlētāju skaits startam",
     "saving": "Saglabā mača iestatījumus…",
     "title": "Mača iestatījumi",
     "mr15": "MR15, 30 raundi"
@@ -92,7 +92,7 @@
   "starting": "Sāk…",
   "startingUp": "Palaižas",
   "stop": {
-    "ask": "Apturēt maču un atgriezties iesildīšanās? Rezultāts tiks zaudēts.",
+    "ask": "Apturēt maču un atgriezties pie iesildīšanās? Rezultāts tiks zaudēts.",
     "button": "Apturēt maču",
     "confirm": "Atpakaļ uz iesildīšanos"
   },
@@ -113,7 +113,7 @@
   "tsPicking": "Teroristi uzvarēja nažu raundā un izvēlas pusi",
   "unreachable": "Neizdevās sasniegt lietotni.",
   "won": "Uzvara",
-  "live": "Tiešraidē",
+  "live": "LIVE",
   "onMap": "Kartē {{map}}",
   "readyCount": "Gatavi {{ready}} no {{needed}}",
   "roundFirstHalf": "Raunds {{round}} no {{max}}, pirmais puslaiks",

@@ -8,14 +8,14 @@
   "serverBrowser": {
     "lookingForGamesOnYour": "Meklē spēles tavā tīklā…",
     "askingTheServers": "Jautā serveriem…",
-    "joining": "Pievienojas {{server}}",
+    "joining": "Pievienojas serverim {{server}}",
     "addedToFavorites": "Pievienots izlasei",
     "removedFromFavorites": "Noņemts no izlases",
     "addingToFavorites": "Pievieno izlasei…",
     "removingFromFavorites": "Noņem no izlases…",
     "findServers": "Atrast serverus",
     "findServersIsOnThe": "„Atrast serverus” ir datorā, kur ir spēle.",
-    "serversOtherLonerStrikePlayers": "Serveri, ko kopīgo citi Loner-Strike spēlētāji, tava izlase un serveri, kuros esi spēlējis, kā arī spēles tavā tīklā. Veic dubultklikšķi uz servera, lai pievienotos.",
+    "serversOtherLonerStrikePlayers": "Serveri, ko kopīgo citi Loner-Strike spēlētāji, tava izlase un serveri, kuros jau ir spēlēts, kā arī spēles tavā tīklā. Divreiz noklikšķini uz servera, lai pievienotos.",
     "serverLists": "Serveru saraksti",
     "password": "Parole",
     "valveAntiCheat": "Valve Anti-Cheat",
@@ -40,7 +40,7 @@
     "peopleOfSlots_zero": "{{count}} cilvēki no {{slots}} vietām",
     "peopleOfSlots_one": "{{count}} cilvēks no {{slots}} vietām",
     "peopleOfSlots_other": "{{count}} cilvēki no {{slots}} vietām",
-    "joiningBusy": "Pievienojas {{server}}…"
+    "joiningBusy": "Pievienojas serverim {{server}}…"
   },
   "filterBar": {
     "game": "Spēle",

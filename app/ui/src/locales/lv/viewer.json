@@ -11,10 +11,10 @@
   "openAround": "Brīva telpa apkārt",
   "reading": "Nolasa {{map}}…",
   "preparedNewerLonerStrike": "To sagatavoja jaunāka Loner-Strike versija. Atjaunini lietotni, lai to apskatītu.",
-  "unitsAverage": "Vidēji {{round}} vienības",
+  "unitsAverage": "Vidēji {{round}} (vienībās)",
   "damagedMap": "Neizdevās nolasīt šīs kartes 3D datus. Kartes fails var būt bojāts.",
-  "navArea": "Nav zona {{id}}",
-  "navAreaPlace": "Nav zona {{id}} · {{place}}",
+  "navArea": "Zona {{id}}",
+  "navAreaPlace": "Zona {{id}} · {{place}}",
   "lookGame": "Kā spēlē",
   "lookBright": "Gaišs"
 }

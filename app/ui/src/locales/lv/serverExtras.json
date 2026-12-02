@@ -3,7 +3,7 @@
     "leaveWithoutSavingYourChanges": "Iziet, nesaglabājot izmaiņas šajā cilnē?",
     "leave": "Iziet",
     "couldntReachTheApp": "Neizdevās sasniegt lietotni.",
-    "rotationExtras": "Rotācija un papildus",
+    "rotationExtras": "Rotācija un papildiespējas",
     "mapRotationChatMessagesAway": "Karšu rotācija, čata ziņas, kiki par neaktivitāti un pingu, pievienošanās un spēlētāju balsojumi, kas notiek, kad serveris paliek tukšs, un ātrās lejupielādes.",
     "thisGameIsMissingThe": "Šai spēlei trūkst Loner-Strike spraudņa šiem iestatījumiem.",
     "rotationAndChatSections": "Rotācijas un čata sadaļas"
@@ -25,7 +25,7 @@
     "ownList": " (savs saraksts)",
     "playingNow": " (spēlē tagad)",
     "whileIsOnTheNext": "Kamēr ieslēgts {{modeName}}, nākamā karte tiek ņemta no šī saraksta, nevis no galvenās rotācijas.",
-    "picksMapsThatSuitIt": "{{modeName}} pats izvēlas sev piemērotas kartes: tās, kas nāca kopā ar to, un visas, kas nosauktas tā vārdā (un, ja tādu ir tikai dažas, arī kādu parastu karti). Dod tam savu sarakstu, lai kartes izvēlētos pats.",
+    "picksMapsThatSuitIt": "{{modeName}} pats izvēlas sev piemērotas kartes: tās, kas nāca kopā ar to, un visas, kas nosauktas tā vārdā (un, ja tādu ir tikai dažas, arī kādu parastu karti). Dod tam savu sarakstu, ja kartes gribi izvēlēties tu.",
     "usesTheMainRotationGive": "{{modeName}} izmanto galveno rotāciju. Dod tam savu sarakstu, lai, kamēr tas ir ieslēgts, spēlētu citas kartes.",
     "usedByModesPlayedOn": "To izmanto režīmi, ko spēlē parastās kartēs un kuriem nav sava saraksta. Šis ir pašas spēles karšu cikls, tāpēc to izmanto arī karšu balsojumi no admina izvēlnes.",
     "giveItsOwnList": "Dot režīmam {{modeName}} savu sarakstu",
@@ -56,7 +56,7 @@
     "missing_one": "{{count}} karte sarakstā nav instalēta. Noņem to pirms saglabāšanas.",
     "missing_other": "{{count}} kartes sarakstā nav instalētas. Noņem tās pirms saglabāšanas.",
     "removeMissing_zero": "Noņemt {{count}} neinstalētās",
-    "removeMissing_one": "Noņemt {{count}} neinstalēto",
+    "removeMissing_one": "Noņemt {{count}} neinstalēto karti",
     "removeMissing_other": "Noņemt {{count}} neinstalētās",
     "mapCount_zero": "{{count}} kartes. Izmaiņas sarakstā saglabājas, kad nospied „Saglabāt rotāciju”; slēdži zemāk saglabājas uzreiz.",
     "mapCount_one": "{{count}} karte. Izmaiņas sarakstā saglabājas, kad nospied „Saglabāt rotāciju”; slēdži zemāk saglabājas uzreiz.",
@@ -70,7 +70,7 @@
     "showMessages": "Rādīt ziņas",
     "writeSomeBelowFirst": "Vispirms uzraksti dažas zemāk.",
     "mentionLonerStrike": "Pieminēt Loner-Strike",
-    "every20MinutesWhileOther": "Ik pēc 20 minūtēm, kamēr spēlē citi cilvēki: “This server runs on Loner-Strike, free for CS 1.6 and Condition Zero at lonerstrike.com”. Atsevišķi no tavām ziņām.",
+    "every20MinutesWhileOther": "Ik pēc 20 minūtēm, kamēr spēlē citi cilvēki: „Šis serveris darbojas ar Loner-Strike – bez maksas CS 1.6 un Condition Zero: lonerstrike.com”. Atsevišķi no tavām ziņām.",
     "howOftenOneMessageEach": "Cik bieži<span>Katru reizi viena ziņa.</span>",
     "howOften": "Cik bieži",
     "min": "{{minutes}} min",
@@ -115,7 +115,7 @@
     "thenKickAfter": "Tad izmest pēc",
     "unlessTheyJoinATeam": "Ja vien viņš atkal nepievienojas komandai. Kas nekad neizvēlas komandu, gaida abus laikus.",
     "highPing": "Augsts pings",
-    "someoneWhoseConnectionStaysSlow": "Kam savienojums ilgstoši ir lēns, saņem brīdinājumus un pēc tam kiku. Ne kartes ielādes laikā un ne uzreiz pēc pievienošanās.",
+    "someoneWhoseConnectionStaysSlow": "Spēlētājs, kura savienojums ilgstoši ir lēns, saņem brīdinājumus un pēc tam kiku. Ne kartes ielādes laikā un ne uzreiz pēc pievienošanās.",
     "pingLimit": "Pinga limits",
     "theirAveragePingOverThe": "Vidējais pings pēdējās 30 sekundēs.",
     "kickAfter": "Izmest pēc",
@@ -124,7 +124,7 @@
   },
   "joinsVotes": {
     "joinMessages": "Pievienošanās ziņas",
-    "aLineInChatWhen": "Rinda čatā, kad kāds pievienojas vai aiziet, piemēram, Alex (Germany) joined.",
+    "aLineInChatWhen": "Rinda čatā, kad kāds pievienojas vai aiziet, piemēram, „Alex (Vācija) pievienojās.”",
     "joinAndLeaveMessages": "Pievienošanās un aiziešanas ziņas",
     "notOnMapChangesOnly": "Ne kartes maiņas laikā, tikai tad, kad kāds tiešām atnāk vai aiziet.",
     "showTheCountry": "Rādīt valsti",
@@ -160,13 +160,13 @@
     "soTheNextPeopleTo": "Lai nākamie, kas pievienojas, atrastu serveri tādu, kā tev patīk.",
     "yourOwnGameClosesWhen": "Tava spēle aizveras, kad tu no tās izej, tāpēc tas galvenokārt svarīgi dedikētajā serverī.",
     "after": "Pēc",
-    "withNobodyPlaying": "Kamēr neviens nespēlē.",
+    "withNobodyPlaying": "Bez spēlētājiem.",
     "map": "Karte",
     "mapToGoBackTo": "Karte, uz kuru atgriezties",
     "modeKeepTheModeOr": "Režīms<span>Paturēt režīmu vai pārslēgt uz citu.</span>",
     "modeToGoBackTo": "Režīms, uz kuru atgriezties",
     "keepTheCurrentMode": "Paturēt pašreizējo režīmu",
-    "theDailyRestartIsOn": "Ikdienas restarts ir cilnē <TabLink>Stāvoklis</TabLink>."
+    "theDailyRestartIsOn": "Ikdienas restarts ir cilnē „<TabLink>Stāvoklis</TabLink>”."
   },
   "dailyRestartSection": {
     "theServerRestartsEveryDay": "Serveris restartējas katru dienu plkst. {{time}}.",
@@ -214,7 +214,7 @@
   },
   "examples": {
     "joinOurDiscordDiscordGg": "Pievienojies mūsu Discord: discord.gg/yourserver",
-    "rulesNoCheatingNoSpawn": "Noteikumi: bez čītiem, bez spawna kempošanas, esi draudzīgs.",
+    "rulesNoCheatingNoSpawn": "Noteikumi: bez čītiem, bez spawna kempošanas, cieni citus.",
     "sayRtvToVoteFor": "Raksti rtv, lai balsotu par jaunu karti. Nākamā: {nextmap}",
     "likeTheServerSayDonate": "Patīk serveris? Raksti /donate, lai palīdzētu to uzturēt."
   },

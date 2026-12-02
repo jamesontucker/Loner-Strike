@@ -12,8 +12,8 @@
     "isBanned": "{{player}} ir nobanots",
     "banning": "Nobano {{player}}…",
     "aTimedBanAlsoEnds": "Termiņa bans beidzas arī tad, ja serveris restartējas.",
-    "banWeek": "Nobanot {{player}} uz nedēļu? Ja viņš spēlē, viņš tiek izmests. {{note}}",
-    "banGood": "Nobanot {{player}} uz visiem laikiem? Ja viņš spēlē, viņš tiek izmests. {{note}}"
+    "banWeek": "Nobanot uz nedēļu: {{player}}? Ja spēlētājs ir spēlē, viņu uzreiz izmetīs. {{note}}",
+    "banGood": "Nobanot uz visiem laikiem: {{player}}? Ja spēlētājs ir spēlē, viņu uzreiz izmetīs. {{note}}"
   },
   "banButton": {
     "banning": "Nobano…",
@@ -39,7 +39,7 @@
     "noStatsYetTheyShow": "Vēl nav statistikas. Tā parādās, kad karte beidzas, vai kad nospied „Atsvaidzināt”, kamēr spēle darbojas.",
     "playersByRank": "Spēlētāji pēc ranga",
     "player": "Spēlētājs",
-    "kills": "Kili",
+    "kills": "Nogalinājumi",
     "deaths": "Nāves",
     "kD": "K/D",
     "hs": "HS",
@@ -52,7 +52,7 @@
     "ranksGoByPlayerName": " Rangi tiek skaitīti pēc spēlētāja vārda, tāpēc, mainot vārdu, sākas jauns ieraksts.",
     "countGamesAgainstBots": "Skaitīt spēles pret botiem",
     "killsAndDeathsAgainstBots": "Nogalinājumi un nāves pret botiem tiek ieskaitīti visu statistikā. Izslēdz, lai rangos būtu tikai spēles starp cilvēkiem. No nākamās kartes.",
-    "startOverClearsEveryPlayers": "Sākt no nulles<span>Notīra visu spēlētāju statistiku un rangus šeit un spēles /rank un /top15.</span>",
+    "startOverClearsEveryPlayers": "Sākt no nulles<span>Notīra visu spēlētāju statistiku un rangus gan šeit, gan spēles komandās /rank un /top15.</span>",
     "resetting": "Atiestata…",
     "botsLeftOut_zero": ", izlaisti {{count}} botu ieraksti",
     "botsLeftOut_one": ", izlaists {{count}} bota ieraksts",
@@ -98,7 +98,7 @@
     "markingTheReportHandled": "Atzīmē sūdzību kā izskatītu…",
     "reopeningTheReport": "Atver sūdzību no jauna…",
     "reports": "Sūdzības",
-    "playersReportSomeoneWithReport": "Spēlētāji iesniedz sūdzību ar /report <name> <kas notika>. Katra arī parādās kā paziņojums datorā, kurā darbojas Loner-Strike.",
+    "playersReportSomeoneWithReport": "Spēlētāji iesniedz sūdzību ar /report <vārds> <kas notika>. Katra arī parādās kā paziņojums datorā, kurā darbojas Loner-Strike.",
     "letPlayersReport": "Ļaut spēlētājiem sūdzēties",
     "sayReportInTheGame": "Spēlē raksti /report. Viena sūdzība minūtē katram spēlētājam. Tās redz arī admini, kas spēlē.",
     "noReports": "Nav sūdzību.",
@@ -117,10 +117,10 @@
     "removeHandled_other": "Noņemt {{count}} izskatītās sūdzības?"
   },
   "modTab": {
-    "unmute": "Atcelt {{player}} apklusināšanu?",
+    "unmute": "Atcelt apklusināšanu: {{player}}?",
     "unmute2": "Atcelt apklusināšanu",
     "canTalkAgain": "{{player}} atkal var runāt",
-    "unmuting": "Atceļ {{player}} apklusināšanu…",
+    "unmuting": "Atceļ apklusināšanu: {{player}}…",
     "isTooShortOrToo": "„{{word}}” ir par īsu vai par garu. Vārdiem jābūt no 2 līdz 31 burtam.",
     "wordListSaved": "Vārdu saraksts saglabāts",
     "mutedPlayers": "Apklusinātie spēlētāji",
@@ -133,7 +133,7 @@
     "muteBySteamid": "Apklusināt pēc SteamID",
     "mutesThemForEveryoneOn": "Apklusina viņu visiem serverī. Spēlētāji joprojām var kādu apklusināt tikai sev no rezultātu tabulas.",
     "steamidLikeSteam01": "SteamID, piemēram, STEAM_0:1:12345",
-    "orSelectSomeoneOnThe": "Vai izvēlies kādu cilnē <TabLink>Spēlētāji</TabLink>, čata žurnālā vai statistikā.",
+    "orSelectSomeoneOnThe": "Vai izvēlies kādu cilnē „<TabLink>Spēlētāji</TabLink>”, čata žurnālā vai statistikā.",
     "thatIsntASteamidYet": "Tas vēl nav SteamID. Tas izskatās kā STEAM_0:1:12345.",
     "adminsAndModeratorsInThe": "Admini un moderatori spēlē: konsolē <span>amx_gag &lt;vārds&gt; &lt;minūtes&gt; [chat|voice|both]</span> un <span2>amx_ungag &lt;vārds&gt;</span2>. 0 minūtes nozīmē līdz noņemšanai.",
     "swearFilter": "Lamu filtrs",
@@ -153,8 +153,8 @@
     "saving": "Saglabā…",
     "undoChanges": "Atsaukt izmaiņas",
     "removeAll": "Noņemt visus",
-    "clickAWordToRemove": "Noklikšķini uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabā, kartes maiņa nav vajadzīga.",
-    "tapAWordToRemove": "Pieskaries uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabā, kartes maiņa nav vajadzīga.",
+    "clickAWordToRemove": "Noklikšķini uz vārda, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabāsi, kartes maiņa nav vajadzīga.",
+    "tapAWordToRemove": "Pieskaries vārdam, lai to noņemtu no saraksta. Izmaiņas darbojas, tiklīdz saglabāsi, kartes maiņa nav vajadzīga.",
     "onList_zero": "Sarakstā {{count}} vārdi.",
     "onList_one": "Sarakstā {{count}} vārds.",
     "onList_other": "Sarakstā {{count}} vārdi.",
@@ -178,13 +178,13 @@
     "linkYourSteamAccountTo": "Piesaisti savu Steam kontu Discord",
     "onAnyLonerStrikeServer": "Jebkurā Loner-Strike serverī spēles čatā raksti <b>/link</b>. Tu saņem kodu, piemēram, <code>ABCD-EFGH</code>, kas derīgs 10 minūtes.",
     "inTheDiscord": "Serverī <link>Loner-Strike Discord</link> jebkurā kanālā ieraksti <code>/link code:ABCD-EFGH</code> (ne DM botam). Atbildi redzi tikai tu.",
-    "thatTiesYourDiscordAccount": "Tas piesaista tavu Discord kontu tavam SteamID, vienu pret vienu. Tas vajadzīgs atbalstītāja VIP un pieteikumam par servera moderatoru. <code>/link</code> vienpats Discord parāda, kam tu esi piesaistīts; <code2>/unlink</code2> to atceļ. Serveris, kas nav pieteikts vai kura īpašnieka Loner-Strike ir aizvērts, nevar izveidot kodus: tad izmanto oficiālu serveri. Lai moderētu oficiālu serveri, piesaisti kontu oficiālā serverī."
+    "thatTiesYourDiscordAccount": "Tas piesaista tavu Discord kontu tavam SteamID, vienu pret vienu. Tas vajadzīgs atbalstītāja VIP un pieteikumam par servera moderatoru. <code>/link</code> vienpats Discord parāda, kam ir piesaistīts tavs konts; <code2>/unlink</code2> to atceļ. Serveris, kas nav pieteikts vai kura īpašnieka Loner-Strike ir aizvērts, nevar izveidot kodus: tad izmanto oficiālu serveri. Lai moderētu oficiālu serveri, piesaisti kontu oficiālā serverī."
   },
   "rolesCard": {
     "claimedFinishItInThe": "Pieteikts. Pabeidz to Loner-Strike Discord ar zemāk esošo kodu.",
     "claimingTheServer": "Piesaka serveri…",
     "makingACode": "Veido kodu…",
-    "unclaimOpenApplicationsCloseAnd": "Atsaukt {{name}} pieteikumu? Atvērtie pieteikumi tiek slēgti, un spēlētāji šeit vairs nevar izveidot piesaistes kodus. Tevis pievienotie moderatori saglabā piekļuvi, līdz tu viņus noņem sadaļā „Cilvēki, kas to var vadīt”.",
+    "unclaimOpenApplicationsCloseAnd": "Atsaukt servera „{{name}}” pieteikumu? Atvērtie pieteikumi tiek slēgti, un spēlētāji šeit vairs nevar izveidot piesaistes kodus. Tevis pievienotie moderatori saglabā piekļuvi, līdz tu viņus noņem sadaļā „Cilvēki, kas to var vadīt”.",
     "unclaim": "Atsaukt pieteikumu",
     "isUnclaimed": "{{name}} pieteikums atsaukts.",
     "unclaiming": "Atsauc…",
@@ -209,16 +209,16 @@
     "takeModeratorApplications": "Pieņemt moderatoru pieteikumus",
     "playersCanApplyToModerate": "Spēlētāji var pieteikties par šī servera moderatoriem Loner-Strike Discord.",
     "letLonerStrikeDiscordModerators": "Ļaut lemt Loner-Strike Discord moderatoriem",
-    "applicationsAlsoGoToThe": "Pieteikumi nonāk arī pie Discord moderatoriem, kas tos var apstiprināt vai noraidīt. Tu vienmēr vari izlemt pats.",
+    "applicationsAlsoGoToThe": "Pieteikumi nonāk arī pie Discord moderatoriem, kas tos var apstiprināt vai noraidīt. Galavārds vienmēr paliek tev.",
     "honorLonerStrikeSupporters": "Atzīt Loner-Strike atbalstītājus",
     "supportersOnThisServerGet": "Atbalstītāji šajā serverī saņem atbalstītāja VIP (Admini › VIP un ziedojumi). Tava lietotne jautā tikai par spēlētājiem, kas tajā ir pašlaik."
   },
   "applications": {
-    "hasDiscordDmsClosedCopy": "{{discord_name}} Discord DM ir slēgti. Nokopē uzaicinājumu un nosūti to citādi.",
-    "inviteSentToOnDiscord": "Uzaicinājums nosūtīts {{discord_name}} Discord.",
+    "hasDiscordDmsClosedCopy": "Lietotājam {{discord_name}} Discord DM ir slēgti. Nokopē uzaicinājumu un nosūti to citādi.",
+    "inviteSentToOnDiscord": "Uzaicinājums nosūtīts Discord lietotājam {{discord_name}}.",
     "sendingInvite": "Sūta uzaicinājumu…",
     "removeAsAModeratorTheir": "Noņemt {{discord_name}} no moderatoriem? Piekļuve lietotnē un loma spēlē pazūd uzreiz, un arī Discord loma.",
-    "cancelSInviteItStops": "Atcelt {{discord_name}} uzaicinājumu? Tas pārstās darboties.",
+    "cancelSInviteItStops": "Atcelt uzaicinājumu lietotājam {{discord_name}}? Tas pārstās darboties.",
     "remove": "Noņemt",
     "cancelTheInvite": "Atcelt uzaicinājumu",
     "isntAModeratorAnyMore": "{{discord_name}} vairs nav moderators.",
@@ -264,13 +264,13 @@
     "reservedSlotsKeptFreeFor": "Rezervētās vietas <span>Tiek turētas brīvas atbalstītājiem un taviem VIP. Kāds cits, kas aizņem vienu, tiek pārvietots ārā, vai arī bots aiziet, lai atbrīvotu vietu.</span>",
     "reservedSlots": "Rezervētās vietas",
     "none": "Nav",
-    "joinMessageExample": "„<name>, Loner-Strike atbalstītājs, pievienojās.”",
+    "joinMessageExample": "„Pievienojās Loner-Strike atbalstītājs: <vārds>. Paldies!”",
     "supportersLabel": "Atbalstītāji: {{label}}"
   },
   "timeLeft": {
     "min": "vēl {{minutes}} min",
     "hMin": "vēl {{hours}} st {{minutes}} min",
-    "days_zero": "vēl {{count}} dienu",
+    "days_zero": "vēl {{count}} dienas",
     "days_one": "vēl {{count}} diena",
     "days_other": "vēl {{count}} dienas"
   },
@@ -304,7 +304,7 @@
   "sorts": {
     "timePlayed": "Spēlētais laiks",
     "rank": "Rangs",
-    "kills": "Kili",
+    "kills": "Nogalinājumi",
     "headshots": "Hedšoti",
     "accuracy": "Precizitāte"
   },
@@ -334,8 +334,8 @@
     "inHours_other": "pēc {{count}} stundām"
   },
   "labels": {
-    "banPlayer": "Nobanot {{player}}",
-    "removeWord": "Noņemt {{word}}"
+    "banPlayer": "Nobanot: {{player}}",
+    "removeWord": "Noņemt: {{word}}"
   },
   "savedUntilThen": "Līdz tam tavi iestatījumi ir saglabāti šeit, bet spēle tos neizmanto.",
   "sectionsOf": "{{area}} sadaļas"

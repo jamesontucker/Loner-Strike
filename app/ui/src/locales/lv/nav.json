@@ -6,7 +6,7 @@
     "match": "Noteikumi",
     "fun": "Izklaide",
     "addons": "Papildinājumi",
-    "extras": "Rotācija un papildus",
+    "extras": "Rotācija un citi",
     "players": "Spēlētāji",
     "community": "Moderācija",
     "stats": "Statistika",
@@ -73,13 +73,13 @@
     "hide": "Paslēpt līdz nākamajam atjauninājumam"
   },
   "attention": {
-    "servers": "Jāapskata: {{n}}. Serveri, kam gaida atjauninājumi, kas neatbild, ko apturējis crash, kam nav pabeigta uzstādīšana vai kas gaida restartu",
+    "servers": "Jāapskata: {{n}}. Serveri, kam gaida atjauninājumi, kas neatbild, ko apturējusi avārija, kam nav pabeigta uzstādīšana vai kas gaida restartu",
     "mods": "Jāatjaunina: {{n}}. Loner-Strike daļas, kam gaida atjauninājumi",
     "community": "Jāizlasa: {{n}}. Spēlētāju sūdzības, ko vēl neviens nav skatījis",
     "settings": "Loner-Strike atjauninājumi: {{n}}"
   },
   "splash": {
-    "signedOut": "Nav pierakstījies",
+    "signedOut": "Telefons nav pievienots",
     "notAnswering": "Loner-Strike neatbild",
     "serverDidntStart": "Lietotnes serveris nepalaidās. Restartē Loner-Strike.",
     "cantReachComputer": "Neizdodas sasniegt tavu datoru. Pārbaudi, vai tas ir ieslēgts un tajā pašā Wi-Fi tīklā, kur šis telefons.",
@@ -108,7 +108,7 @@
     "running": "darbojas",
     "settingUp": "uzstāda",
     "failed": "nav pabeigts",
-    "crashed": "nogāzies",
+    "crashed": "avarējis",
     "stopped": "apturēts"
   },
   "servers": {
@@ -136,12 +136,12 @@
     "cantReach": "Nevar sasniegt",
     "notHosting": "Nehostē",
     "notRunning": "Nedarbojas",
-    "players": "{{n}}/{{max}} spēlētāji",
+    "players": "Spēlētāji: {{n}}/{{max}}",
     "bots_zero": "({{count}} boti)",
     "bots_one": "({{count}} bots)",
     "bots_other": "({{count}} boti)",
     "left": "atlicis {{time}}",
-    "next": "nākamā {{map}}",
+    "next": "nākamā: {{map}}",
     "paused": "Pauze",
     "recording": "Ieraksta",
     "scoreRounds": "Uzvarētie raundi: T {{t}}, CT {{ct}}",
@@ -153,7 +153,7 @@
     "healthTab": "Tā cilne „Stāvoklis”",
     "updateWaiting": "Gaida atjauninājums",
     "reconnecting": "Savienojas no jauna…",
-    "live": "Tiešraidē"
+    "live": "LIVE"
   },
   "uptime": {
     "justStarted": "tikko palaists",

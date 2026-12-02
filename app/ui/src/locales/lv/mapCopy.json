@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Neizdevās sasniegt lietotni."
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "Kopēšanas gaita pazuda. Apskati servera kartes, lai redzētu, kas ir nonācis.",
+    "lostTrackOfTheCopy": "Kopēšanas stāvoklis nav zināms. Apskati servera kartes, lai redzētu, kas ir nonācis.",
     "copied": "Nokopēts.",
     "couldntCopyThoseMaps": "Neizdevās nokopēt šīs kartes.",
     "stopping": "Aptur…"
@@ -33,9 +33,9 @@
   "copyFromGame": {
     "copyingMapsTo": "Kopē kartes uz {{name}}…",
     "copyMapsFromYourGame": "Kopēt kartes no tavas spēles",
-    "mapsInYourGameThat": "Kartes tavā spēlē, kuru {{name}} vēl nav. Katra tiek kopēta ar visu, kas tai vajadzīgs; faili, kas serverim jau ir, paliek, kā ir.",
+    "mapsInYourGameThat": "Kartes tavā spēlē, kuru serverim {{name}} vēl nav. Katra tiek kopēta ar visu, kas tai vajadzīgs; faili, kas serverim jau ir, paliek, kā ir.",
     "lookingAtYourMaps": "Apskata tavas kartes…",
-    "hasEveryMapYourGame": "{{name}} ir visas kartes, kas ir tavai spēlei.",
+    "hasEveryMapYourGame": "Serverim {{name}} ir visas kartes, kas ir tavai spēlei.",
     "searchYourMaps": "Meklēt tavās kartēs",
     "searchMaps": "Meklēt kartes",
     "mapType": "Kartes tips",

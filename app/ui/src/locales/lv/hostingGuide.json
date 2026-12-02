@@ -31,7 +31,7 @@
     "n4OpenUdp2701527020": "4. Atver UDP 27015-27020",
     "serversOnALinuxMachine": "Serveri uz Linux mašīnas izmanto UDP 27015 līdz 27019 (pa vienam portam katram) un 27020 HLTV. (Serveri šajā datorā izmanto 27016 un augstāk, jo tavai spēlei ir 27015.)",
     "n5AddItHere": "5. Pievieno to šeit",
-    "newServerAndPickA": "„Jauns serveris” un izvēlies „Linux serveris (VPS)”.",
+    "newServerAndPickA": "Spied „Jauns serveris” un izvēlies „Linux serveris (VPS)”.",
     "addressThePublicIpUser": "Adrese: publiskā IP. Lietotājs: <code>ubuntu</code> vai <code2>root</code2>.",
     "sshKeyBrowseToThe": "SSH atslēga: ar „Pārlūkot” atrodi privāto atslēgu, failu bez .pub. Uz Mac izvēles logā nospied Cmd+Shift+G un ieraksti <code>~/.ssh</code>.",
     "checkTheServerItShows": "Pārbaudi mašīnu. Tiek parādīts mašīnas nospiedums un tas, vai tas sakrīt ar tava datora known_hosts. Jaunai mašīnai salīdzini to ar to, ko <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> parāda tava pakalpojumu sniedzēja tīmekļa konsolē.",
@@ -53,8 +53,8 @@
     "backupsBackUpServersOn": "<b>Rezerves kopijas.</b> Saglabā serveru rezerves kopiju (serveru sarakstā) pirms lielām izmaiņām un laiku pa laikam.",
     "troubleshooting": "Problēmu novēršana",
     "removingIt": "Noņemšana",
-    "deleteTheServerHereThat": "Izdzēs serveri šeit; tas aptur servisu un izdzēš tā mapi mašīnā. Tad izdzēs mašīnu pie sava pakalpojumu sniedzēja, lai tā vairs nemaksātu naudu.",
-    "theFullGuideIsOn": "Pilnais ceļvedis ir ",
+    "deleteTheServerHereThat": "Izdzēs serveri šeit; tas aptur servisu un izdzēš tā mapi mašīnā. Tad izdzēs mašīnu pie sava pakalpojumu sniedzēja, lai par to vairs nebūtu jāmaksā.",
+    "theFullGuideIsOn": "Pilnais ceļvedis ir pieejams vietnē ",
     "github": "GitHub",
     "openPortsRule": "Uzstādīšanas laikā lietotne atver portus pašas mašīnas ugunsmūrī. Tā nevar piekļūt tava pakalpojumu sniedzēja ugunsmūrim (security list, security group, firewall group), tāpēc pievieno tur ienākošo noteikumu: protokols UDP, porti 27015-27020, avots jebkurš (<code>0.0.0.0/0</code>). Atstāj SSH (TCP 22) atvērtu; lietotne to izmanto visam pārējam."
   },
@@ -69,9 +69,9 @@
     "vultr": "Vultr"
   },
   "trouble": {
-    "failedToContactGameServer": "\"Failed to contact game server\"",
+    "failedToContactGameServer": "„Failed to contact game server”",
     "theProvidersFirewallDoesntAllow": "Pakalpojumu sniedzēja ugunsmūris neatļauj ienākošo UDP 27015-27020, vai serveris ir apturēts.",
-    "couldntReachItOnPort": "Nevar sasniegt pa portu 22",
+    "couldntReachItOnPort": "Neizdevās pieslēgties portam 22",
     "theMachineIsOffThe": "Mašīna ir izslēgta, adrese ir nepareiza, vai (uz Oracle) tai nav publiskas IP.",
     "theServerDidntAcceptThe": "Serveris nepieņēma atslēgu",
     "wrongUserUbuntuOrRoot": "Nepareizs lietotājs (ubuntu vai root), atslēga netika pievienota, veidojot mašīnu, vai tu izvēlējies .pub failu.",

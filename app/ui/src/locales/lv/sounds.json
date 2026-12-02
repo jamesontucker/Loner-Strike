@@ -9,7 +9,7 @@
   "czAlsoPlays_one": "Condition Zero atskaņo arī {{count}} treku no Counter-Strike 1.6 mapes.",
   "czAlsoPlays_other": "Condition Zero atskaņo arī {{count}} trekus no Counter-Strike 1.6 mapes.",
   "formats": "Vislabāk der mp3. Wav jābūt mono, 8 vai 16 bitu, ar 11025 vai 22050 Hz. Tiek pieņemti treki līdz {{size}}.",
-  "friendsDownload": "Draugi tos lejupielādē, kad pievienojas, tāpēc mp3 līdz {{size}} katrs to padara ātru.",
+  "friendsDownload": "Draugi tos lejupielādē, kad pievienojas, tāpēc, ja katrs mp3 ir mazāks par {{size}}, tas notiek ātri.",
   "getSounds": "Iegūt skaņas",
   "gettingReady": "Gatavojas…",
   "install": "Instalēt",
@@ -21,7 +21,7 @@
     "addingLong": "Pievieno trekus…",
     "addonOff": "Papildinājums ir izslēgts, tāpēc neviens no šiem neskan. Ieslēdz to augstāk.",
     "computerOnly": "Trekus pievienot un noņemt var datorā, kurā darbojas Loner-Strike. Šeit tos var ieslēgt, izslēgt un pārvietot.",
-    "forBoth": "Skan tai komandai, kas uzvar, sajaukts ar tās komandas trekiem.",
+    "forBoth": "Skan tai komandai, kas uzvar, pamīšus ar tās komandas pašas trekiem.",
     "forCT": "Skan, kad raundu uzvar pretteroristi.",
     "forT": "Skan, kad raundu uzvar teroristi.",
     "freeTracks": "Sākumam tai līdzi nāk astoņi bezmaksas treki, un vari pievienot savus.",
@@ -30,10 +30,10 @@
     "installed": "Raunda beigu mūzika ir instalēta. Tā sāksies nākamajā kartē.",
     "installingLong": "Instalē raunda beigu mūziku…",
     "intro": "Īss treks uzvarētājai komandai katra raunda beigās. Jebkurš var čatā uzrakstīt /music, lai to sev izslēgtu.",
-    "lostTrack": "Zaudēta saikne ar instalēšanu. Sadaļā „Modi” pārbaudi, vai tā pabeidzās.",
+    "lostTrack": "Instalēšanas stāvoklis nav zināms. Sadaļā „Modi” pārbaudi, vai tā pabeidzās.",
     "noTracks": "Vēl nav treku.",
     "ownerInstalls": "To instalē servera īpašnieks (sadaļā „Modi” savā Loner-Strike).",
-    "tooBig": "Tas ir daudz lejupielādei: draugi, pievienojoties, gaidīs ilgāk. Izslēdz dažus vai izmanto mazākus failus."
+    "tooBig": "Tas ir daudz, ko lejupielādēt: draugi, pievienojoties, gaidīs ilgāk. Izslēdz dažus vai izmanto mazākus failus."
   },
   "musicNotInstalled": "Raunda beigu mūzika tavā spēlē nav instalēta",
   "musicNotInstalledServer": "Raunda beigu mūzika šajā serverī nav instalēta",
@@ -43,7 +43,7 @@
   "onNextMap": "{{name}} ieslēgts. Izmaiņas – nākamreiz, kad sāksies karte.",
   "onRestart": "{{name}} ieslēgts. Izmaiņas – pēc kartes restarta.",
   "openOnGamebanana": "Atvērt GameBanana",
-  "overLimit": "Ieslēgti {{on}} treki; spēle katrā kartē izmanto nejaušus {{limit}} no tiem.",
+  "overLimit": "Ieslēgti treki: {{on}}; spēle katrā kartē nejauši izvēlas {{limit}} no tiem.",
   "own": {
     "none": "Vēl nav. Iegūsti dažas no GameBanana ar pogu augstāk.",
     "note": "Skaņas, ko ieguvi no GameBanana. Tās aizstāj spēles skaņas, un, noņemot kādu, oriģinālās atgriežas.",
@@ -60,8 +60,8 @@
   },
   "packsNote": "Dažas izvēles no GameBanana Counter-Strike 1.6 skaņām. Viss aizstātais tiek saglabāts rezerves kopijā, un, noņemot paku, tas atgriežas.",
   "packsNoteServer": "Dažas izvēles no GameBanana Counter-Strike 1.6 skaņām. Pakas, kas aizstāj spēles skaņas, maina to, ko dzirdi tu, tāpēc tās tiek liktas tavā spēlē; mūzikas pakas tiek liktas šajā serverī. Viss aizstātais tiek saglabāts rezerves kopijā, un, noņemot paku, tas atgriežas.",
-  "pageNote": "Raunda beigu mūzika, Quake sounds un skaņu pakas tavā spēlē. Spēlētāji pielāgotās skaņas lejupielādē, pirmo reizi pievienojoties.",
-  "pageNoteServer": "Raunda beigu mūzika, Quake sounds un skaņu pakas šajā serverī. Spēlētāji pielāgotās skaņas lejupielādē, pirmo reizi pievienojoties.",
+  "pageNote": "Raunda beigu mūzika, Quake skaņas un skaņu pakas tavā spēlē. Spēlētāji pielāgotās skaņas lejupielādē, pirmo reizi pievienojoties.",
+  "pageNoteServer": "Raunda beigu mūzika, Quake skaņas un skaņu pakas šajā serverī. Spēlētāji pielāgotās skaņas lejupielādē, pirmo reizi pievienojoties.",
   "previewFailed": "Šeit to neizdevās atskaņot. Spēle to tomēr var atskaņot.",
   "quake": {
     "announcerChanged": "Diktors nomainīts. Tas būs dzirdams no nākamās kartes.",
@@ -72,13 +72,13 @@
   },
   "quakeIntro": "Diktors no vecajiem publiskajiem serveriem: First blood, Headshot, Double kill, Killing spree, Monster kill, Godlike un citi.",
   "quakeNextMap": "Izmaiņas stāsies spēkā no nākamās kartes.",
-  "quakeSetUp": "Tās nāk ar Loner-Strike pamatiem; uzstādi to, lai tās iegūtu.",
-  "quakeSetUpServer": "Tās nāk ar Loner-Strike pamatiem; uzstādi to šī servera cilnē „Modi”, lai tās iegūtu.",
-  "quakeSounds": "Quake sounds",
+  "quakeSetUp": "Tās nāk līdzi Loner-Strike pamatiem; uzstādi pamatus, lai tās iegūtu.",
+  "quakeSetUpServer": "Tās nāk līdzi Loner-Strike pamatiem; uzstādi pamatus šī servera cilnē „Modi”, lai tās iegūtu.",
+  "quakeSounds": "Quake skaņas",
   "remove": "Noņemt",
   "removePackAsk": "Noņemt {{name}}? {{what}}",
   "removeTrackAsk": "Noņemt {{name}}? Fails tiks izdzēsts.",
-  "removeTrackPackAsk": "Noņemt {{name}}? Fails tiks izdzēsts. Tas nāca ar {{pack}}.",
+  "removeTrackPackAsk": "Noņemt {{name}}? Fails tiks izdzēsts. Tas bija pakā {{pack}}.",
   "removing": "Noņem…",
   "restartMap": "Restartēt karti",
   "restarting": "Restartē…",
@@ -107,7 +107,7 @@
   "moved": "Pārvietots",
   "nameOn": "{{name}} ieslēgts",
   "nameOff": "{{name}} izslēgts",
-  "byAuthor": "autors {{author}}",
+  "byAuthor": "autors: {{author}}",
   "nextMapNote": "Skaņu izmaiņas sāksies nākamajā kartē.",
   "turning": {
     "roundmusic": {
@@ -115,8 +115,8 @@
       "off": "Izslēdz raunda beigu mūziku…"
     },
     "quakesounds": {
-      "on": "Ieslēdz Quake sounds…",
-      "off": "Izslēdz Quake sounds…"
+      "on": "Ieslēdz Quake skaņas…",
+      "off": "Izslēdz Quake skaņas…"
     }
   }
 }
