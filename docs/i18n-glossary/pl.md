@@ -359,3 +359,18 @@ Textures & models: decal decal · look (skin) wygląd · part część · bones 
 Callouts: Pick / Paint / Erase Zaznacz / Maluj / Gumka · brush (paint) pędzel · floor piętro · radio voice line kwestia
 w radiu · Undo/Redo descriptions as nouns after a colon („Cofnij: nazwa Long dla 3 obszarów”).
 Demos: Watch Obejrzyj · Cut short Urwane · Which demos Które dema · Recorded in game Nagrane w grze.
+
+## In game (loner_pl.txt, settled)
+
+On / Off Wł. / Wył. · Game Mode (chat tag) Tryb gry · Server (tag) Serwer · Match (tag) Mecz · bot navigation nawigacja
+botów (nav in menus) · Quick actions Szybkie akcje · Player tools Narzędzia graczy · Admin tools Narzędzia admina ·
+teams as sentence subjects Drużyna CT / Drużyna TT (singular verb: „Drużyna CT wygrywa”) · player events in present
+tense („%s wchodzi na serwer”, „%s rozpoczyna mecz”, „%s głosuje”) · counts as „głosy: %d”, „fragi: %d”, „zostało: %d”.
+Jailbreak: warden prowadzący · prisoner więzień · guard strażnik · rebel buntownik · freekill / freeday kept · last
+request ostatnie życzenie · ring ring · day dzień. Last Stand / Battle Royale / components: wave fala (held odparta) ·
+armory zbrojownia · shopkeeper sklepikarz · barricade barykada · down / out leży / poza (odpada) · revive podnieść ·
+overrun baza pada · power-ups: Pełne uzupełnienie, Podwójna kasa, Zabijanie jednym strzałem, Nalot · turret działko ·
+loot loot · crate skrzynka · zone strefa · supply drop zrzut zaopatrzenia · squad squad · extraction ewakuacja ·
+meeting zebranie · upgrade bench stół ulepszeń · mystery box Mystery box · rarity Pospolity, Niepospolity, Rzadki,
+Epicki, Legendarny (P N R E L) · perks Twardziel, Szybkie ręce, Double tap, Quick revive, Lekkie stopy · compass
+N/NE/E... kept · USE kept · race place „%d.” („3. miejsce”).
