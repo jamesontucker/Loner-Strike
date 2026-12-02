@@ -468,3 +468,24 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Take it out (plugin, config lines) | Прибрати з гри / Прибрати | |
 | native, forward, stock | native, forward, stock | Pawn API words stay English |
 | Cut short (demo) | Обірване | Watch (demo) = Переглянути |
+
+### In game (`loner_ua.txt`)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| warden / prisoner / guard | наглядач / в'язень / охоронець | Jailbreak |
+| freeday / freekill / rebel | фрідей / фрікіл / бунтар | |
+| last request (LR) | останнє бажання | /lr stays |
+| squad / solo / duos | загін / соло / дуо | |
+| loot (up) / crate | лут, лутатися / ящик | |
+| down / out / revive | впав / вибув / підняти (підняття) | HUD tags ВПАВ, вибув |
+| armory / shopkeeper / supplies | арсенал / торговець / припаси | |
+| wave / Nightmare (difficulty) | хвиля / Жах | |
+| extraction / meeting / voted out | евакуація / збори / вигнали | |
+| perk / upgrade / mystery box | перк / апгрейд, прокачати / таємна скринька | Mk II/III stay |
+| rarity Common…Legendary | Звичайне, Незвичайне, Рідкісне, Епічне, Легендарне | tags З Н Р Е Л |
+| compass N NE E SE S SW W NW | Пн ПнС Сх ПдС Пд ПдЗ Зх ПнЗ | |
+| bot navigation (in game) | навігація ботів / nav | |
+| RTV / nominate | RTV / номінувати | rtv, rtm typed words stay |
+| race place (RC_PLACE) | %d-е (місце) | "фінішував: 2-е місце" |
+| units in values | 5 с, 10 хв, 0,5 с | decimal comma |
