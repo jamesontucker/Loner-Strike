@@ -15,14 +15,14 @@ export type Licence = {
   licence?: string;
 };
 
-const WORD: Record<string, string> = { yes: "Yes", ask: "Ask first", only_if_same: "Only if you offer the same rights", no: "No" };
+const WORD = (): Record<string, string> => ({ yes: tx("yes"), ask: tx("askFirst"), only_if_same: tx("offerSameRights"), no: tx("no") });
 
 /** "Use in a map you share": the stricter of the two sharing lines. */
 export function shareWord(c?: Checklist): string {
   const order = ["no", "only_if_same", "ask", "yes"];
   const a = c?.parts_gb ?? "ask";
   const b = c?.parts_other ?? "ask";
-  return WORD[order.find((x) => x === a || x === b) ?? "ask"];
+  return WORD()[order.find((x) => x === a || x === b) ?? "ask"];
 }
 
 export function LicenseTerms({ licence }: { licence?: Licence | null }) {
@@ -35,7 +35,7 @@ export function LicenseTerms({ licence }: { licence?: Licence | null }) {
     <div className="panel" style={{ display: "grid", gap: 4, padding: "10px 12px", margin: "8px 0" }} aria-label={tx("itsTerms")}>
       <strong>{tx("itsTerms")}</strong>
       <span className="small-note">
-        {tx("freeToInstall")} {WORD[c.install ?? "ask"]} {tx("useInAMapYou")} <strong>{share}</strong> {tx("commercialUse")} {WORD[c.commercial ?? "ask"]}
+        {tx("freeToInstall")} {WORD()[c.install ?? "ask"]} {tx("useInAMapYou")} <strong>{share}</strong> {tx("commercialUse")} {WORD()[c.commercial ?? "ask"]}
       </span>
       {defaults && <span className="muted small-note">{tx("gamebananaSDefaultTermsAsk")}</span>}
       {licence.ported && <span className="muted small-note">{tx("markedAsPortedFromAnother")}</span>}

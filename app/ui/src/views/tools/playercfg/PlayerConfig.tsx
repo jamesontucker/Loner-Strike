@@ -91,10 +91,10 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
 
 type Tab = "crosshair" | "keys" | "mouse" | "network" | "video";
 const TABS = (): [Tab, string][] => ([
-  ["crosshair", "Crosshair"],
-  ["keys", "Keys"],
-  ["mouse", "Mouse"],
-  ["network", "Network"],
+  ["crosshair", tx("crosshair")],
+  ["keys", tx("keys")],
+  ["mouse", tx("mouse")],
+  ["network", tx("network")],
   ["video", tx("videoHud")],
 ]);
 const TAB_KEY = "ls-tools-playercfg-tab";
@@ -204,8 +204,8 @@ export default function PlayerConfig() {
       if (key) binds.push({ key, action });
       return { ...c, binds };
     });
-  const presetOn = PRESETS.find((p) => Object.entries(p.values).every(([k, v]) => s[k] === v))?.id ?? "";
-  const netOn = NET.find((p) => Object.entries(p.values).every(([k, v]) => Number(s[k]) === Number(v)))?.id ?? "";
+  const presetOn = PRESETS().find((p) => Object.entries(p.values).every(([k, v]) => s[k] === v))?.id ?? "";
+  const netOn = NET().find((p) => Object.entries(p.values).every(([k, v]) => Number(s[k]) === Number(v)))?.id ?? "";
 
   const after = (r: { error?: string; message?: string; status?: GameCfg }, fallback: string) => {
     if (r.error) return toast(r.error, true);
@@ -214,15 +214,15 @@ export default function PlayerConfig() {
   };
   const save = () => run("Saving…", async () => after(await saveCfg(game.game, choice), "Saved."));
   const takeOut = async () => {
-    if (!(await ask(`Take the builder's settings out of ${game.label}? Your own lines in userconfig.cfg stay, and a copy of the file is kept first.`, { ok: tx("takeOut") }))) return;
+    if (!(await ask(tx("takeBuildersSettingsOwn", { label: game.label }), { ok: tx("takeOut") }))) return;
     await run("Taking out…", async () => after(await removeCfg(game.game), tx("takenOut")));
   };
   const putBack = async () => {
-    if (!(await ask(`Put back the userconfig.cfg you had before the last save in ${game.label}?`, { ok: tx("putBack") }))) return;
+    if (!(await ask(tx("putBackUserconfigCfg", { label: game.label }), { ok: tx("putBack") }))) return;
     await run("Putting back…", async () => after(await restoreCfg(game.game), tx("putBack2")));
   };
 
-  const keyRow = (a: (typeof ALL_ACTIONS)[number]) => {
+  const keyRow = (a: (ReturnType<typeof ALL_ACTIONS>)[number]) => {
     const k = keyOf(a.id);
     const was = k ? game.binds[k] : undefined;
     const reserved = k ? RESERVED[k] : undefined;
@@ -269,7 +269,7 @@ export default function PlayerConfig() {
     keys: (
       <>
         <p className="muted pc-hint">{tx("pressAKeySButton")}</p>
-        {ACTIONS.map((g) => (
+        {ACTIONS().map((g) => (
           <section key={g.title} className="pc-group">
             <h4>{g.title}</h4>
             <Rows bare>{g.actions.map(keyRow)}</Rows>
@@ -288,7 +288,7 @@ export default function PlayerConfig() {
         <Row name={tx("rawMouseInput")} note={tx("readsTheMouseDirectlyWithout")}>
           <Switch on={on("m_rawinput")} onChange={toggle("m_rawinput")} label={tx("rawMouseInput")} />
         </Row>
-        <Row name={tx("smoothTheMouse")} note="Averages movement over two frames. Feels floaty; most leave it off">
+        <Row name={tx("smoothTheMouse")} note={tx("averagesMovementOverTwo")}>
           <Switch on={on("m_filter")} onChange={toggle("m_filter")} label={tx("smoothTheMouse")} />
         </Row>
       </Rows>
@@ -296,7 +296,7 @@ export default function PlayerConfig() {
     network: (
       <>
         <div className="pc-net-cards" role="group" aria-label={tx("yourConnection")}>
-          {NET.map((n) => (
+          {NET().map((n) => (
             <button key={n.id} type="button" className={`pc-card small${netOn === n.id ? " on" : ""}`} aria-pressed={netOn === n.id} onClick={() => setMany(n.values)}>
               <strong>{n.label}</strong>
               <span className="muted">
@@ -305,7 +305,7 @@ export default function PlayerConfig() {
             </button>
           ))}
         </div>
-        <p className="muted pc-hint">How much the game sends and asks for each second. On your own game or a LAN it hardly matters; on internet servers, faster settings feel sharper if your connection keeps up.</p>
+        <p className="muted pc-hint">{tx("muchGameSendsAsks")}</p>
         <h4>{tx("eachSetting")}</h4>
         <Rows bare>
           <Row name={tx("rate")} note={tx("bytesASecondTheServer")}>
@@ -372,7 +372,7 @@ export default function PlayerConfig() {
 
   return (
     <div className="pc tl-page">
-      {status.data?.running && <Banner>The game is open. It reads these settings when it starts, so restart it after saving (or type exec userconfig.cfg in its console).</Banner>}
+      {status.data?.running && <Banner>{tx("gameOpenReadsSettings")}</Banner>}
       {game.overridden.length > 0 && <Banner><Trans t={tx} k="aLineOfYourOwn" vars={{ join: game.overridden.join(", ") }} /></Banner>}
 
       <div className="pc-layout">
@@ -383,7 +383,7 @@ export default function PlayerConfig() {
               <Info text={tx("drawnPixelForPixelAt")} />
               {games.length > 1 && (
                 <span className="pc-game">
-                  <Segmented label={tx("game")} values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : tx("cs16")))} current={game.game} onPick={(v) => (dirty ? ask(tx("switchGameChangesYouHaven"), { ok: "Switch" }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
+                  <Segmented label={tx("game")} values={games.map((g) => g.game)} labels={games.map((g) => (g.game === "czero" ? "CZ" : tx("cs16")))} current={game.game} onPick={(v) => (dirty ? ask(tx("switchGameChangesYouHaven"), { ok: tx("switch") }).then((ok) => ok && setGameId(v)) : setGameId(v))} />
                 </span>
               )}
             </div>
@@ -412,7 +412,7 @@ export default function PlayerConfig() {
               <Info text={tx("aPresetSetsTheCrosshair")} />
             </div>
             <div className="pc-presets">
-              {PRESETS.map((p) => (
+              {PRESETS().map((p) => (
                 <button key={p.id} type="button" className={`pc-card${presetOn === p.id ? " on" : ""}`} aria-pressed={presetOn === p.id} title={p.note} onClick={() => setMany(p.values)}>
                   <CrosshairSwatch colour={p.values.cl_crosshair_color} size={p.values.cl_crosshair_size} translucent={p.values.cl_crosshair_translucent === "1"} show={p.values.crosshair !== "0"} />
                   <strong>{p.label}</strong>
@@ -462,7 +462,7 @@ export default function PlayerConfig() {
         more={[
           { label: tx("showWhatGetsSaved"), onClick: () => setShowLines(true) },
           { label: tx("putBackThePreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !game.canRestore },
-          { label: tx("takeOutLonerStrikeS"), busyLabel: tx("takingOut"), onClick: takeOut, hidden: !game.hasBlock, note: "Your own lines in userconfig.cfg stay" },
+          { label: tx("takeOutLonerStrikeS"), busyLabel: tx("takingOut"), onClick: takeOut, hidden: !game.hasBlock, note: tx("ownLinesUserconfigCfg") },
         ]}
         reset={{ tool: "playercfg" }}
       >

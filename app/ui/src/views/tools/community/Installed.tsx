@@ -101,9 +101,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
       {it.update && notes && (
         <div className="cm-confirm" role="dialog" aria-label={tx("update2", { name: it.name })}>
           <UpdateNotes model={it.model} id={it.gb} />
-          <p className="muted small-note">
-            The version you have is kept until the new one works, and you can go back to it in one click. If it's in use now (the map loaded, the mode running) it goes in at the next map change; servers carrying it get it when nobody's playing it there. Things you copied into your own work (placed prefabs, remixes) don't change.
-          </p>
+          <p className="muted small-note">{tx("versionKeptUntilNew")}</p>
           <div className="row">
             <BusyButton className="btn primary" busy={working === "Updating…"} busyLabel={tx("updating")} label={tx("update3")} onClick={upd} />
             <button className="btn" onClick={() => setNotes(false)}>{tx("notNow")}</button>
@@ -190,7 +188,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
               <div className="cm-lib-main">
                 <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openItsPage")}>{it.name}</button>
                 <span className="muted small-note">
-                  <Trans t={tx} k="installed2" vars={{ v1: KIND_LABEL[it.kind], v2: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
+                  <Trans t={tx} k="installed2" vars={{ v1: KIND_LABEL()[it.kind], v2: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
                 </span>
                 <span className="small-note">{where(it)}</span>
                 {it.update && <span className="tag cm-badge cm-badge-update">{tx("updateAvailable")}</span>}

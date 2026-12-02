@@ -68,7 +68,7 @@ const KINDS = (): [string, string][] => ([
   ["unreachable", tx("botsCanTGetThere")],
   ["trap", tx("botsCanTGetBack2")],
   ["falls", tx("onlyByFallingIn")],
-  ["ladder", "Ladders"],
+  ["ladder", tx("ladders")],
   ["cramped", tx("noRoomToStand")],
   ["dangling", tx("brokenLinks")],
   ["self", tx("brokenLinks")],
@@ -84,7 +84,7 @@ const HINTS = (): Record<Mode, string> => ({
   hints: tx("clickTheMapToPlace"),
 });
 const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H" };
-const MODE_NAME = (): Record<Mode, string> => ({ select: "Select", draw: tx("drawArea"), link: "Link", hints: "Hints" });
+const MODE_NAME = (): Record<Mode, string> => ({ select: tx("select"), draw: tx("drawArea"), link: tx("link"), hints: tx("hints") });
 
 /** The middle and size of some areas (for F and Look at). */
 function areasBox(st: FixState, ids: Iterable<number>): { at: [number, number, number]; size: number } | null {
@@ -350,7 +350,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         <span className="map-title">{map}</span>
         {st?.file && <span className="muted small-note">{st.file}</span>}
-        <button className="btn small" onClick={async () => (!(st?.dirty || hintsDirty) || (await confirm(tx("leaveWithoutSavingYourChanges"), { ok: "Leave", danger: true }))) && onBack()}>
+        <button className="btn small" onClick={async () => (!(st?.dirty || hintsDirty) || (await confirm(tx("leaveWithoutSavingYourChanges"), { ok: tx("leave"), danger: true }))) && onBack()}>
           {tx("otherMap")}
         </button>
         <span className="push" />
@@ -453,7 +453,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                 <ReachPanel st={st} colourBy={colourBy} setColourBy={setColourBy} links={links} setLinks={setLinks} onShow={showReach} />
                 {mode !== "select" && mode !== "hints" && (
                   <section className="tools-panel navfix-mode">
-                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawAnArea")} <Info text={mode === "link" ? tx("clickTheAreaToLink") : "Drag a box on the floor where players can walk. It's laid at the height you start on and each corner is dropped to the floor. Corners snap to an 8-unit grid and to the edges of areas next to it (the edge turns blue); hold Alt for no snapping. Top-down (T) or Split (S) makes narrow spots easiest. Then link it to its neighbors."} /></h3>
+                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawAnArea")} <Info text={mode === "link" ? tx("clickTheAreaToLink") : tx("dragBoxFloorPlayers")} /></h3>
                     {mode === "link" ? (
                       <>
                         <p className="small-note">{linkFrom === null ? tx("clickTheAreaToLink2") : tx("fromAreaClickTheArea", { linkFrom })}</p>
@@ -628,7 +628,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
       {one && <AreaFacts st={st} a={one} busy={busy} edit={edit} />}
       <h4>{tx("howBotsMoveHere")}</h4>
       <div className="navfix-attrs">
-        {ATTRS.map((t) => {
+        {ATTRS().map((t) => {
           const bit = bits[t.bit];
           const all = areas.every((a) => a.attr & bit);
           const some = areas.some((a) => a.attr & bit);
@@ -690,7 +690,7 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
         <Trans t={tx} k="unitsFloorAt" vars={{ round: Math.round(a.se[0] - a.nw[0]), round2: Math.round(a.se[1] - a.nw[1]), round3: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), v4: a.place ? ` · ${st.nav.places[a.place - 1]}` : "", v5: reach === REACH_NEVER ? tx("botsCanTGetHere") : reach === REACH_TRAP ? tx("botsCanTGetBack") : reach === REACH_FALLS ? tx("botsOnlyGetHereBy") : "", v6: a.hiding.length ? tx("hidingSpot", { count: a.hiding.length, v2: a.hiding.length === 1 ? "" : "s" }) : "" }} />
       </p>
       <h4>
-        {tx("links")} <Info text="Bots walk from an area to the ones it links to. Both ways is normal; one way is a drop they can't climb back up." />
+        {tx("links")} <Info text={tx("botsWalkAreaOnes")} />
       </h4>
       {out.length || into.length ? (
         <ul className="tools-links navfix-links">
@@ -862,7 +862,7 @@ function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; 
           />
           <p className="small-note muted navfix-row">
             {!st.rebuild.can && st.rebuild.why ? st.rebuild.why : tx("takes", { about: st.rebuild.about })}
-            <Info text={`A hidden server on this computer loads the map with one bot; it takes ${st.rebuild.about} for this map's ${st.nav.areas.length} areas (longer the first time: it downloads Valve's server, about 1 GB).`} />
+            <Info text={tx("hiddenServerComputerLoads", { about: st.rebuild.about, areasCount: st.nav.areas.length })} />
           </p>
         </>
       )}

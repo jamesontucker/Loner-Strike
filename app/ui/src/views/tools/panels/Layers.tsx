@@ -6,19 +6,19 @@ import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const ROWS = (): [keyof LayerSet, string, string][] => ([
-  ["textures", "Textures", tx("theMapSOwnPictures")],
-  ["lighting", "Lighting", tx("theLightAndShadowBaked")],
+  ["textures", tx("textures"), tx("theMapSOwnPictures")],
+  ["lighting", tx("lighting"), tx("theLightAndShadowBaked")],
   ["entities", tx("spawnsItems"), tx("spawnPointsTOrangeCt")],
   ["moving", tx("doorsBreakables"), tx("doorsBreakableGlassAndBoxes")],
   ["triggers", tx("triggersZones"), tx("invisibleAreasBuyZonesBomb")],
 ]);
 
 const KNOW = (): [KnowMode, string][] => ([
-  ["off", "Nothing"],
-  ["cover", "Cover"],
+  ["off", tx("nothing")],
+  ["cover", tx("cover")],
   ["sight", tx("whatTheySee")],
-  ["bangs", "Wallbangs"],
-  ["corners", "Corners"],
+  ["bangs", tx("wallbangs")],
+  ["corners", tx("corners")],
   ["angles", tx("anglesTheyWatch")],
 ]);
 const KNOW_HELP = (): Record<KnowMode, string> => ({
@@ -27,7 +27,7 @@ const KNOW_HELP = (): Record<KnowMode, string> => ({
   sight: tx("areasTintedByHowMuch"),
   bangs: tx("wallsBotsLearnedToShoot"),
   corners: tx("cornersBotsPeekAroundWith"),
-  angles: "Pick an area for the angles bots watch from it; brighter = more important.",
+  angles: tx("pickAreaAnglesBots"),
 });
 
 export function Layers({ overlays }: { overlays: Overlays }) {
@@ -53,7 +53,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
       <div className="setting">
         <span className="name">
           {tx("botsNav")}
-          <Info text="The map of walkable areas bots use to get around. Areas no other area leads to (islands) show in red; one-way links in orange." />
+          <Info text={tx("mapWalkableAreasBots")} />
         </span>
         <Switch on={layers.nav} label={tx("botsNav")} onChange={(v) => setLayer("nav", v)} />
       </div>

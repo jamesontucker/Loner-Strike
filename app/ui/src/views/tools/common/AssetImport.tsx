@@ -73,7 +73,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
       onPicked(r.path, r.credit);
       onRescan?.();
       void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });
-      toast(`${r.path.replace(/^.*\//, "")} is in your game now${r.converted ? `: ${r.converted}` : ""}.`);
+      toast(tx("gameNow", { replace: r.path.replace(/^.*\//, ""), part: r.converted ? `: ${r.converted}` : "" }));
       return;
     }
   };
@@ -200,13 +200,13 @@ export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: Return
   );
 }
 
-const VERDICT: Record<string, string> = { ok: "OK to share", ask: "Ask the author", no: "Not allowed to share", stock: "The game's own", unknown: "Not checked yet" };
+const VERDICT = (): Record<string, string> => ({ ok: tx("okShare"), ask: "Ask the author", no: "Not allowed to share", stock: "The game's own", unknown: "Not checked yet" });
 /** Where a picked file came from and what it allows, when known. */
 export function CreditLine({ credit }: { credit?: AssetCredit }) {
   if (!credit) return null;
   const who = credit.authors?.map((a) => a.name).filter(Boolean).join(", ");
   const parts: ReactNode[] = [];
-  if (credit.verdict) parts.push(<strong key="v">{VERDICT[credit.verdict] ?? credit.verdict}</strong>);
+  if (credit.verdict) parts.push(<strong key="v">{VERDICT()[credit.verdict] ?? credit.verdict}</strong>);
   if (who) parts.push(<span key="w"> {" "}<Trans t={tx} k="by" vars={{ who }} /></span>);
   if (credit.page?.url)
     parts.push(

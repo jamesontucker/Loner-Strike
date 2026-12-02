@@ -43,14 +43,14 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
     <div className="cm-pub">
       <details className="cm-step panel cm-register-own" data-testid="register-own">
         <summary>{tx("alreadyUploadedAddAGamebanana")}</summary>
-        <p className="muted small-note">For a page that's already on GameBanana: made on another computer, or a map that comes with Loner-Strike. Paste its link; no package needed.</p>
+        <p className="muted small-note">{tx("pageThatsAlreadyGamebanana")}</p>
         <RegisterForm file="" onDone={onDone} />
       </details>
       <Step n={1} title={tx("whatAreYouPublishing")}>
         <Segmented label={tx("whatToPublish")} values="map mode prefab" labels="A map|A game mode|A prefab" current={what} onPick={(v) => setWhat(v as What)} />
         {what === "map" && (
           <>
-            <p className="muted small-note">A map you made: it's checked, then packed with its bot nav, map knowledge, download list and radar picture. Maps you added come first; downloaded ones are someone else's, so share those only with permission.</p>
+            <p className="muted small-note">{tx("mapMadeCheckedPacked")}</p>
             <MapList maps={maps} onPick={onMap} placeholder={tx("pickAMapToPublish")} filter={(m) => m.source !== "stock"} order={mineFirst} none="Only maps you made or added can be published; the game's own maps can't." note={(m) => (m.nav ? null : "no bot nav yet")} />
           </>
         )}
@@ -82,7 +82,7 @@ function Step({ n, title, note, children, id }: { n: number; title: string; note
 }
 
 type Check = { state: "ok" | "warn" | "bad" | "tip"; title: string; why: string; fix?: { label: string; to: string } };
-const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", "Done"], warn: ["!", tx("worthALook")], bad: ["✕", tx("mustFix")], tip: ["·", "Optional"] });
+const MARK = (): Record<Check["state"], [string, string]> => ({ ok: ["✓", tx("done2")], warn: ["!", tx("worthALook")], bad: ["✕", tx("mustFix")], tip: ["·", tx("optional")] });
 
 /** The checks: one line each, with the button that fixes it. */
 function Checks({ rows }: { rows: Check[] }) {
@@ -291,7 +291,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
       : { state: "warn", title: tx("botsKnowTheMap"), why: tx("noNavThatFitsThis"), fix: { label: tx("teachTheBots"), to: `doctor:${map}` } },
     r.map.lsv
       ? { state: "ok", title: tx("botMapKnowledge"), why: tx("finishedSoBotsPlayIt") }
-      : { state: "tip", title: tx("botMapKnowledge"), why: "Not finished yet; a run in the Map simulator fills it in.", fix: { label: tx("openTheMapSimulator"), to: `health:${map}` } },
+      : { state: "tip", title: tx("botMapKnowledge"), why: tx("notFinishedYetRun"), fix: { label: tx("openTheMapSimulator"), to: `health:${map}` } },
     r.map.places
       ? { state: "ok", title: tx("callouts"), why: tx("placesAreNamedSoBots2") }
       : { state: "tip", title: tx("callouts"), why: tx("namePlacesSoBotsCall"), fix: { label: tx("openCallouts"), to: `callouts:${map}` } },
@@ -304,7 +304,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
         ? { state: "warn", title: tx("botSimulation"), why: tx("theLastRunFoundReal"), fix: { label: tx("seeTheReport"), to: `health:${map}` } }
         : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { toLocaleDateString: new Date(r.health.when * 1000).toLocaleDateString(), verdict: r.health.verdict }) },
     maker !== null
-      ? { state: "warn", title: tx("creditsAndPermissions"), why: `The map is ${maker ? `by ${maker}` : "someone else's"}: share it only with their permission, and credit them.`, fix: { label: tx("seeCredits"), to: "#cm-credits" } }
+      ? { state: "warn", title: tx("creditsAndPermissions"), why: tx("mapSharePermissionCredit", { part: maker ? `by ${maker}` : tx("someoneElses") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length
         ? { state: creditNo ? "bad" : "warn", title: tx("creditsAndPermissions"), why: tx("file", { count: credit.length, v2: credit.length === 1 ? "" : "s", v3: creditNo ? tx("mayNotBeSharedWithout") : tx("askForPermissionFirst") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
         : { state: "ok", title: tx("creditsAndPermissions"), why: tx("everyoneWhoseFilesItUses") },
@@ -441,7 +441,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
   return (
     <div className="cm-pub">
       {head}
-      <Step n={1} title={tx("checks")} note={blocked ? tx("fixWhatSMarkedMust") : "Optional items earn badges; nothing here stops you except Must fix."}>
+      <Step n={1} title={tx("checks")} note={blocked ? tx("fixWhatSMarkedMust") : tx("optionalItemsEarnBadges")}>
         {ask && origin && <MadeIt origin={origin} maker={otherMaker} mine={mine} setMine={setMine} allowed={allowed} setAllowed={setAllowed} />}
         <Checks rows={mapChecks(map, r, theirs ? otherMaker : null)} />
         <p className="muted small-note cm-ships">
@@ -453,7 +453,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       <Step n={3} title={tx("gameModesItSMade")} note={tx("pickedFromTheMapS")}>
-        {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">No modes found in your game; it's listed for the usual mode.</p>}
+        {choices.length ? <Chips choices={choices} picked={picked} onToggle={toggle} label={tx("gameModes")} /> : <p className="muted small-note">{tx("noModesFoundGame")}</p>}
       </Step>
       <Step n={4} title={tx("screenshots")} note={tx("pngOrJpegUpTo")}>
         <div className="cm-shots">
@@ -573,11 +573,11 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   if (nd && (nd.componentsPlugin || nd.creatures.length || nd.features.length)) {
     const brain = [nd.modeVer ? `bots version ${nd.modeVer}` : "", nd.creatureVer ? `creatures version ${nd.creatureVer}` : ""].filter(Boolean).join(" and ");
     const parts = [nd.componentsPlugin ? tx("lonerStrikeSComponents") : "", nd.creatures.length ? `creatures (${nd.creatures.includes("all") ? "the wave spawner's types" : nd.creatures.join(", ")})` : "", brain ? `the bot brain, ${brain} or newer (${nd.features.map((f) => f.name).join("; ")})` : ""].filter(Boolean);
-    checks.push({ state: "ok", title: tx("whatPlayersNeed"), why: `Needs ${parts.join(", ")}. The package, its README and the page say so; players with an older Loner-Strike are told to update.` });
+    checks.push({ state: "ok", title: tx("whatPlayersNeed"), why: tx("needsPackageReadmePage", { parts: parts.join(", ") }) });
   }
   const cr = creatureCheck(r.creatures);
   if (cr) checks.push(cr);
-  if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: `A remix of ${r.remixOf.name}${r.remixOf.author ? ` by ${r.remixOf.author}` : ""}: the package and its page credit them.` });
+  if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) });
   const build = () =>
     run("Packing…", async () => {
       remember();
@@ -604,7 +604,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
       <Step n={4} title={tx("mapsItSMadeFor")} note={tx("optionalMapNamesSeparatedBy")}>
         <input className="search cm-wide-input" value={maps} onChange={(e) => setMaps(e.target.value)} placeholder={tx("deDust2CsOffice")} aria-label={tx("mapsItSMadeFor")} />
       </Step>
-      <Step n={5} title={tx("screenshots")} note="PNG or JPEG, up to 8 MB each, up to 6. The cover card comes first; saved next to the package for GameBanana's picture upload.">
+      <Step n={5} title={tx("screenshots")} note={tx("pngJpeg8Mb")}>
         <div className="cm-shots">
           <figure>
             {cover ? <img src={cover} alt={tx("theCoverCard")} /> : <span className="muted small-note"><span className="spinner" aria-hidden="true" />{tx("drawingTheCoverCard")}</span>}
@@ -692,7 +692,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("thePrefab"), why: `${r.brushes} brushes${r.entities ? `, ${r.entities} entities` : ""}; a plain .map any GoldSrc editor can paste.` },
+          { state: "ok", title: tx("thePrefab"), why: tx("brushesPlainMapGoldsrc", { brushes: r.brushes, part: r.entities ? tx("entities", { entities: r.entities }) : "" }) },
           r.credits.length
             ? { state: "ok", title: tx("credits"), why: tx("creditsSourceOfModelsAnd", { count: r.credits.length, v2: r.credits.length === 1 ? "" : "s" }) }
             : { state: "ok", title: tx("credits"), why: tx("usesOnlyTheGameS") },
@@ -777,7 +777,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
         <Checks rows={[
           { state: "ok", title: tx("theCreature"), why: tx("sharedUnderYourGamebananaAccount", { v1: r.includes.join(", ") || name }) },
           ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("canTPublishYet"), why: b })),
-          ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: `A remix of ${r.remixOf.name}${r.remixOf.author ? ` by ${r.remixOf.author}` : ""}: the package and its page credit them.` }] : []),
+          ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
@@ -862,7 +862,7 @@ function Upload({ pkg, form, onDone }: { pkg: Package; form: Form; onDone: () =>
   };
   return (
     <>
-      <Step n={1} title={tx("thePackageIsReady")} note={`${pkg.file} · ${sizeText(pkg.size)} · ${pkg.contents.length} files${pkg.screenshots.length ? ` · ${pkg.screenshots.length} screenshots beside it` : ""}`}>
+      <Step n={1} title={tx("thePackageIsReady")} note={tx("files2", { file: pkg.file, size: sizeText(pkg.size), contentsCount: pkg.contents.length, part: pkg.screenshots.length ? tx("screenshotsBeside", { screenshotsCount: pkg.screenshots.length }) : "" })}>
         {pkg.warnings.map((w) => <p key={w} className="cm-line warn">{w}</p>)}
         <div className="row"><button className="btn" onClick={show}>{tx("showItInTheFolder")}</button></div>
       </Step>
@@ -946,12 +946,12 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
             {result.state === "listed" || result.state === "sent" ? (
               <p className="cm-line ok" data-testid="register-result">{tx("listedItShowsInCommunity")}</p>
             ) : result.state === "pending" ? (
-              <p className="cm-line ok" data-testid="register-result">Sent. A Loner-Strike moderator looks at it first; it shows under Yours once it's listed.</p>
+              <p className="cm-line ok" data-testid="register-result">{tx("sentLonerStrikeModerator")}</p>
             ) : result.state === "refused" ? (
               <Refused why={result.error || "the Loner-Strike list gave no reason."} />
             ) : (
               <>
-                <p className="cm-line warn" data-testid="register-result">The page checks out, but the Loner-Strike list didn't answer. It's kept here and sent automatically later; you can also post this in the Loner-Strike Discord:</p>
+                <p className="cm-line warn" data-testid="register-result">{tx("pageChecksButLoner")}</p>
                 <CopyRow label={tx("entry")} value={result.copy} long />
               </>
             )}

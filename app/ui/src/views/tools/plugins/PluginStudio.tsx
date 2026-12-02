@@ -280,7 +280,7 @@ export default function PluginStudio(_: ToolProps) {
       { label: tx("fileName"), placeholder: stemOf(o.name) + "_copy", max: 60 },
       {
         ok: tx("saveCopy"),
-        busy: "Saving…",
+        busy: tx("saving"),
         check: async (typed) => {
           const stem = stemOf(typed);
           const why = stemProblem(stem);
@@ -300,7 +300,7 @@ export default function PluginStudio(_: ToolProps) {
   const run = async (kind: "compile" | "try") => {
     const o = openRef.current;
     if (!o || busy) return;
-    if (!o.name.toLowerCase().endsWith(".sma")) return toast("Open a plugin (.sma) to compile it.", true);
+    if (!o.name.toLowerCase().endsWith(".sma")) return toast(tx("openPluginSmaCompile"), true);
     setBusy(kind);
     try {
       if (!o.readOnly && !(await saveNow(true))) return;
@@ -331,8 +331,8 @@ export default function PluginStudio(_: ToolProps) {
     if (!o?.reset) return;
     const plugin = o.folder === "game";
     const ok = await confirm(
-      `Put ${o.name} back to Loner-Strike's version?${plugin ? ` ${stemOf(o.name)}.amxx in your game is rebuilt from it too.` : ""} The file as it is now is kept first, so you can get it back from History.`,
-      { ok: "Reset", danger: true },
+      tx("putBackLonerStrikes", { name: o.name, part: plugin ? tx("amxxGameRebuiltToo", { stemOf: stemOf(o.name) }) : "" }),
+      { ok: tx("reset2"), danger: true },
     );
     if (!ok) return;
     setBusy("reset");
@@ -360,8 +360,8 @@ export default function PluginStudio(_: ToolProps) {
       tx("renameTo", { name: o.name }),
       { label: tx("newName"), placeholder: stemOf(o.name), max: 60, value: stemOf(o.name) },
       {
-        ok: "Rename",
-        busy: "Renaming…",
+        ok: tx("rename2"),
+        busy: tx("renaming"),
         check: async (typed) => {
           const s = stemOf(typed);
           const why = stemProblem(s);
@@ -400,7 +400,7 @@ export default function PluginStudio(_: ToolProps) {
   const create = async (stem: string, template: string): Promise<string | null> => {
     const why = stemProblem(stem);
     if (why) return why;
-    const t = TEMPLATES.find((x) => x.id === template) ?? TEMPLATES[0];
+    const t = TEMPLATES().find((x) => x.id === template) ?? TEMPLATES()[0];
     const file = `${stem}.sma`;
     const r = await saveFile("mine", file, t.text(stem), "utf8", true);
     if (r.error) return r.error;
@@ -412,7 +412,7 @@ export default function PluginStudio(_: ToolProps) {
   };
 
   const remove = async (name: string) => {
-    if (!(await confirm(tx("deleteFromMyPluginsThis", { name }), { ok: "Delete", danger: true }))) return;
+    if (!(await confirm(tx("deleteFromMyPluginsThis", { name }), { ok: tx("delete3"), danger: true }))) return;
     const r = await deleteFile("mine", name);
     if (r.error) return toast(r.error, true);
     const k = keyOf("mine", name);
@@ -507,7 +507,7 @@ export default function PluginStudio(_: ToolProps) {
             {!open && editorReady && (
               <div className="ps-empty">
                 <p>{tx("openAFileFromThe")}</p>
-                <p className="muted">Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles. Hover a function to see what it does; type to get suggestions.</p>
+                <p className="muted">{tx("ctrlSSavesCtrl")}</p>
               </div>
             )}
             {!editorReady && !editorFailed && (
@@ -596,8 +596,7 @@ export default function PluginStudio(_: ToolProps) {
         <div className="ps-share row">
           <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
           <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
-        <p className="ps-share-note muted">
-          Community doesn't take plugins. To share one, post its .sma on GameBanana or AlliedModders yourself ({SHOW_IN()} {tx("underMoreToShareA")}{" "}
+        <p className="ps-share-note muted">{tx("communityDoesntTakePlugins")}{SHOW_IN()} {tx("underMoreToShareA")}{" "}
           <button type="button" className="link inline" onClick={() => go("tools", "studio")}>
             {tx("gameModeStudio")}
           </button>
@@ -630,7 +629,7 @@ function moreActions(p: { open: Open | null; busy: boolean; saveCopy: () => void
   const mine = o.folder === "mine";
   return [
     { label: tx("saveACopyInMy2"), onClick: p.saveCopy, note: tx("yourOwnVersionToChange") },
-    { label: SHOW_IN(), onClick: p.reveal, note: "The .sma file, to post it yourself" },
+    { label: SHOW_IN(), onClick: p.reveal, note: tx("smaFilePostYourself") },
     { label: tx("rename"), onClick: p.rename, hidden: !mine },
     { label: tx("restoreAPreviousVersion"), onClick: p.history, note: tx("earlierSavesOfThisFile"), hidden: o.folder === "include" && !o.reset },
     { label: tx("resetToLonerStrikeS"), onClick: p.reset, danger: true, hidden: !o.reset?.differs, note: o.folder === "game" ? tx("theSourceAndThePlugin") : tx("theCopyInYourGame2") },
@@ -701,7 +700,7 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
   const [template, setTemplate] = useState("mode");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const t = TEMPLATES.find((x) => x.id === template);
+  const t = TEMPLATES().find((x) => x.id === template);
   return (
     <form
       className="ps-new"
@@ -738,7 +737,7 @@ function NewPlugin({ onCreate, onCancel }: { onCreate: (stem: string, template: 
       <label className="field">
         <span>{tx("startFrom")}</span>
         <select value={template} onChange={(e) => setTemplate(e.target.value)}>
-          {TEMPLATES.map((x) => (
+          {TEMPLATES().map((x) => (
             <option key={x.id} value={x.id}>
               {x.label}
             </option>

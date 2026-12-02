@@ -39,7 +39,7 @@ export default function Doctor({ maps }: ToolProps) {
         maps={maps}
         onPick={setMap}
         title={tx("pickAMapToCheck")}
-        note={<>{tx("findsWhatAMapIs")} <Info text="The doctor looks for the texture files, models, sounds and sky a map needs, the list of files players download with it, the bots' nav and the overview, and fixes what it safely can. The badges here are a quick look; the full check runs when you open a map." /></>}
+        note={<>{tx("findsWhatAMapIs")} <Info text={tx("doctorLooksTextureFiles")} /></>}
         action="Check"
         problem={() => null}
         badges={(m, f) => {
@@ -61,11 +61,11 @@ type Check = { id: string; group: Group; tone: Tone; title: string; detail?: Rea
 const GROUPS = (): [Group, string][] => ([
   ["files", tx("mapAndFiles")],
   ["textures", tx("texturesAndWads")],
-  ["res", "Download list (.res)"],
+  ["res", tx("downloadListRes")],
   ["nav", tx("botsNavPlacesKnowledge")],
   ["overview", tx("overviewRadar")],
 ]);
-const WORD = (): Record<Tone, string> => ({ ok: "Passed", warn: tx("worthALook"), bad: "Problem" });
+const WORD = (): Record<Tone, string> => ({ ok: tx("passed"), warn: tx("worthALook"), bad: tx("problem") });
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function FileList({ rows }: { rows: FileRow[] }) {
@@ -323,7 +323,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
         status={busy ? undefined : <span className={`tl-ab-state doc-ab ${count.bad ? "bad" : count.warn ? "warn" : "ok"}`}>{count.bad || count.warn ? tx("toLookAt", { todo }) : "✓ All good"}</span>}
         where={fixNames.length > 1 ? tx("safeFixes", { count: fixNames.length, join: fixNames.map((n) => n[0].toLowerCase() + n.slice(1)).join(", ") }) : undefined}
         info="Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
-        save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: "Fixing…", onClick: fixAll, disabled: off } : null}
+        save={safe ? { label: fixNames.length > 1 ? tx("fixAllSafe") : fixNames[0], busyLabel: tx("fixing"), onClick: fixAll, disabled: off } : null}
       />
     </div>
   );
@@ -354,7 +354,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   // ---- map and files
   add(r.bsp.ok
     ? { id: "bsp", group: "files", tone: "ok", title: tx("theMapFileReadsFine"), detail: r.size ? tx("mb", { toFixed: (r.size / 1048576).toFixed(1) }) : undefined }
-    : { id: "bsp", group: "files", tone: "bad", title: tx("theMapFileIsDamaged"), detail: `${String(r.bsp.error ?? "").replace(/\.+$/, "")}. The game may not load it; getting it again usually fixes this.` });
+    : { id: "bsp", group: "files", tone: "bad", title: tx("theMapFileIsDamaged"), detail: tx("gameMayNotLoad", { replace: String(r.bsp.error ?? "").replace(/\.+$/, "") }) });
   const kinds: [FileRow["kind"], string][] = [["sky", "Sky"], ["model", "Models"], ["sprite", "Sprites"], ["sound", "Sounds"]];
   for (const [k, label] of kinds) {
     const rows = r.files.filter((f) => f.kind === k);
@@ -371,7 +371,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   }
   if (!r.files.length) add({ id: "files-none", group: "files", tone: "ok", title: tx("noExtraFilesNeeded"), detail: tx("theMapUsesNoCustom") });
   if (elsewhere.length)
-    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("inAnotherGameSFolder", { plural: plural(elsewhere.length, tx("fileIs"), tx("filesAre")) }), detail: `In ${[...new Set(elsewhere.map((f) => f.folder))].join(", ")}, where ${r.game} doesn't look. Copying puts them in ${r.game}; nothing is replaced.` });
+    add({ id: "elsewhere", group: "files", tone: "warn", title: tx("inAnotherGameSFolder", { plural: plural(elsewhere.length, tx("fileIs"), tx("filesAre")) }), detail: tx("doesntLookCopyingPuts", { value: [...new Set(elsewhere.map((f) => f.folder))].join(", "), game: r.game }) });
   if (missing.length)
     add({ id: "missing", group: "files", tone: "bad", title: tx("onThisComputer", { plural: plural(missing.length, tx("fileIsnT"), tx("filesArenT")) }), detail: tx("theyUsuallyComeWithThe"), more: <FileList rows={missing} /> });
 
@@ -392,20 +392,20 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   }
 
   // ---- .res
-  if (r.res.stockMap) add({ id: "res", group: "res", tone: "ok", title: tx("oneOfTheGameS"), detail: "Every player has it and its files; it needs no list." });
+  if (r.res.stockMap) add({ id: "res", group: "res", tone: "ok", title: tx("oneOfTheGameS"), detail: tx("playerFilesNeedsNo") });
   else if (r.res.wanted === 0 && !r.res.exists) add({ id: "res", group: "res", tone: "ok", title: tx("noListNeeded"), detail: tx("theMapOnlyUsesFiles") });
   else if (r.res.missing.length)
     add({
       id: "res-missing",
       group: "res",
       tone: "warn",
-      title: r.res.exists ? `${r.name}.res is missing ${plural(r.res.missing.length, "file")}` : `There's no ${r.name}.res`,
+      title: r.res.exists ? tx("resMissing", { name: r.name, missingCount: plural(r.res.missing.length, "file") }) : tx("theresNoRes", { name: r.name }),
       detail: tx("playersJoiningYourServerAnd", { v1: r.res.exists ? tx("wonTGetThose") : tx("onlyGetTheMapItself") }),
       more: <ul className="doc-files">{r.res.missing.map((p) => <li key={p}><code>{p}</code></li>)}</ul>,
     });
-  else add({ id: "res", group: "res", tone: "ok", title: `${r.name}.res lists ${plural(r.res.listed, "file")}`, detail: r.res.wanted ? tx("everythingPlayersMayNotHave") : undefined });
+  else add({ id: "res", group: "res", tone: "ok", title: tx("resLists", { name: r.name, listed: plural(r.res.listed, "file") }), detail: r.res.wanted ? tx("everythingPlayersMayNotHave") : undefined });
   if (!r.res.stockMap && r.res.exists && r.res.broken.length)
-    add({ id: "res-broken", group: "res", tone: "warn", title: `${r.name}.res names ${plural(r.res.broken.length, "file")} not on this computer`, detail: tx("updatingTheListLeavesThem"), more: <ul className="doc-files">{r.res.broken.map((p) => <li key={p}><code>{p}</code></li>)}</ul> });
+    add({ id: "res-broken", group: "res", tone: "warn", title: tx("resNamesNotComputer", { name: r.name, brokenCount: plural(r.res.broken.length, "file") }), detail: tx("updatingTheListLeavesThem"), more: <ul className="doc-files">{r.res.broken.map((p) => <li key={p}><code>{p}</code></li>)}</ul> });
 
   // ---- nav
   if (!r.nav.exists) add({ id: "nav-none", group: "nav", tone: "warn", title: tx("noBotNav"), detail: tx("botsCanTFindTheir") });

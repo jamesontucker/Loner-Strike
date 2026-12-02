@@ -173,7 +173,7 @@ export function ActionBar({ dirty, errors = 0, working, where, info, status, sav
             <BarButton
               primary
               a={{
-                label: save.label ?? "Save",
+                label: save.label ?? tx("save"),
                 busyLabel: saving,
                 title: save.title,
                 disabled: save.disabled ?? (!dirty || errors > 0),

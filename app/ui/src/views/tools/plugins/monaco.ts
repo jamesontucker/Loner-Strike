@@ -249,7 +249,7 @@ function palette(model: monaco.editor.ITextModel, range: monaco.Range, slash: bo
     sortText: `1${String(i).padStart(3, "0")}`,
   }));
   const empty = model.getValue().trim().length < 3;
-  for (const t of TEMPLATES) {
+  for (const t of TEMPLATES()) {
     if (!empty) break;
     const name = model.uri.path.split("/").pop()?.replace(/\.[^.]+$/, "") || "my_plugin";
     out.push({ label: { label: tx("template", { pre, label: t.label }), description: "whole plugin" }, kind: K.File, detail: t.blurb, insertText: t.text(name), filterText: `${pre}template ${t.label}`, range, sortText: `0${t.id}` });

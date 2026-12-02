@@ -113,15 +113,15 @@ export function sizeText(n: number): string {
 
 /** What the change made just after this version did, in a few words. */
 function changeText(v: SafetyVersion, afterSize: number | null): string {
-  if (v.created) return "made the file";
-  if (v.deleted) return "deleted the file";
-  if (!v.existed) return "the file wasn't there";
-  if (v.same) return "no visible change";
+  if (v.created) return tx("madeFile");
+  if (v.deleted) return tx("deletedFile");
+  if (!v.existed) return tx("fileWasnt");
+  if (v.same) return tx("noVisibleChange");
   if (v.added !== undefined && v.removed !== undefined) {
     const parts = [];
     if (v.added) parts.push(`+${v.added} line${v.added === 1 ? "" : "s"}`);
     if (v.removed) parts.push(`−${v.removed} line${v.removed === 1 ? "" : "s"}`);
-    return parts.length ? parts.join(", ") : "lines moved";
+    return parts.length ? parts.join(", ") : tx("linesMoved");
   }
   if (afterSize !== null && afterSize !== v.size) {
     const d = afterSize - v.size;
@@ -254,7 +254,7 @@ function useSafetyActions(refresh: () => void) {
   };
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
     const what = v.existed ? tx("putBackTheWayIt2", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeItWasnTThere2", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
-    if (!(await ask(`${what} ${KEPT_NOTE}`, { ok: v.existed ? "Restore" : tx("removeIt") }))) return;
+    if (!(await ask(`${what} ${KEPT_NOTE}`, { ok: v.existed ? tx("restore") : tx("removeIt") }))) return;
     await run("Restoring…", async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };
   const defaults = async (files: SafetyFile[]) => {

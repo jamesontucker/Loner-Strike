@@ -21,7 +21,7 @@ export default function AssetBrowser(_: ToolProps) {
   const arg = useToolArg();
   const [tab, setTab] = useState<Tab>(arg === "models" || arg === "get" ? arg : "textures");
   useReportAddress("assets", tab === "textures" ? null : `assets:${tab}`);
-  useToolCrumbs("assets", [{ label: tab === "textures" ? "Textures" : tab === "models" ? "Models" : tx("getMore") }]);
+  useToolCrumbs("assets", [{ label: tab === "textures" ? tx("textures") : tab === "models" ? tx("models") : tx("getMore") }]);
   return (
     <div className="assets">
       <div className="row between assets-head">

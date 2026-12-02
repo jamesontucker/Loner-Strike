@@ -15,7 +15,7 @@ function MineState({ m }: { m: Mine }) {
   if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">{tx("listedInCommunityItShows")}</span>;
   if (m.state === "pending") return <span className="cm-warn">{tx("waitingForAModeratorTo")}</span>;
   if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ v1: m.error || tx("theLonerStrikeListTurned") }} /></span>;
-  return <span className="cm-warn">Waiting to be sent (the Loner-Strike list didn't answer; it's tried again each time you open this)</span>;
+  return <span className="cm-warn">{tx("waitingSentLonerStrike")}</span>;
 }
 
 type UnlistAnswer = { state?: "needs-proof" | "unlisted" | "listed" | null; code?: string | null; how?: string | null; note?: string | null; error?: string };
@@ -92,7 +92,7 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
             {list.map((m) => (
               <li key={`${m.item.model}:${m.item.gb}`}>
                 <div>
-                  <strong>{m.item.name}</strong> <span className="muted small-note">{KIND_LABEL[m.item.kind]} · {ago(m.when)}</span>
+                  <strong>{m.item.name}</strong> <span className="muted small-note">{KIND_LABEL()[m.item.kind]} · {ago(m.when)}</span>
                   <div className="small-note">
                     <MineState m={m} />
                   </div>

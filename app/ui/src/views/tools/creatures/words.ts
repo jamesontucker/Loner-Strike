@@ -2,19 +2,19 @@ import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 // Plain words for Creature Studio's controls (docs/CREATURES.md says what each does in the game).
 
-export const CATEGORY_WORDS: Record<string, string> = {
-  infected: "Infected",
-  alien: "Alien",
-  wildlife: "Wildlife",
-  mechanical: "Machine",
-  boss: "Boss",
-  special: "Special",
-};
+export const CATEGORY_WORDS = (): Record<string, string> => ({
+  infected: tx("infected"),
+  alien: tx("alien"),
+  wildlife: tx("wildlife"),
+  mechanical: tx("machine"),
+  boss: tx("boss"),
+  special: tx("special"),
+});
 
 export const BEHAVIOUR_WORDS = (): Record<string, { label: string; help: string }> => ({
   idle: { label: tx("standStill"), help: tx("staysWhereItWasPut") },
   wander: { label: tx("wander"), help: tx("walksAroundItsHomeSpot") },
-  patrol: { label: tx("patrol"), help: "Walks a route of path_corner points placed in the map; without one it wanders its home range." },
+  patrol: { label: tx("patrol"), help: tx("walksRoutePathCorner") },
   guard: { label: tx("guard"), help: tx("holdsItsSpotAndOnly") },
   chase: { label: tx("huntHorde"), help: tx("alwaysKnowsWhereTheNearest") },
   flee: { label: tx("keepAway"), help: tx("runsFromPeopleComesBack") },
@@ -27,9 +27,9 @@ export const TARGET_WORDS = (): Record<string, { label: string; help: string }> 
   random: { label: tx("random"), help: tx("picksSomeoneItCanSee") },
 });
 
-export const HATES_WORDS: Record<string, string> = { all: "Everyone", t: "Terrorists", ct: "Counter-Terrorists" };
-export const BLOOD_WORDS: Record<string, string> = { red: "Red", yellow: "Yellow", none: "None" };
-export const ATTACK_WORDS: Record<string, string> = { none: "None", melee: "Melee", ranged: "Ranged" };
+export const HATES_WORDS = (): Record<string, string> => ({ all: tx("everyone"), t: tx("terrorists"), ct: "Counter-Terrorists" });
+export const BLOOD_WORDS = (): Record<string, string> => ({ red: tx("red"), yellow: tx("yellow"), none: tx("none") });
+export const ATTACK_WORDS = (): Record<string, string> => ({ none: tx("none"), melee: tx("melee"), ranged: tx("ranged") });
 
 export const SOUND_WORDS = () => ([
   { label: tx("idle"), help: tx("nowAndThenWhileIt") },
@@ -41,7 +41,7 @@ export const SOUND_WORDS = () => ([
   { label: tx("dies"), help: tx("whenItDies") },
 ]);
 
-export const ANIM_WORDS = ["Idle", "Walk", "Run", "Attack", "Flinch", "Die"];
+export const ANIM_WORDS = () => ([tx("idle"), tx("walk"), tx("run"), tx("attack"), tx("flinch"), tx("die")]);
 
 export function aggressionWords(a: number): string {
   if (a <= 0) return tx("neverStartsAFightFights");

@@ -159,5 +159,21 @@
   "whatClicksDo": "What clicks do",
   "whatTheBotsWorkOut": "What the bots work out from the nav: sightlines, cover, angles to watch, wallbangs. It's made for one exact nav, so after areas are added, moved or deleted it has to be built again. Changing links, moves or places alone keeps it.",
   "yourComputerSGraphicsStopped": "Your computer's graphics stopped drawing the map.",
-  "yourSystemCanTShow": "Your system can't show 3D"
+  "yourSystemCanTShow": "Your system can't show 3D",
+  "ladders": "Ladders",
+  "select": "Select",
+  "link": "Link",
+  "hints": "Hints",
+  "leave": "Leave",
+  "dragBoxFloorPlayers": "Drag a box on the floor where players can walk. It's laid at the height you start on and each corner is dropped to the floor. Corners snap to an 8-unit grid and to the edges of areas next to it (the edge turns blue); hold Alt for no snapping. Top-down (T) or Split (S) makes narrow spots easiest. Then link it to its neighbors.",
+  "botsWalkAreaOnes": "Bots walk from an area to the ones it links to. Both ways is normal; one way is a drop they can't climb back up.",
+  "hiddenServerComputerLoads": "A hidden server on this computer loads the map with one bot; it takes {{about}} for this map's {{areasCount}} areas (longer the first time: it downloads Valve's server, about 1 GB).",
+  "crouch": "Crouch",
+  "botsCrouchVentsLow": "Bots crouch here (vents, low gaps).",
+  "jump": "Jump",
+  "botsJumpOntoBox": "Bots jump here (onto a box, over a gap).",
+  "precise": "Precise",
+  "botsWalkCarefullyDont": "Bots walk carefully and don't cut corners (narrow beams, ledges).",
+  "noJump": "No jump",
+  "botsNeverJump": "Bots never jump here."
 }

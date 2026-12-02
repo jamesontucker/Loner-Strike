@@ -132,7 +132,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
               </div>
             )}
           </dl>
-          <p className="small-note muted">The yellow line is where it's heading; a yellow post is a noise it heard.</p>
+          <p className="small-note muted">{tx("yellowLineHeadingYellow")}</p>
         </>
       ) : (
         <p className="small-note muted"><Trans t={tx} k="noTraceForThisMoment" vars={{ v1: trace.matches ? "" : tx("theTraceDoesnTMatch") }} /></p>

@@ -77,5 +77,12 @@
   "zoomIn": "Zoom in",
   "zoomIn2": "Zoom in (+)",
   "zoomOut": "Zoom out",
-  "zoomOut2": "Zoom out (−)"
+  "zoomOut2": "Zoom out (−)",
+  "spawns": "Spawns",
+  "hostages": "Hostages",
+  "game": "Game",
+  "clean": "Clean",
+  "simple": "Simple",
+  "n256ColorsBmpGames": "256 colors (.bmp) is what the game's own overviews use and is a small download for players. Full color (.tga) looks better; the game reads both.",
+  "addsResPlayersJoining": "Adds it to {{map}}.res, so players joining your server download it (if they have no overview for this map yet)."
 }

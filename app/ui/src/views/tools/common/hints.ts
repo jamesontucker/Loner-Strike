@@ -26,17 +26,17 @@ export type KindInfo = {
   faces: boolean;
 };
 
-export const KINDS: KindInfo[] = [
-  { kind: "camp", label: "Camp spot", color: "#6fc2b0", help: "A spot to hold in cover. Bots pick it more often than the nav's own spots and look the way you set once there.", r: 32, sized: false, faces: true },
-  { kind: "sniper", label: "Sniper spot", color: "#e2574c", help: "Where bots with a scoped rifle like to snipe from, looking the way you set.", r: 32, sized: false, faces: true },
-  { kind: "hold", label: "Hold point", color: "#7fd1ff", help: "Where defending bots stand in modes that hold a place (Last Stand gates, Base Builder doors, Zombie holdouts).", r: 160, sized: true, faces: true },
-  { kind: "use", label: "Button", color: "#e8a23c", help: "A button bots press when they pass by (the nearest one to the mark, or the one you name).", r: 120, sized: true, faces: false },
-  { kind: "jump", label: "Jump", color: "#d9c75a", help: "Bots jump here when moving the way you set. Only where the nav doesn't already mark a jump.", r: 32, sized: true, faces: true },
-  { kind: "duck", label: "Duck", color: "#c99bff", help: "Bots crouch through here. Only where the nav doesn't already mark a crouch.", r: 40, sized: true, faces: false },
-  { kind: "avoid", label: "Avoid zone", color: "#ff5fd2", help: "Bots take another way round if there is one (a path cost, never a wall).", r: 160, sized: true, faces: false },
-  { kind: "route", label: "Preferred route", color: "#fff6b0", help: "A way bots like: paths along it cost a bit less. Click its points, then Finish.", r: 96, sized: true, faces: false },
-];
-export const kindInfo = (k: HintKind) => KINDS.find((x) => x.kind === k) ?? KINDS[0];
+export const KINDS = (): KindInfo[] => ([
+  { kind: "camp", label: tx("campSpot"), color: "#6fc2b0", help: tx("spotHoldCoverBots"), r: 32, sized: false, faces: true },
+  { kind: "sniper", label: tx("sniperSpot"), color: "#e2574c", help: tx("botsScopedRifleLike"), r: 32, sized: false, faces: true },
+  { kind: "hold", label: tx("holdPoint"), color: "#7fd1ff", help: tx("defendingBotsStandModes"), r: 160, sized: true, faces: true },
+  { kind: "use", label: tx("button"), color: "#e8a23c", help: tx("buttonBotsPressPass"), r: 120, sized: true, faces: false },
+  { kind: "jump", label: tx("jump"), color: "#d9c75a", help: tx("botsJumpMovingWay"), r: 32, sized: true, faces: true },
+  { kind: "duck", label: tx("duck"), color: "#c99bff", help: tx("botsCrouchThroughNav"), r: 40, sized: true, faces: false },
+  { kind: "avoid", label: tx("avoidZone"), color: "#ff5fd2", help: tx("botsTakeAnotherWay"), r: 160, sized: true, faces: false },
+  { kind: "route", label: tx("preferredRoute"), color: "#fff6b0", help: tx("wayBotsLikePaths"), r: 96, sized: true, faces: false },
+]);
+export const kindInfo = (k: HintKind) => KINDS().find((x) => x.kind === k) ?? KINDS()[0];
 
 /** What a waypoint import found (shown before anything is kept). */
 export type Imported = { format: string; version: number; nodes: number; author: string; map: string; hints: Hint[]; counts: [string, number][]; skipped: string[] };
@@ -210,7 +210,7 @@ export const useHints = create<HintsState>((set, get) => ({
     if (!s.map || s.busy) return "";
     const map = s.map;
     const hints = s.hints;
-    set({ busy: "Saving…" });
+    set({ busy: tx("saving") });
     try {
       const r = await saveHints(map, hints);
       if (get().map === map) set({ file: r.file, savedJson: JSON.stringify(hints), busy: null });

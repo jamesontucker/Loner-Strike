@@ -51,7 +51,7 @@ const LEGEND = (): Record<Layer, string> => ({
 });
 
 type Pin = { kind: "fall" | "stuck" | "hurt" | "fight"; at: [number, number]; text: string; size: number };
-const PIN_LABEL = (): Record<Pin["kind"], string> => ({ fall: "Falls", stuck: "Stuck", hurt: tx("mapKills"), fight: "Fights" });
+const PIN_LABEL = (): Record<Pin["kind"], string> => ({ fall: tx("falls"), stuck: tx("stuck"), hurt: tx("mapKills"), fight: tx("fights") });
 const PIN_GLYPH: Record<Pin["kind"], string> = { fall: "▼", stuck: "■", hurt: "✕", fight: "●" };
 
 const placeOr = (s: { place: string; at: number[] }) => s.place || `${Math.round(s.at[0])} ${Math.round(s.at[1])}`;

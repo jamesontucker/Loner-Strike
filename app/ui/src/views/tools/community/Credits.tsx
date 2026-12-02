@@ -15,7 +15,7 @@ const SOURCE: Record<string, string> = {
   manual: "Credited by you",
   unknown: "Where's this from?",
 };
-const VERDICT: Record<string, [string, string]> = { ok: ["ok", "Can be shared"], ask: ["warn", "Ask first"], no: ["bad", "Not allowed"] };
+const VERDICT = (): Record<string, [string, string]> => ({ ok: ["ok", tx("shared")], ask: ["warn", "Ask first"], no: ["bad", "Not allowed"] });
 
 function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const toast = useToast();
@@ -25,7 +25,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const [page, setPage] = useState("");
   const { working, run } = useBusy();
   const granted = !!a.permission?.granted;
-  const v = granted ? (["ok", tx("permissionRecorded")] as [string, string]) : VERDICT[a.verdict] ?? ["ok", ""];
+  const v = granted ? (["ok", tx("permissionRecorded")] as [string, string]) : VERDICT()[a.verdict] ?? ["ok", ""];
   const save = () =>
     run("Saving…", async () => {
       const r =

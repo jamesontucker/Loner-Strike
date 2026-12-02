@@ -39,7 +39,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
   const [guides, setGuides] = useState<{ x: number[]; y: number[] }>({ x: [], y: [] });
   const [tick, setTick] = useState(0);
   const drag = useRef<Drag | null>(null);
-  const { w: W, h: H } = SHAPES[doc.shape];
+  const { w: W, h: H } = SHAPES()[doc.shape];
 
   useEffect(() => {
     const g = canvas.current?.getContext("2d");
@@ -180,7 +180,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
           <>
             <line x1={top[0]} y1={top[1]} x2={knob[0]} y2={knob[1]} strokeWidth={1.5 * k} />
             <circle data-handle="rotate" className="sc-knob" cx={knob[0]} cy={knob[1]} r={6.5 * k} strokeWidth={1.5 * k}>
-              <title>Drag to turn (snaps to 15°; Alt: free)</title>
+              <title>{tx("dragTurnSnaps15")}</title>
             </circle>
             {corners.map((p, i) => (
               <rect key={i} data-handle="scale" className="sc-handle" x={p[0] - hs / 2} y={p[1] - hs / 2} width={hs} height={hs} strokeWidth={1.5 * k}>

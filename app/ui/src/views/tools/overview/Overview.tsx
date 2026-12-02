@@ -62,14 +62,14 @@ const MARKS = (): [MarkKind, string][] => ([
   ["rescue", tx("hostageRescue")],
   ["vip", tx("vipEscape")],
   ["buy", tx("buyZones")],
-  ["spawns", "Spawns"],
-  ["hostages", "Hostages"],
+  ["spawns", tx("spawns")],
+  ["hostages", tx("hostages")],
 ]);
 
 const STYLES = (): [Style, string, string][] => ([
-  ["game", "Game", tx("likeTheGameTheMap")],
-  ["clean", "Clean", tx("cleanColorsByHeightWith")],
-  ["simple", "Simple", tx("simpleColorsByHeightOnly")],
+  ["game", tx("game"), tx("likeTheGameTheMap")],
+  ["clean", tx("clean"), tx("cleanColorsByHeightWith")],
+  ["simple", tx("simple"), tx("simpleColorsByHeightOnly")],
 ]);
 
 type Show = "ours" | "split" | "installed";
@@ -310,12 +310,12 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
           <section className="tools-panel">
             <h3 className="ov-step"><Trans t={tx} k="n3Install" components={{ span: <span /> }} /></h3>
             <div className="tools-field">
-              <span>{tx("file")} <Info text="256 colors (.bmp) is what the game's own overviews use and is a small download for players. Full color (.tga) looks better; the game reads both." /></span>
+              <span>{tx("file")} <Info text={tx("n256ColorsBmpGames")} /></span>
               <Segmented label={tx("file")} values="bmp tga" labels=".bmp|.tga" current={format} onPick={(v) => setFormat(v as Format)} />
             </div>
             {!i.stock && (
               <div className="tools-field">
-                <span>{tx("sendToPlayers")} <Info text={`Adds it to ${map}.res, so players joining your server download it (if they have no overview for this map yet).`} /></span>
+                <span>{tx("sendToPlayers")} <Info text={tx("addsResPlayersJoining", { map })} /></span>
                 <Switch on={res} onChange={setRes} label={tx("sendItToPlayers")} />
               </div>
             )}
@@ -341,7 +341,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
         status={busy ? undefined : done ? <span className="tl-ab-state saved">{tx("installed2")}</span> : <span className="tl-ab-state">{i.current ? tx("notInstalledTheGameStill") : tx("notInstalledYet")}</span>}
         where={`${i.game}/overviews/${map}.txt and .${format}`}
         info={tx("theGameReadsTheOverview")}
-        save={{ label: i.current ? tx("installReplacingTheOldOne") : tx("installOverview"), busyLabel: "Installing…", onClick: install, disabled: busy !== null || !!ours.error }}
+        save={{ label: i.current ? tx("installReplacingTheOldOne") : tx("installOverview"), busyLabel: tx("installing"), onClick: install, disabled: busy !== null || !!ours.error }}
         more={i.backups ? [{ label: tx("putTheOldOneBack"), busyLabel: tx("puttingItBack"), onClick: restore }] : []}
       />
     </div>

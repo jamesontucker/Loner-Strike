@@ -89,5 +89,9 @@
   "working": "Working…",
   "youHaveUnsavedNameChange": "You have {{count}} unsaved name change{{v2}}. Leave without saving?",
   "zoomIn": "Zoom in",
-  "zoomOut": "Zoom out"
+  "zoomOut": "Zoom out",
+  "leave": "Leave",
+  "navMadeAnotherVersion": "This nav was made for another version of the map. Names still work; the map doctor can teach bots the map again.",
+  "clickPlacePickAreas": "Click a place to pick its areas (Shift adds) and make it the brush. Names with 🔊 have a radio voice line; any other name works in bot chat and voice commands (capitals and _ become spaces: UpperTunnel is 'upper tunnel'). Saving adds new names to the game's place list (BotChatter.db), which it needs to keep them.",
+  "suggestionsFillNamesMap": "Suggestions only fill in names on the map; nothing is saved until you save, and Undo takes them back."
 }

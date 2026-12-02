@@ -250,12 +250,12 @@ export const setServerContent = (id: string, picks: { maps: string[]; modes: str
     modesNote?: string | null;
   }>(`${base}/server/${encodeURIComponent(id)}`, picks);
 
-export const KIND_LABEL: Record<Kind, string> = { map: "Map", mode: "Game mode", prefab: "Prefab", spray: "Spray", texture: "Textures", creature: "Creature", other: "Other" };
+export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map2"), mode: tx("gameMode2"), prefab: tx("prefab"), spray: tx("spray"), texture: tx("textures"), creature: tx("creature"), other: tx("other") });
 /** CP-kind: an installed shared creature as your own type (credited); `to` "" picks a free name. */
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 
 export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> => ({
-  featured: { label: "Featured", help: tx("pickedByTheLonerStrike") },
+  featured: { label: tx("featured"), help: tx("pickedByTheLonerStrike") },
   bots: { label: tx("worksWithBots"), help: tx("shipsWithABotNav") },
   nav: { label: tx("botNav"), help: tx("shipsWithABotNav2") },
   checked: { label: tx("checkedWithBots"), help: tx("aLonerStrikeMapSimulation") },

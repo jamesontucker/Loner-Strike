@@ -1,3 +1,5 @@
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 // What the builder offers: presets, what keys can do and the game's key names.
 // The server (tools/playercfg.rs) checks every value and action again.
 
@@ -12,83 +14,83 @@ export const COLOURS: [string, string][] = [
 export type Preset = { id: string; label: string; note: string; values: Record<string, string> };
 
 /** Presets set the crosshair, rates and a few habits; they leave binds, sensitivity and sound alone. */
-export const PRESETS: Preset[] = [
+export const PRESETS = (): Preset[] => ([
   {
     id: "default",
-    label: "The game's own",
-    note: "How the game comes: a green crosshair that opens up as you move and shoot.",
+    label: tx("gamesOwn"),
+    note: tx("gameComesGreenCrosshair"),
     values: { crosshair: "1", cl_crosshair_color: "50 250 50", cl_crosshair_size: "auto", cl_crosshair_translucent: "1", cl_dynamiccrosshair: "1", rate: "25000", cl_updaterate: "60", cl_cmdrate: "60", ex_interp: "0.1", fps_max: "100", hud_fastswitch: "0", m_rawinput: "1", zoom_sensitivity_ratio: "1.2", m_filter: "0" },
   },
   {
     id: "pro",
-    label: "Pro",
-    note: "What competitive players used: a small solid crosshair that stays still, fast rates, fast weapon switch.",
+    label: tx("pro"),
+    note: tx("competitivePlayersUsedSmall"),
     values: { crosshair: "1", cl_crosshair_color: "50 250 250", cl_crosshair_size: "small", cl_crosshair_translucent: "0", cl_dynamiccrosshair: "0", rate: "100000", cl_updaterate: "101", cl_cmdrate: "101", ex_interp: "0.01", fps_max: "101", hud_fastswitch: "1", m_rawinput: "1", zoom_sensitivity_ratio: "1", m_filter: "0" },
   },
   {
     id: "classic",
-    label: "Classic 2004",
-    note: "Like a pub in 2004: a medium see-through crosshair and the rates of the time.",
+    label: tx("classic2004"),
+    note: tx("likePub2004Medium"),
     values: { crosshair: "1", cl_crosshair_color: "50 250 50", cl_crosshair_size: "medium", cl_crosshair_translucent: "1", cl_dynamiccrosshair: "1", rate: "25000", cl_updaterate: "30", cl_cmdrate: "30", ex_interp: "0.1", fps_max: "100", hud_fastswitch: "0", zoom_sensitivity_ratio: "1.2" },
   },
-];
+]);
 
 export type NetPreset = { id: string; label: string; values: Record<string, string> };
-export const NET: NetPreset[] = [
-  { id: "fast", label: "Fast connection", values: { rate: "100000", cl_updaterate: "101", cl_cmdrate: "101", ex_interp: "0.01" } },
-  { id: "normal", label: "Normal", values: { rate: "25000", cl_updaterate: "60", cl_cmdrate: "60", ex_interp: "0.1" } },
-  { id: "slow", label: "Slow or far away", values: { rate: "10000", cl_updaterate: "30", cl_cmdrate: "30", ex_interp: "0.1" } },
-];
+export const NET = (): NetPreset[] => ([
+  { id: "fast", label: tx("fastConnection"), values: { rate: "100000", cl_updaterate: "101", cl_cmdrate: "101", ex_interp: "0.01" } },
+  { id: "normal", label: tx("normal"), values: { rate: "25000", cl_updaterate: "60", cl_cmdrate: "60", ex_interp: "0.1" } },
+  { id: "slow", label: tx("slowFarAway"), values: { rate: "10000", cl_updaterate: "30", cl_cmdrate: "30", ex_interp: "0.1" } },
+]);
 
 export type Action = { id: string; label: string; note: string };
 export type ActionGroup = { title: string; actions: Action[] };
 
-export const ACTIONS: ActionGroup[] = [
+export const ACTIONS = (): ActionGroup[] => ([
   {
-    title: "Moving",
+    title: tx("moving"),
     actions: [
-      { id: "jumpduck", label: "Jump and duck at once", note: "Gets you onto higher boxes in one press." },
-      { id: "jump", label: "Jump", note: "A second jump key, often the mouse wheel." },
-      { id: "duck", label: "Duck", note: "A second duck key." },
+      { id: "jumpduck", label: tx("jumpDuckOnce"), note: tx("getsOntoHigherBoxes") },
+      { id: "jump", label: tx("jump"), note: tx("secondJumpKeyOften") },
+      { id: "duck", label: tx("duck"), note: tx("secondDuckKey") },
     ],
   },
   {
-    title: "Weapons",
+    title: tx("weapons"),
     actions: [
-      { id: "lastinv", label: "Last weapon", note: "Swaps to the weapon you had before (quick switch)." },
-      { id: "qswitch", label: "AWP quick switch", note: "Knife and straight back, to skip the slow AWP bolt. Works best with Fast weapon switch on." },
-      { id: "drop", label: "Drop weapon", note: "" },
-      { id: "use", label: "Use", note: "Doors, hostages, defusing." },
+      { id: "lastinv", label: tx("lastWeapon"), note: tx("swapsWeaponBeforeQuick") },
+      { id: "qswitch", label: tx("awpQuickSwitch"), note: tx("knifeStraightBackSkip") },
+      { id: "drop", label: tx("dropWeapon"), note: "" },
+      { id: "use", label: tx("use"), note: tx("doorsHostagesDefusing") },
     ],
   },
   {
-    title: "Talking",
+    title: tx("talking"),
     actions: [
-      { id: "voice", label: "Push to talk", note: "Hold to talk on the microphone." },
-      { id: "chat", label: "Chat to everyone", note: "" },
-      { id: "teamchat", label: "Chat to your team", note: "" },
+      { id: "voice", label: tx("pushTalk"), note: tx("holdTalkMicrophone") },
+      { id: "chat", label: tx("chatEveryone"), note: "" },
+      { id: "teamchat", label: tx("chatTeam"), note: "" },
     ],
   },
   {
-    title: "Buying",
+    title: tx("buying"),
     actions: [
-      { id: "buymenu", label: "Buy menu", note: "" },
-      { id: "buy_rifle", label: "Buy the team's rifle", note: "AK-47 as a Terrorist, M4A1 as a Counter-Terrorist." },
-      { id: "buy_awp", label: "Buy an AWP", note: "" },
-      { id: "buy_deagle", label: "Buy a Desert Eagle", note: "" },
-      { id: "buy_armor", label: "Buy armor and helmet", note: "" },
-      { id: "buy_defuser", label: "Buy a defuse kit", note: "Counter-Terrorists only." },
-      { id: "buy_nades", label: "Buy grenades", note: "One HE, two flashbangs and a smoke." },
-      { id: "buy_ammo", label: "Buy full ammo", note: "For both guns." },
+      { id: "buymenu", label: tx("buyMenu"), note: "" },
+      { id: "buy_rifle", label: tx("buyTeamsRifle"), note: tx("ak47TerroristM4a1") },
+      { id: "buy_awp", label: tx("buyAwp"), note: "" },
+      { id: "buy_deagle", label: tx("buyDesertEagle"), note: "" },
+      { id: "buy_armor", label: tx("buyArmorHelmet"), note: "" },
+      { id: "buy_defuser", label: tx("buyDefuseKit"), note: tx("counterTerrorists") },
+      { id: "buy_nades", label: tx("buyGrenades"), note: tx("oneHeTwoFlashbangs") },
+      { id: "buy_ammo", label: tx("buyFullAmmo"), note: tx("bothGuns") },
     ],
   },
   {
-    title: "Other",
-    actions: [{ id: "netgraph", label: "Show the net graph", note: "Press to show your ping and frame rate, press again to hide it." }],
+    title: tx("other"),
+    actions: [{ id: "netgraph", label: tx("showNetGraph"), note: tx("pressShowPingFrame") }],
   },
-];
+]);
 
-export const ALL_ACTIONS = ACTIONS.flatMap((g) => g.actions);
+export const ALL_ACTIONS = () => (ACTIONS().flatMap((g) => g.actions));
 
 /** The app's own menus, which the builder leaves alone. */
 export const RESERVED: Record<string, string> = { f3: "the Game Mode Menu", f4: "the quick menu" };
@@ -127,11 +129,11 @@ export function keyLabel(k: string): string {
 }
 
 /** Plain words for a command already on a key (from config.cfg), for "replaces …". */
-const COMMAND_WORDS: Record<string, string> = {
-  "+forward": "walk forward", "+back": "walk back", "+moveleft": "step left", "+moveright": "step right", "+jump": "jump", "+duck": "duck", "+attack": "shoot", "+attack2": "the second fire",
-  "+reload": "reload", "+use": "use", "+speed": "walk quietly", "+showscores": "scores", "+voicerecord": "push to talk", "drop": "drop weapon", "lastinv": "last weapon", "buy": "the buy menu",
-  "buyequip": "the equipment menu", "buyammo1": "buy ammo", "buyammo2": "buy pistol ammo", "chooseteam": "choose team", "messagemode": "chat", "messagemode2": "team chat", "impulse 100": "flashlight",
-  "impulse 201": "spray", "radio1": "radio", "radio2": "radio", "radio3": "radio", "nightvision": "night vision", "autobuy": "auto buy", "rebuy": "rebuy", "invprev": "previous weapon",
-  "invnext": "next weapon", "slot1": "weapon 1", "slot2": "weapon 2", "slot3": "knife", "slot4": "grenades", "slot5": "bomb", "toggleconsole": "the console", "snapshot": "screenshot",
-};
-export const commandWords = (c: string) => COMMAND_WORDS[c.toLowerCase()] ?? c;
+const COMMAND_WORDS = (): Record<string, string> => ({
+  "+forward": tx("walkForward"), "+back": tx("walkBack"), "+moveleft": tx("stepLeft"), "+moveright": tx("stepRight"), "+jump": "jump", "+duck": "duck", "+attack": "shoot", "+attack2": tx("secondFire"),
+  "+reload": "reload", "+use": "use", "+speed": tx("walkQuietly"), "+showscores": "scores", "+voicerecord": tx("pushTalk2"), "drop": tx("dropWeapon2"), "lastinv": tx("lastWeapon2"), "buy": tx("buyMenu2"),
+  "buyequip": tx("equipmentMenu"), "buyammo1": tx("buyAmmo"), "buyammo2": tx("buyPistolAmmo"), "chooseteam": tx("chooseTeam"), "messagemode": "chat", "messagemode2": tx("teamChat"), "impulse 100": "flashlight",
+  "impulse 201": "spray", "radio1": "radio", "radio2": "radio", "radio3": "radio", "nightvision": tx("nightVision"), "autobuy": tx("autoBuy"), "rebuy": "rebuy", "invprev": tx("previousWeapon"),
+  "invnext": tx("nextWeapon"), "slot1": tx("weapon1"), "slot2": tx("weapon2"), "slot3": "knife", "slot4": "grenades", "slot5": "bomb", "toggleconsole": tx("console"), "snapshot": "screenshot",
+});
+export const commandWords = (c: string) => COMMAND_WORDS()[c.toLowerCase()] ?? c;

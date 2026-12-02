@@ -22,7 +22,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   const dirty = isDirty(s);
   const picked = s.sel != null ? s.hints[s.sel] : null;
   const info = kindInfo(s.kind);
-  const counts = KINDS.map((k) => [k, s.hints.filter((h) => h.kind === k.kind).length] as const).filter(([, n]) => n > 0);
+  const counts = KINDS().map((k) => [k, s.hints.filter((h) => h.kind === k.kind).length] as const).filter(([, n]) => n > 0);
 
   const pick = async (f: File | undefined) => {
     if (!f) return;
@@ -44,7 +44,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   };
   const keep = async (replace: boolean) => {
     if (!got) return;
-    if (replace && s.hints.length && !(await confirm(tx("replaceTheHintsHereWith", { count: s.hints.length, count2: got.hints.length }), { ok: "Replace", danger: true }))) return;
+    if (replace && s.hints.length && !(await confirm(tx("replaceTheHintsHereWith", { count: s.hints.length, count2: got.hints.length }), { ok: tx("replace"), danger: true }))) return;
     s.take(got.hints, replace);
     toast(tx("addedHintsFromTheWaypoints", { count: got.hints.length }));
     setGot(null);
@@ -58,7 +58,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
       <p className="small-note">{tx("likeWaypointsOnTopOf")}</p>
       {s.error && <p className="small-note hints-error">{s.error}</p>}
       <div className="hints-kinds" role="group" aria-label={tx("hintToPlace")}>
-        {KINDS.map((k) => (
+        {KINDS().map((k) => (
           <button key={k.kind} type="button" aria-pressed={s.kind === k.kind} title={k.help} onClick={() => s.set({ kind: k.kind, route: [], armed: null })}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
             {k.label}

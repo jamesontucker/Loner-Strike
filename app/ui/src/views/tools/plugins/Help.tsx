@@ -9,10 +9,10 @@ import type { Word, Words } from "./pluginsApi";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
-const OWN_DOCS: { id: string; title: string; what: string; load: () => Promise<{ default: string }> }[] = [
-  { id: "loner", title: "loner.inc: Loner-Strike's helpers", what: "Modes for the Game Mode Menu, shared HUD slots, weapons with ammo, timers, bot orders.", load: () => import("../../../../../../docs/LONER-INC.md?raw") },
-  { id: "components", title: "Game mode components", what: "The ls_* pieces modes are built from, their keys, and the natives and forwards in ls_components.inc.", load: () => import("../../../../../../docs/COMPONENTS.md?raw") },
-];
+const OWN_DOCS = (): { id: string; title: string; what: string; load: () => Promise<{ default: string }> }[] => ([
+  { id: "loner", title: tx("lonerIncLonerStrikes"), what: tx("modesGameModeMenu"), load: () => import("../../../../../../docs/LONER-INC.md?raw") },
+  { id: "components", title: tx("gameModeComponents"), what: tx("lsPiecesModesBuilt"), load: () => import("../../../../../../docs/COMPONENTS.md?raw") },
+]);
 
 const KIND: Record<Word["kind"], string> = { native: "native", forward: "forward", stock: "stock", define: "define", macro: "macro", constant: "constant", enum: "enum" };
 
@@ -43,7 +43,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
     const rank = (s: Word) => (s.name.toLowerCase() === query.trim().toLowerCase() ? 0 : s.name.toLowerCase().startsWith(parts[0]) ? 1 : 2) * 10 + (s.kind === "native" || s.kind === "forward" || s.kind === "stock" ? 0 : 1);
     return hits.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)).slice(0, 60);
   }, [query, words]);
-  const read = async (d: (typeof OWN_DOCS)[number]) => {
+  const read = async (d: (ReturnType<typeof OWN_DOCS>)[number]) => {
     try {
       setReading({ title: d.title, text: (await d.load()).default });
     } catch {
@@ -116,7 +116,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
       <section className="ps-help-guides" aria-label={tx("guides")}>
         <h4>{tx("lonerStrikeSDocs")}</h4>
         <ul>
-          {OWN_DOCS.map((d) => (
+          {OWN_DOCS().map((d) => (
             <li key={d.id}>
               <button className="ps-help-link" onClick={() => read(d)}>{d.title}</button>
               <span className="muted"> {d.what}</span>

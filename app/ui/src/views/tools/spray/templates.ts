@@ -4,6 +4,8 @@
 // Sixteen of them (Blank included), so the "Start from" grid fills its rows of four.
 
 import { blankDoc, FONTS, shapeLayer, textLayer, type Doc, type TextLayer } from "./doc";
+import { tr, type Vars } from "../../../i18n";
+const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 export type Template = { id: string; label: string; note: string; make: () => Doc };
 
@@ -11,12 +13,12 @@ const [CS, IMPACT, BLACK, , , GEORGIA, COURIER] = FONTS.map(([f]) => f);
 /** words without the default shadow */
 const flat = (o: Partial<TextLayer>): Partial<TextLayer> => ({ shadow: false, ...o });
 
-export const TEMPLATES: Template[] = [
-  { id: "blank", label: "Blank", note: "An empty square to fill yourself", make: () => blankDoc("square") },
+export const TEMPLATES = (): Template[] => ([
+  { id: "blank", label: tx("blank"), note: tx("emptySquareFillYourself"), make: () => blankDoc("square") },
   {
     id: "stencil",
-    label: "Stencil tag",
-    note: "Your tag cut out of a yellow plate",
+    label: tx("stencilTag"),
+    note: tx("tagCutYellowPlate"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "plate", { w: 480, h: 300, y: 236, colour: "#f2c230" }));
@@ -27,8 +29,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "graffiti",
-    label: "Graffiti tag",
-    note: "A name in loud letters on a paint splat",
+    label: tx("graffitiTag"),
+    note: tx("nameLoudLettersPaint"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "splat", { w: 500, h: 500, colour: "#ff3d8b" }));
@@ -39,8 +41,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "arcade",
-    label: "Arcade",
-    note: "Retro GAME OVER with three lives left",
+    label: tx("arcade"),
+    note: tx("retroGameOverThree"),
     make: () => {
       const d = blankDoc("wide");
       d.layers.push(textLayer(d, "GAME\nOVER", flat({ font: BLACK, size: 118, x: 266, y: 158, colour: "#00e5ff", outline: 0 })));
@@ -51,8 +53,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "clan",
-    label: "Clan emblem",
-    note: "Shield, wings and crossed rifles over your clan tag",
+    label: tx("clanEmblem"),
+    note: tx("shieldWingsCrossedRifles"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "wings", { w: 500, h: 300, y: 190, colour: "#e2b23c" }));
@@ -65,8 +67,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "planted",
-    label: "Planted here",
-    note: "A bomb and the words, for the spot you planted",
+    label: tx("planted"),
+    note: tx("bombWordsSpotPlanted"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "burst", { w: 330, h: 330, y: 166, colour: "#ff7818" }));
@@ -77,8 +79,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "nicetry",
-    label: "Nice try",
-    note: "A speech bubble for the one who almost had you",
+    label: tx("niceTry"),
+    note: tx("speechBubbleOneAlmost"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "bubble", { w: 490, h: 392, y: 236, colour: "#ffffff", outline: 9, outlineColour: "#141414" }));
@@ -88,8 +90,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "noob",
-    label: "Noob",
-    note: "Tall, with an arrow pointing down at the spot",
+    label: tx("noob"),
+    note: tx("tallArrowPointingDown"),
     make: () => {
       const d = blankDoc("tall");
       d.layers.push(textLayer(d, "NOOB", { font: IMPACT, size: 150, y: 122, colour: "#3ce05a", outline: 10 }));
@@ -99,8 +101,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "onetap",
-    label: "One tap",
-    note: "A crosshair and two words, wide",
+    label: tx("oneTap"),
+    note: tx("crosshairTwoWordsWide"),
     make: () => {
       const d = blankDoc("wide");
       d.layers.push(shapeLayer(d, "target", { w: 250, h: 250, x: 140, y: 192, colour: "#ff3b30" }));
@@ -110,8 +112,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "pixelheart",
-    label: "Pixel heart",
-    note: "Big chunky pixels: crisp even at the smallest size",
+    label: tx("pixelHeart"),
+    note: tx("bigChunkyPixelsCrisp"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "pixel-heart", { w: 456, h: 405, y: 250, colour: "#e8344a", outline: 10, outlineColour: "#1a0a10" }));
@@ -121,8 +123,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "pixelskull",
-    label: "Pixel skull",
-    note: "A pixel skull on black, with RIP under it",
+    label: tx("pixelSkull"),
+    note: tx("pixelSkullBlackRip"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "square", { w: 470, h: 470, colour: "#141414" }));
@@ -134,7 +136,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "ct",
     label: "Counter-Terrorist",
-    note: "A blue CT badge (pairs with the T one)",
+    note: tx("blueCtBadgePairs"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "shield", { w: 400, h: 460, colour: "#2a5db0", outline: 10, outlineColour: "#e8eef8" }));
@@ -145,8 +147,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "t",
-    label: "Terrorist",
-    note: "A red T badge (pairs with the CT one)",
+    label: tx("terrorist"),
+    note: tx("redTBadgePairs"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "shield", { w: 400, h: 460, colour: "#b3261e", outline: 10, outlineColour: "#f6e7c8" }));
@@ -157,8 +159,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "monogram",
-    label: "Monogram",
-    note: "One letter in a ring; good in one color too",
+    label: tx("monogram"),
+    note: tx("oneLetterRingGood"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "ring", { w: 470, h: 470, colour: "#f4efe4" }));
@@ -169,7 +171,7 @@ export const TEMPLATES: Template[] = [
   {
     id: "gg",
     label: "GG WP",
-    note: "Gold laurels around a good game",
+    note: tx("goldLaurelsAroundGood"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "laurel", { w: 500, h: 500, colour: "#e2b23c" }));
@@ -180,8 +182,8 @@ export const TEMPLATES: Template[] = [
   },
   {
     id: "loner",
-    label: "Loner-Strike mark",
-    note: "A small LS mark, only if you'd like it",
+    label: tx("lonerStrikeMark"),
+    note: tx("smallLsMarkYoud"),
     make: () => {
       const d = blankDoc("square");
       d.layers.push(shapeLayer(d, "circle", { w: 400, h: 400, colour: "#1d211b", outline: 8, outlineColour: "#c9a44a" }));
@@ -190,4 +192,4 @@ export const TEMPLATES: Template[] = [
       return d;
     },
   },
-];
+]);

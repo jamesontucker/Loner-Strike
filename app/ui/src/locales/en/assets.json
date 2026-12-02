@@ -102,5 +102,15 @@
   "whereFrom": "Where from",
   "wireframe": "Wireframe",
   "yourSystemCanTShow": "Your system can't show 3D here, so models can't be shown.",
-  "yourTextureAsTheGame": "Your texture as the game draws it"
+  "yourTextureAsTheGame": "Your texture as the game draws it",
+  "adding": "Adding…",
+  "textureFileWadModel": "A texture file (.wad) or a model (.mdl) from this computer. It's checked first, then copied into the game. A model that replaces one of the game's keeps the original, and it comes back when you remove the new one in Get more.",
+  "all": "All",
+  "playerModels": "Player models",
+  "weaponsHand": "Weapons in hand",
+  "weaponsCarried": "Weapons carried",
+  "weaponsGround": "Weapons on the ground",
+  "hostages": "Hostages",
+  "props": "Props",
+  "remove": "Remove"
 }

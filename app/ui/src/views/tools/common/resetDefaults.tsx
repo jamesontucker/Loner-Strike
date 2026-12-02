@@ -45,11 +45,11 @@ export async function filesToReset(match: string[], tools: string[] = []): Promi
   return { files: out };
 }
 
-const TO_WORDS: Record<ResetFile["to"], string> = {
-  shipped: "back to Loner-Strike's default",
-  original: "back to the file before Loner-Strike's tools changed it",
-  remove: "removed (it wasn't there before)",
-};
+const TO_WORDS = (): Record<ResetFile["to"], string> => ({
+  shipped: tx("backLonerStrikesDefault"),
+  original: tx("backFileBeforeLoner"),
+  remove: tx("removedWasntBefore"),
+});
 
 /** Reset for one tool. `match` overrides the files (default: what History lists for the tool);
  *  `dirty`: the page has unsaved changes (the sheet says they go too). */
@@ -93,7 +93,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
           {files.map((f) => (
             <li key={f.id}>
               <span className="mono">{f.rel}</span>
-              <span className="muted">{TO_WORDS[f.to]}</span>
+              <span className="muted">{TO_WORDS()[f.to]}</span>
             </li>
           ))}
         </ul>

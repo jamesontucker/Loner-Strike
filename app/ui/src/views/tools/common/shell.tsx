@@ -215,7 +215,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
       if (to.tools === now) return;
       if (hasUnsavedEdits() && !sameEdits(to.tools, now)) {
         asking = true;
-        const leave = await ask(tx("leaveWithoutSavingYourChanges"), { ok: "Leave", danger: true });
+        const leave = await ask(tx("leaveWithoutSavingYourChanges"), { ok: tx("leave"), danger: true });
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
         if (!leave) {
@@ -319,7 +319,7 @@ function useTrail(): Crumb[] {
     if (reported) trail.push(...reported);
     else {
       const a = parseAddress(addr);
-      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recordingOn", { replayMap }) : "Recording") : a.map });
+      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recordingOn", { replayMap }) : tx("recording")) : a.map });
     }
     // the last one is where you are, not a link
     const last = trail[trail.length - 1];

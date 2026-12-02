@@ -26,9 +26,9 @@ const TYPES = (): [string, string][] => ([
   ["4", tx("facesYouKeepsItsRoll")],
 ]);
 const FORMATS = (): [string, string, string][] => ([
-  ["normal", "Normal", "Solid colors; clear parts come out black."],
+  ["normal", tx("normal"), tx("solidColorsClearParts")],
   ["additive", tx("glowAdditive"), tx("addedToWhatSBehind")],
-  ["alphatest", tx("seeThroughColor"), "Clear parts are see-through; everything else solid."],
+  ["alphatest", tx("seeThroughColor"), tx("clearPartsSeeThrough")],
   ["indexalpha", tx("oneColor"), tx("oneColorFadedByEach")],
 ]);
 
@@ -140,7 +140,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
     <Sheet className="sheet wide sm-sheet" label={tx("makeASprite")} onClose={onClose} role="alertdialog">
       <div className="sheet-body sm">
         <h2>{tx("makeASprite")}</h2>
-        <p className="muted">One picture, or several as the frames of an animation. It comes out as a .spr the game reads.</p>
+        <p className="muted">{tx("onePictureSeveralFrames")}</p>
         <div className="sm-grid">
           <div className="sm-left">
             <div

@@ -10,13 +10,13 @@ import { addToServerModes, creatureServers, sendCreatures, type SendResult, type
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
-const STATE_WORDS: Record<string, string> = {
-  current: "Up to date",
-  changed: "Changed here",
-  missing: "Not there",
-  theirs: "The server's own",
-  gone: "Not on this computer",
-};
+const STATE_WORDS = (): Record<string, string> => ({
+  current: tx("date"),
+  changed: tx("changed"),
+  missing: tx("not"),
+  theirs: tx("serversOwn"),
+  gone: tx("notComputer"),
+});
 
 export function SendToServers({ own, start, onClose }: { own: string[]; start?: string; onClose: () => void }) {
   const toast = useToast();
@@ -115,7 +115,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                 {s.types.map((t) => (
                   <li key={t.name} className="row">
                     <span className="cs-send-name">{t.name}</span>
-                    <span className={`cs-tag cs-send-${t.state}`}>{STATE_WORDS[t.state] ?? t.state}</span>
+                    <span className={`cs-tag cs-send-${t.state}`}>{STATE_WORDS()[t.state] ?? t.state}</span>
                     {t.state === "changed" && (
                       <BusyButton className="btn small" busy={busy === `up:${s.id}:${t.name}`} disabled={!!busy} label={tx("update")} busyLabel={tx("updating")} onClick={() => void run(`up:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}

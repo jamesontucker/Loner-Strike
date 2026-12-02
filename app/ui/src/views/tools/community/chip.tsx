@@ -46,7 +46,7 @@ export function CommunityChip({ chip }: { chip?: Chip | null }) {
       href={chip.url}
       target="_blank"
       rel="noreferrer"
-      title={`From Community: ${chip.name}${chip.author ? ` by ${chip.author}` : ""}. Opens its page.`}
+      title={tx("communityOpensPage", { name: chip.name, part: chip.author ? ` by ${chip.author}` : "" })}
       onClick={(e) => e.stopPropagation()}
     >
       <Trans t={tx} k="community" vars={{ v1: chip.author ? ` · ${chip.author}` : "" }} />
@@ -124,9 +124,9 @@ export function originText(o?: Origin | null): string {
     case "mine":
       return tx("madeByMe");
     case "community":
-      return `Community${o.author ? ` · ${o.author}` : ""}`;
+      return tx("community3", { part: o.author ? ` · ${o.author}` : "" });
     case "remix":
-      return `Remix of ${o.of || "a community mode"}${o.author ? ` by ${o.author}` : ""}`;
+      return tx("remix2", { of: o.of || "a community mode", part: o.author ? ` by ${o.author}` : "" });
     case "file":
       return tx("fromAFile");
   }
@@ -136,7 +136,7 @@ export function originText(o?: Origin | null): string {
 export function OriginTag({ o }: { o?: Origin | null }) {
   if (!o) return null;
   return (
-    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? `From Community: ${o.name ?? ""}${o.author ? ` by ${o.author}` : ""}` : originText(o)}>
+    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? tx("community4", { name: o.name ?? "", part: o.author ? ` by ${o.author}` : "" }) : originText(o)}>
       {originText(o)}
     </span>
   );
@@ -146,15 +146,15 @@ export function OriginTag({ o }: { o?: Origin | null }) {
 
 export type SourceKind = "builtin" | "mine" | "community" | "added";
 export type Source = { kind: SourceKind; label: string; title: string };
-export const SOURCE_LABEL: Record<SourceKind, string> = { builtin: "Built-in", mine: "Made by you", community: "Community", added: "Added" };
+export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: "Built-in", mine: tx("madeByYou"), community: tx("community2"), added: tx("added") });
 
 /** A mode's source: Community (the library knows the creator), your own Studio mode or remix, or
  *  else one that ships with Loner-Strike (nothing else records an origin for those). */
 export function modeSource(id: string, lib: CommunityLookup | undefined, origins: Origins | undefined): Source {
   const cm = communityMode(lib, id);
-  if (cm) return { kind: "community", label: `Community${cm.author ? ` · ${cm.author}` : ""}`, title: `From Community: ${cm.name}${cm.author ? ` by ${cm.author}` : ""}` };
+  if (cm) return { kind: "community", label: tx("community3", { part: cm.author ? ` · ${cm.author}` : "" }), title: tx("community4", { name: cm.name, part: cm.author ? ` by ${cm.author}` : "" }) };
   const o = origins?.modes[id];
-  if (o?.kind === "community") return { kind: "community", label: originText(o), title: `From Community${o.name ? `: ${o.name}` : ""}` };
+  if (o?.kind === "community") return { kind: "community", label: originText(o), title: tx("community5", { part: o.name ? `: ${o.name}` : "" }) };
   if (o?.kind === "remix") return { kind: "mine", label: tx("madeByYou"), title: originText(o) };
   if (o?.kind === "mine") return { kind: "mine", label: tx("madeByYou"), title: tx("madeInGameModeStudio") };
   if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFromAFile") };
@@ -179,7 +179,7 @@ export function SourceFilter({ kinds, value, onChange, label }: { kinds: SourceK
     <div className="chips src-filter" role="group" aria-label={label}>
       {(["all", ...have] as const).map((k) => (
         <button key={k} type="button" className="chip" aria-pressed={value === k} onClick={() => onChange(k)}>
-          {k === "all" ? tx("all") : SOURCE_LABEL[k]}
+          {k === "all" ? tx("all") : SOURCE_LABEL()[k]}
         </button>
       ))}
     </div>

@@ -14,7 +14,7 @@ const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** Template pictures, drawn once the fonts are in (the game's font draws late the first time). */
 function useTemplatePictures() {
-  const draw = () => Object.fromEntries(TEMPLATES.map((t) => [t.id, toPng(t.make(), 0.375)]));
+  const draw = () => Object.fromEntries(TEMPLATES().map((t) => [t.id, toPng(t.make(), 0.375)]));
   const [pics, setPics] = useState<Record<string, string>>(draw);
   useEffect(() => {
     let live = true;
@@ -122,7 +122,7 @@ export function StartFrom({
           <span className="muted">{tx("madeToReadWellAt")}</span>
         </div>
         <div className="sc-start-grid" role="list" onKeyDown={moveInGrid}>
-          {TEMPLATES.map((t, i) => (
+          {TEMPLATES().map((t, i) => (
             <div key={t.id} role="listitem" className="sc-start-card">
               <button type="button" data-card ref={i === 0 ? first : undefined} className="sc-start-open" onClick={() => onTemplate(t)}>
                 <span className={`sc-start-pic${t.id === "blank" ? " blank" : ""}`}>{t.id === "blank" ? <span aria-hidden="true">+</span> : <img src={pics[t.id]} alt="" />}</span>

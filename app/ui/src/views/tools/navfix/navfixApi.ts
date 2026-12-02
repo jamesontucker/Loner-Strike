@@ -103,11 +103,11 @@ export async function rebuildKnowledge(map: string): Promise<string> {
 }
 
 /** Words for an area's attribute bits. */
-export const ATTRS: { bit: keyof Nav["attrBits"]; label: string; help: string }[] = [
-  { bit: "crouch", label: "Crouch", help: "Bots crouch here (vents, low gaps)." },
-  { bit: "jump", label: "Jump", help: "Bots jump here (onto a box, over a gap)." },
-  { bit: "precise", label: "Precise", help: "Bots walk carefully and don't cut corners (narrow beams, ledges)." },
-  { bit: "noJump", label: "No jump", help: "Bots never jump here." },
-];
+export const ATTRS = (): { bit: keyof Nav["attrBits"]; label: string; help: string }[] => ([
+  { bit: "crouch", label: tx("crouch"), help: tx("botsCrouchVentsLow") },
+  { bit: "jump", label: tx("jump"), help: tx("botsJumpOntoBox") },
+  { bit: "precise", label: tx("precise"), help: tx("botsWalkCarefullyDont") },
+  { bit: "noJump", label: tx("noJump"), help: tx("botsNeverJump") },
+]);
 
 export const DIRS = ["north", "east", "south", "west"];

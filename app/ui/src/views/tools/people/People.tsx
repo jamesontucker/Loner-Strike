@@ -165,7 +165,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
 function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleModel; catalog: Catalog; problems: Problem[]; onChange: (p: PeopleModel) => void }) {
   return (
     <div className="pp-weights">
-      <p className="muted pp-hint">When a kind of person doesn't fix a trait, each bot gets one at random: the bigger the number, the more bots get that value. Most people sit in the middle; only the extremes stand out.</p>
+      <p className="muted pp-hint">{tx("kindPersonDoesntFix")}</p>
       {catalog.traits.map((t) => {
         const w = people.weights.find((x) => x.trait === t.key);
         const vals = t.values.map((_, i) => w?.weights[i] ?? 0);
@@ -314,7 +314,7 @@ export default function People() {
   if (status.isPending) return <Loading text={tx("readingWhoTheBotsAre")} />;
   if (status.isError) return <LoadError text={errorText(status.error, tx("couldnTReadTheBots"))} onRetry={() => status.refetch()} />;
   const st = status.data;
-  if (!st || !people) return <Empty title={tx("noBotPeople")} text="Couldn't read people.ini." />;
+  if (!st || !people) return <Empty title={tx("noBotPeople")} text={tx("couldntReadPeopleIni")} />;
   const catalog = st.catalog;
 
   const groups = Array.from(new Set(people.archetypes.map((a) => a.group)));
@@ -340,7 +340,7 @@ export default function People() {
     setSel(at);
   };
   const remove = async () => {
-    if (!arch || !(await ask(tx("removeRegularsOfThisKind", { archLabel: archLabel(arch.name) }), { ok: "Remove", danger: true }))) return;
+    if (!arch || !(await ask(tx("removeRegularsOfThisKind", { archLabel: archLabel(arch.name) }), { ok: tx("remove"), danger: true }))) return;
     setPeople({ ...people, archetypes: people.archetypes.filter((_, j) => j !== sel) });
     setSel(Math.max(0, sel - 1));
   };
@@ -395,7 +395,7 @@ export default function People() {
       else toast(r.message || tx("saved"));
     });
   const putBack = async () => {
-    if (!(await ask("Put back the people.ini you had before the last save?", { ok: tx("putBack") }))) return;
+    if (!(await ask(tx("putBackPeopleIni"), { ok: tx("putBack") }))) return;
     await run("Putting back…", async () => after(await restorePeople(), tx("putBack2")));
   };
 
@@ -405,9 +405,7 @@ export default function People() {
   return (
     <div className="pp tl-page">
       {st.newBeside && (
-        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startFromLonerStrikeS")} busyLabel={tx("loading")} onClick={fromShipped} />}>
-          An update put a newer people.ini beside yours (people.ini.new). Yours is kept; start from Loner-Strike's to take the new one.
-        </Banner>
+        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startFromLonerStrikeS")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
         <Segmented label={tx("part")} values="kinds weights never names" labels={tx("kindsOfPeopleHowCommon")} current={tab} onPick={(v) => setTab(v as Tab)} />
@@ -563,9 +561,9 @@ export default function People() {
         save={{ onClick: save }}
         undo={() => reset(st)}
         more={[
-          { label: tx("import"), busyLabel: "Opening…", onClick: doImport, note: "Read a people.ini from a file" },
-          { label: tx("export"), busyLabel: "Exporting…", onClick: doExport, note: tx("saveThesePeopleToA") },
-          { label: tx("startFromLonerStrikeS"), busyLabel: "Loading…", onClick: fromShipped, hidden: st.newBeside, note: tx("loadTheShippedKindsOf") },
+          { label: tx("import"), busyLabel: tx("opening"), onClick: doImport, note: tx("readPeopleIniFile") },
+          { label: tx("export"), busyLabel: tx("exporting"), onClick: doExport, note: tx("saveThesePeopleToA") },
+          { label: tx("startFromLonerStrikeS"), busyLabel: tx("loading"), onClick: fromShipped, hidden: st.newBeside, note: tx("loadTheShippedKindsOf") },
           { label: tx("putBackThePreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !st.canRestore },
         ]}
         reset={{ tool: "people", match: ["addons/amxmodx/configs/gamemodes/people.ini", "addons/amxmodx/configs/gamemodes/regular_names.ini"] }}

@@ -37,11 +37,11 @@ const SIZE_NOTE = (): Record<Choice["size"], string> => ({
 });
 
 /** Walls to see the spray on: one drawn here, two from the game's own textures (when there). */
-const WALLS: { id: string; label: string; tex?: string }[] = [
-  { id: "plaster", label: "Plaster" },
-  { id: "sand", label: "Sandstone", tex: "/api/tools/assets/wad/cstrike/cs_dust.wad/tex/csSandWall2.png" },
-  { id: "crate", label: "Crate", tex: "/api/tools/assets/wad/cstrike/cs_dust.wad/tex/SandCrtLrgSd.png" },
-];
+const WALLS = (): { id: string; label: string; tex?: string }[] => ([
+  { id: "plaster", label: tx("plaster") },
+  { id: "sand", label: tx("sandstone"), tex: "/api/tools/assets/wad/cstrike/cs_dust.wad/tex/csSandWall2.png" },
+  { id: "crate", label: tx("crate"), tex: "/api/tools/assets/wad/cstrike/cs_dust.wad/tex/SandCrtLrgSd.png" },
+]);
 
 const same = (a: Doc, b: Doc) => JSON.stringify(strip(a)) === JSON.stringify(strip(b));
 /** the doc without layer ids (they're new on every open) */
@@ -61,7 +61,7 @@ export function SprayMaker() {
   const qc = useQueryClient();
   const status = useQuery({ queryKey: ["tools", "spray"], queryFn: sprayStatus });
   const designs = useQuery({ queryKey: ["tools", "spray", "designs"], queryFn: listDesigns });
-  const first = useMemo(() => (TEMPLATES.find((t) => t.id === "graffiti") ?? TEMPLATES[0]).make(), []);
+  const first = useMemo(() => (TEMPLATES().find((t) => t.id === "graffiti") ?? TEMPLATES()[0]).make(), []);
   const h = useHistory(first);
   const doc = h.doc;
   const [selected, setSelected] = useState<string | null>(null);
@@ -123,18 +123,18 @@ export function SprayMaker() {
     h.commit((d) => {
       if (v.shape && v.shape !== d.shape) {
         // keep each layer in the same place relative to the canvas
-        const a = SHAPES[d.shape];
-        const b = SHAPES[v.shape];
+        const a = SHAPES()[d.shape];
+        const b = SHAPES()[v.shape];
         const k = Math.min(b.w / a.w, b.h / a.h);
         return { ...d, ...v, layers: d.layers.map((l) => ({ ...l, x: (l.x / a.w) * b.w, y: (l.y / a.h) * b.h, scale: l.scale * k })) };
       }
       return { ...d, ...v };
     }, key);
-  const centre = () => sel && change(sel.id, { x: SHAPES[doc.shape].w / 2, y: SHAPES[doc.shape].h / 2 });
+  const centre = () => sel && change(sel.id, { x: SHAPES()[doc.shape].w / 2, y: SHAPES()[doc.shape].h / 2 });
   const fill = () => {
     if (!sel) return;
     const { w, h: lh } = layerSize(sel);
-    const s = SHAPES[doc.shape];
+    const s = SHAPES()[doc.shape];
     change(sel.id, { x: s.w / 2, y: s.h / 2, rot: 0, scale: Math.min(s.w / w, s.h / lh) });
   };
 
@@ -243,7 +243,7 @@ export function SprayMaker() {
   };
 
   // ---- saving, opening, installing -----------------------------------------------------
-  const thumb = () => toPng(doc, 128 / Math.max(SHAPES[doc.shape].w, SHAPES[doc.shape].h));
+  const thumb = () => toPng(doc, 128 / Math.max(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h));
   const save = (asNew = false) =>
     run("Saving…", async () => {
       await imagesReady(doc);
@@ -271,13 +271,13 @@ export function SprayMaker() {
       h.reset(doc);
       // fonts it was made with that this computer doesn't have: say so once
       const missing = await fontsReady(doc);
-      if (missing.length) toast(`${missing.map((f) => `“${f}”`).join(", ")} ${missing.length > 1 ? "aren't" : "isn't"} installed on this computer, so ${missing.length > 1 ? "those words show" : "its words show"} in ${FALLBACK}. Pick another font in Lettering, or install it.`);
+      if (missing.length) toast(tx("installedComputerPickAnother", { map: missing.map((f) => `“${f}”`).join(", "), part: missing.length > 1 ? tx("arent") : tx("isnt"), part2: missing.length > 1 ? tx("wordsShow") : tx("wordsShow2"), fALLBACK: FALLBACK }));
       setSelected(null);
       setDesign({ id: d.id, name: (r as { name: string }).name || d.name, saved: doc });
     });
   };
   const removeDesign = async (d: DesignInfo) => {
-    if (!(await ask(tx("deleteTheDesignItCan", { name: d.name }), { ok: "Delete", danger: true }))) return;
+    if (!(await ask(tx("deleteTheDesignItCan", { name: d.name }), { ok: tx("delete"), danger: true }))) return;
     const r = await deleteDesign(d.id);
     if (r.error) return toast(r.error, true);
     if (design.id === d.id) setDesign((x) => ({ ...x, id: null, saved: null }));
@@ -322,8 +322,8 @@ export function SprayMaker() {
   if (games.length === 0)
     return <Empty title={tx("noGameFound")} text={tx("couldnTFindCounterStrike")} />;
 
-  const [gw, gh] = fitSize(SHAPES[doc.shape].w, SHAPES[doc.shape].h, SIZE_PIXELS[choice.size]);
-  const wallTex = WALLS.find((w) => w.id === wall && !badWalls.includes(w.id))?.tex;
+  const [gw, gh] = fitSize(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h, SIZE_PIXELS[choice.size]);
+  const wallTex = WALLS().find((w) => w.id === wall && !badWalls.includes(w.id))?.tex;
   const savedList = designs.data?.designs ?? [];
 
   return (
@@ -360,7 +360,7 @@ export function SprayMaker() {
                   <BarIcon d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
                 </button>
               </span>
-              <Segmented label={tx("shape")} options={(Object.keys(SHAPES) as Shape[]).map((k) => [k, SHAPES[k].label] as const)} current={doc.shape} onPick={(v) => setDoc({ shape: v as Shape })} />
+              <Segmented label={tx("shape")} options={(Object.keys(SHAPES()) as Shape[]).map((k) => [k, SHAPES()[k].label] as const)} current={doc.shape} onPick={(v) => setDoc({ shape: v as Shape })} />
               <span className="sc-bar-group">
                 <Segmented label={tx("background")} values=",colour" labels="No background|Color" current={doc.background ? "colour" : ""} onPick={(v) => setDoc({ background: v ? "#202020" : "" })} />
                 {doc.background && <input type="color" className="sc-colour" value={doc.background} aria-label={tx("backgroundColor")} title={tx("backgroundColor")} onChange={(e) => setDoc({ background: e.target.value }, "bg")} />}
@@ -396,7 +396,7 @@ export function SprayMaker() {
         <div className="sc-game-body">
           <div className="sc-preview">
             <div className="sc-preview-bar">
-              <Segmented label={tx("wall")} options={WALLS.filter((w) => !badWalls.includes(w.id)).map((w) => [w.id, w.label] as const)} current={wallTex || wall === "plaster" ? wall : "plaster"} onPick={setWall} />
+              <Segmented label={tx("wall")} options={WALLS().filter((w) => !badWalls.includes(w.id)).map((w) => [w.id, w.label] as const)} current={wallTex || wall === "plaster" ? wall : "plaster"} onPick={setWall} />
               <Segmented label={tx("zoom")} values="1 2 3" labels="1×|2×|3×" current={String(zoom)} onPick={(v) => setZoom(Number(v))} />
             </div>
             <div className="sc-views">
@@ -428,7 +428,7 @@ export function SprayMaker() {
             <div className="sc-field">
               <span className="sc-field-name">
                 {tx("colors2")}
-                <Info text="Full color keeps your design's colors (up to 255); in game each pixel is solid or clear, never see-through. One color paints it in a single color, like the game's own sprays, and here see-through is real: how dark a part is sets how thick the paint is (black is solid, gray lets the wall show through, white is clear)." />
+                <Info text={tx("fullColorKeepsDesigns")} />
               </span>
               <div className="sc-field-control">
                 <Segmented label={tx("colors2")} values="colour mono" labels="Full color|One color" current={choice.look} onPick={(v) => setC({ look: v as Choice["look"] })} />
@@ -449,7 +449,7 @@ export function SprayMaker() {
                 <span className="sc-field-name">{tx("smoothColors")}</span>
                 <div className="sc-field-control sc-inline">
                   <Switch on={choice.dither} onChange={(v) => setC({ dither: v })} label={tx("smoothPhotoColors")} />
-                  <small className="muted">Fine dots; good for photos, not for logos</small>
+                  <small className="muted">{tx("fineDotsGoodPhotos")}</small>
                 </div>
               </div>
             )}
@@ -528,13 +528,13 @@ export function SprayMaker() {
             <span className="tl-ab-state">{tx("notSavedYet")}</span>
           ) : undefined
         }
-        actions={[{ label: tx("saveDesign"), busyLabel: "Saving…", onClick: () => save(), disabled: !dirty && !!design.id }]}
+        actions={[{ label: tx("saveDesign"), busyLabel: tx("saving"), onClick: () => save(), disabled: !dirty && !!design.id }]}
         more={[
-          { label: tx("saveAsANewDesign"), busyLabel: "Saving…", onClick: () => save(true), hidden: !design.id },
+          { label: tx("saveAsANewDesign"), busyLabel: tx("saving"), onClick: () => save(true), hidden: !design.id },
           { label: tx("addAPicture"), onClick: () => pickPictures() },
           { label: tx("startABlankDesign"), onClick: () => void startFrom(blankDoc(doc.shape as Shape), tx("mySpray")) },
         ]}
-        save={{ label: tx("installSpray"), busyLabel: "Installing…", onClick: install, disabled: !preview || targets.length === 0, title: !preview ? tx("addSomethingFirst") : targets.length === 0 ? tx("tickAGameToInstall") : undefined }}
+        save={{ label: tx("installSpray"), busyLabel: tx("installing"), onClick: install, disabled: !preview || targets.length === 0, title: !preview ? tx("addSomethingFirst") : targets.length === 0 ? tx("tickAGameToInstall") : undefined }}
       />
     </div>
   );

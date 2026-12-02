@@ -124,7 +124,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
   return (
     <div className="cs-form">
       <Problems list={p("", "base")} />
-      {sec(tx("nameAndKind"), `${t.name} · ${CATEGORY_WORDS[t.category] ?? t.category}`, ["name", "display", "category"], (
+      {sec(tx("nameAndKind"), `${t.name} · ${CATEGORY_WORDS()[t.category] ?? t.category}`, ["name", "display", "category"], (
         <>
           <Field name={tx("typeName")} note={builtin ? tx("builtInTheNameStays") : isNew ? tx("smallLettersDigitsAndModes") : tx("duplicateToRenameASaved")} problems={p("name")}>
             <input className="search cs-name" value={t.name} maxLength={limits.maxName} disabled={!isNew} aria-label={tx("typeName")} spellCheck={false} onChange={(e) => set("name", e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "_"))} />
@@ -133,7 +133,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             <input className="search cs-name" value={t.display} maxLength={limits.maxDisplay} aria-label={tx("shownName")} onChange={(e) => set("display", e.target.value)} />
           </Field>
           <Field name={tx("kind")} note={tx("botsWeighABossOr")} problems={p("category")}>
-            <Segmented label={tx("kind")} values={limits.categories.join(" ")} labels={limits.categories.map((c) => CATEGORY_WORDS[c] ?? c).join("|")} current={t.category} onPick={(v) => set("category", v)} />
+            <Segmented label={tx("kind")} values={limits.categories.join(" ")} labels={limits.categories.map((c) => CATEGORY_WORDS()[c] ?? c).join("|")} current={t.category} onPick={(v) => set("category", v)} />
           </Field>
           {t.base && (
             <Field name={tx("startsFrom")} note={tx("whatYouDonTSet")} problems={[]}>
@@ -158,7 +158,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             {n("scale", "Size", { step: 0.05, unit: "×" })}
           </Field>
           <Field name={tx("blood")} problems={p("blood")}>
-            <Segmented label={tx("blood")} values="red yellow none" labels={Object.values(BLOOD_WORDS).join("|")} current={t.blood} onPick={(v) => set("blood", v)} />
+            <Segmented label={tx("blood")} values="red yellow none" labels={Object.values(BLOOD_WORDS()).join("|")} current={t.blood} onPick={(v) => set("blood", v)} />
           </Field>
         </>
       ))}
@@ -195,16 +195,16 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           <Field name={tx("viewCone")} note={t.detect_fov >= 360 ? tx("seesAllRound") : tx("howWideItLooksAhead")} problems={p("detect_fov")}>
             {n("detect_fov", tx("viewCone"), { step: 5, unit: "°" })}
           </Field>
-          <Field name={tx("hearing")} note={t.hearing === 0 ? tx("deaf") : "1 hears what a bot hears"} problems={p("hearing")}>
+          <Field name={tx("hearing")} note={t.hearing === 0 ? tx("deaf") : tx("n1HearsBotHears")} problems={p("hearing")}>
             {n("hearing", "Hearing", { step: 0.1, sliderMax: 3, unit: "×" })}
           </Field>
         </>
       ))}
 
-      {sec("Attack", t.attack === "none" ? "never attacks" : tx("damage", { toLowerCase: ATTACK_WORDS[t.attack]?.toLowerCase() ?? "", damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
+      {sec("Attack", t.attack === "none" ? "never attacks" : tx("damage", { toLowerCase: ATTACK_WORDS()[t.attack]?.toLowerCase() ?? "", damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
         <>
           <Field name={tx("attack")} note={ranged ? tx("shootsATraceWithA") : t.attack === "melee" ? tx("hitsUpCloseAfterA") : tx("neverAttacks")} problems={p("attack")}>
-            <Segmented label={tx("attack")} values={limits.attacks.join(" ")} labels={limits.attacks.map((a) => ATTACK_WORDS[a] ?? a).join("|")} current={t.attack} onPick={(v) => set("attack", v)} />
+            <Segmented label={tx("attack")} values={limits.attacks.join(" ")} labels={limits.attacks.map((a) => ATTACK_WORDS()[a] ?? a).join("|")} current={t.attack} onPick={(v) => set("attack", v)} />
           </Field>
           {t.attack !== "none" && (
             <>
@@ -255,12 +255,12 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               ))}
             </select>
           </Field>
-          <Field name={tx("onThePlayersSide")} note={t.friendly ? "Shoots creatures only; creatures attack it, players and bots never do (a bought turret). Modes can also spawn any type with friendly=1" : tx("offAnEnemyLikeThe")} problems={p("friendly")}>
+          <Field name={tx("onThePlayersSide")} note={t.friendly ? tx("shootsCreaturesCreaturesAttack") : tx("offAnEnemyLikeThe")} problems={p("friendly")}>
             <Switch on={t.friendly} onChange={(v) => set("friendly", v)} label={tx("friendly")} />
           </Field>
           {!t.friendly && (
             <Field name={tx("enemies")} note={tx("modesCanSetThisPer")} problems={p("hates")}>
-              <Segmented label={tx("enemies")} values="all t ct" labels={Object.values(HATES_WORDS).join("|")} current={t.hates} onPick={(v) => set("hates", v)} />
+              <Segmented label={tx("enemies")} values="all t ct" labels={Object.values(HATES_WORDS()).join("|")} current={t.hates} onPick={(v) => set("hates", v)} />
             </Field>
           )}
           <Field name={tx("runsWhenHurt")} note={t.flee_hp > 0 ? tx("belowHealthThenComesBack", { round: Math.round(t.flee_hp * 100) }) : tx("neverRuns")} problems={p("flee_hp")}>
@@ -298,9 +298,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               </Field>
             </>
           )}
-          <p className="cs-note">
-            Modes spawn tougher tiers (tier 2: a yellow glow; tier 3: a red-orange glow, a little bigger), the same look on every type. Pick a tier above the preview to see it. A skin or body here only matters where the model has more than one.
-          </p>
+          <p className="cs-note">{tx("modesSpawnTougherTiers")}</p>
           {([2, 3] as const).map((tier) => (
             <Field key={tier} name={tx("tier", { tier })} note={tx("skinAndBody1Its")} problems={p(`tier${tier}_skin`, `tier${tier}_body`, `tier${tier}_hp`)}>
               <span className="cs-inline">
@@ -337,7 +335,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
 
       {sec(tx("finerPoints"), "animations, body size, skin, stand-in tint", [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow"], (
         <>
-          {ANIM_WORDS.map((a, i) => (
+          {ANIM_WORDS().map((a, i) => (
             <Field key={a} name={tx("animation", { a })} note={look?.picks?.[i]?.seq != null && !t.anim[i] ? tx("theGamePlays", { name: look.sequences?.[look.picks[i].seq!]?.name ?? "" }) : undefined} problems={p(ANIM_KEYS[i])}>
               <select value={t.anim[i]} aria-label={tx("animation", { a })} onChange={(e) => onChange({ ...t, anim: t.anim.map((x, j) => (j === i ? e.target.value : x)) })}>
                 <option value="">{tx("pickedByTheGame")}</option>
@@ -350,7 +348,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               </select>
             </Field>
           ))}
-          <Field name={tx("bodySize")} note="What walls and bullets meet. At most a player's 32 wide; 72 tall stands, 36 crouches" problems={p("hull_min", "hull_max")}>
+          <Field name={tx("bodySize")} note={tx("wallsBulletsMeetMost")} problems={p("hull_min", "hull_max")}>
             <span className="cs-inline">
               <label className="cs-inline">
                 {tx("width")}

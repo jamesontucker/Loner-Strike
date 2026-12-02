@@ -108,7 +108,7 @@ export default function Creatures() {
 
   const filtered = useMemo(() => {
     const w = searchWords(q);
-    return (types ?? []).map((x, i) => ({ x, i })).filter(({ x }) => matches(w, x.name, x.display, x.category, CATEGORY_WORDS[x.category] ?? ""));
+    return (types ?? []).map((x, i) => ({ x, i })).filter(({ x }) => matches(w, x.name, x.display, x.category, CATEGORY_WORDS()[x.category] ?? ""));
   }, [types, q]);
 
   if (status.isPending) return <Loading text={tx("readingTheCreatureTypes")} />;
@@ -185,7 +185,7 @@ export default function Creatures() {
       setTypes(types.map((x) => (x.name === t.name ? clone(plain(b)) : x)));
       return;
     }
-    if (!(await ask(tx("removeModesOrMapsThat", { v1: t.display || t.name, name: t.name }), { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tx("removeModesOrMapsThat", { v1: t.display || t.name, name: t.name }), { ok: tx("remove"), danger: true }))) return;
     setTypes(types.filter((x) => x.name !== t.name));
     setSel(Math.max(0, sel - 1));
   };
@@ -303,7 +303,7 @@ export default function Creatures() {
                       <span className="cs-item-name">
                         <strong>{x.display || x.name}</strong>
                         <span className="muted">
-                          {x.name} · {CATEGORY_WORDS[x.category] ?? x.category}
+                          {x.name} · {CATEGORY_WORDS()[x.category] ?? x.category}
                         </span>
                       </span>
                       {err ? <span className="cs-dot err" title={tx("somethingToFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : "built in"}</span> : <span className="cs-tag own">yours</span>}
@@ -353,7 +353,7 @@ export default function Creatures() {
             </div>
             {sending && <SendToServers own={ownNames} start={t?.name} onClose={() => setSending(false)} />}
             <p className="cs-note">
-              {types.length} of {st.limits.maxTypes} types <Info text={`The game always has the ${builtinNames.length} built-in types; change them or make your own from them, ${st.limits.maxTypes} in all. A mode spawns a type by its name.`} />
+              {types.length} of {st.limits.maxTypes} types <Info text={tx("gameAlwaysBuiltTypes", { builtinNamesCount: builtinNames.length, maxTypes: st.limits.maxTypes })} />
             </p>
             {(st.installed?.length ?? 0) > 0 && (
               <div className="cs-placed cs-installed" role="group" aria-label={tx("fromCommunity")}>
@@ -478,7 +478,7 @@ export default function Creatures() {
           where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : `creatures.ini for ${st.game}`}
           save={{ onClick: save }}
           undo={() => reset(st)}
-          actions={[{ label: dirty ? tx("saveAndApplyToGame") : tx("applyToGame"), busyLabel: "Applying…", onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
+          actions={[{ label: dirty ? tx("saveAndApplyToGame") : tx("applyToGame"), busyLabel: tx("applying"), onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
           reset={{ tool: "creatures", match: ["addons/amxmodx/configs/gamemodes/creatures.ini"] }}
         >
           {errors.length > 1 && (

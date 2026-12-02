@@ -41,7 +41,7 @@ export function GetAssets() {
     setBusy(null);
     if (r.cancelled) return;
     if (r.error || !r.ok) return toast(r.error || tx("couldnTAddThatFile"), true);
-    if (r.job) setJob({ id: r.job, label: r.message || "Adding…" });
+    if (r.job) setJob({ id: r.job, label: r.message || tx("adding") });
     else {
       toast(r.message || tx("added"));
       refresh();
@@ -52,9 +52,7 @@ export function GetAssets() {
     <div className="stack">
       <div className="panel">
         <h3>{tx("addYourOwn")}</h3>
-        <p className="muted measure">
-          A texture file (.wad) or a model (.mdl) from this computer. It's checked first, then copied into the game. A model that replaces one of the game's keeps the original, and it comes back when you remove the new one in Get more.
-        </p>
+        <p className="muted measure">{tx("textureFileWadModel")}</p>
         <div className="row">
           <BusyButton className="btn" busy={busy === "wad"} label={tx("addAWad")} busyLabel={tx("opening")} onClick={() => add("wad")} disabled={!!job} />
           <BusyButton className="btn" busy={busy === "model"} label={tx("addAModel")} busyLabel={tx("opening")} onClick={() => add("model")} disabled={!!job} />

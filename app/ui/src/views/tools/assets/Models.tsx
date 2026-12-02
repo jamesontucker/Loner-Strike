@@ -13,15 +13,15 @@ import { matches, searchWords } from "../common/search";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
-const KINDS: [ModelKind | "all", string][] = [
-  ["all", "All"],
-  ["player", "Player models"],
-  ["view", "Weapons in hand"],
-  ["carried", "Weapons carried"],
-  ["world", "Weapons on the ground"],
-  ["hostage", "Hostages"],
-  ["prop", "Props"],
-];
+const KINDS = (): [ModelKind | "all", string][] => ([
+  ["all", tx("all")],
+  ["player", tx("playerModels")],
+  ["view", tx("weaponsHand")],
+  ["carried", tx("weaponsCarried")],
+  ["world", tx("weaponsGround")],
+  ["hostage", tx("hostages")],
+  ["prop", tx("props")],
+]);
 const PAGE = 200;
 
 function canDraw3d(): boolean {
@@ -70,7 +70,7 @@ export function Models() {
       <div className="panel assets-model-list">
         <input className="search assets-search" type="search" placeholder={tx("searchModels")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tx("searchModels")} />
         <select value={kind} onChange={(e) => setKind(e.target.value as ModelKind | "all")} aria-label={tx("kindOfModel")}>
-          {KINDS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+          {KINDS().map(([k, label]) => <option key={k} value={k}>{label}</option>)}
         </select>
         <p className="muted assets-count">{list.length} model{list.length === 1 ? "" : "s"}</p>
         <ul className="assets-list" aria-label={tx("models")}>
@@ -132,7 +132,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
     toast(r.message || tx("saved"));
   };
   const remove = async () => {
-    if (!(await ask(tx("removeItWasAddedWith", { name: item.name }), { ok: "Remove", danger: true }))) return;
+    if (!(await ask(tx("removeItWasAddedWith", { name: item.name }), { ok: tx("remove"), danger: true }))) return;
     setBusy("remove");
     const r = await removeModel(item);
     setBusy(null);

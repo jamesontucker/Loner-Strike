@@ -148,5 +148,10 @@
   "wasdToMoveShiftFaster": "WASD to move · Shift faster · Click to pick · Esc to let go",
   "whereTheCameraIsIn": "Where the camera is, in game units (x y z), and which way it faces",
   "withBotThoughts": " · with bot thoughts",
-  "yourComputerSGraphicsStopped": "Your computer's graphics stopped drawing the map. This can happen after sleep or a driver update."
+  "yourComputerSGraphicsStopped": "Your computer's graphics stopped drawing the map. This can happen after sleep or a driver update.",
+  "systemCantShow3d": "Your system can't show 3D",
+  "lonerStrikeCouldntStart": "Loner-Strike couldn't start 3D drawing on this computer. Updating your system or graphics drivers usually fixes this.",
+  "dragTurnRightDrag": "Drag to turn · Right-drag to move · Scroll to zoom · Click to pick",
+  "clickViewLookAround": "Click the view to look around",
+  "dragMoveScrollZoom": "Drag to move · Scroll to zoom · Click to pick"
 }

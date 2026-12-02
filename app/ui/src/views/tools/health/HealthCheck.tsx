@@ -456,7 +456,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
           <Stat label={tx("killsABotMinute")} value={r.killsPerBotMin.toFixed(2)} note={tx("killsBotMinutes", { kills: r.kills, round: Math.round(r.botMinutes) })} help={tx("killsForEveryMinuteA")} />
           <Stat label={tx("stuck")} value={pct(r.stuckPct)} note={tx("ofBotTime")} help={tx("tryingToMoveWalkingKeys")} />
           <Stat label={tx("standingStill")} value={pct(r.stillPct)} note={tx("withNoEnemyInSight")} help={tx("someIsNormalHoldingAn")} />
-          <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? `of ${r.navAreas} nav areas` : "no nav"} help={tx("howMuchOfTheBots")} />
+          <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? tx("navAreas", { navAreas: r.navAreas }) : tx("noNav")} help={tx("howMuchOfTheBots")} />
           <Stat label={tx("neverLeftSpawn")} value={tx("of2", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesInARound")} />
           <Stat label={tx("deathsToTheMap")} value={tx("of3", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
           <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("whatTheBotsLearnedAbout")} />
@@ -519,12 +519,12 @@ function RoundsPanel({ r }: { r: Report }) {
       <div className="health-stats sim-round-stats">
         {decided > 0 && <Stat label={tx("roundsWon")} value={tx("tCt", { t, ct })} note={tx("toTheTerrorists", { round: Math.round((100 * t) / decided) })} help={tx("withBotsOnBothSides")} />}
         <Stat label={tx("killsBySide")} value={tx("tCt2", { tk, ctk })} note={tx("enemiesKilled")} />
-        {secs.length > 0 && <Stat label={tx("roundLength")} value={duration(mid)} note={`middle of ${secs.length}; ${duration(secs[0])} to ${duration(max)}`} help={tx("fromTheEndOfThe")} />}
+        {secs.length > 0 && <Stat label={tx("roundLength")} value={duration(mid)} note={tx("middle", { secsCount: secs.length, duration: duration(secs[0]), duration2: duration(max) })} help={tx("fromTheEndOfThe")} />}
       </div>
       {secs.length > 1 && (
         <div className="sim-round-strip" aria-label={tx("eachRoundSLengthIn")}>
           {rounds.map((x, i) => (
-            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={`Round ${i + 1}: ${duration(x.seconds)}${x.winner ? `, ${x.winner === 1 ? "T" : "CT"} win` : ""}`} />
+            <span key={i} className={`sim-round w${x.winner}`} style={{ height: `${Math.max(6, (100 * x.seconds) / Math.max(1, max))}%` }} title={tx("round", { value: i + 1, duration: duration(x.seconds), part: x.winner ? tx("tWin", { count: x.winner }) : "" })} />
           ))}
         </div>
       )}

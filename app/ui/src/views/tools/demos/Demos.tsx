@@ -101,10 +101,10 @@ function useActions(onRenamed: (d: Demo, to: string) => void, onGone: (d: Demo) 
     askText(
       tx("aNewNameFor", { name: d.name }),
       { label: tx("name"), placeholder: stem(d.name), max: 60, value: stem(d.name) },
-      { ok: "Rename", busy: "Renaming…", check: (to) => nameProblem(to) ?? (to === stem(d.name) ? null : doing(d, "rename", () => renameNow(d, to))) },
+      { ok: tx("rename2"), busy: tx("renaming"), check: (to) => nameProblem(to) ?? (to === stem(d.name) ? null : doing(d, "rename", () => renameNow(d, to))) },
     );
   const remove = async (d: Demo) => {
-    if (!(await confirm(tx("deleteItCanTBe", { name: d.name }), { ok: "Delete", danger: true }))) return;
+    if (!(await confirm(tx("deleteItCanTBe", { name: d.name }), { ok: tx("delete2"), danger: true }))) return;
     await doing(d, "delete", async () => {
       const r = await deleteDemo(d);
       if (r.error) return toast(r.error, true);

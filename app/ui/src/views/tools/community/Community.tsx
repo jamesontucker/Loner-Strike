@@ -92,7 +92,7 @@ export default function Community({ maps }: ToolProps) {
   );
   useToolCrumbs(
     "community",
-    shown ? [tabCrumb.browse, { label: item.data?.name ?? "Creation" }] : tab === "publish" && publishMap ? [tabCrumb.publish, { label: publishMap.replace(/^(mode|prefab):(mine:)?/, "") }] : [tabCrumb[tab]],
+    shown ? [tabCrumb.browse, { label: item.data?.name ?? tx("creation") }] : tab === "publish" && publishMap ? [tabCrumb.publish, { label: publishMap.replace(/^(mode|prefab):(mine:)?/, "") }] : [tabCrumb[tab]],
   );
 
   return (
@@ -306,11 +306,11 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
 function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
   return (
     <button className="cm-card" onClick={onOpen} title={e.summary || e.name}>
-      <span className="cm-thumb">{e.image ? <img src={e.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="cm-noimg">{KIND_LABEL[e.kind]}</span>}</span>
+      <span className="cm-thumb">{e.image ? <img src={e.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="cm-noimg">{KIND_LABEL()[e.kind]}</span>}</span>
       <span className="cm-card-body">
         <span className="cm-card-title">{e.name}</span>
         <span className="muted small-note">
-          {KIND_LABEL[e.kind]}
+          {KIND_LABEL()[e.kind]}
           {e.author ? ` · ${e.author}` : ""}
           {e.updated || e.added ? ` · ${ago(e.updated || e.added)}` : ""}
           {e.have ? " · in your game" : ""}
@@ -341,7 +341,7 @@ function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack:
     <div className="tl-head">
       <div className="tl-head-title">
         <h3>{q.data?.name ?? tx("creation")}</h3>
-        {q.data && <span className="muted">{KIND_LABEL[q.data.kind]}{q.data.author ? ` by ${q.data.author}` : ""}</span>}
+        {q.data && <span className="muted">{KIND_LABEL()[q.data.kind]}{q.data.author ? ` by ${q.data.author}` : ""}</span>}
       </div>
       <div className="tl-head-actions">
         <button className="btn" onClick={onBack}>{tx("backToTheList")}</button>

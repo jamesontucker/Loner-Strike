@@ -47,7 +47,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
         </button>
       </div>
       <div className="sc-stickers" role="group" aria-label={tx("stickers")}>
-        {STICKERS.map((s) => (
+        {STICKERS().map((s) => (
           <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx("addASticker", { toLowerCase: s.label.toLowerCase() })} onClick={() => onSticker(s.id)}>
             <StickerIcon s={s} size={30} />
           </button>
@@ -57,7 +57,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
   );
 }
 
-const KIND_WORD: Record<Layer["kind"], string> = { image: "Picture", text: "Words", shape: "Sticker" };
+const KIND_WORD = (): Record<Layer["kind"], string> => ({ image: tx("picture2"), text: tx("words"), shape: tx("sticker") });
 
 function Icon({ d }: { d: string }) {
   return (
@@ -87,7 +87,7 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
     <section className="panel sc-layers" aria-label={tx("layers")}>
       <div className="sc-layers-head">
         <h3>{tx("layers")}</h3>
-        <Info text="The top of the list is drawn on top. Click a layer to pick it; the eye hides it, the lock stops it being picked on the canvas. Keys: Delete, Mod+D duplicate, [ and ] move down and up, arrows nudge (Shift: 10)." />
+        <Info text={tx("topListDrawnTop")} />
       </div>
       {top.length === 0 ? (
         <p className="muted sc-none">{tx("nothingYetAddAPicture")}</p>
@@ -96,11 +96,11 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
           {top.map((l) => (
             <li key={l.id} role="option" aria-selected={l.id === selected} className={`sc-layer${l.id === selected ? " on" : ""}${l.hidden ? " hidden" : ""}`} onClick={() => onSelect(l.id)}>
               <span className={`sc-kind ${l.kind}`} aria-hidden="true">
-                {l.kind === "image" ? <img src={l.src} alt="" /> : l.kind === "text" ? tx("aa") : <StickerIcon s={STICKERS.find((s) => s.id === (l as ShapeLayer).shape) ?? STICKERS[0]} size={18} />}
+                {l.kind === "image" ? <img src={l.src} alt="" /> : l.kind === "text" ? tx("aa") : <StickerIcon s={STICKERS().find((s) => s.id === (l as ShapeLayer).shape) ?? STICKERS()[0]} size={18} />}
               </span>
               <span className="sc-layer-name" title={l.name}>
                 {l.kind === "text" ? (l as TextLayer).text.split("\n")[0] || l.name : l.name}
-                <small className="muted">{KIND_WORD[l.kind]}</small>
+                <small className="muted">{KIND_WORD()[l.kind]}</small>
               </span>
               <button type="button" className="sc-icon-btn" aria-pressed={l.hidden} aria-label={l.hidden ? tx("show", { name: l.name }) : tx("hide", { name: l.name })} title={l.hidden ? tx("show2") : tx("hide2")} onClick={(e) => (e.stopPropagation(), onChange(l.id, { hidden: !l.hidden }))}>
                 <Icon d={l.hidden ? EYE_OFF : EYE} />
@@ -223,14 +223,14 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
 
   const set = (v: Partial<Layer>, key?: string) => onChange(v, key);
   return (
-    <section className="panel sc-inspector" aria-label={tx("settings", { v1: KIND_WORD[layer.kind] })}>
+    <section className="panel sc-inspector" aria-label={tx("settings", { v1: KIND_WORD()[layer.kind] })}>
       <div className="sc-insp-head">
-        <h3>{KIND_WORD[layer.kind]}</h3>
+        <h3>{KIND_WORD()[layer.kind]}</h3>
         {layer.locked && <span className="tag">{tx("locked")}</span>}
       </div>
       {layer.kind === "text" ? (
         <Field name={tx("words")} wide>
-          <textarea className="search sc-text" rows={2} maxLength={80} value={layer.text} aria-label={tx("words")} onChange={(e) => set({ text: e.target.value, name: e.target.value.split("\n")[0].slice(0, 40) || "Words" } as Partial<TextLayer>, "text")} />
+          <textarea className="search sc-text" rows={2} maxLength={80} value={layer.text} aria-label={tx("words")} onChange={(e) => set({ text: e.target.value, name: e.target.value.split("\n")[0].slice(0, 40) || tx("words") } as Partial<TextLayer>, "text")} />
         </Field>
       ) : (
         <Field name={tx("name")}>
@@ -309,12 +309,12 @@ function TextFields({ l, set }: { l: TextLayer; set: (v: Partial<TextLayer>, key
 }
 
 function ShapeFields({ l, set }: { l: ShapeLayer; set: (v: Partial<ShapeLayer>, key?: string) => void }) {
-  const current = STICKERS.find((s) => s.id === l.shape);
+  const current = STICKERS().find((s) => s.id === l.shape);
   return (
     <>
       <Field name={<>{tx("shape")} <span className="muted sc-current">{current?.label}</span></>} wide>
         <div className="sc-stickers picker" role="group" aria-label={tx("stickerShape")}>
-          {STICKERS.map((s) => (
+          {STICKERS().map((s) => (
             <button key={s.id} type="button" className="sc-sticker" aria-pressed={l.shape === s.id} title={s.label} aria-label={s.label} onClick={() => set({ shape: s.id, name: s.label, h: l.w * (s.aspect ?? 1) })}>
               <StickerIcon s={s} size={22} />
             </button>

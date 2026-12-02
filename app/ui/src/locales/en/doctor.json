@@ -128,5 +128,16 @@
   "updateTheDownloadList": "Update the download list",
   "updatingTheListLeavesThem": "Updating the list leaves them out.",
   "wonTGetThose": "won't get those",
-  "worthALook": "Worth a look"
+  "worthALook": "Worth a look",
+  "doctorLooksTextureFiles": "The doctor looks for the texture files, models, sounds and sky a map needs, the list of files players download with it, the bots' nav and the overview, and fixes what it safely can. The badges here are a quick look; the full check runs when you open a map.",
+  "downloadListRes": "Download list (.res)",
+  "passed": "Passed",
+  "problem": "Problem",
+  "gameMayNotLoad": "{{replace}}. The game may not load it; getting it again usually fixes this.",
+  "doesntLookCopyingPuts": "In {{value}}, where {{game}} doesn't look. Copying puts them in {{game}}; nothing is replaced.",
+  "playerFilesNeedsNo": "Every player has it and its files; it needs no list.",
+  "resMissing": "{{name}}.res is missing {{missingCount}}",
+  "theresNoRes": "There's no {{name}}.res",
+  "resLists": "{{name}}.res lists {{listed}}",
+  "resNamesNotComputer": "{{name}}.res names {{brokenCount}} not on this computer"
 }

@@ -132,5 +132,13 @@
   "withBotsOnBothSides": "With bots on both sides, a big lean points at the map: one side runs further, or there's a choke it can't take.",
   "withNoEnemyInSight": "with no enemy in sight",
   "working": "Working",
-  "worthALook": "Worth a look"
+  "worthALook": "Worth a look",
+  "navAreas": "of {{navAreas}} nav areas",
+  "noNav": "no nav",
+  "middle": "middle of {{secsCount}}; {{duration}} to {{duration2}}",
+  "tWin_one": ", T win",
+  "tWin_other": ", CT win",
+  "round": "Round {{value}}: {{duration}}{{part}}",
+  "falls": "Falls",
+  "fights": "Fights"
 }

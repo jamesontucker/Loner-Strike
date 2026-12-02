@@ -91,7 +91,7 @@ export function WavesTab() {
   const modeName = info?.name ?? w.mode;
   const reset = () =>
     run("Resetting…", async () => {
-      if (!(await ask(`Go back to ${modeName}'s own waves? Your list for it is removed from waves.ini.`, { ok: "Reset" }))) return;
+      if (!(await ask(tx("goBackSOwn", { modeName }), { ok: tx("reset2") }))) return;
       const r = await resetWaves(w.mode);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("reset"));
@@ -117,7 +117,7 @@ export function WavesTab() {
       )}
       <div className="panel">
         <Rows bare>
-          <Row name={tx("mode")} note={info ? info.name : "A mode that reads waves.ini by its id"}>
+          <Row name={tx("mode")} note={info ? info.name : tx("modeReadsWavesIni")}>
             <span className="row">
               <select value={mode} aria-label={tx("mode")} onChange={(e) => setMode(e.target.value)}>
                 {st.data.modes.map((m) => (
@@ -139,7 +139,7 @@ export function WavesTab() {
             name={tx("boss")}
             note={
               w.own_rounds
-                ? `${modeName}'s own: a baby garg at wave 7, then a boss or gonarch every 5th from 10; hound and snark packs every 6th; heavies from 11`
+                ? tx("sOwnBabyGarg", { modeName })
                 : w.boss
                   ? tx("aLeadsEveryThWave", { boss: w.boss, v2: w.boss_every || "—" })
                   : tx("noBossWaves")
@@ -202,7 +202,7 @@ export function WavesTab() {
             ))}
             <span role="columnheader">{tx("mix")}</span>
             <span role="columnheader">
-              {tx("theseWaves")} <Info text="Hunt and flee for just these waves; Default uses the settings above." />
+              {tx("theseWaves")} <Info text={tx("huntFleeWavesDefault")} />
             </span>
             <span />
           </div>
@@ -292,10 +292,7 @@ export function WavesTab() {
 
       <div className="panel">
         <h4 className="cs-sub">{tx("whereTheyComeFrom")}</h4>
-        <p className="muted cs-hint">
-          Waves come out of wave spawners placed on the map. Last Stand puts its own on the stock maps it knows (and one at the Terrorist spawn on any other); place your own in the map editor to choose
-          where, how far apart and how fast they come.
-        </p>
+        <p className="muted cs-hint">{tx("wavesComeWaveSpawners")}</p>
         <button type="button" className="btn" onClick={() => go("tools", "editor:components")}>
           {tx("placeInMap")}
         </button>

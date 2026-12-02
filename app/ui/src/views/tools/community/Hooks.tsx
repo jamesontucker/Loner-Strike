@@ -66,11 +66,11 @@ export function CommunityModes() {
     <section>
       <div className="section-head">
         <div className="section-title"><h3>{tx("modesFromCommunity")}</h3></div>
-        <p>Made by others in the Game Mode Studio and built on this computer. They're in your mode list; Remix one in Tools &gt; Community to make it your own.</p>
+        <p>{tx("madeOthersGameMode")}</p>
         <div className="section-actions"><CommunityLink kind="mode" label={tx("browseCommunityModes")} /></div>
       </div>
       {rows.length ? (
-        <Rows rows={rows} what="To put one on a dedicated server, open the server's Community content tab." />
+        <Rows rows={rows} what={tx("putOneDedicatedServer")} />
       ) : (
         <p className="muted small-note">{tx("noneYetOtherPlayersGame")}</p>
       )}
@@ -115,9 +115,9 @@ export function CommunitySprays() {
         <CommunityLink kind="spray" label={tx("browseCommunitySprays")} />
       </div>
       {rows.length ? (
-        <Rows rows={rows} what="Removing one puts back the spray you had before it." />
+        <Rows rows={rows} what={tx("removingOnePutsBack")} />
       ) : (
-        <p className="muted small-note">None yet. Sprays other Loner-Strike players made install in a click; removing one puts yours back.</p>
+        <p className="muted small-note">{tx("noneYetSpraysOther")}</p>
       )}
     </section>
   );

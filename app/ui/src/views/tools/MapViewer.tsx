@@ -21,12 +21,12 @@ import { matches, searchWords } from "./common/search";
 import { tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
-const NO_3D = (
+const NO_3D = () => ((
   <LoadError
-    title="Your system can't show 3D"
-    text="Loner-Strike couldn't start 3D drawing on this computer. Updating your system or graphics drivers usually fixes this."
+    title={tx("systemCantShow3d")}
+    text={tx("lonerStrikeCouldntStart")}
   />
-);
+));
 
 export default function MapViewer({ maps }: { maps: MapInfo[] }) {
   const map = useTools((s) => s.map);
@@ -132,7 +132,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
       )}
       {ents.isError && <Banner>{tx("thisMapSEntitiesCouldn")}</Banner>}
       {!webgl ? (
-        NO_3D
+        NO_3D()
       ) : failed ? (
         <LoadError title={tx("couldnTOpen", { map })} text={failed} onRetry={() => void mesh.refetch()} />
       ) : (
@@ -196,18 +196,18 @@ function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null
   );
 }
 
-const HINTS: Record<CameraMode, string> = {
-  orbit: "Drag to turn · Right-drag to move · Scroll to zoom · Click to pick",
-  fly: "Click the view to look around",
-  top: "Drag to move · Scroll to zoom · Click to pick",
-};
+const HINTS = (): Record<CameraMode, string> => ({
+  orbit: tx("dragTurnRightDrag"),
+  fly: tx("clickViewLookAround"),
+  top: tx("dragMoveScrollZoom"),
+});
 
 function StatusBar() {
   const status = useTools((s) => s.status);
   const hover = useTools((s) => s.hover);
   const camera = useTools((s) => s.camera);
   const looking = useTools((s) => s.looking);
-  const hint = camera === "fly" && looking ? tx("wasdToMoveShiftFaster") : HINTS[camera];
+  const hint = camera === "fly" && looking ? tx("wasdToMoveShiftFaster") : HINTS()[camera];
   return (
     <div className="tools-status" aria-live="off">
       <span className="mono" title={tx("whereTheCameraIsIn")}>

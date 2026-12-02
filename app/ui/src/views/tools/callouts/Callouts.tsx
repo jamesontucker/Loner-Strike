@@ -180,7 +180,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     setSelected(s);
   };
   const rename = async (place: string) => {
-    const to = await askText(tx("renameOnEveryAreaThat", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: "Rename" });
+    const to = await askText(tx("renameOnEveryAreaThat", { place }), { label: tx("newName"), placeholder: place, max: 31 }, { ok: tx("rename2") });
     if (to === null || !to || to === place) return;
     if (!validPlace(to)) return toast(tx("useLettersAndNumbersAnd"), true);
     setNames(areas.filter((a) => a.place === place).map((a) => a.id), to, `rename ${place} to ${to}`);
@@ -221,7 +221,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
   };
 
   const back = async () => {
-    if (changes.length && !(await confirm(tx("youHaveUnsavedNameChange", { count: changes.length, v2: changes.length === 1 ? "" : "s" }), { ok: "Leave", danger: true }))) return;
+    if (changes.length && !(await confirm(tx("youHaveUnsavedNameChange", { count: changes.length, v2: changes.length === 1 ? "" : "s" }), { ok: tx("leave"), danger: true }))) return;
     onBack();
   };
 
@@ -293,7 +293,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
         <button className="btn" onClick={redo} disabled={at >= history.length - 1} title={at < history.length - 1 ? tx("redo", { what: history[at + 1].what }) : tx("nothingToRedo")}>{tx("redo2")}</button>
       </div>
       {locked && <Banner><Trans t={tx} k="theGameHasLoadedYou" vars={{ map }} /></Banner>}
-      {nav.matchesMap === false && <Banner>This nav was made for another version of the map. Names still work; the map doctor can teach bots the map again.</Banner>}
+      {nav.matchesMap === false && <Banner>{tx("navMadeAnotherVersion")}</Banner>}
 
       <div className="tools-viewer">
         <div className="tools-stage">
@@ -357,7 +357,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           <section className="tools-panel">
             <h3>
               {tx("places")} <span className="muted small-note">{counts.length}</span>
-              <Info text="Click a place to pick its areas (Shift adds) and make it the brush. Names with 🔊 have a radio voice line; any other name works in bot chat and voice commands (capitals and _ become spaces: UpperTunnel is 'upper tunnel'). Saving adds new names to the game's place list (BotChatter.db), which it needs to keep them." />
+              <Info text={tx("clickPlacePickAreas")} />
             </h3>
             {counts.length === 0 ? (
               <Empty plain text={nav.usual ? tx("noPlacesYetPaintSome") : tx("noPlacesYetPickAreas")} />
@@ -379,7 +379,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </section>
 
           <section className="tools-panel">
-            <h3>{tx("suggestions")} <Info text="Suggestions only fill in names on the map; nothing is saved until you save, and Undo takes them back." /></h3>
+            <h3>{tx("suggestions")} <Info text={tx("suggestionsFillNamesMap")} /></h3>
             <div className="co-suggest">
               <BusyButton className="btn small" busy={suggesting === "marks"} label={tx("fromBombSitesAndSpawns")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("marks")} />
               {nav.usual && <BusyButton className="btn small" busy={suggesting === "usual"} label={tx("theUsualCallouts")} busyLabel={tx("working")} disabled={suggesting !== null} onClick={() => fetchSuggest("usual")} />}
