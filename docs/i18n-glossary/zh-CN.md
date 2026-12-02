@@ -262,3 +262,24 @@ Compile 编译 · Test run 测试运行 · Playtest 试玩 · Install 安装 · 
 cast 类型转换 · component 组件 · creature 生物 · Requirements 依赖. Node titles and node names in text (Branch, Delay, Get, Set,
 Call, Make, Break, Find Marker, Round Started...) stay English, since the node catalog shows them in English; example mode names
 (Infection, Rifle Reward, Last Stand, Battle Royale) stay English in the Studio for the same reason.
+
+## Community, Creature Studio, spray maker, bot people (added with community/creatures/spray/people)
+
+Community: creation 作品 · Browse / Installed / Publish / Yours 浏览 / 已安装 / 发布 / 我的 · Try it 试试 · Get / Get everything
+获取 / 全部获取 · publish 发布 · package 包 (Make the package 打包) · list / unlist / list again 上架 / 下架 / 重新上架 ·
+entry 条目 · remix 改编 · prefab 预制件 · credits / permissions 署名 / 许可 · cover card 封面卡片 · badges 徽章: Works with bots
+支持机器人 · Checked with bots 机器人实测通过 · Featured 精选 · Made with Loner-Strike 用 Loner-Strike 制作 · Must fix 必须修复 ·
+Worth a look 值得一看 · Update available 有更新 · the Loner-Strike list Loner-Strike 列表 · moderator (Loner-Strike team) 审核员 ·
+bot nav 机器人导航 · bot map knowledge 机器人地图知识 · radar picture 雷达图 · next map change 下次换图 · ported 移植 · maker 作者 ·
+GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) stay English.
+Creature Studio: type 类型 · built in 内置 · template 模板 · wave 波 / 波次 (第 3 波) · mix / weight 配比 / 权重 · lineup 波次表 ·
+boss Boss · pack round 群袭波 · tier 阶 (2 阶) · enrage(d) 狂暴 · aggression 攻击性 · Hunt / Guard / Patrol / Wander / Stand still /
+Keep away 追杀 / 守卫 / 巡逻 / 游荡 / 原地不动 / 保持距离 · home / home range 原位 / 活动范围 · flee point 逃跑点 · stand-in 替身 ·
+tint 着色 · wave spawner 波次刷怪点 · spawn (verb) 刷出 · health 生命值 · Half-Life creatures: headcrab 猎头蟹 · garg 加刚图亚 ·
+gonarch 猎头蟹母 · vortigaunt 弗地冈人 · houndeye/hound 猎犬眼 · snark 蛇鲨 · templates: Zombie 僵尸 · Runner 疾跑者 · Brute 蛮兵 ·
+Spitter 喷吐者 · Assassin 刺客 · Soldier 士兵 · Turret 炮塔.
+Spray maker: design 设计 · layer 图层 · sticker 贴纸 · canvas 画布 · template 模板 · lettering 文字样式 · words 文字 ·
+one color / full color 单色 / 全彩 · snap 吸附 · read-only 只读 · YOUR TAG 你的 ID · opacity 不透明度 · Install for 安装到.
+Bot people: kind of people 玩家类型 · trait 特征 · value 值 · fixed / random 固定 / 随机 · weight 权重 · regular 常客 ·
+Never together 互斥特征 · Fresh name 换新名字 · play styles: Rusher Rush 型 · Roamer 游走型 · Lurker 偷人型 · Careful 谨慎型 ·
+Camper 蹲点型 · Knifer 刀狂 · Nade thrower 雷王 · Ex-clan pro 前战队高手 · tilty 易上头 · chill 淡定 · troll 喷子 · spammer 刷屏.
