@@ -79,9 +79,9 @@
     "bookmarkSet": "{{number}}. yer imi ayarlandı ({{mod}}{{number}} buraya geri getirir).",
     "noBookmark": "Henüz {{number}}. yer imi yok: {{mod}}Shift+{{number}} görünümü saklar.",
     "start": {
-      "roundStarted": "Round Started",
-      "playerKilled": "Player Killed",
-      "playerSpawned": "Player Spawned"
+      "roundStarted": "Raunt başladı",
+      "playerKilled": "Oyuncu öldü",
+      "playerSpawned": "Oyuncu spawn oldu"
     },
     "thatCantGo": "Bu, kanvasa konamaz.",
     "selectWhatFeeds": "Onu besleyenleri seç",
@@ -156,8 +156,8 @@
         "heading": "\"{{name}}\" değişkeni silinsin mi?",
         "replaceWhich": "Hangi değişkenle değiştirilsin",
         "noOther": "Uyan başka değişken yok (aynı tür ve kapsam).",
-        "switch": "Get, Set ve Add node'ları seçtiğine geçer, kablolarıyla birlikte.",
-        "goToo": "Get, Set ve Add node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
+        "switch": "\"Değişkeni al\", \"Değişken ayarla\" ve \"Değişkene ekle\" node'ları seçtiğine geçer, kablolarıyla birlikte.",
+        "goToo": "\"Değişkeni al\", \"Değişken ayarla\" ve \"Değişkene ekle\" node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
       },
       "fn": {
         "title": "Fonksiyonu sil",
@@ -172,8 +172,8 @@
         "heading": "\"{{name}}\" Custom Event'i silinsin mi?",
         "replaceWhich": "Hangi Custom Event ile değiştirilsin",
         "noOther": "Uyan başka Custom Event yok (aynı tür ve kapsam, aynı pin'ler).",
-        "switch": "Call node'ları, zamanlayıcıları ve Custom Event node'ları seçtiğine geçer, kablolarıyla birlikte.",
-        "goToo": "Call node'ları, zamanlayıcıları ve Custom Event node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
+        "switch": "\"Custom Event çağır\" node'ları, zamanlayıcıları ve Custom Event node'ları seçtiğine geçer, kablolarıyla birlikte.",
+        "goToo": "\"Custom Event çağır\" node'ları, zamanlayıcıları ve Custom Event node'ları da gider. Akış onların etrafından birleştirilir; besledikleri girişlerde düzeltilecek bir sorun görünür."
       }
     },
     "whatHappens": "Onlara ne olacak",
@@ -270,7 +270,7 @@
     "removeTheKey": "{{name}} key'ini kaldır",
     "removeTheMapMarkerNodes": "\"{{label}}\" harita işareti kaldırılsın mı? Onu kullanan node'lar değiştirilene kadar sorun gösterir.",
     "mapsUseThemselvesPickAnother": "Haritalar \"{{name}}\" adını kendileri kullanıyor: başka bir isim seç.",
-    "addACustomEventNode": "Herhangi bir event grafiğine onun için bir Custom Event node'u ekle (çalışacak olan), çalışması gereken yere de Call {{name}} ya da Set Timer by {{name}} koy. Hepsi node aramasında.",
+    "addACustomEventNode": "Herhangi bir event grafiğine onun için bir Custom Event node'u ekle (çalışacak olan), çalışması gereken yere de \"{{name}} çağır\" ya da \"{{name}} ile zamanlayıcı kur\" koy. Hepsi node aramasında.",
     "startsWithEveryFieldEmpty": "Tüm alanlar boş başlar",
     "startsAsNothing": "Boş başlar",
     "newDataTable": "Yeni veri tablosu…",
@@ -321,7 +321,7 @@
     "lsEvent": "ls_event",
     "infoTarget": "info_target",
     "named": "(adı",
-    "triggerItATriggerMultiple": "); onu tetikle (onu hedefleyen bir trigger_multiple ya da buton). Player onu tetikleyen kişidir; sayılar ve metinler entity'nin a ve b key'lerinden gelir.",
+    "triggerItATriggerMultiple": "); onu tetikle (onu hedefleyen bir trigger_multiple ya da buton). \"Oyuncu\" onu tetikleyen kişidir; sayılar ve metinler entity'nin a ve b key'lerinden gelir.",
     "eachServerKeepsItsOwn": ". Her sunucu kendi değerini tutar; mod onu harita başlarken ve her yeni rauntta okur.",
     "member": {
       "input": "Giriş {{number}}",
@@ -333,10 +333,10 @@
       "output": "Çıkış ekle",
       "field": "Alan ekle"
     },
-    "usedByGetSet_other": "{{count}} node kullanıyor. Get ya da Set için soldan kanvasa sürükle.",
+    "usedByGetSet_other": "{{count}} node kullanıyor. \"Değişkeni al\" ya da \"Değişken ayarla\" için soldan kanvasa sürükle.",
     "libraryNewer": "Kütüphanende daha yeni bir \"{{name}}\" var (sürüm {{version}}; bu kopya sürüm {{current}}).",
-    "markerHelp_other": "Haritada: <code>kind</code> değeri \"{{id}}\" olan bir <code>ls_marker</code>. {{count}} node kullanıyor; Find Marker için kanvasa sürükle.",
-    "markerHelpPath_other": "Haritada: <code>kind</code> değeri \"{{id}}\" olan, her nokta için bir tane ve sırası 1, 2, 3… olan <code>ls_marker</code>'lar. {{count}} node kullanıyor; Find Marker için kanvasa sürükle.",
+    "markerHelp_other": "Haritada: <code>kind</code> değeri \"{{id}}\" olan bir <code>ls_marker</code>. {{count}} node kullanıyor; \"İşaret bul\" için kanvasa sürükle.",
+    "markerHelpPath_other": "Haritada: <code>kind</code> değeri \"{{id}}\" olan, her nokta için bir tane ve sırası 1, 2, 3… olan <code>ls_marker</code>'lar. {{count}} node kullanıyor; \"İşaret bul\" için kanvasa sürükle.",
     "seconds": "{{seconds}} sn",
     "looping": "döngüde",
     "autoplays": "her raunt başında oynar",
@@ -371,11 +371,11 @@
     "everySettingIsAlready": "Her ayar zaten listede.",
     "arraysMapsAndStructs": "Array'ler, map'ler ve struct'lar tüm mod için tutulur",
     "noLonger": " (artık yok)",
-    "pureNoFlowPins": "Pure: çağrıldığı yerde akış pin'i yok; çıkışları kullanıldığı yerde hesaplanır (Delay olmaz)",
+    "pureNoFlowPins": "Pure: çağrıldığı yerde akış pin'i yok; çıkışları kullanıldığı yerde hesaplanır (\"Gecikme\" olmaz)",
     "calledFromPlaces_other": "{{count}} yerden çağrılıyor.",
     "usedByNodes_other": "{{count}} node kullanıyor.",
     "startsAt00": "0 0 0'dan başlar",
-    "drag": "Make için soldan kanvasa sürükle; Break, Set Field ve onun array'leri node aramasında.",
+    "drag": "\"Struct oluştur\" için soldan kanvasa sürükle; \"Struct'ı ayır\", \"Alan ayarla\" ve onun array'leri node aramasında.",
     "makeANewOne": {
       "struct": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde Struct'lar'ın yanındaki +)",
       "enum": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde Enum'lar'ın yanındaki +)",
@@ -534,7 +534,7 @@
     "clickOrDrag": "{{description}} (tıkla ya da sürükle)",
     "addAnEventGraph": "Event grafiği ekle (düzen için: Rauntlar, Market, Botlar...)",
     "comesWithTheApp": "{{description}} · uygulamayla gelir (çift tıkla ya da sürükle)",
-    "findMarker": "Find Marker için kanvasa sürükle"
+    "findMarker": "\"İşaret bul\" için kanvasa sürükle"
   },
   "nodeHelp": {
     "nodeHelp": "Node yardımı",
@@ -599,17 +599,17 @@
     "callFunction": "Bu modun fonksiyonunu çağır.",
     "callFunctionPure": "Bu modun fonksiyonunu çağır (pure).",
     "customEvent": "Custom Event: {{name}}",
-    "callEvent": "Call {{name}}",
+    "callEvent": "{{name}} çağır",
     "runsNow": "{{name}} şimdi çalışır.",
     "enumValue": "{{name}} değeri: {{value}}.",
     "recentlyUsed": "Son kullanılanlar",
     "theSelectedNodesBecome": "Seçili node'lar buradan çağrılan kendi fonksiyonlarına dönüşür.",
     "runsWhenIsCalled": "{{name}} çağrılınca çalışır (ya da harita tetikleyince).",
-    "setTimer": "Set Timer by {{name}}",
-    "switch": "Switch on {{name}}",
+    "setTimer": "{{name}} ile zamanlayıcı kur",
+    "switch": "Switch: {{name}}",
     "goesToTheOutput": "{{name}} için olan çıkışa gider.",
     "runsNowWithThese": "{{name}} şimdi bu değerlerle çalışır.",
-    "selectedNodesBecome": "Seçili node'lar bir makroya dönüşür (birkaç akış girişi ve çıkışı, Delay olabilir).",
+    "selectedNodesBecome": "Seçili node'lar bir makroya dönüşür (birkaç akış girişi ve çıkışı, \"Gecikme\" olabilir).",
     "outOfFavorites": "Favorilerden çıkar",
     "titleToFavorites": "{{title}} favorilere ekle",
     "category": {
@@ -918,7 +918,7 @@
     "import": "İçe aktar",
     "column": "+ Sütun",
     "row2": "+ Satır",
-    "rowsCountFrom0Get": "Satırlar 0'dan sayılır (Get Cell'in Row'u). Get Row bir satırı key'inden bulur.",
+    "rowsCountFrom0Get": "Satırlar 0'dan sayılır (\"Hücre al\" node'unun \"Satır\"ı). \"Satır al\" bir satırı key'inden bulur.",
     "deleteTable": "Tabloyu sil",
     "done": "Bitti",
     "copiedAsCsv": "CSV olarak kopyalandı.",
@@ -1010,8 +1010,8 @@
     "playtest": "Test et",
     "saveAndInstall": "Kaydet ve Kur",
     "help": "Yardım",
-    "eachBoxIsANode": "Her kutu bir node'dur; kablolar aralarında akışı (beyaz) ve değerleri (türe göre renkli) taşır. Kare pin'ler dosya tutar, pin üstündeki harf ne tür bir şey olduğunu söyler (C bir yaratık), Creature pin'ine bırakılan bir Entity kablosu cast'i önerir (As Creature). Taşımak için sürükle, yakınlaştırmak için tekerlek, kaydırmak için boş alanı sürükle. Renkli kutular her parçayı açıklayan notlardır.",
-    "rightClickEmptySpacePress": "Boş alana sağ tıkla, Boşluk'a bas ya da bir pin'den kablo çekip bırak: node listesi açılır ve içinde arama yapabilirsin. Kablo bırakınca sadece uyan node'lar listelenir. Kısayollar: B (Branch), S (Sequence), D (Delay) ya da F (For Each Player) basılı tutup boş alana tıkla.",
+    "eachBoxIsANode": "Her kutu bir node'dur; kablolar aralarında akışı (beyaz) ve değerleri (türe göre renkli) taşır. Kare pin'ler dosya tutar, pin üstündeki harf ne tür bir şey olduğunu söyler (C bir yaratık), Yaratık pin'ine bırakılan bir Entity kablosu cast'i önerir (\"Yaratık olarak\"). Taşımak için sürükle, yakınlaştırmak için tekerlek, kaydırmak için boş alanı sürükle. Renkli kutular her parçayı açıklayan notlardır.",
+    "rightClickEmptySpacePress": "Boş alana sağ tıkla, Boşluk'a bas ya da bir pin'den kablo çekip bırak: node listesi açılır ve içinde arama yapabilirsin. Kablo bırakınca sadece uyan node'lar listelenir. Kısayollar: B (\"Dallanma\"), S (\"Sıra\"), D (\"Gecikme\") ya da F (\"Her oyuncu için\") basılı tutup boş alana tıkla.",
     "pickANodeToSee": "Ayarlarını görmek ve değiştirmek için bir node seç. Hiçbir şey seçili değilken modun adı, açıklaması ve oyun ayarları buradadır.",
     "saveKeepsTheGraphInstall": "Kaydet grafiği saklar. Kur onu derler ve oyunun modlarına ekler, böylece Oyna sayfasında ve oyun içi menüde olur.",
     "nodeHelpExplainsEveryNode": "Node yardımı her node'u, içine bırakabileceğin bir örnekle anlatır (ya da seçili bir node'da F1'e bas). Bu tur da orada. Mod yaparken iyi eğlenceler!",
@@ -1019,7 +1019,7 @@
     "inHelpMenu": "İstediğin zaman ? menüsünde.",
     "aOneMinuteTour": "Örnek bir modda bir dakikalık tur: kanvas, node eklemek, kontroller, Test ve Kur.",
     "thisIsInfectionOne": "Bu, örnek modlardan biri olan Infection. Bir mod node'lardan oluşur: bir şey olduğunda (raunt başlar, bir oyuncu ölür) bir şeyleri kontrol et ve bir şeyler yap. Hadi etrafa bakalım. Yaklaşık bir dakika sürer.",
-    "theModesOwnPieces": "Modun kendi parçaları: değişkenleri (burada Infection Started), fonksiyonları (Infect: zombi yapan şey), grafikleri ve snippet'leri. Herhangi birini kanvasa sürükle: Ctrl (⌘) basılıyken bir değişken Get, Alt (⌥) ile Set bırakır. Grafiğini açmak için bir fonksiyona çift tıkla.",
+    "theModesOwnPieces": "Modun kendi parçaları: değişkenleri (burada Infection Started), fonksiyonları (Infect: zombi yapan şey), grafikleri ve snippet'leri. Herhangi birini kanvasa sürükle: Ctrl (⌘) basılıyken bir değişken \"Değişkeni al\", Alt (⌥) ile \"Değişken ayarla\" bırakır. Grafiğini açmak için bir fonksiyona çift tıkla.",
     "theQuickCheckRuns": "Hızlı kontrol sen düzenledikçe çalışır ve çalışmayacak her şeyi listeler, örneğin hiçbir şeyin çalıştırmadığı bir node ya da eksik bir kablo. Node'una atlamak için bir soruna tıkla.",
     "runsTheRealCompiler": "Modda gerçek derleyiciyi çalıştırır, kurmadan ya da oyunu başlatmadan. Her şey yolundaysa yanındaki simge yeşil olur.",
     "playsTheMode": "Modu gizli bir sunucuda botlarla yaklaşık iki dakika oynar ve ne olduğunu raporlar: node'larına bağlı hatalar, ne kadar ağır olduğu ve hangi node'ların hiç çalışmadığı. Oyununa dokunulmaz.",
@@ -1135,7 +1135,7 @@
   "pins": {
     "array": "{{type}} array'i",
     "map": "Map: {{key}} → {{type}}",
-    "switch": "Switch on {{name}}"
+    "switch": "Switch: {{name}}"
   },
   "curves": {
     "ease": {

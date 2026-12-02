@@ -404,6 +404,22 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
   Print String "Metin yazdır", Timeline "Timeline". Old Play Sound At "Konumda ses çal".
 - **Named in part 2's help, use as titles in part 3**: Play Sound at Location "Konumda 3D
   ses çal" (part 3's Play Sound on Entity then "Entity'de ses çal").
+- **Part 3 (nodes 443-662)**: grenade "el bombası" (C4 stays "bomba"): Grenade Thrown /
+  Exploded "El bombası atıldı / patladı", Set Grenade Fuse "El bombası fitili ayarla" · button
+  (game key) "tuş": Player Pressed Button "Oyuncu tuşa bastı" · cooldown "bekleme süresi"
+  (palette "Bekleme süreleri"), Is Ready "Hazır mı?" · trigger volume overlaps: Begin / End
+  Overlap "Alana girdi / Alandan çıktı", Is Overlapping "Alanda mı?" · Bullet Hit "Kurşun isabet
+  etti" (bullet "kurşun", projectile "mermi") · attachment "bağlantı noktası" · Player Command
+  "Oyuncu komutu", Tell Player To Bind "Oyuncuya bind göster" · On Tick "Her tick'te" · Break X
+  "X'i ayır" (Vektörü ayır, Struct'ı ayır, Rengi ayır), Make X "X oluştur" · map collection nodes
+  "Map'e ekle / Map'te bul / Map key'leri" (label "Map", never "Harita") · Volume (sound)
+  "Ses seviyesi", Pitch (sound) "Perde", Pitch (angle) "Pitch" · Strength "Şiddet" · Loop Sound
+  "Sesi döngüde çal", Handle "Tutamaç" · NPC Move To / Follow Path / Stop "NPC'yi gönder / NPC'yi
+  yolda yürüt / NPC'yi durdur" · Start Vote "Oylama başlat", Tie "Berabere" · radio lines and
+  soundtrack names stay English (the game's audio), "Announcer" "Spiker" · casts "NPC olarak,
+  Mermi olarak, Tetikleme alanı olarak, Hedef işareti olarak, Bileşen olarak".
+- **studio.json patterns**: "Call {{name}}" "{{name}} çağır" · "Set Timer by {{name}}" "{{name}}
+  ile zamanlayıcı kur" · "Switch on {{name}}" "Switch: {{name}}" (no suffix on the placeholder).
 - **Part 2 pins**: Loop Body "Döngü gövdesi" · Completed "Tamamlandı" · First / Last "İlk"
   / "Son" · Limit "Sınır" · Default "Varsayılan" · Cases "Durumlar" · Selection "Seçim" ·
   Holds (array/value type setting) "İçerik türü"; "the type set in Holds" '"İçerik türü"
