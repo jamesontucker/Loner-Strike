@@ -1,6 +1,6 @@
 {
   "admins": {
-    "leaveWithoutSavingYourChanges": "Sair sem salvar suas mudanças nesta pessoa?",
+    "leaveWithoutSavingYourChanges": "Sair sem salvar as mudanças nessa pessoa da lista?",
     "leaveWithoutSaving": "Sair sem salvar",
     "couldntReachTheApp": "Não foi possível falar com o app.",
     "couldntSaveThatTryAgain": "Não foi possível salvar. Tente de novo.",
@@ -153,7 +153,7 @@
     "ban": "Banir",
     "whoHasJoinedIsKept": "Quem já entrou fica registrado no Loner-Strike do dono, que não está compartilhando isso aqui.",
     "nobodyHasJoinedYetPeople": "Ninguém entrou ainda. As pessoas aparecem aqui na primeira vez que conectam.",
-    "onlyPeopleJoiningThroughSteam": "Só quem entra pela Steam tem SteamID. Num jogo em LAN ou offline, elas aparecem como STEAM_ID_LAN e não dá para listar, dar cargos nem banir aqui.",
+    "onlyPeopleJoiningThroughSteam": "Só quem entra pela Steam tem SteamID. Num jogo em LAN ou offline, os jogadores aparecem como STEAM_ID_LAN e não dá para listar, dar cargos nem banir aqui.",
     "joined_one": " · entrou {{ago}} · {{count}} visita",
     "joined_other": " · entrou {{ago}} · {{count}} visitas",
     "joined_many": " · entrou {{ago}} · {{count}} visitas",

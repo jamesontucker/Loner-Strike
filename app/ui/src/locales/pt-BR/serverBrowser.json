@@ -20,7 +20,7 @@
     "password": "Senha",
     "valveAntiCheat": "Valve Anti-Cheat",
     "lastPlayed": "Última vez",
-    "noServersMatchTheFilters": "Nenhum servidor corresponde aos filtros.",
+    "noServersMatchTheFilters": "Nenhum servidor encontrado com esses filtros.",
     "ms": "{{ping}} ms",
     "noReply": "Sem resposta",
     "hideFilters": "Ocultar filtros",
@@ -51,7 +51,7 @@
     "latency": "Ping",
     "lessThanMs": "Menos de {{ping}} ms",
     "hasPeoplePlaying": "Com gente jogando",
-    "serverNotFull": "Servidor não cheio",
+    "serverNotFull": "Com vagas",
     "noPassword": "Sem senha"
   },
   "serverInfo": {

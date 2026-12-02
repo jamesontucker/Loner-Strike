@@ -23,7 +23,7 @@
     "itsOffFillInThe": "Está desligado. Preencha as configurações e clique em Instalar.",
     "runningOnTheServerIt": "Rodando no servidor. Ele manda as mensagens no Discord. Adicione um endereço para downloads rápidos, Controle compartilhado para quem ajuda e o seu site.",
     "game": "Jogo",
-    "thePageWorksTheGame": "A página funciona. O servidor do jogo não está respondendo a ela agora, então o seu site mostra ele como offline.",
+    "thePageWorksTheGame": "A página funciona. O servidor do jogo não está respondendo a ela agora, então o seu site o mostra como offline.",
     "statusPageAddress": "Endereço da página de status",
     "visitCounterAddress": "Endereço do contador de visitas",
     "fastDownloads": "Downloads rápidos",
@@ -130,12 +130,12 @@
   },
   "secretShow": {
     "token": "Mostrar o token do túnel",
-    "live": "Mostrar a mensagem de status ao vivo",
-    "busy": "Mostrar quando a galera entra"
+    "live": "Mostrar o webhook da mensagem de status ao vivo",
+    "busy": "Mostrar o webhook \"Quando a galera entra\""
   },
   "secretHide": {
     "token": "Ocultar o token do túnel",
-    "live": "Ocultar a mensagem de status ao vivo",
-    "busy": "Ocultar quando a galera entra"
+    "live": "Ocultar o webhook da mensagem de status ao vivo",
+    "busy": "Ocultar o webhook \"Quando a galera entra\""
   }
 }

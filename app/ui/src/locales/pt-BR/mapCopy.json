@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Não foi possível falar com o app."
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "Perdemos o acompanhamento da cópia. Confira os mapas do servidor para ver o que chegou.",
+    "lostTrackOfTheCopy": "Não deu para acompanhar a cópia. Confira os mapas do servidor para ver o que chegou.",
     "copied": "Copiado.",
     "couldntCopyThoseMaps": "Não foi possível copiar esses mapas.",
     "stopping": "Parando…"
@@ -44,7 +44,7 @@
     "noMapsPickedYet": "Nenhum mapa escolhido ainda",
     "yourMaps": "Seus mapas",
     "conditionZero": "Condition Zero · ",
-    "noMapsMatch": "Nenhum mapa corresponde.",
+    "noMapsMatch": "Nenhum mapa encontrado.",
     "conditionZeroMapsUsuallyWork": "Mapas do Condition Zero normalmente funcionam no CS 1.6, mas confira se eles carregam.",
     "copy": "Copiar",
     "copying": "Copiando…",

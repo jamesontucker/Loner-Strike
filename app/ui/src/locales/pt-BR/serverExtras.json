@@ -27,7 +27,7 @@
     "whileIsOnTheNext": "Enquanto {{modeName}} estiver ativo, o próximo mapa vem desta lista em vez da rotação principal.",
     "picksMapsThatSuitIt": "{{modeName}} escolhe sozinho os mapas que combinam com ele: os que vieram com ele e os que têm o nome dele (e, se forem poucos, alguns mapas comuns). Dê a ele uma lista própria para escolher você mesmo.",
     "usesTheMainRotationGive": "{{modeName}} usa a rotação principal. Dê a ele uma lista própria para jogar outros mapas enquanto ele estiver ativo.",
-    "usedByModesPlayedOn": "Usada pelos modos jogados em mapas comuns que não têm lista própria. Este é o ciclo de mapas do próprio jogo, então as votações de mapa do menu de admin também usam ela.",
+    "usedByModesPlayedOn": "Usada pelos modos jogados em mapas comuns que não têm lista própria. Este é o ciclo de mapas do próprio jogo, então as votações de mapa do menu de admin também a usam.",
     "giveItsOwnList": "Dar a {{modeName}} uma lista própria",
     "refreshThePageToTry": "{{error}} Recarregue a página para tentar de novo.",
     "noMapsYetAddSome": "Nenhum mapa ainda. Adicione alguns abaixo.",
@@ -35,7 +35,7 @@
     "notInstalled": "não instalado",
     "addAMap": "Adicionar um mapa",
     "typePartOfAMaps": "Digite parte do nome de um mapa",
-    "noInstalledMapMatchesOr": "Nenhum mapa instalado corresponde, ou ele já está na lista.",
+    "noInstalledMapMatchesOr": "Nenhum mapa instalado encontrado, ou ele já está na lista.",
     "saveRotation": "Salvar rotação",
     "saving": "Salvando a rotação…",
     "shuffle": "Embaralhar",
@@ -55,7 +55,7 @@
     "missing_one": "{{count}} mapa da lista não está instalado. Remova antes de salvar.",
     "missing_other": "{{count}} mapas da lista não estão instalados. Remova antes de salvar.",
     "missing_many": "{{count}} mapas da lista não estão instalados. Remova antes de salvar.",
-    "removeMissing_one": "Remover o que não está instalado",
+    "removeMissing_one": "Remover o mapa que não está instalado",
     "removeMissing_other": "Remover os {{count}} que não estão instalados",
     "removeMissing_many": "Remover os {{count}} que não estão instalados",
     "mapCount_one": "{{count}} mapa. As mudanças na lista ficam quando você clica em Salvar rotação; as chaves abaixo salvam na hora.",
@@ -105,14 +105,14 @@
     "count_many": "{{count}} mensagens."
   },
   "kickers": {
-    "youTheHostNeverAre": " Você, o host, nunca é.",
+    "youTheHostNeverAre": " Você, o host, também nunca é.",
     "awayPing": "AFK e ping",
     "keepSlotsFreeForPeople": "Deixe slots livres para quem está jogando de verdade. Bots nunca são movidos nem kickados, nem quem tem imunidade (donos).{{host}}",
     "awayPlayers": "Jogadores AFK",
     "someoneWhoDoesntPressA": "Quem fica um tempo sem apertar uma tecla ou mexer o mouse vai para espectador, e depois pode ser kickado.",
     "moveToSpectatorAfter": "Mover para espectador depois de",
-    "ofDoingNothingWhileAlive": "Parado enquanto está vivo. Ele recebe um aviso antes.",
-    "thenKickAfter": "Depois kickar após",
+    "ofDoingNothingWhileAlive": "De inatividade enquanto vivo. Recebe um aviso antes.",
+    "thenKickAfter": "E kickar depois de",
     "unlessTheyJoinATeam": "A não ser que entre num time de novo. Quem nunca escolhe um time espera os dois tempos.",
     "highPing": "Ping alto",
     "someoneWhoseConnectionStaysSlow": "Quem continua com a conexão lenta recebe avisos e depois um kick. Não enquanto um mapa está carregando, nem logo depois de entrar.",
@@ -216,7 +216,7 @@
     "joinOurDiscordDiscordGg": "Entre no nosso Discord: discord.gg/yourserver",
     "rulesNoCheatingNoSpawn": "Regras: sem cheat, sem camperar no spawn, respeite todo mundo.",
     "sayRtvToVoteFor": "Digite rtv para votar num novo mapa. Próximo: {nextmap}",
-    "likeTheServerSayDonate": "Curtiu o servidor? Digite /donate para ajudar a manter ele no ar."
+    "likeTheServerSayDonate": "Curtiu o servidor? Digite /donate para ajudar a mantê-lo no ar."
   },
   "extrasTabs": {
     "mapRotation": "Rotação de mapas",
@@ -226,7 +226,7 @@
     "fastDownloads": "Downloads rápidos"
   },
   "restartNote": {
-    "longRunningServersStaySmoother": "Servidores que rodam há muito tempo ficam mais lisos com um reinício por dia. Os jogadores recebem um aviso no chat 5 minutos e 1 minuto antes."
+    "longRunningServersStaySmoother": "Servidores que ficam muito tempo ligados rodam mais leves com um reinício por dia. Os jogadores recebem um aviso no chat 5 minutos e 1 minuto antes."
   },
   "colors": {
     "normal": "Normal",
@@ -256,7 +256,7 @@
     "checks_other": "{{count}} verificações",
     "checks_many": "{{count}} verificações"
   },
-  "savedUntilThen": "Até lá, suas configurações ficam salvas aqui, mas o jogo não usa elas.",
+  "savedUntilThen": "Até lá, suas configurações ficam salvas aqui, mas o jogo ainda não as usa.",
   "rotationBack": "{{mode}} volta a usar {{back}}.",
   "youHostSuffix": ", você (o host)"
 }

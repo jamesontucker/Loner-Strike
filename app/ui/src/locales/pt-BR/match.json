@@ -24,7 +24,7 @@
   "ctsPicking": "Os CTs ganharam o round de faca e estão escolhendo o lado",
   "draw": "Empate",
   "ending": "Encerrando…",
-  "goAhead": "Pode ir",
+  "goAhead": "Continuar",
   "history": {
     "none": "Nenhuma partida terminada ainda. Os resultados aparecem aqui quando uma partida acaba.",
     "note": "As últimas 50, das mais novas para as mais antigas.",
@@ -113,7 +113,7 @@
   "tsPicking": "Os Terroristas ganharam o round de faca e estão escolhendo o lado",
   "unreachable": "Não foi possível falar com o app.",
   "won": "Vitória",
-  "live": "Ao vivo",
+  "live": "Valendo",
   "onMap": "Em {{map}}",
   "readyCount": "{{ready}} de {{needed}} prontos",
   "roundFirstHalf": "Round {{round}} de {{max}}, primeiro tempo",

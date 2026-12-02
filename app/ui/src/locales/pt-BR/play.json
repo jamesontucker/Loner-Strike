@@ -46,7 +46,7 @@
     "openNotHosting": "O {{game}} está aberto, mas não está hospedando uma partida. Escolha tudo aqui e o Loner-Strike reinicia o jogo já na sua partida, ou inicie uma pelo menu Novo jogo.",
     "intro": "Escolha um modo, um mapa e os bots. O Loner-Strike abre o jogo e conecta sozinho.",
     "openMods": "Abrir Mods",
-    "stuck": "Ainda não conecta? Repare em Mods.",
+    "stuck": "Ainda não conecta? Use Reparar em Mods.",
     "fineTune": "Ajuste os detalhes em <bots>Bots</bots>, <rules>Regras</rules> ou <addons>Add-ons</addons>, e mude o que quiser depois, aqui ou com F3 no jogo.",
     "or": "Ou",
     "openingLower": "abrindo o {{game}}…",
@@ -62,7 +62,7 @@
     "map": "Mapa",
     "mapInfo": "Mapas jogados recentemente e favoritos vêm primeiro, depois os mapas feitos para este modo. Abra a lista e digite para buscar.",
     "timeLimit": "Tempo limite",
-    "timeLimitInfo": "Quanto tempo um mapa dura antes do próximo. Nenhum joga até você trocar.",
+    "timeLimitInfo": "Quanto tempo um mapa dura antes do próximo. Com \"Nenhum\", o mapa segue até você trocar.",
     "asMode": "Igual ao modo",
     "none": "Nenhum",
     "minutes": "{{n}} min",
@@ -126,7 +126,7 @@
     "whichMaps": "Quais mapas",
     "finding": "Procurando mapas para este modo…",
     "noneForMode": "Nenhum mapa parece feito para este modo ainda, então aqui estão todos.",
-    "noMatch": "Nenhum mapa corresponde a \"{{q}}\" aqui.",
+    "noMatch": "Nenhum mapa encontrado para \"{{q}}\" aqui.",
     "changeTo": "Trocar para {{map}}",
     "changeToAny": "Trocar para um mapa"
   }

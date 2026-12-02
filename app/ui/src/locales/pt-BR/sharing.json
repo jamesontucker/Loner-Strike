@@ -60,7 +60,7 @@
     "hostname": "Nome do host",
     "theServersAddress": "o endereço do servidor",
     "path": "Caminho",
-    "dragAbove": "Depois arraste ele para cima da rota {{host}} sem caminho: a Cloudflare usa a primeira rota que corresponder."
+    "dragAbove": "Depois arraste-o para cima da rota {{host}} sem caminho: a Cloudflare usa a primeira rota que corresponder."
   },
   "serverReach": {
     "helpersConnectToTheServer": "Quem ajuda conecta direto no servidor, então este computador pode ficar desligado. Para isso é preciso um endereço num domínio seu: coloque um na aba Site, downloads e Discord deste servidor.",
@@ -71,8 +71,8 @@
     "theCloudflareRouteItUses": "A rota da Cloudflare que ele usa",
     "onlyInvitePeopleYouTrust": "Só convide pessoas em quem você confia.",
     "helpersConnectAt": "Quem ajuda conecta direto no servidor em <code>{{url}}</code>, então este computador pode ficar desligado.",
-    "cantReach": "Os apps de quem ajuda ainda não conseguem acessar ele lá. Confira a aba Site, downloads e Discord e depois abra esta aba de novo.",
-    "cantReachWhy": "Os apps de quem ajuda ainda não conseguem acessar ele lá ({{error}}). Confira a aba Site, downloads e Discord e depois abra esta aba de novo."
+    "cantReach": "Os apps de quem ajuda ainda não conseguem acessá-lo lá. Confira a aba Site, downloads e Discord e depois abra esta aba de novo.",
+    "cantReachWhy": "Os apps de quem ajuda ainda não conseguem acessá-lo lá ({{error}}). Confira a aba Site, downloads e Discord e depois abra esta aba de novo."
   },
   "shareControl": {
     "addAtLeastOneAddress": "Adicione pelo menos um endereço pelo qual os amigos acessam este computador.",
@@ -88,10 +88,10 @@
     "takingAwaySAccess": "Tirando o acesso de {{name}}…",
     "changeSJoinPasswordToo": "Trocar também a senha de entrada de {{server}}? O jogo de {{helper}} ainda pode ter a antiga.",
     "makeANewPassword": "Gerar uma nova senha",
-    "newJoinPasswordJoinIn": "Nova senha de entrada: {{pw}}. O Entrar deste app usa ela para você; avise quem joga com você.",
+    "newJoinPasswordJoinIn": "Nova senha de entrada: {{pw}}. O Entrar deste app a usa para você; avise quem joga com você.",
     "copy": "Copiar",
     "makingANewPassword": "Gerando uma nova senha…",
-    "cancelThisInviteWhoeverHas": "Cancelar este convite? Quem tiver ele não vai mais conseguir usar.",
+    "cancelThisInviteWhoeverHas": "Cancelar este convite? Quem o tiver não vai mais conseguir usar.",
     "cancelTheInvite": "Cancelar o convite",
     "inviteCanceled": "Convite cancelado",
     "undone": "Desfeito.",
@@ -122,7 +122,7 @@
     "inviteSomeone": "Convidar alguém",
     "theirRole": "Cargo",
     "theirSteamidRecommended": "SteamID da pessoa (recomendado)",
-    "makesThemAnInGame": "Torna a pessoa admin no jogo também neste servidor, com os mesmos poderes, e impede que Moderadores a banam, mutem ou kickem. Tem o formato STEAM_0:1:12345: ela encontra digitando status no console do jogo.",
+    "makesThemAnInGame": "Torna a pessoa admin no jogo também neste servidor, com os mesmos poderes, e a protege de ban, mute e kick dos Moderadores. Tem o formato STEAM_0:1:12345: ela encontra digitando status no console do jogo.",
     "steam0112345": "STEAM_0:1:12345",
     "whereFriendsReachThisComputer": "Onde os amigos acessam este computador",
     "theirLonerStrikeConnectsTo": "O Loner-Strike deles conecta neste computador pela porta TCP {{port}}. Use o seu endereço de internet (com essa porta redirecionada no roteador), um endereço de LAN virtual em que vocês dois estejam (ZeroTier, Radmin VPN, Hamachi), ou o endereço https:// de um túnel. Vários, separados por vírgulas, são tentados em ordem.",
@@ -131,7 +131,7 @@
     "asking": "Perguntando…",
     "port": "Porta",
     "tcp": "(TCP)",
-    "notListeningAnotherProgramMay": " · sem escutar: outro programa pode estar usando esta porta. Troque por outra.",
+    "notListeningAnotherProgramMay": " · não está escutando: outro programa pode estar usando esta porta. Troque por outra.",
     "changePort": "Trocar porta",
     "newPort": "Nova porta",
     "sharingPort": "Porta do compartilhamento",
@@ -165,7 +165,7 @@
     "likeYourSteamName": "Ex.: seu nome na Steam",
     "whatYoullBeAbleTo": "O que você vai poder fazer",
     "everythingYouChangeShowsIn": "{{ownerOnlyNote}} Tudo o que você muda aparece no registro de atividade do dono, e ele pode te remover a qualquer momento.",
-    "thatInviteLooksCutOff": "Esse convite parece cortado. Copie ele inteiro.",
+    "thatInviteLooksCutOff": "Esse convite parece cortado. Copie-o inteiro.",
     "joining": "Entrando…",
     "cancel": "Cancelar",
     "inYourServersAdmin": "{{name}} está nos seus servidores. Você é Admin lá.",
@@ -177,7 +177,7 @@
   "inviteModerator": {
     "inviteAModerator": "Convidar um Moderador",
     "asAnAdminYouCan": "Como Admin você pode chamar Moderadores para ajudar: kickar, banir (até 7 dias), mutar no chat e no voice, trocar ou reiniciar o mapa, e ver o console e o chat. O dono vê quem você convida e pode remover.",
-    "makesThemAnInGame": "Torna a pessoa Moderador no jogo também neste servidor, e impede que outros Moderadores a banam, mutem ou kickem. Tem o formato STEAM_0:1:12345.",
+    "makesThemAnInGame": "Torna a pessoa Moderador no jogo também neste servidor, e a protege de ban, mute e kick de outros Moderadores. Tem o formato STEAM_0:1:12345.",
     "steam0112345": "STEAM_0:1:12345",
     "itWorksOnceForOne": "Funciona uma vez, para uma pessoa, por 24 horas. Ela cola em Servidores, Adicionar servidor compartilhado. Se vazar, peça para o dono cancelar."
   },
@@ -185,13 +185,13 @@
     "admins": "Admins e VIPs",
     "bans": "Bans",
     "filter": "Palavras do filtro de palavrões",
-    "welcome": "Boas-vindas",
+    "welcome": "Página de boas-vindas",
     "messages": "Mensagens no chat"
   },
   "shareListFor": {
-    "useTheSharedByThis": "Usar \"{{label}}\" compartilhado por {{servers}}? O deste servidor é substituído pelo deles.",
+    "useTheSharedByThis": "Usar a lista \"{{label}}\" compartilhada por {{servers}}? A deste servidor é substituída pela deles.",
     "useTheSharedList": "Usar a lista compartilhada",
-    "sAreReplacedWithThis": "\"{{label}}\" de {{server}} é substituído pelo deste servidor. Continuar?",
+    "sAreReplacedWithThis": "A lista \"{{label}}\" de {{server}} é substituída pela deste servidor. Continuar?",
     "shareThe": "Compartilhar \"{{label}}\"",
     "shareAcrossServers": "Compartilhar entre servidores",
     "changesToTheHereAre": "As mudanças em \"{{label}}\" aqui são copiadas para os servidores que você marcar, e as deles vêm para cá. Mods, plugins e outras configurações continuam separados.",
@@ -209,7 +209,7 @@
   "shareList": {
     "nowShares": "{{name}} agora compartilha \"{{label}}\"",
     "sharingWith": "Compartilhando \"{{label}}\" com {{name}}…",
-    "keepsOwn": "{{name}} agora tem \"{{label}}\" próprio",
+    "keepsOwn": "{{name}} agora tem a própria lista \"{{label}}\"",
     "stopping": "Parando de compartilhar \"{{list}}\"…",
     "stoppingWith": "Parando de compartilhar \"{{label}}\" com {{name}}…",
     "stopped": "Parou de compartilhar \"{{list}}\"",
@@ -257,7 +257,7 @@
     "match": "Partida 5v5:"
   },
   "noSteam": {
-    "inviteWithoutTheirSteamidWithout": "Convidar sem o SteamID da pessoa? Sem ele o servidor não consegue reconhecer ela no jogo, então um Moderador poderia banir, mutar ou kickar ela. Ela encontra digitando status no console do jogo."
+    "inviteWithoutTheirSteamidWithout": "Convidar sem o SteamID da pessoa? Sem ele o servidor não consegue reconhecê-la no jogo, então um Moderador poderia dar ban, mute ou kick nela. Ela encontra digitando status no console do jogo."
   },
   "roleName": {
     "admin": "Admin",

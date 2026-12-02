@@ -52,7 +52,7 @@
     "spectators": "Espectadores",
     "theMostPeopleWhoCan": "O máximo de pessoas que podem assistir ao mesmo tempo, sem ocupar slots de jogador. Com 0 ninguém assiste, mas o HLTV ainda grava demos.",
     "port": "Porta",
-    "hltvListensOnItsOwn": "O HLTV escuta numa porta própria, separada da do servidor. Só mude se outra coisa já estiver usando ela.",
+    "hltvListensOnItsOwn": "O HLTV escuta numa porta própria, separada da do servidor. Só mude se outra coisa já estiver usando essa porta.",
     "eachSpectatorUsesAbout3": "Cada espectador usa cerca de 3 KB/s de upload. A porta é a {{default_port}}, a não ser que você mude.",
     "spectatorPassword": "Senha de espectador",
     "watchersTypeThisToConnect": "Os espectadores digitam isto para conectar. É separada da senha de entrada do servidor.",
@@ -71,7 +71,7 @@
     "restartingHltv": "Reiniciando o HLTV em {{name}}…",
     "startingHltvOn": "Iniciando o HLTV em {{name}}…",
     "startingBusy": "Iniciando…",
-    "followingNoDelay": "Acompanhando a partida, sem delay"
+    "followingNoDelay": "Acompanhando a partida ao vivo, sem delay"
   },
   "addresses": {
     "copied": "Copiado",

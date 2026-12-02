@@ -29,10 +29,10 @@
   "games": {
     "title": "Qual jogo?",
     "steam": "Instalação da Steam",
-    "steamInfo": "O Loner-Strike encontrou mais de uma Steam neste computador; no Mac, cada bottle do CrossOver com Steam conta. Escolha aquele onde está o seu Counter-Strike.",
+    "steamInfo": "O Loner-Strike encontrou mais de uma Steam neste computador; no Mac, cada bottle do CrossOver com Steam conta. Escolha aquela onde está o seu Counter-Strike.",
     "bottle": "Bottle do CrossOver \"{{bottle}}\": {{path}}",
     "plainSteam": "Steam: {{path}}",
-    "notInstalled": "Não instalado neste Steam",
+    "notInstalled": "Não instalado nesta Steam",
     "alreadySetUp": "Já configurado; escolher atualiza",
     "foreign": "Tem outros mods instalados; o Loner-Strike funciona junto com eles",
     "ready": "Pronto para configurar",
@@ -112,7 +112,7 @@
     "replacing": "Substituindo o código do servidor…",
     "label": "{{game}}: código do servidor",
     "title": "{{game}}: os bots não vão ter o cérebro do Loner-Strike.",
-    "text": "Este jogo já tinha outro ReGameDLL (o código do servidor), então a instalação manteve ele. Os bots jogam do jeito antigo até ele ser trocado pelo do Loner-Strike. O que está lá agora ganha backup antes.",
+    "text": "Este jogo já tinha outro ReGameDLL (o código do servidor), então a instalação o manteve. Os bots jogam do jeito antigo até ele ser trocado pelo do Loner-Strike. O que está lá agora ganha backup antes.",
     "use": "Usar o do Loner-Strike",
     "busy": "Substituindo…"
   },

@@ -49,7 +49,7 @@
     "browser": "Cole isto na barra de endereço do navegador e a Steam abre o jogo e entra:",
     "console": "Ou no jogo, abra o console (~) e digite:",
     "password": "Senha: {{pw}}",
-    "firstTime": "Na primeira vez que você entrar ele baixa os meus mapas, o que pode levar um minuto."
+    "firstTime": "Na primeira vez que você entrar, o jogo baixa os meus mapas, o que pode levar um minuto."
   },
   "copied": "Copiado",
   "copyFailed": "Não foi possível copiar. Selecione o texto e copie você mesmo.",
@@ -77,7 +77,7 @@
     "make": "Crie uma rede e compartilhe",
     "start": "Inicie seu jogo",
     "seeLan": "Na mesma rede do {{app}}, os amigos veem seu servidor na aba <b>LAN</b> de <b>Encontrar servidores</b>, ou usam o endereço abaixo.",
-    "zerotierHint": "Crie uma rede grátis em my.zerotier.com, entre nela pelo app do ZeroTier com o Network ID, e mande o ID para os amigos. Aprove eles na lista de membros da rede quando entrarem.",
+    "zerotierHint": "Crie uma rede grátis em my.zerotier.com, entre nela pelo app do ZeroTier com o Network ID, e mande o ID para os amigos. Aprove-os na lista de membros da rede quando entrarem.",
     "radminMac": "O Radmin VPN só roda no Windows, então não funciona num Mac.",
     "radminHint": "No Radmin VPN, escolha Criar rede no menu Rede, dê um nome e uma senha, e mande os dois para os amigos poderem entrar.",
     "hamachiFree": "O plano grátis permite 5 pessoas por rede.",
@@ -98,8 +98,8 @@
     "open": "Abra a porta no roteador",
     "openInfo": "Os amigos conectam direto no seu computador, então o ping fica o mais baixo possível. Precisa do UPnP ligado no roteador, e não funciona se o seu provedor divide um mesmo endereço entre vários clientes.",
     "note": "O Loner-Strike pede ao roteador para mandar o tráfego do jogo para este computador (UPnP), e fecha de novo quando você para ou sai.",
-    "elsewhereServer": "O Direto está aberto na porta {{port}} agora. Iniciar aqui move ele para este servidor.",
-    "elsewhereGame": "O Direto está aberto na porta {{port}} agora. Iniciar aqui move ele para este jogo.",
+    "elsewhereServer": "O Direto está aberto na porta {{port}} agora. Iniciar aqui o move para este servidor.",
+    "elsewhereGame": "O Direto está aberto na porta {{port}} agora. Iniciar aqui o move para este jogo.",
     "stop": "Parar",
     "stopping": "Parando…",
     "start": "Iniciar",
@@ -143,14 +143,14 @@
     "installInfo": "O Tailscale é uma rede privada para os seus dispositivos e os amigos que você convidar. Só quem está nela consegue chegar no seu jogo; cada amigo instala o Tailscale também.",
     "installed": "Instalado.",
     "download": "Baixe o Tailscale (grátis) e faça login.",
-    "turnOn": "Ligue ele",
+    "turnOn": "Ligue o Tailscale",
     "connectedAs": "Conectado como {{name}}.",
     "openApp": "Abra o app do Tailscale e conecte.",
     "openAppMac": "Abra o app do Tailscale pela barra de menus e conecte.",
     "openAppWindows": "Abra o app do Tailscale pela bandeja do sistema e conecte.",
     "after": "Depois de instalar.",
     "letIn": "Deixe seu amigo entrar",
-    "letInNote": "Seu amigo instala o Tailscale também. Depois compartilhe este computador com ele, ou convide ele para a sua rede, pelo <link>console de admin do Tailscale</link>."
+    "letInNote": "Seu amigo instala o Tailscale também. Depois compartilhe este computador com ele, ou convide-o para a sua rede, pelo <link>console de admin do Tailscale</link>."
   },
   "server": {
     "pwRule": "Senhas podem usar letras, números, - e _.",
@@ -161,9 +161,9 @@
     "title": "Seu servidor",
     "name": "Nome do servidor",
     "nameInfo": "Aparece na lista de servidores e no placar.",
-    "namePlaceholder": "Tipo Frag de sexta à noite",
+    "namePlaceholder": "Tipo Fragzada de sexta",
     "pw": "Senha de entrada",
-    "pwInfo": "Todo mundo que entrar precisa dela, seja qual for o jeito de conectar. A mensagem de convite inclui ela.",
+    "pwInfo": "Todo mundo que entrar precisa dela, seja qual for o jeito de conectar. A mensagem de convite já a inclui.",
     "pwPlaceholder": "Sem senha",
     "makeOne": "Gerar uma",
     "pwNote": "Letras, números, - e _. Deixe vazio para deixar entrar qualquer um que tenha o endereço.",
@@ -175,7 +175,7 @@
     "canJoin": "Os amigos já podem entrar",
     "startServer": "Inicie o servidor e os amigos podem entrar",
     "copyAddress": "Copiar endereço",
-    "firewall": "Se os amigos não conseguirem conectar, confira se a porta UDP {{port}} está aberta no firewall do seu provedor (security list, security group ou firewall group). A instalação abriu ela na própria máquina, mas não no provedor."
+    "firewall": "Se os amigos não conseguirem conectar, confira se a porta UDP {{port}} está aberta no firewall do seu provedor (security list, security group ou firewall group). A instalação a abriu na própria máquina, mas não no provedor."
   },
   "sendThis": "Mande isto para os seus amigos",
   "copyMessage": "Copiar mensagem",

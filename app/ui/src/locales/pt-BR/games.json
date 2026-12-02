@@ -24,7 +24,7 @@
     "4": "Jogadores novatos: reagem devagar, sprayam e erram muito",
     "1": "Um servidor público típico: alguns jogadores bons, a maioria mediana, alguns ruins",
     "8": "Cada um de um nível, de novato a muito bom. Um regular mantém o seu nível",
-    "9": "Amigos na lan: todo nível, muita zoeira, e eles jogam juntos",
+    "9": "Amigos na lan house: de todo nível, muita zoeira, e jogam juntos",
     "2": "Jogadores sólidos que jogam em time",
     "3": "Experientes: rápidos, precisos, rajadas curtas",
     "10": "Mira boa, lentos e metódicos. Camperam muito e quase não falam",
@@ -33,7 +33,7 @@
     "7": "Tudo no máximo. Quase toda bala perto de você é headshot"
   },
   "botsNote": {
-    "waiting": "Os bots entram quando alguém entrar",
+    "waiting": "Os bots entram quando alguém entra",
     "playing": "{{bots}} de {{target}} jogando"
   }
 }

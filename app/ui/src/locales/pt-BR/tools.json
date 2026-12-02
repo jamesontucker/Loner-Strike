@@ -45,10 +45,10 @@
   "playersCount_one": "{{n}} jogador",
   "playersCount_many": "{{n}} jogadores",
   "playersCount_other": "{{n}} jogadores",
-  "killsPart_one": " · {{n}} abate",
-  "killsPart_many": " · {{n}} abates",
-  "killsPart_other": " · {{n}} abates",
-  "noMapsMatch": "Nenhum mapa corresponde a \"{{query}}\".",
+  "killsPart_one": " · {{n}} kill",
+  "killsPart_many": " · {{n}} kills",
+  "killsPart_other": " · {{n}} kills",
+  "noMapsMatch": "Nenhum mapa encontrado para \"{{query}}\".",
   "noMapsYet": "Nenhum mapa ainda",
   "noRecordingsYet": "Nenhuma gravação ainda",
   "notAvailable": "Não disponível.",
@@ -73,11 +73,11 @@
     },
     "studio": {
       "label": "Game Mode Studio",
-      "blurb": "Monte um modo de jogo com nodes e fios, teste com bots e veja ele rodando."
+      "blurb": "Monte um modo de jogo com nodes e fios, teste com bots e veja-o rodando."
     },
     "creatures": {
       "label": "Creature Studio",
-      "blurb": "Crie as criaturas que os modos jogam em você: zumbis, aliens, torretas e chefões, com suas ondas."
+      "blurb": "Crie as criaturas que os modos jogam em você: zumbis, aliens, torretas e bosses, com suas ondas."
     },
     "plugins": {
       "label": "Plugin Studio",
@@ -113,7 +113,7 @@
     },
     "spray": {
       "label": "Criador de spray",
-      "blurb": "Crie seu spray com imagens, palavras e adesivos, e veja como o jogo desenha."
+      "blurb": "Crie seu spray com imagens, textos e stickers, e veja como o jogo desenha."
     },
     "map": {
       "label": "Visualizador de mapas",
@@ -171,6 +171,6 @@
   "cameraFly": "Voar",
   "cameraTop": "De cima",
   "atPoint": "em {{point}}",
-  "damagedKnowledge": "Não foi possível ler o arquivo de conhecimento deste mapa. Pode estar danificado; jogar o mapa com bots recria ele.",
+  "damagedKnowledge": "Não foi possível ler o arquivo de conhecimento deste mapa. Pode estar danificado; jogar o mapa com bots o recria.",
   "damagedRecording": "Não foi possível ler esta gravação. Ela pode estar cortada ou danificada."
 }

@@ -82,13 +82,13 @@
     "signedOut": "Não conectado",
     "notAnswering": "O Loner-Strike não está respondendo",
     "serverDidntStart": "O servidor interno do app não iniciou. Reinicie o Loner-Strike.",
-    "cantReachComputer": "Não foi possível alcançar seu computador. Veja se ele está ligado e no mesmo Wi-Fi deste celular.",
+    "cantReachComputer": "Não foi possível falar com seu computador. Veja se ele está ligado e no mesmo Wi-Fi deste celular.",
     "loading": "Carregando…",
-    "cantReach": "Não foi possível alcançar o Loner-Strike"
+    "cantReach": "Não foi possível falar com o Loner-Strike"
   },
   "phoneSetup": {
     "title": "Termine a instalação no computador",
-    "text": "O Loner-Strike ainda não foi configurado. Abra ele no computador onde está o jogo, configure por lá, e esta página se preenche sozinha.",
+    "text": "O Loner-Strike ainda não foi configurado. Abra-o no computador onde está o jogo, configure por lá, e esta página se preenche sozinha.",
     "checkAgain": "Verificar de novo",
     "useAnyway": "Usar mesmo assim"
   },
@@ -104,7 +104,7 @@
     "mine": "Estas abrem o seu próprio jogo, não {{server}}."
   },
   "serverState": {
-    "unreachable": "inalcançável",
+    "unreachable": "sem resposta",
     "running": "rodando",
     "settingUp": "configurando",
     "failed": "incompleto",
@@ -133,8 +133,8 @@
     "more": "(+{{n}})"
   },
   "strip": {
-    "cantReach": "Inalcançável",
-    "notHosting": "Sem hospedar",
+    "cantReach": "Sem resposta",
+    "notHosting": "Não hospedando",
     "notRunning": "Parado",
     "players": "{{n}}/{{max}} jogadores",
     "bots_one": "({{count}} bot)",

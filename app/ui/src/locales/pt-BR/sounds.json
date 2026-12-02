@@ -30,7 +30,7 @@
     "installed": "A música de fim de round está instalada. Começa no próximo mapa.",
     "installingLong": "Instalando a música de fim de round…",
     "intro": "Uma faixa curta para o time vencedor no fim de cada round. Qualquer um pode digitar /music no chat para desligar só para si.",
-    "lostTrack": "Perdemos o acompanhamento da instalação. Veja em Mods se terminou.",
+    "lostTrack": "Não deu para acompanhar a instalação. Veja em Mods se ela terminou.",
     "noTracks": "Nenhuma faixa ainda.",
     "ownerInstalls": "Quem instala é o dono do servidor (em Mods, no Loner-Strike dele).",
     "tooBig": "É muita coisa para baixar: os amigos esperam mais ao entrar. Desligue algumas ou use arquivos menores."

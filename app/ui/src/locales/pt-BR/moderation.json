@@ -34,7 +34,7 @@
     "searchPlayers": "Buscar jogadores",
     "sortBy": "Ordenar por",
     "rankIsTheOrderRank": "O rank é a ordem que o /rank e o /top15 usam: kills menos mortes e team kills. HS é a parte das kills que foram headshot, Prec. a parte dos tiros que acertaram.",
-    "nobodyMatchesThat": "Ninguém corresponde a isso.",
+    "nobodyMatchesThat": "Ninguém encontrado.",
     "noRankedPlayersYetStats": "Nenhum jogador no ranking ainda. As estatísticas contam depois que alguém jogar um round.",
     "noStatsYetTheyShow": "Nenhuma estatística ainda. Elas aparecem quando um mapa termina, ou quando você clica em Atualizar com o jogo rodando.",
     "playersByRank": "Jogadores por rank",
@@ -54,9 +54,9 @@
     "killsAndDeathsAgainstBots": "Kills e mortes contra bots contam nas estatísticas de todo mundo. Desligue para ranquear só jogos entre pessoas. A partir do próximo mapa.",
     "startOverClearsEveryPlayers": "Começar do zero<span>Limpa as estatísticas e o rank de todos os jogadores, aqui e no /rank e /top15 do jogo.</span>",
     "resetting": "Zerando…",
-    "botsLeftOut_one": ", {{count}} entrada de bot fora",
-    "botsLeftOut_other": ", {{count}} entradas de bots fora",
-    "botsLeftOut_many": ", {{count}} entradas de bots fora",
+    "botsLeftOut_one": ", {{count}} entrada de bot deixada de fora",
+    "botsLeftOut_other": ", {{count}} entradas de bots deixadas de fora",
+    "botsLeftOut_many": ", {{count}} entradas de bots deixadas de fora",
     "players_one": "{{count}} jogador",
     "players_other": "{{count}} jogadores",
     "players_many": "{{count}} jogadores",
@@ -84,7 +84,7 @@
     "everyChatLineIsKept": "Toda linha do chat é guardada. As mais antigas são descartadas conforme o log cresce.",
     "searchNamesSteamidsOrWords": "Buscar nomes, SteamIDs ou palavras",
     "searchTheChatLog": "Buscar no log do chat",
-    "nothingMatchesThat": "Nada corresponde a isso.",
+    "nothingMatchesThat": "Nada encontrado.",
     "nothingSaidYetChatShows": "Ninguém disse nada ainda. O chat aparece aqui conforme as pessoas falam.",
     "chatLines": "Linhas do chat",
     "team": "(time)",
@@ -98,7 +98,7 @@
     "markingTheReportHandled": "Marcando a denúncia como resolvida…",
     "reopeningTheReport": "Reabrindo a denúncia…",
     "reports": "Denúncias",
-    "playersReportSomeoneWithReport": "Os jogadores denunciam alguém com /report <name> <o que aconteceu>. Cada denúncia também aparece como notificação no computador que roda o Loner-Strike.",
+    "playersReportSomeoneWithReport": "Os jogadores denunciam alguém com /report <nome> <o que aconteceu>. Cada denúncia também aparece como notificação no computador que roda o Loner-Strike.",
     "letPlayersReport": "Deixar os jogadores denunciarem",
     "sayReportInTheGame": "Digite /report no jogo. Uma denúncia por minuto por jogador. Admins jogando também veem.",
     "noReports": "Nenhuma denúncia.",
@@ -264,7 +264,7 @@
     "reservedSlotsKeptFreeFor": "Slots reservados <span>Ficam livres para apoiadores e os seus próprios VIPs. Outra pessoa que pegar um é tirada, ou um bot sai para abrir espaço.</span>",
     "reservedSlots": "Slots reservados",
     "none": "Nenhum",
-    "joinMessageExample": "\"<name>, apoiador do Loner-Strike, entrou.\"",
+    "joinMessageExample": "\"<nome>, apoiador do Loner-Strike, entrou.\"",
     "supportersLabel": "Apoiadores: {{label}}"
   },
   "timeLeft": {
@@ -337,6 +337,6 @@
     "banPlayer": "Banir {{player}}",
     "removeWord": "Remover {{word}}"
   },
-  "savedUntilThen": "Até lá, suas configurações ficam salvas aqui, mas o jogo não usa elas.",
+  "savedUntilThen": "Até lá, suas configurações ficam salvas aqui, mas o jogo ainda não as usa.",
   "sectionsOf": "Seções de {{area}}"
 }

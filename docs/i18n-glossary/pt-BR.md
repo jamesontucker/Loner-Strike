@@ -15,6 +15,11 @@ what a dictionary says.
   keep `$16,000` as the game prints it. No space before : ? !
 - Brazilian spelling (Acordo Ortográfico): "ação", "registro", "arquivo", "tela",
   "celular" (not "telemóvel"), "baixar" (not "descarregar"), "usuário".
+- Written UI, not speech: no "usa ele", "abra ela", "Restaurar elas". Use the clitic ("Exclua-o", "o app a usa",
+  "para vê-la") or repeat the noun ("Ligue o Tailscale"). "ele/ela" after a preposition ("com ele", "até ela") is fine.
+- No English passives: "Você será perguntado" = "O app pergunta"; "não é mexido" = "não é afetado".
+- Labels that a value follows ("Nome: valor") are noun phrases that read with the value: "Time dos bots: TR",
+  "Valor das kills em bots: Inteiro", never a dangling "Bots entram no:".
 - Plurals: `_one`, `_many`, `_other` (`_many` = `_other` text). Ordinals: `_ordinal_other`
   only (3ª onda / 3º round written with º/ª where needed).
 
@@ -62,10 +67,10 @@ what a dictionary says.
 | ready / not ready | pronto / não pronto | commands like `/ready` kept |
 | scrim | scrim / mix | |
 | pub server | servidor pub / pub | |
-| God mode | modo Deus (god mode) | tag: "god" |
+| God mode | Modo Deus / modo Deus | never left as "God mode" (app, nodes, game); tag/command stays "god" |
 | noclip | noclip | |
 | wallhack, aimbot, spinbot, triggerbot | wallhack, aimbot, spinbot, triggerbot | |
-| hacker | hacker / cheater | |
+| hacker | hacker / cheater | cheat names stay English: No recoil, No spread, "No flash / no smoke" |
 | teabag | teabag | |
 | tilt | tiltar / tiltado | |
 | callouts | callouts | |
@@ -128,6 +133,12 @@ what a dictionary says.
 | Find servers | Procurar servidores | page name; game's own "Find Servers" = "Encontrar servidores" (HL BR) |
 | player slots | slots | |
 | upload / download | enviar / baixar | |
+| Lost track of X | Não deu para acompanhar X | never "Perdemos o acompanhamento" |
+| Can't reach X | Não foi possível falar com X | status "can't reach it" = "sem resposta"; never "alcançar" for connections |
+| No X matches | Nenhum X encontrado (para "{{q}}") | "Nada encontrado." never "corresponde" |
+| smooth (game, server) | fluido / leve | never "liso" |
+| HLTV | o HLTV | masculine: "pelo HLTV", "do HLTV" |
+| Cloudflare | a Cloudflare | feminine, like Steam |
 | update | atualização / atualizar | |
 | next map | próximo mapa | |
 | map restart | reinício do mapa | |
@@ -328,6 +339,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | Make it mine | Tornar meu | |
 | Details (panel) | Detalhes | "Detalhes · Modo" |
 | debugger / debugging | debugger / debug | "Parar o debug" |
+| Rank (Top Players) | Colocação | "Posição" is position (X, Y, Z) |
 | Quick add: X | Adição rápida: X | X = the node's title as in studio/nodes.json ("Adição rápida: Ramificação") |
 | canvas | canvas | |
 | History & restore / version | Histórico e restauração / versão | Loner-Strike's default = padrão do Loner-Strike |
@@ -366,7 +378,7 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | home / home range | território / raio do território | flee point = ponto de fuga |
 | stand-in (model) | substituto | tint = tingimento |
 | spawn (a creature, verb) | fazer surgir | |
-| built-in (type) | de fábrica | |
+| built-in (type) | de fábrica | every built-in label: creature types, add-ons, snippets, fonts, enums ("De fábrica"); "embutido" only for things embedded in a file (textures in a .bsp) |
 | Half-Life creature and template names | kept in English | headcrab, garg, gonarch, vortigaunt, hound, snark; Zombie, Runner, Brute... |
 | design (spray project) / template | design / modelo | |
 | layer / canvas / sticker | camada / canvas / sticker | |
@@ -498,6 +510,11 @@ text a node, pin, setting or choice is named in straight double quotes as transl
   segundos, até M vezes"; If the spot is blocked "Se o lugar estiver ocupado"; Face the way
   At entity faces "Olhar para onde a entidade olha". Failure reason values (Blocked, Out of
   entity slots…) stay English (runtime text).
+- **Subject + action titles** (Bot Go To, Creature Hold, NPC Move To, Hostage Follow): "X: verbo" ("Bot: ir
+  para", "Criatura: segurar posição", "NPC: parar", "Refém: seguir"), quoted the same way in help.
+- Animations and Timelines aren't sounds: an animation "roda", a Timeline "é reproduzida" (pin "Reproduzir");
+  "tocar" only for sounds and music. Demos "rodam". Loop Sound / sound loop = "Som em loop"; Trigger Volume =
+  "Trigger volume"; Reset on death = "Voltar ao normal na morte"; Clear Timer = "Cancelar timer".
 - **Mode words**: role (in a mode: traitor, medic) "papel" (not "cargo", which is server
   roles) · perk "o perk" · pickup "pickup" · supply drop "drop de suprimentos" · spawner
   "spawner" (wave spawner "spawner de ondas") · turret "torreta" · interactable "interagível" ·
