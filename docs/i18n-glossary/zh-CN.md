@@ -359,3 +359,56 @@ Double tap 双击 · Quick revive 快速复苏 · Light feet 轻盈步伐) · up
 rarity 普通 / 优秀 / 稀有 / 史诗 / 传说 (tags 普 优 稀 史 传) · bandage 绷带 · medkit 医疗包 · energy drink 能量饮料 ·
 vest / helmet 防弹衣 / 头盔 · compass 北 东北 东 东南 南 西南 西 西北. Cheats: triggerbot 自动扳机 · spinbot 陀螺挂 ·
 no recoil 无后座 · no spread 无扩散 · bhop script 连跳脚本 · backtrack 回溯（Backtrack）.
+
+## Validation round (2026-12): settled terms
+
+These came out of the two reviews and the node review; follow them everywhere (app, nodes, game).
+
+- **Host (the person)** 房主 (“你（房主）”, “作为房主”, chat tag `GM_HOST`). 主机 only for a machine or a
+  host name (“机器的公网 IP 地址或主机名”); shared web hosting is 虚拟主机（网站空间）.
+- **Lost track of X** 获取不到X的进度了 (获取不到下载进度了 / 获取不到复制进度了). Never 跟丢 (that is for
+  losing a person you follow).
+- **Leave them** (discard unsaved changes) button 放弃修改; the question 放弃这些修改并…吗？ Leave (a
+  page) stays 离开; Throw it away 丢弃; Close without saving 不保存直接关闭.
+- **texture** 纹理 everywhere (editor, server budget, map viewer); 贴图 only for sprite (and 光照贴图 =
+  lightmap). **snap** 吸附 (吸附到网格, Alt：不吸附); 对齐 = align/justify only.
+- **remix** 改编 (改编自 X, X 的改编), never 重制. **Join password** 加入密码, never 进服密码. **tier** 阶
+  (creatures and loot: 2 阶, 阶和狂暴, 只抽这一阶或更低的), never 阶级/等级/等阶.
+- **Fit** (zoom the view) 适应窗口; texture Fit in the face sheet stays 适配. **Uses** (where a file
+  is used) 使用位置. **Checked with bots** 实测通过. **bot thoughts** 机器人思路. **Replay** 回放.
+- **overtime** 加时 only; adding map time (Add 10 minutes) is 延长 10 分钟 / 延长中….
+- **Restart round / match** busy label 重开中… (重启 = game, server, app). **Start a mode vote**
+  busy 发起中….
+- “The game has X loaded”: 游戏当前已加载 X (not 正载入着).
+- Bot people / people.ini 机器人玩家 (never 机器人人设). grappling hook 钩锁. boss Boss (never 首领). Battle
+  Royale zone 安全区 / 圈 (never 毒圈); first shrink 首次缩圈. Deathrun trap bots 开陷阱 (they press
+  the button). start options 启动参数. Jailbreak: 狱长 / 叛乱者 / 决斗 / 最后请求（LR）.
+- Mute kinds 打字 / 语音 / 打字和语音. Stats columns 命中率 / 爆头率 (not Acc. / HS). Weapons on the
+  Players page use the in-game names: 沙鹰, 双枪（Dual Elites）, 连喷（XM1014）, 手雷包.
+- Inserted list names are quoted: 共享“{{label}}”列表.
+
+Typography settled:
+
+- Menu paths always in quotes with “>”: 在“工具 > 社区”中, 可在“视图 > 面板”重新打开. Not “›”, and no
+  bare path between spaces. (External English UIs in hostingGuide keep their own text.)
+- On/off commands: 游戏视图：开 / 关 (colon, no space between Chinese words). Example text: 例如：… /
+  比如：….
+- `{{game}}`, `{{mode}}`, `{{modes}}` always get a half-width space on both sides next to Chinese
+  (从 {{game}} 移除, 玩 {{mode}}), like `{{map}}`.
+- Lists inside Chinese parentheses use 、 (俯仰、偏航、滚转; 前、右、上); keep （X, Y, Z）.
+- Full-width quotes in parse errors: 应为“{{expected}}”.
+- Counts of hint marks take 点 (3 个跳跃点); grenades take 颗; broken links 处.
+
+Studio nodes:
+
+- “Do” on action pickers (door, flashlight, night vision, soundtrack, spectate, icon, radar) is
+  操作; 运算 only on the math nodes' op.
+- Titles kept distinct: Door 定时门 vs Gate 门 · Ping Ping 值 vs Delay 延迟 · Set Velocity 设置速度向量 vs
+  Set Speed 设置速度 · Is Knocked Down 是否被击倒 vs Is Downed 是否倒地. Also Set Game Setting 修改游戏设置 ·
+  Grenade Thrown 手雷已投出 · Reloaded 开始换弹 · Kill Feed 击杀提示行 · Freeze Time (question)
+  是否在冻结时间 · setters start with 设置 (设置小队人数, 设置存活上限, 设置回合难度, 设置射速, 设置后坐力).
+- Count outputs say they're counts (存活人数, 存活数, 炮塔数, 行数); yes/no outputs are not a bare 是
+  (是该角色, 拥有). Extraction “Point” 撤离点 (据点 is the capture point). Open as a state: 开放
+  (extraction), 营业 (shop). Spin 自旋 (Rotation 旋转). Trail's entity pin 对象.
+- “At entity named” labels: 位于实体（名字） / 实体名 / 目标实体名 (not 名为此名的实体).
+- Help text names pins and settings in quotes: “位于实体”, “个性影响”, “重伤时逃跑”.
