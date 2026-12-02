@@ -507,6 +507,31 @@ Part 2 (nodes 222-442) settled:
 | text/math: Append, Format Text, Contains Text, Text Length, Text To Number, To Text, Math Function, Clamp, Lerp, In Range, Equal, Select, Make Vector | Дописати, Форматувати текст, Містить текст?, Довжина тексту, Текст у число, У текст, Математична функція, Обмежити, Lerp, У діапазоні?, Дорівнює, Вибрати, Створити вектор | |
 | Part 3 titles named in part 2 help | Play Sound at Location «Відтворити звук у позиції» | |
 
+Part 3 (nodes 443-662) settled:
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Make X / Break X (struct, vector, color, transform) | Створити X / Розібрати X | Break Vector «Розібрати вектор», Break Color «Розібрати колір» |
+| array nodes: Add, Insert, Remove Item, Remove Index, Set Array Item, Clear, Shuffle, Sort, Get, Contains, Random Item, Slice, Sum, Average, Reverse, Array Min / Max, Join Array | Додати, Вставити, Вилучити елемент, Вилучити за індексом, Задати елемент масиву, Очистити, Перемішати, Сортувати, Отримати, Містить?, Випадковий елемент, Зріз, Сума, Середнє, Обернути, Мінімум / Максимум масиву, Об'єднати масив | array item = елемент (Item «Елемент»; a picked-up item = предмет) |
+| map (collection) nodes: Map Add / Remove / Clear / Find / Contains / Length / Keys / Values | Словник: додати / вилучити / очистити / знайти / містить?; Розмір словника, Ключі словника, Значення словника | pin "Map" here = «Словник» |
+| Reroute | Точка перенаправлення | |
+| vectors: Vector Math, Scale Vector, Vector Length, Normalize, Distance Between, Direction To, Rotate Vector, Lerp Vector, Dot / Cross Product, Direction To Angles, Angles To Forward Vector, To Local / World Space, Relative Position Of, Angle To, Is In Front / Is Behind | Математика векторів, Масштабувати вектор, Довжина вектора, Нормалізувати, Відстань між, Напрямок до, Повернути вектор, Lerp вектора, Скалярний / Векторний добуток, Напрямок у кути, Кути у вектор уперед, У локальні / світові координати, Відносна позиція, Кут до, Попереду? / Позаду? | pitch, yaw, roll stay Latin |
+| Position Of Player / Entity, Get Entity Position / Rotation, Eye Position, Aim Direction / Point | Позиція гравця / ентіті, Отримати позицію / поворот ентіті, Позиція очей, Напрямок / Точка прицілу | |
+| trigger volume: Spawn / Remove Trigger Volume, Is Overlapping, Begin / End Overlap | Заспавнити / Вилучити зону-тригер, Перекривається?, Початок / Кінець перекриття | volume (sound) = гучність; Box shape «Коробка» |
+| cooldowns: Start / Reset Cooldown, Is Ready, Cooldown Time Left | Почати / Скинути кулдаун, Готово?, Залишок кулдауну | ability = вміння |
+| input: Player Pressed Button, Is Holding Button, Player Command, Tell Player To Bind | Гравець натиснув кнопку, Тримає кнопку?, Команда гравця, Підказати гравцеві bind | |
+| saves: Saved Text, Save Text, Server Value, Set Server Value, Top Players | Збережений текст, Зберегти текст, Значення сервера, Задати значення сервера, Топ гравців | |
+| events: Picked Up, Dropped, Player Landed, Entity Touched, Bullet Hit, Grenade Thrown / Exploded, Weapon Switched, On Map Entity Fired, Entered / Left Map Zone, On Tick | Підібрано, Викинуто, Гравець приземлився, Ентіті торкнулося, Влучання кулі, Гранату кинуто / Граната вибухнула, Зброю змінено, Ентіті мапи спрацювало, Гравець зайшов у / вийшов із зони мапи, Щотіку | |
+| NPC / hostage: NPC Move To / Follow Path / Stop, Hostage Follow / Stop, Is Following | NPC: іти до / іти маршрутом / стоп, Заручник: іти за / стоп, Іде за кимось? | |
+| cooldown-free misc: Deal Damage, Push, Jump Rules, Attach To, Detach, Voice Rules, Voice Override, Play Radio, Round End Rules, Has Admin Flag, Start Vote, Vote Count, Add / Remove Bots | Завдати шкоди, Штовхнути, Правила стрибків, Прикріпити до, Відкріпити, Правила голосу, Голос: виняток, Відтворити радіо, Правила кінця раунду, Має адмін-прапорець?, Почати голосування, Кількість голосів, Додати / Вилучити ботів | radio lines stay English; "Announcer:" «Диктор:» |
+| effects/sound: Beam Between Entities, Icon Over Player, Sprite At, Tracer, Radar Blip, Dynamic Light, Break Into Gibs, Beam Ring, Play Sound on Entity, Loop Sound, Stop Sound, Set Weather / Fog | Промінь між ентіті, Іконка над гравцем, Спрайт у місці, Трасер, Точка на радарі, Динамічне світло, Розбити на уламки, Кільце променя, Відтворити звук на ентіті, Звук по колу, Зупинити звук, Задати погоду / туман | Handle «Посилання»; Pitch (sound) «Висота» |
+| engine: Hide HUD Parts, Set Field of View, Set Weapon View Model, Flashlight, Night Vision, Silent Footsteps, Scoreboard Tag / Team Color, Force Spectate, Play Soundtrack | Сховати частини HUD, Задати поле зору, Задати модель зброї в руках, Ліхтарик, Нічне бачення, Тихі кроки, Мітка в таблиці рахунку / Колір команди в таблиці, Примусове спостереження, Відтворити саундтрек | Half-Life track names stay English |
+| text/math: Split / Replace / Trim Text, Substring, Upper / Lower Case, Starts / Ends With, Format Time / Number, Random Chance / Bool, Weighted Random Pick, Map Range, Nearly Equal, Bitwise, Degrees / Radians | Розділити / Замінити текст, Обрізати пробіли, Підрядок, Великі / Малі літери, Починається з? / Закінчується на?, Форматувати час / число, Випадковий шанс / Випадкове так/ні, Випадковий вибір за вагами, Перенести діапазон, Майже дорівнює, Побітові операції, Градуси / радіани | |
+| debug: Draw Debug Line / Box / Point, Log Line | Намалювати налагоджувальну лінію / коробку / точку, Рядок у журнал | |
+| casts: As NPC / Projectile / Trigger Volume / Objective Marker / Component | Як NPC / снаряд / зона-тригер / маркер цілі / компонент | |
+| colors/assets: Blend Colors, Color From Hue, File Name Of, Set Entity Transform, Find Free Spot Near, Player Language, Multi Gate, Do Once Per Player, Toggle Variable | Змішати кольори, Колір із відтінку, Назва файлу, Задати трансформацію ентіті, Знайти вільне місце поруч, Мова гравця, Мультишлюз, Один раз на гравця, Перемкнути змінну | |
+| `studio.json` patterns | Власна подія: {{name}} · Викликати {{name}} · Таймер на {{name}} · Switch за {{name}} | in help, quote node names «…» in the nominative |
+
 ### Community, Creature Studio, spray maker, bot people (`community`, `creatures`, `spray`, `people`)
 
 | English | Ukrainian | Notes |
