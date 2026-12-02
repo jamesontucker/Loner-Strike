@@ -241,3 +241,33 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | Back up servers | Бэкап серверов | |
 | Find servers tabs | Интернет / Избранное / История | |
 | HLTV delay / spectator | задержка / зритель | |
+
+## Backend messages (server) and tools
+
+| English | Russian | Note |
+|---|---|---|
+| Couldn't <do X> ({{reason}}) | Не удалось <сделать X> ({{reason}}) | reason stays English in the parentheses |
+| Couldn't reach <host> | Нет связи с <host> | |
+| Loner-Strike hit an internal error | Внутренняя ошибка Loner-Strike | |
+| Applications (macOS folder) | «Программы» | «CrossOver не установлен в «Программы»» |
+| Maintenance (server Overview section) | Обслуживание | |
+| install record (setup's list) | список установленного | |
+| hidden server | скрытый сервер | |
+| simulation (bot test match) | симуляция | |
+| map knowledge | знания о карте | |
+| nav area / place name | область / название места | |
+| overview (map radar picture) | обзорная карта | |
+| creature / creature type | существо / тип существ | NPC kept |
+| kinds of people (people.ini) | типажи | |
+| kit (mode map kit) | набор (набор карт режима) | |
+| remix / editable source | ремикс / редактируемый исходник | |
+| package (community) | пакет | |
+| brush / face / entity / corner (vertex) | браш / грань / энтити / вершина | mapper words |
+| prefab / visgroup / WAD / classname | префаб / visgroup / WAD / classname | |
+| shear / extrude / hollow / carve | скос / вытянуть / полость (hollow) / вырезать | |
+| grid / snapping | сетка / привязка к сетке | |
+| include file | include-файл | |
+| compile / compiler / warning | компилировать / компилятор / предупреждение | |
+| waypoint file | файл вейпоинтов | |
+| voice (bot voice commands) | голос / голосовые команды ботам | |
+| checksum | контрольная сумма | |
