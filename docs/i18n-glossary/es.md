@@ -21,11 +21,25 @@ one country.
   **ligero** (not "liviano"), **memoria USB** (not "pendrive"). Avoid "coger" (vulgar in
   much of LatAm): use "tomar", "agarrar" only in quotes of chat. Avoid "vale", "guay",
   "bardear", "joda" and other one-country slang.
+- Southern Cone and Spain-only words found in review (2026-12) and swept; write the neutral
+  form: "recién" alone → "hace un momento" / "acaba de…" ("recién copiados" is fine);
+  "de a poco / de a uno" → "poco a poco / de uno en uno / en pasos pequeños"; "a la
+  noche" → "por la noche"; "afuera / adentro" → "fuera / dentro"; "prender" (a light) →
+  "encender"; "pararse" (stop / stand) → "detenerse" / "de pie" / "apoyarse"; "seguido"
+  (often) → "a menudo"; "igual" (anyway) → "de todos modos" / "aun así"; "apenas" (as
+  soon as) → "en cuanto"; "cada tanto" → "de vez en cuando"; "andando" → "funcionando";
+  "grilla" → "cuadrícula"; "dar vuelta" → "invertir" / "espejar"; "manijas" (editor
+  handles) → "controles"; "cuelgue" (crash) → "crash"; "esperar por" → "esperar";
+  "hacer el tonto" → "hacer payasadas"; "armar" (set up) → "configurar" / "crear";
+  "la gráfica" (Spain) → "la tarjeta gráfica" / "drivers de video". "Mac" without
+  article: "en Mac" (una/un Mac splits like la/el PC).
 - "listo" = ready (both regions). For "smart" use "inteligente", never "listo".
 - Buttons are infinitives (Guardar, Cancelar, Instalar); busy labels are gerunds with "…"
   (Guardando…, Instalando…). Instructions in imperative tú (Abre, Elige, Escribe).
-- Typography: opening ¿ and ¡ always. Straight double quotes "…" (like the source; « » is
-  not used in LatAm gaming text). Money stays as the game prints it ($16,000, $800).
+- Typography: opening ¿ and ¡ always. Straight double quotes "…" everywhere, also where
+  the English has curly “…” (« » is not used in LatAm gaming text; all “…” and «…» were
+  converted in 2026-12, common.quoted included). Quote UI names used inside a sentence:
+  haz clic en "Revisar de nuevo". Money stays as the game prints it ($16,000, $800).
 - Plurals: `_one`, `_many`, `_other` (`_many` = `_other` text). Ordinals: `_ordinal_other`
   only (3.ª oleada / ronda 3).
 
@@ -45,7 +59,9 @@ one country.
 | team | equipo | |
 | Terrorist / T | Terrorista / T | official in-game name "Terroristas" |
 | Counter-Terrorist / CT | Antiterrorista / CT | official in-game name "Antiterroristas" |
-| frag / kill | frag / kill | "kills" in scores and feeds; "matar" as the verb |
+| frag / kill | frag / kill | "kills" in scores and feeds (never "bajas"), feminine: "las kills", "una kill"; "matar" as the verb |
+| score | puntos | "Puntos", "Puntos del equipo"; never "puntaje" |
+| announcer (Quake sounds) | locutor | never "anunciador" |
 | death | muerte | |
 | headshot | headshot (HS) | |
 | spawn / respawn | spawn / respawn, reaparecer | button "Reaparecer"; "Revivir a los muertos" for respawning the dead |
@@ -159,7 +175,10 @@ one country.
 | Play with friends | Jugar con amigos | |
 | Who can join | Quién puede entrar | |
 | Overview (tab) | Resumen | |
-| Health (tab) | Salud | |
+| Health (tab) | Salud | the server/map Health tab only; a creature's or player's HP is "vida" |
+| just now | hace un momento | "Editado hace un momento" |
+| side by side | en paralelo | "Desde arriba y 3D en paralelo" |
+| Often / Sometimes / Rarely (choices) | A menudo / A veces / Rara vez | |
 | My library | Mi biblioteca | |
 | AI agent | agente de IA | |
 | Smarter chat | Chat más inteligente | |
@@ -332,7 +351,9 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | view names Top / Front / Side | Superior / Frontal / Lateral | |
 | tools Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Seleccionar, Mover, Rotar, Escalar, Vértice, Caja, Corte, Entidad, Textura, Medir, Hint | |
 | hollow / carve / merge / tie to entity / move to world | Vaciar / Tallar / Unir / Vincular a entidad / Pasar al mundo | |
-| flip / turn / snap | espejar / girar / ajustar (a la cuadrícula) | snap on/off = Con ajuste / Sin ajuste |
+| flip / turn / snap | espejar / girar / ajustar (a la cuadrícula) | snap on/off = Con ajuste / Sin ajuste; spray "Espejar horizontalmente / verticalmente" too |
+| handles (gizmo) / lie flat along a face | controles / alinear con la cara | |
+| draw upright (3D shapes) | quedan verticales | |
 | texture lock / scale lock | bloqueo de textura / bloqueo de escala | |
 | shift / scale / fit / justify (texture) | desplazar / escala / ajustar / justificar | across / down = horizontal / vertical |
 | roll / pitch / yaw | roll / pitch / yaw | kept, as in 3D tools |
@@ -424,14 +445,14 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 |---|---|---|
 | creation / entry (listing) | creación / entrada | |
 | publish / unlist / list again | publicar / quitar de la lista / volver a listar | |
-| badge / Must fix / Worth a look | insignia / Obligatorio / Vale revisar | Works with bots = Funciona con bots; Checked with bots = Revisado con bots; Featured = Destacado |
+| badge / Must fix / Worth a look | insignia / Obligatorio / Vale la pena revisar | Works with bots = Funciona con bots; Checked with bots = Revisado con bots; Featured = Destacado |
 | Try it / Get | Probarlo / Obtener | |
 | Browse (tab) / Installed / Yours | Explorar / Instalado / Tuyos | |
 | cover card | portada | |
 | credits / permission / ported | créditos / permiso / portado | "give credit" = dar crédito |
 | editable source | código fuente editable | |
 | GameBanana UI words | kept in English | Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins |
-| creature type / built in / template | tipo / incluido / plantilla | HL names kept: headcrab, hound, snark, gonarch, vortigaunt, baby garg |
+| creature type / built in / template / health | tipo / incluido (spray: Incluidas; never "Integrado") / plantilla / vida | HL names kept: headcrab, hound, snark, gonarch, vortigaunt, baby garg |
 | wave / wave mix / weight / lineup | oleada / mezcla / peso / lista de oleadas | "every 3rd wave" = cada 3.ª oleada |
 | boss / pack round | jefe / ronda de manada | |
 | tier / enraged / enrage | nivel / enfurecido / furia | |
@@ -452,7 +473,10 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 |---|---|---|
 | On / Off (setting values, GM_ON/OFF) | Activado / Desactivado | Yes / No = Sí / No |
 | seconds in values | `5 s`, `0,5 s` | decimal comma; `1,5x` |
-| USE (the use key) | USAR | "hold USE" = mantén USAR; key letters E, F, B kept |
+| USE (the use key) | USAR | "hold USE" = mantén USAR; key letters E, F, B kept. Studio node help keeps "USE" (all nodes agree) |
+| ultimate / cooldown (WC3) | la ultimate / cooldown | "Cooldown de la ultimate"; race names kept (Chameleon) |
+| power-up dropped (LST_DROPPED) | ¡Cayó un power-up: %s! | %s is the power-up, not a player |
+| Jailbreak words | presos, guardias, el Simon | never "prisioneros" or "jefe" there; "jefe" is only the creature boss |
 | warden (Jailbreak) | Simon | what Spanish JB servers say ("el Simon") |
 | prisoner / guard / rebel | preso / guardia / rebelde | freeday, freekill kept |
 | last request (LR) | último deseo | `/lr` kept |
@@ -602,3 +626,15 @@ choice is named in straight double quotes exactly as translated: "Para cada juga
   announcer ("Locutor:") translated as the Spanish game shows them; Half-Life soundtrack
   track names translated descriptively, number kept · Clear (weather, line of sight)
   "Despejado".
+- **Fixed in review (2026-12)**: math Round "Redondear" (never "Ronda") · Round End Rules
+  Either "Ambos casos" (both endings blocked) · status icon Defuser "Kit de desactivación"
+  (the bomb_defused pin "Quién la desactivó" is a player, a different thing) · Falloff
+  "Atenuación" · Bounces "Rebotes" (a count) · damage kind Freeze "Congelamiento" · sound
+  channel Item "Objeto" (array Item stays "Elemento") · radio From / To "Remitente" / "Para"
+  · language From "Según" · "To" pins "Destino" · Alive count "Vivos" · Called "Se llamó" ·
+  Call Pure "Llamar Función pura" · Wave Spawned One "Oleada trae un enemigo" · flee
+  Creature's own "Según la criatura" · an empty pin "queda vacío" (never "es nadie / es
+  ningún equipo") · components' downed players "caídos" + revivir; kd~ nodes "derribado" +
+  levantar · keep follow-ups "ligeros" (cost notes) · flood "saturar" · forward/right/up
+  "hacia su propio frente, derecha y arriba" · pin names inside a sentence always quoted
+  ("Largo" caracteres desde "Inicio").
