@@ -34,19 +34,19 @@ import { tr } from "../../../i18n";
 
 const KEY_HELP: Record<string, string> = {
   get targetname() { return tr("editor:entityForm.thisEntitysNameSoOthers"); },
-  get target() { return tr("editor:entityForm.theNameOfWhatThis"); },
-  get killtarget() { return tr("editor:entityForm.theNameOfWhatThis2"); },
-  angle: "Which way it faces (0 = east, 90 = north).",
+  get target() { return tr("editor:entityForm.theName"); },
+  get killtarget() { return tr("editor:entityForm.nameOfWhat"); },
+  get angle() { return tr("editor:entityForm.help.angle"); },
   get _light() { return tr("editor:entityForm.colorAndBrightnessRedGreen"); },
   get rendercolor() { return tr("editor:entityForm.tintColorRedGreenBlue"); },
-  get renderamt() { return tr("editor:entityForm.howSeeThrough0255"); },
-  rendermode: "0 normal, 1 color, 2 texture, 4 solid, 5 additive.",
+  get renderamt() { return tr("editor:entityForm.howSeeThrough0"); },
+  get rendermode() { return tr("editor:entityForm.help.rendermode"); },
   get spawnflags() { return tr("editor:entityForm.optionsAsANumberEach"); },
   get message() { return tr("editor:entityForm.textOrSoundFile"); },
-  get wait() { return tr("editor:entityForm.secondsBeforeItCanBe"); },
+  get wait() { return tr("editor:entityForm.secondsBeforeItCan"); },
   get speed() { return tr("editor:entityForm.howFastItMoves"); },
-  health: "How much damage it takes before breaking (0 = unbreakable).",
-  pitch: "How steep the sun shines (negative = from above).",
+  get health() { return tr("editor:entityForm.help.health"); },
+  get pitch() { return tr("editor:entityForm.help.pitch"); },
 };
 
 const fmt = (v: Vec3) => v.map((x) => Math.round(x)).join(" ");
@@ -176,7 +176,7 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
     const n = Number(v || def.default || 0) | 0;
     return (
       <fieldset className="editor-flags">
-        <legend title="spawnflags">{def.label === "spawnflags" ? "Options" : def.label}</legend>
+        <legend title="spawnflags">{def.label === "spawnflags" ? tr("editor:entityForm.options") : def.label}</legend>
         {def.flags.map((f) => (
           <label key={f.bit} className="editor-check">
             <input
@@ -354,7 +354,7 @@ export function EntityForm({ e }: { e: DocEntity }) {
       </h3>
       <p className="small-note muted">
         {def?.description ? `${def.description} ` : ""}
-        {e.brushes.length ? `${e.brushes.length} brush${e.brushes.length === 1 ? "" : "es"}.` : o ? `At ${fmt(o)}.` : "No origin."}
+        {e.brushes.length ? tr("editor:entityForm.brushesDot", { count: e.brushes.length }) : o ? tr("editor:entityForm.at", { origin: fmt(o) }) : tr("editor:entityForm.noOrigin")}
       </p>
       <TransformSection entity={e} /> {/* P5 */}
       {e.brushes.length > 0 && <BrushFacts brushIds={e.brushes} />}
@@ -370,11 +370,11 @@ export function EntityForm({ e }: { e: DocEntity }) {
           ))}
         </div>
       ) : (
-        fgd && <p className="small-note muted">{tr("editor:entityForm.thisClassIsntInThe")}</p>
+        fgd && <p className="small-note muted">{tr("editor:entityForm.thisClassIsnt")}</p>
       )}
       {e.classname === "ls_wave_spawner" && creatures.length > 0 && (
         <div className="editor-key editor-def">
-          <span className="editor-def-label" title={tr("editor:entityForm.typesTheCreatureTypesIts")}>{tr("editor:entityForm.creatureTypes")}</span>
+          <span className="editor-def-label" title={tr("editor:entityForm.typesTheCreatureTypes")}>{tr("editor:entityForm.creatureTypes")}</span>
           <div className="editor-key-value">
             <span className="seg p5-chips" role="group" aria-label={tr("editor:entityForm.creatureTypes")}>
               {creatures.map((c) => {
@@ -448,12 +448,12 @@ export function EntityForm({ e }: { e: DocEntity }) {
         <div className="editor-links">
           {targets.map((t) => (
             <button key={t.id} type="button" className="linklike" onClick={() => s.select({ brushes: [], entities: [t.id], face: null })}>
-              Sets off {t.classname} “{target}”
+              {tr("editor:entityForm.setsOff")}{" "}{t.classname} “{target}”
             </button>
           ))}
           {firedBy.map((t) => (
             <button key={t.id} type="button" className="linklike" onClick={() => s.select({ brushes: [], entities: [t.id], face: null })}>
-              Set off by {t.classname}
+              {tr("editor:entityForm.setOff")}{" "}{t.classname}
             </button>
           ))}
         </div>

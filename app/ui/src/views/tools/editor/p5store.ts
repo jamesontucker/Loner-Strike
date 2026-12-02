@@ -6,6 +6,7 @@ import { create } from "zustand";
 import { postJsonAt } from "../../../api";
 import type { DocChanges, DocState } from "./editorApi";
 import { mergeState, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 export type SideTab = "inspect" | "outline" | "textures" | "checks" | "compile" | "history" | "project" | (string & {});
 export type P5Dialog = "palette" | "cheats" | "keys" | "find" | "transform" | "goto" | "grid" | "replaceWith" | "info" | "coords" | null;
@@ -122,7 +123,7 @@ async function post<T>(path: string, body: unknown = {}): Promise<T & Err> {
   try {
     return await postJsonAt<T & Err>(path, body, null);
   } catch {
-    return { error: "Couldn't reach the app." } as T & Err;
+    return { error: tr("common:errors.unreachable") } as T & Err;
   }
 }
 async function get<T>(path: string): Promise<T & Err> {
@@ -130,7 +131,7 @@ async function get<T>(path: string): Promise<T & Err> {
     const r = await fetch(path, { credentials: "same-origin", headers: { "X-Panel": "1" } });
     return (await r.json()) as T & Err;
   } catch {
-    return { error: "Couldn't reach the app." } as T & Err;
+    return { error: tr("common:errors.unreachable") } as T & Err;
   }
 }
 

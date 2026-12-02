@@ -52,14 +52,14 @@ export function MenuBar() {
     askHooks.ask = (text, ok) => ask(text, { ok });
     fileHooks.replace = async (what) => {
       const d = useEditor.getState().doc;
-      if (d?.dirty && !(await ask(`“${d.name}” has unsaved changes. Leave them and ${what === "new" ? "start a new map" : "open another"}?`, { ok: "Leave them", danger: true }))) return;
+      if (d?.dirty && !(await ask(tr(what === "new" ? "editor:unsaved.newMap" : "editor:unsaved.openAnother", { name: d.name }), { ok: tr("editor:menuBar.leave"), danger: true }))) return;
       if (what === "other") await importOther();
       else await useEditor.getState().file(what);
     };
   }, [ask]);
   const openRecent = async (f: RecentFile) => {
     const d = useEditor.getState().doc;
-    if (d?.dirty && !(await ask(tr("editor:menuBar.hasUnsavedChangesLeaveThem", { name: d.name, name2: f.name }), { ok: "Leave them", danger: true }))) return;
+    if (d?.dirty && !(await ask(tr("editor:menuBar.hasUnsavedChangesLeave", { name: d.name, other: f.name }), { ok: tr("editor:menuBar.leave"), danger: true }))) return;
     await useEditor.getState().file(f.index);
   };
   useEffect(() => {
@@ -123,10 +123,10 @@ export function MenuBar() {
           <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title={tr("editor:menuBar.saveTheProject")} onClick={() => void useEditor.getState().file("save")}>
             {tr("editor:menuBar.save")}
           </button>
-          <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPutItIn")} onClick={() => playtestNow()}>
+          <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPut")} onClick={() => playtestNow()}>
             {tr("editor:menuBar.playtest")}
           </button>
-          <button type="button" className="btn small" data-cmd="map.publish" title="Make a package to share this map in Tools > Community (compile it into the game first)" onClick={() => void publishMap()}>
+          <button type="button" className="btn small" data-cmd="map.publish" title={tr("editor:menuBar.makeAPackageToShare")} onClick={() => void publishMap()}>
             {tr("editor:menuBar.publish")}
           </button>
         </span>
@@ -228,7 +228,7 @@ export function SelectionSize() {
   if (!n) return null;
   const b = selectionBounds();
   const size = b ? b[1].map((x, i) => Math.round((x - b[0][i]) * 100) / 100) : null;
-  if (!size || size.every((x) => x === 0)) return <span className="ed-selsize"> · {n} picked</span>;
+  if (!size || size.every((x) => x === 0)) return <span className="ed-selsize"> · {tr("editor:menuBar.nPicked", { count: n })}</span>;
   return (
     <span className="ed-selsize mono" title={tr("editor:menuBar.widthXDepthYHeight")}>
       {" · "}
@@ -249,11 +249,11 @@ function NavChoice() {
         {NAV_PRESETS.map((n) => (
           <button key={n.id} type="button" aria-pressed={preset === n.id} title={n.tip} onClick={() => setNavPreset(n.id)}>
             {n.label}
-            <span className="ed-nav-choice-how">{n.id === "unreal" ? " (hold right mouse + WASD)" : n.id === "blender" ? " (drag to orbit)" : " (hold left mouse + WASD)"}</span>
+            <span className="ed-nav-choice-how">{n.id === "unreal" ? tr("editor:menuBar.holdRightMouseWasd") : n.id === "blender" ? tr("editor:menuBar.dragToOrbit") : tr("editor:menuBar.holdLeftMouseWasd")}</span>
           </button>
         ))}
       </div>
-      <span className="muted small-note">{tr("editor:menuBar.changeItAnyTimeIn")}</span>
+      <span className="muted small-note">{tr("editor:menuBar.changeItAnyTime")}</span>
     </div>
   );
 }

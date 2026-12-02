@@ -246,7 +246,7 @@ export function startMarquee(ev: PointerEvent, st: RootState, opts: { faces: boo
     const hot = pickInBox(st, el, start, last, inside, opts.faces);
     useMarquee.getState().set({ hot });
     useTools.getState().setHover(
-      `${inside ? "Fully inside" : "Touching"}${mods.ctrl ? ", taking away" : mods.shift ? ", adding" : ""}: ${opts.faces ? `${hot.faces.length} face${hot.faces.length === 1 ? "" : "s"}` : `${hot.brushes.size} brush${hot.brushes.size === 1 ? "" : "es"}, ${hot.entities.size} entit${hot.entities.size === 1 ? "y" : "ies"}`}`,
+      tr(`editor:marquee.${inside ? "inside" : "touching"}${mods.ctrl ? "Remove" : mods.shift ? "Add" : ""}`, { what: opts.faces ? tr("editor:count.faces", { count: hot.faces.length }) : `${tr("editor:count.brushes", { count: hot.brushes.size })}, ${tr("editor:count.entities", { count: hot.entities.size })}` }),
     );
     st.invalidate();
   };

@@ -46,8 +46,8 @@ export function ComponentPanel() {
     setBusy(null);
     if (r.error) return toast(r.error, true);
     // P5: the file had these already: nothing written
-    if ((r as { unchanged?: boolean }).unchanged) return toast(`${r.file} already has these ${r.count} component${r.count === 1 ? "" : "s"}; nothing to save.`);
-    toast(`Saved ${r.count} component${r.count === 1 ? "" : "s"} to ${r.file}. Start ${map} with gm_components on to try them.${r.skipped?.length ? ` Left out: ${r.skipped.join("; ")}.` : ""}`);
+    if ((r as { unchanged?: boolean }).unchanged) return toast(tr("editor:componentPanel.unchanged", { file: r.file, count: r.count }));
+    toast([tr("editor:componentPanel.saved", { count: r.count, file: r.file, map }), r.skipped?.length ? tr("editor:componentPanel.leftOut", { list: r.skipped.join("; ") }) : ""].filter(Boolean).join(" "));
   };
   const load = async () => {
     setBusy("load");
@@ -58,7 +58,7 @@ export function ComponentPanel() {
     await s.syncMeshes();
     await s.refreshDoc();
     s.refreshChecks();
-    toast(`Loaded ${r.count} component${r.count === 1 ? "" : "s"} from ${r.file}.${r.bad?.length ? ` ${r.bad.length} line${r.bad.length === 1 ? "" : "s"} couldn't be read.` : ""}`);
+    toast([tr("editor:componentPanel.loaded", { count: r.count, file: r.file }), r.bad?.length ? tr("editor:componentPanel.badLines", { count: r.bad.length }) : ""].filter(Boolean).join(" "));
   };
 
   return (
@@ -88,7 +88,7 @@ export function ComponentPanel() {
                     dragging.current = { id: c.class, size: [32, 32, 32], component: true };
                   }}
                   onDragEnd={() => (dragging.current = null)}
-                  title={`${c.class}: ${c.blurb}${c.brush ? " Made of brushes: drops as a box." : ""}${c.needs_nav ? " Bots need a nav area under it." : ""}\nDrag onto the map.`}
+                  title={`${c.class}: ${[c.blurb, c.brush ? tr("editor:componentPanel.madeOfBrushes") : "", c.needs_nav ? tr("editor:componentPanel.needsNav") : ""].filter(Boolean).join(" ")}\n${tr("editor:componentPanel.dragOntoMap")}`}
                 >
                   <span className="p4-comp-dot" style={{ background: `rgb(${c.colour.join(",")})` }} aria-hidden="true" />
                   <span className="p4-comp-text">
@@ -106,7 +106,7 @@ export function ComponentPanel() {
       <fieldset className="p4-cordon p4-pack">
         <legend>{tr("editor:componentPanel.componentFileTryAMode")}</legend>
         <p className="small-note muted">
-          {count ? `${count} component${count === 1 ? "" : "s"} in this map.` : tr("editor:componentPanel.noComponentsInThisMap")} A component file adds them to a map when it loads, no compile needed, stock maps too (needs gm_components on).
+          {count ? tr("editor:componentPanel.inThisMap", { count }) : tr("editor:componentPanel.noComponentsInThisMap")} {tr("editor:componentPanel.aComponentFileAdds")}
         </p>
         <div className="editor-row wrap">
           <label className="editor-field compile-inline">
@@ -123,7 +123,7 @@ export function ComponentPanel() {
           <BusyButton className="btn small" busy={busy === "load"} label={tr("editor:componentPanel.loadComponentFile")} busyLabel={tr("editor:componentPanel.loading")} disabled={!map.trim() || !!busy} onClick={() => void load()} />
         </div>
         <p className="small-note muted">
-          {tr("editor:componentPanel.savedTo")} <span className="p4-mono-path">addons/amxmodx/configs/components/{map || "<map>"}{mode ? `.${mode}` : ""}.ini</span> {tr("editor:componentPanel.inYourGameTheOld")}
+          {tr("editor:componentPanel.saved2")} <span className="p4-mono-path">{tr("editor:componentPanel.addonsAmxmodxConfigsComponents")}{map || "<map>"}{mode ? `.${mode}` : ""}.ini</span> {tr("editor:componentPanel.inYourGameTheOld")}
         </p>
       </fieldset>
     </div>

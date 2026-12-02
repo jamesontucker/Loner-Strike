@@ -17,7 +17,9 @@ import { useCheckMarks } from "./CheckMarkers";
 import "./checks.css";
 import { tr } from "../../../i18n";
 
-const LEVEL_LABEL: Record<Issue["level"], string> = { error: "Problem", warning: "Warning", info: "Note" };
+const levelLabel = (l: Issue["level"]) => tr(`editor:checksPanel.level.${l}`);
+// the headings (ids; the text is looked up when shown)
+const GROUP_KEY: Record<string, string> = { Geometry: "geometry", Textures: "textures", Entities: "entities", Gameplay: "gameplay", Lighting: "lighting", Performance: "performance", "Files and modes": "files" };
 
 /** Which heading a finding goes under. */
 const GROUPS: [string, string[]][] = [
@@ -29,30 +31,32 @@ const GROUPS: [string, string[]][] = [
   ["Performance", ["heavy-view"]],
 ];
 const GROUP_OF = new Map(GROUPS.flatMap(([g, codes]) => codes.map((c) => [c, g] as const)));
-const groupOf = (i: Issue) => GROUP_OF.get(i.code) ?? (i.code.startsWith("kit-") ? "Gameplay" : tr("editor:checksPanel.filesAndModes"));
+const groupOf = (i: Issue) => GROUP_OF.get(i.code) ?? (i.code.startsWith("kit-") ? "Gameplay" : "Files and modes");
 
-export const FIX_LABEL: Record<string, string> = {
-  "delete-brush": "Delete the brush",
-  "to-world": "Make its brushes world brushes",
-  "delete-entity": "Delete it",
-  "clear-target": "Clear the target",
-  "add-wads": "Add halflife.wad and cstrike.wad",
-  "replace-texture": "Replace with the current texture",
-  "place:info_player_start": "Place a CT spawn",
-  "place:info_player_deathmatch": "Place a T spawn",
-  "nudge-face": "Nudge 1 unit",
-  "null-face": "NULL the hidden face",
-  "move-entity": "Move it to free space",
-  "close-gap": "Close the gap",
-  "snap-brush": "Snap to whole units",
-  "null-hidden": "NULL them all",
-  "align-neighbor": "Align with neighbor",
-  "reset-scale": "Reset the scale to 1",
-  "place:light_environment": "Place a light_environment",
-  "place:light": "Place a light",
-  "place:hostage_entity": "Place a hostage",
-  "place:info_vip_start": "Place the VIP start",
+/** a fix's button, by its id (the text in the current language) */
+const FIX_KEY: Record<string, string> = {
+  "delete-brush": "deleteBrush",
+  "to-world": "toWorld",
+  "delete-entity": "deleteEntity",
+  "clear-target": "clearTarget",
+  "add-wads": "addWads",
+  "replace-texture": "replaceTexture",
+  "place:info_player_start": "placeCtSpawn",
+  "place:info_player_deathmatch": "placeTSpawn",
+  "nudge-face": "nudgeFace",
+  "null-face": "nullFace",
+  "move-entity": "moveEntity",
+  "close-gap": "closeGap",
+  "snap-brush": "snapBrush",
+  "null-hidden": "nullHidden",
+  "align-neighbor": "alignNeighbor",
+  "reset-scale": "resetScale",
+  "place:light_environment": "placeSun",
+  "place:light": "placeLight",
+  "place:hostage_entity": "placeHostage",
+  "place:info_vip_start": "placeVip",
 };
+export const fixLabel = (fix: string | undefined) => tr(fix && FIX_KEY[fix] ? `editor:checksPanel.fix.${FIX_KEY[fix]}` : "editor:checksPanel.fix.fix");
 
 type Filter = "all" | Issue["level"];
 
@@ -107,7 +111,7 @@ export function ChecksPanel() {
     if (!first) return;
     if (first.startsWith("place:")) {
       s.set({ tool: "entity", entityClass: first.slice(6) });
-      s.notify(tr("editor:checksPanel.clickAFloorInThe"));
+      s.notify(tr("editor:checksPanel.clickAFloor"));
       return;
     }
     setBusy(key);
@@ -134,7 +138,7 @@ export function ChecksPanel() {
   const shown = checks.issues.map((i, n) => [i, n] as const).filter(([i]) => filter === "all" || i.level === filter);
   const groups = new Map<string, (readonly [Issue, number])[]>();
   for (const row of shown) groups.set(groupOf(row[0]), [...(groups.get(groupOf(row[0])) ?? []), row]);
-  const order = [...GROUPS.map(([g]) => g), tr("editor:checksPanel.filesAndModes")];
+  const order = [...GROUPS.map(([g]) => g), "Files and modes"];
 
   return (
     <section className="tools-panel editor-checks ck" aria-label={tr("editor:checksPanel.checks")}>
@@ -153,7 +157,7 @@ export function ChecksPanel() {
             </button>
           ))}
         </div>
-        <label className="editor-check" title={tr("editor:checksPanel.dotsWhereTheProblemsAre")}>
+        <label className="editor-check" title={tr("editor:checksPanel.dotsWhereTheProblems")}>
           <input type="checkbox" checked={showMarks} onChange={(e) => useCheckMarks.getState().set({ show: e.target.checked })} /> {tr("editor:checksPanel.showIn3d")}
         </label>
         <button type="button" className="btn small" aria-expanded={settings} onClick={() => setSettings(!settings)}>
@@ -166,11 +170,11 @@ export function ChecksPanel() {
           <input type="number" aria-label={tr("editor:checksPanel.smallestTextureScale")} min={0.01} step={0.05} value={limits.minScale} onChange={(e) => saveLimits({ ...limits, minScale: Number(e.target.value) })} />
           <span>{tr("editor:checksPanel.orOver")}</span>
           <input type="number" aria-label={tr("editor:checksPanel.largestTextureScale")} min={0.1} step={0.5} value={limits.maxScale} onChange={(e) => saveLimits({ ...limits, maxScale: Number(e.target.value) })} />
-          {!(limits.minScale > 0 && limits.maxScale > limits.minScale) && <span className="ck-bad">{tr("editor:checksPanel.theSecondNumberMustBe")}</span>}
+          {!(limits.minScale > 0 && limits.maxScale > limits.minScale) && <span className="ck-bad">{tr("editor:checksPanel.theSecondNumberMust")}</span>}
         </div>
       )}
       {checks.issues.length === 0 ? (
-        <p className="small-note">{tr("editor:checksPanel.noProblemsFoundLeaksAre")}</p>
+        <p className="small-note">{tr("editor:checksPanel.noProblemsFoundLeaks")}</p>
       ) : shown.length === 0 ? (
         <p className="small-note muted">{tr("editor:checksPanel.nothingAtThisLevel")}</p>
       ) : (
@@ -184,12 +188,12 @@ export function ChecksPanel() {
             return (
               <div key={g} className="ck-group">
                 <h4>
-                  {g} <span className="muted">{rows.length}</span>
+                  {tr(`editor:checksPanel.group.${GROUP_KEY[g]}`)} <span className="muted">{rows.length}</span>
                 </h4>
                 {[...kinds.entries()]
                   .filter(([, l]) => l.length > 1)
                   .map(([code, l]) => (
-                    <BusyButton key={code} busy={busy === `all-${code}`} className="btn small" label={`Fix all ${l.length}: ${FIX_LABEL[l[0].fix!] ?? "Fix"}`} busyLabel={tr("editor:checksPanel.fixing")} onClick={() => void run(l.map(fixOf), `all-${code}`)} />
+                    <BusyButton key={code} busy={busy === `all-${code}`} className="btn small" label={tr("editor:checksPanel.fixAll", { count: l.length, fix: fixLabel(l[0].fix) })} busyLabel={tr("editor:checksPanel.fixing")} onClick={() => void run(l.map(fixOf), `all-${code}`)} />
                   ))}
                 <ul>
                   {rows.map(([i, n]) => {
@@ -197,18 +201,18 @@ export function ChecksPanel() {
                     return (
                       <li key={n} className={`editor-issue ${i.level}`} data-code={i.code} onMouseEnter={() => useCheckMarks.getState().set({ focus: n })}>
                         <span className="ck-msg">
-                          <strong>{LEVEL_LABEL[i.level]}:</strong> {i.message}
+                          <strong>{tr("editor:checksPanel.levelColon", { level: levelLabel(i.level) })}</strong> {i.message}
                         </span>
                         {i.at && <span className="ck-at muted">at {fmtAt(i.at)}</span>}
                         {i.hint && <span className="ck-hint">{i.hint}</span>}
                         <span className="ck-actions">
                           {where && (
-                            <button type="button" className="btn small" onClick={() => pick(i)} title={tr("editor:checksPanel.selectIt")}>
+                            <button type="button" className="btn small" onClick={() => pick(i)} title={tr("editor:checksPanel.select")}>
                               {tr("editor:checksPanel.pick")}
                             </button>
                           )}
                           {(where || i.at) && (
-                            <button type="button" className="btn small" onClick={() => look(i, n)} title={tr("editor:checksPanel.flyThe3dViewThere")}>
+                            <button type="button" className="btn small" onClick={() => look(i, n)} title={tr("editor:checksPanel.flyThe3dView")}>
                               {tr("editor:checksPanel.look")}
                             </button>
                           )}
@@ -222,13 +226,13 @@ export function ChecksPanel() {
                             <BusyButton
                               busy={busy === `one-${n}`}
                               className="btn small editor-fix"
-                              label={i.fix === "replace-texture" ? tr("editor:checksPanel.replaceWith", { texture }) : FIX_LABEL[i.fix] ?? "Fix"}
+                              label={i.fix === "replace-texture" ? tr("editor:checksPanel.replace", { texture }) : fixLabel(i.fix)}
                               busyLabel={tr("editor:checksPanel.fixing")}
                               onClick={() => void run([fixOf(i)], `one-${n}`)}
                             />
                           )}
                           {i.moreFixes?.map((m, k) => (
-                            <BusyButton key={k} busy={busy === `more-${n}-${k}`} className="btn small editor-fix" label={FIX_LABEL[m.fix] ?? "Fix"} busyLabel={tr("editor:checksPanel.fixing")} onClick={() => void run([{ ...m, face: m.fixData?.face }], `more-${n}-${k}`)} />
+                            <BusyButton key={k} busy={busy === `more-${n}-${k}`} className="btn small editor-fix" label={fixLabel(m.fix)} busyLabel={tr("editor:checksPanel.fixing")} onClick={() => void run([{ ...m, face: m.fixData?.face }], `more-${n}-${k}`)} />
                           ))}
                         </span>
                       </li>
@@ -239,7 +243,7 @@ export function ChecksPanel() {
             );
           })
       )}
-      {!checks.texturesChecked && <p className="small-note muted">{tr("editor:checksPanel.texturesArentCheckedUntilThe")}</p>}
+      {!checks.texturesChecked && <p className="small-note muted">{tr("editor:checksPanel.texturesArentCheckedUntil")}</p>}
     </section>
   );
 }

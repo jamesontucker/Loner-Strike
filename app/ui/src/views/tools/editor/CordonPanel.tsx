@@ -31,10 +31,10 @@ export function CordonPanel({ disabled }: { disabled?: boolean }) {
   const c = cordonOf(doc);
   const hasSel = sel.brushes.length + sel.entities.length > 0;
   const on = c.on && c.boxes.length > 0;
-  const summary = !c.boxes.length ? "Whole map" : `${on ? "Only inside" : "Off:"} ${c.boxes.length === 1 ? "1 box" : `${c.boxes.length} boxes`}, ${c.seal === "black" ? "black" : "sky"} seal${c.keepLights ? ", lights kept" : ""}`;
+  const summary = !c.boxes.length ? tr("editor:cordonPanel.wholeMap") : tr(`editor:cordonPanel.summary.${on ? "on" : "off"}.${c.seal === "black" ? "black" : "sky"}${c.keepLights ? "Lights" : ""}`, { count: c.boxes.length });
   return (
     <div className="p4-cordon-line">
-      <label className="ed-check" title={c.boxes.length ? tr("editor:cordonPanel.compileOnlyWhatsInsideThe") : tr("editor:cordonPanel.addABoxFirst")}>
+      <label className="ed-check" title={c.boxes.length ? tr("editor:cordonPanel.compileOnlyWhatsInside") : tr("editor:cordonPanel.addABoxFirst")}>
         <input type="checkbox" checked={on} disabled={disabled || !c.boxes.length} onChange={(e) => void setCordon({ on: e.target.checked })} />
         <span className="ed-ellipsis" title={summary}>
           Cordon: {summary}
@@ -66,13 +66,13 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
   };
   const fromView = () => {
     const b = doc ? viewBox(doc.bounds) : null;
-    if (!b) return setMsg(tr("editor:cordonPanel.openAViewOfThe"));
+    if (!b) return setMsg(tr("editor:cordonPanel.openAView"));
     add(b, false);
   };
   return (
     <EditorDialog
       title={tr("editor:cordonPanel.cordon")}
-      subtitle={tr("editor:cordonPanel.compileOnlyPartOfThe")}
+      subtitle={tr("editor:cordonPanel.compileOnlyPart")}
       onClose={onClose}
       closeLabel="Done"
       error={msg}
@@ -90,7 +90,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
           <button type="button" className="btn small" disabled={!hasSel} title={tr("editor:cordonPanel.anotherBoxRoundWhatsPicked")} onClick={() => add(fromSelection(), false)}>
             {tr("editor:cordonPanel.addOneRoundWhatsPicked")}
           </button>
-          <button type="button" className="btn small" title={tr("editor:cordonPanel.aBoxRoundWhatThe")} onClick={fromView}>
+          <button type="button" className="btn small" title={tr("editor:cordonPanel.aBoxRound")} onClick={fromView}>
             {tr("editor:cordonPanel.addOneFromTheView")}
           </button>
         </div>
@@ -101,7 +101,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
                 <span className="mono" title={`${fmt(b.min)} to ${fmt(b.max)}`}>
                   {i + 1}. {fmt(b.min)} → {fmt(b.max)}
                 </span>
-                <button type="button" className="btn small icon" aria-label={`Remove box ${i + 1}`} title={tr("editor:cordonPanel.removeThisBox")} onClick={() => void setCordon({ boxes: c.boxes.filter((_, j) => j !== i), on: c.boxes.length > 1 && c.on })}>
+                <button type="button" className="btn small icon" aria-label={tr("editor:cordonPanel.removeBox", { number: i + 1 })} title={tr("editor:cordonPanel.removeThisBox")} onClick={() => void setCordon({ boxes: c.boxes.filter((_, j) => j !== i), on: c.boxes.length > 1 && c.on })}>
                   ×
                 </button>
               </li>
@@ -117,7 +117,7 @@ function CordonDialog({ onClose }: { onClose: () => void }) {
         )}
       </DialogSection>
       <DialogSection title={tr("editor:cordonPanel.howItsClosedOff")} cols={2}>
-        <Field label={tr("editor:cordonPanel.seal")} hint={tr("editor:cordonPanel.skyLetsTheSunIn")}>
+        <Field label={tr("editor:cordonPanel.seal")} hint={tr("editor:cordonPanel.skyLetsTheSun")}>
           {(id) => (
             <select id={id} value={c.seal} onChange={(e) => void setCordon({ seal: e.target.value as "sky" | "black" })}>
               <option value="sky">{tr("editor:cordonPanel.skyOutdoors")}</option>

@@ -56,7 +56,7 @@ export function RecentTextures({ onPick, onPaint }: { onPick: (t: string) => voi
           role="listitem"
           className="editor-recent-tex"
           aria-pressed={t.toLowerCase() === current.toLowerCase()}
-          title={`${t}${onPaint ? " (double-click to paint the picked faces)" : ""}`}
+          title={onPaint ? tr("editor:faceSheet.paintHint", { texture: t }) : t}
           onClick={() => onPick(t)}
           onDoubleClick={() => onPaint?.(t)}
         >
@@ -92,15 +92,15 @@ export function FaceSheet() {
   return (
     <section className="tools-panel editor-facesheet">
       <h3>
-        {refs.length === 1 ? "Face" : `${refs.length} faces`}{" "}
-        <Info text={tr("editor:faceSheet.shiftClickFacesInThe")} />
+        {refs.length === 1 ? tr("editor:faceSheet.face") : tr("editor:count.faces", { count: refs.length })}{" "}
+        <Info text={tr("editor:faceSheet.shiftClickFaces")} />
       </h3>
       <div className="editor-face-tex">
         {first && <img src={texUrl(first.texture)} alt="" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />}
         <div>
           <div className="mono">{texNames.length === 1 ? texNames[0] : `${texNames.length} textures`}</div>
           <div className="editor-row wrap">
-            <button type="button" className="btn small" disabled={!faces.length || texNames.every((t) => t === texture)} onClick={() => paint(texture)} title={tr("editor:faceSheet.putTheCurrentTextureOn")}>
+            <button type="button" className="btn small" disabled={!faces.length || texNames.every((t) => t === texture)} onClick={() => paint(texture)} title={tr("editor:faceSheet.putTheCurrentTexture")}>
               Paint “{texture}”
             </button>
             {texNames.length === 1 && texNames[0] !== texture && (
@@ -118,7 +118,7 @@ export function FaceSheet() {
                 if (!eyedrop && s.tool !== "texture") s.set({ tool: "texture" });
               }}
             >
-              {eyedrop ? tr("editor:faceSheet.clickAFace") : "Pick up"}
+              {eyedrop ? tr("editor:faceSheet.clickAFace") : tr("editor:faceSheet.pickUp")}
             </button>
           </div>
         </div>
@@ -133,7 +133,7 @@ export function FaceSheet() {
         <span className="editor-sheet-label" title={tr("editor:faceSheet.textureOffsetInPixels")}>{tr("editor:faceSheet.shift")}</span>
         <NumField label={tr("editor:faceSheet.shiftAcross")} value={same("ou")} step={grid} onSet={(v) => set("ou", v)} />
         <NumField label={tr("editor:faceSheet.shiftDown")} value={same("ov")} step={grid} onSet={(v) => set("ov", v)} />
-        <span className="editor-sheet-label" title={tr("editor:faceSheet.unitsPerTexturePixel1")}>{tr("editor:faceSheet.scale")}</span>
+        <span className="editor-sheet-label" title={tr("editor:faceSheet.unitsPerTexturePixel")}>{tr("editor:faceSheet.scale")}</span>
         <NumField label={tr("editor:faceSheet.scaleAcross")} value={same("su")} step={0.05} onSet={(v) => set("su", v)} />
         <NumField label={tr("editor:faceSheet.scaleDown")} value={same("sv")} step={0.05} onSet={(v) => set("sv", v)} />
         <span className="editor-sheet-label">{tr("editor:faceSheet.turn")}</span>
@@ -154,7 +154,7 @@ export function FaceSheet() {
       </div>
 
       <h4>
-        {tr("editor:faceSheet.justify")} <Info text={tr("editor:faceSheet.lineTheTextureUpWith")} />
+        {tr("editor:faceSheet.justify")} <Info text={tr("editor:faceSheet.lineTheTextureUp")} />
       </h4>
       <div className="editor-justify" role="group" aria-label={tr("editor:faceSheet.justify")}>
         {(
@@ -198,7 +198,7 @@ export function FaceSheet() {
           title={tr("editor:faceSheet.squareToTheViewYoure")}
           onClick={() => {
             const b = viewBasis(usePanes.getState().active ?? 0);
-            if (!b) return s.notify(tr("editor:faceSheet.lookAtTheFaceIn"), true);
+            if (!b) return s.notify(tr("editor:faceSheet.lookAtTheFace"), true);
             align("view", { right: b.right, up: b.up });
           }}
         >
@@ -206,10 +206,9 @@ export function FaceSheet() {
         </button>
       </div>
       <p className="small-note muted p5-face-mouse">
-        {tr("editor:faceSheet.inThe3dViewWith")} <b>right-click</b> a face to paint it with “{texture}”; <b>Alt+right-click</b> to paint it and carry
-        this face's alignment onto it (the texture runs on round the corner, like Hammer); <b>Alt+click</b> {tr("editor:faceSheet.picksUpAFacesTexture")}
+        {tr("editor:faceSheet.inThe3dView")} <b>{tr("editor:faceSheet.rightClick")}</b> {tr("editor:faceSheet.aFaceToPaint")}{texture}”; <b>{tr("editor:faceSheet.altRightClick")}</b> {tr("editor:faceSheet.paintItAndCarry")}{" "}<b>{tr("editor:faceSheet.altClick")}</b> {tr("editor:faceSheet.picksUpAFacesTexture")}
       </p>
-      <label className="editor-check" title={tr("editor:faceSheet.texturesStayPutOnThe")}>
+      <label className="editor-check" title={tr("editor:faceSheet.texturesStayPut")}>
         <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:faceSheet.textureLockWhenMovingBrushes")}
       </label>
     </section>

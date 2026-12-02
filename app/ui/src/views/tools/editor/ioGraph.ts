@@ -6,6 +6,7 @@
 
 import type { DocEntity } from "./editorApi";
 import { keyOf } from "./store";
+import { tr } from "../../../i18n";
 
 export type IoKind = "fires" | "kills" | "master" | "names";
 export type IoLink = { from: number; key: string; name: string; kind: IoKind; delay: number | null; to: number[] };
@@ -46,7 +47,7 @@ export const randomTargetKey = (cls: string, key: string) => cls.startsWith("tri
 const MM_OWN = new Set(["classname", "targetname", "origin", "spawnflags", "wait", "master", "angles", "angle"]);
 
 export const KIND_COLOR: Record<IoKind, string> = { fires: "#ffd84a", kills: "#ff5f56", master: "#c58cff", names: "#5fd3e8" };
-export const KIND_WORD: Record<IoKind, string> = { fires: "fires", kills: "kills", master: "waits on", names: "points at" };
+export const KIND_WORD: Record<IoKind, string> = { get fires() { return tr("editor:ioGraph.fires"); }, get kills() { return tr("editor:ioGraph.kills"); }, get master() { return tr("editor:ioGraph.waits"); }, get names() { return tr("editor:ioGraph.points"); } };
 
 const mmName = (k: string) => {
   const i = k.lastIndexOf("#");

@@ -5,13 +5,14 @@
 
 import { create } from "zustand";
 import { useP5 } from "./p5store";
+import { tr } from "../../../i18n";
 
 export type AreaId = "left" | "right" | "right2" | "bottom";
 export const AREAS: { id: AreaId; label: string }[] = [
-  { id: "left", label: "Left" },
-  { id: "right", label: "Right" },
-  { id: "right2", label: "Right, lower" },
-  { id: "bottom", label: "Bottom" },
+  { id: "left", get label() { return tr("editor:dockState.left"); } },
+  { id: "right", get label() { return tr("editor:dockState.right"); } },
+  { id: "right2", get label() { return tr("editor:dockState.rightLower"); } },
+  { id: "bottom", get label() { return tr("editor:dockState.bottom"); } },
 ];
 export type Float = { id: string; x: number; y: number; w: number; h: number };
 type Area = { tabs: string[]; active: string | null };
@@ -30,23 +31,23 @@ const SIZES = { left: 300, right: 320, bottom: 240, rightSplit: 0.45 };
 export const DOCK_PRESETS: Record<DockPresetId, { label: string; tip: string; layout: DockLayout }> = {
   // like Unreal: the outliner over the details on the right, the library (content) along the bottom
   default: {
-    label: "Default (Unreal-like)",
-    tip: "Outline above Inspect on the right; Content, Gameplay and the rest along the bottom",
+    get label() { return tr("editor:dockState.defaultUnrealLike"); },
+    get tip() { return tr("editor:dockState.outlineAboveInspect"); },
     layout: { areas: { left: area([]), right: area(["outline"]), right2: area(["inspect", "history"]), bottom: area(["content", "library", "textures", "checks", "budget", "io", "compile", "project"]) }, sizes: { ...SIZES, right: 330, bottom: 250, rightSplit: 0.42 }, floats: [], popped: [] },
   },
   hammer: {
-    label: "Hammer",
-    tip: "Properties and textures on the right, checks and compiling below, with the four views",
+    get label() { return tr("editor:dockState.hammer"); },
+    get tip() { return tr("editor:dockState.propertiesAndTextures"); },
     layout: { areas: { left: area([]), right: area(["inspect", "textures", "library"]), right2: area(["outline", "history"]), bottom: area(["content", "checks", "budget", "io", "compile", "project"]) }, sizes: { ...SIZES, bottom: 200 }, floats: [], popped: [] },
   },
   unreal: {
     label: "Unreal-like",
-    tip: "Outline above Inspect on the right; Content, Gameplay and the rest along the bottom",
+    get tip() { return tr("editor:dockState.outlineAboveInspect"); },
     layout: { areas: { left: area([]), right: area(["outline"]), right2: area(["inspect", "history"]), bottom: area(["content", "library", "textures", "checks", "budget", "io", "compile", "project"]) }, sizes: { ...SIZES, right: 330, bottom: 250, rightSplit: 0.42 }, floats: [], popped: [] },
   },
   tabs: {
-    label: "All on the right",
-    tip: "Every panel as a tab on the right (the old layout)",
+    get label() { return tr("editor:dockState.allOnTheRight"); },
+    get tip() { return tr("editor:dockState.everyPanelAsATab"); },
     layout: { areas: { left: area([]), right: area(["inspect", "outline", "content", "textures", "library", "checks", "budget", "io", "compile", "project", "history"]), right2: area([]), bottom: area([]) }, sizes: { ...SIZES }, floats: [], popped: [] },
   },
 };

@@ -61,26 +61,26 @@ export function IOPanel() {
   const remove = (l: IoLink) => void s.cmd({ op: "set_key", entity: l.from, key: l.key, value: "" });
 
   return (
-    <section className="tools-panel p5-io" aria-label={tr("editor:iOPanel.whatTriggersWhat")}>
+    <section className="tools-panel p5-io" aria-label={tr("editor:iOPanel.whatTriggers")}>
       <div className="row p5-io-head">
         <span className="small-note">
-          {links.length} link{links.length === 1 ? "" : "s"}
+          {tr("editor:count.links", { count: links.length })}
           {broken.length ? (
             <>
               {" · "}
-              <b className="p5-io-bad">{broken.length} broken</b>
+              <b className="p5-io-bad">{tr("editor:iOPanel.nBroken", { count: broken.length })}</b>
             </>
           ) : (
-            " · none broken"
+            tr("editor:iOPanel.noneBroken")
           )}
         </span>
         <span className="push" />
         <div className="seg" role="group" aria-label={tr("editor:iOPanel.show")}>
           {(
             [
-              ["all", "All"],
-              ["broken", "Broken"],
-              ["chain", "Picked chain"],
+              ["all", tr("editor:iOPanel.filter.all")],
+              ["broken", tr("editor:iOPanel.filter.broken")],
+              ["chain", tr("editor:iOPanel.filter.chain")],
             ] as const
           ).map(([id, l]) => (
             <button key={id} type="button" aria-pressed={filter === id} disabled={id === "chain" && picked == null} title={id === "chain" ? tr("editor:iOPanel.whatThePickedEntitySets") : undefined} onClick={() => setFilter(id)}>
@@ -89,7 +89,7 @@ export function IOPanel() {
           ))}
         </div>
       </div>
-      <input type="search" className="p5-io-search" placeholder={tr("editor:iOPanel.findANameOrA")} aria-label={tr("editor:iOPanel.findInTheLinks")} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input type="search" className="p5-io-search" placeholder={tr("editor:iOPanel.findAName")} aria-label={tr("editor:iOPanel.findInTheLinks")} value={q} onChange={(e) => setQ(e.target.value)} />
       <p className="small-note muted p5-io-legend">
         {(["fires", "kills", "master", "names"] as const).map((k) => (
           <span key={k}>
@@ -113,7 +113,7 @@ export function IOPanel() {
                   <button type="button" className="linklike" onClick={() => pick(from)} onDoubleClick={() => look(e)} title={tr("editor:iOPanel.pickItDoubleClickLook")}>
                     {label(e)}
                   </button>
-                  <button type="button" className="btn small icon" aria-label={`Frame ${label(e)}`} title={tr("editor:iOPanel.frameItBringItInto")} onClick={() => look(e)}>
+                  <button type="button" className="btn small icon" aria-label={`Frame ${label(e)}`} title={tr("editor:iOPanel.frameItBring")} onClick={() => look(e)}>
                     ◎
                   </button>
                 </div>
@@ -130,13 +130,13 @@ export function IOPanel() {
                         ))
                       ) : (
                         <span className="p5-io-bad" title={tr("editor:iOPanel.noEntityHasThisName")}>
-                          “{l.name}”: nothing has this name
+                          “{l.name}{tr("editor:iOPanel.nothingHasThisName")}
                         </span>
                       )}
-                      {l.delay != null && l.delay > 0 && <span className="muted">after {l.delay} s</span>}
+                      {l.delay != null && l.delay > 0 && <span className="muted">{tr("editor:iOPanel.afterSeconds", { seconds: l.delay })}</span>}
                       {l.key !== l.kind && l.key !== "target" && <span className="muted mono p5-io-key">{l.key}</span>}
                       {!l.to.length && (
-                        <button type="button" className="btn small" title={tr("editor:iOPanel.removeTheKeyFromUndoable", { key: l.key, e: label(e) })} onClick={() => remove(l)}>
+                        <button type="button" className="btn small" title={tr("editor:iOPanel.removeTheKeyFromUndoable", { key: l.key, entity: label(e) })} onClick={() => remove(l)}>
                           {tr("editor:iOPanel.remove")}
                         </button>
                       )}

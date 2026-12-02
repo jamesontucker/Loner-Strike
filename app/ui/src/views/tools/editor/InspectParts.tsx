@@ -195,7 +195,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
 
   return (
     <div className="p5-xf" role="group" aria-label={tr("editor:inspectParts.transform")}>
-      <h4 onContextMenu={(ev) => openInspectMenu(ev, transformItems())} title={tr("editor:inspectParts.rightClickCopyPasteThe")}>
+      <h4 onContextMenu={(ev) => openInspectMenu(ev, transformItems())} title={tr("editor:inspectParts.rightClickCopyPaste")}>
         {tr("editor:inspectParts.transform")} <span className="muted small-note">{tr("editor:inspectParts.zUpXEastY")}</span>
       </h4>
       <div className="p5-xf-row" onContextMenu={(ev) => openInspectMenu(ev, transformItems("location"))}>
@@ -207,7 +207,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
             value={centre[i]}
             step={moveStep}
             unit=""
-            title={`${AXES[i].id} (${AXES[i].word}): type a position, or drag the ${AXES[i].id} to slide it ${moveStep} at a time`}
+            title={tr("editor:inspectParts.typeAPositionOrDrag", { id: AXES[i].id, part: AXES[i].word, step: moveStep })}
             onSet={(v) => void move(i, v - centre[i])}
             onScrub={(total) => scrub.to(total, (d, m) => move(i, d, m))}
             onScrubEnd={() => scrub.end()}
@@ -216,7 +216,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
       </div>
       <div className="p5-xf-row" onContextMenu={(ev) => openInspectMenu(ev, transformItems("rotation"))}>
         <span className="p5-xf-label" title={point ? tr("editor:inspectParts.itsAnglesRollRoundX") : tr("editor:inspectParts.turnItRoundEachAxis")}>
-          {point ? "Rotation" : "Turn by"}
+          {point ? tr("editor:inspectParts.rotation") : tr("editor:inspectParts.turn")}
         </span>
         {[0, 1, 2].map((i) => (
           <ScrubField
@@ -226,7 +226,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
             value={point ? angles[i] : turnBy[i]}
             step={alt ? 1 : 15}
             unit="°"
-            title={point ? `${["Roll", "Pitch", "Yaw"][i]} (round ${AXES[i].id}), degrees` : `Turn round ${AXES[i].id}, degrees`}
+            title={point ? tr(`editor:inspectParts.angleRound.${["roll", "pitch", "yaw"][i]}`, { axis: AXES[i].id }) : tr("editor:inspectParts.turnRoundDegrees", { axis: AXES[i].id })}
             onSet={(v) => {
               if (point) return setAngle(i, v);
               void turn(i, v);
@@ -243,14 +243,14 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
       </div>
       {size ? (
         <div className="p5-xf-row" onContextMenu={(ev) => openInspectMenu(ev, transformItems("size"))}>
-          <span className="p5-xf-label" title={tr("editor:inspectParts.howBigItIsIn")}>{tr("editor:inspectParts.size")}</span>
+          <span className="p5-xf-label" title={tr("editor:inspectParts.howBig")}>{tr("editor:inspectParts.size")}</span>
           {[0, 1, 2].map((i) => (
             <ScrubField
               key={i}
               axis={i}
               value={size[i]}
               step={moveStep}
-              title={`Size along ${AXES[i].id}, units: type one to stretch it to that`}
+              title={tr("editor:inspectParts.sizeAlongUnitsTypeOne", { axis: AXES[i].id })}
               onSet={(v) => v >= 1 && size[i] > 0 && void stretch(i, v / size[i])}
             />
           ))}
@@ -266,7 +266,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
               value={scaleBy[i]}
               step={0.25}
               unit="×"
-              title={`Stretch along ${AXES[i].id} by this much`}
+              title={tr("editor:inspectParts.stretchAlongByThisMuch", { axis: AXES[i].id })}
               onSet={(v) => {
                 if (Math.abs(v) < 0.01) return;
                 void stretch(i, v);
@@ -283,10 +283,10 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
       ) : null}
       {!point && (
         <div className="p5-xf-locks">
-          <label className="editor-check" title={tr("editor:inspectParts.texturesStayPutOnThe")}>
+          <label className="editor-check" title={tr("editor:inspectParts.texturesStayPut")}>
             <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:inspectParts.textureLock")}
           </label>
-          <label className="editor-check" title={lock ? tr("editor:inspectParts.onStretchingABrushStretches") : tr("editor:inspectParts.worksWithTextureLockOn")}>
+          <label className="editor-check" title={lock ? tr("editor:inspectParts.onStretchingABrushStretches") : tr("editor:inspectParts.worksWithTextureLock")}>
             <input type="checkbox" disabled={!lock} checked={lock && scaleLock} onChange={(e) => s.set({ scaleLock: e.target.checked })} /> {tr("editor:inspectParts.scaleLock")}
           </label>
         </div>
@@ -318,25 +318,25 @@ export function BrushFacts({ brushIds }: { brushIds: number[] }) {
   const pick = new Set(brushIds);
   const vis = (doc.editor?.visSets ?? []).filter((v) => v.brushes.some((b) => pick.has(b)));
   const s = useEditor.getState();
-  const ownerLabel = (e: number | null) => (e == null ? "World" : doc.entities.find((x) => x.id === e)?.classname ?? "an entity");
+  const ownerLabel = (e: number | null) => (e == null ? tr("editor:inspectParts.world") : doc.entities.find((x) => x.id === e)?.classname ?? tr("editor:inspectParts.anEntity"));
   const list = [...tex.entries()].sort((a, b) => b[1] - a[1]);
   return (
     <div className="p5-facts" aria-label={tr("editor:inspectParts.whatTheBrushesAreMade")}>
       <h4>
-        {tr("editor:inspectParts.textures")} <span className="muted small-note">{tr("editor:inspectParts.onFacesClickOneTo", { listCount: list.length, faces })}</span>
+        {tr("editor:inspectParts.textures")} <span className="muted small-note">{tr("editor:inspectParts.onFacesClickOne", { count: list.length, faces })}</span>
       </h4>
       <div className="p5-facts-tex" role="list">
         {list.slice(0, 24).map(([t, n]) => (
-          <button key={t} type="button" role="listitem" className={`p5-facts-tile${t === current ? " on" : ""}`} title={`${t}: ${n} face${n === 1 ? "" : "s"}. Click to make it the current texture.`} onClick={() => s.set({ texture: t })}>
+          <button key={t} type="button" role="listitem" className={`p5-facts-tile${t === current ? " on" : ""}`} title={tr("editor:inspectParts.textureTile", { texture: t, count: n })} onClick={() => s.set({ texture: t })}>
             <img src={texUrl(t)} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
             <span className="mono">{t}</span>
             <span className="muted">{n}</span>
           </button>
         ))}
-        {list.length > 24 && <span className="muted small-note">and {list.length - 24} more</span>}
+        {list.length > 24 && <span className="muted small-note">{tr("editor:inspectParts.andMore", { count: list.length - 24 })}</span>}
       </div>
       <dl className="p5-facts-dl">
-        <dt>{tr("editor:inspectParts.belongsTo")}</dt>
+        <dt>{tr("editor:inspectParts.belongs")}</dt>
         <dd>
           {[...owners.entries()].map(([e, n], i) => (
             <span key={String(e)}>
@@ -353,9 +353,9 @@ export function BrushFacts({ brushIds }: { brushIds: number[] }) {
           ))}
         </dd>
         <dt>{tr("editor:inspectParts.group")}</dt>
-        <dd>{groups.size ? [...groups].map((g) => doc.groups.find((x) => x.id === g)?.name ?? `#${g}`).join(", ") : <span className="muted">none</span>}</dd>
+        <dd>{groups.size ? [...groups].map((g) => doc.groups.find((x) => x.id === g)?.name ?? `#${g}`).join(", ") : <span className="muted">{tr("editor:inspectParts.none")}</span>}</dd>
         <dt>{tr("editor:inspectParts.visgroups")}</dt>
-        <dd>{vis.length ? vis.map((v) => v.name).join(", ") : <span className="muted">none</span>}</dd>
+        <dd>{vis.length ? vis.map((v) => v.name).join(", ") : <span className="muted">{tr("editor:inspectParts.none")}</span>}</dd>
       </dl>
     </div>
   );
@@ -373,7 +373,7 @@ const DIRS: [Vec3, string][] = [
 /** Which way a face points, in words. */
 export function facing(n: Vec3): string {
   const best = DIRS.map(([d, w]) => [d[0] * n[0] + d[1] * n[1] + d[2] * n[2], w] as const).sort((a, b) => b[0] - a[0])[0];
-  return best[0] > 0.999 ? best[1] : `mostly ${best[1]}, sloped`;
+  return best[0] > 0.999 ? best[1] : tr("editor:inspectParts.mostlySloped", { facing: best[1] });
 }
 
 /** World (projected from the nearest axis, Hammer's default) or face (lying flat on it). */
@@ -406,11 +406,11 @@ export function FaceFacts() {
   const dims = axes.length ? [`${axes.map((i) => round(hi[i] - lo[i])).join(" × ")} (${axes.map((i) => AXES[i].id).join(" × ")})`] : [];
   const kinds = new Set(refs.map((x) => brushes.get(x.brush)?.faces.find((y) => y.face === x.face)).filter((x): x is MeshFace => !!x).map(alignKind));
   const kind = kinds.size === 1 ? [...kinds][0] : "mixed";
-  const owner = b.entity == null ? "World" : doc?.entities.find((e) => e.id === b.entity)?.classname ?? "an entity";
+  const owner = b.entity == null ? tr("editor:inspectParts.world") : doc?.entities.find((e) => e.id === b.entity)?.classname ?? tr("editor:inspectParts.anEntity");
   return (
     <dl className="p5-facts-dl p5-face-facts">
       <dt>{tr("editor:inspectParts.faces")}</dt>
-      <dd>{refs.length === 1 ? facing(f.normal) : `${refs.length} picked; the first faces ${facing(f.normal)}`}</dd>
+      <dd>{refs.length === 1 ? facing(f.normal) : tr("editor:inspectParts.pickedTheFirstFaces", { count: refs.length, facing: facing(f.normal) })}</dd>
       {refs.length === 1 && (
         <>
           <dt>{tr("editor:inspectParts.size")}</dt>
@@ -426,7 +426,7 @@ export function FaceFacts() {
       </dd>
       <dt>{tr("editor:inspectParts.alignment")}</dt>
       <dd title={tr("editor:inspectParts.worldProjectedFromTheNearest")}>
-        {kind === "both" ? tr("editor:inspectParts.worldAndFaceItsSquare") : kind === "world" ? "World" : kind === "face" ? "Face" : kind === "mixed" ? "Mixed" : tr("editor:inspectParts.customTurnedOrSkewed")}
+        {kind === "both" ? tr("editor:inspectParts.worldAndFaceItsSquare") : kind === "world" ? tr("editor:inspectParts.world") : kind === "face" ? tr("editor:inspectParts.face") : kind === "mixed" ? tr("editor:inspectParts.mixed") : tr("editor:inspectParts.customTurnedOrSkewed")}
       </dd>
     </dl>
   );

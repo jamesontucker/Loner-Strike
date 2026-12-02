@@ -55,7 +55,7 @@ import { useNav } from "../../../store";
 import type { Vec3 } from "../viewer/coords";
 import { MakeSpriteButton } from "../common/SpriteMaker"; // T1fix
 import "./p5.css";
-import { tr } from "../../../i18n";
+import { useLang, tr } from "../../../i18n";
 
 const GetMore = lazy(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
 const ModelPreview = lazy(() => import("./ModelPreview"));
@@ -141,6 +141,7 @@ const play = (path: string) => toggleSound(path);
 // ---- the browser -------------------------------------------------------------------------------
 
 function ContentBrowserView({ drawer }: { drawer?: boolean }) {
+  useLang((l) => l.lang); // memo'd: re-render when the language changes
   const [section, setSection] = useState<Section>(() => pref("ls.editor.content.section", "model") as Section);
   const [source, setSource] = useState("all");
   const [q, setQ] = useState("");
@@ -259,7 +260,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   // Parity A: files into the project's folder; a name that's taken asks before taking a new one
   const runImport = async (picked: File[]) => {
     const files = picked.filter((f) => /\.(mdl|spr|wav|mp3|ogg|oga|flac|wad)$/i.test(f.name));
-    const skipped = picked.filter((f) => !files.includes(f)).map((f) => ({ name: f.name, why: "only models (.mdl), sprites (.spr), sounds (.wav .mp3 .ogg .flac) and texture files (.wad) can be imported" }));
+    const skipped = picked.filter((f) => !files.includes(f)).map((f) => ({ name: f.name, why: tr("editor:contentBrowser.onlyModelsMdlSpritesSpr") }));
     if (!files.length) return setSummary({ refused: skipped, get message() { return tr("editor:contentBrowser.nothingImported"); } });
     setImporting(true);
     setSummary(null);
@@ -268,7 +269,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       let r = await importFiles(data);
       if (r.taken?.length && !r.error && !r.needProject) {
         const names = r.taken.map((t) => `${t.path} (as ${t.suggest})`).join(", ");
-        if (await askRename(`${r.taken.length === 1 ? tr("editor:contentBrowser.thisFileIs") : tr("editor:contentBrowser.theseFilesAre")} in the project already: ${names}. Import under the new name${r.taken.length === 1 ? "" : "s"}? Nothing there is replaced.`)) {
+        if (await askRename(tr("editor:contentBrowser.alreadyInProject", { count: r.taken.length, names }))) {
           const again = await importFiles(data.filter((d) => r.taken!.some((t) => t.name === d.name)).map((d) => ({ ...d, rename: true })));
           r = { ...r, imported: [...(r.imported ?? []), ...(again.imported ?? [])], renamed: [...(r.renamed ?? []), ...(again.renamed ?? [])], refused: [...(r.refused ?? []), ...(again.refused ?? [])], taken: again.taken ?? [] };
         }
@@ -295,12 +296,11 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     const r = await moveFile(a.path, to);
     if (r.error) return setSummary({ error: r.error });
     movedAsset(a.kind, a.path, r.path ?? to);
-    const refs = r.references ? ` ${r.references} place${r.references === 1 ? "" : "s"} in the map updated (Undo puts it all back).` : "";
-    afterFileOp(tr("editor:contentBrowser.movedTo", { path: r.path, refs }), r.others);
+    afterFileOp(r.references ? tr("editor:contentBrowser.movedToUpdated", { path: r.path, count: r.references }) : tr("editor:contentBrowser.moved", { path: r.path }), r.others);
   };
   const rename = async (a: AssetItem) => {
     const ext = a.path.slice(a.path.lastIndexOf("."));
-    const v = await askText(`Rename ${fileName(a.path)} to:`, { get label() { return tr("editor:contentBrowser.newName"); }, placeholder: fileName(a.path).slice(0, -ext.length), max: 60 }, { ok: "Rename" });
+    const v = await askText(tr("editor:contentBrowser.name", { name: fileName(a.path) }), { get label() { return tr("editor:contentBrowser.newName"); }, placeholder: fileName(a.path).slice(0, -ext.length), max: 60 }, { ok: tr("editor:contentBrowser.rename3") });
     if (!v?.trim()) return;
     const name = v.trim().toLowerCase().endsWith(ext.toLowerCase()) ? v.trim() : `${v.trim()}${ext}`;
     await doMove(a, dirOf(a.path) ? `${dirOf(a.path)}/${name}` : name);
@@ -308,7 +308,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
   const moveTo = async (a: AssetItem) => {
     const root = a.path.split("/")[0];
     const opts = [root, ...((folders[a.kind] as string[] | undefined) ?? [])];
-    const v = await askText(tr("editor:contentBrowser.moveToWhichFolder", { path: fileName(a.path), opts: opts.join(", ") }), { get label() { return tr("editor:contentBrowser.folder"); }, placeholder: root, max: 120 }, { ok: "Move" });
+    const v = await askText(tr("editor:contentBrowser.moveToWhichFolder", { path: fileName(a.path), folders: opts.join(", ") }), { get label() { return tr("editor:contentBrowser.folder"); }, placeholder: root, max: 120 }, { ok: tr("editor:contentBrowser.move") });
     if (!v?.trim()) return;
     const dir = v.trim().replace(/\/+$/, "");
     await doMove(a, `${dir.toLowerCase().startsWith(`${root}/`) || dir === root ? dir : `${root}/${dir}`}/${fileName(a.path)}`);
@@ -320,12 +320,12 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
     if (r.ask) return (setUses(null), setExporting(null), setDelAsk({ a, text: r.ask }));
     setDelAsk(null);
     movedAsset(a.kind, a.path, null);
-    afterFileOp(`Deleted ${r.deleted?.join(", ")}. Undo brings ${r.deleted && r.deleted.length > 1 ? "them" : "it"} back.`);
+    afterFileOp(tr("editor:contentBrowser.deleted", { names: r.deleted?.join(", "), count: r.deleted?.length ?? 1 }));
   };
   const addFolder = async () => {
     if (!kind) return;
     const root = kind === "model" ? "models" : kind === "sprite" ? "sprites" : "sound";
-    const v = await askText(`New folder in ${mineDir ?? root}:`, { get label() { return tr("editor:contentBrowser.folderName"); }, placeholder: "props", max: 40 }, { ok: "Make it" });
+    const v = await askText(tr("editor:contentBrowser.newFolder2", { folder: mineDir ?? root }), { get label() { return tr("editor:contentBrowser.folderName"); }, placeholder: "props", max: 40 }, { ok: tr("editor:contentBrowser.make") });
     if (!v?.trim()) return;
     const r = await newFolder(kind, `${mineDir ?? root}/${v.trim()}`);
     if (r.error) return setSummary({ error: r.error });
@@ -407,7 +407,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
               <span aria-hidden="true">◻</span>
             </label>
             {kind === "sound" && (
-              <label className="editor-check small-note" title={tr("editor:contentBrowser.playASoundWhenThe")}>
+              <label className="editor-check small-note" title={tr("editor:contentBrowser.playASound")}>
                 <input
                   type="checkbox"
                   checked={hoverPlay}
@@ -416,14 +416,14 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                     keep("ls.editor.content.hoverPlay", e.target.checked ? "1" : "0");
                   }}
                 />{" "}
-                Play on hover
+                {tr("editor:contentBrowser.playOnHover")}
               </label>
             )}
             <button type="button" className="btn small" title={tr("editor:contentBrowser.readTheFoldersAgain")} onClick={() => setRev((n) => n + 1)}>
               {tr("editor:contentBrowser.refresh")}
             </button>
             <button type="button" className="btn small" disabled={importing} title={tr("editor:contentBrowser.copyYourOwnModelsSprites")} onClick={() => picker.current?.click()}>
-              {importing ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.importing")}</> : "Import…"}
+              {importing ? <><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.importing")}</> : tr("editor:contentBrowser.import")}
             </button>
             <SoundOptions />
             {/* T1fix: a sprite made from pictures goes in like an imported one */}
@@ -445,10 +445,10 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             </div>
           )}
           <ul className="small-note">
-            {(summary.imported ?? []).map((x) => <li key={`i${x.path}`}>Imported {x.path}{x.converted ? ` (${x.converted})` : ""}</li>)}
-            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{tr("editor:contentBrowser.wasTakenSavedAs", { from: x.from, to: x.to })}</li>)}
+            {(summary.imported ?? []).map((x) => <li key={`i${x.path}`}>{tr("editor:contentBrowser.imported")}{" "}{x.path}{x.converted ? ` (${x.converted})` : ""}</li>)}
+            {(summary.renamed ?? []).map((x) => <li key={`r${x.to}`}>{tr("editor:contentBrowser.wasTakenSaved", { from: x.from, to: x.to })}</li>)}
             {(summary.taken ?? []).map((x) => <li key={`t${x.path}`}>{tr("editor:contentBrowser.notImportedIsThereAlready", { path: x.path })}</li>)}
-            {(summary.refused ?? []).map((x) => <li key={`x${x.name}`} className="compile-bad">Refused {x.name}: {x.why}</li>)}
+            {(summary.refused ?? []).map((x) => <li key={`x${x.name}`} className="compile-bad">{tr("editor:contentBrowser.refused")}{" "}{x.name}: {x.why}</li>)}
           </ul>
           {!!summary.imported?.length && <p className="small-note muted">{tr("editor:contentBrowser.theyreUnderMineAndGo")}</p>}
         </div>
@@ -457,13 +457,13 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       {section === "prefab" && <PrefabPanel />}
       {section === "gamebanana" && (
         <Suspense fallback={<Skeleton rows={4} />}>
-          <p className="small-note muted">Props and models (Weapon skins › Map props), sprites and sounds from GameBanana. Each page's credits and terms show before Download; what you download lands in Downloaded, with its page.</p>
+          <p className="small-note muted">{tr("editor:contentBrowser.propsAndModelsWeaponSkins")}</p>
           <GetMore only={["skins", "sprites", "sounds"]} title={tr("editor:contentBrowser.fromGamebanana")} onInstalled={() => setRev((n) => n + 1)} />
         </Suspense>
       )}
       {kind && (
         <div className="p5-cb-body">
-          <nav className="p5-cb-tree" aria-label={tr("editor:contentBrowser.whereFrom")}>
+          <nav className="p5-cb-tree" aria-label={tr("editor:contentBrowser.where")}>
             {[
               ["all", "Everything", list?.items.length],
               ["game", "Game", counts("game")],
@@ -492,7 +492,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                         className={`p5-cb-folder${dropDir === f ? " drop-over" : ""}`}
                         style={{ paddingLeft: 10 + 10 * (f.split("/").length - 1) }}
                         aria-pressed={mineDir === f}
-                        title={tr("editor:contentBrowser.dropAFileHereTo", { f })}
+                        title={tr("editor:contentBrowser.dropAFileHere", { folder: f })}
                         onClick={() => setMineDir(f)}
                         {...dropOn(f)}
                       >
@@ -525,9 +525,9 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 <span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.readingTheGamesFolders")}
               </p>
             ) : !list.game ? (
-              <p className="small-note muted">{tr("editor:contentBrowser.setUpTheGameOn", { section })}</p>
+              <p className="small-note muted">{tr("editor:contentBrowser.setUpTheGame", { section })}</p>
             ) : !shown.length ? (
-              <p className="small-note muted">{source === "favorites" ? tr("editor:contentBrowser.noFavoritesYetRightClick") : source === "recent" ? tr("editor:contentBrowser.nothingUsedYetWhatYou") : q ? "Nothing matches." : "Nothing here."}</p>
+              <p className="small-note muted">{source === "favorites" ? tr("editor:contentBrowser.noFavoritesYetRightClick") : source === "recent" ? tr("editor:contentBrowser.nothingUsedYet") : q ? tr("editor:contentBrowser.nothingMatches") : tr("editor:contentBrowser.nothingHere")}</p>
             ) : (
               <div ref={grid} className="p5-cb-grid" role="listbox" aria-label={`${section}s`} style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${size + 8}px, 1fr))` }}>
                 {shown.map((a) => (
@@ -539,7 +539,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                     className="p5-cb-tile"
                     tabIndex={0}
                     draggable
-                    title={`${a.path}\nDrag onto the map to place it. Right-click for more.`}
+                    title={tr("editor:contentBrowser.dragOntoTheMap", { path: a.path })}
                     onClick={() => pick(a)}
                     onKeyDown={(e) => e.key === "Enter" && pick(a)}
                     onDoubleClick={() => a.kind === "sound" && play(a.path)}
@@ -572,7 +572,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 ))}
               </div>
             )}
-            {list?.capped && <p className="small-note muted">{tr("editor:contentBrowser.onlyTheFirst6000Are")}</p>}
+            {list?.capped && <p className="small-note muted">{tr("editor:contentBrowser.onlyTheFirst6000AreListed")}</p>}
           </div>
           <Details a={sel} onUses={setUses} />
         </div>
@@ -610,7 +610,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
               </li>
               <li role="none">
                 <button type="button" role="menuitem" onClick={() => { const a = menu.a; setMenu(null); void moveTo(a); }}>
-                  {tr("editor:contentBrowser.moveTo")}
+                  {tr("editor:contentBrowser.move2")}
                 </button>
               </li>
               <li role="none">
@@ -621,7 +621,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
             </>
           ) : (
             <li role="none">
-              <button type="button" role="menuitem" title={tr("editor:contentBrowser.aCopyOfYoursIn")} onClick={() => { const a = menu.a; setMenu(null); void copyMine(a); }}>
+              <button type="button" role="menuitem" title={tr("editor:contentBrowser.aCopyOfYours")} onClick={() => { const a = menu.a; setMenu(null); void copyMine(a); }}>
                 {tr("editor:contentBrowser.copyToMine")}
               </button>
             </li>
@@ -667,7 +667,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     };
   }, [a]);
   const badge = verdictBadge(c?.verdict);
-  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? "you" : c?.source === "stock" ? tr("editor:contentBrowser.valveTheGamesOwn") : "not known");
+  const who = c?.authors?.map((x) => x.name).join(", ") || c?.submitter?.name || (c?.source === "mine" ? tr("editor:contentBrowser.you") : c?.source === "stock" ? tr("editor:contentBrowser.valveTheGamesOwn") : tr("editor:contentBrowser.notKnown"));
   const go = async () => {
     setBusy(true);
     setErr(null);
@@ -675,23 +675,23 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     setBusy(false);
     if (r.error) return setErr(r.error);
     if (r.cancelled) return;
-    onDone(`Exported ${r.files?.join(", ")} to ${r.folder}.`);
+    onDone(tr("editor:contentBrowser.exported", { files: r.files?.join(", "), folder: r.folder }));
     onClose();
   };
   return (
     <div className="p5-cb-uses p5-cb-export" role="dialog" aria-label={`Export ${a.name}`}>
-      <strong>Export {a.path}</strong>
-      {a.kind === "model" && <p className="small-note muted">{tr("editor:contentBrowser.aModelsTextureTAnd")}</p>}
+      <strong>{tr("editor:contentBrowser.export2")}{" "}{a.path}</strong>
+      {a.kind === "model" && <p className="small-note muted">{tr("editor:contentBrowser.aModelsTextureT")}</p>}
       {c === undefined ? (
-        <p className="small-note muted"><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.checkingWhoseWorkItIs")}</p>
+        <p className="small-note muted"><span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.checkingWhoseWork")}</p>
       ) : (
         <p className="small-note" data-testid="export-credits">
-          {tr("editor:contentBrowser.madeBy")} <b>{who}</b>
-          {c?.page?.url ? <> · <a href={c.page.url} target="_blank" rel="noreferrer">{c.page.name || "its page"}</a></> : null}{" "}
+          {tr("editor:contentBrowser.made")} <b>{who}</b>
+          {c?.page?.url ? <> · <a href={c.page.url} target="_blank" rel="noreferrer">{c.page.name || tr("editor:contentBrowser.page")}</a></> : null}{" "}
           <span className={`p5-cb-badge ${badge.tone}`} title={c?.why ?? badge.tip}>{badge.label}</span>
         </p>
       )}
-      <p className="small-note muted">{tr("editor:contentBrowser.creditItsMakersIfYou")}</p>
+      <p className="small-note muted">{tr("editor:contentBrowser.creditItsMakers")}</p>
       {err && <p className="small-note compile-bad">{err}</p>}
       <div className="row">
         <button type="button" className="btn small primary" disabled={busy} onClick={() => void go()}>
@@ -709,10 +709,10 @@ function Uses({ a, onClose }: { a: AssetItem; onClose: () => void }) {
   const ents = usesOf(a);
   const s = useEditor.getState();
   return (
-    <div className="p5-cb-uses" role="dialog" aria-label={tr("editor:contentBrowser.usesOf", { name: a.name })}>
+    <div className="p5-cb-uses" role="dialog" aria-label={tr("editor:contentBrowser.uses", { name: a.name })}>
       <div className="row">
         <strong>
-          {ents.length ? `${ents.length} entit${ents.length === 1 ? "y uses" : "ies use"}` : tr("editor:contentBrowser.nothingInTheMapUses")} {a.name}
+          {ents.length ? tr("editor:contentBrowser.entitiesUse", { count: ents.length, name: a.name }) : tr("editor:contentBrowser.nothingUses", { name: a.name })}
         </strong>
         <span className="push" />
         {ents.length > 1 && (
@@ -823,7 +823,7 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
         <dt>{tr("editor:contentBrowser.size")}</dt>
         <dd>{kb(a.size)}</dd>
         <dt>{tr("editor:contentBrowser.in")}</dt>
-        <dd>{a.folder === "project" ? "the project's folder" : a.folder}</dd>
+        <dd>{a.folder === "project" ? tr("editor:contentBrowser.projectsFolder") : a.folder}</dd>
         <dt>{tr("editor:contentBrowser.from")}</dt>
         <dd>
           {a.page ? (
@@ -841,7 +841,7 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
           <>
             <dt>{tr("editor:contentBrowser.sprite")}</dt>
             <dd>
-              {spr.width}×{spr.height}, {spr.frames} frame{spr.frames === 1 ? "" : "s"}, {spr.format}, {spr.orientation}
+              {spr.width}×{spr.height}, {tr("editor:contentBrowser.frames", { count: spr.frames })}, {spr.format}, {spr.orientation}
             </dd>
           </>
         )}
@@ -849,8 +849,8 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
           <>
             <dt>{tr("editor:contentBrowser.sound")}</dt>
             <dd>
-              {snd.seconds}s, {(snd.rate ?? 0) / 1000} kHz, {snd.bits}-bit, {snd.channels === 1 ? "mono" : "stereo"}
-              {snd.loops ? ", loops" : ""}
+              {snd.seconds}s, {(snd.rate ?? 0) / 1000} kHz, {snd.bits}-bit, {snd.channels === 1 ? tr("editor:contentBrowser.mono") : tr("editor:contentBrowser.stereo")}
+              {snd.loops ? tr("editor:contentBrowser.loops") : ""}
             </dd>
           </>
         )}
@@ -858,10 +858,10 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
         <dd>
           {n ? (
             <button type="button" className="linklike" onClick={() => onUses(a)}>
-              by {n} entit{n === 1 ? "y" : "ies"}
+              {tr("editor:contentBrowser.byEntities", { count: n })}
             </button>
           ) : (
-            "not in this map"
+            tr("editor:contentBrowser.notInThisMap")
           )}
         </dd>
       </dl>

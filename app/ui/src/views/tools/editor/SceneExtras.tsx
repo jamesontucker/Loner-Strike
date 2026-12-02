@@ -196,11 +196,11 @@ export function Bookmarks() {
       } catch {
         /* private window */
       }
-      s.notify(tr("editor:sceneExtras.cameraStoredPressToCome", { n: req.n }));
+      s.notify(tr("editor:sceneExtras.cameraStoredPressToCome", { number: req.n }));
       return;
     }
     const m = marks[req.n];
-    if (!m) return s.notify(tr("editor:sceneExtras.noCameraYetCtrlStores", { n: req.n }));
+    if (!m) return s.notify(tr("editor:sceneExtras.noCameraYetCtrlStores", { number: req.n }));
     camera.position.fromArray(m.pos);
     camera.quaternion.fromArray(m.quat);
     if (controls?.target) {

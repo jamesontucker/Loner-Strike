@@ -18,7 +18,7 @@ export function VertexActions() {
       <button
         type="button"
         disabled={!can || busy}
-        title={tr("editor:vertexActions.thePickedCornersOfA")}
+        title={tr("editor:vertexActions.thePickedCorners")}
         onClick={async () => {
           setBusy(true);
           try {
@@ -33,10 +33,10 @@ export function VertexActions() {
             <span className="spinner" aria-hidden="true" /> {tr("editor:vertexActions.merging")}
           </>
         ) : (
-          "Merge corners"
+          tr("editor:vertexActions.mergeCorners")
         )}
       </button>
-      <span className="muted">{MAC ? "⌘" : "Ctrl"}-drag an edge or face middle to split it.</span>
+      <span className="muted">{MAC ? "⌘" : tr("editor:vertexActions.ctrl")}{tr("editor:vertexActions.dragAnEdgeOrFace")}</span>
     </>
   );
 }

@@ -81,7 +81,7 @@ export function copyTransform(row?: XfRow) {
   if (!row || row === "scale") c.scale = t.scale;
   const text = [c.location && `Location ${v3(c.location)}`, c.rotation && `Rotation ${v3(c.rotation)}`, c.size && `Size ${v3(c.size)}`, c.scale !== undefined && `Scale ${num(c.scale)}`].filter(Boolean).join("\n");
   put(c, text);
-  S().notify(`Copied ${row ? rowWord(row) : "the Transform"}.`);
+  S().notify(tr("editor:inspectClip.copied", { what: row ? rowWord(row) : tr("editor:inspectClip.theTransform") }));
 }
 
 export const rowWord = (r: XfRow) => ({ location: "Location", rotation: "Rotation", size: "Size", scale: "Scale" })[r];
@@ -115,7 +115,7 @@ export async function pasteTransform(row?: XfRow) {
   }
   if (want("scale") && c.scale !== undefined) for (const e of pointEnts()) sets.push([e.id, "scale", num(c.scale)]);
   if (sets.length) {
-    const r = await s.cmd({ op: "set_keys", sets, label: row ? `Paste ${rowWord(row)}` : "Paste Transform", merge });
+    const r = await s.cmd({ op: "set_keys", sets, label: row ? `Paste ${rowWord(row)}` : tr("editor:inspectClip.pasteTransform"), merge });
     if (!r.error) did++;
   }
   if (want("size") && c.size && now.size && ids.brushes.length) {
@@ -132,7 +132,7 @@ export async function pasteTransform(row?: XfRow) {
       if (!r.error) did++;
     }
   }
-  s.notify(did ? `Pasted ${row ? rowWord(row) : "the Transform"}.` : row === "rotation" || row === "scale" ? tr("editor:inspectClip.onlyPointEntitiesTakeA", { row: rowWord(row) }) : tr("editor:inspectClip.nothingToChange"));
+  s.notify(did ? tr("editor:inspectClip.pasted", { what: row ? rowWord(row) : tr("editor:inspectClip.theTransform") }) : row === "rotation" || row === "scale" ? tr("editor:inspectClip.onlyPointEntitiesTake", { part: rowWord(row) }) : tr("editor:inspectClip.nothingToChange"));
 }
 
 export function copyValue(key: string, value: string) {
@@ -147,7 +147,7 @@ export async function pasteValue(key: string) {
   const ents = picked();
   if (!ents.length) return;
   const r = await S().cmd({ op: "set_keys", sets: ents.map((e) => [e.id, key, c.value]), label: `Paste ${key}` });
-  if (!r.error) S().notify(`Pasted into ${key}${ents.length > 1 ? ` on ${ents.length} entities` : ""}.`);
+  if (!r.error) S().notify(ents.length > 1 ? tr("editor:inspectClip.pastedIntoOnEntities", { key, count: ents.length }) : tr("editor:inspectClip.intoKey", { key }));
 }
 
 /** Copies an entity's properties: every key it has but classname, origin, its brush model and
@@ -158,7 +158,7 @@ export function copyProps(entityId?: number) {
   if (!e) return s.notify(tr("editor:inspectClip.pickAnEntityToCopy"), true);
   const keys = e.keys.filter(([k]) => !OWN_KEYS.includes(k.toLowerCase()));
   put({ kind: "props", from: e.classname, keys }, keys.map(([k, v]) => `"${k}" "${v}"`).join("\n"));
-  s.notify(`Copied ${keys.length} propert${keys.length === 1 ? "y" : "ies"} of ${e.classname}.`);
+  s.notify(tr("editor:inspectClip.copiedProps", { count: keys.length, classname: e.classname }));
 }
 
 /** Which of the copied keys a class takes: those its definition has (any key when the class
@@ -176,7 +176,7 @@ export function keysFor(classname: string, keys: [string, string][], from: strin
 export async function pasteProps() {
   const c = clip;
   const s = S();
-  if (c?.kind !== "props") return s.notify("Copy an entity's properties first (right-click in the Inspector, or Edit > Copy properties).", true);
+  if (c?.kind !== "props") return s.notify(tr("editor:inspectClip.copyAnEntitysPropertiesFirst"), true);
   const ents = picked();
   if (!ents.length) return s.notify(tr("editor:inspectClip.pickTheEntitiesToPaste"), true);
   const sets: [number, string, string][] = [];
@@ -186,9 +186,9 @@ export async function pasteProps() {
     for (const [k, v] of take) sets.push([e.id, k, v]);
     for (const k of skip) skipped.add(k);
   }
-  if (!sets.length) return s.notify(`None of those keys go on ${ents.map((e) => e.classname).filter((x, i, a) => a.indexOf(x) === i).join(", ")}.`, true);
+  if (!sets.length) return s.notify(tr("editor:inspectClip.noneOfThoseKeysGo", { classes: ents.map((e) => e.classname).filter((x, i, a) => a.indexOf(x) === i).join(", ") }), true);
   const r = await s.cmd({ op: "set_keys", sets, get label() { return tr("editor:inspectClip.pasteProperties"); } });
   if (r.error) return;
   const sk = [...skipped];
-  s.notify(`Pasted properties onto ${ents.length} entit${ents.length === 1 ? "y" : "ies"}.${sk.length ? ` Skipped (not keys of that class): ${sk.slice(0, 8).join(", ")}${sk.length > 8 ? "…" : ""}.` : ""}`);
+  s.notify([tr("editor:inspectClip.pastedProps", { count: ents.length }), sk.length ? tr("editor:inspectClip.skipped", { keys: `${sk.slice(0, 8).join(", ")}${sk.length > 8 ? "…" : ""}` }) : ""].filter(Boolean).join(" "));
 }

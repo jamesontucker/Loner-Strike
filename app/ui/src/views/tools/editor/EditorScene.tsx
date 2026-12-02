@@ -678,7 +678,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         const target = ps.length > 1 ? add(p, snapVec(sub(q, startAt))) : snapVec(add(p, sub(q, startAt)));
         for (let i = 0; i < 3; i++) if (n[i]) target[i] = p[i];
         last = sub(target, p);
-        useTools.getState().setHover(`Corner to ${target.map((x) => Math.round(x * 100) / 100).join(" ")}`);
+        useTools.getState().setHover(tr("editor:editorScene.corner", { map: target.map((x) => Math.round(x * 100) / 100).join(" ") }));
         sender.to(last);
       };
       const up = async () => {
@@ -821,7 +821,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           const r = await s.cmd({ op: "add_box", min: a, max: end, texture: s.texture });
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });
         } else if (s.shape !== "cylinder") {
-          if (axis !== 2 && s.shape !== "wedge") return s.notify(tr("editor:editorScene.drawThisShapeInThe"), true);
+          if (axis !== 2 && s.shape !== "wedge") return s.notify(tr("editor:editorScene.drawThisShape"), true);
           const min = a.map((x, i) => Math.min(x, end[i]));
           const max = a.map((x, i) => Math.max(x, end[i]));
           const r = await s.cmd({ op: "add_shape", ...shapeCommand(), min, max, texture: s.texture, grid: s.alt ? 0 : 1 }); // Parity A: every shape setting
@@ -1006,7 +1006,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       if (t == null) t = -(m.clientY - start.y);
       // snap where the face ends up (axis-aligned faces land on the grid), not the distance
       const d = axisAligned && !useEditor.getState().alt ? snap(planeD + t) - planeD : snap(t);
-      useTools.getState().setHover(`Push/pull ${Math.round(d)} units`);
+      useTools.getState().setHover(tr("editor:editorScene.pushPullUnits", { units: Math.round(d) }));
       pushing.to(d);
     };
     const up = async () => {

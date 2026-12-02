@@ -119,32 +119,33 @@ export const NAV_KEYS: Record<NavPreset, Record<string, string[]>> = {
 };
 
 /** What the cheat sheet says for each preset. */
-export const NAV_HELP: Record<NavPreset, [string, string][]> = {
+/** (a function: the text in the current language) */
+export const NAV_HELP = (): Record<NavPreset, [string, string][]> => ({
   unreal: [
-    ["Right mouse (hold) + mouse", "Look around"],
-    ["Right mouse + W A S D", "Fly (Q down, E up, Shift faster)"],
-    ["Right mouse + scroll", "Camera speed (shown in the view)"],
-    ["Left-drag on empty space", "Move forward/back and turn"],
-    ["Alt + left-drag", "Orbit round what's picked (or the point ahead)"],
-    ["Alt + right-drag", "Move closer / further"],
-    ["Middle-drag", "Pan"],
-    ["Scroll", "Move forward / back"],
-    ["F", "Frame selection"],
+    [tr("editor:navHelp.rightMouseHoldMouse"), tr("editor:navHelp.lookAround")],
+    [tr("editor:navHelp.rightMouseW"), tr("editor:navHelp.flyQDownE")],
+    [tr("editor:navHelp.rightMouseScroll"), tr("editor:navHelp.cameraSpeedShown")],
+    [tr("editor:navHelp.leftDragOnEmpty"), tr("editor:navHelp.moveForwardBack")],
+    [tr("editor:navHelp.altLeftDrag"), tr("editor:navHelp.orbitRoundWhatsPicked")],
+    [tr("editor:navHelp.altRightDrag"), tr("editor:navHelp.moveCloserFurther")],
+    [tr("editor:navHelp.middleDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.moveForwardBack2")],
+    [tr("editor:navHelp.f"), tr("editor:navHelp.frameSelection")],
   ],
   blender: [
-    ["Left-drag", "Orbit"],
-    ["Right-drag", "Pan"],
-    ["Scroll", "Zoom"],
-    ["F", "Fly camera (WASD, Esc lets go)"],
+    [tr("editor:navHelp.leftDrag"), tr("editor:navHelp.orbit")],
+    [tr("editor:navHelp.rightDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.zoom")],
+    [tr("editor:navHelp.f"), tr("editor:navHelp.flyCameraWasdEsc")],
   ],
   hammer: [
-    ["Z", "Mouse-look on / off (W A S D to move while on)"],
-    ["Left-drag on empty space", "Look around"],
-    ["Right-drag", "Move forward / back"],
-    ["Middle-drag", "Pan"],
-    ["Scroll", "Move forward / back"],
+    [tr("editor:navHelp.z"), tr("editor:navHelp.mouseLookOnOff")],
+    [tr("editor:navHelp.leftDragOnEmpty"), tr("editor:navHelp.lookAround")],
+    [tr("editor:navHelp.rightDrag"), tr("editor:navHelp.moveForwardBack2")],
+    [tr("editor:navHelp.middleDrag"), tr("editor:navHelp.pan")],
+    [tr("editor:navHelp.scroll"), tr("editor:navHelp.moveForwardBack2")],
   ],
-};
+});
 
 // dev builds: the browser tests read the camera state
 if (import.meta.env.DEV) (window as unknown as { __lsNav?: typeof useNav }).__lsNav = useNav;

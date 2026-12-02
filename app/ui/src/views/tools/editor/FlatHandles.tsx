@@ -14,6 +14,7 @@ import { useTools } from "../../../stores/tools";
 import { gsToThree, ROOT_ROTATION, type Vec3 } from "../viewer/coords";
 import { viewElement } from "./Marquee";
 import { selectionBounds, snap, useEditor, type ViewId } from "./store";
+import { tr } from "../../../i18n";
 
 type FlatView = Exclude<ViewId, "3d">;
 /** The axis a flat view looks along, and its two screen axes (right, up) in GoldSrc. */
@@ -167,7 +168,7 @@ export function FlatHandles({ view }: { view: FlatView }) {
         const back = new THREE.Matrix4().makeTranslation(-pivot[0], -pivot[1], -pivot[2]);
         useEditor.setState({ preview: t.multiply(sh).multiply(back) });
         setDrag([lo0, hi0]);
-        useTools.getState().setHover(`Shear ${Math.round(d * 100) / 100} units`);
+        useTools.getState().setHover(tr("editor:flatHandles.shear", { units: Math.round(d * 100) / 100 }));
         s.invalidate();
       };
       const up = async () => {
@@ -217,7 +218,7 @@ export function FlatHandles({ view }: { view: FlatView }) {
         useEditor.setState({ preview: scaleAbout(f, pivot) });
         setDrag([lo, hi]);
         const size = [u, v].map((i) => Math.round((hi[i] - lo[i]) * 100) / 100);
-        useTools.getState().setHover(`Size ${size[0]} × ${size[1]} (${/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"}-drag an edge's middle to shear)`);
+        useTools.getState().setHover(tr("editor:flatHandles.size", { width: size[0], height: size[1], mod: /Mac/.test(navigator.platform) ? "⌘" : "Ctrl" }));
         s.invalidate();
       };
       const up = async () => {

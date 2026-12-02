@@ -15,8 +15,8 @@ import { tr } from "../../../i18n";
 
 function needText(min: number, max: number | null) {
   if (max === min) return `${min}`;
-  if (max == null) return min ? tr("editor:kitPanel.orMore", { min }) : "any number";
-  return min ? `${min}–${max}` : tr("editor:kitPanel.upTo", { max });
+  if (max == null) return min ? tr("editor:kitPanel.orMore", { min }) : tr("editor:kitPanel.anyNumber");
+  return min ? `${min}–${max}` : tr("editor:kitPanel.up", { max });
 }
 
 /** Starts placing a kit marker or component (click on the map). */
@@ -38,7 +38,7 @@ function Row({ id, colour, title, sub, note }: { id: string; colour: string; tit
         dragging.current = { id, size: [32, 32, 32], component: true };
       }}
       onDragEnd={() => (dragging.current = null)}
-      title={`${note ? `${note}\n` : ""}Drag onto the map.`}
+      title={`${note ? `${note}\n` : ""}${tr("editor:kitPanel.dragOntoMap")}`}
     >
       <span className="p4-comp-dot" style={{ background: colour }} aria-hidden="true" />
       <span className="p4-comp-text">
@@ -97,7 +97,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
               <Row key={c.classname} id={`kit:${kit.mode.id}:${c.classname}`} colour="#ff7a45" title={c.classname} sub={`${needText(c.min, c.max)}${c.note ? ` · ${c.note}` : ""}`} note={c.note} />
             ))}
           </div>
-          {kit.creatures.length > 0 && <p className="small-note muted">{tr("editor:kitPanel.creaturesItSpawnsGiveThem", { creatures: kit.creatures.join(", ") })}</p>}
+          {kit.creatures.length > 0 && <p className="small-note muted">{tr("editor:kitPanel.creaturesItSpawnsGive", { creatures: kit.creatures.join(", ") })}</p>}
           {kit.notes && <p className="small-note muted">{kit.notes}</p>}
         </div>
       )}
@@ -145,9 +145,9 @@ export function KitPanel() {
   return (
     <div className="p4-prefabs">
       <fieldset className="p5-madefor">
-        <legend>{tr("editor:kitPanel.madeFor")}</legend>
+        <legend>{tr("editor:kitPanel.made")}</legend>
         {kits.length ? (
-          <div className="seg" role="group" aria-label={tr("editor:kitPanel.madeFor")}>
+          <div className="seg" role="group" aria-label={tr("editor:kitPanel.made")}>
             {kits.map((k) => (
               <button key={k.mode.uid ?? k.mode.id} type="button" aria-pressed={isMade(k)} disabled={busy} onClick={() => void toggle(k)} title={k.mode.description}>
                 {k.mode.name}
@@ -159,17 +159,17 @@ export function KitPanel() {
         )}
         {unknown.map((m) => (
           <p key={m.uid ?? m.id} className="small-note p5-kit-missing" role="note">
-            This map is also made for the mode “{m.id}”, which isn't installed here, so what it needs can't be checked. Install it (Game Mode Studio or Community) to see it.{" "}
+            {tr("editor:kitPanel.mapIsAlsoMade")}{m.id}{tr("editor:kitPanel.whichIsntInstalledHere")}{" "}
             <button type="button" className="linklike" onClick={() => void setMadeFor(made.filter((x) => x !== m))}>
               {tr("editor:kitPanel.remove")}
             </button>
           </p>
         ))}
-        <p className="small-note muted">{tr("editor:kitPanel.savedWithTheMapThe")}</p>
+        <p className="small-note muted">{tr("editor:kitPanel.savedWithTheMap")}</p>
       </fieldset>
       {reply.bad.length > 0 && (
         <p className="small-note muted">
-          {reply.bad.length} kit file{reply.bad.length === 1 ? " couldn't" : "s couldn't"} be read: {reply.bad.map((b) => `${b.file} (${b.error})`).join("; ")}
+          {tr("editor:kitPanel.badFiles", { count: reply.bad.length, list: reply.bad.map((b) => `${b.file} (${b.error})`).join("; ") })}
         </p>
       )}
       {sorted.map((k) => (

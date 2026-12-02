@@ -100,7 +100,7 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
         type="button"
         className="btn small"
         disabled={!fits}
-        title={fits ? `Use ${selected!.path} (picked in the Content browser)` : tr("editor:assetPicker.pickAInTheContent", { kind })}
+        title={fits ? tr("editor:assetPicker.usePickedInTheContent", { path: selected!.path }) : tr("editor:assetPicker.pickAInTheContent", { kind })}
         onClick={() => {
           if (!selected) return;
           set(keyValue(selected));
@@ -144,7 +144,7 @@ function Chooser({ kind, value, onPick }: { kind: AssetKind; value: string; onPi
     return (items ?? []).filter((a) => words.every((w) => a.path.toLowerCase().includes(w))).slice(0, 150);
   }, [items, q]);
   return (
-    <div className="p5-ap-pop" role="dialog" aria-label={tr("editor:assetPicker.chooseA", { kind })}>
+    <div className="p5-ap-pop" role="dialog" aria-label={tr("editor:assetPicker.kind", { kind })}>
       <ImportZone imp={imp}>
       <input autoFocus type="search" placeholder={`Search ${kind}s`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Search ${kind}s`} />
       <ImportBar kind={kind} imp={imp} onRefresh={rescan} />

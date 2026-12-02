@@ -24,7 +24,7 @@ export function ShapeExtraFields() {
   return (
     <>
       {shape === "cone" && (
-        <label title={tr("editor:shapeSettings.theTopsSizeAsA")}>
+        <label title={tr("editor:shapeSettings.theTopsSize")}>
           {tr("editor:shapeSettings.top")}
           <input type="number" min={0} max={95} step={5} value={Math.round(x.coneTop * 100)} onChange={(e) => x.set({ coneTop: num(e.target.value, 0, 95, 0) / 100 })} />
         </label>
@@ -94,7 +94,7 @@ function ShapePopover() {
         </label>
         {shape !== "wedge" && (
           <label>
-            {round ? "Pieces" : shape === "sphere" ? "Segments" : "Sides"}
+            {round ? tr("editor:shapeSettings.pieces") : shape === "sphere" ? tr("editor:shapeSettings.segments") : tr("editor:shapeSettings.sides")}
             <input type="number" min={sidesMin} max={sidesMax} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, sidesMin, sidesMax, 12)) })} />
           </label>
         )}
@@ -109,7 +109,7 @@ function ShapePopover() {
               <input type="number" min={-360} max={360} step={15} value={start} onChange={(e) => useP5.getState().set({ archStart: num(e.target.value, -360, 360, 0) })} />
             </label>
             <label>
-              {shape === "torus" ? "Tube width" : "Wall"}
+              {shape === "torus" ? tr("editor:shapeSettings.tubeWidth") : tr("editor:shapeSettings.wall")}
               <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
             </label>
             <label>
@@ -132,7 +132,7 @@ function ShapePopover() {
         )}
       </div>
       <p className="pa-shape-note muted">
-        {p.shape === "arch" || p.shape === "torus" ? `${p.sides} brushes. ` : "One brush. "}Drag it out in the 3D or Top view; the box you drag is its outside size.
+        {p.shape === "arch" || p.shape === "torus" ? `${p.sides} brushes. ` : tr("editor:shapeSettings.oneBrush")}{tr("editor:shapeSettings.dragItOut")}
       </p>
     </div>
   );

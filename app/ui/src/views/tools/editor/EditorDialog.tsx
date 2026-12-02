@@ -71,7 +71,7 @@ export function EditorDialog({
           </div>
           <div className="ed-dlg-foot-right">
             <button type="button" className="btn" onClick={onClose}>
-              {primary ? closeLabel : "Close"}
+              {primary ? closeLabel : tr("editor:editorDialog.close")}
             </button>
             {primary && (
               <BusyButton

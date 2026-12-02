@@ -35,13 +35,13 @@ const checksCount = () => {
 };
 
 export const DOCK_PANELS: DockPanel[] = [
-  { id: "content", get title() { return tr("editor:dockPanels.content"); }, get subtitle() { return tr("editor:dockPanels.modelsSpritesSoundsTexturesAnd"); }, render: () => <ContentBrowser /> }, // P5: (and GameBanana)
+  { id: "content", get title() { return tr("editor:dockPanels.content"); }, get subtitle() { return tr("editor:dockPanels.modelsSpritesSoundsTextures"); }, render: () => <ContentBrowser /> }, // P5: (and GameBanana)
   { id: "inspect", get title() { return tr("editor:dockPanels.inspect"); }, render: () => <Inspector /> },
   { id: "outline", get title() { return tr("editor:dockPanels.outline"); }, render: () => <OutlinePanel extra={<Visibility />} /> },
   { id: "textures", get title() { return tr("editor:dockPanels.textures"); }, render: () => <TextureBrowser /> },
   // (was "Library": the id stays, so saved layouts keep it)
-  { id: "library", get title() { return tr("editor:dockPanels.gameplay"); }, get subtitle() { return tr("editor:dockPanels.componentsAndModeKitsFor"); }, render: () => <Library /> },
-  { id: "budget", get title() { return tr("editor:dockPanels.budget"); }, get subtitle() { return tr("editor:dockPanels.howCloseTheMapIs"); }, render: () => <BudgetPanel /> }, // P5
+  { id: "library", get title() { return tr("editor:dockPanels.gameplay"); }, get subtitle() { return tr("editor:dockPanels.componentsAndModeKits"); }, render: () => <Library /> },
+  { id: "budget", get title() { return tr("editor:dockPanels.budget"); }, get subtitle() { return tr("editor:dockPanels.howCloseTheMap"); }, render: () => <BudgetPanel /> }, // P5
   { id: "io", title: "I/O", get subtitle() { return tr("editor:dockPanels.whatTriggersWhatTargetsMulti"); }, render: () => <IOPanel /> }, // P5
   { id: "checks", get title() { return tr("editor:dockPanels.checks"); }, render: () => <ChecksPanel />, label: checksCount, bad: () => (useEditor.getState().checks?.issues.some((i) => i.level === "error") ?? false) },
   { id: "compile", get title() { return tr("editor:dockPanels.compile"); }, render: () => <CompilePanel />, busy: compileRunning }, // 1.0.1: a running dot

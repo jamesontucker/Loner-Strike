@@ -6,6 +6,7 @@ import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Checks, CmdResult, Doc, DocChanges, DocState, MeshBrush, MeshFace, MeshUpdate } from "./editorApi";
+import { tr } from "../../../i18n";
 
 export type ToolId = "select" | "move" | "rotate" | "scale" | "vertex" | "box" | "shape" | "clip" | "entity" | "texture" | "measure" | "hint";
 export type ShapeKind = "cylinder" | "wedge" | "spike" | "sphere" | "arch" | "cone" | "torus"; // Parity A: cone, torus
@@ -528,13 +529,13 @@ export const useEditor = create<EditorState>((set, get) => ({
   },
 
   file: async (what) => {
-    const labels = { new: "Starting a new map…", open: "Opening…", import: "Importing…", save: "Saving…", saveAs: "Saving…", export: "Exporting…", recover: "Recovering…" } as const;
+    const labels = { new: tr("editor:store.busy.new"), open: tr("editor:store.busy.open"), import: tr("editor:store.busy.import"), save: tr("editor:store.busy.save"), saveAs: tr("editor:store.busy.save"), export: tr("editor:store.busy.export"), recover: tr("editor:store.busy.recover") };
     // P5 (QA4-A): a file action while another runs (Import clicked during "Starting a new map…")
     // waits for it and then runs, instead of doing nothing; a second one replaces the first
     const busy = get().fileBusy;
     if (busy) {
       fileQueued = what;
-      get().notify(`${busy.replace(/…$/, "")} first. ${typeof what === "number" ? "Opening it" : labels[what].replace(/…$/, "")} right after.`);
+      get().notify(tr("editor:store.queued", { now: busy.replace(/…$/, ""), next: typeof what === "number" ? tr("editor:store.opening") : labels[what].replace(/…$/, "") }));
       return;
     }
     set({ fileBusy: typeof what === "number" ? "Opening…" : labels[what] });
@@ -550,7 +551,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       if (what === "export") {
         const r = await api.exportMap();
         if (r.error) return get().notify(r.error, true);
-        if (!r.cancelled) get().notify(`Exported ${r.file ?? "the .map"}. Open it in any GoldSrc map compiler.`);
+        if (!r.cancelled) get().notify(tr("editor:store.exported", { file: r.file ?? tr("editor:store.theMap") }));
         return;
       }
       const r =

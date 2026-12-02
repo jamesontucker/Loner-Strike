@@ -35,7 +35,7 @@ export function MultiEntityKeys() {
   return (
     <div className="ed-multikeys">
       <h4>
-        Keys of {ents.length} entities{" "}
+        {tr("editor:multiEntityKeys.keysOfEntities", { count: ents.length })}{" "}
         <Info text={tr("editor:multiEntityKeys.aValueTheyAllShare")} />
       </h4>
       <p className="small-note muted">{classes.length === 1 ? classes[0] : `${classes.length} kinds: ${classes.slice(0, 4).join(", ")}${classes.length > 4 ? "…" : ""}`}</p>
@@ -61,7 +61,7 @@ export function MultiEntityKeys() {
                   if (v.same ? nv !== v.value : nv !== "") set(k, nv);
                 }}
               />
-              <button type="button" className="btn small icon" aria-label={tr("editor:multiEntityKeys.removeFromAll2", { k })} title={tr("editor:multiEntityKeys.removeFromAll")} disabled={k === "classname"} onClick={() => set(k, "")}>
+              <button type="button" className="btn small icon" aria-label={tr("editor:multiEntityKeys.keyFromAll", { key: k })} title={tr("editor:multiEntityKeys.removeFromAll")} disabled={k === "classname"} onClick={() => set(k, "")}>
                 ×
               </button>
             </div>

@@ -30,9 +30,9 @@ const GROUP_NOTE: Record<string, string> = {
   get Project() { return tr("editor:projectPanel.theProjectAndFilesBeside"); },
   get Backups() { return tr("editor:projectPanel.keptEachTimeYouSave"); },
   get Compiled() { return tr("editor:projectPanel.whatTheCompilerMadeLast"); },
-  "In the game": "What Playtest and the other tools put in the game folder",
-  "Texture files": "The WADs this map names",
-  "Sounds, models and sky": "Files the map's entities and sky use",
+  get "In the game"() { return tr("editor:projectPanel.sectionTip.inGame"); },
+  get "Texture files"() { return tr("editor:projectPanel.sectionTip.textureFiles"); },
+  get "Sounds, models and sky"() { return tr("editor:projectPanel.sectionTip.assets"); },
 };
 
 export function ProjectPanel() {
@@ -74,14 +74,14 @@ export function ProjectPanel() {
     if (!f.path) return;
     let newName = "";
     if (action === "rename") {
-      const v = await askText(`Rename ${f.label} to:`, { get label() { return tr("editor:projectPanel.newName"); }, placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: "Rename" });
+      const v = await askText(tr("editor:projectPanel.label", { label: f.label }), { get label() { return tr("editor:projectPanel.newName"); }, placeholder: f.label.replace(/\.[^.]+$/, ""), max: 64 }, { ok: tr("editor:projectPanel.rename") });
       if (!v?.trim()) return;
       newName = v.trim();
     }
-    if (action === "delete" && !(await ask(tr("editor:projectPanel.deleteItsMovedToThe", { label: f.label }), { ok: "Delete", danger: true }))) return;
+    if (action === "delete" && !(await ask(tr("editor:projectPanel.deleteItsMoved", { label: f.label }), { ok: tr("editor:projectPanel.delete"), danger: true }))) return;
     if (action === "open" && f.openHere) {
       const d = useEditor.getState().doc;
-      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeaveThem", { name: d.name, label: f.label }), { ok: "Leave them", danger: true }))) return;
+      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeave", { name: d.name, label: f.label }), { ok: tr("editor:projectPanel.leave"), danger: true }))) return;
     }
     setBusy(f.path + action);
     try {
@@ -92,7 +92,7 @@ export function ProjectPanel() {
         return;
       }
       if (r.renamed) {
-        notify(tr("editor:projectPanel.renamedTo", { renamed: r.renamed }));
+        notify(tr("editor:projectPanel.renamed", { name: r.renamed }));
         if (r.state) await afterJump(r.state);
       }
       if (r.deleted) notify(`Deleted ${f.label}.`);
@@ -133,14 +133,14 @@ export function ProjectPanel() {
       <div className="ed-project-head">
         <strong>{info.name}</strong>
         <span className="muted small-note">
-          {info.folder ? info.folder : tr("editor:projectPanel.notSavedYet")} · compiles as <span className="mono">{info.map}.bsp</span>
+          {info.folder ? info.folder : tr("editor:projectPanel.notSavedYet")} {tr("editor:projectPanel.compiles")}{" "}<span className="mono">{info.map}.bsp</span>
         </span>
       </div>
       {(() => {
         const u = info.project ? upd.find((x) => x.project === info.project) : undefined;
         return u ? (
           <p className="small-note ed-remix-note" data-testid="remix-updated">
-            The original was updated.{" "}
+            {tr("editor:projectPanel.originalWasUpdated")}{" "}
             <a href={u.url} target="_blank" rel="noreferrer" title={tr("editor:projectPanel.byOnGamebananaYourRemix", { original: u.original, author: u.author })}>
               {tr("editor:projectPanel.seeWhatChanged")}
             </a>
@@ -156,19 +156,19 @@ export function ProjectPanel() {
       )}
       {missing.length > 0 && (
         <p className="banner ed-project-missing" role="status">
-          {missing.length} file{missing.length === 1 ? " this map uses is" : "s this map uses are"} missing on this computer.{" "}
+          {tr("editor:projectPanel.filesMissing", { count: missing.length })}{" "}
           <button type="button" className="linklike" onClick={() => setOnlyMissing(!onlyMissing)}>
-            {onlyMissing ? tr("editor:projectPanel.showAllFiles") : "Show which"}
+            {onlyMissing ? tr("editor:projectPanel.showAllFiles") : tr("editor:projectPanel.which")}
           </button>
         </p>
       )}
       {info.assets && info.assets.assets.some((a) => a.status !== "game" || !a.stock) && (
-        <div className="ed-project-assets" role="group" aria-label={tr("editor:projectPanel.theMapsModelsSpritesAnd")}>
+        <div className="ed-project-assets" role="group" aria-label={tr("editor:projectPanel.theMapsModelsSprites")}>
           <p className="small-note">
             {info.assets.missing > 0
-              ? `${info.assets.missing} model, sprite, sound or sky file${info.assets.missing === 1 ? " isn't" : "s aren't"} on this computer. A missing model or sprite stops the server loading the map, so Playtest waits for those; a missing sound just doesn't play. Find them in a folder you pick, put them beside the project, or change the entities.`
+              ? tr("editor:projectPanel.assetsMissing", { count: info.assets.missing })
               : info.assets.toGame > 0
-                ? `${info.assets.toGame} file${info.assets.toGame === 1 ? " the map uses is" : "s the map uses are"} beside the map but not in the game yet. Playtest copies ${info.assets.toGame === 1 ? "it" : "them"} into the game's download folder.`
+                ? tr("editor:projectPanel.assetsToGame", { count: info.assets.toGame })
                 : tr("editor:projectPanel.everyModelSpriteAndSound")}
           </p>
           <div className="row wrap">
@@ -206,7 +206,7 @@ export function ProjectPanel() {
           </div>
         </div>
       )}
-      {!info.game && <p className="small-note muted">{tr("editor:projectPanel.setUpTheGameOn")}</p>}
+      {!info.game && <p className="small-note muted">{tr("editor:projectPanel.setUpTheGame")}</p>}
       <div className="row wrap">
         <button type="button" className="btn small" onClick={() => setN((x) => x + 1)}>
           {tr("editor:projectPanel.lookAgain")}
@@ -228,7 +228,7 @@ export function ProjectPanel() {
                       {f.label}
                     </span>
                     <span className="muted small-note">
-                      {f.missing ? "Missing" : f.note}
+                      {f.missing ? tr("editor:projectPanel.missing") : f.note}
                       {f.exists && (f.note ? " · " : "")}
                       {f.exists && `${size(f.size)} · ${when(f.modified)}`}
                     </span>
@@ -280,7 +280,7 @@ export function ProjectPanel() {
                     title={f.found ? undefined : tr("editor:projectPanel.thisFileIsntThereAny")}
                     onClick={async () => {
                       const d = useEditor.getState().doc;
-                      if (d?.dirty && !(await ask(tr("editor:projectPanel.hasUnsavedChangesLeaveThem2", { name: d.name, name2: f.name }), { ok: "Leave them", danger: true }))) return;
+                      if (d?.dirty && !(await ask(tr("editor:projectPanel.nameHasUnsavedChanges", { name: d.name, other: f.name }), { ok: tr("editor:projectPanel.leave"), danger: true }))) return;
                       await useEditor.getState().file(f.index);
                     }}
                   >

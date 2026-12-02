@@ -26,7 +26,7 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       <button
         type="button"
         className="btn small icon p5-sound-btn"
-        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsntInThe") : state === "playing" ? `Pause ${name}` : `Play ${name}`}
+        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsnt") : state === "playing" ? `Pause ${name}` : `Play ${name}`}
         aria-label={state === "playing" ? `Pause ${name}` : `Play ${name}`}
         aria-pressed={state === "playing"}
         data-state={state}
@@ -51,7 +51,7 @@ export function AssetPreview({ value, fgdType }: { value: string; fgdType?: stri
   if (kind !== "model") return null;
   return (
     <>
-      <button type="button" className="btn small" aria-pressed={open} title={tr("editor:assetPreview.lookAt", { value })} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="btn small" aria-pressed={open} title={tr("editor:assetPreview.model", { model: value })} onClick={() => setOpen((o) => !o)}>
         {tr("editor:assetPreview.look")}
       </button>
       {open && (

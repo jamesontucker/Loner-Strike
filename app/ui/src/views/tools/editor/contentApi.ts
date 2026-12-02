@@ -114,11 +114,11 @@ export function verdictBadge(v: Verdict | null | undefined): { label: string; to
     case "ask":
       return { get label() { return tr("editor:contentApi.askTheAuthor"); }, tone: "ask", get tip() { return tr("editor:contentApi.itsPageSaysToAsk"); } };
     case "no":
-      return { get label() { return tr("editor:contentApi.notAllowed"); }, tone: "no", get tip() { return tr("editor:contentApi.itsPageSaysNoTo"); } };
+      return { get label() { return tr("editor:contentApi.notAllowed"); }, tone: "no", get tip() { return tr("editor:contentApi.itsPageSaysNo"); } };
     case "stock":
-      return { get label() { return tr("editor:contentApi.gamesOwn"); }, tone: "muted", get tip() { return tr("editor:contentApi.everyPlayerHasItIt"); } };
+      return { get label() { return tr("editor:contentApi.gamesOwn"); }, tone: "muted", get tip() { return tr("editor:contentApi.everyPlayer"); } };
     default:
-      return { get label() { return tr("editor:contentApi.notCheckedYet"); }, tone: "muted", get tip() { return tr("editor:contentApi.whereItCameFromAnd"); } };
+      return { get label() { return tr("editor:contentApi.notCheckedYet"); }, tone: "muted", get tip() { return tr("editor:contentApi.whereItCame"); } };
   }
 }
 

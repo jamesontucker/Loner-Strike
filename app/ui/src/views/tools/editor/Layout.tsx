@@ -37,7 +37,7 @@ function NavHint() {
   const preset = useNav((s) => s.preset);
   const seen = useNav((s) => s.hintDone);
   if (seen) return null;
-  const text = preset === "unreal" ? tr("editor:layout.holdRightMouseWasdTo") : preset === "hammer" ? tr("editor:layout.holdLeftMouseWasdTo") : tr("editor:layout.dragToOrbitRightDrag");
+  const text = preset === "unreal" ? tr("editor:layout.holdRightMouseWasd") : preset === "hammer" ? tr("editor:layout.holdLeftMouseWasd") : tr("editor:layout.dragToOrbitRightDrag");
   return (
     <div className="ed-nav-hint" role="note">
       {text}
@@ -69,8 +69,8 @@ function NavHud({ slot }: { slot: number }) {
   if (looking && pane != null && pane !== slot) return null; // (two 3D panes: the one flying)
   return (
     <div className="ed-nav-hud" aria-live="polite">
-      Speed {speed + 1} <span className="muted">· {Math.round(SPEEDS[speed] * scale)} u/s</span>
-      {looking && <span className="muted"> · {preset === "hammer" ? (held ? "let go to stop" : released ? "click or press a move key to look around · Z or Esc to stop" : tr("editor:layout.zOrEscToStop")) : "scroll: speed"}</span>}
+      {tr("editor:layout.speedN", { speed: speed + 1 })} <span className="muted">· {tr("editor:layout.unitsPerSecond", { units: Math.round(SPEEDS[speed] * scale) })}</span>
+      {looking && <span className="muted"> · {preset === "hammer" ? (held ? tr("editor:layout.letGoToStop") : released ? tr("editor:layout.clickOrPressAMove") : tr("editor:layout.zOrEscToStop")) : tr("editor:layout.scrollSpeed")}</span>}
     </div>
   );
 }
@@ -182,7 +182,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 {n > 1 && (
                 <select
                   value={views[i]}
-                  aria-label={`What pane ${i + 1} shows`}
+                  aria-label={tr("editor:layout.paneShows", { number: i + 1 })}
                   onChange={(e) => {
                     const v = [...usePanes.getState().views];
                     v[i] = e.target.value as ViewId;
@@ -199,7 +199,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 <select
                   className="ed-pane-mode"
                   value={modeFor(modes?.[i], views[i])}
-                  aria-label={`How pane ${i + 1} draws`}
+                  aria-label={tr("editor:layout.paneDraws", { number: i + 1 })}
                   title={tr("editor:layout.texturedFlatColorsWireframeTextured")}
                   onChange={(e) => setPaneMode(i, e.target.value as RenderMode)}
                 >
@@ -211,7 +211,7 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                 </select>
                 <PaneLegend mode={modeFor(modes?.[i], views[i])} />
                 {n > 1 && (
-                <button type="button" className="ed-pane-max" title={max === i ? tr("editor:layout.putThePanesBackShift") : tr("editor:layout.fillTheSpaceWithThis")} aria-label={max === i ? "Restore" : "Maximize"} onClick={() => toggleMaximise(i)}>
+                <button type="button" className="ed-pane-max" title={max === i ? tr("editor:layout.putThePanesBackShift") : tr("editor:layout.fillTheSpace")} aria-label={max === i ? tr("editor:layout.restore") : tr("editor:layout.maximize")} onClick={() => toggleMaximise(i)}>
                   {max === i ? "▣" : "□"}
                 </button>
                 )}

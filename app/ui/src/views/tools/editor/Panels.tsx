@@ -28,18 +28,18 @@ import { useP5 } from "./p5store"; // P5
 // ---- toolbar --------------------------------------------------------------------------
 
 export const TOOLS: { id: ToolId; label: string; key: string; tip: string }[] = [
-  { id: "select", get label() { return tr("editor:panels.select"); }, key: "Q", get tip() { return tr("editor:panels.clickToPickDragA"); } },
+  { id: "select", get label() { return tr("editor:panels.select"); }, key: "Q", get tip() { return tr("editor:panels.clickToPickDrag"); } },
   { id: "move", get label() { return tr("editor:panels.move"); }, key: "W", get tip() { return tr("editor:panels.dragTheArrowsToMove"); } },
   { id: "rotate", get label() { return tr("editor:panels.rotate"); }, key: "E", get tip() { return tr("editor:panels.dragTheRingsToTurn"); } },
   { id: "scale", get label() { return tr("editor:panels.scale"); }, key: "R", get tip() { return tr("editor:panels.dragTheHandlesToStretch"); } },
-  { id: "vertex", get label() { return tr("editor:panels.vertex"); }, key: "V", get tip() { return tr("editor:panels.dragACornerYellowAn"); } },
-  { id: "box", get label() { return tr("editor:panels.box"); }, key: "B", get tip() { return tr("editor:panels.dragOnTheFloorOr"); } },
+  { id: "vertex", get label() { return tr("editor:panels.vertex"); }, key: "V", get tip() { return tr("editor:panels.dragACornerYellow"); } },
+  { id: "box", get label() { return tr("editor:panels.box"); }, key: "B", get tip() { return tr("editor:panels.dragOnTheFloor"); } },
   { id: "shape", get label() { return tr("editor:panels.shape"); }, key: "C", get tip() { return tr("editor:panels.dragToDrawACylinder"); } },
   { id: "clip", get label() { return tr("editor:panels.clip"); }, key: "X", get tip() { return tr("editor:panels.clickTwoPointsToPlace"); } },
   { id: "entity", get label() { return tr("editor:panels.entity"); }, key: "N", get tip() { return tr("editor:panels.clickASurfaceToPlace"); } },
   { id: "texture", get label() { return tr("editor:panels.texture"); }, key: "T", get tip() { return tr("editor:panels.clickAFaceToPick"); } },
-  { id: "measure", get label() { return tr("editor:panels.measure"); }, key: "M", get tip() { return tr("editor:panels.dragBetweenTwoPointsTo"); } },
-  { id: "hint", get label() { return tr("editor:panels.hint"); }, key: "Y", get tip() { return tr("editor:panels.mapHintsForTheBots2"); } },
+  { id: "measure", get label() { return tr("editor:panels.measure"); }, key: "M", get tip() { return tr("editor:panels.dragBetweenTwoPoints"); } },
+  { id: "hint", get label() { return tr("editor:panels.hint"); }, key: "Y", get tip() { return tr("editor:panels.clickAFloor"); } },
 ];
 
 const ICONS: Record<ToolId, ReactNode> = {
@@ -138,7 +138,7 @@ export function ToolOptions() {
     <div className="editor-options">
       <label>
         {tr("editor:panels.grid")}
-        <select value={s.grid} onChange={(e) => s.set({ grid: Number(e.target.value) })} title={tr("editor:panels.gridSizeAndChangeIt")}>
+        <select value={s.grid} onChange={(e) => s.set({ grid: Number(e.target.value) })} title={tr("editor:panels.gridSizeAndChange")}>
           {GRIDS.map((g) => (
             <option key={g} value={g}>
               {g}
@@ -147,26 +147,26 @@ export function ToolOptions() {
         </select>
       </label>
       <span className={`editor-snap${s.alt !== !!s.snapOff ? " off" : ""}`} title={tr("editor:panels.clickToTurnGridSnapping")} role="button" tabIndex={0} onClick={() => s.set({ snapOff: !s.snapOff })} style={{ cursor: "pointer" }}>
-        {s.alt !== !!s.snapOff ? (s.alt ? tr("editor:panels.snapOffAlt") : "Snap off") : "Snap on"}
+        {s.alt !== !!s.snapOff ? (s.alt ? tr("editor:panels.snapOffAlt") : tr("editor:panels.snapOff")) : tr("editor:panels.snap")}
       </span>
-      <label className="editor-check" title={tr("editor:panels.texturesStayPutOnThe")}>
+      <label className="editor-check" title={tr("editor:panels.texturesStayPut")}>
         <input type="checkbox" checked={s.textureLock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:panels.textureLock")}
       </label>
-      <label className="editor-check" title={s.textureLock ? tr("editor:panels.onStretchingABrushStretches") : tr("editor:panels.worksWithTextureLockOn")}>
+      <label className="editor-check" title={s.textureLock ? tr("editor:panels.onStretchingABrushStretches") : tr("editor:panels.worksWithTextureLock")}>
         <input type="checkbox" disabled={!s.textureLock} checked={s.textureLock && s.scaleLock} onChange={(e) => s.set({ scaleLock: e.target.checked })} /> {tr("editor:panels.scaleLock")}
       </label>
       {picking && (
         <div className="seg" role="group" aria-label={tr("editor:panels.whatAClickPicks")}>
           {(["groups", "objects", "solids"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={s.selectMode === k} title={k === "groups" ? tr("editor:panels.clickingSomethingInAGroup") : k === "objects" ? tr("editor:panels.clickingPicksJustThatBrush") : tr("editor:panels.clickingPicksSingleBrushesEven")} onClick={() => s.set({ selectMode: k })}>
-              {k === "groups" ? "Pick groups" : k === "objects" ? "Pick objects" : "Pick brushes"}
+              {k === "groups" ? tr("editor:panels.pickGroups") : k === "objects" ? tr("editor:panels.pickObjects") : tr("editor:panels.pickBrushes")}
             </button>
           ))}
         </div>
       )}
       {(picking || s.tool === "texture") && <MarqueeOptions texture={s.tool === "texture"} />}
       {s.tool === "vertex" && <VertexActions /> /* Parity A: merge corners, how to split */}
-      {s.tool === "vertex" && <span className="muted">{s.verts.length ? `${s.verts.length} corner${s.verts.length === 1 ? "" : "s"} picked. Arrows nudge, Page Up/Down move up and down.` : tr("editor:panels.pickABrushThenClick")}</span>}
+      {s.tool === "vertex" && <span className="muted">{s.verts.length ? tr("editor:panels.cornersPicked", { count: s.verts.length }) : tr("editor:panels.pickABrushThenClick")}</span>}
       {s.tool === "shape" && (
         <div className="seg" role="group" aria-label={tr("editor:panels.shape")}>
           {SHAPES.map((x) => (
@@ -183,8 +183,8 @@ export function ToolOptions() {
         </label>
       )}
       {s.tool === "shape" && s.shape !== "wedge" && (
-        <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle4") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces364") : "Sides (3-64)"}>
-          {s.shape === "arch" || s.shape === "torus" ? "Pieces" : "Sides"}
+        <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces3") : "Sides (3-64)"}>
+          {s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.pieces") : tr("editor:panels.sides")}
           <input type="number" min={s.shape === "sphere" ? 4 : 3} max={s.shape === "sphere" ? 32 : 64} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, s.shape === "sphere" ? 4 : 3, s.shape === "sphere" ? 32 : 64, 12)) })} />
         </label>
       )}
@@ -195,7 +195,7 @@ export function ToolOptions() {
             <input type="number" min={1} max={360} value={s.archArc} onChange={(e) => s.set({ archArc: num(e.target.value, 1, 360, 180) })} />
           </label>
           <label title={s.shape === "torus" ? tr("editor:panels.howWideTheRingsTube") : tr("editor:panels.howThickTheArchsWall")}>
-            {s.shape === "torus" ? "Tube width" : "Wall"}
+            {s.shape === "torus" ? tr("editor:panels.tubeWidth") : tr("editor:panels.wall")}
             <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
           </label>
           <ArchStart /> {/* P5 */}
@@ -213,7 +213,7 @@ export function ToolOptions() {
         </div>
       )}
       {(s.tool === "box" || s.tool === "shape" || s.tool === "texture" || s.tool === "clip") && (
-        <span className="editor-current-tex" title={tr("editor:panels.theTextureNewBrushesAnd")}>
+        <span className="editor-current-tex" title={tr("editor:panels.theTextureNewBrushes")}>
           <img src={texUrl(s.texture)} alt="" onError={(e) => (e.currentTarget.style.visibility = "hidden")} onLoad={(e) => (e.currentTarget.style.visibility = "visible")} />
           {s.texture}
         </span>
@@ -225,7 +225,7 @@ export function ToolOptions() {
           <datalist id="editor-point-classes">
             {points.map((c) => (
               <option key={c} value={c}>
-                {fgd?.get(c)?.description ?? ENTITY_CLASSES.find(([x]) => x === c)?.[1]}
+                {fgd?.get(c)?.description ?? (ENTITY_CLASSES.some(([x]) => x === c) ? tr(`editor:classes.${c === "func_buyzone" ? "brush_func_buyzone" : c}`) : undefined)}
               </option>
             ))}
           </datalist>
@@ -235,7 +235,7 @@ export function ToolOptions() {
       {s.tool === "hint" && <span className="muted editor-option-note">{tr("editor:panels.mapHintsForTheBots")}</span>}
       {s.tool === "measure" && (
         <span className="mono">
-          {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : tr("editor:panels.dragFromOnePointTo")}
+          {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : tr("editor:panels.dragFromOnePoint")}
         </span>
       )}
       {s.tool === "clip" && (
@@ -246,19 +246,19 @@ export function ToolOptions() {
                 ? tr("editor:panels.pickABrushFirstThen")
                 : tr("editor:panels.clickTheFirstPoint")
               : clip.points === 1
-                ? tr("editor:panels.clickTheSecondPointThe")
+                ? tr("editor:panels.clickTheSecondPoint")
                 : clip.points === 2 && (clip.max ?? 2) > 2
                   ? tr("editor:panels.cutPlacedStraightUpClick")
-                  : "Cut placed."}
+                  : tr("editor:panels.cutPlaced")}
           </span>
           <div className="seg" role="group" aria-label={tr("editor:panels.whichSideStaysTab")}>
             {(["both", "back", "front"] as const).map((k) => (
               <button key={k} type="button" aria-pressed={clip?.keep === k} title={tr("editor:panels.tabSwitches")} onClick={() => s.setClipKeep?.(k)}>
-                {k === "both" ? "Keep both" : k === "back" ? "Keep behind" : tr("editor:panels.keepInFront")}
+                {k === "both" ? tr("editor:panels.keepBoth") : k === "back" ? tr("editor:panels.keepBehind") : tr("editor:panels.keepInFront")}
               </button>
             ))}
           </div>
-          <button type="button" className="btn small primary" disabled={(clip?.points ?? 0) < 2} title={(clip?.points ?? 0) < 2 ? tr("editor:panels.clickTwoPointsInA") : undefined} onClick={() => s.doClip?.()}>
+          <button type="button" className="btn small primary" disabled={(clip?.points ?? 0) < 2} title={(clip?.points ?? 0) < 2 ? tr("editor:panels.clickTwoPoints") : undefined} onClick={() => s.doClip?.()}>
             {tr("editor:panels.cut")}
           </button>
         </>
@@ -314,7 +314,7 @@ function SelectionPanel() {
         {n && sel.entities.length ? " and " : ""}
         {sel.entities.length ? `${sel.entities.length} entit${sel.entities.length === 1 ? "y" : "ies"}` : ""}
       </h3>
-      {size && <p className="small-note muted">Size {fmt(size as Vec3)} · center {fmt(centre!)}</p>}
+      {size && <p className="small-note muted">{tr("editor:panels.sizeCenter", { size: fmt(size as Vec3), center: fmt(centre!) })}</p>}
       <TransformSection /> {/* P5: location, rotation, scale */}
       <BrushFacts brushIds={ids.brushes} /> {/* P5: textures, owner, visgroups */}
       <MultiEntityKeys /> {/* P5: keys of several entities at once */}
@@ -330,7 +330,7 @@ function SelectionPanel() {
             </button>
           </div>
           <div className="editor-row wrap">
-            <button type="button" className="btn small" disabled={n < 2} data-cmd="edit.merge" title={n < 2 ? tr("editor:panels.pickTwoOrMoreBrushes") : tr("editor:panels.oneBrushAroundAllThe")} onClick={() => void s.cmd({ op: "merge", brushes: ids.brushes })}>
+            <button type="button" className="btn small" disabled={n < 2} data-cmd="edit.merge" title={n < 2 ? tr("editor:panels.pickTwoOrMoreBrushes") : tr("editor:panels.oneBrushAroundAll")} onClick={() => void s.cmd({ op: "merge", brushes: ids.brushes })}>
               {tr("editor:panels.merge")}
             </button>
             <button
@@ -338,25 +338,25 @@ function SelectionPanel() {
               className="btn small"
               disabled={n !== 1}
               data-cmd="edit.carve"
-              title={n !== 1 ? tr("editor:panels.pickExactlyOneBrushIts") : tr("editor:panels.cutThisBrushsShapeOut")}
+              title={n !== 1 ? tr("editor:panels.pickExactlyOneBrush") : tr("editor:panels.cutThisBrushsShapeOut")}
               onClick={() => void s.cmd({ op: "carve", cutter: ids.brushes[0], targets: [...useEditor.getState().brushes.keys()] })}
             >
               {tr("editor:panels.carve")}
             </button>
-            <button type="button" className="btn small" data-cmd="edit.snap" title={tr("editor:panels.putEveryCornerOnThe", { grid })} onClick={() => void s.cmd({ op: "snap", brushes: ids.brushes, grid })}>
+            <button type="button" className="btn small" data-cmd="edit.snap" title={tr("editor:panels.putEveryCorner", { grid })} onClick={() => void s.cmd({ op: "snap", brushes: ids.brushes, grid })}>
               {tr("editor:panels.snapToGrid")}
             </button>
             <button type="button" className="btn small" data-cmd="edit.duplicate" data-tip={tr("editor:panels.aCopyOneGridStep")} title={tr("editor:panels.aCopyOneGridStep")} onClick={() => duplicate()}>
               {tr("editor:panels.duplicate")}
             </button>
-            <button type="button" className="btn small" data-cmd="edit.pasteSpecial" data-tip={tr("editor:panels.severalCopiesEachMovedAnd")} title={tr("editor:panels.severalCopiesEachMovedAnd")} onClick={() => s.set({ dialog: "paste" })}>
+            <button type="button" className="btn small" data-cmd="edit.pasteSpecial" data-tip={tr("editor:panels.severalCopiesEachMoved")} title={tr("editor:panels.severalCopiesEachMoved")} onClick={() => s.set({ dialog: "paste" })}>
               {tr("editor:panels.pasteSpecial")}
             </button>
           </div>
           <div className="editor-row wrap">
             <span className="muted editor-row-label">{tr("editor:panels.flip")}</span>
             {["X", "Y", "Z"].map((a, i) => (
-              <button key={a} type="button" className="btn small" data-cmd={`edit.mirror${a}`} title={tr("editor:panels.mirrorAlong", { a })} onClick={() => mirror(i)}>
+              <button key={a} type="button" className="btn small" data-cmd={`edit.mirror${a}`} title={tr("editor:panels.mirrorAlong", { axis: a })} onClick={() => mirror(i)}>
                 {a}
               </button>
             ))}
@@ -364,7 +364,7 @@ function SelectionPanel() {
           <div className="editor-row wrap">
             <span className="muted editor-row-label">{tr("editor:panels.turn90")}</span>
             {["X", "Y", "Z"].map((a, i) => (
-              <button key={a} type="button" className="btn small" title={tr("editor:panels.turn90RoundShiftThe", { a })} onClick={(ev) => turn90(i, ev.shiftKey ? -90 : 90)}>
+              <button key={a} type="button" className="btn small" title={tr("editor:panels.turn90RoundShift", { axis: a })} onClick={(ev) => turn90(i, ev.shiftKey ? -90 : 90)}>
                 {a}
               </button>
             ))}
@@ -372,9 +372,9 @@ function SelectionPanel() {
           {!sel.entities.length && (
             <div className="editor-row">
               <select value={tie} onChange={(e) => setTie(e.target.value)} aria-label={tr("editor:panels.entityType")}>
-                {BRUSH_CLASSES.map(([c, l]) => (
+                {BRUSH_CLASSES.map(([c]) => (
                   <option key={c} value={c}>
-                    {l}
+                    {tr(`editor:classes.${c}`)}
                   </option>
                 ))}
                 {fgd && (
@@ -391,7 +391,7 @@ function SelectionPanel() {
                 type="button"
                 className="btn small"
                 data-cmd="edit.tie"
-                title={tr("editor:panels.turnTheseBrushesIntoA")}
+                title={tr("editor:panels.turnTheseBrushes")}
                 onClick={async () => {
                   const r = await s.cmd({ op: "tie", brushes: ids.brushes, classname: tie });
                   if (r.created?.entities.length) s.select({ brushes: [], entities: r.created.entities, face: null });
@@ -421,7 +421,7 @@ function SelectionPanel() {
             {tr("editor:panels.frame")}
           </button>
         )}
-        <button type="button" className="btn small" data-cmd="sel.hide" data-tip={tr("editor:panels.hideWhatsPickedForNow2")} title={tr("editor:panels.hideWhatsPickedForNow")} onClick={() => hideSelection()}>
+        <button type="button" className="btn small" data-cmd="sel.hide" data-tip={tr("editor:panels.showEverythingBrings")} title={tr("editor:panels.hideWhatsPickedForNow")} onClick={() => hideSelection()}>
           {tr("editor:panels.hide")}
         </button>
         <button type="button" className="btn small" data-cmd="sel.isolate" data-tip={tr("editor:panels.hideEverythingElse")} title={tr("editor:panels.hideEverythingElse")} onClick={() => isolateSelection()}>
@@ -507,7 +507,7 @@ function MapPanel() {
       <h3>{tr("editor:panels.mapSettings")}</h3>
       <p className="small-note muted">
         {/* (entities without the world, as the status bar and Map information count them) */}
-        {doc.stats.brushes} brushes, {doc.stats.point_entities + doc.stats.brush_entities} entities, {doc.stats.textures} textures. Pick something to change it.
+        {tr("editor:panels.mapStats", { brushes: doc.stats.brushes, entities: doc.stats.point_entities + doc.stats.brush_entities, textures: doc.stats.textures })}
       </p>
       <div className="editor-row wrap">
         <button type="button" className="btn small" onClick={() => s.set({ dialog: "props" })}>
@@ -591,8 +591,8 @@ export function Outline() {
                   <button type="button" className="linklike" onClick={() => s.select({ brushes: bs, entities: es, face: null })}>
                     {g.name} <span className="muted">({bs.length + es.length})</span>
                   </button>
-                  <button type="button" className="btn small" aria-pressed={g.hidden} title={g.hidden ? "Show" : "Hide"} onClick={() => void s.cmd({ op: "group_flags", group: g.id, hidden: !g.hidden })}>
-                    {g.hidden ? "Show" : "Hide"}
+                  <button type="button" className="btn small" aria-pressed={g.hidden} title={g.hidden ? tr("editor:panels.show") : tr("editor:panels.hide")} onClick={() => void s.cmd({ op: "group_flags", group: g.id, hidden: !g.hidden })}>
+                    {g.hidden ? tr("editor:panels.show") : tr("editor:panels.hide")}
                   </button>
                   <button type="button" className="btn small" title={tr("editor:panels.ungroup")} onClick={() => void s.cmd({ op: "ungroup", group: g.id })}>
                     {tr("editor:panels.ungroup")}
@@ -626,7 +626,7 @@ export function Outline() {
             >
               {e.classname}
               {name && <span className="muted"> “{name}”</span>}
-              {e.brushes.length > 0 && <span className="muted"> · {e.brushes.length} brush{e.brushes.length === 1 ? "" : "es"}</span>}
+              {e.brushes.length > 0 && <span className="muted"> · {tr("editor:count.brushes", { count: e.brushes.length })}</span>}
             </button>
           );
         })}
@@ -636,12 +636,12 @@ export function Outline() {
         </button>
       )}
       <button type="button" className="editor-tree-head" aria-expanded={open.world} onClick={() => toggle("world")}>
-        World brushes ({world.length})
+        {tr("editor:panels.worldBrushes")}{world.length})
       </button>
       {open.world &&
         world.slice(0, more).map((b) => (
           <button key={b.id} type="button" className="editor-tree-item" aria-pressed={sel.brushes.includes(b.id)} onClick={(ev) => pickB(b.id, ev.shiftKey || ev.ctrlKey || ev.metaKey)} onDoubleClick={() => lookAt(b.min, b.max)}>
-            Brush {b.id} <span className="muted">{fmt(b.max.map((x, i) => x - b.min[i]) as Vec3)}</span>
+            {tr("editor:panels.brush")}{" "}{b.id} <span className="muted">{fmt(b.max.map((x, i) => x - b.min[i]) as Vec3)}</span>
           </button>
         ))}
       {open.world && world.length > more && (
@@ -694,7 +694,7 @@ export function Visibility() { // P5: exported for the outliner
       <div className="editor-vis-head">
         <strong>{tr("editor:panels.visgroups")}</strong>
         {groups.length > 0 && <span className="muted">{groups.length}</span>}
-        <span className="muted editor-vis-hidden">{n ? `${n} hidden` : "Nothing hidden"}</span>
+        <span className="muted editor-vis-hidden">{n ? `${n} hidden` : tr("editor:panels.nothingHidden")}</span>
         <button type="button" className="btn small" disabled={!n} data-cmd="sel.showAll" title={tr("editor:panels.showEverything")} onClick={() => showAll()}>
           {tr("editor:panels.showAll")}
         </button>
@@ -724,8 +724,8 @@ export function Visibility() { // P5: exported for the outliner
           <label className="editor-check" title={isHidden(g) ? tr("editor:panels.isHiddenTickToShow", { name: g.name }) : tr("editor:panels.isShownUntickToHide", { name: g.name })}>
             <input type="checkbox" checked={!isHidden(g)} aria-label={tr("editor:panels.showVisgroup", { name: g.name })} onChange={() => toggle(g)} />
           </label>
-          <input className="editor-vis-name" value={g.name} aria-label={tr("editor:panels.visgroupName")} title={tr("editor:panels.theVisgroupsNameClickTo")} onChange={(e) => save(groups.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
-          <button type="button" className="linklike editor-vis-count" title={`Pick the ${g.brushes.length + g.entities.length} things in it`} onClick={() => s.select({ brushes: g.brushes, entities: g.entities, face: null })}>
+          <input className="editor-vis-name" value={g.name} aria-label={tr("editor:panels.visgroupName")} title={tr("editor:panels.theVisgroupsNameClick")} onChange={(e) => save(groups.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
+          <button type="button" className="linklike editor-vis-count" title={tr("editor:panels.pickTheThings", { count: g.brushes.length + g.entities.length })} onClick={() => s.select({ brushes: g.brushes, entities: g.entities, face: null })}>
             {g.brushes.length + g.entities.length}
           </button>
           <button type="button" className="btn small icon" aria-label={tr("editor:panels.removeVisgroup", { name: g.name })} title={tr("editor:panels.removeTheVisgroupNotWhats")} onClick={() => save(groups.filter((_, j) => j !== i))}>
@@ -763,7 +763,7 @@ export function TextureBrowser() {
     void getTextures().then((r) => {
       if (!live) return;
       if (r.error) setErr(r.error);
-      else if (r.noGame) setErr(tr("editor:panels.setUpTheGameOn"));
+      else if (r.noGame) setErr(tr("editor:panels.setUpTheGame"));
       else {
         setErr(null);
         setList(r.wads);
@@ -800,7 +800,7 @@ export function TextureBrowser() {
         </select>
       </div>
       <RecentTextures onPick={(t) => s.set({ texture: t })} onPaint={paint} />
-      <p className="small-note muted">Click to choose. Double-click to paint what's picked. {all.length} texture{all.length === 1 ? "" : "s"}.</p>
+      <p className="small-note muted">{tr("editor:panels.clickToChooseDoubleClick")} {tr("editor:panels.texturesDot", { count: all.length })}</p>
       {err && <p className="small-note">{err}</p>}
       {!list && !err && (
         <p className="small-note muted">
@@ -810,7 +810,7 @@ export function TextureBrowser() {
       )}
       {list?.filter((w) => !w.found).map((w) => (
         <p key={w.name} className="small-note muted">
-          {w.name}: {w.error ?? "not found"}
+          {w.name}: {w.error ?? tr("editor:panels.notFound")}
         </p>
       ))}
       <div className="editor-tex-grid">
@@ -838,7 +838,7 @@ export function TextureBrowser() {
       </div>
       {all.length > more && (
         <button type="button" className="btn small" onClick={() => setMore(more + 200)}>
-          Show more ({all.length - more} left)
+          {tr("editor:panels.showMore2")}{all.length - more} left)
         </button>
       )}
     </section>

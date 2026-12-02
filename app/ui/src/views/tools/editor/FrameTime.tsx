@@ -80,10 +80,10 @@ function Readout() {
       className={`ed-frametime${tone}`}
       role="status"
       aria-label={tr("editor:frameTime.frameTime")}
-      title="Frames a second and frame time over the last 5 seconds (View > Show frame time)"
+      title={tr("editor:frameTime.framesASecondAndFrame")}
       style={{ position: "fixed", right: 12, bottom: 34, zIndex: 40, pointerEvents: "none", font: "12px/1.35 ui-monospace, Menlo, Consolas, monospace", padding: "4px 8px", borderRadius: 2, background: "rgba(0,0,0,.72)", color: tone === " bad" ? "#f0b9a6" : tone === " meh" ? "#f1d58a" : "#cfe8c6", whiteSpace: "pre" }}
     >
-      {shown ? `${shown.fps.toFixed(0)} fps\np50 ${shown.p50.toFixed(1)} ms · p95 ${shown.p95.toFixed(1)} ms\nworst ${shown.worst.toFixed(0)} ms` : "measuring…"}
+      {shown ? tr("editor:frameTime.stats", { fps: shown.fps.toFixed(0), p50: shown.p50.toFixed(1), p95: shown.p95.toFixed(1), worst: shown.worst.toFixed(0) }) : tr("editor:frameTime.measuring")}
     </div>
   );
 }

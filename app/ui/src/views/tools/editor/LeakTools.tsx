@@ -44,7 +44,7 @@ export async function loadLeakFile() {
   if (r.cancelled) return;
   if (r.error) return s.notify(r.error, true);
   await useLeak.getState().refresh();
-  s.notify(`Leak line loaded from ${r.pointfile} (${r.points?.length ?? 0} points).`);
+  s.notify(tr("editor:leakTools.loaded", { file: r.pointfile, count: r.points?.length ?? 0 }));
 }
 
 /** Inside the 3D pane's scene: the flight along the line when Go to leak is pressed. */
@@ -123,14 +123,14 @@ export function LeakBar() {
   const ents = info?.brushEntitiesNear ?? [];
   return (
     <div className="p5-leakbar" role="alert" aria-label={tr("editor:leakTools.theMapLeaks")}>
-      <strong>{tr("editor:leakTools.theMapLeaks2")}</strong>
+      <strong>{tr("editor:leakTools.mapLeaks")}</strong>
       <span className="p5-leakbar-text">
-        {info?.start ? tr("editor:leakTools.theRedLineRunsFrom", { classname: info.start.classname }) : tr("editor:leakTools.theRedLineRunsFrom2")}{" "}
-        {near.length ? `The gap is next to brush #${near[0].brush}${near.length > 1 ? ` (and ${near.slice(1).map((n) => `#${n.brush}`).join(", ")})` : ""}.` : ""}
+        {info?.start ? tr("editor:leakTools.theRedLineRuns", { classname: info.start.classname }) : tr("editor:leakTools.redLineRuns")}{" "}
+        {near.length ? tr(near.length > 1 ? "editor:leakTools.gapNextToMore" : "editor:leakTools.theGapIsNext", { brush: near[0].brush, others: near.slice(1).map((n) => `#${n.brush}`).join(", ") }) : ""}
         {ents.length ? tr("editor:leakTools.isThereTooBrushEntities", { classname: ents[0].classname }) : ""}
         {info?.from === "file" && info.pointfile ? ` (From ${info.pointfile}.)` : ""}
       </span>
-      <button type="button" className="btn small primary" data-cmd="map.goToLeak" onClick={() => goToLeak()} title={tr("editor:leakTools.flyAlongTheLineTo")}>
+      <button type="button" className="btn small primary" data-cmd="map.goToLeak" onClick={() => goToLeak()} title={tr("editor:leakTools.flyAlongTheLine")}>
         {tr("editor:leakTools.goToLeak")}
       </button>
       {near.length > 0 && (
@@ -139,13 +139,13 @@ export function LeakBar() {
         </button>
       )}
       <button type="button" className="btn small" onClick={() => useLeak.getState().toggle()}>
-        {visible ? "Hide line" : "Show line"}
+        {visible ? tr("editor:leakTools.hideLine") : tr("editor:leakTools.showLine")}
       </button>
       <button
         type="button"
         className="btn small"
         disabled={busy}
-        title={tr("editor:leakTools.forgetThisLeakLineA")}
+        title={tr("editor:leakTools.forgetThisLeakLine")}
         onClick={async () => {
           setBusy(true);
           await clearLeak();
@@ -153,7 +153,7 @@ export function LeakBar() {
           setBusy(false);
         }}
       >
-        {busy ? <BusyLabel busy label={tr("editor:leakTools.forgetting")} /> : "Forget it"}
+        {busy ? <BusyLabel busy label={tr("editor:leakTools.forgetting")} /> : tr("editor:leakTools.forget")}
       </button>
     </div>
   );

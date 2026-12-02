@@ -75,7 +75,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         className="ed-palette-input"
         autoFocus
         type="search"
-        placeholder={tr("editor:commandPalette.typeACommandOrAn")}
+        placeholder={tr("editor:commandPalette.typeACommand")}
         value={q}
         aria-label={tr("editor:commandPalette.findACommand")}
         onChange={(e) => setQ(e.target.value)}
@@ -93,7 +93,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         }}
       />
       <ul className="ed-palette-list" ref={list} role="listbox" aria-label={tr("editor:commandPalette.commands")}>
-        {items.length === 0 && <li className="muted ed-palette-empty">{tr("editor:commandPalette.nothingMatches", { q })}</li>}
+        {items.length === 0 && <li className="muted ed-palette-empty">{tr("editor:commandPalette.nothingMatches", { search: q })}</li>}
         {items.map((it, i) => {
           const off = it.kind === "cmd" && it.c.when ? !it.c.when() : false;
           const k = it.kind === "cmd" ? keysOf(it.c.id)[0] : undefined;
@@ -105,7 +105,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                   <span className="muted small-note"> {it.kind === "cmd" ? (it.c.hint ? `· ${it.c.hint}` : "") : `· ${it.note}`}</span>
                 </span>
                 <span className="ed-palette-side">
-                  <span className="muted small-note">{it.kind === "cmd" ? it.c.menu : "Go to"}</span>
+                  <span className="muted small-note">{it.kind === "cmd" ? it.c.menu : tr("editor:commandPalette.go")}</span>
                   {k && <kbd>{showKey(k)}</kbd>}
                 </span>
               </button>
@@ -119,22 +119,22 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
 }
 
 /** Keys the old handler does that aren't commands (they can't be changed). */
-const FIXED: [string, string][] = [
-  ["Arrows, Page Up/Down", "Nudge what's picked one grid step (corners in the vertex tool, textures in the texture tool)"],
-  ["Alt (hold)", "Ignore the grid while you drag"],
-  ["Esc", "Clear what's picked, or forget half-made clip points"],
-  ["1-9 / Ctrl+1-9", "Go to / keep a camera mark (3D view)"],
-  ["Tab / Enter", "Clip tool: which side stays / cut"],
-  ["Shift-drag the gizmo", "Drag copies, leave the originals"],
-  ["Double-click a pane's header", "Maximize it / put it back"],
+const FIXED = (): [string, string][] => [
+  [tr("editor:cheatSheet.fixed.arrowsPageUpDown"), tr("editor:cheatSheet.fixed.nudgeWhatsPickedOne")],
+  [tr("editor:cheatSheet.fixed.altHold"), tr("editor:cheatSheet.fixed.ignoreTheGridWhile")],
+  [tr("editor:cheatSheet.fixed.esc"), tr("editor:cheatSheet.fixed.clearWhatsPicked")],
+  [tr("editor:cheatSheet.fixed.cameraMarkKeys"), tr("editor:cheatSheet.fixed.goToKeep")],
+  [tr("editor:cheatSheet.fixed.tabEnter"), tr("editor:cheatSheet.fixed.clipToolWhichSide")],
+  [tr("editor:cheatSheet.fixed.shiftDragTheGizmo"), tr("editor:cheatSheet.fixed.dragCopiesLeave")],
+  [tr("editor:cheatSheet.fixed.doubleClickAPanes"), tr("editor:cheatSheet.fixed.maximizeItPut")],
   // P4: box select, prefabs and components
-  ["Drag on empty space", "Box select (flat views: from anywhere but a picked brush). Right: fully inside, left: touching"],
-  ["Shift / Ctrl+box", "Add to / take away from the pick"],
-  ["Esc while boxing", "Cancel the box"],
-  ["Texture tool, box", "Pick faces"],
-  ["Drag a Content or Gameplay card", "Place a model, sprite, sound, prefab or component (Alt: off the grid)"],
-  ["Shift+click (Place)", "Keep placing; Esc stops"],
-  ["Vertex tool", "Drag corners (yellow), edges (blue), faces (purple)"],
+  [tr("editor:cheatSheet.fixed.dragOnEmptySpace"), tr("editor:cheatSheet.fixed.boxSelectFlatViews")],
+  [tr("editor:cheatSheet.fixed.shiftCtrlBox"), tr("editor:cheatSheet.fixed.addToTakeAway")],
+  [tr("editor:cheatSheet.fixed.escWhileBoxing"), tr("editor:cheatSheet.fixed.cancelTheBox")],
+  [tr("editor:cheatSheet.fixed.textureToolBox"), tr("editor:cheatSheet.fixed.pickFaces")],
+  [tr("editor:cheatSheet.fixed.dragAContent"), tr("editor:cheatSheet.fixed.placeAModelSprite")],
+  [tr("editor:cheatSheet.fixed.shiftClickPlace"), tr("editor:cheatSheet.fixed.keepPlacingEscStops")],
+  [tr("editor:cheatSheet.fixed.vertexTool"), tr("editor:cheatSheet.fixed.dragCornersYellowEdges")],
 ];
 
 export function CheatSheet({ onClose }: { onClose: () => void }) {
@@ -148,8 +148,8 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
     <Sheet label={tr("editor:commandPalette.keys")} onClose={onClose} className="sheet ed-cheats">
       <h2>{tr("editor:commandPalette.keysMapEditor")}</h2>
       <p className="small-note muted">
-        Key set: {preset?.label}
-        {Object.keys(st.mine).length ? ", with your own changes" : ""}.{" "}
+        {tr("editor:commandPalette.keySet2")}{" "}{preset?.label}
+        {Object.keys(st.mine).length ? tr("editor:commandPalette.yourOwnChanges") : ""}.{" "}
         <button type="button" className="linklike" onClick={() => useP5Set("keys")}>
           {tr("editor:commandPalette.changeKeys2")}
         </button>
@@ -180,9 +180,9 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
           );
         })}
         <section>
-          <h3>Camera · moves like {NAV_PRESETS.find((n) => n.id === nav)?.label}</h3>
+          <h3>{tr("editor:commandPalette.cameraMovesLike")}{" "}{NAV_PRESETS.find((n) => n.id === nav)?.label}</h3>
           <dl>
-            {NAV_HELP[nav].map(([k, what]) => (
+            {NAV_HELP()[nav].map(([k, what]) => (
               <div key={k}>
                 <dt>
                   <kbd>{k}</kbd>
@@ -195,7 +195,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
         <section>
           <h3>{tr("editor:commandPalette.always")}</h3>
           <dl>
-            {FIXED.map(([k, what]) => (
+            {FIXED().map(([k, what]) => (
               <div key={k}>
                 <dt>
                   <kbd>{k}</kbd>
@@ -257,7 +257,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
     <Sheet label={tr("editor:commandPalette.changeKeys")} onClose={grab ? undefined : onClose} className="sheet ed-keyedit">
       <h2>{tr("editor:commandPalette.keys")}</h2>
       <div className="row wrap">
-        <span className="muted">{tr("editor:commandPalette.startFrom")}</span>
+        <span className="muted">{tr("editor:commandPalette.start")}</span>
         <div className="seg" role="group" aria-label={tr("editor:commandPalette.keySet")}>
           {PRESETS.map((p) => (
             <button key={p.id} type="button" aria-pressed={st.preset === p.id} title={p.tip} onClick={() => pick(p.id)}>
@@ -266,14 +266,14 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
           ))}
         </div>
         <button type="button" className="btn small" disabled={!Object.keys(st.mine).length} onClick={() => st.reset()} title={tr("editor:commandPalette.forgetYourOwnChanges")}>
-          Put back {PRESETS.find((p) => p.id === st.preset)?.label}'s keys
+          {tr("editor:commandPalette.putBack")}{" "}{PRESETS.find((p) => p.id === st.preset)?.label}'s keys
         </button>
       </div>
-      <p className="small-note muted">{PRESETS.find((p) => p.id === st.preset)?.tip}. Picking Hammer-style also switches to the four views. Kept on this computer.</p>
+      <p className="small-note muted">{PRESETS.find((p) => p.id === st.preset)?.tip}{tr("editor:commandPalette.pickingHammerStyleAlsoSwitches")}</p>
       <input type="search" placeholder={tr("editor:commandPalette.findACommandOrKey")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:commandPalette.findACommandOrKey")} />
       {clash.size > 0 && (
         <p className="small-note ed-keyedit-clash">
-          {clash.size} key{clash.size === 1 ? " does" : "s do"} two jobs: {[...clash.keys()].slice(0, 4).map(showKey).join(", ")}. The first command in the list wins.
+          {tr("editor:commandPalette.clash", { count: clash.size, keys: [...clash.keys()].slice(0, 4).map(showKey).join(", ") })}
         </p>
       )}
       <div className="ed-keyedit-list">
@@ -295,11 +295,11 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
                   </span>
                 ))}
                 <button type="button" className="btn small" aria-pressed={grab === c.id} onClick={() => setGrab(grab === c.id ? null : c.id)}>
-                  {grab === c.id ? tr("editor:commandPalette.pressAKeyEscStop") : "Add key"}
+                  {grab === c.id ? tr("editor:commandPalette.pressAKeyEscStop") : tr("editor:commandPalette.addKey")}
                 </button>
                 {st.mine[c.id] && (
                   <button type="button" className="linklike small-note" title={tr("editor:commandPalette.backToTheKeySets")} onClick={() => st.setMine(c.id, null)}>
-                    reset
+                    {tr("editor:commandPalette.reset")}
                   </button>
                 )}
               </span>

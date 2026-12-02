@@ -12,7 +12,7 @@ const k = (id: string) => keysOf(id)[0];
 export function propItems(): MenuItem[] {
   const ents = useEditor.getState().sel.entities.length;
   return [
-    { get label() { return tr("editor:inspectMenus.copyProperties"); }, run: () => copyProps(), disabled: !ents, keys: k("edit.copyProps"), get tip() { return tr("editor:inspectMenus.itsKeysButNotIts"); } },
+    { get label() { return tr("editor:inspectMenus.copyProperties"); }, run: () => copyProps(), disabled: !ents, keys: k("edit.copyProps"), get tip() { return tr("editor:inspectMenus.itsKeysButNot"); } },
     { get label() { return tr("editor:inspectMenus.pasteProperties"); }, run: () => void pasteProps(), disabled: !ents || clipNow()?.kind !== "props", keys: k("edit.pasteProps"), get tip() { return tr("editor:inspectMenus.ontoEveryPickedEntityKeys"); } },
   ];
 }
@@ -35,7 +35,7 @@ export function keyItems(key: string, value: string): MenuItem[] {
   const n = useEditor.getState().sel.entities.length;
   return [
     { label: `Copy ${key}`, run: () => copyValue(key, value), tip: value ? `"${value}"` : "(empty)" },
-    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, n }) : tr("editor:inspectMenus.pasteInto", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? `"${c.value}" (from ${c.key})` : tr("editor:inspectMenus.copyAValueFirst") },
+    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, count: n }) : tr("editor:inspectMenus.paste", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? `"${c.value}" (from ${c.key})` : tr("editor:inspectMenus.copyAValueFirst") },
     null,
     ...propItems(),
   ];

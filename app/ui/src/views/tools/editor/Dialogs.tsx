@@ -25,18 +25,19 @@ export function Dialogs() {
 }
 
 /** A number typed in a field: the value, or an error when it's not one or out of range. */
-function checkNum(text: string, lo: number, hi: number, what: string, optional = false): string | null {
-  if (!text.trim()) return optional ? null : `Type ${what}.`;
+/** `empty`: what to say when nothing is typed (the text, already translated) */
+function checkNum(text: string, lo: number, hi: number, empty: string, optional = false): string | null {
+  if (!text.trim()) return optional ? null : empty;
   const n = Number(text);
   if (!Number.isFinite(n)) return tr("editor:dialogs.thatIsntANumber");
-  if (n < lo || n > hi) return `Between ${lo} and ${hi}.`;
+  if (n < lo || n > hi) return tr("editor:dialogs.between", { lo, hi });
   return null;
 }
 
 function Vec({ label, value, onChange, step, help }: { label: string; value: string[]; onChange: (v: string[]) => void; step: number; help?: string }) {
   const bad = value.some((x) => x.trim() !== "" && !Number.isFinite(Number(x)));
   return (
-    <Field label={label} hint={help} error={bad ? "Numbers only." : null}>
+    <Field label={label} hint={help} error={bad ? tr("editor:dialogs.numbersOnly") : null}>
       {(id) => (
         <div className="ed-vec" id={id}>
           {(["X", "Y", "Z"] as const).map((a, i) => (
@@ -74,7 +75,7 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const ids = selectionIds();
   const none = !ids.brushes.length && !ids.entities.length;
-  const copiesError = checkNum(copies, 1, 256, "how many copies");
+  const copiesError = checkNum(copies, 1, 256, tr("editor:dialogs.typeCopies"));
   const n = Math.round(Number(copies) || 1);
   const bad = !!copiesError || [...offset, ...turn].some((x) => x.trim() !== "" && !Number.isFinite(Number(x)));
   const go = async () => {
@@ -100,7 +101,7 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
       subtitle={tr("editor:dialogs.copiesOfWhatsPickedEach")}
       onClose={onClose}
       error={none ? tr("editor:dialogs.pickSomethingFirst") : error}
-      primary={{ label: `Make ${n} cop${n === 1 ? "y" : "ies"}`, onClick: () => void go(), busy, get busyLabel() { return tr("editor:dialogs.copying"); }, disabled: none || bad }}
+      primary={{ label: tr("editor:dialogs.makeCopies", { count: n }), onClick: () => void go(), busy, get busyLabel() { return tr("editor:dialogs.copying"); }, disabled: none || bad }}
     >
       <DialogSection title={tr("editor:dialogs.quickStart")}>
         <div className="ed-inline">
@@ -112,8 +113,8 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
       </DialogSection>
       <DialogSection title={tr("editor:dialogs.eachCopy")}>
         <Field label={tr("editor:dialogs.copies")} error={copiesError}>{(id) => <input id={id} type="number" min={1} max={256} value={copies} onChange={(e) => setCopies(e.target.value)} />}</Field>
-        <Vec label={tr("editor:dialogs.movedBy")} value={offset} onChange={setOffset} step={grid} />
-        <Vec label={tr("editor:dialogs.turnedBy")} value={turn} onChange={setTurn} step={15} help={tr("editor:dialogs.turnsRoundTheMiddleOf")} />
+        <Vec label={tr("editor:dialogs.moved")} value={offset} onChange={setOffset} step={grid} />
+        <Vec label={tr("editor:dialogs.turned")} value={turn} onChange={setTurn} step={15} help={tr("editor:dialogs.turnsRoundTheMiddle")} />
       </DialogSection>
     </EditorDialog>
   );
@@ -147,12 +148,12 @@ function MapProperties({ onClose }: { onClose: () => void }) {
   }, []);
   const listed = new Set(wads.map((w) => w.split(/[\\/]/).pop()!.toLowerCase()));
   const errors = {
-    range: checkNum(range, 1024, 32768, "a distance", true),
-    light: checkNum(light, 0, 255, "a light level", true),
-    bright: checkNum(sunBright, 0, 5000, "a brightness"),
-    pitch: checkNum(sunPitch, -90, 90, "a height"),
-    angle: checkNum(sunAngle, 0, 360, "an angle"),
-    bomb: checkNum(bomb, 0, 4096, "a radius", true),
+    range: checkNum(range, 1024, 32768, tr("editor:dialogs.typeDistance"), true),
+    light: checkNum(light, 0, 255, tr("editor:dialogs.typeLight"), true),
+    bright: checkNum(sunBright, 0, 5000, tr("editor:dialogs.typeBrightness")),
+    pitch: checkNum(sunPitch, -90, 90, tr("editor:dialogs.typeHeight")),
+    angle: checkNum(sunAngle, 0, 360, tr("editor:dialogs.typeAngle")),
+    bomb: checkNum(bomb, 0, 4096, tr("editor:dialogs.typeRadius"), true),
     sky: sky.trim() && !/^[A-Za-z0-9_-]{1,32}$/.test(sky.trim()) ? tr("editor:dialogs.lettersNumbersAndOnly") : null,
   };
   const bad = Object.values(errors).some(Boolean);
@@ -216,11 +217,11 @@ function MapProperties({ onClose }: { onClose: () => void }) {
         <Field label={tr("editor:dialogs.drawDistance")} hint={tr("editor:dialogs.howFarPlayersSeeUnits")} error={errors.range}>
           {(id) => <input id={id} type="number" min={1024} max={32768} step={512} value={range} onChange={(e) => setRange(e.target.value)} placeholder="4096" />}
         </Field>
-        <Field label={tr("editor:dialogs.baseLight")} hint={tr("editor:dialogs.aLittleLightEverywhereSo")} error={errors.light}>
+        <Field label={tr("editor:dialogs.baseLight")} hint={tr("editor:dialogs.aLittleLightEverywhere")} error={errors.light}>
           {(id) => <input id={id} type="number" min={0} max={255} value={light} onChange={(e) => setLight(e.target.value)} placeholder="0" />}
         </Field>
       </DialogSection>
-      <DialogSection title={sun ? "Sun" : tr("editor:dialogs.sunNoneYetOneIs")} cols={2}>
+      <DialogSection title={sun ? tr("editor:dialogs.sun") : tr("editor:dialogs.sunNoneYetOne")} cols={2}>
         <Field label={tr("editor:dialogs.color")}>{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.brightness")} error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.heightPitch")} hint={tr("editor:dialogs.n90ShinesStraightDown30")} error={errors.pitch}>
@@ -295,7 +296,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
   const s = useEditor.getState();
   const where = (e: DocEntity) => {
     const o = originOf(e.keys);
-    return o ? o.map(Math.round).join(" ") : e.brushes.length ? `${e.brushes.length} brush${e.brushes.length === 1 ? "" : "es"}` : "–";
+    return o ? o.map(Math.round).join(" ") : e.brushes.length ? tr("editor:dialogs.brushes", { count: e.brushes.length }) : "–";
   };
   const look = (e: DocEntity) => {
     s.select({ brushes: [], entities: [e.id], face: null });
@@ -318,12 +319,12 @@ function EntityReport({ onClose }: { onClose: () => void }) {
   return (
     <EditorDialog
       title={tr("editor:dialogs.entityReport")}
-      subtitle={tr("editor:dialogs.entitiesDoubleClickARow", { entitiesCount: doc.entities.length })}
+      subtitle={tr("editor:dialogs.entitiesDoubleClickARow", { count: doc.entities.length })}
       size="lg"
       onClose={onClose}
       closeLabel="Close"
       primary={{
-        label: picked.size ? `Pick ${picked.size}` : "Pick",
+        label: picked.size ? `Pick ${picked.size}` : tr("editor:dialogs.pick"),
         disabled: !picked.size,
         onClick: () => {
           s.select({ brushes: [], entities: [...picked], face: null });
@@ -332,14 +333,14 @@ function EntityReport({ onClose }: { onClose: () => void }) {
       }}
       secondary={
         <button type="button" className="btn danger" disabled={!picked.size} onClick={() => void s.cmd({ op: "delete", entities: [...picked] }).then((r) => !r.error && setPicked(new Set()))}>
-          Delete {picked.size || ""}
+          {tr("editor:dialogs.delete")}{" "}{picked.size || ""}
         </button>
       }
     >
       <div className="ed-inline">
-        <input className="ed-grow" type="search" placeholder={tr("editor:dialogs.findByClassNameOr")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:dialogs.find")} autoFocus />
+        <input className="ed-grow" type="search" placeholder={tr("editor:dialogs.findByClassName")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:dialogs.find")} autoFocus />
         <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label={tr("editor:dialogs.class")}>
-          <option value="">{tr("editor:dialogs.everyClass", { entitiesCount: doc.entities.length })}</option>
+          <option value="">{tr("editor:dialogs.everyClass", { count: doc.entities.length })}</option>
           {classes.map(([c, n]) => (
             <option key={c} value={c}>
               {c} ({n})
@@ -373,7 +374,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
           </tbody>
         </table>
       </div>
-      {rows.length > 500 && <p className="small-note muted">{tr("editor:dialogs.showing500OfNarrowThe", { rowsCount: rows.length })}</p>}
+      {rows.length > 500 && <p className="small-note muted">{tr("editor:dialogs.showing500OfNarrow", { count: rows.length })}</p>}
       {!rows.length && <p className="small-note muted">{tr("editor:dialogs.nothingMatches")}</p>}
     </EditorDialog>
   );
@@ -395,14 +396,14 @@ function FgdChoice() {
     const d = useEditor.getState().doc;
     if (d && r.editor) useEditor.setState({ doc: { ...d, editor: r.editor, dirty: r.dirty ?? d.dirty, revision: r.revision ?? d.revision } });
     await reloadFgd();
-    setMsg(r.classes != null ? { text: tr("editor:dialogs.readEntityClassesFromIt", { classes: r.classes }) } : { get text() { return tr("editor:dialogs.backToOursOnly"); } });
+    setMsg(r.classes != null ? { text: tr("editor:dialogs.readEntityClasses", { count: r.classes }) } : { get text() { return tr("editor:dialogs.backToOursOnly"); } });
   };
   return (
-    <DialogSection title={<>{tr("editor:dialogs.entityDefinitions")} <Info text={tr("editor:dialogs.theEntityClassesKeysAnd")} /></>}>
+    <DialogSection title={<>{tr("editor:dialogs.entityDefinitions")} <Info text={tr("editor:dialogs.theEntityClassesKeys")} /></>}>
       <p className="small-note">{info?.source ?? tr("editor:dialogs.lonerStrikeEntityDefinitions")}</p>
       {info?.error && (
         <p className="small-note ed-field-error" role="alert">
-          {file} couldn't be read: {info.error}
+          {tr("editor:dialogs.fileCouldntBeRead", { file, error: info.error })}
         </p>
       )}
       {msg && <p className={`small-note${msg.bad ? " ed-field-error" : " muted"}`} role="status">{msg.text}</p>}

@@ -40,7 +40,7 @@ export function HintsDock() {
     return (
       <section className="tools-panel hints-panel">
         <h3>{tr("editor:hintsDock.mapHints")}</h3>
-        <p className="small-note">Give the map a name in Compile first: its hints are kept next to the map, as maps/&lt;name&gt;.lsh.</p>
+        <p className="small-note">{tr("editor:hintsDock.giveTheMapAName")}</p>
       </section>
     );
   return (

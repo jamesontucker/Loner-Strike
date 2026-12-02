@@ -6,6 +6,7 @@
 import { create } from "zustand";
 import { getJsonAt, postJsonAt } from "../../../api";
 import type { Vec3 } from "../viewer/coords";
+import { tr } from "../../../i18n";
 
 export type Preset = "fast" | "normal" | "final";
 
@@ -68,10 +69,10 @@ export type Progress = { job: Job | null; lines?: string[]; from?: number | null
 export type Cordon = { min: Vec3; max: Vec3 };
 
 const C = "/api/tools/compile";
-const NOT_REACHED = "Couldn't reach the app. Try again.";
+const notReached = () => tr("editor:compileApi.notReached");
 
-const get = <T,>(path: string) => getJsonAt<T>(path, null).catch(() => ({ error: NOT_REACHED }) as T);
-const post = <T,>(path: string, body: unknown = {}) => postJsonAt<T>(path, body, null).catch(() => ({ error: NOT_REACHED }) as T);
+const get = <T,>(path: string) => getJsonAt<T>(path, null).catch(() => ({ error: notReached() }) as T);
+const post = <T,>(path: string, body: unknown = {}) => postJsonAt<T>(path, body, null).catch(() => ({ error: notReached() }) as T);
 
 export const getStatus = () => get<CompileStatus>(`${C}/status`);
 export const setUpCompiler = () => post<{ ok?: boolean; error?: string; installed?: boolean }>(`${C}/setup`);

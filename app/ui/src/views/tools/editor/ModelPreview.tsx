@@ -28,7 +28,7 @@ export default function ModelPreview({ path }: { path: string }) {
           if (ac.signal.aborted) return;
         }
       }
-      setError(tr("editor:modelPreview.isntInTheGamesFolders", { rel }));
+      setError(tr("editor:modelPreview.isntInTheGamesFolders", { path: rel }));
     })();
     return () => ac.abort();
   }, [path]);

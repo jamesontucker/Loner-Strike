@@ -6,6 +6,7 @@ import type { Vec3 } from "../viewer/coords";
 import { selectionIds } from "./EditorScene";
 import { fgdNow } from "./fgd";
 import { originOf, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 const NOT_FLOOR = /^(trigger_|func_ladder|func_buyzone|func_bomb_target|func_hostage_rescue|func_vip_safetyzone|func_escapezone|env_bubbles|func_illusionary)/;
 
@@ -36,7 +37,7 @@ export async function dropToFloor() {
     const hi: Vec3 = sz?.length === 6 ? [o[0] + sz[3], o[1] + sz[4], o[2] + sz[5]] : [o[0] + 16, o[1] + 16, o[2] + 16];
     add(lo, hi);
   }
-  if (!Number.isFinite(min[2])) return s.notify("Pick something to drop.", true);
+  if (!Number.isFinite(min[2])) return s.notify(tr("editor:dropToFloor.pickSomethingToDrop"), true);
   const owner = new Map((s.doc?.entities ?? []).flatMap((e) => e.brushes.map((b) => [b, e.classname] as const)));
   let floor = -Infinity;
   for (const [id, b] of s.brushes) {
@@ -46,8 +47,8 @@ export async function dropToFloor() {
     if (b.max[0] <= min[0] || b.min[0] >= max[0] || b.max[1] <= min[1] || b.min[1] >= max[1]) continue;
     if (b.max[2] <= min[2] + 0.01 && b.max[2] > floor) floor = b.max[2];
   }
-  if (!Number.isFinite(floor)) return s.notify("There's nothing under it to drop onto.", true);
+  if (!Number.isFinite(floor)) return s.notify(tr("editor:dropToFloor.theresNothingUnder"), true);
   const d = Math.round((floor - min[2]) * 1000) / 1000;
-  if (Math.abs(d) < 0.001) return s.notify("It's on the floor already.");
+  if (Math.abs(d) < 0.001) return s.notify(tr("editor:dropToFloor.onTheFloorAlready"));
   await s.cmd({ op: "transform", ...ids, translate: [0, 0, d], lock: s.textureLock });
 }

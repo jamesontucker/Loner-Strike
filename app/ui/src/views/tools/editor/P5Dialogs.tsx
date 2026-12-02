@@ -83,7 +83,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
   return (
     <Sheet label={tr("editor:p5Dialogs.findAndReplace")} onClose={onClose} className="sheet ed-dialog">
       <h2>{tr("editor:p5Dialogs.findAndReplace")}</h2>
-      <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.whatToLookIn")}>
+      <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.whatToLook")}>
         {FIELDS.map((x) => (
           <button key={x.id} type="button" aria-pressed={field === x.id} onClick={() => setField(x.id)}>
             {x.label}
@@ -102,7 +102,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
           <input autoFocus value={find} onChange={(e) => setFind(e.target.value)} placeholder={f.find} spellCheck={false} onKeyDown={(e) => e.key === "Enter" && void doFind()} />
         </label>
         <label>
-          {tr("editor:p5Dialogs.replaceWith")}
+          {tr("editor:p5Dialogs.replace2")}
           <span className="row">
             <input value={rep} onChange={(e) => setRep(e.target.value)} placeholder={f.replace} spellCheck={false} />
             {field === "texture" && (
@@ -114,10 +114,10 @@ function FindReplace({ onClose }: { onClose: () => void }) {
         </label>
         <div className="row wrap">
           <label className="editor-check">
-            <input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> Whole {field === "value" ? "value" : "name"} only
+            <input type="checkbox" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> {field === "value" ? tr("editor:p5Dialogs.wholeValueOnly") : tr("editor:p5Dialogs.wholeNameOnly")}
           </label>
           <label className="editor-check">
-            <input type="checkbox" checked={mcase} onChange={(e) => setCase(e.target.checked)} /> Match upper/lower case
+            <input type="checkbox" checked={mcase} onChange={(e) => setCase(e.target.checked)} /> {tr("editor:p5Dialogs.matchUpperLowerCase")}
           </label>
           <label className="editor-check" title={hasSel ? "" : tr("editor:p5Dialogs.pickSomethingFirst2")}>
             <input type="checkbox" checked={inSel && hasSel} disabled={!hasSel} onChange={(e) => setInSel(e.target.checked)} /> {tr("editor:p5Dialogs.onlyInWhatsPicked")}
@@ -126,7 +126,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
       </div>
       {found && (
         <p className="small-note">
-          {found.count ? `Found in ${found.count} place${found.count === 1 ? "" : "s"}: ${found.brushes.length ? `${found.brushes.length} brush${found.brushes.length === 1 ? "" : "es"}` : ""}${found.brushes.length && found.entities.length ? ", " : ""}${found.entities.length ? `${found.entities.length} entit${found.entities.length === 1 ? "y" : "ies"}` : ""}.` : "Nothing matches."}{" "}
+          {found.count ? tr("editor:p5Dialogs.foundInPlaces", { count: found.count, what: [found.brushes.length ? tr("editor:count.brushes", { count: found.brushes.length }) : "", found.entities.length ? tr("editor:count.entities", { count: found.entities.length }) : ""].filter(Boolean).join(", ") }) : tr("editor:p5Dialogs.nothingMatches")}{" "}
           {found.count > 0 && (
             <button
               type="button"
@@ -136,7 +136,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
                 frame(false);
               }}
             >
-              {tr("editor:p5Dialogs.pickThem")}
+              {tr("editor:p5Dialogs.pick")}
             </button>
           )}
         </p>
@@ -150,7 +150,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
         <BusyButton
           busy={busy === "replace"}
           className="btn small primary"
-          label={found?.count ? `Replace ${found.count}` : "Replace all"}
+          label={found?.count ? `Replace ${found.count}` : tr("editor:p5Dialogs.replaceAll")}
           busyLabel={tr("editor:p5Dialogs.replacing")}
           disabled={!find.trim() || !!busy || (field !== "value" && !rep.trim())}
           onClick={() => void doReplace()}
@@ -225,7 +225,7 @@ function Transform({ onClose }: { onClose: () => void }) {
       <h2>{tr("editor:p5Dialogs.transform")}</h2>
       {size && centre ? (
         <p className="small-note muted mono">
-          Size {size.join(" × ")} · middle {centre.map((x) => Math.round(x)).join(" ")}
+          {tr("editor:p5Dialogs.sizeMiddle", { size: size.join(" × "), middle: centre.map((x) => Math.round(x)).join(" ") })}
         </p>
       ) : (
         <p className="small-note">{tr("editor:p5Dialogs.pickSomethingFirst")}</p>
@@ -236,7 +236,7 @@ function Transform({ onClose }: { onClose: () => void }) {
             ["move", "Move"],
             ["turn", "Turn"],
             ["stretch", "Stretch"],
-            ["arrange", "Line up"],
+            ["arrange", tr("editor:p5Dialogs.lineUp")],
           ] as [TTab, string][]
         ).map(([id, l]) => (
           <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>
@@ -264,14 +264,14 @@ function Transform({ onClose }: { onClose: () => void }) {
               </div>
             </div>
             <label>
-              {tr("editor:p5Dialogs.degreesAnticlockwiseSeenFromThe")}
+              {tr("editor:p5Dialogs.degreesAnticlockwiseSeen")}
               <input type="number" step={15} value={deg} onChange={(e) => setDeg(Number(e.target.value) || 0)} />
             </label>
           </>
         )}
         {tab === "stretch" && (
           <label>
-            Stretch to (% of now, round the middle; −100 flips)
+            {tr("editor:p5Dialogs.stretchToOfNowRound")}
             <Vec value={scale} onChange={setScale} step={25} />
           </label>
         )}
@@ -283,7 +283,7 @@ function Transform({ onClose }: { onClose: () => void }) {
                 <span className="ed-arr-axis">{a}</span>
                 {(["min", "centre", "max"] as const).map((edge) => (
                   <button key={edge} type="button" className="btn small" disabled={!many || busy} onClick={() => void arrange({ op: "align", axis: i, edge })}>
-                    {edge === "min" ? (i === 2 ? "Bottoms" : "Low sides") : edge === "max" ? (i === 2 ? "Tops" : "High sides") : "Middles"}
+                    {edge === "min" ? (i === 2 ? tr("editor:p5Dialogs.bottoms") : tr("editor:p5Dialogs.lowSides")) : edge === "max" ? (i === 2 ? tr("editor:p5Dialogs.tops") : tr("editor:p5Dialogs.highSides")) : tr("editor:p5Dialogs.middles")}
                   </button>
                 ))}
                 <button type="button" className="btn small" disabled={sel.brushes.length + sel.entities.length < 3 || busy} title={tr("editor:p5Dialogs.equalGapsBetweenThemFirst")} onClick={() => void arrange({ op: "distribute", axis: i })}>
@@ -295,7 +295,7 @@ function Transform({ onClose }: { onClose: () => void }) {
         )}
       </div>
       <div className="row">
-        <span className="muted small-note">Texture lock {lock ? "on" : "off"}</span>
+        <span className="muted small-note">{lock ? tr("editor:p5Dialogs.textureLock2") : tr("editor:p5Dialogs.textureLockOff")}</span>
         <span className="push" />
         <button type="button" className="btn small" onClick={onClose}>
           {tr("editor:p5Dialogs.close")}
@@ -316,13 +316,13 @@ export function byMapNumber(entity: number, brush: number | null): { brushes: nu
     const list = brushesOf(null);
     if (brush == null) return tr("editor:p5Dialogs.entity0IsTheWorld");
     const b = list[brush];
-    return b ? { brushes: [b.id], entities: [] } : `The world has ${list.length} brushes (0 to ${list.length - 1}).`;
+    return b ? { brushes: [b.id], entities: [] } : tr("editor:p5Dialogs.theWorldHasBrushes", { count: list.length, last: list.length - 1 });
   }
   const e = ents[entity - 1];
-  if (!e) return tr("editor:p5Dialogs.thereAreEntitiesBesidesThe", { entsCount: ents.length });
+  if (!e) return tr("editor:p5Dialogs.thereAreEntitiesBesides", { count: ents.length });
   if (brush == null) return { brushes: [], entities: [e.id] };
   const b = brushesOf(e.id)[brush];
-  return b ? { brushes: [b.id], entities: [] } : `${e.classname} has ${brushesOf(e.id).length} brush(es).`;
+  return b ? { brushes: [b.id], entities: [] } : tr("editor:p5Dialogs.hasBrushEs", { classname: e.classname, count: brushesOf(e.id).length });
 }
 
 function GoTo({ onClose }: { onClose: () => void }) {
@@ -352,7 +352,7 @@ function GoTo({ onClose }: { onClose: () => void }) {
   };
   return (
     <Sheet label={tr("editor:p5Dialogs.goToANumber")} onClose={onClose} className="sheet ed-dialog">
-      <h2>{tr("editor:p5Dialogs.goToABrushOr")}</h2>
+      <h2>{tr("editor:p5Dialogs.goToABrush")}</h2>
       <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.whichNumbers")}>
         <button type="button" aria-pressed={mode === "map"} onClick={() => setMode("map")} title={tr("editor:p5Dialogs.theNumbersInCompilerMessages")}>
           {tr("editor:p5Dialogs.compilerNumbers")}
@@ -405,7 +405,7 @@ function GridSettings({ onClose }: { onClose: () => void }) {
       <h2>{tr("editor:p5Dialogs.gridAndSnapping")}</h2>
       <div className="ed-form">
         <label>
-          Grid size (units; [ and ] change it)
+          {tr("editor:p5Dialogs.gridSizeUnitsAndChange")}
           <select value={grid} onChange={(e) => s.set({ grid: Number(e.target.value) })}>
             {GRIDS.map((g) => (
               <option key={g} value={g}>
@@ -418,25 +418,25 @@ function GridSettings({ onClose }: { onClose: () => void }) {
           <input type="checkbox" checked={p.showGrid} onChange={(e) => p.set({ showGrid: e.target.checked })} /> {tr("editor:p5Dialogs.showTheGrid")}
         </label>
         <label>
-          Turning snaps to (degrees; hold Alt for free)
+          {tr("editor:p5Dialogs.turningSnapsToDegreesHold")}
           <select value={p.rotSnap} onChange={(e) => p.set({ rotSnap: Number(e.target.value) })}>
             {TURNS.map((t) => (
               <option key={t} value={t}>
-                {t === 0 ? "Off (free)" : `${t}°`}
+                {t === 0 ? tr("editor:p5Dialogs.offFree") : `${t}°`}
               </option>
             ))}
           </select>
         </label>
         <label className="editor-check" title={tr("editor:p5Dialogs.brighterLinesEvery64Units")}>
-          <input type="checkbox" checked={p.gridMajor} onChange={(e) => p.set({ gridMajor: e.target.checked })} /> {tr("editor:p5Dialogs.brighterLinesEvery64Units2")}
+          <input type="checkbox" checked={p.gridMajor} onChange={(e) => p.set({ gridMajor: e.target.checked })} /> {tr("editor:p5Dialogs.flatViews")}
         </label>
         <label className="editor-check" title={tr("editor:p5Dialogs.offThingsMoveFreelyAlt")}>
           <input type="checkbox" checked={!snapOff} onChange={(e) => s.set({ snapOff: !e.target.checked })} /> {tr("editor:p5Dialogs.snapToTheGrid")}
         </label>
         <label className="editor-check" title={tr("editor:p5Dialogs.newPointsBoxesClipPoints")}>
-          <input type="checkbox" checked={p.geoSnap} onChange={(e) => p.set({ geoSnap: e.target.checked })} /> {tr("editor:p5Dialogs.snapToBrushCornersAnd")}
+          <input type="checkbox" checked={p.geoSnap} onChange={(e) => p.set({ geoSnap: e.target.checked })} /> {tr("editor:p5Dialogs.snapToBrushCorners")}
         </label>
-        <label className="editor-check" title={tr("editor:p5Dialogs.texturesStayPutOnThe")}>
+        <label className="editor-check" title={tr("editor:p5Dialogs.texturesStayPut")}>
           <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:p5Dialogs.textureLock")}
         </label>
       </div>
@@ -484,7 +484,7 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
       if (!points.length) return s.notify(tr("editor:p5Dialogs.pickPointEntitiesSpawnsLights"), true);
       for (const e of points) await s.cmd({ op: "set_key", entity: e.id, key: "classname", value: cls }, { doc: false });
       await s.refreshDoc();
-      s.notify(`Changed ${points.length} entit${points.length === 1 ? "y" : "ies"} to ${cls}.`);
+      s.notify(tr("editor:p5Dialogs.changedEntities", { count: points.length, classname: cls }));
       onClose();
     } finally {
       setBusy(false);
@@ -532,9 +532,9 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
   };
   const n = sel.brushes.length + sel.entities.length;
   return (
-    <Sheet label={tr("editor:p5Dialogs.replaceWith")} onClose={onClose} className="sheet ed-dialog">
-      <h2>Replace {n} picked thing{n === 1 ? "" : "s"} with…</h2>
-      <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.replaceWith")}>
+    <Sheet label={tr("editor:p5Dialogs.replace2")} onClose={onClose} className="sheet ed-dialog">
+      <h2>{tr("editor:p5Dialogs.replaceThings", { count: n })}</h2>
+      <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.replace2")}>
         <button type="button" aria-pressed={mode === "entity"} onClick={() => setMode("entity")}>
           {tr("editor:p5Dialogs.anotherEntity")}
         </button>
@@ -556,8 +556,8 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
             </datalist>
           </label>
           <p className="small-note muted">
-            {fgdClass ? `${fgdClass.description} (${fgdClass.kind === "solid" ? "brush entity: the picked brushes become it" : "point entity: picked point entities change type, keeping their keys"}).` : tr("editor:p5Dialogs.pointEntitiesKeepTheirPlace")}
-            {fgdClass?.kind !== "solid" && brushThings > 0 && " Picked brushes are left as they are."}
+            {fgdClass ? tr(fgdClass.kind === "solid" ? "editor:p5Dialogs.classSolid" : "editor:p5Dialogs.classPoint", { description: fgdClass.description }) : tr("editor:p5Dialogs.pointEntitiesKeepTheirPlace")}
+            {fgdClass?.kind !== "solid" && brushThings > 0 && ` ${tr("editor:p5Dialogs.brushesLeft")}`}
           </p>
         </div>
       ) : (
@@ -570,7 +570,7 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
           )}
           {prefabs?.length === 0 && <p className="small-note">{tr("editor:p5Dialogs.noPrefabsYetSaveSome")}</p>}
           {prefabs?.map((p) => (
-            <button key={p.id} type="button" className="ed-prefab-card" aria-pressed={pick === p.id} onClick={() => setPick(p.id)} title={`${p.brushes} brushes, ${p.entities} entities`}>
+            <button key={p.id} type="button" className="ed-prefab-card" aria-pressed={pick === p.id} onClick={() => setPick(p.id)} title={tr("editor:p5Dialogs.brushesEntities", { brushes: p.brushes, entities: p.entities })}>
               <img src={p.thumb} alt="" loading="lazy" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
               <span>{p.name}</span>
             </button>
@@ -593,7 +593,7 @@ function ReplaceWith({ onClose }: { onClose: () => void }) {
 export function ArchStart() {
   const v = useP5((s) => s.archStart);
   return (
-    <label title={tr("editor:p5Dialogs.whereTheArchStartsIn")}>
+    <label title={tr("editor:p5Dialogs.whereTheArchStarts")}>
       Start°
       <input type="number" min={-360} max={360} step={15} value={v} onChange={(e) => useP5.getState().set({ archStart: Math.max(-360, Math.min(360, Number(e.target.value) || 0)) })} />
     </label>
@@ -618,13 +618,13 @@ function MapInfo({ onClose }: { onClose: () => void }) {
   const world = doc.brushes.filter((b) => b.entity == null).length;
   const [lo, hi] = doc.bounds;
   const rows: [string, string | number][] = [
-    ["Brushes", `${doc.brushes.length} (${world} world, ${doc.brushes.length - world} in brush entities)`],
-    ["Faces", faces],
-    ["Entities", `${ents.length} (${ents.length - solid} point, ${solid} brush)`],
+    [tr("editor:p5Dialogs.info.brushes"), tr("editor:p5Dialogs.info.brushesValue", { count: doc.brushes.length, world, inEntities: doc.brushes.length - world })],
+    [tr("editor:p5Dialogs.info.faces"), faces],
+    [tr("editor:p5Dialogs.info.entities"), tr("editor:p5Dialogs.info.entitiesValue", { count: ents.length, point: ents.length - solid, brush: solid })],
     [tr("editor:p5Dialogs.kindsOfEntity"), classes.size],
-    ["Textures used", tex.size],
-    ["Texture files", doc.world.wads.join(", ") || "none"],
-    ["Groups", doc.groups.length],
+    [tr("editor:p5Dialogs.info.texturesUsed"), tex.size],
+    [tr("editor:p5Dialogs.info.textureFiles"), doc.world.wads.join(", ") || tr("editor:p5Dialogs.info.none")],
+    [tr("editor:p5Dialogs.info.groups"), doc.groups.length],
     ["Size", hi.map((x, i) => Math.round(x - lo[i])).join(" × ")],
   ];
   return (
@@ -657,17 +657,17 @@ function Coordinates({ onClose }: { onClose: () => void }) {
   return (
     <Sheet label={tr("editor:p5Dialogs.coordinatesAndAxes")} onClose={onClose} className="sheet ed-dialog">
       <h2>{tr("editor:p5Dialogs.coordinatesAndAxes")}</h2>
-      <p>The editor uses the game's own coordinates, the same as Hammer, J.A.C.K. and the .map file:</p>
+      <p>{tr("editor:p5Dialogs.editorUsesTheGames")}</p>
       <ul className="ed-axes">
         {AXES.map((a) => (
           <li key={a.id}>
-            <b style={{ color: a.colour }}>{a.id}</b> points {a.word}
-            {a.id === "Z" ? " (Z is height; a player stands 72 units tall)" : a.id === "X" ? " (to the right in the Top view)" : " (up the screen in the Top view)"}
+            <b style={{ color: a.colour }}>{a.id}</b> {tr("editor:p5Dialogs.points")}{" "}{a.word}
+            {a.id === "Z" ? tr("editor:p5Dialogs.zIsHeightAPlayer") : a.id === "X" ? tr("editor:p5Dialogs.theRight") : tr("editor:p5Dialogs.upTheScreen")}
           </li>
         ))}
       </ul>
       <p className="small-note">
-        The numbers never change with the key set (Hammer, TrenchBroom, Unreal): only the keys and mouse do. Unreal and Blender also put Z up, but Unreal's Y points the other way and its units differ, so a position copied from there will be mirrored. The status bar shows the cursor's position as X Y Z; the triad in each view's corner shows where the axes point from that view.
+        {tr("editor:p5Dialogs.numbersNeverChange")}
       </p>
       <p className="small-note muted">{tr("editor:p5Dialogs.anglesYawTurnsRoundZ")}</p>
       <div className="row">
