@@ -370,6 +370,21 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
   Remove Weapon «Убрать оружие», Play Sound 2D «Проиграть звук 2D», Kill Feed Line «Строка
   килл-фида», Player About To Be Hurt «Игрок вот-вот получит урон», Players In Radius
   «Игроки в радиусе», Find Entities «Найти энтити», Entities In Radius «Энтити в радиусе».
+- Part 2 (nodes 222-442): Bots X «Боты: x», Bot X / Creature X actions «Бот: x» / «Существо:
+  x» (Creature Go To «Существо: идти к»); casting As X «Как игрок / Как существо» («Приведение
+  типа:» in help); Blueprint flow: Sequence «Последовательность», Do Once «Один раз», Do N «N
+  раз», Gate «Шлюз», Flip Flop «Флип-флоп», For Loop «Цикл For», While Loop «Цикл While», For
+  Each «Для каждого», Switch on X «Switch по числу / тексту / enum», Is Valid? (flow) «Если
+  существует», Custom Event / Call Custom Event kept «Custom Event» / «Вызвать Custom Event»;
+  Print String «Вывести строку»; Fire Custom Event / On Custom Event (plugin forward) «Отправить
+  событие плагинам» / «Событие от плагина»; Timeline pins (Play, Stop, Reverse, Update,
+  Finished…) kept English like Unreal. Getter Barricade Health «Текущее здоровье баррикады»,
+  Zone Stage (getter) «Текущий этап зоны» (part 1 used the plain names). Downed (components'
+  revive) «на земле»: Is Downed «На земле?», Make Downed «Уложить на землю». Personality
+  influence «Влияние характера», tag «тег», prop «проп», Objective Marker «Метка цели» (map
+  marker stays «маркер»), array item «элемент», Holds «Хранит».
+- Part-3 title fixed in part 2's help: Play Sound at Location «Проиграть звук в точке» (the
+  older Play Sound At is «Проиграть звук у позиции»).
 - **Pins**: Then «Затем» · True / False «Да» / «Нет» (Yes/No type is «Да/Нет») · Each (loop
   body and Repeat tick) «Каждый раз» · Break «Прервать» · Index «Индекс» · Done «Готово» ·
   Found «Найден» · None (nothing found) «Никого» (players) / «Ничего» (entities) · Result
