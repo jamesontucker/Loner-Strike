@@ -10,11 +10,11 @@ import { useNav, type Section } from "../store";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { BackupSheet, RestoreSheet } from "./Backup";
+import { serverText, tr, Trans, useT } from "../i18n";
+import { LanguagePicker } from "../i18n/LanguagePicker";
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
-
-const NO_GAME_TO_BACK_UP = "No game to back up: set up Counter-Strike on this computer first (a dedicated server is backed up from its own page).";
 
 type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean };
 type Storage = { downloads: number; pictures: number; folder: string };
@@ -23,11 +23,13 @@ const mb = (n: number) => (n < 1048576 ? `${Math.max(0, Math.round(n / 1024))} K
 // The app's own settings (always this computer's, whichever server is open), cached so
 // Settings opens with the last values instead of loading them again each time.
 /** Help by symptom: what's wrong, where to fix it (page and its focus) and the docs' anchor. */
-const TROUBLE: [string, string, Section, string | undefined, string][] = [
-  ["No bots, or the app can't reach the game", "Repair", "mods", "repair", "no-bots-help"],
-  ["Friends can't join", "Play with friends", "friends", undefined, "friends-cant-join"],
-  ["A server won't start", "Servers", "servers", undefined, "server-wont-start"],
+const TROUBLE: [string, Section, string | undefined, string][] = [
+  ["noBots", "mods", "repair", "no-bots-help"],
+  ["friends", "friends", undefined, "friends-cant-join"],
+  ["server", "servers", undefined, "server-wont-start"],
 ];
+// (the text sizes in ui.tsx's SCALES, in order)
+const SCALE_KEYS = ["small", "normal", "large", "larger"];
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -47,6 +49,7 @@ export const noteUpdateChecked = () => {
 };
 
 export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { app: AppInfo | null; reloadApp: () => void; scan: Scan | null; openSetup: () => void; switchGame: (hl: string | null, game: string) => Promise<void> }) {
+  const { t } = useT("settings");
   const [nuke, setNuke] = useState(false);
   // backing up this game, and restoring a backup onto it (Backup.tsx)
   const [backup, setBackup] = useState<"backup" | "game" | "restore" | null>(null);
@@ -94,48 +97,48 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const litClass = (k: string) => (lit === k ? "settings-lit" : undefined);
 
   type R = { ok?: boolean; error?: string; cancelled?: boolean };
-  const post = <T extends R>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: "Couldn't reach the app." }) as T);
+  const post = <T extends R>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("settings:unreachable") }) as T);
   const setPref = (p: Partial<Prefs>) => run(`app:pref:${Object.keys(p).join(",")}`, async () => {
     const r = await post<Prefs & R>("/api/app/prefs", p);
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     queryClient.setQueryData(PREFS, r);
-  }, "Saving the setting…");
+  }, t("savingSetting"));
   const resetPhones = async () => {
-    if (!(await ask("Sign out every phone? Each one will need to scan the new code to connect again.", { ok: "Sign out phones", danger: true }))) return;
+    if (!(await ask(t("phone.signOutAsk"), { ok: t("phone.signOut"), danger: true }))) return;
     await run("app:phones:reset", async () => {
       const r = await post<PhoneInfo & R>("/api/app/phone/reset");
       if (r.error) return toast(r.error, true);
       setPhone(r);
-      toast("All phones signed out. Scan the new code to connect again.");
-    }, "Signing out all phones…");
+      toast(t("phone.signedOut"));
+    }, t("phone.signingOutAll"));
   };
   const clear = async (what: "downloads" | "pictures") => {
-    const msg = what === "downloads" ? "Delete the downloaded mods and maps? They're downloaded again if you reinstall something." : "Delete the saved map pictures? They're looked up again as you browse maps.";
-    if (!(await ask(msg, { ok: "Delete", danger: true }))) return;
+    const msg = what === "downloads" ? t("storage.deleteDownloads") : t("storage.deletePictures");
+    if (!(await ask(msg, { ok: t("storage.delete"), danger: true }))) return;
     await run(`app:clear:${what}`, async () => {
       const r = await post("/api/app/storage/clear", { what });
       if (r.error) return toast(r.error, true);
-      toast("Cleared");
+      toast(t("storage.cleared"));
       loadStorage();
-    }, what === "downloads" ? "Clearing downloads…" : "Clearing map pictures…");
+    }, what === "downloads" ? t("storage.clearingDownloads") : t("storage.clearingPictures"));
   };
   const copyDiagnostics = () => run("app:diagnostics", async () => {
     const r = await getJson<{ text: string }>("/api/app/diagnostics").catch(() => null);
-    if (!r) return toast("Couldn't collect the diagnostics. Try again.", true);
+    if (!r) return toast(t("help.collectFailed"), true);
     if (!ON_THIS_COMPUTER) return setDiag(r.text);
-    if (await copyText(r.text)) toast("Copied. Paste it into a GitHub issue.");
+    if (await copyText(r.text)) toast(t("help.copied"));
     else setDiag(r.text);
-  }, "Collecting diagnostics…");
+  }, t("help.collectingLong"));
   const addFolder = () => run("app:folder:add", async () => {
     const picked = await post<{ dir?: string | null } & R>("/api/servers/pick-folder", { purpose: "game" });
     if (picked.error) return toast(picked.error, true);
     if (!picked.dir) return;
     const r = await post<Prefs & R>("/api/app/game-folder", { dir: picked.dir });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     setPrefsData((p) => ({ ...p, game_folders: r.game_folders }));
     reloadScan();
-    toast("Added. Run full setup to set up the game in it.");
-  }, "Choosing a folder…");
+    toast(t("game.added"));
+  }, t("game.choosingFolder"));
   const serversDir = useServersDir();
   const pickServersDir = (reset = false) => run(reset ? "app:servers-dir:reset" : "app:servers-dir", async () => {
     let dir = "";
@@ -148,60 +151,60 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     const r = await post<ServersDir & R>("/api/app/servers-folder", { dir });
     if (r.error) return toast(r.error, true);
     queryClient.setQueryData(SERVERS_DIR, r);
-    toast(reset ? "New servers go in the usual place again" : "New servers go in that folder");
-  }, reset ? "Going back to the usual servers folder…" : "Choosing a folder…");
+    toast(reset ? t("serversDir.backToUsual") : t("serversDir.picked"));
+  }, reset ? t("serversDir.goingBack") : t("game.choosingFolder"));
   const dirBusy = busy("app:servers-dir") || busy("app:servers-dir:reset");
   const removeFolder = (dir: string) => run(`app:folder:remove:${dir}`, async () => {
     const r = await post<Prefs & R>("/api/app/game-folder/remove", { dir });
     if (r.error) return toast(r.error, true);
     setPrefsData((p) => ({ ...p, game_folders: r.game_folders }));
     reloadScan();
-    toast("Forgotten. Nothing was deleted.");
-  }, "Forgetting the folder…");
+    toast(t("game.forgotten"));
+  }, t("game.forgettingFolder"));
   const openFolder = () => run("app:open-folder", async () => {
     const r = await post("/api/app/open-folder");
-    if (r.error) toast(r.error, true);
-  }, "Opening the folder…");
+    if (r.error) toast(serverText(r), true);
+  }, t("storage.openingFolder"));
   const setPhoneOn = (enabled: boolean) => run("app:phone", async () => {
     const r = await postJson<PhoneInfo>("/api/app/phone", { enabled }).catch(() => null);
-    if (!r) return toast("Couldn't change phone access.", true);
+    if (!r) return toast(t("phone.changeFailed"), true);
     setPhone(r);
-    if (r.error) toast(r.error, true);
-  }, enabled ? "Turning on phone access…" : "Turning off phone access…");
+    if (r.error) toast(serverText(r as unknown as Record<string, unknown>), true);
+  }, enabled ? t("phone.turningOn") : t("phone.turningOff"));
 
   const check = () => run("app:update:check", async () => {
-    const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; error?: string } => ({ error: "Couldn't check for updates." }));
+    const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; error?: string } => ({ error: t("updates.checkFailed") }));
     if (r.error) return toast(r.error, true);
     noteUpdateChecked();
-    setChecked(r.available ? "" : "You're on the latest version.");
+    setChecked(r.available ? "" : "latest");
     reloadApp();
-  }, "Checking for updates…");
+  }, t("updates.checkingLong"));
 
   const install = () => run("app:update:install", async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: "The update didn't install." }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: t("updates.notInstalled") }));
     if (r.error) toast(r.error, true);
     else {
       setRestarting(true);
-      toast("Installed. Restarting…");
+      toast(t("updates.installed"));
     }
-  }, `Installing Loner-Strike ${app?.update?.version ?? "update"}…`);
+  }, app?.update?.version ? t("updates.installingNamed", { version: app.update.version }) : t("updates.installingUpdate"));
   const removeAll = async () => {
     const inst = scan?.installs.find((i) => app?.game && app.game.dir.startsWith(i.hl));
     if (!app?.game || !inst) return;
     const title = gameTitle(app.game.id);
     // each game is set up on its own, so removing is per game too
     const other = inst.games.find((g) => g.id !== app.game!.id && g.installed);
-    const otherNote = other ? ` ${gameTitle(other.id)} isn't touched: switch to it and remove it there too if you want.` : "";
-    if (!(await ask(`Remove Loner-Strike from ${title} and restore its original files? Close the game first.${otherNote} Your settings, admins and stats are kept, in case you set it up again.`, { ok: `Remove from ${title}`, danger: true }))) return;
+    const question = other ? t("setup.removeAskOther", { game: title, other: gameTitle(other.id) }) : t("setup.removeAsk", { game: title });
+    if (!(await ask(question, { ok: t("setup.removeFrom", { game: title }), danger: true }))) return;
     const game = app.game.id;
     await run("app:uninstall", async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: inst.hl, games: [game] }).catch(() => ({ error: "Couldn't reach the app." }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: inst.hl, games: [game] }).catch(() => ({ error: t("unreachable") }));
       if (r.error) return toast(r.error, true);
-      toast(`Removing Loner-Strike from ${title}. The app restarts when it's done.`);
+      toast(t("setup.removingFrom", { game: title }));
       // runs on even if you leave this page, so the spinner stays until it's done
       const j = await waitForSetupJob();
-      if (!j) return toast("Lost track of the removal. Check Mods to see if it finished, then restart Loner-Strike.", true);
-      if (j.state === "error") toast(j.error || "Couldn't remove everything. Nothing was restarted.", true);
+      if (!j) return toast(t("setup.lostTrack"), true);
+      if (j.state === "error") toast(j.error || t("setup.removeFailed"), true);
       else {
         // that was the last game with Loner-Strike: the intro shows again next time, like a first run
         if (!other) {
@@ -209,45 +212,45 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         }
         await postJson("/api/app/restart").catch(() => null); // the app going away can drop the reply
       }
-    }, `Removing Loner-Strike from ${title}…`);
+    }, t("setup.removingFromBusy", { game: title }));
   };
 
   const updates = (
     <section ref={updatesRef} className={litClass("updates")}>
-      <SectionHead docs="updates" title="Updates" />
+      <SectionHead docs="updates" title={t("updates.title")} />
       <div className="panel settings-list">
         <div className="row between setting-line">
           <div>
             <b>Loner-Strike {app?.version}</b>
             {app?.update ? (
               <>
-                <p>Version {app.update.version} is available.</p>
+                <p>{t("updates.available", { version: app.update.version })}</p>
                 {app.update.notes && (
                   <details className="update-notes">
-                    <summary>What's new</summary>
+                    <summary>{t("updates.whatsNew")}</summary>
                     <ReleaseNotes text={app.update.notes} />
                   </details>
                 )}
               </>
             ) : (
               // only after a check here or from the menu that worked (the one at start says nothing when it fails)
-              <p className="muted">{checked || (checkedOnce ? "You're up to date as of the last check." : "Not checked yet.")}</p>
+              <p className="muted">{checked ? t("updates.latest") : checkedOnce ? t("updates.upToDateSince") : t("updates.notChecked")}</p>
             )}
           </div>
           {app?.update && !ON_THIS_COMPUTER ? (
-            <p className="muted">Install it on the computer running Loner-Strike.</p>
+            <p className="muted">{t("updates.installOnComputer")}</p>
           ) : app?.update ? (
-            <BusyButton className="btn primary" busy={busy("app:update:install") || restarting} label={`Install ${app.update.version}`} busyLabel={restarting ? "Restarting…" : "Installing…"} onClick={install} />
+            <BusyButton className="btn primary" busy={busy("app:update:install") || restarting} label={t("updates.install", { version: app.update.version })} busyLabel={restarting ? t("updates.restarting") : t("updates.installing")} onClick={install} />
           ) : (
-            <BusyButton busy={busy("app:update:check")} label="Check now" busyLabel="Checking…" onClick={check} />
+            <BusyButton busy={busy("app:update:check")} label={t("updates.checkNow")} busyLabel={t("updates.checking")} onClick={check} />
           )}
         </div>
         <div className="row between setting-line toggle">
           <div>
-            <b>Check when Loner-Strike starts</b>
-            <p className="muted">It asks before installing anything.</p>
+            <b>{t("updates.auto")}</b>
+            <p className="muted">{t("updates.autoNote")}</p>
           </div>
-          <Switch on={!!prefs?.auto_update} label="Check for updates when Loner-Strike starts" disabled={!prefs || busy("app:pref:auto_update")} onChange={(v) => setPref({ auto_update: v })} />
+          <Switch on={!!prefs?.auto_update} label={t("updates.autoLabel")} disabled={!prefs || busy("app:pref:auto_update")} onChange={(v) => setPref({ auto_update: v })} />
         </div>
       </div>
     </section>
@@ -258,43 +261,43 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       {updates}
 
       <section>
-        <SectionHead docs="phone" title="Use on your phone" note="Control the game from your phone on the same Wi-Fi." />
+        <SectionHead docs="phone" title={t("phone.title")} note={t("phone.note")} />
         {ON_THIS_COMPUTER ? (
           <div className="panel phone">
             <div className="row between setting-line toggle">
               <div>
-                <b>Phone access</b>
-                <p className="muted">Only phones that scan the code can connect. Turn it off when you don't need it.</p>
+                <b>{t("phone.access")}</b>
+                <p className="muted">{t("phone.accessNote")}</p>
               </div>
-              <Switch on={!!phone?.enabled} label="Phone access" disabled={!phone || busy("app:phone")} onChange={setPhoneOn} />
+              <Switch on={!!phone?.enabled} label={t("phone.access")} disabled={!phone || busy("app:phone")} onChange={setPhoneOn} />
             </div>
             {phone?.enabled && phone.qr && (
               <div className="qr-row">
-                <img className="qr" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(phone.qr)}`} alt="QR code to open Loner-Strike on your phone" />
+                <img className="qr" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(phone.qr)}`} alt={t("phone.qrAlt")} />
                 <div>
-                  <p>Scan with your phone's camera.</p>
-                  <p className="muted">Or open this address on your phone and add it to your home screen:</p>
+                  <p>{t("phone.scan")}</p>
+                  <p className="muted">{t("phone.orOpen")}</p>
                   <p className="address small">{phone.address}</p>
-                  <p className="muted">The first visit needs the code (it's in the QR). After that the phone stays signed in.</p>
-                  {/Win/.test(navigator.platform) && <p className="muted">If the phone can't open it, Windows may think this Wi-Fi is public: in Settings, Network & internet, open your Wi-Fi and pick Private network.</p>}
-                  {/Mac/.test(navigator.platform) && <p className="muted">If your Mac asked whether Loner-Strike may accept incoming connections, choose Allow. To change it later: System Settings, Network, Firewall.</p>}
+                  <p className="muted">{t("phone.firstVisit")}</p>
+                  {/Win/.test(navigator.platform) && <p className="muted">{t("phone.windowsPrivate")}</p>}
+                  {/Mac/.test(navigator.platform) && <p className="muted">{t("phone.macFirewall")}</p>}
                 </div>
               </div>
             )}
-            {phone?.error && <p className="err-text">{phone.error}</p>}
-            {phoneQ.isError && !phone && <LoadError text="Couldn't load phone access." onRetry={() => phoneQ.refetch()} />}
+            {phone?.error && <p className="err-text">{serverText(phone as unknown as Record<string, unknown>)}</p>}
+            {phoneQ.isError && !phone && <LoadError text={t("phone.loadFailed")} onRetry={() => phoneQ.refetch()} />}
             <div className="row between setting-line">
               <div>
-                <b>Sign out all phones</b>
-                <p className="muted">For a lost phone, or a code you shared by mistake. Every phone has to scan the new code.</p>
+                <b>{t("phone.signOutAll")}</b>
+                <p className="muted">{t("phone.signOutAllNote")}</p>
               </div>
-              <BusyButton className="btn danger" busy={busy("app:phones:reset")} label="Sign out phones" busyLabel="Signing out…" onClick={resetPhones} />
+              <BusyButton className="btn danger" busy={busy("app:phones:reset")} label={t("phone.signOut")} busyLabel={t("phone.signingOut")} onClick={resetPhones} />
             </div>
           </div>
         ) : (
           <div className="panel phone">
-            <p><b>This phone is connected</b></p>
-            <p className="muted">Phone access and the code for other phones are only on the computer running Loner-Strike.</p>
+            <p><b>{t("phone.connected")}</b></p>
+            <p className="muted">{t("phone.connectedNote")}</p>
           </div>
         )}
       </section>
@@ -302,38 +305,45 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       {ON_THIS_COMPUTER && <Suspense fallback={null}><AgentSettings /></Suspense>}
 
       <section>
-        <SectionHead title="App" />
+        <SectionHead title={t("app.title")} />
         <div className="panel settings-list">
-          {prefsQ.isError && !prefs && <LoadError text="Couldn't load these settings." onRetry={() => prefsQ.refetch()} />}
+          {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
           <div className="row between setting-line">
             <div>
-              <b>Text size</b>
-              <p className="muted">For this {ON_THIS_COMPUTER ? "computer" : "phone"} only.</p>
+              <b>{t("app.textSize")}</b>
+              <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
             </div>
-            <div className="seg" role="group" aria-label="Text size">
-              {SCALES.map(([label, v]) => (
-                <button key={label} aria-pressed={scale === v} onClick={() => { applyScale(v); setScale(v); }}>{label}</button>
+            <div className="seg" role="group" aria-label={t("app.textSize")}>
+              {SCALES.map(([label, v], i) => (
+                <button key={label} aria-pressed={scale === v} onClick={() => { applyScale(v); setScale(v); }}>{SCALE_KEYS[i] ? t(`common:scale.${SCALE_KEYS[i]}`) : label}</button>
               ))}
             </div>
+          </div>
+          <div className="row between setting-line">
+            <div>
+              <b>{t("app.language")}</b>
+              <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
+            </div>
+            <LanguagePicker />
           </div>
         </div>
       </section>
 
       <section>
-        <SectionHead docs="notifications" title="Notifications" note="Shown on the computer running Loner-Strike while the app is in the background. Each dedicated server has its own: on its Overview tab (joins) and its Shared control tab (helpers). Player reports (say /report) always notify." />
+        <SectionHead docs="notifications" title={t("notifications.title")} note={t("notifications.note")} />
         <div className="panel settings-list">
           <div className="row between setting-line toggle">
             <div>
-              <b>Tell me when someone joins your game</b>
-              <p className="muted">When a person (not a bot) joins the game you host from Play. Dedicated servers without their own setting follow this one too.</p>
+              <b>{t("notifications.joins")}</b>
+              <p className="muted">{t("notifications.joinsNote")}</p>
             </div>
-            <Switch on={!!prefs?.notify_joins} label="Tell me when someone joins" disabled={!prefs || busy("app:pref:notify_joins")} onChange={(v) => setPref({ notify_joins: v })} />
+            <Switch on={!!prefs?.notify_joins} label={t("notifications.joinsLabel")} disabled={!prefs || busy("app:pref:notify_joins")} onChange={(v) => setPref({ notify_joins: v })} />
           </div>
         </div>
       </section>
 
       <section ref={gameRef} className={litClass("game")}>
-        <SectionHead title="Game" />
+        <SectionHead title={t("game.title")} />
         <div className="panel">
           {app?.game ? (
             <>
@@ -341,7 +351,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
               <p className="muted mono">{app.game.dir}</p>
             </>
           ) : (
-            <p>Couldn't find Condition Zero or Counter-Strike 1.6 on this computer.</p>
+            <p>{t("game.notFound")}</p>
           )}
           {scan && ON_THIS_COMPUTER && (
             <div className="row" style={{ marginTop: 12 }}>
@@ -353,30 +363,29 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
                       key={i.hl + g.id}
                       busy={busy(`app:game:${i.hl}:${g.id}`)}
                       disabled={switching}
-                      label={<>Switch to {gameTitle(g.id)}{g.installed ? "" : " (not set up)"}</>}
-                      busyLabel="Switching…"
+                      label={g.installed ? t("game.switchTo", { game: gameTitle(g.id) }) : t("game.switchToNotSetUp", { game: gameTitle(g.id) })}
+                      busyLabel={t("game.switching")}
                       onClick={() => switchGame(i.hl, g.id)}
                     />
                   )),
               )}
             </div>
           )}
-          {!ON_THIS_COMPUTER && <p className="muted small-note">Switching games is only on the computer running Loner-Strike.</p>}
+          {!ON_THIS_COMPUTER && <p className="muted small-note">{t("game.switchOnComputer")}</p>}
           {!!prefs?.game_folders.length && (
             <ul className="folders">
               {prefs.game_folders.map((d) => (
                 <li key={d}>
                   <span className="mono small">{d}</span>
-                  {ON_THIS_COMPUTER && <BusyButton className="btn small" busy={busy(`app:folder:remove:${d}`)} label="Forget" busyLabel="Forgetting…" onClick={() => removeFolder(d)} />}
+                  {ON_THIS_COMPUTER && <BusyButton className="btn small" busy={busy(`app:folder:remove:${d}`)} label={t("game.forget")} busyLabel={t("game.forgetting")} onClick={() => removeFolder(d)} />}
                 </li>
               ))}
             </ul>
           )}
           {ON_THIS_COMPUTER && (
             <p className="muted small-note">
-              Game not found?{" "}
-              <BusyButton className="link inline" busy={busy("app:folder:add")} label="Choose its Half-Life folder" busyLabel="Choosing…" onClick={addFolder} /> (the one with cstrike or czero inside).
-              <Info text="For a game Loner-Strike didn't find by itself, like one on another drive. Folders you add are listed above; Forget only takes one off the list and deletes nothing." />
+              <Trans t={t} k="game.notFoundAsk" components={{ pick: <BusyButton className="link inline" busy={busy("app:folder:add")} label={t("game.pickFolder")} busyLabel={t("game.choosing")} onClick={addFolder} /> }} />
+              <Info text={t("game.pickInfo")} />
             </p>
           )}
         </div>
@@ -384,32 +393,32 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
       {ON_THIS_COMPUTER && serversDir.data && (
         <section>
-          <SectionHead title="Servers folder" note="Where new dedicated servers go. Servers you already made stay where they are." />
+          <SectionHead title={t("serversDir.title")} note={t("serversDir.note")} />
           <div className="panel stack-tight">
-            <p className="mono small">{serversDir.data.dir || serversDir.data.default || "Not known until a game is set up"}</p>
+            <p className="mono small">{serversDir.data.dir || serversDir.data.default || t("serversDir.unknown")}</p>
             <div className="row">
-              <BusyButton className="btn" busy={busy("app:servers-dir")} disabled={dirBusy} label="Change" busyLabel="Choosing…" onClick={() => pickServersDir()} />
-              {serversDir.data.dir && <BusyButton className="btn" busy={busy("app:servers-dir:reset")} disabled={dirBusy} label="Use the usual place" busyLabel="Saving…" onClick={() => pickServersDir(true)} />}
-              <Info text={serversDir.data.mac ? "On a Mac it has to be inside the same CrossOver bottle as the game, since the servers run through it." : "Any folder on this computer with room for the server files (about 1 GB each)."} />
+              <BusyButton className="btn" busy={busy("app:servers-dir")} disabled={dirBusy} label={t("serversDir.change")} busyLabel={t("game.choosing")} onClick={() => pickServersDir()} />
+              {serversDir.data.dir && <BusyButton className="btn" busy={busy("app:servers-dir:reset")} disabled={dirBusy} label={t("serversDir.usual")} busyLabel={t("serversDir.saving")} onClick={() => pickServersDir(true)} />}
+              <Info text={serversDir.data.mac ? t("serversDir.infoMac") : t("serversDir.info")} />
             </div>
           </div>
         </section>
       )}
 
       <section ref={setupRef} className={litClass("setup")}>
-        <SectionHead title="Setup" note="Add or remove game modes and add-ons, or set up another game." />
+        <SectionHead title={t("setup.title")} note={t("setup.note")} />
         <div className="panel row between">
-          <p className="muted">Everything Loner-Strike changed is backed up, so removing it puts your game back the way it was.</p>
+          <p className="muted">{t("setup.backedUp")}</p>
           {ON_THIS_COMPUTER ? (
             <div className="row">
-              <button className="btn primary" onClick={openSetup}>Run full setup</button>
-              <Info text="Set up another game, or add or remove many modes at once. Nothing already set up is lost." />
+              <button className="btn primary" onClick={openSetup}>{t("setup.runFull")}</button>
+              <Info text={t("setup.runFullInfo")} />
               {/* for working on the intro (music, sounds): only in a development build */}
-              {import.meta.env.DEV && <button className="btn" onClick={() => useNav.getState().setSetupOpen(true, true)}>Watch the intro</button>}
+              {import.meta.env.DEV && <button className="btn" onClick={() => useNav.getState().setSetupOpen(true, true)}>{t("setup.watchIntro")}</button>}
               {app?.game && scan && (
-                <BusyButton className="btn danger" busy={busy("app:uninstall")} label={`Remove from ${gameTitle(app.game.id)}`} busyLabel="Removing…" onClick={removeAll} />
+                <BusyButton className="btn danger" busy={busy("app:uninstall")} label={t("setup.removeFrom", { game: gameTitle(app.game.id) })} busyLabel={t("setup.removing")} onClick={removeAll} />
               )}
-              {scan && <button className="btn danger" onClick={() => setNuke(true)}>Remove everything</button>}
+              {scan && <button className="btn danger" onClick={() => setNuke(true)}>{t("setup.removeEverything")}</button>}
             </div>
           ) : (
             <p className="muted">{ON_COMPUTER_ONLY}</p>
@@ -418,25 +427,25 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       </section>
 
       <section>
-        <SectionHead title="Backup & restore" note="Everything in one file: your game's mode settings, presets, admins, bans, map rotation, your own plugins and maps, and which mods it has; every server; and the app's preferences. For after a reinstall, or moving to another computer. A single server is backed up from its own page." />
+        <SectionHead title={t("backup.title")} note={t("backup.note")} />
         {ON_THIS_COMPUTER ? (
           <div className="panel settings-list">
             <div className="row between setting-line">
               <div>
-                <b>Back up to a file</b>
-                <p className="muted">{ownGame ? "Passwords are only included if you lock the backup with a password of your own." : NO_GAME_TO_BACK_UP}</p>
+                <b>{t("backup.toFile")}</b>
+                <p className="muted">{ownGame ? t("backup.passwords") : t("noGameToBackUp")}</p>
               </div>
               <div className="row nowrap">
-                <button className="btn primary" onClick={() => setBackup("backup")}>Back up everything</button>
-                <button className="btn" disabled={!ownGame} onClick={() => setBackup("game")}>Just your game</button>
+                <button className="btn primary" onClick={() => setBackup("backup")}>{t("backup.everything")}</button>
+                <button className="btn" disabled={!ownGame} onClick={() => setBackup("game")}>{t("backup.justGame")}</button>
               </div>
             </div>
             <div className="row between setting-line">
               <div>
-                <b>Restore a backup</b>
-                <p className="muted">Puts back everything in a backup file, or just the parts you pick.</p>
+                <b>{t("backup.restore")}</b>
+                <p className="muted">{t("backup.restoreNote")}</p>
               </div>
-              <button className="btn" onClick={() => setBackup("restore")}>Restore a backup</button>
+              <button className="btn" onClick={() => setBackup("restore")}>{t("backup.restore")}</button>
             </div>
             <DailyBackups on={prefs?.auto_backups !== false} busy={busy("app:pref:auto_backups")} disabled={!prefs} onChange={(v) => setPref({ auto_backups: v })} />
           </div>
@@ -451,57 +460,57 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       {ON_THIS_COMPUTER && <Suspense fallback={null}><BackupsDefaults /></Suspense>}
 
       <section>
-        <SectionHead title="Storage" />
+        <SectionHead title={t("storage.title")} />
         <div className="panel settings-list">
-          {storageQ.isError && !storage && <LoadError text="Couldn't work out how much space Loner-Strike uses." onRetry={() => storageQ.refetch()} />}
+          {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
           <div className="row between setting-line">
             <div>
-              <b>Downloads</b> <Size n={storage?.downloads} />
-              <p className="muted">Mods and maps kept so reinstalling doesn't download them again.</p>
+              <b>{t("storage.downloads")}</b> <Size n={storage?.downloads} />
+              <p className="muted">{t("storage.downloadsNote")}</p>
             </div>
-            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label="Clear" busyLabel="Clearing…" onClick={() => clear("downloads")} />}
+            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("downloads")} />}
           </div>
           <div className="row between setting-line">
             <div>
-              <b>Map pictures</b> <Size n={storage?.pictures} />
-              <p className="muted">Screenshots for the map browser. They're fetched again as needed.</p>
+              <b>{t("storage.pictures")}</b> <Size n={storage?.pictures} />
+              <p className="muted">{t("storage.picturesNote")}</p>
             </div>
-            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:pictures")} disabled={!storage?.pictures} label="Clear" busyLabel="Clearing…" onClick={() => clear("pictures")} />}
+            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:pictures")} disabled={!storage?.pictures} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("pictures")} />}
           </div>
           {ON_THIS_COMPUTER && (
             <div className="row between setting-line">
               <div>
-                <b>Loner-Strike's folder</b>
+                <b>{t("storage.folder")}</b>
                 {storage ? <p className="muted mono small">{storage.folder}</p> : <span className="size-skeleton wide" aria-hidden="true" />}
               </div>
-              <BusyButton busy={busy("app:open-folder")} label={navigator.platform.startsWith("Mac") ? "Show in Finder" : navigator.platform.startsWith("Win") ? "Show in Explorer" : "Show folder"} busyLabel="Opening…" onClick={openFolder} />
+              <BusyButton busy={busy("app:open-folder")} label={navigator.platform.startsWith("Mac") ? t("storage.showFinder") : navigator.platform.startsWith("Win") ? t("storage.showExplorer") : t("storage.showFolder")} busyLabel={t("storage.opening")} onClick={openFolder} />
             </div>
           )}
         </div>
       </section>
 
       <section>
-        <SectionHead title="Help" />
+        <SectionHead title={t("help.title")} />
         {/* one list, like Storage's: diagnostics, then troubleshooting by symptom (where to fix it,
             and the docs on it) */}
         <div className="panel settings-list">
           <div className="row between setting-line">
             <div>
-              <b>Copy diagnostics</b>
-              <p className="muted">Version, game folders, what's installed and recent errors, for a bug report. No passwords.</p>
+              <b>{t("help.diagnostics")}</b>
+              <p className="muted">{t("help.diagnosticsNote")}</p>
             </div>
             <div className="row">
-              <BusyButton busy={busy("app:diagnostics")} label="Copy" busyLabel="Collecting…" onClick={copyDiagnostics} />
-              <a className="btn" href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">Docs</a>
-              <a className="btn" href="https://github.com/jamesontucker/Loner-Strike/issues" target="_blank" rel="noreferrer">Report a problem</a>
+              <BusyButton busy={busy("app:diagnostics")} label={t("help.copy")} busyLabel={t("help.collecting")} onClick={copyDiagnostics} />
+              <a className="btn" href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("help.docs")}</a>
+              <a className="btn" href="https://github.com/jamesontucker/Loner-Strike/issues" target="_blank" rel="noreferrer">{t("help.report")}</a>
             </div>
           </div>
-          {TROUBLE.map(([what, label, section, focus, doc]) => (
+          {TROUBLE.map(([what, section, focus, doc]) => (
             <div key={doc} className="row between setting-line">
-              <b>{what}</b>
+              <b>{t(`trouble.${what}`)}</b>
               <div className="row">
-                <button className="btn" onClick={() => useNav.getState().go(section, focus)}>{label}</button>
-                <a className="btn" href={`https://lonerstrike.com/docs#${doc}`} target="_blank" rel="noreferrer">Docs</a>
+                <button className="btn" onClick={() => useNav.getState().go(section, focus)}>{t(`trouble.${what}Fix`)}</button>
+                <a className="btn" href={`https://lonerstrike.com/docs#${doc}`} target="_blank" rel="noreferrer">{t("help.docs")}</a>
               </div>
             </div>
           ))}
@@ -512,32 +521,37 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
       {nuke && scan && <RemoveEverything scan={scan} onClose={() => setNuke(false)} />}
 
       {diag !== null && (
-        <Sheet label="Diagnostics" onClose={() => setDiag(null)}>
+        <Sheet label={t("help.diagTitle")} onClose={() => setDiag(null)}>
           <div className="sheet-body">
-            <h2>Diagnostics</h2>
-            <p className="muted">Copy this into a GitHub issue. No passwords are in it.</p>
-            <textarea className="invite code" readOnly value={diag} aria-label="Diagnostics" />
+            <h2>{t("help.diagTitle")}</h2>
+            <p className="muted">{t("help.diagNote")}</p>
+            <textarea className="invite code" readOnly value={diag} aria-label={t("help.diagTitle")} />
             <div className="row">
               <button className="btn primary" onClick={async () => {
                 const ok = await copyText(diag);
-                toast(ok ? "Copied. Paste it into a GitHub issue." : "Couldn't copy. Select the text and copy it by hand.", !ok);
-              }}>Copy</button>
-              <button className="btn" onClick={() => setDiag(null)}>Close</button>
+                toast(ok ? t("help.copied") : t("help.copyFailed"), !ok);
+              }}>{t("help.copy")}</button>
+              <button className="btn" onClick={() => setDiag(null)}>{t("help.close")}</button>
             </div>
           </div>
         </Sheet>
       )}
 
       <section>
-        <SectionHead title="About" />
+        <SectionHead title={t("about.title")} />
         <p className="muted">
-          Play Counter-Strike like it's 2004, alone or with the friends you don't have. Not affiliated with Valve.{" "}
-          <a href="https://lonerstrike.com" target="_blank" rel="noreferrer">lonerstrike.com</a>,{" "}
-          <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer">our Discord</a>, and{" "}
-          <a href="https://github.com/jamesontucker/Loner-Strike" target="_blank" rel="noreferrer">source and credits on GitHub</a>. Made by{" "}
-          <a href="https://nanoshrine.com" target="_blank" rel="noreferrer">nanoshrine</a>.{" "}
-          <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer">Terms</a> ·{" "}
-          <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer">Privacy</a>
+          <Trans
+            t={t}
+            k="about.text"
+            components={{
+              site: <a href="https://lonerstrike.com" target="_blank" rel="noreferrer" />,
+              discord: <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer" />,
+              github: <a href="https://github.com/jamesontucker/Loner-Strike" target="_blank" rel="noreferrer" />,
+              maker: <a href="https://nanoshrine.com" target="_blank" rel="noreferrer" />,
+              terms: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" />,
+              privacy: <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer" />,
+            }}
+          />
         </p>
       </section>
     </div>
@@ -546,12 +560,13 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
 /** A size, or a grey bar while it loads. */
 function Size({ n }: { n?: number }) {
-  return n === undefined ? <span className="size-skeleton" aria-label="Loading" /> : <span className="muted">{mb(n)}</span>;
+  return n === undefined ? <span className="size-skeleton" aria-label={tr("common:loading")} /> : <span className="muted">{mb(n)}</span>;
 }
 
 /** Remove everything: Loner-Strike out of every game, the servers on this computer deleted,
  *  and the app's own data gone, then the app quits. Servers on other machines keep running. */
 function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }) {
+  const { t } = useT("settings");
   const toast = useToast();
   const { run, busy } = useActions();
   const serversQ = useServers();
@@ -570,19 +585,19 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
   const go = () => run("app:remove-everything", async () => {
     // each game the normal way first: original files back, Loner-Strike's out
     for (const g of games) {
-      setStep(`Removing from ${gameTitle(g.id)}…`);
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: g.hl, games: [g.id] }).catch(() => ({ error: "Couldn't reach the app." }));
+      setStep(t("nuke.removingFrom", { game: gameTitle(g.id) }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: g.hl, games: [g.id] }).catch(() => ({ error: t("unreachable") }));
       if (r.error) {
         setStep("");
         return toast(r.error, true);
       }
       const j = await waitForSetupJob();
       if (!j || j.state === "error") setStep("");
-      if (!j || j.state === "error") return toast(j?.error || `Couldn't remove Loner-Strike from ${gameTitle(g.id)}. Nothing else was deleted.`, true);
+      if (!j || j.state === "error") return toast(j?.error || t("nuke.removeFailed", { game: gameTitle(g.id) }), true);
     }
-    setStep("Deleting the servers and the app's data…");
+    setStep(t("nuke.deleting"));
     type Done = { ok?: boolean; error?: string; failed?: string[] };
-    const r: Done = await postJson<Done>("/api/app/remove-everything").catch((): Done => ({ error: "Couldn't reach the app." }));
+    const r: Done = await postJson<Done>("/api/app/remove-everything").catch((): Done => ({ error: t("unreachable") }));
     if (r.error) {
       setStep("");
       return toast(r.error, true);
@@ -592,48 +607,48 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
     if (failed.length) {
       setStep("");
       setLeft(failed);
-    } else setStep("Everything is removed. Loner-Strike is quitting.");
-  }, "Removing everything…");
+    } else setStep(t("nuke.done"));
+  }, t("nuke.removing"));
   const quit = () => run("app:quit", async () => {
     await postJson("/api/app/remove-everything/quit").catch(() => null); // the app going away can drop the reply
-  }, "Quitting…");
+  }, t("nuke.quitting"));
   const mac = navigator.platform.startsWith("Mac");
 
   return (
-    <Sheet label="Remove everything" onClose={() => !working && !left && onClose()}>
+    <Sheet label={t("nuke.title")} onClose={() => !working && !left && onClose()}>
       <div className="sheet-body">
-        <h2>Remove everything</h2>
+        <h2>{t("nuke.title")}</h2>
         {left ? (
           <>
-            <p>Everything else is removed, but these couldn't be deleted. Delete them by hand:</p>
+            <p>{t("nuke.left")}</p>
             <ul className="plain-list mono small">
               {left.map((f) => <li key={f}>{f}</li>)}
             </ul>
-            <p className="muted">{mac ? "Then drag Loner-Strike to the Trash." : navigator.platform.startsWith("Win") ? "Then uninstall Loner-Strike in Windows Settings, Apps." : "Then delete the Loner-Strike app file (or uninstall its package)."}</p>
+            <p className="muted">{mac ? t("nuke.thenTrash") : navigator.platform.startsWith("Win") ? t("nuke.thenWindows") : t("nuke.thenLinux")}</p>
             <div className="row">
-              <BusyButton className="btn primary" busy={busy("app:quit")} label="Quit Loner-Strike" busyLabel="Quitting…" onClick={quit} />
+              <BusyButton className="btn primary" busy={busy("app:quit")} label={t("nuke.quit")} busyLabel={t("nuke.quitting")} onClick={quit} />
             </div>
           </>
         ) : (
           <>
-            <p>This takes Loner-Strike off this computer completely:</p>
+            <p>{t("nuke.intro")}</p>
             <ul className="plain-list">
-              {games.length > 0 && <li>It's removed from {list(games.map((g) => gameTitle(g.id)))}, and their original files are put back. Your own maps and files from before Loner-Strike stay.</li>}
-              {here.length > 0 && <li>The servers on this computer are stopped and deleted, with their folders: {list(here.map((s) => s.name))}.</li>}
-              <li>Its settings, servers list, map records, caches and downloads are deleted, and so are the stats, admins and XP a normal remove keeps. Then the app quits.</li>
+              {games.length > 0 && <li>{t("nuke.games", { games: list(games.map((g) => gameTitle(g.id))) })}</li>}
+              {here.length > 0 && <li>{t("nuke.servers", { servers: list(here.map((s) => s.name)) })}</li>}
+              <li>{t("nuke.data")}</li>
             </ul>
-            <p className="muted">The app itself stays. Afterwards, {mac ? "drag Loner-Strike to the Trash" : "uninstall it in Windows Settings, Apps"}.</p>
+            <p className="muted">{mac ? t("nuke.afterMac") : t("nuke.afterWindows")}</p>
             {away.length > 0 && (
-              <p className="muted">Servers on other machines aren't touched and keep running: {list(away.map((s) => s.name))}. To take one down too, delete it in Servers first.</p>
+              <p className="muted">{t("nuke.away", { servers: list(away.map((s) => s.name)) })}</p>
             )}
             <label className="check-row">
               <input type="checkbox" checked={sure} disabled={working} onChange={(e) => setSure(e.target.checked)} />
-              <span>I understand this can't be undone</span>
+              <span>{t("nuke.sure")}</span>
             </label>
             {step && <p className="muted" role="status">{step}</p>}
             <div className="row">
-              <BusyButton className="btn danger" busy={working} disabled={!sure} label="Remove everything" busyLabel="Removing…" onClick={go} />
-              <button className="btn" disabled={working} onClick={onClose}>Cancel</button>
+              <BusyButton className="btn danger" busy={working} disabled={!sure} label={t("nuke.title")} busyLabel={t("setup.removing")} onClick={go} />
+              <button className="btn" disabled={working} onClick={onClose}>{t("nuke.cancel")}</button>
             </div>
           </>
         )}
@@ -653,32 +668,33 @@ type AutoBackups = { on: boolean; dir: string; servers: { id: string; name: stri
 
 /** Daily backups of servers on Linux machines: on or off, where they go, and each one's newest. */
 function DailyBackups({ on, busy, disabled, onChange }: { on: boolean; busy: boolean; disabled: boolean; onChange: (v: boolean) => void }) {
+  const { t } = useT("settings");
   const [info, setInfo] = useState<AutoBackups | null>(null);
   useEffect(() => {
     getJson<AutoBackups>("/api/backup/auto").then(setInfo).catch(() => setInfo(null));
   }, [on]);
   const ago = (secs: number) => {
     const h = Math.max(0, Math.round((Date.now() / 1000 - secs) / 3600));
-    return h < 1 ? "less than an hour ago" : h < 48 ? `${h} hour${h === 1 ? "" : "s"} ago` : `${Math.round(h / 24)} days ago`;
+    return h < 1 ? t("backup.lessThanHour") : h < 48 ? t("backup.hoursAgo", { count: h }) : t("backup.daysAgo", { count: Math.round(h / 24) });
   };
   return (
     <div className="setting-line daily-backups">
       <div className="row between toggle">
         <div>
-          <b>Back up servers on Linux machines every day</b>
-          <p className="muted">Their bans, admins and settings live on the machine. A copy of each is kept here, the last 7 days, while Loner-Strike is open. Passwords and Discord links aren't included.</p>
+          <b>{t("backup.daily")}</b>
+          <p className="muted">{t("backup.dailyNote")}</p>
         </div>
-        <Switch on={on} label="Back up servers on Linux machines every day" disabled={disabled || busy} onChange={onChange} />
+        <Switch on={on} label={t("backup.daily")} disabled={disabled || busy} onChange={onChange} />
       </div>
       {info && info.servers.length > 0 && (
         <ul className="plain-list muted small-note">
           {info.servers.map((s) => (
-            <li key={s.id}>{s.name}: {s.newest ? `last backed up ${ago(s.newest.at)} (${s.count} kept)` : on ? "first backup within the hour" : "no daily backups"}</li>
+            <li key={s.id}>{s.name}: {s.newest ? t("backup.lastBackedUp", { ago: ago(s.newest.at), count: s.count }) : on ? t("backup.firstWithinHour") : t("backup.noDaily")}</li>
           ))}
         </ul>
       )}
-      {info && info.servers.length === 0 && <p className="muted small-note">No servers on Linux machines yet.</p>}
-      {info && <p className="muted small-note">They're in <code className="mono">{info.dir}</code>, and restore like any backup (Restore a backup, then pick the file).</p>}
+      {info && info.servers.length === 0 && <p className="muted small-note">{t("backup.noServers")}</p>}
+      {info && <p className="muted small-note"><Trans t={t} k="backup.where" vars={{ dir: info.dir }} components={{ code: <code className="mono" /> }} /></p>}
     </div>
   );
 }

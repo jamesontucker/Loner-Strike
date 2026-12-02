@@ -27,6 +27,7 @@ mod game;
 mod gamebin; // the game's binaries by system: .dll (Windows game, CrossOver too) or .so (native Linux game)
 mod gamebanana;
 mod hltv;
+mod i18n; // messages the panel can translate (docs/TRANSLATING.md)
 mod lists;
 mod maps;
 mod mcp;

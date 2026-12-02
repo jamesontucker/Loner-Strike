@@ -3,6 +3,7 @@
 //! settings files a backup takes (backup.rs).
 
 use crate::app_api::{edit_settings, load_settings};
+use crate::i18n::Msg;
 use crate::panel_api::from_panel;
 use crate::server::Shared;
 use axum::extract::State;
@@ -20,6 +21,10 @@ fn ok(v: Value) -> Reply {
 }
 fn err(msg: impl Into<String>) -> Reply {
     (StatusCode::OK, Json(json!({"error": msg.into()})))
+}
+/// A message the panel can translate (i18n.rs).
+fn fail(m: Msg) -> Reply {
+    (StatusCode::OK, Json(m.error_json()))
 }
 fn forbidden() -> Reply {
     (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})))
@@ -123,7 +128,7 @@ async fn api_storage_clear(headers: HeaderMap, Json(req): Json<ClearReq>) -> Rep
         return forbidden();
     }
     if crate::setup::current().state == "running" {
-        return err("Wait for setup to finish first.");
+        return fail(Msg::new("prefs.setupRunning", "Wait for setup to finish first."));
     }
     let what = req.what.clone();
     tokio::task::spawn_blocking(move || match what.as_str() {
@@ -163,7 +168,7 @@ async fn api_open_url(headers: HeaderMap, Json(req): Json<OpenUrlReq>) -> Reply 
         return forbidden();
     }
     if !openable(&req.url) {
-        return err("That address can't be opened.");
+        return fail(Msg::new("prefs.badAddress", "That address can't be opened."));
     }
     // the address goes straight to the program, never through a shell
     #[cfg(target_os = "macos")]
@@ -176,7 +181,7 @@ async fn api_open_url(headers: HeaderMap, Json(req): Json<OpenUrlReq>) -> Reply 
     let r: std::io::Result<()> = Err(std::io::Error::other("unsupported"));
     match r {
         Ok(_) => ok(json!({"ok": true})),
-        Err(e) => err(format!("Couldn't open the link ({e}).")),
+        Err(e) => fail(Msg::new("prefs.openLinkFailed", "Couldn't open the link ({{reason}}).").arg("reason", e)),
     }
 }
 
@@ -197,7 +202,7 @@ async fn api_open_folder(headers: HeaderMap) -> Reply {
     let r: std::io::Result<()> = Err(std::io::Error::other("unsupported"));
     match r {
         Ok(_) => ok(json!({"ok": true})),
-        Err(e) => err(format!("Couldn't open the folder ({e}).")),
+        Err(e) => fail(Msg::new("prefs.openFolderFailed", "Couldn't open the folder ({{reason}}).").arg("reason", e)),
     }
 }
 
@@ -234,8 +239,11 @@ async fn api_folder_add(headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply
     }
     let dir = crate::sys::clean_path(&req.dir);
     if custom_install(&dir).is_none() {
-        let mac = if cfg!(target_os = "macos") { " On a Mac it also has to be inside a CrossOver bottle." } else { "" };
-        return err(format!("That isn't a Half-Life folder with Counter-Strike 1.6 or Condition Zero in it (it should have a cstrike or czero folder).{mac}"));
+        return fail(if cfg!(target_os = "macos") {
+            Msg::new("prefs.notGameFolderMac", "That isn't a Half-Life folder with Counter-Strike 1.6 or Condition Zero in it (it should have a cstrike or czero folder). On a Mac it also has to be inside a CrossOver bottle.")
+        } else {
+            Msg::new("prefs.notGameFolder", "That isn't a Half-Life folder with Counter-Strike 1.6 or Condition Zero in it (it should have a cstrike or czero folder).")
+        });
     }
     let s = edit_settings(|s| {
         if !s.game_folders.contains(&dir) {
@@ -373,8 +381,8 @@ async fn api_add_file(State(st): State<Shared>, headers: HeaderMap, Json(req): J
     if !from_panel(&headers) {
         return forbidden();
     }
-    let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else { return err("No game found.") };
-    let Some(sec) = crate::content::section(&req.section) else { return err("Unknown section.") };
+    let (Some(g), Some(app)) = (st.game(), st.app.get().cloned()) else { return fail(Msg::new("prefs.noGame", "No game found.")) };
+    let Some(sec) = crate::content::section(&req.section) else { return fail(Msg::new("prefs.unknownSection", "Unknown section.")) };
     let r = tokio::task::spawn_blocking(move || {
         let mut exts: Vec<&str> = crate::gamebanana::local_single(sec.key).iter().map(|e| e.trim_start_matches('.')).collect();
         exts.extend(["zip", "rar", "7z"]);

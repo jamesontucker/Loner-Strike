@@ -146,7 +146,7 @@ fn save_settings(s: &Settings) {
 pub struct Phone {
     stop: Option<tokio::sync::oneshot::Sender<()>>,
     host: Option<String>,
-    error: Option<String>,
+    error: Option<crate::i18n::Msg>,
 }
 
 /// This computer's address on the local network.
@@ -164,13 +164,15 @@ pub fn start_phone(st: &Shared) {
     }
     phone.error = None;
     let Some(ip) = lan_ip() else {
-        phone.error = Some("This computer isn't on a network right now.".into());
+        phone.error = Some(crate::i18n::Msg::new("phone.noNetwork", "This computer isn't on a network right now."));
         return;
     };
     let listener = match std::net::TcpListener::bind(("0.0.0.0", PHONE_PORT)) {
         Ok(l) => l,
         Err(_) => {
-            phone.error = Some(format!("Another program is using port {PHONE_PORT}, maybe a second copy of Loner-Strike. Quit it, then turn Phone access off and on again."));
+            phone.error = Some(
+                crate::i18n::Msg::new("phone.portBusy", "Another program is using port {{port}}, maybe a second copy of Loner-Strike. Quit it, then turn Phone access off and on again.").arg("port", PHONE_PORT),
+            );
             return;
         }
     };
@@ -216,7 +218,13 @@ pub fn phone_status(st: &Shared) -> Value {
             let url = format!("http://{h}/?t={}", st.token.read().unwrap());
             json!({"enabled": true, "address": format!("http://{h}"), "url": url, "qr": qr_svg(&url)})
         }
-        None => json!({"enabled": false, "error": phone.error}),
+        None => {
+            let mut v = json!({"enabled": false, "error": null});
+            if let Some(e) = &phone.error {
+                e.put(&mut v, "error");
+            }
+            v
+        }
     }
 }
 

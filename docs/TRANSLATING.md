@@ -1,0 +1,171 @@
+# Translating Loner-Strike
+
+Loner-Strike is written in US English, and that stays the source: every other language is
+a translation of it, and anything not translated yet shows in English. There are four
+places with text people read:
+
+| Where | Files | Format |
+|---|---|---|
+| The app (and the phone panel) | `app/ui/src/locales/<lang>/*.json` | i18next JSON v4 |
+| Messages the app's backend sends the app | `app/ui/src/locales/<lang>/server.json` | the same |
+| In game: menus and chat from our plugins | `plugins/game/addons/amxmodx/data/lang/loner_<code>.txt` | AMX Mod X dictionary |
+| What bots say | `plugins/configs/gamemodes/botchat*.ini` | English only for now (see Bot chat) |
+
+What the work on the system left to convert, and the plumbing notes, are in
+[notes/I18N.md](notes/I18N.md).
+
+## Adding a language
+
+1. **The app.** Make `app/ui/src/locales/<lang>/` with a `_meta.json`:
+
+   ```json
+   { "name": "Українська", "english": "Ukrainian", "status": "draft", "amxx": "ua" }
+   ```
+
+   `<lang>` is the BCP 47 code (`uk`, `lv`, `pt-BR`, `zh-CN`). `name` is what the language
+   calls itself (the picker shows that). `dir: "rtl"` for Arabic, Hebrew or Persian.
+   `amxx` is the code the game uses when it differs (below).
+
+   Then copy any of `locales/en/*.json` beside it and translate the values. Keys stay as
+   they are; a file or key left out falls back to English. That's all: the language shows
+   in Settings, App, Language on the next build, and Automatic picks it for people whose
+   system is set to it.
+
+2. **In game.** Copy `loner_en.txt` to `loner_<code>.txt` in the same folder, change the
+   `[en]` line to `[<code>]` and translate the text after each `=`. UTF-8 without a byte
+   order mark. Players get it when their game's `lang` setting is that code (setinfo lang),
+   with `amx_client_languages 1` (AMX Mod X's default).
+
+3. Run `python3 scripts/i18n-check.py <lang>`: it shows how much is translated and fails
+   on a text whose placeholders differ from English's.
+
+### Rules for translators
+
+- Keep `{{name}}` placeholders and `<tag>…</tag>` markup exactly (translate the words
+  between the tags, move them where the sentence needs them). In game, keep `%s`, `%d` and
+  `^n` in the same order as English (AMX Mod X fills them by position).
+- Plurals: English has `key_one` and `key_other`. Write the forms your language needs
+  (`_one`, `_few`, `_many`, `_other` for Ukrainian; `_zero`, `_one`, `_other` for Latvian),
+  following the CLDR plural rules. The app picks the form with `Intl.PluralRules`.
+- Don't translate names: Loner-Strike, Counter-Strike, Condition Zero, map names, mode
+  names that players type (de_dust2, `/rtv`), console commands and cvars.
+- Match the app's voice: short, plain, friendly; say what happened and what to do.
+- Longer text is fine, but buttons and tabs are tight: check them with the app open.
+
+## Draft and reviewed
+
+Every language has a `status` in its `_meta.json`:
+
+- `draft`: a first pass (often machine-made) no native speaker has checked. The picker
+  shows "(draft)" after its name, and Settings says so under it.
+- `reviewed`: a native speaker went over all of it. The marks go away.
+
+While a language is a draft, namespaces a reviewer has finished can be listed in
+`"reviewed": ["common", "settings"]`, so the next reviewer knows where to start. A language
+moves to `reviewed` when every namespace is. In game the same status applies to the
+dictionary of that language (tracked in the `_meta.json`, since the AMX Mod X file has no
+room for it).
+
+## For developers
+
+### In the app
+
+```tsx
+import { useT, tr, Trans, serverText } from "../i18n";
+
+const { t } = useT("settings");                    // this file's namespace
+t("updates.title")                                  // settings:updates.title
+t("common:actions.cancel")                          // another namespace
+t("updates.available", { version })                // "Version {{version}} is available."
+t("backup.hoursAgo", { count: h })                  // backup.hoursAgo_one / _other
+<Trans t={t} k="game.notFoundAsk" components={{ pick: <BusyButton … /> }} />
+tr("settings:unreachable")                          // outside components, at call time
+toast(serverText(reply), true)                      // a message from the backend
+```
+
+- One namespace per page or area (`nav`, `play`, `settings`, ...), shared words in
+  `common`. Keys are nested camelCase by section, saying what the text is for, not what it
+  says.
+- Never build sentences from pieces (`"Switch to " + name`): one key with a placeholder, so
+  translators can move the name. Variants (`(not set up)`, Mac vs Windows) are separate keys.
+- Never call `tr()` at module load (a constant): the language isn't known yet and it won't
+  change with the language. Store keys in constants and translate when rendering.
+- Don't compare text to decide things (`if (error.startsWith("No game"))`): compare keys.
+- Numbers and dates: `fmtNumber`, `fmtDate`.
+- `python3 scripts/us-english-check.py` checks the English files only.
+
+### Messages from the backend (Rust)
+
+The backend still sends English in `error` (the log, the MCP tools and older panels read
+it), and for converted messages adds `error_key` and `error_args`:
+
+```rust
+use crate::i18n::Msg;
+return fail(Msg::new("prefs.openLinkFailed", "Couldn't open the link ({{reason}}).").arg("reason", e));
+// a reply that isn't only an error: msg.put(&mut reply, "error")
+```
+
+The key and the English are literals in the call; `python3 scripts/i18n-rust.py` collects
+them into `locales/en/server.json` (`--check` fails when it's out of date). The panel's
+`serverText(reply)` translates by key and falls back to the English. Values passed with
+`.arg()` must not be English words that would need translating themselves (pass a key the
+UI translates instead). Code that passes errors as `String` keeps working: `Msg` turns
+into its English text, so a function can move to `Result<T, Msg>` one at a time.
+
+### In game (AMX Mod X)
+
+See [notes/I18N-plugins.md](notes/I18N-plugins.md) for the dictionary layout, the helper
+in `ls_lang.inc`, per-player language, the language code table, the plugins still to
+convert, and the bot chat design.
+
+### Testing layout: the pseudo-locale
+
+`[Ƥšéûđö Éñĝļîšĥ]` (code `en-XA`) is in the language list in development builds, or in a
+release after running `localStorage.setItem("ls.pseudo", "1")` in the web inspector. It
+shows English with accents and about 40% longer, in brackets: text without brackets isn't
+translatable yet, text cut off or overflowing will be in German or Russian too.
+
+## Scripts other than Latin
+
+- **The app** uses the system's fonts, so Cyrillic, Greek, Arabic, Hebrew, Chinese,
+  Japanese and Korean render as long as the system has a font for them (every current
+  macOS, Windows and desktop Linux with Noto does). `_meta.json`'s `dir: "rtl"` sets
+  `<html dir="rtl">`; the stylesheets use left/right in many places, so a right-to-left
+  language needs a pass over the CSS (logical properties) before it ships. The headings'
+  Counter-Strike font has English letters only, so in any other language headings use Big
+  Shoulders Stencil (Latin with diacritics), then Impact (Cyrillic, Greek) and the system's
+  fallback (CJK); names (the logo, maps) keep the Counter-Strike font. The body font
+  (Barlow) is Latin only; Cyrillic and CJK come from the system's condensed sans or default
+  font. Checked 2026-12-01 with Ukrainian, Latvian, Chinese, Japanese, Korean and Hebrew
+  sample text in Chromium: all render.
+- **In game**, the Steam version of Half-Life (since 2013) shows UTF-8 chat, menus and HUD
+  text with the system fonts, so Cyrillic and Latin with diacritics (Latvian ā č ē ģ ī ķ ļ
+  ņ š ū ž) work there. To check before shipping a language: the chat, a menu (`/menu`), a
+  HUD message and a long line (AMX Mod X cuts by bytes, and a Cyrillic letter is 2 bytes,
+  so lines get half as long). CJK in old GoldSrc HUD fonts is unreliable, and right-to-left
+  isn't supported by the engine at all: those languages may stay app-only.
+- **Setup writes configs/gamemodes as Latin-1**, so text there can't be Cyrillic or CJK:
+  translations go in `data/lang` (copied byte for byte), never in the .ini configs.
+
+## Weblate or Crowdin (later)
+
+Nothing is set up yet. What either would need:
+
+- **The repo**, read and write: they open pull requests with translations (Weblate can push
+  to a branch; Crowdin's GitHub integration opens a PR on `l10n_*` branches).
+- **Components**, one per file pattern:
+  - app: `app/ui/src/locales/*/<namespace>.json`, format "i18next JSON v4", source `en`.
+    One component per namespace (`common`, `nav`, `play`, `settings`, `server`, ...).
+  - `_meta.json` is not a translation file: leave it out (the `!**/_meta.json` filter).
+  - in game: `plugins/game/addons/amxmodx/data/lang/loner_*.txt`. Neither tool reads AMX
+    Mod X dictionaries; a small script converting them to and from a JSON file per
+    language (`KEY = text` lines are a flat key/value map) would make them a normal
+    component.
+- **Language codes**: the app's folders use BCP 47 (`pt-BR`); the AMX Mod X file names use
+  its codes, mapped in `_meta.json` (`amxx`).
+- **Review workflow**: both have "needs review" / "approved" per string. Approvals done
+  there can set `status` and `reviewed` in `_meta.json` by hand at merge time.
+- **A free plan for open source**: Hosted Weblate has a free Libre plan for GPL projects,
+  Crowdin an open source plan; both need a public repo and an application.
+- **Glossary**: CS terms that stay English in most communities (bomb site, AWP, clutch,
+  eco) are worth a shared glossary there.

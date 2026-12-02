@@ -1,0 +1,276 @@
+// Translations for the app (docs/TRANSLATING.md).
+//
+// The text lives in src/locales/<lang>/<namespace>.json, in the i18next JSON v4 format
+// (nested keys, {{name}} placeholders, plural forms as key_one / key_other / key_few ...),
+// which Weblate and Crowdin read as is. US English (en) is the source: every other
+// language falls back to it key by key, so a half-done language still shows everything.
+//
+// A language is a folder: adding src/locales/xx/ with a _meta.json and some namespaces is
+// all it takes for it to show in Settings, App, Language. Its files load the first time
+// it's picked (English is always in the start bundle).
+//
+//   const { t } = useT("settings");      // in a component: re-renders on a language change
+//   t("phone.title")                      // "settings:phone.title"
+//   t("common:actions.save")              // another namespace
+//   t("updates.available", { version })   // "Version {{version}} is available."
+//   t("maps.count", { count: n })         // maps.count_one / maps.count_other
+//   tr("common:errors.offline")           // outside components (toasts in callbacks)
+//   serverText(reply)                     // a message from the app (Rust), by its key
+import { createElement, Fragment, isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
+import { create } from "zustand";
+import { pseudo, PSEUDO } from "./pseudo";
+export { PSEUDO };
+
+export type Catalog = { [k: string]: string | Catalog };
+export type LangMeta = {
+  /** the language's own name for itself ("Українська") */
+  name: string;
+  /** its name in English, for the docs and the review list */
+  english: string;
+  /** right-to-left scripts (Arabic, Hebrew, Persian) */
+  dir?: "ltr" | "rtl";
+  /** "source" (en), "draft" (machine or first pass, not checked by a native speaker),
+   *  "reviewed" (a native speaker went over all of it) */
+  status: "source" | "draft" | "reviewed";
+  /** namespaces a native speaker has checked while the language as a whole is a draft */
+  reviewed?: string[];
+  /** the language code AMX Mod X uses for it in game (data/lang), when it isn't the same */
+  amxx?: string;
+};
+
+// ---- the files ------------------------------------------------------------------------
+const EN = import.meta.glob<Catalog>("../locales/en/*.json", { eager: true, import: "default" });
+const METAS = import.meta.glob<LangMeta>("../locales/*/_meta.json", { eager: true, import: "default" });
+const LAZY = import.meta.glob<Catalog>(["../locales/*/*.json", "!../locales/en/*.json", "!../locales/*/_meta.json"], { import: "default" });
+
+const parts = (path: string) => {
+  const m = /locales\/([^/]+)\/([^/]+)\.json$/.exec(path);
+  return m ? { lang: m[1], ns: m[2] } : null;
+};
+
+/** every language that has a folder, by code: what the picker lists */
+export const LANGUAGES: Record<string, LangMeta> = {};
+for (const [path, meta] of Object.entries(METAS)) {
+  const p = parts(path);
+  if (p) LANGUAGES[p.lang] = meta;
+}
+export const SOURCE = "en";
+// (layout testing: accented, longer English; listed in development, or with ls.pseudo=1)
+LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)", status: "draft" };
+export const showPseudo = () => {
+  if (import.meta.env.DEV) return true;
+  try {
+    return localStorage.getItem("ls.pseudo") === "1";
+  } catch {
+    return false;
+  }
+};
+
+/** loaded catalogs: lang -> namespace -> catalog */
+const loaded: Record<string, Record<string, Catalog>> = { en: {} };
+for (const [path, cat] of Object.entries(EN)) {
+  const p = parts(path);
+  if (p && p.ns !== "_meta") loaded.en[p.ns] = cat;
+}
+
+async function load(lang: string) {
+  if (loaded[lang] || lang === PSEUDO) return;
+  const got: Record<string, Catalog> = {};
+  await Promise.all(
+    Object.entries(LAZY)
+      .filter(([path]) => parts(path)?.lang === lang)
+      .map(async ([path, imp]) => {
+        got[parts(path)!.ns] = await imp().catch(() => ({}));
+      }),
+  );
+  loaded[lang] = got;
+}
+
+// ---- which language -------------------------------------------------------------------
+const KEY = "ls.lang";
+/** the saved pick: a language code, or "auto" (the system's language) */
+export function savedLanguage(): string {
+  try {
+    return localStorage.getItem(KEY) || "auto";
+  } catch {
+    return "auto";
+  }
+}
+/** the best language we have for the system's (the web view's) preferred languages */
+export function systemLanguage(): string {
+  const wanted = typeof navigator !== "undefined" ? (navigator.languages?.length ? navigator.languages : [navigator.language]) : [];
+  for (const w of wanted) {
+    if (!w) continue;
+    const exact = Object.keys(LANGUAGES).find((c) => c.toLowerCase() === w.toLowerCase());
+    if (exact && exact !== PSEUDO) return exact;
+    const base = w.split("-")[0].toLowerCase();
+    const near = Object.keys(LANGUAGES).find((c) => c.toLowerCase() === base) ?? Object.keys(LANGUAGES).find((c) => c.split("-")[0].toLowerCase() === base);
+    if (near && near !== PSEUDO) return near;
+  }
+  return SOURCE;
+}
+const resolve = (pick: string) => (pick !== "auto" && LANGUAGES[pick] ? pick : systemLanguage());
+
+type LangState = { lang: string; pick: string };
+export const useLang = create<LangState>(() => ({ lang: SOURCE, pick: "auto" }));
+
+function applyDocument(lang: string) {
+  const el = document.documentElement;
+  el.lang = lang === PSEUDO ? "en" : lang;
+  el.dir = LANGUAGES[lang]?.dir ?? "ltr";
+}
+
+/** Before the first render (main.tsx): the saved or the system's language, loaded. */
+export async function initI18n() {
+  const pick = savedLanguage();
+  const lang = resolve(pick);
+  await load(lang);
+  applyDocument(lang);
+  useLang.setState({ lang, pick });
+}
+
+/** Settings: a language code, or "auto". Loads its files, then everything re-renders. */
+export async function setLanguage(pick: string) {
+  try {
+    if (pick === "auto") localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, pick);
+  } catch {
+    /* private window: this time only */
+  }
+  const lang = resolve(pick);
+  await load(lang);
+  applyDocument(lang);
+  useLang.setState({ lang, pick });
+}
+
+// ---- looking up text ------------------------------------------------------------------
+export type Vars = Record<string, string | number | null | undefined>;
+
+function find(cat: Catalog | undefined, path: string): string | undefined {
+  let at: string | Catalog | undefined = cat;
+  for (const k of path.split(".")) {
+    if (!at || typeof at === "string") return undefined;
+    at = at[k];
+  }
+  return typeof at === "string" ? at : undefined;
+}
+
+const plurals: Record<string, Intl.PluralRules> = {};
+const pluralOf = (lang: string, n: number) => {
+  const l = lang === PSEUDO ? SOURCE : lang;
+  try {
+    return (plurals[l] ??= new Intl.PluralRules(l)).select(n);
+  } catch {
+    return n === 1 ? "one" : "other";
+  }
+};
+
+/** the template for a key in one language (plural form picked), or undefined */
+function template(lang: string, ns: string, key: string, vars?: Vars): string | undefined {
+  const cat = loaded[lang]?.[ns];
+  if (!cat) return undefined;
+  if (typeof vars?.count === "number") {
+    const form = vars.count === 0 ? find(cat, `${key}_zero`) : undefined;
+    return form ?? find(cat, `${key}_${pluralOf(lang, vars.count)}`) ?? find(cat, `${key}_other`) ?? find(cat, key);
+  }
+  return find(cat, key);
+}
+
+const missing = new Set<string>();
+function lookup(lang: string, ns: string, key: string, vars?: Vars): string {
+  if (lang === PSEUDO) {
+    const en = template(SOURCE, ns, key, vars);
+    return en === undefined ? `${ns}:${key}` : pseudo(en);
+  }
+  // pt-BR -> pt-BR, pt -> en
+  const chain = [lang, lang.includes("-") ? lang.split("-")[0] : null, SOURCE].filter((l): l is string => !!l);
+  for (const l of chain) {
+    const s = template(l, ns, key, vars);
+    if (s !== undefined && s !== "") return s;
+  }
+  if (import.meta.env.DEV && !missing.has(`${ns}:${key}`)) {
+    missing.add(`${ns}:${key}`);
+    console.warn(`i18n: no English text for ${ns}:${key}`);
+  }
+  return `${ns}:${key}`;
+}
+
+const fill = (s: string, vars?: Vars) => (vars ? s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (all, k: string) => (vars[k] === undefined || vars[k] === null ? all : String(vars[k]))) : s);
+
+const split = (full: string, ns: string) => {
+  const i = full.indexOf(":");
+  return i > 0 ? { ns: full.slice(0, i), key: full.slice(i + 1) } : { ns, key: full };
+};
+
+/** Text for a key, in the current language ("ns:key", or a key in `ns`). */
+export function tr(full: string, vars?: Vars, ns = "common"): string {
+  const k = split(full, ns);
+  return fill(lookup(useLang.getState().lang, k.ns, k.key, vars), vars);
+}
+
+/** Whether a key has text in the current language or English. */
+export function hasText(full: string, ns = "common"): boolean {
+  const k = split(full, ns);
+  return template(useLang.getState().lang, k.ns, k.key) !== undefined || template(SOURCE, k.ns, k.key) !== undefined;
+}
+
+export type T = (key: string, vars?: Vars) => string;
+/** t() for a namespace; the component re-renders when the language changes. */
+export function useT(ns = "common"): { t: T; lang: string } {
+  const lang = useLang((s) => s.lang);
+  return { t: (key, vars) => fill(lookup(lang, split(key, ns).ns, split(key, ns).key, vars), vars), lang };
+}
+
+/** Numbers and dates in the current language's way. */
+export const fmtNumber = (n: number, o?: Intl.NumberFormatOptions) => new Intl.NumberFormat(locale(), o).format(n);
+export const fmtDate = (d: Date | number, o?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), o).format(d);
+const locale = () => {
+  const l = useLang.getState().lang;
+  return l === PSEUDO ? SOURCE : l;
+};
+
+// ---- text with markup -----------------------------------------------------------------
+/**
+ * Text with a few inline elements: the translation keeps the tags, the code supplies them.
+ *   "open <b>Settings</b>, then <link>the guide</link>"
+ *   <Trans t={t} k="phone.mac" components={{ b: <b />, link: <a href={url} /> }} />
+ * Tags don't nest; <br/> is a line break.
+ */
+export function Trans({ t, k, vars, components = {} }: { t: T; k: string; vars?: Vars; components?: Record<string, ReactElement> }) {
+  const text = t(k, vars);
+  const out: ReactNode[] = [];
+  const re = /<(\w+)\s*\/>|<(\w+)>([\s\S]*?)<\/\2>/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1]) out.push(m[1] === "br" ? createElement("br", { key: i++ }) : components[m[1]] ? cloneElement(components[m[1]], { key: i++ }) : "");
+    else {
+      const el = components[m[2]];
+      out.push(el && isValidElement(el) ? cloneElement(el, { key: i++ }, m[3]) : m[3]);
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return createElement(Fragment, null, ...out);
+}
+
+// ---- messages from the app (Rust) -----------------------------------------------------
+/**
+ * A reply's message in the current language. The app sends English text (`error`) and,
+ * for the messages converted so far, a key and its values (`error_key`, `error_args`;
+ * app/src-tauri/src/i18n.rs). The key is looked up in the "server" namespace; the English
+ * text is the fallback, so a message without a key (or a translation) still shows.
+ */
+export function serverText(r: { [k: string]: unknown } | null | undefined, field = "error"): string {
+  if (!r) return "";
+  const en = typeof r[field] === "string" ? (r[field] as string) : "";
+  const key = r[`${field}_key`];
+  if (typeof key !== "string" || !key) return en;
+  const args = (r[`${field}_args`] ?? undefined) as Vars | undefined;
+  const lang = useLang.getState().lang;
+  if (lang === SOURCE) return en || tr(`server:${key}`, args);
+  const s = lookup(lang, "server", key, args);
+  return s === `server:${key}` ? en : fill(s, args);
+}

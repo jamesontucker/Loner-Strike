@@ -41,6 +41,10 @@
   /* the page's side margin: the top bar, the quick bar and the page line up on it */
   --gutter: 24px;
 }
+/* the Counter-Strike font has English letters only: a translation's headings would mix it
+   with a fallback letter by letter (docs/TRANSLATING.md, Scripts other than Latin). Names
+   (the logo, maps, addresses) keep it. */
+html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Big Shoulders Stencil Display", Impact, sans-serif; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }

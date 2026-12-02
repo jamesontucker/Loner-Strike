@@ -1,0 +1,16 @@
+{
+  "phone": {
+    "noNetwork": "This computer isn't on a network right now.",
+    "portBusy": "Another program is using port {{port}}, maybe a second copy of Loner-Strike. Quit it, then turn Phone access off and on again."
+  },
+  "prefs": {
+    "badAddress": "That address can't be opened.",
+    "noGame": "No game found.",
+    "notGameFolder": "That isn't a Half-Life folder with Counter-Strike 1.6 or Condition Zero in it (it should have a cstrike or czero folder).",
+    "notGameFolderMac": "That isn't a Half-Life folder with Counter-Strike 1.6 or Condition Zero in it (it should have a cstrike or czero folder). On a Mac it also has to be inside a CrossOver bottle.",
+    "openFolderFailed": "Couldn't open the folder ({{reason}}).",
+    "openLinkFailed": "Couldn't open the link ({{reason}}).",
+    "setupRunning": "Wait for setup to finish first.",
+    "unknownSection": "Unknown section."
+  }
+}

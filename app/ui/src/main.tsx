@@ -4,6 +4,7 @@ import App from "./App";
 import { PageBoundary } from "./ui";
 import "./styles.css";
 import { installWindowsGuards } from "./windowsGuards"; // MCP: WebView2 acts like a browser on Windows
+import { initI18n } from "./i18n";
 
 // "Loner-Strike" never splits at its hyphen at the end of a line: an invisible word
 // joiner after the hyphen, added to the text wherever the name appears (toasts and
@@ -62,7 +63,8 @@ if (["127.0.0.1", "localhost"].includes(location.hostname)) {
 
 installWindowsGuards();
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+// the saved (or the system's) language is loaded before the first render: no flash of English
+void initI18n().finally(() => ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {/* anything that crashes outside a page (the top bar, setup, a dialog) still
         leaves a way out instead of a blank window */}
@@ -70,4 +72,4 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <App />
     </PageBoundary>
   </React.StrictMode>,
-);
+));

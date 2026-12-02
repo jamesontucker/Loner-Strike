@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Check the translations against the US English source (docs/TRANSLATING.md).
+
+App: app/ui/src/locales/<lang>/<namespace>.json against locales/en.
+In game: plugins/game/addons/amxmodx/data/lang/loner_<code>.txt against loner_en.txt.
+
+For each language: how much is translated, keys English doesn't have (stale), and texts
+whose {{placeholders}} / <tags> (app) or %s %d (game) differ from English's, which would
+break at run time. Plural forms (key_one, key_few ...) count as their base key.
+
+  python3 scripts/i18n-check.py          # report; exit 1 on broken placeholders or bad files
+  python3 scripts/i18n-check.py uk lv    # only these languages
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = os.path.join(ROOT, "app", "ui", "src", "locales")
+GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
+PLURAL = re.compile(r"_(zero|one|two|few|many|other)$")
+APP_MARKS = re.compile(r"\{\{\s*[\w.]+\s*\}\}|</?\w+\s*/?>")
+GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXL%]|\^[nt]")
+
+
+def flat(d, pre=""):
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(flat(v, f"{pre}{k}."))
+        else:
+            out[f"{pre}{k}"] = v
+    return out
+
+
+def base(key):
+    return PLURAL.sub("", key)
+
+
+def marks(rx, s):
+    return sorted(m.strip() for m in rx.findall(s) if m.strip() != "%%")
+
+
+def app_catalog(lang):
+    d = os.path.join(APP, lang)
+    out = {}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".json") or f == "_meta.json":
+            continue
+        with open(os.path.join(d, f), encoding="utf-8") as fh:
+            for k, v in flat(json.load(fh)).items():
+                out[f"{f[:-5]}:{k}"] = v
+    return out
+
+
+def game_catalog(path):
+    out = {}
+    raw = open(path, "rb").read()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raise ValueError("starts with a byte order mark (AMX Mod X reads it as part of the first line)")
+    for line in raw.decode("utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith(";") or line.startswith("//") or line.startswith("["):
+            continue
+        if "=" in line:
+            k, v = line.split("=", 1)
+            out[k.strip()] = v.strip()
+    return out
+
+
+def compare(name, en, other, rx, problems):
+    en_bases = {base(k) for k in en}
+    done = {base(k) for k in other if other[k] != ""}
+    stale = sorted(k for k in other if base(k) not in en_bases)
+    for k, v in other.items():
+        src = en.get(k) or en.get(f"{base(k)}_other") or en.get(base(k))
+        if src is not None and v and marks(rx, src) != marks(rx, v):
+            problems.append(f"{name} {k}: {marks(rx, v)} but English has {marks(rx, src)}")
+    have = len(done & en_bases)
+    pct = 100 * have // max(1, len(en_bases))
+    line = f"  {name:<10} {have:>5}/{len(en_bases):<5} {pct:>3}%"
+    if stale:
+        line += f"  ({len(stale)} not in English any more, e.g. {stale[0]})"
+    print(line)
+
+
+def main(argv):
+    only = set(argv)
+    problems = []
+    print("App (app/ui/src/locales):")
+    en = app_catalog("en")
+    for lang in sorted(os.listdir(APP)):
+        if lang == "en" or not os.path.isdir(os.path.join(APP, lang)) or (only and lang not in only):
+            continue
+        meta_path = os.path.join(APP, lang, "_meta.json")
+        try:
+            meta = json.load(open(meta_path, encoding="utf-8"))
+            status = meta.get("status", "?")
+        except (OSError, ValueError) as e:
+            problems.append(f"{lang}: no readable _meta.json ({e})")
+            status = "?"
+        try:
+            compare(f"{lang} [{status}]", en, app_catalog(lang), APP_MARKS, problems)
+        except ValueError as e:
+            problems.append(f"{lang}: {e}")
+    if os.path.isdir(GAME):
+        print("In game (data/lang):")
+        en_path = os.path.join(GAME, "loner_en.txt")
+        en_game = game_catalog(en_path) if os.path.exists(en_path) else {}
+        for f in sorted(os.listdir(GAME)):
+            m = re.fullmatch(r"loner_(\w+)\.txt", f)
+            if not m or m.group(1) == "en" or (only and m.group(1) not in only):
+                continue
+            try:
+                compare(m.group(1), en_game, game_catalog(os.path.join(GAME, f)), GAME_MARKS, problems)
+            except (ValueError, UnicodeDecodeError) as e:
+                problems.append(f"{f}: {e}")
+    for p in problems:
+        print("PROBLEM", p, file=sys.stderr)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
