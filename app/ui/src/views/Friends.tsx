@@ -6,7 +6,7 @@ import { serverAddress, serverHost, type Online } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useCommand, useConfirm, useToast } from "../ui";
 import { TabLink } from "./goto";
 import { capName, NameLeft } from "../serverName";
-import { hasText, tr, Trans, type Vars } from "../i18n";
+import { serverText, hasText, tr, Trans, type Vars } from "../i18n";
 
 const F = (k: string, v?: Vars) => tr(`friends:${k}`, v);
 
@@ -157,7 +157,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
     let out: Share | null = null;
     await once(key(action), async () => {
       const r = await postJson<Share & { error?: string }>("/api/share", { action, ...extra }).catch(() => null);
-      if (!r || (r.ok === false && r.error)) return toast(r?.error || F("changeFailed"), true);
+      if (!r || (r.ok === false && r.error)) return toast(serverText(r) || F("changeFailed"), true);
       setSh(r);
       out = r;
     }, F(`busy.${SHARE_LABEL.includes(action) ? action : "other"}`));
@@ -172,7 +172,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
     const r = await postJson<Direct>("/api/app/direct", { on }).catch(() => null);
     if (!r) return toast(F("unreachable"), true);
     setDirect(r);
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
   }, on ? F("opening") : F("closing"));
 
   const title = server ? F("titleServer") : F("title");

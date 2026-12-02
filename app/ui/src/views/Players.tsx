@@ -9,18 +9,18 @@ import { TabLink } from "./goto";
 import { tr, useT, serverText } from "../i18n";
 
 const WEAPONS = (): [string, string][] => [
-  ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", tr("players:desertEagle")],
+  ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", tr("players:weapons.deagle")],
   ["weapon_scout", "Scout"], ["weapon_m249", "M249"], ["weapon_mp5navy", "MP5"], ["weapon_p90", "P90"],
-  ["weapon_xm1014", tr("players:autoShotgun")], ["weapon_sg552", "SG-552"], ["weapon_aug", "AUG"], ["weapon_g3sg1", "G3SG1"],
-  ["weapon_elite", tr("players:dualElites")], ["nades", tr("players:grenadePack")], ["armor", tr("players:kevlarAndHelmet")],
+  ["weapon_xm1014", tr("players:weapons.autoShotgun")], ["weapon_sg552", "SG-552"], ["weapon_aug", "AUG"], ["weapon_g3sg1", "G3SG1"],
+  ["weapon_elite", tr("players:weapons.elites")], ["nades", tr("players:weapons.grenades")], ["armor", tr("players:weapons.armor")],
 ];
 
-// What a player action says while it's sent: [on the button, in the top bar before the name]
+// What a player action says while it's sent: [on the button, the top bar's key ({{name}} is the player)]
 const DOING = (): Record<string, [string, string]> => ({
-  god: [tr("players:switching"), tr("players:switchingGodModeFor")], noclip: [tr("players:switching"), tr("players:switchingNoclipFor")], heal: [tr("players:healing"), "Healing"],
-  money: [tr("players:giving"), tr("players:giving16000To")], respawn: [tr("players:respawning"), "Respawning"], team: [tr("players:switching"), tr("players:switchingTheTeamOf")],
-  give: [tr("players:giving"), tr("players:givingAWeaponTo")], bring: [tr("players:bringing"), "Bringing"], goto: [tr("players:going"), tr("players:goingTo")], freeze: [tr("players:freezing"), "Freezing"],
-  slap: [tr("players:slapping"), "Slapping"], slay: [tr("players:slaying"), "Slaying"], kick: [tr("players:kicking"), "Kicking"],
+  god: [tr("players:switching"), "busy.god"], noclip: [tr("players:switching"), "busy.noclip"], heal: [tr("players:healing"), "busy.heal"],
+  money: [tr("players:giving"), "busy.money"], respawn: [tr("players:respawning"), "busy.respawn"], team: [tr("players:switching"), "busy.team"],
+  give: [tr("players:giving"), "busy.weapon"], bring: [tr("players:bringing"), "busy.bring"], goto: [tr("players:going"), "busy.goTo"], freeze: [tr("players:freezing"), "busy.freeze"],
+  slap: [tr("players:slapping"), "busy.slap"], slay: [tr("players:slaying"), "busy.slay"], kick: [tr("players:kicking"), "busy.kick"],
 });
 
 /** Ban lengths offered for someone playing now: [minutes (0 for good), how it reads after "Ban"] */
@@ -71,8 +71,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
 
   const act = async (p: Player, a: string) => {
     if (a === "kick") return kick(p);
-    const doing = a === "freeze" && p.frozen ? "Unfreezing" : DOING()[a]?.[1] ?? t("sendingTo");
-    once(key(`${p.uid}:${a}`), () => run("gm_player", [String(p.uid), a], true), `${doing} ${p.name}…`);
+    const doing = a === "freeze" && p.frozen ? "busy.unfreeze" : DOING()[a]?.[1] ?? "busy.send";
+    once(key(`${p.uid}:${a}`), () => run("gm_player", [String(p.uid), a], true), t(doing, { name: p.name }));
   };
   // a button for one player's action
   const pb = (p: Player, a: string, label: string, className?: string) => (
@@ -83,7 +83,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     // a bot never reads the reason
     const reason = p.bot
       ? (await ask(t("kickAsk", { name: p.name }), { ok: t("kick"), danger: true })) ? "" : null
-      : await askText(t("kickAsk", { name: p.name }), { label: t("reasonOptional"), placeholder: t("theySeeThisAsThey"), max: 64 }, { ok: t("kick"), danger: true });
+      : await askText(t("kickAsk", { name: p.name }), { label: t("kickReason"), placeholder: t("kickReasonNote"), max: 64 }, { ok: t("kick"), danger: true });
     if (reason === null) return;
     once(key(`${p.uid}:kick`), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/admins/kick", { uid: p.uid, reason }).catch(() => OFFLINE);
@@ -95,16 +95,16 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   /** Posts an Admins change; the answer is the new list, shared with the Admins page. */
   const sendAdmin = async (path: string, body: unknown): Promise<AdminList | null> => {
     const r = await postJson<AdminReply>(path, body).catch(() => null);
-    if (!r) return toast(t("couldnTReachTheApp"), true), null;
+    if (!r) return toast(t("unreachable"), true), null;
     // a shared server's owner sends back only that it worked, not their Admins list
-    if (!("people" in r)) return (r as { ok?: boolean }).ok ? (r as unknown as AdminList) : (toast(r.error || t("couldnTSaveThatTry"), true), null);
+    if (!("people" in r)) return (r as { ok?: boolean }).ok ? (r as unknown as AdminList) : (toast(serverText(r) || t("saveFailed"), true), null);
     setAdminList(r);
     return r;
   };
   const ban = async (p: Player, minutes: number) => {
     const id = p.steamid!;
     const how = t(BANS.find(([m]) => m === minutes)?.[1] ?? "banForever");
-    const more = minutes ? t("aTimedBanAlsoEnds") : isSharedId(targetKey()) ? t("anAdminOrTheOwner") : t("youCanLiftItUnder");
+    const more = minutes ? t("banNote.timed") : isSharedId(targetKey()) ? t("banNote.lift") : t("banNote.liftYou");
     if (!(await ask(t("banAsk", { name: p.name, how, more }), { ok: t("ban"), danger: true }))) return;
     once(adminKey(`ban:${id}`), async () => {
       if (!(await sendAdmin("/api/admins/ban", { id, minutes }))) return;
@@ -119,15 +119,15 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     if (role === "admin" && !(await ask(t("makeAdminAsk", { name: p.name }), { ok: t("makeAdmin") }))) return;
     once(adminKey(`grant:${id}`), async () => {
       const r = await sendAdmin("/api/admins/person", { id, name: existing?.name || p.name, role, expires: days ? addDays(roster.today, days) : null, note: existing?.note ?? "", was: existing?.id });
-      if (r) toast(role === "admin" ? `${p.name} is now an admin` : days ? `${p.name} is a VIP for ${days} days` : `${p.name} is now a VIP`);
-    }, role === "admin" ? `Making ${p.name} an admin…` : `Making ${p.name} a VIP…`);
+      if (r) toast(role === "admin" ? t("role.nowAdmin", { name: p.name }) : days ? t("role.vipFor", { name: p.name, count: days }) : t("role.nowVip", { name: p.name }));
+    }, role === "admin" ? t("role.makingAdmin", { name: p.name }) : t("role.makingVip", { name: p.name }));
   };
   const unrole = async (p: Player, role: AdminRole) => {
     const id = p.steamid!;
     if (!(await ask(t("removeRoleAsk", { name: p.name, role: t(ROLE_NAME[role]) }), { ok: t("removeRole"), danger: true }))) return;
     once(adminKey(`remove:${id}`), async () => {
-      if (await sendAdmin("/api/admins/remove", { id })) toast(`${p.name} is a normal player again`);
-    }, `Removing ${p.name}'s role…`);
+      if (await sendAdmin("/api/admins/remove", { id })) toast(t("role.removed", { name: p.name }));
+    }, t("role.removing", { name: p.name }));
   };
   // the map's time left, as a mute's length (a map without a time limit gets an hour)
   const st = data.state;
@@ -137,12 +137,12 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
     once(ck(`mute:${id}`), async () => {
       const r = await postJson<CommunityData | Err>("/api/community/gag", { id, name: p.name, minutes: mapMinutes || 60, chat: true, voice: false }).catch(() => OFFLINE);
       if (failed(r)) return toast(serverText(r), true);
-      toast(mapMinutes ? `${p.name} can't chat until this map ends` : `${p.name} can't chat for an hour`);
-    }, `Muting ${p.name}…`);
+      toast(mapMinutes ? t("mute.mapDone", { name: p.name }) : t("mute.hourDone", { name: p.name }));
+    }, t("mute.busy", { name: p.name }));
   };
   const copyId = async (p: Player) => {
     if (await copyText(p.steamid!)) toast(t("steamidCopied"));
-    else toast(`Couldn't copy it. Their SteamID is ${p.steamid}`, true);
+    else toast(t("copySteamIdFailed", { steamid: p.steamid }), true);
   };
 
   /** The row's "…" menu: everything you can do to this player, grouped. */
@@ -158,8 +158,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
       ...extra,
     });
     const why = p.bot
-      ? t("botsHaveNoSteamidSo")
-      : t("noSteamidTheyShowAs");
+      ? t("noSteamId.bot")
+      : t("noSteamId.lan");
     const role = id ? roster?.people.find((x) => x.id === id) : undefined;
     const seen = id ? roster?.seen.find((x) => x.id === id) : undefined;
     const roleBusy = busy(adminKey(`grant:${id}`)) || busy(adminKey(`remove:${id}`));
@@ -171,7 +171,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           { label: t("kick"), on: () => kick(p), disabled: busy(key(`${p.uid}:kick`)), danger: true },
           // a Moderator bans for up to a week
           ...BANS.filter(([m]) => m > 0 || !mod).map(([m, how]): MenuItem => ({ label: t("banHow", { how: t(how) }), on: () => ban(p, m), disabled: busy(adminKey(`ban:${id}`)), danger: true, show: !!id })),
-          { label: mapMinutes ? t("muteChatForThisMap") : t("muteChatFor1Hour"), on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: t("muting"), show: !!id },
+          { label: mapMinutes ? t("mute.map") : t("mute.hour"), on: () => muteChat(p), busy: busy(ck(`mute:${id}`)), busyLabel: t("muting"), show: !!id },
           item("slay", "Slay", { danger: true, show: !!p.alive && !mod }),
           item("slap", "Slap", { show: !!p.alive && !mod }),
         ],
@@ -186,42 +186,42 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
         items: roster
           ? [
               { label: t("makeAdmin"), on: () => grant(p, "admin"), busy: roleBusy, busyLabel: t("saving"), show: now?.role !== "admin" && now?.role !== "owner" },
-              { label: t("makeVipFor30Days"), on: () => grant(p, "vip", 30), busy: roleBusy, busyLabel: t("saving") },
-              { label: t("makeVipForGood"), on: () => grant(p, "vip"), busy: roleBusy, busyLabel: t("saving"), show: !(now?.role === "vip" && !now.expires) },
+              { label: t("vip.days30"), on: () => grant(p, "vip", 30), busy: roleBusy, busyLabel: t("saving") },
+              { label: t("vip.forever"), on: () => grant(p, "vip"), busy: roleBusy, busyLabel: t("saving"), show: !(now?.role === "vip" && !now.expires) },
               { label: t("removeRole"), on: () => unrole(p, role!.role), busy: roleBusy, busyLabel: t("removing"), danger: true, show: !!role },
             ]
           : [],
         note: !roster
-          ? admins.isError ? t("couldnTLoadRolesOpen") : t("loadingRoles")
+          ? admins.isError ? t("rolesLoadFailed") : t("loadingRoles")
           : now
-            ? `${now.expires ? t("roleUntil", { role: t(ROLE_NAME[now.role]), date: dayDate(now.expires) }) : t("roleIs", { role: t(ROLE_NAME[now.role]) })}${roster.users_ini ? "" : ` ${t("lonerStrikeIsnTSet")}`}`
-            : roster.users_ini ? undefined : t("lonerStrikeIsnTSet"),
+            ? `${now.expires ? t("roleUntil", { role: t(ROLE_NAME[now.role]), date: dayDate(now.expires) }) : t("roleIs", { role: t(ROLE_NAME[now.role]) })}${roster.users_ini ? "" : ` ${t("rolesNotSetUp")}`}`
+            : roster.users_ini ? undefined : t("rolesNotSetUp"),
       });
     }
     // (gm_player: the owner's and Admins')
     if (!mod) groups.push({
-      title: t("helpAndFun"),
+      title: t("menu.help"),
       items: [
         item("respawn", "Respawn"),
-        item("heal", t("healAndArmor"), { show: !!p.alive }),
-        item("money", t("give16000")),
-        item("team", t("switchTeam")),
+        item("heal", t("menu.heal"), { show: !!p.alive }),
+        item("money", t("menu.money")),
+        item("team", t("menu.team")),
         item("freeze", p.frozen ? "Unfreeze" : "Freeze", { show: !!p.alive }),
         // on a server there's no "you" to bring them to
-        item("bring", t("bringToMe"), { show: local && !!p.alive }),
-        item("goto", t("goToThem"), { show: local && !!p.alive }),
+        item("bring", t("menu.bring"), { show: local && !!p.alive }),
+        item("goto", t("menu.goTo"), { show: local && !!p.alive }),
       ],
     });
     if (id) {
       const aka = seen?.aka.filter((n) => n !== p.name) ?? [];
       groups.push({
         title: t("info"),
-        items: [{ label: t("copySteamid"), on: () => copyId(p) }],
+        items: [{ label: t("menu.copySteamId"), on: () => copyId(p) }],
         note: (
           <>
             <span className="mono">{id}</span>
             <br />
-            {seen ? t("seen", { count: seen.visits, date: shortDate(seen.first) }) : roster ? t("noEarlierVisitsOnRecord") : ""}
+            {seen ? t("seen", { count: seen.visits, date: shortDate(seen.first) }) : roster ? t("noVisits") : ""}
             {aka.length > 0 && <><br />{aka.length > 5 ? t("akaMore", { names: aka.slice(0, 5).join(", "), count: aka.length - 5 }) : t("aka", { names: aka.join(", ") })}</>}
           </>
         ),
@@ -260,7 +260,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           title={t("players")}
           note={
             <>
-              {sharedRole() === "moderator" ? t("kickBanAndMuteAre") : t("selectSomeoneForGodMode")}{" "}
+              {sharedRole() === "moderator" ? t("actionsNote") : t("selectNote")}{" "}
               Reports, the chat log and bans are under <TabLink tab="moderation">{t("moderation")}</TabLink>.
             </>
           }
@@ -268,22 +268,22 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
         <div className="player-actions">
           {sharedRole() !== "moderator" && <div className="row" role="group" aria-labelledby="pa-everyone">
             <span className="pa-label" id="pa-everyone">{t("everyone")}</span>
-            <BusyButton busy={busy(key("all:respawn"))} label={t("respawnTheDead")} busyLabel={t("respawning")} onClick={() => all("all:respawn", "gm_player", ["all", "respawn"], t("respawningTheDead"))} />
-            <BusyButton busy={busy(key("all:heal"))} label={t("healEveryone")} busyLabel={t("healing")} onClick={() => all("all:heal", "gm_player", ["all", "heal"], t("healingEveryone"))} />
+            <BusyButton busy={busy(key("all:respawn"))} label={t("all.respawn")} busyLabel={t("respawning")} onClick={() => all("all:respawn", "gm_player", ["all", "respawn"], t("all.respawning"))} />
+            <BusyButton busy={busy(key("all:heal"))} label={t("all.heal")} busyLabel={t("healing")} onClick={() => all("all:heal", "gm_player", ["all", "heal"], t("all.healing"))} />
             <BusyButton
               busy={busy(key("team:swap"))}
-              label={t("swapTeams")}
+              label={t("all.swap")}
               busyLabel={t("swapping")}
-              onClick={async () => (await ask(t("swapEveryoneToTheOther"), { ok: t("swapTeams") })) && all("team:swap", "gm_team", ["swap"], t("swappingTeams"))}
+              onClick={async () => (await ask(t("all.swapAsk"), { ok: t("all.swap") })) && all("team:swap", "gm_team", ["swap"], t("all.swapping"))}
             />
           </div>}
           {/* on a server there's no "you" in the game */}
           {!currentTarget() && (
             <div className="row" role="group" aria-labelledby="pa-you">
               <span className="pa-label" id="pa-you">{t("you")}</span>
-              <BusyButton busy={busy(key("team:t"))} label={t("joinTerrorists")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t("joiningTheTerrorists"))} />
-              <BusyButton busy={busy(key("team:ct"))} label={t("joinCounterTerrorists")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t("joiningTheCounterTerrorists"))} />
-              <BusyButton busy={busy(key("team:spec"))} label={t("spectate")} busyLabel={t("moving")} onClick={() => all("team:spec", "gm_team", ["spec"], t("movingYouToSpectators"))} />
+              <BusyButton busy={busy(key("team:t"))} label={t("join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t("join.joiningT"))} />
+              <BusyButton busy={busy(key("team:ct"))} label={t("join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t("join.joiningCT"))} />
+              <BusyButton busy={busy(key("team:spec"))} label={t("spectate")} busyLabel={t("moving")} onClick={() => all("team:spec", "gm_team", ["spec"], t("join.spectating"))} />
             </div>
           )}
           {nBots > 0 && nBots < counted.length && (
@@ -336,7 +336,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                           <i style={{ width: `${Math.min(100, p.hp)}%` }} />
                         </span>
                         <span className="num"><span className="ls-sr">{t("money")} </span>${p.money.toLocaleString()}</span>
-                        <span className="num kd"><span className="ls-sr">{t("killsAndDeaths")} </span>{p.frags}/{p.deaths}</span>
+                        <span className="num kd"><span className="ls-sr">{t("killsDeaths")} </span>{p.frags}/{p.deaths}</span>
                       </button>
                       <div className="prow-act">{rowActions(p)}</div>
                     </div>
@@ -347,10 +347,10 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         <div className="row">
                           {pb(p, "god", p.god ? t("godModeOff") : t("godMode"))}
                           {pb(p, "noclip", p.noclip ? t("noclipOff") : "Noclip")}
-                          {pb(p, "heal", t("healAndArmor"))}
-                          {pb(p, "money", t("give16000"))}
+                          {pb(p, "heal", t("menu.heal"))}
+                          {pb(p, "money", t("menu.money"))}
                           {pb(p, "respawn", "Respawn")}
-                          {pb(p, "team", t("switchTeam"))}
+                          {pb(p, "team", t("menu.team"))}
                         </div>
                         <div className="row">
                           <select value={gun} onChange={(e) => setGun(e.target.value)} aria-label={t("weapon")}>
@@ -361,8 +361,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         {!p.host && (
                           <div className="row">
                             {/* on a server there's no "you" to bring them to */}
-                            {!currentTarget() && pb(p, "bring", t("bringToMe"))}
-                            {!currentTarget() && pb(p, "goto", t("goToThem"))}
+                            {!currentTarget() && pb(p, "bring", t("menu.bring"))}
+                            {!currentTarget() && pb(p, "goto", t("menu.goTo"))}
                             {pb(p, "freeze", p.frozen ? "Unfreeze" : "Freeze")}
                             {pb(p, "slap", "Slap")}
                             {pb(p, "slay", "Slay", "btn danger")}
@@ -390,7 +390,7 @@ function Feed({ data }: { data: Online }) {
   const events = [...data.events].reverse().slice(0, 40);
   return (
     <div>
-      <SectionHead title={t("feed")} note={t("killsChatAndRoundResults")} />
+      <SectionHead title={t("feed")} note={t("feedNote")} />
       <ul className="feed">
         {events.map((e) => (
           <li key={e.seq}>
@@ -398,7 +398,7 @@ function Feed({ data }: { data: Online }) {
             <span>{line(e)}</span>
           </li>
         ))}
-        {!events.length && <li className="empty">{t("nothingYetKillsAndChat")}</li>}
+        {!events.length && <li className="empty">{t("feedNone")}</li>}
       </ul>
     </div>
   );

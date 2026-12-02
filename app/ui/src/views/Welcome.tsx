@@ -3,7 +3,7 @@ import { getJson, isAbort, postJson, useActions } from "../api";
 import { useDirty, useNav } from "../store";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
 import { ShareList } from "./ShareList";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 
 type Data = { style: "builtin" | "custom" | "url"; note: string; html: string | null; url: string | null; max: number; error?: string };
 
@@ -101,7 +101,7 @@ export function Welcome({ target }: { target: string }) {
 
   const save = () => run(`welcome:${target}:save`, async () => {
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/welcome", { style, note, html, url }).catch(() => ({ error: tr("misc:welcome.unreachable") }));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     setD({ ...d, style, note, html: html || null, url: url || null });
     toast(tr("misc:welcome.saved"));
   }, tr("misc:welcome.saving"));
@@ -132,7 +132,7 @@ export function Welcome({ target }: { target: string }) {
           <label className="field">
             <span>{tr("misc:welcome.message")}</span>
             <textarea className="invite short" maxLength={300} placeholder={tr("misc:welcome.messagePlaceholder")} value={note} onChange={(e) => setNote(e.target.value)} />
-            <small>Shown under the commands: your rules, a Discord invite, a thank-you to supporters. {300 - note.length} characters left.</small>
+            <small>{tr("misc:welcome.messageNote", { count: 300 - note.length })}</small>
           </label>
         </div>
       )}
@@ -146,7 +146,7 @@ export function Welcome({ target }: { target: string }) {
             </div>
             <textarea ref={code} className="invite code" spellCheck={false} aria-label={tr("misc:welcome.pageHtml")} value={html} onChange={(e) => setHtml(e.target.value)} placeholder="<h1>{server}</h1>" />
             <p className={tooLong ? "err-text" : "muted"}>
-              {size} of {d.max} bytes{tooLong ? ". The game cuts off longer pages, so trim it, or host it as a web page instead." : "."}
+              {tooLong ? tr("misc:welcome.sizeTooLong", { size, max: d.max }) : tr("misc:welcome.size", { size, max: d.max })}
             </p>
             <div className="chips">
               {PLACEHOLDERS.map(([k, label]) => (
@@ -155,7 +155,7 @@ export function Welcome({ target }: { target: string }) {
             </div>
           </div>
           <div className="panel">
-            <h3>Preview</h3>
+            <h3>{tr("misc:welcome.previewTitle")}</h3>
             <iframe className="motd-preview" title={tr("misc:welcome.preview")} sandbox="" srcDoc={preview} />
             <p className="muted">{tr("misc:welcome.previewNote")}</p>
           </div>

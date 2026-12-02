@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, Switch, useConfirm, useToast } from "../ui";
-import { tr, Trans } from "../i18n";
+import { tr, Trans, serverText } from "../i18n";
 
 /** Advanced Bot Interaction (voice.rs): the bots hear what people say on voice. */
 type Status = {
@@ -63,7 +63,7 @@ export function Voice({ server }: { server: ServerInfo }) {
   const install = () =>
     run(key("install"), async () => {
       const r = await post("/api/voice/install");
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       let misses = 0;
       for (;;) {
         await new Promise((res) => setTimeout(res, 1500));
@@ -76,7 +76,7 @@ export function Voice({ server }: { server: ServerInfo }) {
         setSt(now);
         if (now.installing) continue;
         if (now.installed) toast(tr("misc:voice.installed"));
-        else toast(now.error || tr("misc:voice.stopped"), true);
+        else toast(serverText(now) || tr("misc:voice.stopped"), true);
         return;
       }
     }, tr("misc:voice.downloadingModels"));
@@ -85,7 +85,7 @@ export function Voice({ server }: { server: ServerInfo }) {
     if (!(await ask(tr("misc:voice.removeAsk"), { ok: tr("misc:voice.remove"), danger: true }))) return;
     run(key("uninstall"), async () => {
       const r = await post("/api/voice/uninstall");
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else toast(tr("misc:voice.removed"));
       await load();
     }, tr("misc:voice.removing"));
@@ -94,7 +94,7 @@ export function Voice({ server }: { server: ServerInfo }) {
   const toggle = (on: boolean) =>
     run(key("save"), async () => {
       const r = await post(`/api/servers/${server.id}/voice`, { enabled: on });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       await load();
     }, on ? (st?.remote ? tr("misc:voice.settingUp") : tr("misc:voice.turningOn")) : tr("misc:voice.turningOff"));
 
@@ -115,8 +115,8 @@ export function Voice({ server }: { server: ServerInfo }) {
         {!st.installed ? (
           <div className="row between">
             <div>
-              <b>Install</b>
-              <p className="muted">Downloads the speech and understanding models ({mb(st.model_bytes)}) once, for every server on this computer.</p>
+              <b>{tr("misc:voice.install")}</b>
+              <p className="muted">{tr("misc:voice.installNote", { size: mb(st.model_bytes) })}</p>
             </div>
             <BusyButton
               className="btn primary"
@@ -127,11 +127,11 @@ export function Voice({ server }: { server: ServerInfo }) {
             />
           </div>
         ) : null}
-        {!st.installed && st.error ? <p className="err-text">{st.error}</p> : null}
+        {!st.installed && st.error ? <p className="err-text">{serverText(st)}</p> : null}
         {st.installed && (
           <>
             {st.remote && !st.enabled && (
-              <p className="muted">Turning it on puts the voice programs on the server and downloads the models there ({mb(st.model_bytes)}). It runs with the server and can only talk to the server itself.</p>
+              <p className="muted">{tr("misc:voice.remoteNote", { size: mb(st.model_bytes) })}</p>
             )}
             {(
               <div className="setting">

@@ -13,7 +13,7 @@ import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, use
 import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
-import { gameLanguage, tr, Trans, useT } from "../i18n";
+import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -112,7 +112,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   const opts = optsQ.data && Array.isArray(optsQ.data.modes) ? optsQ.data : null;
   const launchMenu = () => run(key("open"), async () => {
     const r = await postJson<LaunchReply>("/api/app/launch", { menu: true, lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else {
       toast(tr("play:launch.opening", { game }));
       if (r.note) toast(r.note);
@@ -132,7 +132,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
       const r = await postJson<LaunchReply>("/api/app/launch", { ...(map ? { map } : {}), ...(bots !== undefined ? { bots } : {}), ...start, ...(restart ? { restart: true } : {}), lang: gameLanguage() }).catch((): LaunchReply => ({ error: tr("common:errors.unreachable") }));
       if (r.error) {
         endLaunch(tk);
-        toast(r.error, true);
+        toast(serverText(r), true);
       } else {
         toast(tr("play:launch.starting", { game }));
         // (quiet: the app put the fixed Ham Sandwich back before starting, hamguard.rs)

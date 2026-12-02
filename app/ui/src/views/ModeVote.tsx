@@ -1,4 +1,4 @@
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJsonAt, postJson, targetKey, useActions } from "../api";
 import { useTarget } from "../queries";
@@ -26,7 +26,7 @@ export function ModeVoteList({ data }: { data: Online }) {
   const send = (body: { modes?: string[]; reset?: boolean }, done: string) =>
     run(key, async () => {
       const r = await postJson<ModeVoteData>("/api/modevote", body);
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       qc.setQueryData(queryKey, r);
       toast(done);
     }, tr("misc:modeVote.saving"));

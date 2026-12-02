@@ -64,8 +64,8 @@ const COMMANDS: [string, string][] = [
  *  server, Repair in its Mods tab (puts every part of Loner-Strike back, keeping its settings). */
 export function setupPlace(server: string | null) {
   if (!ON_THIS_COMPUTER) return SETUP_ON_COMPUTER;
-  if (server && isSharedId(server)) return tr("match:askTheServerSOwner");
-  return server ? tr("match:toAddItOpenThis") : tr("match:toAddItUseRun");
+  if (server && isSharedId(server)) return tr("match:missing.askOwner");
+  return server ? tr("match:missing.repairServer") : tr("match:missing.runSetup");
 }
 
 /** Something setup adds is missing: says so, where to add it, and (for your own game) a way there. */
@@ -109,7 +109,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
         setD(r);
       }
     } catch (e) {
-      if (!isAbort(e)) setError(t("couldnTReachTheApp"));
+      if (!isAbort(e)) setError(t("unreachable"));
     } finally {
       loading.current = false;
     }
@@ -124,7 +124,7 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
 
   const queue = useQueuedSave<Settings>();
   const post = async (path: string, body: unknown, done?: string) => {
-    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: t("couldnTReachTheApp") }));
+    const r = await postJson<Reply>(path, body).catch(() => ({ ok: false as const, error: t("unreachable") }));
     if (failed(r)) {
       toast(serverText(r), true);
       return false;
@@ -143,18 +143,18 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
   const { state } = useGameState();
   const people = state?.online ? state.players.filter((p) => !p.bot && !p.host).length : null;
   const switchMode = async () => {
-    if (people !== 0 && !(await ask(people ? t("switchAskPlayers", { count: people }) : t("switchToMatchModeThe"), { ok: t("switchAndRestart") }))) return;
+    if (people !== 0 && !(await ask(people ? t("switchAskPlayers", { count: people }) : t("switch.ask"), { ok: t("switch.confirm") }))) return;
     await switchNow();
   };
   const switchNow = () => run(key("act:switch"), async () => {
     try {
       await cmd("gm_mode", [MODE]);
-      toast(t("switchingToMatchModeThe"));
+      toast(t("switch.done"));
     } catch (e) {
       toast((e as Error).message, true);
     }
     setTimeout(refresh, 4000);
-  }, t("switchingToMatchMode"));
+  }, t("switch.busy"));
 
   if (!d)
     return (
@@ -167,13 +167,13 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
   return (
     <div className="stack narrow match">
       {!d.installed && (
-        <NeedsSetup className="panel match-note" text={local ? t("noMatchGame") : t("noMatchServer")} after={t("yourSettingsHereAreKept")} />
+        <NeedsSetup className="panel match-note" text={local ? t("noMatchGame") : t("noMatchServer")} after={t("settings.kept")} />
       )}
       <Now d={d} local={local} busy={busy} acting={(a) => isBusy(key(`act:${a}`))} act={act} switchMode={switchMode} />
       <MatchSettings s={d.settings} save={save} target={target} />
       <History matches={d.matches} />
       <section>
-        <SectionHead title={t("inGameCommands")} note={t("playersTypeTheseInChat")} />
+        <SectionHead title={t("commands.title")} note={t("commands.note")} />
         <dl className="match-commands">
           {COMMANDS.map(([c, what]) => (
             <div key={c}>
@@ -190,11 +190,11 @@ export function MatchMode({ target = "local" }: { target?: string } = {}) {
 type Act = (action: string, done: string, confirm?: string) => void;
 /** What the top bar says while a match action is sent. */
 const ACTING = (): Record<string, string> => ({
-  start: tr("match:startingTheMatch"),
-  unpause: tr("match:endingThePause"),
-  pause: tr("match:callingAPause"),
-  restart: tr("match:restartingTheMatch"),
-  warmup: tr("match:stoppingTheMatch"),
+  start: tr("match:busy.start"),
+  unpause: tr("match:busy.endPause"),
+  pause: tr("match:busy.pause"),
+  restart: tr("match:busy.restart"),
+  warmup: tr("match:busy.stop"),
 });
 /** The confirm button for an action that asks first. */
 const CONFIRM_OK = (): Record<string, string> => ({ restart: tr("match:restartMatch"), warmup: tr("match:stopMatch") });
@@ -208,9 +208,9 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
       <section>
         <SectionHead title={t("now")} />
         <div className="panel match-now">
-          <p>{t("matchModeIsnTOn")}</p>
+          <p>{t("off.text")}</p>
           {d.installed && (
-            <BusyButton className="btn primary" busy={acting("switch")} disabled={busy} label={t("switchToMatchMode")} busyLabel={t("switching")} onClick={switchMode} />
+            <BusyButton className="btn primary" busy={acting("switch")} disabled={busy} label={t("switch.button")} busyLabel={t("switching")} onClick={switchMode} />
           )}
         </div>
       </section>
@@ -245,7 +245,7 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
               {s.overtime ? ", overtime" : s.half > 1 ? ", second half" : ", first half"}
             </span>
           )}
-          {s.pause_pending ? <span>{tr("match:aPauseStartsAtThe")}</span> : null}
+          {s.pause_pending ? <span>{tr("match:pauseAtFreeze")}</span> : null}
           {s.paused && s.pause_left > 0 ? <span>{t("pauseLeft", { count: s.pause_left })}</span> : null}
         </div>
         {live && (
@@ -264,11 +264,11 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
         {spec.length > 0 && <p className="muted match-spec">Watching: {spec.map((p) => p.name).join(", ")}</p>}
         <div className="row match-actions">
           {s.phase === "warmup" && (
-            <BusyButton className="btn primary" busy={acting("start")} disabled={busy} label={tr("match:startNow")} busyLabel={tr("match:starting")} onClick={() => act("start", tr("match:startingTheMatch"))} />
+            <BusyButton className="btn primary" busy={acting("start")} disabled={busy} label={tr("match:startNow")} busyLabel={tr("match:starting")} onClick={() => act("start", tr("match:busy.start"))} />
           )}
           {s.phase === "live" &&
             (s.paused || s.pause_pending ? (
-              <BusyButton className="btn primary" busy={acting("unpause")} disabled={busy} label={tr("match:endThePause")} busyLabel={tr("match:ending")} onClick={() => act("unpause", tr("match:pauseEnded"))} />
+              <BusyButton className="btn primary" busy={acting("unpause")} disabled={busy} label={tr("match:pauseEnd")} busyLabel={tr("match:ending")} onClick={() => act("unpause", tr("match:pauseEnded"))} />
             ) : (
               <BusyButton busy={acting("pause")} disabled={busy} label={tr("match:pause")} busyLabel={tr("match:pausing")} onClick={() => act("pause", tr("match:pauseCalled"))} />
             ))}
@@ -277,17 +277,17 @@ function Now({ d, local, busy, acting, act, switchMode }: { d: Data; local: bool
               <BusyButton
                 busy={acting("restart")}
                 disabled={busy}
-                label={s.phase === "knife" || s.phase === "vote" ? tr("match:redoTheKnifeRound") : tr("match:restartTheMatch")}
+                label={s.phase === "knife" || s.phase === "vote" ? tr("match:restart.knife") : tr("match:restart.title")}
                 busyLabel={tr("match:restarting")}
-                onClick={() => act("restart", "Restarted", s.phase === "live" ? tr("match:restartTheMatchFrom0") : undefined)}
+                onClick={() => act("restart", "Restarted", s.phase === "live" ? tr("match:restart.ask") : undefined)}
               />
               <BusyButton
                 className="btn danger"
                 busy={acting("warmup")}
                 disabled={busy}
-                label={tr("match:stopTheMatch")}
+                label={tr("match:stop.button")}
                 busyLabel={tr("match:stopping")}
-                onClick={() => act("warmup", tr("match:backToWarmup"), s.phase === "live" ? tr("match:stopTheMatchAndGo") : undefined)}
+                onClick={() => act("warmup", tr("match:stop.confirm"), s.phase === "live" ? tr("match:stop.ask") : undefined)}
               />
             </>
           )}
@@ -309,7 +309,7 @@ function Roster({ title, players, warmup }: { title: string; players: Player[]; 
           {players.map((p, i) => (
             <li key={`${p.name}-${i}`}>
               <span className="match-name">{p.name}</span>
-              {p.captain ? <><span className="match-pill">{t("captain")}</span><Info text={t("usuallyThePlayerOnThis")} /></> : null}
+              {p.captain ? <><span className="match-pill">{t("captain")}</span><Info text={t("captainNote")} /></> : null}
               {p.bot ? <span className="match-pill dim">{t("bot")}</span> : null}
               {warmup && !p.bot && <span className={`match-pill ${p.ready ? "ok" : "dim"}`}>{p.ready ? "Ready" : t("notReady")}</span>}
             </li>
@@ -325,29 +325,29 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
   // each setting is off while its own change saves
   const { run, busy } = useActions();
   const key = (s: Partial<Settings>) => `matchmode:${target}:setting:${Object.keys(s).join(",")}`;
-  const save = (s: Partial<Settings>) => run(key(s), async () => { await send(s); }, t("savingMatchSettings"));
+  const save = (s: Partial<Settings>) => run(key(s), async () => { await send(s); }, t("settings.saving"));
   const saving = (k: keyof Settings) => busy(key({ [k]: true }));
   return (
     <section>
       <SectionHead
-        title={t("matchSettings")}
-        note={t("theseApplyFromTheNext")}
+        title={t("settings.title")}
+        note={t("settings.note")}
       />
       <div className="settings">
         <Choice
           label={t("length")}
-          note={t("firstTo16Mr15Or")}
+          note={t("settings.lengthNote")}
           values={[30, 24]}
           current={s.max_rounds}
           busy={saving("max_rounds")}
-          show={(v) => (v === 30 ? "MR15, 30 rounds" : t("mr1224Rounds"))}
+          show={(v) => (v === 30 ? "MR15, 30 rounds" : t("settings.mr12"))}
           pick={(v) => save({ max_rounds: v })}
         />
-        <Toggle label={t("overtime")} note={t("onATieBlocksOf")} on={s.overtime} busy={saving("overtime")} set={(v) => save({ overtime: v })} />
-        <Toggle label={t("knifeRound")} note={t("knivesOnlyBeforeTheMatch")} on={s.knife} busy={saving("knife")} set={(v) => save({ knife: v })} />
+        <Toggle label={t("overtime")} note={t("settings.overtimeNote")} on={s.overtime} busy={saving("overtime")} set={(v) => save({ overtime: v })} />
+        <Toggle label={t("knifeRound")} note={t("settings.knifeNote")} on={s.knife} busy={saving("knife")} set={(v) => save({ knife: v })} />
         <Choice
-          label={t("playersToStart")}
-          note={t("bothTeamsTogetherWithBots")}
+          label={t("settings.playersToStart")}
+          note={t("settings.playersNote")}
           values={PLAYERS}
           current={s.players}
           busy={saving("players")}
@@ -356,15 +356,15 @@ function MatchSettings({ s, save: send, target }: { s: Settings; save: (s: Parti
         />
         <Toggle
           label={t("bots")}
-          note={t("onBotsPlayAsYour")}
+          note={t("settings.botsNote")}
           on={s.bots}
           busy={saving("bots")}
           set={(v) => save({ bots: v })}
         />
-        <Choice label={t("pausesPerTeam")} note={t("tacticalPausesACaptainCan")} values={PAUSES} current={s.pauses} busy={saving("pauses")} show={(v) => (v ? `${v}` : "None")} pick={(v) => save({ pauses: v })} />
+        <Choice label={t("settings.pauses")} note={t("settings.pausesNote")} values={PAUSES} current={s.pauses} busy={saving("pauses")} show={(v) => (v ? `${v}` : "None")} pick={(v) => save({ pauses: v })} />
         <Choice
-          label={t("pauseLength")}
-          note={t("afterThisAnyoneCanEnd")}
+          label={t("settings.pauseLength")}
+          note={t("settings.pauseLengthNote")}
           values={PAUSE_SECONDS}
           current={s.pause_seconds}
           busy={saving("pause_seconds")}
@@ -380,9 +380,9 @@ function History({ matches }: { matches: Match[] }) {
   const { t } = useT("match");
   return (
     <section>
-      <SectionHead title={t("pastMatches")} note={matches.length ? t("theLast50NewestFirst") : undefined} />
+      <SectionHead title={t("history.title")} note={matches.length ? t("history.note") : undefined} />
       {matches.length === 0 ? (
-        <p className="muted">{t("noFinishedMatchesYetResults")}</p>
+        <p className="muted">{t("history.none")}</p>
       ) : (
         <ul className="match-history">
           {matches.filter((m) => m.teams?.length >= 2).map((m, i) => (

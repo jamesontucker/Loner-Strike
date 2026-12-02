@@ -153,7 +153,7 @@ function Shell() {
       const r = hl
         ? await postJson<{ ok?: boolean; error?: string }>("/api/app/game", { hl, game })
         : await postJson<{ ok?: boolean; error?: string }>("/api/servers/select", { id: `local:${game}` });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       // a start sent to the other game isn't this one's, and neither is its live state
       usePlayDrafts.getState().endLaunch("local");
       forgetLive();
@@ -219,7 +219,7 @@ function Shell() {
         // same key as Settings' Check now button, so it shows there too
         await once("app:update:check", async () => {
           const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; version?: string; error?: string } => ({ error: tr("nav:update.checkFailed") }));
-          if (r.error) toast(r.error, true);
+          if (r.error) toast(serverText(r), true);
           else {
             noteUpdateChecked();
             toast(r.available ? tr("nav:update.outInstall", { version: r.version }) : tr("nav:update.latest"));
@@ -633,7 +633,7 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
   // (the same key and words as Settings' Install, so both show it's going in)
   const install = () => run("app:update:install", async () => {
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: tr("nav:update.didntInstall") }));
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else {
       setRestarting(true);
       toast(tr("nav:update.installedRestarting"));

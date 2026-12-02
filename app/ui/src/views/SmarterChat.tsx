@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 
 type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean };
 type Download = { id: string; percent: number; done: boolean; error: string | null } | null;
@@ -53,7 +53,7 @@ export function SmarterChat() {
       title={tr("bots:smartChat.title")}
       note={
         <>
-          <span className="tag">Experimental</span> Bots answer you in their own words.
+          <span className="tag">{tr("bots:smartChat.experimental")}</span> {tr("bots:smartChat.note")}
           <Info text={tr("bots:smartChat.info")} />
         </>
       }
@@ -83,14 +83,14 @@ export function SmarterChat() {
   const set = (body: { enabled?: boolean; model?: string }, key: string, label: string) =>
     act(key, async () => {
       const r = await postJson<ScInfo>("/api/smartchat/set", body);
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else queryClient.setQueryData(KEY, r);
     }, label);
 
   const download = (m: Model) =>
     act("smartchat:dl", async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/download", { id: m.id });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       // follow it to the end (the page may close meanwhile; the download carries on)
       let misses = 0;
       for (;;) {
@@ -106,7 +106,7 @@ export function SmarterChat() {
         queryClient.setQueryData(KEY, info);
         const x = info.download;
         if (!x || x.id !== m.id) return;
-        if (x.done) return x.error ? toast(x.error, true) : toast(tr("bots:smartChat.downloaded", { name: m.name }));
+        if (x.done) return x.error ? toast(serverText(x), true) : toast(tr("bots:smartChat.downloaded", { name: m.name }));
       }
     }, tr("bots:smartChat.downloading", { name: m.name }));
 
@@ -114,7 +114,7 @@ export function SmarterChat() {
     if (!(await ask(tr("bots:smartChat.removeAsk", { name: m.name, size: size(m.size) }), { ok: tr("bots:smartChat.remove"), danger: true }))) return;
     act(`smartchat:rm:${m.id}`, async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/smartchat/remove", { id: m.id });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else toast(tr("bots:smartChat.removed", { name: m.name }));
       await reload();
     }, tr("bots:smartChat.removing", { name: m.name }));
@@ -208,7 +208,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
     const start = () =>
       postJson<{ error?: string }>("/api/smartchat/try/start", { model })
         .then((r) => {
-          if (r.error && live) toast(r.error, true);
+          if (r.error && live) toast(serverText(r), true);
           reload();
         })
         .catch(() => null);
@@ -239,7 +239,7 @@ function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) {
     setAsking(true);
     try {
       const r = await postJson<{ replies?: Reply[]; error?: string }>("/api/smartchat/try", { message: m });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else setReplies(r.replies ?? []);
     } catch {
       toast(tr("bots:smartChat.unreachable"), true);

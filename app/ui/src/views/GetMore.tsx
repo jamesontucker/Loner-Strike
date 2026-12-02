@@ -15,13 +15,13 @@ const SORTS = (): [string, string][] => [["popular", tr("getMore:mostDownloaded"
 // Shown until the server sends its own list
 const FALLBACK_SECTIONS = (): GbSection[] => [["maps", tr("getMore:maps"), [[5474, tr("getMore:allMaps")]]]];
 const NOTES = (): Record<string, string> => ({
-  maps: tr("getMore:onlyMapFilesAreCopied"),
-  default: tr("getMore:theseReplaceTheGameS"),
+  maps: tr("getMore:note.maps"),
+  default: tr("getMore:note.replace"),
 });
 /** A dedicated server can only send players what has a name of its own: maps, and weapon
  *  skins and player models, which go in under new names (servercontent.rs). */
 const SERVER_SECTIONS = ["maps", "skins", "players"];
-const SERVER_NOTE = () => tr("getMore:playersDownloadWhatThisServer");
+const SERVER_NOTE = () => tr("getMore:note.serverDownload");
 type Slots = { map?: string; models?: number; sounds?: number; generic?: number };
 type ServerContent = { items: { mod: number; section: string }[]; slots: Slots | null; limit: number; ours: number };
 /** Shared by the browser and the lists of what you have, so removing shows on both. */
@@ -153,7 +153,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     for (const j of list) {
       if ((j.state === "done" || j.state === "error") && !seenDone.current.has(j.id)) {
         seenDone.current.add(j.id);
-        toast(j.message || (j.state === "done" ? tr("getMore:installed") : tr("getMore:couldnTInstallThat")), j.state === "error");
+        toast(j.message || (j.state === "done" ? tr("getMore:installed") : tr("getMore:installFailed")), j.state === "error");
         if (j.state === "done") {
           onInstalled();
           setItems((old) => old.map((m) => (m.id === j.mod ? { ...m, installed: true } : m)));
@@ -167,10 +167,10 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     const d = await getJson<GbDetails>(`/api/gb/mod/${id}?section=${section}`).catch((e) => (isAbort(e) ? undefined : null));
     if (d === undefined) return;
     if (d && !(d as unknown as { error?: string }).error) setOpen(d);
-    else toast(tr("getMore:couldnTLoadTheDetails"), true);
+    else toast(tr("getMore:detailsFailed"), true);
   }, `Opening ${name}…`);
   const install = (mod: number, file: number, name: string) => run(key(`install:${mod}:${file}`), async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/install", { mod, file, section }).catch(() => ({ error: tr("getMore:couldnTStartTheDownload") }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/install", { mod, file, section }).catch(() => ({ error: tr("getMore:downloadFailed") }));
     if (r.error) toast(serverText(r), true);
     else {
       toast(tr("getMore:downloading"));
@@ -178,9 +178,9 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     }
   }, `Installing ${name}…`);
   const remove = async (mod: number, name: string) => {
-    if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:itsMapsAreDeleted") : tr("getMore:theGameSOriginalFiles") }), { ok: tr("getMore:remove"), danger: true }))) return;
+    if (!(await ask(tr("getMore:removeAsk", { name, what: section === "maps" ? tr("getMore:mapsDeleted") : tr("getMore:originalsBack") }), { ok: tr("getMore:remove"), danger: true }))) return;
     await run(removeKey(section, mod), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: tr("getMore:couldnTRemoveIt") }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod, section }).catch(() => ({ error: tr("getMore:removeFailed") }));
       if (r.error) return toast(serverText(r), true);
       toast(`Removed ${name}`);
       setOpen(null);
@@ -198,7 +198,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
     const a = new Audio(url);
     a.onended = () => setPlaying(null);
     // a pause from the next click rejects play() with AbortError: that's not a failure
-    a.play().then(() => setPlaying(id)).catch((e: Error) => e.name !== "AbortError" && toast(tr("getMore:couldnTPlayThePreview"), true));
+    a.play().then(() => setPlaying(id)).catch((e: Error) => e.name !== "AbortError" && toast(tr("getMore:previewFailed"), true));
     player.current = a;
   };
   useEffect(() => () => player.current?.pause(), []);
@@ -215,16 +215,16 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="get-more" title={title} note={`From GameBanana's Counter-Strike 1.6 section. ${server ? (section === "maps" ? NOTES().maps : SERVER_NOTE()) : NOTES()[section] ?? NOTES().default}`}>
+        <SectionHead docs="get-more" title={title} note={tr("getMore:fromGameBanana", { more: server ? (section === "maps" ? NOTES().maps : SERVER_NOTE()) : NOTES()[section] ?? NOTES().default })}>
           {back && <button className="btn" onClick={back.go}>{back.label}</button>}
-          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label={tr("getMore:madeWithLonerStrikeCommunity")} />}{/* (community) */}
+          {!server && <CommunityLink kind={COMMUNITY_KIND[section] ?? "all"} label={tr("getMore:madeWithCommunity")} />}{/* (community) */}
           {ON_THIS_COMPUTER && !isSharedId(targetKey()) && (
             <BusyButton busy={busy(key(`add-file:${section}`))} label={tr("getMore:addFromAFile")} busyLabel={tr("getMore:adding")} onClick={() => run(key(`add-file:${section}`), async () => {
               const r = await addFromFile(section);
               if (!r) return;
-              toast(r.message, !r.ok);
+              toast(serverText(r, "message"), !r.ok);
               if (r.ok) onInstalled();
-            }, `Adding ${label.toLowerCase()} from a file…`)} />
+            }, tr("getMore:addingFromFile", { what: label.toLowerCase() }))} />
           )}
         </SectionHead>
         {server && !only && <SlotsBar />}
@@ -316,7 +316,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
             </div>
           );
         })}
-        {!items.length && !loading && !error && <p className="muted">{tr("getMore:nothingMatchesTryAnotherSearch")}</p>}
+        {!items.length && !loading && !error && <p className="muted">{tr("getMore:noMatch")}</p>}
         {!items.length && loading && Array.from({ length: 10 }, (_, i) => <div key={i} className="map-card ghost" aria-hidden="true"><div className="map-pic" /><span className="ghost-label" /></div>)}
       </div>
       {!done && items.length > 0 && (
@@ -348,16 +348,16 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
                     <div>
                       <span>{f.file} <small>{size(f.size)}</small></span>
                       {f.replaces && f.replaces.length > 0 && (
-                        <p className="muted small-note">Replaces {f.replaces.length === 1 ? f.replaces[0] : `${f.replaces.length} game files (${f.replaces.slice(0, 3).join(", ")}${f.replaces.length > 3 ? " and more" : ""})`}. Backed up first.</p>
+                        <p className="muted small-note">{f.replaces.length === 1 ? tr("getMore:replacesOne", { file: f.replaces[0] }) : tr(f.replaces.length > 3 ? "getMore:replacesMore" : "getMore:replacesFew", { count: f.replaces.length, list: f.replaces.slice(0, 3).join(", ") })}</p>
                       )}
                       {f.conflicts && f.conflicts.length > 0 && (
                         <p className="err-text small-note">{tr("getMore:conflicts", { list: [...new Set(f.conflicts.map((c) => c.name))].join(", ") })}</p>
                       )}
-                      {f.listed === false && <p className="muted small-note">{tr("getMore:itsContentsAreCheckedAfter")}</p>}
+                      {f.listed === false && <p className="muted small-note">{tr("getMore:checkedAfter")}</p>}
                     </div>
-                    {f.virus ? <span className="muted">{tr("getMore:flaggedByGamebananaSVirus")}</span> : f.supported ? (
+                    {f.virus ? <span className="muted">{tr("getMore:virusFlag")}</span> : f.supported ? (
                       <BusyButton className="btn primary" busy={busy(key(`install:${open.id}:${f.id}`))} disabled={!!jobFor(open.id)} label={jobFor(open.id) ? jobText(jobFor(open.id)!) : server && section !== "maps" ? tr("getMore:useOnThisServer") : "Install"} busyLabel={tr("getMore:installing")} onClick={() => install(open.id, f.id, open.name)} />
-                    ) : <span className="muted">{tr("getMore:canTOpenThisKind")}</span>}
+                    ) : <span className="muted">{tr("getMore:cantOpen")}</span>}
                   </li>
                 ))}
               </ul>
@@ -386,7 +386,7 @@ function SlotsBar() {
   if (!d) return null;
   const s = d.slots;
   if (!s || s.models === undefined) {
-    return <p className="muted small-note">{t("theServerCountsWhatEach")}</p>;
+    return <p className="muted small-note">{t("precacheNote")}</p>;
   }
   const near = (n?: number) => (n ?? 0) >= d.limit - 32;
   return (
@@ -399,7 +399,7 @@ function SlotsBar() {
 const SECTION_NAME = (): Record<string, string> => ({ maps: tr("getMore:map"), skins: tr("getMore:weaponSkin"), players: tr("getMore:playerModel"), sounds: tr("getMore:sound"), sprays: tr("getMore:spray"), sprites: tr("getMore:effect"), gui: tr("getMore:hudMenus"), textures: tr("getMore:texturePack") });
 
 /** Everything downloaded into this game, in one place, to remove what you don't want. */
-function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingDownloadedYetAnythingYou") }: { onChanged: () => void; server?: boolean; only?: string[]; empty?: string }) {
+function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet") }: { onChanged: () => void; server?: boolean; only?: string[]; empty?: string }) {
   const { t } = useT("getMore");
   const toast = useToast();
   const ask = useConfirm();
@@ -416,10 +416,10 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingDow
     load();
   }, []);
   const remove = async (it: Installed) => {
-    const what = it.section === "maps" ? t("mapsDeleted", { count: it.maps?.length ?? 0 }) : it.server ? t("itSTakenOffThis") : t("theGameSOriginalFiles");
+    const what = it.section === "maps" ? t("mapsDeleted", { count: it.maps?.length ?? 0 }) : it.server ? t("offNextMap") : t("originalsBack");
     if (!(await ask(t("removeAsk", { name: it.name, what }), { ok: t("remove"), danger: true }))) return;
     await run(removeKey(it.section, it.mod), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod: it.mod, section: it.section }).catch(() => ({ error: t("couldnTRemoveIt") }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/gb/uninstall", { mod: it.mod, section: it.section }).catch(() => ({ error: t("removeFailed") }));
       if (r.error) return toast(serverText(r), true);
       toast(`Removed ${it.name}`);
       load();
@@ -429,17 +429,17 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingDow
   const setKey = (it: Installed) => `getmore:${targetKey()}:set:${it.section}:${it.mod}`;
   const setItem = (it: Installed, change: { who?: string; on?: boolean }) =>
     run(setKey(it), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>("/api/servercontent/set", { mod: it.mod, section: it.section, ...change }).catch(() => ({ error: t("couldnTSaveIt") }));
+      const r = await postJson<{ ok?: boolean; error?: string }>("/api/servercontent/set", { mod: it.mod, section: it.section, ...change }).catch(() => ({ error: t("saveFailed") }));
       if (r.error) return toast(serverText(r), true);
       toast(t("changedNext", { name: it.name }));
       load();
     }, `Saving ${it.name}…`);
-  if (failed && !list) return <LoadError text={t("couldnTLoadWhatS")} onRetry={load} />;
+  if (failed && !list) return <LoadError text={t("installedLoadFailed")} onRetry={load} />;
   if (!list) return <Skeleton />;
   if (!list.length) return <p className="muted">{empty}</p>;
   return (
     <>
-    {!ON_THIS_COMPUTER && <p className="muted small-note">{t("toRemoveOneUseThe")}</p>}
+    {!ON_THIS_COMPUTER && <p className="muted small-note">{t("computerOnly")}</p>}
     <ul className="people installed-list">
       {list.map((it) => (
         <li key={`${it.section}:${it.mod}`}>
@@ -512,8 +512,8 @@ export function MySkins() {
     <MyContent
       kinds={["skins", "players", "sprays", "sprites", "gui"]}
       title={t("skinsModels")}
-      note={t("weaponSkinsPlayerModelsSprays")}
-      empty={t("nothingHereYetYourGame")}
+      note={t("skins.note")}
+      empty={t("skins.none")}
     />
   );
 }
@@ -529,7 +529,7 @@ export function ServerSkins() {
         server
         only={[shop]}
         title={shop === "skins" ? t("getWeaponSkins") : t("getPlayerModels")}
-        back={{ label: t("backToSkinsModels"), go: () => { setShop(null); setSeen((n) => n + 1); } }}
+        back={{ label: t("skins.back"), go: () => { setShop(null); setSeen((n) => n + 1); } }}
         onInstalled={() => {}}
       />
     );
@@ -537,21 +537,21 @@ export function ServerSkins() {
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="skins" title={t("skinsModels")} note={t("weaponSkinsAndPlayerModels")}>
+        <SectionHead docs="skins" title={t("skinsModels")} note={t("skins.noteServer")}>
           <span className="row">
             <button className="btn" onClick={() => setShop("skins")}>{t("getWeaponSkins")}</button>
             <button className="btn" onClick={() => setShop("players")}>{t("getPlayerModels")}</button>
           </span>
         </SectionHead>
         <SlotsBar />
-        <p className="muted small-note">{t("modesWithTheirOwnModels")}</p>
+        <p className="muted small-note">{t("modesKeepModels")}</p>
       </div>
       <InstalledList
         key={seen}
         server
         only={["skins", "players"]}
         onChanged={() => {}}
-        empty={t("thisServerUsesTheGame")}
+        empty={t("skins.noneServer")}
       />
     </div>
   );

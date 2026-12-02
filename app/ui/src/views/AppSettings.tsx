@@ -107,7 +107,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     if (!(await ask(t("phone.signOutAsk"), { ok: t("phone.signOut"), danger: true }))) return;
     await run("app:phones:reset", async () => {
       const r = await post<PhoneInfo & R>("/api/app/phone/reset");
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       setPhone(r);
       toast(t("phone.signedOut"));
     }, t("phone.signingOutAll"));
@@ -117,7 +117,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     if (!(await ask(msg, { ok: t("storage.delete"), danger: true }))) return;
     await run(`app:clear:${what}`, async () => {
       const r = await post("/api/app/storage/clear", { what });
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(t("storage.cleared"));
       loadStorage();
     }, what === "downloads" ? t("storage.clearingDownloads") : t("storage.clearingPictures"));
@@ -131,7 +131,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   }, t("help.collectingLong"));
   const addFolder = () => run("app:folder:add", async () => {
     const picked = await post<{ dir?: string | null } & R>("/api/servers/pick-folder", { purpose: "game" });
-    if (picked.error) return toast(picked.error, true);
+    if (picked.error) return toast(serverText(picked), true);
     if (!picked.dir) return;
     const r = await post<Prefs & R>("/api/app/game-folder", { dir: picked.dir });
     if (r.error) return toast(serverText(r), true);
@@ -144,19 +144,19 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     let dir = "";
     if (!reset) {
       const picked = await post<{ dir?: string | null } & R>("/api/servers/pick-folder", { purpose: "servers" });
-      if (picked.error) return toast(picked.error, true);
+      if (picked.error) return toast(serverText(picked), true);
       if (!picked.dir) return;
       dir = picked.dir;
     }
     const r = await post<ServersDir & R>("/api/app/servers-folder", { dir });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     queryClient.setQueryData(SERVERS_DIR, r);
     toast(reset ? t("serversDir.backToUsual") : t("serversDir.picked"));
   }, reset ? t("serversDir.goingBack") : t("game.choosingFolder"));
   const dirBusy = busy("app:servers-dir") || busy("app:servers-dir:reset");
   const removeFolder = (dir: string) => run(`app:folder:remove:${dir}`, async () => {
     const r = await post<Prefs & R>("/api/app/game-folder/remove", { dir });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     setPrefsData((p) => ({ ...p, game_folders: r.game_folders }));
     reloadScan();
     toast(t("game.forgotten"));
@@ -174,7 +174,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
   const check = () => run("app:update:check", async () => {
     const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; error?: string } => ({ error: t("updates.checkFailed") }));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     noteUpdateChecked();
     setChecked(r.available ? "" : "latest");
     reloadApp();
@@ -182,7 +182,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
   const install = () => run("app:update:install", async () => {
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: t("updates.notInstalled") }));
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else {
       setRestarting(true);
       toast(t("updates.installed"));
@@ -199,12 +199,12 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     const game = app.game.id;
     await run("app:uninstall", async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: inst.hl, games: [game] }).catch(() => ({ error: t("unreachable") }));
-      if (r.error) return toast(r.error, true);
+      if (r.error) return toast(serverText(r), true);
       toast(t("setup.removingFrom", { game: title }));
       // runs on even if you leave this page, so the spinner stays until it's done
       const j = await waitForSetupJob();
       if (!j) return toast(t("setup.lostTrack"), true);
-      if (j.state === "error") toast(j.error || t("setup.removeFailed"), true);
+      if (j.state === "error") toast(serverText(j) || t("setup.removeFailed"), true);
       else {
         // that was the last game with Loner-Strike: the intro shows again next time, like a first run
         if (!other) {
@@ -589,18 +589,18 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/uninstall", { hl: g.hl, games: [g.id] }).catch(() => ({ error: t("unreachable") }));
       if (r.error) {
         setStep("");
-        return toast(r.error, true);
+        return toast(serverText(r), true);
       }
       const j = await waitForSetupJob();
       if (!j || j.state === "error") setStep("");
-      if (!j || j.state === "error") return toast(j?.error || t("nuke.removeFailed", { game: gameTitle(g.id) }), true);
+      if (!j || j.state === "error") return toast(serverText(j) || t("nuke.removeFailed", { game: gameTitle(g.id) }), true);
     }
     setStep(t("nuke.deleting"));
     type Done = { ok?: boolean; error?: string; failed?: string[] };
     const r: Done = await postJson<Done>("/api/app/remove-everything").catch((): Done => ({ error: t("unreachable") }));
     if (r.error) {
       setStep("");
-      return toast(r.error, true);
+      return toast(serverText(r), true);
     }
     try { localStorage.clear(); sessionStorage.clear(); } catch { /* private window */ }
     const failed = r.failed ?? [];

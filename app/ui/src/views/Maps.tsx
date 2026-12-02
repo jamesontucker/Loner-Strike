@@ -14,16 +14,16 @@ import { remixUpdates, type RemixUpdate } from "./tools/editor/compileApi"; // P
 /** Where a map came from and whether it's hidden or new to the bots: one menu, so the chips stay about map types. */
 const SHOW = (): [string, string][] => [
   ["all", tr("maps:allMaps")], ["stock", tr("maps:cameWithTheGame")], ["download", tr("maps:downloaded")], ["added", tr("maps:addedByYou")],
-  ["nonav", tr("maps:botsHavenTLearnedIt")], ["hidden", tr("maps:hidden")],
+  ["nonav", tr("maps:card.notLearned")], ["hidden", tr("maps:hidden")],
   ["community", tr("maps:fromCommunity")], ["mine", tr("maps:madeByMe")], // (community: origins, from Tools > Community)
 ];
-const TEACH_INFO = () => tr("maps:aHiddenServerOnThis");
-const RELEARN_INFO = () => tr("maps:botsLearnThePickedMaps");
-const SEND_INFO = () => tr("maps:sendsWhatBotsLearnedAbout");
-const SHOW_INFO = () => tr("maps:hiddenMapsStayInstalledBut");
+const TEACH_INFO = () => tr("maps:teach.how");
+const RELEARN_INFO = () => tr("maps:teach.relearnNote");
+const SEND_INFO = () => tr("maps:card.sendNav");
+const SHOW_INFO = () => tr("maps:hiddenNote");
 const SORTS = (): [string, string][] => [["name", tr("maps:aToZ")], ["name-desc", tr("maps:zToA")], ["played", tr("maps:recentlyPlayed")], ["favs", tr("maps:favoritesFirst")], ["type", tr("maps:byType")], ["source", tr("maps:downloadedFirst")]];
 const SOURCE_ORDER = ["download", "added", "stock"];
-const SOURCE = () => ({ stock: tr("maps:cameWithTheGame"), download: tr("maps:downloadedFromGamebanana"), added: tr("maps:addedByYou"), server: tr("maps:fromAServerYouJoined") });
+const SOURCE = () => ({ stock: tr("maps:cameWithTheGame"), download: tr("maps:origin.gamebanana"), added: tr("maps:addedByYou"), server: tr("maps:origin.joined") });
 /** Where a map came from: one added with "Add a map file" is filed as a download (with a negative mod) but is yours. */
 const sourceOf = (m: MapInfo): MapInfo["source"] => (m.source === "download" && (m.mod ?? 0) < 0 ? "added" : m.source);
 /** A map only in the other game's folder that this game can't load: a Condition Zero map
@@ -32,8 +32,8 @@ const cantLoad = (m: MapInfo) => !!m.other && m.otherGame === "Condition Zero";
 /** What a map from the other game's folder says about itself: short on its card, whole on its sheet. */
 const otherNote = (m: MapInfo): [string, string] =>
   cantLoad(m)
-    ? [tr("maps:forConditionZero"), tr("maps:forConditionZeroCounterStrike")]
-    : [`From ${m.otherGame ?? "the other game"}`, tr("maps:fromCounterStrike16")];
+    ? [tr("maps:forConditionZero"), tr("maps:origin.czOnly")]
+    : [m.otherGame ? tr("maps:origin.fromGame", { game: m.otherGame }) : tr("maps:origin.fromOther"), tr("maps:origin.cs16")];
 /** Cards drawn at first: a few thousand at once makes the page slow; the rest come with Show more. */
 const PAGE = 150;
 
@@ -55,6 +55,7 @@ export function NoPicture({ name }: { name: string }) {
 /** A map's card. Memoised: the Maps page has hundreds of them, so the handlers take the
  *  map instead of being made per card, and a card only redraws when its own map changes. */
 export const MapCard = memo(function MapCard({ map, onClick, current, onFav, selected, originalUpdated }: { map: MapInfo; onClick: (map: MapInfo) => void; current?: boolean; onFav?: (map: MapInfo) => void; selected?: boolean; originalUpdated?: boolean }) {
+  useT("maps"); // (memo: re-render on a language change)
   // the picture can fail while the app is still looking for one: a newer answer in the
   // map list (thumb changes) tries again, with ?v= so the browser doesn't reuse the 404
   const [brokenFor, setBrokenFor] = useState<MapInfo["thumb"] | undefined>(undefined);
@@ -71,8 +72,8 @@ export const MapCard = memo(function MapCard({ map, onClick, current, onFav, sel
       <span className="map-label">{map.name}</span>
       {map.other && <span className="map-sub" title={otherNote(map)[1]}>{otherNote(map)[0]}</span>}
       {cm && <span className="map-sub" title={`From Community: ${cm.name}${cm.author ? ` by ${cm.author}` : ""}`}>Community{cm.author ? ` · ${cm.author}` : ""}</span>}
-      {!cm && mine && <span className="map-sub" title={tr("maps:youMadeThisMapCompiled")}>{tr("maps:madeByMe")}</span>}
-      {originalUpdated && <span className="map-sub" title={tr("maps:theMapYouRemixedWas")}>{tr("maps:originalUpdated")}</span>}
+      {!cm && mine && <span className="map-sub" title={tr("maps:card.madeByMe")}>{tr("maps:madeByMe")}</span>}
+      {originalUpdated && <span className="map-sub" title={tr("maps:card.originalUpdated")}>{tr("maps:originalUpdated")}</span>}
     </button>
   );
   if (!onFav) return card;
@@ -84,7 +85,7 @@ export const MapCard = memo(function MapCard({ map, onClick, current, onFav, sel
         <button
           type="button"
           className={`fav-toggle${map.fav ? " on" : ""}`}
-          aria-label={map.fav ? `Remove ${map.name} from favorites` : `Add ${map.name} to favorites`}
+          aria-label={map.fav ? tr("maps:fav.removeNamed", { name: map.name }) : tr("maps:fav.addNamed", { name: map.name })}
           title={map.fav ? tr("maps:removeFromFavorites") : tr("maps:addToFavorites")}
           onClick={() => onFav(map)}
         >
@@ -193,27 +194,27 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
     setChosen(new Set());
   };
   const teach = () => once(key("learn"), async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/navs/learn", { maps: [...chosen], relearn }).catch(() => ({ error: t("couldnTReachTheApp") }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/navs/learn", { maps: [...chosen], relearn }).catch(() => ({ error: t("unreachable") }));
     if (r.error) return toast(serverText(r), true);
     stopPicking();
     const j = await waitForSetupJob();
     const res = await getJsonAt<{ result?: { message?: string } | null }>("/api/navs/learn", null).catch(() => null);
     const msg = res?.result?.message;
-    if (!j) toast(t("lostTrackOfTheBots"), true);
-    else if (j.state === "done") toast(msg || t("botsLearnedTheMaps"));
-    else toast(msg || j.error || t("botsCouldnTLearnThose"), true);
+    if (!j) toast(t("teach.lostTrack"), true);
+    else if (j.state === "done") toast(msg || t("teach.done"));
+    else toast(msg || serverText(j) || t("teach.failed"), true);
     reload();
-  }, t("teachingBotsMaps"));
+  }, t("teach.busy"));
   const stopTeaching = () => once(key("learn-stop"), async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/navs/learn/stop").catch(() => ({ error: t("couldnTReachTheApp") }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/navs/learn/stop").catch(() => ({ error: t("unreachable") }));
     if (r.error) toast(serverText(r), true);
   }, t("stopping"));
   const sendNav = (name: string) => once(key(`send:${name}`), async () => {
     type Sent = { ok?: boolean; error?: string; message?: string; sent?: number };
-    const r = await postJson<Sent>("/api/navs/send", { map: name }).catch((): Sent => ({ error: t("couldnTReachTheApp") }));
+    const r = await postJson<Sent>("/api/navs/send", { map: name }).catch((): Sent => ({ error: t("unreachable") }));
     if (r.error) return toast(serverText(r), true);
     toast(r.message || t("sent"));
-  }, `Sending ${name} to your servers…`);
+  }, tr("maps:sendingNav", { name }));
 
   // the other game's maps (a Condition Zero map in CS 1.6, a CS 1.6 map in Condition
   // Zero) only show when asked for
@@ -255,7 +256,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
       : t("removeAsk", { name: map.name });
     if (!(await ask(msg, { ok: t("remove"), danger: true }))) return;
     await once(key(`remove:${map.mod}`), async () => {
-      const r = await postJson<{ ok?: boolean; error?: string; maps?: string[] }>("/api/gb/uninstall", { mod: map.mod, section: "maps" }).catch((): { ok?: boolean; error?: string; maps?: string[] } => ({ error: t("couldnTRemoveIt") }));
+      const r = await postJson<{ ok?: boolean; error?: string; maps?: string[] }>("/api/gb/uninstall", { mod: map.mod, section: "maps" }).catch((): { ok?: boolean; error?: string; maps?: string[] } => ({ error: t("removeFailed") }));
       if (r.error) return toast(serverText(r), true);
       toast(`Removed ${(r.maps ?? [map.name]).join(", ")}`);
       setPicked(null);
@@ -264,13 +265,13 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
   };
 
   const flag = (map: MapInfo, f: "fav" | "hidden", on: boolean) => once(key(`flag:${f}:${map.name}`), async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/mapflag", { flag: f, map: map.name, on }).catch(() => ({ error: t("couldnTSaveThat") }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/mapflag", { flag: f, map: map.name, on }).catch(() => ({ error: t("saveFailed") }));
     if (r.error) return toast(serverText(r), true);
     if (f === "hidden") toast(on ? t("nowHidden", { name: map.name }) : t("backInList", { name: map.name }));
-    if (f === "fav") toast(on ? `${map.name} added to favorites` : `${map.name} removed from favorites`);
+    if (f === "fav") toast(on ? tr("maps:fav.added", { name: map.name }) : tr("maps:fav.removed", { name: map.name }));
     setPicked(null);
     reload();
-  }, f === "fav" ? (on ? `Adding ${map.name} to favorites…` : `Removing ${map.name} from favorites…`) : on ? `Hiding ${map.name}…` : `Showing ${map.name} again…`);
+  }, f === "fav" ? (on ? tr("maps:fav.adding", { name: map.name }) : tr("maps:fav.removing", { name: map.name })) : on ? tr("maps:hidingNamed", { name: map.name }) : tr("maps:showingNamed", { name: map.name }));
 
   // the same function for every card, so the cards' memo holds
   const toggleFav = useStable((m: MapInfo) => flag(m, "fav", !m.fav));
@@ -278,35 +279,35 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
   return (
     <div className="stack">
       <div>
-        <SectionHead docs="maps" title={t("maps")} note={live ? t("pickAMapToPlay") : currentTarget() ? t("startTheServerToChange") : t("pickAMapToStart")}>
+        <SectionHead docs="maps" title={t("maps")} note={live ? t("hint.playNow") : currentTarget() ? t("hint.startServer") : t("hint.start")}>
           {canTeach && !picking && (
             <span className="row">
-              <BusyButton busy={learning || busy(key("learn"))} label={t("teachBotsMaps")} busyLabel={t("botsAreLearning")} onClick={() => setPicking(true)} />
+              <BusyButton busy={learning || busy(key("learn"))} label={t("teach.title")} busyLabel={t("botsAreLearning")} onClick={() => setPicking(true)} />
               <Info text={TEACH_INFO()} />
             </span>
           )}
           {getMaps && <button className="btn" onClick={getMaps}>{t("getMaps")}</button>}
           {ON_THIS_COMPUTER && server && !shared && (
-            <button className="btn" onClick={() => setCopyFrom(true)}>{t("copyMapsFromYourGame")}</button>
+            <button className="btn" onClick={() => setCopyFrom(true)}>{t("copyFromGame")}</button>
           )}
           {ON_THIS_COMPUTER && !shared && (
             <BusyButton busy={busy(key("add-file"))} label={t("addAMapFile")} busyLabel={t("adding")} onClick={() => once(key("add-file"), async () => {
               const r = await addFromFile("maps");
               if (r) toast(r.message, !r.ok);
               if (r?.ok) reload();
-            }, t("addingAMapFile"))} />
+            }, t("addingFile"))} />
           )}
-          <span className="random-map" title={live ? undefined : t("startTheGameToChange")}>
+          <span className="random-map" title={live ? undefined : t("hint.startGame")}>
             <BusyButton busy={busy(key("change"))} disabled={!live} label={t("randomMap")} busyLabel={t("changing")} onClick={() => {
               const pool = shown.filter((m) => !m.hidden && !m.other && m.name.toLowerCase() !== current);
               if (!live) return;
-              if (!pool.length) return toast(t("noOtherMapMatchesThese"), true);
+              if (!pool.length) return toast(t("noOtherMatch"), true);
               changeMap(pool[Math.floor(Math.random() * pool.length)].name);
             }} />
           </span>
         </SectionHead>
         <div className="toolbar">
-          <input className="search maps-search" type="search" aria-label={t("searchMaps")} placeholder={t("searchMapsAuthorsOrNames")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="search maps-search" type="search" aria-label={t("searchMaps")} placeholder={t("searchPlaceholder")} value={q} onChange={(e) => setQ(e.target.value)} />
           <label className="sort">
             <span>{t("show")}</span>
             <select value={show} onChange={(e) => setShow(e.target.value)}>
@@ -321,7 +322,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
             </select>
           </label>
           {/* (after Sort, so the filters Show and Sort sit together) */}
-          {!currentTarget() && <CommunityLink kind="map" label={t("moreMapsFromCommunity")} />}{/* (community) */}
+          {!currentTarget() && <CommunityLink kind="map" label={t("moreFromCommunity")} />}{/* (community) */}
           <div className="chips" role="group" aria-label={t("mapType")}>
             {CATS().map(([id, label]) => (
               <button key={id} className="chip" aria-pressed={cat === id} onClick={() => setCat(id)}>{label}</button>
@@ -331,40 +332,40 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
       </div>
       {canTeach && learning && (
         <div className="panel stack-tight">
-          <JobProgress title={t("teachingBotsMaps")} onEnd={() => reload()} />
+          <JobProgress title={t("teach.busy")} onEnd={() => reload()} />
           <div className="row">
             <BusyButton className="btn" busy={busy(key("learn-stop"))} label={t("stop")} busyLabel={t("stopping")} onClick={stopTeaching} />
-            <span className="muted small-note">{t("theMapInProgressIs")}</span>
+            <span className="muted small-note">{t("teach.stopNote")}</span>
           </div>
         </div>
       )}
       {canTeach && picking && (
         <div className="panel stack-tight">
-          <h3>{t("teachBotsMaps")}</h3>
-          <p className="muted measure">{t("pickBelow")} {chosen.size ? t("picked", { count: chosen.size }) : t("noMapsPickedYet")}</p>
+          <h3>{t("teach.title")}</h3>
+          <p className="muted measure">{t("pickBelow")} {chosen.size ? t("picked", { count: chosen.size }) : t("teach.nonePicked")}</p>
           <div className="row">
-            <button className="btn" onClick={() => setChosen(new Set(shown.filter((m) => !m.nav && !m.other).map((m) => m.name)))}>{t("pickTheOnesBotsDon")}</button>
+            <button className="btn" onClick={() => setChosen(new Set(shown.filter((m) => !m.nav && !m.other).map((m) => m.name)))}>{t("teach.pickUnknown")}</button>
             <button className="btn" disabled={!chosen.size} onClick={() => setChosen(new Set())}>{t("clear")}</button>
           </div>
           <div className="setting">
             <span className="name">{t("reLearn")}<Info text={RELEARN_INFO()} /></span>
-            <Switch on={relearn} label={t("reLearnMapsBotsAlready")} onChange={setRelearn} />
+            <Switch on={relearn} label={t("teach.relearn")} onChange={setRelearn} />
           </div>
           <div className="row">
-            <BusyButton className="btn primary" busy={busy(key("learn"))} disabled={!chosen.size || learning} label={t("startTeaching")} busyLabel={t("starting")} onClick={teach} />
+            <BusyButton className="btn primary" busy={busy(key("learn"))} disabled={!chosen.size || learning} label={t("teach.start")} busyLabel={t("starting")} onClick={teach} />
             <button className="btn" onClick={stopPicking}>{t("cancel")}</button>
           </div>
         </div>
       )}
       {!maps.length && mapsQ.isError && !isLoading ? (
-        <LoadError text={t("couldnTLoadTheMaps")} onRetry={() => void mapsQ.refetch()} />
+        <LoadError text={t("loadFailed")} onRetry={() => void mapsQ.refetch()} />
       ) : !maps.length && !isLoading ? (
         <div className="panel">
           <h3>{t("noMapsYet")}</h3>
           <p className="muted measure">
             {currentTarget()
-              ? t("thisServerHasNoMaps")
-              : t("lonerStrikeCanTFind")}
+              ? t("empty.server")
+              : t("empty.game")}
           </p>
           {getMaps && <div className="row"><button className="btn primary" onClick={getMaps}>{t("getMaps")}</button></div>}
         </div>
@@ -412,8 +413,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
                 </p>
               ) : null;
             })()}
-            {!live && currentTarget() && !cantLoad(picked) && <p className="muted">{t("startTheServerToPlay")}</p>}
-            {!live && !currentTarget() && picked.hidden && <p className="muted">{t("showItAgainToStart")}</p>}
+            {!live && currentTarget() && !cantLoad(picked) && <p className="muted">{t("card.startServer")}</p>}
+            {!live && !currentTarget() && picked.hidden && <p className="muted">{t("card.hiddenNote")}</p>}
             <div className="row">
               {cantLoad(picked) ? null : live ? (
                 <BusyButton className="btn primary" busy={busy(key("change"))} label={`Play ${picked.name}`} busyLabel={t("changing")} onClick={() => { setPicked(null); changeMap(picked.name); }} />

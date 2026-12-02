@@ -82,6 +82,13 @@
     "send": "Send",
     "asking": "Asking…",
     "nothingUsable": "Nothing usable, so a written line would be used.",
-    "itWrote": "It wrote: {{text}}"
-  }
+    "itWrote": "It wrote: {{text}}",
+    "experimental": "Experimental",
+    "note": "Bots answer you in their own words."
+  },
+  "learningStep": "Bots are learning {{map}}: {{step}}, {{pct}}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.",
+  "working": "working",
+  "learningSent": "Bots are learning {{map}}. The game may pause, then the map restarts.",
+  "learningBatch_one": "Bots are learning {{map}}… {{count}} map left.",
+  "learningBatch_other": "Bots are learning {{map}}… {{count}} maps left."
 }

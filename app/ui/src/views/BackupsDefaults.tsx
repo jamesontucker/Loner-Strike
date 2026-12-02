@@ -7,11 +7,13 @@ import { BusyButton, LoadError, SectionHead, useConfirm, useToast } from "../ui"
 import { get, post, useBusy } from "./tools/common/api";
 import { HistoryButton, sizeText, type SafetyFile } from "./tools/common/History";
 import "./tools/common/history.css";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 
 type Changed = { files: SafetyFile[]; usage: { bytes: number; files: number; versions: number; cap: number } };
 
+// the areas the app files defaults under (its English names), and their keys (backup:defaults.area.<id>)
 const AREAS = ["Bot people", "Settings files", "Game modes", "Plugins", "Maps & nav", "Sprays & textures"];
+const AREA_ID: Record<string, string> = { "Bot people": "people", "Settings files": "settings", "Game modes": "modes", Plugins: "plugins", "Maps & nav": "maps", "Sprays & textures": "sprays" };
 
 export default function BackupsDefaults() {
   const q = useQuery({ queryKey: ["safety-changed"], queryFn: ({ signal }) => get<Changed>("/api/safety/changed", signal) });
@@ -24,7 +26,7 @@ export default function BackupsDefaults() {
   const groups = AREAS.map((a) => [a, files.filter((f) => f.area === a)] as const).filter(([, l]) => l.length);
 
   const done = (r: { error?: string; message?: string }) => {
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     else if (r.message) toast(r.message);
     qc.invalidateQueries();
   };
@@ -66,9 +68,9 @@ export default function BackupsDefaults() {
         {groups.map(([area, list]) => (
           <div key={area} className="bk-group setting-line">
             <div className="row between">
-              <h4>{tr(`backup:defaults.area.${area}`)}</h4>
+              <h4>{tr(`backup:defaults.area.${AREA_ID[area]}`)}</h4>
               {list.length > 1 && (
-                <button className="btn small" disabled={!!working} onClick={() => restore(list, tr("backup:defaults.restoringArea", { area: tr(`backup:defaults.area.${area}`).toLowerCase() }))}>
+                <button className="btn small" disabled={!!working} onClick={() => restore(list, tr("backup:defaults.restoringArea", { area: tr(`backup:defaults.area.${AREA_ID[area]}`).toLowerCase() }))}>
                   {tr("backup:defaults.restoreAllN", { count: list.length })}
                 </button>
               )}

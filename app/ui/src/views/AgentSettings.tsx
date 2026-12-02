@@ -51,27 +51,27 @@ export function AgentSettings() {
   const [portText, setPortText] = useState<string | null>(null);
 
   type Answer = Partial<Agents> & { error?: string | null };
-  const post = (path: string, body: unknown = {}) => postJson<Answer>(path, body).catch((): Answer => ({ error: t("couldnTReachTheApp") }));
+  const post = (path: string, body: unknown = {}) => postJson<Answer>(path, body).catch((): Answer => ({ error: t("unreachable") }));
   const save = (key: string, body: { enabled?: boolean; changes?: boolean; keep?: boolean; port?: number }, label: string) =>
     run(key, async () => {
       const r = await post("/api/mcp", body);
-      if (r.enabled === undefined) return toast(r.error ?? t("couldnTChangeThatSetting"), true);
+      if (r.enabled === undefined) return toast(serverText(r) || t("changeFailed"), true);
       queryClient.setQueryData(KEY, r);
       if (r.error) toast(serverText(r), true);
     }, label);
-  const setOn = (enabled: boolean) => save("mcp:on", { enabled }, enabled ? t("turningOnAiAgents") : t("turningOffAiAgents"));
+  const setOn = (enabled: boolean) => save("mcp:on", { enabled }, enabled ? t("turningOn") : t("turningOff"));
   const setChanges = async (changes: boolean) => {
-    if (changes && !(await ask(t("letAiAgentsChangeThings"), { ok: t("allowChanges") }))) return;
-    await save("mcp:changes", { changes }, t("savingTheSetting"));
+    if (changes && !(await ask(t("changes.ask"), { ok: t("changes.title") }))) return;
+    await save("mcp:changes", { changes }, t("saving"));
   };
   const newToken = async () => {
-    if (!(await ask(t("makeANewTokenHttp"), { ok: t("newToken"), danger: true }))) return;
+    if (!(await ask(t("token.newAsk"), { ok: t("token.new"), danger: true }))) return;
     await run("mcp:token", async () => {
       const r = await post("/api/mcp/token");
       if (r.error && !r.token) return toast(serverText(r), true);
       queryClient.setQueryData(KEY, r);
-      toast(t("newTokenMade"));
-    }, t("makingANewToken"));
+      toast(t("token.made"));
+    }, t("token.makingLong"));
   };
   const clearLog = () => run("mcp:clear", async () => {
     const r = await post("/api/mcp/log/clear");
@@ -79,7 +79,7 @@ export function AgentSettings() {
   }, t("clearing"));
   const copy = async (s: Setup | undefined) => {
     if (s && (await copyText(s.text))) toast(s.where.startsWith("Run") ? t("copiedTerminal") : t("copiedInto", { where: s.where.split(" (")[0] }));
-    else toast(t("couldnTCopySelectThe"), true);
+    else toast(t("copyFailed"), true);
   };
   const pickClient = (c: string) => {
     setClient(c);
@@ -92,42 +92,42 @@ export function AgentSettings() {
     const n = Number(portText);
     setPortText(null);
     if (!a || !portText || n === a.port_pref) return;
-    if (!Number.isInteger(n) || n < 1024 || n > 65535) return toast(t("pickAPortFrom1024"), true);
-    save("mcp:port", { port: n }, t("movingToTheNewPort"));
+    if (!Number.isInteger(n) || n < 1024 || n > 65535) return toast(t("setup.portRange"), true);
+    save("mcp:port", { port: n }, t("setup.movingPort"));
   };
   const log = [...(a?.log ?? [])].reverse();
 
   return (
     <section>
-      <SectionHead docs="mcp" title={t("aiAgents")} note={t("letCodingAgentsLikeClaude")} />
+      <SectionHead docs="mcp" title={t("aiAgents")} note={t("intro")} />
       <div className="panel settings-list agent-settings">
-        {q.isError && !a && <LoadError text={t("couldnTLoadThisSetting")} onRetry={() => q.refetch()} />}
+        {q.isError && !a && <LoadError text={t("loadFailed")} onRetry={() => q.refetch()} />}
         <div className="row between setting-line toggle">
           <div>
-            <b>{t("letAiAgentsConnect")}</b>
-            <p className="muted">{t("offUnlessYouTurnIt")}</p>
+            <b>{t("connect.title")}</b>
+            <p className="muted">{t("connect.note")}</p>
           </div>
-          <Switch on={!!a?.enabled} label={t("letAiAgentsConnect")} disabled={!a || busy("mcp:on")} onChange={setOn} />
+          <Switch on={!!a?.enabled} label={t("connect.title")} disabled={!a || busy("mcp:on")} onChange={setOn} />
         </div>
         {a?.enabled && (
           <>
             <div className="row between setting-line toggle">
               <div>
-                <b>{t("allowChanges")}</b>
-                <p className="muted">{t("editMapsAndNavsStart")}</p>
+                <b>{t("changes.title")}</b>
+                <p className="muted">{t("changes.note")}</p>
               </div>
-              <Switch on={a.changes} label={t("allowAiAgentsToChange")} disabled={busy("mcp:changes")} onChange={setChanges} />
+              <Switch on={a.changes} label={t("changes.label")} disabled={busy("mcp:changes")} onChange={setChanges} />
             </div>
             {a.error && <p className="err-text">{a.error}</p>}
             {a.running && setup && (
               <div className="setting-line stack-tight">
                 <div className="row between">
                   <div>
-                    <b>{t("connectAnAgent")}</b>
-                    <p className="muted">{t("setItUpOnceThe")}</p>
+                    <b>{t("setup.title")}</b>
+                    <p className="muted">{t("setup.note")}</p>
                   </div>
                   <div className="row nowrap">
-                    <select value={setup.client} onChange={(e) => pickClient(e.target.value)} aria-label={t("yourAgent")}>
+                    <select value={setup.client} onChange={(e) => pickClient(e.target.value)} aria-label={t("setup.agent")}>
                       {clients.map((c) => <option key={c.client} value={c.client}>{c.label}</option>)}
                     </select>
                     <button className="btn primary" onClick={() => copy(setup)}>{t("copy")}</button>
@@ -138,7 +138,7 @@ export function AgentSettings() {
                 {hasHttp && (
                   <label className="row nowrap">
                     <input type="checkbox" checked={http} onChange={(e) => setHttp(e.target.checked)} /> Connect over HTTP with the token instead
-                    <Info text={t("forAgentsThatCanT")} />
+                    <Info text={t("setup.http")} />
                   </label>
                 )}
               </div>
@@ -147,36 +147,36 @@ export function AgentSettings() {
               <div className="setting-line stack-tight">
                 <div className="row between toggle">
                   <div>
-                    <b>{t("keepTheSameTokenAcross")}</b>
-                    <p className="muted">{t("forHttpSetupsOffA")}</p>
+                    <b>{t("token.keep")}</b>
+                    <p className="muted">{t("token.keepNote")}</p>
                   </div>
-                  <Switch on={a.keep} label={t("keepTheSameTokenAcross")} disabled={busy("mcp:keep")} onChange={(keep) => save("mcp:keep", { keep }, t("savingTheSetting"))} />
+                  <Switch on={a.keep} label={t("token.keep")} disabled={busy("mcp:keep")} onChange={(keep) => save("mcp:keep", { keep }, t("saving"))} />
                 </div>
                 <div className="row between">
                   <p className="muted">
                     Port{" "}
-                    <input className="search narrow" type="number" min={1024} max={65535} aria-label={t("portForAiAgents")} value={portText ?? String(a.port_pref)} disabled={busy("mcp:port")} onChange={(e) => setPortText(e.target.value)} onBlur={savePort} onKeyDown={(e) => e.key === "Enter" && savePort()} />
+                    <input className="search narrow" type="number" min={1024} max={65535} aria-label={t("setup.port")} value={portText ?? String(a.port_pref)} disabled={busy("mcp:port")} onChange={(e) => setPortText(e.target.value)} onBlur={savePort} onKeyDown={(e) => e.key === "Enter" && savePort()} />
                     {"  "}Token: <span className="mono">{showToken ? a.token : "•".repeat(12)}</span>{" "}
                     <button className="link inline" onClick={() => setShowToken((s) => !s)}>{showToken ? "Hide" : "Show"}</button>
                   </p>
-                  <BusyButton className="btn" busy={busy("mcp:token")} label={t("newToken")} busyLabel={t("making")} onClick={newToken} />
+                  <BusyButton className="btn" busy={busy("mcp:token")} label={t("token.new")} busyLabel={t("making")} onClick={newToken} />
                 </div>
                 {a.port_note && <p className="muted">{a.port_note}</p>}
               </div>
             )}
             <div className="setting-line stack-tight">
-              <b>{t("whatAgentsCanTDo")}</b>
-              <p className="muted">{t("agentsCanDoWhatYou")}</p>
+              <b>{t("limits.title")}</b>
+              <p className="muted">{t("limits.text")}</p>
               <ul className="muted" style={{ margin: 0, paddingLeft: 18 }}>
                 {(a.userOnly ?? []).map((t) => <li key={t}>{t}</li>)}
               </ul>
-              <p className="muted">{t("passwordsTokensAndKeysAre")}</p>
+              <p className="muted">{t("limits.secrets")}</p>
             </div>
             <div className="setting-line stack-tight">
               <div className="row between">
                 <div>
-                  <b>{t("whatAgentsDid")}</b>
-                  <p className="muted">{t("sinceLonerStrikeStartedNewest")}</p>
+                  <b>{t("log.title")}</b>
+                  <p className="muted">{t("log.note")}</p>
                 </div>
                 {log.length > 0 && <BusyButton className="btn small" busy={busy("mcp:clear")} label={t("clear")} busyLabel={t("clearing")} onClick={clearLog} />}
               </div>

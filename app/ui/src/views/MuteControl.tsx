@@ -1,7 +1,7 @@
 // The mute controls, shared by Stats & moderation and the Players page: kept apart from
 // the Community page so the Players page doesn't load all of it.
 
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 import { useState } from "react";
 import { postJson, targetKey, useActions } from "../api";
 import { sharedRole } from "../queries";
@@ -36,10 +36,10 @@ export function MuteControl({ steamid, name, onDone, compact }: { steamid: strin
   if (!STEAMID.test(steamid)) return null;
   const mute = () => run(ck(`mute:${steamid}`), async () => {
     const r = await postJson<Data | Err>("/api/community/gag", { id: steamid, name, minutes, chat: what !== "voice", voice: what !== "chat" }).catch(() => OFFLINE);
-    if (failed(r)) return toast(r.error, true);
+    if (failed(r)) return toast(serverText(r), true);
     toast(minutes ? tr("misc:mute.mutedFor", { name: name || steamid, time: MUTE_TIMES.find((m) => m[0] === minutes)?.[1] }) : tr("misc:mute.mutedUntil", { name: name || steamid }));
     onDone?.(r);
-  }, `Muting ${name || steamid}…`);
+  }, tr("misc:mute.busy", { name: name || steamid }));
   return (
     <div className={`row cm-mute${compact ? " compact" : ""}`}>
       <select value={minutes} onChange={(e) => setMinutes(Number(e.target.value))} aria-label={tr("misc:mute.howLong", { name })}>

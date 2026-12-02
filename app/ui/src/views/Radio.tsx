@@ -143,7 +143,7 @@ export function RadioButton() {
   const { open, on, label, toggle } = useRadioStore();
   return (
     <button type="button" id="radio-button" className={`radio-toggle${on ? " on" : ""}`} aria-expanded={open} aria-controls="radio" onClick={toggle} title={on ? label : tr("misc:radio.title")}>
-      <i aria-hidden="true" />Radio
+      <i aria-hidden="true" />{tr("misc:radio.button")}
     </button>
   );
 }
@@ -385,7 +385,7 @@ export function Radio() {
         <div className="radio-info">
           <span>MP3</span>
           <span>{tr(`misc:radio.state.${state}`)}</span>
-          <b className={state === "playing" ? "" : "off"}>Live</b>
+          <b className={state === "playing" ? "" : "off"}>{tr("misc:radio.live")}</b>
         </div>
       </div>
       <div className="radio-controls">

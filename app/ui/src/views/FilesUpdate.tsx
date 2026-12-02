@@ -5,7 +5,7 @@ import { gameTitle } from "../games";
 import { BusyButton, Sheet, useToast } from "../ui";
 import type { Scan } from "./Setup";
 import { JobProgress } from "./JobProgress";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 
 /** One game (or server) with parts waiting: Loner-Strike's own (outdated) and mods the
  *  player had before Loner-Strike, without its bot fixes (theirs). */
@@ -63,7 +63,7 @@ export function FilesUpdate({ app, scan, gameOpen, reloadApp, server, withOthers
     const components = ids.filter((c) => c !== "core" && c !== "foundation");
     const r = await postJson<{ ok?: boolean; error?: string }>("/api/setup/install", { hl: g.hl, games: [g.id], components, repair: true }).catch(() => ({ error: tr("misc:files.unreachable") }));
     if (r.error) {
-      toast(r.error, true);
+      toast(serverText(r), true);
       return false;
     }
     setCurrent({ g, ids, i, n, names });
@@ -154,7 +154,7 @@ export function FilesUpdate({ app, scan, gameOpen, reloadApp, server, withOthers
             {blocked && <p className="muted small-note">{tr("misc:files.closeGame")}</p>}
             <div className="row">
               <BusyButton className="btn primary" busy={updating} disabled={blocked} title={blocked ? closeFirst : undefined} label={tr("misc:files.updateAll")} busyLabel={tr("misc:files.updatingShort")} onClick={() => { setOpen(false); update(games.map((g) => ({ g, ids: all(g) }))); }} />
-              <button className="btn" onClick={() => setOpen(false)}>Close</button>
+              <button className="btn" onClick={() => setOpen(false)}>{tr("misc:files.close")}</button>
             </div>
           </div>
         </Sheet>

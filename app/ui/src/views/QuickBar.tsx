@@ -6,7 +6,7 @@ import { botsNote, botTarget, type MapInfo, type Online } from "../types";
 import { Menu, type MenuItem } from "../menu";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
 import { useCommand, useToast } from "../ui";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 
 type Item = MenuItem;
 
@@ -38,7 +38,7 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
   };
   const favourite = async () => {
     const r = await postJson<{ error?: string }>("/api/mapflag", { flag: "fav", map: st.map, on: !here?.fav }).catch(() => ({ error: tr("misc:quick.saveFailed") }));
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     toast(here?.fav ? tr("misc:quick.favRemoved") : tr("misc:quick.favAdded"));
     reloadMaps();
   };
@@ -133,8 +133,8 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
           <div className="qstep" role="group" aria-label={tr("misc:quick.bots")}>
             <button className="qb" aria-label={tr("misc:quick.fewer")} disabled={botsBusy || botCount <= 0} aria-busy={botsBusy || undefined} onClick={() => setBots(Math.max(0, botCount - 1))}>−</button>
             <Menu
-              label={`${botCount} bot${botCount === 1 ? "" : "s"}`}
-              ariaLabel={`${botCount} bot${botCount === 1 ? "" : "s"}${note && !want ? `, ${note.toLowerCase()}` : ""}: bot options`}
+              label={tr("misc:quick.botCount", { count: botCount })}
+              ariaLabel={note && !want ? tr("misc:quick.botOptionsNote", { count: botCount, note: note.toLowerCase() }) : tr("misc:quick.botOptions", { count: botCount })}
               groups={[
                 { items: botMenu, note: note && !want ? note : undefined },
                 { title: tr("misc:quick.difficultyTitle"), items: difficultyMenu, note: difficultyMenu.length ? tr("misc:quick.readds") : undefined },

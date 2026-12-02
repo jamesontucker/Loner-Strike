@@ -100,19 +100,20 @@
     "howLong": "How long to mute {{name}}",
     "what": "Mute what",
     "mute": "Mute",
-    "muting": "Muting…"
+    "muting": "Muting…",
+    "busy": "Muting {{name}}…"
   },
   "botCommands": {
     "title": "What you can tell the bots",
     "note": "Any wording close to these works, in team chat, with Bots answer you on. Start with a bot's name to ask just that one. Each bot decides by its personality: a lurker may ignore a call, a rich one may buy you that AWP, and most of the time somebody answers.",
     "group": {
-      "Moving": "Moving",
-      "Buying": "Buying",
-      "Grenades": "Grenades",
-      "Callouts": "Callouts",
-      "The bomb": "The bomb",
-      "Questions": "Questions",
-      "Just for fun": "Just for fun"
+      "moving": "Moving",
+      "buying": "Buying",
+      "grenades": "Grenades",
+      "callouts": "Callouts",
+      "bomb": "The bomb",
+      "questions": "Questions",
+      "fun": "Just for fun"
     }
   },
   "docs": {
@@ -176,7 +177,12 @@
     "addressNote": "The game's browser is old, so keep the page simple. Pages on GitHub Pages, Carrd or your own site work well.",
     "save": "Save",
     "savingShort": "Saving…",
-    "notSaved": "Not saved yet"
+    "notSaved": "Not saved yet",
+    "messageNote_one": "Shown under the commands: your rules, a Discord invite, a thank-you to supporters. {{count}} character left.",
+    "messageNote_other": "Shown under the commands: your rules, a Discord invite, a thank-you to supporters. {{count}} characters left.",
+    "size": "{{size}} of {{max}} bytes.",
+    "sizeTooLong": "{{size}} of {{max}} bytes. The game cuts off longer pages, so trim it, or host it as a web page instead.",
+    "previewTitle": "Preview"
   },
   "voice": {
     "unreachable": "Couldn't reach the app.",
@@ -209,7 +215,9 @@
     "checkFailed": "Couldn't check on it just now. Showing what it last reported.",
     "heard": "What it heard (its log)",
     "removeInfo": "Turns voice off on every server and deletes the models ({{size}}).",
-    "removeOnComputer": "To remove it, use the computer running Loner-Strike."
+    "removeOnComputer": "To remove it, use the computer running Loner-Strike.",
+    "installNote": "Downloads the speech and understanding models ({{size}}) once, for every server on this computer.",
+    "remoteNote": "Turning it on puts the voice programs on the server and downloads the models there ({{size}}). It runs with the server and can only talk to the server itself."
   },
   "files": {
     "parts_one": "{{count}} part",
@@ -241,7 +249,8 @@
     "newer": "Newer files from this version of Loner-Strike. Your settings, admins and maps stay.",
     "update": "Update",
     "yourCopy": "(your copy, swapped for the fixed version)",
-    "closeGame": "Close the game first."
+    "closeGame": "Close the game first.",
+    "close": "Close"
   },
   "quick": {
     "changingMap": "Changing the map to {{map}}…",
@@ -310,7 +319,13 @@
     "changeMapBtn": "Change map",
     "cancel": "Cancel",
     "announcePlaceholder": "A message everyone sees in the middle of the screen",
-    "send": "Send"
+    "send": "Send",
+    "botCount_one": "{{count}} bot",
+    "botCount_other": "{{count}} bots",
+    "botOptions_one": "{{count}} bot: bot options",
+    "botOptions_other": "{{count}} bots: bot options",
+    "botOptionsNote_one": "{{count}} bot, {{note}}: bot options",
+    "botOptionsNote_other": "{{count}} bots, {{note}}: bot options"
   },
   "radio": {
     "desc": {
@@ -355,6 +370,8 @@
     "volume": "Volume",
     "stations": "Stations",
     "chill": "Chill",
-    "support": "Support SomaFM"
+    "support": "Support SomaFM",
+    "live": "Live",
+    "button": "Radio"
   }
 }

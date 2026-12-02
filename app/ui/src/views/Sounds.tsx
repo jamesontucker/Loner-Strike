@@ -18,12 +18,12 @@ type Packs = { packs: Pack[]; jobs: PackJob[]; error?: string };
 type Reply = { ok?: boolean; error?: string; how?: string; job?: string; cancelled?: boolean; added?: string[]; notes?: string[] };
 
 const POOL_NOTE = (): Record<string, string> => ({
-  t: tr("sounds:playsWhenTheTerroristsWin"),
-  ct: tr("sounds:playsWhenTheCounterTerrorists"),
-  any: tr("sounds:playsForWhicheverTeamWins"),
+  t: tr("sounds:music.forT"),
+  ct: tr("sounds:music.forCT"),
+  any: tr("sounds:music.forBoth"),
 });
 const size = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
-const failed = (): Reply => ({ error: tr("sounds:couldnTReachTheApp") });
+const failed = (): Reply => ({ error: tr("sounds:unreachable") });
 const busyState = (s: string) => !["done", "error"].includes(s);
 
 /** Round-end music, Quake sounds and sound packs, for the player's game or a dedicated server. */
@@ -94,7 +94,7 @@ export function Sounds({ target }: { target: string }) {
     const [s, p] = await Promise.all([
       getJson<Data>("/api/sounds").catch((e) => {
         cancelled ||= isAbort(e);
-        return { error: tt("couldnTReachTheApp") } as Data;
+        return { error: tt("unreachable") } as Data;
       }),
       getJson<Packs>("/api/sounds/packs").catch(() => null),
     ]);
@@ -135,7 +135,7 @@ export function Sounds({ target }: { target: string }) {
     for (const j of p.jobs) {
       if (!busyState(j.state) && !seen.current.has(j.id)) {
         seen.current.add(j.id);
-        toast(j.message || (j.state === "done" ? "Installed" : tt("couldnTInstallThatPack")), j.state === "error");
+        toast(j.message || (j.state === "done" ? "Installed" : tt("packs.installFailed")), j.state === "error");
         if (j.id.startsWith("roundsound-") && j.state === "done") music = true;
       }
     }
@@ -163,7 +163,7 @@ export function Sounds({ target }: { target: string }) {
     const a = audio.current;
     a.onerror = () => {
       setPlaying(null);
-      toast(tt("couldnTPlayThatOne"), true);
+      toast(tt("previewFailed"), true);
     };
     a.src = fileUrl(pool, t);
     a.play().then(() => setPlaying(key)).catch(() => setPlaying(null));
@@ -197,7 +197,7 @@ export function Sounds({ target }: { target: string }) {
     }
     for (const note of r.notes ?? []) toast(note, true);
     load();
-  }, tt("addingTracks"));
+  }, tt("music.addingLong"));
 
   const setAddon = (id: "roundmusic" | "quakesounds", on: boolean, name: string) => once(key(`addon:${id}`), async () => {
     const r = await postJson<Reply>("/api/sounds/addon", { id, on }).catch(failed);
@@ -210,24 +210,24 @@ export function Sounds({ target }: { target: string }) {
   const setAnnouncer = (which: string) => once(key("announcer"), async () => {
     const r = await postJson<Reply>("/api/sounds/announcer", { which }).catch(failed);
     if (r.error) return toast(serverText(r), true);
-    toast(tt("announcerChangedItSHeard"));
+    toast(tt("quake.announcerChanged"));
     load();
-  }, tt("changingTheAnnouncer"));
+  }, tt("quake.changingAnnouncer"));
 
   const installMusic = () => once(key("install-music"), async () => {
     if (!d) return;
     const r = await postJson<Reply>("/api/setup/install", { hl: d.hl, games: [d.game], components: ["addon-roundmusic"] }).catch(failed);
     if (r.error) return toast(serverText(r), true);
     const j = await waitForSetupJob();
-    if (!j) toast(tt("lostTrackOfTheInstall"), true);
-    else toast(j.state === "done" ? tt("roundEndMusicIsInstalled") : j.error || tt("theInstallStopped"), j.state === "error");
+    if (!j) toast(tt("music.lostTrack"), true);
+    else toast(j.state === "done" ? tt("music.installed") : serverText(j) || tt("music.installStopped"), j.state === "error");
     load();
-  }, tt("installingRoundEndMusic"));
+  }, tt("music.installingLong"));
 
   const packAction = async (p: Pack, action: "install" | "remove") => {
     if (isBusy(key(`pack:${p.id}`))) return;
     if (action === "remove") {
-      const what = p.kind === "music" ? tt("itsTracksAreDeleted") : tt("theGameSOriginalSounds");
+      const what = p.kind === "music" ? tt("packs.tracksDeleted") : tt("packs.originalsBack");
       if (!(await ask(tt("removePackAsk", { name: p.name, what }), { ok: tt("remove"), danger: true }))) return;
     }
     await once(key(`pack:${p.id}`), () => packStep(p, action), `${action === "remove" ? "Removing" : "Installing"} ${p.name}…`);
@@ -257,7 +257,7 @@ export function Sounds({ target }: { target: string }) {
   const toMods = !ON_THIS_COMPUTER
     ? <p className="muted">{SETUP_ON_COMPUTER}</p>
     : target === "local"
-      ? <div className="row"><button className="btn" onClick={() => go("mods")}>{tt("setItUpInMods")}</button></div>
+      ? <div className="row"><button className="btn" onClick={() => go("mods")}>{tt("setUpInMods")}</button></div>
       : null;
 
   return (
@@ -273,14 +273,14 @@ export function Sounds({ target }: { target: string }) {
           setChanged(false);
           setRestarted(true);
           if (target !== "local") reloadServers();
-        }), tt("restartingTheMap"))} />}>
+        }), tt("restartingMap"))} />}>
           Sound changes start on the next map.
         </Banner>
       ) : (
-        <Banner>{tt("changesApplyWhenTheGame")}</Banner>
+        <Banner>{tt("appliesNextStart")}</Banner>
       ))}
 
-      <div className="chips admin-tabs" role="tablist" aria-label={tt("soundsSections")}>
+      <div className="chips admin-tabs" role="tablist" aria-label={tt("sectionsLabel")}>
         {SOUND_TABS().filter(([t]) => (t !== "packs" || !isSharedId(target)) && (t !== "yours" || target === "local")).map(([id, label]) => (
           <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>
         ))}
@@ -292,7 +292,7 @@ export function Sounds({ target }: { target: string }) {
         <div className="row between sounds-head">
           <div>
             <h3>{tt("roundEndMusic")}</h3>
-            <p className="muted measure">{tt("aShortTrackForThe")}</p>
+            <p className="muted measure">{tt("music.intro")}</p>
           </div>
           {m.installed && (
             <label className="sounds-switch">
@@ -302,18 +302,18 @@ export function Sounds({ target }: { target: string }) {
           )}
         </div>
 
-        {installing && <SteamProgress value={setupJob?.progress ?? 0} title={tt("installingRoundEndMusic")} text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tt("gettingReady")} />}
+        {installing && <SteamProgress value={setupJob?.progress ?? 0} title={tt("music.installingLong")} text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : tt("gettingReady")} />}
 
         {!m.installed && !installing && (
           <div className="panel">
             <h3>{tt("musicNotInstalled", { where })}</h3>
             {d.setup ? (
               <>
-                <p className="muted measure">{tt("itComesWithEightFree")}</p>
+                <p className="muted measure">{tt("music.freeTracks")}</p>
                 {isSharedId(target) ? (
-                  <p className="muted">{tt("theServerSOwnerInstalls")}</p>
+                  <p className="muted">{tt("music.ownerInstalls")}</p>
                 ) : ON_THIS_COMPUTER ? (
-                  <div className="row"><BusyButton className="btn primary" busy={installing} label={tt("installRoundEndMusic")} busyLabel={tt("installing")} onClick={installMusic} /></div>
+                  <div className="row"><BusyButton className="btn primary" busy={installing} label={tt("music.install")} busyLabel={tt("installing")} onClick={installMusic} /></div>
                 ) : (
                   <p className="muted">{SETUP_ON_COMPUTER}</p>
                 )}
@@ -327,17 +327,17 @@ export function Sounds({ target }: { target: string }) {
           </div>
         )}
 
-        {m.installed && !m.on && <p className="muted">{tt("theAddOnIsOff")}</p>}
+        {m.installed && !m.on && <p className="muted">{tt("music.addonOff")}</p>}
 
         {(m.installed || count > 0) && (
           <>
             <p className={m.total > m.warn_total ? "err-text" : "muted"}>
               {tt("tracksOn", { count, size: size(m.total) })} {m.total > m.warn_total
-                ? tt("thatSALotTo")
+                ? tt("music.tooBig")
                 : tt("friendsDownload", { size: size(m.good) })}
               {m.fallback ? ` ${tt("czAlsoPlays", { count: m.fallback })}` : ""}
             </p>
-            {!ON_THIS_COMPUTER && <p className="muted">{tt("addingAndRemovingTracksWorks")}</p>}
+            {!ON_THIS_COMPUTER && <p className="muted">{tt("music.computerOnly")}</p>}
             <div className="sound-pools">
               {m.pools.map((p) => (
                 <div className="panel sound-pool" key={p.id}>
@@ -346,11 +346,11 @@ export function Sounds({ target }: { target: string }) {
                       <h3 className={`pool-${p.id}`}>{p.label}</h3>
                       <p className="muted small-note">{POOL_NOTE()[p.id]}</p>
                     </div>
-                    {ON_THIS_COMPUTER && !isSharedId(target) && <BusyButton busy={isBusy(key(`add:${p.id}`))} label={tt("addTracks")} busyLabel={tt("adding")} onClick={() => add(p.id)} />}
+                    {ON_THIS_COMPUTER && !isSharedId(target) && <BusyButton busy={isBusy(key(`add:${p.id}`))} label={tt("music.add")} busyLabel={tt("adding")} onClick={() => add(p.id)} />}
                   </div>
                   {p.over && <p className="err-text small-note">{tt("overLimit", { on: p.on, limit: m.limit })}</p>}
                   {p.tracks.length === 0 ? (
-                    <p className="muted small-note">{tt("noTracksYet")}</p>
+                    <p className="muted small-note">{tt("music.noTracks")}</p>
                   ) : (
                     <ul className="track-list">
                       {p.tracks.map((t) => {
@@ -419,8 +419,8 @@ export function Sounds({ target }: { target: string }) {
         </div>
         {d.quake.installed && (
           <div className="setting">
-            <span className="name">{tr("sounds:announcer")}<span className="note">{tr("sounds:theClassicTakesOrAnother")}</span></span>
-            <Segmented values="classic alt" labels={tr("sounds:classicAlternateTakes")} current={d.announcer ?? "classic"} label={tr("sounds:announcer")} disabled={isBusy(key("announcer"))} onPick={setAnnouncer} />
+            <span className="name">{tr("sounds:announcer")}<span className="note">{tr("sounds:quake.announcerNote")}</span></span>
+            <Segmented values="classic alt" labels={tr("sounds:quake.takes")} current={d.announcer ?? "classic"} label={tr("sounds:announcer")} disabled={isBusy(key("announcer"))} onPick={setAnnouncer} />
           </div>
         )}
       </section>
@@ -430,12 +430,12 @@ export function Sounds({ target }: { target: string }) {
       {tab === "packs" && (
       <section>
         <SectionHead
-          title={tr("sounds:classicSoundPacks")}
+          title={tr("sounds:packs.title")}
           note={d.dedicated ? tt("packsNoteServer") : tt("packsNote")}
         />
-        {!ON_THIS_COMPUTER && packs?.packs.some((p) => p.installed) && <p className="muted small-note">{tr("sounds:toRemoveAPackUse")}</p>}
+        {!ON_THIS_COMPUTER && packs?.packs.some((p) => p.installed) && <p className="muted small-note">{tr("sounds:packs.computerOnly")}</p>}
         {!packs && packsFailed ? (
-          <LoadError text={tr("sounds:couldnTLoadTheSound")} onRetry={load} />
+          <LoadError text={tr("sounds:packs.loadFailed")} onRetry={load} />
         ) : !packs ? (
           <Skeleton rows={2} />
         ) : (
@@ -445,14 +445,14 @@ export function Sounds({ target }: { target: string }) {
               return (
                 <div className="panel sound-pack" key={p.id}>
                   <div className="row">
-                    <span className="tag">{p.kind === "music" ? tr("sounds:roundEndMusic") : tr("sounds:replacesGameSounds")}</span>
+                    <span className="tag">{p.kind === "music" ? tr("sounds:roundEndMusic") : tr("sounds:packs.replacesGame")}</span>
                     {p.installed && <span className="tag ok">{tr("sounds:installed")}</span>}
                   </div>
                   <h3>{p.name}</h3>
                   <p className="muted small-note">by {p.author}</p>
                   <p className="pack-about">{p.about}</p>
                   {p.note && !p.installed && <p className="err-text small-note">{p.note}</p>}
-                  {p.kind === "music" && !m.installed && !p.installed && <p className="muted small-note">{tr("sounds:needsTheRoundEndMusic")}</p>}
+                  {p.kind === "music" && !m.installed && !p.installed && <p className="muted small-note">{tr("sounds:needsMusicAddon")}</p>}
                   <div className="row pack-actions">
                     {job ? (
                       <span className="muted">{job.message}{job.size ? ` ${Math.round((job.got / job.size) * 100)}%` : ""}</span>
@@ -475,9 +475,9 @@ export function Sounds({ target }: { target: string }) {
       {tab === "yours" && target === "local" && (
         <MyContent
           kinds={["sounds"]}
-          title={tr("sounds:yourDownloadedSounds")}
-          note={tr("sounds:soundsYouGotFromGamebanana")}
-          empty={tr("sounds:noneYetGetSomeFrom")}
+          title={tr("sounds:own.title")}
+          note={tr("sounds:own.note")}
+          empty={tr("sounds:own.none")}
         />
       )}
     </div>

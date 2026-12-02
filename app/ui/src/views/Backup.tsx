@@ -6,7 +6,7 @@ import { BusyButton, Info, Sheet, useConfirm, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
 import type { Job } from "./Setup";
 import { capName, NameLeft } from "../serverName";
-import { tr, Trans } from "../i18n";
+import { serverText, tr, Trans } from "../i18n";
 
 /** Backing up servers and this computer's own game to a .lsbackup file, and restoring
  *  one: onto a new server here or on a Linux machine, over a server, or onto the game. */
@@ -127,7 +127,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
   const why = !chosen.size ? tr("backup:whyPick") : !partSet.size ? tr("backup:whyPart") : lock && chars(pw) < 6 ? tr("backup:whyPw") : lock && pw !== pw2 ? tr("backup:whyPw2") : "";
   const save = () => run("backup:save", async () => {
     const r = await post("/api/backup/export", { sources: [...chosen], content: full ? "full" : "light", parts: [...partSet], password: lock ? pw : "", app_prefs: withPrefs });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (r.cancelled) return;
     setSaved(r as unknown as Saved);
     toast(tr("backup:saved"));
@@ -256,7 +256,7 @@ function PrefsBack({ file, prefs }: { file: string; prefs: AppPrefs }) {
   const onOff = (on: boolean) => (on ? tr("backup:on") : tr("backup:off"));
   const put = () => run("restore:prefs", async () => {
     const r = await post("/api/backup/app-prefs", { file });
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     const notes = (r.notes as string[] | undefined) ?? [];
     setDone(notes);
     toast(tr("backup:prefsBack"));
@@ -314,7 +314,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
 
   const open = () => run("restore:open", async () => {
     const r = await post("/api/backup/open");
-    if (r.error) return toast(r.error, true);
+    if (r.error) return toast(serverText(r), true);
     if (r.cancelled) return;
     const o = r as unknown as Opened;
     setOpened(o);

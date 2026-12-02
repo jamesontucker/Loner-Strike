@@ -4,7 +4,7 @@
 // a map starts and at each new round. Hosts are trusted: a value outside the author's range is
 // kept, with a warning. Nothing here edits or compiles the mode.
 
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 import { useEffect, useState } from "react";
 import { getJson, postJson } from "../api";
 import { Info, useToast } from "../ui";
@@ -46,7 +46,7 @@ export function ModeSettings({ mode, live }: { mode: string; live?: boolean }) {
     setSaving(key);
     try {
       const r = await postJson<Reply>("/api/tools/studio/mode-settings", { mode, ...body });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else {
         if (r.settings) setList(r.settings);
         for (const w of r.warnings ?? []) toast(w);

@@ -144,12 +144,12 @@
   "downloadsDot_other": " · {{count}} downloads to get again",
   "defaults": {
     "area": {
-      "Bot people": "Bot people",
-      "Settings files": "Settings files",
-      "Game modes": "Game modes",
-      "Plugins": "Plugins",
-      "Maps & nav": "Maps & nav",
-      "Sprays & textures": "Sprays & textures"
+      "people": "Bot people",
+      "settings": "Settings files",
+      "modes": "Game modes",
+      "plugins": "Plugins",
+      "maps": "Maps & nav",
+      "sprays": "Sprays & textures"
     },
     "askOneOriginalGone": "Put {{name}} back to Loner-Strike's default? It wasn't there before Loner-Strike's tools made it, so it's removed. The file as it is now is kept in its history, so you can undo this.",
     "askOneOriginal": "Put {{name}} back to Loner-Strike's default? That's how it was before Loner-Strike's tools first changed it. The file as it is now is kept in its history, so you can undo this.",

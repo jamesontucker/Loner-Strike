@@ -96,9 +96,9 @@ function BotsPage({ data, refresh, saved }: { data: Online; refresh: () => void;
           {tr("bots:unknownMap", { map: st.map })}
         </Banner>
       )}
-      {!saved && (st.learn ?? -1) >= 0 && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}: {st.learnstep || "working"}, {st.learn}%. It's once per map, and a big one can take a while; the game may pause, then the map restarts.</Banner>}
-      {!saved && learnSent && (st.learn ?? -1) < 0 && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}. The game may pause, then the map restarts.</Banner>}
-      {!saved && learning && <Banner><span className="spinner" aria-hidden="true" />Bots are learning {st.map}… {st.navleft} map{st.navleft === 1 ? "" : "s"} left.</Banner>}
+      {!saved && (st.learn ?? -1) >= 0 && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningStep", { map: st.map, step: st.learnstep || tr("bots:working"), pct: st.learn })}</Banner>}
+      {!saved && learnSent && (st.learn ?? -1) < 0 && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningSent", { map: st.map })}</Banner>}
+      {!saved && learning && <Banner><span className="spinner" aria-hidden="true" />{tr("bots:learningBatch", { map: st.map, count: st.navleft })}</Banner>}
       <div className="slider-row">
         <label htmlFor="botCount">{tr("bots:count")}<Info text={tr("bots:countInfo")} /></label>
         <div className="slider-step">

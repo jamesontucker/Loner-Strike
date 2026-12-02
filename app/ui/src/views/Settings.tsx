@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { currentTarget, getJson, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
-import { hasText, tr, useLang } from "../i18n";
+import { serverText, hasText, tr, useLang } from "../i18n";
 import { reloadAppInfo, useAppInfo } from "../queries";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { Addon, AddonSet, LiveState, Mode, Online, Setting } from "../types";
@@ -220,7 +220,7 @@ export function useSaved() {
   const v = q.data && !q.data.error && Array.isArray(q.data.settings) ? q.data : null;
   const send = async (path: string, body: unknown) => {
     const r = await postJson<SavedReply>(path, body).catch((): SavedReply => ({ error: tr("rules:unreachable") }));
-    if (r.error) toast(r.error, true);
+    if (r.error) toast(serverText(r), true);
     await Promise.all([qc.invalidateQueries({ queryKey: ["savedSettings", targetKey()] }), qc.invalidateQueries({ queryKey: ["startOptions"] }), qc.invalidateQueries({ queryKey: ["modeSettings", targetKey()] })]);
     return !r.error;
   };
@@ -389,7 +389,7 @@ export function SettingsPage({
     values: savedQ.data?.values ?? {},
     save: async (cvar, value) => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/mode-settings", { mode: other.id, cvar, value }).catch(() => ({ error: tr("rules:unreachable") }) as { ok?: boolean; error?: string });
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       await qc.invalidateQueries({ queryKey: ["modeSettings", targetKey(), other.id] });
       return !r.error;
     },

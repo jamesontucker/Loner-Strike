@@ -16,25 +16,25 @@ import { tr, useT, serverText } from "../i18n";
 
 // Part of Loner-Strike's own plugin: always there once the basics are installed
 const BUILT_IN = (): { id: string; name: string; kind: "mode" | "addon"; description: string }[] => [
-  { id: "classic", name: "Classic", kind: "mode", description: tr("mods:bombDefusalAndHostageRescue") },
-  { id: "csdm", name: "Deathmatch", kind: "mode", description: tr("mods:teamsInstantRespawnPickYour") },
-  { id: "csdm_ffa", name: tr("mods:freeForAll"), kind: "mode", description: tr("mods:everyoneForThemselvesInstantRespawn") },
+  { id: "classic", name: "Classic", kind: "mode", description: tr("mods:desc.classic") },
+  { id: "csdm", name: "Deathmatch", kind: "mode", description: tr("mods:desc.deathmatch") },
+  { id: "csdm_ffa", name: tr("mods:freeForAll"), kind: "mode", description: tr("mods:desc.ffa") },
   { id: "knife", name: tr("mods:knifeArena"), kind: "mode", description: tr("mods:knivesOnly") },
   { id: "pistols", name: tr("mods:pistolsOnly"), kind: "mode", description: tr("mods:noPrimaries") },
-  { id: "deagle", name: tr("mods:deagleOnly"), kind: "mode", description: tr("mods:freeDeagleEverySpawn") },
-  { id: "awp", name: tr("mods:awpOnly"), kind: "mode", description: tr("mods:freeAwpEverySpawn") },
-  { id: "scoutz", name: tr("mods:scoutzKnivez"), kind: "mode", description: tr("mods:scoutsLowGravityAirControl") },
-  { id: "grenadewar", name: tr("mods:grenadeWar"), kind: "mode", description: tr("mods:heGrenadesOnlyANew") },
-  { id: "fun", name: "Fun", kind: "mode", description: tr("mods:funMapsPlayedAsBuilt") },
-  { id: "race", name: "Racing", kind: "mode", description: tr("mods:kartAndRaceMapsTo") },
-  { id: "jailbreak", name: "Jailbreak", kind: "mode", description: tr("mods:prisonersAndGuardsOnJail") },
-  { id: "surf", name: "Surf", kind: "mode", description: tr("mods:airControlFreeGunsLong") },
-  { id: "br", name: tr("mods:battleRoyale"), kind: "mode", description: tr("mods:everyoneForThemselvesOrSquads") },
-  { id: "br_duo", name: tr("mods:battleRoyaleDuos"), kind: "mode", description: tr("mods:battleRoyaleInPairsKnocked") },
-  { id: "br_squads", name: tr("mods:battleRoyaleSquads"), kind: "mode", description: tr("mods:battleRoyaleInSquadsOf") },
-  { id: "laststand", name: tr("mods:lastStand"), kind: "mode", description: tr("mods:holdTheBaseWithYour") },
-  { id: "match", name: tr("mods:match5v5"), kind: "mode", description: tr("mods:scrimsAndPickUpGames") },
-  { id: "quakesounds", name: tr("mods:quakeSounds"), kind: "addon", description: tr("mods:killingSpreeAndHeadshotAnnouncers") },
+  { id: "deagle", name: tr("mods:deagleOnly"), kind: "mode", description: tr("mods:desc.deagle") },
+  { id: "awp", name: tr("mods:awpOnly"), kind: "mode", description: tr("mods:desc.awp") },
+  { id: "scoutz", name: tr("mods:scoutzKnivez"), kind: "mode", description: tr("mods:desc.scoutzknivez") },
+  { id: "grenadewar", name: tr("mods:grenadeWar"), kind: "mode", description: tr("mods:desc.grenade") },
+  { id: "fun", name: "Fun", kind: "mode", description: tr("mods:desc.fun") },
+  { id: "race", name: "Racing", kind: "mode", description: tr("mods:desc.race") },
+  { id: "jailbreak", name: "Jailbreak", kind: "mode", description: tr("mods:desc.jail") },
+  { id: "surf", name: "Surf", kind: "mode", description: tr("mods:desc.surf") },
+  { id: "br", name: tr("mods:battleRoyale"), kind: "mode", description: tr("mods:desc.br") },
+  { id: "br_duo", name: tr("mods:battleRoyaleDuos"), kind: "mode", description: tr("mods:desc.brDuos") },
+  { id: "br_squads", name: tr("mods:battleRoyaleSquads"), kind: "mode", description: tr("mods:desc.brSquads") },
+  { id: "laststand", name: tr("mods:lastStand"), kind: "mode", description: tr("mods:desc.laststand") },
+  { id: "match", name: tr("mods:match5v5"), kind: "mode", description: tr("mods:desc.match") },
+  { id: "quakesounds", name: tr("mods:quakeSounds"), kind: "addon", description: tr("mods:desc.quake") },
 ];
 const SORTS = (): [string, string][] => [["name", tr("mods:aToZ")], ["installed", tr("mods:installedFirst")], ["kind", tr("mods:modesFirst")], ["bots", tr("mods:bestWithBots")]];
 const FILTERS = (): [string, string][] => [["all", tr("mods:all")], ["mode", tr("mods:gameModes")], ["addon", tr("mods:addons")], ["installed", tr("mods:installed")]];
@@ -96,11 +96,11 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   if (!game)
     return (
       <div className="panel">
-        <h3>{t("noGameYet")}</h3>
-        <p className="muted measure">{t("lonerStrikeCouldnTFind")}</p>
+        <h3>{t("noGame.title")}</h3>
+        <p className="muted measure">{t("noGame.text")}</p>
         <div className="row">
-          <BusyButton className="btn primary" busy={acting("mods:rescan")} label={t("lookAgain")} busyLabel={t("looking")} onClick={() => run("mods:rescan", async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("lookingForTheGame"))} />
-          {ON_THIS_COMPUTER && <button className="btn" onClick={() => go("settings", "game")}>{t("chooseTheGameFolder")}</button>}
+          <BusyButton className="btn primary" busy={acting("mods:rescan")} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => run("mods:rescan", async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("noGame.lookingForGame"))} />
+          {ON_THIS_COMPUTER && <button className="btn" onClick={() => go("settings", "game")}>{t("noGame.choose")}</button>}
         </div>
       </div>
     );
@@ -133,15 +133,15 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
     const body = { hl: game.hl, games: [game.id], ...(id ? { components: [id] } : remove ? {} : { components: [] }), ...(again ? { repair: true } : {}) };
     const label = id ? t(remove ? "removingOne" : again ? "reinstallingOne" : "installingOne", { name: name ?? id }) : remove ? t("removingAll", { where }) : again ? t("repairingAll", { where }) : t("installingTheBasics");
     await run(`${prefix}${id ?? "core"}:${remove ? "remove" : again ? "repair" : "install"}`, async () => {
-      const r = await postJson<{ ok?: boolean; error?: string }>(remove ? "/api/setup/uninstall" : "/api/setup/install", body).catch(() => ({ error: t("couldnTReachTheApp") }));
+      const r = await postJson<{ ok?: boolean; error?: string }>(remove ? "/api/setup/uninstall" : "/api/setup/install", body).catch(() => ({ error: t("unreachable") }));
       if (r.error) return toast(serverText(r), true);
       const j = await waitForSetupJob();
       const what = id ? name ?? id : remove ? t("whatAll", { where }) : t("whatBasics");
-      if (!j) toast(t("lostTrackOfItReload"), true);
+      if (!j) toast(t("lostTrack"), true);
       else if (j.state === "done" && j.failed_compiles?.length) toast(`${t("doneNotBuilt", { list: j.failed_compiles.join(", ") })}${(j.notes ?? []).filter((n) => n.includes("Couldn't compile") || n.includes("Left out of the mode list")).map((n) => ` ${n}`).join("")}`, true);
       else if (j.state === "done" && !id && again) toast(running || !game.dedicated ? t("repairedRestart") : t("repaired"));
       else if (j.state === "done") toast(t(`${remove ? "doneRemoved" : again ? "doneReinstalled" : "doneInstalled"}${running ? "Next" : ""}`, { what }));
-      else toast(j.error || (remove ? t("removeFailed", { what }) : t("installFailed", { what })), true);
+      else toast(serverText(j) || (remove ? t("removeFailed", { what }) : t("installFailed", { what })), true);
       onChanged();
     }, label);
   };
@@ -172,12 +172,12 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         {ON_THIS_COMPUTER && !game.dedicated && (
           <>
             <button className="btn" onClick={openSetup}>{t("runFullSetup")}</button>
-            <Info text={t("setUpAnotherGameOr")} />
+            <Info text={t("fullSetupInfo")} />
           </>
         )}
       </SectionHead>
       {/* installing copies files on the computer: a phone looks, it doesn't change */}
-      {!ON_THIS_COMPUTER && <p className="muted">{t("installAndRemoveModsOn")}</p>}
+      {!ON_THIS_COMPUTER && <p className="muted">{t("phoneOnly")}</p>}
       {/* (a server's Copy mods: under the heading, not above it) */}
       {top}
 
@@ -188,12 +188,12 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
           text={now ? `${now.label}${now.detail ? ` · ${now.detail}` : ""}` : t("gettingReady")}
         />
       )}
-      {running && !game.dedicated && !busy && <div className="banner"><div>{t("theGameIsRunningChanges")}</div></div>}
+      {running && !game.dedicated && !busy && <div className="banner"><div>{t("gameRunning")}</div></div>}
 
       {!setUp ? (
         <div className="panel">
           <h3>{t("notOnYet", { where })}</h3>
-          <p className="muted measure">{t("theBasicsComeFirstThe")}</p>
+          <p className="muted measure">{t("basicsFirst")}</p>
           {ON_THIS_COMPUTER && (
             <div className="row">
               <BusyButton className="btn primary" busy={busy === "core:install"} disabled={!!busy} label={t("installTheBasics")} busyLabel={t("installing")} onClick={() => change(null, false)} />
@@ -205,7 +205,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
         <div className="toolbar mods-toolbar">
           <div className="chips" role="group" aria-label={t("show")}>
             {FILTERS().map(([id, label]) => <button key={id} className="chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}
-            <Info text={t("aGameModeChangesHow")} />
+            <Info text={t("modeInfo")} />
             {sort === "bots" && <Info text={BOT_RATING_INFO} />}
           </div>
           <label className="sort">
@@ -221,7 +221,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
             return (
               <div key={c.id} className={`mod${on ? " on" : ""}`}>
                 <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
-                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? "Add-on" : t("gameMode")}{!c.builtin && on ? " · installed" : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: "Built-in", title: t("comesWithLonerStrike") }} /></span></span>
+                <span className="mod-name">{c.name}<small>{c.kind === "addon" ? "Add-on" : t("gameMode")}{!c.builtin && on ? " · installed" : ""}</small><span className="mode-src"><SourceBadge s={{ kind: "builtin", label: "Built-in", title: t("builtIn") }} /></span></span>
                 {c.description && <span className="mod-desc">{c.description}</span>}
                 {/* how bots play it, under the description as on Play's mode cards */}
                 {rating && <span className={`bots-note ${rating}`} title={BOT_RATING_INFO}>{BOT_NOTE[rating]}</span>}
@@ -229,17 +229,17 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
                     the one to use it first, keeping it up next, removing last */}
                 <div className="row">
                   {c.builtin ? (
-                    <span className="muted small-note">{t("comesWithLonerStrike")}</span>
+                    <span className="muted small-note">{t("builtIn")}</span>
                   ) : !ON_THIS_COMPUTER ? (
                     on && <span className="muted small-note">{t("installed")}</span>
                   ) : on && unbuilt.includes(c.id) ? (
-                    <span className="err-text small-note">{t("didnTBuildSoIt")}</span>
+                    <span className="err-text small-note">{t("notBuilt")}</span>
                   ) : null}
                   {switchAt(c)}
                   {own && !running && on && c.kind === "mode" && <button className="btn" onClick={() => playIt(c.id)}>{t("playIt")}</button>}
                   {c.builtin || !ON_THIS_COMPUTER ? null : on ? (
                     <>
-                      <BusyButton className={`btn${unbuilt.includes(c.id) ? " primary" : ""}`} busy={busy === `${c.id}:repair`} disabled={!!busy} label={unbuilt.includes(c.id) ? "Try again" : "Reinstall"} busyLabel={unbuilt.includes(c.id) ? "Trying again…" : "Reinstalling…"} onClick={() => change(c.id, false, c.name, true)} />
+                      <BusyButton className={`btn${unbuilt.includes(c.id) ? " primary" : ""}`} busy={busy === `${c.id}:repair`} disabled={!!busy} label={unbuilt.includes(c.id) ? t("tryAgain") : t("reinstall")} busyLabel={unbuilt.includes(c.id) ? t("tryingAgain") : t("reinstalling")} onClick={() => change(c.id, false, c.name, true)} />
                       <BusyButton className="btn danger" busy={busy === `${c.id}:remove`} disabled={!!busy} label={t("remove")} busyLabel={t("removing")} onClick={() => change(c.id, true, c.name)} />
                     </>
                   ) : (
@@ -249,7 +249,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
               </div>
             );
           })}
-          {!items.length && <p className="muted">{t("nothingMatchesThisFilter")}</p>}
+          {!items.length && <p className="muted">{t("noMatch")}</p>}
         </div>
         </>
       )}
@@ -263,7 +263,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       {setUp && ON_THIS_COMPUTER && (
         <div ref={repairRef} className={`panel row between lightable${lit ? " settings-lit" : ""}`}>
           <div>
-            <b>{t("repairLonerStrike")}</b>
+            <b>{t("repairAll")}</b>
             <p className="muted">{t("repairNote", { where })}</p>
           </div>
           <BusyButton className="btn" busy={busy === "core:repair"} disabled={!!busy} label={t("repair")} busyLabel={t("repairing")} onClick={() => change(null, false, undefined, true)} />
@@ -274,13 +274,13 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
       {setUp && ON_THIS_COMPUTER && (
         <div className="panel row between">
           <div>
-            <b>{t("removeLonerStrike")}</b>
+            <b>{t("removeAll")}</b>
             <p className="muted">{t("removeAllNote", { where })}</p>
           </div>
           {game.dedicated ? (
-            <BusyButton className="btn danger" busy={busy === "core:remove"} disabled={!!busy} label={t("removeLonerStrike")} busyLabel={t("removing")} onClick={() => change(null, true)} />
+            <BusyButton className="btn danger" busy={busy === "core:remove"} disabled={!!busy} label={t("removeAll")} busyLabel={t("removing")} onClick={() => change(null, true)} />
           ) : (
-            <button className="btn" onClick={() => go("settings", "setup")}>{t("removeItInSettings")}</button>
+            <button className="btn" onClick={() => go("settings", "setup")}>{t("removeInSettings")}</button>
           )}
         </div>
       )}
@@ -312,16 +312,16 @@ function OwnPlugins() {
   }, []);
   type R = { ok?: boolean; error?: string; cancelled?: boolean; name?: string; plugins?: string[] };
   const add = () => run(key("add"), async () => {
-    const r = await postJson<R>("/api/mods/plugins/add").catch((): R => ({ error: t("couldnTReachTheApp") }));
+    const r = await postJson<R>("/api/mods/plugins/add").catch((): R => ({ error: t("unreachable") }));
     if (r.cancelled) return;
     if (r.error) return toast(serverText(r), true);
     setList(r.plugins ?? []);
     toast(t("addedNext", { name: r.name }));
-  }, t("addingAPlugin"));
+  }, t("own.addingLong"));
   const remove = async (name: string) => {
     if (!(await ask(t("removeOwnAsk", { name }), { ok: t("remove"), danger: true }))) return;
     await run(key(`remove:${name}`), async () => {
-      const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: t("couldnTReachTheApp") }));
+      const r = await postJson<R>("/api/mods/plugins/remove", { name }).catch((): R => ({ error: t("unreachable") }));
       if (r.error) return toast(serverText(r), true);
       setList(r.plugins ?? []);
       toast(`Removed ${name}`);
@@ -329,11 +329,11 @@ function OwnPlugins() {
   };
   return (
     <section>
-      <SectionHead docs="own-plugins" title={t("yourOwnPlugins")} note={t("amxModXPluginsYou")}>
-        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} label={t("addAPlugin")} busyLabel={t("adding")} onClick={add} />}
+      <SectionHead docs="own-plugins" title={t("own.title")} note={t("own.note")}>
+        {ON_THIS_COMPUTER && <BusyButton busy={busy(key("add"))} label={t("own.add")} busyLabel={t("adding")} onClick={add} />}
       </SectionHead>
       {list === null && failed ? (
-        <LoadError text={t("couldnTLoadYourPlugins")} onRetry={load} />
+        <LoadError text={t("own.loadFailed")} onRetry={load} />
       ) : list === null ? (
         <Skeleton rows={2} />
       ) : list.length ? (
@@ -341,7 +341,7 @@ function OwnPlugins() {
           {list.map((n) => (
             <li key={n}>
               <div className="person">
-                <span className="person-name">{n} <SourceBadge s={mine.has(n.toLowerCase()) ? { kind: "mine", label: t("madeByYou"), title: t("itsSourceIsInThe") } : { kind: "added", label: t("added"), title: t("addedFromAFile") }} /></span>
+                <span className="person-name">{n} <SourceBadge s={mine.has(n.toLowerCase()) ? { kind: "mine", label: t("own.madeByYou"), title: t("own.studioSource") } : { kind: "added", label: t("added"), title: t("own.fromFile") }} /></span>
                 <span className="person-sub mono">addons/amxmodx/plugins/{n}.amxx</span>
               </div>
               {ON_THIS_COMPUTER && <BusyButton className="btn danger" busy={busy(key(`remove:${n}`))} label={t("remove")} busyLabel={t("removing")} onClick={() => remove(n)} />}
