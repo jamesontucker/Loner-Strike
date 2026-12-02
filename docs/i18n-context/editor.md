@@ -197,8 +197,6 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `navHelp.*`: same pattern; `f`, `z` are key letters, don't translate.
 
 ### outlinePanel: the Outline list
-- `outlinePanel.m22h12v12h2zm1515v9h9v`, `m81a550`, `m57v5a330`: these are **SVG icon paths**,
-  not text. Copy them exactly, don't translate.
 - `showMore`, `panels.worldBrushes`, `panels.showMore2`: end with "(" and a number follows.
 - `doubleClickToFrameRight` starts with ". " and follows a name.
 - `lock`, `unlock`, `hide`, `show`, `fold`, `unfold`: icon button tooltips (verbs).

@@ -302,7 +302,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
       ? { state: "tip", title: tx("botSimulation"), why: tx("runOneGoodResult"), fix: { label: tx("openMapSimulator"), to: `health:${map}` } }
       : r.health.verdict === "bad"
         ? { state: "warn", title: tx("botSimulation"), why: tx("lastRunFoundReal"), fix: { label: tx("seeReport"), to: `health:${map}` } }
-        : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { toLocaleDateString: new Date(r.health.when * 1000).toLocaleDateString(), verdict: r.health.verdict }) },
+        : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { date: new Date(r.health.when * 1000).toLocaleDateString(), verdict: r.health.verdict }) },
     maker !== null
       ? { state: "warn", title: tx("creditsPermissions"), why: tx("mapSharePermissionCredit", { part: maker ? `by ${maker}` : tx("someoneElses") }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length

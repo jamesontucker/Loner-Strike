@@ -262,7 +262,7 @@ export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> =>
   data: { label: tx("settings"), help: tx("gameModeStudioMode") },
 });
 
-export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { toFixed: (b / (1 << 20)).toFixed(1) }) : tx("kb", { max: Math.max(1, Math.round(b / 1024)) }));
+export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { n: (b / (1 << 20)).toFixed(1) }) : tx("kb", { n: Math.max(1, Math.round(b / 1024)) }));
 
 export const ago = (ts: number) => {
   if (!ts) return "";

@@ -73,7 +73,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
       onPicked(r.path, r.credit);
       onRescan?.();
       void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });
-      toast(tx("gameNow", { replace: r.path.replace(/^.*\//, ""), part: r.converted ? `: ${r.converted}` : "" }));
+      toast(r.converted ? tx("gameNowConverted", { file: r.path.replace(/^.*\//, ""), converted: r.converted }) : tx("gameNow", { file: r.path.replace(/^.*\//, "") }));
       return;
     }
   };
@@ -189,10 +189,10 @@ export function ProjectFilesGroup({ kind, q, imp }: { kind: ImportKind; q: strin
 }
 
 /** Nothing matches: offer Import. */
-export function EmptyImport({ kind, imp, what }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport>; what: string }) {
+export function EmptyImport({ kind, imp }: { kind: ImportKind; imp: ReturnType<typeof useAssetImport> }) {
   return (
     <p className="muted cs-none ai-empty">
-      {tx("noMatches", { what })}{" "}
+      {tx(`assetKind.${kind}.none`)}{" "}
       <button type="button" className="link inline" disabled={!!imp.busy} onClick={() => void imp.importFile()}>
         <Trans t={tx} k="importAFile" vars={{ ext: EXT[kind] }} />
       </button>

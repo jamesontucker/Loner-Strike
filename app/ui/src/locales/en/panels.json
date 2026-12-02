@@ -6,12 +6,11 @@
   "bot": "Bot",
   "botsNav": "Bots' nav",
   "buyZones": "Buy zones",
-  "centerCopied": "Center copied: {{fmtVec}}",
+  "centerCopied": "Center copied: {{xyz}}",
   "clear": "Clear",
   "clickSomethingViewSee": "Click something in the view to see what it is, or find it here.",
   "color": "Color by",
   "connectedCutOff": "Connected or cut off",
-  "copied": "{{what}} copied: {{fmtVec}}",
   "copyCenter": "Copy center",
   "copyOrigin": "Copy origin",
   "copyPoint": "Copy point",
@@ -192,5 +191,10 @@
   "unitsValue": "{{n}} units",
   "range": "{{from}} to {{to}}",
   "andMore": "and {{count}} more",
-  "deadTag": "dead"
+  "deadTag": "dead",
+  "copied": {
+    "point": "Point copied: {{xyz}}",
+    "origin": "Origin copied: {{xyz}}",
+    "center": "Center copied: {{xyz}}"
+  }
 }

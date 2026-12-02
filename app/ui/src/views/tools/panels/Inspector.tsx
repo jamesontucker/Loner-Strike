@@ -106,7 +106,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
     return m;
   }, [entities]);
 
-  const copy = async (what: string, v: Vec3) => toast((await copyText(fmtVec(v))) ? tx("copied", { what, fmtVec: fmtVec(v) }) : tx("couldntCopy"), false);
+  const copy = async (what: "point" | "origin" | "center", v: Vec3) => toast((await copyText(fmtVec(v))) ? tx(`copied.${what}`, { xyz: fmtVec(v) }) : tx("couldntCopy"), false);
   const goTo = (e: MapEntity) => {
     select({ kind: "entity", index: e.index });
     const c = entityCentre(e, meshes);
@@ -130,7 +130,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
           <dd className="mono">{fmtVec(sel.point)}</dd>
         </dl>
         <div className="row">
-          <button className="btn small" onClick={() => copy("Point", sel.point)}>{tx("copyPoint")}</button>
+          <button className="btn small" onClick={() => copy("point", sel.point)}>{tx("copyPoint")}</button>
           <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
         </div>
       </section>
@@ -149,7 +149,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
       {ent.keys.targetname && <p className="small-note muted"><Trans t={tx} k="named" vars={{ targetname: ent.keys.targetname }} /></p>}
       <div className="row">
         {centre && <button className="btn small" onClick={() => look(centre.point, centre.size)}>{tx("look")}</button>}
-        {centre && <button className="btn small" onClick={() => copy(ent.origin ? "Origin" : "Center", ent.origin ?? centre.point)}>{ent.origin ? tx("copyOrigin") : tx("copyCenter")}</button>}
+        {centre && <button className="btn small" onClick={() => copy(ent.origin ? "origin" : "center", ent.origin ?? centre.point)}>{ent.origin ? tx("copyOrigin") : tx("copyCenter")}</button>}
         <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
       </div>
       {keys.length > 0 && (

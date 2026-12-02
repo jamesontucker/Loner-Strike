@@ -44,7 +44,7 @@ function ago(t: number) {
   return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" });
 }
 
-const mb = (n: number) => (n <= 0 ? "Empty" : n >= 1 << 20 ? tx("mb", { toFixed: (n / (1 << 20)).toFixed(n >= 100 << 20 ? 0 : 1) }) : tx("kb", { max: Math.max(1, Math.round(n / 1024)) }));
+const mb = (n: number) => (n <= 0 ? tx("empty") : n >= 1 << 20 ? tx("mb", { n: (n / (1 << 20)).toFixed(n >= 100 << 20 ? 0 : 1) }) : tx("kb", { n: Math.max(1, Math.round(n / 1024)) }));
 /** Why a new name can't be used, before asking the server (it checks again). */
 const nameProblem = (to: string) => {
   const name = /\.dem$/i.test(to) ? to : `${to}.dem`;

@@ -48,7 +48,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
       </div>
       <div className="sc-stickers" role="group" aria-label={tx("stickers")}>
         {STICKERS().map((s) => (
-          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx("addSticker", { toLowerCase: s.label.toLowerCase() })} onClick={() => onSticker(s.id)}>
+          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx(`addSticker.${s.id}`)} onClick={() => onSticker(s.id)}>
             <StickerIcon s={s} size={30} />
           </button>
         ))}

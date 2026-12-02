@@ -135,7 +135,7 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
           })}
         </ul>
       ) : (
-        <Empty plain text={tx("noMapsMatch", { trim: q.trim() })} />
+        <Empty plain text={tx("noMapsMatch", { query: q.trim() })} />
       )}
       {shown.length > limit && (
         <div className="row center">

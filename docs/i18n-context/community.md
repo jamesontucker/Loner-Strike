@@ -38,7 +38,7 @@ a server's Community content tab.
 - `{{name}}`, `{{title}}`, `{{name2}}`: a creation's name. `{{author}}`, `{{named}}`: a person.
 - `{{map}}`, `{{mode}}`: map or mode names. `{{join}}`: a comma-separated list of names.
 - `{{note}}`, `{{why}}`, `{{reason}}`, `{{error}}`: another sentence or a server's reason (may be English).
-- `{{ago}}`: "3 days ago"-style text from `daysAgo`/`hAgo`. `{{toLocaleDateString}}`: a date.
+- `{{ago}}`: "3 days ago"-style text from `daysAgo`/`hAgo`. `{{date}}`: a date.
 - `{{part}}`, `{{author}}` in `community`/`community3`-`5`, `communityOpensPage`, `remix3`,
   `remixPackagePageCredit`: an optional fragment such as `by2` (" · by Someone") or empty.
 - `installed2`: `{{kind}}` a kind word (Map, Spray...), `{{author}}` optional " · by ...".

@@ -72,7 +72,6 @@
   "hidingSpot_one": " · {{count}} hiding spot",
   "hidingSpot_other": " · {{count}} hiding spots",
   "holdRightMouseLook": "Hold right mouse to look, WASD to fly, Q/E down and up, Shift faster",
-  "holdRightMouseWasd": "{{replace}} · Hold right mouse + WASD to fly",
   "botsMove": "How bots move here",
   "leaveWithoutSavingChanges": "Leave without saving your changes to the nav and its hints?",
   "likeWaypointsTopNav": "Like waypoints, on top of the nav: click to place or pick · drag turns the view",
@@ -205,5 +204,11 @@
   "colorPlaces": "Places",
   "colorMoves": "Moves",
   "linksPicked": "Picked",
-  "linksAll": "All"
+  "linksAll": "All",
+  "flyHint": {
+    "select": "Click an area to pick it · Shift-click adds more · F looks at it · scroll zooms to the mouse · Hold right mouse + WASD to fly",
+    "draw": "Drag on the floor to draw an area · middle-drag pans · Alt: no snapping · Esc stops · Hold right mouse + WASD to fly",
+    "link": "Click an area, then the one it leads to · Shift-click for a one-way drop · Esc stops · Hold right mouse + WASD to fly",
+    "hints": "Click the map to place a hint · click a hint to pick it · Del deletes it · Esc stops · Hold right mouse + WASD to fly"
+  }
 }

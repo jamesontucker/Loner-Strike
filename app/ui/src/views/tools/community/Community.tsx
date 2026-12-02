@@ -712,7 +712,7 @@ function BotFacts({ d }: { d: Details }) {
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { falls: h.falls }) : "", toFixed: h.stuckPct.toFixed(1), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, verdict: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), falls: h.falls ? tx("falls", { falls: h.falls }) : "", stuckPct: h.stuckPct.toFixed(1), coverage: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>

@@ -16,7 +16,6 @@ export function assetKindOf(path: string): ImportKind | null {
   return l.endsWith(".mdl") ? "model" : l.endsWith(".spr") ? "sprite" : l.endsWith(".wav") ? "sound" : null;
 }
 
-const WORD: Record<ImportKind, string> = { model: "model", sprite: "sprite", sound: "sound" };
 
 export function AssetField({ kind, value, onChange, allowed, max = 64, className = "st-field", label }: { kind: ImportKind; value: string; onChange: (v: string) => void; allowed?: RegExp; max?: number; className?: string; label?: string }) {
   const [open, setOpen] = useState(false);
@@ -69,20 +68,20 @@ export function AssetField({ kind, value, onChange, allowed, max = 64, className
   return (
     <div className="ai-field" ref={box} {...imp.dropProps}>
       <input className={className} value={value} maxLength={max} aria-label={label} onChange={(e) => set(e.target.value)} />
-      <button type="button" className="btn small" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} title={tx("pickImportOne", { word: WORD[kind] })}>
+      <button type="button" className="btn small" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} title={tx(`assetKind.${kind}.pick`)}>
         {tx("choose")}
       </button>
       {open && (
-        <div className="ai-pop panel" role="dialog" aria-label={tx("chooseAlt", { word: WORD[kind] })}>
+        <div className="ai-pop panel" role="dialog" aria-label={tx(`assetKind.${kind}.choose`)}>
           <ImportZone imp={imp}>
-            <input className="search" type="search" autoFocus placeholder={tx("searchS", { word: WORD[kind] })} value={q} aria-label={tx("searchS", { word: WORD[kind] })} onChange={(e) => setQ(e.target.value)} />
+            <input className="search" type="search" autoFocus placeholder={tx(`assetKind.${kind}.search`)} value={q} aria-label={tx(`assetKind.${kind}.search`)} onChange={(e) => setQ(e.target.value)} />
             <ImportBar kind={kind} imp={imp} onRefresh={rescan} refreshing={fetching} />
             {!items ? (
               <p className="muted" role="status">
                 <span className="spinner" aria-hidden="true" /> {tx("readingGamesFolders")}
               </p>
             ) : (
-              <ul className="cs-pop-list" role="listbox" aria-label={`${WORD[kind]}s`}>
+              <ul className="cs-pop-list" role="listbox" aria-label={tx(`assetKind.${kind}.list`)}>
                 {shown.map((a) => (
                   <li key={`${a.folder}/${a.path}`} role="option" aria-selected={keyValue(a) === value}>
                     <button type="button" className={`cs-pick${keyValue(a) === value ? " on" : ""}`} onClick={() => (set(keyValue(a)), setCredit(undefined), setOpen(false), setQ(""))} title={a.path}>
@@ -93,7 +92,7 @@ export function AssetField({ kind, value, onChange, allowed, max = 64, className
                 ))}
               </ul>
             )}
-            {items && shown.length === 0 && <EmptyImport kind={kind} imp={imp} what={WORD[kind]} />}
+            {items && shown.length === 0 && <EmptyImport kind={kind} imp={imp} />}
             <ProjectFilesGroup kind={kind} q={q} imp={imp} />
           </ImportZone>
         </div>

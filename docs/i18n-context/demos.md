@@ -25,7 +25,7 @@ was in them, rename, delete and watch them in the game.
 - `game` ("In game"), `server`: where the demo was recorded (column/filter values).
 - `demos` ("Which demos"): label of the filter; its options are `kindAll`, `kindMine`, `kindHltv`.
 - `hMin`: duration, `{{floor}}` hours, `{{min}}` minutes (numbers).
-- `kb` / `mb`: file size; `{{max}}` / `{{toFixed}}` are numbers.
+- `kb` / `mb`: file size; `{{n}}` is a number. `empty`: a file with nothing in it.
 - `playersSeen`: `{{count}}` is a number; `{{limit}}` is empty or the text of `first64`
   (", the first 64"), so `first64` starts with a comma and a space and continues the parentheses.
 - `lookedInServersOnOther`: `{{join}}` is a list of folders.

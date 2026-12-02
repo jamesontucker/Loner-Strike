@@ -24,8 +24,8 @@ from the Map simulator) and messages shared by the 3D views. Everyone sees this 
   `{{mins}}` a duration, `{{thoughts}}` is `botThoughts` (" · with bot thoughts") or empty.
 - `recordingGetMapOpen`: `{{map}}` the map name or `mapGameDoesnt` ("a map your game doesn't have").
 - `minS`: `{{floor}}` minutes, `{{sec}}` seconds. `min`: `{{round}}` minutes.
-- `facing`: `{{fmtVec}}` is "x y z", `{{round}}` an angle.
-- `showMoreLeft`: `{{left}}` a number. `noMapsMatch`: `{{trim}}` the search text.
+- `facing`: `{{xyz}}` is "x y z", `{{degrees}}` an angle.
+- `showMoreLeft`: `{{left}}` a number. `noMapsMatch`: `{{query}}` the search text.
 - `fileIsntGame`: `{{wads}}` a WAD file name; `filesArentGame`: `{{join}}` a list.
 
 ## Keys

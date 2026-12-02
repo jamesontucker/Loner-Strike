@@ -56,7 +56,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
         <input
           type="search"
           className="ps-help-box"
-          placeholder={words ? tx("searchFunctionsForwardsConstants", { toLocaleString: words.symbols.length.toLocaleString() }) : tx("readingIncludeFiles")}
+          placeholder={words ? tx("searchFunctionsForwardsConstants", { total: words.symbols.length.toLocaleString() }) : tx("readingIncludeFiles")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label={tx("searchDocs")}

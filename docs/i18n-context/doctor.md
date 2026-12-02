@@ -24,7 +24,7 @@ map on a server.
 - `textureFilesMissing_*`: badge in the map list.
 - `all`: `{{label}}` a check name, `{{count}}` a number. `notGameLooks`: same with two numbers.
 - `lookedWhereTheGameLooks`: `{{join}}` is folders joined with `thenSep` (", then ", in the order the game looks).
-- `gameMayNotLoad`: `{{replace}}` is the reader's error text (English, from the file parser).
+- `gameMayNotLoad`: `{{error}}` is the reader's error text (English, from the file parser).
 - `doesntLookCopyingPuts`: `{{value}}` folder(s) the files are in, `{{game}}` the game folder.
 - `resMissing` / `resLists` / `resNamesNotComputer`: `{{name}}` map name; counts are "N files" text.
 - `look`: "{{todo}} to look at": `{{todo}}` a number.

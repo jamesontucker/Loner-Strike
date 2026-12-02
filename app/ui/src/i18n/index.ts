@@ -171,7 +171,8 @@ export async function setLanguage(pick: string) {
 }
 
 // ---- looking up text ------------------------------------------------------------------
-export type Vars = Record<string, string | number | null | undefined>;
+/** Values for {{placeholders}}; `count` picks the plural form, `ordinal: true` the ordinal one ("2nd": key_ordinal_two). */
+export type Vars = Record<string, string | number | boolean | null | undefined>;
 
 function find(cat: Catalog | undefined, path: string): string | undefined {
   let at: string | Catalog | undefined = cat;
@@ -183,10 +184,10 @@ function find(cat: Catalog | undefined, path: string): string | undefined {
 }
 
 const plurals: Record<string, Intl.PluralRules> = {};
-const pluralOf = (lang: string, n: number) => {
+const pluralOf = (lang: string, n: number, ordinal = false) => {
   const l = isPseudo(lang) ? SOURCE : lang;
   try {
-    return (plurals[l] ??= new Intl.PluralRules(l)).select(n);
+    return (plurals[`${l}${ordinal ? ":o" : ""}`] ??= new Intl.PluralRules(l, ordinal ? { type: "ordinal" } : undefined)).select(n);
   } catch {
     return n === 1 ? "one" : "other";
   }
@@ -196,6 +197,9 @@ const pluralOf = (lang: string, n: number) => {
 function template(lang: string, ns: string, key: string, vars?: Vars): string | undefined {
   const cat = loaded[lang]?.[ns];
   if (!cat) return undefined;
+  if (typeof vars?.count === "number" && vars.ordinal === true) {
+    return find(cat, `${key}_ordinal_${pluralOf(lang, vars.count, true)}`) ?? find(cat, `${key}_ordinal_other`) ?? find(cat, key);
+  }
   if (typeof vars?.count === "number") {
     const form = vars.count === 0 ? find(cat, `${key}_zero`) : undefined;
     return form ?? find(cat, `${key}_${pluralOf(lang, vars.count)}`) ?? find(cat, `${key}_other`) ?? find(cat, key);

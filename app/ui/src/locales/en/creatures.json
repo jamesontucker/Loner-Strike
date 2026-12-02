@@ -1,6 +1,10 @@
 {
   "glowShellOverModel": "A glow shell over the model, as the game draws it",
-  "leadsThWave": "A {{boss}} leads every {{bossevery}}th wave",
+  "leadsWave_ordinal_one": "A {{boss}} leads every {{count}}st wave",
+  "leadsWave_ordinal_two": "A {{boss}} leads every {{count}}nd wave",
+  "leadsWave_ordinal_few": "A {{boss}} leads every {{count}}rd wave",
+  "leadsWave_ordinal_other": "A {{boss}} leads every {{count}}th wave",
+  "leadsWaveUnset": "A {{boss}} leads every —th wave",
   "nameNewTypeSmall": "A name for the new type: small letters, digits and _ (it starts as a copy of {{from}}). Leave it empty for {{suggested}}.",
   "playerHas": "A player has 100",
   "playerModelName": " (a player-model name)",
@@ -9,7 +13,6 @@
   "add": "+ Add",
   "addAlt": "Add",
   "addLine": "Add a line",
-  "addSound": "Add a {{toLowerCase}} sound",
   "addType": "Add a type…",
   "addTypeMix": "Add a type to the mix",
   "addLeastOneWave": "Add at least one wave.",
@@ -69,7 +72,8 @@
   "creatureTypes": "Creature types",
   "creaturesHuntPlayers": "Creatures hunt players",
   "cs": "CS 1.6",
-  "damage": "{{toLowerCase}}, {{damage}} damage",
+  "damageMelee": "melee, {{damage}} damage",
+  "damageRanged": "ranged, {{damage}} damage",
   "damageAlt": "Damage",
   "deaf": "Deaf",
   "default": "Default:",
@@ -472,5 +476,14 @@
     "neverEnraged": "never enraged",
     "rewards": "${{money}}, {{score}} score",
     "finerPoints": "animations, body size, skin, stand-in tint"
+  },
+  "addSound": {
+    "idle": "Add an idle sound",
+    "noticesSomeone": "Add a notices someone sound",
+    "attacks": "Add an attacks sound",
+    "hits": "Add a hits sound",
+    "misses": "Add a misses sound",
+    "hurt": "Add a hurt sound",
+    "dies": "Add a dies sound"
   }
 }

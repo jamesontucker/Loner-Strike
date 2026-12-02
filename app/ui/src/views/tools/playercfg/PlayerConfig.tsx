@@ -225,8 +225,8 @@ export default function PlayerConfig() {
   const keyRow = (a: (ReturnType<typeof ALL_ACTIONS>)[number]) => {
     const k = keyOf(a.id);
     const was = k ? game.binds[k] : undefined;
-    const reserved = k ? RESERVED()[k] : undefined;
-    const note = reserved ? tx("opensPickAnotherKey", { keyLabel: keyLabel(k!), reserved }) : was && !game.ours.binds.some((b) => b.key === k) ? tx("replaces", { keyLabel: keyLabel(k!), commandWords: commandWords(was) }) : a.note;
+    const reserved = !!k && RESERVED.includes(k);
+    const note = reserved ? tx(`reserved.${k}`, { keyLabel: keyLabel(k!) }) : was && !game.ours.binds.some((b) => b.key === k) ? tx("replaces", { keyLabel: keyLabel(k!), commandWords: commandWords(was) }) : a.note;
     return (
       <Row key={a.id} name={a.label} note={<span className={reserved ? "pc-warn" : undefined}>{note}</span>}>
         <KeyPick value={k} label={a.label} onPick={(key) => setKey(a.id, key)} onClear={() => setKey(a.id, null)} />

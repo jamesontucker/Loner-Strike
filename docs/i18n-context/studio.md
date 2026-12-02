@@ -125,8 +125,7 @@ how you'd describe those English nodes.
   reads right; keep the code words.
 - `choicesValueLabel`, `northNorthSouthSouth`: the format is `value=Label`; translate only the
   labels after `=` (North, South), keep the values (north, south).
-- `makeANewOne`: the English contains a stray `${{ struct: "Structs", ... }[what]}` code
-  fragment (a known bug). Translate the words around it and keep the fragment exactly as is.
+- `inspector.makeANewOne.*`: tooltip of the + button next to a picker; names the My mode panel's section (Structs, Enums, Data tables, Functions) as it's labeled there.
 - `markerHelp*`: `<code>` tags around `ls_marker` and `kind`: keep.
 - `smallest`, `largest`, `step`: number setting limits; `stepHelp`: Less/More are the admin
   menu's buttons.

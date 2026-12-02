@@ -31,7 +31,7 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
 - `renameToUseLettersNumbers_*`: `{{hidden}}` is `n1FileHidden` or `filesHidden`.
 - `thatAFunctionTookOver_*`: `{{notes}}` is `n1Note` or `notes`.
 - `lettersNumbersAndItBecomes`: `{{file}}` the typed name or `nameWord` ("name").
-- `searchFunctionsForwardsConstants`: `{{toLocaleString}}` a formatted number.
+- `searchFunctionsForwardsConstants`: `{{total}}` a formatted number.
 - `deprecated`: `{{deprecated}}` the docs' English note. `suggestionsAndDocsArenT`, `errors`: error text.
 - `openAtIt`: `{{pop}}` a file name. `line2`: file name and line number. `kb`: starts with a space.
 - `amxxGameRebuiltToo`: starts with a space; `{{stemOf}}` the plugin name.

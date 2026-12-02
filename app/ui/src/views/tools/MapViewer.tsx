@@ -57,7 +57,7 @@ function MapPicker({ maps }: { maps: MapInfo[] }) {
       ) : (
         <div className="maps grid">
           {shown.slice(0, limit).map((m) => <MapCard key={m.name} map={m} onClick={pick} />)}
-          {!shown.length && <Empty plain text={tx("noMapsMatch", { trim: q.trim() })} />}
+          {!shown.length && <Empty plain text={tx("noMapsMatch", { query: q.trim() })} />}
         </div>
       )}
       {shown.length > limit && (
@@ -211,7 +211,7 @@ function StatusBar() {
   return (
     <div className="tools-status" aria-live="off">
       <span className="mono" title={tx("cameraGameUnitsX")}>
-        {status ? <><Trans t={tx} k="facing" vars={{ fmtVec: fmtVec(status.pos), round: Math.round(status.yaw) }} /></> : "—"}
+        {status ? <><Trans t={tx} k="facing" vars={{ xyz: fmtVec(status.pos), degrees: Math.round(status.yaw) }} /></> : "—"}
       </span>
       <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
       <span className="tools-hint" title={hint}>{hint}</span>

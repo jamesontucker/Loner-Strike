@@ -32,13 +32,13 @@ export const BLOOD_WORDS = (): Record<string, string> => ({ red: tx("red"), yell
 export const ATTACK_WORDS = (): Record<string, string> => ({ none: tx("none"), melee: tx("melee"), ranged: tx("ranged") });
 
 export const SOUND_WORDS = () => ([
-  { label: tx("idle"), help: tx("nowWhileNothing") },
-  { label: tx("noticesSomeone"), help: tx("spotsEnemy") },
-  { label: tx("attacks"), help: tx("startsAttack") },
-  { label: tx("hits"), help: tx("attackLands") },
-  { label: tx("misses"), help: tx("attackMisses") },
-  { label: tx("hurt"), help: tx("whenHurt") },
-  { label: tx("dies"), help: tx("whenDies") },
+  { label: tx("idle"), add: tx("addSound.idle"), help: tx("nowWhileNothing") },
+  { label: tx("noticesSomeone"), add: tx("addSound.noticesSomeone"), help: tx("spotsEnemy") },
+  { label: tx("attacks"), add: tx("addSound.attacks"), help: tx("startsAttack") },
+  { label: tx("hits"), add: tx("addSound.hits"), help: tx("attackLands") },
+  { label: tx("misses"), add: tx("addSound.misses"), help: tx("attackMisses") },
+  { label: tx("hurt"), add: tx("addSound.hurt"), help: tx("whenHurt") },
+  { label: tx("dies"), add: tx("addSound.dies"), help: tx("whenDies") },
 ]);
 
 export const ANIM_WORDS = () => ([tx("idle"), tx("walk"), tx("run"), tx("attack"), tx("flinch"), tx("die")]);

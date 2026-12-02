@@ -202,7 +202,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("attack", t.attack === "none" ? tx("hint.neverAttacks") : tx("damage", { toLowerCase: ATTACK_WORDS()[t.attack]?.toLowerCase() ?? "", damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
+      {sec("attack", t.attack === "none" ? tx("hint.neverAttacks") : tx(t.attack === "ranged" ? "damageRanged" : "damageMelee", { damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
         <>
           <Field name={tx("attack")} note={ranged ? tx("shootsTraceTracer") : t.attack === "melee" ? tx("hitsCloseAfterWind") : tx("neverAttacks")} problems={p("attack")}>
             <Segmented label={tx("attack")} values={limits.attacks.join(" ")} labels={limits.attacks.map((a) => ATTACK_WORDS()[a] ?? a).join("|")} current={t.attack} onPick={(v) => set("attack", v)} />

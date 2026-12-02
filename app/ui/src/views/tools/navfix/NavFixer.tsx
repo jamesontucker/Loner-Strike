@@ -507,7 +507,7 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
   const hover = useTools((s) => s.hover);
   // Fly (a 3D view on screen): the right button looks, so drawing pans with the middle button or Shift+drag
   const hint = fly
-    ? tx("holdRightMouseWasd", { replace: HINTS()[mode].replace("right-drag pans", "middle-drag pans") })
+    ? tx(`flyHint.${mode}`)
     : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">

@@ -28,8 +28,8 @@ and can send types to servers or share them in Community. Used by mode makers an
   type ids, model paths, `player/gign`-style search examples, mode ids (`my_mode`).
 
 ## Placeholders
-- `addSound`: `{{toLowerCase}}` an event name in lowercase (`attack`, `hurt`...).
-- `damage`: `{{toLowerCase}}` is `melee`/`ranged` lowercased, `{{damage}}` a number.
+- `addSound.*`: the add button's dialog name for each sound event (the event names are listed above it).
+- `damageMelee` / `damageRanged`: `{{damage}}` a number.
 - `animation`: `{{a}}` is `walk`/`run`/`attack`... `notInThisModel`: `{{animation}}` an animation name.
 - `playing`: `{{seqName}}` an animation name; `{{how}}` is `spedModelNoRun`, `picked` or
   `playerModelName` (each starts with ", " or " (") or empty.
@@ -37,8 +37,9 @@ and can send types to servers or share them in Community. Used by mode makers an
 - `fromCommunityReadOnly_*`: `{{base}}` is `starts` (" It starts from X.") or empty. Keep `<strong>`.
 - `tier1Tier2`: four options with `|`: "Tier 1|Tier 2|Tier 3|{{rage}}", `{{rage}}` is `enraged`
   or `enragedOff`. Keep exactly three `|`.
-- `leadsThWave`: `{{boss}}` a type name, `{{bossevery}}` a number + English "th" (known gap;
-  rephrase as "every N waves" if your language has no such suffix, keeping both placeholders).
+- `leadsWave_ordinal_*`: `{{boss}}` a type name, `{{count}}` the wave interval as an ordinal ("every 3rd wave").
+  Ordinal forms follow your language's ordinal rules (`_ordinal_one`, `_two`, `_few`, `_other` in English);
+  if your language has no ordinal suffixes, write `_ordinal_other` only ("every 3 waves" style works too).
 - `putBackGameChanges`, `removeModesMapsSpawn`: `{{type}}` a type's shown name; `{{name}}` its id.
 - `{{rowLabel}}`: a wave line's label ("Waves 3 to 5"). `{{modeName}}`/`{{modeName2}}`: a mode name.
 - `wave`, `waveAfter`, `waves3`: wave numbers. `overlapsLineWave`: `{{from}}` a wave number.

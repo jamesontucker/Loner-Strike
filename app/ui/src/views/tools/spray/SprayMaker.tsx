@@ -286,7 +286,7 @@ export function SprayMaker() {
   // the template's own words still there (QA4-T2 UX-L7): ask before installing "NAME"
   const placeholder = doc.layers.find((l) => l.kind === "text" && PLACEHOLDERS().includes(l.text.trim().toUpperCase()));
   const install = async () => {
-    if (placeholder && placeholder.kind === "text" && !(await ask(tx("sprayStillSaysInstall", { replace: placeholder.text.replace(/\n/g, " ") }), { ok: tx("installAnyway") }))) {
+    if (placeholder && placeholder.kind === "text" && !(await ask(tx("sprayStillSaysInstall", { text: placeholder.text.replace(/\n/g, " ") }), { ok: tx("installAnyway") }))) {
       setSelected(placeholder.id);
       return;
     }

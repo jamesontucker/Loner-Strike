@@ -370,7 +370,6 @@
     "theMapCanFire": "The map can fire it",
     "or": ", or an",
     "settingHostsCanChange": "Setting (hosts can change it)",
-    "makeANewOne": "Make a new one and use it here (also: + next to ${{ struct: \"Structs\", enum: \"Enums\", table: \"Data tables\", function: \"Functions\" }[what]} in the My mode panel on the left)",
     "localVariable": "Local variable of {{name}}",
     "noCustomEventsYet": "No Custom Events yet: the + next to Custom events, in the My mode panel on the left",
     "noMapMarkersYet": "No map markers yet: the + next to Map markers, in the My mode panel on the left",
@@ -383,7 +382,13 @@
     "usedByNodes_one": "Used by {{count}} node.",
     "usedByNodes_other": "Used by {{count}} nodes.",
     "startsAt00": "Starts at 0 0 0",
-    "drag": "Drag it from the left onto the canvas for Make; Break, Set Field and arrays of it are in the node search."
+    "drag": "Drag it from the left onto the canvas for Make; Break, Set Field and arrays of it are in the node search.",
+    "makeANewOne": {
+      "struct": "Make a new one and use it here (also: + next to Structs in the My mode panel on the left)",
+      "enum": "Make a new one and use it here (also: + next to Enums in the My mode panel on the left)",
+      "table": "Make a new one and use it here (also: + next to Data tables in the My mode panel on the left)",
+      "function": "Make a new one and use it here (also: + next to Functions in the My mode panel on the left)"
+    }
   },
   "modelPointPicker": {
     "bone": "Bone",

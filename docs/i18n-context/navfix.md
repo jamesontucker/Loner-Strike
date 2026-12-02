@@ -35,7 +35,7 @@ makers and server hosts with custom maps.
 - `undoModZ` / `redoShiftModZ`: `{{undo}}`/`{{redo}}` describe the last change (from the code,
   English for now). Mod = Cmd/Ctrl.
 - `hiddenServerComputerLoads`, `takes`: `{{about}}` an estimated duration.
-- `holdRightMouseWasd`: `{{replace}}` another hint text.
+- `flyHint.*`: the status-bar hint for each tool while flying (3D view); the same as the normal hint plus the fly controls.
 - `fromADropIntoThis`: keep `<span>`.
 
 ## Keys

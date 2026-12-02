@@ -31,8 +31,7 @@ Readers are map makers, mode makers and players, depending on the tool around it
   .spr), `_downloads`, kHz, tool names already translated in `tools` (use the same words).
 
 ## Placeholders
-- `choose2`, `pickImportOne`, `searchS`: `{{word}}` is English "model"/"sprite"/"sound"; `searchS`
-  even adds an English "s" after it (known gap: flag these in your PR).
+- `assetKind.<model|sprite|sound>.*`: the file picker's button title, dialog name, search box and list name.
 - `importAFile`, `addFileComputerDrop`, `isntFile`: `{{ext}}` is a file extension (.mdl, .spr, .wav).
 - `crop`: `{{side}}` is `left2`/`top2` ("from left"/"from top") or `cropWidth`/`cropHeight`.
 - `frame`, `removeFrame`, `spot`: `{{number}}` a number. `gb`/`gb2`/`kb`/`mb`: sizes.
@@ -46,7 +45,7 @@ Readers are map makers, mode makers and players, depending on the tool around it
 - `makeItInTheCreature`: `{{missing}}` is `gameNoCreatureType` or `gameNoCreatureTypes`.
 - `noMapsMatch2`: `{{filters}}` is `filters2` (" with these filters") or empty.
 - `keys2`: `{{entry}}` is " · tool name" or empty (heading of the shortcut sheet).
-- `gameNow`: `{{replace}}` a file name, `{{part}}` ": what it was converted from" or empty.
+- `gameNow` / `gameNowConverted`: `{{file}}` a file name, `{{converted}}` what it was converted from. `noMapsMatch` / `noMapsMatchFiltered`: `{{query}}` the search text.
 - `putBackWayBefore2`, `removeWasntBefore2`: `{{reason}}` is a short description of the change
   (like `madeFile`, `deletedFile`, from a tool), `{{whenText}}` a date.
 - `{{rel}}` a file path relative to the game folder. `{{whenText}}`, `today`/`yesterday` `{{time}}`: times.

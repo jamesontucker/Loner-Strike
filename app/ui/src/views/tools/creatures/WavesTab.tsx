@@ -141,7 +141,7 @@ export function WavesTab() {
               w.own_rounds
                 ? tx("sOwnBabyGarg", { modeName })
                 : w.boss
-                  ? tx("leadsThWave", { boss: w.boss, bossevery: w.boss_every || "—" })
+                  ? (w.boss_every ? tx("leadsWave", { boss: w.boss, count: w.boss_every, ordinal: true }) : tx("leadsWaveUnset", { boss: w.boss }))
                   : tx("noBossWaves")
             }
           >

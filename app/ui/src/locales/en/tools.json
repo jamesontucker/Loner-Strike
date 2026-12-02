@@ -10,7 +10,7 @@
   "couldntOpen": "Couldn't open {{map}}",
   "couldntOpenFile": "Couldn't open that file.",
   "couldntOpenRecording": "Couldn't open this recording",
-  "facing": "{{fmtVec}} · facing {{round}}°",
+  "facing": "{{xyz}} · facing {{degrees}}°",
   "getMap": "Get the map",
   "groups": {
     "create": {
@@ -38,7 +38,7 @@
   "makeOwnMapsModes": "Make your own maps and modes, get any map ready for bots, and make the game yours. The map editor and the studios are in beta.",
   "min": "{{round}} min",
   "minS": "{{floor}} min {{sec}} s",
-  "noMapsMatch": "No maps match “{{trim}}”.",
+  "noMapsMatch": "No maps match “{{query}}”.",
   "noMapsYet": "No maps yet",
   "noRecordingsYet": "No recordings yet",
   "notAvailable": "Not available.",

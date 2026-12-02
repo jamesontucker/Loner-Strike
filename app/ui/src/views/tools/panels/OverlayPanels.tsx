@@ -36,7 +36,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
       {a.place > 0 && <p className="small-note muted">{nav.places[a.place - 1]}</p>}
       <div className="row">
         <button className="btn small" onClick={() => look(nav.centres[index], 200)}>{tx("look")}</button>
-        <button className="btn small" onClick={async () => toast((await copyText(fmtVec(nav.centres[index]))) ? tx("centerCopied", { fmtVec: fmtVec(nav.centres[index]) }) : tx("couldntCopy"))}>{tx("copyCenter")}</button>
+        <button className="btn small" onClick={async () => toast((await copyText(fmtVec(nav.centres[index]))) ? tx("centerCopied", { xyz: fmtVec(nav.centres[index]) }) : tx("couldntCopy"))}>{tx("copyCenter")}</button>
         <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
       </div>
       <dl className="tools-keys">

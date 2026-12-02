@@ -28,8 +28,7 @@ It writes the lines into the game's `userconfig.cfg`. Used by players.
   the name of an action or setting.
 - `pressChooseKey`: `{{key}}` is the current key's name or `noKey`. It's a screen-reader label.
 - `aLineOfYourOwn`: `{{join}}` is a list of cvar names.
-- `opensPickAnotherKey`: `{{keyLabel}}` a key name; `{{reserved}}` is English for now ("the Game
-  Mode Menu" / "the quick menu"; known gap).
+- `reserved.f3` / `reserved.f4`: `{{keyLabel}}` a key name; F3 and F4 open Loner-Strike's own menus.
 - `replaces`: `{{commandWords}}` is the list of action words below (`walkForward`, `buyMenu2`...).
 - `rateS`: `{{rate}}` a number, `{{cl_updaterate}}` a number per second.
 

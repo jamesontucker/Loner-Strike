@@ -541,7 +541,7 @@ export default function PluginStudio(_: ToolProps) {
               {result && (
                 <span className={`ps-result ${result.ok ? (result.warnings ? "warn" : "ok") : "bad"}`}>
                   {result.message}
-                  {result.ok && result.size ? tx("kb", { toFixed: (result.size / 1024).toFixed(1) }) : ""}
+                  {result.ok && result.size ? tx("kb", { n: (result.size / 1024).toFixed(1) }) : ""}
                 </span>
               )}
             </div>

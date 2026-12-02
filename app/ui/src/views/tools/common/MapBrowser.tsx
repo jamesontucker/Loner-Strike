@@ -295,7 +295,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       {shown.length ? (
         <Windowed ref={grid} items={shown} view={view} current={current} onPick={pick} render={(m) => ({ facts: factOf(m), badges: badges?.(m, factOf(m)) ?? [], problem: problem(m, factOf(m)), action: actionOf(m) })} />
       ) : (
-        <Empty plain text={q.trim() ? tx("noMapsMatchAlt", { trim: q.trim(), filters: on.length || kind ? tx("theseFilters") : "" }) : tx("noMapsFilters")}>
+        <Empty plain text={q.trim() ? tx(on.length || kind ? "noMapsMatchFiltered" : "noMapsMatch", { query: q.trim() }) : tx("noMapsFilters")}>
           <button type="button" className="btn" onClick={() => (setQ(""), setOn([]), setKind(""))}>
             {tx("showAllMaps")}
           </button>

@@ -18,7 +18,7 @@ draws it, and installs it. Used by players.
 - Keep untranslated: T (the spray key), file names, image format names (PNG, JPEG, GIF, BMP, WebP).
 
 ## Placeholders
-- `addSticker`: `{{toLowerCase}}` is a sticker name (from the list below) in lowercase.
+- `addSticker.*`: the add button's accessible name for each sticker.
 - `settings`: `{{kindword}}` is `picture2`, `words` or `sticker` ("Picture settings").
 - `installedComputerPickAnother`: `{{map}}` a list of font names in quotes, `{{part}}` is `isnt`
   or `arent`, `{{part2}}` is `wordsShow2` or `wordsShow`, `{{fALLBACK}}` a fallback font name.
@@ -26,7 +26,7 @@ draws it, and installs it. Used by players.
 - `isnTInstalledOnThis`: `{{value}}` a font name, `{{FALLBACK}}` the fallback font.
 - `dragToMoveACorner`: `{{gw}}`×`{{gh}}` is the pixel size the game gets.
 - `font`: `{{label}}` a font name. `spray2`: `{{label}}` a game name. `saved3`: a date.
-- `inGame2`: pixel size. `sprayStillSaysInstall`: `{{replace}}` the template's placeholder text ("YOUR TAG").
+- `inGame2`: pixel size. `sprayStillSaysInstall`: `{{text}}` the template's placeholder text ("YOUR TAG").
 
 ## Keys
 - `aa` ("Aa"): the font preview sample; use what shows your script's letters.

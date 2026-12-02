@@ -355,8 +355,8 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
 
   // ---- map and files
   add(r.bsp.ok
-    ? { id: "bsp", group: "files", tone: "ok", title: tx("mapFileReadsFine"), detail: r.size ? tx("mb", { toFixed: (r.size / 1048576).toFixed(1) }) : undefined }
-    : { id: "bsp", group: "files", tone: "bad", title: tx("mapFileDamaged"), detail: tx("gameMayNotLoad", { replace: String(r.bsp.error ?? "").replace(/\.+$/, "") }) });
+    ? { id: "bsp", group: "files", tone: "ok", title: tx("mapFileReadsFine"), detail: r.size ? tx("mb", { n: (r.size / 1048576).toFixed(1) }) : undefined }
+    : { id: "bsp", group: "files", tone: "bad", title: tx("mapFileDamaged"), detail: tx("gameMayNotLoad", { error: String(r.bsp.error ?? "").replace(/\.+$/, "") }) });
   const kinds: [FileRow["kind"], string][] = [["sky", "Sky"], ["model", "Models"], ["sprite", "Sprites"], ["sound", "Sounds"]];
   for (const [k, label] of kinds) {
     const rows = r.files.filter((f) => f.kind === k);

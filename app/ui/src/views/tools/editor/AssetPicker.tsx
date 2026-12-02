@@ -153,7 +153,7 @@ function Chooser({ kind, value, onPick }: { kind: AssetKind; value: string; onPi
           <span className="spinner" aria-hidden="true" /> {tr("editor:assetPicker.readingTheGamesFolders")}
         </p>
       ) : !shown.length ? (
-        <EmptyImport kind={kind} imp={imp} what={kind} />
+        <EmptyImport kind={kind} imp={imp} />
       ) : (
         <ul role="listbox" aria-label={`${kind}s`}>
           {shown.map((a) => (

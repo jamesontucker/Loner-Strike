@@ -1034,7 +1034,6 @@
     "sortByNameAgainReverse": "Sort by name (again: reverse, third time: map order)",
     "everythingInTheMap": "Everything in the map",
     "folders": "Folders",
-    "m22h12v12h2zm1515v9h9v": "M2 2h12v12H2zm1.5 1.5v9h9v-9z M5 5h6v6H5z",
     "dropThingsHereToTake": "Drop things here to take them out of their folder",
     "hideItInTheViews": "Hide it in the views",
     "selectSameType": "Select same type",
@@ -1063,9 +1062,7 @@
     "hiddenShow": "Hidden: show it",
     "lockedCantBePicked": "Locked (can't be picked in the views): unlock",
     "lockCantBePicked": "Lock (can't be picked in the views)",
-    "ungroupKeepWhats": "Ungroup (keep what's in it)",
-    "m81a550": "M8 1a5 5 0 0 1 5 5c0 3.8-5 9-5 9S3 9.8 3 6a5 5 0 0 1 5-5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
-    "m57v5a330": "M5 7V5a3 3 0 0 1 6 0v2h1v7H4V7zm1.5 0h3V5a1.5 1.5 0 0 0-3 0z"
+    "ungroupKeepWhats": "Ungroup (keep what's in it)"
   },
   "p5Dialogs": {
     "findAndReplace": "Find and replace",

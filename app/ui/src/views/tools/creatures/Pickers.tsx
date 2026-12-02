@@ -103,7 +103,7 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
               </li>
             ))}
           </ul>
-          {models.data && shown.length === 0 && <EmptyImport kind="model" imp={imp} what="model" />}
+          {models.data && shown.length === 0 && <EmptyImport kind="model" imp={imp} />}
           <ProjectFilesGroup kind="model" q={q} imp={imp} />
           </ImportZone>
         </Popover>
@@ -172,7 +172,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
             <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
               {tx("add")}
             </button>
-            <Popover open={open} onClose={() => setOpen(false)} label={tx("addSound", { toLowerCase: w.label.toLowerCase() })}>
+            <Popover open={open} onClose={() => setOpen(false)} label={w.add}>
               <ImportZone imp={imp}>
               <input className="search" type="search" autoFocus placeholder={tx("searchSoundsZombieGarg")} value={q} aria-label={tx("searchSounds")} onChange={(e) => setQ(e.target.value)} />
               <ImportBar kind="sound" imp={imp} onRefresh={rescan} refreshing={sounds.isFetching} />
@@ -190,7 +190,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
                   </li>
                 ))}
               </ul>
-              {sounds.data && hits.length === 0 && <EmptyImport kind="sound" imp={imp} what="sound" />}
+              {sounds.data && hits.length === 0 && <EmptyImport kind="sound" imp={imp} />}
               <ProjectFilesGroup kind="sound" q={q} imp={imp} />
               </ImportZone>
             </Popover>

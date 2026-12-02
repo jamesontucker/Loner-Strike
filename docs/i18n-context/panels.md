@@ -28,7 +28,7 @@ did something). Used by map makers and curious players.
 - `more`: `{{count}}` a number. `go`: `{{classname}}` an entity class (untranslated).
 - `noTraceForThisMoment`: `{{mismatch}}` is `traceDoesntMatchRecording` (starts with " (") or empty.
 - `placeNames` / `placeNamesNone`: a layer option, the second when the nav has no names.
-- `copied`: `{{what}}` is English "Point"/"Origin" (known gap); `{{fmtVec}}` "x y z".
+- `copied.*`: toast after copying a position; `{{xyz}}` is "x y z" numbers.
 - `stillLearningStage`: `{{stageName}}` a short status word from the game (English).
 - `cutOffRest`, `oneWayLinks`, `ladders2`: fragments starting with ", " appended to a nav summary.
 - `range`: "{{from}} to {{to}}" (numbers). `andMore`: list ending. `unitsValue`: a distance.

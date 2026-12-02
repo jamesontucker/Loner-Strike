@@ -123,7 +123,7 @@ function ParamField({ p, value, vars, nodeVar, nodes, onChange, graph, node }: {
     return (
       <span className="st-pick-new">
         {select}
-        <button type="button" className="btn small" onClick={make} title={tr("studio:inspector.makeANewOne")}>
+        <button type="button" className="btn small" onClick={make} title={tr(`studio:inspector.makeANewOne.${what}`)}>
           {label}
         </button>
       </span>

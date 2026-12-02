@@ -104,11 +104,11 @@ export function whenText(secs: number): string {
 
 export function sizeText(n: number): string {
   if (n < 1024) return tx("byte", { n, count: n });
-  if (n < 1024 * 1024) return tx("kb", { toFixed: (n / 1024).toFixed(n < 10240 ? 1 : 0) });
+  if (n < 1024 * 1024) return tx("kb", { n: (n / 1024).toFixed(n < 10240 ? 1 : 0) });
   // a round limit like 2,000,000,000 bytes reads as "2 GB", not "1907.3 MB" (QA4-CORE)
   if (n >= 1e9 && n % 1e8 === 0) return tx("gb", { n: +(n / 1e9).toFixed(1) });
-  if (n >= 1024 ** 3) return tx("gbAlt", { toFixed: (n / 1024 ** 3).toFixed(1) });
-  return tx("mb", { toFixed: (n / 1024 / 1024).toFixed(1) });
+  if (n >= 1024 ** 3) return tx("gbAlt", { n: (n / 1024 ** 3).toFixed(1) });
+  return tx("mb", { n: (n / 1024 / 1024).toFixed(1) });
 }
 
 /** What the change made just after this version did, in a few words. */
