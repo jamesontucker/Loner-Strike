@@ -340,3 +340,41 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | trace / bot thoughts | trace / pensamentos dos bots | |
 | camera Orbit / Fly / Top-down | Órbita / Voar / De cima | |
 | units (game) | unidades | |
+
+## Community, Creature Studio, spray maker, bot people (community, creatures, spray, people)
+
+| English | pt-BR | Notes |
+|---|---|---|
+| creation | criação | |
+| Browse / Installed / Publish / Yours (tabs) | Explorar / Instalados / Publicar / Seus | |
+| Try it / Get | Experimentar / Baixar | |
+| package / pack (verb) | pacote / empacotar | |
+| unlist / list again | tirar da lista / listar de novo | |
+| listing (Community entry) | item (na Comunidade) | |
+| badge | selo | Works with bots = Funciona com bots; Checked (with bots) = Verificado (com bots); Featured = Destaque; Made with Loner-Strike = Feito com o Loner-Strike |
+| Must fix / Worth a look | Corrigir / Vale conferir | |
+| credits / permission | créditos / permissão | Ask first = Pedir antes |
+| ported | portado | |
+| cover card | card de capa | |
+| next map change | próxima troca de mapa | |
+| GameBanana UI words | kept in English | aba Technical, Tags, Custom Tag, módulo Authors / Credits, seção Counter-Strike 1.6 |
+| wave / lineup / mix | onda / lista de ondas / mix | "Onda 3 em diante" |
+| boss / tier | boss / tier | |
+| enraged / enrage | enfurecido / fúria | "Tiers e fúria" |
+| health (creature) | vida | |
+| aggression / behavior | agressividade / comportamento | Hunt, Guard, Patrol, Wander, Stand still, Keep away, Flee = Caçar, Guardar, Patrulhar, Vagar, Ficar parado, Manter distância, Fugir |
+| home / home range | território / raio do território | flee point = ponto de fuga |
+| stand-in (model) | substituto | tint = tingimento |
+| spawn (a creature, verb) | fazer surgir | |
+| built-in (type) | de fábrica | |
+| Half-Life creature and template names | kept in English | headcrab, garg, gonarch, vortigaunt, hound, snark; Zombie, Runner, Brute... |
+| design (spray project) / template | design / modelo | |
+| layer / canvas / sticker | camada / canvas / sticker | |
+| words (text layer) / lettering | Texto / Letras | |
+| one color / full color | uma cor / colorido | |
+| read-only | somente leitura | |
+| kind of people (archetype) | tipo de pessoa | |
+| trait / value / weight | traço / valor / peso | fixed / random = fixo / aleatório |
+| never together | nunca juntos | |
+| salty / tilty / chill | salty / tiltado / tranquilo | |
+| play styles | Rusher, Roamer, Lurker, Camper, Ninja kept; Careful = Cauteloso, Knifer = Faqueiro, Nade thrower = Granadeiro | |
