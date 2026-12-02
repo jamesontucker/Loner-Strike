@@ -8,7 +8,7 @@ import { useNav } from "../store";
 import { BusyButton, Info, SteamProgress, useToast } from "../ui";
 import logo from "../assets/logo.svg";
 import { openRadio, pinRadio, RadioButton, useRadioOn, useRadioOpen } from "./Radio";
-import { serverText, Trans, useT } from "../i18n";
+import { serverList, serverText, Trans, useT } from "../i18n";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 
 // ---- what the setup API returns -------------------------------------------------
@@ -345,7 +345,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
             </ul>
             {!!job?.failed_compiles?.length && <p className="err-text">{t("done.failedCompiles", { list: job.failed_compiles.join(", ") })}</p>}
             {install && job?.other_brain?.map((g) => <OtherBrain key={g} hl={install.hl} game={g} />)}
-            {job?.notes?.filter((n) => !(job.other_brain?.length && n.includes("Kept the ReGameDLL"))).map((n) => <p key={n} className="muted">{n}</p>)}
+            {job?.notes?.map((n, i) => ({ n, text: serverList(job, "notes")[i] })).filter(({ n }) => !(job.other_brain?.length && n.includes("Kept the ReGameDLL"))).map(({ n, text }) => <p key={n} className="muted">{text}</p>)}
             <BusyButton className="btn primary big-btn" busy={busy("setup:finish")} label={t("done.start")} busyLabel={t("done.opening")} onClick={finish} />
             <p className="muted done-links">
               <Trans t={t} k="done.links" components={{ discord: <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer" />, site: <a href="https://lonerstrike.com" target="_blank" rel="noreferrer" /> }} />

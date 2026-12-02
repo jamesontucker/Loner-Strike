@@ -282,3 +282,13 @@ export function serverText(r: { [k: string]: unknown } | null | undefined, field
   const s = lookup(lang, "server", key, args);
   return s === `server:${key}` ? en : fill(s, args);
 }
+
+/** A list of messages from the app (`notes`, `warnings`, `errors`), each in the current
+ *  language when the reply has its key (`notes_keys` / `notes_args`, one per item). */
+export function serverList(r: { [k: string]: unknown } | null | undefined, field = "notes"): string[] {
+  const items = r && Array.isArray(r[field]) ? (r[field] as unknown[]) : [];
+  const keys = (r?.[`${field}_keys`] ?? []) as (string | null)[];
+  const args = (r?.[`${field}_args`] ?? []) as (Vars | null)[];
+  return items.map((en, i) => serverText({ m: en, m_key: keys[i] ?? undefined, m_args: args[i] ?? undefined }, "m"));
+}
+
