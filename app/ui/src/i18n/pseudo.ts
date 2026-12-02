@@ -3,6 +3,10 @@
 // language runs longer (German, Russian), and fonts missing accented letters. Placeholders
 // ({{name}}) and markup (<b>...</b>) are kept as they are.
 export const PSEUDO = "en-XA";
+/** The right-to-left pseudo-locale: the page in RTL with English shown mirrored (each run
+ *  of text between right-to-left override marks), to check RTL layout without a translation. */
+export const PSEUDO_RTL = "en-XB";
+export const isPseudo = (lang: string) => lang === PSEUDO || lang === PSEUDO_RTL;
 
 const ACCENT: Record<string, string> = {
   a: "á", b: "ƀ", c: "ç", d: "đ", e: "é", f: "ƒ", g: "ĝ", h: "ĥ", i: "î", j: "ĵ", k: "ķ", l: "ļ", m: "ɱ",
@@ -28,4 +32,11 @@ export function pseudo(s: string): string {
   }
   const pad = Math.max(1, Math.round(letters * 0.4));
   return `[${out}${PAD.repeat(Math.ceil(pad / PAD.length)).slice(0, pad)}]`;
+}
+
+export function pseudoRtl(s: string): string {
+  return s
+    .split(/(\{\{[^}]*\}\}|<\/?\w+\s*\/?>|&\w+;)/)
+    .map((part) => (/^(\{\{|<|&)/.test(part) || !part.trim() ? part : `\u202e${part}\u202c`))
+    .join("");
 }

@@ -18,8 +18,8 @@
 //   serverText(reply)                     // a message from the app (Rust), by its key
 import { createElement, Fragment, isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
 import { create } from "zustand";
-import { pseudo, PSEUDO } from "./pseudo";
-export { PSEUDO };
+import { isPseudo, pseudo, PSEUDO, PSEUDO_RTL, pseudoRtl } from "./pseudo";
+export { isPseudo, PSEUDO, PSEUDO_RTL };
 
 export type Catalog = { [k: string]: string | Catalog };
 export type LangMeta = {
@@ -55,6 +55,7 @@ for (const [path, meta] of Object.entries(METAS)) {
 export const SOURCE = "en";
 // (layout testing: accented, longer English; listed in development, or with ls.pseudo=1)
 LANGUAGES[PSEUDO] = { name: "[Ƥšéûđö Éñĝļîšĥ]", english: "Pseudo-locale (layout test)" };
+LANGUAGES[PSEUDO_RTL] = { name: "\u202eRTL pseudo\u202c", english: "Pseudo-locale, right to left (layout test)", dir: "rtl" };
 export const showPseudo = () => {
   if (import.meta.env?.DEV) return true;
   try {
@@ -72,7 +73,7 @@ for (const [path, cat] of Object.entries(EN)) {
 }
 
 async function load(lang: string) {
-  if (loaded[lang] || lang === PSEUDO) return;
+  if (loaded[lang] || isPseudo(lang)) return;
   const got: Record<string, Catalog> = {};
   await Promise.all(
     Object.entries(LAZY)
@@ -100,10 +101,10 @@ export function systemLanguage(): string {
   for (const w of wanted) {
     if (!w) continue;
     const exact = Object.keys(LANGUAGES).find((c) => c.toLowerCase() === w.toLowerCase());
-    if (exact && exact !== PSEUDO) return exact;
+    if (exact && !isPseudo(exact)) return exact;
     const base = w.split("-")[0].toLowerCase();
     const near = Object.keys(LANGUAGES).find((c) => c.toLowerCase() === base) ?? Object.keys(LANGUAGES).find((c) => c.split("-")[0].toLowerCase() === base);
-    if (near && near !== PSEUDO) return near;
+    if (near && !isPseudo(near)) return near;
   }
   return SOURCE;
 }
@@ -113,7 +114,7 @@ const resolve = (pick: string) => (pick !== "auto" && LANGUAGES[pick] ? pick : s
  *  language here (Automatic leaves the game's own setting alone). */
 export function gameLanguage(): string | undefined {
   const pick = savedLanguage();
-  if (pick === "auto" || pick === PSEUDO || !LANGUAGES[pick]) return undefined;
+  if (pick === "auto" || isPseudo(pick) || !LANGUAGES[pick]) return undefined;
   return (LANGUAGES[pick].amxx ?? pick.split("-")[0]).toLowerCase();
 }
 
@@ -122,7 +123,7 @@ export const useLang = create<LangState>(() => ({ lang: SOURCE, pick: "auto" }))
 
 function applyDocument(lang: string) {
   const el = document.documentElement;
-  el.lang = lang === PSEUDO ? "en" : lang;
+  el.lang = isPseudo(lang) ? "en" : lang;
   el.dir = LANGUAGES[lang]?.dir ?? "ltr";
 }
 
@@ -163,7 +164,7 @@ function find(cat: Catalog | undefined, path: string): string | undefined {
 
 const plurals: Record<string, Intl.PluralRules> = {};
 const pluralOf = (lang: string, n: number) => {
-  const l = lang === PSEUDO ? SOURCE : lang;
+  const l = isPseudo(lang) ? SOURCE : lang;
   try {
     return (plurals[l] ??= new Intl.PluralRules(l)).select(n);
   } catch {
@@ -184,9 +185,9 @@ function template(lang: string, ns: string, key: string, vars?: Vars): string | 
 
 const missing = new Set<string>();
 function lookup(lang: string, ns: string, key: string, vars?: Vars): string {
-  if (lang === PSEUDO) {
+  if (isPseudo(lang)) {
     const en = template(SOURCE, ns, key, vars);
-    return en === undefined ? `${ns}:${key}` : pseudo(en);
+    return en === undefined ? `${ns}:${key}` : lang === PSEUDO ? pseudo(en) : pseudoRtl(en);
   }
   // pt-BR -> pt-BR, pt -> en
   const chain = [lang, lang.includes("-") ? lang.split("-")[0] : null, SOURCE].filter((l): l is string => !!l);
@@ -232,7 +233,7 @@ export const fmtNumber = (n: number, o?: Intl.NumberFormatOptions) => new Intl.N
 export const fmtDate = (d: Date | number, o?: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), o).format(d);
 const locale = () => {
   const l = useLang.getState().lang;
-  return l === PSEUDO ? SOURCE : l;
+  return isPseudo(l) ? SOURCE : l;
 };
 
 // ---- text with markup -----------------------------------------------------------------
