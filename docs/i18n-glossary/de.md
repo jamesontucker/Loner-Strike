@@ -339,7 +339,7 @@ Mausrad hoch/runter, Ziffernblock.
 | map knowledge | Map-Wissen | |
 | model (3D) / model (AI, speech) | Model / Modell | 3D: „Models“, „Model-Slots“; Smarter chat and voice keep „Modelle“ |
 | overview (radar) | Übersicht | never „Overview“ |
-| entity gender | das Entity (app, editor, server.json); the Studio node catalog says die Entity | known split, see notes/I18N-validation-de.md |
+| entity gender | das Entity everywhere (app, editor, server.json, Studio node catalog); genitive des Entitys, pronoun es/sein | settled 2026-12-02 |
 | voice (server voice program) | Voice | |
 | report (simulation) | Bericht | player reports: Meldung |
 
@@ -531,7 +531,7 @@ Node titles are translated and short (they sit in the node header and the add-no
 - **Checks** Is/Has = „Ist …“ / „Hat …“ („Ist Bot“, „Ist im Team“, „Hat Perk“, „Ist gültig“);
   natural verbs where shorter („Lebt“, „Liegt am Boden“).
 - Blueprint flow nodes: Branch „Verzweigung“, Sequence „Sequenz“, Delay „Verzögerung“,
-  Repeat „Wiederholen“, For Each Player „Für jeden Spieler“, For Each Entity „Für jede Entity“,
+  Repeat „Wiederholen“, For Each Player „Für jeden Spieler“, For Each Entity „Für jedes Entity“,
   For Each Creature „Für jede Kreatur“, For Each (Arrays) „Für jedes“, Select „Auswählen“,
   Compare „Vergleichen“, Math „Rechnen“, And / Or „Und / Oder“, Not „Nicht“.
 - In help text, node titles and pin/setting names go in „…“ with their German wording
@@ -562,7 +562,7 @@ Node titles are translated and short (they sit in the node header and the add-no
 | Found / None (pick random) | Gefunden / Keiner |
 | Spawned / Failed / Success / Moved / Failure reason | Gespawnt / Fehlgeschlagen / Erfolg / Verschoben / Fehlergrund |
 | At entity / At position / Local offset / Rotation offset | An Entity / An Position / Lokaler Versatz / Rotationsversatz |
-| Face the way At entity faces | Ausrichtung der Entity übernehmen |
+| Face the way At entity faces | Ausrichtung des Entitys übernehmen |
 | Velocity / Speed / Scale | Geschwindigkeit / Tempo / Skalierung |
 | Health / Armor / Damage / Attacker / Victim | Leben / Rüstung / Schaden / Angreifer / Opfer |
 | Hit Position / Direction | Trefferposition / Richtung |
@@ -573,7 +573,7 @@ Node titles are translated and short (they sit in the node header and the add-no
 Stock help phrases: „Führt diesen Node aus.“ (exec in), „Geht weiter, wenn er fertig ist.“
 (then), „Leer lassen, um die Einstellung zu nutzen.“, „Braucht eine Verbindung.“, „Eine
 Verbindung in den gleichnamigen Pin hat Vorrang.“, „Wähle: a, b, c.“, „Eine Zahl von 0 bis
-100.“ (decimal comma: 0,1), „X: eine Entity (ein Ding in der Map).“, „X: ja oder nein.“,
+100.“ (decimal comma: 0,1), „X: ein Entity (ein Ding in der Map).“, „X: ja oder nein.“,
 „An oder aus.“. Examples: „Wenn eine Runde startet, läuft „T“.“ / „… wird „T“ gelesen und in
 die Server-Konsole geschrieben.“ / „„T“ schreibt, was er liefert, in die Server-Konsole.“ /
 „Wenn ein Spieler spawnt, …“ / „…, und sein Ergebnis wird ausgegeben.“

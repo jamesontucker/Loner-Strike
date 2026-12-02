@@ -199,7 +199,7 @@
         },
         "entity": {
           "label": "Knopf",
-          "help": "Knopf: eine Entity (ein Ding in der Map)."
+          "help": "Knopf: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -224,7 +224,7 @@
         },
         "entity": {
           "label": "Trigger",
-          "help": "Trigger: eine Entity (ein Ding in der Map)."
+          "help": "Trigger: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -244,7 +244,7 @@
         },
         "point": {
           "label": "Punkt",
-          "help": "Punkt: eine Entity (ein Ding in der Map)."
+          "help": "Punkt: ein Entity (ein Ding in der Map)."
         },
         "team": {
           "label": "Team",
@@ -266,7 +266,7 @@
         },
         "point": {
           "label": "Punkt",
-          "help": "Punkt: eine Entity (ein Ding in der Map)."
+          "help": "Punkt: ein Entity (ein Ding in der Map)."
         },
         "team": {
           "label": "Team",
@@ -284,7 +284,7 @@
         },
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map)."
+          "help": "Zone: ein Entity (ein Ding in der Map)."
         },
         "stage": {
           "label": "Stufe",
@@ -302,7 +302,7 @@
         },
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map)."
+          "help": "Zone: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -324,7 +324,7 @@
         },
         "point": {
           "label": "Punkt",
-          "help": "Punkt: eine Entity (ein Ding in der Map)."
+          "help": "Punkt: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -356,7 +356,7 @@
         },
         "spawned": {
           "label": "Spawner",
-          "help": "Spawner: eine Entity (ein Ding in der Map)."
+          "help": "Spawner: ein Entity (ein Ding in der Map)."
         },
         "wave": {
           "label": "Welle",
@@ -388,7 +388,7 @@
         },
         "container": {
           "label": "Behälter",
-          "help": "Behälter: eine Entity (ein Ding in der Map)."
+          "help": "Behälter: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -406,7 +406,7 @@
         },
         "point": {
           "label": "Checkpoint",
-          "help": "Checkpoint: eine Entity (ein Ding in der Map)."
+          "help": "Checkpoint: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -428,11 +428,11 @@
         },
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map)."
+          "help": "Barrikade: ein Entity (ein Ding in der Map)."
         },
         "attacker": {
           "label": "Angreifer",
-          "help": "Angreifer: eine Entity (ein Ding in der Map)."
+          "help": "Angreifer: ein Entity (ein Ding in der Map)."
         },
         "hp": {
           "label": "Leben",
@@ -450,7 +450,7 @@
         },
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map)."
+          "help": "Barrikade: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -472,7 +472,7 @@
         },
         "drop": {
           "label": "Abwurf",
-          "help": "Abwurf: eine Entity (ein Ding in der Map)."
+          "help": "Abwurf: ein Entity (ein Ding in der Map)."
         }
       }
     },
@@ -486,7 +486,7 @@
         },
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map)."
+          "help": "Barrikade: ein Entity (ein Ding in der Map)."
         },
         "attacker": {
           "label": "Angreifer",
@@ -504,7 +504,7 @@
         },
         "meeting": {
           "label": "Meeting",
-          "help": "Meeting: eine Entity (ein Ding in der Map)."
+          "help": "Meeting: ein Entity (ein Ding in der Map)."
         },
         "ejected": {
           "label": "Rausgewählt",
@@ -522,7 +522,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map)."
+          "help": "Kreatur: ein Entity (ein Ding in der Map)."
         },
         "killer": {
           "label": "Killer",
@@ -1351,7 +1351,7 @@
     },
     "player~teleport": {
       "title": "Teleportieren",
-      "help": "Bewegt einen lebenden Spieler zu einer Entity: der mit „Ziel“ verbundenen oder der mit diesem Namen.",
+      "help": "Bewegt einen lebenden Spieler zu einem Entity: der mit „Ziel“ verbundenen oder der mit diesem Namen.",
       "example": "Wenn ein Spieler spawnt, läuft „Teleportieren“.",
       "in": {
         "exec": {
@@ -1363,7 +1363,7 @@
         },
         "to": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Optional."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -1373,7 +1373,7 @@
       },
       "params": {
         "name": {
-          "label": "Zur Entity namens",
+          "label": "Zum Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         }
       }
@@ -1479,12 +1479,12 @@
     },
     "comp~find": {
       "title": "Komponente finden",
-      "help": "Die Komponente (oder irgendeine Entity) mit diesem Namen.",
+      "help": "Die Komponente (oder irgendein Entity) mit diesem Namen.",
       "example": "Wenn eine Runde startet, wird „Komponente finden“ gelesen und in die Server-Konsole geschrieben.",
       "out": {
         "out": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         }
       },
       "params": {
@@ -1496,8 +1496,8 @@
     },
     "comp~create": {
       "title": "Komponente erstellen",
-      "help": "Erstellt eine Komponente an einer Entity (der mit „An Entity“ verbundenen oder der mit diesem Namen), mit Keys wie radius=160 capture_secs=8. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest (keine Geschwindigkeit oder Skalierung: Eine Komponente ist eine Zone).",
-      "risk": "Jede Komponente ist eine Entity; entferne die, die du nicht mehr brauchst.",
+      "help": "Erstellt eine Komponente an einem Entity (dem mit „An Entity“ verbundenen oder dem mit diesem Namen), mit Keys wie radius=160 capture_secs=8. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest (keine Geschwindigkeit oder Skalierung: Eine Komponente ist eine Zone).",
+      "risk": "Jede Komponente ist ein Entity; entferne die, die du nicht mehr brauchst.",
       "example": "Wenn eine Runde startet, läuft „Komponente erstellen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -1505,7 +1505,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -1530,7 +1530,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine Komponenten-Entity (ein Component-Handle)."
+          "help": "Entity: ein Komponenten-Entity (ein Component-Handle)."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -1579,7 +1579,7 @@
           }
         },
         "at": {
-          "label": "An der Entity namens",
+          "label": "Am Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "keys": {
@@ -1610,14 +1610,14 @@
           "help": "Eine Zahl von 0 bis 1000."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         }
       }
     },
     "comp~zone_set": {
       "title": "Zone setzen",
-      "help": "Setzt den Radius einer sicheren Zone (verbinde die sichere Zone oder die schrumpfende Zone, die sie steuert) und verschiebt ihre Mitte zu einer mit „Mitte“ verbundenen Entity oder der mit diesem Namen (kein Name: sie bleibt, wo sie ist).",
+      "help": "Setzt den Radius einer sicheren Zone (verbinde die sichere Zone oder die schrumpfende Zone, die sie steuert) und verschiebt ihre Mitte zu einem mit „Mitte“ verbundenen Entity oder dem mit diesem Namen (kein Name: sie bleibt, wo sie ist).",
       "example": "Wenn eine Runde startet, läuft „Zone setzen“.",
       "in": {
         "exec": {
@@ -1625,11 +1625,11 @@
         },
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "at_ent": {
           "label": "Mitte",
-          "help": "Mitte: eine Entity (ein Ding in der Map). Optional."
+          "help": "Mitte: ein Entity (ein Ding in der Map). Optional."
         },
         "radius": {
           "label": "Radius",
@@ -1643,7 +1643,7 @@
       },
       "params": {
         "at": {
-          "label": "Mitte an der Entity namens",
+          "label": "Mitte am Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "radius": {
@@ -1654,7 +1654,7 @@
     },
     "comp~zone_shrink": {
       "title": "Zone verkleinern",
-      "help": "Verkleinert eine sichere Zone (oder die einer schrumpfenden Zone) über einige Sekunden auf einen neuen Radius, um eine mit „Mitte“ verbundene Entity oder die mit diesem Namen (kein Name: ihre Mitte bleibt).",
+      "help": "Verkleinert eine sichere Zone (oder die einer schrumpfenden Zone) über einige Sekunden auf einen neuen Radius, um ein mit „Mitte“ verbundenes Entity oder das mit diesem Namen (kein Name: ihre Mitte bleibt).",
       "example": "Wenn eine Runde startet, läuft „Zone verkleinern“.",
       "in": {
         "exec": {
@@ -1662,11 +1662,11 @@
         },
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "at_ent": {
           "label": "Mitte",
-          "help": "Mitte: eine Entity (ein Ding in der Map). Optional."
+          "help": "Mitte: ein Entity (ein Ding in der Map). Optional."
         },
         "radius": {
           "label": "Radius",
@@ -1680,7 +1680,7 @@
       },
       "params": {
         "at": {
-          "label": "Neue Mitte an der Entity namens",
+          "label": "Neue Mitte am Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "radius": {
@@ -1703,7 +1703,7 @@
         },
         "container": {
           "label": "Behälter",
-          "help": "Behälter: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Behälter: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "player": {
           "label": "Spieler",
@@ -1766,7 +1766,7 @@
         },
         "point": {
           "label": "Punkt",
-          "help": "Punkt: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Punkt: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "open": {
           "label": "Öffnen",
@@ -1795,7 +1795,7 @@
         },
         "door": {
           "label": "Tür",
-          "help": "Tür: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Tür: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -1824,7 +1824,7 @@
         },
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Barrikade: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "hp": {
           "label": "Leben",
@@ -1853,7 +1853,7 @@
         },
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Barrikade: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "player": {
           "label": "Spieler",
@@ -1913,7 +1913,7 @@
         },
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -1932,7 +1932,7 @@
         },
         "trap": {
           "label": "Falle",
-          "help": "Falle: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Falle: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -1951,7 +1951,7 @@
         },
         "point": {
           "label": "Punkt",
-          "help": "Punkt: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Punkt: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "secs": {
           "label": "Sekunden",
@@ -1992,7 +1992,7 @@
       "in": {
         "in": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -2004,7 +2004,7 @@
     },
     "creature~spawn": {
       "title": "Kreatur spawnen",
-      "help": "Erstellt eine Kreatur dieses Typs an einer Entity (der mit „An Entity“ verbundenen oder der mit diesem Namen). Braucht das Loner-Strike-Bot-Brain mit Kreaturen (der Debugger sagt es, wenn nicht). Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
+      "help": "Erstellt eine Kreatur dieses Typs an einem Entity (dem mit „An Entity“ verbundenen oder dem mit diesem Namen). Braucht das Loner-Strike-Bot-Brain mit Kreaturen (der Debugger sagt es, wenn nicht). Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
       "example": "Wenn eine Runde startet, läuft „Kreatur spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -2012,7 +2012,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "health": {
           "label": "Leben",
@@ -2053,7 +2053,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine Kreatur-Entity (ein Creature-Handle)."
+          "help": "Entity: ein Kreatur-Entity (ein Creature-Handle)."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -2082,7 +2082,7 @@
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "at": {
-          "label": "An der Entity namens",
+          "label": "Am Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "health": {
@@ -2127,7 +2127,7 @@
           "help": "Eine Zahl von 0 bis 1000."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -2368,17 +2368,17 @@
       }
     },
     "flow~for_each_entity": {
-      "title": "Für jede Entity",
-      "help": "Führt „Jedes Mal“ einmal für jede Entity einer Art oder mit einem Namen aus (höchstens 512), dann „Dann“. Art oder Name lassen sich verbinden; „Nur diese“ geht stattdessen eine Liste von Entities durch. „Abbrechen“ hört früher auf. Für eine eigene Liste nimm Arrays > „Für jedes“.",
+      "title": "Für jedes Entity",
+      "help": "Führt „Jedes Mal“ einmal für jedes Entity einer Art oder mit einem Namen aus (höchstens 512), dann „Dann“. Art oder Name lassen sich verbinden; „Nur diese“ geht stattdessen eine Liste von Entities durch. „Abbrechen“ hört früher auf. Für eine eigene Liste nimm Arrays > „Für jedes“.",
       "cost": "Durchsucht bei jedem Lauf die ganze Map. Zum Rundenstart kein Problem; in einem schnellen „Wiederholen“ kann es den Server bremsen.",
-      "example": "Wenn eine Runde startet, läuft „Für jede Entity“, und sein Ergebnis wird ausgegeben.",
+      "example": "Wenn eine Runde startet, läuft „Für jedes Entity“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
         },
         "break": {
           "label": "Abbrechen",
-          "help": "Beendet die Schleife nach der aktuellen Entity („Dann“ läuft trotzdem)."
+          "help": "Beendet die Schleife nach dem aktuellen Entity („Dann“ läuft trotzdem)."
         },
         "name": {
           "label": "Art oder Name",
@@ -2396,7 +2396,7 @@
         },
         "entity": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "index": {
           "label": "Index",
@@ -2476,9 +2476,9 @@
       }
     },
     "flow~pick_entity": {
-      "title": "Zufällige Entity",
-      "help": "Wählt zufällig eine Entity einer Art oder mit einem Namen („Gefunden“) oder führt „Keiner“ aus. Art oder Name lassen sich verbinden; „Nur diese“ wählt stattdessen aus einer Liste von Entities.",
-      "example": "Wenn eine Runde startet, läuft „Zufällige Entity“, und sein Ergebnis wird ausgegeben.",
+      "title": "Zufälliges Entity",
+      "help": "Wählt zufällig ein Entity einer Art oder mit einem Namen („Gefunden“) oder führt „Keiner“ aus. Art oder Name lassen sich verbinden; „Nur diese“ wählt stattdessen aus einer Liste von Entities.",
+      "example": "Wenn eine Runde startet, läuft „Zufälliges Entity“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -2495,7 +2495,7 @@
       "out": {
         "then": {
           "label": "Gefunden",
-          "help": "Läuft mit der gewählten Entity."
+          "help": "Läuft mit dem gewählten Entity."
         },
         "none": {
           "label": "Keiner",
@@ -2503,7 +2503,7 @@
         },
         "entity": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         }
       },
       "params": {
@@ -3160,7 +3160,7 @@
     },
     "entity~use": {
       "title": "Entity benutzen",
-      "help": "Drückt (benutzt) jede Entity mit diesem Namen: eine Tür, einen Knopf, einen Trigger.",
+      "help": "Drückt (benutzt) jedes Entity mit diesem Namen: eine Tür, einen Knopf, einen Trigger.",
       "example": "Wenn eine Runde startet, läuft „Entity benutzen“.",
       "in": {
         "exec": {
@@ -3418,7 +3418,7 @@
         },
         "box": {
           "label": "Box",
-          "help": "Box: eine Entity (ein Ding in der Map). Optional."
+          "help": "Box: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -3429,7 +3429,7 @@
     },
     "up~pickup": {
       "title": "Pickup droppen",
-      "help": "Lässt ein Pickup an einer Entity fallen; wer darüberläuft, nimmt es („Pickup genommen“ sagt, was es war). Eine Art wie resupply, doublepay, onehit, airstrike oder alles, worum du dich selbst kümmerst.",
+      "help": "Lässt ein Pickup an einem Entity fallen; wer darüberläuft, nimmt es („Pickup genommen“ sagt, was es war). Eine Art wie resupply, doublepay, onehit, airstrike oder alles, worum du dich selbst kümmerst.",
       "example": "Wenn eine Runde startet, läuft „Pickup droppen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -3437,7 +3437,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Bei: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -3446,7 +3446,7 @@
         },
         "out": {
           "label": "Pickup",
-          "help": "Pickup: eine Entity (ein Ding in der Map)."
+          "help": "Pickup: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -3544,7 +3544,7 @@
         },
         "pickup": {
           "label": "Pickup",
-          "help": "Pickup: eine Entity (ein Ding in der Map)."
+          "help": "Pickup: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -3566,7 +3566,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map)."
+          "help": "Kreatur: ein Entity (ein Ding in der Map)."
         },
         "attacker": {
           "label": "Angreifer",
@@ -3718,7 +3718,7 @@
         },
         "attacker": {
           "label": "Von",
-          "help": "Von: eine Entity (ein Ding in der Map)."
+          "help": "Von: ein Entity (ein Ding in der Map)."
         }
       }
     },
@@ -3764,7 +3764,7 @@
         },
         "shop": {
           "label": "Shop",
-          "help": "Shop: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Shop: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "player": {
           "label": "Spieler",
@@ -3787,7 +3787,7 @@
         },
         "shop": {
           "label": "Shop",
-          "help": "Shop: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Shop: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "open": {
           "label": "Öffnen",
@@ -3813,7 +3813,7 @@
       "in": {
         "shop": {
           "label": "Shop",
-          "help": "Shop: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Shop: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -3839,7 +3839,7 @@
         },
         "shop": {
           "label": "Shop",
-          "help": "Shop: eine Entity (ein Ding in der Map)."
+          "help": "Shop: ein Entity (ein Ding in der Map)."
         },
         "player": {
           "label": "Spieler",
@@ -3869,7 +3869,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map)."
+          "help": "NPC: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -3893,7 +3893,7 @@
         },
         "entity": {
           "label": "Interaktives Objekt",
-          "help": "Interaktives Objekt: eine Entity (ein Ding in der Map)."
+          "help": "Interaktives Objekt: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -3917,7 +3917,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Optional."
+          "help": "NPC: ein Entity (ein Ding in der Map). Optional."
         },
         "speaker": {
           "label": "Sprecher",
@@ -4055,7 +4055,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Optional."
+          "help": "NPC: ein Entity (ein Ding in der Map). Optional."
         },
         "speaker": {
           "label": "Sprecher",
@@ -4092,7 +4092,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "NPC: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "follow": {
           "label": "Folgen",
@@ -4119,7 +4119,7 @@
     },
     "npc~look_at": {
       "title": "NPC: Ansehen",
-      "help": "Dreht einen NPC zu einem Spieler oder einer Entity.",
+      "help": "Dreht einen NPC zu einem Spieler oder einem Entity.",
       "example": "Wenn eine Runde startet, läuft „NPC: Ansehen“.",
       "in": {
         "exec": {
@@ -4127,11 +4127,11 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "NPC: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "target": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -4142,7 +4142,7 @@
     },
     "npc~spawn": {
       "title": "NPC spawnen",
-      "help": "Erstellt einen NPC an einer Entity (verbunden mit „An Entity“), einem Punkt oder der Entity mit diesem Namen. Sein Model wird mit der Map geladen (models/...mdl). Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
+      "help": "Erstellt einen NPC an einem Entity (verbunden mit „An Entity“), einem Punkt oder dem Entity mit diesem Namen. Sein Model wird mit der Map geladen (models/...mdl). Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
       "example": "Wenn eine Runde startet, läuft „NPC spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4150,7 +4150,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -4187,7 +4187,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine NPC-Entity (ein NPC-Handle)."
+          "help": "Entity: ein NPC-Entity (ein NPC-Handle)."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -4212,7 +4212,7 @@
       },
       "params": {
         "at": {
-          "label": "Oder die Entity namens",
+          "label": "Oder das Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "model": {
@@ -4263,7 +4263,7 @@
           "help": "Eine Zahl von 0 bis 1000."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -4274,7 +4274,7 @@
     },
     "npc~spawn_use": {
       "title": "Interaktives Objekt spawnen",
-      "help": "Erstellt ein interaktives Objekt an einer Entity (verbunden mit „An Entity“), einem Punkt oder der Entity mit diesem Namen: ein Model, das Spieler benutzen (E), mit einem Hinweis, wenn sie es ansehen. „Einmal pro Runde“: einmal pro Runde benutzbar. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
+      "help": "Erstellt ein interaktives Objekt an einem Entity (verbunden mit „An Entity“), einem Punkt oder dem Entity mit diesem Namen: ein Model, das Spieler benutzen (E), mit einem Hinweis, wenn sie es ansehen. „Einmal pro Runde“: einmal pro Runde benutzbar. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites.",
       "example": "Wenn eine Runde startet, läuft „Interaktives Objekt spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4282,7 +4282,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -4319,7 +4319,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine Komponenten-Entity (ein Component-Handle)."
+          "help": "Entity: ein Komponenten-Entity (ein Component-Handle)."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -4344,7 +4344,7 @@
       },
       "params": {
         "at": {
-          "label": "Oder die Entity namens",
+          "label": "Oder das Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "model": {
@@ -4391,7 +4391,7 @@
           "help": "Eine Zahl von 0 bis 1000."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Projektil spawnen",
-      "help": "Feuert ein Model oder Sprite ab (mit der Map geladen). Woher: „An Position“, sonst „An Entity“ (die Augen eines Spielers), verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben (16 nach vorne, wenn dort nichts verbunden ist), sonst die Augen des Besitzers. Wohin: „Richtung“, sonst „Rotation“, sonst die Blickrichtung von „An Entity“ (oder des Besitzers), wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“; „Geschwindigkeit“ legt, wenn verbunden, die Bewegung direkt fest. „Schwerkraft“ 0 fliegt gerade; 1 fällt wie eine Granate. „Abpraller“: von Wänden, bevor es liegen bleibt. „Schaden“: an dem, was es trifft, oder an allem innerhalb von „Radius“ (weiter außen weniger mit „Abnahme“). Kills zählen für den Besitzer. „Bei Treffer“ läuft später nur für dieses Projektil, mit dem, was es getroffen hat (auch bei jedem Abpraller); „Abgelaufen“, wenn seine Zeit um ist. Höchstens 64 fliegen gleichzeitig; eine neue Runde räumt sie weg. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
+      "help": "Feuert ein Model oder Sprite ab (mit der Map geladen). Woher: „An Position“, sonst „An Entity“ (die Augen eines Spielers), verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben (16 nach vorne, wenn dort nichts verbunden ist), sonst die Augen des Besitzers. Wohin: „Richtung“, sonst „Rotation“, sonst die Blickrichtung von „An Entity“ (oder des Besitzers), wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“; „Geschwindigkeit“ legt, wenn verbunden, die Bewegung direkt fest. „Schwerkraft“ 0 fliegt gerade; 1 fällt wie eine Granate. „Abpraller“: von Wänden, bevor es liegen bleibt. „Schaden“: an dem, was es trifft, oder an allem innerhalb von „Radius“ (weiter außen weniger mit „Abnahme“). Kills zählen für den Besitzer. „Bei Treffer“ läuft später nur für dieses Projektil, mit dem, was es getroffen hat (auch bei jedem Abpraller); „Abgelaufen“, wenn seine Zeit um ist. Höchstens 64 fliegen gleichzeitig; eine neue Runde räumt sie weg. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
       "example": "Wenn eine Runde startet, läuft „Projektil spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4414,7 +4414,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -4463,7 +4463,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine Projektil-Entity (ein Projectile-Handle)."
+          "help": "Entity: ein Projektil-Entity (ein Projectile-Handle)."
         },
         "on_hit": {
           "label": "Bei Treffer",
@@ -4486,8 +4486,8 @@
           "help": "Getroffener Spieler: ein Spieler."
         },
         "hit_ent": {
-          "label": "Getroffene Entity",
-          "help": "Getroffene Entity: eine Entity (ein Ding in der Map)."
+          "label": "Getroffenes Entity",
+          "help": "Getroffenes Entity: ein Entity (ein Ding in der Map)."
         },
         "hit_world": {
           "label": "Welt getroffen",
@@ -4528,7 +4528,7 @@
           "help": "Aus den eigenen Teilen dieses Modus gewählt. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "speed": {
@@ -4630,7 +4630,7 @@
         },
         "hit": {
           "label": "Getroffen",
-          "help": "Getroffen: eine Entity (ein Ding in der Map)."
+          "help": "Getroffen: ein Entity (ein Ding in der Map)."
         },
         "world": {
           "label": "Welt",
@@ -4656,7 +4656,7 @@
         },
         "proj": {
           "label": "Projektil",
-          "help": "Projektil: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Projektil: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -4672,7 +4672,7 @@
       "in": {
         "proj": {
           "label": "Projektil",
-          "help": "Projektil: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Projektil: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -4692,7 +4692,7 @@
         },
         "proj": {
           "label": "Projektil",
-          "help": "Projektil: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Projektil: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "vel": {
           "label": "Geschwindigkeit",
@@ -4805,7 +4805,7 @@
     },
     "br~crate": {
       "title": "Kiste erstellen",
-      "help": "Erstellt eine Kiste an einer Entity mit diesen Items (Loot-Items: ak47@30@60 bandage:2 vest2).",
+      "help": "Erstellt eine Kiste an einem Entity mit diesen Items (Loot-Items: ak47@30@60 bandage:2 vest2).",
       "example": "Wenn eine Runde startet, läuft „Kiste erstellen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4813,7 +4813,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Bei: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -4822,7 +4822,7 @@
         },
         "out": {
           "label": "Kiste",
-          "help": "Kiste: eine Entity (ein Ding in der Map)."
+          "help": "Kiste: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -4834,7 +4834,7 @@
     },
     "br~glow": {
       "title": "Seltenheits-Leuchten",
-      "help": "Lässt eine Entity in der Farbe einer Seltenheit leuchten (0 keine, 1 weiß, 2 grün, 3 blau, 4 lila, 5 gold).",
+      "help": "Lässt ein Entity in der Farbe einer Seltenheit leuchten (0 keine, 1 weiß, 2 grün, 3 blau, 4 lila, 5 gold).",
       "example": "Wenn eine Runde startet, läuft „Seltenheits-Leuchten“.",
       "in": {
         "exec": {
@@ -4842,7 +4842,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "tier": {
           "label": "Seltenheit",
@@ -4951,7 +4951,7 @@
     },
     "br~drop_in": {
       "title": "Absprung",
-      "help": "Lässt einen Spieler hoch über einer Stelle abspringen (eine mit „Bei“ verbundene Entity, sonst eine verteilte Landestelle: die br_drop-Marker der Map); er fällt langsam und nimmt keinen Schaden, bis er landet.",
+      "help": "Lässt einen Spieler hoch über einer Stelle abspringen (ein mit „Bei“ verbundenes Entity, sonst eine verteilte Landestelle: die br_drop-Marker der Map); er fällt langsam und nimmt keinen Schaden, bis er landet.",
       "example": "Wenn ein Spieler spawnt, läuft „Absprung“.",
       "in": {
         "exec": {
@@ -4963,7 +4963,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -5344,7 +5344,7 @@
         },
         "out": {
           "label": "Geschütz",
-          "help": "Geschütz: eine Entity (ein Ding in der Map)."
+          "help": "Geschütz: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -5398,7 +5398,7 @@
         },
         "turret": {
           "label": "Geschütz",
-          "help": "Geschütz: eine Entity (ein Ding in der Map)."
+          "help": "Geschütz: ein Entity (ein Ding in der Map)."
         },
         "owner": {
           "label": "Besitzer",
@@ -6766,7 +6766,7 @@
     },
     "player~look_at": {
       "title": "Blick richten auf",
-      "help": "Dreht die Sicht eines Spielers zu einer Entity oder einer Position.",
+      "help": "Dreht die Sicht eines Spielers zu einem Entity oder einer Position.",
       "example": "Wenn ein Spieler spawnt, läuft „Blick richten auf“.",
       "in": {
         "exec": {
@@ -6778,7 +6778,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Position",
@@ -7363,12 +7363,12 @@
     },
     "ent~class": {
       "title": "Entity-Klasse von",
-      "help": "Die Klasse einer Entity (func_door, ls_creature …).",
+      "help": "Die Klasse eines Entitys (func_door, ls_creature …).",
       "example": "Wenn eine Runde startet, wird „Entity-Klasse von“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -7380,12 +7380,12 @@
     },
     "ent~name": {
       "title": "Entity-Name von",
-      "help": "Der Name einer Entity (targetname), wie die Map ihn vergibt.",
+      "help": "Der Name eines Entitys (targetname), wie die Map ihn vergibt.",
       "example": "Wenn eine Runde startet, wird „Entity-Name von“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -7397,7 +7397,7 @@
     },
     "ent~find_all": {
       "title": "Entities finden",
-      "help": "Jede Entity einer Klasse oder mit einem Namen, als Array (höchstens 512). Durchsucht die ganze Map: Speicher das Ergebnis in einer Variable statt in einer Schleife.",
+      "help": "Jedes Entity einer Klasse oder mit einem Namen, als Array (höchstens 512). Durchsucht die ganze Map: Speicher das Ergebnis in einer Variable statt in einer Schleife.",
       "cost": "Durchsucht die ganze Map. Such einmal (zu Rundenbeginn) und speicher die Liste in einer Variable, statt immer wieder zu suchen.",
       "out": {
         "out": {
@@ -7422,9 +7422,9 @@
     },
     "ent~spawn_prop": {
       "title": "Prop spawnen",
-      "help": "Ein Model (models/...mdl, mit der Map geladen) an der Stelle einer Entity; fest oder nicht. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: es kann feststecken); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass es verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (mit erneutem Versuchen können diese später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich eine Alternative versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation“ (Pitch, Yaw, Roll) setzt die Ausrichtung direkt; „Geschwindigkeit“ setzt es in Bewegung (ein ruhendes Ding fällt und rutscht dann); „Skalierung“ bestimmt die Größe von Models und Sprites. Kollision: Wie „Fest“ sagt (eine 32-Unit-Box), Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für eine Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
-      "more": "Setzt ein Model an der Stelle einer Entity in die Welt. Das Model wird beim Laden der Map geladen, also muss es eine Datei sein, die Server und Spieler haben.",
-      "risk": "Jedes Prop ist eine Entity; das Spiel hat ein Limit (etwa 900). Entferne Props, die du nicht mehr brauchst.",
+      "help": "Ein Model (models/...mdl, mit der Map geladen) an der Stelle eines Entitys; fest oder nicht. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: es kann feststecken); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass es verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (mit erneutem Versuchen können diese später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich eine Alternative versuchen, etwa eine andere Stelle. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation“ (Pitch, Yaw, Roll) setzt die Ausrichtung direkt; „Geschwindigkeit“ setzt es in Bewegung (ein ruhendes Ding fällt und rutscht dann); „Skalierung“ bestimmt die Größe von Models und Sprites. Kollision: Wie „Fest“ sagt (eine 32-Unit-Box), Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für ein Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
+      "more": "Setzt ein Model an der Stelle eines Entitys in die Welt. Das Model wird beim Laden der Map geladen, also muss es eine Datei sein, die Server und Spieler haben.",
+      "risk": "Jedes Prop ist ein Entity; das Spiel hat ein Limit (etwa 900). Entferne Props, die du nicht mehr brauchst.",
       "example": "Wenn eine Runde startet, läuft „Prop spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -7432,7 +7432,7 @@
         },
         "at": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -7469,7 +7469,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -7525,7 +7525,7 @@
           "help": "Eine Zahl von 0 bis 1000."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -7546,7 +7546,7 @@
     },
     "ent~remove": {
       "title": "Entity entfernen",
-      "help": "Entfernt eine Entity (nie einen Spieler).",
+      "help": "Entfernt ein Entity (nie einen Spieler).",
       "risk": "Map-Entities zu entfernen, die das Spiel braucht (Spawns, Bombenplätze, Kaufzonen), kann eine Runde kaputt machen.",
       "example": "Wenn eine Runde startet, läuft „Entity entfernen“.",
       "in": {
@@ -7555,7 +7555,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -7566,7 +7566,7 @@
     },
     "ent~set_position": {
       "title": "Entity-Position setzen",
-      "help": "Bewegt eine Entity.",
+      "help": "Bewegt ein Entity.",
       "example": "Wenn eine Runde startet, läuft „Entity-Position setzen“.",
       "in": {
         "exec": {
@@ -7574,7 +7574,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "pos": {
           "label": "Position",
@@ -7589,7 +7589,7 @@
     },
     "ent~set_angles": {
       "title": "Entity-Rotation setzen",
-      "help": "Dreht eine Entity (Pitch, Yaw, Roll).",
+      "help": "Dreht ein Entity (Pitch, Yaw, Roll).",
       "example": "Wenn eine Runde startet, läuft „Entity-Rotation setzen“.",
       "in": {
         "exec": {
@@ -7597,7 +7597,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "angles": {
           "label": "Rotation",
@@ -7612,7 +7612,7 @@
     },
     "ent~set_visible": {
       "title": "Entity-Sichtbarkeit setzen",
-      "help": "Zeigt oder versteckt eine Entity.",
+      "help": "Zeigt oder versteckt ein Entity.",
       "example": "Wenn eine Runde startet, läuft „Entity-Sichtbarkeit setzen“.",
       "in": {
         "exec": {
@@ -7620,7 +7620,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Zielmarker",
-      "help": "Ein Sprite, das über einer Entity schwebt (mit „Folgen“ verbunden: ein Spieler, ein NPC, ein interaktives Objekt, eine Komponente; es folgt ihr) oder an einer Position, für alle, ein Team oder einen Spieler. Das Sprite ist eins aus dem Spiel (sprites/arrow1.spr) oder dein eigenes (sprites/...spr: Es kommt mit dem Modus mit, wie seine anderen Dateien). Entfernen mit „Marker entfernen“; es verschwindet von selbst, wenn das, dem es folgt, weg ist.",
+      "help": "Ein Sprite, das über einem Entity schwebt (mit „Folgen“ verbunden: ein Spieler, ein NPC, ein interaktives Objekt, eine Komponente; es folgt ihm) oder an einer Position, für alle, ein Team oder einen Spieler. Das Sprite ist eins aus dem Spiel (sprites/arrow1.spr) oder dein eigenes (sprites/...spr: Es kommt mit dem Modus mit, wie seine anderen Dateien). Entfernen mit „Marker entfernen“; es verschwindet von selbst, wenn das, dem es folgt, weg ist.",
       "example": "Wenn eine Runde startet, läuft „Zielmarker“.",
       "in": {
         "exec": {
@@ -7891,7 +7891,7 @@
         },
         "follow": {
           "label": "Folgen",
-          "help": "Folgen: eine Entity (ein Ding in der Map)."
+          "help": "Folgen: ein Entity (ein Ding in der Map)."
         },
         "pos": {
           "label": "Position",
@@ -8070,7 +8070,7 @@
     },
     "fun~trail": {
       "title": "Schweif",
-      "help": "Ein farbiger Schweif hinter einem Spieler oder einer Entity, während er sich bewegt (an), oder keiner (aus). Er kommt nach einem Respawn wieder und wenn er sich wieder bewegt.",
+      "help": "Ein farbiger Schweif hinter einem Spieler oder einem Entity, während er sich bewegt (an), oder keiner (aus). Er kommt nach einem Respawn wieder und wenn er sich wieder bewegt.",
       "example": "Wenn eine Runde startet, läuft „Schweif“.",
       "in": {
         "exec": {
@@ -8078,7 +8078,7 @@
         },
         "ent": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "color": {
           "label": "Farbe (schlägt die Einstellung)",
@@ -8119,7 +8119,7 @@
     },
     "fun~burst": {
       "title": "Effektstoß",
-      "help": "Ein Effektstoß an einer Position oder Entity: Funken, Rauch, Blut, ein Feuerwerk, eine Implosion, eine Teer-Explosion, ein Teleport-Blitz, ein Lava-Spritzer oder ein farbiger Blitz. „Anzahl“ wiederholt ihn (bis 10); „Farbe“ gilt für Feuerwerk und Blitz.",
+      "help": "Ein Effektstoß an einer Position oder einem Entity: Funken, Rauch, Blut, ein Feuerwerk, eine Implosion, eine Teer-Explosion, ein Teleport-Blitz, ein Lava-Spritzer oder ein farbiger Blitz. „Anzahl“ wiederholt ihn (bis 10); „Farbe“ gilt für Feuerwerk und Blitz.",
       "example": "Wenn eine Runde startet, läuft „Effektstoß“.",
       "in": {
         "exec": {
@@ -8127,7 +8127,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map)."
+          "help": "Bei: ein Entity (ein Ding in der Map)."
         },
         "pos": {
           "label": "Position",
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Sicht von",
-      "help": "Eine Kamerafahrt: Die gewählten Spieler (der verbundene, ein Team oder alle; jeder bekommt eine eigene Kamera) sehen von einer Position und mit Winkeln oder von einer Entity aus (ihr folgend, „Versatz nach oben“ darüber), für einige Sekunden (0: bis „Sicht zurückgeben“). „Schaut auf“: eine Entity oder Position, auf die sie gerichtet bleibt (ihre Winkel werden berechnet, statt „Winkel“). „Bewegen zu“: Sie gleitet in „Bewegungszeit“ dorthin. „Gespräch ins Bild holen“: Mit dem verbundenen Spieler und einem NPC in „Schaut auf“ steht die Kamera seitlich von beiden und blickt auf den NPC (für „Sagen und wählen“); „Bis das Gespräch endet“ gibt die Sicht zurück, wenn es endet. Tod, Verlassen und eine neue Runde geben die Sicht von selbst zurück. Einfrieren: Sie können sich währenddessen nicht bewegen oder schießen. Ein trigger_camera der Map funktioniert weiter.",
+      "help": "Eine Kamerafahrt: Die gewählten Spieler (der verbundene, ein Team oder alle; jeder bekommt eine eigene Kamera) sehen von einer Position und mit Winkeln oder von einem Entity aus (ihm folgend, „Versatz nach oben“ darüber), für einige Sekunden (0: bis „Sicht zurückgeben“). „Schaut auf“: ein Entity oder eine Position, auf die sie gerichtet bleibt (ihre Winkel werden berechnet, statt „Winkel“). „Bewegen zu“: Sie gleitet in „Bewegungszeit“ dorthin. „Gespräch ins Bild holen“: Mit dem verbundenen Spieler und einem NPC in „Schaut auf“ steht die Kamera seitlich von beiden und blickt auf den NPC (für „Sagen und wählen“); „Bis das Gespräch endet“ gibt die Sicht zurück, wenn es endet. Tod, Verlassen und eine neue Runde geben die Sicht von selbst zurück. Einfrieren: Sie können sich währenddessen nicht bewegen oder schießen. Ein trigger_camera der Map funktioniert weiter.",
       "example": "Wenn eine Runde startet, läuft „Sicht von“.",
       "in": {
         "exec": {
@@ -8307,7 +8307,7 @@
         },
         "from": {
           "label": "Von Entity",
-          "help": "Von Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "Von Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Position",
@@ -8327,7 +8327,7 @@
         },
         "look": {
           "label": "Schaut auf",
-          "help": "Schaut auf: eine Entity (ein Ding in der Map). Optional."
+          "help": "Schaut auf: ein Entity (ein Ding in der Map). Optional."
         },
         "look_pos": {
           "label": "Schaut auf Position",
@@ -8355,7 +8355,7 @@
           "help": "Eine Zahl von 0 bis 120."
         },
         "offset": {
-          "label": "Versatz nach oben (von einer Entity)",
+          "label": "Versatz nach oben (von einem Entity)",
           "help": "Eine Zahl von -256 bis 512."
         },
         "move": {
@@ -8426,7 +8426,7 @@
     },
     "cast~player": {
       "title": "Als Spieler",
-      "help": "Casting: Ist diese Entity ein Spieler (ein verbundener Slot 1-32, Bots auch)? „Erfolg“ mit ihr als Spieler, sonst „Fehlgeschlagen“. Nutze es, wo eine Entity-Verbindung in einen Spieler-Pin soll.",
+      "help": "Casting: Ist dieses Entity ein Spieler (ein verbundener Slot 1-32, Bots auch)? „Erfolg“ mit ihm als Spieler, sonst „Fehlgeschlagen“. Nutze es, wo eine Entity-Verbindung in einen Spieler-Pin soll.",
       "example": "Wenn eine Runde startet, läuft „Als Spieler“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -8434,7 +8434,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -8454,7 +8454,7 @@
     },
     "cast~creature": {
       "title": "Als Kreatur",
-      "help": "Casting: Ist diese Entity eine der Kreaturen des Bot-Brains? „Erfolg“ mit ihr als Kreatur (und ihrem Typ), sonst „Fehlgeschlagen“.",
+      "help": "Casting: Ist dieses Entity eine der Kreaturen des Bot-Brains? „Erfolg“ mit ihm als Kreatur (und seinem Typ), sonst „Fehlgeschlagen“.",
       "example": "Wenn eine Runde startet, läuft „Als Kreatur“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -8462,7 +8462,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -8486,12 +8486,12 @@
     },
     "ent~is_npc": {
       "title": "Ist NPC",
-      "help": "Casting: Ist die Entity ein NPC (ls_npc)?",
+      "help": "Casting: Ist das Entity ein NPC (ls_npc)?",
       "example": "Wenn eine Runde startet, wird „Ist NPC“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -8503,12 +8503,12 @@
     },
     "ent~is_interactable": {
       "title": "Ist interaktives Objekt",
-      "help": "Casting: Ist die Entity ein interaktives Objekt (ls_interactable, ein Punkt oder ein Brush)?",
+      "help": "Casting: Ist das Entity ein interaktives Objekt (ls_interactable, ein Punkt oder ein Brush)?",
       "example": "Wenn eine Runde startet, wird „Ist interaktives Objekt“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -8520,11 +8520,11 @@
     },
     "ent~kind_of": {
       "title": "Art von",
-      "help": "Casting: Was die Entity ist, als eingebautes Enum „Entity-Art“: Spieler, Bot, Kreatur, NPC, Interaktives Objekt, Komponente, Prop (von „Prop spawnen“), Map-Entity oder Keine. Verbinde es mit „Switch nach Enum“: ein Ausgang pro Art, nichts zu tippen.",
+      "help": "Casting: Was das Entity ist, als eingebautes Enum „Entity-Art“: Spieler, Bot, Kreatur, NPC, Interaktives Objekt, Komponente, Prop (von „Prop spawnen“), Map-Entity oder Keine. Verbinde es mit „Switch nach Enum“: ein Ausgang pro Art, nichts zu tippen.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -8536,11 +8536,11 @@
     },
     "ent~comp_kind": {
       "title": "Komponentenart von",
-      "help": "Casting: Welche Art Spielmodus-Komponente die Entity ist, als eingebautes Enum „Komponentenart“ (Eroberungspunkt, Shop, Barrikade, Zeittür …) oder Keine. Verbinde es mit „Switch nach Enum“ für einen Ausgang pro Art.",
+      "help": "Casting: Welche Art Spielmodus-Komponente das Entity ist, als eingebautes Enum „Komponentenart“ (Eroberungspunkt, Shop, Barrikade, Zeittür …) oder Keine. Verbinde es mit „Switch nach Enum“ für einen Ausgang pro Art.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -8552,12 +8552,12 @@
     },
     "ent~is_component": {
       "title": "Ist Komponente",
-      "help": "Casting: Ist die Entity eine Spielmodus-Komponente (irgendeine oder eine bestimmte Art: ein Eroberungspunkt, ein Shop, eine Barrikade …)?",
+      "help": "Casting: Ist das Entity eine Spielmodus-Komponente (irgendeine oder eine bestimmte Art: ein Eroberungspunkt, ein Shop, eine Barrikade …)?",
       "example": "Wenn eine Runde startet, wird „Ist Komponente“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bots: Ziel",
-      "help": "Gibt Bots an einer Entity etwas zu tun: sie verteidigen oder einnehmen, benutzen (USE halten), looten oder hingehen und dort halten, mit einer Priorität (0-100), für einige Sekunden, in einem Radius. Einfluss der Persönlichkeit: 0 sie gehorchen genau; 50 wie üblich; 100 entscheiden Persönlichkeit und Skill jedes Bots (ein vorsichtiger lehnt vielleicht einen riskanten Job ab, ein langsamer fängt später an).",
+      "help": "Gibt Bots an einem Entity etwas zu tun: es verteidigen oder einnehmen, benutzen (USE halten), looten oder hingehen und dort halten, mit einer Priorität (0-100), für einige Sekunden, in einem Radius. Einfluss der Persönlichkeit: 0 sie gehorchen genau; 50 wie üblich; 100 entscheiden Persönlichkeit und Skill jedes Bots (ein vorsichtiger lehnt vielleicht einen riskanten Job ab, ein langsamer fängt später an).",
       "example": "Wenn eine Runde startet, läuft „Bots: Ziel“.",
       "in": {
         "exec": {
@@ -9084,7 +9084,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Bei: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "prio": {
           "label": "Priorität",
@@ -9212,7 +9212,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Bei: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "cost": {
           "label": "Preis",
@@ -9285,7 +9285,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -9313,7 +9313,7 @@
     },
     "bot~goto": {
       "title": "Bot: Gehe zu",
-      "help": "Schickt einen Bot zur Entity mit diesem Namen (unterwegs kämpft er weiter), für einige Sekunden (0: bis er freigegeben wird).",
+      "help": "Schickt einen Bot zum Entity mit diesem Namen (unterwegs kämpft er weiter), für einige Sekunden (0: bis er freigegeben wird).",
       "example": "Wenn ein Spieler spawnt, läuft „Bot: Gehe zu“.",
       "in": {
         "exec": {
@@ -9331,7 +9331,7 @@
       },
       "params": {
         "name": {
-          "label": "Zur Entity namens",
+          "label": "Zum Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "secs": {
@@ -9521,7 +9521,7 @@
         },
         "comp": {
           "label": "Komponente",
-          "help": "Komponente: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Komponente: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -9540,7 +9540,7 @@
         },
         "comp": {
           "label": "Komponente",
-          "help": "Komponente: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Komponente: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -9556,7 +9556,7 @@
       "in": {
         "barricade": {
           "label": "Barrikade",
-          "help": "Barrikade: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Barrikade: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -9573,7 +9573,7 @@
       "in": {
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -9590,7 +9590,7 @@
       "in": {
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -9615,7 +9615,7 @@
       "in": {
         "zone": {
           "label": "Zone",
-          "help": "Zone: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Zone: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "player": {
           "label": "Spieler",
@@ -9650,7 +9650,7 @@
     },
     "comp~drop_call": {
       "title": "Versorgungsabwurf rufen",
-      "help": "Ruft einen Versorgungsabwurf auf eine Entity (mit „Bei“ verbunden oder die mit diesem Namen).",
+      "help": "Ruft einen Versorgungsabwurf auf ein Entity (mit „Bei“ verbunden oder die mit diesem Namen).",
       "example": "Wenn eine Runde startet, läuft „Versorgungsabwurf rufen“.",
       "in": {
         "exec": {
@@ -9658,7 +9658,7 @@
         },
         "at_ent": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -9668,7 +9668,7 @@
       },
       "params": {
         "at": {
-          "label": "An der Entity namens",
+          "label": "Am Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         }
       }
@@ -10729,7 +10729,7 @@
     },
     "flow~if_valid": {
       "title": "Falls gültig",
-      "help": "Geht zu „Ist gültig“, wenn die Entity da ist, sonst zu „Ist nicht gültig“. Jedes Entity-Handle geht: ein Spieler oder Bot, ein Prop, eine Kreatur, ein NPC, ein interaktives Objekt, eine Komponente, eine gespawnte Entity oder Waffe („Entity“ eines Spawn-Nodes), eine Map-Entity. Eine entfernte ist nicht gültig.",
+      "help": "Geht zu „Ist gültig“, wenn das Entity da ist, sonst zu „Ist nicht gültig“. Jedes Entity-Handle geht: ein Spieler oder Bot, ein Prop, eine Kreatur, ein NPC, ein interaktives Objekt, eine Komponente, ein gespawntes Entity oder Waffe („Entity“ eines Spawn-Nodes), ein Map-Entity. Ein entferntes ist nicht gültig.",
       "example": "Wenn eine Runde startet, läuft „Falls gültig“.",
       "in": {
         "exec": {
@@ -10737,7 +10737,7 @@
         },
         "in": {
           "label": "Objekt",
-          "help": "Objekt: eine Entity (ein Ding in der Map). Optional."
+          "help": "Objekt: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -10855,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Custom Event",
-      "help": "Läuft, wenn etwas dieses Custom Event aufruft („Custom Event aufrufen“, „Timer per Event setzen“ oder die Map: eine ls_event-Entity oder ein info_target namens lsev_ gefolgt von seinem Map-Namen, wenn ausgelöst). Seine Eingänge legt es selbst fest (Mein Modus, Custom Events).",
+      "help": "Läuft, wenn etwas dieses Custom Event aufruft („Custom Event aufrufen“, „Timer per Event setzen“ oder die Map: ein ls_event-Entity oder ein info_target namens lsev_ gefolgt von seinem Map-Namen, wenn ausgelöst). Seine Eingänge legt es selbst fest (Mein Modus, Custom Events).",
       "out": {
         "then": {
           "help": "Geht weiter, wenn er fertig ist."
@@ -10904,7 +10904,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map)."
+          "help": "Kreatur: ein Entity (ein Ding in der Map)."
         },
         "then": {
           "label": "Dann",
@@ -10936,7 +10936,7 @@
     },
     "creature~nearest": {
       "title": "Nächste Kreatur",
-      "help": "Die lebende Kreatur, die einem Punkt oder einer Entity (einem Spieler, einem Tor) am nächsten ist, eines Typs oder jede; keine, wenn es keine gibt.",
+      "help": "Die lebende Kreatur, die einem Punkt oder einem Entity (einem Spieler, einem Tor) am nächsten ist, eines Typs oder jede; keine, wenn es keine gibt.",
       "example": "Wenn eine Runde startet, wird „Nächste Kreatur“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "pos": {
@@ -10945,13 +10945,13 @@
         },
         "to": {
           "label": "Zu Entity",
-          "help": "Zu Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "Zu Entity: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
         "out": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map)."
+          "help": "Kreatur: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -10968,7 +10968,7 @@
       "in": {
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -10985,7 +10985,7 @@
       "in": {
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -10997,16 +10997,16 @@
     },
     "creature~can_see": {
       "title": "Kann sehen",
-      "help": "Gibt es eine freie Linie von den Augen der Kreatur zu einem Spieler oder einer Entity?",
+      "help": "Gibt es eine freie Linie von den Augen der Kreatur zu einem Spieler oder einem Entity?",
       "example": "Wenn eine Runde startet, wird „Kann sehen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "what": {
           "label": "Spieler oder Entity",
-          "help": "Spieler oder Entity: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Spieler oder Entity: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11018,7 +11018,7 @@
     },
     "creature~go_to": {
       "title": "Kreatur: Gehe zu",
-      "help": "Schickt eine Kreatur an einen Ort: eine verbundene Entity (ein Spieler, die Entity eines Markers), einen Punkt oder die Entity mit diesem Namen. „Dort bewachen“: Sie bleibt dort und kämpft dort. „Weiter jagen“: Dort angekommen, jagt sie wieder.",
+      "help": "Schickt eine Kreatur an einen Ort: ein verbundenes Entity (ein Spieler, das Entity eines Markers), einen Punkt oder das Entity mit diesem Namen. „Dort bewachen“: Sie bleibt dort und kämpft dort. „Weiter jagen“: Dort angekommen, jagt sie wieder.",
       "example": "Wenn eine Runde startet, läuft „Kreatur: Gehe zu“.",
       "in": {
         "exec": {
@@ -11026,11 +11026,11 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "to": {
           "label": "Zu Entity",
-          "help": "Zu Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "Zu Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Zu Punkt",
@@ -11044,7 +11044,7 @@
       },
       "params": {
         "name": {
-          "label": "Oder die Entity namens",
+          "label": "Oder das Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         },
         "then": {
@@ -11059,7 +11059,7 @@
     },
     "creature~attack": {
       "title": "Kreatur: Angreifen",
-      "help": "Lässt eine Kreatur auf einen Spieler oder eine Entity (ein Tor, ein Geschütz) losgehen, bis das Ziel weg ist.",
+      "help": "Lässt eine Kreatur auf einen Spieler oder ein Entity (ein Tor, ein Geschütz) losgehen, bis das Ziel weg ist.",
       "example": "Wenn eine Runde startet, läuft „Kreatur: Angreifen“.",
       "in": {
         "exec": {
@@ -11067,11 +11067,11 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "target": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11090,7 +11090,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11109,7 +11109,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11125,7 +11125,7 @@
       "in": {
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11146,13 +11146,13 @@
       "in": {
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
         "out": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map)."
+          "help": "Ziel: ein Entity (ein Ding in der Map)."
         }
       }
     },
@@ -11166,7 +11166,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "mult": {
           "label": "Faktor",
@@ -11195,7 +11195,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "tier": {
           "label": "Stufe",
@@ -11216,7 +11216,7 @@
     },
     "creature~flee_to": {
       "title": "Kreatur: Fliehen zu",
-      "help": "Lässt eine Kreatur an einen Ort fliehen (eine verbundene Entity, ein Punkt oder die Entity mit diesem Namen).",
+      "help": "Lässt eine Kreatur an einen Ort fliehen (ein verbundenes Entity, ein Punkt oder das Entity mit diesem Namen).",
       "example": "Wenn eine Runde startet, läuft „Kreatur: Fliehen zu“.",
       "in": {
         "exec": {
@@ -11224,11 +11224,11 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "to": {
           "label": "Zu Entity",
-          "help": "Zu Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "Zu Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Zu Punkt",
@@ -11242,7 +11242,7 @@
       },
       "params": {
         "name": {
-          "label": "Oder die Entity namens",
+          "label": "Oder das Entity namens",
           "help": "Ein Name, wie die Map oder das Spiel ihn kennt (Buchstaben, Ziffern, _ . -)."
         }
       }
@@ -11257,7 +11257,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "hp": {
           "label": "Leben",
@@ -11286,7 +11286,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Kreatur: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -11315,7 +11315,7 @@
         },
         "creature": {
           "label": "Kreatur",
-          "help": "Kreatur: eine Entity (ein Ding in der Map)."
+          "help": "Kreatur: ein Entity (ein Ding in der Map)."
         },
         "secs": {
           "label": "Untätig (Sekunden)",
@@ -11679,12 +11679,12 @@
     },
     "cond~is_valid": {
       "title": "Ist gültig",
-      "help": "Ist die Entity da? Jedes Entity-Handle geht: ein Spieler oder Bot, ein Prop, eine Kreatur, ein NPC, ein interaktives Objekt, eine Komponente, eine gespawnte Entity oder Waffe („Entity“ eines Spawn-Nodes), eine Map-Entity. Eine entfernte ist nicht gültig.",
+      "help": "Ist das Entity da? Jedes Entity-Handle geht: ein Spieler oder Bot, ein Prop, eine Kreatur, ein NPC, ein interaktives Objekt, eine Komponente, ein gespawntes Entity oder Waffe („Entity“ eines Spawn-Nodes), ein Map-Entity. Ein entferntes ist nicht gültig.",
       "example": "Wenn eine Runde startet, wird „Ist gültig“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Objekt",
-          "help": "Objekt: eine Entity (ein Ding in der Map). Optional."
+          "help": "Objekt: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -11696,12 +11696,12 @@
     },
     "player~is_player": {
       "title": "Ist Spieler",
-      "help": "Ist die Entity ein Spieler (oder Bot) im Spiel?",
+      "help": "Ist das Entity ein Spieler (oder Bot) im Spiel?",
       "example": "Wenn eine Runde startet, wird „Ist Spieler“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -11713,12 +11713,12 @@
     },
     "creature~is": {
       "title": "Ist Kreatur",
-      "help": "Ist die Entity eine der Kreaturen des Bot-Brains?",
+      "help": "Ist das Entity eine der Kreaturen des Bot-Brains?",
       "example": "Wenn eine Runde startet, wird „Ist Kreatur“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         }
       },
       "out": {
@@ -12073,7 +12073,7 @@
       "out": {
         "out": {
           "label": "Marker",
-          "help": "Marker: eine Entity (ein Ding in der Map)."
+          "help": "Marker: ein Entity (ein Ding in der Map)."
         },
         "pos": {
           "label": "Position",
@@ -12118,7 +12118,7 @@
       "in": {
         "in": {
           "label": "Marker",
-          "help": "Marker: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Marker: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -12153,7 +12153,7 @@
         },
         "entity": {
           "label": "Marker",
-          "help": "Marker: eine Entity (ein Ding in der Map)."
+          "help": "Marker: ein Entity (ein Ding in der Map)."
         },
         "index": {
           "label": "Nummer (ab 1)",
@@ -12401,12 +12401,12 @@
     },
     "ent~transform": {
       "title": "Entity-Transform lesen",
-      "help": "Ort und Bewegung einer beliebigen Entity: ein Spieler, eine Kreatur, ein Prop, eine Map-Entity. „Position“ (bei einer Brush-Entity ohne Origin ihre Mitte), „Rotation“ (Pitch, Yaw, Roll; bei einem Spieler seine Sicht), „Geschwindigkeit“, ihre Box („Mins“, „Maxs“, „Mitte“) und ob sie auf dem Boden steht.",
+      "help": "Ort und Bewegung eines beliebigen Entitys: ein Spieler, eine Kreatur, ein Prop, ein Map-Entity. „Position“ (bei einem Brush-Entity ohne Origin seine Mitte), „Rotation“ (Pitch, Yaw, Roll; bei einem Spieler seine Sicht), „Geschwindigkeit“, seine Box („Mins“, „Maxs“, „Mitte“) und ob es auf dem Boden steht.",
       "example": "Wenn eine Runde startet, wird „Entity-Transform lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -12446,12 +12446,12 @@
     },
     "ent~position": {
       "title": "Entity-Position lesen",
-      "help": "Wo eine Entity ist (ein Spieler, eine Kreatur, ein Prop; bei einer Brush-Entity ihre Mitte).",
+      "help": "Wo ein Entity ist (ein Spieler, eine Kreatur, ein Prop; bei einem Brush-Entity seine Mitte).",
       "example": "Wenn eine Runde startet, wird „Entity-Position lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -12463,12 +12463,12 @@
     },
     "ent~rotation": {
       "title": "Entity-Rotation lesen",
-      "help": "Wohin eine Entity schaut: Pitch, Yaw, Roll (bei einem Spieler seine Sicht).",
+      "help": "Wohin ein Entity schaut: Pitch, Yaw, Roll (bei einem Spieler seine Sicht).",
       "example": "Wenn eine Runde startet, wird „Entity-Rotation lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -12480,12 +12480,12 @@
     },
     "ent~distance": {
       "title": "Entfernung zwischen",
-      "help": "Wie weit zwei Dinge auseinander liegen: jedes eine Entity (ein Spieler, eine Kreatur …) oder ein Punkt.",
+      "help": "Wie weit zwei Dinge auseinander liegen: jedes ein Entity (ein Spieler, eine Kreatur …) oder ein Punkt.",
       "example": "Wenn eine Runde startet, wird „Entfernung zwischen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map). Optional."
+          "help": "A: ein Entity (ein Ding in der Map). Optional."
         },
         "a_pos": {
           "label": "Oder Punkt A",
@@ -12493,7 +12493,7 @@
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map). Optional."
+          "help": "B: ein Entity (ein Ding in der Map). Optional."
         },
         "b_pos": {
           "label": "Oder Punkt B",
@@ -12509,12 +12509,12 @@
     },
     "ent~direction": {
       "title": "Richtung zu",
-      "help": "Die Richtung (Länge 1) von einem Ding zu einem anderen: jedes eine Entity oder ein Punkt.",
+      "help": "Die Richtung (Länge 1) von einem Ding zu einem anderen: jedes ein Entity oder ein Punkt.",
       "example": "Wenn eine Runde startet, wird „Richtung zu“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "a": {
           "label": "Von",
-          "help": "Von: eine Entity (ein Ding in der Map). Optional."
+          "help": "Von: ein Entity (ein Ding in der Map). Optional."
         },
         "a_pos": {
           "label": "Oder von Punkt",
@@ -12522,7 +12522,7 @@
         },
         "b": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Optional."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Optional."
         },
         "b_pos": {
           "label": "Oder zu Punkt",
@@ -12538,12 +12538,12 @@
     },
     "vec~entity": {
       "title": "Position von Entity",
-      "help": "Wo eine Entity ist (bei einer Brush-Entity ihre Mitte).",
+      "help": "Wo ein Entity ist (bei einem Brush-Entity seine Mitte).",
       "example": "Wenn eine Runde startet, wird „Position von Entity“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -12601,7 +12601,7 @@
     },
     "struct~make": {
       "title": "Struct erstellen",
-      "help": "Ein Struct aus seinen Feldern. Jedes Feld ist ein Wert (eine Zahl, ja/nein, Text, ein Vektor, eine Farbe, eine Datei (Model, Sprite, Sound oder Decal), ein Spieler, eine Entity oder ein Entity-Handle (NPC, Kreatur, Projektil …), ein Team, ein Timer, ein Sound-Loop oder ein Enum); für eine Liste ein Array des Structs.",
+      "help": "Ein Struct aus seinen Feldern. Jedes Feld ist ein Wert (eine Zahl, ja/nein, Text, ein Vektor, eine Farbe, eine Datei (Model, Sprite, Sound oder Decal), ein Spieler, ein Entity oder ein Entity-Handle (NPC, Kreatur, Projektil …), ein Team, ein Timer, ein Sound-Loop oder ein Enum); für eine Liste ein Array des Structs.",
       "out": {
         "out": {
           "label": "Struct",
@@ -12620,7 +12620,7 @@
     },
     "struct~break": {
       "title": "Struct aufteilen",
-      "help": "Die Felder eines Structs, jedes ein Wert (eine Zahl, Text, eine Farbe, eine Datei, eine Entity oder ein Handle, ein Enum …).",
+      "help": "Die Felder eines Structs, jedes ein Wert (eine Zahl, Text, eine Farbe, eine Datei, ein Entity oder ein Handle, ein Enum …).",
       "in": {
         "in": {
           "label": "Struct",
@@ -14471,13 +14471,13 @@
     },
     "ent~bone_pos": {
       "title": "Bone-Position lesen",
-      "help": "Wo ein Bone im Skelett eines Spielers oder einer beliebigen Model-Entity gerade ist (wie Bip01 R Hand oder Bip01 Head) und wohin er zeigt. „Model“ ist nur für die Liste der Bones; der Bone wird per Name im Model gesucht, das die Entity wirklich hat, und „Gefunden“ ist Nein, wenn es keinen solchen Bone hat. Positionen folgen der Animation auf dem Server: nah dran, nicht pixelgenau.",
-      "more": "Der Bone wird jedes Mal per Name im eigenen Model der Entity gesucht (ein Spieler ist auf dem Server models/player.mdl, egal welchen Skin er trägt), also klappt ein Node für jeden Spieler. Der Server posiert das Model nach seiner eigenen Animation, die nah an dem ist, was Spieler sehen, aber nicht exakt.",
+      "help": "Wo ein Bone im Skelett eines Spielers oder eines beliebigen Model-Entitys gerade ist (wie Bip01 R Hand oder Bip01 Head) und wohin er zeigt. „Model“ ist nur für die Liste der Bones; der Bone wird per Name im Model gesucht, das das Entity wirklich hat, und „Gefunden“ ist Nein, wenn es keinen solchen Bone hat. Positionen folgen der Animation auf dem Server: nah dran, nicht pixelgenau.",
+      "more": "Der Bone wird jedes Mal per Name im eigenen Model des Entitys gesucht (ein Spieler ist auf dem Server models/player.mdl, egal welchen Skin er trägt), also klappt ein Node für jeden Spieler. Der Server posiert das Model nach seiner eigenen Animation, die nah an dem ist, was Spieler sehen, aber nicht exakt.",
       "example": "Wenn eine Runde startet, wird „Bone-Position lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14491,7 +14491,7 @@
         },
         "found": {
           "label": "Gefunden",
-          "help": "Nein, wenn das Model der Entity keinen Bone mit diesem Namen hat oder kein Studio-Model ist."
+          "help": "Nein, wenn das Model des Entitys keinen Bone mit diesem Namen hat oder kein Studio-Model ist."
         }
       },
       "params": {
@@ -14507,13 +14507,13 @@
     },
     "ent~attachment_pos": {
       "title": "Attachment-Position lesen",
-      "help": "Wo ein Attachment-Punkt des Models einer Entity gerade ist (die Mündung einer Waffe, eine Hand; Models nummerieren sie von 0 bis 3) und seine Winkel. „Model“ ist nur für die Liste; „Gefunden“ ist Nein, wenn das echte Model der Entity kein solches Attachment hat. Positionen folgen der Animation auf dem Server: nah dran, nicht pixelgenau.",
+      "help": "Wo ein Attachment-Punkt des Models eines Entitys gerade ist (die Mündung einer Waffe, eine Hand; Models nummerieren sie von 0 bis 3) und seine Winkel. „Model“ ist nur für die Liste; „Gefunden“ ist Nein, wenn das echte Model des Entitys kein solches Attachment hat. Positionen folgen der Animation auf dem Server: nah dran, nicht pixelgenau.",
       "more": "Attachments sind feste Punkte eines Models (Mündung und Hülsenauswurf einer Waffe, eine Hand): Die meisten haben keinen Namen, also zeigt die Liste die Nummer jedes einzelnen und den Bone, an dem es sitzt.",
       "example": "Wenn eine Runde startet, wird „Attachment-Position lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14527,7 +14527,7 @@
         },
         "found": {
           "label": "Gefunden",
-          "help": "Nein, wenn das Model der Entity weniger Attachments hat oder kein Studio-Model ist."
+          "help": "Nein, wenn das Model des Entitys weniger Attachments hat oder kein Studio-Model ist."
         }
       },
       "params": {
@@ -14586,7 +14586,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14612,7 +14612,7 @@
     },
     "col~set_size": {
       "title": "Entity-Größe setzen",
-      "help": "Die Box, die eine Entity einnimmt, als Mins und Maxs ab ihrem Origin (jedes Min unter seinem Max). Nicht für Spieler: Ihre Box bestimmt das Spiel.",
+      "help": "Die Box, die ein Entity einnimmt, als Mins und Maxs ab seinem Origin (jedes Min unter seinem Max). Nicht für Spieler: Ihre Box bestimmt das Spiel.",
       "example": "Wenn eine Runde startet, läuft „Entity-Größe setzen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -14620,7 +14620,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14669,7 +14669,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14690,12 +14690,12 @@
     },
     "col~health": {
       "title": "Entity-Leben",
-      "help": "Das Leben einer Entity (ein Prop, ein NPC, eine Kreatur, ein Spieler).",
+      "help": "Das Leben eines Entitys (ein Prop, ein NPC, eine Kreatur, ein Spieler).",
       "example": "Wenn eine Runde startet, wird „Entity-Leben“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14715,7 +14715,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "hp": {
           "label": "Leben",
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Trigger-Volume spawnen",
-      "help": "Eine unsichtbare Box oder Kugel, die dir sagt, wer hinein- und hinausgeht („Überlappung beginnt“, „Überlappung endet“). Wo: eine „Position“ oder „An Entity“ plus „Lokaler Versatz“ (X vorne, Y rechts, Z oben nach ihrer Ausrichtung) – angeheftet folgt es der Entity und dreht sich mit ihr. „Rotation“ (Pitch, Yaw, Roll) dreht eine Box; eine Kugel ignoriert sie. Die Größe ist eine eigene Einstellung; „Geschwindigkeit“ und „Skalierung“ gelten nicht (ein Volume bewegt sich nicht von selbst). „Wer zählt“: Spieler, Kreaturen oder alles. Wird zehnmal pro Sekunde geprüft (eine Suche pro Volume). Ein Name lässt „Trigger berührt“ und die Überlappungs-Events es herausfinden. „Dann“ läuft sofort, egal was passiert ist; „Gespawnt“ oder „Fehlgeschlagen“ sagt, was, und „Fehlergrund“, warum (Keine Entity-Slots frei, Limit erreicht: Trigger-Volumes gleichzeitig in den Limits, oder Ungültige Eingabe: „An Entity“ ist weg und es gibt keine „Position“). Es ist nicht fest, prüft die Stelle also nie.",
+      "help": "Eine unsichtbare Box oder Kugel, die dir sagt, wer hinein- und hinausgeht („Überlappung beginnt“, „Überlappung endet“). Wo: eine „Position“ oder „An Entity“ plus „Lokaler Versatz“ (X vorne, Y rechts, Z oben nach seiner Ausrichtung) – angeheftet folgt es dem Entity und dreht sich mit ihm. „Rotation“ (Pitch, Yaw, Roll) dreht eine Box; eine Kugel ignoriert sie. Die Größe ist eine eigene Einstellung; „Geschwindigkeit“ und „Skalierung“ gelten nicht (ein Volume bewegt sich nicht von selbst). „Wer zählt“: Spieler, Kreaturen oder alles. Wird zehnmal pro Sekunde geprüft (eine Suche pro Volume). Ein Name lässt „Trigger berührt“ und die Überlappungs-Events es herausfinden. „Dann“ läuft sofort, egal was passiert ist; „Gespawnt“ oder „Fehlgeschlagen“ sagt, was, und „Fehlergrund“, warum (Keine Entity-Slots frei, Limit erreicht: Trigger-Volumes gleichzeitig in den Limits, oder Ungültige Eingabe: „An Entity“ ist weg und es gibt keine „Position“). Es ist nicht fest, prüft die Stelle also nie.",
       "example": "Wenn eine Runde startet, läuft „Trigger-Volume spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -14756,7 +14756,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "offset": {
           "label": "Lokaler Versatz",
@@ -14777,7 +14777,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Entity: eine Trigger-Volume-Entity (ein Trigger-Volume-Handle)."
+          "help": "Entity: ein Trigger-Volume-Entity (ein Trigger-Volume-Handle)."
         },
         "ok": {
           "label": "Erfolg",
@@ -14838,7 +14838,7 @@
         },
         "volume": {
           "label": "Volume",
-          "help": "Volume: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Volume: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14849,16 +14849,16 @@
     },
     "vol~is_overlapping": {
       "title": "Überlappt",
-      "help": "Ist diese Entity (ein Spieler, eine Kreatur …) gerade im Trigger-Volume (und eine, die sein Filter zählt)?",
+      "help": "Ist dieses Entity (ein Spieler, eine Kreatur …) gerade im Trigger-Volume (und eines, das sein Filter zählt)?",
       "example": "Wenn eine Runde startet, wird „Überlappt“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "volume": {
           "label": "Volume",
-          "help": "Volume: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Volume: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -14878,11 +14878,11 @@
         },
         "volume": {
           "label": "Volume",
-          "help": "Volume: eine Entity (ein Ding in der Map)."
+          "help": "Volume: ein Entity (ein Ding in der Map)."
         },
         "who": {
           "label": "Wer",
-          "help": "Wer: eine Entity (ein Ding in der Map)."
+          "help": "Wer: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -14902,11 +14902,11 @@
         },
         "volume": {
           "label": "Volume",
-          "help": "Volume: eine Entity (ein Ding in der Map)."
+          "help": "Volume: ein Entity (ein Ding in der Map)."
         },
         "who": {
           "label": "Wer",
-          "help": "Wer: eine Entity (ein Ding in der Map)."
+          "help": "Wer: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -14918,7 +14918,7 @@
     },
     "col~on_touch": {
       "title": "Entity berührt",
-      "help": "Läuft, wenn eine Entity eine andere berührt (Props, Projektile, NPCs, Kreaturen, Spieler; nicht die Wände und Böden der Welt). „Entity-Name“: nur eine Entity mit diesem Namen (leer: alle). Die erste Berührung pro N Sekunden für jede Entity (Spieler, die auf einem Prop stehen, würden ihn jeden Frame berühren).",
+      "help": "Läuft, wenn ein Entity ein anderes berührt (Props, Projektile, NPCs, Kreaturen, Spieler; nicht die Wände und Böden der Welt). „Entity-Name“: nur ein Entity mit diesem Namen (leer: alle). Die erste Berührung pro N Sekunden für jedes Entity (Spieler, die auf einem Prop stehen, würden ihn jeden Frame berühren).",
       "example": "„Entity berührt“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -14926,11 +14926,11 @@
         },
         "entity": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "other": {
           "label": "Andere",
-          "help": "Andere: eine Entity (ein Ding in der Map)."
+          "help": "Andere: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -14946,7 +14946,7 @@
     },
     "col~on_bullet": {
       "title": "Schuss eingeschlagen",
-      "help": "Läuft dort, wo ein Schuss einschlägt: der Schütze, die Trefferposition, die Normale der Fläche, was getroffen wurde (eine Entity oder die Welt), die Waffe und, bei einem Spieler, wo (Kopf, Brust …). Höchstens einmal pro Schütze alle N Sekunden (automatische Waffen und Shotguns würden es fluten).",
+      "help": "Läuft dort, wo ein Schuss einschlägt: der Schütze, die Trefferposition, die Normale der Fläche, was getroffen wurde (ein Entity oder die Welt), die Waffe und, bei einem Spieler, wo (Kopf, Brust …). Höchstens einmal pro Schütze alle N Sekunden (automatische Waffen und Shotguns würden es fluten).",
       "example": "„Schuss eingeschlagen“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -14965,8 +14965,8 @@
           "help": "Normale: eine Position oder Richtung (X, Y, Z)."
         },
         "hit": {
-          "label": "Getroffene Entity",
-          "help": "Getroffene Entity: eine Entity (ein Ding in der Map)."
+          "label": "Getroffenes Entity",
+          "help": "Getroffenes Entity: ein Entity (ein Ding in der Map)."
         },
         "world": {
           "label": "Welt getroffen",
@@ -15002,7 +15002,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         }
       },
       "out": {
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Schaden zufügen",
-      "help": "Verletzt einen Spieler oder eine verletzbare Entity (ein Breakable, ein NPC, eine Kreatur) um „Menge“, als hätte „Angreifer“ es getan: Kills, Killfeed, Punkte und „Spieler verletzt“ / „Spieler getötet“ zählen wie üblich. Kein „Angreifer“: Die Welt war es. „Art“ ist, als was es zählt (Verbrennung, Sturz …); „Trefferzone“ ist, wo (ein Kopftreffer erscheint im Killfeed als Headshot; die Menge wird nicht multipliziert). Die Rüstung nimmt ihren Anteil, außer bei „Rüstung ignorieren“.",
+      "help": "Verletzt einen Spieler oder ein verletzbares Entity (ein Breakable, ein NPC, eine Kreatur) um „Menge“, als hätte „Angreifer“ es getan: Kills, Killfeed, Punkte und „Spieler verletzt“ / „Spieler getötet“ zählen wie üblich. Kein „Angreifer“: Die Welt war es. „Art“ ist, als was es zählt (Verbrennung, Sturz …); „Trefferzone“ ist, wo (ein Kopftreffer erscheint im Killfeed als Headshot; die Menge wird nicht multipliziert). Die Rüstung nimmt ihren Anteil, außer bei „Rüstung ignorieren“.",
       "example": "Wenn eine Runde startet, läuft „Schaden zufügen“.",
       "in": {
         "exec": {
@@ -15097,7 +15097,7 @@
         },
         "target": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "attacker": {
           "label": "Angreifer",
@@ -15156,12 +15156,12 @@
     },
     "ent~prop_get": {
       "title": "Entity-Eigenschaft lesen",
-      "help": "Liest eine Eigenschaft einer beliebigen Entity (ein Prop, ein NPC, eine Map-Entity, ein Spieler): Render-Modus, Effekt, Farbe, Stärke, Skin, Body, Skalierung, Schwerkraft, Bewegung, Kollision, Leben oder Animationstempo. „Wert“ ist die Zahl, die das Spiel speichert (Render-Modi und Ähnliches sind nummeriert wie im Map-Editor); „Farbe“ ist Rot, Grün, Blau.",
+      "help": "Liest eine Eigenschaft eines beliebigen Entitys (ein Prop, ein NPC, ein Map-Entity, ein Spieler): Render-Modus, Effekt, Farbe, Stärke, Skin, Body, Skalierung, Schwerkraft, Bewegung, Kollision, Leben oder Animationstempo. „Wert“ ist die Zahl, die das Spiel speichert (Render-Modi und Ähnliches sind nummeriert wie im Map-Editor); „Farbe“ ist Rot, Grün, Blau.",
       "example": "Wenn eine Runde startet, wird „Entity-Eigenschaft lesen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -15197,7 +15197,7 @@
     },
     "ent~prop_set": {
       "title": "Entity-Eigenschaft setzen",
-      "help": "Ändert eine Eigenschaft einer beliebigen Entity: Render-Modus, Effekt und Farbe (so können Props und NPCs leuchten oder verblassen), Stärke, Skin, Body, Skalierung, Schwerkraft, Bewegung, Kollision, Leben oder Animationstempo. „Wert“ ist für die Zahl-Eigenschaften; „Auswahl“ für die benannten (Render-Modus, Effekt, Bewegung, Kollision); „Farbe“ für die Farbe. Spieler: Render, Farbe, Skin, Body, Schwerkraft und Leben gehen hier; Bewegung und Kollision bleiben bei ihnen (nimm „Noclip“, „Einfrieren“).",
+      "help": "Ändert eine Eigenschaft eines beliebigen Entitys: Render-Modus, Effekt und Farbe (so können Props und NPCs leuchten oder verblassen), Stärke, Skin, Body, Skalierung, Schwerkraft, Bewegung, Kollision, Leben oder Animationstempo. „Wert“ ist für die Zahl-Eigenschaften; „Auswahl“ für die benannten (Render-Modus, Effekt, Bewegung, Kollision); „Farbe“ für die Farbe. Spieler: Render, Farbe, Skin, Body, Schwerkraft und Leben gehen hier; Bewegung und Kollision bleiben bei ihnen (nimm „Noclip“, „Einfrieren“).",
       "example": "Wenn eine Runde startet, läuft „Entity-Eigenschaft setzen“.",
       "in": {
         "exec": {
@@ -15205,7 +15205,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "value": {
           "label": "Wert",
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Stoßen",
-      "help": "Stößt einen Spieler oder eine Entity: dorthin, wohin er zielt, wohin er schaut (flach), entlang der verbundenen „Richtung“, weg von einem Punkt oder gerade nach oben, mit „Stärke“ (Units pro Sekunde). „Zum Tempo addieren“ behält sein Tempo und addiert dazu; „Tempo ersetzen“ setzt es. „Anheben“ gibt einen kleinen Stoß nach oben, damit Leute am Boden nicht von der Reibung gehalten werden. Jump-Pads, Dashes, Knockback.",
+      "help": "Stößt einen Spieler oder ein Entity: dorthin, wohin er zielt, wohin er schaut (flach), entlang der verbundenen „Richtung“, weg von einem Punkt oder gerade nach oben, mit „Stärke“ (Units pro Sekunde). „Zum Tempo addieren“ behält sein Tempo und addiert dazu; „Tempo ersetzen“ setzt es. „Anheben“ gibt einen kleinen Stoß nach oben, damit Leute am Boden nicht von der Reibung gehalten werden. Jump-Pads, Dashes, Knockback.",
       "example": "Wenn eine Runde startet, läuft „Stoßen“.",
       "in": {
         "exec": {
@@ -15451,7 +15451,7 @@
         },
         "target": {
           "label": "Spieler oder Entity",
-          "help": "Spieler oder Entity: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Spieler oder Entity: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "dir": {
           "label": "Richtung",
@@ -15552,7 +15552,7 @@
     },
     "event~grenade_thrown": {
       "title": "Granate geworfen",
-      "help": "Läuft, wenn ein Spieler eine Granate wirft: wer, die Granate (eine Entity: „Granatenzünder setzen“, „Stoßen“, „Entity entfernen“ funktionieren damit), welche Art und wo. „Typ“: nur diese Art.",
+      "help": "Läuft, wenn ein Spieler eine Granate wirft: wer, die Granate (ein Entity: „Granatenzünder setzen“, „Stoßen“, „Entity entfernen“ funktionieren damit), welche Art und wo. „Typ“: nur diese Art.",
       "example": "„Granate geworfen“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -15564,7 +15564,7 @@
         },
         "grenade": {
           "label": "Granate",
-          "help": "Granate: eine Entity (ein Ding in der Map)."
+          "help": "Granate: ein Entity (ein Ding in der Map)."
         },
         "kind": {
           "label": "Art",
@@ -15602,7 +15602,7 @@
         },
         "grenade": {
           "label": "Granate",
-          "help": "Granate: eine Entity (ein Ding in der Map)."
+          "help": "Granate: ein Entity (ein Ding in der Map)."
         },
         "kind": {
           "label": "Art",
@@ -15636,7 +15636,7 @@
         },
         "grenade": {
           "label": "Granate",
-          "help": "Granate: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Granate: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "secs": {
           "label": "Sekunden",
@@ -15657,7 +15657,7 @@
     },
     "ent~play_anim": {
       "title": "Animation abspielen",
-      "help": "Spielt eine Animation (eine Sequenz seines Models, per Name oder Nummer) auf einem Prop, einem NPC oder einer beliebigen Model-Entity ab, mit einem Tempo (1 normal), von vorne oder nicht; „Loop“ spielt eine einmalige Animation alle „Länge“ Sekunden erneut (loopende Animationen loopen von selbst). Spieler, Kreaturen und NPCs, die laufen, werden vom Spiel animiert und wechseln zurück.",
+      "help": "Spielt eine Animation (eine Sequenz seines Models, per Name oder Nummer) auf einem Prop, einem NPC oder einem beliebigen Model-Entity ab, mit einem Tempo (1 normal), von vorne oder nicht; „Loop“ spielt eine einmalige Animation alle „Länge“ Sekunden erneut (loopende Animationen loopen von selbst). Spieler, Kreaturen und NPCs, die laufen, werden vom Spiel animiert und wechseln zurück.",
       "example": "Wenn eine Runde startet, läuft „Animation abspielen“.",
       "in": {
         "exec": {
@@ -15665,7 +15665,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "number": {
           "label": "Sequenznummer",
@@ -15702,7 +15702,7 @@
     },
     "ent~attach": {
       "title": "Anheften an",
-      "help": "Lässt eine Entity (ein Prop, ein Sprite, ein NPC) einem Spieler oder einer anderen Entity folgen, mit einem Versatz (X vorne gilt entlang der Welt, nicht seiner Ausrichtung) oder, an einem Attachment-Punkt seines Models (0 bis 3), diesem Punkt folgend. Sie wird gelöst, wenn „Lösen“ läuft, der Parent entfernt wird oder stirbt (falls gewünscht) oder die angeheftete Entity entfernt wird.",
+      "help": "Lässt ein Entity (ein Prop, ein Sprite, ein NPC) einem Spieler oder einem anderen Entity folgen, mit einem Versatz (X vorne gilt entlang der Welt, nicht seiner Ausrichtung) oder, an einem Attachment-Punkt seines Models (0 bis 3), diesem Punkt folgend. Es wird gelöst, wenn „Lösen“ läuft, der Parent entfernt wird oder stirbt (falls gewünscht) oder das angeheftete Entity entfernt wird.",
       "example": "Wenn eine Runde startet, läuft „Anheften an“.",
       "in": {
         "exec": {
@@ -15710,11 +15710,11 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "to": {
           "label": "Parent",
-          "help": "Parent: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Parent: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "offset": {
           "label": "Versatz",
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Lösen",
-      "help": "Löst eine mit „Anheften an“ angeheftete Entity; sie bleibt, wo sie ist (oder fällt, wenn „Fallen lassen“ an ist).",
+      "help": "Löst ein mit „Anheften an“ angeheftetes Entity; es bleibt, wo es ist (oder fällt, wenn „Fallen lassen“ an ist).",
       "example": "Wenn eine Runde startet, läuft „Lösen“.",
       "in": {
         "exec": {
@@ -15754,7 +15754,7 @@
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -15771,7 +15771,7 @@
     },
     "event~map_fired": {
       "title": "Map-Entity ausgelöst",
-      "help": "Läuft, wenn eine benannte Entity der Map ausgelöst (durch einen Knopf, einen Trigger, einen Timer oder eine andere Entity) oder benutzt wird: ihr Name, die Entity, wer sie ausgelöst hat (ein Spieler oder niemand) und die Entity, die sie gefeuert hat. „Entity-Name“: nur diese Entity (leer: jede benannte). Map-Logik steuert den Modus ohne ls_event.",
+      "help": "Läuft, wenn ein benanntes Entity der Map ausgelöst (durch einen Knopf, einen Trigger, einen Timer oder ein anderes Entity) oder benutzt wird: sein Name, das Entity, wer es ausgelöst hat (ein Spieler oder niemand) und das Entity, das es gefeuert hat. „Entity-Name“: nur dieses Entity (leer: jedes benannte). Map-Logik steuert den Modus ohne ls_event.",
       "example": "„Map-Entity ausgelöst“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -15783,7 +15783,7 @@
         },
         "entity": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "activator": {
           "label": "Auslöser",
@@ -15791,7 +15791,7 @@
         },
         "caller": {
           "label": "Aufrufer",
-          "help": "Aufrufer: eine Entity (ein Ding in der Map)."
+          "help": "Aufrufer: ein Entity (ein Ding in der Map)."
         }
       },
       "params": {
@@ -15871,7 +15871,7 @@
     },
     "event~weapon_switched": {
       "title": "Waffe gewechselt",
-      "help": "Läuft, wenn ein Spieler eine Waffe zieht (ein Wechsel, ein Aufheben direkt in die Hand, ein Spawn): der Spieler, die neue Waffe und die vorherige (Kurznamen: ak47, knife; leer, wenn es keine gab) und die Waffen-Entity.",
+      "help": "Läuft, wenn ein Spieler eine Waffe zieht (ein Wechsel, ein Aufheben direkt in die Hand, ein Spawn): der Spieler, die neue Waffe und die vorherige (Kurznamen: ak47, knife; leer, wenn es keine gab) und das Waffen-Entity.",
       "example": "„Waffe gewechselt“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -15891,7 +15891,7 @@
         },
         "weapon": {
           "label": "Waffen-Entity",
-          "help": "Waffen-Entity: eine Entity (ein Ding in der Map)."
+          "help": "Waffen-Entity: ein Entity (ein Ding in der Map)."
         }
       }
     },
@@ -16153,7 +16153,7 @@
     },
     "npc~move_to": {
       "title": "NPC: Gehe zu",
-      "help": "Schickt einen NPC jetzt gehend (oder rennend) zu einer Entity oder einem Punkt, entlang der Bot-Navigation der Map (gerade, wenn die Map keine hat), mit Blick in Laufrichtung. „Angekommen“ läuft, wenn er dort ist, „Fehlgeschlagen“, wenn er es nicht schafft (kein Weg, steckt fest oder dauert zu lange). Danach macht er weiter, was er vorher tat, oder bleibt dort.",
+      "help": "Schickt einen NPC jetzt gehend (oder rennend) zu einem Entity oder einem Punkt, entlang der Bot-Navigation der Map (gerade, wenn die Map keine hat), mit Blick in Laufrichtung. „Angekommen“ läuft, wenn er dort ist, „Fehlgeschlagen“, wenn er es nicht schafft (kein Weg, steckt fest oder dauert zu lange). Danach macht er weiter, was er vorher tat, oder bleibt dort.",
       "example": "Wenn eine Runde startet, läuft „NPC: Gehe zu“.",
       "in": {
         "exec": {
@@ -16161,11 +16161,11 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "NPC: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "to": {
           "label": "Zu Entity",
-          "help": "Zu Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "Zu Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Oder Punkt",
@@ -16210,7 +16210,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "NPC: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "points": {
           "label": "Punkte",
@@ -16267,7 +16267,7 @@
         },
         "npc": {
           "label": "NPC",
-          "help": "NPC: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "NPC: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -16503,7 +16503,7 @@
         },
         "hostage": {
           "label": "Geisel",
-          "help": "Geisel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Geisel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "player": {
           "label": "Anführer",
@@ -16526,7 +16526,7 @@
         },
         "hostage": {
           "label": "Geisel",
-          "help": "Geisel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Geisel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -16542,7 +16542,7 @@
       "in": {
         "hostage": {
           "label": "Geisel",
-          "help": "Geisel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Geisel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -16637,7 +16637,7 @@
     },
     "fx~beam_ents": {
       "title": "Strahl zwischen Entities",
-      "help": "Ein Strahl von einem Spieler oder einer Entity zu einer anderen, der beiden folgt, wenn sie sich bewegen, für einige Sekunden. Über 24 Effekte in einem Server-Frame werden übersprungen (und der Debugger sagt es), damit viele auf einmal die Spiele der Spieler nicht fluten.",
+      "help": "Ein Strahl von einem Spieler oder einem Entity zu einem anderen, der beiden folgt, wenn sie sich bewegen, für einige Sekunden. Über 24 Effekte in einem Server-Frame werden übersprungen (und der Debugger sagt es), damit viele auf einmal die Spiele der Spieler nicht fluten.",
       "risk": "Jeder Strahl ist ein temporärer Effekt im Spiel jedes Spielers, das dafür ein gemeinsames Limit hat; über 24 Effekte in einem Server-Frame wird der Rest übersprungen.",
       "example": "Wenn eine Runde startet, läuft „Strahl zwischen Entities“.",
       "in": {
@@ -16646,11 +16646,11 @@
         },
         "a": {
           "label": "Von",
-          "help": "Von: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Von: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "b": {
           "label": "Ziel",
-          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Ziel: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -16742,7 +16742,7 @@
     },
     "fx~sprite_at": {
       "title": "Sprite zeigen",
-      "help": "Zeigt ein Sprite einmal an einer Position oder Entity (eins des Spiels oder ein eigenes), in einer Größe und Helligkeit.",
+      "help": "Zeigt ein Sprite einmal an einer Position oder einem Entity (eins des Spiels oder ein eigenes), in einer Größe und Helligkeit.",
       "example": "Wenn eine Runde startet, läuft „Sprite zeigen“.",
       "in": {
         "exec": {
@@ -16750,7 +16750,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Position",
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Radarpunkt",
-      "help": "Ein Punkt auf dem Radar der Spieler an einer Position oder Entity (bei allen, einem Team oder nur „Betrachter“), oder entfernt ihn. Geiselpunkte: vier Slots, je ein Punkt (die Geiseln einer Geisel-Map teilen sich die Punkte des Spiels). Bombenpunkt: einer, der Punkt der gedroppten Bombe (das Spiel verschiebt ihn, wenn die echte Bombe gedroppt oder aufgehoben wird).",
+      "help": "Ein Punkt auf dem Radar der Spieler an einer Position oder einem Entity (bei allen, einem Team oder nur „Betrachter“), oder entfernt ihn. Geiselpunkte: vier Slots, je ein Punkt (die Geiseln einer Geisel-Map teilen sich die Punkte des Spiels). Bombenpunkt: einer, der Punkt der gedroppten Bombe (das Spiel verschiebt ihn, wenn die echte Bombe gedroppt oder aufgehoben wird).",
       "more": "Das Radar hat nur Platz für wenige Punkte: vier Geiselpunkte (Slots 1 bis 4) und einen Punkt für die gedroppte Bombe. Auf einer Geisel-Map nutzen die echten Geiseln dieselbe Art Punkte. Das Spiel zeichnet den Bombenpunkt neu, wenn die echte Bombe gedroppt oder aufgehoben wird.",
       "example": "Wenn eine Runde startet, läuft „Radarpunkt“.",
       "in": {
@@ -16811,7 +16811,7 @@
         },
         "at": {
           "label": "Bei",
-          "help": "Bei: eine Entity (ein Ding in der Map). Optional."
+          "help": "Bei: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "Position",
@@ -16966,7 +16966,7 @@
     },
     "fx~dlight": {
       "title": "Dynamisches Licht",
-      "help": "Ein Licht, das kurz seine Umgebung erhellt: an einer Position oder einer Entity folgend (ein Spieler, ein Projektil), für die angegebenen Sekunden. „Abklingen“ dimmt es mit der Zeit (Units pro Sekunde; 0 bleibt bis zum Ende hell). Spieler sehen es in ihrem eigenen Spiel.",
+      "help": "Ein Licht, das kurz seine Umgebung erhellt: an einer Position oder einem Entity folgend (ein Spieler, ein Projektil), für die angegebenen Sekunden. „Abklingen“ dimmt es mit der Zeit (Units pro Sekunde; 0 bleibt bis zum Ende hell). Spieler sehen es in ihrem eigenen Spiel.",
       "example": "Wenn eine Runde startet, läuft „Dynamisches Licht“.",
       "in": {
         "exec": {
@@ -16974,7 +16974,7 @@
         },
         "follow": {
           "label": "Folgen (optional)",
-          "help": "Folgen (optional): eine Entity (ein Ding in der Map). Optional."
+          "help": "Folgen (optional): ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17074,7 +17074,7 @@
     },
     "fx~gibs": {
       "title": "In Gibs zerbrechen",
-      "help": "Teile fliegen von einer Position oder der Mitte einer Entity weg, wie wenn etwas zerbricht: Holz, Glas, Metall, Steine, Fleisch oder Teile eines eigenen Models („Eigenes Model“). „Material-Sound“ ist das Geräusch, das sie machen. „Größe“ ist, wie groß der Raum ist, aus dem sie fliegen.",
+      "help": "Teile fliegen von einer Position oder der Mitte eines Entitys weg, wie wenn etwas zerbricht: Holz, Glas, Metall, Steine, Fleisch oder Teile eines eigenen Models („Eigenes Model“). „Material-Sound“ ist das Geräusch, das sie machen. „Größe“ ist, wie groß der Raum ist, aus dem sie fliegen.",
       "example": "Wenn eine Runde startet, läuft „In Gibs zerbrechen“.",
       "in": {
         "exec": {
@@ -17082,7 +17082,7 @@
         },
         "at": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17173,7 +17173,7 @@
         },
         "at": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Sound an Ort abspielen",
-      "help": "Ein Sound von einem Ort (eine Position oder wo eine Entity gerade ist), aus der Nähe lauter. „Hörweite“ ist, wie weit er trägt. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound von einem Ort (eine Position oder wo ein Entity gerade ist), aus der Nähe lauter. „Hörweite“ ist, wie weit er trägt. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound an Ort abspielen“.",
       "in": {
         "exec": {
@@ -17289,7 +17289,7 @@
         },
         "at": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17340,7 +17340,7 @@
     },
     "snd~play_on": {
       "title": "Sound an Entity abspielen",
-      "help": "Ein Sound, der von einer Entity oder einem Spieler kommt und sich mit ihm bewegt, auf einem Kanal (ein neuer Sound auf demselben Kanal ersetzt den letzten). Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound, der von einem Entity oder einem Spieler kommt und sich mit ihm bewegt, auf einem Kanal (ein neuer Sound auf demselben Kanal ersetzt den letzten). Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound an Entity abspielen“.",
       "in": {
         "exec": {
@@ -17348,7 +17348,7 @@
         },
         "ent": {
           "label": "Entity oder Spieler",
-          "help": "Entity oder Spieler: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Entity oder Spieler: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "volume": {
           "label": "Lautstärke",
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Sound-Loop abspielen",
-      "help": "Ein Sound, der an einer Stelle oder an einer Entity hängend weiterspielt, bis „Sound stoppen“ sein „Handle“ bekommt (oder die Runde mit der Entity endet). Eine .wav mit Loop-Punkten loopt von selbst; für eine ohne setz „Neu abspielen alle (Sekunden)“. Wie viele gleichzeitig spielen, ist eine Modus-Einstellung (Limits: Loop-Sounds gleichzeitig, anfangs 16). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound, der an einer Stelle oder an einem Entity hängend weiterspielt, bis „Sound stoppen“ sein „Handle“ bekommt (oder die Runde mit dem Entity endet). Eine .wav mit Loop-Punkten loopt von selbst; für eine ohne setz „Neu abspielen alle (Sekunden)“. Wie viele gleichzeitig spielen, ist eine Modus-Einstellung (Limits: Loop-Sounds gleichzeitig, anfangs 16). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound-Loop abspielen“.",
       "in": {
         "exec": {
@@ -17416,7 +17416,7 @@
         },
         "on": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17479,7 +17479,7 @@
     },
     "snd~stop": {
       "title": "Sound stoppen",
-      "help": "Stoppt einen „Sound-Loop abspielen“ (sein „Handle“), was auf dem Kanal einer Entity spielt, oder jeden Sound, den ein Spieler gerade hört.",
+      "help": "Stoppt einen „Sound-Loop abspielen“ (sein „Handle“), was auf dem Kanal eines Entitys spielt, oder jeden Sound, den ein Spieler gerade hört.",
       "example": "Wenn eine Runde startet, läuft „Sound stoppen“.",
       "in": {
         "exec": {
@@ -17487,11 +17487,11 @@
         },
         "loop": {
           "label": "Loop-Handle",
-          "help": "Loop-Handle: eine Entity (ein Ding in der Map). Optional."
+          "help": "Loop-Handle: ein Entity (ein Ding in der Map). Optional."
         },
         "ent": {
           "label": "Entity",
-          "help": "Die Entity. Optional."
+          "help": "Das Entity. Optional."
         },
         "player": {
           "label": "Spieler",
@@ -17506,10 +17506,10 @@
       "params": {
         "what": {
           "label": "Stoppen",
-          "help": "Wähle: Einen Sound-Loop (Handle), Kanal einer Entity, Alles, was ein Spieler hört.",
+          "help": "Wähle: Einen Sound-Loop (Handle), Kanal eines Entitys, Alles, was ein Spieler hört.",
           "choices": {
             "loop": "Einen Sound-Loop (Handle)",
-            "entity": "Kanal einer Entity",
+            "entity": "Kanal eines Entitys",
             "player": "Alles, was ein Spieler hört"
           }
         },
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Entity spawnen",
-      "help": "Erstellt eine Entity des Spiels mit deinen Keys (key=value-Paare wie in einer Map, | dazwischen: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Nur Klassen, die sich sicher erstellen lassen, während das Spiel läuft, stehen in der Liste: Effekte, Sounds, Marker, Relays, Pickups. Nie Spieler, worldspawn, game_*-Serversteuerungen oder irgendetwas, das Befehle ausführt. Dateien, die ihre Keys nennen, werden mit der Map geladen; fehlt eine auf dem Server, wird sie übersprungen, nie ein Absturz. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. „Kollision“ (eine Model-Klasse: cycler_sprite, cycler): Wie die Klasse es macht, Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für eine Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
+      "help": "Erstellt ein Entity des Spiels mit deinen Keys (key=value-Paare wie in einer Map, | dazwischen: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Nur Klassen, die sich sicher erstellen lassen, während das Spiel läuft, stehen in der Liste: Effekte, Sounds, Marker, Relays, Pickups. Nie Spieler, worldspawn, game_*-Serversteuerungen oder irgendetwas, das Befehle ausführt. Dateien, die ihre Keys nennen, werden mit der Map geladen; fehlt eine auf dem Server, wird sie übersprungen, nie ein Absturz. Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle. „Kollision“ (eine Model-Klasse: cycler_sprite, cycler): Wie die Klasse es macht, Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für ein Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
       "example": "Wenn eine Runde startet, läuft „Entity spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -17538,7 +17538,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17571,7 +17571,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -17629,7 +17629,7 @@
           "help": "Aus den eigenen Teilen dieses Modus gewählt."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Waffe auf Boden spawnen",
-      "help": "Eine Waffe oder ein Item, das am Boden liegt und wie eins der Map aufgehoben wird: jede Counter-Strike-Waffe, Granate, Rüstung oder der Schild (der Schild und die Waffen nach der M249 in der Liste brauchen die Spiel-DLL von Loner-Strike). „Reservemunition“ gibt es beim Aufheben dazu (-1: wie im Spiel üblich). „Zurück nach“ bringt es so viele Sekunden nach dem Aufheben zurück (0: zur nächsten Runde, wie im Spiel). Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
+      "help": "Eine Waffe oder ein Item, das am Boden liegt und wie eins der Map aufgehoben wird: jede Counter-Strike-Waffe, Granate, Rüstung oder der Schild (der Schild und die Waffen nach der M249 in der Liste brauchen die Spiel-DLL von Loner-Strike). „Reservemunition“ gibt es beim Aufheben dazu (-1: wie im Spiel üblich). „Zurück nach“ bringt es so viele Sekunden nach dem Aufheben zurück (0: zur nächsten Runde, wie im Spiel). Wo: „An Entity“ (seine Stelle, verschoben um „Lokaler Versatz“ entlang seiner eigenen Richtungen vorne, rechts und oben; sie schaut in dieselbe Richtung wie das Entity, wenn „Ausrichtung des Entitys übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation (Pitch, Yaw, Roll)“ legt die Ausrichtung direkt fest; „Geschwindigkeit“ setzt es in Bewegung (ein stillstehendes Ding fällt und rutscht dann); „Skalierung“ ändert die Größe von Models und Sprites. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
       "example": "Wenn eine Runde startet, läuft „Waffe auf Boden spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -17681,7 +17681,7 @@
         },
         "at_ent": {
           "label": "An Entity",
-          "help": "An Entity: eine Entity (ein Ding in der Map). Optional."
+          "help": "An Entity: ein Entity (ein Ding in der Map). Optional."
         },
         "pos": {
           "label": "An Position",
@@ -17722,7 +17722,7 @@
         },
         "out": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "spawned": {
           "label": "Gespawnt",
@@ -17791,7 +17791,7 @@
           "help": "Eine Zahl von 0 bis 600. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         },
         "copy_rot": {
-          "label": "Ausrichtung der Entity übernehmen",
+          "label": "Ausrichtung des Entitys übernehmen",
           "help": "An oder aus."
         },
         "scale": {
@@ -17825,7 +17825,7 @@
     },
     "spatial~players_in_radius": {
       "title": "Spieler im Radius",
-      "help": "Jeder Spieler innerhalb von „Radius“ um einen Punkt oder eine Entity, als Array (eine verbundene Entity zählt selbst nicht mit).",
+      "help": "Jeder Spieler innerhalb von „Radius“ um einen Punkt oder ein Entity, als Array (ein verbundenes Entity zählt selbst nicht mit).",
       "in": {
         "pos": {
           "label": "Um Punkt",
@@ -17833,7 +17833,7 @@
         },
         "to": {
           "label": "Um Entity",
-          "help": "Um Entity: eine Entity (ein Ding in der Map)."
+          "help": "Um Entity: ein Entity (ein Ding in der Map)."
         },
         "radius": {
           "label": "Radius",
@@ -17868,7 +17868,7 @@
     },
     "spatial~nearest_player": {
       "title": "Nächster Spieler",
-      "help": "Der Spieler, der einem Punkt oder einer Entity am nächsten ist (nicht die Entity selbst), innerhalb von „Max. Abstand“; niemand, wenn keiner.",
+      "help": "Der Spieler, der einem Punkt oder einem Entity am nächsten ist (nicht das Entity selbst), innerhalb von „Max. Abstand“; niemand, wenn keiner.",
       "example": "Wenn eine Runde startet, wird „Nächster Spieler“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "pos": {
@@ -17877,7 +17877,7 @@
         },
         "to": {
           "label": "Um Entity",
-          "help": "Um Entity: eine Entity (ein Ding in der Map)."
+          "help": "Um Entity: ein Entity (ein Ding in der Map)."
         }
       },
       "out": {
@@ -17921,7 +17921,7 @@
     },
     "spatial~entities_in_radius": {
       "title": "Entities im Radius",
-      "help": "Entities innerhalb von „Radius“ um einen Punkt oder eine Entity, einer Klasse oder alle, als Array (bis zur Limits-Einstellung des Modus, anfangs 64). Spieler sind nicht dabei (nimm „Spieler im Radius“).",
+      "help": "Entities innerhalb von „Radius“ um einen Punkt oder ein Entity, einer Klasse oder alle, als Array (bis zur Limits-Einstellung des Modus, anfangs 64). Spieler sind nicht dabei (nimm „Spieler im Radius“).",
       "in": {
         "pos": {
           "label": "Um Punkt",
@@ -17929,7 +17929,7 @@
         },
         "to": {
           "label": "Um Entity",
-          "help": "Um Entity: eine Entity (ein Ding in der Map)."
+          "help": "Um Entity: ein Entity (ein Ding in der Map)."
         },
         "radius": {
           "label": "Radius",
@@ -17954,9 +17954,9 @@
       }
     },
     "spatial~nearest_entity": {
-      "title": "Nächste Entity",
-      "help": "Die Entity einer Klasse, die einem Punkt oder einer Entity am nächsten ist, innerhalb von „Max. Abstand“; nichts, wenn keine. Spieler zählen nicht.",
-      "example": "Wenn eine Runde startet, wird „Nächste Entity“ gelesen und in die Server-Konsole geschrieben.",
+      "title": "Nächstes Entity",
+      "help": "Das Entity einer Klasse, das einem Punkt oder einem Entity am nächsten ist, innerhalb von „Max. Abstand“; nichts, wenn keines. Spieler zählen nicht.",
+      "example": "Wenn eine Runde startet, wird „Nächstes Entity“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "pos": {
           "label": "Um Punkt",
@@ -17964,13 +17964,13 @@
         },
         "to": {
           "label": "Um Entity",
-          "help": "Um Entity: eine Entity (ein Ding in der Map)."
+          "help": "Um Entity: ein Entity (ein Ding in der Map)."
         }
       },
       "out": {
         "out": {
           "label": "Entity",
-          "help": "Die Entity."
+          "help": "Das Entity."
         },
         "dist": {
           "label": "Entfernung",
@@ -17990,12 +17990,12 @@
     },
     "spatial~line_of_sight": {
       "title": "Sichtlinie",
-      "help": "Gibt es eine freie Linie zwischen A und B (jeweils eine Entity oder ein Punkt)? Verbundene Entities blockieren sie nicht (bei einem Spieler zählen die Augen). „Trefferposition“ ist, wo etwas im Weg war.",
+      "help": "Gibt es eine freie Linie zwischen A und B (jeweils ein Entity oder ein Punkt)? Verbundene Entities blockieren sie nicht (bei einem Spieler zählen die Augen). „Trefferposition“ ist, wo etwas im Weg war.",
       "example": "Wenn eine Runde startet, wird „Sichtlinie“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map)."
+          "help": "A: ein Entity (ein Ding in der Map)."
         },
         "a_pos": {
           "label": "Oder Punkt A",
@@ -18003,7 +18003,7 @@
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map)."
+          "help": "B: ein Entity (ein Ding in der Map)."
         },
         "b_pos": {
           "label": "Oder Punkt B",
@@ -18894,12 +18894,12 @@
     },
     "rel~to_local": {
       "title": "Zu lokalen Koordinaten",
-      "help": "Eine Weltposition aus Sicht eines Spielers oder einer Entity: X vorne, Y rechts, Z oben (nach ihrer Ausrichtung; bei einem Spieler der Yaw seiner Sicht).",
+      "help": "Eine Weltposition aus Sicht eines Spielers oder eines Entitys: X vorne, Y rechts, Z oben (nach ihrer Ausrichtung; bei einem Spieler der Yaw seiner Sicht).",
       "example": "Wenn eine Runde startet, wird „Zu lokalen Koordinaten“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "thing": {
           "label": "Spieler oder Entity",
-          "help": "Spieler oder Entity: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Spieler oder Entity: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "pos": {
           "label": "Weltposition",
@@ -18915,12 +18915,12 @@
     },
     "rel~to_world": {
       "title": "Zu Weltkoordinaten",
-      "help": "Ein Versatz von einem Spieler oder einer Entity aus (X vorne, Y rechts, Z oben, nach ihrer Ausrichtung) als Weltposition.",
+      "help": "Ein Versatz von einem Spieler oder einem Entity aus (X vorne, Y rechts, Z oben, nach seiner Ausrichtung) als Weltposition.",
       "example": "Wenn eine Runde startet, wird „Zu Weltkoordinaten“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "thing": {
           "label": "Spieler oder Entity",
-          "help": "Spieler oder Entity: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "Spieler oder Entity: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "off": {
           "label": "Lokaler Versatz",
@@ -18941,11 +18941,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "A: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "B: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -18970,11 +18970,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "A: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "B: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -18991,11 +18991,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "A: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "B: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19018,11 +19018,11 @@
       "in": {
         "a": {
           "label": "A",
-          "help": "A: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "A: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "b": {
           "label": "B",
-          "help": "B: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "help": "B: ein Entity (ein Ding in der Map). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19074,7 +19074,7 @@
     },
     "aim~point": {
       "title": "Zielpunkt",
-      "help": "Worauf ein Spieler zielt, bis „Max. Abstand“: wo die Linie von seinen Augen auftrifft, die getroffene Entity, die Normale der Fläche und ob überhaupt etwas getroffen wurde (der Spieler selbst wird ignoriert).",
+      "help": "Worauf ein Spieler zielt, bis „Max. Abstand“: wo die Linie von seinen Augen auftrifft, das getroffene Entity, die Normale der Fläche und ob überhaupt etwas getroffen wurde (der Spieler selbst wird ignoriert).",
       "example": "Wenn ein Spieler spawnt, wird „Zielpunkt“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "player": {
@@ -19088,8 +19088,8 @@
           "help": "Trefferposition: eine Position oder Richtung (X, Y, Z)."
         },
         "ent": {
-          "label": "Getroffene Entity",
-          "help": "Getroffene Entity: eine Entity (ein Ding in der Map)."
+          "label": "Getroffenes Entity",
+          "help": "Getroffenes Entity: ein Entity (ein Ding in der Map)."
         },
         "normal": {
           "label": "Treffer-Normale",
@@ -19494,7 +19494,7 @@
     },
     "cast~npc": {
       "title": "Als NPC",
-      "help": "Casting: Ist diese Entity ein NPC (ls_npc, gm_components)? „Erfolg“ mit ihr als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
+      "help": "Casting: Ist dieses Entity ein NPC (ls_npc, gm_components)? „Erfolg“ mit ihm als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
       "example": "Wenn eine Runde startet, läuft „Als NPC“.",
       "in": {
         "exec": {
@@ -19502,7 +19502,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19516,13 +19516,13 @@
         },
         "out": {
           "label": "NPC",
-          "help": "NPC: eine NPC-Entity (ein NPC-Handle)."
+          "help": "NPC: ein NPC-Entity (ein NPC-Handle)."
         }
       }
     },
     "cast~projectile": {
       "title": "Als Projektil",
-      "help": "Casting: Ist diese Entity ein Projektil (von „Projektil spawnen“)? „Erfolg“ mit ihr als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
+      "help": "Casting: Ist dieses Entity ein Projektil (von „Projektil spawnen“)? „Erfolg“ mit ihm als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
       "example": "Wenn eine Runde startet, läuft „Als Projektil“.",
       "in": {
         "exec": {
@@ -19530,7 +19530,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19550,7 +19550,7 @@
     },
     "cast~volume": {
       "title": "Als Trigger-Volume",
-      "help": "Casting: Ist diese Entity ein Trigger-Volume (von „Trigger-Volume spawnen“)? „Erfolg“ mit ihr als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
+      "help": "Casting: Ist dieses Entity ein Trigger-Volume (von „Trigger-Volume spawnen“)? „Erfolg“ mit ihm als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
       "example": "Wenn eine Runde startet, läuft „Als Trigger-Volume“.",
       "in": {
         "exec": {
@@ -19558,7 +19558,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19578,7 +19578,7 @@
     },
     "cast~objmarker": {
       "title": "Als Zielmarker",
-      "help": "Casting: Ist diese Entity ein Zielmarker? „Erfolg“ mit ihr als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
+      "help": "Casting: Ist dieses Entity ein Zielmarker? „Erfolg“ mit ihm als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
       "example": "Wenn eine Runde startet, läuft „Als Zielmarker“.",
       "in": {
         "exec": {
@@ -19586,7 +19586,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19606,7 +19606,7 @@
     },
     "cast~component": {
       "title": "Als Komponente",
-      "help": "Casting: Ist diese Entity eine Komponente von gm_components (egal welche Art)? „Erfolg“ mit ihr als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
+      "help": "Casting: Ist dieses Entity eine Komponente von gm_components (egal welche Art)? „Erfolg“ mit ihm als diese Art, sonst „Fehlgeschlagen“. Die Ein-Klick-Lösung, wenn eine Entity-Verbindung in einen Pin dieser Art geht.",
       "example": "Wenn eine Runde startet, läuft „Als Komponente“.",
       "in": {
         "exec": {
@@ -19614,7 +19614,7 @@
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19634,14 +19634,14 @@
     },
     "ent~set_transform": {
       "title": "Entity-Transform setzen",
-      "help": "Setzt eine Entity dorthin, wo ein Transform es sagt: seine Position, Rotation, Skalierung (Props und Sprites; Spieler lassen sich nicht skalieren) und Geschwindigkeit.",
+      "help": "Setzt ein Entity dorthin, wo ein Transform es sagt: seine Position, Rotation, Skalierung (Props und Sprites; Spieler lassen sich nicht skalieren) und Geschwindigkeit.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
         },
         "in": {
           "label": "Entity",
-          "help": "Die Entity. Braucht eine Verbindung."
+          "help": "Das Entity. Braucht eine Verbindung."
         },
         "transform": {
           "label": "Transform",
