@@ -16,33 +16,23 @@ import type { ToolProps } from "../registry";
 import { deleteDemo, demoDetail, demoToReplay, listDemos, playDemo, renameDemo, revealDemo, type Demo } from "./demosApi";
 import "./demos.css";
 import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { agoText, fullDateTime } from "../common/when";
 const tx = (k: string, v?: Vars) => tr(k, v, "demos");
 
 const key = (d: Demo) => `${d.at}/${d.name}`;
 const stem = (n: string) => n.replace(/\.dem$/i, "");
-const FOLDER = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "Finder" : "the folder";
+const FOLDER = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "Finder" : tx("theFolder");
 
 function length(s?: number) {
   if (!s || !Number.isFinite(s) || s <= 0) return "";
   const m = Math.floor(s / 60);
   const sec = Math.round(s % 60);
-  return m >= 60 ? tx("hMin", { floor: Math.floor(m / 60), min: m % 60 }) : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : `${sec} s`;
+  return m >= 60 ? tx("hMin", { floor: Math.floor(m / 60), min: m % 60 }) : m > 0 ? `${m}:${String(sec).padStart(2, "0")}` : tx("seconds", { n: sec });
 }
 
-const full = (t: number) => (t ? new Date(t * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "");
-
-/** "3 hours ago", "yesterday", "12 Mar" (the full date and time in its tooltip) */
-function ago(t: number) {
-  if (!t) return "";
-  const s = Date.now() / 1000 - t;
-  const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
-  if (s < 60) return "just now";
-  if (s < 3600) return rtf.format(-Math.round(s / 60), "minute");
-  if (s < 86400) return rtf.format(-Math.round(s / 3600), "hour");
-  if (s < 7 * 86400) return rtf.format(-Math.round(s / 86400), "day");
-  const d = new Date(t * 1000);
-  return d.toLocaleDateString(undefined, d.getFullYear() === new Date().getFullYear() ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" });
-}
+const full = fullDateTime;
+/** "3 hours ago", "yesterday", "12 Mar" in the app's language (the full date and time in its tooltip) */
+const ago = agoText;
 
 const mb = (n: number) => (n <= 0 ? tx("empty") : n >= 1 << 20 ? tx("mb", { n: fmtNumber(n / (1 << 20), { minimumFractionDigits: n >= 100 << 20 ? 0 : 1, maximumFractionDigits: n >= 100 << 20 ? 0 : 1 }) }) : tx("kb", { n: Math.max(1, Math.round(n / 1024)) }));
 /** Why a new name can't be used, before asking the server (it checks again). */
@@ -256,9 +246,9 @@ export default function Demos({ maps }: ToolProps) {
               <thead>
                 <tr>
                   {head("name", tx("demoMap"), "dm-c-name")}
-                  {head("seconds", "Length", "dm-c-len")}
-                  {head("modified", "Recorded", "dm-c-when")}
-                  {head("size", "Size", "dm-c-size")}
+                  {head("seconds", tx("length"), "dm-c-len")}
+                  {head("modified", tx("recorded"), "dm-c-when")}
+                  {head("size", tx("size"), "dm-c-size")}
                   <th className="dm-c-act">
                     <span className="sr-only">{tx("actions")}</span>
                   </th>

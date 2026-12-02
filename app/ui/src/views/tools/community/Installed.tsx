@@ -22,7 +22,7 @@ function where(it: Installed): string {
     case "mode":
       return it.mode ? tx("modesLabel", { mode: it.mode }) : tx("modesNote");
     case "prefab":
-      return `In the map editor's prefab library${it.prefabs.length > 1 ? ` (${it.prefabs.length} prefabs)` : ""}`;
+      return it.prefabs.length > 1 ? tx("inPrefabLibraryN", { count: it.prefabs.length }) : tx("inPrefabLibrary");
     case "spray":
       return tx("sprayGame");
     case "texture":
@@ -46,7 +46,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
     onChanged?.();
   };
   const remove = () =>
-    run("Removing…", async () => {
+    run(tx("removing"), async () => {
       const r = await uninstall(it.key);
       setSure(false);
       if (r.error) return toast(r.error, true);
@@ -56,7 +56,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
     });
   const [notes, setNotes] = useState(false);
   const upd = () =>
-    run("Updating…", async () => {
+    run(tx("updating"), async () => {
       const r = await update(it.key);
       setNotes(false);
       if (r.error) return toast(r.error, true);
@@ -64,14 +64,14 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const back = () =>
-    run("Going back…", async () => {
+    run(tx("goingBack"), async () => {
       const r = await goBack(it.key);
       if (r.error) return toast(r.error, true);
       toast(tx("earlierVersionBack", { name: it.name }));
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const rmx = () =>
-    run("Making your copy…", async () => {
+    run(tx("makingCopy"), async () => {
       const r = await remix(it.key);
       if (r.error) return toast(r.error, true);
       toast(tx("gameModeStudioModes", { name: r.name, author: it.author || tx("maker") }));
@@ -83,17 +83,17 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
         {it.update && !notes && <button className="btn primary" disabled={working !== null} onClick={() => setNotes(true)}>{tx("update")}</button>}
         {it.pending > 0 && <span className="small-note cm-warn">{tx("newVersionWaitingGoes")}</span>}
         {it.canGoBack && (
-          <BusyButton className="btn" busy={working === "Going back…"} busyLabel={tx("goingBack")} label={tx("goBackPreviousVersion")} disabled={working !== null} onClick={back} />
+          <BusyButton className="btn" busy={working === tx("goingBack")} busyLabel={tx("goingBack")} label={tx("goBackPreviousVersion")} disabled={working !== null} onClick={back} />
         )}
         {it.kind === "mode" && (
-          <BusyButton className="btn" busy={working === "Making your copy…"} busyLabel={tx("makingCopy")} label={tx("remixGameModeStudio")} disabled={working !== null} onClick={rmx} />
+          <BusyButton className="btn" busy={working === tx("makingCopy")} busyLabel={tx("makingCopy")} label={tx("remixGameModeStudio")} disabled={working !== null} onClick={rmx} />
         )}
         {!sure ? (
           <button className="btn" disabled={working !== null} onClick={() => setSure(true)}>{tx("remove")}</button>
         ) : (
           <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("removeNote")}>
             <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, files: it.kind === "map" ? tx("filesAlt") : "" }} /></>}</span>
-            <BusyButton className="btn danger" busy={working === "Removing…"} busyLabel={tx("removing")} label={tx("remove")} onClick={remove} />
+            <BusyButton className="btn danger" busy={working === tx("removing")} busyLabel={tx("removing")} label={tx("remove")} onClick={remove} />
             <button className="btn" onClick={() => setSure(false)}>{tx("keep")}</button>
           </span>
         )}
@@ -103,7 +103,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
           <UpdateNotes model={it.model} id={it.gb} />
           <p className="muted small-note">{tx("versionKeptUntilNew")}</p>
           <div className="row">
-            <BusyButton className="btn primary" busy={working === "Updating…"} busyLabel={tx("updating")} label={tx("updateNote")} onClick={upd} />
+            <BusyButton className="btn primary" busy={working === tx("updating")} busyLabel={tx("updating")} label={tx("updateNote")} onClick={upd} />
             <button className="btn" onClick={() => setNotes(false)}>{tx("notNow")}</button>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
   const qc = useQueryClient();
   const { working, run } = useBusy();
   const all = () =>
-    run("Updating everything…", async () => {
+    run(tx("busy.updatingEverything"), async () => {
       const r = await updateAll();
       if (r.error) return toast(r.error, true);
       const bad = r.updates.filter((u) => u.error);

@@ -617,5 +617,14 @@
       "list": "sonidos",
       "none": "Ningún sonido coincide."
     }
+  },
+  "history": "Historial",
+  "justNow": "hace un momento",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Abrir",
+  "busy": {
+    "restoring": "Restaurando…",
+    "restoringDefaults": "Restaurando predeterminados…",
+    "checking": "Revisando…"
   }
 }

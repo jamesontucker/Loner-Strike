@@ -137,7 +137,7 @@ export async function pasteTransform(row?: XfRow) {
 
 export function copyValue(key: string, value: string) {
   put({ kind: "value", key, value }, value);
-  S().notify(`Copied ${key}.`);
+  S().notify(tr("editor:inspectClip.copiedKey", { key }));
 }
 
 /** The copied value into `key` of every picked entity (one undo step). */
@@ -146,7 +146,7 @@ export async function pasteValue(key: string) {
   if (c?.kind !== "value") return;
   const ents = picked();
   if (!ents.length) return;
-  const r = await S().cmd({ op: "set_keys", sets: ents.map((e) => [e.id, key, c.value]), label: `Paste ${key}` });
+  const r = await S().cmd({ op: "set_keys", sets: ents.map((e) => [e.id, key, c.value]), label: tr("editor:inspectClip.pasteKey", { key }) });
   if (!r.error) S().notify(ents.length > 1 ? tr("editor:inspectClip.pastedIntoOnEntities", { key, count: ents.length }) : tr("editor:inspectClip.intoKey", { key }));
 }
 

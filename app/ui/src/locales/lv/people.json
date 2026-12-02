@@ -195,5 +195,8 @@
   "hobbyInfo": "Kaut kas, ko viņi ik pa laikam piemin. Katram ir divi; šis fiksē vienu no tiem.",
   "traitsLine": " · {{skill}}, {{style}}, {{talk}} · {{region}}",
   "fileFor": "people.ini spēlei {{game}}",
-  "savedInfo": "Saglabāts spēles people.ini, pirms tam saglabājot veco kopiju. Palaista spēle to uzreiz pielieto; vārdu izmaiņas redzamas no nākamās kartes. Loner-Strike atjauninājumi patur tavas izmaiņas un savu versiju ieliek blakus tavējai."
+  "savedInfo": "Saglabāts spēles people.ini, pirms tam saglabājot veco kopiju. Palaista spēle to uzreiz pielieto; vārdu izmaiņas redzamas no nākamās kartes. Loner-Strike atjauninājumi patur tavas izmaiņas un savu versiju ieliek blakus tavējai.",
+  "busy": {
+    "saving": "Saglabā…"
+  }
 }

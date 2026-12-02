@@ -25,7 +25,7 @@ import {
   modeReadiness, publish, publishMode, readiness, register, reveal, sizeText, studioGraphs,
   type AssetCredit, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
 } from "./communityApi";
-import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const MAX_SHOTS = 6;
@@ -302,7 +302,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
       ? { state: "tip", title: tx("botSimulation"), why: tx("runOneGoodResult"), fix: { label: tx("openMapSimulator"), to: `health:${map}` } }
       : r.health.verdict === "bad"
         ? { state: "warn", title: tx("botSimulation"), why: tx("lastRunFoundReal"), fix: { label: tx("seeReport"), to: `health:${map}` } }
-        : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { date: new Date(r.health.when * 1000).toLocaleDateString(), verdict: r.health.verdict }) },
+        : { state: "ok", title: tx("botSimulation"), why: tx("lastRun", { date: fmtDate(r.health.when * 1000), verdict: r.health.verdict }) },
     maker !== null
       ? { state: "warn", title: tx("creditsPermissions"), why: maker ? tx("mapSharePermissionCreditBy", { maker }) : tx("mapSharePermissionCredit"), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
       : credit.length
@@ -424,7 +424,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
     setShots((s) => [...s, ...read]);
   };
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await publish(map, { title, summary, author, modes: picked, screenshots: shots, project: project ?? "", source: withSource && !!project, member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -516,7 +516,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const [picked, setPicked] = useState<Shot[]>([]);
   const play = useQuery({ queryKey: ["tools", "community", "playtest-shots"], queryFn: () => getJson<{ shots?: (Shot & { map: string; at: number })[]; hint?: string; error?: string }>("/api/tools/community/playtest-shots"), staleTime: 10_000 });
   const tags = [
-    ...(q.data?.requirements?.known?.creatures?.length ? ["Creatures"] : []),
+    ...(q.data?.requirements?.known?.creatures?.length ? [tx("kindCreatures")] : []),
     ...(bots && bots !== "none" ? [tx("botsAlt")] : []),
     ...(q.data?.requirements?.maps?.length ? [tx("mapCount", { count: q.data.requirements.maps.length })] : []),
   ];
@@ -579,7 +579,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   if (cr) checks.push(cr);
   if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) });
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await publishMode(id, { title, summary, author, maps: maps.split(/[\s,]+/).filter(Boolean), screenshots: shotsToSend(), bots, member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -681,7 +681,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
   if (done) return <div className="cm-pub">{head}<Upload pkg={done.pkg} form={done.form} onDone={onDone} /></div>;
   const r = q.data;
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-prefab/${encodeURIComponent(id)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText) });
       if (res.error) return toast(res.error, true);
@@ -763,7 +763,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
     }
   };
   const build = () =>
-    run("Packing…", async () => {
+    run(tx("packing"), async () => {
       remember();
       const res = await post<{ package: Package; form: Form }>(`/api/tools/community/publish-creature/${encodeURIComponent(name)}`, { title, summary, author, modes: [], screenshots: [], member: r.member || memberFrom(memberText), preview: { name: "preview.png", data: picture ?? "" } });
       if (res.error) return toast(res.error, true);
@@ -904,7 +904,7 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
   const [checkErr, setCheckErr] = useState<string | null>(null);
 
   const send = () =>
-    run("Checking the page…", async () => {
+    run(tx("busy.checkingThePage"), async () => {
       const r = await register(url.trim(), file);
       setStudio(!!r.studio);
       setCheckErr(null);

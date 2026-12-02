@@ -100,7 +100,10 @@
     "startsWithAnEvent": "«{{name}}» начинается с события, поэтому оно попало в Event Graph.",
     "aNewVariableRead": "Новая переменная, читается в этот пин",
     "aNewVariableSet": "Новая переменная, задаётся из этого пина",
-    "flowPinsAndPins": "Пины потока и пины любого типа не могут быть переменными"
+    "flowPinsAndPins": "Пины потока и пины любого типа не могут быть переменными",
+    "menuPin": "Пин",
+    "menuWire": "Провод",
+    "menuNode": "Нода"
   },
   "colorField": {
     "alpha": "Альфа",
@@ -413,7 +416,8 @@
       "function": "Создать новую и использовать здесь (также: + рядом с «Функции» на панели «Мой режим» слева)"
     },
     "on": "Вкл.",
-    "playersTo": "до"
+    "playersTo": "до",
+    "detailsKind": "Детали · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Кость",
@@ -424,7 +428,11 @@
     "pickABone": "Выбери кость…",
     "thisModelHasNoBones": "У этой модели нет костей",
     "thisModelHasNoAttachments": "У этой модели нет точек крепления",
-    "theStandardPlayerSkeleton": "Стандартный скелет игрока (игра здесь не установлена)."
+    "theStandardPlayerSkeleton": "Стандартный скелет игрока (игра здесь не установлена).",
+    "attachmentN": "Точка крепления {{n}}",
+    "attachmentNamed": "Точка крепления {{n}}: {{name}}",
+    "attachmentOn": "Точка крепления {{n}} (на {{bone}})",
+    "attachmentNamedOn": "Точка крепления {{n}}: {{name}} (на {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Сохранить в мою библиотеку",
@@ -599,7 +607,10 @@
     "matchesItsSetting": "Совпадает по настройке",
     "quickAddHoldAKey": "Быстрое добавление: зажми клавишу и кликни по пустому месту:",
     "fromMyMode": "Из «Мой режим»: {{hint}}.",
-    "noNodeMatches": "Нет подходящих нод."
+    "noNodeMatches": "Нет подходящих нод.",
+    "pinRun": "Запуск",
+    "pinThen": "Затем",
+    "addedName": "Добавлено: {{name}}."
   },
   "nodes": {
     "aWholeNumber": "Целое число",
@@ -616,7 +627,9 @@
     "breakpointTheWorldPausesHere": "Точка останова: здесь мир встаёт на паузу (кликни, чтобы убрать)",
     "addABreakpointF9": "Добавить точку останова (F9)",
     "addAPinUp": "Добавить пин (до {{max}})",
-    "thisPinWasRemoved": "Этот пин убрали в обновлении. Подключи заново или удали его."
+    "thisPinWasRemoved": "Этот пин убрали в обновлении. Подключи заново или удали его.",
+    "lastResult": "Последнее: {{result}}",
+    "ran": "Выполнено"
   },
   "palette": {
     "addANode": "Добавить ноду",
@@ -708,7 +721,8 @@
       "values": "Значения",
       "actions": "Действия"
     },
-    "itsFields": "Поля {{name}}."
+    "itsFields": "Поля {{name}}.",
+    "favorites": "Избранное"
   },
   "requirements": {
     "recommendedMaps": "Рекомендуемые карты",
@@ -809,7 +823,9 @@
     "nothingCompiledYet": "В этой сессии ещё ничего не компилировалось.",
     "them": "Показать их",
     "stepsSummary": "Шаги ({{count}}, около {{secs}} с)",
-    "secs": "{{secs}} с"
+    "secs": "{{secs}} с",
+    "letBotsUseIt": "Разрешить ботам использовать",
+    "offerItToBots": "Предложить ботам"
   },
   "studioPage": {
     "find": "Найти…",
@@ -942,7 +958,8 @@
     "removeTheMode": "Удалить режим «{{name}}» из игры? Граф сохранится.",
     "runTheRealCompiler": "Запустить настоящий компилятор на этом режиме, не устанавливая его и не запуская игру ({{mod}}B или F7)",
     "graphHasChanges": "В этом графе есть несохранённые изменения. Всё равно начать новый?",
-    "thisGraphHasChangesThatArent": "В этом графе есть несохранённые изменения. Всё равно открыть пример?"
+    "thisGraphHasChangesThatArent": "В этом графе есть несохранённые изменения. Всё равно открыть пример?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Графы",
@@ -1003,7 +1020,18 @@
     "andMore_one": "и ещё {{count}}",
     "andMore_few": "и ещё {{count}}",
     "andMore_many": "и ещё {{count}}",
-    "andMore_other": "и ещё {{count}}"
+    "andMore_other": "и ещё {{count}}",
+    "rowCell": "Строка {{row}}, {{name}}",
+    "colType": {
+      "number": "Число",
+      "text": "Текст",
+      "bool": "Да/Нет",
+      "weapon": "Оружие",
+      "entname": "Имя энтити",
+      "model": "Модель",
+      "sprite": "Спрайт",
+      "sound": "Звук"
+    }
   },
   "timelineEditor": {
     "timelineName": "Имя Timeline",
@@ -1053,7 +1081,8 @@
     },
     "addTrack": "+ Трек: {{kind}}",
     "itsTangentsGoBack": "Его касательные снова следуют за соседями",
-    "keyAtS": "{{name}}: ключ на {{time}} с"
+    "keyAtS": "{{name}}: ключ на {{time}} с",
+    "keyAxis": "Ключ {{axis}}"
   },
   "tour": {
     "studioTour": "Тур по Студии",
@@ -1086,7 +1115,11 @@
     "theQuickCheckRuns": "Быстрая проверка работает, пока ты редактируешь, и показывает всё, что не заработает, например ноду, которую ничто не запускает, или недостающий провод. Кликни по проблеме, чтобы перейти к её ноде.",
     "runsTheRealCompiler": "Запускает настоящий компилятор на режиме, не устанавливая его и не запуская игру. Значок рядом становится зелёным, когда всё хорошо.",
     "playsTheMode": "Прогоняет режим на скрытом сервере с ботами около двух минут и рассказывает, что произошло: ошибки, привязанные к нодам, насколько он тяжёлый и какие ноды ни разу не выполнились. Твою игру это не трогает.",
-    "startsTheGame": "Запускает игру в этом режиме с ботами и включённым отладчиком: ноды подсвечиваются, когда выполняются, и можно ставить точки останова. Карту и число ботов выбери рядом."
+    "startsTheGame": "Запускает игру в этом режиме с ботами и включённым отладчиком: ноды подсвечиваются, когда выполняются, и можно ставить точки останова. Карту и число ботов выбери рядом.",
+    "stepOf": "{{step}} из {{total}}",
+    "close": "Закрыть",
+    "done": "Готово",
+    "next": "Далее"
   },
   "typePicker": {
     "flow": "Поток",
@@ -1188,7 +1221,11 @@
     "editedDaysAgo_many": "Изменён {{count}} дней назад",
     "editedDaysAgo_other": "Изменён {{count}} дня назад",
     "edited": "Изменён {{date}}",
-    "moreForName": "Ещё для {{name}}"
+    "moreForName": "Ещё для {{name}}",
+    "nodes_one": "{{count}} нода",
+    "nodes_few": "{{count}} ноды",
+    "nodes_many": "{{count}} нод",
+    "nodes_other": "{{count}} ноды"
   },
   "count": {
     "warnings_one": "{{count}} предупреждение",
@@ -1311,5 +1348,123 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, мёртв)"
+  },
+  "a11y": {
+    "openName": "Открыть {{name}}",
+    "removeName": "Удалить {{name}}",
+    "deleteName": "Удалить {{name}}",
+    "exportName": "Экспортировать {{name}}",
+    "closeName": "Закрыть {{name}}",
+    "colorName": "Цвет {{name}}",
+    "settingName": "Параметр {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Один зомби; кого он убьёт, тот обращается. Команды, часы раунда и функция."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Каждый фраг даёт следующее оружие; фраг с ножа — победа. Переменные для каждого игрока и таблица данных."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Удерживай холм, чтобы набирать очки. Точка захвата, маркер карты, таймер и счёт команд."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "Один патрон, фраг даёт ещё один, три жизни. Патроны, урон и жизни."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Убей громилу, чтобы стать им. Внешний вид игрока, бонус и боты с приказом охотиться."
+    },
+    "quest": {
+      "name": "The Quest Giver",
+      "blurb": "NPC просит найти его записку; принеси её, и он заплатит. Флаги для каждого игрока, диалог и интерактивный объект."
+    },
+    "exampleName": "{{name}} (пример)",
+    "tourName": "{{name}} (тур)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Здесь что-то пошло не так.",
+    "session": "Карта {{map}} загружена: отладчик подключён.",
+    "ran": "Выполнено: {{node}}",
+    "pausedAt": "Пауза на {{node}}",
+    "worldPaused": "Мир на паузе",
+    "resumed": "Продолжено (пауза длилась {{seconds}} с)",
+    "round": "Раунд {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Провода идут от выхода (справа) ко входу (слева).",
+    "wireType": "Провод типа «{{from}}» нельзя подключить к пину типа «{{to}}».",
+    "alreadyWired": "Они уже соединены.",
+    "flowLoop": "Тогда поток пойдёт по кругу. Используй «Цикл For», «Цикл While» или «Повтор».",
+    "collapseSelect": "Сначала выдели ноды, которые нужно свернуть (не события и не входные ноды).",
+    "collapseFlow": "У функции один входящий поток и не больше одного исходящего: выдели цепочку нод в одном потоке (или сверни в макрос).",
+    "collapseWait": "Функция выполняется за один проход: «Задержка», «Повтор», «Отсчёт» и «Меню» в неё не годятся (сверни в макрос).",
+    "pinsFixed": "Пины этой ноды фиксированы.",
+    "thisNode": "Эта нода",
+    "pinsAtMost": "{{node}}: максимум пинов — {{max}}.",
+    "pinsAtLeast": "{{node}}: минимум пинов — {{min}}.",
+    "lastPinWired": "К последнему пину подключён провод: сначала отключи его.",
+    "refreshNone": "Все ноды актуальны: обновление ничего не удалило.",
+    "orphanedWires_one": "{{count}} осиротевший провод",
+    "orphanedWires_few": "{{count}} осиротевших провода",
+    "orphanedWires_many": "{{count}} осиротевших проводов",
+    "orphanedWires_other": "{{count}} осиротевшего провода",
+    "orphanedSettings_one": "{{count}} осиротевшая настройка",
+    "orphanedSettings_few": "{{count}} осиротевшие настройки",
+    "orphanedSettings_many": "{{count}} осиротевших настроек",
+    "orphanedSettings_other": "{{count}} осиротевшей настройки",
+    "olderNodes_one": "{{count}} устаревшая нода",
+    "olderNodes_few": "{{count}} устаревшие ноды",
+    "olderNodes_many": "{{count}} устаревших нод",
+    "olderNodes_other": "{{count}} устаревшей ноды",
+    "refreshed": "Ноды обновлены: {{parts}}. Они отмечены красным на холсте и перечислены в «Проблемах»: {{list}}",
+    "tooBigToSave": "Этот граф слишком большой для сохранения: нод — {{nodes}}, проводов — {{wires}}, а в графе может быть не больше {{maxNodes}} нод и {{maxWires}} проводов. Перенеси часть в функцию или макрос либо удали лишнее.",
+    "notAGraph": "Это не граф Game Mode Studio.",
+    "newerGraph": "Этот граф создан в более новой версии Loner-Strike (версия графа {{version}}). Обнови приложение, чтобы открыть его.",
+    "tooBigToOpen": "Этот граф слишком большой, чтобы его открыть: нод — {{nodes}}, проводов — {{wires}} (максимум — {{maxNodes}} и {{maxWires}}).",
+    "damagedFile": "Файл графа повреждён ({{where}}: {{why}}).",
+    "cantPromote": "Этот пин нельзя преобразовать в переменную (пины потока и пины типа «Что угодно» нельзя).",
+    "localMade": "Локальная переменная «{{name}}» создана и подключена.",
+    "variableMade": "Переменная «{{name}}» создана и подключена."
+  },
+  "tables": {
+    "addedRows_one": "Добавлена {{count}} строка",
+    "addedRows_few": "Добавлено {{count}} строки",
+    "addedRows_many": "Добавлено {{count}} строк",
+    "addedRows_other": "Добавлено {{count}} строки",
+    "addedRowsHeader_one": "Добавлена {{count}} строка (первая строка была именами столбцов)",
+    "addedRowsHeader_few": "Добавлено {{count}} строки (первая строка была именами столбцов)",
+    "addedRowsHeader_many": "Добавлено {{count}} строк (первая строка была именами столбцов)",
+    "addedRowsHeader_other": "Добавлено {{count}} строки (первая строка была именами столбцов)",
+    "didntFit": "не поместилось: {{count}} (максимум строк — {{max}})",
+    "refused": "отклонено {{count}}: {{list}}",
+    "lineReason": "строка {{line}}, {{reason}}",
+    "andMore": "; и ещё {{count}}",
+    "pickKey": "Выбери ключевой столбец («Получить строку» ищет строки по нему).",
+    "sameKey": "У строки {{row}} такой же ключ, как у другой строки.",
+    "tooManyCells": "Ячеек во всех таблицах вместе: {{cells}}; максимум — {{max}}.",
+    "cell": {
+      "emptyNumber": "пусто (нужно число)",
+      "notNumber": "«{{text}}» — не число",
+      "outOfRange": "{{text}} вне диапазона (от -1 000 000 до 1 000 000)",
+      "notYesNo": "«{{text}}» — не yes и не no",
+      "notOneOf": "«{{text}}» нет среди {{values}}",
+      "notItsValue": "«{{text}}» нет среди его значений",
+      "notWeapon": "«{{text}}» — не название оружия (ak47, awp, knife...)",
+      "notSound": "«{{text}}» — не звук (.wav из папки sound/)",
+      "notSprite": "«{{text}}» — не спрайт (sprites/….spr)",
+      "notModel": "«{{text}}» — не модель (models/….mdl)",
+      "tooLong": "длиннее {{max}} символов",
+      "badChars": "содержит {{chars}}, а такие символы таблица хранить не может"
+    },
+    "valuesNeeded_one": "{{count}} значение, а нужно {{needed}} ({{columns}})",
+    "valuesNeeded_few": "{{count}} значения, а нужно {{needed}} ({{columns}})",
+    "valuesNeeded_many": "{{count}} значений, а нужно {{needed}} ({{columns}})",
+    "valuesNeeded_other": "{{count}} значения, а нужно {{needed}} ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

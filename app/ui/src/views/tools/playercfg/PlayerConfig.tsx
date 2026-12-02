@@ -212,14 +212,14 @@ export default function PlayerConfig() {
     toast(r.message || fallback);
     qc.invalidateQueries({ queryKey: ["tools", "playercfg"] });
   };
-  const save = () => run("Saving…", async () => after(await saveCfg(game.game, choice), "Saved."));
+  const save = () => run(tx("busy.saving"), async () => after(await saveCfg(game.game, choice), tx("saved")));
   const takeOut = async () => {
     if (!(await ask(tx("takeBuildersSettingsOwn", { label: game.label }), { ok: tx("take") }))) return;
-    await run("Taking out…", async () => after(await removeCfg(game.game), tx("taken")));
+    await run(tx("taking"), async () => after(await removeCfg(game.game), tx("taken")));
   };
   const putBack = async () => {
     if (!(await ask(tx("putBackUserconfigCfg", { label: game.label }), { ok: tx("putBack") }))) return;
-    await run("Putting back…", async () => after(await restoreCfg(game.game), tx("putBackAlt")));
+    await run(tx("puttingBack"), async () => after(await restoreCfg(game.game), tx("putBackAlt")));
   };
 
   const keyRow = (a: (ReturnType<typeof ALL_ACTIONS>)[number]) => {
@@ -243,7 +243,7 @@ export default function PlayerConfig() {
         <Row name={tx("color")}>
           <span className="pc-swatches">
             {COLOURS.map(([name, c]) => (
-              <button key={c} type="button" className="pc-swatch" style={{ background: toHex(c) }} aria-pressed={s.cl_crosshair_color === c} aria-label={name} title={name} onClick={() => set("cl_crosshair_color", c)} />
+              <button key={c} type="button" className="pc-swatch" style={{ background: toHex(c) }} aria-pressed={s.cl_crosshair_color === c} aria-label={tx(`swatch.${name}`)} title={tx(`swatch.${name}`)} onClick={() => set("cl_crosshair_color", c)} />
             ))}
             {/* any other color: a "+" box (the picked color shows in it), not another swatch */}
             <label className="pc-custom" title={tx("custom")} data-on={!COLOURS.some(([, c]) => c === s.cl_crosshair_color) || undefined} style={COLOURS.some(([, c]) => c === s.cl_crosshair_color) ? undefined : { background: toHex(s.cl_crosshair_color) }}>

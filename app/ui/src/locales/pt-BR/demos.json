@@ -78,5 +78,7 @@
   "kindHltv": "HLTV",
   "demoCount_one": "{{count}} demo",
   "demoCount_many": "{{count}} demos",
-  "demoCount_other": "{{count}} demos"
+  "demoCount_other": "{{count}} demos",
+  "theFolder": "explorador de arquivos",
+  "seconds": "{{n}} s"
 }

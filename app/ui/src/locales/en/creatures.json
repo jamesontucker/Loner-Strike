@@ -482,5 +482,10 @@
     "misses": "Add a misses sound",
     "hurt": "Add a hurt sound",
     "dies": "Add a dies sound"
+  },
+  "userMap": "Map",
+  "busy": {
+    "remixing": "Remixing…",
+    "saving": "Saving…"
   }
 }

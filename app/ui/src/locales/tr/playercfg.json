@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} Game Mode Menu'yü açar: başka bir tuş seç.",
     "f4": "{{keyLabel}} hızlı menüyü açar: başka bir tuş seç."
-  }
+  },
+  "swatch": {
+    "green": "Yeşil",
+    "red": "Kırmızı",
+    "blue": "Mavi",
+    "yellow": "Sarı",
+    "cyan": "Camgöbeği"
+  },
+  "busy": {
+    "saving": "Kaydediliyor…"
+  },
+  "saved": "Kaydedildi."
 }

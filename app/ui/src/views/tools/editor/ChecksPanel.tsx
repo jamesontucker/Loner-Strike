@@ -146,10 +146,10 @@ export function ChecksPanel() {
         <div className="seg" role="group" aria-label={tr("editor:checksPanel.show")}>
           {(
             [
-              ["all", `All ${checks.issues.length}`],
-              ["error", `Problems ${counts.error}`],
-              ["warning", `Warnings ${counts.warning}`],
-              ["info", `Notes ${counts.info}`],
+              ["all", tr("editor:checksPanel.filter.all", { n: checks.issues.length })],
+              ["error", tr("editor:checksPanel.filter.problems", { n: counts.error })],
+              ["warning", tr("editor:checksPanel.filter.warnings", { n: counts.warning })],
+              ["info", tr("editor:checksPanel.filter.notes", { n: counts.info })],
             ] as const
           ).map(([k, label]) => (
             <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>

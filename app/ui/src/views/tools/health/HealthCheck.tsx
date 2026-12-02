@@ -29,7 +29,7 @@ import {
 } from "./healthApi";
 import { SimMap } from "./SimMap";
 import "./health.css";
-import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const MINUTES = ["2", "5", "10", "15"];
@@ -44,7 +44,7 @@ function duration(secs: number) {
   return s % 60 ? tx("minS", { floor: Math.floor(s / 60), sec: s % 60 }) : tx("min", { min: s / 60 });
 }
 
-const when = (unix: number) => new Date(unix * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+const when = (unix: number) => fmtDate(unix * 1000, { dateStyle: "medium", timeStyle: "short" });
 // a nav place name (map data, not translated) starts with a capital in a list
 const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const where = (s: { place?: string; at: number[] }) => (s.place ? capital(s.place) : tx("spotAt", { at: s.at.map((v) => Math.round(v)).join(" ") }));
@@ -113,7 +113,7 @@ export default function HealthCheck({ maps }: ToolProps) {
 }
 
 function Verdict({ v }: { v: Report["verdict"] }) {
-  const text = v === "good" ? tx("looksFine") : v === "warn" ? tx("worthLook") : "Problems";
+  const text = v === "good" ? tx("looksFine") : v === "warn" ? tx("worthLook") : tx("problems");
   return <span className={`health-verdict ${v}`}>{text}</span>;
 }
 

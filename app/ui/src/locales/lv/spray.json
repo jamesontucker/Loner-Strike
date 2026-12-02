@@ -290,5 +290,12 @@
   "opacityInfo": {
     "fullColor": "Pilnkrāsu sprejā katrs pikselis ir vai nu necaurspīdīgs, vai tukšs: spēlē tiem nav caurspīdīguma. Zem 100% slānis joprojām saplūst ar slāņiem zem tā, bet kur zem tā nekā nav, 50% vai vairāk kļūst necaurspīdīgs un zem 50% pazūd.",
     "mono": "Vienkrāsas spreji spēlē ir tiešām caurspīdīgi: siena spīd cauri tik daudz, cik ļauj. Mazāka necaurredzamība nozīmē bālāku krāsas kārtu."
+  },
+  "defaultLayer": {
+    "picture": "Attēls",
+    "layer": "Slānis"
+  },
+  "busy": {
+    "opening": "Atver…"
   }
 }

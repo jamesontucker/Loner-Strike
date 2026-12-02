@@ -7,6 +7,7 @@ import { allVariables, pinsOf, typeOk } from "./pins";
 import { nodeDef } from "./registry";
 import { estimateSize } from "./layout";
 import type { GVariable, Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 // ---- Promote to Variable --------------------------------------------------------------------
 
@@ -23,7 +24,7 @@ export function promotable(g: Graph, ref: PinRef, dir: "in" | "out"): { type: st
 export function promoteToVariable(g: Graph, ref: PinRef, dir: "in" | "out"): { graph: Graph; id: string; message: string } | { error: string } {
   const n = g.nodes.find((x) => x.id === ref.node);
   const p = promotable(g, ref, dir);
-  if (!n || !p) return { error: "That pin can't be a variable (flow pins and pins of any type can't)." };
+  if (!n || !p) return { error: tr("studio:ops.cantPromote") };
   const pins = pinsOf(g, n);
   const pin = (dir === "in" ? pins.inputs : pins.outputs).find((x) => x.id === ref.pin);
   const fn = n.graph && (g.functions ?? []).some((f) => f.id === n.graph) ? n.graph : undefined;
@@ -56,7 +57,7 @@ export function promoteToVariable(g: Graph, ref: PinRef, dir: "in" | "out"): { g
     }
     g2 = c.graph;
   }
-  return { graph: g2, id: made.id, message: `${fn ? "Local variable" : "Variable"} “${name}” made and wired in.` };
+  return { graph: g2, id: made.id, message: tr(fn ? "studio:ops.localMade" : "studio:ops.variableMade", { name }) };
 }
 
 /** The nearest spot to `want` (looking down, then up) where a new node doesn't sit on another

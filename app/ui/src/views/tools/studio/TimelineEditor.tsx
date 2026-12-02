@@ -387,7 +387,7 @@ export function TimelineEditor({ id }: { id: string }) {
                   step={1}
                   value={num(selKey.v, c)}
                   onChange={(e) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, v: [0, 1, 2].map((q) => (q === c ? Number(e.target.value) || 0 : num(k.v, q))) } : k)) }))}
-                  aria-label={`Key ${axis}`}
+                  aria-label={tx("studio:timelineEditor.keyAxis", { axis })}
                 />
               </label>
             ))}

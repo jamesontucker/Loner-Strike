@@ -76,5 +76,7 @@
   "kindAll": "Tümü",
   "kindMine": "Oyunda kaydedilen",
   "kindHltv": "HLTV",
-  "demoCount_other": "{{count}} demo"
+  "demoCount_other": "{{count}} demo",
+  "theFolder": "klasör",
+  "seconds": "{{n}} sn"
 }

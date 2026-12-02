@@ -28,7 +28,7 @@ export function TypePicker({
   exec = false,
   containers = true,
   structs = true,
-  label = "Type",
+  label = tr("studio:inspector.type"),
 }: {
   graph: Graph;
   value: string;

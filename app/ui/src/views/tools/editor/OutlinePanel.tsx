@@ -342,8 +342,8 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     const on = isOn(r);
     const hid = hiddenOf(r);
     const lck = lockedOf(r);
-    const name = r.kind === "group" ? r.g.name : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : `Brush ${r.b.id}`;
-    const type = r.kind === "group" ? `Folder · ${r.count}` : r.kind === "entity" ? (r.e.brushes.length ? `${r.e.classname} · ${r.e.brushes.length}` : r.e.classname) : dims(r.b);
+    const name = r.kind === "group" ? r.g.name : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : tr("editor:outlinePanel.brushN", { id: r.b.id });
+    const type = r.kind === "group" ? tr("editor:outlinePanel.folderCount", { count: r.count }) : r.kind === "entity" ? (r.e.brushes.length ? `${r.e.classname} · ${r.e.brushes.length}` : r.e.classname) : dims(r.b);
     const tex = r.kind === "entity" ? entTex(r.e) : r.kind === "brush" ? texOf(r.b.id).slice(0, 2).join(", ") + (texOf(r.b.id).length > 2 ? "…" : "") : "";
     const icon = r.kind === "group" ? (open[r.key] ? "folderOpen" : "folder") : r.kind === "entity" ? iconOf(r.e) : "brush";
     const canOpen = r.kind === "group" || (r.kind === "entity" && r.e.brushes.length > 0);

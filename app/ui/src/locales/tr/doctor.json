@@ -161,5 +161,12 @@
   "viewTodo": "Bakılacaklar",
   "viewAll": "Tüm kontroller",
   "passedOf": "{{passed}}/{{total}} geçti",
-  "safeFixesInfo": "Güvenli düzeltmeler hiçbir dosyanın üzerine yazmaz: kopyalama sadece başka bir oyunun klasöründen dosya ekler, indirme listesi (.res) de sadece dosyaları listeler. İkisi de \"Geçmiş\"te saklanır."
+  "safeFixesInfo": "Güvenli düzeltmeler hiçbir dosyanın üzerine yazmaz: kopyalama sadece başka bir oyunun klasöründen dosya ekler, indirme listesi (.res) de sadece dosyaları listeler. İkisi de \"Geçmiş\"te saklanır.",
+  "check": "Kontrol et",
+  "kind": {
+    "sky": "Gökyüzü",
+    "models": "Modeller",
+    "sprites": "Sprite'lar",
+    "sounds": "Sesler"
+  }
 }

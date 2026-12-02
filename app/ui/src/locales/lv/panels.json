@@ -208,5 +208,11 @@
     "point": "Punkts nokopēts: {{xyz}}",
     "origin": "Sākumpunkts nokopēts: {{xyz}}",
     "center": "Centrs nokopēts: {{xyz}}"
+  },
+  "dir": {
+    "north": "Ziemeļi",
+    "east": "Austrumi",
+    "south": "Dienvidi",
+    "west": "Rietumi"
   }
 }

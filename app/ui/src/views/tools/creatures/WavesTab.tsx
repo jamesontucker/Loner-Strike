@@ -90,7 +90,7 @@ export function WavesTab() {
   const own = st.data.defaults[w.mode];
   const modeName = info?.name ?? w.mode;
   const reset = () =>
-    run("Resetting…", async () => {
+    run(tx("resetting"), async () => {
       if (!(await ask(tx("goBackSOwn", { modeName }), { ok: tx("resetAlt") }))) return;
       const r = await resetWaves(w.mode);
       if (r.error) return toast(r.error, true);
@@ -98,7 +98,7 @@ export function WavesTab() {
       if (r.status) qc.setQueryData(["tools", "creatures", "waves"], r.status);
     });
   const save = () =>
-    run("Saving…", async () => {
+    run(tx("busy.saving"), async () => {
       const r = await saveWaves(w);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("saved"));
@@ -269,7 +269,7 @@ export function WavesTab() {
           )}
           {own && saved && (
             <button type="button" className="btn small" disabled={!!working} onClick={reset}>
-              {working === "Resetting…" ? (
+              {working === tx("resetting") ? (
                 <>
                   <span className="spinner" aria-hidden="true" /> {tx("resetting")}
                 </>

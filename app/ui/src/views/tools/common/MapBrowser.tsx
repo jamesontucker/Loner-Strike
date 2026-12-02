@@ -133,7 +133,7 @@ const LIST_H = 44; // list row, px
 const MIN_CARD = 210;
 const GAP = 12;
 
-export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("searchMaps"), action = "Open", filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS(), facts: ownFacts, extra, current }: MapBrowserProps) {
+export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("searchMaps"), action = tx("open"), filter, none, badges, problem = defaultProblem, filters = MAP_FILTERS(), facts: ownFacts, extra, current }: MapBrowserProps) {
   const factsQ = useMapFacts(!ownFacts);
   const facts = ownFacts ?? factsQ.data;
   const factOf = useCallback((m: MapInfo) => facts?.get(m.name.toLowerCase()), [facts]);

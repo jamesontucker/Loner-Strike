@@ -251,7 +251,7 @@ function MapProperties({ onClose }: { onClose: () => void }) {
           {wads.map((w) => (
             <li key={w}>
               <span className="mono" title={w}>{w}</span>
-              <button type="button" className="btn small icon" aria-label={`Remove ${w}`} title={tr("editor:dialogs.remove")} onClick={() => setWads(wads.filter((x) => x !== w))}>
+              <button type="button" className="btn small icon" aria-label={tr("editor:dialogs.removeName", { name: w })} title={tr("editor:dialogs.remove")} onClick={() => setWads(wads.filter((x) => x !== w))}>
                 ×
               </button>
             </li>
@@ -322,9 +322,9 @@ function EntityReport({ onClose }: { onClose: () => void }) {
       subtitle={tr("editor:dialogs.entitiesDoubleClickARow", { count: doc.entities.length })}
       size="lg"
       onClose={onClose}
-      closeLabel="Close"
+      closeLabel={tr("editor:editorDialog.close")}
       primary={{
-        label: picked.size ? `Pick ${picked.size}` : tr("editor:dialogs.pick"),
+        label: picked.size ? tr("editor:dialogs.pickN", { n: picked.size }) : tr("editor:dialogs.pick"),
         disabled: !picked.size,
         onClick: () => {
           s.select({ brushes: [], entities: [...picked], face: null });
@@ -364,7 +364,7 @@ function EntityReport({ onClose }: { onClose: () => void }) {
             {rows.slice(0, 500).map((e) => (
               <tr key={e.id} aria-selected={picked.has(e.id)} onDoubleClick={() => look(e)}>
                 <td>
-                  <input type="checkbox" checked={picked.has(e.id)} onChange={() => toggle(e.id)} aria-label={`Pick ${e.classname}`} />
+                  <input type="checkbox" checked={picked.has(e.id)} onChange={() => toggle(e.id)} aria-label={tr("editor:dialogs.pickName", { name: e.classname })} />
                 </td>
                 <td title={fgd?.get(e.classname)?.description ?? e.classname}>{e.classname}</td>
                 <td className="mono" title={keyOf(e.keys, "targetname") ?? ""}>{keyOf(e.keys, "targetname") ?? ""}</td>

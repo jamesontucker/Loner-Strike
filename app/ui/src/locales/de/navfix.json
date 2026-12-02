@@ -218,5 +218,6 @@
     "draw": "Auf dem Boden ziehen, um eine Area zu zeichnen · mit der mittleren Maustaste ziehen schwenkt · Alt: kein Einrasten · Esc beendet · Rechte Maustaste + WASD zum Fliegen",
     "link": "Klick auf eine Area, dann die, zu der sie führt · Umschalt-Klick für einen Einbahn-Drop · Esc beendet · Rechte Maustaste + WASD zum Fliegen",
     "hints": "Klick auf die Map, um einen Hinweis zu setzen · Klick auf einen Hinweis wählt ihn aus · Entf löscht ihn · Esc beendet · Rechte Maustaste + WASD zum Fliegen"
-  }
+  },
+  "saved": "Gespeichert."
 }

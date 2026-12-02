@@ -169,13 +169,13 @@ export function StudioTour() {
       {box ? <div className="st-tour-ring" style={{ left: box.x - 4, top: box.y - 4, width: box.w + 8, height: box.h + 8 }} aria-hidden /> : <div className="st-tour-dim" aria-hidden />}
       <div className="st-tour-card" role="dialog" aria-modal="false" aria-labelledby="st-tour-title" style={{ left, top, width: W }}>
         <p className="st-muted st-tour-count">
-          {step + 1} of {TOUR_STEPS.length}
+          {tr("studio:tour.stepOf", { step: step + 1, total: TOUR_STEPS.length })}
         </p>
         <h3 id="st-tour-title">{s.title}</h3>
         <p>{s.text}</p>
         <div className="st-tour-actions">
           <button type="button" className="btn small" onClick={() => finish()}>
-            {last ? "Close" : tr("studio:tour.skipTheTour")}
+            {last ? tr("studio:tour.close") : tr("studio:tour.skipTheTour")}
           </button>
           <span className="st-grow" />
           {step > 0 && (
@@ -184,7 +184,7 @@ export function StudioTour() {
             </button>
           )}
           <button type="button" className="btn small primary" onClick={next} autoFocus>
-            {last ? "Done" : "Next"}
+            {last ? tr("studio:tour.done") : tr("studio:tour.next")}
           </button>
         </div>
       </div>

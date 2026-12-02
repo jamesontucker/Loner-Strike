@@ -15,7 +15,7 @@ import { useToolArg } from "../../../stores/tools";
 import { Sheet, useConfirm, useToast } from "../../../ui";
 import { get, post, useBusy } from "./api";
 import "./history.css";
-import { fmtNumber, fmtList, tr, Trans, type Vars } from "../../../i18n";
+import { fmtDate, fmtNumber, fmtList, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 export type SafetyVersion = {
@@ -50,38 +50,44 @@ export type SafetyFile = {
 
 /** Which files each tool writes: path ends (see safety.rs path_matches) and/or the tool's name
  *  in the backups. A tool that writes nothing has no entry (and no History button). */
+/** The tool names the backend files changes under (English ids, safety.rs), as the Tools page's tool ids. */
+const TOOL_IDS: Record<string, string> = { "Bot people": "people", "Crosshair & config": "playercfg", "Spray maker": "spray", "Map doctor": "doctor", Callouts: "callouts", "Nav fixer": "navfix", "Radar maker": "radar", "Plugin Studio": "plugins", "Textures & models": "assets", "Map editor": "editor", Demos: "demos", "Creature Studio": "creatures", "Game Mode Studio": "studio" };
+/** a backend tool name in the current language (others as they come) */
+const toolName = (name: string) => (TOOL_IDS[name] ? tr(`tools:registry.${TOOL_IDS[name]}.label`) : name);
+
+/** What a tool's History shows. `tools` are the backend's English tool names (ids, never translated). */
 export function historyFor(tool: string, arg: string | null): { match: string[]; tools: string[] } | null {
   const map = arg && /^[\w.+-]+$/.test(arg) ? arg : null;
   const GM = "addons/amxmodx/configs/gamemodes/";
   switch (tool) {
     case "people":
-      return { match: [`${GM}people.ini`, `${GM}regular_names.ini`, "addons/amxmodx/data/gamemodes/regulars.ini"], tools: [tx("botPeople")] };
+      return { match: [`${GM}people.ini`, `${GM}regular_names.ini`, "addons/amxmodx/data/gamemodes/regulars.ini"], tools: ["Bot people"] };
     case "playercfg":
-      return { match: ["userconfig.cfg"], tools: [tx("crosshairConfig")] };
+      return { match: ["userconfig.cfg"], tools: ["Crosshair & config"] };
     case "spray":
-      return { match: ["tempdecal.wad"], tools: [tx("sprayMaker")] };
+      return { match: ["tempdecal.wad"], tools: ["Spray maker"] };
     case "doctor":
-      return { match: map ? [`maps/${map}.res`] : [], tools: [tx("mapDoctor")] };
+      return { match: map ? [`maps/${map}.res`] : [], tools: ["Map doctor"] };
     case "callouts":
       return { match: map ? [`maps/${map}.nav`] : [], tools: ["Callouts"] };
     case "navfix":
-      return { match: map ? [`maps/${map}.nav`, `maps/${map}.lsv`] : [], tools: [tx("navFixer")] };
+      return { match: map ? [`maps/${map}.nav`, `maps/${map}.lsv`] : [], tools: ["Nav fixer"] };
     case "radar":
-      return { match: map ? [`overviews/${map}.bmp`, `overviews/${map}.tga`, `overviews/${map}.txt`] : [], tools: [tx("radarMaker")] };
+      return { match: map ? [`overviews/${map}.bmp`, `overviews/${map}.tga`, `overviews/${map}.txt`] : [], tools: ["Radar maker"] };
     case "plugins":
-      return { match: ["addons/amxmodx/configs/plugins-studio.ini"], tools: [tx("pluginStudio")] };
+      return { match: ["addons/amxmodx/configs/plugins-studio.ini"], tools: ["Plugin Studio"] };
     case "assets":
-      return { match: [], tools: [tx("texturesModels")] };
+      return { match: [], tools: ["Textures & models"] };
     case "editor":
-      return { match: [], tools: [tx("mapEditor"), "Compile"] };
+      return { match: [], tools: ["Map editor", "Compile"] };
     case "demos":
       return { match: [], tools: ["Demos"] };
     case "community":
       return { match: [], tools: ["Downloads"] };
     case "creatures":
-      return { match: [`${GM}creatures.ini`, `${GM}waves.ini`], tools: [tx("creatureStudio")] };
+      return { match: [`${GM}creatures.ini`, `${GM}waves.ini`], tools: ["Creature Studio"] };
     case "studio":
-      return { match: [], tools: [tx("gameModeStudio")] };
+      return { match: [], tools: ["Game Mode Studio"] };
     default:
       return null;
   }
@@ -94,12 +100,12 @@ const DAY = 86_400_000;
 export function whenText(secs: number): string {
   const d = new Date(secs * 1000);
   const now = new Date();
-  const time = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  const time = fmtDate(d, { hour: "2-digit", minute: "2-digit" });
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   if (d.getTime() >= startOfToday) return tx("today", { time });
   if (d.getTime() >= startOfToday - DAY) return tx("yesterday", { time });
-  if (d.getFullYear() === now.getFullYear()) return `${d.toLocaleDateString(undefined, { day: "numeric", month: "short" })} ${time}`;
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  if (d.getFullYear() === now.getFullYear()) return tx("dateTime", { date: fmtDate(d, { day: "numeric", month: "short" }), time });
+  return fmtDate(d, { day: "numeric", month: "short", year: "numeric" });
 }
 
 export function sizeText(n: number): string {
@@ -255,7 +261,7 @@ function useSafetyActions(refresh: () => void) {
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
     const what = v.existed ? tx("putBackWayWas", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntThereBefore", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
     if (!(await ask(`${what} ${KEPT_NOTE()}`, { ok: v.existed ? tx("restore") : tx("removeAlt") }))) return;
-    await run("Restoring…", async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
+    await run(tx("busy.restoring"), async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };
   const defaults = async (files: SafetyFile[]) => {
     const list = files.filter((f) => f.changed && f.default);
@@ -265,7 +271,7 @@ function useSafetyActions(refresh: () => void) {
         ? `${defaultWords(list[0])} ${KEPT_NOTE()}`
         : tx("putFilesBackLoner", { count: list.length, list: fmtList(list.map((f) => f.rel), "unit"), keptNote: KEPT_NOTE() });
     if (!(await ask(text, { ok: list.length === 1 ? tx("restoreDefault") : tx("restoreDefaults"), danger: true }))) return;
-    await run("Restoring defaults…", async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
+    await run(tx("busy.restoringDefaults"), async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
   };
   return { working, restore, defaults };
 }
@@ -299,7 +305,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
               <div className="hist-what">
                 <span className="hist-when">{whenText(v.time)}</span>
                 <span>
-                  <b>{v.tool}</b>: {v.reason}
+                  <b>{toolName(v.tool)}</b>: {v.reason}
                 </span>
                 <span className="muted">{changeText(v, afterSize)}</span>
                 {v.original && <span className="tag" title={tx("fileBeforeLonerStrikes")}>{tx("original")}</span>}
@@ -366,7 +372,7 @@ const HistoryIcon = () => (
 );
 
 /** `small`: the tool header's size, with an icon, like Focus and Docs beside it. */
-export function HistoryButton({ match, tools, label = "History", title = tx("historyRestore"), small }: { match: string[]; tools?: string[]; label?: string; title?: string; small?: boolean }) {
+export function HistoryButton({ match, tools, label = tx("history"), title = tx("historyRestore"), small }: { match: string[]; tools?: string[]; label?: string; title?: string; small?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>

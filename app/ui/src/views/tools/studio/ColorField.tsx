@@ -18,7 +18,7 @@ export function parseColor(v: unknown): { rgb: string; a: number } {
 
 export const colorValue = (rgb: string, a: number) => `${rgb}${Math.max(0, Math.min(255, Math.round(a))).toString(16).padStart(2, "0")}`;
 
-export function ColorField({ value, onChange, label = "Color" }: { value: unknown; onChange: (v: string) => void; label?: string }) {
+export function ColorField({ value, onChange, label = tr("studio:timelineEditor.color") }: { value: unknown; onChange: (v: string) => void; label?: string }) {
   const { rgb, a } = parseColor(value);
   return (
     <div className="st-color-field">

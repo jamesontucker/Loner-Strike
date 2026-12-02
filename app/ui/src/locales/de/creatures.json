@@ -479,5 +479,10 @@
     "misses": "Sound für „Verfehlt“ hinzufügen",
     "hurt": "Sound für „Verletzt“ hinzufügen",
     "dies": "Sound für „Stirbt“ hinzufügen"
+  },
+  "userMap": "Map",
+  "busy": {
+    "remixing": "Remix wird erstellt…",
+    "saving": "Speichert…"
   }
 }

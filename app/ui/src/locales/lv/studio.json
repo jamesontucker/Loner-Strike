@@ -96,7 +96,10 @@
     "startsWithAnEvent": "„{{name}}” sākas ar notikumu, tāpēc tas nonāca Event Graph.",
     "aNewVariableRead": "Jauns mainīgais, nolasīts šajā pinā",
     "aNewVariableSet": "Jauns mainīgais, iestatīts no šī pina",
-    "flowPinsAndPins": "Plūsmas pini un jebkura tipa pini nevar būt mainīgie"
+    "flowPinsAndPins": "Plūsmas pini un jebkura tipa pini nevar būt mainīgie",
+    "menuPin": "Pins",
+    "menuWire": "Vads",
+    "menuNode": "Mezgls"
   },
   "colorField": {
     "alpha": "Alfa",
@@ -403,7 +406,8 @@
       "function": "Izveidot jaunu un izmantot šeit (arī: + pie „Funkcijas” panelī „Mans režīms” kreisajā pusē)"
     },
     "on": "Iesl.",
-    "playersTo": "līdz"
+    "playersTo": "līdz",
+    "detailsKind": "Īpašības · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Kauls",
@@ -414,7 +418,11 @@
     "pickABone": "Izvēlies kaulu…",
     "thisModelHasNoBones": "Šim modelim nav kaulu",
     "thisModelHasNoAttachments": "Šim modelim nav piestiprinājumu",
-    "theStandardPlayerSkeleton": "Standarta spēlētāja skelets (spēle šeit nav uzstādīta)."
+    "theStandardPlayerSkeleton": "Standarta spēlētāja skelets (spēle šeit nav uzstādīta).",
+    "attachmentN": "Piestiprinājums {{n}}",
+    "attachmentNamed": "Piestiprinājums {{n}}: {{name}}",
+    "attachmentOn": "Piestiprinājums {{n}} (pie kaula {{bone}})",
+    "attachmentNamedOn": "Piestiprinājums {{n}}: {{name}} (pie kaula {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Saglabāt manā bibliotēkā",
@@ -586,7 +594,10 @@
     "matchesItsSetting": "Atbilst tā iestatījumam",
     "quickAddHoldAKey": "Ātri pievienot: turi taustiņu un noklikšķini tukšā vietā:",
     "fromMyMode": "No „Mans režīms”: {{hint}}.",
-    "noNodeMatches": "Neviens mezgls neatbilst."
+    "noNodeMatches": "Neviens mezgls neatbilst.",
+    "pinRun": "Izpildīt",
+    "pinThen": "Tad",
+    "addedName": "Pievienots: {{name}}."
   },
   "nodes": {
     "aWholeNumber": "Vesels skaitlis",
@@ -603,7 +614,9 @@
     "breakpointTheWorldPausesHere": "Pārtraukumpunkts: pasaule šeit pauzējas (noklikšķini, lai noņemtu)",
     "addABreakpointF9": "Pievienot pārtraukumpunktu (F9)",
     "addAPinUp": "Pievienot pinu (līdz {{max}})",
-    "thisPinWasRemoved": "Šis pins tika noņemts atjauninājumā. Pievieno no jauna vai dzēs to."
+    "thisPinWasRemoved": "Šis pins tika noņemts atjauninājumā. Pievieno no jauna vai dzēs to.",
+    "lastResult": "Pēdējais: {{result}}",
+    "ran": "Izpildīts"
   },
   "palette": {
     "addANode": "Pievienot mezglu",
@@ -695,7 +708,8 @@
       "values": "Vērtības",
       "actions": "Darbības"
     },
-    "itsFields": "{{name}} lauki."
+    "itsFields": "{{name}} lauki.",
+    "favorites": "Izlase"
   },
   "requirements": {
     "recommendedMaps": "Ieteicamās kartes",
@@ -793,7 +807,9 @@
     "nothingCompiledYet": "Šajā sesijā vēl nekas nav nokompilēts.",
     "them": "Rādīt tos",
     "stepsSummary": "Soļi ({{count}}, apmēram {{secs}} s)",
-    "secs": "{{secs}} s"
+    "secs": "{{secs}} s",
+    "letBotsUseIt": "Ļaut botiem to izmantot",
+    "offerItToBots": "Piedāvāt to botiem"
   },
   "studioPage": {
     "find": "Meklēt…",
@@ -926,7 +942,8 @@
     "removeTheMode": "Noņemt režīmu „{{name}}” no spēles? Grafs tiek paturēts.",
     "runTheRealCompiler": "Palaist īsto kompilatoru šim režīmam, neinstalējot to un nepalaižot spēli ({{mod}}B vai F7)",
     "graphHasChanges": "Šim grafam ir nesaglabātas izmaiņas. Tik un tā sākt jaunu?",
-    "thisGraphHasChangesThatArent": "Šim grafam ir nesaglabātas izmaiņas. Tik un tā atvērt piemēru?"
+    "thisGraphHasChangesThatArent": "Šim grafam ir nesaglabātas izmaiņas. Tik un tā atvērt piemēru?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Grafi",
@@ -983,7 +1000,18 @@
     "lineReason": "{{line}}. rinda: {{reason}}",
     "andMore_zero": "un vēl {{count}}",
     "andMore_one": "un vēl {{count}}",
-    "andMore_other": "un vēl {{count}}"
+    "andMore_other": "un vēl {{count}}",
+    "rowCell": "{{row}}. rinda, {{name}}",
+    "colType": {
+      "number": "Skaitlis",
+      "text": "Teksts",
+      "bool": "Jā/Nē",
+      "weapon": "Ierocis",
+      "entname": "Entītijas nosaukums",
+      "model": "Modelis",
+      "sprite": "Spraits",
+      "sound": "Skaņa"
+    }
   },
   "timelineEditor": {
     "timelineName": "Laika līnijas nosaukums",
@@ -1032,7 +1060,8 @@
     },
     "addTrack": "+ celiņš: {{kind}}",
     "itsTangentsGoBack": "Tā pieskares atkal seko kaimiņiem",
-    "keyAtS": "{{name}}: atslēgkadrs pie {{time}} s"
+    "keyAtS": "{{name}}: atslēgkadrs pie {{time}} s",
+    "keyAxis": "Atslēgkadrs {{axis}}"
   },
   "tour": {
     "studioTour": "Studijas ceļvedis",
@@ -1065,7 +1094,11 @@
     "theQuickCheckRuns": "Ātrā pārbaude darbojas, kamēr rediģē, un uzskaita visu, kas nedarbosies, piem., mezglu, ko nekas neizpilda, vai trūkstošu vadu. Noklikšķini uz problēmas, lai pārietu uz tās mezglu.",
     "runsTheRealCompiler": "Palaiž īsto kompilatoru režīmam, neinstalējot to un nepalaižot spēli. Ikona blakus kļūst zaļa, kad viss ir labi.",
     "playsTheMode": "Spēlē režīmu slēptā serverī ar botiem apmēram divas minūtes un pastāsta, kas notika: kļūdas, piesaistītas to mezgliem, cik smags tas ir un kuri mezgli ne reizi neizpildījās. Tava spēle netiek aiztikta.",
-    "startsTheGame": "Palaiž spēli šajā režīmā ar botiem un ieslēgtu atkļūdotāju: mezgli iedegas, kad izpildās, un var likt pārtraukumpunktus. Karti un botu skaitu izvēlies blakus."
+    "startsTheGame": "Palaiž spēli šajā režīmā ar botiem un ieslēgtu atkļūdotāju: mezgli iedegas, kad izpildās, un var likt pārtraukumpunktus. Karti un botu skaitu izvēlies blakus.",
+    "stepOf": "{{step}} no {{total}}",
+    "close": "Aizvērt",
+    "done": "Gatavs",
+    "next": "Tālāk"
   },
   "typePicker": {
     "flow": "Plūsma",
@@ -1160,7 +1193,10 @@
     "editedDaysAgo_one": "Rediģēts pirms {{count}} dienas",
     "editedDaysAgo_other": "Rediģēts pirms {{count}} dienām",
     "edited": "Rediģēts {{date}}",
-    "moreForName": "Vēl: {{name}}"
+    "moreForName": "Vēl: {{name}}",
+    "nodes_zero": "{{count}} mezgli",
+    "nodes_one": "{{count}} mezgls",
+    "nodes_other": "{{count}} mezgli"
   },
   "count": {
     "warnings_zero": "{{count}} brīdinājumi",
@@ -1278,5 +1314,117 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, miris)"
+  },
+  "a11y": {
+    "openName": "Atvērt {{name}}",
+    "removeName": "Noņemt {{name}}",
+    "deleteName": "Dzēst {{name}}",
+    "exportName": "Eksportēt {{name}}",
+    "closeName": "Aizvērt {{name}}",
+    "colorName": "Krāsa {{name}}",
+    "settingName": "Iestatījums {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Viens zombijs; kuru tas nogalina, tas pārvēršas. Komandas, raunda pulkstenis un Funkcija."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Katrs nogalinājums dod nākamo ieroci; nogalinājums ar nazi uzvar. Mainīgie katram spēlētājam un datu tabula."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Noturi kalnu, lai krātu punktus. Ieņemšanas punkts, kartes marķieris, taimeris un komandu punkti."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "Viena lode, par katru nogalinājumu vēl viena, trīs dzīvības. Munīcija, bojājumi un dzīvības."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Nogalini lielo, lai pats kļūtu par viņu. Spēlētāju izskats, bonuss un boti, kam likts medīt."
+    },
+    "quest": {
+      "name": "Uzdevumu devējs",
+      "blurb": "NPC lūdz tev atrast viņa zīmīti; atnes to atpakaļ, un viņš samaksās. Karodziņi katram spēlētājam, saruna un interaktīvs objekts."
+    },
+    "exampleName": "{{name}} (piemērs)",
+    "tourName": "{{name}} (ceļvedis)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Šeit kaut kas nogāja greizi.",
+    "session": "Karte {{map}} ielādēta: atkļūdotājs ir pievienots.",
+    "ran": "Izpildīts: {{node}}",
+    "pausedAt": "Pauzēts pie {{node}}",
+    "worldPaused": "Pasaule ir pauzēta",
+    "resumed": "Turpināts (pauze ilga {{seconds}} s)",
+    "round": "{{round}}. raunds, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Vadi iet no izvada (pa labi) uz ievadu (pa kreisi).",
+    "wireType": "{{from}} tipa vadu nevar pievienot {{to}} tipa pinam.",
+    "alreadyWired": "Tie jau ir savienoti.",
+    "flowLoop": "Tad plūsma ietu pa apli. Izmanto „For cikls”, „While cikls” vai „Atkārtot”.",
+    "collapseSelect": "Vispirms atlasi mezglus, ko sakļaut (ne notikumus vai ieejas mezglus).",
+    "collapseFlow": "Funkcijā ienāk viena plūsma un iziet ne vairāk kā viena: atlasi mezglu virkni vienā plūsmā (vai sakļauj par Makro).",
+    "collapseWait": "Funkcija izpildās bez apstāšanās: „Aizture”, „Atkārtot”, „Atpakaļskaitīšana” un „Izvēlne” tajā nevar būt (sakļauj par Makro).",
+    "pinsFixed": "Šī mezgla pini ir nemainīgi.",
+    "thisNode": "Šis mezgls",
+    "pinsAtMost": "{{node}}: ne vairāk kā {{max}} pinu.",
+    "pinsAtLeast": "{{node}}: ne mazāk kā {{min}} pinu.",
+    "lastPinWired": "Pēdējam pinam ir vads: vispirms to noņem.",
+    "refreshNone": "Visi mezgli ir aktuāli: atjauninājums neko nenoņēma.",
+    "orphanedWires_zero": "{{count}} pamesti vadi",
+    "orphanedWires_one": "{{count}} pamests vads",
+    "orphanedWires_other": "{{count}} pamesti vadi",
+    "orphanedSettings_zero": "{{count}} pamesti iestatījumi",
+    "orphanedSettings_one": "{{count}} pamests iestatījums",
+    "orphanedSettings_other": "{{count}} pamesti iestatījumi",
+    "olderNodes_zero": "{{count}} novecojuši mezgli",
+    "olderNodes_one": "{{count}} novecojis mezgls",
+    "olderNodes_other": "{{count}} novecojuši mezgli",
+    "refreshed": "Mezgli atsvaidzināti: {{parts}}. Tie ir atzīmēti sarkanā krāsā uz audekla un uzskaitīti sadaļā „Problēmas”: {{list}}",
+    "tooBigToSave": "Šis grafs ir par lielu, lai to saglabātu: mezgli: {{nodes}}, vadi: {{wires}}, bet grafā var būt ne vairāk kā {{maxNodes}} mezglu un {{maxWires}} vadu. Pārvieto daļu Funkcijā vai Makro vai noņem to, kas nav vajadzīgs.",
+    "notAGraph": "Tas nav Game Mode Studio grafs.",
+    "newerGraph": "Šo grafu izveidoja jaunāka Loner-Strike versija (grafa versija {{version}}). Atjaunini lietotni, lai to atvērtu.",
+    "tooBigToOpen": "Šis grafs ir par lielu, lai to atvērtu: mezgli: {{nodes}}, vadi: {{wires}} (ne vairāk kā {{maxNodes}} un {{maxWires}}).",
+    "damagedFile": "Šis grafa fails ir bojāts ({{where}}: {{why}}).",
+    "cantPromote": "Šo pinu nevar pārvērst par mainīgo (plūsmas pinus un jebkura tipa pinus nevar).",
+    "localMade": "Lokālais mainīgais „{{name}}” izveidots un pievienots.",
+    "variableMade": "Mainīgais „{{name}}” izveidots un pievienots."
+  },
+  "tables": {
+    "addedRows_zero": "Pievienotas {{count}} rindas",
+    "addedRows_one": "Pievienota {{count}} rinda",
+    "addedRows_other": "Pievienotas {{count}} rindas",
+    "addedRowsHeader_zero": "Pievienotas {{count}} rindas (pirmajā rindā bija kolonnu nosaukumi)",
+    "addedRowsHeader_one": "Pievienota {{count}} rinda (pirmajā rindā bija kolonnu nosaukumi)",
+    "addedRowsHeader_other": "Pievienotas {{count}} rindas (pirmajā rindā bija kolonnu nosaukumi)",
+    "didntFit": "Neietilpa: {{count}} (ne vairāk kā {{max}} rindu)",
+    "refused": "Noraidītas ({{count}}): {{list}}",
+    "lineReason": "{{line}}. rinda, {{reason}}",
+    "andMore": "; un vēl {{count}}",
+    "pickKey": "Izvēlies atslēgas kolonnu (Get Row pēc tās atrod rindas).",
+    "sameKey": "{{row}}. rindai ir tāda pati atslēga kā citai rindai.",
+    "tooManyCells": "Šūnu skaits visās tabulās kopā: {{cells}}; maksimums: {{max}}.",
+    "cell": {
+      "emptyNumber": "tukšs (vajadzīgs skaitlis)",
+      "notNumber": "„{{text}}” nav skaitlis",
+      "outOfRange": "{{text}} ir ārpus diapazona (no -1 000 000 līdz 1 000 000)",
+      "notYesNo": "„{{text}}” nav ne jā, ne nē",
+      "notOneOf": "„{{text}}” nav neviena no vērtībām: {{values}}",
+      "notItsValue": "„{{text}}” nav neviena no atļautajām vērtībām",
+      "notWeapon": "„{{text}}” nav ieroča nosaukums (ak47, awp, knife...)",
+      "notSound": "„{{text}}” nav skaņa (.wav no mapes sound/)",
+      "notSprite": "„{{text}}” nav spraits (sprites/….spr)",
+      "notModel": "„{{text}}” nav modelis (models/….mdl)",
+      "tooLong": "garāks par {{max}} rakstzīmēm",
+      "badChars": "satur {{chars}}, ko tabulā nevar glabāt"
+    },
+    "valuesNeeded_zero": "{{count}} vērtības, vajag {{needed}} ({{columns}})",
+    "valuesNeeded_one": "{{count}} vērtība, vajag {{needed}} ({{columns}})",
+    "valuesNeeded_other": "{{count}} vērtības, vajag {{needed}} ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

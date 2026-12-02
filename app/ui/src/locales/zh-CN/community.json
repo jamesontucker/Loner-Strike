@@ -633,5 +633,11 @@
       "label": "插件",
       "note": "它会运行插件，而带插件的模式暂时不能从社区安装。用 Game Mode Studio 做的模式可以。"
     }
+  },
+  "inPrefabLibrary": "在地图编辑器的预制件库里",
+  "inPrefabLibraryN_other": "在地图编辑器的预制件库里（{{count}} 个预制件）",
+  "busy": {
+    "updatingEverything": "全部更新中…",
+    "checkingThePage": "正在检查页面…"
   }
 }

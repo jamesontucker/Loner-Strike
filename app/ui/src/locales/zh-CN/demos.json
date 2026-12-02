@@ -76,5 +76,7 @@
   "kindAll": "全部",
   "kindMine": "游戏中录制",
   "kindHltv": "HLTV",
-  "demoCount_other": "{{count}} 个 demo"
+  "demoCount_other": "{{count}} 个 demo",
+  "theFolder": "文件夹",
+  "seconds": "{{n}} 秒"
 }

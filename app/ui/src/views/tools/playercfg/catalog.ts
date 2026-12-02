@@ -4,11 +4,11 @@ const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 // The server (tools/playercfg.rs) checks every value and action again.
 
 export const COLOURS: [string, string][] = [
-  ["Green", "50 250 50"],
-  ["Red", "250 50 50"],
-  ["Blue", "50 50 250"],
-  ["Yellow", "250 250 50"],
-  ["Cyan", "50 250 250"],
+  ["green", "50 250 50"],
+  ["red", "250 50 50"],
+  ["blue", "50 50 250"],
+  ["yellow", "250 250 50"],
+  ["cyan", "50 250 250"],
 ];
 
 export type Preset = { id: string; label: string; note: string; values: Record<string, string> };

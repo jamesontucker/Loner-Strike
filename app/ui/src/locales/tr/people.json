@@ -195,5 +195,8 @@
   "hobbyInfo": "Arada bir açtıkları bir konu. Herkesin iki tane var; bu, birini sabitler.",
   "traitsLine": " · {{skill}}, {{style}}, {{talk}} · {{region}}",
   "fileFor": "{{game}} için people.ini",
-  "savedInfo": "Oyunun people.ini dosyasına kaydedildi; önce eskisinin bir kopyası saklandı. Çalışan bir oyun hemen alır; isim değişiklikleri sonraki haritadan itibaren görünür. Loner-Strike güncellemeleri senin değişikliklerini korur ve kendi sürümlerini seninkinin yanına koyar."
+  "savedInfo": "Oyunun people.ini dosyasına kaydedildi; önce eskisinin bir kopyası saklandı. Çalışan bir oyun hemen alır; isim değişiklikleri sonraki haritadan itibaren görünür. Loner-Strike güncellemeleri senin değişikliklerini korur ve kendi sürümlerini seninkinin yanına koyar.",
+  "busy": {
+    "saving": "Kaydediliyor…"
+  }
 }

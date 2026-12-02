@@ -691,5 +691,13 @@
       "label": "Plugins",
       "note": "Ejecuta plugins, y los modos con plugins todavía no se pueden instalar desde la comunidad. Los modos hechos en Game Mode Studio sí."
     }
+  },
+  "inPrefabLibrary": "En la biblioteca de prefabs del editor de mapas",
+  "inPrefabLibraryN_one": "En la biblioteca de prefabs del editor de mapas ({{count}} prefab)",
+  "inPrefabLibraryN_many": "En la biblioteca de prefabs del editor de mapas ({{count}} prefabs)",
+  "inPrefabLibraryN_other": "En la biblioteca de prefabs del editor de mapas ({{count}} prefabs)",
+  "busy": {
+    "updatingEverything": "Actualizando todo…",
+    "checkingThePage": "Revisando la página…"
   }
 }

@@ -8,6 +8,7 @@ import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import type { DocEntity, FgdClass, FgdKey, Issue } from "./editorApi";
 import { keyOf, useEditor } from "./store";
+import { tr } from "../../../i18n";
 
 export type KitKey = { name: string; type: "number" | "text" | "bool" | "choice"; default?: unknown; help?: string; min?: number; max?: number; choices?: [string, string][] };
 export type KitMarker = {
@@ -150,33 +151,33 @@ export function markerDef(e: DocEntity, base: FgdClass | undefined): FgdClass | 
   const kinds = kits.flatMap((k) => [...k.markers.map((m) => ({ value: m.id, label: `${m.label} (${k.mode.name})` })), ...k.components.map((c) => ({ value: c.classname, label: `${c.classname} (${k.mode.name})` }))]);
   const uniq = [...new Map(kinds.map((c) => [c.value, c])).values()];
   const keys: FgdKey[] = [
-    { name: "kind", type: "choices", label: "Marks", help: "The kit's marker (or an ls_ component the mode's components make of it).", choices: uniq },
-    { name: "mode", type: "choices", label: "For mode", default: "any", help: "Only this mode uses it; Any: every mode with this marker.", choices: [{ value: "any", label: "Any mode" }, ...kits.map((k) => ({ value: k.mode.id, label: k.mode.name }))] },
+    { name: "kind", type: "choices", label: tr("editor:kits.marks"), help: tr("editor:kits.marksHelp"), choices: uniq },
+    { name: "mode", type: "choices", label: tr("editor:kits.forMode"), default: "any", help: tr("editor:kits.forModeHelp"), choices: [{ value: "any", label: tr("editor:kits.anyMode") }, ...kits.map((k) => ({ value: k.mode.id, label: k.mode.name }))] },
   ];
   if (found) {
     const m = found.marker;
     for (const k of m.keys) {
       const label = k.name.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
       if (k.type === "choice") keys.push({ name: k.name, type: "choices", label, default: keyText(k), help: k.help, choices: (k.choices ?? []).map(([value, l]) => ({ value, label: l })) });
-      else if (k.type === "bool") keys.push({ name: k.name, type: "choices", label, default: keyText(k), help: k.help, choices: [{ value: "1", label: "Yes" }, { value: "0", label: "No" }] });
-      else if (k.type === "number") keys.push({ name: k.name, type: "float", label, default: keyText(k), help: [k.help, k.min != null && k.max != null ? `${k.min} to ${k.max}.` : ""].filter(Boolean).join(" ") });
+      else if (k.type === "bool") keys.push({ name: k.name, type: "choices", label, default: keyText(k), help: k.help, choices: [{ value: "1", label: tr("editor:kits.yes") }, { value: "0", label: tr("editor:kits.no") }] });
+      else if (k.type === "number") keys.push({ name: k.name, type: "float", label, default: keyText(k), help: [k.help, k.min != null && k.max != null ? tr("editor:kits.range", { min: k.min, max: k.max }) : ""].filter(Boolean).join(" ") });
       else keys.push({ name: k.name, type: "string", label, default: keyText(k), help: k.help });
     }
     if (m.type === "area") {
-      keys.push({ name: "size", type: "string", label: "Box size (x y z)", default: m.draw.radius ? "" : (m.draw.size ?? [256, 256, 128]).join(" "), help: "The area: a box round the marker. Leave empty to use a radius." });
-      keys.push({ name: "radius", type: "float", label: "Radius", default: m.draw.radius ? String(m.draw.radius) : "", help: "The area: a round one this far from the marker (instead of a box)." });
+      keys.push({ name: "size", type: "string", label: tr("editor:kits.boxSize"), default: m.draw.radius ? "" : (m.draw.size ?? [256, 256, 128]).join(" "), help: tr("editor:kits.boxSizeHelp") });
+      keys.push({ name: "radius", type: "float", label: tr("editor:kits.radius"), default: m.draw.radius ? String(m.draw.radius) : "", help: tr("editor:kits.radiusHelp") });
     }
     if (m.type === "path") {
-      keys.push({ name: "path", type: "integer", label: "Path", default: "1", help: "Which path this spot is on (1, 2, …)." });
-      keys.push({ name: "order", type: "integer", label: "Order", default: "1", help: "Its place along the path (1, 2, 3, …)." });
+      keys.push({ name: "path", type: "integer", label: tr("editor:kits.path"), default: "1", help: tr("editor:kits.pathHelp") });
+      keys.push({ name: "order", type: "integer", label: tr("editor:kits.order"), default: "1", help: tr("editor:kits.orderHelp") });
     }
   }
-  keys.push({ name: "targetname", type: "target_source", label: "Name", help: "Optional, for the mode's plugin." });
-  keys.push({ name: "angle", type: "angle", label: "Facing", help: "Which way it faces." });
+  keys.push({ name: "targetname", type: "target_source", label: tr("editor:kits.name"), help: tr("editor:kits.nameHelp") });
+  keys.push({ name: "angle", type: "angle", label: tr("editor:entityForm.facing"), help: tr("editor:kits.facingHelp") });
   return {
     name: "ls_marker",
     kind: "point",
-    description: found ? `${found.kit.mode.name}: ${found.marker.label}. ${found.marker.description ?? ""}`.trim() : base?.description || "A spot a game mode uses (mode map kits).",
+    description: found ? `${found.kit.mode.name}: ${found.marker.label}. ${found.marker.description ?? ""}`.trim() : base?.description || tr("editor:kits.markerDescription"),
     keys,
   };
 }

@@ -2,6 +2,7 @@
 // Switch on Number, Switch on Text), as in Blueprint: the Details setting (Outputs, Items, Cases)
 // changes with them. Taking the last pin off is refused while a wire is on it.
 import { nodeDef } from "./registry";
+import { tr } from "../../../i18n";
 import { pinsOf, switchCases } from "./pins";
 import type { Graph } from "./schema";
 
@@ -36,8 +37,8 @@ export function addPin(g: Graph, nodeId: string): { graph: Graph } | { error: st
   const node = g.nodes.find((x) => x.id === nodeId);
   const c = node && countedOf(node.type);
   const now = countOf(g, nodeId);
-  if (!node || !c || !now) return { error: "This node's pins are fixed." };
-  if (now.n >= now.max) return { error: `${nodeDef(node.type)?.title ?? "This node"} has ${now.max} at most.` };
+  if (!node || !c || !now) return { error: tr("studio:ops.pinsFixed") };
+  if (now.n >= now.max) return { error: tr("studio:ops.pinsAtMost", { node: nodeDef(node.type)?.title ?? tr("studio:ops.thisNode"), max: now.max }) };
   if (c.kind === "count") return { graph: withParams(g, nodeId, { [c.param]: now.n + 1 }) };
   const cases = switchCases(node, nodeDef(node.type)!);
   let next: string;
@@ -57,8 +58,8 @@ export function removePin(g: Graph, nodeId: string): { graph: Graph } | { error:
   const node = g.nodes.find((x) => x.id === nodeId);
   const c = node && countedOf(node.type);
   const now = countOf(g, nodeId);
-  if (!node || !c || !now) return { error: "This node's pins are fixed." };
-  if (now.n <= now.min) return { error: `${nodeDef(node.type)?.title ?? "This node"} needs at least ${now.min}.` };
+  if (!node || !c || !now) return { error: tr("studio:ops.pinsFixed") };
+  if (now.n <= now.min) return { error: tr("studio:ops.pinsAtLeast", { node: nodeDef(node.type)?.title ?? tr("studio:ops.thisNode"), min: now.min }) };
   const next = c.kind === "count" ? withParams(g, nodeId, { [c.param]: now.n - 1 }) : withParams(g, nodeId, { cases: switchCases(node, nodeDef(node.type)!).slice(0, -1).join(",") });
   // (with no wires: a wired pin that goes would otherwise stay on as an orphan pin)
   const before = pinsOf({ ...g, edges: [] }, node);
@@ -66,6 +67,6 @@ export function removePin(g: Graph, nodeId: string): { graph: Graph } | { error:
   const goneIn = before.inputs.filter((p) => !after.inputs.some((q) => q.id === p.id)).map((p) => p.id);
   const goneOut = before.outputs.filter((p) => !after.outputs.some((q) => q.id === p.id)).map((p) => p.id);
   const wired = g.edges.some((e) => (e.to.node === nodeId && goneIn.includes(e.to.pin)) || (e.from.node === nodeId && goneOut.includes(e.from.pin)));
-  if (wired) return { error: "The last pin has a wire: take it off first." };
+  if (wired) return { error: tr("studio:ops.lastPinWired") };
   return { graph: next };
 }

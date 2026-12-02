@@ -485,5 +485,10 @@
     "misses": "Pievienot netrāpījuma skaņu",
     "hurt": "Pievienot ievainojuma skaņu",
     "dies": "Pievienot nāves skaņu"
+  },
+  "userMap": "Karte",
+  "busy": {
+    "remixing": "Remiksē…",
+    "saving": "Saglabā…"
   }
 }

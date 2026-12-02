@@ -213,9 +213,9 @@ function Studio({ maps }: ToolProps) {
   const tab = useStudio((s) => s.tab);
   // (the open tab joins the crumbs: a Function's or Macro's graph, or an old Function node looked at)
   const tabName = tab ? graph?.functions?.find((f) => f.id === tab)?.name ?? graph?.macros?.find((m) => m.id === tab)?.name ?? "" : "";
-  const tabKind = tab && graph?.macros?.some((m) => m.id === tab) ? "Macro" : "Function";
+  const tabKind = tab && graph?.macros?.some((m) => m.id === tab) ? tr("studio:tabBar.macro") : tr("studio:tabBar.function");
   const funcName = tabName || (funcFocus ? String(graph?.nodes.find((n) => n.id === funcFocus)?.params.name ?? "") : "");
-  useToolCrumbs("studio", graph ? [{ label: graph.mode.name || graph.mode.id, address: funcName ? `studio:${graph.mode.id}` : undefined }, ...(funcName ? [{ label: `${tabName ? tabKind : "Function"}: ${funcName}` }] : [])] : null);
+  useToolCrumbs("studio", graph ? [{ label: graph.mode.name || graph.mode.id, address: funcName ? `studio:${graph.mode.id}` : undefined }, ...(funcName ? [{ label: tr("studio:studioPage.crumb", { kind: tabName ? tabKind : tr("studio:tabBar.function"), name: funcName }) }] : [])] : null);
 
   // the canvas's look: "a" (the restrained Loner-Strike touch); development can show the plain one
   const [skin, setSkin] = useState<"a" | "none">("a");
@@ -342,8 +342,8 @@ function Studio({ maps }: ToolProps) {
     const p = parseGraph(JSON.parse(ex.raw));
     if ("error" in p) return toast(p.error, true), false;
     const id = idFrom(`${ex.label} ${label}`, new Set((list ?? []).map((g) => g.id)));
-    st.open({ ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: `${ex.label} (${label})` } }, true);
-    setExampleOpen(ex.label);
+    st.open({ ...p.graph, mode: { ...p.graph.mode, id, uid: newUid(), name: tr(label === "tour" ? "studio:examples.tourName" : "studio:examples.exampleName", { name: ex.name }) } }, true);
+    setExampleOpen(ex.name);
     return true;
   };
   /** Make it mine: name it and save it as a mode of your own. */
@@ -733,7 +733,7 @@ function Studio({ maps }: ToolProps) {
           {EXAMPLES.map((t) => (
             <li key={t.id}>
               <button type="button" className="st-graph-open" onClick={() => void openExample(t)}>
-                <strong>{t.label}</strong>
+                <strong>{t.name}</strong>
                 <span className="st-muted">{t.blurb}</span>
               </button>
             </li>
@@ -951,7 +951,7 @@ function Studio({ maps }: ToolProps) {
         )}
         </span>
       </div>
-      {exampleOpen && graph.mode.name.endsWith("(example)") && (
+      {exampleOpen && graph.mode.name === tr("studio:examples.exampleName", { name: exampleOpen }) && (
         <div className="banner st-example-bar" role="status" data-testid="studio-example-bar">
           <span>
             <strong>{exampleOpen}</strong> {tr("studio:studioPage.isAnExampleLookAround")}

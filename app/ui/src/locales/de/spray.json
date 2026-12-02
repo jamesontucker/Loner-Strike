@@ -288,5 +288,12 @@
   "opacityInfo": {
     "fullColor": "In einem Vollfarb-Spray ist jeder Pixel entweder deckend oder leer: Das Spiel kennt dafür keine Durchsichtigkeit. Unter 100 % mischt sich die Ebene noch mit den Ebenen darunter, aber wo nichts darunter liegt, ist sie ab 50 % deckend und verschwindet unter 50 %.",
     "mono": "Einfarbige Sprays sind im Spiel wirklich durchsichtig: Die Wand scheint so weit durch, wie du es zulässt. Weniger Deckkraft heißt eine dünnere Farbschicht."
+  },
+  "defaultLayer": {
+    "picture": "Bild",
+    "layer": "Ebene"
+  },
+  "busy": {
+    "opening": "Öffnet…"
   }
 }

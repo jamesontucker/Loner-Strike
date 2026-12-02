@@ -3,6 +3,7 @@
 // again before compiling (tools/studio/graph.rs).
 
 import { withLimitVars } from "./limits";
+import { tr } from "../../../i18n";
 import { parseGraph, type GComment, type GEdge, type GFunction, type GMacro, type GMarker, type GMember, type GNode, type GVariable, type Graph } from "./schema";
 import { compatible, defaultParams, nodeDef, type PinDef, type PinType } from "./registry";
 import { adaptTo, allVariables, pinsOf, typeLabel } from "./pins";
@@ -100,7 +101,7 @@ export function canConnect(g: Graph, from: PinRef, to: PinRef): Check & { adapt?
   if (from.node === to.node) return { ok: false, error: "A wire can't go back into the same node." };
   const op = outPin(g, from);
   const ip = inPin(g, to);
-  if (!op || !ip) return { ok: false, error: "Wires go from an output (right) to an input (left)." };
+  if (!op || !ip) return { ok: false, error: tr("studio:ops.wireDirection") };
   if ((findNode(g, from.node)?.graph ?? "") !== (findNode(g, to.node)?.graph ?? "")) return { ok: false, error: "A wire can't go from one graph to another." };
   let ft = outType(g, from)!;
   let tt = inType(g, to)!;
@@ -108,7 +109,7 @@ export function canConnect(g: Graph, from: PinRef, to: PinRef): Check & { adapt?
   if (!compatible(ft, tt)) {
     const a = adaptFor(g, from, to);
     const g2 = a && withParams(g, a.node, a.patch);
-    if (!a || !g2 || !compatible(outType(g2, from) ?? "any", inType(g2, to) ?? "any")) return { ok: false, error: `A ${typeLabel(g, ft)} wire can't go into a ${typeLabel(g, tt)} pin.` };
+    if (!a || !g2 || !compatible(outType(g2, from) ?? "any", inType(g2, to) ?? "any")) return { ok: false, error: tr("studio:ops.wireType", { from: typeLabel(g, ft), to: typeLabel(g, tt) }) };
     adapt = a;
     ft = outType(g2, from)!;
     tt = inType(g2, to)!;
@@ -119,9 +120,9 @@ export function canConnect(g: Graph, from: PinRef, to: PinRef): Check & { adapt?
     const wiredAlready = n && g.edges.some((e) => e.from.node === n.id || e.to.node === n.id);
     if (a && !wiredAlready) adapt = a;
   }
-  if (g.edges.some((e) => e.from.node === from.node && e.from.pin === from.pin && e.to.node === to.node && e.to.pin === to.pin)) return { ok: false, error: "Those are already wired." };
+  if (g.edges.some((e) => e.from.node === from.node && e.from.pin === from.pin && e.to.node === to.node && e.to.pin === to.pin)) return { ok: false, error: tr("studio:ops.alreadyWired") };
   const flow = ft === "exec" || tt === "exec";
-  if (flow && makesLoop(g, from.node, to)) return { ok: false, error: "That would make the flow go round in a circle. Use a For Loop, While Loop or Repeat." };
+  if (flow && makesLoop(g, from.node, to)) return { ok: false, error: tr("studio:ops.flowLoop") };
   const toReroute = nodeDef(findNode(g, to.node)!.type)?.reroute;
   const replaces = g.edges
     .filter((e) => (flow && e.from.node === from.node && e.from.pin === from.pin) || ((!flow || toReroute) && e.to.node === to.node && e.to.pin === to.pin))
@@ -350,7 +351,7 @@ const cleanName = (s: string, fallback: string) => [...s].filter((c) => /[\p{L}\
 export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "macro", tab = ""): { graph: Graph; id: string } | { error: string } {
   const pick = new Set(ids);
   const inside = g.nodes.filter((n) => pick.has(n.id) && (n.graph ?? "") === tab && !nodeDef(n.type)?.event && !["fn.return", "macro.exit"].includes(n.type));
-  if (!inside.length) return { error: "Select the nodes to collapse first (not events or entry nodes)." };
+  if (!inside.length) return { error: tr("studio:ops.collapseSelect") };
   const inIds = new Set(inside.map((n) => n.id));
   const comingIn = g.edges.filter((e) => !inIds.has(e.from.node) && inIds.has(e.to.node));
   const goingOut = g.edges.filter((e) => inIds.has(e.from.node) && !inIds.has(e.to.node));
@@ -362,8 +363,8 @@ export function collapse(g: Graph, ids: Iterable<string>, kind: "function" | "ma
   const flowOuts = [...new Map(goingOut.filter(isFlow).map((e) => [key(e.from), e.from])).values()];
   const dataOuts = [...new Map(goingOut.filter((e) => !isFlow(e)).map((e) => [key(e.from), e.from])).values()];
   const pure = kind === "function" && !flowIns.length && !flowOuts.length && inside.every((n) => nodeDef(n.type)?.pure);
-  if (kind === "function" && !pure && (flowIns.length !== 1 || flowOuts.length > 1)) return { error: "A Function has one flow coming in and at most one going out: select a run of nodes in one flow (or collapse to a Macro)." };
-  if (kind === "function" && inside.some((n) => ["timer.delay", "timer.retrigger", "timer.repeat", "timer.countdown", "msg.menu"].includes(n.type))) return { error: "A Function runs straight through: Delay, Repeat, Countdown and Menu can't go in one (collapse to a Macro)." };
+  if (kind === "function" && !pure && (flowIns.length !== 1 || flowOuts.length > 1)) return { error: tr("studio:ops.collapseFlow") };
+  if (kind === "function" && inside.some((n) => ["timer.delay", "timer.retrigger", "timer.repeat", "timer.countdown", "msg.menu"].includes(n.type))) return { error: tr("studio:ops.collapseWait") };
   const memberName = (r: PinRef, dir: "in" | "out") => {
     const p = dir === "in" ? outPin(g, r) : outPin(g, r);
     return cleanName(p?.label || typeLabel(g, outType(g, r) ?? "any"), dir === "in" ? "In" : "Out");

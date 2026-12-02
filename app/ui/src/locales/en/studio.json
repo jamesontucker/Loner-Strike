@@ -92,7 +92,10 @@
     "startsWithAnEvent": "“{{name}}” starts with an event, so it went onto the Event Graph.",
     "aNewVariableRead": "A new variable, read into this pin",
     "aNewVariableSet": "A new variable, set from this pin",
-    "flowPinsAndPins": "Flow pins and pins of any type can't be variables"
+    "flowPinsAndPins": "Flow pins and pins of any type can't be variables",
+    "menuPin": "Pin",
+    "menuWire": "Wire",
+    "menuNode": "Node"
   },
   "colorField": {
     "alpha": "Alpha",
@@ -393,7 +396,8 @@
       "function": "Make a new one and use it here (also: + next to Functions in the My mode panel on the left)"
     },
     "on": "On",
-    "playersTo": "to"
+    "playersTo": "to",
+    "detailsKind": "Details · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -404,7 +408,11 @@
     "pickABone": "Pick a bone…",
     "thisModelHasNoBones": "This model has no bones",
     "thisModelHasNoAttachments": "This model has no attachments",
-    "theStandardPlayerSkeleton": "The standard player skeleton (the game isn't set up here)."
+    "theStandardPlayerSkeleton": "The standard player skeleton (the game isn't set up here).",
+    "attachmentN": "Attachment {{n}}",
+    "attachmentNamed": "Attachment {{n}}: {{name}}",
+    "attachmentOn": "Attachment {{n}} (on {{bone}})",
+    "attachmentNamedOn": "Attachment {{n}}: {{name}} (on {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Save to my library",
@@ -573,7 +581,10 @@
     "matchesItsSetting": "Matches its setting",
     "quickAddHoldAKey": "Quick add: hold a key and click empty space:",
     "fromMyMode": "From My mode: {{hint}}.",
-    "noNodeMatches": "No node matches that."
+    "noNodeMatches": "No node matches that.",
+    "pinRun": "Run",
+    "pinThen": "Then",
+    "addedName": "Added {{name}}."
   },
   "nodes": {
     "aWholeNumber": "A whole number",
@@ -590,7 +601,9 @@
     "breakpointTheWorldPausesHere": "Breakpoint: the world pauses here (click to remove)",
     "addABreakpointF9": "Add a breakpoint (F9)",
     "addAPinUp": "Add a pin (up to {{max}})",
-    "thisPinWasRemoved": "This pin was removed in an update. Re-wire or delete it."
+    "thisPinWasRemoved": "This pin was removed in an update. Re-wire or delete it.",
+    "lastResult": "Last: {{result}}",
+    "ran": "Ran"
   },
   "palette": {
     "addANode": "Add a node",
@@ -682,7 +695,8 @@
       "values": "Values",
       "actions": "Actions"
     },
-    "itsFields": "A {{name}}'s fields."
+    "itsFields": "A {{name}}'s fields.",
+    "favorites": "Favorites"
   },
   "requirements": {
     "recommendedMaps": "Recommended maps",
@@ -777,7 +791,9 @@
     "nothingCompiledYet": "Nothing compiled yet in this session.",
     "them": "Show them",
     "stepsSummary": "The steps ({{count}}, about {{secs}} s)",
-    "secs": "{{secs}} s"
+    "secs": "{{secs}} s",
+    "letBotsUseIt": "Let bots use it",
+    "offerItToBots": "Offer it to bots"
   },
   "studioPage": {
     "find": "Find…",
@@ -910,7 +926,8 @@
     "removeTheMode": "Remove the mode “{{name}}” from the game? The graph is kept.",
     "runTheRealCompiler": "Run the real compiler on this mode, without installing it or starting the game ({{mod}}B or F7)",
     "graphHasChanges": "This graph has changes that aren't saved. Start a new one anyway?",
-    "thisGraphHasChangesThatArent": "This graph has changes that aren't saved. Open the example anyway?"
+    "thisGraphHasChangesThatArent": "This graph has changes that aren't saved. Open the example anyway?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Graphs",
@@ -963,7 +980,18 @@
     "rowsRefused_other": "{{count}} rows weren't imported. Fix them below and import again:",
     "lineReason": "Line {{line}}: {{reason}}",
     "andMore_one": "and {{count}} more",
-    "andMore_other": "and {{count}} more"
+    "andMore_other": "and {{count}} more",
+    "rowCell": "Row {{row}}, {{name}}",
+    "colType": {
+      "number": "Number",
+      "text": "Text",
+      "bool": "Yes/No",
+      "weapon": "Weapon",
+      "entname": "Entity name",
+      "model": "Model",
+      "sprite": "Sprite",
+      "sound": "Sound"
+    }
   },
   "timelineEditor": {
     "timelineName": "Timeline name",
@@ -1011,7 +1039,8 @@
     },
     "addTrack": "+ {{kind}} track",
     "itsTangentsGoBack": "Its tangents go back to following its neighbors",
-    "keyAtS": "{{name}}: key at {{time}} s"
+    "keyAtS": "{{name}}: key at {{time}} s",
+    "keyAxis": "Key {{axis}}"
   },
   "tour": {
     "studioTour": "Studio tour",
@@ -1044,7 +1073,11 @@
     "theQuickCheckRuns": "The quick check runs as you edit and lists anything that won't work, like a node nothing runs or a missing wire. Click a problem to jump to its node.",
     "runsTheRealCompiler": "Runs the real compiler on the mode, without installing it or starting the game. The icon beside it turns green when it's good.",
     "playsTheMode": "Plays the mode on a hidden server with bots for about two minutes and reports what happened: errors tied to their nodes, how heavy it is, and which nodes never ran. Your game isn't touched.",
-    "startsTheGame": "Starts the game in this mode with bots, with the debugger on: nodes light up as they run, and you can set breakpoints. Pick the map and the number of bots beside it."
+    "startsTheGame": "Starts the game in this mode with bots, with the debugger on: nodes light up as they run, and you can set breakpoints. Pick the map and the number of bots beside it.",
+    "stepOf": "{{step}} of {{total}}",
+    "close": "Close",
+    "done": "Done",
+    "next": "Next"
   },
   "typePicker": {
     "flow": "Flow",
@@ -1132,7 +1165,9 @@
     "editedDaysAgo_one": "Edited {{count}} day ago",
     "editedDaysAgo_other": "Edited {{count}} days ago",
     "edited": "Edited {{date}}",
-    "moreForName": "More for {{name}}"
+    "moreForName": "More for {{name}}",
+    "nodes_one": "{{count}} node",
+    "nodes_other": "{{count}} nodes"
   },
   "count": {
     "warnings_one": "{{count}} warning",
@@ -1245,5 +1280,111 @@
     "alive": "{{name}} ({{team}}, {{hp}} hp)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} hp, {{weapon}})",
     "dead": "{{name}} ({{team}}, dead)"
+  },
+  "a11y": {
+    "openName": "Open {{name}}",
+    "removeName": "Remove {{name}}",
+    "deleteName": "Delete {{name}}",
+    "exportName": "Export {{name}}",
+    "closeName": "Close {{name}}",
+    "colorName": "Color {{name}}",
+    "settingName": "Setting {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "One zombie; whoever it kills turns. Teams, a round clock and a Function."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Each kill gives the next gun; a knife kill wins. Per-player variables and a data table."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Hold the hill to score. A capture point, a map marker, a timer and team scores."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "One bullet, a kill gives one more, three lives. Ammo, damage and lives."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Kill the big one to become it. Player looks, a bonus, and bots told to hunt."
+    },
+    "quest": {
+      "name": "The Quest Giver",
+      "blurb": "An NPC asks you to find his note; bring it back and he pays. Per-player flags, a conversation and an interactable."
+    },
+    "exampleName": "{{name}} (example)",
+    "tourName": "{{name}} (tour)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Something went wrong here.",
+    "session": "Map {{map}} loaded: the debugger is connected.",
+    "ran": "{{node}} ran",
+    "pausedAt": "Paused at {{node}}",
+    "worldPaused": "The world is paused",
+    "resumed": "Resumed (paused for {{seconds}} s)",
+    "round": "Round {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Wires go from an output (right) to an input (left).",
+    "wireType": "A {{from}} wire can't go into a {{to}} pin.",
+    "alreadyWired": "Those are already wired.",
+    "flowLoop": "That would make the flow go round in a circle. Use a For Loop, While Loop or Repeat.",
+    "collapseSelect": "Select the nodes to collapse first (not events or entry nodes).",
+    "collapseFlow": "A Function has one flow coming in and at most one going out: select a run of nodes in one flow (or collapse to a Macro).",
+    "collapseWait": "A Function runs straight through: Delay, Repeat, Countdown and Menu can't go in one (collapse to a Macro).",
+    "pinsFixed": "This node's pins are fixed.",
+    "thisNode": "This node",
+    "pinsAtMost": "{{node}} has {{max}} at most.",
+    "pinsAtLeast": "{{node}} needs at least {{min}}.",
+    "lastPinWired": "The last pin has a wire: take it off first.",
+    "refreshNone": "Every node is up to date: nothing was removed by an update.",
+    "orphanedWires_one": "{{count}} orphaned wire",
+    "orphanedWires_other": "{{count}} orphaned wires",
+    "orphanedSettings_one": "{{count}} orphaned setting",
+    "orphanedSettings_other": "{{count}} orphaned settings",
+    "olderNodes_one": "{{count}} older node",
+    "olderNodes_other": "{{count}} older nodes",
+    "refreshed": "Nodes refreshed: {{parts}}. They're marked red on the canvas and listed in Problems: {{list}}",
+    "tooBigToSave": "That graph is too big to save: it has {{nodes}} nodes and {{wires}} wires, and a graph can have at most {{maxNodes}} nodes and {{maxWires}} wires. Move some of it into a Function or Macro, or remove what you don't need.",
+    "notAGraph": "That isn't a Game Mode Studio graph.",
+    "newerGraph": "That graph was made by a newer Loner-Strike (graph version {{version}}). Update the app to open it.",
+    "tooBigToOpen": "That graph is too big to open: it has {{nodes}} nodes and {{wires}} wires (at most {{maxNodes}} and {{maxWires}}).",
+    "damagedFile": "That graph file is damaged ({{where}}: {{why}}).",
+    "cantPromote": "That pin can't be a variable (flow pins and pins of any type can't).",
+    "localMade": "Local variable “{{name}}” made and wired in.",
+    "variableMade": "Variable “{{name}}” made and wired in."
+  },
+  "tables": {
+    "addedRows_one": "Added {{count}} row",
+    "addedRows_other": "Added {{count}} rows",
+    "addedRowsHeader_one": "Added {{count}} row (the first row was the column names)",
+    "addedRowsHeader_other": "Added {{count}} rows (the first row was the column names)",
+    "didntFit": "{{count}} didn't fit ({{max}} rows at most)",
+    "refused": "{{count}} refused: {{list}}",
+    "lineReason": "line {{line}}, {{reason}}",
+    "andMore": "; and {{count}} more",
+    "pickKey": "Pick the key column (Get Row finds rows by it).",
+    "sameKey": "Row {{row}} has the same key as another row.",
+    "tooManyCells": "The tables have {{cells}} cells together; the most is {{max}}.",
+    "cell": {
+      "emptyNumber": "is empty (a number is needed)",
+      "notNumber": "“{{text}}” isn't a number",
+      "outOfRange": "{{text}} is out of range (-1,000,000 to 1,000,000)",
+      "notYesNo": "“{{text}}” isn't yes or no",
+      "notOneOf": "“{{text}}” isn't one of {{values}}",
+      "notItsValue": "“{{text}}” isn't one of its values",
+      "notWeapon": "“{{text}}” isn't a weapon name (ak47, awp, knife...)",
+      "notSound": "“{{text}}” isn't a sound (a .wav from inside sound/)",
+      "notSprite": "“{{text}}” isn't a sprite (sprites/….spr)",
+      "notModel": "“{{text}}” isn't a model (models/….mdl)",
+      "tooLong": "is longer than {{max}} letters",
+      "badChars": "has {{chars}}, which a table can't hold"
+    },
+    "valuesNeeded_one": "{{count}} value, {{needed}} needed ({{columns}})",
+    "valuesNeeded_other": "{{count}} values, {{needed}} needed ({{columns}})",
+    "cellWhy": "{{name}} {{why}}"
   }
 }

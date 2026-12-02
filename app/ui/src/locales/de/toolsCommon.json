@@ -585,5 +585,14 @@
       "list": "Sounds",
       "none": "Kein Sound passt."
     }
+  },
+  "history": "Verlauf",
+  "justNow": "gerade eben",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Öffnen",
+  "busy": {
+    "restoring": "Wird wiederhergestellt…",
+    "restoringDefaults": "Standards werden wiederhergestellt…",
+    "checking": "Prüft…"
   }
 }

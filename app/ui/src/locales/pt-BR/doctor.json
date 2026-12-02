@@ -205,5 +205,12 @@
   "viewTodo": "Para conferir",
   "viewAll": "Todas",
   "passedOf": "{{passed}}/{{total}} aprovadas",
-  "safeFixesInfo": "As correções seguras nunca substituem um arquivo: copiar só adiciona arquivos da pasta de outro jogo, e a lista de download (.res) só lista arquivos. As duas ficam guardadas no Histórico."
+  "safeFixesInfo": "As correções seguras nunca substituem um arquivo: copiar só adiciona arquivos da pasta de outro jogo, e a lista de download (.res) só lista arquivos. As duas ficam guardadas no Histórico.",
+  "check": "Verificar",
+  "kind": {
+    "sky": "Céu",
+    "models": "Modelos",
+    "sprites": "Sprites",
+    "sounds": "Sons"
+  }
 }

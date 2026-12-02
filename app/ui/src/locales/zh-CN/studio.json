@@ -88,7 +88,10 @@
     "startsWithAnEvent": "“{{name}}”以事件开头，所以放到了事件图表里。",
     "aNewVariableRead": "新建变量，读入这个引脚",
     "aNewVariableSet": "新建变量，由这个引脚设置",
-    "flowPinsAndPins": "执行引脚和任意类型的引脚不能变成变量"
+    "flowPinsAndPins": "执行引脚和任意类型的引脚不能变成变量",
+    "menuPin": "引脚",
+    "menuWire": "连线",
+    "menuNode": "节点"
   },
   "colorField": {
     "alpha": "不透明度",
@@ -383,7 +386,8 @@
       "function": "新建一个并在这里使用（也可以：左侧“我的模式”面板里“函数”旁边的 +）"
     },
     "on": "开启",
-    "playersTo": "到"
+    "playersTo": "到",
+    "detailsKind": "详情 · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "骨骼",
@@ -394,7 +398,11 @@
     "pickABone": "选择骨骼…",
     "thisModelHasNoBones": "这个模型没有骨骼",
     "thisModelHasNoAttachments": "这个模型没有附着点",
-    "theStandardPlayerSkeleton": "标准玩家骨骼（这里还没设置好游戏）。"
+    "theStandardPlayerSkeleton": "标准玩家骨骼（这里还没设置好游戏）。",
+    "attachmentN": "附着点 {{n}}",
+    "attachmentNamed": "附着点 {{n}}：{{name}}",
+    "attachmentOn": "附着点 {{n}}（在 {{bone}} 上）",
+    "attachmentNamedOn": "附着点 {{n}}：{{name}}（在 {{bone}} 上）"
   },
   "myBlueprint": {
     "saveToMyLibrary": "保存到我的库",
@@ -560,7 +568,10 @@
     "matchesItsSetting": "与它的设置一致",
     "quickAddHoldAKey": "快速添加：按住一个键并点击空白处：",
     "fromMyMode": "来自“我的模式”：{{hint}}。",
-    "noNodeMatches": "没有匹配的节点。"
+    "noNodeMatches": "没有匹配的节点。",
+    "pinRun": "运行",
+    "pinThen": "然后",
+    "addedName": "已添加 {{name}}。"
   },
   "nodes": {
     "aWholeNumber": "整数",
@@ -577,7 +588,9 @@
     "breakpointTheWorldPausesHere": "断点：世界在这里暂停（点击移除）",
     "addABreakpointF9": "添加断点（F9）",
     "addAPinUp": "添加引脚（最多 {{max}} 个）",
-    "thisPinWasRemoved": "这个引脚在更新中被移除了。重新连线或删除它。"
+    "thisPinWasRemoved": "这个引脚在更新中被移除了。重新连线或删除它。",
+    "lastResult": "上次：{{result}}",
+    "ran": "已运行"
   },
   "palette": {
     "addANode": "添加节点",
@@ -669,7 +682,8 @@
       "values": "值",
       "actions": "操作"
     },
-    "itsFields": "{{name}} 的各个字段。"
+    "itsFields": "{{name}} 的各个字段。",
+    "favorites": "收藏"
   },
   "requirements": {
     "recommendedMaps": "推荐地图",
@@ -761,7 +775,9 @@
     "nothingCompiledYet": "本次还没有编译过。",
     "them": "显示它们",
     "stepsSummary": "步骤（{{count}} 步，约 {{secs}} 秒）",
-    "secs": "{{secs}} 秒"
+    "secs": "{{secs}} 秒",
+    "letBotsUseIt": "让机器人使用",
+    "offerItToBots": "提供给机器人"
   },
   "studioPage": {
     "find": "查找…",
@@ -894,7 +910,8 @@
     "removeTheMode": "把模式“{{name}}”从游戏中移除？节点图会保留。",
     "runTheRealCompiler": "对这个模式运行真正的编译器，不安装也不启动游戏（{{mod}}B 或 F7）",
     "graphHasChanges": "这个节点图有未保存的修改。仍然新建？",
-    "thisGraphHasChangesThatArent": "这个节点图有未保存的修改。仍然打开示例？"
+    "thisGraphHasChangesThatArent": "这个节点图有未保存的修改。仍然打开示例？",
+    "crumb": "{{kind}}：{{name}}"
   },
   "tabBar": {
     "graphs": "节点图",
@@ -943,7 +960,18 @@
     "rowsUsedBy_other": "{{rows}}/{{max}} 行 · 被 {{count}} 个节点使用",
     "rowsRefused_other": "有 {{count}} 行没有导入。修正下面的问题后重新导入：",
     "lineReason": "第 {{line}} 行：{{reason}}",
-    "andMore_other": "还有 {{count}} 行"
+    "andMore_other": "还有 {{count}} 行",
+    "rowCell": "第 {{row}} 行，{{name}}",
+    "colType": {
+      "number": "数字",
+      "text": "文本",
+      "bool": "是/否",
+      "weapon": "武器",
+      "entname": "实体名",
+      "model": "模型",
+      "sprite": "Sprite",
+      "sound": "声音"
+    }
   },
   "timelineEditor": {
     "timelineName": "Timeline 名称",
@@ -990,7 +1018,8 @@
     },
     "addTrack": "+ {{kind}}轨道",
     "itsTangentsGoBack": "它的切线恢复为跟随相邻关键帧",
-    "keyAtS": "{{name}}：{{time}} 秒处的关键帧"
+    "keyAtS": "{{name}}：{{time}} 秒处的关键帧",
+    "keyAxis": "关键帧 {{axis}}"
   },
   "tour": {
     "studioTour": "Studio 导览",
@@ -1023,7 +1052,11 @@
     "theQuickCheckRuns": "快速检查会在你编辑时运行，列出所有不能正常工作的东西，比如没有被执行的节点或缺少的连线。点击问题可以跳到对应节点。",
     "runsTheRealCompiler": "对模式运行真正的编译器，不安装也不启动游戏。通过时旁边的图标会变绿。",
     "playsTheMode": "在隐藏服务器上带机器人把模式玩大约两分钟，并报告发生了什么：对应到节点的错误、开销有多大、哪些节点从未运行。不会动你的游戏。",
-    "startsTheGame": "带机器人用这个模式启动游戏，并开启调试器：节点运行时会亮起，你还可以设断点。地图和机器人数量在旁边选择。"
+    "startsTheGame": "带机器人用这个模式启动游戏，并开启调试器：节点运行时会亮起，你还可以设断点。地图和机器人数量在旁边选择。",
+    "stepOf": "{{step}} / {{total}}",
+    "close": "关闭",
+    "done": "完成",
+    "next": "下一步"
   },
   "typePicker": {
     "flow": "执行流",
@@ -1104,7 +1137,8 @@
     "editedYesterday": "昨天编辑",
     "editedDaysAgo_other": "{{count}} 天前编辑",
     "edited": "编辑于 {{date}}",
-    "moreForName": "{{name}} 的更多操作"
+    "moreForName": "{{name}} 的更多操作",
+    "nodes_other": "{{count}} 个节点"
   },
   "count": {
     "warnings_other": "{{count}} 个警告",
@@ -1212,5 +1246,105 @@
     "alive": "{{name}}（{{team}}，{{hp}} HP）",
     "aliveWeapon": "{{name}}（{{team}}，{{hp}} HP，{{weapon}}）",
     "dead": "{{name}}（{{team}}，已死亡）"
+  },
+  "a11y": {
+    "openName": "打开 {{name}}",
+    "removeName": "移除 {{name}}",
+    "deleteName": "删除 {{name}}",
+    "exportName": "导出 {{name}}",
+    "closeName": "关闭 {{name}}",
+    "colorName": "{{name}} 的颜色",
+    "settingName": "设置项 {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "一只僵尸，被它杀死的人也会变成僵尸。演示队伍、回合计时和函数。"
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "每次击杀换下一把枪，刀杀直接获胜。演示每个玩家各自的变量和数据表。"
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "守住山丘来得分。演示占领据点、地图标记、计时器和队伍得分。"
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "只有一发子弹，每次击杀再给一发，三条命。演示弹药、伤害和生命数。"
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "干掉大块头，你就成为它。演示玩家外观、加成，以及让机器人去追杀。"
+    },
+    "quest": {
+      "name": "The Quest Giver",
+      "blurb": "一个 NPC 请你帮他找回纸条，带回来他就付钱。演示每个玩家的标记、对话和可互动物。"
+    },
+    "exampleName": "{{name}}（示例）",
+    "tourName": "{{name}}（导览）"
+  },
+  "debugLog": {
+    "somethingWentWrong": "这里出错了。",
+    "session": "已加载地图 {{map}}：调试器已连接。",
+    "ran": "{{node}} 已运行",
+    "pausedAt": "暂停于 {{node}}",
+    "worldPaused": "世界已暂停",
+    "resumed": "已继续（暂停了 {{seconds}} 秒）",
+    "round": "第 {{round}} 回合，{{phase}}"
+  },
+  "ops": {
+    "wireDirection": "连线从输出（右侧）接到输入（左侧）。",
+    "wireType": "{{from}} 连线不能接到 {{to}} 引脚上。",
+    "alreadyWired": "它们已经连上了。",
+    "flowLoop": "这样执行流会绕成一个圈。请用“For 循环”“While 循环”或“重复”。",
+    "collapseSelect": "请先选中要折叠的节点（事件和入口节点除外）。",
+    "collapseFlow": "函数只有一条执行流进入，最多一条出去：请选中同一条执行流上连续的一串节点（或折叠为宏）。",
+    "collapseWait": "函数会一口气运行完：“延迟”“重复”“倒计时”和“菜单”不能放进函数（请折叠为宏）。",
+    "pinsFixed": "这个节点的引脚数量是固定的。",
+    "thisNode": "这个节点",
+    "pinsAtMost": "{{node}} 最多只能有 {{max}} 个。",
+    "pinsAtLeast": "{{node}} 至少需要 {{min}} 个。",
+    "lastPinWired": "最后一个引脚接着连线：请先断开它。",
+    "refreshNone": "所有节点都是最新的：没有任何内容因更新而被移除。",
+    "orphanedWires_other": "{{count}} 条孤立连线",
+    "orphanedSettings_other": "{{count}} 个孤立设置项",
+    "olderNodes_other": "{{count}} 个旧节点",
+    "refreshed": "节点已刷新：{{parts}}。它们在画布上标为红色，并列在“问题”中：{{list}}",
+    "tooBigToSave": "这个节点图太大，无法保存：它有 {{nodes}} 个节点和 {{wires}} 条连线，而一个节点图最多只能有 {{maxNodes}} 个节点和 {{maxWires}} 条连线。把一部分移进函数或宏，或者删掉不需要的部分。",
+    "notAGraph": "这不是 Game Mode Studio 的节点图。",
+    "newerGraph": "这个节点图是用更新版本的 Loner-Strike 做的（节点图版本 {{version}}）。请更新应用后再打开。",
+    "tooBigToOpen": "这个节点图太大，无法打开：它有 {{nodes}} 个节点和 {{wires}} 条连线（最多 {{maxNodes}} 个和 {{maxWires}} 条）。",
+    "damagedFile": "这个节点图文件已损坏（{{where}}：{{why}}）。",
+    "cantPromote": "这个引脚不能提升为变量（执行引脚和任意类型的引脚都不行）。",
+    "localMade": "已创建局部变量“{{name}}”并接好连线。",
+    "variableMade": "已创建变量“{{name}}”并接好连线。"
+  },
+  "tables": {
+    "addedRows_other": "已添加 {{count}} 行",
+    "addedRowsHeader_other": "已添加 {{count}} 行（第一行是列名）",
+    "didntFit": "{{count}} 行放不下（最多 {{max}} 行）",
+    "refused": "{{count}} 行被拒：{{list}}",
+    "lineReason": "第 {{line}} 行，{{reason}}",
+    "andMore": "；还有 {{count}} 行",
+    "pickKey": "选择主键列（“获取行”靠它查找行）。",
+    "sameKey": "第 {{row}} 行的键和另一行重复。",
+    "tooManyCells": "所有表加起来有 {{cells}} 个单元格，最多 {{max}} 个。",
+    "cell": {
+      "emptyNumber": "为空（需要数字）",
+      "notNumber": "“{{text}}”不是数字",
+      "outOfRange": "{{text}} 超出范围（-1,000,000 到 1,000,000）",
+      "notYesNo": "“{{text}}”不是是或否",
+      "notOneOf": "“{{text}}”不在这些值中：{{values}}",
+      "notItsValue": "“{{text}}”不是它的可选值",
+      "notWeapon": "“{{text}}”不是武器名（ak47、awp、knife...）",
+      "notSound": "“{{text}}”不是声音（sound/ 里的 .wav）",
+      "notSprite": "“{{text}}”不是 sprite（sprites/….spr）",
+      "notModel": "“{{text}}”不是模型（models/….mdl）",
+      "tooLong": "超过 {{max}} 个字符",
+      "badChars": "含有表格无法保存的字符 {{chars}}"
+    },
+    "valuesNeeded_other": "{{count}} 个值，需要 {{needed}} 个（{{columns}}）",
+    "cellWhy": "{{name}}：{{why}}"
   }
 }

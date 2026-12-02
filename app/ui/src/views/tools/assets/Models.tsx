@@ -197,7 +197,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
           </Rows>
         )}
         <dl className="assets-facts">
-          <dt>{tx("triangles")}</dt><dd>{b ? Math.round(triangles).toLocaleString() : "…"}</dd>
+          <dt>{tx("triangles")}</dt><dd>{b ? fmtNumber(Math.round(triangles)) : "…"}</dd>
           <dt>{tx("bones")}</dt><dd>{b ? b.bones.length : "…"}</dd>
           <dt>{tx("file")}</dt><dd>{tr("common:units.kb", { n: fmtNumber(Math.round(item.size / 1024)) })}</dd>
           {info.data && info.data.maps.length > 0 && (<>

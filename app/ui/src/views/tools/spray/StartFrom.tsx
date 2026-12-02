@@ -9,7 +9,7 @@ import { EditorDialog } from "../editor/EditorDialog";
 import { toPng } from "./doc";
 import type { DesignInfo } from "./sprayApi";
 import { TEMPLATES, type Template } from "./templates";
-import { tr, type Vars } from "../../../i18n";
+import { fmtDate, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** Template pictures, drawn once the fonts are in (the game's font draws late the first time). */
@@ -104,7 +104,7 @@ export function StartFrom({
                   <span className="sc-start-pic">{d.thumb ? <img src={d.thumb} alt="" /> : null}</span>
                   <span className="sc-start-text">
                     <strong>{d.name}</strong>
-                    <small className="muted">{openId === d.id ? tx("openNow") : d.updated ? tx("savedNote", { date: new Date(d.updated * 1000).toLocaleDateString(undefined, { dateStyle: "medium" }) }) : tx("savedAlt")}</small>
+                    <small className="muted">{openId === d.id ? tx("openNow") : d.updated ? tx("savedNote", { date: fmtDate(d.updated * 1000, { dateStyle: "medium" }) }) : tx("savedAlt")}</small>
                   </span>
                 </button>
                 <button type="button" className="btn small icon sc-start-del" aria-label={tx("deleteAlt", { name: d.name })} title={tx("delete")} onClick={() => onDelete(d)}>

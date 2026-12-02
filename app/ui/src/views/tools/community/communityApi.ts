@@ -1,7 +1,7 @@
 // Community creations' server side (tools/community.rs). Files live on GameBanana; the
 // Loner-Strike index adds modes, bot readiness, bot simulation results and trust.
 
-import { fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i18n";
+import { fmtDate, fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
@@ -290,5 +290,5 @@ export const ago = (ts: number) => {
   if (d < 3600) return tx("justNow");
   if (d < 86400) return tx("hAgo", { count: Math.round(d / 3600) });
   if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? tx("yesterday") : tx("daysAgo", { count: Math.round(d / 86400) });
-  return new Date(ts * 1000).toLocaleDateString();
+  return fmtDate(ts * 1000);
 };

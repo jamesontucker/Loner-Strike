@@ -212,5 +212,11 @@
     "point": "Skopiowano punkt: {{xyz}}",
     "origin": "Skopiowano origin: {{xyz}}",
     "center": "Skopiowano środek: {{xyz}}"
+  },
+  "dir": {
+    "north": "Północ",
+    "east": "Wschód",
+    "south": "Południe",
+    "west": "Zachód"
   }
 }

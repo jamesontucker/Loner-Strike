@@ -9,13 +9,13 @@ import { useStudio } from "./store";
 import { parseGraph, type Graph } from "./schema";
 import * as api from "./studioApi";
 import { compareGraphs, useMarks } from "./versionOps";
-import { tr } from "../../../i18n";
+import { fmtDate, tr } from "../../../i18n";
 
 export type Version = { n: number; at: number; nodes: number; added: number; removed: number; changed: number };
 const when = (ms: number) => {
   const d = new Date(ms);
   const today = new Date().toDateString() === d.toDateString();
-  return today ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return today ? fmtDate(d, { hour: "2-digit", minute: "2-digit" }) : fmtDate(d, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 };
 
 export function VersionHistory({ onClose, toast }: { onClose: () => void; toast: (m: string, bad?: boolean) => void }) {

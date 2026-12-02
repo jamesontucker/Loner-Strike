@@ -233,7 +233,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
                 <span className={`st-mb-dot ${it.kind === "function" ? "fn" : it.kind === "macro" ? "mac" : it.kind === "struct" ? "st" : "en"}`} /> {it.name}
                 <span className="st-muted st-mb-note">{it.builtIn ? tr("studio:myBlueprint.built") : `v${it.itemVersion}`}</span>
               </button>
-              <button type="button" className="st-mb-add" title={tr("studio:myBlueprint.exportAsAFile")} aria-label={`Export ${it.name}`} onClick={() => exportItem(it)}>
+              <button type="button" className="st-mb-add" title={tr("studio:myBlueprint.exportAsAFile")} aria-label={tr("studio:a11y.exportName", { name: it.name })} onClick={() => exportItem(it)}>
                 ⤓
               </button>
               {!it.builtIn && (
@@ -241,7 +241,7 @@ function LibrarySection({ api, toast }: { api: CanvasApi | null; toast: (text: s
                   type="button"
                   className="st-mb-add"
                   title={tr("studio:myBlueprint.deleteFromMyLibrary")}
-                  aria-label={`Delete ${it.name}`}
+                  aria-label={tr("studio:a11y.deleteName", { name: it.name })}
                   onClick={() => void dropItem(it)}
                 >
                   ×
@@ -752,7 +752,7 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
                 type="button"
                 className="st-mb-add"
                 title={tr("studio:myBlueprint.deleteThisSnippet")}
-                aria-label={`Delete ${s.name}`}
+                aria-label={tr("studio:a11y.deleteName", { name: s.name })}
                 onClick={() => void dropSnippet(s)}
               >
                 ×

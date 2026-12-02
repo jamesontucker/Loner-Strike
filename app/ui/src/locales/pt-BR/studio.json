@@ -96,7 +96,10 @@
     "startsWithAnEvent": "\"{{name}}\" começa com um evento, então foi para o Event Graph.",
     "aNewVariableRead": "Uma variável nova, lida neste pin",
     "aNewVariableSet": "Uma variável nova, definida a partir deste pin",
-    "flowPinsAndPins": "Pins de fluxo e pins do tipo \"qualquer\" não podem virar variáveis"
+    "flowPinsAndPins": "Pins de fluxo e pins do tipo \"qualquer\" não podem virar variáveis",
+    "menuPin": "Pin",
+    "menuWire": "Fio",
+    "menuNode": "Node"
   },
   "colorField": {
     "alpha": "Alpha",
@@ -403,7 +406,8 @@
       "function": "Criar uma nova e usar aqui (também: o + ao lado de Funções no painel Meu modo à esquerda)"
     },
     "on": "Ligado",
-    "playersTo": "a"
+    "playersTo": "a",
+    "detailsKind": "Detalhes · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Osso (bone)",
@@ -414,7 +418,11 @@
     "pickABone": "Escolha um osso…",
     "thisModelHasNoBones": "Este modelo não tem ossos",
     "thisModelHasNoAttachments": "Este modelo não tem attachments",
-    "theStandardPlayerSkeleton": "O esqueleto padrão de jogador (o jogo não está configurado aqui)."
+    "theStandardPlayerSkeleton": "O esqueleto padrão de jogador (o jogo não está configurado aqui).",
+    "attachmentN": "Attachment {{n}}",
+    "attachmentNamed": "Attachment {{n}}: {{name}}",
+    "attachmentOn": "Attachment {{n}} (em {{bone}})",
+    "attachmentNamedOn": "Attachment {{n}}: {{name}} (em {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Salvar na minha biblioteca",
@@ -586,7 +594,10 @@
     "matchesItsSetting": "Segue a configuração dele",
     "quickAddHoldAKey": "Adição rápida: segure uma tecla e clique num espaço vazio:",
     "fromMyMode": "De Meu modo: {{hint}}.",
-    "noNodeMatches": "Nenhum node encontrado."
+    "noNodeMatches": "Nenhum node encontrado.",
+    "pinRun": "Rodar",
+    "pinThen": "Então",
+    "addedName": "{{name}} adicionado."
   },
   "nodes": {
     "aWholeNumber": "Um número inteiro",
@@ -603,7 +614,9 @@
     "breakpointTheWorldPausesHere": "Breakpoint: o mundo pausa aqui (clique para remover)",
     "addABreakpointF9": "Adicionar um breakpoint (F9)",
     "addAPinUp": "Adicionar um pin (até {{max}})",
-    "thisPinWasRemoved": "Este pin foi removido numa atualização. Religue ou exclua."
+    "thisPinWasRemoved": "Este pin foi removido numa atualização. Religue ou exclua.",
+    "lastResult": "Último: {{result}}",
+    "ran": "Rodou"
   },
   "palette": {
     "addANode": "Adicionar um node",
@@ -695,7 +708,8 @@
       "values": "Valores",
       "actions": "Ações"
     },
-    "itsFields": "Os campos de um {{name}}."
+    "itsFields": "Os campos de um {{name}}.",
+    "favorites": "Favoritos"
   },
   "requirements": {
     "recommendedMaps": "Mapas recomendados",
@@ -793,7 +807,9 @@
     "nothingCompiledYet": "Nada compilado ainda nesta sessão.",
     "them": "Mostrar",
     "stepsSummary": "Os passos ({{count}}, cerca de {{secs}} s)",
-    "secs": "{{secs}} s"
+    "secs": "{{secs}} s",
+    "letBotsUseIt": "Deixar os bots usarem",
+    "offerItToBots": "Oferecer aos bots"
   },
   "studioPage": {
     "find": "Procurar…",
@@ -926,7 +942,8 @@
     "removeTheMode": "Remover o modo \"{{name}}\" do jogo? O grafo é mantido.",
     "runTheRealCompiler": "Rodar o compilador de verdade neste modo, sem instalar nem iniciar o jogo ({{mod}}B ou F7)",
     "graphHasChanges": "Este grafo tem alterações não salvas. Começar um novo mesmo assim?",
-    "thisGraphHasChangesThatArent": "Este grafo tem alterações não salvas. Abrir o exemplo mesmo assim?"
+    "thisGraphHasChangesThatArent": "Este grafo tem alterações não salvas. Abrir o exemplo mesmo assim?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Grafos",
@@ -983,7 +1000,18 @@
     "lineReason": "Linha {{line}}: {{reason}}",
     "andMore_one": "e mais {{count}}",
     "andMore_many": "e mais {{count}}",
-    "andMore_other": "e mais {{count}}"
+    "andMore_other": "e mais {{count}}",
+    "rowCell": "Linha {{row}}, {{name}}",
+    "colType": {
+      "number": "Número",
+      "text": "Texto",
+      "bool": "Sim/Não",
+      "weapon": "Arma",
+      "entname": "Nome de entidade",
+      "model": "Modelo",
+      "sprite": "Sprite",
+      "sound": "Som"
+    }
   },
   "timelineEditor": {
     "timelineName": "Nome da Timeline",
@@ -1032,7 +1060,8 @@
     },
     "addTrack": "+ Trilha de {{kind}}",
     "itsTangentsGoBack": "As tangentes voltam a seguir as vizinhas",
-    "keyAtS": "{{name}}: key em {{time}} s"
+    "keyAtS": "{{name}}: key em {{time}} s",
+    "keyAxis": "Key {{axis}}"
   },
   "tour": {
     "studioTour": "Tour do Studio",
@@ -1065,7 +1094,11 @@
     "theQuickCheckRuns": "A verificação rápida roda enquanto você edita e lista tudo o que não vai funcionar, como um node que nada executa ou um fio faltando. Clique num problema para pular até o node dele.",
     "runsTheRealCompiler": "Roda o compilador de verdade no modo, sem instalar nem iniciar o jogo. O ícone ao lado fica verde quando está tudo certo.",
     "playsTheMode": "Joga o modo num servidor oculto com bots por cerca de dois minutos e relata o que aconteceu: erros ligados aos nodes, o quanto ele pesa e quais nodes nunca rodaram. Seu jogo não é afetado.",
-    "startsTheGame": "Inicia o jogo neste modo com bots, com o debugger ligado: os nodes acendem quando rodam, e você pode colocar breakpoints. Escolha o mapa e o número de bots ao lado."
+    "startsTheGame": "Inicia o jogo neste modo com bots, com o debugger ligado: os nodes acendem quando rodam, e você pode colocar breakpoints. Escolha o mapa e o número de bots ao lado.",
+    "stepOf": "{{step}} de {{total}}",
+    "close": "Fechar",
+    "done": "Concluir",
+    "next": "Próximo"
   },
   "typePicker": {
     "flow": "Fluxo",
@@ -1160,7 +1193,10 @@
     "editedDaysAgo_many": "Editado há {{count}} dias",
     "editedDaysAgo_other": "Editado há {{count}} dias",
     "edited": "Editado em {{date}}",
-    "moreForName": "Mais para {{name}}"
+    "moreForName": "Mais para {{name}}",
+    "nodes_one": "{{count}} node",
+    "nodes_many": "{{count}} nodes",
+    "nodes_other": "{{count}} nodes"
   },
   "count": {
     "warnings_one": "{{count}} aviso",
@@ -1278,5 +1314,117 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, morto)"
+  },
+  "a11y": {
+    "openName": "Abrir {{name}}",
+    "removeName": "Remover {{name}}",
+    "deleteName": "Excluir {{name}}",
+    "exportName": "Exportar {{name}}",
+    "closeName": "Fechar {{name}}",
+    "colorName": "Cor de {{name}}",
+    "settingName": "Configuração {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Um zumbi; quem ele mata vira zumbi. Times, um relógio de round e uma Função."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Cada kill dá a próxima arma; uma kill de faca vence. Variáveis por jogador e uma tabela de dados."
+    },
+    "hill": {
+      "name": "Rei da Colina",
+      "blurb": "Segure a colina para pontuar. Um ponto de captura, um marcador de mapa, um timer e pontos por time."
+    },
+    "chamber": {
+      "name": "Uma Bala na Agulha",
+      "blurb": "Uma bala, cada kill dá mais uma, três vidas. Munição, dano e vidas."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Mate o grandão para tomar o lugar dele. Visual do jogador, um bônus e bots mandados para caçar."
+    },
+    "quest": {
+      "name": "O NPC da Missão",
+      "blurb": "Um NPC pede para você achar o bilhete dele; traga de volta e ele paga. Flags por jogador, uma conversa e um interagível."
+    },
+    "exampleName": "{{name}} (exemplo)",
+    "tourName": "{{name}} (tour)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Algo deu errado aqui.",
+    "session": "Mapa {{map}} carregado: o debugger está conectado.",
+    "ran": "{{node}} rodou",
+    "pausedAt": "Pausado em {{node}}",
+    "worldPaused": "O mundo está pausado",
+    "resumed": "Retomado (ficou pausado {{seconds}} s)",
+    "round": "Round {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Os fios vão de uma saída (direita) para uma entrada (esquerda).",
+    "wireType": "Um fio de {{from}} não pode entrar num pin de {{to}}.",
+    "alreadyWired": "Esses já estão ligados.",
+    "flowLoop": "Isso faria o fluxo andar em círculo. Use \"Loop For\", \"Loop While\" ou \"Repetir\".",
+    "collapseSelect": "Selecione primeiro os nodes a recolher (não eventos nem nodes de entrada).",
+    "collapseFlow": "Uma Função tem um fluxo entrando e no máximo um saindo: selecione uma sequência de nodes num único fluxo (ou recolha em Macro).",
+    "collapseWait": "Uma Função roda direto, sem parar: \"Esperar\", \"Repetir\", \"Contagem regressiva\" e \"Menu\" não podem entrar nela (recolha em Macro).",
+    "pinsFixed": "Os pins deste node são fixos.",
+    "thisNode": "Este node",
+    "pinsAtMost": "{{node}} tem no máximo {{max}}.",
+    "pinsAtLeast": "{{node}} precisa de pelo menos {{min}}.",
+    "lastPinWired": "O último pin tem um fio ligado: remova-o primeiro.",
+    "refreshNone": "Todos os nodes estão atualizados: nenhuma atualização removeu nada.",
+    "orphanedWires_one": "{{count}} fio órfão",
+    "orphanedWires_many": "{{count}} fios órfãos",
+    "orphanedWires_other": "{{count}} fios órfãos",
+    "orphanedSettings_one": "{{count}} configuração órfã",
+    "orphanedSettings_many": "{{count}} configurações órfãs",
+    "orphanedSettings_other": "{{count}} configurações órfãs",
+    "olderNodes_one": "{{count}} node antigo",
+    "olderNodes_many": "{{count}} nodes antigos",
+    "olderNodes_other": "{{count}} nodes antigos",
+    "refreshed": "Nodes atualizados: {{parts}}. Eles estão marcados em vermelho no canvas e listados em Problemas: {{list}}",
+    "tooBigToSave": "Esse grafo é grande demais para salvar: tem {{nodes}} nodes e {{wires}} fios, e um grafo pode ter no máximo {{maxNodes}} nodes e {{maxWires}} fios. Mova parte dele para uma Função ou Macro, ou remova o que você não precisa.",
+    "notAGraph": "Isso não é um grafo do Game Mode Studio.",
+    "newerGraph": "Esse grafo foi feito por um Loner-Strike mais novo (versão do grafo {{version}}). Atualize o app para abri-lo.",
+    "tooBigToOpen": "Esse grafo é grande demais para abrir: tem {{nodes}} nodes e {{wires}} fios (no máximo {{maxNodes}} e {{maxWires}}).",
+    "damagedFile": "Esse arquivo de grafo está danificado ({{where}}: {{why}}).",
+    "cantPromote": "Esse pin não pode virar variável (pins de fluxo e pins do tipo Qualquer coisa não podem).",
+    "localMade": "Variável local \"{{name}}\" criada e ligada.",
+    "variableMade": "Variável \"{{name}}\" criada e ligada."
+  },
+  "tables": {
+    "addedRows_one": "{{count}} linha adicionada",
+    "addedRows_many": "{{count}} linhas adicionadas",
+    "addedRows_other": "{{count}} linhas adicionadas",
+    "addedRowsHeader_one": "{{count}} linha adicionada (a primeira linha tinha os nomes das colunas)",
+    "addedRowsHeader_many": "{{count}} linhas adicionadas (a primeira linha tinha os nomes das colunas)",
+    "addedRowsHeader_other": "{{count}} linhas adicionadas (a primeira linha tinha os nomes das colunas)",
+    "didntFit": "{{count}} ficaram de fora (no máximo {{max}} linhas)",
+    "refused": "{{count}} recusadas: {{list}}",
+    "lineReason": "linha {{line}}, {{reason}}",
+    "andMore": "; e mais {{count}}",
+    "pickKey": "Escolha a coluna-chave (\"Obter linha\" encontra as linhas por ela).",
+    "sameKey": "A linha {{row}} tem a mesma chave que outra linha.",
+    "tooManyCells": "As tabelas têm {{cells}} células juntas; o máximo é {{max}}.",
+    "cell": {
+      "emptyNumber": "vazio (precisa ser um número)",
+      "notNumber": "\"{{text}}\" não é um número",
+      "outOfRange": "{{text}} está fora do intervalo (-1.000.000 a 1.000.000)",
+      "notYesNo": "\"{{text}}\" não é sim nem não",
+      "notOneOf": "\"{{text}}\" não é um destes: {{values}}",
+      "notItsValue": "\"{{text}}\" não é um dos valores possíveis",
+      "notWeapon": "\"{{text}}\" não é um nome de arma (ak47, awp, knife...)",
+      "notSound": "\"{{text}}\" não é um som (um .wav de dentro de sound/)",
+      "notSprite": "\"{{text}}\" não é um sprite (sprites/….spr)",
+      "notModel": "\"{{text}}\" não é um modelo (models/….mdl)",
+      "tooLong": "tem mais de {{max}} letras",
+      "badChars": "tem {{chars}}, que uma tabela não aceita"
+    },
+    "valuesNeeded_one": "{{count}} valor, precisa de {{needed}} ({{columns}})",
+    "valuesNeeded_many": "{{count}} valores, precisa de {{needed}} ({{columns}})",
+    "valuesNeeded_other": "{{count}} valores, precisa de {{needed}} ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

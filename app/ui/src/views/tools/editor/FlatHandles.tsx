@@ -327,7 +327,7 @@ export function startFlatMove(ev: PointerEvent, st: RootState, view: FlatView, o
     d = [0, 0, 0];
     for (const ax of [u, v]) d[ax] = round(snap(b0[0][ax] + p[ax] - start[ax]) - b0[0][ax]);
     useEditor.setState({ preview: new THREE.Matrix4().makeTranslation(d[0], d[1], d[2]) });
-    useTools.getState().setHover(`Move ${d[u]}, ${d[v]}`);
+    useTools.getState().setHover(tr("editor:flatHandles.moveBy", { du: d[u], dv: d[v] }));
     st.invalidate();
   };
   const up = async () => {

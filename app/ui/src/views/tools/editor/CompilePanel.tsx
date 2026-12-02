@@ -471,7 +471,7 @@ export function CompilePanel() {
         endStep("game", "failed", lr.error);
         return toast(lr.error, true);
       }
-      setPhase("Joining…");
+      setPhase(tr("editor:compilePanel.joining"));
       endStep("game", "done", tr("editor:compilePanel.withBots", { count: bots }));
       outcome = "ok";
       toast(tr("editor:compilePanel.startingWithBots", { map, count: bots }));
@@ -674,7 +674,7 @@ export function CompilePanel() {
   // 1.0.1: the sticky row's words: the running step (a playtest) or stage (a compile), and its time
   const runStep = playing ? steps?.find((x) => x.state === "running") : undefined;
   const runStage = stages.find((r) => r.state === "running");
-  const liveName = ptAsked === "stop" || stopping ? "Stopping…" : ptAsked === "skip" ? "Skipping…" : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? `Compile: ${runStage.name}` : runStage.name) : playing ? phase ?? "Compile" : job?.label ?? "Compiling";
+  const liveName = ptAsked === "stop" || stopping ? tr("editor:compilePanel.stopping") : ptAsked === "skip" ? tr("editor:compilePanel.skipping") : runStep && runStep.id !== "compile" ? runStep.label : runStage ? (playing ? tr("editor:compilePanel.compileStage", { stage: runStage.name }) : runStage.name) : playing ? phase ?? tr("editor:compilePanel.compile") : job?.label ?? tr("editor:compilePanel.compiling");
   const liveSecs = runStep && runStep.id !== "compile" ? (runStep.started ? Math.max(0, Math.round((now - runStep.started) / 1000)) : null) : runStage?.seconds ?? (compiling ? job?.seconds ?? null : null);
   const nameWhy = mapNameProblem(name.trim());
   const nameBad = !!nameWhy;
@@ -805,14 +805,14 @@ export function CompilePanel() {
           />
           {tr("editor:compilePanel.teachBotsTheMapFirst")}
         </label>
-        <BusyButton className="btn launch" busy={playing} label={tr("editor:compilePanel.playtest")} busyLabel={phase ?? (compiling ? job!.label : "Starting…")} onClick={() => void onPlaytest()} />
+        <BusyButton className="btn launch" busy={playing} label={tr("editor:compilePanel.playtest")} busyLabel={phase ?? (compiling ? job!.label : tr("editor:compilePanel.starting"))} onClick={() => void onPlaytest()} />
         <p className="small-note muted">{tr("editor:compilePanel.compilesPutsTheMap")}</p>
       </fieldset>
 
       {compiling && (
         <SteamProgress
           value={job?.fraction ?? 0}
-          title={playing ? `Playtest: ${name}` : `Compiling ${name}`}
+          title={playing ? tr("editor:compilePanel.playtestName", { name }) : tr("editor:compilePanel.compilingName", { name })}
           text={stopping || ptAsked === "stop" ? tr("editor:compilePanel.stopping") : job?.label}
           foot={job ? tr("editor:compilePanel.soFar", { time: secs(job.seconds) }) : ""}
         />

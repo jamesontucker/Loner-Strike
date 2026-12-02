@@ -473,5 +473,10 @@
     "misses": "“Iskalar” sesi ekle",
     "hurt": "“Yaralanır” sesi ekle",
     "dies": "“Ölür” sesi ekle"
+  },
+  "userMap": "Harita",
+  "busy": {
+    "remixing": "Remix yapılıyor…",
+    "saving": "Kaydediliyor…"
   }
 }

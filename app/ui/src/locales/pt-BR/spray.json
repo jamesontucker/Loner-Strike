@@ -290,5 +290,12 @@
   "opacityInfo": {
     "fullColor": "Num spray colorido cada pixel é sólido ou vazio: o jogo não tem transparência para eles. Abaixo de 100%, a camada ainda se mistura com as camadas de baixo, mas onde não tem nada embaixo, 50% ou mais sai sólido e abaixo de 50% some.",
     "mono": "Sprays de uma cor são transparentes de verdade no jogo: a parede aparece o quanto você deixar. Menos opacidade é uma demão de tinta mais fraca."
+  },
+  "defaultLayer": {
+    "picture": "Imagem",
+    "layer": "Camada"
+  },
+  "busy": {
+    "opening": "Abrindo…"
   }
 }

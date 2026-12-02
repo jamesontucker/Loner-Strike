@@ -204,5 +204,11 @@
     "point": "Punkt kopiert: {{xyz}}",
     "origin": "Ursprung kopiert: {{xyz}}",
     "center": "Mitte kopiert: {{xyz}}"
+  },
+  "dir": {
+    "north": "Norden",
+    "east": "Osten",
+    "south": "Süden",
+    "west": "Westen"
   }
 }

@@ -183,5 +183,12 @@
   "viewTodo": "Needs a look",
   "viewAll": "All checks",
   "passedOf": "{{passed}}/{{total}} passed",
-  "safeFixesInfo": "Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History."
+  "safeFixesInfo": "Safe fixes never replace a file: copying only adds files from another game's folder, and the download list (.res) only lists files. Both are kept in History.",
+  "check": "Check",
+  "kind": {
+    "sky": "Sky",
+    "models": "Models",
+    "sprites": "Sprites",
+    "sounds": "Sounds"
+  }
 }

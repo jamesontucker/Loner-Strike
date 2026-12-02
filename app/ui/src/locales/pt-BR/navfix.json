@@ -228,5 +228,6 @@
     "draw": "Arraste no chão para desenhar uma área · arrastar com o botão do meio move a vista · Alt: sem snap · Esc sai · Segure o botão direito + WASD para voar",
     "link": "Clique numa área e depois na área aonde ela leva · Shift-clique para uma queda de mão única · Esc sai · Segure o botão direito + WASD para voar",
     "hints": "Clique no mapa para colocar uma dica · clique numa dica para selecionar · Del exclui · Esc sai · Segure o botão direito + WASD para voar"
-  }
+  },
+  "saved": "Salvo."
 }

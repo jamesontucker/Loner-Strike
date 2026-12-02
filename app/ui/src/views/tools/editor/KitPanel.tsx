@@ -45,7 +45,7 @@ function Row({ id, colour, title, sub, note }: { id: string; colour: string; tit
         <strong>{title}</strong>
         <span className="muted">{sub}</span>
       </span>
-      <button type="button" className="btn small" title={tr("editor:kitPanel.thenClickOnTheMap")} aria-label={`Place ${title}`} onClick={() => placeKit(id)}>
+      <button type="button" className="btn small" title={tr("editor:kitPanel.thenClickOnTheMap")} aria-label={tr("editor:kitPanel.placeName", { name: title })} onClick={() => placeKit(id)}>
         {tr("editor:kitPanel.place")}
       </button>
     </div>

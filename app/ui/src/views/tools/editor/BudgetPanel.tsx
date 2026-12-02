@@ -13,7 +13,7 @@ import type { Vec3 } from "../viewer/coords";
 import { kitFor, madeForOf, useKits, loadKits } from "./kits";
 import { originOf, selectionBounds, useEditor } from "./store";
 import "./p5.css";
-import { serverText, tr, Trans } from "../../../i18n";
+import { fmtDate, fmtNumber, serverText, tr, Trans } from "../../../i18n";
 
 export type Contributor = { label: string; entities: number[]; brushes: number[]; share?: number; cost?: number; texture?: string; kind?: string };
 export type Bar = { id: string; name: string; used: number; max: number; pct: number; what: string; reserve?: number; contributors?: { fix: string; rows: Contributor[]; basis?: string } };
@@ -144,7 +144,7 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
       <button type="button" className="p5-bud-head" aria-expanded={open} onClick={onToggle} title={tr("editor:budgetPanel.clickForWhatUses", { what: serverText(b, "what") })}>
         <span className="p5-bud-name">{serverText(b, "name")}</span>
         <span className="p5-bud-num mono">
-          {b.used.toLocaleString("en-US")} / {b.max.toLocaleString("en-US")}
+          {fmtNumber(b.used)} / {fmtNumber(b.max)}
         </span>
         <span className="p5-bud-track" role="meter" aria-valuemin={0} aria-valuemax={b.max} aria-valuenow={b.used} aria-label={`${serverText(b, "name")}: ${Math.round(b.pct)}%`}>
           <span className="p5-bud-fill" style={{ width: `${Math.min(100, b.pct)}%` }} />
@@ -288,7 +288,7 @@ export function BudgetPanel() {
       {r.compile ? (
         <>
           <p className="small-note muted">
-            {r.compile.map ?? r.map}, {new Date(r.compile.when * 1000).toLocaleString("en-US")}{tr("editor:budgetPanel.compileAgainToUpdate")}
+            {r.compile.map ?? r.map}, {fmtDate(r.compile.when * 1000, { dateStyle: "medium", timeStyle: "short" })}{tr("editor:budgetPanel.compileAgainToUpdate")}
           </p>
           <ul className="p5-bud-list">
             {r.compile.rows.map((b) => (

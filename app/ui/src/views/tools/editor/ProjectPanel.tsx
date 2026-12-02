@@ -10,7 +10,7 @@ import type { RecentFile } from "./editorApi";
 import { fileHooks } from "./commands";
 import { afterJump, copyAssets, findAssets, getProject, projectAction, type ProjectFile, type ProjectInfo } from "./p5store";
 import { useEditor } from "./store";
-import { tr } from "../../../i18n";
+import { fmtDate, tr } from "../../../i18n";
 import { remixUpdates, type RemixUpdate } from "./compileApi"; // Parity A
 
 function size(n: number | null) {
@@ -23,7 +23,7 @@ function when(t: number | null) {
   if (!t) return "";
   const d = new Date(t * 1000);
   const today = new Date().toDateString() === d.toDateString();
-  return today ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString();
+  return today ? fmtDate(d, { hour: "2-digit", minute: "2-digit" }) : fmtDate(d);
 }
 
 const GROUP_NOTE: Record<string, string> = {
@@ -95,7 +95,7 @@ export function ProjectPanel() {
         notify(tr("editor:projectPanel.renamed", { name: r.renamed }));
         if (r.state) await afterJump(r.state);
       }
-      if (r.deleted) notify(`Deleted ${f.label}.`);
+      if (r.deleted) notify(tr("editor:projectPanel.deletedName", { name: f.label }));
       setN((x) => x + 1);
     } finally {
       setBusy(null);

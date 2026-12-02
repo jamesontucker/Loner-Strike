@@ -662,5 +662,12 @@
       "label": "Plugins",
       "note": "Er führt Plugins aus, und Plugin-Modi lassen sich noch nicht aus der Community installieren. Modi aus dem Game Mode Studio schon."
     }
+  },
+  "inPrefabLibrary": "In der Prefab-Bibliothek des Map-Editors",
+  "inPrefabLibraryN_one": "In der Prefab-Bibliothek des Map-Editors ({{count}} Prefab)",
+  "inPrefabLibraryN_other": "In der Prefab-Bibliothek des Map-Editors ({{count}} Prefabs)",
+  "busy": {
+    "updatingEverything": "Alles wird aktualisiert…",
+    "checkingThePage": "Prüft die Seite…"
   }
 }

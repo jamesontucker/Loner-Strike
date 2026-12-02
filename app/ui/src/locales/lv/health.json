@@ -186,5 +186,6 @@
     "deaths": "{{map}} no augšas: kur viņi nomira",
     "kills": "{{map}} no augšas: no kurienes nāca kili",
     "unvisited": "{{map}} no augšas: kur negāja neviens"
-  }
+  },
+  "problems": "Problēmas"
 }

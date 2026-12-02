@@ -12,7 +12,7 @@ import { TEAM_COLOUR } from "../viewer/ReplayLayer";
 import { fmtList, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
-const DIRS = ["North", "East", "South", "West"];
+const DIRS = ["north", "east", "south", "west"];
 
 export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; index: number }) {
   const { select, look } = useTools.getState();
@@ -61,7 +61,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
       <dl className="tools-keys">
         {a.conns.map((ids, d) => (
           <div key={d} className="tools-key">
-            <dt>{DIRS[d]}</dt>
+            <dt>{tx(`dir.${DIRS[d]}`)}</dt>
             <dd className="mono">
               {ids.length ? ids.map((id, k) => (
                 <span key={id}>

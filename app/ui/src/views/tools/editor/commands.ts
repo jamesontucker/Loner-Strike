@@ -206,7 +206,7 @@ export async function importOther() {
     if (r.cancelled) return;
     await S().load();
     const notes = r.notes ?? [];
-    S().notify(notes.length ? `Imported. ${notes.join(" ")}` : tr("editor:commands.importedSaveItToMake"));
+    S().notify(notes.length ? tr("editor:commands.importedNotes", { notes: notes.join(" ") }) : tr("editor:commands.importedSaveItToMake"));
   } finally {
     useEditor.setState({ fileBusy: null });
   }
@@ -362,7 +362,7 @@ export function commands(): Command[] {
     // View
     ...LAYOUTS.map((l, i): Command => ({ id: `view.layout.${l.id}`, label: `Layout: ${l.label}`, menu: "View", hint: l.tip, run: () => setLayout(l.id), fly: true, sep: i === 0 })),
     { id: "view.maximise", get label() { return tr("editor:commands.maximizeThePanePut"); }, menu: "View", when: () => usePanes.getState().layout !== "single", needs: tr("editor:commands.onePaneAlreadyFills"), run: () => toggleMaximise(), fly: true },
-    ...(["3d", "top", "front", "side"] as ViewId[]).map((v, i): Command => ({ id: `view.${v}`, label: `${v === "3d" ? "3D" : v[0].toUpperCase() + v.slice(1)} view`, menu: "View", sep: i === 0, get hint() { return tr("editor:commands.inTheActivePane"); }, run: () => setView(v), fly: true })),
+    ...(["3d", "top", "front", "side"] as ViewId[]).map((v, i): Command => ({ id: `view.${v}`, get label() { return tr(`editor:commands.view.${v === "3d" ? "v3d" : v}`); }, menu: "View", sep: i === 0, get hint() { return tr("editor:commands.inTheActivePane"); }, run: () => setView(v), fly: true })),
     { id: "view.frame", get label() { return tr("editor:commands.frameSelection"); }, menu: "View", sep: true, when: () => hasSel() || !!S().sel.face, needs: tr("editor:commands.frame"), run: () => frame(false) },
     { id: "view.frameAll", get label() { return tr("editor:commands.frameTheWholeMap"); }, menu: "View", run: () => frame(true) },
     { id: "view.fly", get label() { return tr("editor:commands.flyOrbitCamera"); }, menu: "View", when: () => useNavKeys.getState().preset === "blender", needs: tr("editor:commands.flyCameraIsPart"), run: () => useTools.getState().setCamera(useTools.getState().camera === "fly" ? "orbit" : "fly"), fly: true },

@@ -100,7 +100,10 @@
     "startsWithAnEvent": "„{{name}}” zaczyna się od zdarzenia, więc trafia na Event Graph.",
     "aNewVariableRead": "Nowa zmienna, odczytywana do tego pinu",
     "aNewVariableSet": "Nowa zmienna, ustawiana z tego pinu",
-    "flowPinsAndPins": "Piny przepływu i piny typu Cokolwiek nie mogą być zmiennymi"
+    "flowPinsAndPins": "Piny przepływu i piny typu Cokolwiek nie mogą być zmiennymi",
+    "menuPin": "Pin",
+    "menuWire": "Kabel",
+    "menuNode": "Node"
   },
   "colorField": {
     "alpha": "Alfa",
@@ -413,7 +416,8 @@
       "function": "Utwórz nową i użyj jej tutaj (albo: + obok Funkcji w panelu Mój tryb po lewej)"
     },
     "on": "Wł.",
-    "playersTo": "do"
+    "playersTo": "do",
+    "detailsKind": "Szczegóły · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Kość",
@@ -424,7 +428,11 @@
     "pickABone": "Wybierz kość…",
     "thisModelHasNoBones": "Ten model nie ma kości",
     "thisModelHasNoAttachments": "Ten model nie ma punktów zaczepienia",
-    "theStandardPlayerSkeleton": "Standardowy szkielet gracza (gra nie jest tu skonfigurowana)."
+    "theStandardPlayerSkeleton": "Standardowy szkielet gracza (gra nie jest tu skonfigurowana).",
+    "attachmentN": "Punkt zaczepienia {{n}}",
+    "attachmentNamed": "Punkt zaczepienia {{n}}: {{name}}",
+    "attachmentOn": "Punkt zaczepienia {{n}} (na {{bone}})",
+    "attachmentNamedOn": "Punkt zaczepienia {{n}}: {{name}} (na {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Zapisz w mojej bibliotece",
@@ -599,7 +607,10 @@
     "matchesItsSetting": "Pasuje do jego ustawienia",
     "quickAddHoldAKey": "Szybkie dodanie: przytrzymaj klawisz i kliknij puste miejsce:",
     "fromMyMode": "Z panelu Mój tryb: {{hint}}.",
-    "noNodeMatches": "Żaden node nie pasuje."
+    "noNodeMatches": "Żaden node nie pasuje.",
+    "pinRun": "Uruchom",
+    "pinThen": "Potem",
+    "addedName": "Dodano {{name}}."
   },
   "nodes": {
     "aWholeNumber": "Liczba całkowita",
@@ -616,7 +627,9 @@
     "breakpointTheWorldPausesHere": "Breakpoint: świat pauzuje tutaj (kliknij, żeby usunąć)",
     "addABreakpointF9": "Dodaj breakpoint (F9)",
     "addAPinUp": "Dodaj pin (najwyżej {{max}})",
-    "thisPinWasRemoved": "Ten pin został usunięty w aktualizacji. Podłącz go na nowo albo usuń."
+    "thisPinWasRemoved": "Ten pin został usunięty w aktualizacji. Podłącz go na nowo albo usuń.",
+    "lastResult": "Ostatnio: {{result}}",
+    "ran": "Wykonano"
   },
   "palette": {
     "addANode": "Dodaj node",
@@ -708,7 +721,8 @@
       "values": "Wartości",
       "actions": "Akcje"
     },
-    "itsFields": "Pola struktury {{name}}."
+    "itsFields": "Pola struktury {{name}}.",
+    "favorites": "Ulubione"
   },
   "requirements": {
     "recommendedMaps": "Polecane mapy",
@@ -809,7 +823,9 @@
     "nothingCompiledYet": "W tej sesji nic jeszcze nie skompilowano.",
     "them": "Pokaż je",
     "stepsSummary": "Kroki ({{count}}, około {{secs}} s)",
-    "secs": "{{secs}} s"
+    "secs": "{{secs}} s",
+    "letBotsUseIt": "Pozwól botom tego używać",
+    "offerItToBots": "Zaproponuj botom"
   },
   "studioPage": {
     "find": "Znajdź…",
@@ -942,7 +958,8 @@
     "removeTheMode": "Usunąć tryb „{{name}}” z gry? Graf zostaje.",
     "runTheRealCompiler": "Uruchom prawdziwy kompilator na tym trybie, bez instalowania i uruchamiania gry ({{mod}}B albo F7)",
     "graphHasChanges": "Ten graf ma niezapisane zmiany. Zacząć mimo to nowy?",
-    "thisGraphHasChangesThatArent": "Ten graf ma niezapisane zmiany. Otworzyć mimo to przykład?"
+    "thisGraphHasChangesThatArent": "Ten graf ma niezapisane zmiany. Otworzyć mimo to przykład?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Grafy",
@@ -1003,7 +1020,18 @@
     "andMore_one": "i jeszcze {{count}}",
     "andMore_few": "i jeszcze {{count}}",
     "andMore_many": "i jeszcze {{count}}",
-    "andMore_other": "i jeszcze {{count}}"
+    "andMore_other": "i jeszcze {{count}}",
+    "rowCell": "Wiersz {{row}}, {{name}}",
+    "colType": {
+      "number": "Liczba",
+      "text": "Tekst",
+      "bool": "Tak/Nie",
+      "weapon": "Broń",
+      "entname": "Nazwa encji",
+      "model": "Model",
+      "sprite": "Sprite",
+      "sound": "Dźwięk"
+    }
   },
   "timelineEditor": {
     "timelineName": "Nazwa Timeline'u",
@@ -1053,7 +1081,8 @@
     },
     "addTrack": "+ Ścieżka: {{kind}}",
     "itsTangentsGoBack": "Jego styczne znowu podążają za sąsiadami",
-    "keyAtS": "{{name}}: klucz w {{time}} s"
+    "keyAtS": "{{name}}: klucz w {{time}} s",
+    "keyAxis": "Klucz {{axis}}"
   },
   "tour": {
     "studioTour": "Samouczek Studia",
@@ -1086,7 +1115,11 @@
     "theQuickCheckRuns": "Szybka kontrola działa na bieżąco i wypisuje wszystko, co nie zadziała, np. node, którego nic nie uruchamia, albo brakujący kabel. Kliknij problem, żeby skoczyć do jego node'a.",
     "runsTheRealCompiler": "Uruchamia prawdziwy kompilator na trybie, bez instalowania i uruchamiania gry. Ikona obok robi się zielona, gdy wszystko gra.",
     "playsTheMode": "Gra w tryb na ukrytym serwerze z botami przez około dwie minuty i zgłasza, co się stało: błędy przypięte do node'ów, jak bardzo obciąża serwer i które node'y nigdy się nie uruchomiły. Twoja gra zostaje nietknięta.",
-    "startsTheGame": "Uruchamia grę w tym trybie z botami, z włączonym debuggerem: node'y świecą, gdy działają, a ty możesz stawiać breakpointy. Mapę i liczbę botów wybierzesz obok."
+    "startsTheGame": "Uruchamia grę w tym trybie z botami, z włączonym debuggerem: node'y świecą, gdy działają, a ty możesz stawiać breakpointy. Mapę i liczbę botów wybierzesz obok.",
+    "stepOf": "{{step}} z {{total}}",
+    "close": "Zamknij",
+    "done": "Gotowe",
+    "next": "Dalej"
   },
   "typePicker": {
     "flow": "Przepływ",
@@ -1188,7 +1221,11 @@
     "editedDaysAgo_many": "Edytowano {{count}} dni temu",
     "editedDaysAgo_other": "Edytowano {{count}} dnia temu",
     "edited": "Edytowano {{date}}",
-    "moreForName": "Więcej dla {{name}}"
+    "moreForName": "Więcej dla {{name}}",
+    "nodes_one": "{{count}} node",
+    "nodes_few": "{{count}} node'y",
+    "nodes_many": "{{count}} node'ów",
+    "nodes_other": "{{count}} node'a"
   },
   "count": {
     "warnings_one": "{{count}} ostrzeżenie",
@@ -1311,5 +1348,123 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, martwy)"
+  },
+  "a11y": {
+    "openName": "Otwórz {{name}}",
+    "removeName": "Usuń {{name}}",
+    "deleteName": "Usuń {{name}}",
+    "exportName": "Eksportuj {{name}}",
+    "closeName": "Zamknij {{name}}",
+    "colorName": "Kolor {{name}}",
+    "settingName": "Ustawienie {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Jeden zombie; kogo zabije, ten się przemienia. Drużyny, zegar rundy i Funkcja."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Każdy frag daje następną broń; frag z noża wygrywa. Zmienne dla każdego gracza i tabela danych."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Utrzymaj wzgórze, żeby zdobywać punkty. Punkt przejęcia, znacznik mapy, timer i wyniki drużyn."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "Jeden nabój, frag daje kolejny, trzy życia. Amunicja, obrażenia i życia."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Zabij wielkoluda, żeby nim zostać. Wygląd gracza, bonus i boty z rozkazem polowania."
+    },
+    "quest": {
+      "name": "The Quest Giver",
+      "blurb": "NPC prosi o znalezienie jego notatki; przynieś ją, a zapłaci. Flagi dla każdego gracza, rozmowa i obiekt interaktywny."
+    },
+    "exampleName": "{{name}} (przykład)",
+    "tourName": "{{name}} (samouczek)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Coś tu poszło nie tak.",
+    "session": "Wczytano mapę {{map}}: debugger połączony.",
+    "ran": "Wykonano: {{node}}",
+    "pausedAt": "Zatrzymano na {{node}}",
+    "worldPaused": "Świat zapauzowany",
+    "resumed": "Wznowiono (pauza trwała {{seconds}} s)",
+    "round": "Runda {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Kable biegną od wyjścia (po prawej) do wejścia (po lewej).",
+    "wireType": "Kabla typu {{from}} nie można podłączyć do pinu typu {{to}}.",
+    "alreadyWired": "Są już połączone.",
+    "flowLoop": "Wtedy przepływ kręciłby się w kółko. Użyj „Pętla For”, „Pętla While” albo „Powtarzaj”.",
+    "collapseSelect": "Najpierw zaznacz node'y do zwinięcia (bez zdarzeń i node'ów wejścia).",
+    "collapseFlow": "Funkcja ma jeden przepływ wchodzący i najwyżej jeden wychodzący: zaznacz ciąg node'ów w jednym przepływie (albo zwiń do Makra).",
+    "collapseWait": "Funkcja wykonuje się od razu do końca: „Opóźnienie”, „Powtarzaj”, „Odliczanie” i „Menu” nie mogą w niej być (zwiń do Makra).",
+    "pinsFixed": "Piny tego node'a są stałe.",
+    "thisNode": "Ten node",
+    "pinsAtMost": "{{node}}: maksymalna liczba pinów to {{max}}.",
+    "pinsAtLeast": "{{node}}: minimalna liczba pinów to {{min}}.",
+    "lastPinWired": "Do ostatniego pinu jest podłączony kabel: najpierw go odłącz.",
+    "refreshNone": "Wszystkie node'y są aktualne: aktualizacja niczego nie usunęła.",
+    "orphanedWires_one": "{{count}} osierocony kabel",
+    "orphanedWires_few": "{{count}} osierocone kable",
+    "orphanedWires_many": "{{count}} osieroconych kabli",
+    "orphanedWires_other": "{{count}} osieroconego kabla",
+    "orphanedSettings_one": "{{count}} osierocone ustawienie",
+    "orphanedSettings_few": "{{count}} osierocone ustawienia",
+    "orphanedSettings_many": "{{count}} osieroconych ustawień",
+    "orphanedSettings_other": "{{count}} osieroconego ustawienia",
+    "olderNodes_one": "{{count}} starszy node",
+    "olderNodes_few": "{{count}} starsze node'y",
+    "olderNodes_many": "{{count}} starszych node'ów",
+    "olderNodes_other": "{{count}} starszego node'a",
+    "refreshed": "Odświeżono node'y: {{parts}}. Są oznaczone na czerwono na płótnie i wymienione w panelu Problemy: {{list}}",
+    "tooBigToSave": "Ten graf jest za duży, żeby go zapisać: node'y: {{nodes}}, kable: {{wires}}, a graf może mieć najwyżej {{maxNodes}} node'ów i {{maxWires}} kabli. Przenieś część do Funkcji lub Makra albo usuń to, czego nie potrzebujesz.",
+    "notAGraph": "To nie jest graf Game Mode Studio.",
+    "newerGraph": "Ten graf powstał w nowszej wersji Loner-Strike (wersja grafu {{version}}). Zaktualizuj aplikację, żeby go otworzyć.",
+    "tooBigToOpen": "Ten graf jest za duży, żeby go otworzyć: node'y: {{nodes}}, kable: {{wires}} (najwyżej {{maxNodes}} i {{maxWires}}).",
+    "damagedFile": "Plik grafu jest uszkodzony ({{where}}: {{why}}).",
+    "cantPromote": "Tego pinu nie można zamienić na zmienną (pinów przepływu ani pinów typu Cokolwiek się nie da).",
+    "localMade": "Utworzono i podłączono zmienną lokalną „{{name}}”.",
+    "variableMade": "Utworzono i podłączono zmienną „{{name}}”."
+  },
+  "tables": {
+    "addedRows_one": "Dodano {{count}} wiersz",
+    "addedRows_few": "Dodano {{count}} wiersze",
+    "addedRows_many": "Dodano {{count}} wierszy",
+    "addedRows_other": "Dodano {{count}} wiersza",
+    "addedRowsHeader_one": "Dodano {{count}} wiersz (pierwszy wiersz zawierał nazwy kolumn)",
+    "addedRowsHeader_few": "Dodano {{count}} wiersze (pierwszy wiersz zawierał nazwy kolumn)",
+    "addedRowsHeader_many": "Dodano {{count}} wierszy (pierwszy wiersz zawierał nazwy kolumn)",
+    "addedRowsHeader_other": "Dodano {{count}} wiersza (pierwszy wiersz zawierał nazwy kolumn)",
+    "didntFit": "nie zmieściło się: {{count}} (maksymalnie {{max}} wierszy)",
+    "refused": "odrzucono {{count}}: {{list}}",
+    "lineReason": "wiersz {{line}}, {{reason}}",
+    "andMore": "; i jeszcze {{count}}",
+    "pickKey": "Wybierz kolumnę kluczy („Odczytaj wiersz” szuka wierszy po niej).",
+    "sameKey": "Wiersz {{row}} ma taki sam klucz jak inny wiersz.",
+    "tooManyCells": "Komórki we wszystkich tabelach razem: {{cells}}; maksimum to {{max}}.",
+    "cell": {
+      "emptyNumber": "puste (potrzebna liczba)",
+      "notNumber": "„{{text}}” to nie liczba",
+      "outOfRange": "{{text}} jest poza zakresem (od -1 000 000 do 1 000 000)",
+      "notYesNo": "„{{text}}” to ani yes, ani no",
+      "notOneOf": "„{{text}}” nie należy do: {{values}}",
+      "notItsValue": "„{{text}}” nie jest jedną z jego wartości",
+      "notWeapon": "„{{text}}” to nie nazwa broni (ak47, awp, knife...)",
+      "notSound": "„{{text}}” to nie dźwięk (.wav z folderu sound/)",
+      "notSprite": "„{{text}}” to nie sprite (sprites/….spr)",
+      "notModel": "„{{text}}” to nie model (models/….mdl)",
+      "tooLong": "ma ponad {{max}} znaków",
+      "badChars": "zawiera {{chars}}, a tabela nie może tego przechowywać"
+    },
+    "valuesNeeded_one": "{{count}} wartość, a potrzeba {{needed}} ({{columns}})",
+    "valuesNeeded_few": "{{count}} wartości, a potrzeba {{needed}} ({{columns}})",
+    "valuesNeeded_many": "{{count}} wartości, a potrzeba {{needed}} ({{columns}})",
+    "valuesNeeded_other": "{{count}} wartości, a potrzeba {{needed}} ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

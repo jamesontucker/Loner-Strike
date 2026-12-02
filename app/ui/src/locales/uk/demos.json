@@ -79,5 +79,7 @@
   "demoCount_one": "{{count}} демо",
   "demoCount_few": "{{count}} демо",
   "demoCount_many": "{{count}} демо",
-  "demoCount_other": "{{count}} демо"
+  "demoCount_other": "{{count}} демо",
+  "theFolder": "теці",
+  "seconds": "{{n}} с"
 }

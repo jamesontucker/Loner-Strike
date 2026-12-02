@@ -290,5 +290,12 @@
   "opacityInfo": {
     "fullColor": "En un spray a todo color cada píxel es sólido o transparente: el juego no tiene semitransparencia para ellos. Por debajo del 100 %, la capa sigue mezclándose con las capas de abajo, pero donde no hay nada debajo, 50 % o más queda sólido y por debajo del 50 % desaparece.",
     "mono": "Los sprays de un color son realmente transparentes en el juego: la pared se ve a través tanto como lo permitas. Menos opacidad significa una capa de pintura más tenue."
+  },
+  "defaultLayer": {
+    "picture": "Imagen",
+    "layer": "Capa"
+  },
+  "busy": {
+    "opening": "Abriendo…"
   }
 }

@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} otwiera Menu trybów: wybierz inny klawisz.",
     "f4": "{{keyLabel}} otwiera szybkie menu: wybierz inny klawisz."
-  }
+  },
+  "swatch": {
+    "green": "Zielony",
+    "red": "Czerwony",
+    "blue": "Niebieski",
+    "yellow": "Żółty",
+    "cyan": "Błękitny"
+  },
+  "busy": {
+    "saving": "Zapisywanie…"
+  },
+  "saved": "Zapisano."
 }

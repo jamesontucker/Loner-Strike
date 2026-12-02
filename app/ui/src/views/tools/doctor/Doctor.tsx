@@ -40,7 +40,7 @@ export default function Doctor({ maps }: ToolProps) {
         onPick={setMap}
         title={tx("pickMapCheck")}
         note={<>{tx("findsMapMissingFixes")} <Info text={tx("doctorLooksTextureFiles")} /></>}
-        action="Check"
+        action={tx("check")}
         problem={() => null}
         badges={(m, f) => {
           const b: MapBadge[] = [];
@@ -357,7 +357,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
   add(r.bsp.ok
     ? { id: "bsp", group: "files", tone: "ok", title: tx("mapFileReadsFine"), detail: r.size ? tx("mb", { n: fmtNumber(r.size / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : undefined }
     : { id: "bsp", group: "files", tone: "bad", title: tx("mapFileDamaged"), detail: tx("gameMayNotLoad", { error: String(r.bsp.error ?? "").replace(/\.+$/, "") }) });
-  const kinds: [FileRow["kind"], string][] = [["sky", "Sky"], ["model", "Models"], ["sprite", "Sprites"], ["sound", "Sounds"]];
+  const kinds: [FileRow["kind"], string][] = [["sky", tx("kind.sky")], ["model", tx("kind.models")], ["sprite", tx("kind.sprites")], ["sound", tx("kind.sounds")]];
   for (const [k, label] of kinds) {
     const rows = r.files.filter((f) => f.kind === k);
     if (!rows.length) continue;

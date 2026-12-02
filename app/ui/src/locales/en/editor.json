@@ -27,7 +27,9 @@
     "look": "Look",
     "openingTheModel": "Opening the model…",
     "thatSoundIsnt": "That sound isn't in the game's folders",
-    "model": "Look at {{model}}"
+    "model": "Look at {{model}}",
+    "play": "Play {{name}}",
+    "pause": "Pause {{name}}"
   },
   "axisTriad": {
     "axesZUpXEast": "Axes: Z up, X east, Y north. Click for more about coordinates.",
@@ -132,7 +134,13 @@
     "clickAFloor": "Click a floor in the view to place it.",
     "replace": "Replace with {{texture}}",
     "fixAll_one": "Fix all {{count}}: {{fix}}",
-    "fixAll_other": "Fix all {{count}}: {{fix}}"
+    "fixAll_other": "Fix all {{count}}: {{fix}}",
+    "filter": {
+      "all": "All {{n}}",
+      "problems": "Problems {{n}}",
+      "warnings": "Warnings {{n}}",
+      "notes": "Notes {{n}}"
+    }
   },
   "commandPalette": {
     "findACommand": "Find a command",
@@ -164,7 +172,8 @@
     "clash_other": "{{count}} keys do two jobs: {{keys}}. The first command in the list wins.",
     "typeACommand": "Type a command or an entity's name…",
     "start": "Start from",
-    "entityNumber": "Entity {{id}}"
+    "entityNumber": "Entity {{id}}",
+    "removeKey": "Remove {{key}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Getting the map compiler",
@@ -310,7 +319,12 @@
     "problems_one": "{{count}} problem.",
     "problems_other": "{{count}} problems.",
     "warnings_one": "{{count}} warning.",
-    "warnings_other": "{{count}} warnings."
+    "warnings_other": "{{count}} warnings.",
+    "compileStage": "Compile: {{stage}}",
+    "compiling": "Compiling",
+    "playtestName": "Playtest: {{name}}",
+    "compilingName": "Compiling {{name}}",
+    "joining": "Joining…"
   },
   "componentPanel": {
     "searchComponents": "Search components",
@@ -476,7 +490,17 @@
       "sound": "Search sounds"
     },
     "sourceDownloaded": "Downloaded",
-    "sourceCommunity": "Community"
+    "sourceCommunity": "Community",
+    "tree": {
+      "all": "Everything",
+      "game": "Game",
+      "downloaded": "Downloaded",
+      "community": "Community",
+      "mine": "Mine",
+      "other": "Other"
+    },
+    "deleteName": "Delete {{name}}",
+    "exportName": "Export {{name}}"
   },
   "cordonPanel": {
     "cordon": "Cordon",
@@ -623,7 +647,10 @@
     "readEntityClasses": "Read {{count}} entity classes from it.",
     "showing500OfNarrow": "Showing 500 of {{count}}. Narrow the search to see the rest.",
     "turnsRoundTheMiddle": "Turns round the middle of what's picked. Z turns it like a compass; turn and move together for a spiral staircase.",
-    "sunNoneYetOne": "Sun (none yet: one is added)"
+    "sunNoneYetOne": "Sun (none yet: one is added)",
+    "pickN": "Pick {{n}}",
+    "pickName": "Pick {{name}}",
+    "removeName": "Remove {{name}}"
   },
   "dock": {
     "panelOptions": "Panel options",
@@ -675,7 +702,8 @@
     "mapHintsForTheBots": "Map hints for the bots, like waypoints: camp and sniper spots, buttons, jumps, places to avoid",
     "modelsSpritesSoundsTextures": "Models, sprites, sounds, textures and prefabs",
     "componentsAndModeKits": "Components and mode kits for game modes",
-    "howCloseTheMap": "How close the map is to the engine's limits"
+    "howCloseTheMap": "How close the map is to the engine's limits",
+    "checksN": "Checks ({{n}})"
   },
   "editorDialog": {
     "close": "Close",
@@ -687,7 +715,10 @@
     "drawCylindersInThe3d": "Draw cylinders in the 3D or top view: they stand upright.",
     "corner": "Corner to {{map}}",
     "pushPullUnits": "Push/pull {{units}} units",
-    "drawThisShape": "Draw this shape in the 3D or top view: it stands upright."
+    "drawThisShape": "Draw this shape in the 3D or top view: it stands upright.",
+    "turnDeg": "Turn {{deg}}°",
+    "scaleBy": "Scale {{k}}",
+    "slideBy": "Slide {{du}}, {{dv}}"
   },
   "entityForm": {
     "facing": "Facing",
@@ -734,7 +765,9 @@
     "theName": "The name of what this sets off.",
     "secondsBeforeItCan": "Seconds before it can be set off again.",
     "nameOfWhat": "The name of what this removes.",
-    "howSeeThrough0": "How see-through (0-255)."
+    "howSeeThrough0": "How see-through (0-255).",
+    "removeKeyName": "Remove {{key}}",
+    "resetName": "Reset {{name}}"
   },
   "faceSheet": {
     "recentTextures": "Recent textures",
@@ -782,7 +815,12 @@
     "texturesStayPut": "Textures stay put on the surface when you move, turn or stretch a brush",
     "lookAtTheFace": "Look at the face in a view first.",
     "unitsPerTexturePixel": "Units per texture pixel (1 is normal, 0.5 is twice as dense)",
-    "mouseHelp": "In the 3D view with the Texture tool: <b>right-click</b> a face to paint it with “{{texture}}”; <b>Alt+right-click</b> to paint it and carry this face's alignment onto it (the texture runs on around the corner, like Hammer); <b>Alt+click</b> picks up a face's texture."
+    "mouseHelp": "In the 3D view with the Texture tool: <b>right-click</b> a face to paint it with “{{texture}}”; <b>Alt+right-click</b> to paint it and carry this face's alignment onto it (the texture runs on around the corner, like Hammer); <b>Alt+click</b> picks up a face's texture.",
+    "justifyLeft": "Left",
+    "justifyRight": "Right",
+    "justifyTop": "Top",
+    "justifyBottom": "Bottom",
+    "justifyCenter": "Center"
   },
   "frameTime": {
     "frameTime": "Frame time",
@@ -918,7 +956,8 @@
     "savedWithTheMap": "Saved with the map. The checks list what each of these modes still needs, Playtest offers them first, and Publish says the map supports them.",
     "up": "up to {{max}}",
     "creaturesItSpawnsGive": "Creatures it spawns: {{creatures}}. Give them room and bot paths.",
-    "whichIsntInstalledHere": "”, which isn't installed here, so what it needs can't be checked. Install it (Game Mode Studio or Community) to see it."
+    "whichIsntInstalledHere": "”, which isn't installed here, so what it needs can't be checked. Install it (Game Mode Studio or Community) to see it.",
+    "placeName": "Place {{name}}"
   },
   "layout": {
     "whatTheColorsMean": "What the colors mean",
@@ -941,7 +980,13 @@
     "paneDraws": "How pane {{number}} draws",
     "holdRightMouseWasd": "Hold right mouse + WASD to fly · Alt+drag to orbit · F to frame",
     "holdLeftMouseWasd": "Hold left mouse + WASD to fly · Z for mouse-look · right-drag to move",
-    "fillTheSpace": "Fill the space with this pane (Shift+Space)"
+    "fillTheSpace": "Fill the space with this pane (Shift+Space)",
+    "view": {
+      "v3d": "3D",
+      "top": "Top",
+      "front": "Front",
+      "side": "Side"
+    }
   },
   "leakTools": {
     "theMapLeaks": "The map leaks",
@@ -1009,7 +1054,8 @@
     "recoveredWhen": "Unsaved work from “{{name}}” was kept ({{when}}): {{brushes}}, {{entities}}. The editor may have closed before it was saved.",
     "stillOpen": "“{{name}}” is still open.",
     "stillOpenDirty": "“{{name}}” is still open (with unsaved changes).",
-    "backTo": "Back to {{name}}"
+    "backTo": "Back to {{name}}",
+    "openName": "Open {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "How a box picks: drag right for fully inside, left for touching (Auto), or always one way",
@@ -1146,7 +1192,8 @@
     "pickedCount_other": "{{count}} picked",
     "hiddenCount_one": "{{count}} hidden",
     "hiddenCount_other": "{{count}} hidden",
-    "footLine": "{{stats}}. Double-click to frame; right-click for more; drag onto a folder."
+    "footLine": "{{stats}}. Double-click to frame; right-click for more; drag onto a folder.",
+    "folderCount": "Folder · {{count}}"
   },
   "p5Dialogs": {
     "findAndReplace": "Find and replace",
@@ -1250,7 +1297,8 @@
       "texturesUsed": "Textures used",
       "textureFiles": "Texture files",
       "none": "none",
-      "groups": "Groups"
+      "groups": "Groups",
+      "size": "Size"
     },
     "whatToLook": "What to look in",
     "texturesStayPut": "Textures stay put on the surface when you move, turn or stretch a brush",
@@ -1276,7 +1324,13 @@
     "thereAreEntitiesBesides_one": "There is {{count}} entity besides the world (1 to {{count}}).",
     "thereAreEntitiesBesides_other": "There are {{count}} entities besides the world (1 to {{count}}).",
     "entityHasBrushes_one": "{{classname}} has {{count}} brush.",
-    "entityHasBrushes_other": "{{classname}} has {{count}} brushes."
+    "entityHasBrushes_other": "{{classname}} has {{count}} brushes.",
+    "replaceN": "Replace {{n}}",
+    "tab": {
+      "move": "Move",
+      "turn": "Turn",
+      "stretch": "Stretch"
+    }
   },
   "prefabPanel": {
     "searchPrefabs": "Search prefabs",
@@ -1345,7 +1399,11 @@
     "theyHelpSearch": "Separate them with commas; they help search.",
     "updateForName": "Update for {{name}}",
     "youAlreadyHave": "You already have “{{name}}”.",
-    "keepBothAs": "Keep both (“{{name}}”)"
+    "keepBothAs": "Keep both (“{{name}}”)",
+    "packingName": "Packing {{name}}…",
+    "updateName": "Update {{name}}",
+    "updatedName": "Updated {{name}}.",
+    "deleteAsk": "Delete…"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project",
@@ -1401,7 +1459,8 @@
     "leave": "Leave them",
     "nameHasUnsavedChanges": "“{{name}}” has unsaved changes. Leave them and open {{other}}?",
     "label": "Rename {{label}} to:",
-    "which": "Show which"
+    "which": "Show which",
+    "deletedName": "Deleted {{name}}."
   },
   "shapeSettings": {
     "howManySidesTheTube": "How many sides the tube has (3-32)",
@@ -1421,7 +1480,8 @@
     "theTopsSize": "The top's size as a share of the base: 0 comes to a point, more cuts it off flat",
     "oneBrushHelp": "One brush. Drag it out in the 3D or Top view; the box you drag is its outside size.",
     "brushesHelp_one": "{{count}} brush. Drag it out in the 3D or Top view; the box you drag is its outside size.",
-    "brushesHelp_other": "{{count}} brushes. Drag it out in the 3D or Top view; the box you drag is its outside size."
+    "brushesHelp_other": "{{count}} brushes. Drag it out in the 3D or Top view; the box you drag is its outside size.",
+    "settingsOf": "{{shape}} settings"
   },
   "tour": {
     "firstMapTour": "First map tour",
@@ -1673,7 +1733,14 @@
     "pickSomethingFirstToLock": "Pick something first to lock it.",
     "frame": "Pick something first to frame it.",
     "undoWhat": "Undo {{what}}",
-    "redoWhat": "Redo {{what}}"
+    "redoWhat": "Redo {{what}}",
+    "view": {
+      "v3d": "3D view",
+      "top": "Top view",
+      "front": "Front view",
+      "side": "Side view"
+    },
+    "importedNotes": "Imported. {{notes}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1777,7 +1844,9 @@
       "size": "Pasted the size.",
       "scale": "Pasted the scale.",
       "transform": "Pasted the Transform."
-    }
+    },
+    "copiedKey": "Copied {{key}}.",
+    "pasteKey": "Paste {{key}}"
   },
   "panels": {
     "editingTools": "Editing tools",
@@ -1948,7 +2017,8 @@
     "howManyPieces3": "How many pieces (3-64)",
     "showEverythingBrings": "Hide what's picked for now (Show everything brings it back)",
     "brush": "Brush",
-    "worldBrushesCount": "World brushes ({{count}})"
+    "worldBrushesCount": "World brushes ({{count}})",
+    "sides364": "Sides (3-64)"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Camera {{number}} stored. Press {{number}} to come back here.",
@@ -2069,7 +2139,8 @@
   },
   "flatHandles": {
     "shear": "Shear {{units}} units",
-    "size": "Size {{width}} × {{height}} ({{mod}}drag an edge's middle to shear)"
+    "size": "Size {{width}} × {{height}} ({{mod}}drag an edge's middle to shear)",
+    "moveBy": "Move {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "“{{name}}” has unsaved changes. Leave them and start a new map?",
@@ -2148,5 +2219,27 @@
     "characters": "Map names can only use letters, numbers, _ and - (up to {{max}}).",
     "needsLetter": "A map name needs at least one letter or number.",
     "windowsDevice": "Windows keeps that name for a device (like CON, NUL, AUX or COM1), so the map couldn't be saved. Pick another name."
+  },
+  "kits": {
+    "marks": "Marks",
+    "marksHelp": "The kit's marker (or an ls_ component the mode's components make of it).",
+    "forMode": "For mode",
+    "forModeHelp": "Only this mode uses it; Any: every mode with this marker.",
+    "anyMode": "Any mode",
+    "yes": "Yes",
+    "no": "No",
+    "range": "{{min}} to {{max}}.",
+    "boxSize": "Box size (x y z)",
+    "boxSizeHelp": "The area: a box round the marker. Leave empty to use a radius.",
+    "radius": "Radius",
+    "radiusHelp": "The area: a round one this far from the marker (instead of a box).",
+    "path": "Path",
+    "pathHelp": "Which path this spot is on (1, 2, …).",
+    "order": "Order",
+    "orderHelp": "Its place along the path (1, 2, 3, …).",
+    "name": "Name",
+    "nameHelp": "Optional, for the mode's plugin.",
+    "facingHelp": "Which way it faces.",
+    "markerDescription": "A spot a game mode uses (mode map kits)."
   }
 }

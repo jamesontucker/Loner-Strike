@@ -95,7 +95,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
           {tx("redo")}
         </button>
         <span className="push" />
-        <BusyButton busy={s.busy === "Saving…"} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !!s.busy} onClick={() => void save()} title={s.file ?? undefined} />
+        <BusyButton busy={s.busy === tx("saving")} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !!s.busy} onClick={() => void save()} title={s.file ?? undefined} />
       </div>
       {s.file && <p className="small-note muted hints-file">{dirty ? `${tx("notSavedYet")} · ` : ""}{s.file}</p>}
       {got && <ImportSheet got={got} have={s.hints.length} onKeep={(r) => void keep(r)} onClose={() => setGot(null)} />}

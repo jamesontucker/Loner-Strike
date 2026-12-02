@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} atver Game Mode Menu: izvēlies citu taustiņu.",
     "f4": "{{keyLabel}} atver ātro izvēlni: izvēlies citu taustiņu."
-  }
+  },
+  "swatch": {
+    "green": "Zaļš",
+    "red": "Sarkans",
+    "blue": "Zils",
+    "yellow": "Dzeltens",
+    "cyan": "Ciāns"
+  },
+  "busy": {
+    "saving": "Saglabā…"
+  },
+  "saved": "Saglabāts."
 }

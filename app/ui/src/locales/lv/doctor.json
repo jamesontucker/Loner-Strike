@@ -205,5 +205,12 @@
   "viewTodo": "Jāapskata",
   "viewAll": "Visas pārbaudes",
   "passedOf": "Izturētas {{passed}}/{{total}}",
-  "safeFixesInfo": "Droši labojumi nekad neaizstāj failu: kopēšana tikai pievieno failus no citas spēles mapes, un lejupielāžu saraksts (.res) tikai uzskaita failus. Abi tiek glabāti vēsturē."
+  "safeFixesInfo": "Droši labojumi nekad neaizstāj failu: kopēšana tikai pievieno failus no citas spēles mapes, un lejupielāžu saraksts (.res) tikai uzskaita failus. Abi tiek glabāti vēsturē.",
+  "check": "Pārbaudīt",
+  "kind": {
+    "sky": "Debesis",
+    "models": "Modeļi",
+    "sprites": "Spraiti",
+    "sounds": "Skaņas"
+  }
 }

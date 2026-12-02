@@ -64,7 +64,7 @@ export function TabBar() {
           <button
             type="button"
             className="st-tab-x"
-            aria-label={`Close ${nameOf(id)}`}
+            aria-label={tr("studio:a11y.closeName", { name: nameOf(id) })}
             onClick={(e) => {
               e.stopPropagation();
               closeTab(id);

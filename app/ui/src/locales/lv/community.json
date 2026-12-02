@@ -691,5 +691,13 @@
       "label": "Spraudņi",
       "note": "Tas palaiž spraudņus, un režīmus ar spraudņiem no kopienas vēl nevar instalēt. Game Mode Studio režīmus var."
     }
+  },
+  "inPrefabLibrary": "Karšu redaktora prefabu bibliotēkā",
+  "inPrefabLibraryN_zero": "Karšu redaktora prefabu bibliotēkā ({{count}} prefabi)",
+  "inPrefabLibraryN_one": "Karšu redaktora prefabu bibliotēkā ({{count}} prefabs)",
+  "inPrefabLibraryN_other": "Karšu redaktora prefabu bibliotēkā ({{count}} prefabi)",
+  "busy": {
+    "updatingEverything": "Atjaunina visu…",
+    "checkingThePage": "Pārbauda lapu…"
   }
 }

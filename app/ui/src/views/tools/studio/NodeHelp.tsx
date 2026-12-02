@@ -98,8 +98,8 @@ function pinLabel(type: string, id: string, dir: "in" | "out"): { label: string;
   const d = nodeDef(type);
   const p = (dir === "in" ? d?.inputs : d?.outputs)?.find((x) => x.id === id);
   const t = p?.type ?? "any";
-  const kind = t === "exec" ? "Flow" : (PIN_TYPES[t]?.label ?? t.replace(/^\$\w$/, tr("studio:nodeHelp.matchesItsSetting")).replace(/<\$\w(,\$\w)?>/, ""));
-  return { label: p?.label || (t === "exec" ? (dir === "in" ? "Run" : "Then") : id), color: typeColor(t), kind };
+  const kind = t === "exec" ? tr("studio:typePicker.flow") : (PIN_TYPES[t]?.label ?? t.replace(/^\$\w$/, tr("studio:nodeHelp.matchesItsSetting")).replace(/<\$\w(,\$\w)?>/, ""));
+  return { label: p?.label || (t === "exec" ? (dir === "in" ? tr("studio:nodeHelp.pinRun") : tr("studio:nodeHelp.pinThen")) : id), color: typeColor(t), kind };
 }
 
 export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClose: () => void; canvas: CanvasApi | null; toast: (m: string, bad?: boolean) => void }) {
@@ -230,7 +230,7 @@ export function NodeHelp({ open, onClose, canvas, toast }: { open: string; onClo
               disabled={!canvas}
               onClick={() => {
                 canvas?.addAtCenter(cur);
-                toast(`Added ${h.title}.`);
+                toast(tr("studio:nodeHelp.addedName", { name: h.title }));
               }}
             >
               {tr("studio:nodeHelp.addThisNode")}

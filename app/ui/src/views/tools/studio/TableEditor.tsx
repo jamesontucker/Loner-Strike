@@ -218,7 +218,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                     />
                     <div className="st-table-colbar">
                       <select className="st-field" value={c.type} aria-label={tr("studio:tableEditor.type", { name: c.name })} onChange={(e) => up((x) => retypeColumn(x, c.id, e.target.value))}>
-                        {[...COLUMN_TYPES, ...enums].map(([k, l]) => (
+                        {[...COLUMN_TYPES.map(([k]): [string, string] => [k, tr(`studio:tableEditor.colType.${k}`)]), ...enums].map(([k, l]) => (
                           <option key={k} value={k}>
                             {l}
                           </option>
@@ -248,7 +248,7 @@ export function TableEditorHost({ toast }: { toast: (m: string, bad?: boolean) =
                   <td className="st-muted">{i}</td>
                   {t.columns.map((c, k) => (
                     <td key={c.id}>
-                      <CellField col={c} value={r[k]} label={`Row ${i}, ${c.name}`} onChange={(v) => up((x) => ({ ...x, rows: x.rows.map((rr, ri) => (ri === i ? rr.map((cv, ci) => (ci === k ? v : cv)) : rr)) }))} />
+                      <CellField col={c} value={r[k]} label={tr("studio:tableEditor.rowCell", { row: i, name: c.name })} onChange={(v) => up((x) => ({ ...x, rows: x.rows.map((rr, ri) => (ri === i ? rr.map((cv, ci) => (ci === k ? v : cv)) : rr)) }))} />
                     </td>
                   ))}
                   <td>

@@ -201,5 +201,6 @@
     "deaths": "{{map}} z góry: gdzie ginęły",
     "kills": "{{map}} z góry: skąd padały fragi",
     "unvisited": "{{map}} z góry: gdzie nikt nie chodził"
-  }
+  },
+  "problems": "Problemy"
 }

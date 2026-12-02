@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} öffnet das Spielmodus-Menü: wähl eine andere Taste.",
     "f4": "{{keyLabel}} öffnet das Schnellmenü: wähl eine andere Taste."
-  }
+  },
+  "swatch": {
+    "green": "Grün",
+    "red": "Rot",
+    "blue": "Blau",
+    "yellow": "Gelb",
+    "cyan": "Cyan"
+  },
+  "busy": {
+    "saving": "Speichert…"
+  },
+  "saved": "Gespeichert."
 }

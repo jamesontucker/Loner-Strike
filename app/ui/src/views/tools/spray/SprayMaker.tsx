@@ -245,7 +245,7 @@ export function SprayMaker() {
   // ---- saving, opening, installing -----------------------------------------------------
   const thumb = () => toPng(doc, 128 / Math.max(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h));
   const save = (asNew = false) =>
-    run("Saving…", async () => {
+    run(tx("saving"), async () => {
       await imagesReady(doc);
       const r = await saveDesign(asNew ? null : design.id, design.name, strip(doc), thumb());
       if (r.error || !r.id) return toast(r.error || tx("couldntSaveDesign"), true);
@@ -264,7 +264,7 @@ export function SprayMaker() {
   const open = async (d: DesignInfo) => {
     if (!(await leaveOk())) return;
     setOpening(false);
-    await run("Opening…", async () => {
+    await run(tx("busy.opening"), async () => {
       const r = await openDesign(d.id).catch((e) => ({ error: errorText(e) }) as { error: string });
       if ("error" in r && r.error) return toast(r.error, true);
       const doc = cleanDoc((r as { doc: unknown }).doc);
@@ -293,7 +293,7 @@ export function SprayMaker() {
     return installNow();
   };
   const installNow = () =>
-    run("Installing…", async () => {
+    run(tx("installing"), async () => {
       // the drawing the preview showed is the one installed
       await imagesReady(doc);
       await fontsReady(doc);

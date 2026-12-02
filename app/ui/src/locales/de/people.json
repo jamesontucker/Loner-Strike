@@ -195,5 +195,8 @@
   "hobbyInfo": "Etwas, das sie ab und zu ansprechen. Jeder hat zwei; das hier legt eins davon fest.",
   "traitsLine": " · {{skill}}, {{style}}, {{talk}} · {{region}}",
   "fileFor": "people.ini für {{game}}",
-  "savedInfo": "In die people.ini des Spiels gespeichert; vorher wird eine Kopie der alten angelegt. Ein laufendes Spiel übernimmt sie sofort; Namensänderungen zeigen sich ab der nächsten Map. Updates von Loner-Strike behalten deine Änderungen und legen ihre eigene Fassung daneben."
+  "savedInfo": "In die people.ini des Spiels gespeichert; vorher wird eine Kopie der alten angelegt. Ein laufendes Spiel übernimmt sie sofort; Namensänderungen zeigen sich ab der nächsten Map. Updates von Loner-Strike behalten deine Änderungen und legen ihre eigene Fassung daneben.",
+  "busy": {
+    "saving": "Speichert…"
+  }
 }

@@ -19,6 +19,7 @@ import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, 
 import { TopDown, type Tool } from "./TopDown";
 import "./callouts.css";
 import { serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
+import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
 export default function Callouts({ maps }: ToolProps) {
@@ -311,8 +312,8 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
           </div>
           <div className="tools-status">
             {/* the pick count stays while the pointer is over the map (QA4-T2 L8) */}
-            <span className="mono"><Trans t={tx} k="areasPlaces" vars={{ areas: tx("count.areas", { count: areas.length }), places: tx("count.places", { count: counts.length }), picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></span>
-            <span className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</span>
+            <ClipText className="mono"><Trans t={tx} k="areasPlaces" vars={{ areas: tx("count.areas", { count: areas.length }), places: tx("count.places", { count: counts.length }), picked: picked.length ? tx("picked", { count: picked.length }) : "" }} /></ClipText>
+            <ClipText className="tools-hover">{hover ? <>{hover.place || <span className="muted">{tx("noName")}</span>}<span className="muted"> {" "}<Trans t={tx} k="areaHeight" vars={{ id: hover.id, round: Math.round(hover.z) }} /></span></> : ""}</ClipText>
             <span className="tools-hint">{TOOL_HINT()[tool]}</span>
           </div>
         </div>

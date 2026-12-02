@@ -183,7 +183,7 @@ export function ToolOptions() {
         </label>
       )}
       {s.tool === "shape" && s.shape !== "wedge" && (
-        <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces3") : "Sides (3-64)"}>
+        <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces3") : tr("editor:panels.sides364")}>
           {s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.pieces") : tr("editor:panels.sides")}
           <input type="number" min={s.shape === "sphere" ? 4 : 3} max={s.shape === "sphere" ? 32 : 64} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, s.shape === "sphere" ? 4 : 3, s.shape === "sphere" ? 32 : 64, 12)) })} />
         </label>
@@ -310,9 +310,13 @@ function SelectionPanel() {
   return (
     <section className="tools-panel">
       <h3 onContextMenu={(ev) => (sel.entities.length ? openInspectMenu(ev, propItems()) : undefined)}>
-        {n ? `${n} brush${n === 1 ? "" : "es"}` : ""}
-        {n && sel.entities.length ? " and " : ""}
-        {sel.entities.length ? `${sel.entities.length} entit${sel.entities.length === 1 ? "y" : "ies"}` : ""}
+        {n && sel.entities.length
+          ? tr("editor:mapEditor.brushesAndEntities", { brushes: tr("editor:count.brushes", { count: n }), entities: tr("editor:count.entities", { count: sel.entities.length }) })
+          : n
+            ? tr("editor:count.brushes", { count: n })
+            : sel.entities.length
+              ? tr("editor:count.entities", { count: sel.entities.length })
+              : ""}
       </h3>
       {size && <p className="small-note muted">{tr("editor:panels.sizeCenter", { size: fmt(size as Vec3), center: fmt(centre!) })}</p>}
       <TransformSection /> {/* P5: location, rotation, scale */}
@@ -528,7 +532,7 @@ function MapPanel() {
         {doc.world.wads.map((w) => (
           <li key={w}>
             <span className="mono">{w}</span>
-            <button type="button" className="btn small icon" aria-label={`Remove ${w}`} title={tr("editor:panels.remove")} onClick={() => void s.cmd({ op: "set_world", wads: doc.world.wads.filter((x) => x !== w) })}>
+            <button type="button" className="btn small icon" aria-label={tr("editor:dialogs.removeName", { name: w })} title={tr("editor:panels.remove")} onClick={() => void s.cmd({ op: "set_world", wads: doc.world.wads.filter((x) => x !== w) })}>
               ×
             </button>
           </li>

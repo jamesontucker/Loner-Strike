@@ -78,5 +78,7 @@
   "kindHltv": "HLTV",
   "demoCount_zero": "{{count}} demo",
   "demoCount_one": "{{count}} demo",
-  "demoCount_other": "{{count}} demo"
+  "demoCount_other": "{{count}} demo",
+  "theFolder": "mapē",
+  "seconds": "{{n}} s"
 }

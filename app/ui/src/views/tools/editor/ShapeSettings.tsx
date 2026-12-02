@@ -72,7 +72,8 @@ function ShapePreviewButton() {
   );
 }
 
-const LABELS: Record<string, string> = { cylinder: "Cylinder", wedge: "Wedge", spike: "Spike", sphere: "Sphere", arch: "Arch", cone: "Cone", torus: "Torus" };
+const SHAPE_IDS = ["cylinder", "wedge", "spike", "sphere", "arch", "cone", "torus"];
+const shapeLabel = (s: string) => (SHAPE_IDS.includes(s) ? tr(`editor:panels.${s}`) : s);
 
 function ShapePopover() {
   const s = useEditor();
@@ -84,8 +85,8 @@ function ShapePopover() {
   const sidesMin = shape === "sphere" ? 4 : 3;
   const sidesMax = shape === "sphere" ? 32 : 64;
   return (
-    <div className="pa-shape-pop" role="dialog" aria-label={`${LABELS[shape] ?? shape} settings`}>
-      <div className="pa-shape-head">{LABELS[shape] ?? shape}</div>
+    <div className="pa-shape-pop" role="dialog" aria-label={tr("editor:shapeSettings.settingsOf", { shape: shapeLabel(shape) })}>
+      <div className="pa-shape-head">{shapeLabel(shape)}</div>
       <ShapeWire />
       <div className="pa-shape-fields">
         <label>

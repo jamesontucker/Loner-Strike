@@ -649,5 +649,14 @@
       "list": "dźwięki",
       "none": "Żaden dźwięk nie pasuje."
     }
+  },
+  "history": "Historia",
+  "justNow": "przed chwilą",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Otwórz",
+  "busy": {
+    "restoring": "Przywracanie…",
+    "restoringDefaults": "Przywracanie domyślnych…",
+    "checking": "Sprawdzanie…"
   }
 }

@@ -24,6 +24,7 @@ import { currentUrl, DEFAULT_CHOICE, installOverview, overviewInfo, previewUrl, 
 import { FIT, PanZoom, zoomBy, type View } from "./PanZoom";
 import "./overview.css";
 import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
+import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "overview");
 
 export default function OverviewMaker({ maps }: ToolProps) {
@@ -251,7 +252,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
           </div>
           <div className="tools-status">
             <span className="mono">1024×768</span>
-            <span className="tools-hover">{mode === "installed" ? i.current?.file : writes(choice.orient, i.frame)}{view.s > 1 ? ` · ${Math.round(view.s * 100)}%` : ""}</span>
+            <ClipText className="tools-hover">{mode === "installed" ? i.current?.file : writes(choice.orient, i.frame)}{view.s > 1 ? ` · ${Math.round(view.s * 100)}%` : ""}</ClipText>
             <span className="tools-hint">{tx("scrollZoomDragMove")}</span>
           </div>
         </div>

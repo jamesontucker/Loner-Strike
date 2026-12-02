@@ -88,7 +88,10 @@
     "startsWithAnEvent": "\"{{name}}\" bir event ile başlıyor, bu yüzden Event Graph'a gitti.",
     "aNewVariableRead": "Yeni bir değişken, bu pin'e okunur",
     "aNewVariableSet": "Yeni bir değişken, bu pin'den atanır",
-    "flowPinsAndPins": "Akış pin'leri ve her türü alan pin'ler değişken olamaz"
+    "flowPinsAndPins": "Akış pin'leri ve her türü alan pin'ler değişken olamaz",
+    "menuPin": "Pin",
+    "menuWire": "Kablo",
+    "menuNode": "Node"
   },
   "colorField": {
     "alpha": "Alfa",
@@ -383,7 +386,8 @@
       "function": "Yenisini yap ve burada kullan (ayrıca: soldaki Modum panelinde \"Fonksiyonlar\"ın yanındaki +)"
     },
     "on": "Açık",
-    "playersTo": "en çok"
+    "playersTo": "en çok",
+    "detailsKind": "Detaylar · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Kemik",
@@ -394,7 +398,11 @@
     "pickABone": "Kemik seç…",
     "thisModelHasNoBones": "Bu modelin kemiği yok",
     "thisModelHasNoAttachments": "Bu modelin bağlantı noktası yok",
-    "theStandardPlayerSkeleton": "Standart oyuncu iskeleti (oyun burada kurulu değil)."
+    "theStandardPlayerSkeleton": "Standart oyuncu iskeleti (oyun burada kurulu değil).",
+    "attachmentN": "Bağlantı noktası {{n}}",
+    "attachmentNamed": "Bağlantı noktası {{n}}: {{name}}",
+    "attachmentOn": "Bağlantı noktası {{n}} (kemik: {{bone}})",
+    "attachmentNamedOn": "Bağlantı noktası {{n}}: {{name}} (kemik: {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Kütüphaneme kaydet",
@@ -560,7 +568,10 @@
     "matchesItsSetting": "Ayarına uyar",
     "quickAddHoldAKey": "Hızlı ekle: bir tuşu basılı tut ve boş alana tıkla:",
     "fromMyMode": "Modum panelinden: {{hint}}.",
-    "noNodeMatches": "Eşleşen node yok."
+    "noNodeMatches": "Eşleşen node yok.",
+    "pinRun": "Çalıştır",
+    "pinThen": "Sonra",
+    "addedName": "Eklendi: {{name}}."
   },
   "nodes": {
     "aWholeNumber": "Tam sayı",
@@ -577,7 +588,9 @@
     "breakpointTheWorldPausesHere": "Breakpoint: dünya burada durur (kaldırmak için tıkla)",
     "addABreakpointF9": "Breakpoint ekle (F9)",
     "addAPinUp": "Pin ekle (en fazla {{max}})",
-    "thisPinWasRemoved": "Bu pin bir güncellemede kaldırıldı. Yeniden bağla ya da sil."
+    "thisPinWasRemoved": "Bu pin bir güncellemede kaldırıldı. Yeniden bağla ya da sil.",
+    "lastResult": "Son: {{result}}",
+    "ran": "Çalıştı"
   },
   "palette": {
     "addANode": "Node ekle",
@@ -669,7 +682,8 @@
       "values": "Değerler",
       "actions": "İşlemler"
     },
-    "itsFields": "{{name}} alanları."
+    "itsFields": "{{name}} alanları.",
+    "favorites": "Favoriler"
   },
   "requirements": {
     "recommendedMaps": "Önerilen haritalar",
@@ -761,7 +775,9 @@
     "nothingCompiledYet": "Bu oturumda henüz bir şey derlenmedi.",
     "them": "Göster",
     "stepsSummary": "Adımlar ({{count}}, yaklaşık {{secs}} sn)",
-    "secs": "{{secs}} sn"
+    "secs": "{{secs}} sn",
+    "letBotsUseIt": "Botlar kullanabilsin",
+    "offerItToBots": "Botlara sun"
   },
   "studioPage": {
     "find": "Bul…",
@@ -894,7 +910,8 @@
     "removeTheMode": "\"{{name}}\" modu oyundan kaldırılsın mı? Grafik saklanır.",
     "runTheRealCompiler": "Bu modda gerçek derleyiciyi çalıştır, kurmadan ya da oyunu başlatmadan ({{mod}}B ya da F7)",
     "graphHasChanges": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de yenisi başlatılsın mı?",
-    "thisGraphHasChangesThatArent": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de örnek açılsın mı?"
+    "thisGraphHasChangesThatArent": "Bu grafikte kaydedilmemiş değişiklikler var. Yine de örnek açılsın mı?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Grafikler",
@@ -943,7 +960,18 @@
     "rowsUsedBy_other": "{{rows}}/{{max}} satır · {{count}} node kullanıyor",
     "rowsRefused_other": "{{count}} satır içe aktarılmadı. Aşağıda düzelt, sonra tekrar içe aktar:",
     "lineReason": "Satır {{line}}: {{reason}}",
-    "andMore_other": "ve {{count}} tane daha"
+    "andMore_other": "ve {{count}} tane daha",
+    "rowCell": "Satır {{row}}, {{name}}",
+    "colType": {
+      "number": "Sayı",
+      "text": "Metin",
+      "bool": "Evet/Hayır",
+      "weapon": "Silah",
+      "entname": "Entity adı",
+      "model": "Model",
+      "sprite": "Sprite",
+      "sound": "Ses"
+    }
   },
   "timelineEditor": {
     "timelineName": "Timeline adı",
@@ -990,7 +1018,8 @@
     },
     "addTrack": "+ {{kind}} track'i",
     "itsTangentsGoBack": "Tanjantları yine komşularını takip eder",
-    "keyAtS": "{{name}}: {{time}} sn'deki key"
+    "keyAtS": "{{name}}: {{time}} sn'deki key",
+    "keyAxis": "Key {{axis}}"
   },
   "tour": {
     "studioTour": "Studio turu",
@@ -1023,7 +1052,11 @@
     "theQuickCheckRuns": "Hızlı kontrol sen düzenledikçe çalışır ve çalışmayacak her şeyi listeler, örneğin hiçbir şeyin çalıştırmadığı bir node ya da eksik bir kablo. Node'una atlamak için bir soruna tıkla.",
     "runsTheRealCompiler": "Modda gerçek derleyiciyi çalıştırır, kurmadan ya da oyunu başlatmadan. Her şey yolundaysa yanındaki simge yeşil olur.",
     "playsTheMode": "Modu gizli bir sunucuda botlarla yaklaşık iki dakika oynar ve ne olduğunu raporlar: node'larına bağlı hatalar, ne kadar ağır olduğu ve hangi node'ların hiç çalışmadığı. Oyununa dokunulmaz.",
-    "startsTheGame": "Oyunu bu modda botlarla, debugger açık başlatır: node'lar çalıştıkça yanar ve breakpoint koyabilirsin. Haritayı ve bot sayısını yanından seç."
+    "startsTheGame": "Oyunu bu modda botlarla, debugger açık başlatır: node'lar çalıştıkça yanar ve breakpoint koyabilirsin. Haritayı ve bot sayısını yanından seç.",
+    "stepOf": "{{step}} / {{total}}",
+    "close": "Kapat",
+    "done": "Bitti",
+    "next": "İleri"
   },
   "typePicker": {
     "flow": "Akış",
@@ -1104,7 +1137,8 @@
     "editedYesterday": "Dün düzenlendi",
     "editedDaysAgo_other": "{{count}} gün önce düzenlendi",
     "edited": "Düzenlenme: {{date}}",
-    "moreForName": "Diğer işlemler: {{name}}"
+    "moreForName": "Diğer işlemler: {{name}}",
+    "nodes_other": "{{count}} node"
   },
   "count": {
     "warnings_other": "{{count}} uyarı",
@@ -1212,5 +1246,105 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, ölü)"
+  },
+  "a11y": {
+    "openName": "Aç: {{name}}",
+    "removeName": "Kaldır: {{name}}",
+    "deleteName": "Sil: {{name}}",
+    "exportName": "Dışa aktar: {{name}}",
+    "closeName": "Kapat: {{name}}",
+    "colorName": "Renk: {{name}}",
+    "settingName": "Ayar: {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Tek zombi; öldürdüğü herkes zombiye döner. Takımlar, raunt saati ve bir fonksiyon."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Her öldürme sıradaki silahı verir; bıçakla öldüren kazanır. Oyuncu başına değişkenler ve bir veri tablosu."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Puan almak için tepeyi tut. Bir ele geçirme noktası, bir harita işareti, bir zamanlayıcı ve takım puanları."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "Tek mermi, her öldürme bir mermi daha verir, üç can. Mermi, hasar ve canlar."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Büyük olanı öldür, onun yerine sen geç. Oyuncu görünümü, bir bonus ve avlanması söylenen botlar."
+    },
+    "quest": {
+      "name": "Görev Veren",
+      "blurb": "Bir NPC kayıp notunu bulmanı ister; geri getirirsen sana ödeme yapar. Oyuncu başına bayraklar, bir konuşma ve etkileşimli bir nesne."
+    },
+    "exampleName": "{{name}} (örnek)",
+    "tourName": "{{name}} (tur)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Burada bir şeyler ters gitti.",
+    "session": "Harita yüklendi: {{map}}. Debugger bağlandı.",
+    "ran": "{{node}} çalıştı",
+    "pausedAt": "Durduğu yer: {{node}}",
+    "worldPaused": "Dünya duraklatıldı",
+    "resumed": "Devam edildi ({{seconds}} sn duraklatılmıştı)",
+    "round": "Raunt {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Kablolar bir çıkıştan (sağda) bir girişe (solda) gider.",
+    "wireType": "{{from}} kablosu {{to}} pin'ine bağlanamaz.",
+    "alreadyWired": "Bunlar zaten bağlı.",
+    "flowLoop": "Bu, akışı kendi etrafında döndürürdü. \"For döngüsü\", \"While döngüsü\" ya da \"Tekrarla\" kullan.",
+    "collapseSelect": "Önce dönüştürülecek node'ları seç (event'ler ve giriş node'ları olmaz).",
+    "collapseFlow": "Bir fonksiyona tek akış girer, en fazla bir akış çıkar: tek bir akıştaki ardışık node'ları seç (ya da makroya dönüştür).",
+    "collapseWait": "Bir fonksiyon baştan sona durmadan çalışır: \"Gecikme\", \"Tekrarla\", \"Geri sayım\" ve \"Menü\" içine giremez (makroya dönüştür).",
+    "pinsFixed": "Bu node'un pin'leri sabit.",
+    "thisNode": "Bu node",
+    "pinsAtMost": "{{node}}: en fazla {{max}}.",
+    "pinsAtLeast": "{{node}}: en az {{min}} gerekir.",
+    "lastPinWired": "Son pin'de kablo var: önce onu çıkar.",
+    "refreshNone": "Tüm node'lar güncel: güncellemeyle hiçbir şey kaldırılmadı.",
+    "orphanedWires_other": "{{count}} sahipsiz kablo",
+    "orphanedSettings_other": "{{count}} sahipsiz ayar",
+    "olderNodes_other": "{{count}} eski node",
+    "refreshed": "Node'lar yenilendi: {{parts}}. Kanvasta kırmızıyla işaretlendiler ve \"Sorunlar\" listesinde: {{list}}",
+    "tooBigToSave": "Bu grafik kaydedilemeyecek kadar büyük: {{nodes}} node ve {{wires}} kablo var, bir grafikte en fazla {{maxNodes}} node ve {{maxWires}} kablo olabilir. Bir kısmını bir fonksiyona ya da makroya taşı veya gerekmeyenleri kaldır.",
+    "notAGraph": "Bu bir Game Mode Studio grafiği değil.",
+    "newerGraph": "Bu grafik daha yeni bir Loner-Strike ile yapılmış (grafik sürümü {{version}}). Açmak için uygulamayı güncelle.",
+    "tooBigToOpen": "Bu grafik açılamayacak kadar büyük: {{nodes}} node ve {{wires}} kablo var (en fazla {{maxNodes}} ve {{maxWires}}).",
+    "damagedFile": "Bu grafik dosyası bozuk ({{where}}: {{why}}).",
+    "cantPromote": "Bu pin değişkene dönüştürülemez (akış pin'leri ve her türü alan pin'ler dönüştürülemez).",
+    "localMade": "Yerel değişken \"{{name}}\" oluşturuldu ve bağlandı.",
+    "variableMade": "Değişken \"{{name}}\" oluşturuldu ve bağlandı."
+  },
+  "tables": {
+    "addedRows_other": "{{count}} satır eklendi",
+    "addedRowsHeader_other": "{{count}} satır eklendi (ilk satır sütun adlarıydı)",
+    "didntFit": "{{count}} satır sığmadı (en fazla {{max}} satır)",
+    "refused": "{{count}} satır reddedildi: {{list}}",
+    "lineReason": "satır {{line}}, {{reason}}",
+    "andMore": "; ve {{count}} tane daha",
+    "pickKey": "Key sütununu seç (\"Satır al\" satırları buna göre bulur).",
+    "sameKey": "Satır {{row}}, başka bir satırla aynı key'e sahip.",
+    "tooManyCells": "Tablolarda toplam {{cells}} hücre var; en fazla {{max}} olabilir.",
+    "cell": {
+      "emptyNumber": "boş (sayı gerekli)",
+      "notNumber": "\"{{text}}\" bir sayı değil",
+      "outOfRange": "{{text}} aralık dışında (-1.000.000 ile 1.000.000 arası)",
+      "notYesNo": "\"{{text}}\" evet ya da hayır değil",
+      "notOneOf": "\"{{text}}\" şunlardan biri değil: {{values}}",
+      "notItsValue": "\"{{text}}\" geçerli değerlerden biri değil",
+      "notWeapon": "\"{{text}}\" bir silah adı değil (ak47, awp, knife...)",
+      "notSound": "\"{{text}}\" bir ses değil (sound/ içinden bir .wav)",
+      "notSprite": "\"{{text}}\" bir sprite değil (sprites/….spr)",
+      "notModel": "\"{{text}}\" bir model değil (models/….mdl)",
+      "tooLong": "{{max}} karakterden uzun",
+      "badChars": "tablonun tutamayacağı karakterler içeriyor: {{chars}}"
+    },
+    "valuesNeeded_other": "{{count}} değer var, {{needed}} gerekli ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

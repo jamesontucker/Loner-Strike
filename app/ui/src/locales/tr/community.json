@@ -633,5 +633,11 @@
       "label": "Pluginler",
       "note": "Plugin çalıştırıyor ve plugin modları henüz topluluktan kurulamıyor. Game Mode Studio'da yapılan modlar kurulabilir."
     }
+  },
+  "inPrefabLibrary": "Harita editörünün prefab kütüphanesinde",
+  "inPrefabLibraryN_other": "Harita editörünün prefab kütüphanesinde ({{count}} prefab)",
+  "busy": {
+    "updatingEverything": "Her şey güncelleniyor…",
+    "checkingThePage": "Sayfa kontrol ediliyor…"
   }
 }

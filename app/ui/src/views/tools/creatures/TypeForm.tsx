@@ -156,7 +156,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             </span>
           </Field>
           <Field name={tx("size")} note={tx("looksStillFitsPlayer")} problems={p("scale")}>
-            {n("scale", "Size", { step: 0.05, unit: "×" })}
+            {n("scale", tx("size"), { step: 0.05, unit: "×" })}
           </Field>
           <Field name={tx("blood")} problems={p("blood")}>
             <Segmented label={tx("blood")} values="red yellow none" labels={Object.values(BLOOD_WORDS()).join("|")} current={t.blood} onPick={(v) => set("blood", v)} />
@@ -167,7 +167,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
       {sec("healthSpeed", t.moves ? tx("hint.healthRuns", { hp: t.hp, speed: t.speed }) : tx("hint.healthStill", { hp: t.hp }), ["hp", "moves", "speed", "walk_speed"], (
         <>
           <Field name={tx("health")} note={tx("playerHas")} problems={p("hp")}>
-            {n("hp", "Health", { sliderMax: 5000, step: 5 })}
+            {n("hp", tx("health"), { sliderMax: 5000, step: 5 })}
           </Field>
           <Field name={tx("moves")} note={t.moves ? tx("walksRuns") : tx("staysPutTurret")} problems={p("moves")}>
             <Switch on={t.moves} onChange={(v) => set("moves", v)} label={tx("moves")} />
@@ -188,7 +188,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
       {sec("senses", tx("hint.sees", { units: t.detect_radius }), ["aggression", "detect_radius", "detect_fov", "hearing"], (
         <>
           <Field name={tx("aggression")} note={aggressionWords(t.aggression)} problems={p("aggression")}>
-            {n("aggression", "Aggression", { step: 0.05 })}
+            {n("aggression", tx("aggression"), { step: 0.05 })}
           </Field>
           <Field name={tx("sees")} note={tx("n15FarOnce")} problems={p("detect_radius")}>
             {n("detect_radius", tx("sees"), { sliderMax: 4000, step: 50, unit: "u" })}
@@ -197,7 +197,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             {n("detect_fov", tx("viewCone"), { step: 5, unit: "°" })}
           </Field>
           <Field name={tx("hearing")} note={t.hearing === 0 ? tx("deaf") : tx("n1HearsBotHears")} problems={p("hearing")}>
-            {n("hearing", "Hearing", { step: 0.1, sliderMax: 3, unit: "×" })}
+            {n("hearing", tx("hearing"), { step: 0.1, sliderMax: 3, unit: "×" })}
           </Field>
         </>
       ))}
@@ -210,10 +210,10 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
           {t.attack !== "none" && (
             <>
               <Field name={tx("damageAlt")} note={tx("perHitShot")} problems={p("damage")}>
-                {n("damage", "Damage", { sliderMax: 150 })}
+                {n("damage", tx("damageAlt"), { sliderMax: 150 })}
               </Field>
               <Field name={tx("reach")} note={ranged ? tx("farShoots") : tx("closeMust")} problems={p("attack_range")}>
-                {n("attack_range", "Reach", { sliderMax: ranged ? 3000 : 200, unit: "u" })}
+                {n("attack_range", tx("reach"), { sliderMax: ranged ? 3000 : 200, unit: "u" })}
               </Field>
               <Field name={tx("attacksSecond")} problems={p("attack_rate")}>
                 {n("attack_rate", tx("attacksSecond"), { step: 0.1, sliderMax: 6 })}
@@ -223,7 +223,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               </Field>
               {ranged && (
                 <Field name={tx("spread")} note={tx("n0NeverMisses")} problems={p("spread")}>
-                  {n("spread", "Spread", { step: 0.5, unit: "°" })}
+                  {n("spread", tx("spread"), { step: 0.5, unit: "°" })}
                 </Field>
               )}
             </>
@@ -326,10 +326,10 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
       {sec("rewards", tx("hint.rewards", { money: t.money, score: t.frags }), ["money", "frags"], (
         <>
           <Field name={tx("money")} note={tx("whoeverKillsLastStand")} problems={p("money")}>
-            {n("money", "Money", { sliderMax: 3000, step: 50, unit: "$" })}
+            {n("money", tx("money"), { sliderMax: 3000, step: 50, unit: "$" })}
           </Field>
           <Field name={tx("score")} note={tx("onlyLsCreatureFrags")} problems={p("frags")}>
-            {n("frags", "Score", { sliderMax: 20 })}
+            {n("frags", tx("score"), { sliderMax: 20 })}
           </Field>
         </>
       ))}
@@ -365,10 +365,10 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             </span>
           </Field>
           <Field name={tx("skin")} note={tx("modelsMoreOne")} problems={p("skin")}>
-            {n("skin", "Skin", { sliderMax: 8 })}
+            {n("skin", tx("skin"), { sliderMax: 8 })}
           </Field>
           <Field name={tx("body")} note={tx("modelsPartsChoose")} problems={p("body")}>
-            {n("body", "Body", { sliderMax: 8 })}
+            {n("body", tx("body"), { sliderMax: 8 })}
           </Field>
           <Field name={tx("standTint")} note={tx("standPlaysTellTypes")} problems={p("fallback_glow")}>
             <span className="cs-inline">

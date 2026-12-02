@@ -465,12 +465,12 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
         <div className="p5-cb-body">
           <nav className="p5-cb-tree" aria-label={tr("editor:contentBrowser.where")}>
             {[
-              ["all", "Everything", list?.items.length],
-              ["game", "Game", counts("game")],
-              ["downloaded", "Downloaded", counts("downloaded")],
-              ["community", "Community", counts("community")],
-              ["mine", "Mine", counts("mine")],
-              ["other", "Other", counts("other")],
+              ["all", tr("editor:contentBrowser.tree.all"), list?.items.length],
+              ["game", tr("editor:contentBrowser.tree.game"), counts("game")],
+              ["downloaded", tr("editor:contentBrowser.tree.downloaded"), counts("downloaded")],
+              ["community", tr("editor:contentBrowser.tree.community"), counts("community")],
+              ["mine", tr("editor:contentBrowser.tree.mine"), counts("mine")],
+              ["other", tr("editor:contentBrowser.tree.other"), counts("other")],
             ].map(([id, label, n]) => (
               <span key={id as string} className="p5-cb-tree-item">
                 <button
@@ -640,7 +640,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       )}
       {exporting && <ExportBox a={exporting} onClose={() => setExporting(null)} onDone={(m) => setSummary({ message: m })} />}
       {delAsk && (
-        <div className="p5-cb-uses" role="alertdialog" aria-label={`Delete ${delAsk.a.name}`}>
+        <div className="p5-cb-uses" role="alertdialog" aria-label={tr("editor:contentBrowser.deleteName", { name: delAsk.a.name })}>
           <p className="small-note">{delAsk.text}</p>
           <div className="row">
             <button type="button" className="btn small danger" onClick={() => void remove(delAsk.a, true)}>{tr("editor:contentBrowser.deleteAnyway")}</button>
@@ -679,7 +679,7 @@ function ExportBox({ a, onClose, onDone }: { a: AssetItem; onClose: () => void; 
     onClose();
   };
   return (
-    <div className="p5-cb-uses p5-cb-export" role="dialog" aria-label={`Export ${a.name}`}>
+    <div className="p5-cb-uses p5-cb-export" role="dialog" aria-label={tr("editor:contentBrowser.exportName", { name: a.name })}>
       <strong>{tr("editor:contentBrowser.export2")}{" "}{a.path}</strong>
       {a.kind === "model" && <p className="small-note muted">{tr("editor:contentBrowser.aModelsTextureT")}</p>}
       {c === undefined ? (

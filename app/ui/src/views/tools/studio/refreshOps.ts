@@ -4,6 +4,7 @@
 // they're re-wired, cleared or deleted, and older nodes that still work but have a replacement.
 
 import { nodeDef } from "./registry";
+import { fmtList, tr } from "../../../i18n";
 import { orphanValues, pinsOf } from "./pins";
 import type { Graph } from "./schema";
 
@@ -28,12 +29,12 @@ export function refreshReport(g: Graph): RefreshItem[] {
 
 /** The report as one line for a toast. */
 export function refreshSummary(items: RefreshItem[]): string {
-  if (!items.length) return "Every node is up to date: nothing was removed by an update.";
+  if (!items.length) return tr("studio:ops.refreshNone");
   const count = (w: RefreshItem["what"]) => items.filter((i) => i.what === w).length;
   const parts = [
-    count("wire") && `${count("wire")} orphaned wire${count("wire") > 1 ? "s" : ""}`,
-    count("setting") && `${count("setting")} orphaned setting${count("setting") > 1 ? "s" : ""}`,
-    count("deprecated") && `${count("deprecated")} older node${count("deprecated") > 1 ? "s" : ""}`,
+    count("wire") ? tr("studio:ops.orphanedWires", { count: count("wire") }) : "",
+    count("setting") ? tr("studio:ops.orphanedSettings", { count: count("setting") }) : "",
+    count("deprecated") ? tr("studio:ops.olderNodes", { count: count("deprecated") }) : "",
   ].filter(Boolean);
-  return `Nodes refreshed: ${parts.join(", ")}. They're marked red on the canvas and listed in Problems: ${items.slice(0, 3).map((i) => i.text).join("; ")}${items.length > 3 ? "; ..." : ""}`;
+  return tr("studio:ops.refreshed", { parts: fmtList(parts, "unit"), list: `${items.slice(0, 3).map((i) => i.text).join("; ")}${items.length > 3 ? "; ..." : ""}` });
 }

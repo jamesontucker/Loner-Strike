@@ -227,5 +227,12 @@
   "viewTodo": "Do sprawdzenia",
   "viewAll": "Wszystkie kontrole",
   "passedOf": "Zaliczone: {{passed}}/{{total}}",
-  "safeFixesInfo": "Bezpieczne poprawki nigdy nie zastępują pliku: kopiowanie tylko dodaje pliki z folderu innej gry, a lista pobierania (.res) tylko wymienia pliki. Jedno i drugie trafia do Historii."
+  "safeFixesInfo": "Bezpieczne poprawki nigdy nie zastępują pliku: kopiowanie tylko dodaje pliki z folderu innej gry, a lista pobierania (.res) tylko wymienia pliki. Jedno i drugie trafia do Historii.",
+  "check": "Sprawdź",
+  "kind": {
+    "sky": "Niebo",
+    "models": "Modele",
+    "sprites": "Sprite'y",
+    "sounds": "Dźwięki"
+  }
 }

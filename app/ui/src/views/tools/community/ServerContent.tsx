@@ -51,7 +51,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
     put(n);
   };
   const save = () =>
-    run("Applying…", async () => {
+    run(tx("applying"), async () => {
       const r = await setServerContent(server.id, { maps: [...maps], modes: [...modes] });
       if (r.error) return toast(r.error, true);
       setProblems(r.problems ?? []);

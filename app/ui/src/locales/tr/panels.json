@@ -200,5 +200,11 @@
     "point": "Nokta kopyalandı: {{xyz}}",
     "origin": "Origin kopyalandı: {{xyz}}",
     "center": "Merkez kopyalandı: {{xyz}}"
+  },
+  "dir": {
+    "north": "Kuzey",
+    "east": "Doğu",
+    "south": "Güney",
+    "west": "Batı"
   }
 }

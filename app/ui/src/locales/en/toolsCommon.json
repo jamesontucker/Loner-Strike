@@ -585,5 +585,14 @@
       "list": "sounds",
       "none": "No sound matches."
     }
+  },
+  "history": "History",
+  "justNow": "just now",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Open",
+  "busy": {
+    "restoring": "Restoring…",
+    "restoringDefaults": "Restoring defaults…",
+    "checking": "Checking…"
   }
 }

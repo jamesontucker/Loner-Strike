@@ -9,7 +9,7 @@ import { Empty, Loading } from "./common";
 import { Viewer } from "./MapViewer";
 import { openRecording, ToolsError, useRecordings, useReplay, useTrace } from "./toolsApi";
 import { BundleError } from "./viewer/bundle";
-import { fmtNumber, tr, Trans, type Vars } from "../../i18n";
+import { fmtDate, fmtNumber, tr, Trans, type Vars } from "../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "tools");
 
 export default function ReplayTool() {
@@ -20,7 +20,7 @@ export default function ReplayTool() {
 function when(v: number | string) {
   const n = typeof v === "number" ? v : Number(v);
   if (!Number.isFinite(n) || n <= 0) return "";
-  return new Date(n * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  return fmtDate(n * 1000, { dateStyle: "medium", timeStyle: "short" });
 }
 /** A length: "45 s", "3 min 20 s" (under 10 minutes), "26 min". */
 const mins = (s: number) => {

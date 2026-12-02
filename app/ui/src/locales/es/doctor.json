@@ -205,5 +205,12 @@
   "viewTodo": "Por revisar",
   "viewAll": "Todas",
   "passedOf": "{{passed}}/{{total}} superadas",
-  "safeFixesInfo": "Los arreglos seguros nunca reemplazan un archivo: copiar solo agrega archivos de la carpeta de otro juego, y la lista de descargas (.res) solo enumera archivos. Ambos quedan en el Historial."
+  "safeFixesInfo": "Los arreglos seguros nunca reemplazan un archivo: copiar solo agrega archivos de la carpeta de otro juego, y la lista de descargas (.res) solo enumera archivos. Ambos quedan en el Historial.",
+  "check": "Revisar",
+  "kind": {
+    "sky": "Cielo",
+    "models": "Modelos",
+    "sprites": "Sprites",
+    "sounds": "Sonidos"
+  }
 }

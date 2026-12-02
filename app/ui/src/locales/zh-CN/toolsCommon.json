@@ -553,5 +553,14 @@
       "list": "声音",
       "none": "没有匹配的声音。"
     }
+  },
+  "history": "历史",
+  "justNow": "刚刚",
+  "dateTime": "{{date}} {{time}}",
+  "open": "打开",
+  "busy": {
+    "restoring": "恢复中…",
+    "restoringDefaults": "正在恢复默认…",
+    "checking": "检查中…"
   }
 }

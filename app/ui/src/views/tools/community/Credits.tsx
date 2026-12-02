@@ -27,7 +27,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const granted = !!a.permission?.granted;
   const v = granted ? (["ok", tx("permissionRecorded")] as [string, string]) : VERDICT()[a.verdict] ?? ["ok", ""];
   const save = () =>
-    run("Saving…", async () => {
+    run(tx("saving"), async () => {
       const r =
         a.source === "unknown"
           ? await notePermission({ key: `sha:${a.sha256}`, granted: false, note: "", authors: [{ name: who.trim(), role: "", url: "" }], page: page.trim() })
@@ -37,7 +37,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
       onChanged();
     });
   const clear = () =>
-    run("Saving…", async () => {
+    run(tx("saving"), async () => {
       const r = await notePermission({ key: a.page, granted: false, note: "" });
       if (r.error) return toast(r.error, true);
       onChanged();

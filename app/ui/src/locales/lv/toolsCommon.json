@@ -617,5 +617,14 @@
       "list": "skaņas",
       "none": "Neviena skaņa neatbilst."
     }
+  },
+  "history": "Vēsture",
+  "justNow": "tikko",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Atvērt",
+  "busy": {
+    "restoring": "Atjauno…",
+    "restoringDefaults": "Atjauno noklusējumus…",
+    "checking": "Pārbauda…"
   }
 }

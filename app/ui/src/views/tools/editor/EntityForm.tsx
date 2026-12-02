@@ -148,7 +148,7 @@ function KeyField({ e, k, v, all }: { e: DocEntity; k: string; v: string; all: s
         {/* P5: Choose… / Show in Content Browser / Use selected */}
         {keyAssetKind(k, text) && <AssetButtons kind={keyAssetKind(k, text)!} value={text} label={k} set={(nv) => (setText(nv), commit(nv))} />}
         {k !== "classname" && (
-          <button type="button" className="btn small icon" title={tr("editor:entityForm.removeThisKey")} aria-label={`Remove ${k}`} onClick={() => setKey(e, k, "")}>
+          <button type="button" className="btn small icon" title={tr("editor:entityForm.removeThisKey")} aria-label={tr("editor:entityForm.removeKeyName", { key: k })} onClick={() => setKey(e, k, "")}>
             ×
           </button>
         )}
@@ -194,7 +194,7 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
     );
   }
   const reset = value != null && (
-    <button type="button" className="btn small icon" title={def.default ? tr("editor:entityForm.backToTheDefault", { default: def.default }) : tr("editor:entityForm.removeThisKey")} aria-label={`Reset ${def.label}`} onClick={() => setKey(e, def.name, "")}>
+    <button type="button" className="btn small icon" title={def.default ? tr("editor:entityForm.backToTheDefault", { default: def.default }) : tr("editor:entityForm.removeThisKey")} aria-label={tr("editor:entityForm.resetName", { name: def.label })} onClick={() => setKey(e, def.name, "")}>
       ×
     </button>
   );

@@ -27,7 +27,9 @@
     "look": "Ver",
     "openingTheModel": "Abrindo o modelo…",
     "thatSoundIsnt": "Esse som não está nas pastas do jogo",
-    "model": "Ver {{model}}"
+    "model": "Ver {{model}}",
+    "play": "Tocar {{name}}",
+    "pause": "Pausar {{name}}"
   },
   "axisTriad": {
     "axesZUpXEast": "Eixos: Z para cima, X para o leste, Y para o norte. Clique para saber mais sobre coordenadas.",
@@ -134,7 +136,13 @@
     "replace": "Trocar por {{texture}}",
     "fixAll_one": "Corrigir todos ({{count}}): {{fix}}",
     "fixAll_many": "Corrigir todos ({{count}}): {{fix}}",
-    "fixAll_other": "Corrigir todos ({{count}}): {{fix}}"
+    "fixAll_other": "Corrigir todos ({{count}}): {{fix}}",
+    "filter": {
+      "all": "Todos {{n}}",
+      "problems": "Problemas {{n}}",
+      "warnings": "Avisos {{n}}",
+      "notes": "Notas {{n}}"
+    }
   },
   "commandPalette": {
     "findACommand": "Buscar um comando",
@@ -167,7 +175,8 @@
     "clash_other": "{{count}} teclas fazem duas coisas: {{keys}}. Vale o primeiro comando da lista.",
     "typeACommand": "Digite um comando ou o nome de uma entidade…",
     "start": "Começar de",
-    "entityNumber": "Entidade {{id}}"
+    "entityNumber": "Entidade {{id}}",
+    "removeKey": "Remover {{key}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Baixando o compilador de mapas",
@@ -321,7 +330,12 @@
     "problems_other": "{{count}} problemas.",
     "warnings_one": "{{count}} aviso.",
     "warnings_many": "{{count}} avisos.",
-    "warnings_other": "{{count}} avisos."
+    "warnings_other": "{{count}} avisos.",
+    "compileStage": "Compilação: {{stage}}",
+    "compiling": "Compilando",
+    "playtestName": "Playtest: {{name}}",
+    "compilingName": "Compilando {{name}}",
+    "joining": "Entrando…"
   },
   "componentPanel": {
     "searchComponents": "Buscar componentes",
@@ -498,7 +512,17 @@
       "sound": "Buscar sons"
     },
     "sourceDownloaded": "Baixados",
-    "sourceCommunity": "Comunidade"
+    "sourceCommunity": "Comunidade",
+    "tree": {
+      "all": "Tudo",
+      "game": "Jogo",
+      "downloaded": "Baixados",
+      "community": "Comunidade",
+      "mine": "Meus",
+      "other": "Outros"
+    },
+    "deleteName": "Excluir {{name}}",
+    "exportName": "Exportar {{name}}"
   },
   "cordonPanel": {
     "cordon": "Cordon",
@@ -656,7 +680,10 @@
     "readEntityClasses": "{{count}} classes de entidade lidas dele.",
     "showing500OfNarrow": "Mostrando 500 de {{count}}. Refine a busca para ver o resto.",
     "turnsRoundTheMiddle": "Gira em volta do centro da seleção. Z gira como uma bússola; gire e mova juntos para uma escada em caracol.",
-    "sunNoneYetOne": "Sol (nenhum ainda: um será adicionado)"
+    "sunNoneYetOne": "Sol (nenhum ainda: um será adicionado)",
+    "pickN": "Selecionar {{n}}",
+    "pickName": "Selecionar {{name}}",
+    "removeName": "Remover {{name}}"
   },
   "dock": {
     "panelOptions": "Opções do painel",
@@ -708,7 +735,8 @@
     "mapHintsForTheBots": "Dicas do mapa para os bots, como waypoints: pontos de camp e de sniper, botões, pulos, lugares a evitar",
     "modelsSpritesSoundsTextures": "Modelos, sprites, sons, texturas e prefabs",
     "componentsAndModeKits": "Componentes e kits de modo para os modos de jogo",
-    "howCloseTheMap": "O quanto o mapa está perto dos limites da engine"
+    "howCloseTheMap": "O quanto o mapa está perto dos limites da engine",
+    "checksN": "Verificar ({{n}})"
   },
   "editorDialog": {
     "close": "Fechar",
@@ -720,7 +748,10 @@
     "drawCylindersInThe3d": "Desenhe cilindros na vista 3D ou de cima: eles ficam em pé.",
     "corner": "Vértice em {{map}}",
     "pushPullUnits": "Empurrar/puxar {{units}} unidades",
-    "drawThisShape": "Desenhe esta forma na vista 3D ou de cima: ela fica em pé."
+    "drawThisShape": "Desenhe esta forma na vista 3D ou de cima: ela fica em pé.",
+    "turnDeg": "Girar {{deg}}°",
+    "scaleBy": "Escala {{k}}",
+    "slideBy": "Deslizar {{du}}, {{dv}}"
   },
   "entityForm": {
     "facing": "Direção",
@@ -768,7 +799,9 @@
     "theName": "O nome do que esta entidade ativa.",
     "secondsBeforeItCan": "Segundos até poder ser ativada de novo.",
     "nameOfWhat": "O nome do que esta entidade remove.",
-    "howSeeThrough0": "Transparência (0-255)."
+    "howSeeThrough0": "Transparência (0-255).",
+    "removeKeyName": "Remover {{key}}",
+    "resetName": "Redefinir {{name}}"
   },
   "faceSheet": {
     "recentTextures": "Texturas recentes",
@@ -816,7 +849,12 @@
     "texturesStayPut": "As texturas ficam no lugar na superfície quando você move, gira ou estica um brush",
     "lookAtTheFace": "Olhe para a face numa vista primeiro.",
     "unitsPerTexturePixel": "Unidades por pixel de textura (1 é normal, 0,5 é duas vezes mais denso)",
-    "mouseHelp": "Na vista 3D com a ferramenta Textura: <b>botão direito</b> numa face a pinta com “{{texture}}”; <b>Alt+botão direito</b> pinta e leva o alinhamento desta face para ela (a textura continua pela quina, como no Hammer); <b>Alt+clique</b> pega a textura de uma face."
+    "mouseHelp": "Na vista 3D com a ferramenta Textura: <b>botão direito</b> numa face a pinta com “{{texture}}”; <b>Alt+botão direito</b> pinta e leva o alinhamento desta face para ela (a textura continua pela quina, como no Hammer); <b>Alt+clique</b> pega a textura de uma face.",
+    "justifyLeft": "Esquerda",
+    "justifyRight": "Direita",
+    "justifyTop": "Topo",
+    "justifyBottom": "Base",
+    "justifyCenter": "Centro"
   },
   "frameTime": {
     "frameTime": "Tempo de frame",
@@ -954,7 +992,8 @@
     "savedWithTheMap": "Salvo com o mapa. As verificações listam o que cada um desses modos ainda precisa, o Playtest os oferece primeiro e o Publicar diz que o mapa tem suporte a eles.",
     "up": "até {{max}}",
     "creaturesItSpawnsGive": "Criaturas que ele gera: {{creatures}}. Dê espaço e caminhos para os bots.",
-    "whichIsntInstalledHere": "\", que não está instalado aqui, então não dá para verificar o que ele precisa. Instale (Game Mode Studio ou Comunidade) para ver."
+    "whichIsntInstalledHere": "\", que não está instalado aqui, então não dá para verificar o que ele precisa. Instale (Game Mode Studio ou Comunidade) para ver.",
+    "placeName": "Colocar {{name}}"
   },
   "layout": {
     "whatTheColorsMean": "O que as cores significam",
@@ -977,7 +1016,13 @@
     "paneDraws": "Como a vista {{number}} desenha",
     "holdRightMouseWasd": "Segure o botão direito + WASD para voar · Alt+arrastar para orbitar · F para enquadrar",
     "holdLeftMouseWasd": "Segure o botão esquerdo + WASD para voar · Z para olhar com o mouse · botão direito arrasta para mover",
-    "fillTheSpace": "Ocupar o espaço com esta vista (Shift+Espaço)"
+    "fillTheSpace": "Ocupar o espaço com esta vista (Shift+Espaço)",
+    "view": {
+      "v3d": "3D",
+      "top": "Topo",
+      "front": "Frente",
+      "side": "Lado"
+    }
   },
   "leakTools": {
     "theMapLeaks": "O mapa tem leak",
@@ -1045,7 +1090,8 @@
     "recoveredWhen": "O trabalho não salvo de \"{{name}}\" foi guardado ({{when}}): {{brushes}}, {{entities}}. O editor pode ter fechado antes de salvar.",
     "stillOpen": "\"{{name}}\" ainda está aberto.",
     "stillOpenDirty": "\"{{name}}\" ainda está aberto (com mudanças não salvas).",
-    "backTo": "Voltar para {{name}}"
+    "backTo": "Voltar para {{name}}",
+    "openName": "Abrir {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Como a caixa seleciona: arraste para a direita para só o que está totalmente dentro, para a esquerda para o que toca (Auto), ou sempre de um jeito",
@@ -1187,7 +1233,8 @@
     "hiddenCount_one": "{{count}} oculto",
     "hiddenCount_many": "{{count}} ocultos",
     "hiddenCount_other": "{{count}} ocultos",
-    "footLine": "{{stats}}. Duplo clique para enquadrar; botão direito para mais; arraste para uma pasta."
+    "footLine": "{{stats}}. Duplo clique para enquadrar; botão direito para mais; arraste para uma pasta.",
+    "folderCount": "Pasta · {{count}}"
   },
   "p5Dialogs": {
     "findAndReplace": "Buscar e substituir",
@@ -1292,7 +1339,8 @@
       "texturesUsed": "Texturas usadas",
       "textureFiles": "Arquivos de textura",
       "none": "nenhum",
-      "groups": "Grupos"
+      "groups": "Grupos",
+      "size": "Tamanho"
     },
     "whatToLook": "Onde buscar",
     "texturesStayPut": "As texturas ficam no lugar na superfície quando você move, gira ou estica um brush",
@@ -1323,7 +1371,13 @@
     "thereAreEntitiesBesides_other": "Há {{count}} entidades além do mundo (1 a {{count}}).",
     "entityHasBrushes_one": "{{classname}} tem {{count}} brush.",
     "entityHasBrushes_many": "{{classname}} tem {{count}} brushes.",
-    "entityHasBrushes_other": "{{classname}} tem {{count}} brushes."
+    "entityHasBrushes_other": "{{classname}} tem {{count}} brushes.",
+    "replaceN": "Substituir {{n}}",
+    "tab": {
+      "move": "Mover",
+      "turn": "Girar",
+      "stretch": "Esticar"
+    }
   },
   "prefabPanel": {
     "searchPrefabs": "Buscar prefabs",
@@ -1392,7 +1446,11 @@
     "theyHelpSearch": "Separe com vírgulas; elas ajudam na busca.",
     "updateForName": "Atualização de {{name}}",
     "youAlreadyHave": "Você já tem \"{{name}}\".",
-    "keepBothAs": "Manter os dois (\"{{name}}\")"
+    "keepBothAs": "Manter os dois (\"{{name}}\")",
+    "packingName": "Empacotando {{name}}…",
+    "updateName": "Atualizar {{name}}",
+    "updatedName": "{{name}} atualizado.",
+    "deleteAsk": "Excluir…"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Escolha uma pasta (o download do mapa, a pasta cstrike de outro jogo…): os arquivos faltando encontrados lá são copiados para o jogo e para junto do projeto",
@@ -1451,7 +1509,8 @@
     "leave": "Deixar",
     "nameHasUnsavedChanges": "\"{{name}}\" tem mudanças não salvas. Deixar assim e abrir {{other}}?",
     "label": "Renomear {{label}} para:",
-    "which": "Mostrar quais"
+    "which": "Mostrar quais",
+    "deletedName": "{{name}} excluído."
   },
   "shapeSettings": {
     "howManySidesTheTube": "Quantos lados o tubo tem (3-32)",
@@ -1472,7 +1531,8 @@
     "oneBrushHelp": "Um brush. Arraste na vista 3D ou de Topo; a caixa que você arrasta é o tamanho externo.",
     "brushesHelp_one": "{{count}} brush. Arraste na vista 3D ou de Topo; a caixa que você arrasta é o tamanho externo.",
     "brushesHelp_many": "{{count}} brushes. Arraste na vista 3D ou de Topo; a caixa que você arrasta é o tamanho externo.",
-    "brushesHelp_other": "{{count}} brushes. Arraste na vista 3D ou de Topo; a caixa que você arrasta é o tamanho externo."
+    "brushesHelp_other": "{{count}} brushes. Arraste na vista 3D ou de Topo; a caixa que você arrasta é o tamanho externo.",
+    "settingsOf": "Configurações de {{shape}}"
   },
   "tour": {
     "firstMapTour": "Tour do primeiro mapa",
@@ -1725,7 +1785,14 @@
     "pickSomethingFirstToLock": "Selecione algo primeiro para travar.",
     "frame": "Selecione algo primeiro para enquadrar.",
     "undoWhat": "Desfazer: {{what}}",
-    "redoWhat": "Refazer: {{what}}"
+    "redoWhat": "Refazer: {{what}}",
+    "view": {
+      "v3d": "Vista 3D",
+      "top": "Vista de topo",
+      "front": "Vista de frente",
+      "side": "Vista de lado"
+    },
+    "importedNotes": "Importado. {{notes}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1833,7 +1900,9 @@
       "size": "Tamanho colado.",
       "scale": "Escala colada.",
       "transform": "Transformação colada."
-    }
+    },
+    "copiedKey": "{{key}} copiado.",
+    "pasteKey": "Colar {{key}}"
   },
   "panels": {
     "editingTools": "Ferramentas de edição",
@@ -2007,7 +2076,8 @@
     "howManyPieces3": "Quantas peças (3-64)",
     "showEverythingBrings": "Ocultar a seleção por enquanto (Mostrar tudo traz de volta)",
     "brush": "Brush",
-    "worldBrushesCount": "Brushes do mundo ({{count}})"
+    "worldBrushesCount": "Brushes do mundo ({{count}})",
+    "sides364": "Lados (3-64)"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Câmera {{number}} guardada. Aperte {{number}} para voltar aqui.",
@@ -2133,7 +2203,8 @@
   },
   "flatHandles": {
     "shear": "Shear de {{units}} unidades",
-    "size": "Tamanho {{width}} × {{height}} ({{mod}}arrastar o meio de uma aresta para fazer shear)"
+    "size": "Tamanho {{width}} × {{height}} ({{mod}}arrastar o meio de uma aresta para fazer shear)",
+    "moveBy": "Mover {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "\"{{name}}\" tem mudanças não salvas. Deixar assim e começar um mapa novo?",
@@ -2212,5 +2283,27 @@
     "characters": "Nomes de mapa só podem ter letras, números, _ e - (até {{max}}).",
     "needsLetter": "Um nome de mapa precisa de pelo menos uma letra ou número.",
     "windowsDevice": "O Windows reserva esse nome para um dispositivo (como CON, NUL, AUX ou COM1), então o mapa não pôde ser salvo. Escolha outro nome."
+  },
+  "kits": {
+    "marks": "Marca",
+    "marksHelp": "O marcador do kit (ou um componente ls_ que os componentes do modo criam a partir dele).",
+    "forMode": "Para o modo",
+    "forModeHelp": "Só este modo usa; Qualquer modo: todos os modos com este marcador.",
+    "anyMode": "Qualquer modo",
+    "yes": "Sim",
+    "no": "Não",
+    "range": "De {{min}} a {{max}}.",
+    "boxSize": "Tamanho da caixa (x y z)",
+    "boxSizeHelp": "A área: uma caixa em volta do marcador. Deixe vazio para usar um raio.",
+    "radius": "Raio",
+    "radiusHelp": "A área: uma área redonda até esta distância do marcador (em vez de uma caixa).",
+    "path": "Caminho",
+    "pathHelp": "Em qual caminho este ponto fica (1, 2, …).",
+    "order": "Ordem",
+    "orderHelp": "A posição dele ao longo do caminho (1, 2, 3, …).",
+    "name": "Nome",
+    "nameHelp": "Opcional, para o plugin do modo.",
+    "facingHelp": "Para onde ele está virado.",
+    "markerDescription": "Um ponto que um modo de jogo usa (kits de mapa dos modos)."
   }
 }

@@ -26,8 +26,8 @@ export function SoundButton({ path, label }: { path: string; label?: string }) {
       <button
         type="button"
         className="btn small icon p5-sound-btn"
-        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsnt") : state === "playing" ? `Pause ${name}` : `Play ${name}`}
-        aria-label={state === "playing" ? `Pause ${name}` : `Play ${name}`}
+        title={state === "missing" ? tr("editor:assetPreview.thatSoundIsnt") : state === "playing" ? tr("editor:assetPreview.pause", { name }) : tr("editor:assetPreview.play", { name })}
+        aria-label={state === "playing" ? tr("editor:assetPreview.pause", { name }) : tr("editor:assetPreview.play", { name })}
         aria-pressed={state === "playing"}
         data-state={state}
         onClick={(e) => {

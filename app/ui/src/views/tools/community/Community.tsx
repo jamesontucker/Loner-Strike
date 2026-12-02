@@ -640,7 +640,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
   const [sent, setSent] = useState(false);
   const { working, run } = useBusy();
   const send = () =>
-    run("Sending…", async () => {
+    run(tx("sending"), async () => {
       if (!reason) return;
       setError(null);
       const r = await report(model, id, reason, note.trim());
@@ -724,7 +724,7 @@ function RemixCreatureButton({ name, title }: { name: string; title: string }) {
   const toast = useToast();
   const { working, run } = useBusy();
   const go = () =>
-    run("Remixing…", async () => {
+    run(tx("remixing"), async () => {
       const r = await remixCreature(name);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("yoursChangeRemix", { name: r.name, title }));
@@ -739,7 +739,7 @@ function RemixButton({ model, id, name }: { model: Model; id: number; name: stri
   const toast = useToast();
   const { working, run } = useBusy();
   const go = () =>
-    run("Remixing…", async () => {
+    run(tx("remixing"), async () => {
       const r = await remixMap(model, id);
       if (r.error) return toast(r.error, true);
       toast(tx("yoursChangeRemixPublishing", { name: r.name, name2: name }));

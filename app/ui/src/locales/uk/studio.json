@@ -100,7 +100,10 @@
     "startsWithAnEvent": "«{{name}}» починається з події, тому його додано на Event Graph.",
     "aNewVariableRead": "Нова змінна, що читається в цей пін",
     "aNewVariableSet": "Нова змінна, що задається з цього піна",
-    "flowPinsAndPins": "Піни потоку й піни типу «Будь-що» не можуть бути змінними"
+    "flowPinsAndPins": "Піни потоку й піни типу «Будь-що» не можуть бути змінними",
+    "menuPin": "Пін",
+    "menuWire": "Зв'язок",
+    "menuNode": "Вузол"
   },
   "colorField": {
     "alpha": "Альфа",
@@ -413,7 +416,8 @@
       "function": "Створити нову й використати тут (також: + біля «Функції» на панелі «Мій режим» ліворуч)"
     },
     "on": "Увімк.",
-    "playersTo": "до"
+    "playersTo": "до",
+    "detailsKind": "Деталі · {{kind}}"
   },
   "modelPointPicker": {
     "bone": "Кістка",
@@ -424,7 +428,11 @@
     "pickABone": "Обери кістку…",
     "thisModelHasNoBones": "У цієї моделі немає кісток",
     "thisModelHasNoAttachments": "У цієї моделі немає точок кріплення",
-    "theStandardPlayerSkeleton": "Стандартний скелет гравця (гру тут не налаштовано)."
+    "theStandardPlayerSkeleton": "Стандартний скелет гравця (гру тут не налаштовано).",
+    "attachmentN": "Точка кріплення {{n}}",
+    "attachmentNamed": "Точка кріплення {{n}}: {{name}}",
+    "attachmentOn": "Точка кріплення {{n}} (на {{bone}})",
+    "attachmentNamedOn": "Точка кріплення {{n}}: {{name}} (на {{bone}})"
   },
   "myBlueprint": {
     "saveToMyLibrary": "Зберегти в мою бібліотеку",
@@ -599,7 +607,10 @@
     "matchesItsSetting": "Відповідає своєму налаштуванню",
     "quickAddHoldAKey": "Швидке додавання: тримай клавішу й клацни в порожнє місце:",
     "fromMyMode": "З «Мого режиму»: {{hint}}.",
-    "noNodeMatches": "Жоден вузол не підходить."
+    "noNodeMatches": "Жоден вузол не підходить.",
+    "pinRun": "Запуск",
+    "pinThen": "Далі",
+    "addedName": "Додано {{name}}."
   },
   "nodes": {
     "aWholeNumber": "Ціле число",
@@ -616,7 +627,9 @@
     "breakpointTheWorldPausesHere": "Точка зупинки: світ стає на паузу тут (клацни, щоб прибрати)",
     "addABreakpointF9": "Додати точку зупинки (F9)",
     "addAPinUp": "Додати пін (до {{max}})",
-    "thisPinWasRemoved": "Цей пін вилучено в оновленні. Перепід'єднай або видали його."
+    "thisPinWasRemoved": "Цей пін вилучено в оновленні. Перепід'єднай або видали його.",
+    "lastResult": "Останнє: {{result}}",
+    "ran": "Виконано"
   },
   "palette": {
     "addANode": "Додати вузол",
@@ -708,7 +721,8 @@
       "values": "Значення",
       "actions": "Дії"
     },
-    "itsFields": "Поля {{name}}."
+    "itsFields": "Поля {{name}}.",
+    "favorites": "Улюблені"
   },
   "requirements": {
     "recommendedMaps": "Рекомендовані мапи",
@@ -809,7 +823,9 @@
     "nothingCompiledYet": "У цій сесії ще нічого не компілювалося.",
     "them": "Показати їх",
     "stepsSummary": "Кроки ({{count}}, близько {{secs}} с)",
-    "secs": "{{secs}} с"
+    "secs": "{{secs}} с",
+    "letBotsUseIt": "Дозволити ботам користуватися",
+    "offerItToBots": "Запропонувати ботам"
   },
   "studioPage": {
     "find": "Знайти…",
@@ -942,7 +958,8 @@
     "removeTheMode": "Вилучити режим «{{name}}» з гри? Граф збережеться.",
     "runTheRealCompiler": "Запустити справжній компілятор для цього режиму без встановлення й запуску гри ({{mod}}B або F7)",
     "graphHasChanges": "У цьому графі є незбережені зміни. Усе одно почати новий?",
-    "thisGraphHasChangesThatArent": "У цьому графі є незбережені зміни. Усе одно відкрити приклад?"
+    "thisGraphHasChangesThatArent": "У цьому графі є незбережені зміни. Усе одно відкрити приклад?",
+    "crumb": "{{kind}}: {{name}}"
   },
   "tabBar": {
     "graphs": "Графи",
@@ -1003,7 +1020,18 @@
     "andMore_one": "і ще {{count}}",
     "andMore_few": "і ще {{count}}",
     "andMore_many": "і ще {{count}}",
-    "andMore_other": "і ще {{count}}"
+    "andMore_other": "і ще {{count}}",
+    "rowCell": "Рядок {{row}}, {{name}}",
+    "colType": {
+      "number": "Число",
+      "text": "Текст",
+      "bool": "Так/Ні",
+      "weapon": "Зброя",
+      "entname": "Ім'я ентіті",
+      "model": "Модель",
+      "sprite": "Спрайт",
+      "sound": "Звук"
+    }
   },
   "timelineEditor": {
     "timelineName": "Назва Timeline",
@@ -1053,7 +1081,8 @@
     },
     "addTrack": "+ Доріжка: {{kind}}",
     "itsTangentsGoBack": "Його тангенти знову підлаштовуються під сусідів",
-    "keyAtS": "{{name}}: ключ на {{time}} с"
+    "keyAtS": "{{name}}: ключ на {{time}} с",
+    "keyAxis": "Ключ {{axis}}"
   },
   "tour": {
     "studioTour": "Тур Студією",
@@ -1086,7 +1115,11 @@
     "theQuickCheckRuns": "Швидка перевірка працює, поки ти редагуєш, і показує все, що не працюватиме, як-от вузол, який ніщо не запускає, чи відсутній зв'язок. Клацни проблему, щоб перейти до її вузла.",
     "runsTheRealCompiler": "Запускає справжній компілятор для режиму без встановлення й запуску гри. Іконка поруч стає зеленою, коли все добре.",
     "playsTheMode": "Грає режим на прихованому сервері з ботами близько двох хвилин і звітує, що сталося: помилки з прив'язкою до вузлів, наскільки він важкий і які вузли жодного разу не виконалися. Твою гру не зачіпає.",
-    "startsTheGame": "Запускає гру в цьому режимі з ботами й увімкненим налагоджувачем: вузли світяться, коли виконуються, і можна ставити точки зупинки. Мапу й кількість ботів обирай поруч."
+    "startsTheGame": "Запускає гру в цьому режимі з ботами й увімкненим налагоджувачем: вузли світяться, коли виконуються, і можна ставити точки зупинки. Мапу й кількість ботів обирай поруч.",
+    "stepOf": "{{step}} з {{total}}",
+    "close": "Закрити",
+    "done": "Готово",
+    "next": "Далі"
   },
   "typePicker": {
     "flow": "Потік",
@@ -1188,7 +1221,11 @@
     "editedDaysAgo_many": "Змінено {{count}} днів тому",
     "editedDaysAgo_other": "Змінено {{count}} дня тому",
     "edited": "Змінено {{date}}",
-    "moreForName": "Ще для {{name}}"
+    "moreForName": "Ще для {{name}}",
+    "nodes_one": "{{count}} вузол",
+    "nodes_few": "{{count}} вузли",
+    "nodes_many": "{{count}} вузлів",
+    "nodes_other": "{{count}} вузла"
   },
   "count": {
     "warnings_one": "{{count}} попередження",
@@ -1311,5 +1348,123 @@
     "alive": "{{name}} ({{team}}, {{hp}} HP)",
     "aliveWeapon": "{{name}} ({{team}}, {{hp}} HP, {{weapon}})",
     "dead": "{{name}} ({{team}}, мертвий)"
+  },
+  "a11y": {
+    "openName": "Відкрити {{name}}",
+    "removeName": "Вилучити {{name}}",
+    "deleteName": "Видалити {{name}}",
+    "exportName": "Експортувати {{name}}",
+    "closeName": "Закрити {{name}}",
+    "colorName": "Колір {{name}}",
+    "settingName": "Параметр {{name}}"
+  },
+  "examples": {
+    "infection": {
+      "name": "Infection",
+      "blurb": "Один зомбі; кого він уб'є, той теж обертається. Команди, годинник раунду й функція."
+    },
+    "gungame": {
+      "name": "Gun Game Lite",
+      "blurb": "Кожен фраг дає наступну зброю; фраг ножем — перемога. Змінні для кожного гравця й таблиця даних."
+    },
+    "hill": {
+      "name": "King of the Hill",
+      "blurb": "Утримуй пагорб, щоб набирати очки. Точка захоплення, маркер мапи, таймер і рахунок команд."
+    },
+    "chamber": {
+      "name": "One in the Chamber",
+      "blurb": "Одна куля, фраг дає ще одну, три життя. Набої, шкода й життя."
+    },
+    "juggernaut": {
+      "name": "Juggernaut",
+      "blurb": "Убий здорованя, щоб ним стати. Вигляд гравця, бонус і боти з наказом полювати."
+    },
+    "quest": {
+      "name": "The Quest Giver",
+      "blurb": "NPC просить знайти його записку; принеси її — і він заплатить. Прапорці для кожного гравця, розмова й інтерактивний об'єкт."
+    },
+    "exampleName": "{{name}} (приклад)",
+    "tourName": "{{name}} (тур)"
+  },
+  "debugLog": {
+    "somethingWentWrong": "Тут щось пішло не так.",
+    "session": "Мапу {{map}} завантажено: налагоджувач підключено.",
+    "ran": "Виконано: {{node}}",
+    "pausedAt": "Пауза на {{node}}",
+    "worldPaused": "Світ на паузі",
+    "resumed": "Продовжено (пауза тривала {{seconds}} с)",
+    "round": "Раунд {{round}}, {{phase}}"
+  },
+  "ops": {
+    "wireDirection": "Зв'язки йдуть від виходу (праворуч) до входу (ліворуч).",
+    "wireType": "Зв'язок типу «{{from}}» не можна під'єднати до піна типу «{{to}}».",
+    "alreadyWired": "Їх уже з'єднано.",
+    "flowLoop": "Тоді потік ходитиме по колу. Використай «Цикл For», «Цикл While» або «Повторювати».",
+    "collapseSelect": "Спершу виділи вузли, які треба згорнути (не події й не вузли входу).",
+    "collapseFlow": "Функція має один вхідний потік і щонайбільше один вихідний: виділи ланцюжок вузлів в одному потоці (або згорни в макрос).",
+    "collapseWait": "Функція виконується одним махом: «Затримка», «Повторювати», «Відлік» і «Меню» в неї не підходять (згорни в макрос).",
+    "pinsFixed": "Піни цього вузла незмінні.",
+    "thisNode": "Цей вузол",
+    "pinsAtMost": "{{node}}: максимум пінів — {{max}}.",
+    "pinsAtLeast": "{{node}}: мінімум пінів — {{min}}.",
+    "lastPinWired": "До останнього піна під'єднано зв'язок: спершу від'єднай його.",
+    "refreshNone": "Усі вузли актуальні: оновлення нічого не вилучило.",
+    "orphanedWires_one": "{{count}} осиротілий зв'язок",
+    "orphanedWires_few": "{{count}} осиротілі зв'язки",
+    "orphanedWires_many": "{{count}} осиротілих зв'язків",
+    "orphanedWires_other": "{{count}} осиротілого зв'язку",
+    "orphanedSettings_one": "{{count}} осиротіле налаштування",
+    "orphanedSettings_few": "{{count}} осиротілі налаштування",
+    "orphanedSettings_many": "{{count}} осиротілих налаштувань",
+    "orphanedSettings_other": "{{count}} осиротілого налаштування",
+    "olderNodes_one": "{{count}} застарілий вузол",
+    "olderNodes_few": "{{count}} застарілі вузли",
+    "olderNodes_many": "{{count}} застарілих вузлів",
+    "olderNodes_other": "{{count}} застарілого вузла",
+    "refreshed": "Вузли оновлено: {{parts}}. Вони позначені червоним на полотні й перелічені в «Проблемах»: {{list}}",
+    "tooBigToSave": "Цей граф завеликий, щоб його зберегти: вузлів — {{nodes}}, зв'язків — {{wires}}, а граф може мати щонайбільше {{maxNodes}} вузлів і {{maxWires}} зв'язків. Перенеси частину у функцію чи макрос або вилучи те, що не потрібно.",
+    "notAGraph": "Це не граф Game Mode Studio.",
+    "newerGraph": "Цей граф створено в новішій версії Loner-Strike (версія графа {{version}}). Онови застосунок, щоб відкрити його.",
+    "tooBigToOpen": "Цей граф завеликий, щоб його відкрити: вузлів — {{nodes}}, зв'язків — {{wires}} (максимум — {{maxNodes}} і {{maxWires}}).",
+    "damagedFile": "Файл графа пошкоджено ({{where}}: {{why}}).",
+    "cantPromote": "Цей пін не можна перетворити на змінну (піни потоку й піни типу «Будь-що» не можна).",
+    "localMade": "Локальну змінну «{{name}}» створено й під'єднано.",
+    "variableMade": "Змінну «{{name}}» створено й під'єднано."
+  },
+  "tables": {
+    "addedRows_one": "Додано {{count}} рядок",
+    "addedRows_few": "Додано {{count}} рядки",
+    "addedRows_many": "Додано {{count}} рядків",
+    "addedRows_other": "Додано {{count}} рядка",
+    "addedRowsHeader_one": "Додано {{count}} рядок (перший рядок був назвами стовпців)",
+    "addedRowsHeader_few": "Додано {{count}} рядки (перший рядок був назвами стовпців)",
+    "addedRowsHeader_many": "Додано {{count}} рядків (перший рядок був назвами стовпців)",
+    "addedRowsHeader_other": "Додано {{count}} рядка (перший рядок був назвами стовпців)",
+    "didntFit": "не вмістилося: {{count}} (максимум рядків — {{max}})",
+    "refused": "відхилено {{count}}: {{list}}",
+    "lineReason": "рядок {{line}}, {{reason}}",
+    "andMore": "; і ще {{count}}",
+    "pickKey": "Обери ключовий стовпець («Отримати рядок» шукає рядки за ним).",
+    "sameKey": "Рядок {{row}} має такий самий ключ, як інший рядок.",
+    "tooManyCells": "Клітинок у всіх таблицях разом: {{cells}}; максимум — {{max}}.",
+    "cell": {
+      "emptyNumber": "порожньо (потрібне число)",
+      "notNumber": "«{{text}}» — не число",
+      "outOfRange": "{{text}} поза діапазоном (від -1 000 000 до 1 000 000)",
+      "notYesNo": "«{{text}}» — не yes і не no",
+      "notOneOf": "«{{text}}» немає серед {{values}}",
+      "notItsValue": "«{{text}}» немає серед його значень",
+      "notWeapon": "«{{text}}» — не назва зброї (ak47, awp, knife...)",
+      "notSound": "«{{text}}» — не звук (.wav із теки sound/)",
+      "notSprite": "«{{text}}» — не спрайт (sprites/….spr)",
+      "notModel": "«{{text}}» — не модель (models/….mdl)",
+      "tooLong": "довше за {{max}} символів",
+      "badChars": "містить {{chars}}, а таблиця таких символів не зберігає"
+    },
+    "valuesNeeded_one": "{{count}} значення, а потрібно {{needed}} ({{columns}})",
+    "valuesNeeded_few": "{{count}} значення, а потрібно {{needed}} ({{columns}})",
+    "valuesNeeded_many": "{{count}} значень, а потрібно {{needed}} ({{columns}})",
+    "valuesNeeded_other": "{{count}} значення, а потрібно {{needed}} ({{columns}})",
+    "cellWhy": "{{name}}: {{why}}"
   }
 }

@@ -485,5 +485,10 @@
     "misses": "Adicionar som: erra",
     "hurt": "Adicionar som: ferido",
     "dies": "Adicionar som: morre"
+  },
+  "userMap": "Mapa",
+  "busy": {
+    "remixing": "Fazendo remix…",
+    "saving": "Salvando…"
   }
 }

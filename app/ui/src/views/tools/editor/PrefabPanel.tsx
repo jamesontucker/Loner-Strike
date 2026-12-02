@@ -86,7 +86,7 @@ export function PrefabPanel() {
   };
 
   const share = async (p: Prefab) => {
-    setBusy(`Packing ${p.name}…`);
+    setBusy(tr("editor:prefabPanel.packingName", { name: p.name }));
     const r = await api.exportPrefab(p.id);
     setBusy(null);
     if (r.error) return toast(r.error, true);
@@ -127,10 +127,10 @@ export function PrefabPanel() {
               type="button"
               className="btn small primary"
               onClick={async () => {
-                if (!(await ask(tr("editor:prefabPanel.updateYourItChangesMaps", { name: u.name, changes: u.changes.join("; ") }), { ok: `Update ${u.name}` }))) return;
+                if (!(await ask(tr("editor:prefabPanel.updateYourItChangesMaps", { name: u.name, changes: u.changes.join("; ") }), { ok: tr("editor:prefabPanel.updateName", { name: u.name }) }))) return;
                 const r = await api.settlePrefabUpdate(u.uid, true);
                 if (r.error) return toast(r.error, true);
-                toast(`Updated ${r.name ?? u.name}.`);
+                toast(tr("editor:prefabPanel.updatedName", { name: r.name ?? u.name }));
                 bump();
               }}
             >
@@ -219,7 +219,7 @@ function Row({ p, rev, onShare, onEdit, onDelete }: { p: Prefab; rev: number; on
         <button type="button" className="btn small" title={tr("editor:prefabPanel.thenClickOnTheMap")} onClick={() => useP4.getState().set({ placing: { id: p.id, name: p.name, size: p.size }, turn: 0 })}>
           {tr("editor:prefabPanel.place")}
         </button>
-        <RowMenu name={p.name} items={[[tr("editor:prefabPanel.shareAsAPackage"), onShare], ...(onEdit ? [[tr("editor:prefabPanel.renameAndTags"), onEdit] as [string, () => void]] : []), ...(onDelete ? [["Delete…", onDelete] as [string, () => void]] : [])]} />
+        <RowMenu name={p.name} items={[[tr("editor:prefabPanel.shareAsAPackage"), onShare], ...(onEdit ? [[tr("editor:prefabPanel.renameAndTags"), onEdit] as [string, () => void]] : []), ...(onDelete ? [[tr("editor:prefabPanel.deleteAsk"), onDelete] as [string, () => void]] : [])]} />
       </span>
     </li>
   );

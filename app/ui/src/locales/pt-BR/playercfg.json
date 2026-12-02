@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} abre o Game Mode Menu: escolha outra tecla.",
     "f4": "{{keyLabel}} abre o menu rápido: escolha outra tecla."
-  }
+  },
+  "swatch": {
+    "green": "Verde",
+    "red": "Vermelho",
+    "blue": "Azul",
+    "yellow": "Amarelo",
+    "cyan": "Ciano"
+  },
+  "busy": {
+    "saving": "Salvando…"
+  },
+  "saved": "Salvo."
 }

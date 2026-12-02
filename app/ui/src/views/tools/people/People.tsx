@@ -374,7 +374,7 @@ export default function People() {
     if (r.status) qc.setQueryData(["tools", "people"], r.status);
     else qc.invalidateQueries({ queryKey: ["tools", "people"] });
   };
-  const save = () => run("Saving…", async () => after(await savePeople(peopleDirty ? people : null, edits, forget), "Saved."));
+  const save = () => run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget), tx("saved")));
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
     if (r.error || !r.people) return toast(r.error || tx("couldntRead"), true);
@@ -384,11 +384,11 @@ export default function People() {
   };
   const fromShipped = async () => {
     if (peopleDirty && !(await ask(tx("startOverLonerStrikes"), { ok: tx("startOver") }))) return;
-    await run("Loading…", async () => loadInto(await shippedPeople(), tx("lonerStrikesOwnKinds")));
+    await run(tx("loading"), async () => loadInto(await shippedPeople(), tx("lonerStrikesOwnKinds")));
   };
-  const doImport = () => run("Opening…", async () => loadInto(await importPeople(), tx("readFileLookOver")));
+  const doImport = () => run(tx("opening"), async () => loadInto(await importPeople(), tx("readFileLookOver")));
   const doExport = () =>
-    run("Exporting…", async () => {
+    run(tx("exporting"), async () => {
       const r = await exportPeople(people);
       if (r.cancelled) return;
       if (r.error) toast(r.error, true);
@@ -396,7 +396,7 @@ export default function People() {
     });
   const putBack = async () => {
     if (!(await ask(tx("putBackPeopleIni"), { ok: tx("putBack") }))) return;
-    await run("Putting back…", async () => after(await restorePeople(), tx("putBackAlt")));
+    await run(tx("puttingBack"), async () => after(await restorePeople(), tx("putBackAlt")));
   };
 
   const whoOf = (n: string) => who.find((w) => w.name === n);
@@ -405,7 +405,7 @@ export default function People() {
   return (
     <div className="pp tl-page">
       {st.newBeside && (
-        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
+        <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
         <Segmented label={tx("part")} values="kinds weights never names" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames")]} current={tab} onPick={(v) => setTab(v as Tab)} />

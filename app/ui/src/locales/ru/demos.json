@@ -79,5 +79,7 @@
   "demoCount_one": "{{count}} демка",
   "demoCount_few": "{{count}} демки",
   "demoCount_many": "{{count}} демок",
-  "demoCount_other": "{{count}} демки"
+  "demoCount_other": "{{count}} демки",
+  "theFolder": "папке",
+  "seconds": "{{n}} с"
 }

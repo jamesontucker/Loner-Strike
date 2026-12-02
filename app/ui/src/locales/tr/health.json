@@ -156,5 +156,6 @@
     "deaths": "{{map}} yukarıdan: öldükleri yerler",
     "kills": "{{map}} yukarıdan: leşlerin alındığı yerler",
     "unvisited": "{{map}} yukarıdan: kimsenin gitmediği yerler"
-  }
+  },
+  "problems": "Sorunlar"
 }

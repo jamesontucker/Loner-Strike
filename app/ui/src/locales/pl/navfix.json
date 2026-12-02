@@ -238,5 +238,6 @@
     "draw": "Przeciągnij po podłodze, żeby narysować obszar · przeciąganie środkowym przyciskiem przesuwa widok · Alt: bez przyciągania · Esc kończy · Przytrzymaj prawy przycisk myszy + WASD, żeby latać",
     "link": "Kliknij obszar, potem ten, do którego prowadzi · Shift+klik: jednokierunkowy zeskok · Esc kończy · Przytrzymaj prawy przycisk myszy + WASD, żeby latać",
     "hints": "Kliknij mapę, żeby postawić wskazówkę · kliknij wskazówkę, żeby ją zaznaczyć · Del ją usuwa · Esc kończy · Przytrzymaj prawy przycisk myszy + WASD, żeby latać"
-  }
+  },
+  "saved": "Zapisano."
 }

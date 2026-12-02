@@ -159,12 +159,12 @@ export function FaceSheet() {
       <div className="editor-justify" role="group" aria-label={tr("editor:faceSheet.justify")}>
         {(
           [
-            ["left", "Left"],
-            ["right", "Right"],
-            ["top", "Top"],
-            ["bottom", "Bottom"],
-            ["center", "Center"],
-            ["fit", "Fit"],
+            ["left", tr("editor:faceSheet.justifyLeft")],
+            ["right", tr("editor:faceSheet.justifyRight")],
+            ["top", tr("editor:faceSheet.justifyTop")],
+            ["bottom", tr("editor:faceSheet.justifyBottom")],
+            ["center", tr("editor:faceSheet.justifyCenter")],
+            ["fit", tr("editor:faceSheet.fit")],
           ] as const
         ).map(([m, l]) => (
           <button key={m} type="button" className="btn small" onClick={() => align("justify", { mode: m })}>

@@ -649,5 +649,14 @@
       "list": "звуки",
       "none": "Жоден звук не підходить."
     }
+  },
+  "history": "Історія",
+  "justNow": "щойно",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Відкрити",
+  "busy": {
+    "restoring": "Відновлення…",
+    "restoringDefaults": "Скидання до стандартних…",
+    "checking": "Перевірка…"
   }
 }

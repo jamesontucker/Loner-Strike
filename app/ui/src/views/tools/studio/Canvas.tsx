@@ -828,7 +828,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             const ref = { node: n.id, pin: pinId };
             const inFn = !!n.graph && (st.graph.functions ?? []).some((f) => f.id === n.graph);
             const ok = promotable(st.graph, ref, dir);
-            cm.open(e, "Pin", [
+            cm.open(e, tr("studio:canvas.menuPin"), [
               {
                 label: inFn ? tr("studio:canvas.promoteToLocalVariable") : tr("studio:canvas.promoteToVariable"),
                 disabled: !ok,
@@ -878,7 +878,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
                   "-",
                 ]
               : [];
-          cm.open(e, nodeDef(n?.type ?? "")?.title ?? "Node", [
+          cm.open(e, nodeDef(n?.type ?? "")?.title ?? tr("studio:canvas.menuNode"), [
             ...tidy,
             { get label() { return tr("studio:canvas.selectWhatFeeds"); }, get help() { return tr("studio:canvas.everythingWiredUpstream"); }, run: pickLinked("up") },
             { get label() { return tr("studio:canvas.selectWhatItFeeds"); }, get help() { return tr("studio:canvas.everythingWiredDownstream"); }, run: pickLinked("down") },
@@ -894,7 +894,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
         }}
         onEdgeContextMenu={(e, edge) => {
           const p = rf.screenToFlowPosition({ x: e.clientX, y: e.clientY });
-          cm.open(e, "Wire", [
+          cm.open(e, tr("studio:canvas.menuWire"), [
             { get label() { return tr("studio:canvas.addAReroutePoint"); }, get help() { return tr("studio:canvas.orDoubleClickTheWire"); }, run: () => edit((g) => insertReroute(g, edge.id, { x: p.x - 8, y: p.y - 8 })) },
             "-",
             { get label() { return tr("studio:canvas.breakTheWire"); }, keys: "Alt+click", danger: true, run: () => edit((g) => remove(g, [edge.id])) },

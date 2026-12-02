@@ -167,7 +167,7 @@ export default function Creatures() {
   };
   // CP-kind: an installed type copied into your own (credited), then opened
   const remixInstalled = (name: string) =>
-    run("Remixing…", async () => {
+    run(tx("busy.remixing"), async () => {
       const r = await remixCreature(name);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("remixed"));
@@ -190,7 +190,7 @@ export default function Creatures() {
     setSel(Math.max(0, sel - 1));
   };
   const save = () =>
-    run("Saving…", async () => {
+    run(tx("busy.saving"), async () => {
       const r = await saveTypes(types);
       if (r.error) return toast(r.error, true);
       toast(r.message || tx("saved"));
@@ -200,7 +200,7 @@ export default function Creatures() {
       }
     });
   const apply = () =>
-    run("Applying…", async () => {
+    run(tx("applying"), async () => {
       if (dirty) {
         const r = await saveTypes(types);
         if (r.error) return toast(r.error, true);
@@ -215,7 +215,7 @@ export default function Creatures() {
       void live.refetch();
     });
   const spawn = () =>
-    run("Spawning…", async () => {
+    run(tx("spawning"), async () => {
       if (!t) return;
       const r = await spawnOne(t.name, calm);
       if (r.error) toast(r.error, true);
@@ -455,7 +455,7 @@ export default function Creatures() {
             {!placed && !inst && <div className="cs-try">
               <h4>{tx("tryGame")}</h4>
               <p className="cs-note">{liveText}</p>
-              <BusyButton className="btn" busy={working === "Spawning…"} disabled={!!working || !canSpawn} label={tx("spawnOneFrontMe")} busyLabel={tx("spawning")} onClick={spawn} />
+              <BusyButton className="btn" busy={working === tx("spawning")} disabled={!!working || !canSpawn} label={tx("spawnOneFrontMe")} busyLabel={tx("spawning")} onClick={spawn} />
               <label className="tl-check" title={tx("standsStillLookStill")}>
                 <input type="checkbox" checked={calm} onChange={(e) => setCalm(e.target.checked)} /> {tx("standingStill")}
               </label>
@@ -534,7 +534,7 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
   );
 }
 
-const USER_KIND: Record<TypeUser["kind"], string> = { map: "Map", mode: "Mode", waves: "Waves" };
+const USER_KIND: Record<TypeUser["kind"], string> = { map: "userMap", mode: "mode", waves: "waves" };
 
 /** Which of your maps, modes and waves use this type (also through another type's base). */
 function UsedBy({ name }: { name: string }) {
@@ -555,7 +555,7 @@ function UsedBy({ name }: { name: string }) {
         list.map((u, i) => (
           <span key={`${u.kind}:${u.id}`} className="cs-usedby-item">
             {i > 0 && " · "}
-            <span className="muted">{USER_KIND[u.kind]}</span> {u.name}
+            <span className="muted">{tx(USER_KIND[u.kind])}</span> {u.name}
           </span>
         ))
       )}

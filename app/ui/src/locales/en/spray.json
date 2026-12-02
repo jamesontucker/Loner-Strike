@@ -288,5 +288,12 @@
   "opacityInfo": {
     "fullColor": "In a full-color spray every pixel is either solid or clear: the game has no see-through for them. Below 100%, the layer still blends with the layers under it, but where nothing is under it, 50% or more comes out solid and under 50% disappears.",
     "mono": "One-color sprays are really see-through in game: the wall shows through as much as you let it. Lower opacity means a fainter coat of paint."
+  },
+  "busy": {
+    "opening": "Opening…"
+  },
+  "defaultLayer": {
+    "picture": "Picture",
+    "layer": "Layer"
   }
 }

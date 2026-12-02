@@ -289,7 +289,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
                 {ks.map((k) => (
                   <span key={k} className={`ed-keychip${clash.has(norm(k)) ? " clash" : ""}`}>
                     <kbd>{showKey(k)}</kbd>
-                    <button type="button" aria-label={`Remove ${showKey(k)}`} title={tr("editor:commandPalette.removeThisKey")} onClick={() => st.setMine(c.id, ks.filter((x) => x !== k))}>
+                    <button type="button" aria-label={tr("editor:commandPalette.removeKey", { key: showKey(k) })} title={tr("editor:commandPalette.removeThisKey")} onClick={() => st.setMine(c.id, ks.filter((x) => x !== k))}>
                       ×
                     </button>
                   </span>

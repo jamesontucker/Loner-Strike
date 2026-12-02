@@ -108,7 +108,7 @@ const base = (doc: Doc, name: string): Base => {
 };
 
 export function textLayer(doc: Doc, text = tx("nameAlt"), over: Partial<TextLayer> = {}): TextLayer {
-  return { ...base(doc, "Words"), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
+  return { ...base(doc, tx("words")), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
 }
 
 export function shapeLayer(doc: Doc, shape: string, over: Partial<ShapeLayer> = {}): ShapeLayer {
@@ -121,7 +121,7 @@ export function shapeLayer(doc: Doc, shape: string, over: Partial<ShapeLayer> = 
 export function imageLayer(doc: Doc, src: string, natW: number, natH: number, name: string): ImageLayer {
   const s = SHAPES()[doc.shape];
   const fit = Math.min((s.w * 0.9) / natW, (s.h * 0.9) / natH);
-  return { ...base(doc, name.slice(0, 40) || "Picture"), kind: "image", src, w: natW * fit, h: natH * fit, keyOut: false, tint: "#ff7818", tintAmount: 0 };
+  return { ...base(doc, name.slice(0, 40) || tx("defaultLayer.picture")), kind: "image", src, w: natW * fit, h: natH * fit, keyOut: false, tint: "#ff7818", tintAmount: 0 };
 }
 
 export const blankDoc = (shape: Shape = "square"): Doc => ({ v: 2, shape, background: "", layers: [] });
@@ -135,7 +135,7 @@ export function cleanDoc(raw: unknown): Doc {
   const num = (v: unknown, def: number) => (typeof v === "number" && Number.isFinite(v) ? v : def);
   for (const l of Array.isArray(d.layers) ? d.layers.slice(0, 64) : []) {
     if (!l || typeof l !== "object") continue;
-    const b = { ...base(doc, "Layer"), ...l, id: newId() } as Layer;
+    const b = { ...base(doc, tx("defaultLayer.layer")), ...l, id: newId() } as Layer;
     b.x = num(b.x, SHAPES()[shape].w / 2);
     b.y = num(b.y, SHAPES()[shape].h / 2);
     b.rot = num(b.rot, 0);

@@ -208,5 +208,11 @@
     "point": "Punto copiado: {{xyz}}",
     "origin": "Origen copiado: {{xyz}}",
     "center": "Centro copiado: {{xyz}}"
+  },
+  "dir": {
+    "north": "Norte",
+    "east": "Este",
+    "south": "Sur",
+    "west": "Oeste"
   }
 }

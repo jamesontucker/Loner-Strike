@@ -5,6 +5,7 @@ import { isAssetType, validAsset } from "./schema"; // assets (X-fx)
 import { freshPartId, uniqueName } from "./graphOps";
 import type { PinDef } from "./registry";
 import type { GNode, Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 export type DataTable = NonNullable<Graph["dataTables"]>[number];
 export type TableColumn = DataTable["columns"][number];
@@ -155,24 +156,24 @@ export function parseCsv(text: string): string[][] {
 export function cellProblem(c: TableColumn, text: string, values?: string[]): string | null {
   const s = text.trim();
   if (c.type === "number") {
-    if (!s) return "is empty (a number is needed)";
+    if (!s) return tr("studio:tables.cell.emptyNumber");
     const n = Number(s);
-    if (!Number.isFinite(n)) return `“${s}” isn't a number`;
-    if (Math.abs(n) > 1e6) return `${s} is out of range (-1,000,000 to 1,000,000)`;
+    if (!Number.isFinite(n)) return tr("studio:tables.cell.notNumber", { text: s });
+    if (Math.abs(n) > 1e6) return tr("studio:tables.cell.outOfRange", { text: s });
     return null;
   }
-  if (c.type === "bool") return /^(1|0|yes|no|true|false|y|n|on|off)$/i.test(s) ? null : `“${s}” isn't yes or no`;
+  if (c.type === "bool") return /^(1|0|yes|no|true|false|y|n|on|off)$/i.test(s) ? null : tr("studio:tables.cell.notYesNo", { text: s });
   if (c.type.startsWith("enum:")) {
     if (values?.some((v) => v.toLowerCase() === s.toLowerCase())) return null;
     const n = Number(s);
     if (s && Number.isInteger(n) && n >= 0 && (!values || n < values.length)) return null;
-    return `“${s}” isn't one of ${values?.length ? values.join(", ") : "its values"}`;
+    return values?.length ? tr("studio:tables.cell.notOneOf", { text: s, values: values.join(", ") }) : tr("studio:tables.cell.notItsValue", { text: s });
   }
-  if (c.type === "weapon") return WEAPONS.includes(s.toLowerCase().replace(/^weapon_/, "")) ? null : `“${s}” isn't a weapon name (ak47, awp, knife...)`;
-  if (isAssetType(c.type)) return validAsset(c.type, s) ? null : `“${s}” isn't ${c.type === "sound" ? "a sound (a .wav from inside sound/)" : c.type === "sprite" ? "a sprite (sprites/….spr)" : "a model (models/….mdl)"}`;
-  if ([...s].length > LIMITS.text) return `is longer than ${LIMITS.text} letters`;
+  if (c.type === "weapon") return WEAPONS.includes(s.toLowerCase().replace(/^weapon_/, "")) ? null : tr("studio:tables.cell.notWeapon", { text: s });
+  if (isAssetType(c.type)) return validAsset(c.type, s) ? null : tr(c.type === "sound" ? "studio:tables.cell.notSound" : c.type === "sprite" ? "studio:tables.cell.notSprite" : "studio:tables.cell.notModel", { text: s });
+  if ([...s].length > LIMITS.text) return tr("studio:tables.cell.tooLong", { max: LIMITS.text });
   const bad = [...new Set([...s].filter((ch) => !/[\p{L}\p{N} .,!?'()\-:;+&%#@=<>[\]_~$]/u.test(ch)))];
-  return bad.length ? `has ${bad.map((ch) => `“${ch}”`).join(" ")}, which a table can't hold` : null;
+  return bad.length ? tr("studio:tables.cell.badChars", { chars: bad.map((ch) => `“${ch}”`).join(" ") }) : null;
 }
 
 export type RefusedRow = { line: number; cells: string[]; reason: string };
@@ -189,10 +190,10 @@ export function importCsv(t: DataTable, text: string, replace: boolean, enums?: 
   const good: Cell[][] = [];
   rows.forEach((r, i) => {
     const line = i + first;
-    if (r.length < t.columns.length) return refused.push({ line, cells: r, reason: `${r.length} value${r.length === 1 ? "" : "s"}, ${t.columns.length} needed (${t.columns.map((c) => c.name).join(", ")})` });
+    if (r.length < t.columns.length) return refused.push({ line, cells: r, reason: tr("studio:tables.valuesNeeded", { count: r.length, needed: t.columns.length, columns: t.columns.map((c) => c.name).join(", ") }) });
     for (const [k, c] of t.columns.entries()) {
       const why = cellProblem(c, r[k] ?? "", values(c));
-      if (why) return refused.push({ line, cells: r, reason: `${c.name} ${why}` });
+      if (why) return refused.push({ line, cells: r, reason: tr("studio:tables.cellWhy", { name: c.name, why }) });
     }
     good.push(t.columns.map((c, k) => {
       const vs = values(c);
@@ -204,9 +205,9 @@ export function importCsv(t: DataTable, text: string, replace: boolean, enums?: 
   const took = good.slice(0, room);
   const table = { ...t, rows: [...(replace ? [] : t.rows), ...took] };
   const cut = good.length - took.length;
-  const parts = [`Added ${took.length} row${took.length === 1 ? "" : "s"}${header ? " (the first row was the column names)" : ""}`];
-  if (cut) parts.push(`${cut} didn't fit (${LIMITS.rows} rows at most)`);
-  if (refused.length) parts.push(`${refused.length} refused: ${refused.slice(0, 3).map((x) => `line ${x.line}, ${x.reason}`).join("; ")}${refused.length > 3 ? `; and ${refused.length - 3} more` : ""}`);
+  const parts = [tr(header ? "studio:tables.addedRowsHeader" : "studio:tables.addedRows", { count: took.length })];
+  if (cut) parts.push(tr("studio:tables.didntFit", { count: cut, max: LIMITS.rows }));
+  if (refused.length) parts.push(tr("studio:tables.refused", { count: refused.length, list: `${refused.slice(0, 3).map((x) => tr("studio:tables.lineReason", { line: x.line, reason: x.reason })).join("; ")}${refused.length > 3 ? tr("studio:tables.andMore", { count: refused.length - 3 }) : ""}` }));
   return { table, message: parts.join("; ") + ".", refused, header };
 }
 
@@ -229,16 +230,16 @@ export function toCsv(t: DataTable): string {
 export function tableProblems(g: Graph, t: DataTable): string[] {
   const p: string[] = [];
   const key = t.columns.findIndex((c) => c.id === t.key);
-  if (key < 0) p.push("Pick the key column (Get Row finds rows by it).");
+  if (key < 0) p.push(tr("studio:tables.pickKey"));
   else {
     const seen = new Set<string>();
     t.rows.forEach((r, i) => {
       const k = String(r[key]);
-      if (seen.has(k)) p.push(`Row ${i + 1} has the same key as another row.`);
+      if (seen.has(k)) p.push(tr("studio:tables.sameKey", { row: i + 1 }));
       seen.add(k);
     });
   }
   const cells = (g.dataTables ?? []).reduce((n, x) => n + x.rows.length * x.columns.length, 0);
-  if (cells > LIMITS.cells) p.push(`The tables have ${cells} cells together; the most is ${LIMITS.cells}.`);
+  if (cells > LIMITS.cells) p.push(tr("studio:tables.tooManyCells", { cells, max: LIMITS.cells }));
   return p;
 }

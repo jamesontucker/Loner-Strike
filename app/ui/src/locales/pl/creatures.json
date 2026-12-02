@@ -491,5 +491,10 @@
     "misses": "Dodaj dźwięk: pudłuje",
     "hurt": "Dodaj dźwięk: ranny",
     "dies": "Dodaj dźwięk: ginie"
+  },
+  "userMap": "Mapa",
+  "busy": {
+    "remixing": "Remiksowanie…",
+    "saving": "Zapisywanie…"
   }
 }

@@ -6,7 +6,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Sheet } from "../../../ui";
 import { docsUrl, GUIDES } from "./docs";
 import type { Word, Words } from "./pluginsApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 const OWN_DOCS = (): { id: string; title: string; what: string; load: () => Promise<{ default: string }> }[] => ([
@@ -56,7 +56,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
         <input
           type="search"
           className="ps-help-box"
-          placeholder={words ? tx("searchFunctionsForwardsConstants", { total: words.symbols.length.toLocaleString() }) : tx("readingIncludeFiles")}
+          placeholder={words ? tx("searchFunctionsForwardsConstants", { total: fmtNumber(words.symbols.length) }) : tx("readingIncludeFiles")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label={tx("searchDocs")}

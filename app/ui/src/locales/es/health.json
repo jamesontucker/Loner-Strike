@@ -186,5 +186,6 @@
     "deaths": "{{map}} desde arriba: dónde murieron",
     "kills": "{{map}} desde arriba: de dónde salieron las kills",
     "unvisited": "{{map}} desde arriba: adónde no fue nadie"
-  }
+  },
+  "problems": "Problemas"
 }

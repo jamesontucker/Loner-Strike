@@ -735,7 +735,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         if (kind === "tex-rot") {
           let ang = (Math.atan2(dot(n, cross(d0, d1)), dot(d0, d1)) * 180) / Math.PI;
           if (!useEditor.getState().alt) ang = Math.round(ang / 15) * 15;
-          useTools.getState().setHover(`Turn ${Math.round(ang)}°`);
+          useTools.getState().setHover(tr("editor:editorScene.turnDeg", { deg: Math.round(ang) }));
           sender.to(ang);
         } else {
           const axisV = kind === "tex-su" ? u : vax;
@@ -745,7 +745,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           let k = (kind === "tex-su" ? su0 : sv0) * (a1 / a0);
           k = useEditor.getState().alt ? Math.round(k * 1000) / 1000 : Math.round(k * 20) / 20;
           if (Math.abs(k) < 0.05) k = k < 0 ? -0.05 : 0.05;
-          useTools.getState().setHover(`Scale ${k}`);
+          useTools.getState().setHover(tr("editor:editorScene.scaleBy", { k }));
           sender.to(k);
         }
       };
@@ -946,7 +946,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           du = Math.round(du);
           dv = Math.round(dv);
         }
-        useTools.getState().setHover(`Slide ${du}, ${dv}`);
+        useTools.getState().setHover(tr("editor:editorScene.slideBy", { du, dv }));
         sender.to([du, dv]);
       };
       const up = async () => {

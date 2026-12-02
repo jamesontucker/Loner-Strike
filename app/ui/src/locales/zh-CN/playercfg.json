@@ -182,5 +182,16 @@
   "reserved": {
     "f3": "{{keyLabel}} 用来打开模式菜单：换一个键吧。",
     "f4": "{{keyLabel}} 用来打开快捷菜单：换一个键吧。"
-  }
+  },
+  "swatch": {
+    "green": "绿色",
+    "red": "红色",
+    "blue": "蓝色",
+    "yellow": "黄色",
+    "cyan": "青色"
+  },
+  "busy": {
+    "saving": "保存中…"
+  },
+  "saved": "已保存。"
 }

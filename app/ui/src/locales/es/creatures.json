@@ -485,5 +485,10 @@
     "misses": "Agregar un sonido de fallo",
     "hurt": "Agregar un sonido de herida",
     "dies": "Agregar un sonido de muerte"
+  },
+  "userMap": "Mapa",
+  "busy": {
+    "remixing": "Remixando…",
+    "saving": "Guardando…"
   }
 }

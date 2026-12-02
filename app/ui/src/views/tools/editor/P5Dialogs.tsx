@@ -150,7 +150,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
         <BusyButton
           busy={busy === "replace"}
           className="btn small primary"
-          label={found?.count ? `Replace ${found.count}` : tr("editor:p5Dialogs.replaceAll")}
+          label={found?.count ? tr("editor:p5Dialogs.replaceN", { n: found.count }) : tr("editor:p5Dialogs.replaceAll")}
           busyLabel={tr("editor:p5Dialogs.replacing")}
           disabled={!find.trim() || !!busy || (field !== "value" && !rep.trim())}
           onClick={() => void doReplace()}
@@ -233,9 +233,9 @@ function Transform({ onClose }: { onClose: () => void }) {
       <div className="seg" role="group" aria-label={tr("editor:p5Dialogs.kind")}>
         {(
           [
-            ["move", "Move"],
-            ["turn", "Turn"],
-            ["stretch", "Stretch"],
+            ["move", tr("editor:p5Dialogs.tab.move")],
+            ["turn", tr("editor:p5Dialogs.tab.turn")],
+            ["stretch", tr("editor:p5Dialogs.tab.stretch")],
             ["arrange", tr("editor:p5Dialogs.lineUp")],
           ] as [TTab, string][]
         ).map(([id, l]) => (
@@ -625,7 +625,7 @@ function MapInfo({ onClose }: { onClose: () => void }) {
     [tr("editor:p5Dialogs.info.texturesUsed"), tex.size],
     [tr("editor:p5Dialogs.info.textureFiles"), doc.world.wads.join(", ") || tr("editor:p5Dialogs.info.none")],
     [tr("editor:p5Dialogs.info.groups"), doc.groups.length],
-    ["Size", hi.map((x, i) => Math.round(x - lo[i])).join(" × ")],
+    [tr("editor:p5Dialogs.info.size"), hi.map((x, i) => Math.round(x - lo[i])).join(" × ")],
   ];
   return (
     <Sheet label={tr("editor:p5Dialogs.mapInformation")} onClose={onClose} className="sheet ed-dialog">

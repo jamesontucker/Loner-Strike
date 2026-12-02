@@ -228,5 +228,6 @@
     "draw": "Arrastra sobre el piso para dibujar un área · arrastrar con el botón central desplaza la vista · Alt: sin ajuste · Esc termina · Mantén el botón derecho + WASD para volar",
     "link": "Haz clic en un área y luego en aquella a la que lleva · Shift-clic para una caída de un solo sentido · Esc termina · Mantén el botón derecho + WASD para volar",
     "hints": "Haz clic en el mapa para poner un hint · haz clic en un hint para seleccionarlo · Supr lo borra · Esc termina · Mantén el botón derecho + WASD para volar"
-  }
+  },
+  "saved": "Guardado."
 }

@@ -79,5 +79,7 @@
   "demoCount_one": "{{count}} demo",
   "demoCount_few": "{{count}} dema",
   "demoCount_many": "{{count}} dem",
-  "demoCount_other": "{{count}} dema"
+  "demoCount_other": "{{count}} dema",
+  "theFolder": "folder",
+  "seconds": "{{n}} s"
 }

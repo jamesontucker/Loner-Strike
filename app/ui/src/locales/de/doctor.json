@@ -183,5 +183,12 @@
   "viewTodo": "Zum Ansehen",
   "viewAll": "Alle Prüfungen",
   "passedOf": "{{passed}}/{{total}} bestanden",
-  "safeFixesInfo": "Sichere Fixes ersetzen nie eine Datei: Kopieren fügt nur Dateien aus dem Ordner eines anderen Spiels hinzu, und die Download-Liste (.res) listet nur Dateien auf. Beides bleibt im Verlauf erhalten."
+  "safeFixesInfo": "Sichere Fixes ersetzen nie eine Datei: Kopieren fügt nur Dateien aus dem Ordner eines anderen Spiels hinzu, und die Download-Liste (.res) listet nur Dateien auf. Beides bleibt im Verlauf erhalten.",
+  "check": "Prüfen",
+  "kind": {
+    "sky": "Himmel",
+    "models": "Models",
+    "sprites": "Sprites",
+    "sounds": "Sounds"
+  }
 }

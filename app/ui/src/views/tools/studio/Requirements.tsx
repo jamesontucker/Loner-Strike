@@ -53,7 +53,7 @@ export function MapPicker({ maps, picked, disabled, onChange }: { maps: MapReq[]
             <li key={m.name} className="st-req-chip" title={m.warning ?? SOURCE[m.source]}>
               {m.name}
               {m.warning && <span className="warn"> !</span>}
-              <button type="button" aria-label={`Remove ${m.name}`} disabled={disabled} onClick={() => onChange(names.filter((x) => x !== m.name))}>
+              <button type="button" aria-label={tr("studio:a11y.removeName", { name: m.name })} disabled={disabled} onClick={() => onChange(names.filter((x) => x !== m.name))}>
                 ×
               </button>
             </li>

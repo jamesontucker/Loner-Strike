@@ -61,9 +61,9 @@ export function YourModes({ list, onOpen, onUninstall, onDelete }: { list: Graph
         <ul className="st-examples st-mode-cards">
           {shown.map((g) => (
             <li key={g.id} className="st-mode-card">
-              <button type="button" className="st-graph-open" disabled={g.damaged} onClick={() => onOpen(g)} aria-label={`Open ${g.name}`}>
+              <button type="button" className="st-graph-open" disabled={g.damaged} onClick={() => onOpen(g)} aria-label={tr("studio:a11y.openName", { name: g.name })}>
                 <strong>{g.name}</strong>
-                <span className="st-muted st-mode-what">{g.damaged ? tr("studio:yourModes.thisFileIsDamaged") : g.description || `${g.nodes ?? 0} nodes`}</span>
+                <span className="st-muted st-mode-what">{g.damaged ? tr("studio:yourModes.thisFileIsDamaged") : g.description || tr("studio:yourModes.nodes", { count: g.nodes ?? 0 })}</span>
                 <span className="st-mode-foot">
                   <span className="st-muted">{edited(g.modified)}</span>
                   {g.installed && <span className="st-tag">{tr("studio:yourModes.installed")}</span>}

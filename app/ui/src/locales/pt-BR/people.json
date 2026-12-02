@@ -195,5 +195,8 @@
   "hobbyInfo": "Algo que ele puxa de vez em quando. Todo mundo tem dois; isto fixa um deles.",
   "traitsLine": " · {{skill}}, {{style}}, {{talk}} · {{region}}",
   "fileFor": "people.ini para {{game}}",
-  "savedInfo": "Salvo no people.ini do jogo, e uma cópia do antigo é guardada antes. Um jogo rodando pega na hora; mudanças de nome aparecem a partir do próximo mapa. As atualizações do Loner-Strike mantêm suas mudanças e colocam a versão delas do lado da sua."
+  "savedInfo": "Salvo no people.ini do jogo, e uma cópia do antigo é guardada antes. Um jogo rodando pega na hora; mudanças de nome aparecem a partir do próximo mapa. As atualizações do Loner-Strike mantêm suas mudanças e colocam a versão delas do lado da sua.",
+  "busy": {
+    "saving": "Salvando…"
+  }
 }

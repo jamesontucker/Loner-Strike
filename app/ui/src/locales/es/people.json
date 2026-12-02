@@ -195,5 +195,8 @@
   "hobbyInfo": "Algo que sacan de vez en cuando. Todos tienen dos; esto fija uno.",
   "traitsLine": " · {{skill}}, {{style}}, {{talk}} · {{region}}",
   "fileFor": "people.ini para {{game}}",
-  "savedInfo": "Se guarda en el people.ini del juego, y antes se conserva una copia del anterior. Una partida en curso lo toma al instante; los cambios de nombre se ven desde el siguiente mapa. Las actualizaciones de Loner-Strike conservan tus cambios y dejan su propia versión al lado de la tuya."
+  "savedInfo": "Se guarda en el people.ini del juego, y antes se conserva una copia del anterior. Una partida en curso lo toma al instante; los cambios de nombre se ven desde el siguiente mapa. Las actualizaciones de Loner-Strike conservan tus cambios y dejan su propia versión al lado de la tuya.",
+  "busy": {
+    "saving": "Guardando…"
+  }
 }

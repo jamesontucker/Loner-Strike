@@ -292,5 +292,12 @@
   "opacityInfo": {
     "fullColor": "W sprayu w pełnym kolorze każdy piksel jest pełny albo pusty: gra nie ma dla nich półprzezroczystości. Poniżej 100% warstwa wciąż miesza się z warstwami pod nią, ale tam, gdzie nic pod nią nie ma, 50% i więcej wychodzi pełne, a poniżej 50% znika.",
     "mono": "Spraye w jednym kolorze są w grze naprawdę przezroczyste: ściana prześwituje tak bardzo, jak pozwolisz. Mniejsze krycie to cieńsza warstwa farby."
+  },
+  "defaultLayer": {
+    "picture": "Obrazek",
+    "layer": "Warstwa"
+  },
+  "busy": {
+    "opening": "Otwieranie…"
   }
 }

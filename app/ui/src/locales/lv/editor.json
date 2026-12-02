@@ -27,7 +27,9 @@
     "look": "Apskatīt",
     "openingTheModel": "Atver modeli…",
     "thatSoundIsnt": "Šīs skaņas nav spēles mapēs",
-    "model": "Apskatīt {{model}}"
+    "model": "Apskatīt {{model}}",
+    "play": "Atskaņot {{name}}",
+    "pause": "Pauzēt {{name}}"
   },
   "axisTriad": {
     "axesZUpXEast": "Asis: Z uz augšu, X uz austrumiem, Y uz ziemeļiem. Klikšķini, lai uzzinātu vairāk par koordinātām.",
@@ -134,7 +136,13 @@
     "replace": "Aizstāt ar {{texture}}",
     "fixAll_zero": "Labot visas ({{count}}): {{fix}}",
     "fixAll_one": "Labot visas ({{count}}): {{fix}}",
-    "fixAll_other": "Labot visas ({{count}}): {{fix}}"
+    "fixAll_other": "Labot visas ({{count}}): {{fix}}",
+    "filter": {
+      "all": "Visas {{n}}",
+      "problems": "Problēmas {{n}}",
+      "warnings": "Brīdinājumi {{n}}",
+      "notes": "Piezīmes {{n}}"
+    }
   },
   "commandPalette": {
     "findACommand": "Meklēt komandu",
@@ -167,7 +175,8 @@
     "clash_other": "{{count}} taustiņi dara divus darbus: {{keys}}. Uzvar pirmā komanda sarakstā.",
     "typeACommand": "Ieraksti komandu vai entītijas nosaukumu…",
     "start": "Sākt no",
-    "entityNumber": "Entītija {{id}}"
+    "entityNumber": "Entītija {{id}}",
+    "removeKey": "Noņemt {{key}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Iegūst karšu kompilatoru",
@@ -321,7 +330,12 @@
     "problems_other": "{{count}} problēmas.",
     "warnings_zero": "{{count}} brīdinājumi.",
     "warnings_one": "{{count}} brīdinājums.",
-    "warnings_other": "{{count}} brīdinājumi."
+    "warnings_other": "{{count}} brīdinājumi.",
+    "compileStage": "Kompilācija: {{stage}}",
+    "compiling": "Kompilē",
+    "playtestName": "Testēšana: {{name}}",
+    "compilingName": "Kompilē {{name}}",
+    "joining": "Pievienojas…"
   },
   "componentPanel": {
     "searchComponents": "Meklēt komponentus",
@@ -498,7 +512,17 @@
       "sound": "Meklēt skaņas"
     },
     "sourceDownloaded": "Lejupielādētie",
-    "sourceCommunity": "Kopiena"
+    "sourceCommunity": "Kopiena",
+    "tree": {
+      "all": "Viss",
+      "game": "Spēle",
+      "downloaded": "Lejupielādētie",
+      "community": "Kopiena",
+      "mine": "Mani",
+      "other": "Citi"
+    },
+    "deleteName": "Dzēst {{name}}",
+    "exportName": "Eksportēt {{name}}"
   },
   "cordonPanel": {
     "cordon": "Kordons",
@@ -656,7 +680,10 @@
     "readEntityClasses": "No tā nolasītas {{count}} entītiju klases.",
     "showing500OfNarrow": "Rāda 500 no {{count}}. Sašaurini meklēšanu, lai redzētu pārējās.",
     "turnsRoundTheMiddle": "Griež ap atlasītā vidu. Z griež kā kompasu; griez un pārvieto kopā, lai iegūtu vītņu kāpnes.",
-    "sunNoneYetOne": "Saule (vēl nav: tiks pievienota)"
+    "sunNoneYetOne": "Saule (vēl nav: tiks pievienota)",
+    "pickN": "Atlasīt ({{n}})",
+    "pickName": "Atlasīt {{name}}",
+    "removeName": "Noņemt {{name}}"
   },
   "dock": {
     "panelOptions": "Paneļa opcijas",
@@ -708,7 +735,8 @@
     "mapHintsForTheBots": "Kartes norādes botiem, līdzīgi waypointiem: kempošanas un snaipera vietas, pogas, lēcieni, vietas, no kurām izvairīties",
     "modelsSpritesSoundsTextures": "Modeļi, spraiti, skaņas, tekstūras un prefabi",
     "componentsAndModeKits": "Komponenti un režīmu komplekti spēles režīmiem",
-    "howCloseTheMap": "Cik tuvu karte ir dzinēja limitiem"
+    "howCloseTheMap": "Cik tuvu karte ir dzinēja limitiem",
+    "checksN": "Pārbaudes ({{n}})"
   },
   "editorDialog": {
     "close": "Aizvērt",
@@ -720,7 +748,10 @@
     "drawCylindersInThe3d": "Zīmē cilindrus 3D vai augšskatā: tie stāv vertikāli.",
     "corner": "Stūris uz {{map}}",
     "pushPullUnits": "Spiest/vilkt {{units}} vienības",
-    "drawThisShape": "Zīmē šo formu 3D vai augšskatā: tā stāv vertikāli."
+    "drawThisShape": "Zīmē šo formu 3D vai augšskatā: tā stāv vertikāli.",
+    "turnDeg": "Pagriezt par {{deg}}°",
+    "scaleBy": "Mērogs {{k}}",
+    "slideBy": "Nobīde {{du}}, {{dv}}"
   },
   "entityForm": {
     "facing": "Virziens",
@@ -768,7 +799,9 @@
     "theName": "Nosaukums tam, ko šī iedarbina.",
     "secondsBeforeItCan": "Sekundes, pirms to var iedarbināt atkal.",
     "nameOfWhat": "Nosaukums tam, ko šī noņem.",
-    "howSeeThrough0": "Cik caurspīdīga (0-255)."
+    "howSeeThrough0": "Cik caurspīdīga (0-255).",
+    "removeKeyName": "Noņemt {{key}}",
+    "resetName": "Atiestatīt {{name}}"
   },
   "faceSheet": {
     "recentTextures": "Nesenās tekstūras",
@@ -816,7 +849,12 @@
     "texturesStayPut": "Tekstūras paliek vietā uz virsmas, kad pārvieto, pagriez vai izstiep brašu",
     "lookAtTheFace": "Vispirms apskati virsmu skatā.",
     "unitsPerTexturePixel": "Vienības uz tekstūras pikseli (1 ir normāli, 0,5 – divreiz blīvāk)",
-    "mouseHelp": "3D skatā ar rīku „Tekstūra”: <b>labais klikšķis</b> uz virsmas to nokrāso ar „{{texture}}”; <b>Alt+labais klikšķis</b> to nokrāso un pārnes uz to šīs virsmas līdzinājumu (tekstūra turpinās ap stūri, kā Hammer); <b>Alt+klikšķis</b> paņem virsmas tekstūru."
+    "mouseHelp": "3D skatā ar rīku „Tekstūra”: <b>labais klikšķis</b> uz virsmas to nokrāso ar „{{texture}}”; <b>Alt+labais klikšķis</b> to nokrāso un pārnes uz to šīs virsmas līdzinājumu (tekstūra turpinās ap stūri, kā Hammer); <b>Alt+klikšķis</b> paņem virsmas tekstūru.",
+    "justifyLeft": "Pa kreisi",
+    "justifyRight": "Pa labi",
+    "justifyTop": "Augšā",
+    "justifyBottom": "Apakšā",
+    "justifyCenter": "Centrā"
   },
   "frameTime": {
     "frameTime": "Kadra laiks",
@@ -954,7 +992,8 @@
     "savedWithTheMap": "Saglabāts ar karti. Pārbaudes uzskaita, kas katram no šiem režīmiem vēl vajadzīgs, testēšana tos piedāvā pirmos, un publicējot norāda, ka karte tos atbalsta.",
     "up": "līdz {{max}}",
     "creaturesItSpawnsGive": "Radības, ko tas rada: {{creatures}}. Dod tām vietu un botu ceļus.",
-    "whichIsntInstalledHere": "”, kas šeit nav instalēts, tāpēc nevar pārbaudīt, kas tam vajadzīgs. Instalē to (Game Mode Studio vai kopiena), lai to redzētu."
+    "whichIsntInstalledHere": "”, kas šeit nav instalēts, tāpēc nevar pārbaudīt, kas tam vajadzīgs. Instalē to (Game Mode Studio vai kopiena), lai to redzētu.",
+    "placeName": "Novietot {{name}}"
   },
   "layout": {
     "whatTheColorsMean": "Ko nozīmē krāsas",
@@ -977,7 +1016,13 @@
     "paneDraws": "Kā zīmē skats {{number}}",
     "holdRightMouseWasd": "Turi labo peles pogu + WASD, lai lidotu · Alt+vilkt – riņķot · F – fokusēt",
     "holdLeftMouseWasd": "Turi kreiso peles pogu + WASD, lai lidotu · Z – skatīties ar peli · velc ar labo, lai pārvietotos",
-    "fillTheSpace": "Aizpildīt vietu ar šo skatu (Shift+Space)"
+    "fillTheSpace": "Aizpildīt vietu ar šo skatu (Shift+Space)",
+    "view": {
+      "v3d": "3D",
+      "top": "Augša",
+      "front": "Priekša",
+      "side": "Sāns"
+    }
   },
   "leakTools": {
     "theMapLeaks": "Kartei ir noplūde",
@@ -1045,7 +1090,8 @@
     "recoveredWhen": "Nesaglabātais darbs no „{{name}}” tika saglabāts ({{when}}): {{brushes}}, {{entities}}. Redaktors, iespējams, aizvērās, pirms tas tika saglabāts.",
     "stillOpen": "„{{name}}” joprojām ir atvērts.",
     "stillOpenDirty": "„{{name}}” joprojām ir atvērts (ar nesaglabātām izmaiņām).",
-    "backTo": "Atpakaļ uz {{name}}"
+    "backTo": "Atpakaļ uz {{name}}",
+    "openName": "Atvērt {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Kā kaste atlasa: velc pa labi – pilnībā iekšā, pa kreisi – pieskaras (Auto), vai vienmēr vienā veidā",
@@ -1187,7 +1233,8 @@
     "hiddenCount_zero": "paslēpti {{count}}",
     "hiddenCount_one": "paslēpts {{count}}",
     "hiddenCount_other": "paslēpti {{count}}",
-    "footLine": "{{stats}}. Dubultklikšķis – fokusēt; labais klikšķis – vairāk; velc uz mapi."
+    "footLine": "{{stats}}. Dubultklikšķis – fokusēt; labais klikšķis – vairāk; velc uz mapi.",
+    "folderCount": "Mape · {{count}}"
   },
   "p5Dialogs": {
     "findAndReplace": "Meklēt un aizstāt",
@@ -1292,7 +1339,8 @@
       "texturesUsed": "Lietotās tekstūras",
       "textureFiles": "Tekstūru faili",
       "none": "nav",
-      "groups": "Grupas"
+      "groups": "Grupas",
+      "size": "Izmērs"
     },
     "whatToLook": "Kur meklēt",
     "texturesStayPut": "Tekstūras paliek vietā uz virsmas, kad pārvieto, pagriez vai izstiep brašu",
@@ -1323,7 +1371,13 @@
     "thereAreEntitiesBesides_other": "Entītijas bez pasaules: {{count}} (no 1 līdz {{count}}).",
     "entityHasBrushes_zero": "{{classname}} braši: {{count}}.",
     "entityHasBrushes_one": "{{classname}} braši: {{count}}.",
-    "entityHasBrushes_other": "{{classname}} braši: {{count}}."
+    "entityHasBrushes_other": "{{classname}} braši: {{count}}.",
+    "replaceN": "Aizstāt ({{n}})",
+    "tab": {
+      "move": "Pārvietot",
+      "turn": "Pagriezt",
+      "stretch": "Izstiept"
+    }
   },
   "prefabPanel": {
     "searchPrefabs": "Meklēt prefabus",
@@ -1392,7 +1446,11 @@
     "theyHelpSearch": "Atdali tās ar komatiem; tās palīdz meklēšanā.",
     "updateForName": "Atjauninājums: {{name}}",
     "youAlreadyHave": "Tev jau ir „{{name}}”.",
-    "keepBothAs": "Paturēt abus („{{name}}”)"
+    "keepBothAs": "Paturēt abus („{{name}}”)",
+    "packingName": "Pako {{name}}…",
+    "updateName": "Atjaunināt {{name}}",
+    "updatedName": "Atjaunināts: {{name}}.",
+    "deleteAsk": "Dzēst…"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Izvēlies mapi (kartes lejupielādi, citas spēles cstrike mapi…): tur atrastie trūkstošie faili tiek nokopēti spēlē un blakus projektam",
@@ -1451,7 +1509,8 @@
     "leave": "Atmest",
     "nameHasUnsavedChanges": "Kartē „{{name}}” ir nesaglabātas izmaiņas. Atmest tās un atvērt {{other}}?",
     "label": "Pārdēvēt {{label}} par:",
-    "which": "Kurus rādīt"
+    "which": "Kurus rādīt",
+    "deletedName": "Izdzēsts: {{name}}."
   },
   "shapeSettings": {
     "howManySidesTheTube": "Cik malu ir caurulei (3-32)",
@@ -1472,7 +1531,8 @@
     "oneBrushHelp": "Viens brašs. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tā ārējais izmērs.",
     "brushesHelp_zero": "{{count}} braši. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
     "brushesHelp_one": "{{count}} brašs. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
-    "brushesHelp_other": "{{count}} braši. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs."
+    "brushesHelp_other": "{{count}} braši. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
+    "settingsOf": "Iestatījumi: {{shape}}"
   },
   "tour": {
     "firstMapTour": "Pirmās kartes ceļvedis",
@@ -1725,7 +1785,14 @@
     "pickSomethingFirstToLock": "Vispirms kaut ko atlasi, lai to bloķētu.",
     "frame": "Vispirms kaut ko atlasi, lai to fokusētu.",
     "undoWhat": "Atsaukt: {{what}}",
-    "redoWhat": "Atcelt atsaukšanu: {{what}}"
+    "redoWhat": "Atcelt atsaukšanu: {{what}}",
+    "view": {
+      "v3d": "3D skats",
+      "top": "Augšskats",
+      "front": "Priekšskats",
+      "side": "Sānskats"
+    },
+    "importedNotes": "Importēts. {{notes}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1833,7 +1900,9 @@
       "size": "Izmērs ielīmēts.",
       "scale": "Mērogs ielīmēts.",
       "transform": "Transformācija ielīmēta."
-    }
+    },
+    "copiedKey": "Nokopēts: {{key}}.",
+    "pasteKey": "Ielīmēt {{key}}"
   },
   "panels": {
     "editingTools": "Rediģēšanas rīki",
@@ -2007,7 +2076,8 @@
     "howManyPieces3": "Cik gabalu (3-64)",
     "showEverythingBrings": "Pagaidām paslēpt atlasīto (Rādīt visu to atgriež)",
     "brush": "Brašs",
-    "worldBrushesCount": "Pasaules braši ({{count}})"
+    "worldBrushesCount": "Pasaules braši ({{count}})",
+    "sides364": "Malas (3-64)"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Kamera {{number}} saglabāta. Nospied {{number}}, lai atgrieztos šeit.",
@@ -2133,7 +2203,8 @@
   },
   "flatHandles": {
     "shear": "Šķiebt par {{units}} vienībām",
-    "size": "Izmērs {{width}} × {{height}} ({{mod}}vilkt malas vidu, lai šķiebtu)"
+    "size": "Izmērs {{width}} × {{height}} ({{mod}}vilkt malas vidu, lai šķiebtu)",
+    "moveBy": "Pārvietot par {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "Kartē „{{name}}” ir nesaglabātas izmaiņas. Atmest tās un sākt jaunu karti?",
@@ -2212,5 +2283,27 @@
     "characters": "Kartes nosaukumā var būt tikai burti, cipari, _ un - (līdz {{max}}).",
     "needsLetter": "Kartes nosaukumā vajag vismaz vienu burtu vai ciparu.",
     "windowsDevice": "Windows šo nosaukumu patur ierīcei (piemēram, CON, NUL, AUX vai COM1), tāpēc karti nevarēja saglabāt. Izvēlies citu nosaukumu."
+  },
+  "kits": {
+    "marks": "Marķieris",
+    "marksHelp": "Komplekta marķieris (vai ls_ komponents, ko no tā izveido režīma komponenti).",
+    "forMode": "Režīmam",
+    "forModeHelp": "To izmanto tikai šis režīms; „Jebkurš režīms”: katrs režīms ar šo marķieri.",
+    "anyMode": "Jebkurš režīms",
+    "yes": "Jā",
+    "no": "Nē",
+    "range": "No {{min}} līdz {{max}}.",
+    "boxSize": "Kastes izmērs (x y z)",
+    "boxSizeHelp": "Zona: kaste ap marķieri. Atstāj tukšu, lai izmantotu rādiusu.",
+    "radius": "Rādiuss",
+    "radiusHelp": "Zona: aplis šādā attālumā ap marķieri (kastes vietā).",
+    "path": "Ceļš",
+    "pathHelp": "Kurā ceļā ir šī vieta (1, 2, …).",
+    "order": "Secība",
+    "orderHelp": "Tās vieta ceļā (1, 2, 3, …).",
+    "name": "Nosaukums",
+    "nameHelp": "Nav obligāts, režīma spraudnim.",
+    "facingHelp": "Uz kuru pusi tas skatās.",
+    "markerDescription": "Vieta, ko izmanto spēles režīms (režīmu karšu komplekti)."
   }
 }

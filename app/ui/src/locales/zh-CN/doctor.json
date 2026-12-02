@@ -161,5 +161,12 @@
   "viewTodo": "需要关注",
   "viewAll": "所有检查",
   "passedOf": "{{passed}}/{{total}} 通过",
-  "safeFixesInfo": "安全修复从不替换文件：复制只会从另一个游戏的文件夹里添加文件，下载列表（.res）只是列出文件。两者都会保存在历史里。"
+  "safeFixesInfo": "安全修复从不替换文件：复制只会从另一个游戏的文件夹里添加文件，下载列表（.res）只是列出文件。两者都会保存在历史里。",
+  "check": "检查",
+  "kind": {
+    "sky": "天空",
+    "models": "模型",
+    "sprites": "Sprite",
+    "sounds": "声音"
+  }
 }

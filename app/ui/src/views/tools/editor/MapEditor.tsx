@@ -38,6 +38,7 @@ import { fmtDate, tr } from "../../../i18n";
 import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selection
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
+import { ClipText } from "../common/ClipText";
 
 type Tab = "inspect" | "outline" | "textures" | "library" | "checks" | "compile" | "project" | "history" | "content"; // P5: project, history, content
 
@@ -177,7 +178,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
             <ul>
               {recent.map((f) => (
                 <li key={f.index}>
-                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? `Open ${f.name}` : tr("editor:mapEditor.notThereAnyMore")} onClick={() => onPick(f.index)}>
+                  <button type="button" className="linklike" disabled={!!busy || !f.found} title={f.found ? tr("editor:mapEditor.openName", { name: f.name }) : tr("editor:mapEditor.notThereAnyMore")} onClick={() => onPick(f.index)}>
                     {f.name}
                   </button>{" "}
                   <span className="muted small-note">
@@ -296,7 +297,7 @@ function Status() {
             : tr("editor:mapEditor.dragToTurnRightDrag");
   return (
     <div className="tools-status">
-      <span className="mono">
+      <ClipText className="mono">
         <span className="ed-coords" title={coordsNote()}>
           {cursor
             ? AXES.map((a, i) => (
@@ -308,7 +309,7 @@ function Status() {
           <span className="muted ed-coords-note">{tr("editor:mapEditor.zUp")}</span>
         </span>
         <SelectionSize /> {/* P5 */}
-      </span>
+      </ClipText>
       {/* one line here (editor.css), so the full text shows on hover when the bar is narrow */}
       <span className="tools-hint" title={`${hover?.label ? hover.label : `${t?.label}: ${t?.tip}`} ${camHint}`}>
         {hover?.label ? hover.label : `${t?.label}: ${t?.tip}`} {camHint}
@@ -332,7 +333,7 @@ function useAutosave() {
       const s = useEditor.getState();
       if (!s.doc?.dirty || s.fileBusy) return;
       const r = await api.autosave();
-      if (r.saved) useEditor.setState({ autosavedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      if (r.saved) useEditor.setState({ autosavedAt: fmtDate(new Date(), { hour: "2-digit", minute: "2-digit" }) });
     }, AUTOSAVE_MS);
     return () => clearInterval(id);
   }, []);

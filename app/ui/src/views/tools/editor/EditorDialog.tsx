@@ -21,7 +21,7 @@ export function EditorDialog({
   footerNote,
   error,
   children,
-  closeLabel = "Cancel",
+  closeLabel = tr("toolsCommon:cancel"),
   bodyClass,
 }: {
   title: string;
@@ -79,7 +79,7 @@ export function EditorDialog({
                 className={`btn ${primary.danger ? "danger" : "primary"}`}
                 busy={!!primary.busy}
                 label={primary.label}
-                busyLabel={primary.busyLabel ?? "Working…"}
+                busyLabel={primary.busyLabel ?? tr("editor:mapEditor.working")}
                 disabled={primary.disabled}
               />
             )}

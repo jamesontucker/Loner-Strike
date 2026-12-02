@@ -27,6 +27,7 @@ import { HintsPanel } from "../common/HintsPanel";
 import { isDirty, useHints } from "../common/hints";
 import "./navfix.css";
 import { tr, Trans, type Vars } from "../../../i18n";
+import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 export default function NavFixer({ maps }: ToolProps) {
@@ -185,7 +186,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   const redo = () => st?.redo && act(tx("busy.redoing"), () => redoNav(map));
   const save = () =>
     act(tx("busy.saving"), () => saveNav(map), (s) => {
-      setSaved(s.message ?? "Saved.");
+      setSaved(s.message ?? tx("saved"));
       // the map viewer's nav layer reads the file again
       void qc.invalidateQueries({ queryKey: ["tools", "nav", map] });
       void qc.invalidateQueries({ queryKey: ["tools", "know", map] });
@@ -511,8 +512,8 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
     : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linkingAlt", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</span>
-      <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</span>
+      <ClipText className="mono">{mode === "link" && linkFrom !== null ? tx("linkingAlt", { linkFrom, oneWay: oneWay ? tx("oneWay") : "" }) : ""}</ClipText>
+      <ClipText className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> {tx("atPoint", { point: fmtVec(hover.point) })}</span>}</> : ""}</ClipText>
       <span className="tools-hint">{hint}</span>
     </div>
   );
@@ -854,7 +855,7 @@ function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; 
         <>
           <BusyButton
             className="btn"
-            busy={busy === "Starting…"}
+            busy={busy === tx("busy.starting")}
             busyLabel={tx("starting")}
             label={tx("rebuildBotKnowledge")}
             disabled={!!busy || st.dirty || !st.rebuild.can || !needed}

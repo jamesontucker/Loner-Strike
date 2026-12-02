@@ -11,7 +11,7 @@ import type { ModelLook, Vec3 } from "./creaturesApi";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
-const MOVES = ["Idle", "Walk", "Run", "Attack", "Flinch", "Die"];
+const MOVES = ["idle", "walk", "run", "attack", "flinch", "die"];
 /** the brain's renderamt for a glow shell (creature.cpp Setup) */
 const SHELL_AMOUNT = 12;
 
@@ -94,7 +94,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
           const none = p?.seq == null;
           return (
             <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
-              {m}
+              {tx(m)}
             </button>
           );
         })}

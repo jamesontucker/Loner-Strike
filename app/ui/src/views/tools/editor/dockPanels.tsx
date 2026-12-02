@@ -31,7 +31,7 @@ const checksCount = () => {
   const c = useEditor.getState().checks;
   const problems = c?.issues.filter((i) => i.level === "error").length ?? 0;
   const warnings = c?.issues.filter((i) => i.level === "warning").length ?? 0;
-  return problems ? `Checks (${problems})` : warnings ? `Checks (${warnings})` : "Checks";
+  return problems || warnings ? tr("editor:dockPanels.checksN", { n: problems || warnings }) : tr("editor:dockPanels.checks");
 };
 
 export const DOCK_PANELS: DockPanel[] = [

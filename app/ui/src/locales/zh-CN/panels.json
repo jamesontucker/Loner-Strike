@@ -200,5 +200,11 @@
     "point": "已复制该点：{{xyz}}",
     "origin": "已复制原点：{{xyz}}",
     "center": "已复制中心：{{xyz}}"
+  },
+  "dir": {
+    "north": "北",
+    "east": "东",
+    "south": "南",
+    "west": "西"
   }
 }

@@ -196,7 +196,7 @@ export function Palette({
       if (open) for (const it of items) out.push({ kind: "item", it, depth: 1, i: i++, folder: id });
     };
     if (!searching && !at.only) {
-      section("fav", "Favorites", favs.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x), true);
+      section("fav", tr("studio:palette.favorites"), favs.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x), true);
       section("recent", tr("studio:palette.recentlyUsed"), recent.map((k) => byKey.get(k)).filter((x): x is PaletteItem => !!x).slice(0, 10), true);
     }
     // (searching: folders in the order of their best match; else the usual order)

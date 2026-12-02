@@ -230,9 +230,9 @@ export function SelectionSize() {
   const size = b ? b[1].map((x, i) => Math.round((x - b[0][i]) * 100) / 100) : null;
   if (!size || size.every((x) => x === 0)) return <span className="ed-selsize"> · {tr("editor:menuBar.nPicked", { count: n })}</span>;
   return (
-    <span className="ed-selsize mono" title={tr("editor:menuBar.widthXDepthYHeight")}>
+    <span className="ed-selsize mono" title={`${tr("editor:menuBar.nPicked", { count: n })} · ${size.join(" × ")} (${tr("editor:menuBar.widthXDepthYHeight")})`}>
       {" · "}
-      {n} picked · {size.join(" × ")}
+      {tr("editor:menuBar.nPicked", { count: n })} · {size.join(" × ")}
     </span>
   );
 }

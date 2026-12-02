@@ -208,5 +208,6 @@
     "draw": "Alan çizmek için zeminde sürükle · orta tuşla sürükle: kaydır · Alt: snap yok · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD",
     "link": "Bir alana, sonra onun çıktığı alana tıkla · tek yönlü düşüş için Shift-tık · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD",
     "hints": "İpucu koymak için haritaya tıkla · seçmek için bir ipucuna tıkla · Del siler · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD"
-  }
+  },
+  "saved": "Kaydedildi."
 }

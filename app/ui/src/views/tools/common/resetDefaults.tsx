@@ -62,7 +62,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
   const match = opts.match ?? historyFor(tool, arg)?.match ?? [];
 
   const open = () =>
-    run("Checking…", async () => {
+    run(tx("busy.checking"), async () => {
       const r = await filesToReset(match);
       if (r.error) return toast(r.error, true);
       if (!r.files.length) return toast(match.length ? tx("everythingAlreadyLonerStrikes") : tx("toolNoFilesReset"));
@@ -70,7 +70,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
     });
 
   const confirm = () =>
-    run("Resetting…", async () => {
+    run(tx("resetting"), async () => {
       const list = files ?? [];
       const r = await post<{ message?: string }>("/api/safety/defaults", { ids: list.map((f) => f.id) });
       setFiles(null);
@@ -104,8 +104,8 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
           <button type="button" className="btn" autoFocus onClick={() => setFiles(null)}>
             {tx("cancel")}
           </button>
-          <button type="button" className="btn danger strong" disabled={!!working} aria-busy={working === "Resetting…"} onClick={confirm}>
-            {working === "Resetting…" ? (
+          <button type="button" className="btn danger strong" disabled={!!working} aria-busy={working === tx("resetting")} onClick={confirm}>
+            {working === tx("resetting") ? (
               <>
                 <span className="spinner" aria-hidden="true" /> {tx("resetting")}
               </>

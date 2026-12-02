@@ -662,5 +662,12 @@
       "label": "Plugins",
       "note": "It runs plugins, and plugin modes can't be installed from the community yet. Modes made in Game Mode Studio can."
     }
+  },
+  "inPrefabLibrary": "In the map editor's prefab library",
+  "inPrefabLibraryN_one": "In the map editor's prefab library ({{count}} prefab)",
+  "inPrefabLibraryN_other": "In the map editor's prefab library ({{count}} prefabs)",
+  "busy": {
+    "updatingEverything": "Updating everything…",
+    "checkingThePage": "Checking the page…"
   }
 }

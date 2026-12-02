@@ -4,6 +4,7 @@
 
 import { addNode, freshId } from "./graphOps";
 import type { Graph } from "./schema";
+import { tr } from "../../../i18n";
 
 /** how the app's note starts (graph.rs: BOTS_NOTE) */
 export const BOTS_NOTE = "Bots won't know about";
@@ -14,9 +15,9 @@ export const isBotsNote = (message: string) => message.startsWith(BOTS_NOTE);
 export function botFixLabel(g: Graph, nodeId: string): string | null {
   const n = g.nodes.find((x) => x.id === nodeId);
   if (!n) return null;
-  if (n.type === "npc.spawn_use") return "Let bots use it";
-  if (n.type === "comp.create" && n.params.kind === "ls_interactable") return "Let bots use it";
-  if (n.type === "npc.spawn" || (n.type === "comp.create" && n.params.kind === "ls_npc")) return "Offer it to bots";
+  if (n.type === "npc.spawn_use") return tr("studio:results.letBotsUseIt");
+  if (n.type === "comp.create" && n.params.kind === "ls_interactable") return tr("studio:results.letBotsUseIt");
+  if (n.type === "npc.spawn" || (n.type === "comp.create" && n.params.kind === "ls_npc")) return tr("studio:results.offerItToBots");
   return null;
 }
 

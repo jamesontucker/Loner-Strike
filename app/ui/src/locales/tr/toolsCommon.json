@@ -553,5 +553,14 @@
       "list": "sesler",
       "none": "Eşleşen ses yok."
     }
+  },
+  "history": "Geçmiş",
+  "justNow": "az önce",
+  "dateTime": "{{date}} {{time}}",
+  "open": "Aç",
+  "busy": {
+    "restoring": "Geri yükleniyor…",
+    "restoringDefaults": "Varsayılanlar geri yükleniyor…",
+    "checking": "Kontrol ediliyor…"
   }
 }

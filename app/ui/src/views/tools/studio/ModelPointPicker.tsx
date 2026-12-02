@@ -46,10 +46,10 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
   const cur = Number(value) || 0;
   return (
     <select className="st-field" value={String(cur)} onChange={(e) => onChange(Number(e.target.value))} aria-label={tr("studio:modelPointPicker.attachment")}>
-      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? `Attachment ${cur}` : tr("studio:modelPointPicker.thisModelHasNoAttachments"))}</option>}
+      {atts.length === 0 && <option value={String(cur)}>{pts.error ?? (pts.fallback ? tr("studio:modelPointPicker.attachmentN", { n: cur }) : tr("studio:modelPointPicker.thisModelHasNoAttachments"))}</option>}
       {atts.map((a) => (
         <option key={a.index} value={String(a.index)}>
-          {`Attachment ${a.index}${a.name ? `: ${a.name}` : ""}${a.bone ? ` (on ${a.bone})` : ""}`}
+          {a.bone ? tr(a.name ? "studio:modelPointPicker.attachmentNamedOn" : "studio:modelPointPicker.attachmentOn", { n: a.index, name: a.name, bone: a.bone }) : tr(a.name ? "studio:modelPointPicker.attachmentNamed" : "studio:modelPointPicker.attachmentN", { n: a.index, name: a.name })}
         </option>
       ))}
     </select>

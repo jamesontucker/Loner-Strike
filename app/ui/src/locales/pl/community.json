@@ -720,5 +720,14 @@
       "label": "Pluginy",
       "note": "Uruchamia pluginy, a trybów z pluginami nie da się jeszcze instalować ze społeczności. Tryby z Game Mode Studio – tak."
     }
+  },
+  "inPrefabLibrary": "W bibliotece prefabów edytora map",
+  "inPrefabLibraryN_one": "W bibliotece prefabów edytora map ({{count}} prefab)",
+  "inPrefabLibraryN_few": "W bibliotece prefabów edytora map ({{count}} prefaby)",
+  "inPrefabLibraryN_many": "W bibliotece prefabów edytora map ({{count}} prefabów)",
+  "inPrefabLibraryN_other": "W bibliotece prefabów edytora map ({{count}} prefabu)",
+  "busy": {
+    "updatingEverything": "Aktualizowanie wszystkiego…",
+    "checkingThePage": "Sprawdzanie strony…"
   }
 }

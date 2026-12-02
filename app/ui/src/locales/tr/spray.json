@@ -286,5 +286,12 @@
   "opacityInfo": {
     "fullColor": "Tam renkli bir sprayde her piksel ya dolu ya boştur: oyunda bunlar için saydamlık yok. %100'ün altında katman yine altındaki katmanlarla karışır, ama altında bir şey olmayan yerlerde %50 ve üstü dolu çıkar, %50'nin altı kaybolur.",
     "mono": "Tek renkli sprayler oyunda gerçekten saydamdır: duvar, izin verdiğin kadar görünür. Düşük opaklık daha soluk bir boya katı demek."
+  },
+  "defaultLayer": {
+    "picture": "Resim",
+    "layer": "Katman"
+  },
+  "busy": {
+    "opening": "Açılıyor…"
   }
 }

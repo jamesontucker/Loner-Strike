@@ -77,7 +77,9 @@ function NavHud({ slot }: { slot: number }) {
 import type { ViewId } from "./store";
 import { tr } from "../../../i18n";
 
-export const VIEW_LABELS: Record<ViewId, string> = { "3d": "3D", top: "Top", front: "Front", side: "Side" };
+/** a view's name in the current language ("3D", "Top", ...) */
+export const viewLabel = (v: ViewId) => tr(`editor:layout.view.${v === "3d" ? "v3d" : v}`);
+const VIEW_IDS: ViewId[] = ["3d", "top", "front", "side"];
 
 type Rect = [number, number, number, number]; // left, top, width, height (0-1)
 
@@ -189,9 +191,9 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
                     set({ views: v, active: i });
                   }}
                 >
-                  {(Object.keys(VIEW_LABELS) as ViewId[]).map((v) => (
+                  {VIEW_IDS.map((v) => (
                     <option key={v} value={v}>
-                      {VIEW_LABELS[v]}
+                      {viewLabel(v)}
                     </option>
                   ))}
                 </select>

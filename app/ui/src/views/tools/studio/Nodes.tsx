@@ -276,7 +276,7 @@ export const LogicNode = memo(function LogicNode({ id, selected }: NodeProps) {
       {paused && <div className="st-node-run paused">{tr("studio:nodes.pausedHere")}</div>}
       {!paused && run && (
         <div className={`st-node-run${run.error ? " err" : failed ? " false" : ""}`} title={run.inputs ? JSON.stringify(run.inputs, null, 1) : undefined}>
-          {run.error ?? (run.result ? `Last: ${run.result}` : "Ran")} <span className="st-node-count">{run.count}×</span>
+          {run.error ?? (run.result ? tr("studio:nodes.lastResult", { result: run.result }) : tr("studio:nodes.ran"))} <span className="st-node-count">{run.count}×</span>
         </div>
       )}
       {errors.length > 0 && !run && <div className="st-node-problem">{errors[0].message}</div>}

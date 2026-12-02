@@ -27,7 +27,9 @@
     "look": "Bak",
     "openingTheModel": "Model açılıyor…",
     "thatSoundIsnt": "Bu ses oyunun klasörlerinde yok",
-    "model": "İncele: {{model}}"
+    "model": "İncele: {{model}}",
+    "play": "Çal: {{name}}",
+    "pause": "Duraklat: {{name}}"
   },
   "axisTriad": {
     "axesZUpXEast": "Eksenler: Z yukarı, X doğu, Y kuzey. Koordinatlar hakkında daha fazlası için tıkla.",
@@ -130,7 +132,13 @@
     "texturesArentCheckedUntil": "Oyun bu bilgisayarda kurulana kadar texture'lar kontrol edilmez.",
     "clickAFloor": "Yerleştirmek için görünümde bir zemine tıkla.",
     "replace": "Şununla değiştir: {{texture}}",
-    "fixAll_other": "Hepsini düzelt ({{count}}): {{fix}}"
+    "fixAll_other": "Hepsini düzelt ({{count}}): {{fix}}",
+    "filter": {
+      "all": "Tümü {{n}}",
+      "problems": "Sorunlar {{n}}",
+      "warnings": "Uyarılar {{n}}",
+      "notes": "Notlar {{n}}"
+    }
   },
   "commandPalette": {
     "findACommand": "Komut bul",
@@ -161,7 +169,8 @@
     "clash_other": "{{count}} tuş iki iş yapıyor: {{keys}}. Listedeki ilk komut kazanır.",
     "typeACommand": "Bir komut ya da entity adı yaz…",
     "start": "Şuradan başla:",
-    "entityNumber": "Entity {{id}}"
+    "entityNumber": "Entity {{id}}",
+    "removeKey": "Kaldır: {{key}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "Harita derleyicisi indiriliyor",
@@ -299,7 +308,12 @@
     "lastPlaytestFailed": "<b>Son test</b>: {{when}} oyunu başlatamadı.",
     "took": "{{time}} sürdü.",
     "problems_other": "{{count}} sorun.",
-    "warnings_other": "{{count}} uyarı."
+    "warnings_other": "{{count}} uyarı.",
+    "compileStage": "Derleme: {{stage}}",
+    "compiling": "Derleniyor",
+    "playtestName": "Test: {{name}}",
+    "compilingName": "Derleniyor: {{name}}",
+    "joining": "Bağlanılıyor…"
   },
   "componentPanel": {
     "searchComponents": "Bileşen ara",
@@ -454,7 +468,17 @@
       "sound": "Seslerde ara"
     },
     "sourceDownloaded": "İndirilenler",
-    "sourceCommunity": "Topluluk"
+    "sourceCommunity": "Topluluk",
+    "tree": {
+      "all": "Her şey",
+      "game": "Oyun",
+      "downloaded": "İndirilenler",
+      "community": "Topluluk",
+      "mine": "Benimkiler",
+      "other": "Diğer"
+    },
+    "deleteName": "Sil: {{name}}",
+    "exportName": "Dışa aktar: {{name}}"
   },
   "cordonPanel": {
     "cordon": "Cordon",
@@ -590,7 +614,10 @@
     "readEntityClasses": "İçinden {{count}} entity sınıfı okundu.",
     "showing500OfNarrow": "{{count}} sonucun 500'ü gösteriliyor. Gerisini görmek için aramayı daralt.",
     "turnsRoundTheMiddle": "Seçilenin ortası etrafında döndürür. Z, pusula gibi döndürür; spiral merdiven için döndürme ve kaydırmayı birlikte kullan.",
-    "sunNoneYetOne": "Güneş (henüz yok: bir tane eklenir)"
+    "sunNoneYetOne": "Güneş (henüz yok: bir tane eklenir)",
+    "pickN": "Seç ({{n}})",
+    "pickName": "Seç: {{name}}",
+    "removeName": "Kaldır: {{name}}"
   },
   "dock": {
     "panelOptions": "Panel seçenekleri",
@@ -642,7 +669,8 @@
     "mapHintsForTheBots": "Botlar için harita ipuçları, waypoint gibi: kamp ve sniper noktaları, butonlar, zıplamalar, uzak durulacak yerler",
     "modelsSpritesSoundsTextures": "Modeller, sprite'lar, sesler, texture'lar ve prefab'lar",
     "componentsAndModeKits": "Oyun modları için bileşenler ve mod kitleri",
-    "howCloseTheMap": "Haritanın motorun sınırlarına ne kadar yakın olduğu"
+    "howCloseTheMap": "Haritanın motorun sınırlarına ne kadar yakın olduğu",
+    "checksN": "Kontrol ({{n}})"
   },
   "editorDialog": {
     "close": "Kapat",
@@ -654,7 +682,10 @@
     "drawCylindersInThe3d": "Silindirleri 3D ya da üst görünümde çiz: dik dururlar.",
     "corner": "Köşe: {{map}}",
     "pushPullUnits": "İt/çek: {{units}} birim",
-    "drawThisShape": "Bu şekli 3D ya da üst görünümde çiz: dik durur."
+    "drawThisShape": "Bu şekli 3D ya da üst görünümde çiz: dik durur.",
+    "turnDeg": "Döndür: {{deg}}°",
+    "scaleBy": "Ölçek: {{k}}",
+    "slideBy": "Kaydır: {{du}}, {{dv}}"
   },
   "entityForm": {
     "facing": "Yön",
@@ -700,7 +731,9 @@
     "theName": "Bunun tetiklediği şeyin adı.",
     "secondsBeforeItCan": "Tekrar tetiklenebilmesi için geçmesi gereken saniye.",
     "nameOfWhat": "Bunun kaldırdığı şeyin adı.",
-    "howSeeThrough0": "Ne kadar saydam (0-255)."
+    "howSeeThrough0": "Ne kadar saydam (0-255).",
+    "removeKeyName": "Kaldır: {{key}}",
+    "resetName": "Sıfırla: {{name}}"
   },
   "faceSheet": {
     "recentTextures": "Son texture'lar",
@@ -748,7 +781,12 @@
     "texturesStayPut": "Bir brush'ı taşıdığında, döndürdüğünde ya da gerdiğinde texture'lar yüzeyde yerinde kalır",
     "lookAtTheFace": "Önce yüzeye bir görünümden bak.",
     "unitsPerTexturePixel": "Texture pikseli başına birim (1 normal, 0,5 iki kat sık)",
-    "mouseHelp": "3D görünümde Texture aracıyla: <b>sağ tık</b> tıkladığın yüzeyi şununla boyar: “{{texture}}”; <b>Alt+sağ tık</b> boyar ve bu yüzeyin hizalamasını ona taşır (texture köşeden dönüp devam eder, Hammer'daki gibi); <b>Alt+tık</b> bir yüzeyin texture'ını alır."
+    "mouseHelp": "3D görünümde Texture aracıyla: <b>sağ tık</b> tıkladığın yüzeyi şununla boyar: “{{texture}}”; <b>Alt+sağ tık</b> boyar ve bu yüzeyin hizalamasını ona taşır (texture köşeden dönüp devam eder, Hammer'daki gibi); <b>Alt+tık</b> bir yüzeyin texture'ını alır.",
+    "justifyLeft": "Sol",
+    "justifyRight": "Sağ",
+    "justifyTop": "Üst",
+    "justifyBottom": "Alt",
+    "justifyCenter": "Orta"
   },
   "frameTime": {
     "frameTime": "Kare süresi",
@@ -882,7 +920,8 @@
     "savedWithTheMap": "Haritayla birlikte kaydedilir. Kontroller bu modların her birinin hâlâ neye ihtiyacı olduğunu listeler, \"Test et\" bunları önce önerir, \"Yayınla\" da haritanın bunları desteklediğini belirtir.",
     "up": "en fazla {{max}}",
     "creaturesItSpawnsGive": "Oluşturduğu yaratıklar: {{creatures}}. Onlara yer ve bot yolları bırak.",
-    "whichIsntInstalledHere": "”; bu mod burada kurulu değil, bu yüzden ihtiyaçları kontrol edilemiyor. Görmek için kur (Game Mode Studio ya da Topluluk)."
+    "whichIsntInstalledHere": "”; bu mod burada kurulu değil, bu yüzden ihtiyaçları kontrol edilemiyor. Görmek için kur (Game Mode Studio ya da Topluluk).",
+    "placeName": "Yerleştir: {{name}}"
   },
   "layout": {
     "whatTheColorsMean": "Renkler ne anlama geliyor",
@@ -905,7 +944,13 @@
     "paneDraws": "{{number}}. görünüm nasıl çiziyor",
     "holdRightMouseWasd": "Uçmak için sağ tık basılı + WASD · yörünge için Alt+sürükle · odaklamak için F",
     "holdLeftMouseWasd": "Uçmak için sol tık basılı + WASD · fareyle bakmak için Z · taşımak için sağ sürükle",
-    "fillTheSpace": "Alanı bu görünümle doldur (Shift+Space)"
+    "fillTheSpace": "Alanı bu görünümle doldur (Shift+Space)",
+    "view": {
+      "v3d": "3D",
+      "top": "Üst",
+      "front": "Ön",
+      "side": "Yan"
+    }
   },
   "leakTools": {
     "theMapLeaks": "Haritada leak var",
@@ -973,7 +1018,8 @@
     "recoveredWhen": "Kaydedilmemiş çalışma (“{{name}}”) saklandı ({{when}}): {{brushes}}, {{entities}}. Editör, kaydedilmeden önce kapanmış olabilir.",
     "stillOpen": "“{{name}}” hâlâ açık.",
     "stillOpenDirty": "“{{name}}” hâlâ açık (kaydedilmemiş değişikliklerle).",
-    "backTo": "Geri dön: {{name}}"
+    "backTo": "Geri dön: {{name}}",
+    "openName": "Aç: {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Kutunun nasıl seçtiği: tamamen içindekiler için sağa, değenler için sola sürükle (Otomatik) ya da hep tek yönlü",
@@ -1105,7 +1151,8 @@
     "showMoreLeft_other": "Daha fazla göster ({{count}} kaldı)",
     "pickedCount_other": "{{count}} seçili",
     "hiddenCount_other": "{{count}} gizli",
-    "footLine": "{{stats}}. Odaklamak için çift tıkla; fazlası için sağ tıkla; bir klasörün üstüne sürükle."
+    "footLine": "{{stats}}. Odaklamak için çift tıkla; fazlası için sağ tıkla; bir klasörün üstüne sürükle.",
+    "folderCount": "Klasör · {{count}}"
   },
   "p5Dialogs": {
     "findAndReplace": "Bul ve değiştir",
@@ -1208,7 +1255,8 @@
       "texturesUsed": "Kullanılan texture'lar",
       "textureFiles": "Texture dosyaları",
       "none": "yok",
-      "groups": "Gruplar"
+      "groups": "Gruplar",
+      "size": "Boyut"
     },
     "whatToLook": "Nerede aransın",
     "texturesStayPut": "Bir brush'ı taşıdığında, döndürdüğünde ya da gerdiğinde texture'lar yüzeyde yerinde kalır",
@@ -1229,7 +1277,13 @@
     },
     "theWorldHasBrushes_other": "World'de {{count}} brush var (0 ile {{last}} arası).",
     "thereAreEntitiesBesides_other": "World dışında {{count}} entity var (1 ile {{count}} arası).",
-    "entityHasBrushes_other": "{{classname}} içinde {{count}} brush var."
+    "entityHasBrushes_other": "{{classname}} içinde {{count}} brush var.",
+    "replaceN": "Değiştir ({{n}})",
+    "tab": {
+      "move": "Taşı",
+      "turn": "Döndür",
+      "stretch": "Uzat"
+    }
   },
   "prefabPanel": {
     "searchPrefabs": "Prefab ara",
@@ -1298,7 +1352,11 @@
     "theyHelpSearch": "Virgülle ayır; aramaya yardımcı olur.",
     "updateForName": "Güncelleme: {{name}}",
     "youAlreadyHave": "Bu adda bir prefab'ın zaten var: “{{name}}”.",
-    "keepBothAs": "İkisini de tut (“{{name}}”)"
+    "keepBothAs": "İkisini de tut (“{{name}}”)",
+    "packingName": "Paketleniyor: {{name}}…",
+    "updateName": "Güncelle: {{name}}",
+    "updatedName": "Güncellendi: {{name}}.",
+    "deleteAsk": "Sil…"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Bir klasör seç (haritanın indirmesi, başka bir oyunun cstrike klasörü…): orada bulunan eksik dosyalar oyuna ve projenin yanına kopyalanır",
@@ -1351,7 +1409,8 @@
     "leave": "Bırak",
     "nameHasUnsavedChanges": "“{{name}}” içinde kaydedilmemiş değişiklikler var. Bırakıp {{other}} açılsın mı?",
     "label": "Yeni ad ({{label}}):",
-    "which": "Hangileri gösterilsin"
+    "which": "Hangileri gösterilsin",
+    "deletedName": "Silindi: {{name}}."
   },
   "shapeSettings": {
     "howManySidesTheTube": "Borunun kaç kenarı olduğu (3-32)",
@@ -1370,7 +1429,8 @@
     "wall": "Duvar",
     "theTopsSize": "Üstün tabana oranla boyutu: 0 sivri uçla biter, fazlası düz keser",
     "oneBrushHelp": "Tek brush. 3D ya da Üst görünümde sürükleyerek çiz; sürüklediğin kutu dış boyutudur.",
-    "brushesHelp_other": "{{count}} brush. 3D ya da Üst görünümde sürükleyerek çiz; sürüklediğin kutu dış boyutudur."
+    "brushesHelp_other": "{{count}} brush. 3D ya da Üst görünümde sürükleyerek çiz; sürüklediğin kutu dış boyutudur.",
+    "settingsOf": "Ayarlar: {{shape}}"
   },
   "tour": {
     "firstMapTour": "İlk harita turu",
@@ -1621,7 +1681,14 @@
     "pickSomethingFirstToLock": "Kilitlemek için önce bir şey seç.",
     "frame": "Odaklamak için önce bir şey seç.",
     "undoWhat": "Geri al: {{what}}",
-    "redoWhat": "Yinele: {{what}}"
+    "redoWhat": "Yinele: {{what}}",
+    "view": {
+      "v3d": "3D görünüm",
+      "top": "Üst görünüm",
+      "front": "Ön görünüm",
+      "side": "Yan görünüm"
+    },
+    "importedNotes": "İçe aktarıldı. {{notes}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1721,7 +1788,9 @@
       "size": "Boyut yapıştırıldı.",
       "scale": "Ölçek yapıştırıldı.",
       "transform": "Dönüşüm yapıştırıldı."
-    }
+    },
+    "copiedKey": "Kopyalandı: {{key}}.",
+    "pasteKey": "Yapıştır: {{key}}"
   },
   "panels": {
     "editingTools": "Düzenleme araçları",
@@ -1889,7 +1958,8 @@
     "howManyPieces3": "Kaç parça (3-64)",
     "showEverythingBrings": "Seçileni şimdilik gizle (\"Her şeyi göster\" geri getirir)",
     "brush": "Brush",
-    "worldBrushesCount": "World brush'lar ({{count}})"
+    "worldBrushesCount": "World brush'lar ({{count}})",
+    "sides364": "Kenarlar (3-64)"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "{{number}}. kamera kaydedildi. Buraya dönmek için {{number}} tuşuna bas.",
@@ -2005,7 +2075,8 @@
   },
   "flatHandles": {
     "shear": "Shear: {{units}} birim",
-    "size": "Boyut {{width}} × {{height}} (shear için bir kenarın ortasını {{mod}}sürükle)"
+    "size": "Boyut {{width}} × {{height}} (shear için bir kenarın ortasını {{mod}}sürükle)",
+    "moveBy": "Taşı: {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "“{{name}}” içinde kaydedilmemiş değişiklikler var. Bırakıp yeni bir harita başlatılsın mı?",
@@ -2084,5 +2155,27 @@
     "characters": "Harita adlarında sadece harf, rakam, _ ve - olabilir (en fazla {{max}}).",
     "needsLetter": "Harita adında en az bir harf ya da rakam olmalı.",
     "windowsDevice": "Windows bu adı bir aygıt için ayırıyor (CON, NUL, AUX ya da COM1 gibi), bu yüzden harita kaydedilemedi. Başka bir ad seç."
+  },
+  "kits": {
+    "marks": "İşaret",
+    "marksHelp": "Kitin işareti (ya da modun bileşenlerinin ondan yaptığı bir ls_ bileşeni).",
+    "forMode": "Hangi mod",
+    "forModeHelp": "Sadece bu mod kullanır; \"Her mod\": bu işareti kullanan her mod.",
+    "anyMode": "Her mod",
+    "yes": "Evet",
+    "no": "Hayır",
+    "range": "{{min}} ile {{max}} arası.",
+    "boxSize": "Kutu boyutu (x y z)",
+    "boxSizeHelp": "Alan: işaretin çevresinde bir kutu. Yarıçap kullanmak için boş bırak.",
+    "radius": "Yarıçap",
+    "radiusHelp": "Alan: işaretten bu uzaklığa kadar yuvarlak bir alan (kutu yerine).",
+    "path": "Yol",
+    "pathHelp": "Bu noktanın hangi yolda olduğu (1, 2, …).",
+    "order": "Sıra",
+    "orderHelp": "Yol boyunca yeri (1, 2, 3, …).",
+    "name": "Ad",
+    "nameHelp": "İsteğe bağlı, modun plugin'i için.",
+    "facingHelp": "Hangi yöne baktığı.",
+    "markerDescription": "Bir oyun modunun kullandığı nokta (mod harita kitleri)."
   }
 }

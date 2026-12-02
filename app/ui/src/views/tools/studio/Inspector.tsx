@@ -382,7 +382,7 @@ function Members({ graph, list, prefix, exec, containers = true, structs = true,
               <button type="button" className="btn small" aria-label={tr("studio:inspector.moveUp", { name: m.name })} disabled={k === 0} onClick={() => onChange(list.map((x, j) => (j === k - 1 ? list[k] : j === k ? list[k - 1] : x)))}>
                 ↑
               </button>
-              <button type="button" className="btn small" aria-label={`Remove ${m.name}`} onClick={() => onChange(list.filter((_, j) => j !== k))}>
+              <button type="button" className="btn small" aria-label={tr("studio:a11y.removeName", { name: m.name })} onClick={() => onChange(list.filter((_, j) => j !== k))}>
                 ×
               </button>
             </div>
@@ -430,7 +430,7 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
   const Box = embedded ? "div" : "aside";
   return (
     <Box className={embedded ? "st-side-embed" : "st-side"} aria-label={embedded ? undefined : tr("studio:inspector.details")}>
-      <p className="st-side-kicker">{embedded ? "" : "Details · "}{f ? (f.pure ? tr("studio:inspector.pureFunction") : tr("studio:inspector.function")) : m ? tr("studio:inspector.macro") : st ? tr("studio:inspector.struct") : tr("studio:inspector.enum")}</p>
+      <p className="st-side-kicker">{((kind: string) => (embedded ? kind : tr("studio:inspector.detailsKind", { kind })))(f ? (f.pure ? tr("studio:inspector.pureFunction") : tr("studio:inspector.function")) : m ? tr("studio:inspector.macro") : st ? tr("studio:inspector.struct") : tr("studio:inspector.enum"))}</p>
       {from && (
         <div className={newer ? "st-update" : "st-side-help"}>
           {newer ? (
@@ -488,7 +488,7 @@ function PartDetails({ id, embedded = false }: { id: string; embedded?: boolean 
               <li key={k} className="st-var">
                 <div className="st-var-row">
                   <TextField value={v} max={30} allowed={LABEL_CHARS} onChange={(x) => edit((g) => updateEnum(g, id, { values: en.values.map((y, j) => (j === k ? x : y)) }))} />
-                  <button type="button" className="btn small" aria-label={`Remove ${v}`} disabled={en.values.length <= 1} title={en.values.length <= 1 ? tr("studio:inspector.anEnumNeedsAtLeast") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
+                  <button type="button" className="btn small" aria-label={tr("studio:a11y.removeName", { name: v })} disabled={en.values.length <= 1} title={en.values.length <= 1 ? tr("studio:inspector.anEnumNeedsAtLeast") : undefined} onClick={() => edit((g) => updateEnum(g, id, { values: en.values.filter((_, j) => j !== k) }))}>
                     ×
                   </button>
                 </div>
@@ -867,7 +867,7 @@ export function Inspector() {
             <span id="st-comment-colour">{tr("studio:inspector.color")}</span>
             <div className="st-swatches" role="radiogroup" aria-labelledby="st-comment-colour">
               {COMMENT_COLOURS.map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={(comment.color ?? "#5b6a4b") === c} className={`st-swatch${(comment.color ?? "#5b6a4b") === c ? " on" : ""}`} style={{ background: c }} aria-label={`Color ${c}`} onClick={() => edit((g) => ({ ...g, comments: g.comments.map((x) => (x.id === comment.id ? { ...x, color: c } : x)) }))} />
+                <button key={c} type="button" role="radio" aria-checked={(comment.color ?? "#5b6a4b") === c} className={`st-swatch${(comment.color ?? "#5b6a4b") === c ? " on" : ""}`} style={{ background: c }} aria-label={tr("studio:a11y.colorName", { name: c })} onClick={() => edit((g) => ({ ...g, comments: g.comments.map((x) => (x.id === comment.id ? { ...x, color: c } : x)) }))} />
               ))}
             </div>
           </div>
@@ -979,7 +979,7 @@ function SettingFields({ v }: { v: GVariable }) {
   const num = (label: string, key: "min" | "max" | "step", help?: string) => (
     <label className="st-side-field" title={help}>
       <span>{label}</span>
-      <input className="st-field" type="number" value={st?.[key] ?? 0} onChange={(e) => set({ [key]: Number(e.target.value) || 0 })} aria-label={`Setting ${label}`} />
+      <input className="st-field" type="number" value={st?.[key] ?? 0} onChange={(e) => set({ [key]: Number(e.target.value) || 0 })} aria-label={tr("studio:a11y.settingName", { name: label })} />
     </label>
   );
   return (

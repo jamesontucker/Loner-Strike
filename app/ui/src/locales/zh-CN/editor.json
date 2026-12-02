@@ -27,7 +27,9 @@
     "look": "查看",
     "openingTheModel": "正在打开模型…",
     "thatSoundIsnt": "游戏文件夹里没有这个声音",
-    "model": "查看 {{model}}"
+    "model": "查看 {{model}}",
+    "play": "播放 {{name}}",
+    "pause": "暂停 {{name}}"
   },
   "axisTriad": {
     "axesZUpXEast": "坐标轴：Z 向上，X 向东，Y 向北。点击了解坐标详情。",
@@ -130,7 +132,13 @@
     "texturesArentCheckedUntil": "在这台电脑上装好游戏之前，不会检查纹理。",
     "clickAFloor": "在视图中点击一处地面来放置。",
     "replace": "换成 {{texture}}",
-    "fixAll_other": "全部修复（{{count}}）：{{fix}}"
+    "fixAll_other": "全部修复（{{count}}）：{{fix}}",
+    "filter": {
+      "all": "全部 {{n}}",
+      "problems": "问题 {{n}}",
+      "warnings": "警告 {{n}}",
+      "notes": "提示 {{n}}"
+    }
   },
   "commandPalette": {
     "findACommand": "查找命令",
@@ -161,7 +169,8 @@
     "clash_other": "{{count}} 个按键同时绑定了两个命令：{{keys}}。列表中靠前的命令优先。",
     "typeACommand": "输入命令或实体名称…",
     "start": "起始方案",
-    "entityNumber": "实体 {{id}}"
+    "entityNumber": "实体 {{id}}",
+    "removeKey": "移除 {{key}}"
   },
   "compilePanel": {
     "gettingTheMapCompiler": "正在获取地图编译器",
@@ -299,7 +308,12 @@
     "lastPlaytestFailed": "<b>上次试玩</b>：{{when}}没有启动游戏。",
     "took": "用时 {{time}}。",
     "problems_other": "{{count}} 个问题。",
-    "warnings_other": "{{count}} 个警告。"
+    "warnings_other": "{{count}} 个警告。",
+    "compileStage": "编译：{{stage}}",
+    "compiling": "编译中",
+    "playtestName": "试玩：{{name}}",
+    "compilingName": "正在编译 {{name}}",
+    "joining": "正在进入…"
   },
   "componentPanel": {
     "searchComponents": "搜索组件",
@@ -454,7 +468,17 @@
       "sound": "搜索声音"
     },
     "sourceDownloaded": "已下载",
-    "sourceCommunity": "社区"
+    "sourceCommunity": "社区",
+    "tree": {
+      "all": "全部",
+      "game": "游戏",
+      "downloaded": "已下载",
+      "community": "社区",
+      "mine": "我的",
+      "other": "其他"
+    },
+    "deleteName": "删除 {{name}}",
+    "exportName": "导出 {{name}}"
   },
   "cordonPanel": {
     "cordon": "隔离区",
@@ -590,7 +614,10 @@
     "readEntityClasses": "从中读取了 {{count}} 个实体类。",
     "showing500OfNarrow": "显示 {{count}} 个中的 500 个。缩小搜索范围以查看其余的。",
     "turnsRoundTheMiddle": "围绕所选内容的中心旋转。Z 像指南针一样转；旋转加移动就是螺旋楼梯。",
-    "sunNoneYetOne": "太阳（还没有：会添加一个）"
+    "sunNoneYetOne": "太阳（还没有：会添加一个）",
+    "pickN": "选中 {{n}} 个",
+    "pickName": "选中 {{name}}",
+    "removeName": "移除 {{name}}"
   },
   "dock": {
     "panelOptions": "面板选项",
@@ -642,7 +669,8 @@
     "mapHintsForTheBots": "给机器人的地图提示，类似路点：蹲点和狙击位、按钮、跳跃点、要避开的地方",
     "modelsSpritesSoundsTextures": "模型、sprite、声音、纹理和预制件",
     "componentsAndModeKits": "游戏模式的组件和模式套件",
-    "howCloseTheMap": "地图离引擎上限还有多远"
+    "howCloseTheMap": "地图离引擎上限还有多远",
+    "checksN": "检查（{{n}}）"
   },
   "editorDialog": {
     "close": "关闭",
@@ -654,7 +682,10 @@
     "drawCylindersInThe3d": "在 3D 或顶视图中画圆柱：它们会竖直放置。",
     "corner": "顶点移到 {{map}}",
     "pushPullUnits": "推/拉 {{units}} 单位",
-    "drawThisShape": "在 3D 或顶视图中画这个形状：它会竖直放置。"
+    "drawThisShape": "在 3D 或顶视图中画这个形状：它会竖直放置。",
+    "turnDeg": "旋转 {{deg}}°",
+    "scaleBy": "缩放 {{k}}",
+    "slideBy": "平移 {{du}}, {{dv}}"
   },
   "entityForm": {
     "facing": "朝向",
@@ -700,7 +731,9 @@
     "theName": "它触发的对象的名字。",
     "secondsBeforeItCan": "多少秒后才能再次触发。",
     "nameOfWhat": "它移除的对象的名字。",
-    "howSeeThrough0": "透明度（0-255）。"
+    "howSeeThrough0": "透明度（0-255）。",
+    "removeKeyName": "移除 {{key}}",
+    "resetName": "重置 {{name}}"
   },
   "faceSheet": {
     "recentTextures": "最近的纹理",
@@ -748,7 +781,12 @@
     "texturesStayPut": "移动、旋转或拉伸笔刷时，纹理在表面上保持不动",
     "lookAtTheFace": "请先在视图中对准这个面。",
     "unitsPerTexturePixel": "每个纹理像素对应的单位（1 为正常，0.5 为两倍密度）",
-    "mouseHelp": "在 3D 视图中使用纹理工具：<b>右键</b>点击面，涂上“{{texture}}”；<b>Alt+右键</b>涂上纹理并把这个面的对齐方式延续过去（纹理绕过转角继续铺，和 Hammer 一样）；<b>Alt+点击</b>吸取面的纹理。"
+    "mouseHelp": "在 3D 视图中使用纹理工具：<b>右键</b>点击面，涂上“{{texture}}”；<b>Alt+右键</b>涂上纹理并把这个面的对齐方式延续过去（纹理绕过转角继续铺，和 Hammer 一样）；<b>Alt+点击</b>吸取面的纹理。",
+    "justifyLeft": "靠左",
+    "justifyRight": "靠右",
+    "justifyTop": "靠上",
+    "justifyBottom": "靠下",
+    "justifyCenter": "居中"
   },
   "frameTime": {
     "frameTime": "帧时间",
@@ -882,7 +920,8 @@
     "savedWithTheMap": "随地图保存。检查会列出这些模式各自还需要什么，试玩时优先提供它们，发布时会注明地图支持它们。",
     "up": "最多 {{max}} 个",
     "creaturesItSpawnsGive": "它刷出的生物：{{creatures}}。给它们留出空间和机器人路线。",
-    "whichIsntInstalledHere": "”，但这里没有安装它，所以无法检查它需要什么。安装它（Game Mode Studio 或社区）后即可查看。"
+    "whichIsntInstalledHere": "”，但这里没有安装它，所以无法检查它需要什么。安装它（Game Mode Studio 或社区）后即可查看。",
+    "placeName": "放置 {{name}}"
   },
   "layout": {
     "whatTheColorsMean": "颜色含义",
@@ -905,7 +944,13 @@
     "paneDraws": "窗格 {{number}} 的绘制方式",
     "holdRightMouseWasd": "按住右键 + WASD 飞行 · Alt+拖动环绕 · F 聚焦",
     "holdLeftMouseWasd": "按住左键 + WASD 飞行 · Z 鼠标视角 · 右键拖动移动",
-    "fillTheSpace": "让这个窗格占满空间（Shift+Space）"
+    "fillTheSpace": "让这个窗格占满空间（Shift+Space）",
+    "view": {
+      "v3d": "3D",
+      "top": "顶视图",
+      "front": "前视图",
+      "side": "侧视图"
+    }
   },
   "leakTools": {
     "theMapLeaks": "地图有漏洞",
@@ -973,7 +1018,8 @@
     "recoveredWhen": "“{{name}}”的未保存工作已保留（{{when}}）：{{brushes}}、{{entities}}。编辑器可能在保存前就关闭了。",
     "stillOpen": "“{{name}}”仍然开着。",
     "stillOpenDirty": "“{{name}}”仍然开着（有未保存的修改）。",
-    "backTo": "返回 {{name}}"
+    "backTo": "返回 {{name}}",
+    "openName": "打开 {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "框选方式：向右拖动选完全在内的，向左拖动选碰到的（自动），或者始终用一种方式",
@@ -1105,7 +1151,8 @@
     "showMoreLeft_other": "显示更多（还剩 {{count}} 个）",
     "pickedCount_other": "已选 {{count}} 个",
     "hiddenCount_other": "已隐藏 {{count}} 个",
-    "footLine": "{{stats}}。双击聚焦；右键查看更多；可拖到文件夹上。"
+    "footLine": "{{stats}}。双击聚焦；右键查看更多；可拖到文件夹上。",
+    "folderCount": "文件夹 · {{count}}"
   },
   "p5Dialogs": {
     "findAndReplace": "查找和替换",
@@ -1208,7 +1255,8 @@
       "texturesUsed": "使用的纹理",
       "textureFiles": "纹理文件",
       "none": "无",
-      "groups": "组"
+      "groups": "组",
+      "size": "尺寸"
     },
     "whatToLook": "在哪里查找",
     "texturesStayPut": "移动、旋转或拉伸笔刷时，纹理在表面上保持不动",
@@ -1229,7 +1277,13 @@
     },
     "theWorldHasBrushes_other": "世界有 {{count}} 个笔刷（0 到 {{last}}）。",
     "thereAreEntitiesBesides_other": "除世界外有 {{count}} 个实体（1 到 {{count}}）。",
-    "entityHasBrushes_other": "{{classname}} 有 {{count}} 个笔刷。"
+    "entityHasBrushes_other": "{{classname}} 有 {{count}} 个笔刷。",
+    "replaceN": "替换 {{n}} 处",
+    "tab": {
+      "move": "移动",
+      "turn": "旋转",
+      "stretch": "拉伸"
+    }
   },
   "prefabPanel": {
     "searchPrefabs": "搜索预制件",
@@ -1298,7 +1352,11 @@
     "theyHelpSearch": "用逗号分隔；有助于搜索。",
     "updateForName": "{{name}} 的更新",
     "youAlreadyHave": "你已经有“{{name}}”了。",
-    "keepBothAs": "两个都保留（“{{name}}”）"
+    "keepBothAs": "两个都保留（“{{name}}”）",
+    "packingName": "正在打包 {{name}}…",
+    "updateName": "更新 {{name}}",
+    "updatedName": "已更新 {{name}}。",
+    "deleteAsk": "删除…"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "选择一个文件夹（地图的下载包、其他游戏的 cstrike 文件夹…）：在那里找到的缺失文件会复制到游戏中和项目旁边",
@@ -1351,7 +1409,8 @@
     "leave": "放弃修改",
     "nameHasUnsavedChanges": "“{{name}}”有未保存的修改。放弃这些修改并打开 {{other}} 吗？",
     "label": "把 {{label}} 重命名为：",
-    "which": "显示哪些"
+    "which": "显示哪些",
+    "deletedName": "已删除 {{name}}。"
   },
   "shapeSettings": {
     "howManySidesTheTube": "管子有几条边（3-32）",
@@ -1370,7 +1429,8 @@
     "wall": "墙厚",
     "theTopsSize": "顶部尺寸占底部的比例：0 收成尖顶，更大则是平顶",
     "oneBrushHelp": "一个笔刷。在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。",
-    "brushesHelp_other": "{{count}} 个笔刷。在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。"
+    "brushesHelp_other": "{{count}} 个笔刷。在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。",
+    "settingsOf": "{{shape}} 设置"
   },
   "tour": {
     "firstMapTour": "第一张地图教程",
@@ -1621,7 +1681,14 @@
     "pickSomethingFirstToLock": "请先选中东西再锁定。",
     "frame": "请先选中东西再聚焦。",
     "undoWhat": "撤销：{{what}}",
-    "redoWhat": "重做：{{what}}"
+    "redoWhat": "重做：{{what}}",
+    "view": {
+      "v3d": "3D 视图",
+      "top": "顶视图",
+      "front": "前视图",
+      "side": "侧视图"
+    },
+    "importedNotes": "已导入。{{notes}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1721,7 +1788,9 @@
       "size": "已粘贴尺寸。",
       "scale": "已粘贴缩放。",
       "transform": "已粘贴变换。"
-    }
+    },
+    "copiedKey": "已复制 {{key}}。",
+    "pasteKey": "粘贴 {{key}}"
   },
   "panels": {
     "editingTools": "编辑工具",
@@ -1889,7 +1958,8 @@
     "howManyPieces3": "分几段（3-64）",
     "showEverythingBrings": "暂时隐藏所选（“全部显示”可恢复）",
     "brush": "笔刷",
-    "worldBrushesCount": "世界笔刷（{{count}}）"
+    "worldBrushesCount": "世界笔刷（{{count}}）",
+    "sides364": "边数（3-64）"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "已保存镜头 {{number}}。按 {{number}} 回到这里。",
@@ -2005,7 +2075,8 @@
   },
   "flatHandles": {
     "shear": "切变 {{units}} 单位",
-    "size": "尺寸 {{width}} × {{height}}（{{mod}}拖动边的中点可切变）"
+    "size": "尺寸 {{width}} × {{height}}（{{mod}}拖动边的中点可切变）",
+    "moveBy": "移动 {{du}}, {{dv}}"
   },
   "unsaved": {
     "newMap": "“{{name}}”有未保存的修改。放弃这些修改并新建地图吗？",
@@ -2084,5 +2155,27 @@
     "characters": "地图名只能用字母、数字、_ 和 -（最多 {{max}} 个）。",
     "needsLetter": "地图名至少需要一个字母或数字。",
     "windowsDevice": "Windows 把这个名字留给设备用（如 CON、NUL、AUX 或 COM1），所以无法保存地图。请换个名字。"
+  },
+  "kits": {
+    "marks": "标记",
+    "marksHelp": "套件的标记（或模式组件由它生成的 ls_ 组件）。",
+    "forMode": "用于模式",
+    "forModeHelp": "只有这个模式使用；任意模式：所有带这个标记的模式。",
+    "anyMode": "任意模式",
+    "yes": "是",
+    "no": "否",
+    "range": "{{min}} 到 {{max}}。",
+    "boxSize": "盒子尺寸（x y z）",
+    "boxSizeHelp": "区域：标记周围的一个盒子。留空则使用半径。",
+    "radius": "半径",
+    "radiusHelp": "区域：离标记这么远的圆形范围（代替盒子）。",
+    "path": "路径",
+    "pathHelp": "这个位置在哪条路径上（1、2、…）。",
+    "order": "顺序",
+    "orderHelp": "它在路径上的位置（1、2、3、…）。",
+    "name": "名称",
+    "nameHelp": "可选，供模式的插件使用。",
+    "facingHelp": "它的朝向。",
+    "markerDescription": "游戏模式使用的位置（模式地图套件）。"
   }
 }

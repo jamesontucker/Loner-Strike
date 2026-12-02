@@ -195,5 +195,8 @@
   "hobbyInfo": "他们时不时会提起的东西。每个人有两个；这里固定其中一个。",
   "traitsLine": " · {{skill}}，{{style}}，{{talk}} · {{region}}",
   "fileFor": "{{game}} 的 people.ini",
-  "savedInfo": "保存到游戏的 people.ini，保存前会先备份旧文件。运行中的游戏会立即生效；改名从下一张地图起显示。Loner-Strike 更新时会保留你的更改，把新版本放在你的文件旁边。"
+  "savedInfo": "保存到游戏的 people.ini，保存前会先备份旧文件。运行中的游戏会立即生效；改名从下一张地图起显示。Loner-Strike 更新时会保留你的更改，把新版本放在你的文件旁边。",
+  "busy": {
+    "saving": "保存中…"
+  }
 }
