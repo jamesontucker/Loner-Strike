@@ -87,7 +87,7 @@
         },
         "team_kill": {
           "label": "Teamkill",
-          "help": "Ja, wenn der Angreifer einen Teamkollegen erschossen hat."
+          "help": "Ja, wenn der Angreifer einen Teammate erschossen hat."
         },
         "suicide": {
           "label": "Selbstmord",
@@ -121,7 +121,7 @@
     "event~player_joined": {
       "title": "Spieler beigetreten",
       "help": "Läuft, wenn ein Spieler (oder Bot) dem Server beigetreten ist.",
-      "more": "Läuft einmal, wenn jemand (oder ein Bot) beigetreten ist, bevor er ein Team wählt. Variablen pro Spieler starten hier frisch.",
+      "more": "Läuft einmal, wenn jemand (oder ein Bot) beigetreten ist, bevor er ein Team wählt. Variablen pro Spieler haben hier wieder ihre Startwerte.",
       "example": "„Spieler beigetreten“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -157,8 +157,8 @@
           "help": "Geht weiter, wenn er fertig ist."
         },
         "player": {
-          "label": "Leger",
-          "help": "Leger: ein Spieler."
+          "label": "Bombenleger",
+          "help": "Bombenleger: ein Spieler."
         }
       }
     },
@@ -886,8 +886,8 @@
       },
       "out": {
         "out": {
-          "label": "Lebt",
-          "help": "Lebt: eine Zahl."
+          "label": "Lebende",
+          "help": "Lebende: eine Zahl."
         }
       },
       "params": {
@@ -1805,7 +1805,7 @@
       },
       "params": {
         "do": {
-          "label": "Rechnung",
+          "label": "Aktion",
           "help": "Wähle: Öffnen, Schließen.",
           "choices": {
             "open": "Öffnen",
@@ -2324,7 +2324,7 @@
         },
         "team": {
           "label": "Team (statt „Wer“)",
-          "help": "Nur die Spieler dieses Teams (verbunden, lebend oder nicht). Verbunden entscheidet es statt „Wer“."
+          "help": "Nur die Spieler dieses Teams (auf dem Server, lebend oder nicht). Ist es verbunden, entscheidet es statt „Wer“."
         },
         "only": {
           "label": "Nur diese",
@@ -2795,7 +2795,7 @@
     },
     "player~set_model": {
       "title": "Model setzen",
-      "help": "Kleidet einen Spieler als eine der Figuren des Spiels (oder wieder als seine eigene).",
+      "help": "Gibt einem Spieler das Model einer Spielfigur (oder wieder sein eigenes).",
       "example": "Wenn ein Spieler spawnt, läuft „Model setzen“.",
       "in": {
         "exec": {
@@ -3076,7 +3076,7 @@
     },
     "game~play_sound": {
       "title": "Sound abspielen",
-      "help": "Spielt einen der Sounds des Spiels für einen Spieler oder alle ab. Abgelöst von „Sound 2D abspielen“ (Lautstärke, Tonhöhe, Abfall); dieser funktioniert weiter.",
+      "help": "Spielt einen der Sounds des Spiels für einen Spieler oder alle ab. Abgelöst von „Sound 2D abspielen“ (Lautstärke, Tonhöhe, Abnahme); dieser funktioniert weiter.",
       "example": "Wenn eine Runde startet, läuft „Sound abspielen“.",
       "in": {
         "exec": {
@@ -3146,7 +3146,7 @@
             "mp_freezetime": "Freezetime (Sekunden, nächste Runde)",
             "mp_round_infinite": "Runden enden nur, wenn der Modus es sagt (1 an)",
             "mp_autoteambalance": "Team-Balance (1 an)",
-            "mp_limitteams": "Max. Spieler mehr als das andere Team (0 egal)",
+            "mp_limitteams": "Max. Spieler mehr als im anderen Team (0 = egal)",
             "mp_give_player_c4": "Bombe für die Terroristen (1 an)",
             "ls_down_finish": "Am Boden liegende Spieler können von Gegnern erledigt werden (1 an; Komponenten)",
             "ls_down_hp": "Leben eines am Boden liegenden Spielers, ab dem er erledigt werden kann (Komponenten)"
@@ -3517,9 +3517,9 @@
       }
     },
     "up~on_box": {
-      "title": "Mystery Box gab",
+      "title": "Mystery Box ausgegeben",
       "help": "Die Mystery Box hat einem Spieler eine Waffe gegeben.",
-      "example": "„Mystery Box gab“ schreibt, was er liefert, in die Server-Konsole.",
+      "example": "„Mystery Box ausgegeben“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
           "help": "Geht weiter, wenn er fertig ist."
@@ -3592,7 +3592,7 @@
     },
     "kd~enable": {
       "title": "Niederschlagen an/aus",
-      "help": "An: Ein Treffer, der einen Spieler (eines Teams oder jeden) töten würde, schlägt ihn stattdessen nieder: Er kriecht und verblutet über einige Sekunden; ein Teamkollege (ein Squad-Kamerad, bei Squads), der 4 s USE hält, bringt ihn mit 50 Leben wieder hoch. Aus: Niemand Neues geht zu Boden.",
+      "help": "An: Ein Treffer, der einen Spieler (eines Teams oder jeden) töten würde, schlägt ihn stattdessen nieder: Er kriecht und verblutet über einige Sekunden; ein Teammate (ein Squad-Kamerad, bei Squads), der 4 s USE hält, bringt ihn mit 50 Leben wieder hoch. Aus: Niemand Neues geht zu Boden.",
       "example": "Wenn eine Runde startet, läuft „Niederschlagen an/aus“.",
       "in": {
         "exec": {
@@ -3682,9 +3682,9 @@
       }
     },
     "kd~revive": {
-      "title": "Aufstehen",
-      "help": "Bringt einen am Boden liegenden Spieler wieder hoch (durch den verbundenen Spieler oder niemanden).",
-      "example": "Wenn ein Spieler spawnt, läuft „Aufstehen“.",
+      "title": "Aufhelfen",
+      "help": "Bringt einen am Boden liegenden Spieler wieder hoch (von dem verbundenen Spieler oder niemanden).",
+      "example": "Wenn ein Spieler spawnt, läuft „Aufhelfen“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -3694,8 +3694,8 @@
           "help": "Der Spieler. Braucht eine Verbindung."
         },
         "by": {
-          "label": "Durch",
-          "help": "Durch: ein Spieler. Optional."
+          "label": "Von",
+          "help": "Von: ein Spieler. Optional."
         }
       },
       "out": {
@@ -3717,14 +3717,14 @@
           "help": "Der Spieler."
         },
         "attacker": {
-          "label": "Durch",
-          "help": "Durch: eine Entity (ein Ding in der Map)."
+          "label": "Von",
+          "help": "Von: eine Entity (ein Ding in der Map)."
         }
       }
     },
     "kd~on_up": {
       "title": "Aufgestanden",
-      "help": "Ein am Boden liegender Spieler ist wieder auf den Beinen („Durch“: wer geholfen hat; er selbst bei Quick Revive; niemand, wenn es der Modus war).",
+      "help": "Ein am Boden liegender Spieler ist wieder auf den Beinen („Von“: wer geholfen hat; er selbst bei Quick Revive; niemand, wenn es der Modus war).",
       "example": "„Aufgestanden“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -3735,8 +3735,8 @@
           "help": "Der Spieler."
         },
         "by": {
-          "label": "Durch",
-          "help": "Durch: ein Spieler."
+          "label": "Von",
+          "help": "Von: ein Spieler."
         }
       }
     },
@@ -3905,7 +3905,7 @@
     },
     "npc~choose": {
       "title": "Sagen und wählen",
-      "help": "Der NPC (oder ein Erzähler, wenn keiner verbunden ist) sagt eine Zeile, und der Spieler wählt eine Antwort; jede Antwort führt ihren Ausgang aus (später, wenn er wählt), und „Gewählt“ sagt, welche (1-6; 0 für keine). „Zeit abgelaufen“: keine Wahl in der Zeit. „Weggegangen“: Er ist weggegangen, gestorben, hat den Server verlassen oder es geschlossen. Jeder Text lässt sich verbinden (eine Variable, eine Tabellenzelle), sodass ein Node ein ganzes Gespräch aus einer Datentabelle führen kann; „Antworten“ legt fest, wie viele angeboten werden (leere fallen weg). Ein Gespräch pro Spieler: Ein neues beendet das alte (als „Weggegangen“).",
+      "help": "Der NPC (oder ein Erzähler, wenn keiner verbunden ist) sagt eine Zeile, und der Spieler wählt eine Antwort; jede Antwort führt ihren Ausgang aus (später, wenn er wählt), und „Gewählt“ sagt, welche (1-6; 0 für keine). „Zeit abgelaufen“: nicht rechtzeitig gewählt. „Weggegangen“: Er ist weggegangen, gestorben, hat den Server verlassen oder das Menü geschlossen. Jeder Text lässt sich verbinden (eine Variable, eine Tabellenzelle), sodass ein Node ein ganzes Gespräch aus einer Datentabelle führen kann; „Antworten“ legt fest, wie viele angeboten werden (leere fallen weg). Ein Gespräch pro Spieler: Ein neues beendet das alte (als „Weggegangen“).",
       "example": "Wenn ein Spieler spawnt, läuft „Sagen und wählen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4118,9 +4118,9 @@
       }
     },
     "npc~look_at": {
-      "title": "NPC schaut an",
+      "title": "NPC: Ansehen",
       "help": "Dreht einen NPC zu einem Spieler oder einer Entity.",
-      "example": "Wenn eine Runde startet, läuft „NPC schaut an“.",
+      "example": "Wenn eine Runde startet, läuft „NPC: Ansehen“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Projektil spawnen",
-      "help": "Feuert ein Model oder Sprite ab (mit der Map geladen). Woher: „An Position“, sonst „An Entity“ (die Augen eines Spielers), verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben (16 nach vorne, wenn dort nichts verbunden ist), sonst die Augen des Besitzers. Wohin: „Richtung“, sonst „Rotation“, sonst die Blickrichtung von „An Entity“ (oder des Besitzers), wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“; „Geschwindigkeit“ legt, wenn verbunden, die Bewegung direkt fest. „Schwerkraft“ 0 fliegt gerade; 1 fällt wie eine Granate. „Abpraller“: von Wänden, bevor es liegen bleibt. „Schaden“: an dem, was es trifft, oder an allem innerhalb von „Radius“ (weiter außen weniger mit „Abfall“). Kills zählen für den Besitzer. „Bei Treffer“ läuft später nur für dieses Projektil, mit dem, was es getroffen hat (auch bei jedem Abpraller); „Abgelaufen“, wenn seine Zeit um ist. Höchstens 64 fliegen gleichzeitig; eine neue Runde räumt sie weg. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
+      "help": "Feuert ein Model oder Sprite ab (mit der Map geladen). Woher: „An Position“, sonst „An Entity“ (die Augen eines Spielers), verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben (16 nach vorne, wenn dort nichts verbunden ist), sonst die Augen des Besitzers. Wohin: „Richtung“, sonst „Rotation“, sonst die Blickrichtung von „An Entity“ (oder des Besitzers), wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“; „Geschwindigkeit“ legt, wenn verbunden, die Bewegung direkt fest. „Schwerkraft“ 0 fliegt gerade; 1 fällt wie eine Granate. „Abpraller“: von Wänden, bevor es liegen bleibt. „Schaden“: an dem, was es trifft, oder an allem innerhalb von „Radius“ (weiter außen weniger mit „Abnahme“). Kills zählen für den Besitzer. „Bei Treffer“ läuft später nur für dieses Projektil, mit dem, was es getroffen hat (auch bei jedem Abpraller); „Abgelaufen“, wenn seine Zeit um ist. Höchstens 64 fliegen gleichzeitig; eine neue Runde räumt sie weg. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: kann stecken bleiben); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt: innerhalb von „Max. Abstand“; „Verschoben“ sagt, dass verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (beim erneuten Versuchen kann das später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich einen Plan B versuchen, etwa eine andere Stelle.",
       "example": "Wenn eine Runde startet, läuft „Projektil spawnen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -4560,7 +4560,7 @@
           "help": "Eine Zahl von 0 bis 2000."
         },
         "falloff": {
-          "label": "Abfall",
+          "label": "Abnahme",
           "help": "An oder aus."
         },
         "explode": {
@@ -4707,7 +4707,7 @@
     },
     "br~heal_give": {
       "title": "Heilitem geben",
-      "help": "Gibt einem Spieler Verbände (+15 bis 75), Medkits (volles Leben) oder Drinks (+40 über 10 s), bis zum Traglimit.",
+      "help": "Gibt einem Spieler Verbände (+15 bis 75), Medkits (volles Leben) oder Energydrinks (+40 über 10 s), bis zum Traglimit.",
       "example": "Wenn ein Spieler spawnt, läuft „Heilitem geben“.",
       "in": {
         "exec": {
@@ -4730,11 +4730,11 @@
       "params": {
         "kind": {
           "label": "Item",
-          "help": "Wähle: Verband, Medkit, Drink.",
+          "help": "Wähle: Verband, Medkit, Energydrink.",
           "choices": {
             "bandage": "Verband",
             "medkit": "Medkit",
-            "drink": "Drink"
+            "drink": "Energydrink"
           }
         },
         "n": {
@@ -4950,9 +4950,9 @@
       }
     },
     "br~drop_in": {
-      "title": "Einspringen",
-      "help": "Lässt einen Spieler von hoch über einer Stelle einspringen (eine mit „Bei“ verbundene Entity, sonst eine verteilte Landestelle: die br_drop-Marker der Map); er fällt langsam und nimmt keinen Schaden, bis er landet.",
-      "example": "Wenn ein Spieler spawnt, läuft „Einspringen“.",
+      "title": "Absprung",
+      "help": "Lässt einen Spieler hoch über einer Stelle abspringen (eine mit „Bei“ verbundene Entity, sonst eine verteilte Landestelle: die br_drop-Marker der Map); er fällt langsam und nimmt keinen Schaden, bis er landet.",
+      "example": "Wenn ein Spieler spawnt, läuft „Absprung“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -4974,7 +4974,7 @@
     },
     "br~on_landed": {
       "title": "Gelandet",
-      "help": "Ein eingesprungener Spieler ist am Boden angekommen.",
+      "help": "Ein abgesprungener Spieler ist gelandet.",
       "example": "„Gelandet“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -5130,12 +5130,12 @@
           "help": "Führt diesen Node aus."
         },
         "count": {
-          "label": "Anzahl mal",
-          "help": "Anzahl mal: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
+          "label": "Anzahl ×",
+          "help": "Anzahl ×: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
         },
         "hp": {
-          "label": "Leben mal",
-          "help": "Leben mal: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
+          "label": "Leben ×",
+          "help": "Leben ×: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
         }
       },
       "out": {
@@ -5145,11 +5145,11 @@
       },
       "params": {
         "count": {
-          "label": "Anzahl mal",
+          "label": "Anzahl ×",
           "help": "Eine Zahl von 0,1 bis 10. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         },
         "hp": {
-          "label": "Leben mal",
+          "label": "Leben ×",
           "help": "Eine Zahl von 0,1 bis 10. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         }
       }
@@ -5214,8 +5214,8 @@
           "help": "Bisher erstellt: eine Zahl."
         },
         "hp": {
-          "label": "Leben mal",
-          "help": "Leben mal: eine Zahl."
+          "label": "Leben ×",
+          "help": "Leben ×: eine Zahl."
         },
         "boss": {
           "label": "Boss-Runde",
@@ -5372,9 +5372,9 @@
       }
     },
     "turret~count": {
-      "title": "Geschütze draußen",
-      "help": "Wie viele Geschütze ein Spieler draußen hat.",
-      "example": "Wenn ein Spieler spawnt, wird „Geschütze draußen“ gelesen und in die Server-Konsole geschrieben.",
+      "title": "Aufgestellte Geschütze",
+      "help": "Wie viele Geschütze ein Spieler aufgestellt hat.",
+      "example": "Wenn ein Spieler spawnt, wird „Aufgestellte Geschütze“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "player": {
           "label": "Spieler",
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "AMX-Befehl ausführen",
       "help": "Führt einen Admin-Befehl von AMX Mod X aus (amx_slay, amx_slap …). amx_rcon, amx_cvar auf Passwörter, Plugins laden, Banns und Admin-Änderungen werden abgelehnt.",
-      "risk": "Nur slap, slay, kick, say-Befehle, Mapwechsel auf echte Maps und erlaubte Einstellungen gehen durch. Ein Community-Modus mit diesem Node zeigt „führt AMX-Befehle aus“.",
+      "risk": "Nur slap, slay, kick, say-Befehle, Map-Wechsel auf echte Maps und erlaubte Einstellungen gehen durch. Ein Community-Modus mit diesem Node zeigt „führt AMX-Befehle aus“.",
       "example": "Wenn eine Runde startet, läuft „AMX-Befehl ausführen“, und sein Ergebnis wird ausgegeben.",
       "in": {
         "exec": {
@@ -5834,7 +5834,7 @@
     },
     "world~freeze_time": {
       "title": "Freezetime",
-      "help": "Sekunden eingefroren am Rundenstart. (mp_freezetime)",
+      "help": "Wie viele Sekunden alle am Rundenstart eingefroren sind. (mp_freezetime)",
       "example": "Wenn eine Runde startet, wird „Freezetime“ gelesen und in die Server-Konsole geschrieben.",
       "out": {
         "out": {
@@ -5906,7 +5906,7 @@
     },
     "world~friendly_fire": {
       "title": "Friendly Fire",
-      "help": "Können sich Teamkollegen gegenseitig verletzen? (mp_friendlyfire)",
+      "help": "Können sich Teammates gegenseitig verletzen? (mp_friendlyfire)",
       "example": "Wenn eine Runde startet, wird „Friendly Fire“ gelesen und in die Server-Konsole geschrieben.",
       "out": {
         "out": {
@@ -5917,7 +5917,7 @@
     },
     "world~set_friendly_fire": {
       "title": "Friendly Fire setzen",
-      "help": "Lässt Teamkollegen sich gegenseitig verletzen (an) oder nicht (aus). (mp_friendlyfire)",
+      "help": "Lässt Teammates sich gegenseitig verletzen (an) oder nicht (aus). (mp_friendlyfire)",
       "example": "Wenn eine Runde startet, läuft „Friendly Fire setzen“.",
       "in": {
         "exec": {
@@ -6158,7 +6158,7 @@
     },
     "world~alltalk": {
       "title": "All Talk",
-      "help": "Hört jeder die Voice von jedem? (sv_alltalk)",
+      "help": "Hört jeder jeden im Voice-Chat? (sv_alltalk)",
       "example": "Wenn eine Runde startet, wird „All Talk“ gelesen und in die Server-Konsole geschrieben.",
       "out": {
         "out": {
@@ -6205,7 +6205,7 @@
     },
     "world~set_time_limit": {
       "title": "Zeitlimit setzen",
-      "help": "Setzt, wie viele Minuten bis zum Mapwechsel (0: keins). (mp_timelimit)",
+      "help": "Setzt, wie viele Minuten es bis zum Map-Wechsel dauert (0: kein Limit). (mp_timelimit)",
       "example": "Wenn eine Runde startet, läuft „Zeitlimit setzen“.",
       "in": {
         "exec": {
@@ -6241,7 +6241,7 @@
     },
     "world~set_win_limit": {
       "title": "Siegeslimit setzen",
-      "help": "Setzt, wie viele Runden ein Team bis zum Mapwechsel gewinnt (0: keins). (mp_winlimit)",
+      "help": "Setzt, wie viele Runden ein Team gewinnen muss, bevor die Map wechselt (0: kein Limit). (mp_winlimit)",
       "example": "Wenn eine Runde startet, läuft „Siegeslimit setzen“.",
       "in": {
         "exec": {
@@ -6277,7 +6277,7 @@
     },
     "world~set_frag_limit": {
       "title": "Fraglimit setzen",
-      "help": "Setzt, wie viele Kills bis zum Mapwechsel (0: keins). (mp_fraglimit)",
+      "help": "Setzt, wie viele Kills bis zum Map-Wechsel nötig sind (0: kein Limit). (mp_fraglimit)",
       "example": "Wenn eine Runde startet, läuft „Fraglimit setzen“.",
       "in": {
         "exec": {
@@ -6512,9 +6512,9 @@
       }
     },
     "player~time_connected": {
-      "title": "Verbunden seit",
+      "title": "Verbindungsdauer",
       "help": "Sekunden, seit der Spieler beigetreten ist.",
-      "example": "Wenn ein Spieler spawnt, wird „Verbunden seit“ gelesen und in die Server-Konsole geschrieben.",
+      "example": "Wenn ein Spieler spawnt, wird „Verbindungsdauer“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "player": {
           "label": "Spieler",
@@ -6693,8 +6693,8 @@
           "help": "Geschwindigkeit: eine Position oder Richtung (X, Y, Z)."
         },
         "ground": {
-          "label": "Am Boden",
-          "help": "Am Boden: ja oder nein."
+          "label": "Auf dem Boden",
+          "help": "Auf dem Boden: ja oder nein."
         },
         "duck": {
           "label": "Duckt sich",
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Prop spawnen",
-      "help": "Ein Model (models/...mdl, mit der Map geladen) an der Stelle einer Entity; fest oder nicht. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: es kann feststecken); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis frei ist). In der Nähe heißt innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass es verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (mit erneutem Versuchen können diese später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich eine Alternative versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation“ (Pitch, Yaw, Roll) setzt die Ausrichtung direkt; „Geschwindigkeit“ setzt es in Bewegung (ein ruhendes Ding fällt und rutscht dann); „Skalierung“ bestimmt die Größe von Models und Sprites. Kollision: Wie „Fest“ sagt (eine 32-Einheiten-Box), Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für eine Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
+      "help": "Ein Model (models/...mdl, mit der Map geladen) an der Stelle einer Entity; fest oder nicht. Wenn die Stelle blockiert ist (Unreals Spawn Collision Handling): Immer spawnen, Kollisionen ignorieren (Unreals Always Spawn: es kann feststecken); Stelle in der Nähe suchen, aber immer spawnen (Adjust If Possible But Always Spawn); Stelle in der Nähe suchen, nicht spawnen, wenn weiter blockiert (Adjust If Possible But Don't Spawn If Colliding); Nicht spawnen, wenn blockiert (Do Not Spawn); oder Alle N Sekunden erneut versuchen, bis zu M Mal (0: bis sie frei ist). In der Nähe heißt innerhalb von „Max. Abstand für eine Stelle in der Nähe“; „Verschoben“ sagt, dass es verschoben wurde. Ausgänge: „Dann“ geht sofort weiter; „Gespawnt“, sobald es existiert, „Fehlgeschlagen“, sobald es aufgibt (mit erneutem Versuchen können diese später kommen); „Entity“, „Erfolg“, „Verschoben“ und „Fehlergrund“ (Blockiert, Keine Entity-Slots frei, Limit erreicht, Datei fehlt, Versuche aufgebraucht, Ungültige Eingabe) lassen dich eine Alternative versuchen, etwa eine andere Stelle. Wo: „An Entity“ (ihre Stelle, verschoben um „Lokaler Versatz“ entlang ihrer eigenen Richtungen vorne, rechts und oben; sie schaut wie die Entity, wenn „Ausrichtung der Entity übernehmen“ an ist, gedreht um „Rotationsversatz“) oder „An Position“. „Rotation“ (Pitch, Yaw, Roll) setzt die Ausrichtung direkt; „Geschwindigkeit“ setzt es in Bewegung (ein ruhendes Ding fällt und rutscht dann); „Skalierung“ bestimmt die Größe von Models und Sprites. Kollision: Wie „Fest“ sagt (eine 32-Unit-Box), Keine (durchlaufbar), Box, nur Spieler, oder Box, Spieler und Kugeln: eine Box in der Größe des Models. Im Spiel halten beide Boxen auch Kugeln auf (die Engine kennt für eine Entity kein „nur Spieler“-Solid; im Map-Editor ist „nur Spieler“ ein unsichtbarer CLIP-Brush).",
       "more": "Setzt ein Model an der Stelle einer Entity in die Welt. Das Model wird beim Laden der Map geladen, also muss es eine Datei sein, die Server und Spieler haben.",
       "risk": "Jedes Prop ist eine Entity; das Spiel hat ein Limit (etwa 900). Entferne Props, die du nicht mehr brauchst.",
       "example": "Wenn eine Runde startet, läuft „Prop spawnen“, und sein Ergebnis wird ausgegeben.",
@@ -7534,9 +7534,9 @@
         },
         "collision": {
           "label": "Kollision",
-          "help": "Wähle: Wie „Fest“ sagt (eine 32-Einheiten-Box), Keine (durchlaufbar), Box, nur Spieler, Box, Spieler und Kugeln.",
+          "help": "Wähle: Wie „Fest“ sagt (eine 32-Unit-Box), Keine (durchlaufbar), Box, nur Spieler, Box, Spieler und Kugeln.",
           "choices": {
-            "solid": "Wie „Fest“ sagt (eine 32-Einheiten-Box)",
+            "solid": "Wie „Fest“ sagt (eine 32-Unit-Box)",
             "none": "Keine (durchlaufbar)",
             "box": "Box, nur Spieler",
             "box_bullets": "Box, Spieler und Kugeln"
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Sound an Position abspielen (alt)",
-      "help": "Ein Sound (sound/...wav, mit der Map geladen), der um eine Position herum zu hören ist. Abgelöst von „Sound an Ort abspielen“ (Lautstärke, Tonhöhe, Abfall); dieser funktioniert weiter.",
+      "help": "Ein Sound (sound/...wav, mit der Map geladen), der um eine Position herum zu hören ist. Abgelöst von „Sound an Ort abspielen“ (Lautstärke, Tonhöhe, Hörweite); dieser funktioniert weiter.",
       "example": "Wenn eine Runde startet, läuft „Sound an Position abspielen (alt)“.",
       "in": {
         "exec": {
@@ -7744,7 +7744,7 @@
     },
     "fx~sound_to": {
       "title": "Sound für Spieler abspielen",
-      "help": "Ein Sound, den nur ein Spieler hört (aus den eigenen Sounds des Spiels). Abgelöst von „Sound 2D abspielen“ (Lautstärke, Tonhöhe, Abfall); dieser funktioniert weiter.",
+      "help": "Ein Sound, den nur ein Spieler hört (aus den eigenen Sounds des Spiels). Abgelöst von „Sound 2D abspielen“ (Lautstärke, Tonhöhe, Hörweite); dieser funktioniert weiter.",
       "example": "Wenn ein Spieler spawnt, läuft „Sound für Spieler abspielen“.",
       "in": {
         "exec": {
@@ -7840,7 +7840,7 @@
             "hostage": "Geisel",
             "dollar": "Dollarzeichen",
             "cross": "Kreuz",
-            "item_healthkit": "Medikit",
+            "item_healthkit": "Medkit",
             "item_battery": "Batterie",
             "item_longjump": "Long Jump",
             "dmg_poison": "Gift",
@@ -8077,8 +8077,8 @@
           "help": "Führt diesen Node aus."
         },
         "ent": {
-          "label": "An",
-          "help": "An: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
+          "label": "Ziel",
+          "help": "Ziel: eine Entity (ein Ding in der Map). Braucht eine Verbindung."
         },
         "color": {
           "label": "Farbe (schlägt die Einstellung)",
@@ -9141,7 +9141,7 @@
           "help": "Eine Zahl von 1 bis 3600. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         },
         "radius": {
-          "label": "Im Umkreis von (Einheiten)",
+          "label": "Im Umkreis von (Units)",
           "help": "Eine Zahl von 8 bis 4000."
         },
         "influence": {
@@ -9584,9 +9584,9 @@
       }
     },
     "comp~zone_next": {
-      "title": "Nächste Zone",
+      "title": "Nächste Zonenphase",
       "help": "Wann sich die Zone als Nächstes bewegt: Sekunden bis zum Start (oder, während sie sich schließt, bis sie stoppt), ihr nächster Radius und ob sie sich gerade schließt. „Sekunden“ ist -1, wenn nichts geplant ist.",
-      "example": "Wenn eine Runde startet, wird „Nächste Zone“ gelesen und in die Server-Konsole geschrieben.",
+      "example": "Wenn eine Runde startet, wird „Nächste Zonenphase“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "zone": {
           "label": "Zone",
@@ -9795,7 +9795,7 @@
     },
     "player~no_fall": {
       "title": "Kein Fallschaden",
-      "help": "Verhindert, dass ein Spieler Fallschaden nimmt: immer oder nur bei seiner nächsten Landung (ein Einsprung).",
+      "help": "Verhindert, dass ein Spieler Fallschaden nimmt: immer oder nur bei seiner nächsten Landung (nach einem Absprung).",
       "example": "Wenn ein Spieler spawnt, läuft „Kein Fallschaden“.",
       "in": {
         "exec": {
@@ -9825,7 +9825,7 @@
     },
     "player~down": {
       "title": "Zu Boden bringen",
-      "help": "Ein Spieler, der gerade gestorben ist, liegt am Boden, wo er gefallen ist: Ein Teamkollege (oder Squad-Kollege), der einige Sekunden USE auf ihm hält, holt ihn zurück; tut es niemand rechtzeitig, ist er raus. Bots kommen helfen.",
+      "help": "Ein Spieler, der gerade gestorben ist, liegt am Boden, wo er gestorben ist: Ein Teammate (oder Squad-Kollege), der einige Sekunden USE auf ihm hält, holt ihn zurück; tut es niemand rechtzeitig, ist er raus. Bots kommen helfen.",
       "example": "Wenn ein Spieler spawnt, läuft „Zu Boden bringen“.",
       "in": {
         "exec": {
@@ -9858,7 +9858,7 @@
     },
     "comp~revive_pay": {
       "title": "Wiederbelebungslohn",
-      "help": "Geld dafür, einen Teamkollegen wieder hochzubringen (die am Boden liegenden Spieler der Komponenten: Last Stand, Battle Royale), einmal pro Niederschlag, nie fürs eigene Aufstehen; Bots bekommen es auch. 0: aus.",
+      "help": "Geld dafür, einen Teammate wieder hochzubringen (die am Boden liegenden Spieler der Komponenten: Last Stand, Battle Royale), einmal pro Niederschlag, nie fürs eigene Aufstehen; Bots bekommen es auch. 0: aus.",
       "example": "Wenn eine Runde startet, läuft „Wiederbelebungslohn“.",
       "in": {
         "exec": {
@@ -10246,7 +10246,7 @@
     },
     "player~launch": {
       "title": "Hochschleudern",
-      "help": "Schleudert einen lebenden Spieler senkrecht nach oben (mit wenig Schwerkraft und „Kein Fallschaden“ ein Einsprung aus dem Himmel).",
+      "help": "Schleudert einen lebenden Spieler senkrecht nach oben (mit wenig Schwerkraft und „Kein Fallschaden“ ein Absprung aus dem Himmel).",
       "example": "Wenn ein Spieler spawnt, läuft „Hochschleudern“.",
       "in": {
         "exec": {
@@ -10637,8 +10637,8 @@
           "help": "Läuft einmal pro Schritt."
         },
         "item": {
-          "label": "Item",
-          "help": "Item: der unter „Inhalt“ gewählte Typ."
+          "label": "Element",
+          "help": "Element: der unter „Inhalt“ gewählte Typ."
         },
         "index": {
           "label": "Index",
@@ -10979,9 +10979,9 @@
       }
     },
     "creature~idle_for": {
-      "title": "Untätig seit",
-      "help": "Sekunden, die eine Kreatur stillgestanden hat (weniger als 32 Einheiten bewegt). Wird einmal pro Sekunde gezählt.",
-      "example": "Wenn eine Runde startet, wird „Untätig seit“ gelesen und in die Server-Konsole geschrieben.",
+      "title": "Untätig (Sekunden)",
+      "help": "Sekunden, die eine Kreatur stillgestanden hat (weniger als 32 Units bewegt). Wird einmal pro Sekunde gezählt.",
+      "example": "Wenn eine Runde startet, wird „Untätig (Sekunden)“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "creature": {
           "label": "Kreatur",
@@ -11059,7 +11059,7 @@
     },
     "creature~attack": {
       "title": "Kreatur: Angreifen",
-      "help": "Lässt eine Kreatur auf einen Spieler oder eine Entity (ein Tor, ein Geschütz) losgehen, bis er/sie weg ist.",
+      "help": "Lässt eine Kreatur auf einen Spieler oder eine Entity (ein Tor, ein Geschütz) losgehen, bis das Ziel weg ist.",
       "example": "Wenn eine Runde startet, läuft „Kreatur: Angreifen“.",
       "in": {
         "exec": {
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "Kreatur-Tempo setzen",
-      "help": "Multipliziert das normale Geh- und Lauftempo einer Kreatur (0,2 bis 3; 1 ist ihr eigenes), bis sie stirbt. Wut kommt noch obendrauf. Braucht ein Bot-Brain mit Kreatursteuerung 2 (ls_creature_ver 2); ist es älter, sagt der Modus das im Server-Log.",
+      "help": "Multipliziert das normale Geh- und Lauftempo einer Kreatur (0,2 bis 3; 1 ist ihr eigenes), bis sie stirbt. Raserei kommt noch obendrauf. Braucht ein Bot-Brain mit Kreatursteuerung 2 (ls_creature_ver 2); ist es älter, sagt der Modus das im Server-Log.",
       "example": "Wenn eine Runde startet, läuft „Kreatur-Tempo setzen“.",
       "in": {
         "exec": {
@@ -11180,7 +11180,7 @@
       },
       "params": {
         "mult": {
-          "label": "Mal sein Tempo",
+          "label": "Tempo-Faktor",
           "help": "Eine Zahl von 0,2 bis 3. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         }
       }
@@ -11318,8 +11318,8 @@
           "help": "Kreatur: eine Entity (ein Ding in der Map)."
         },
         "secs": {
-          "label": "Untätig seit",
-          "help": "Untätig seit: eine Zahl."
+          "label": "Untätig (Sekunden)",
+          "help": "Untätig (Sekunden): eine Zahl."
         }
       },
       "params": {
@@ -11582,7 +11582,7 @@
     "debug~print": {
       "title": "String ausgeben",
       "help": "Schreibt Text (und einen verbundenen Wert) in die Server-Konsole und die Ausgabe des Studios, und wenn du willst in den Chat.",
-      "more": "Schreibt eine Zeile in die Server-Konsole (und den Chat, außer „Auch im Chat“ ist aus). Praktisch beim Bauen: Das Log von „Testlauf“ zeigt diese Zeilen.",
+      "more": "Schreibt eine Zeile in die Server-Konsole (und in den Chat, wenn „Auch im Chat“ an ist). Praktisch beim Bauen: Das Log von „Testlauf“ zeigt diese Zeilen.",
       "example": "Wenn eine Runde startet, läuft „String ausgeben“.",
       "in": {
         "exec": {
@@ -13635,10 +13635,10 @@
       "params": {
         "do": {
           "label": "Aktion",
-          "help": "Wähle: Brille geben, Brille nehmen, Einschalten, Ausschalten.",
+          "help": "Wähle: Nachtsichtgerät geben, Nachtsichtgerät nehmen, Einschalten, Ausschalten.",
           "choices": {
-            "give": "Brille geben",
-            "take": "Brille nehmen",
+            "give": "Nachtsichtgerät geben",
+            "take": "Nachtsichtgerät nehmen",
             "on": "Einschalten",
             "off": "Ausschalten"
           }
@@ -13673,8 +13673,8 @@
     },
     "eng~score_tag": {
       "title": "Scoreboard-Tag",
-      "help": "Zeigt VIP, Bombe oder Tot neben dem Namen eines Spielers im Scoreboard aller (oder keins: wieder das des Spiels). Nur der Tag: Er ist nicht wirklich der VIP, trägt nicht die Bombe und ist nicht tot. „Bei Tod/Respawn löschen“ beendet es dann.",
-      "more": "Das Spiel schickt die Tags neu, wenn jemand stirbt, spawnt oder die Bombe aufhebt; dieser wird jedes Mal wieder gesetzt, bis er auf „Keiner“ steht.",
+      "help": "Zeigt VIP, Bombe oder Tot neben dem Namen eines Spielers im Scoreboard aller (oder keins: wieder das des Spiels). Nur das Tag: Er ist nicht wirklich der VIP, trägt nicht die Bombe und ist nicht tot. „Bei Tod/Respawn löschen“ beendet es dann.",
+      "more": "Das Spiel schickt die Tags neu, wenn jemand stirbt, spawnt oder die Bombe aufhebt; dieses wird jedes Mal wieder gesetzt, bis es auf „Keins“ steht.",
       "example": "Wenn ein Spieler spawnt, läuft „Scoreboard-Tag“.",
       "in": {
         "exec": {
@@ -13693,9 +13693,9 @@
       "params": {
         "tag": {
           "label": "Tag",
-          "help": "Wähle: Keiner (der des Spiels), VIP, Bombe, Tot.",
+          "help": "Wähle: Keins (das des Spiels), VIP, Bombe, Tot.",
           "choices": {
-            "none": "Keiner (der des Spiels)",
+            "none": "Keins (das des Spiels)",
             "vip": "VIP",
             "bomb": "Bombe",
             "dead": "Tot"
@@ -13938,8 +13938,8 @@
     },
     "in~command": {
       "title": "Spielerbefehl",
-      "help": "Läuft, wenn ein Spieler einen Konsolenbefehl benutzt, den der Modus festlegt (ls_ und Buchstaben, wie ls_dash): Er kann jede Taste darauf binden (bind f \"ls_dash\"). „Argumente“ ist der Rest der Zeile, nur als Text: Er wird nie ausgeführt. Jeder Spieler kann ihn höchstens ein paar Mal pro Sekunde benutzen („Spielerbefehl“-Nutzungen pro Sekunde, in den Limits-Einstellungen des Modus).",
-      "more": "Auch eine Taste, für die das Spiel keine Belegung hat (F, G, eine Maustaste), kann einen Ablauf starten: Leg einen Befehl fest (ls_ und Buchstaben, wie ls_dash), und Spieler binden in ihrer Konsole eine Taste darauf (bind f \"ls_dash\"); „Bind-Befehl zeigen“ zeigt ihnen die Zeile. „Argumente“ ist alles nach dem Befehl, nur als Text: Der Modus kann es lesen, aber es wird nie als Befehl ausgeführt. „Spielerbefehl“-Nutzungen pro Sekunde (pro Spieler) verhindert, dass eine gehaltene oder per Skript gedrückte Taste den Server flutet: eine Einstellung in der Limits-Gruppe des Modus, anfangs 5 (die Prüfungen warnen über 20).",
+      "help": "Läuft, wenn ein Spieler einen Konsolenbefehl benutzt, den der Modus festlegt (ls_ und Buchstaben, wie ls_dash): Er kann jede Taste darauf binden (bind f \"ls_dash\"). „Argumente“ ist der Rest der Zeile, nur als Text: Er wird nie ausgeführt. Jeder Spieler kann ihn höchstens ein paar Mal pro Sekunde benutzen („Spielerbefehle pro Sekunde“ in den Limits-Einstellungen des Modus).",
+      "more": "Auch eine Taste, für die das Spiel keine Belegung hat (F, G, eine Maustaste), kann einen Ablauf starten: Leg einen Befehl fest (ls_ und Buchstaben, wie ls_dash), und Spieler binden in ihrer Konsole eine Taste darauf (bind f \"ls_dash\"); „Bind-Befehl zeigen“ zeigt ihnen die Zeile. „Argumente“ ist alles nach dem Befehl, nur als Text: Der Modus kann es lesen, aber es wird nie als Befehl ausgeführt. „Spielerbefehle pro Sekunde“ (pro Spieler) verhindert, dass eine gehaltene oder per Skript gedrückte Taste den Server flutet: eine Einstellung in der Limits-Gruppe des Modus, anfangs 5 (die Prüfungen warnen über 20).",
       "risk": "Von Grund auf sicher: Der Befehlsname kann nur ls_ und Buchstaben sein (nie einer des Spiels), und die Argumente werden nie ausgeführt.",
       "example": "„Spielerbefehl“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
@@ -14171,7 +14171,7 @@
     },
     "item~dropped": {
       "title": "Gedroppt",
-      "help": "Läuft, wenn ein Spieler eine Waffe droppt (G, oder der Modus lässt ihn). „Auch beim Tod“: auch, wenn die Waffe eines sterbenden Spielers fällt.",
+      "help": "Läuft, wenn ein Spieler eine Waffe droppt (mit G oder weil der Modus es tut). „Auch beim Tod“: auch, wenn die Waffe eines sterbenden Spielers fällt.",
       "example": "„Gedroppt“ schreibt, was er liefert, in die Server-Konsole.",
       "out": {
         "then": {
@@ -14194,10 +14194,10 @@
       }
     },
     "wpn~infinite_ammo": {
-      "title": "Unendlich Munition",
+      "title": "Unendliche Munition",
       "help": "Hält die Munition eines Spielers voll: das Magazin (kein Nachladen), die Reservemunition oder beides. „Beim Tod zurücksetzen“: wieder normal, wenn er stirbt.",
       "more": "Das Magazin: Jeder Schuss legt die Kugel zurück, er lädt also nie nach. Reservemunition: wird bei jeder Änderung auf das Maximum aufgefüllt, das die Waffe tragen kann. Klappt mit jeder Waffe; Granaten sind keine Munition.",
-      "example": "Wenn ein Spieler spawnt, läuft „Unendlich Munition“.",
+      "example": "Wenn ein Spieler spawnt, läuft „Unendliche Munition“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Top-Spieler",
-      "help": "Die besten Spieler nach einem gespeicherten Wert (dem Namen von „Gespeicherter Wert“), höchste oder niedrigste zuerst, auch Offline-Spieler (die Speicherdatei behält ihre Namen): „Jedes Mal“ läuft einmal pro Platz mit „Rang“, „Name“ und „Wert“, danach „Dann“. Wie viele Plätze: „Top-Spieler“-Plätze in den Limits-Einstellungen des Modus (anfangs 10).",
-      "more": "Liest den Wert jedes Spielers für einen „Gespeicherten Wert“ (über seinen Namen) aus der Speicherdatei, also zählen auch Spieler, die nicht auf dem Server sind, mit dem Namen, unter dem sie zuletzt gesehen wurden. „Jedes Mal“ läuft einmal pro Platz, der Beste zuerst. Wie viele Plätze, legt „Top-Spieler“-Plätze fest, eine Einstellung in der Limits-Gruppe des Modus, anfangs 10 (die Prüfungen warnen über 50).",
+      "help": "Die besten Spieler nach einem gespeicherten Wert (dem Namen von „Gespeicherter Wert“), höchste oder niedrigste zuerst, auch Offline-Spieler (die Speicherdatei behält ihre Namen): „Jedes Mal“ läuft einmal pro Platz mit „Rang“, „Name“ und „Wert“, danach „Dann“. Wie viele Plätze: „Plätze in ‚Top-Spieler‘“ in den Limits-Einstellungen des Modus (anfangs 10).",
+      "more": "Liest den Wert jedes Spielers für einen gespeicherten Wert („Gespeicherter Wert“, über seinen Namen) aus der Speicherdatei, also zählen auch Spieler, die nicht auf dem Server sind, mit dem Namen, unter dem sie zuletzt gesehen wurden. „Jedes Mal“ läuft einmal pro Platz, der Beste zuerst. Wie viele Plätze, legt „Plätze in ‚Top-Spieler‘“ fest, eine Einstellung in der Limits-Gruppe des Modus, anfangs 10 (die Prüfungen warnen über 50).",
       "cost": "Geht bei jedem Lauf die ganze Speicherdatei durch: Lass es ab und zu laufen (am Rundenstart, per Chat-Befehl), nicht jeden Tick.",
       "example": "Wenn eine Runde startet, läuft „Top-Spieler“, und sein Ergebnis wird ausgegeben.",
       "in": {
@@ -14961,8 +14961,8 @@
           "help": "Trefferposition: eine Position oder Richtung (X, Y, Z)."
         },
         "normal": {
-          "label": "Normal",
-          "help": "Normal: eine Position oder Richtung (X, Y, Z)."
+          "label": "Normale",
+          "help": "Normale: eine Position oder Richtung (X, Y, Z)."
         },
         "hit": {
           "label": "Getroffene Entity",
@@ -14990,7 +14990,7 @@
     },
     "bots~avoid": {
       "title": "Bots: Bereich meiden",
-      "help": "Markiert einen Ort, von dem Bots fernbleiben: eine „Position“ mit Radius oder „An Entity“ (er wandert mit: ein Träger, ein brennender Spieler, ein Trigger-Volume; er endet, wenn das weg ist). „Stärke“ 1–10: ab 5 bleiben sie nicht darin stehen, darunter laufen sie nur drum herum. „Sekunden“: 0 bis „Bots: Nicht mehr meiden“. „Welche Bots“: alle Bots oder die eines Teams (das eigene Team des Trägers kann ausgenommen werden). Derselbe Tag nochmal verschiebt oder ändert ihn. Das Bot-Brain merkt sich 32 gleichzeitig.",
+      "help": "Markiert einen Ort, von dem Bots fernbleiben: eine „Position“ mit Radius oder „An Entity“ (er wandert mit: ein Träger, ein brennender Spieler, ein Trigger-Volume; er endet, wenn das weg ist). „Stärke“ 1–10: ab 5 bleiben sie nicht darin stehen, darunter laufen sie nur drum herum. „Sekunden“: 0 bis „Bots: Nicht mehr meiden“. „Welche Bots“: alle Bots oder die eines Teams (das eigene Team des Trägers kann ausgenommen werden). Dasselbe Tag noch einmal verschiebt oder ändert ihn. Das Bot-Brain merkt sich 32 gleichzeitig.",
       "example": "Wenn eine Runde startet, läuft „Bots: Bereich meiden“.",
       "in": {
         "exec": {
@@ -15353,7 +15353,7 @@
     },
     "msg~color_chat": {
       "title": "Farbiger Chat",
-      "help": "Eine farbige Chatzeile für einen Spieler oder alle: zuerst ein grüner „Tag“ (leer: keiner), dann der Text in einer Teamfarbe (rot, blau, grau oder die Farbe des mit „Farbe von“ verbundenen Spielers), grün oder im üblichen Gelb. Ein verbundener „Wert“ kommt hinter den Text; Farbcodes im Namen oder Text eines Spielers kommen nie durch.",
+      "help": "Eine farbige Chatzeile für einen Spieler oder alle: zuerst ein grünes „Tag“ (leer: keins), dann der Text in einer Teamfarbe (rot, blau, grau oder die Farbe des mit „Farbe von“ verbundenen Spielers), grün oder im üblichen Gelb. Ein verbundener „Wert“ kommt hinter den Text; Farbcodes im Namen oder Text eines Spielers kommen nie durch.",
       "example": "Wenn eine Runde startet, läuft „Farbiger Chat“.",
       "in": {
         "exec": {
@@ -15746,7 +15746,7 @@
     },
     "ent~detach": {
       "title": "Lösen",
-      "help": "Löst eine mit „Anheften an“ angeheftete Entity; sie bleibt, wo sie ist (oder fällt, wenn „Sturz“ an ist).",
+      "help": "Löst eine mit „Anheften an“ angeheftete Entity; sie bleibt, wo sie ist (oder fällt, wenn „Fallen lassen“ an ist).",
       "example": "Wenn eine Runde startet, läuft „Lösen“.",
       "in": {
         "exec": {
@@ -15764,7 +15764,7 @@
       },
       "params": {
         "fall": {
-          "label": "Sturz",
+          "label": "Fallen lassen",
           "help": "An oder aus."
         }
       }
@@ -15912,12 +15912,12 @@
       "params": {
         "who": {
           "label": "Wer hört",
-          "help": "Wähle: Alle hören alle, Nur Teammates, Tote mit Toten, Lebende mit Lebenden, Teammates, und Tote mit Toten, Nur innerhalb des Abstands.",
+          "help": "Wähle: Alle hören alle, Nur Teammates, Tote mit Toten, Lebende mit Lebenden, Teammates und Tote mit Toten, Nur innerhalb des Abstands.",
           "choices": {
             "all": "Alle hören alle",
             "team": "Nur Teammates",
             "life": "Tote mit Toten, Lebende mit Lebenden",
-            "team_life": "Teammates, und Tote mit Toten",
+            "team_life": "Teammates und Tote mit Toten",
             "near": "Nur innerhalb des Abstands"
           }
         },
@@ -15983,19 +15983,19 @@
       "params": {
         "line": {
           "label": "Zeile",
-          "help": "Wähle: Go go go!, Team, zurückziehen!, Zusammenbleiben, Team., In Position gehen und warten., Sturm nach vorne!, Meldet euch, Team., Affirmative / Verstanden., Verstanden., Gegner gesichtet., Brauche Verstärkung., Sektor sauber., Bin in Position. und 20 weitere.",
+          "help": "Wähle: Go go go!, Team, zurückziehen!, Zusammenbleiben, Team., In Position gehen und warten., Die Front stürmen!, Meldet euch, Team., Bestätigt / Verstanden., Verstanden., Gegner gesichtet., Brauche Verstärkung., Sektor gesichert., Bin in Position. und 20 weitere.",
           "choices": {
             "go": "Go go go!",
             "fallback": "Team, zurückziehen!",
             "sticktog": "Zusammenbleiben, Team.",
             "getinpos": "In Position gehen und warten.",
-            "stormfront": "Sturm nach vorne!",
+            "stormfront": "Die Front stürmen!",
             "reportin": "Meldet euch, Team.",
-            "affirm": "Affirmative / Verstanden.",
+            "affirm": "Bestätigt / Verstanden.",
             "roger": "Verstanden.",
             "enemyspot": "Gegner gesichtet.",
             "backup": "Brauche Verstärkung.",
-            "clear": "Sektor sauber.",
+            "clear": "Sektor gesichert.",
             "inpos": "Bin in Position.",
             "reportingin": "Melde mich.",
             "blow": "Raus da, das Ding geht hoch!",
@@ -16357,7 +16357,7 @@
     },
     "game~start_vote": {
       "title": "Abstimmung starten",
-      "help": "Stellt allen (oder einem Team oder den Lebenden) einige Sekunden lang eine Frage mit 2 bis 8 Antworten; dann läuft der Ausgang der Gewinnerantwort, „Gleichstand“ oder „Keine Stimmen“. Bots stimmen zufällig ab, wenn „Bots stimmen ab“ an ist. Nur eine Abstimmung gleichzeitig und nie über die Map- oder Modus-Abstimmung des Servers hinweg (dann läuft „Keine Stimmen“). „Stimmenanzahl“ liest das Ergebnis.",
+      "help": "Stellt allen (oder einem Team oder den Lebenden) einige Sekunden lang eine Frage mit 2 bis 8 Antworten; dann läuft der Ausgang der Gewinnerantwort, „Gleichstand“ oder „Keine Stimmen“. Bots stimmen zufällig ab, wenn „Bots stimmen ab“ an ist. Nur eine Abstimmung gleichzeitig und nie während der Map- oder Modus-Abstimmung des Servers (dann läuft „Keine Stimmen“). „Stimmenanzahl“ liest das Ergebnis.",
       "example": "Wenn eine Runde startet, läuft „Abstimmung starten“.",
       "in": {
         "exec": {
@@ -16741,9 +16741,9 @@
       }
     },
     "fx~sprite_at": {
-      "title": "Sprite zeigen an",
+      "title": "Sprite zeigen",
       "help": "Zeigt ein Sprite einmal an einer Position oder Entity (eins des Spiels oder ein eigenes), in einer Größe und Helligkeit.",
-      "example": "Wenn eine Runde startet, läuft „Sprite zeigen an“.",
+      "example": "Wenn eine Runde startet, läuft „Sprite zeigen“.",
       "in": {
         "exec": {
           "help": "Führt diesen Node aus."
@@ -17034,8 +17034,8 @@
           "help": "Führt diesen Node aus."
         },
         "pos": {
-          "label": "Nahe Position",
-          "help": "Nahe Position: eine Position oder Richtung (X, Y, Z). Braucht eine Verbindung."
+          "label": "In der Nähe von",
+          "help": "In der Nähe von: eine Position oder Richtung (X, Y, Z). Braucht eine Verbindung."
         },
         "reach": {
           "label": "Reichweite",
@@ -17226,7 +17226,7 @@
     },
     "snd~play_2d": {
       "title": "Sound 2D abspielen",
-      "help": "Ein Sound, der so gehört wird, wie er ist, nicht von einem Ort: von einem Spieler, einem Team oder allen. Jeder Sound: einer des Spiels oder ein eigener. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Map-Sounds sind am besten mono: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound, der so gehört wird, wie er ist, nicht von einem Ort: von einem Spieler, einem Team oder allen. Jeder Sound: einer des Spiels oder ein eigener. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound 2D abspielen“.",
       "in": {
         "exec": {
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Sound an Ort abspielen",
-      "help": "Ein Sound von einem Ort (eine Position oder wo eine Entity gerade ist), aus der Nähe lauter. „Hörweite“ ist, wie weit er trägt. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Map-Sounds sind am besten mono: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound von einem Ort (eine Position oder wo eine Entity gerade ist), aus der Nähe lauter. „Hörweite“ ist, wie weit er trägt. Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound an Ort abspielen“.",
       "in": {
         "exec": {
@@ -17340,7 +17340,7 @@
     },
     "snd~play_on": {
       "title": "Sound an Entity abspielen",
-      "help": "Ein Sound, der von einer Entity oder einem Spieler kommt und sich mit ihm bewegt, auf einem Kanal (ein neuer Sound auf demselben Kanal ersetzt den letzten). Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Map-Sounds sind am besten mono: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound, der von einer Entity oder einem Spieler kommt und sich mit ihm bewegt, auf einem Kanal (ein neuer Sound auf demselben Kanal ersetzt den letzten). Lautstärke 0 bis 1, Tonhöhe 50 bis 255 (100 normal). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound an Entity abspielen“.",
       "in": {
         "exec": {
@@ -17408,7 +17408,7 @@
     },
     "snd~loop": {
       "title": "Sound-Loop abspielen",
-      "help": "Ein Sound, der an einer Stelle oder an einer Entity hängend weiterspielt, bis „Sound stoppen“ sein „Handle“ bekommt (oder die Runde mit der Entity endet). Eine .wav mit Loop-Punkten loopt von selbst; für eine ohne setz „Neu abspielen alle (Sekunden)“. Wie viele gleichzeitig spielen, ist eine Modus-Einstellung (Limits: Sound-Loops gleichzeitig, anfangs 16). Map-Sounds sind am besten mono: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
+      "help": "Ein Sound, der an einer Stelle oder an einer Entity hängend weiterspielt, bis „Sound stoppen“ sein „Handle“ bekommt (oder die Runde mit der Entity endet). Eine .wav mit Loop-Punkten loopt von selbst; für eine ohne setz „Neu abspielen alle (Sekunden)“. Wie viele gleichzeitig spielen, ist eine Modus-Einstellung (Limits: Loop-Sounds gleichzeitig, anfangs 16). Nimm Mono-.wav-Dateien: Eine Stereo-.wav hört man mitten im Kopf, nicht von dort, wo sie spielt. Eigene Sounds (sound/custom/...wav) werden mit der Map geladen und kommen beim Veröffentlichen mit dem Modus mit.",
       "example": "Wenn eine Runde startet, läuft „Sound-Loop abspielen“.",
       "in": {
         "exec": {
@@ -18327,7 +18327,7 @@
     },
     "text~replace": {
       "title": "Text ersetzen",
-      "help": "Der Text, in dem jedes „Suchen“ durch „Durch“ ersetzt ist (Groß-/Kleinschreibung zählt).",
+      "help": "Der Text, in dem jedes „Suchen“ durch „Ersatz“ ersetzt ist (Groß-/Kleinschreibung zählt).",
       "example": "Wenn eine Runde startet, wird „Text ersetzen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "a": {
@@ -18339,8 +18339,8 @@
           "help": "Suchen: Text. Leer lassen, um die Einstellung zu nutzen."
         },
         "with": {
-          "label": "Durch",
-          "help": "Durch: Text. Leer lassen, um die Einstellung zu nutzen."
+          "label": "Ersatz",
+          "help": "Ersatz: Text. Leer lassen, um die Einstellung zu nutzen."
         }
       },
       "out": {
@@ -18355,7 +18355,7 @@
           "help": "Text: Buchstaben, Ziffern, Leerzeichen und einfache Satzzeichen. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         },
         "with": {
-          "label": "Durch",
+          "label": "Ersatz",
           "help": "Text: Buchstaben, Ziffern, Leerzeichen und einfache Satzzeichen. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         }
       }
@@ -18556,7 +18556,7 @@
     },
     "text~format_number": {
       "title": "Zahl formatieren",
-      "help": "Eine Zahl als Text mit einer festen Anzahl Nachkommastellen und auf Wunsch mit Tausendertrennzeichen (12,345.6).",
+      "help": "Eine Zahl als Text mit einer festen Anzahl Nachkommastellen und auf Wunsch mit Kommas als Tausendertrennzeichen (englisches Format: 12,345.6).",
       "example": "Wenn eine Runde startet, wird „Zahl formatieren“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "a": {
@@ -19123,11 +19123,11 @@
       },
       "out": {
         "then0": {
-          "label": "Aus 0",
+          "label": "Ausgang 0",
           "help": "Läuft, wenn dieser Ausgang an der Reihe ist."
         },
         "then1": {
-          "label": "Aus 1",
+          "label": "Ausgang 1",
           "help": "Läuft, wenn dieser Ausgang an der Reihe ist."
         }
       },
@@ -19434,8 +19434,8 @@
       "example": "Wenn eine Runde startet, wird „Freie Stelle suchen“ gelesen und in die Server-Konsole geschrieben.",
       "in": {
         "pos": {
-          "label": "Nahe",
-          "help": "Nahe: eine Position oder Richtung (X, Y, Z). Braucht eine Verbindung."
+          "label": "In der Nähe von",
+          "help": "In der Nähe von: eine Position oder Richtung (X, Y, Z). Braucht eine Verbindung."
         }
       },
       "out": {
@@ -19757,8 +19757,8 @@
           "help": "B: eine Farbe (ein „Farbe“-Node mit Farbwähler, „Farbe erstellen“ oder eine Farb-Variable). Braucht eine Verbindung."
         },
         "t": {
-          "label": "Menge",
-          "help": "Menge: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
+          "label": "Anteil",
+          "help": "Anteil: eine Zahl. Leer lassen, um die Einstellung zu nutzen."
         }
       },
       "out": {
@@ -19769,7 +19769,7 @@
       },
       "params": {
         "t": {
-          "label": "Menge",
+          "label": "Anteil",
           "help": "Eine Zahl von 0 bis 1. Eine Verbindung in den gleichnamigen Pin hat Vorrang."
         }
       }
