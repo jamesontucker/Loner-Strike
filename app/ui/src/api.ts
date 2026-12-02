@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { currentTarget, isAbort, targetSignal, useActivityStore } from "./store";
+import { tr, useLang } from "./i18n";
 
 export { currentTarget, isAbort };
 
@@ -8,10 +9,11 @@ export const SAFE = /^[A-Za-z0-9_.$\-]{1,64}$/;
 
 /** The app window on this computer (not a phone over Wi-Fi). Some things only work here. */
 export const ON_THIS_COMPUTER = ["127.0.0.1", "localhost"].includes(location.hostname);
-/** What a phone says about something only the computer can do. */
-export const ON_COMPUTER_ONLY = "Do that on the computer running Loner-Strike.";
+/** What a phone says about something only the computer can do. (Live bindings in the current
+ *  language, like SIGNED_OUT below: read them at render time.) */
+export let ON_COMPUTER_ONLY = "";
 /** What a phone says where the computer would offer setup. */
-export const SETUP_ON_COMPUTER = "Set it up on the computer running Loner-Strike.";
+export let SETUP_ON_COMPUTER = "";
 
 /** Copies text, also on phones over plain http (no navigator.clipboard there): call it
  *  straight from the click handler. Resolves false when nothing could be copied. */
@@ -72,7 +74,14 @@ export class HttpError extends Error {
   }
 }
 /** What a phone says when the app no longer accepts it (a new code, or signed out). */
-export const SIGNED_OUT = "This phone isn't signed in any more. Scan the QR code in Settings on the computer.";
+export let SIGNED_OUT = "";
+const relabel = () => {
+  ON_COMPUTER_ONLY = tr("common:shared.onComputerOnly");
+  SETUP_ON_COMPUTER = tr("common:shared.setupOnComputer");
+  SIGNED_OUT = tr("common:shared.signedOut");
+};
+relabel();
+useLang.subscribe(relabel);
 export const isSignedOut = (e: unknown) => e instanceof HttpError && e.status === 403;
 
 /** GET as JSON for the open target. Opening another server cancels it (an AbortError),
@@ -126,14 +135,14 @@ type CmdResult = { ok: boolean; output?: string[]; error?: string };
 
 /** Sends a Game Mode Menu command; returns the game's reply as one line, or throws its error. */
 export async function cmd(command: string, args: string[] = []): Promise<string> {
-  if (command !== "gm_announce" && !args.every((a) => SAFE.test(a))) throw new Error("That value can't be sent to the game.");
+  if (command !== "gm_announce" && !args.every((a) => SAFE.test(a))) throw new Error(tr("common:shared.unsafeValue"));
   let res: CmdResult;
   try {
     res = await postJson<CmdResult>("/api/cmd", { cmd: command, args });
   } catch {
-    throw new Error("Couldn't reach the game.");
+    throw new Error(tr("common:shared.gameUnreachable"));
   }
-  if (!res.ok) throw new Error(res.error || "The game didn't accept that.");
+  if (!res.ok) throw new Error(res.error || tr("common:shared.gameRefused"));
   // control characters (padding, CS chat colour codes) aren't text: a reply of only those is no reply
   // eslint-disable-next-line no-control-regex
   return (res.output || []).map((l) => l.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").replace(/^\[Game Mode\]\s*/, "").trim()).filter(Boolean).join(" ");
@@ -161,17 +170,17 @@ export function clock(s: number) {
 /** Picks a file on this computer and installs it into a section (maps, skins, sounds...),
  *  then waits for it. Resolves with the result message, or null if nothing was picked. */
 export async function addFromFile(section: string): Promise<{ ok: boolean; message: string } | null> {
-  const r = await postJson<{ ok?: boolean; job?: string; error?: string; cancelled?: boolean }>("/api/gb/add-file", { section }).catch(() => ({ error: "Couldn't reach the app." }) as { error: string; job?: string; cancelled?: boolean });
+  const r = await postJson<{ ok?: boolean; job?: string; error?: string; cancelled?: boolean }>("/api/gb/add-file", { section }).catch(() => ({ error: tr("common:shared.appUnreachable") }) as { error: string; job?: string; cancelled?: boolean });
   if (r.cancelled) return null;
-  if (r.error || !r.job) return { ok: false, message: r.error || "Couldn't add that file." };
+  if (r.error || !r.job) return { ok: false, message: r.error || tr("common:shared.addFailed") };
   const target = currentTarget();
   for (let i = 0; i < 600; i++) {
     await new Promise((res) => setTimeout(res, 800));
     const jobs = await getJsonAt<{ id: string; state: string; message?: string }[]>("/api/gb/jobs", target).catch(() => []);
     const j = Array.isArray(jobs) ? jobs.find((x) => x.id === r.job) : undefined;
-    if (j && (j.state === "done" || j.state === "error")) return { ok: j.state === "done", message: j.message || (j.state === "done" ? "Added" : "Couldn't add that file.") };
+    if (j && (j.state === "done" || j.state === "error")) return { ok: j.state === "done", message: j.message || (j.state === "done" ? tr("common:shared.added") : tr("common:shared.addFailed")) };
   }
-  return { ok: false, message: "Still adding. Check Get more for progress." };
+  return { ok: false, message: tr("common:shared.stillAdding") };
 }
 
 /** Whether a save's reply means it was accepted: not false, and no error in it. */
@@ -290,7 +299,7 @@ export function useActions() {
     } catch (e) {
       // a request cancelled by opening another server isn't a failure; anything else
       // gets a word from the toast provider: a button never fails silently
-      if (!isAbort(e)) window.dispatchEvent(new CustomEvent("ls-error", { detail: "Couldn't reach the app. Try again." }));
+      if (!isAbort(e)) window.dispatchEvent(new CustomEvent("ls-error", { detail: tr("common:shared.appUnreachableRetry") }));
     } finally {
       end(key);
     }

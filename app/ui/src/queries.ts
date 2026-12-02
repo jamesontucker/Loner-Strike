@@ -6,6 +6,7 @@ import { QueryClient, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { getJsonAt, isSharedId, isSignedOut, ON_THIS_COMPUTER, SIGNED_OUT } from "./api";
 import { currentTarget, useNav } from "./store";
+import { tr } from "./i18n";
 import type { AdminList, AdminReply, AppInfo, GameState, MapInfo, Online, ServerList } from "./types";
 import type { Job } from "./views/Setup";
 import type { Scan } from "./views/Setup";
@@ -26,12 +27,10 @@ export const queryClient = new QueryClient({
 /** The open target: null is your own game. */
 export const useTarget = () => useNav((s) => s.server);
 
-const LOST = ON_THIS_COMPUTER
-  ? "Lost contact with Loner-Strike. If it keeps happening, restart the app."
-  : "Can't reach your computer. Check it's on and on the same Wi-Fi as this phone.";
+const lost = () => (ON_THIS_COMPUTER ? tr("common:shared.lostComputer") : tr("common:shared.lostPhone"));
 
 /** Why the app can't be reached, for a failed request (a signed-out phone says so). */
-export const lostReason = (e: unknown) => (isSignedOut(e) ? SIGNED_OUT : LOST);
+export const lostReason = (e: unknown) => (isSignedOut(e) ? SIGNED_OUT : lost());
 
 /** Bumped when your game switches (CS 1.6 / Condition Zero share the "local" target), so
  *  one game's live state is never shown, even briefly, as the other's. */
