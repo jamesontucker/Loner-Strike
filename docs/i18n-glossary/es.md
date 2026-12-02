@@ -1,0 +1,222 @@
+# Glossary: Spanish (es)
+
+AMX Mod X code `es`. Readers are Spanish-speaking CS 1.6 / CZ players on both sides of the
+ocean: Argentina, Chile, Mexico, Peru, Colombia and the rest of Latin America (the biggest
+CS 1.6 communities, cibers and pubs that never died), plus Spain. Write a neutral Spanish
+that reads naturally in all of them: the words gamers actually use, no regionalisms from
+one country.
+
+## Tone and regional choices
+
+- **tú**, informal and direct; never "usted", never "vos" (Rioplatense) conjugations and
+  never "vosotros" (Spain). For plural address use "ustedes" or rephrase. Argentinians read
+  "tú" in software every day; "vos" would read odd to everyone else.
+- **computadora**, not "ordenador" (Spain only) or "computador" (Chile/Colombia only).
+  Latin American players are the large majority of Spanish CS 1.6 players, and Spaniards
+  understand "computadora" without effort; "ordenador" reads foreign in all of LatAm.
+  Avoid "PC" in running text: its gender differs ("la PC" LatAm, "el PC" Spain).
+- **teléfono** for the phone (neutral), not "celular" (LatAm) or "móvil" (Spain).
+- **archivo** (not "fichero"), **descargar** (not "bajar" in UI labels), **hacer clic**
+  (not "pinchar"), **dinero** (not "plata" or "pasta"), **pequeño** (not "chico"),
+  **ligero** (not "liviano"), **memoria USB** (not "pendrive"). Avoid "coger" (vulgar in
+  much of LatAm): use "tomar", "agarrar" only in quotes of chat. Avoid "vale", "guay",
+  "bardear", "joda" and other one-country slang.
+- "listo" = ready (both regions). For "smart" use "inteligente", never "listo".
+- Buttons are infinitives (Guardar, Cancelar, Instalar); busy labels are gerunds with "…"
+  (Guardando…, Instalando…). Instructions in imperative tú (Abre, Elige, Escribe).
+- Typography: opening ¿ and ¡ always. Straight double quotes "…" (like the source; « » is
+  not used in LatAm gaming text). Money stays as the game prints it ($16,000, $800).
+- Plurals: `_one`, `_many`, `_other` (`_many` = `_other` text). Ordinals: `_ordinal_other`
+  only (3.ª oleada / ronda 3).
+
+## Gameplay terms
+
+| English | es | Notes |
+|---|---|---|
+| round | ronda | "ronda" is what both regions say; "round" also heard, but use ronda |
+| match | partida | a game/match; "Match mode" = modo Match (the 5v5 mode's name) |
+| game (the running session) | partida | "start a game" = empezar una partida; the program is "el juego" |
+| map | mapa | map names never translated |
+| game mode / mode | modo de juego / modo | |
+| bot / bots | bot / bots | |
+| bomb | bomba (C4) | plantar / desactivar la bomba |
+| defuse | desactivar | "defusear" heard in chat, but use desactivar in UI |
+| hostage | rehén / rehenes | rescatar |
+| team | equipo | |
+| Terrorist / T | Terrorista / T | official in-game name "Terroristas" |
+| Counter-Terrorist / CT | Antiterrorista / CT | official in-game name "Antiterroristas" |
+| frag / kill | frag / kill | "kills" in scores and feeds; "matar" as the verb |
+| death | muerte | |
+| headshot | headshot (HS) | |
+| spawn / respawn | spawn / respawn, reaparecer | button "Reaparecer"; "Revivir a los muertos" for respawning the dead |
+| freeze time | freeze time | |
+| buy menu | menú de compra | |
+| knife | cuchillo | |
+| primaries | armas primarias | |
+| HE grenade, flashbang, smoke | granada HE, flashbang, humo | |
+| AWP, Scout, Deagle, AK, M4 | AWP, Scout, Deagle, AK, M4 | weapon names as the game shows |
+| friendly fire | fuego amigo | |
+| bunnyhop / bhop | bunny hop / bhop | |
+| spray (logo) / spray (bullets) | spray / sprayear | |
+| clutch, eco, rush, camp | clutch, eco, rush (rushear), campear (camper) | |
+| lurker | lurker | |
+| hold an angle | holdear un ángulo | |
+| callouts | calls | "dar las calls" |
+| tilt | tilt / tiltearse | |
+| teabag | teabag | |
+| trash talk | trash talk | |
+| AFK, ping, lag | AFK, ping, lag | |
+| scoreboard | la tabla | the TAB scoreboard; "marcador" for a match score |
+| clan tag | clan tag | |
+| warmup | calentamiento | |
+| knife round | ronda de cuchillos | |
+| half-time | medio tiempo | |
+| overtime | tiempo extra | |
+| tactical pause | pausa táctica | |
+| side | lado | |
+| draw | empate | |
+| captain | capitán | |
+| ready / not ready | listo / no listo | commands `/ready` kept |
+| scrim / pick-up game | scrim / mix | |
+| pub server | servidor público | |
+| God mode | modo Dios | tag "dios" |
+| noclip | noclip | |
+| wallhack, aimbot, spinbot, triggerbot | wallhack, aimbot, spinbot, triggerbot | |
+| hacker / cheats | hacker / cheats | |
+| rock the vote / rtv | votar cambio (rtv) | keep `rtv`, `rtm` as typed |
+| nominate | nominar | |
+| demo | demo | |
+| kill feed / feed | feed | |
+| difficulty | dificultad | Fácil, Normal, Difícil, Experto |
+| personality | personalidad | Simple, Suave, Normal, Fuerte, Exagerada |
+| regular (bot/player) | habitual | "los habituales" |
+| player slot | slot | |
+| spectator / spectate | espectador / espectar | |
+| lobby | lobby | the players on a server |
+
+## Admin actions
+
+| English | es | Notes |
+|---|---|---|
+| kick | kickear | what Spanish-speaking admins say; noun "kick" |
+| ban | banear / ban | "bans" |
+| mute | silenciar | |
+| slay | matar (slay) | |
+| slap | abofetear | |
+| freeze / unfreeze | congelar / descongelar | |
+| Bring to me / Go to them | Traer hacia mí / Ir hacia él | |
+| roles | Dueño, Admin, Moderador, VIP | |
+
+## App terms
+
+| English | es | Notes |
+|---|---|---|
+| app | app | |
+| game (the program) | juego | |
+| Play (page/button) | Jugar | |
+| server / dedicated server | servidor / servidor dedicado | |
+| host / hosting | hostear / hosting | "a game you host" = una partida que hosteas |
+| set up / setup | instalar / instalación | "Set it up" = Instalarlo; "Run full setup" = Ejecutar instalación completa |
+| Mods (page) | Mods | |
+| Add-ons (page) | Add-ons | |
+| Rules (page) | Reglas | |
+| Fun & effects | Diversión y efectos; sidebar "Diversión" | |
+| Settings (page) | Configuración | also "setting" = opción; "settings" (of a mode) = configuración |
+| preset | preset | |
+| Moderation | Moderación | |
+| Stats | Estadísticas | |
+| Tools | Herramientas | |
+| editor | editor | |
+| Studio / Game Mode Studio | Studio / Game Mode Studio | keep |
+| Game Mode Menu | Game Mode Menu | keep (F3) |
+| nav | nav / archivo .nav | |
+| learn / teach (a map) | aprender / enseñar | Re-learn = Volver a aprender |
+| hint, waypoint, sprite | hint, waypoint, sprite | |
+| plugin | plugin | |
+| build / compile | compilar | "didn't build" = no compiló |
+| Repair | Reparar | |
+| Get more | Descargar más | page name |
+| Skins & models | Skins y modelos | |
+| player model / weapon skin | modelo de jugador / skin de arma | |
+| sound pack / track | pack de sonidos / tema | |
+| pack (maps) | pack | |
+| favorite / hidden | favorito / oculto | |
+| Community | Comunidad | page name |
+| backup / back up / restore | copia de seguridad (copia) / respaldar / restaurar | "Backup & restore" = Copia de seguridad y restauración |
+| defaults | predeterminados | "Restore defaults" = Restaurar predeterminados |
+| reset | restablecer | |
+| phone access | acceso desde el teléfono | |
+| sign out | cerrar sesión | |
+| token, QR code, port, router, firewall, relay | token, código QR, puerto, router, firewall, relay | |
+| CrossOver bottle | bottle de CrossOver | CrossOver's own term, untranslated in its UI |
+| Find servers | Buscar servidores | page name; the game's own "Find Servers" window is also "Buscar servidores" |
+| LAN tab | pestaña LAN | |
+| upload / download | subir / descargar | |
+| update | actualización / actualizar | |
+| next map | siguiente mapa | |
+| map restart | reiniciar el mapa | |
+| Welcome page / Welcome screen | Página de bienvenida / Pantalla de bienvenida | |
+| Play with friends | Jugar con amigos | |
+| Who can join | Quién puede entrar | |
+| Overview (tab) | Resumen | |
+| Health (tab) | Salud | |
+| My library | Mi biblioteca | |
+| AI agent | agente de IA | |
+| Smarter chat | Chat más inteligente | |
+| on / off (state) | activado / desactivado | turn on/off = activar/desactivar |
+| join (a game) | entrar | "join a team" = unirse |
+| machine | máquina | rented Linux server |
+| the computer running Loner-Strike | la computadora donde corre Loner-Strike | |
+
+## UI verbs
+
+| English | es |
+|---|---|
+| Save / Saving… | Guardar / Guardando… |
+| Cancel | Cancelar |
+| Close | Cerrar |
+| Back | Volver |
+| Try again / Retry | Intentar de nuevo / Reintentar |
+| Delete / Remove / Clear | Borrar / Quitar / Borrar |
+| Install / Reinstall | Instalar / Reinstalar |
+| Start / Stop | Iniciar (Empezar for a game) / Detener |
+| Restart | Reiniciar |
+| Open | Abrir |
+| Add | Agregar |
+| Copy / Copied | Copiar / Copiado |
+| Undo / Redo | Deshacer / Rehacer |
+| Import / Export | Importar / Exportar |
+| Rename | Renombrar |
+| Search / Look again | Buscar / Buscar de nuevo |
+| Show / Hide | Mostrar / Ocultar |
+| Switch | Cambiar |
+| Pick / Choose | Elegir |
+| Got it | Entendido |
+| Couldn't … | No se pudo … |
+| Couldn't reach the app | No se pudo conectar con la app |
+
+## Setting option labels (quoted in rules notes)
+
+Fixed = Fijo, Fill server = Llenar servidor, Per human = Por humano, Minimal = Mínimo,
+Radio = Radio, None = Ninguno, Remove = Quitar, Players vote = Votan los jugadores,
+Next on the list = Siguiente de la lista, Random from the list = Aleatorio de la lista,
+Toxic = Tóxico, Friendly = Amigable, Plain = Simple, Closet / Mixed / Rage =
+Disimulado / Mixto / Rage, Mostly = Casi siempre, Always = Siempre, Their own way = A su
+manera, "Bots can be rude" = Los bots pueden ser groseros, "Spawn protection" = Protección
+de spawn, "Bots answer you" = Los bots te responden, "Welcome screen" = Pantalla de
+bienvenida, Random (spawns) = Aleatorio, "Every mode" = Todos los modos.
+
+## Bot styles
+
+Original, Lobby de novatos (Newbie lobby), Servidor público (Pub server), Lobby mixto,
+Ciber (LAN party: the cyber café where LatAm and Spain played CS 1.6 with friends),
+Matchmaking, Vieja escuela (Old-timers), Veteranos, Enfocados (Locked in), Dioses (Gods),
+Hackers.
+
+## Mode names
+
+Kept as the community says them: Clásico, Deathmatch, Free for all (FFA), Jailbreak, Surf,
+Match (5v5), Last Stand, Battle Royale (Dúos, Escuadrones), Scoutz & Knivez, Grenade War,
+Zombie Plague, Deathrun, Base Builder. Translated: Diversión (Fun), Carreras (Racing),
+Arena de cuchillos (Knife arena), Solo AWP / Solo Deagle / Solo pistolas / Solo cuchillos,
+Sonidos de Quake (Quake sounds; the announcer lines stay English).

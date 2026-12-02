@@ -1,0 +1,185 @@
+{
+  "sections": "Secciones",
+  "section": {
+    "play": "Jugar",
+    "bots": "Bots",
+    "match": "Reglas",
+    "fun": "Diversión",
+    "addons": "Add-ons",
+    "extras": "Rotación y extras",
+    "players": "Jugadores",
+    "community": "Moderación",
+    "stats": "Estadísticas",
+    "admins": "Admins",
+    "welcome": "Página de bienvenida",
+    "friends": "Jugar con amigos",
+    "browser": "Buscar servidores",
+    "maps": "Mapas",
+    "mods": "Mods",
+    "skins": "Skins y modelos",
+    "sounds": "Sonidos",
+    "more": "Descargar más",
+    "servers": "Servidores",
+    "tools": "Herramientas",
+    "settings": "Configuración"
+  },
+  "group": {
+    "game": "Juego",
+    "people": "Gente",
+    "online": "Online",
+    "library": "Mi biblioteca",
+    "hosting": "Hosting",
+    "tools": "Herramientas",
+    "app": "App"
+  },
+  "beta": "Beta",
+  "funTitle": "Diversión y efectos",
+  "needsHostedGame": "Necesita una partida que estés hosteando",
+  "needsGame": "Necesita una partida",
+  "yourGame": "Tu juego",
+  "gameSwitch": {
+    "back": "Volver a tu juego",
+    "backThenSwitch": "Volver a tu juego y cambiar a {{game}}"
+  },
+  "mine": {
+    "head": "Mi juego",
+    "title": "Estas páginas son de tu propio juego, no de {{server}}",
+    "titleGame": "Estas páginas son de tu propio juego ({{game}}), no de {{server}}",
+    "theServer": "el servidor"
+  },
+  "switchGame": {
+    "unsaved": "¿Cambiar de juego sin guardar los cambios?",
+    "ok": "Cambiar",
+    "whileOpen": "¿Cambiar a {{game}}? El juego abierto sigue corriendo, pero la app muestra {{game}} hasta que vuelvas a cambiar.",
+    "busy": "Cambiando a {{game}}…"
+  },
+  "leave": {
+    "unsaved": "¿Salir sin guardar los cambios?",
+    "ok": "Salir"
+  },
+  "update": {
+    "checkFailed": "No se pudo buscar actualizaciones.",
+    "outInstall": "Salió Loner-Strike {{version}}. Instálalo desde Configuración.",
+    "latest": "Tienes la última versión.",
+    "checking": "Buscando actualizaciones…",
+    "didntInstall": "La actualización no se instaló.",
+    "installedRestarting": "Instalada. Reiniciando…",
+    "installingVersion": "Instalando Loner-Strike {{version}}…",
+    "out": "Salió Loner-Strike {{version}}",
+    "details": "Detalles",
+    "install": "Instalar",
+    "restarting": "Reiniciando…",
+    "installing": "Instalando…",
+    "hide": "Ocultar hasta la próxima actualización"
+  },
+  "attention": {
+    "servers": "{{n}} para revisar: servidores con actualizaciones pendientes, que no responden, detenidos por un crash, con la instalación sin terminar o esperando un reinicio",
+    "mods": "{{n}} para actualizar: partes de Loner-Strike con actualizaciones pendientes",
+    "community": "{{n}} para leer: reportes de jugadores que nadie revisó todavía",
+    "settings": "{{n}} actualización de Loner-Strike"
+  },
+  "splash": {
+    "signedOut": "Sesión no iniciada",
+    "notAnswering": "Loner-Strike no responde",
+    "serverDidntStart": "El servidor interno de la app no arrancó. Reinicia Loner-Strike.",
+    "cantReachComputer": "No se puede conectar con tu computadora. Revisa que esté encendida y en la misma red Wi-Fi que este teléfono.",
+    "loading": "Cargando…",
+    "cantReach": "No se puede conectar con Loner-Strike"
+  },
+  "phoneSetup": {
+    "title": "Termina la instalación en tu computadora",
+    "text": "Loner-Strike todavía no está instalado. Ábrelo en la computadora donde está el juego, configúralo ahí y esta página se completa sola.",
+    "checkAgain": "Revisar de nuevo",
+    "useAnyway": "Usar igual"
+  },
+  "foot": {
+    "website": "Sitio web",
+    "docs": "Documentación",
+    "madeBy": "Hecho por <link>nanoshrine</link>"
+  },
+  "more": {
+    "tab": "Más",
+    "toLookAt": "{{n}} para revisar",
+    "sheet": "Más secciones",
+    "mine": "Estas abren tu propio juego, no {{server}}."
+  },
+  "serverState": {
+    "unreachable": "sin conexión",
+    "running": "corriendo",
+    "settingUp": "instalando",
+    "failed": "sin terminar",
+    "crashed": "crasheó",
+    "stopped": "detenido"
+  },
+  "servers": {
+    "all": "Todos los servidores",
+    "allCount": "Todos los servidores ({{n}})",
+    "shared": "Compartidos",
+    "sharedWithYou": "compartido contigo",
+    "admin": "Admin",
+    "moderator": "Moderador",
+    "new": "Nuevo servidor"
+  },
+  "tools": {
+    "overview": "Resumen",
+    "updatesReady_one": "{{count}} actualización lista",
+    "updatesReady_other": "{{count}} actualizaciones listas",
+    "updatesReady_many": "{{count}} actualizaciones listas",
+    "communityUpdatesReady_one": "{{count}} actualización de la comunidad lista",
+    "communityUpdatesReady_other": "{{count}} actualizaciones de la comunidad listas",
+    "communityUpdatesReady_many": "{{count}} actualizaciones de la comunidad listas"
+  },
+  "working": {
+    "more": "(+{{n}} más)"
+  },
+  "strip": {
+    "cantReach": "Sin conexión",
+    "notHosting": "No estás hosteando",
+    "notRunning": "No está corriendo",
+    "players": "{{n}}/{{max}} jugadores",
+    "bots_one": "({{count}} bot)",
+    "bots_other": "({{count}} bots)",
+    "bots_many": "({{count}} bots)",
+    "left": "quedan {{time}}",
+    "next": "sigue {{map}}",
+    "paused": "En pausa",
+    "recording": "Grabando",
+    "scoreRounds": "Rondas ganadas: T {{t}}, CT {{ct}}",
+    "scoreKills": "Kills: T {{t}}, CT {{ct}}",
+    "scoreKillsByTeam": "Kills por equipo: T {{t}}, CT {{ct}}",
+    "rounds": "rondas",
+    "kills": "kills",
+    "updating": "Actualizando…",
+    "healthTab": "Su pestaña Salud",
+    "updateWaiting": "Actualización pendiente",
+    "reconnecting": "Reconectando…",
+    "live": "En vivo"
+  },
+  "uptime": {
+    "justStarted": "recién arrancó",
+    "min": "activo {{m}} min",
+    "hours": "activo {{h}} h {{m}} min",
+    "days": "activo {{d}} d {{h}} h"
+  },
+  "where": {
+    "server": "Servidor: <b>{{name}}</b>",
+    "sharedAdmin": "compartido contigo como admin",
+    "sharedModerator": "compartido contigo como moderador",
+    "back": "Volver a mi juego",
+    "yourGame": "Tu juego"
+  },
+  "waiting": {
+    "gameOpenComputer": "Esto funciona en una partida que hosteas. {{game}} está abierto, pero no está hosteando una partida: empieza una desde su menú Nueva partida, o elige una en Jugar y Loner-Strike lo reinicia.",
+    "gameOpenPhone": "Esto funciona en una partida que hosteas. {{game}} está abierto, pero no está hosteando una partida: empieza una desde su menú Nueva partida, o ciérralo en la computadora y empieza una desde Jugar.",
+    "start": "Esto funciona en una partida que hosteas. Empieza una desde Jugar y esta página se completa sola.",
+    "goToPlay": "Ir a Jugar",
+    "startGame": "Empezar una partida",
+    "notSetUp": "Loner-Strike todavía no está instalado en este juego, así que no hay nada que controlar.",
+    "setUp": "Instalarlo"
+  },
+  "homeHint": {
+    "ios": "Pon Loner-Strike en tu pantalla de inicio: toca <b>Compartir</b> y luego <b>Agregar a inicio</b>. Se abre como una app.",
+    "android": "Pon Loner-Strike en tu pantalla de inicio: toca <b>⋮</b> y luego <b>Agregar a la pantalla principal</b>.",
+    "gotIt": "Entendido"
+  }
+}
