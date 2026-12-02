@@ -1,0 +1,243 @@
+# Ukrainian (uk) glossary
+
+Locale `uk`, AMX Mod X code `ua`. Read this before translating anything into Ukrainian, and
+add to it when you settle a new term.
+
+## Tone
+
+- **ти, not ви.** Loner-Strike talks like a teammate: short, friendly, direct (the English
+  voice is "Check it's on", "Try again"). The Ukrainian CS community (Discord, forums,
+  in-game chat, YouTube) uses ти between players, and a formal ви next to "фраг" and "кемпити"
+  reads like a bank. So: "Перевір, що комп'ютер увімкнено", "Обери мапу".
+- **Buttons, menu items, tabs: infinitive or noun**, as Ukrainian software does: "Зберегти",
+  "Скасувати", "Застосувати", "Перезапустити". Sentences that ask the player to do something
+  use the ти imperative: "Спробуй ще раз", "Відкрий налаштування".
+- Busy labels: "Збереження…", "Завантаження…" (noun + ellipsis "…").
+- Status/past results: impersonal or passive ("Збережено.", "Не вдалося підключитися до гри.").
+  "Couldn't X" = "Не вдалося X" (never "Не міг").
+- Quotes: «…». Ellipsis: "…". Dash: " — ". Decimal comma (44,1 кГц). Apostrophe: ' (ASCII,
+  as Ukrainian keyboards type it: "комп'ютер", "з'єднання", "м'ясо").
+- Write normal Ukrainian, not surzhyk or Russian calques: "мапа" (not "карта" for a level),
+  "налаштування" (not "настройки"), "гравець", "вилучити/видалити", "наразі".
+- Capitalization: sentence case only ("Режим гри", not "Режим Гри").
+
+## Names (never translated)
+
+Loner-Strike, Counter-Strike, CS 1.6, Condition Zero, CZ, Steam, CrossOver, Wine, AMX Mod X,
+AMXX, ReGameDLL, ReHLDS, Metamod, GameBanana, Discord, YaPB, PODBot, SyPB, E-Bot, HLTV,
+nanoshrine, map names (de_dust2), chat commands (/rtv, /menu), console commands, cvars,
+file names, F-keys (F3).
+
+## CS gameplay
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| round | раунд | |
+| match | матч | |
+| game (a running game) | гра | "your game" = твоя гра |
+| map | мапа | community word; "карта" sounds Russian-ish for levels |
+| map rotation / map cycle | ротація мап | |
+| next map | наступна мапа | |
+| mode, game mode | режим, режим гри | mode names (Classic, Deathmatch, Zombie Plague) stay English |
+| bot / bots | бот / боти | |
+| bot difficulty | складність ботів | Easy/Normal/Hard/Expert = Легка/Звичайна/Складна/Експерт |
+| bot style | стиль ботів | style names (Pub server, Gods) per `games` |
+| player | гравець | |
+| team | команда | |
+| Terrorists / Counter-Terrorists | терористи / контртерористи | short: T / CT stay Latin |
+| spectator(s) | глядач(і) | |
+| bomb | бомба (C4) | |
+| plant / defuse | закласти / знешкодити (дефьюз) | "дефьюз" ok in casual lines |
+| bomb site | точка закладання (A/B) | "плент" only in chat flavor |
+| hostage(s) | заручник(и) | rescue = врятувати |
+| VIP | VIP | |
+| frag / kill | фраг / вбивство | "kills" stat = вбивства |
+| death(s) | смерть / смерті | |
+| headshot | хедшот | |
+| knife | ніж | knife round = ножовий раунд |
+| AWP, AK-47, M4A1, Deagle | unchanged | weapon names stay as the game shows them |
+| grenade, HE / flash / smoke | граната, HE / флешка / смок | |
+| spawn | спавн | respawn = відродження; "spawn protection" = захист після спавну |
+| buy, buy menu, buy time | купівля, меню купівлі, час купівлі | verb: купити |
+| money | гроші | start money = стартові гроші |
+| friendly fire | вогонь по своїх | standard Ukrainian CS term |
+| time limit | ліміт часу | |
+| round time | час раунду | |
+| freeze time | час заморозки | |
+| win / lose / draw | перемога / поразка / нічия | |
+| score | рахунок | |
+| clutch, eco, rush, camp | клатч, еко, раш, кемпити | transliterated as players say them |
+| sniper spot / camp spot | снайперська позиція / кемп-позиція | |
+| warmup | розминка | |
+| overtime | овертайм | |
+| deathmatch | Deathmatch | mode name |
+| zombie / human | зомбі / людина | |
+| gravity | гравітація | |
+| ping | пінг | |
+| lag | лаг | |
+| server's slots | слоти | |
+
+## App
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| app | застосунок | not "додаток" |
+| the computer | комп'ютер | |
+| phone, phone panel | телефон, панель на телефоні | |
+| Play (page) | Грати | |
+| Rules (page) | Правила | match settings, not legal rules |
+| Bots (page) | Боти | |
+| Mods (page) | Моди | |
+| Add-ons | Доповнення | extras on top of any mode |
+| Get more (page) | Більше контенту | page for downloading maps/mods; keep short |
+| Community | Спільнота | |
+| Moderation | Модерація | |
+| Settings | Налаштування | |
+| Setup / set up | налаштування гри / налаштувати | the install step: "Встановлення" when it means installing files |
+| install / uninstall | встановити / вилучити | |
+| update | оновлення / оновити | |
+| server | сервер | |
+| dedicated server | виділений сервер | |
+| host / hosting | хостити / хостинг | "host a game" = запустити гру як сервер / хостити |
+| admin / moderator | адмін / модератор | |
+| ban / kick / mute | бан / кік / мут; забанити / кікнути / замутити | community words |
+| report (player report) | скарга | |
+| preset | пресет | |
+| plugin | плагін | |
+| nav (navigation file) | nav-файл / навігація | "nav" alone stays Latin in tool names |
+| waypoints | вейпоінти | other bots' path files |
+| hint (bot hint) | підказка | |
+| Tools | Інструменти | |
+| map editor | редактор мап | |
+| Game Mode Studio / Studio | Game Mode Studio / Студія | product name stays English, short form "Студія" |
+| Game Mode Menu | Game Mode Menu (меню режимів) | in-game menu name stays English, F3 |
+| sprite | спрайт | |
+| spray | спрей | |
+| backup | резервна копія / бекап | buttons: "Резервна копія" |
+| restore | відновити | |
+| friends | друзі | |
+| invite | запросити / запрошення | |
+| agent (AI agents page) | агент | |
+| console | консоль | |
+| log | журнал | |
+| download | завантажити | upload = вивантажити / надіслати |
+| folder | тека | |
+| file | файл | |
+| beta | бета | |
+| preview | перегляд | |
+| demo (recording) | демо / демозапис | |
+
+## UI verbs and words
+
+| English | Ukrainian |
+|---|---|
+| Save / Saving… / Saved | Зберегти / Збереження… / Збережено |
+| Cancel | Скасувати |
+| Close | Закрити |
+| OK | OK |
+| Back | Назад |
+| Apply | Застосувати |
+| Restart | Перезапустити |
+| Remove | Вилучити |
+| Delete | Видалити |
+| Add | Додати |
+| Edit | Змінити / Редагувати |
+| Rename | Перейменувати |
+| Open | Відкрити |
+| Start / Stop | Запустити / Зупинити |
+| Undo / Redo | Скасувати дію / Повторити (toast "Undo" = Відмінити) |
+| Try again | Спробувати ще раз |
+| Look again | Шукати знову |
+| Copy | Копіювати |
+| Import / Export | Імпорт / Експорт |
+| Enable / Disable; On / Off | Увімкнути / Вимкнути; Увімк. / Вимк. |
+| Loading… | Завантаження… |
+| Working… | Виконується… |
+| Search | Пошук |
+| Show all | Показати все |
+| More | Ще |
+| Default | За замовчуванням |
+| Unsaved changes | Незбережені зміни |
+| Leave (page) | Вийти |
+
+## Units and keys
+
+h / min / sec / d = год / хв / с / д; KB/MB/GB = КБ/МБ/ГБ; kHz = кГц; ms = мс.
+Ukrainian keyboards print Latin key labels: Ctrl, Shift, Alt, Tab, Esc, Enter stay; Space =
+Пробіл; arrows = Вгору/Вниз/Ліворуч/Праворуч; mouse = ліва/права/середня кнопка миші.
+
+## Plurals
+
+one (1, 21, 31…), few (2-4, 22-24…), many (0, 5-20, 25-30…), other (fractions). Write all four:
+`_other` normally takes the genitive singular like fractions ("1,5 хвилини").
+Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("кожна {{count}}-а хвиля").
+
+## Settled while translating (app namespaces)
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Health (server tab) | Стан | |
+| Overview (tab) | Огляд | |
+| Shared control | Спільне керування | |
+| Match mode | режим матчу | the mode name in lists stays "Match (5v5)" |
+| Classic, Deathmatch, Free for all, Surf, Jailbreak, Last Stand, Battle Royale, Duos, Squads, Knife arena, Grenade War, Scoutz & Knivez, Quake sounds | unchanged | mode names stay English |
+| AWP only / Deagle only / Knives only / Pistols only | Лише AWP / Лише Deagle / Лише ножі / Лише пістолети | descriptive, translated |
+| knife round | ножовий раунд | |
+| half-time | половина (зміна сторін) | |
+| scrim / pick-up game | скрім / мікс | |
+| captain | капітан | |
+| tactical pause | тактична пауза | |
+| warmup | розминка | |
+| Find Servers, LAN (game window) | Find Servers, LAN | CS 1.6 has no Ukrainian UI; keep the game's labels |
+| player slot | слот гравця | |
+| Bot style names | Оригінал, Лобі новачків, Паблік, Змішане лобі, LAN-паті, Матчмейкінг, Олди, Ветерани, У зоні, Боги, Читери | `games:botStyle.*` |
+| Personality (bots) | Характер | levels: Нейтральний / М'який / Звичайний / Сильний / Перебільшений |
+| Smarter chat | Розумніший чат | |
+| written lines (bot chat) | написані фрази | |
+| learn / teach a map | вивчити мапу / навчити ботів мапам | |
+| round-end music | музика кінця раунду | |
+| announcer | диктор | Quake lines (First blood…) stay English |
+| sound pack / texture pack | звуковий пак / пак текстур | |
+| weapon skin / player model | скін зброї / модель гравця | |
+| favorite (map) | улюблена | |
+| hidden (map) | приховані | |
+| Backups & defaults | Резервні копії та стандартні | |
+| Backup & restore | Резервна копія та відновлення | |
+| Restore default(s) | Скинути до стандартного / стандартних | |
+| Run full setup | Повне налаштування | |
+| Repair | Відновити | |
+| Remove everything | Вилучити все | |
+| sign out (phones) | від'єднати | |
+| Use on your phone | На телефоні | |
+| bottle (CrossOver) | «пляшка» CrossOver | |
+| AI agents | ШІ-агенти | |
+| token / bridge / port | токен / міст / порт | |
+| relay (playit.gg) | ретранслятор | |
+| sharing (playit.gg) | доступ (відкрити/закрити доступ) | |
+| Who can join | Хто може зайти | |
+| Your server | Твій сервер | |
+| Anyone with the address / Listed on Steam | Будь-хто з адресою / У списку Steam | match on the server pages |
+| join password | пароль для входу | |
+| Peaceful bots | Мирні боти | |
+| God mode / Noclip | Режим бога / Noclip | |
+| slay / slap / freeze | вбити / ляпас / заморозити | |
+| regulars | постійні гравці / постійні боти | |
+| Settings, App, Language | Налаштування, Застосунок, Мова | |
+
+### In-game option labels (for `loner_ua.txt`; the app's notes quote them)
+
+| English | Ukrainian |
+|---|---|
+| Fixed / Fill server / Per human | Фіксовано / Заповнювати сервер / На кожну людину |
+| Minimal / Radio (bot_chatter) | Мінімум / Радіо |
+| None (rogues) | Немає |
+| Remove (map weapons) | Прибрати |
+| Players vote / Next on the list / Random from the list | Голосування гравців / Наступний у списку / Випадковий зі списку |
+| Friendly / Normal / Toxic (lobby mood) | Дружнє / Звичайне / Токсичне (лобі) |
+| Closet / Mixed / Rage | Прихований / Змішаний / Рейдж |
+| Rarely / Their own way / Mostly / Always | Рідко / По-своєму / Здебільшого / Завжди |
+| Bots can be rude | Боти можуть грубіянити |
+| Bots answer you | Боти відповідають |
+| Spawn protection | Захист після спавну |
+| Welcome screen | Вітальний екран |
+| Random (spawns) | Випадкові |
