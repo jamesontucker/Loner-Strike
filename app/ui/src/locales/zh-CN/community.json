@@ -593,5 +593,45 @@
   "aboutPrefab": "它是什么，一句话",
   "aboutThing": "它做什么，一句话",
   "listGaveNoReason": "Loner-Strike 列表没有给出原因。",
-  "remixCreditLine": "{{author}} 的 <b>{{name}}</b> 的改编：包、它的 README 和 GameBanana 文字都会给它署名。"
+  "remixCreditLine": "{{author}} 的 <b>{{name}}</b> 的改编：包、它的 README 和 GameBanana 文字都会给它署名。",
+  "risk": {
+    "serverCommands": "会运行服务器命令",
+    "amxCommands": "会运行 AMX Mod X 命令",
+    "pluginCalls": "会调用其他插件",
+    "kicksPlayers": "可以踢出玩家",
+    "inline": {
+      "serverCommands": "会运行服务器命令",
+      "amxCommands": "会运行 AMX Mod X 命令",
+      "pluginCalls": "会调用其他插件",
+      "kicksPlayers": "可以踢出玩家"
+    },
+    "question": "这个模式不止用于它自己的游戏：它{{list}}。Game Mode Studio 模式只能运行它的检查所允许的命令，但运行时会作用于你的服务器。要安装吗？",
+    "questionDiffers": "这个模式做的比它的列表条目说的更多：它{{list}}。Game Mode Studio 模式只能运行它的检查所允许的命令，但运行时会作用于你的服务器。要安装吗？"
+  },
+  "trust": {
+    "pulled": {
+      "label": "已下架",
+      "note": "Loner-Strike 团队已下架它，所以应用不会安装。"
+    },
+    "content": {
+      "label": "内容",
+      "note": "只安装地图内容（地图、贴图、模型、声音）；没有任何会运行代码的东西。"
+    },
+    "notListed": {
+      "label": "未检查",
+      "note": "这个模式还不在 Loner-Strike 列表中，所以不能试玩。作者可以用“添加到社区”把它加进来。"
+    },
+    "settingsOnly": {
+      "label": "只有设置",
+      "note": "只有设置和规则：没有插件，没有任何会运行代码的东西。"
+    },
+    "settingsRisky": {
+      "label": "只有设置",
+      "note": "Game Mode Studio 模式：没有自己的插件，但不止用于它自己的游戏（见徽章）。"
+    },
+    "plugins": {
+      "label": "插件",
+      "note": "它会运行插件，而带插件的模式暂时不能从社区安装。用 Game Mode Studio 做的模式可以。"
+    }
+  }
 }

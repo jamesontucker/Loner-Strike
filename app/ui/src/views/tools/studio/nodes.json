@@ -8898,7 +8898,7 @@
    "type": "game.run_command",
    "title": "Run Server Command",
    "category": "Advanced",
-   "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"runs server commands\".",
+   "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"Runs server commands\".",
    "inputs": [
     {
      "id": "exec",
@@ -11456,7 +11456,7 @@
    "type": "player.kick",
    "title": "Kick",
    "category": "Players",
-   "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"kicks players\". (Bans stay with the app's admins: use Notify Admins.)",
+   "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"Can kick players\". (Bans stay with the app's admins: use Notify Admins.)",
    "inputs": [
     {
      "id": "exec",

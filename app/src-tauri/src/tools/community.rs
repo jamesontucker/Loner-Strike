@@ -954,6 +954,9 @@ fn search(refresh: bool) -> Result<Vec<Hit>, Option<Vec<Hit>>> {
 pub struct Trust {
     /// content | data | reviewed | verified | unreviewed | blocked
     pub level: &'static str,
+    /// which case of the rules (pulled, content, notListed, settingsOnly, settingsRisky,
+    /// plugins): the panel shows the label and note in the app's language by it
+    pub id: &'static str,
     /// a short label for the badge
     pub label: &'static str,
     /// the trust rules allow installing it from the app
@@ -981,22 +984,22 @@ pub struct Trust {
 ///   verified author (verified: installs after a stronger warning). Anything else, including
 ///   a tagged mode the index doesn't know, isn't installed from the app.
 pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
-    let t = |level, label, allowed, confirm: Option<String>, note: &str| Trust { level, label, allowed, confirm, note: note.into(), risks: vec![], risk_codes: vec![] };
+    let t = |id, level, label, allowed, confirm: Option<String>, note: &str| Trust { level, id, label, allowed, confirm, note: note.into(), risks: vec![], risk_codes: vec![] };
     if revoked || item.is_some_and(|i| i.status == Status::Revoked) {
-        return t("blocked", "Pulled", false, None, "The Loner-Strike team pulled this one, so the app won't install it.");
+        return t("pulled", "blocked", "Pulled", false, None, "The Loner-Strike team pulled this one, so the app won't install it.");
     }
     if kind != Kind::Mode {
-        return t("content", "Content", true, None, "Only map content is installed (maps, textures, models, sounds); nothing that runs code.");
+        return t("content", "content", "Content", true, None, "Only map content is installed (maps, textures, models, sounds); nothing that runs code.");
     }
     let Some(mode) = item.and_then(|i| i.mode.as_ref()) else {
-        return t("unreviewed", "Not checked", false, None, "This mode isn't in the Loner-Strike list yet, so it can't be tried. Its creator can add it with Add to Community.");
+        return t("notListed", "unreviewed", "Not checked", false, None, "This mode isn't in the Loner-Strike list yet, so it can't be tried. Its creator can add it with Add to Community.");
     };
     if mode.plugins.is_empty() {
         let risks = risk_words(&mode.capabilities);
         if risks.is_empty() {
-            return t("data", "Settings only", true, None, "Settings and rules only: no plugins, nothing that runs code.");
+            return t("settingsOnly", "data", "Settings only", true, None, "Settings and rules only: no plugins, nothing that runs code.");
         }
-        let mut tr = t("data", "Settings only", true, Some(risk_question(&risks)), "A Game Mode Studio mode: no plugins of its own, but it does more than its own game (see the badges).");
+        let mut tr = t("settingsRisky", "data", "Settings only", true, Some(risk_question(&risks)), "A Game Mode Studio mode: no plugins of its own, but it does more than its own game (see the badges).");
         tr.risks = risks;
         tr.risk_codes = known_codes(&mode.capabilities);
         return tr;
@@ -1004,6 +1007,7 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
     // plugin modes aren't shared or installed from the community for now (whatever an index
     // says about their review); Game Mode Studio modes are settings only and install like content
     t(
+        "plugins",
         "unreviewed",
         "Plugins",
         false,

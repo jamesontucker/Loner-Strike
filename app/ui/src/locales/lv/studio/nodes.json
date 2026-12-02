@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Palaist servera komandu",
-      "help": "Palaiž servera konsoles komandu, piemēram, sv_gravity 400 vai mp_restartgame 1. Komandas, kas skar paroles, failus, spraudņus vai aizver serveri, tiek atteiktas, un tikai viena komanda vienlaikus (bez ; ). Kopienas režīmi, kas to izmanto, rāda „palaiž servera komandas”.",
-      "risk": "Atļauti tikai spēles iestatījumi un īss drošu komandu saraksts; viss cits tiek atteikts, un pins „Izpildīts” ir „Nē”. Kopienas režīms, kam tas ir, rāda „palaiž servera komandas”.",
+      "help": "Palaiž servera konsoles komandu, piemēram, sv_gravity 400 vai mp_restartgame 1. Komandas, kas skar paroles, failus, spraudņus vai aizver serveri, tiek atteiktas, un tikai viena komanda vienlaikus (bez ; ). Kopienas režīmi, kas to izmanto, rāda „Palaiž servera komandas”.",
+      "risk": "Atļauti tikai spēles iestatījumi un īss drošu komandu saraksts; viss cits tiek atteikts, un pins „Izpildīts” ir „Nē”. Kopienas režīms, kam tas ir, rāda „Palaiž servera komandas”.",
       "example": "Kad sākas raunds, izpildās mezgls „Palaist servera komandu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Palaist AMX komandu",
       "help": "Palaiž AMX Mod X admina komandu (amx_slay, amx_slap...). amx_rcon, amx_cvar uz parolēm, spraudņu ielāde, bani un adminu labojumi tiek atteikti.",
-      "risk": "Cauri tiek laistas tikai slap, slay, kick, say komandas, karšu maiņa uz īstām kartēm un atļauti iestatījumi. Kopienas režīms ar šo rāda „palaiž AMX komandas”.",
+      "risk": "Cauri tiek laistas tikai slap, slay, kick, say komandas, karšu maiņa uz īstām kartēm un atļauti iestatījumi. Kopienas režīms ar šo rāda „Palaiž AMX Mod X komandas”.",
       "example": "Kad sākas raunds, izpildās mezgls „Palaist AMX komandu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Izmest",
-      "help": "Izmet spēlētāju no servera ar iemeslu. Ja to dara aģents, vispirms pajautā; kopienas režīmi, kas to izmanto, rāda „izmet spēlētājus”. (Bani paliek lietotnes adminu ziņā: izmanto „Paziņot adminiem”.)",
-      "risk": "Izņem spēlētāju no servera. Kopienas režīms ar šo rāda „izmet spēlētājus”, tāpēc izmanto to tikai tad, ja režīmam tas vajadzīgs.",
+      "help": "Izmet spēlētāju no servera ar iemeslu. Ja to dara aģents, vispirms pajautā; kopienas režīmi, kas to izmanto, rāda „Var izmest spēlētājus”. (Bani paliek lietotnes adminu ziņā: izmanto „Paziņot adminiem”.)",
+      "risk": "Izņem spēlētāju no servera. Kopienas režīms ar šo rāda „Var izmest spēlētājus”, tāpēc izmanto to tikai tad, ja režīmam tas vajadzīgs.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Izmest”.",
       "in": {
         "exec": {

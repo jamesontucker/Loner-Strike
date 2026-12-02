@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Sunucu komutu çalıştır",
-      "help": "Bir sunucu konsol komutu çalıştırır, sv_gravity 400 veya mp_restartgame 1 gibi. Şifrelere, dosyalara, pluginlere dokunan ya da sunucuyu kapatan komutlar reddedilir ve aynı anda sadece bir komut çalışır (; yok). Bunu kullanan topluluk modlarında \"sunucu komutları çalıştırır\" yazar.",
-      "risk": "Sadece oynanış ayarlarına ve kısa bir güvenli komut listesine izin verilir; diğer her şey reddedilir ve \"Çalıştı\" Hayır olur. Bunu içeren bir topluluk modunda \"sunucu komutları çalıştırır\" yazar.",
+      "help": "Bir sunucu konsol komutu çalıştırır, sv_gravity 400 veya mp_restartgame 1 gibi. Şifrelere, dosyalara, pluginlere dokunan ya da sunucuyu kapatan komutlar reddedilir ve aynı anda sadece bir komut çalışır (; yok). Bunu kullanan topluluk modlarında \"Sunucu komutları çalıştırır\" yazar.",
+      "risk": "Sadece oynanış ayarlarına ve kısa bir güvenli komut listesine izin verilir; diğer her şey reddedilir ve \"Çalıştı\" Hayır olur. Bunu içeren bir topluluk modunda \"Sunucu komutları çalıştırır\" yazar.",
       "example": "Raunt başlayınca \"Sunucu komutu çalıştır\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "AMX komutu çalıştır",
       "help": "Bir AMX Mod X admin komutu çalıştırır (amx_slay, amx_slap...). amx_rcon, şifreler üzerinde amx_cvar, plugin yükleme, banlar ve admin düzenlemeleri reddedilir.",
-      "risk": "Sadece slap, slay, kick, say komutları, gerçek haritalara harita değişiklikleri ve izin verilen ayarlar geçer. Bunu içeren bir topluluk modunda \"AMX komutları çalıştırır\" yazar.",
+      "risk": "Sadece slap, slay, kick, say komutları, gerçek haritalara harita değişiklikleri ve izin verilen ayarlar geçer. Bunu içeren bir topluluk modunda \"AMX Mod X komutları çalıştırır\" yazar.",
       "example": "Raunt başlayınca \"AMX komutu çalıştır\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Kickle",
-      "help": "Oyuncuyu bir sebeple sunucudan kickler. Bunu bir ajan yapıyorsa önce sorar; bunu kullanan topluluk modlarında \"oyuncu kickler\" görünür. (Banlar uygulamanın adminlerinde kalır: \"Adminlere bildir\"i kullan.)",
-      "risk": "Oyuncuyu sunucudan atar. Bunu içeren bir topluluk modunda \"oyuncu kickler\" görünür, o yüzden sadece mod gerçekten gerektiriyorsa kullan.",
+      "help": "Oyuncuyu bir sebeple sunucudan kickler. Bunu bir ajan yapıyorsa önce sorar; bunu kullanan topluluk modlarında \"Oyuncu kickleyebilir\" görünür. (Banlar uygulamanın adminlerinde kalır: \"Adminlere bildir\"i kullan.)",
+      "risk": "Oyuncuyu sunucudan atar. Bunu içeren bir topluluk modunda \"Oyuncu kickleyebilir\" görünür, o yüzden sadece mod gerçekten gerektiriyorsa kullan.",
       "example": "Oyuncu spawn olunca \"Kickle\" çalışır.",
       "in": {
         "exec": {

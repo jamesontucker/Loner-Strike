@@ -23,7 +23,7 @@ import { useToolCrumbs, type Crumb } from "../common/shell";
 import { Empty, Loading } from "../common";
 import type { ToolProps } from "../registry";
 import {
-  BADGE_LABEL, KIND_LABEL, NOTE_MAX, REPORT_REASONS, ago, browse, details, launch, remixCreature, remixMap, report, sizeText, startModes, tryIt,
+  BADGE_LABEL, KIND_LABEL, NOTE_MAX, REPORT_REASONS, ago, browse, details, launch, remixCreature, remixMap, report, riskName, riskQuestion, sizeText, startModes, trustConfirm, trustLabel, trustNote, tryIt,
   type Details, type Entry, type Model, type ReportReason, type Trust,
 } from "./communityApi";
 import Publish from "./Publish";
@@ -292,11 +292,11 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
       ))}
       {/* (no negative tag on a page that's only tagged on GameBanana: only the positive Checked) */}
       {trust && (trust.level === "reviewed" || trust.level === "verified" || (trust.level === "unreviewed" && listed)) && (
-        <span className={`tag cm-trust cm-trust-${trust.level}`} title={trust.note}>{trust.label}</span>
+        <span className={`tag cm-trust cm-trust-${trust.level}`} title={trustNote(trust)}>{trustLabel(trust)}</span>
       )}
-      {trust?.risks?.map((r) => (
-        <span key={r} className="tag cm-risk" title={tx("modeMoreOwnGame")}>
-          {r}
+      {(trust?.riskCodes ?? []).map((c, i) => (
+        <span key={c} className="tag cm-risk" title={tx("modeMoreOwnGame")}>
+          {riskName(c, trust?.risks?.[i])}
         </span>
       ))}
     </span>
@@ -439,7 +439,7 @@ function Creation({ d }: { d: Details }) {
     const r = await tryIt(d.model, d.id, confirmed, undefined, codes);
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.needsConfirm);
+      setAsk(r.riskCodes?.length ? riskQuestion(r.riskCodes, !!r.differs) : r.needsConfirm);
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }
@@ -527,7 +527,7 @@ function Creation({ d }: { d: Details }) {
         <div className="cm-try">
           {stage.state === "asking" && (ask || d.trust.confirm) ? (
             <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")}>
-              <p>{ask || d.trust.confirm}</p>
+              <p>{ask || trustConfirm(d.trust)}</p>
               <div className="row">
                 <button className="btn primary" onClick={() => go(true)}>{tx("install")}</button>
                 <button className="btn" onClick={() => setStage({ state: "idle" })}>{tx("cancel")}</button>
@@ -577,7 +577,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justMode") : d.kind === "creature" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>
@@ -692,11 +692,11 @@ function badgesOf(d: Details): Entry["badges"] {
 
 function TrustNote({ trust, listed }: { trust: Trust; listed: boolean }) {
   // a mode that's only tagged on GameBanana: the plain reason, no "Not checked" label
-  if (!listed && trust.level === "unreviewed") return <p className="muted small-note" data-testid="cm-not-listed">{trust.note}</p>;
+  if (!listed && trust.level === "unreviewed") return <p className="muted small-note" data-testid="cm-not-listed">{trustNote(trust)}</p>;
   const tone = trust.level === "blocked" || trust.level === "unreviewed" ? "bad" : trust.level === "verified" ? "warn" : "ok";
   return (
     <p className={`cm-trustline ${tone}`}>
-      <strong>{trust.label}.</strong> {trust.note}
+      <strong>{trustLabel(trust)}.</strong> {trustNote(trust)}
       {!listed && trust.level === "content" ? tx("isntLonerStrikeList") : ""}
     </p>
   );

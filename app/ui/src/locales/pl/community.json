@@ -665,5 +665,45 @@
   "aboutPrefab": "Co to jest, w jednym zdaniu",
   "aboutThing": "Co to robi, w jednym zdaniu",
   "listGaveNoReason": "lista Loner-Strike nie podała powodu.",
-  "remixCreditLine": "Remiks <b>{{name}}</b> autorstwa {{author}}: paczka, jej README i opis na GameBanana podają autora."
+  "remixCreditLine": "Remiks <b>{{name}}</b> autorstwa {{author}}: paczka, jej README i opis na GameBanana podają autora.",
+  "risk": {
+    "serverCommands": "Uruchamia komendy serwera",
+    "amxCommands": "Uruchamia komendy AMX Mod X",
+    "pluginCalls": "Wywołuje inne pluginy",
+    "kicksPlayers": "Może wyrzucać graczy",
+    "inline": {
+      "serverCommands": "uruchamia komendy serwera",
+      "amxCommands": "uruchamia komendy AMX Mod X",
+      "pluginCalls": "wywołuje inne pluginy",
+      "kicksPlayers": "może wyrzucać graczy"
+    },
+    "question": "Ten tryb robi więcej niż jego własna gra: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?",
+    "questionDiffers": "Ten tryb robi więcej, niż podaje jego wpis na liście: {{list}}. Tryb z Game Mode Studio może uruchamiać tylko komendy, na które pozwalają jego kontrole, ale działa na twoim serwerze, dopóki jest włączony. Zainstalować?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Wycofane",
+      "note": "Zespół Loner-Strike to wycofał, więc aplikacja tego nie zainstaluje."
+    },
+    "content": {
+      "label": "Zawartość",
+      "note": "Instalowana jest tylko zawartość map (mapy, tekstury, modele, dźwięki); nic, co uruchamia kod."
+    },
+    "notListed": {
+      "label": "Niesprawdzone",
+      "note": "Tego trybu nie ma jeszcze na liście Loner-Strike, więc nie da się go wypróbować. Autor może go dodać przez „Dodaj do Społeczności”."
+    },
+    "settingsOnly": {
+      "label": "Tylko ustawienia",
+      "note": "Tylko ustawienia i zasady: bez pluginów, nic, co uruchamia kod."
+    },
+    "settingsRisky": {
+      "label": "Tylko ustawienia",
+      "note": "Tryb z Game Mode Studio: bez własnych pluginów, ale robi więcej niż jego własna gra (zobacz odznaki)."
+    },
+    "plugins": {
+      "label": "Pluginy",
+      "note": "Uruchamia pluginy, a trybów z pluginami nie da się jeszcze instalować ze społeczności. Tryby z Game Mode Studio – tak."
+    }
+  }
 }

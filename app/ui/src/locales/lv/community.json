@@ -641,5 +641,45 @@
   "aboutPrefab": "Kas tas ir, vienā teikumā",
   "aboutThing": "Ko tas dara, vienā teikumā",
   "listGaveNoReason": "Loner-Strike saraksts nenorādīja iemeslu.",
-  "remixCreditLine": "Remikss no <b>{{name}}</b>, autors {{author}}: pakotne, tās README un GameBanana teksts to norāda."
+  "remixCreditLine": "Remikss no <b>{{name}}</b>, autors {{author}}: pakotne, tās README un GameBanana teksts to norāda.",
+  "risk": {
+    "serverCommands": "Palaiž servera komandas",
+    "amxCommands": "Palaiž AMX Mod X komandas",
+    "pluginCalls": "Izsauc citus spraudņus",
+    "kicksPlayers": "Var izmest spēlētājus",
+    "inline": {
+      "serverCommands": "palaiž servera komandas",
+      "amxCommands": "palaiž AMX Mod X komandas",
+      "pluginCalls": "izsauc citus spraudņus",
+      "kicksPlayers": "var izmest spēlētājus"
+    },
+    "question": "Šis režīms dara vairāk nekā tikai savu spēli: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?",
+    "questionDiffers": "Šis režīms dara vairāk, nekā saka tā ieraksts sarakstā: tas {{list}}. Game Mode Studio režīms var palaist tikai tās komandas, ko atļauj tā pārbaudes, taču, kamēr tas darbojas, tas iedarbojas uz tavu serveri. Instalēt?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Atsaukts",
+      "note": "Loner-Strike komanda to atsauca, tāpēc lietotne to neinstalē."
+    },
+    "content": {
+      "label": "Saturs",
+      "note": "Tiek instalēts tikai karšu saturs (kartes, tekstūras, modeļi, skaņas); nekas, kas palaiž kodu."
+    },
+    "notListed": {
+      "label": "Nav pārbaudīts",
+      "note": "Šī režīma vēl nav Loner-Strike sarakstā, tāpēc to nevar izmēģināt. Tā autors var to pievienot ar „Pievienot Kopienai”."
+    },
+    "settingsOnly": {
+      "label": "Tikai iestatījumi",
+      "note": "Tikai iestatījumi un noteikumi: nav spraudņu, nekā tāda, kas palaiž kodu."
+    },
+    "settingsRisky": {
+      "label": "Tikai iestatījumi",
+      "note": "Game Mode Studio režīms: tam nav savu spraudņu, bet tas dara vairāk nekā tikai savu spēli (skati nozīmītes)."
+    },
+    "plugins": {
+      "label": "Spraudņi",
+      "note": "Tas palaiž spraudņus, un režīmus ar spraudņiem no kopienas vēl nevar instalēt. Game Mode Studio režīmus var."
+    }
+  }
 }

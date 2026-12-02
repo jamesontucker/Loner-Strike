@@ -1,7 +1,7 @@
 // Community creations' server side (tools/community.rs). Files live on GameBanana; the
 // Loner-Strike index adds modes, bot readiness, bot simulation results and trust.
 
-import { fmtNumber, tr, type Vars } from "../../../i18n";
+import { fmtList, fmtNumber, hasText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
@@ -14,11 +14,31 @@ export type Trust = {
   allowed: boolean;
   confirm: string | null;
   note: string;
-  /** what a mode does beyond its own game, in plain words ("Runs server commands"): a badge each */
+  /** which case of the trust rules (pulled, content, notListed, settingsOnly, settingsRisky,
+   *  plugins): label and note are shown by it in the app's language (trustLabel, trustNote) */
+  id?: string;
+  /** what a mode does beyond its own game, in English ("Runs server commands"); shown by
+   *  riskCodes in the app's language (riskName) */
   risks?: string[];
   /** the same as codes: sent back with the yes, so the install is bound to what was shown */
   riskCodes?: string[];
 };
+
+// what a mode does beyond its own game (community.rs RISKS), by code: community:risk.*
+const riskKey = (code: string) => code.replace(/_(\w)/g, (_, c: string) => c.toUpperCase());
+/** A risk badge in the app's language ("Runs server commands"); the English when the code is new. */
+export const riskName = (code: string, en = code) => (hasText(`community:risk.${riskKey(code)}`) ? tr(`community:risk.${riskKey(code)}`) : en);
+/** The question before installing a mode that does these (the app's own words are English). */
+export function riskQuestion(codes: string[], differs: boolean): string {
+  const known = codes.filter((c) => hasText(`community:risk.inline.${riskKey(c)}`));
+  const list = fmtList(known.map((c) => tr(`community:risk.inline.${riskKey(c)}`)));
+  return tr(differs ? "community:risk.questionDiffers" : "community:risk.question", { list });
+}
+/** A trust case's label and note in the app's language (the backend's English for a case it doesn't know). */
+export const trustLabel = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.label`) ? tr(`community:trust.${t.id}.label`) : t.label);
+export const trustNote = (t: Trust) => (t.id && hasText(`community:trust.${t.id}.note`) ? tr(`community:trust.${t.id}.note`) : t.note);
+/** The question a trust asks before installing, in the app's language. */
+export const trustConfirm = (t: Trust) => (t.confirm && t.riskCodes?.length ? riskQuestion(t.riskCodes, false) : t.confirm);
 
 export type Badge = "featured" | "bots" | "nav" | "checked" | "data";
 

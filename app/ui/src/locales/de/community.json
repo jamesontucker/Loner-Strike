@@ -617,5 +617,45 @@
   "aboutPrefab": "Was es ist, in einem Satz",
   "aboutThing": "Was es tut, in einem Satz",
   "listGaveNoReason": "die Loner-Strike-Liste hat keinen Grund genannt.",
-  "remixCreditLine": "Ein Remix von <b>{{name}}</b> (Original von {{author}}): Das Paket, seine README und der GameBanana-Text nennen das Original."
+  "remixCreditLine": "Ein Remix von <b>{{name}}</b> (Original von {{author}}): Das Paket, seine README und der GameBanana-Text nennen das Original.",
+  "risk": {
+    "serverCommands": "Führt Serverbefehle aus",
+    "amxCommands": "Führt AMX-Mod-X-Befehle aus",
+    "pluginCalls": "Ruft andere Plugins auf",
+    "kicksPlayers": "Kann Spieler kicken",
+    "inline": {
+      "serverCommands": "führt Serverbefehle aus",
+      "amxCommands": "führt AMX-Mod-X-Befehle aus",
+      "pluginCalls": "ruft andere Plugins auf",
+      "kicksPlayers": "kann Spieler kicken"
+    },
+    "question": "Dieser Modus verändert mehr als nur sein eigenes Spiel: Er {{list}}. Ein Game-Mode-Studio-Modus kann nur die Befehle ausführen, die seine Prüfungen erlauben, wirkt aber auf deinen Server, solange er läuft. Installieren?",
+    "questionDiffers": "Dieser Modus tut mehr, als sein Eintrag in der Liste sagt: Er {{list}}. Ein Game-Mode-Studio-Modus kann nur die Befehle ausführen, die seine Prüfungen erlauben, wirkt aber auf deinen Server, solange er läuft. Installieren?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Zurückgezogen",
+      "note": "Das Loner-Strike-Team hat das zurückgezogen, deshalb installiert die App es nicht."
+    },
+    "content": {
+      "label": "Inhalte",
+      "note": "Es werden nur Map-Inhalte installiert (Maps, Texturen, Modelle, Sounds); nichts, was Code ausführt."
+    },
+    "notListed": {
+      "label": "Nicht geprüft",
+      "note": "Dieser Modus ist noch nicht in der Loner-Strike-Liste, deshalb kannst du ihn nicht ausprobieren. Sein Ersteller kann ihn mit „Zur Community hinzufügen“ eintragen."
+    },
+    "settingsOnly": {
+      "label": "Nur Einstellungen",
+      "note": "Nur Einstellungen und Regeln: keine Plugins, nichts, was Code ausführt."
+    },
+    "settingsRisky": {
+      "label": "Nur Einstellungen",
+      "note": "Ein Game-Mode-Studio-Modus: keine eigenen Plugins, aber er verändert mehr als nur sein eigenes Spiel (siehe die Abzeichen)."
+    },
+    "plugins": {
+      "label": "Plugins",
+      "note": "Er führt Plugins aus, und Plugin-Modi lassen sich noch nicht aus der Community installieren. Modi aus dem Game Mode Studio schon."
+    }
+  }
 }

@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Ejecutar comando del servidor",
-      "help": "Ejecuta un comando de la consola del servidor, como sv_gravity 400 o mp_restartgame 1. Se rechazan los comandos que tocan contraseñas, archivos o plugins, o que cierran el servidor, y va un solo comando por vez (sin ; ). Los modos de la comunidad que lo usan muestran \"ejecuta comandos del servidor\".",
-      "risk": "Solo se permiten opciones de juego y una lista corta de comandos seguros; todo lo demás se rechaza y \"Se ejecutó\" del nodo da No. Un modo de la comunidad que lo tiene muestra \"ejecuta comandos del servidor\".",
+      "help": "Ejecuta un comando de la consola del servidor, como sv_gravity 400 o mp_restartgame 1. Se rechazan los comandos que tocan contraseñas, archivos o plugins, o que cierran el servidor, y va un solo comando por vez (sin ; ). Los modos de la comunidad que lo usan muestran \"Ejecuta comandos del servidor\".",
+      "risk": "Solo se permiten opciones de juego y una lista corta de comandos seguros; todo lo demás se rechaza y \"Se ejecutó\" del nodo da No. Un modo de la comunidad que lo tiene muestra \"Ejecuta comandos del servidor\".",
       "example": "Cuando empieza una ronda, se ejecuta \"Ejecutar comando del servidor\" y se muestra su resultado.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Ejecutar comando AMX",
       "help": "Ejecuta un comando de admin de AMX Mod X (amx_slay, amx_slap...). Se rechazan amx_rcon, amx_cvar sobre contraseñas, cargar plugins, bans y cambios de admins.",
-      "risk": "Solo pasan slap, slay, kick, comandos say, cambios a mapas que existen y opciones permitidas. Un modo de la comunidad con esto muestra \"ejecuta comandos AMX\".",
+      "risk": "Solo pasan slap, slay, kick, comandos say, cambios a mapas que existen y opciones permitidas. Un modo de la comunidad con esto muestra \"Ejecuta comandos de AMX Mod X\".",
       "example": "Cuando empieza una ronda, se ejecuta \"Ejecutar comando AMX\" y se muestra su resultado.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Kickear",
-      "help": "Kickea a un jugador del servidor con un motivo. Pregunta antes cuando lo hace un agente; los modos de la comunidad que lo usan muestran \"kickea jugadores\". (Los bans quedan en manos de los admins de la app: usa \"Avisar a los admins\".)",
-      "risk": "Saca al jugador del servidor. Un modo de la comunidad con esto muestra \"kickea jugadores\", así que úsalo solo cuando el modo lo necesite.",
+      "help": "Kickea a un jugador del servidor con un motivo. Pregunta antes cuando lo hace un agente; los modos de la comunidad que lo usan muestran \"Puede kickear jugadores\". (Los bans quedan en manos de los admins de la app: usa \"Avisar a los admins\".)",
+      "risk": "Saca al jugador del servidor. Un modo de la comunidad con esto muestra \"Puede kickear jugadores\", así que úsalo solo cuando el modo lo necesite.",
       "example": "Cuando un jugador spawnea, se ejecuta \"Kickear\".",
       "in": {
         "exec": {

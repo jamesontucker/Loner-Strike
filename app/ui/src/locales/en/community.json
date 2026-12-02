@@ -617,5 +617,45 @@
   "aboutPrefab": "What it is, in a sentence",
   "aboutThing": "What it does, in a sentence",
   "listGaveNoReason": "the Loner-Strike list gave no reason.",
-  "remixCreditLine": "A remix of <b>{{name}}</b> by {{author}}: the package, its README and the GameBanana text credit it."
+  "remixCreditLine": "A remix of <b>{{name}}</b> by {{author}}: the package, its README and the GameBanana text credit it.",
+  "risk": {
+    "serverCommands": "Runs server commands",
+    "amxCommands": "Runs AMX Mod X commands",
+    "pluginCalls": "Calls other plugins",
+    "kicksPlayers": "Can kick players",
+    "inline": {
+      "serverCommands": "runs server commands",
+      "amxCommands": "runs AMX Mod X commands",
+      "pluginCalls": "calls other plugins",
+      "kicksPlayers": "can kick players"
+    },
+    "question": "This mode does more than its own game: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?",
+    "questionDiffers": "This mode does more than its listing says: it {{list}}. A Game Mode Studio mode can only run the commands its checks allow, but it acts on your server while it runs. Install it?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Pulled",
+      "note": "The Loner-Strike team pulled this one, so the app won't install it."
+    },
+    "content": {
+      "label": "Content",
+      "note": "Only map content is installed (maps, textures, models, sounds); nothing that runs code."
+    },
+    "notListed": {
+      "label": "Not checked",
+      "note": "This mode isn't in the Loner-Strike list yet, so it can't be tried. Its creator can add it with Add to Community."
+    },
+    "settingsOnly": {
+      "label": "Settings only",
+      "note": "Settings and rules only: no plugins, nothing that runs code."
+    },
+    "settingsRisky": {
+      "label": "Settings only",
+      "note": "A Game Mode Studio mode: no plugins of its own, but it does more than its own game (see the badges)."
+    },
+    "plugins": {
+      "label": "Plugins",
+      "note": "It runs plugins, and plugin modes can't be installed from the community yet. Modes made in Game Mode Studio can."
+    }
+  }
 }

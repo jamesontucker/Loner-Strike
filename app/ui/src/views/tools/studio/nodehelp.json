@@ -17579,7 +17579,7 @@
 "game.run_command":{
 "title":"Run Server Command",
 "category":"Advanced",
-"what":"Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"runs server commands\".",
+"what":"Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"Runs server commands\".",
 "pins":[
 {
 "id":"exec",
@@ -17613,7 +17613,7 @@
 "game.amx_command",
 "amx.call"
 ],
-"risk":"Only gameplay settings and a short list of safe commands are allowed; anything else is refused and Ran is No. A community mode that has this shows \"runs server commands\".",
+"risk":"Only gameplay settings and a short list of safe commands are allowed; anything else is refused and Ran is No. A community mode that has this shows \"Runs server commands\".",
 "example":{
 "caption":"When a round starts, Run Server Command runs and its result is printed.",
 "nodes":[
@@ -17724,7 +17724,7 @@
 "amx.call",
 "amx.plugin_running"
 ],
-"risk":"Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"runs AMX commands\".",
+"risk":"Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"Runs AMX Mod X commands\".",
 "example":{
 "caption":"When a round starts, Run AMX Command runs and its result is printed.",
 "nodes":[
@@ -23531,7 +23531,7 @@
 "player.kick":{
 "title":"Kick",
 "category":"Players",
-"what":"Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"kicks players\". (Bans stay with the app's admins: use Notify Admins.)",
+"what":"Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"Can kick players\". (Bans stay with the app's admins: use Notify Admins.)",
 "pins":[
 {
 "id":"exec",
@@ -23560,7 +23560,7 @@
 "player.mute",
 "player.set_deaths"
 ],
-"risk":"Takes the player off the server. A community mode with this shows \"kicks players\", so use it only when the mode needs it.",
+"risk":"Takes the player off the server. A community mode with this shows \"Can kick players\", so use it only when the mode needs it.",
 "example":{
 "caption":"When a player spawns, Kick runs.",
 "nodes":[

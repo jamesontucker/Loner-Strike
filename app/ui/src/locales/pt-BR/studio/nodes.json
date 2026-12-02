@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Rodar comando do servidor",
-      "help": "Roda um comando no console do servidor, como sv_gravity 400 ou mp_restartgame 1. Comandos que mexem em senhas, arquivos, plugins ou que fecham o servidor são recusados, e só um comando por vez (sem ; ). Modos da comunidade que usam isso mostram \"Runs server commands\".",
-      "risk": "Só configurações de gameplay e uma lista curta de comandos seguros são permitidos; o resto é recusado e \"Rodou\" fica Não. Um modo da comunidade que tem isso mostra \"Runs server commands\".",
+      "help": "Roda um comando no console do servidor, como sv_gravity 400 ou mp_restartgame 1. Comandos que mexem em senhas, arquivos, plugins ou que fecham o servidor são recusados, e só um comando por vez (sem ; ). Modos da comunidade que usam isso mostram \"Roda comandos do servidor\".",
+      "risk": "Só configurações de gameplay e uma lista curta de comandos seguros são permitidos; o resto é recusado e \"Rodou\" fica Não. Um modo da comunidade que tem isso mostra \"Roda comandos do servidor\".",
       "example": "Quando um round começa, \"Rodar comando do servidor\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Rodar comando do AMX",
       "help": "Roda um comando de admin do AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar em senhas, carregamento de plugins, bans e edições de admins são recusados.",
-      "risk": "Só slap, slay, kick, comandos de say, trocas de mapa para mapas reais e configurações permitidas passam. Um modo da comunidade com isso mostra \"Runs AMX Mod X commands\".",
+      "risk": "Só slap, slay, kick, comandos de say, trocas de mapa para mapas reais e configurações permitidas passam. Um modo da comunidade com isso mostra \"Roda comandos do AMX Mod X\".",
       "example": "Quando um round começa, \"Rodar comando do AMX\" roda e o resultado é mostrado.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Kickar",
-      "help": "Kicka um jogador do servidor com um motivo. Pergunta antes quando um agente faz isso; modos da comunidade que usam isso mostram \"kicka jogadores\". (Bans ficam com os admins do app: use \"Avisar admins\".)",
-      "risk": "Tira o jogador do servidor. Um modo da comunidade com isso mostra \"kicka jogadores\", então use só quando o modo precisar.",
+      "help": "Kicka um jogador do servidor com um motivo. Pergunta antes quando um agente faz isso; modos da comunidade que usam isso mostram \"Pode kickar jogadores\". (Bans ficam com os admins do app: use \"Avisar admins\".)",
+      "risk": "Tira o jogador do servidor. Um modo da comunidade com isso mostra \"Pode kickar jogadores\", então use só quando o modo precisar.",
       "example": "Quando um jogador dá spawn, \"Kickar\" roda.",
       "in": {
         "exec": {

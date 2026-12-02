@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Run Server Command",
-      "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"runs server commands\".",
-      "risk": "Only gameplay settings and a short list of safe commands are allowed; anything else is refused and Ran is No. A community mode that has this shows \"runs server commands\".",
+      "help": "Runs a server console command, like sv_gravity 400 or mp_restartgame 1. Commands that touch passwords, files, plugins or quit the server are refused, and only one command at a time (no ; ). Community modes that use it show \"Runs server commands\".",
+      "risk": "Only gameplay settings and a short list of safe commands are allowed; anything else is refused and Ran is No. A community mode that has this shows \"Runs server commands\".",
       "example": "When a round starts, Run Server Command runs and its result is printed.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Run AMX Command",
       "help": "Runs an AMX Mod X admin command (amx_slay, amx_slap...). amx_rcon, amx_cvar on passwords, plugin loading, bans and admin edits are refused.",
-      "risk": "Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"runs AMX commands\".",
+      "risk": "Only slap, slay, kick, say commands, map changes to real maps and allowed settings are let through. A community mode with this shows \"Runs AMX Mod X commands\".",
       "example": "When a round starts, Run AMX Command runs and its result is printed.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Kick",
-      "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"kicks players\". (Bans stay with the app's admins: use Notify Admins.)",
-      "risk": "Takes the player off the server. A community mode with this shows \"kicks players\", so use it only when the mode needs it.",
+      "help": "Kicks a player from the server with a reason. Asks first when an agent does it; community modes that use it show \"Can kick players\". (Bans stay with the app's admins: use Notify Admins.)",
+      "risk": "Takes the player off the server. A community mode with this shows \"Can kick players\", so use it only when the mode needs it.",
       "example": "When a player spawns, Kick runs.",
       "in": {
         "exec": {

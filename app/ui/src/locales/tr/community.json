@@ -593,5 +593,45 @@
   "aboutPrefab": "Ne olduğu, bir cümleyle",
   "aboutThing": "Ne yaptığı, bir cümleyle",
   "listGaveNoReason": "Loner-Strike listesi bir sebep belirtmedi.",
-  "remixCreditLine": "<b>{{name}}</b> remix'i, yapan: {{author}}; paket, README'si ve GameBanana metni emeğini belirtir."
+  "remixCreditLine": "<b>{{name}}</b> remix'i, yapan: {{author}}; paket, README'si ve GameBanana metni emeğini belirtir.",
+  "risk": {
+    "serverCommands": "Sunucu komutları çalıştırır",
+    "amxCommands": "AMX Mod X komutları çalıştırır",
+    "pluginCalls": "Başka pluginleri çağırır",
+    "kicksPlayers": "Oyuncu kickleyebilir",
+    "inline": {
+      "serverCommands": "sunucu komutları çalıştırır",
+      "amxCommands": "AMX Mod X komutları çalıştırır",
+      "pluginCalls": "başka pluginleri çağırır",
+      "kicksPlayers": "oyuncu kickleyebilir"
+    },
+    "question": "Bu mod kendi oyunundan fazlasını yapıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?",
+    "questionDiffers": "Bu mod, listedeki kaydının söylediğinden fazlasını yapıyor: {{list}}. Bir Game Mode Studio modu sadece kontrollerinin izin verdiği komutları çalıştırabilir, ama çalıştığı sürece sunucunu etkiler. Kurulsun mu?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Kaldırıldı",
+      "note": "Loner-Strike ekibi bunu kaldırdı, bu yüzden uygulama kurmaz."
+    },
+    "content": {
+      "label": "İçerik",
+      "note": "Sadece harita içeriği kurulur (haritalar, texture'lar, modeller, sesler); kod çalıştıran hiçbir şey yok."
+    },
+    "notListed": {
+      "label": "Kontrol edilmedi",
+      "note": "Bu mod henüz Loner-Strike listesinde değil, bu yüzden denenemez. Yapan kişi \"Topluluğa ekle\" ile ekleyebilir."
+    },
+    "settingsOnly": {
+      "label": "Sadece ayarlar",
+      "note": "Sadece ayarlar ve kurallar: plugin yok, kod çalıştıran hiçbir şey yok."
+    },
+    "settingsRisky": {
+      "label": "Sadece ayarlar",
+      "note": "Bir Game Mode Studio modu: kendi plugini yok, ama kendi oyunundan fazlasını yapıyor (rozetlere bak)."
+    },
+    "plugins": {
+      "label": "Pluginler",
+      "note": "Plugin çalıştırıyor ve plugin modları henüz topluluktan kurulamıyor. Game Mode Studio'da yapılan modlar kurulabilir."
+    }
+  }
 }

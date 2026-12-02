@@ -641,5 +641,45 @@
   "aboutPrefab": "Qué es, en una oración",
   "aboutThing": "Qué hace, en una oración",
   "listGaveNoReason": "la lista de Loner-Strike no dio un motivo.",
-  "remixCreditLine": "Un remix de <b>{{name}}</b> por {{author}}: el paquete, su README y el texto de GameBanana le dan crédito."
+  "remixCreditLine": "Un remix de <b>{{name}}</b> por {{author}}: el paquete, su README y el texto de GameBanana le dan crédito.",
+  "risk": {
+    "serverCommands": "Ejecuta comandos del servidor",
+    "amxCommands": "Ejecuta comandos de AMX Mod X",
+    "pluginCalls": "Llama a otros plugins",
+    "kicksPlayers": "Puede kickear jugadores",
+    "inline": {
+      "serverCommands": "ejecuta comandos del servidor",
+      "amxCommands": "ejecuta comandos de AMX Mod X",
+      "pluginCalls": "llama a otros plugins",
+      "kicksPlayers": "puede kickear jugadores"
+    },
+    "question": "Este modo hace más que su propio juego: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus comprobaciones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?",
+    "questionDiffers": "Este modo hace más de lo que dice su entrada en la lista: {{list}}. Un modo de Game Mode Studio solo puede ejecutar los comandos que sus comprobaciones permiten, pero actúa sobre tu servidor mientras corre. ¿Instalarlo?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Retirado",
+      "note": "El equipo de Loner-Strike lo retiró, así que la app no lo instala."
+    },
+    "content": {
+      "label": "Contenido",
+      "note": "Solo se instala contenido de mapas (mapas, texturas, modelos, sonidos); nada que ejecute código."
+    },
+    "notListed": {
+      "label": "Sin revisar",
+      "note": "Este modo todavía no está en la lista de Loner-Strike, así que no se puede probar. Su creador puede agregarlo con \"Agregar a la Comunidad\"."
+    },
+    "settingsOnly": {
+      "label": "Solo opciones",
+      "note": "Solo opciones y reglas: sin plugins, nada que ejecute código."
+    },
+    "settingsRisky": {
+      "label": "Solo opciones",
+      "note": "Un modo de Game Mode Studio: sin plugins propios, pero hace más que su propio juego (mira las insignias)."
+    },
+    "plugins": {
+      "label": "Plugins",
+      "note": "Ejecuta plugins, y los modos con plugins todavía no se pueden instalar desde la comunidad. Los modos hechos en Game Mode Studio sí."
+    }
+  }
 }

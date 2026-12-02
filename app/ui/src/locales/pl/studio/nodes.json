@@ -5630,8 +5630,8 @@
     },
     "game~run_command": {
       "title": "Uruchom komendę serwera",
-      "help": "Uruchamia komendę konsoli serwera, np. sv_gravity 400 albo mp_restartgame 1. Komendy dotyczące haseł, plików, pluginów albo wyłączające serwer są odrzucane, i tylko jedna komenda naraz (bez ; ). Tryby społeczności, które tego używają, pokazują „uruchamia komendy serwera”.",
-      "risk": "Dozwolone są tylko ustawienia rozgrywki i krótka lista bezpiecznych komend; cała reszta jest odrzucana, a „Wykonano” to Nie. Tryb społeczności, który to ma, pokazuje „uruchamia komendy serwera”.",
+      "help": "Uruchamia komendę konsoli serwera, np. sv_gravity 400 albo mp_restartgame 1. Komendy dotyczące haseł, plików, pluginów albo wyłączające serwer są odrzucane, i tylko jedna komenda naraz (bez ; ). Tryby społeczności, które tego używają, pokazują „Uruchamia komendy serwera”.",
+      "risk": "Dozwolone są tylko ustawienia rozgrywki i krótka lista bezpiecznych komend; cała reszta jest odrzucana, a „Wykonano” to Nie. Tryb społeczności, który to ma, pokazuje „Uruchamia komendy serwera”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę serwera”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
@@ -5661,7 +5661,7 @@
     "game~amx_command": {
       "title": "Uruchom komendę AMX",
       "help": "Uruchamia komendę admina AMX Mod X (amx_slay, amx_slap...). amx_rcon, amx_cvar na hasłach, wczytywanie pluginów, bany i zmiany adminów są odrzucane.",
-      "risk": "Przepuszczane są tylko slap, slay, kick, komendy say, zmiany mapy na istniejące mapy i dozwolone ustawienia. Tryb społeczności z tym node'em pokazuje „uruchamia komendy AMX”.",
+      "risk": "Przepuszczane są tylko slap, slay, kick, komendy say, zmiany mapy na istniejące mapy i dozwolone ustawienia. Tryb społeczności z tym node'em pokazuje „Uruchamia komendy AMX Mod X”.",
       "example": "Gdy runda się zaczyna, uruchamia się „Uruchom komendę AMX”, a wynik trafia do konsoli serwera.",
       "in": {
         "exec": {
@@ -7229,8 +7229,8 @@
     },
     "player~kick": {
       "title": "Wyrzuć z serwera",
-      "help": "Wyrzuca gracza z serwera z podanym powodem. Gdy robi to agent, najpierw pyta; tryby społeczności, które go używają, mają oznaczenie „wyrzuca graczy”. (Bany zostają przy adminach aplikacji: użyj „Powiadom adminów”.)",
-      "risk": "Zabiera gracza z serwera. Tryb społeczności z tym nodem ma oznaczenie „wyrzuca graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
+      "help": "Wyrzuca gracza z serwera z podanym powodem. Gdy robi to agent, najpierw pyta; tryby społeczności, które go używają, mają oznaczenie „Może wyrzucać graczy”. (Bany zostają przy adminach aplikacji: użyj „Powiadom adminów”.)",
+      "risk": "Zabiera gracza z serwera. Tryb społeczności z tym nodem ma oznaczenie „Może wyrzucać graczy”, więc używaj go tylko wtedy, gdy tryb tego potrzebuje.",
       "example": "Gdy gracz się spawnuje, uruchamia się „Wyrzuć z serwera”.",
       "in": {
         "exec": {

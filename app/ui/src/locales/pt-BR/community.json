@@ -641,5 +641,45 @@
   "aboutPrefab": "O que é, em uma frase",
   "aboutThing": "O que faz, em uma frase",
   "listGaveNoReason": "a lista do Loner-Strike não deu motivo.",
-  "remixCreditLine": "Um remix de <b>{{name}}</b> por {{author}}: o pacote, o README dele e o texto do GameBanana dão o crédito."
+  "remixCreditLine": "Um remix de <b>{{name}}</b> por {{author}}: o pacote, o README dele e o texto do GameBanana dão o crédito.",
+  "risk": {
+    "serverCommands": "Roda comandos do servidor",
+    "amxCommands": "Roda comandos do AMX Mod X",
+    "pluginCalls": "Chama outros plugins",
+    "kicksPlayers": "Pode kickar jogadores",
+    "inline": {
+      "serverCommands": "roda comandos do servidor",
+      "amxCommands": "roda comandos do AMX Mod X",
+      "pluginCalls": "chama outros plugins",
+      "kicksPlayers": "pode kickar jogadores"
+    },
+    "question": "Este modo mexe em mais coisas do que só no próprio jogo: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?",
+    "questionDiffers": "Este modo faz mais do que a entrada dele na lista diz: ele {{list}}. Um modo do Game Mode Studio só pode rodar os comandos que as verificações dele permitem, mas age no seu servidor enquanto roda. Instalar?"
+  },
+  "trust": {
+    "pulled": {
+      "label": "Retirado",
+      "note": "A equipe do Loner-Strike retirou este, então o app não instala."
+    },
+    "content": {
+      "label": "Conteúdo",
+      "note": "Só conteúdo de mapa é instalado (mapas, texturas, modelos, sons); nada que rode código."
+    },
+    "notListed": {
+      "label": "Não verificado",
+      "note": "Este modo ainda não está na lista do Loner-Strike, então não dá para testar. Quem fez pode adicionar com \"Adicionar à Comunidade\"."
+    },
+    "settingsOnly": {
+      "label": "Só configurações",
+      "note": "Só configurações e regras: sem plugins, nada que rode código."
+    },
+    "settingsRisky": {
+      "label": "Só configurações",
+      "note": "Um modo do Game Mode Studio: sem plugins próprios, mas mexe em mais coisas do que só no próprio jogo (veja os selos)."
+    },
+    "plugins": {
+      "label": "Plugins",
+      "note": "Ele roda plugins, e modos com plugins ainda não podem ser instalados pela comunidade. Modos feitos no Game Mode Studio podem."
+    }
+  }
 }
