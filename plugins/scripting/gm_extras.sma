@@ -626,7 +626,7 @@ show_ad()
 // (gm_credit 0 turns it off; the app's Chat messages page has the switch)
 show_credit()
 {
-	client_print_color(0, print_team_default, "%L", LANG_PLAYER, "EX_LONER_STRIKE_THIS_SERVER")
+	ls_tell(0, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER")
 }
 
 // ---------------------------------------------------------------------------
@@ -673,13 +673,13 @@ public cmd_link(id)
 	get_user_authid(id, auth, charsmax(auth))
 	if (!equal(auth, "STEAM_", 6) || containi(auth, "ID_") != -1)
 	{
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_LINKING_NEEDS", auth)
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_LINKING_NEEDS", auth)
 		return PLUGIN_HANDLED
 	}
 	new Float:now = get_gametime()
 	if (g_LinkAsked[id] > 0.0 && now - g_LinkAsked[id] < LINK_COOLDOWN)
 	{
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_WAIT_A")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_WAIT_A")
 		return PLUGIN_HANDLED
 	}
 	g_LinkAsked[id] = now
@@ -690,7 +690,7 @@ public cmd_link(id)
 		mkdir(dir)
 	if (!dir_exists(dir))
 	{
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_THIS_SERVER_2")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_2")
 		return PLUGIN_HANDLED
 	}
 	// the name goes last (it may hold spaces); nothing in it can start a new line
@@ -704,7 +704,7 @@ public cmd_link(id)
 	if (file_exists(req) && file_size(req) > 65536)
 		delete_file(req)
 	write_file(req, line)
-	client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_GETTING_YOUR")
+	ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_GETTING_YOUR")
 	remove_task(TASK_LINK + id)
 	set_task(15.0, "task_link_none", TASK_LINK + id)
 	// answers come in a file: look every second for a while
@@ -749,7 +749,7 @@ public task_link_none(taskid)
 {
 	new id = taskid - TASK_LINK
 	if (is_user_connected(id))
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_THIS_SERVER_2")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_2")
 }
 
 // Every 10 s: the SteamIDs of the people here, for the supporters check (lslink/players.txt),
@@ -908,7 +908,7 @@ link_show(id, const code[])
 		if (!isalnum(code[i]) && code[i] != '-')
 			return
 	remove_task(TASK_LINK + id)
-	client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_YOUR_LINK", code, code)
+	ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_YOUR_LINK", code, code)
 	client_print(id, print_console, "%L", id, "EX_LINK_CONSOLE", code, code)
 	set_hudmessage(80, 255, 80, -1.0, 0.3, 0, 0.0, 12.0, 0.2, 0.5, -1)
 	show_hudmessage(id, "%L", id, "EX_LINK_CODE_IN_THE", code, code)
@@ -929,15 +929,15 @@ link_fail(id, const why[])
 {
 	remove_task(TASK_LINK + id)
 	if (equal(why, "away"))
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_THE_LIST")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THE_LIST")
 	else if (equal(why, "limit"))
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_TOO_MANY")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_TOO_MANY")
 	else if (equal(why, "unclaimed"))
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_THIS_SERVER_3")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_THIS_SERVER_3")
 	else if (equal(why, "steamid"))
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_YOUR_STEAMID")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_YOUR_STEAMID")
 	else
-		client_print_color(id, print_team_default, "%L", id, "EX_LONER_STRIKE_COULDN_T")
+		ls_tell(id, print_team_default, "EX_LS_TAG", "EX_LONER_STRIKE_COULDN_T")
 }
 
 public client_infochanged(id)

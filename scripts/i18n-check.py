@@ -6,8 +6,11 @@ Studio's nodes, locales/<lang>/studio/nodes.json, against locales/en/studio/node
 In game: plugins/game/addons/amxmodx/data/lang/loner_<code>.txt against loner_en.txt.
 
 For each language: how much is translated, keys English doesn't have (stale), and texts
-whose {{placeholders}} / <tags> (app) or %s %d (game) differ from English's, which would
-break at run time. Plural forms (key_one, key_few ...) count as their base key.
+whose {{placeholders}} / <tags> (app) or %s %d %n (game) differ from English's, which would
+break at run time, or whose "|"-separated choices (GMS_*_V and the like) aren't as many as
+English's. Plural forms (key_one, key_few ...; key_ordinal_two ...) count as their base key.
+A one-character English value is a setting, not text (RC_PLACE "-": keep English's way);
+a translation may set it to its own pattern (RC_PLACE "%d."), so it isn't compared.
 
   python3 scripts/i18n-check.py          # report; exit 1 on broken placeholders or bad files
   python3 scripts/i18n-check.py uk lv    # only these languages
@@ -20,9 +23,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, "app", "ui", "src", "locales")
 GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
-PLURAL = re.compile(r"_(zero|one|two|few|many|other)$")
+PLURAL = re.compile(r"(?:_ordinal)?_(zero|one|two|few|many|other)$")
 APP_MARKS = re.compile(r"\{\{\s*[\w.]+\s*\}\}|</?\w+\s*/?>")
-GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXL%]|\^[0-9nt]")
+GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXLn%]|\^[0-9nt]")
 
 
 def flat(d, pre=""):
@@ -76,8 +79,12 @@ def compare(name, en, other, rx, problems):
     stale = sorted(k for k in other if base(k) not in en_bases)
     for k, v in other.items():
         src = en.get(k) or en.get(f"{base(k)}_other") or en.get(base(k))
-        if src is not None and v and marks(rx, src) != marks(rx, v):
+        if src is None or not v or len(src.strip()) <= 1:
+            continue
+        if marks(rx, src) != marks(rx, v):
             problems.append(f"{name} {k}: {marks(rx, v)} but English has {marks(rx, src)}")
+        if "|" in src and src.count("|") != v.count("|"):
+            problems.append(f"{name} {k}: {v.count('|') + 1} choices separated by | but English has {src.count('|') + 1}")
     have = len(done & en_bases)
     pct = 100 * have // max(1, len(en_bases))
     line = f"  {name:<10} {have:>5}/{len(en_bases):<5} {pct:>3}%"
