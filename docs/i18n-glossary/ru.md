@@ -302,3 +302,36 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | unit(s) | юнит(ы), «юн.» after numbers | |
 | mode kit / component / marker | набор режима / компонент / маркер | |
 | hint (bot map hint) | подсказка (карты) | |
+
+## Game Mode Studio and Tools (studio, tools, toolsCommon, panels, viewer)
+
+| English | Russian | Note |
+|---|---|---|
+| node / pin / wire | нода / пин / провод | UE community words; «ноды», «нод» |
+| flow (pins) | поток (пины потока) | |
+| event / Custom Event / Event Graph | событие / Custom Event / Event Graph | Blueprint names kept |
+| Function / Pure / Macro | функция / чистая функция (Pure) / макрос | |
+| Promote to (Local) Variable | Преобразовать в (локальную) переменную | |
+| Collapse to Function/Macro | Свернуть в функцию / макрос | |
+| variable / local variable | переменная / локальная переменная | |
+| struct / enum / array / map (collection) | структура / enum / массив / словарь | «словарь» so it never reads as a game map |
+| data table / snippet / library | таблица данных / сниппет / библиотека («Моя библиотека», «Стартовая библиотека») | |
+| Timeline / track / key (keyframe) / tangent | Timeline / трек / ключ / касательная | Loop, Use Last Keyframe kept |
+| reroute point / comment / bookmark / minimap | точка перенаправления / комментарий / закладка / миникарта | |
+| canvas | холст | |
+| map marker / map kit / map advice | маркер карты / набор карт режима / советы по карте | |
+| Quick check / Full check | быстрая проверка / полная проверка | |
+| Test run / Playtest / Install | тестовый прогон (кнопка «Прогон») / плейтест / установить | |
+| breakpoint / debugger | точка останова / отладчик | |
+| Make it mine | Сделать своим | |
+| My mode / Details (panels) | «Мой режим» / «Детали» | |
+| tool names | Редактор карт, Game Mode Studio, Creature Studio, Plugin Studio, Доктор карт, Симулятор карт, Правка nav, Коллауты, Радар карты, Прицел и конфиг, Личности ботов, Редактор спреев, Просмотр карт, Replay, Демки, Текстуры и модели, Сообщество | studios and Replay keep English names |
+| focus mode | режим фокуса («Фокус», «Выйти из фокуса») | |
+| History & restore / version | История и восстановление / версия | |
+| Loner-Strike's default | стандартное от Loner-Strike | |
+| spot / Go to | место / «Перейти» | |
+| sprite / frame | спрайт / кадр | «frame» as camera verb = «показать» |
+| map hints: camp spot, sniper spot, hold point, button, jump, duck, avoid zone, preferred route | место для кемпинга, снайперская позиция, точка удержания, кнопка, прыжок, присед, зона избегания, предпочтительный маршрут | |
+| heat map / layers / trace | тепловая карта / слои / трейс | |
+| cover / wallbangs / corners | укрытия / прострелы / углы | |
+| recording (Replay) | запись | |
