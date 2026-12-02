@@ -410,6 +410,76 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | cover / wallbangs / corners / angles they watch | укриття / прострели / кути / кути, які пасуть | |
 | hp | HP | |
 
+### Studio node titles (`studio/nodes.json`)
+
+Node titles are translated now (the "node names stay English" note above is about the `studio`
+namespace's own strings). Keep them short, sentence case, no final period.
+
+- **Events**: a short past statement, passive when something is done to it: Round Started
+  «Раунд почався», Round Ended «Раунд завершився», Player Killed «Гравця вбито», Player Spawned
+  «Гравець заспавнився», Player Joined / Left «Гравець зайшов / вийшов», Bomb Planted «Бомбу
+  закладено», Player Hurt «Гравця поранено», Wave Started «Хвиля почалася», Crate Opened «Ящик
+  відкрито», Knocked Down «Гравець упав», Got Up «Гравця піднято», Landed «Приземлився».
+- **Actions**: infinitive. Set X «Задати X» (never "Встановити": that is install), Give X «Дати
+  X», Spawn X «Заспавнити X», Remove X «Вилучити X», Find X «Знайти X», Create/Make X «Створити
+  X», Start/Stop X «Почати/Зупинити X», Open «Відкрити», Show X «Показати X», Play Sound
+  «Відтворити звук», Respawn «Відродити», Kill «Вбити», Strip Weapons «Роззброїти» (so Remove
+  Weapon can be «Забрати зброю»), Upgrade Gun «Прокачати зброю».
+- **Getters** "X Of" on a player: «X гравця» (Health Of «Здоров'я гравця», Team Of «Команда
+  гравця», Money Of «Гроші гравця»); world values a plain noun (Gravity «Гравітація», Round Time
+  «Час раунду»), the setter «Задати …» (Set Round Time «Задати час раунду»). "Get X" «Отримати X»
+  (Get Variable «Отримати змінну», Get Setting «Отримати параметр», Get Transform «Отримати
+  трансформацію», Get Entity Transform «Отримати трансформацію ентіті»).
+- **Questions** (Is X, Has X): a short question with "?": Is Alive «Живий?», Is Bot «Бот?»,
+  Is Team «У команді?», Is Role / Has Perk «Має роль? / Має перк?», Is Knocked Down «Упав?»,
+  Is Freeze Time «Час заморозки?», Is Valid / Is Valid? «Існує?».
+- **Blueprint/flow nodes**: Branch «Розгалуження», Delay «Затримка», Repeat «Повторювати»,
+  Countdown «Відлік», Compare «Порівняти», And / Or «І / Або», Not «Не», Math «Математика»,
+  Random Number «Випадкове число», Function «Функція», Call Function «Викликати функцію», For Each
+  «Для кожного», For Each Player / Entity / Creature «Для кожного гравця / ентіті / Для кожної
+  істоти», Pick Random Player / Entity «Випадковий гравець / Випадкове ентіті», Select «Вибрати»,
+  Color «Колір», Make Color «Створити колір». Suggested for parts 2-3: Sequence «Послідовність»,
+  Do Once «Один раз», Do N «N разів», Gate «Шлюз», Flip Flop «Перемикач», For Loop «Цикл For»,
+  While Loop «Цикл While», Switch on X «Switch за X» (as `studio:palette.switch`), Print String
+  «Вивести рядок».
+- Other titles quoted in part 1 help: Switch To Weapon «Перемкнути на зброю», Remove Weapon
+  «Забрати зброю», Player About To Be Hurt «Гравця ось-ось поранять», Play Sound 2D «Відтворити
+  звук 2D», Kill Feed Line «Рядок кілфіду», Players In Radius «Гравці в радіусі», Entities In
+  Radius «Ентіті в радіусі», Find Entities «Знайти ентіті».
+- In help text a node is quoted with its Ukrainian title in «…»; pins and settings too
+  («Нападник», «Хто»); flow out pins: Then «Далі», Each «Кожен раз», Done «Готово», Found
+  «Знайдено», None «Немає», Break «Перервати», True / False «Так» / «Ні».
+- Examples: "When a round starts, X runs." «Коли починається раунд, запускається «X».» · "When a
+  player spawns, …" «Коли гравець спавниться, …» · "X is read and printed to the server console."
+  «X» зчитується й виводиться в консоль сервера · "X prints what it gives to the server console."
+  «X» виводить те, що віддає, у консоль сервера.
+
+| English (pins, stock help) | Ukrainian | Notes |
+|---|---|---|
+| pin types: Flow, Yes/No, Anything, Struct, Enum, Trigger Volume, Objective Marker, Sound Loop | Потік, Так/Ні, Будь-що, Структура, Перелік, Зона-тригер, Маркер цілі, Звуковий цикл | others as `studio:typePicker.type.*` (Ентіті, Снаряд, Істота…) |
+| Runs this node. / Goes on when it's done. | Запускає цей вузол. / Продовжує, коли виконано. | |
+| Leave it empty to use the setting. | Якщо порожньо, береться налаштування вузла. | "the setting" = the node's own setting in the inspector |
+| A wire into the pin of the same name is used instead. | Якщо до однойменного піна під'єднано зв'язок, береться значення з нього. | |
+| Needs a wire. / Optional. | Потрібен зв'язок. / Необов'язково. | |
+| X: a number / yes or no / text / a player / an entity (a thing in the map) | X: число / так чи ні / текст / гравець / ентіті (об'єкт на мапі) | |
+| a position or direction (X, Y, Z) | позиція чи напрямок (X, Y, Z) | |
+| Pick one: a, b. / A number from 1 to 60. | Обери: a, b. / Число від 1 до 60. | decimal comma |
+| On or off. | Увімк. чи вимк. | |
+| Who / Value / Amount / Seconds / Index / Result / Count | Хто / Значення / Кількість / Секунди / Індекс / Результат / Кількість | |
+| Velocity / Speed / Scale / Direction | Швидкість (вектор) / Швидкість / Масштаб / Напрямок | |
+| Name (player, NPC) / Name (thing, server, function) | Ім'я / Назва | |
+| At entity / At position / Local offset / Rotation (offset) | Біля ентіті / У позиції / Локальний зсув / Поворот (зсув повороту) | spawn nodes |
+| Spawned / Failed / Success / Moved / Failure reason | Заспавнено / Не вдалося / Успіх / Зсунуто / Причина невдачі | Failure reason values (Blocked…) stay English; Unreal names in () stay |
+| spawn-blocked choices | Завжди спавнити, ігнорувати зіткнення / Шукати місце поруч, але спавнити завжди / Шукати місце поруч, не спавнити, якщо й там зайнято / Не спавнити, якщо зайнято / Повторювати кожні N секунд до M спроб | |
+| Attacker / Victim / Killer / Headshot / Team kill | Нападник / Жертва / Вбивця / Хедшот / Тімкіл | |
+| Hit Position / Hit zone / Hitgroup / Normal | Точка влучання / Зона влучання / Хітгрупа / Нормаль | |
+| knocked down / bleed out / get up | упав, збити з ніг / стікає кров'ю / підняти | as `loner_ua.txt` |
+| pickup / supply drop / spawner / interactable | бонус / скид припасів / спавнер / інтерактивний об'єкт | |
+| gun (upgrade, mystery box) | ствол | weapon = зброя |
+| round table / pack / boss / stand-in | таблиця раундів / зграя / бос / замінник | |
+| Loner-Strike bot brain | «мозок ботів» Loner-Strike | |
+| CS player models, radio lines, weapon names | unchanged (SEAL Team 6, Go go go, AK-47) | "Radio:" = «Радіо:»; M3 shotgun «Дробовик M3» |
+
 ### Community, Creature Studio, spray maker, bot people (`community`, `creatures`, `spray`, `people`)
 
 | English | Ukrainian | Notes |
