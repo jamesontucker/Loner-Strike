@@ -412,7 +412,7 @@
     "dontHaveAMachineOr": "Noch keine Maschine oder kein SSH-Schlüssel? <button>Zur Anleitung</button>",
     "useAMachineYouAlready": "Vorhandene Maschine nutzen",
     "anotherServerOnTheSame": "Ein weiterer Server auf derselben Maschine: Er bekommt dort seinen eigenen Port. Adresse, Benutzer und Schlüssel werden vom Server übernommen, der schon darauf läuft.",
-    "pickOneOrTypeA": "Wähl eine aus oder trag unten eine neue Maschine ein",
+    "pickOneOrTypeA": "Wähl eine aus oder trag unten eine neue ein",
     "address": "Adresse",
     "theMachinesPublicIpAddress": "Die öffentliche IP-Adresse oder der Hostname der Maschine, von der Seite deines Hosting-Anbieters.",
     "like1462352010": "z. B. 146.235.20.10",

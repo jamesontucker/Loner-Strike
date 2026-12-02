@@ -464,7 +464,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     <div className="copy-row">
       <span className="muted">{label}</span>
       <div>
-        <code className="hltv-cmd">{value}</code>
+        <code className="hltv-cmd" title={value}>{value}</code>
         <button className="btn small" onClick={copy}>{tr("webStatus:copyRow.copy")}</button>
       </div>
     </div>

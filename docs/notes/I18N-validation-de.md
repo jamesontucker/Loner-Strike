@@ -107,3 +107,10 @@ pass. modeSettings.json was regenerated from loner_de.txt.
 
 - Entity gender: the app, editor and server.json say „das Entity“; the Studio node catalog says
   „die Entity“ (277 strings). Pick one in a later pass if players trip over it.
+
+## QA
+
+- Servers > New server > A Linux server: the "Use a machine you already have" picker's first
+  entry was cut off in the select on a phone. `servers:newServer.pickOneOrTypeA` „Wähl eine aus
+  oder trag unten eine neue Maschine ein“ → „Wähl eine aus oder trag unten eine neue ein“ (the
+  field's label already says Maschine). Visual QA, area servers.
