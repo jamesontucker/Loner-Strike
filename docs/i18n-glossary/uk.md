@@ -601,6 +601,11 @@ Part 3 (nodes 443-662) settled:
 | warden / prisoner / guard | наглядач / в'язень / охоронець | Jailbreak |
 | freeday / freekill / rebel | фрідей / фрікіл / бунтар | |
 | last request (LR) | останнє бажання | /lr stays |
+| kill on sight (KOS) / out (of a game) / warning | вбивати на місці (HUD «Вбивати: …») / вибуває / попередження | Jailbreak round 3; reasons stay masculine past like the older ones |
+| the games: Simon Says / red light, green light / last to react / hide and seek | «Саймон каже» / червоне світло, зелене світло / хто останній — вибуває / хованки | commands: присядь, встань, стрибай |
+| warday / hide and seek day / special day | день війни / день хованок / особливий день | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | постріл за постріл / кидок пістолета / без прицілу / вишибали (HE) / російська рулетка / забіг | |
+| armory / control room / vent / restricted area (Jailbreak) | арсенал / пультова / вентиляція / заборонена зона | |
 | squad / solo / duos | загін / соло / дуо | |
 | loot (up) / crate | лут, лутатися / ящик | |
 | down / out / revive | впав / вибув / підняти (підняття) | HUD tags ВПАВ, вибув |

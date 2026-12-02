@@ -517,6 +517,11 @@ node, pin or choice is named in «ёлочках» as translated: «Затем»
 | warden / prisoner / guard (Jailbreak) | начальник / зэк / охранник (охрана) | |
 | rebel / freekill / freeday | бунтарь / фрикилл / фридей | |
 | last request (LR) | последнее желание (LR) | |
+| kill on sight (KOS) / out (of a game) / warning | убивать на месте (HUD «Убивать: …») / выбывает / предупреждение | Jailbreak round 3 |
+| the games: Simon Says / red light, green light / last to react / hide and seek | «Саймон говорит» / красный свет, зелёный свет / кто последний — выбывает / прятки | commands as infinitives: присесть, встать, прыгнуть |
+| warday / hide and seek day / special day | день войны / день пряток / особый день | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | выстрел за выстрел / бросок пистолета / без прицела / вышибалы (HE) / русская рулетка / забег | |
+| armory / control room / vent / restricted area (Jailbreak) | арсенал / пультовая / вентиляция / запретная зона | |
 | armory (Last Stand) / supplies | арсенал / снабжение | |
 | down / out (revive) | на земле (лежит) / выбывает (аут) | |
 | squad / solo / duos | отряд / соло / дуо | |

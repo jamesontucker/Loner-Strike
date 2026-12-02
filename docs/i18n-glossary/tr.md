@@ -593,6 +593,11 @@ put it after the closing quote ("Raunt başladı"da, "Sonra"yı).
 | Jailbreak: warden / guard / prisoner | komutan / gardiyan / mahkum | Turkish JB servers' words |
 | rebel / freeday / freekill | isyancı / freeday / freekill | |
 | last request (LR) / the ring | son istek (/lr) / ring | |
+| kill on sight (KOS) / out / warning | görüldüğü yerde vurulur (HUD "Vurulacaklar: …") / elendi, elenir / uyarı | Jailbreak round 3 |
+| Simon Says / red light, green light / last to react / hide and seek | Simon diyor ki / kırmızı ışık, yeşil ışık / en son yapan elenir / saklambaç | commands: eğil, kalk, zıpla |
+| warday / hide and seek day / special day | warday (kept) / saklambaç günü / özel gün | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | atış atışa / silah fırlatma / no-scope / yakar top (HE) / Rus ruleti / yarış | names before a verb with no suffix ("tetiği ^3%n^1 çekiyor") |
+| control room / vent / restricted area (Jailbreak) | kontrol odası / havalandırma / yasak bölge | |
 | wave held / overrun (Last Stand) | dalga tamam / üs düştü | |
 | armory / shopkeeper / shop | cephanelik / dükkâncı / dükkân | |
 | down / out (revivable / gone) | yerde / elendi | |

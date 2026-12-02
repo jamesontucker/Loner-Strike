@@ -390,7 +390,7 @@ botów (nav in menus) · Quick actions Szybkie akcje · Player tools Narzędzia 
 teams as sentence subjects Drużyna CT / Drużyna TT (singular verb: „Drużyna CT wygrywa”) · player events in present
 tense („%s wchodzi na serwer”, „%s rozpoczyna mecz”, „%s głosuje”) · counts as „głosy: %d”, „fragi: %d”, „zostało: %d”.
 Jailbreak: warden prowadzący · prisoner więzień · guard strażnik · rebel buntownik · freekill / freeday kept · last
-request ostatnie życzenie · ring ring · day dzień. Last Stand / Battle Royale / components: wave fala (held odparta) ·
+request ostatnie życzenie · ring ring · day dzień · kill on sight do odstrzału · out (of a game) odpada · warning ostrzeżenie · Simon Says Szymon mówi · red light, green light czerwone światło, zielone światło · last to react ostatni odpada · hide and seek chowany · warday kept · special day dzień specjalny · duels: strzał za strzał, rzut pistoletem, bez lunety, dwa ognie (HE), rosyjska ruletka, wyścig · control room sterownia · vent wentylacja · restricted area strefa zakazana (reasons in present tense: „wchodzi do zbrojowni”). Last Stand / Battle Royale / components: wave fala (held odparta) ·
 armory zbrojownia · shopkeeper sklepikarz · barricade barykada · down / out leży / poza (odpada) · revive podnieść ·
 overrun baza pada · power-ups: Pełne uzupełnienie, Podwójna kasa, Zabijanie jednym strzałem, Nalot · turret działko ·
 loot loot · crate skrzynka · zone strefa · supply drop zrzut zaopatrzenia · squad squad · extraction ewakuacja ·

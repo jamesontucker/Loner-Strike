@@ -146,7 +146,7 @@ for translators live here: `RC_PLACE` is how a race place is written (`%d.` and 
 keeps English 1st, 2nd, 3rd. Empty values count as missing. `CP_PK_*_D` and similar texts with a
 bare `%` (`+50% max health`) are shown as values, never formatted: keep the `%` as typed there.
 
-Converted (all compiled with AMX Mod X 1.10.0.5487; 1,318 lines in loner_en.txt):
+Converted (all compiled with AMX Mod X 1.10.0.5487; 1,370 keys in loner_en.txt):
 - gamemodes.sma (GM_, GMS_): menus, chat notices, HUD, setting names and labels.
 - gm_community (GC_), gm_deathmatch (DM_), gm_race (RC_), gm_scrim (SC_), gm_vip (VP_),
   gm_jail (JB_), gm_extras (EX_), gm_ze (ZE_), gm_botchat's own notices (BC_): all player text.
@@ -164,6 +164,35 @@ Converted (all compiled with AMX Mod X 1.10.0.5487; 1,318 lines in loner_en.txt)
   perks (names, effects, tags), upgrade bench, traps, the shop menu and its reasons, keeper lines,
   NPC defaults. The kill feed keeps kills as their parts and each person reads them in their
   language; compass words are looked up per person every 10 s (a language change shows within that).
+
+Jailbreak round 3 (merged from main 2026-12-02; for review): gm_jail's TX table became dictionary
+keys; reasons stay English in code and log and get their keys from `why_key()`; `say_all_n()` picks a
+plural key per player, `big_call()` / `warden_call()` show calls per player.
+- Changed (re-translated in all 9): `JB_RULES_2` (KOS list), `JB_RULES_3` ("orders and games"),
+  `JB_HUD_REBELS` ("KOS: %s"). Removed: `JB_REBEL` (now `JB_KOS`).
+- New orders and duels: `JB_ORDER_SIMON`, `JB_ORDER_REDLIGHT`, `JB_ORDER_REACT`, `JB_ORDER_HIDE`,
+  `JB_DUEL_S4S`, `JB_DUEL_TOSS`, `JB_DUEL_NOSCOPE`, `JB_DUEL_HE`, `JB_DUEL_ROULETTE`, `JB_DUEL_RACE`.
+- New reasons: `JB_WHY_ARMORY`, `JB_WHY_CONTROL`, `JB_WHY_VENT`, `JB_WHY_FOOLED`, `JB_WHY_MISSED`,
+  `JB_WHY_LAST_JUMP`, `JB_WHY_LAST_STAND`, `JB_WHY_LAST_CROUCH`, `JB_WHY_RED`, `JB_WHY_RL_LAST`,
+  `JB_WHY_DIDNT_DO`, `JB_WHY_FOUND`.
+- KOS, warnings, zones: `JB_KOS`, `JB_OUT`, `JB_WARN`, `JB_WARN_HUD`, `JB_ZONE_WARN_ARMORY`,
+  `JB_ZONE_WARN_CONTROL`, `JB_ZONE_HUD`, `JB_ZONE_ARMORY`, `JB_ZONE_CONTROL`.
+- Games: `JB_SIMON_START`, `JB_SIMON_CROUCH`, `JB_SIMON_STAND`, `JB_SIMON_JUMP`, `JB_PLAIN_CROUCH`,
+  `JB_PLAIN_STAND`, `JB_PLAIN_JUMP`, `JB_SIMON_LAST_JUMP`, `JB_SIMON_LAST_STAND`, `JB_RL_START`, `JB_GREEN`,
+  `JB_RED`, `JB_REACT_START`, `JB_REACT_CROUCH`, `JB_REACT_JUMP`, `JB_HIDE_START_*`, `JB_HIDE_SEEK`,
+  `JB_HIDE_END`, `JB_HIDE_EYES_*`, `JB_GAME_OVER_*`, `JB_GAME_NONE_OUT`, `JB_RULES_SIMON`.
+- Warden and freedays: `JB_TAKEOVER_*`, `JB_FD_NO_WARDEN`, `JB_FD_NO_ORDERS_*`.
+- Special days: `JB_WARDAY`, `JB_WARDAY_BIG`, `JB_HNSDAY_*`, `JB_SPECIAL_CAP`, `JB_SPECIAL_LATE`,
+  `JB_HUD_DAY_WARDAY`, `JB_HUD_DAY_HNS`.
+- Duels: `JB_S4S_TURN`, `JB_TOSS_START`, `JB_TOSS_WIN`, `JB_TOSS_NONE`, `JB_RR_CLICK`, `JB_RR_BANG`,
+  `JB_RR_TURN`, `JB_RACE_START`, `JB_RACE_GO`.
+- Menus and HUD: `JB_MENU_GAMES`, `JB_MENU_SPECIAL`, `JB_MENU_WARDAY`, `JB_MENU_HNSDAY`, `JB_GAMES_MENU`,
+  `JB_SPECIAL_MENU`, `JB_WM_REDLIGHT`, `JB_HUD_GAME_OUT_*`.
+- Choices worth a reviewer's look: KOS per language (uk/ru "вбивати/убивать на месте", pl "do odstrzału",
+  lv "šaut uz vietas", tr "görüldüğü yerde vurulur", es "matar a la vista", pt-BR "marcado para morrer",
+  de "zum Abschuss frei", zh "格杀勿论"); Simon Says as the local game (pt-BR "O mestre mandou", red light
+  "Batatinha frita 1, 2, 3"; pl "Szymon mówi"); a special day on the HUD replaces "(freeday)".
+  Compiled (AMX Mod X 1.10, 0 errors/warnings); not yet run in a round with a real client.
 
 Left (not ours, or data):
 - Component labels and texts a map or mode config writes (a map's own shop items, NPC lines, a

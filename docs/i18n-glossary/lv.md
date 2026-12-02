@@ -451,6 +451,11 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | compass N NE E SE S SW W NW | Z ZA A DA D DR R ZR |
 | healing items: bandage, medkit, energy drink | pārsējs, aptieciņa, enerģijas dzēriens |
 | Jailbreak: warden / prisoner / guard / rebel / last request | uzraugs / ieslodzītais / sargs / dumpinieks / pēdējā vēlēšanās (LR); freeday, freekill stay |
+| Jailbreak round 3: kill on sight / out / warning | šaut uz vietas / izstājas / brīdinājums | |
+| Simon Says / red light, green light / last to react / hide and seek | Saimons saka / sarkanā gaisma, zaļā gaisma / pēdējais izstājas / paslēpes | commands: notupies, piecelies, lec |
+| warday / hide and seek day / special day | warday (kept) / paslēpju diena / īpašā diena | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | šāviens pret šāvienu / pistoles mešana / bez tēmekļa / bumbas (HE) / krievu rulete / skrējiens | |
+| armory / control room / vent / restricted area (Jailbreak) | arsenāls / vadības telpa / ventilācija / aizliegta zona | |
 | race: lap / checkpoint / place | aplis / kontrolpunkts / vieta (RC_PLACE "%d.") |
 | scrim: ready / half-time / LIVE, gl hf | gatavs / puslaiks / stay |
 | rock the vote / nominate | rock the vote / nominēt |

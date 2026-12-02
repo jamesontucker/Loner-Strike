@@ -480,6 +480,11 @@ Sonidos de Quake (Quake sounds; the announcer lines stay English).
 | warden (Jailbreak) | Simon | what Spanish JB servers say ("el Simon") |
 | prisoner / guard / rebel | preso / guardia / rebelde | freeday, freekill kept |
 | last request (LR) | último deseo | `/lr` kept |
+| kill on sight (KOS) / out / warning | matar a la vista ("se le mata a la vista"; HUD "A matar: …") / queda fuera / aviso | Jailbreak round 3 |
+| Simon Says / red light, green light / last to react / hide and seek | Simon dice / luz roja, luz verde / el último en reaccionar queda fuera / escondidas | commands to all: ¡agáchense!, ¡párense!, ¡salten! |
+| warday / hide and seek day / special day | warday (kept) / día de escondidas / día especial | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | tiro por tiro / lanzamiento de pistola / sin mira / quemados (HE) / ruleta rusa / carrera | |
+| control room / vent / restricted area (Jailbreak) | sala de control / ventilación / zona prohibida | |
 | wave / armory / barricade / power-up | oleada / armería / barricada | double pay = paga doble; airstrike = ataque aéreo |
 | down / out (LST, BR) | caído (CAÍDO) / fuera | revive = revivir |
 | loot up / crate / squad | lootear / caja / escuadrón | Solo, Dúos, Escuadrones de 4 |

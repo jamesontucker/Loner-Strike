@@ -497,6 +497,11 @@ Mausrad hoch/runter, Ziffernblock.
 | spot (saved position) | Position | „Position speichern“ |
 | warden / guard / prisoner / rebel | Warden / Wärter / Gefangener / Rebell | Jailbreak |
 | freeday / freekill / last request (LR) | Freeday / Freekill, freekillen / Last Request | |
+| kill on sight (KOS) / out / warning | zum Abschuss frei / fliegt raus / Verwarnung | Jailbreak round 3 |
+| Simon Says / red light, green light / last to react / hide and seek | Simon sagt / Rotes Licht, grünes Licht / Wer zuletzt reagiert, fliegt raus / Verstecken | commands to all: duckt euch, steht auf, springt |
+| warday / hide and seek day / special day | Warday / Verstecktag / Spezialtag | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | Schuss um Schuss / Pistolenwurf / No-Scope / Völkerball (HE) / Russisches Roulette / Wettlauf | |
+| control room / vent / restricted area (Jailbreak) | Kontrollraum / Lüftungsschacht / Sperrzone | |
 | armory / counter / supplies | Waffenkammer / Theke / Vorräte | Last Stand |
 | wave / held / cleared | Welle / gehalten / geschafft | |
 | down / out (tags) | DOWN / raus | down = can be revived |

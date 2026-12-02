@@ -251,6 +251,27 @@ killing others is a "freekill"; the last prisoner gets a "last request" (LR) due
 - `JB_HUD_OPEN/SHUT`: day text (`JB_HUD_DAY*`), warden name or `JB_HUD_NO_WARDEN` ("none"),
   order.
 - `JB_YOU_ARE_WARDEN` is a HUD line: short.
+- Round 3 (2026-12): "rebel" in chat became **kill on sight** (KOS): `JB_KOS` (X is kill on
+  sight (reason)), `JB_OUT` (X is out of a game (reason): kill on sight), `JB_HUD_REBELS` ("KOS: names").
+  The menu item `JB_WM_MARK` and `JB_RULES_1` still say rebel: same people.
+- `JB_WARN` / `JB_WARN_HUD`: a warning before KOS, with a `JB_WHY_*` reason. `JB_ZONE_WARN_ARMORY/_CONTROL`:
+  a prisoner in a restricted area; `JB_ZONE_HUD` takes `JB_ZONE_ARMORY` / `JB_ZONE_CONTROL` (nominative, after a colon).
+- The warden's games (orders `JB_ORDER_SIMON/REDLIGHT/REACT/HIDE`, also menu items in `JB_GAMES_MENU`):
+  `JB_SIMON_*` / `JB_PLAIN_*` / `JB_REACT_CROUCH/JUMP` are the warden's spoken calls, shown after his name
+  (`JB_ORDER_BY`) and big on screen: short imperatives to all prisoners. In Simon Says only calls that start
+  with the game's phrase count, so `JB_SIMON_*` must start with exactly the words of `JB_ORDER_SIMON` and the
+  `JB_PLAIN_*` must not. `JB_GREEN` / `JB_RED`: big calls and a HUD suffix. `JB_GAME_OVER` (plural: game name,
+  count out), `JB_GAME_NONE_OUT`: a game name as `%s`.
+- New `JB_WHY_*` reasons (lowercase, after a name in brackets): armory, control room, vent, Simon Says
+  mistakes, last to jump / stand / crouch, moved on red, last to the ring, didn't do it, found.
+- Special days (`JB_MENU_SPECIAL`, `JB_SPECIAL_MENU`): warday (`JB_WARDAY`, big `JB_WARDAY_BIG`), hide and seek
+  day (`JB_HNSDAY`, plural seconds); `JB_HUD_DAY_WARDAY/_HNS` replace `JB_HUD_DAY` that day.
+- Plural keys (`_ONE/_FEW/_MANY/_OTHER`, `_ZERO` in lv): `JB_TAKEOVER`, `JB_FD_NO_ORDERS`, `JB_HIDE_START`,
+  `JB_HIDE_EYES` (a center-print countdown), `JB_HNSDAY`, `JB_GAME_OVER`, `JB_HUD_GAME_OUT` (the HUD's "(%d out)"
+  after the order).
+- Duels (`JB_DUEL_*`, fill `JB_LR_AGAINST`, `JB_LR_START`, the HUD): shot for shot, gun toss, no-scope,
+  dodgeball (HE grenades), Russian roulette, race. `JB_S4S_TURN`, `JB_RR_TURN`, `JB_RR_CLICK` ("%d of 6"),
+  `JB_TOSS_WIN` (name, two distances in game units), `JB_RACE_GO` (a big call).
 
 ### EX_ : server extras (gm_extras.sma)
 

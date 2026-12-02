@@ -350,7 +350,7 @@ Chat tags: Server 服务器 · Game Mode 游戏模式 · Match 比赛 · Host �
 Game Mode Menu 模式菜单 · Quick actions (F4) 快捷操作 · Player tools 玩家工具 · Admin tools 管理工具 · bot navigation 机器人导航 ·
 save a spot / teleport 存点 / 传送 · peaceful bots 和平机器人 · gl hf / LIVE / MR15 kept. Race: lap 圈 · checkpoint 检查点 ·
 place 第 %d 名. Jailbreak 越狱: warden 狱长 · prisoner 囚犯 · guard 狱警 · rebel 叛乱者 · freeday 自由日 · freekill 乱杀 ·
-last request 最后请求（LR） · cells 牢房 / 牢门 · the ring 擂台 · duel 决斗. Last Stand 坚守到底: wave 第 %d 波 · armory 军械库 ·
+last request 最后请求（LR） · cells 牢房 / 牢门 · the ring 擂台 · duel 决斗 · kill on sight 格杀勿论 · out 出局 · warning 警告 · Simon Says 西蒙说 · red light, green light 红灯绿灯 · hide and seek 捉迷藏 · warday 战争日 · special day 特殊日 · duels 轮流开枪 / 扔枪 / 不开镜 / 躲避球（HE） / 俄罗斯轮盘 / 赛跑 · control room 控制室 · vent 通风口 · restricted area 禁区. Last Stand 坚守到底: wave 第 %d 波 · armory 军械库 ·
 barricade 路障 · down / out 倒地 / 出局 · revive 救起 · overrun 失守 · Double pay 双倍赏金 · One-hit kills 一击必杀 · Airstrike 空袭 ·
 Full resupply 全员补给 · Sentry turret 哨戒炮塔 · Nightmare 噩梦 · shopkeeper 商人. Battle Royale 大逃杀: zone 安全区 / 圈 ·
 loot up 搜刮 · crate 箱子 · supply drop 空投 · knocked down 击倒 · squad 小队 · Solo / Duos / Squads of 4 单人 / 双人 / 四人小队.

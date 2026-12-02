@@ -432,6 +432,11 @@ Das antigas (Old-timers), Veteranos, Concentrados (Locked in), Deuses, Hackers.
 | T / Terrorists (short) | TR / Os TRs | menus and chat; CT stays CT |
 | USE (key) | USAR | "Segure USAR"; keys E, F, B, Space (Espaço) stay |
 | warden / rebel / freekill / freeday / last request | warden / rebelde / freekill / freeday / last request | Jailbreak slang kept |
+| kill on sight (KOS) / out / warning | marcado para morrer (HUD "Marcados: …") / está fora / aviso | Jailbreak round 3 |
+| Simon Says / red light, green light / last to react / hide and seek | O mestre mandou / Batatinha frita 1, 2, 3 (calls SINAL VERDE / SINAL VERMELHO) / o último a reagir está fora / esconde-esconde | the Brazilian games players know |
+| warday / hide and seek day / special day | warday (kept) / dia de esconde-esconde / dia especial | |
+| duels: shot for shot / gun toss / no-scope / dodgeball / Russian roulette / race | tiro a tiro / arremesso de pistola / no-scope / queimada (HE) / roleta-russa / corrida | |
+| control room / vent / restricted area (Jailbreak) | sala de controle / ventilação / área proibida | |
 | armory / shopkeeper / shop | arsenal / vendedor / loja | |
 | down / out (Last Stand, BR) | caído / fora | revive = reviver |
 | squad / loot / crate / zone | squad / loot / caixa / zona | |
