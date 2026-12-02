@@ -272,3 +272,14 @@ ones that changed the most).
   times; the end went off twice but no human was in the escape room - once with the last human across the map: a
   zombie walked into the end trigger), blackmesa 0/6.
 - Wins so far on glacial_dp across this round's builds: 2/3, 1/3, 2/4; glacial_1: 1/4, 2/6.
+
+## Round 8: keep_surviving, blackmesa's route
+
+- keep_surviving (v44, no new change): 3 human wins in 8 rounds over three runs (2/3, 0/3, 1/2). The humans take
+  the map's long loop (south, east, up, round to the north side, down past the water) in about 150 s and get into
+  the escape room. Was 0 in every run before.
+- blackmesa: the shortest walk from the spawn to the heli's stop is 22,400 units (`ls_mode ze route`): west down,
+  south to y -3550, east along the labs, north to the pad. The humans' best this round was about (-130 1000 964),
+  a third of the way, with the doors there opened (~35 s); they're caught on the way (0/5). Nothing blocks the
+  route on the nav (1910 of 1942 areas walked to) - it's distance and survival.
+- Boost skill: not started.
