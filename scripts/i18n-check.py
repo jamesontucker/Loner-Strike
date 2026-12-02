@@ -29,7 +29,7 @@ APP = os.path.join(ROOT, "app", "ui", "src", "locales")
 GAME = os.path.join(ROOT, "plugins", "game", "addons", "amxmodx", "data", "lang")
 PLURAL = re.compile(r"(?:_ordinal)?_(zero|one|two|few|many|other)$")
 APP_MARKS = re.compile(r"\{\{\s*[\w.]+\s*\}\}|</?\w+\s*/?>")
-GAME_MARKS = re.compile(r"%[-+ #0]*\d*(?:\.\d+)?[sdifcxXLn%]|\^[0-9nt]")
+GAME_MARKS = re.compile(r"%[-+#0]*\d*(?:\.\d+)?[sdifcxXLn%]|\^[0-9nt]")  # (no space flag: "+25% damage" is text)
 
 
 def flat(d, pre=""):
@@ -119,6 +119,17 @@ def compare(name, en, other, rx, problems):
     print(line)
 
 
+def amxx_of(langs):
+    """The AMX Mod X codes of app languages (zh-CN -> cn), from their _meta.json."""
+    out = set()
+    for lang in langs:
+        try:
+            out.add(json.load(open(os.path.join(APP, lang, "_meta.json"), encoding="utf-8")).get("amxx", lang))
+        except (OSError, ValueError):
+            pass
+    return out
+
+
 def main(argv):
     only = set(argv)
     problems = []
@@ -156,7 +167,7 @@ def main(argv):
         en_game = game_catalog(en_path) if os.path.exists(en_path) else {}
         for f in sorted(os.listdir(GAME)):
             m = re.fullmatch(r"loner_(\w+)\.txt", f)
-            if not m or m.group(1) == "en" or (only and m.group(1) not in only):
+            if not m or m.group(1) == "en" or (only and m.group(1) not in only and m.group(1) not in amxx_of(only)):
                 continue
             try:
                 compare(m.group(1), en_game, game_catalog(os.path.join(GAME, f)), GAME_MARKS, problems)

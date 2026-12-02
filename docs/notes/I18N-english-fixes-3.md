@@ -47,3 +47,7 @@
 - TOOLS chip.tsx:155 ` by ${author}` / ` · ${author}`; people:traitsLine lowercases words (bad for German); asAHacker gets English hacker level word; creatures editingCreatures+game+computerGamesHostUse pieces.
 - TOOLS falls (botSimulation) no plurals; includesCreature_* uses {{creatures}} with count; context notes stale: creatures health2, spray spray2, people noYears19502039.
 - TOOLS people traitsLine "from {{region}}" breaks languages with country-specific prepositions -> "· {{region}}" style in English; community context note stale keys titleStayEmptyPress2, nameAboutAddMaps.
+- STUDIO studioPage.isYoursNow straight quotes vs curly; test run duration inconsistent: results.testRunPlaysTheMode "about a minute and a half" vs studioPage.playTheMode / tour.playsTheMode "about two minutes"; TableEditor.tsx:168 too.
+- TOOLS Models.tsx:190 "Nothing"; Callouts.tsx:210 fallback "Done." around r.message; plugins filesHidden/notes + n1FileHidden/n1Note pieces inside a sentence -> one plural key.
+- TOOLS chip.tsx "a community mode"; communityApi.ts:272 "yesterday"; SprayMaker.tsx English quotes around font names; people:keepUnder32Characters says characters but code counts bytes; communityApi.ts passes {{round}} into daysAgo/hAgo (needs count).
+- GAME gm_laststand fills LST_GATE_COMPASS with hard-coded N/NE letters instead of CP_COMPASS_* keys; JB_WHY_OUT_OF_LR unclear (means last prisoner used up all last requests). zh: CP_PK_DOUBLE_TAP_D/LIGHT_FEET_D were worked around ("dmg（伤害）") because the checker misread "% d"; checker fixed, revisit zh wording.
