@@ -102,5 +102,6 @@
   "moved": "Moved",
   "nameOn": "{{name}} on",
   "nameOff": "{{name}} off",
-  "byAuthor": "by {{author}}"
+  "byAuthor": "by {{author}}",
+  "nextMapNote": "Sound changes start on the next map."
 }

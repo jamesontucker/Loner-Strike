@@ -9,13 +9,13 @@ import { notePermission, type CreditAsset } from "./communityApi";
 import { tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
-const SOURCE: Record<string, string> = {
-  gamebanana: "GameBanana download",
-  community: "Loner-Strike Community",
-  manual: "Credited by you",
-  unknown: "Where's this from?",
-};
-const VERDICT = (): Record<string, [string, string]> => ({ ok: ["ok", tx("shared")], ask: ["warn", "Ask first"], no: ["bad", "Not allowed"] });
+const SOURCE = (): Record<string, string> => ({
+  gamebanana: tx("source.gamebanana"),
+  community: tx("source.community"),
+  manual: tx("source.manual"),
+  unknown: tx("source.unknown"),
+});
+const VERDICT = (): Record<string, [string, string]> => ({ ok: ["ok", tx("shared")], ask: ["warn", tx("verdictAsk")], no: ["bad", tx("verdictNo")] });
 
 function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
   const toast = useToast();
@@ -48,10 +48,10 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
       <div className="cm-credit-main">
         <code>{a.rel}</code>
         <span className="small-note">
-          {SOURCE[a.source] ?? a.source}
+          {SOURCE()[a.source] ?? a.source}
           {a.name ? `: ${a.name}` : ""}
           {a.authors.length ? ` · ${a.authors.map((x) => x.name).join(", ")}` : ""}
-          {a.page ? <> · <a href={a.page} target="_blank" rel="noreferrer">page</a></> : null}
+          {a.page ? <> · <a href={a.page} target="_blank" rel="noreferrer">{tx("pageLink")}</a></> : null}
         </span>
         {v[1] && <span className={`cm-line ${v[0]} small-note`}>{v[1]}{granted && a.permission?.note ? `: ${a.permission.note}` : ""}</span>}
         {!granted && a.verdict !== "ok" && <span className="muted small-note">{a.why}</span>}

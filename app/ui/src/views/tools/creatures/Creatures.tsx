@@ -257,7 +257,7 @@ export default function Creatures() {
   return (
     <div className="cs tl-page">
       <div className="tl-head">
-        <Segmented label={tx("part")} values="types waves" labels="Creature types|Waves & spawn groups" current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="types waves" labels={[tx("partTypes"), tx("partWaves")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
       <p className="cs-target" role="note">
         {st.server ? (
@@ -280,7 +280,7 @@ export default function Creatures() {
         <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "editor")}>
           {tx("mapEditor")}
         </button>{" "}
-        or{" "}
+        {tx("or")}{" "}
         <button type="button" className="link inline" onClick={() => useNav.getState().go("tools", "studio")}>
           {tx("gameModeStudio")}
         </button>
@@ -306,7 +306,7 @@ export default function Creatures() {
                           {x.name} · {CATEGORY_WORDS()[x.category] ?? x.category}
                         </span>
                       </span>
-                      {err ? <span className="cs-dot err" title={tx("somethingFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? "changed" : tx("built")}</span> : <span className="cs-tag own">yours</span>}
+                      {err ? <span className="cs-dot err" title={tx("somethingFix")} /> : isBuiltin(x.name) ? <span className="cs-tag">{row?.inFile || changedFromShipped(x) ? tx("tagChanged") : tx("built")}</span> : <span className="cs-tag own">{tx("tagYours")}</span>}
                     </button>
                   </li>
                 );
@@ -353,7 +353,7 @@ export default function Creatures() {
             </div>
             {sending && <SendToServers own={ownNames} start={t?.name} onClose={() => setSending(false)} />}
             <p className="cs-note">
-              {types.length} of {st.limits.maxTypes} types <Info text={tx("gameAlwaysBuiltTypes", { builtinNamesCount: builtinNames.length, maxTypes: st.limits.maxTypes })} />
+              {tx("typesOfMax", { count: types.length, max: st.limits.maxTypes })} <Info text={tx("gameAlwaysBuiltTypes", { builtinNamesCount: builtinNames.length, maxTypes: st.limits.maxTypes })} />
             </p>
             {(st.installed?.length ?? 0) > 0 && (
               <div className="cs-placed cs-installed" role="group" aria-label={tx("community")}>
@@ -388,7 +388,7 @@ export default function Creatures() {
                           <strong>{x.title}</strong>
                           <span className="muted">{x.type ? `${x.entity} · ${x.type}` : x.entity}</span>
                         </span>
-                        <span className="cs-tag">map</span>
+                        <span className="cs-tag">{tx("tagMap")}</span>
                       </button>
                     </li>
                   ))}
@@ -475,7 +475,7 @@ export default function Creatures() {
           dirty={dirty}
           errors={errors.length}
           working={working}
-          where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : `creatures.ini for ${st.game}`}
+          where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
           save={{ onClick: save }}
           undo={() => reset(st)}
           actions={[{ label: dirty ? tx("saveApplyGame") : tx("applyGame"), busyLabel: tx("applying"), onClick: apply, disabled: errors.length > 0 || !live.data?.creatures, title: live.data?.creatures ? undefined : liveText }]}
@@ -517,7 +517,7 @@ function PlacedView({ p, onEditType }: { p: Placed; onEditType?: () => void }) {
       <h4 className="cs-placed-keys-title"><Trans t={tx} k="settingsOnTheEntity" vars={{ entity: p.entity }} /></h4>
       <div className="cs-fields">
         {p.keys.map((k) => {
-          const def = k.choices?.find((c) => c.value === (k.default ?? ""))?.label ?? (k.default || "the type's own");
+          const def = k.choices?.find((c) => c.value === (k.default ?? ""))?.label ?? (k.default || tx("typesOwn"));
           return (
             <div key={k.name} className="cs-field">
               <span className="cs-label">

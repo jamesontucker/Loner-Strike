@@ -84,5 +84,15 @@
   "clean": "Clean",
   "simple": "Simple",
   "n256ColorsBmpGames": "256 colors (.bmp) is what the game's own overviews use and is a small download for players. Full color (.tga) looks better; the game reads both.",
-  "addsResPlayersJoining": "Adds it to {{map}}.res, so players joining your server download it (if they have no overview for this map yet)."
+  "addsResPlayersJoining": "Adds it to {{map}}.res, so players joining your server download it (if they have no overview for this map yet).",
+  "showNew": "New",
+  "showSplit": "Side by side",
+  "showInstalled": "Installed now",
+  "turnAuto": "Auto",
+  "turnNorth": "North up",
+  "turnSideways": "Sideways",
+  "writesFiles": "{{game}}/overviews/{{map}}.txt and .{{format}}",
+  "wayAuto": "{{way}} (Auto)",
+  "writes": "Writes {{what}}",
+  "writesZoom": "Writes {{what}} · zoom {{zoom}}"
 }

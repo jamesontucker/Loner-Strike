@@ -246,5 +246,18 @@
   "oneLetterRingGood": "One letter in a ring; good in one color too",
   "goldLaurelsAroundGood": "Gold laurels around a good game",
   "lonerStrikeMark": "Loner-Strike mark",
-  "smallLsMarkYoud": "A small LS mark, only if you'd like it"
+  "smallLsMarkYoud": "A small LS mark, only if you'd like it",
+  "bgNone": "No background",
+  "bgColor": "Color",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "lookFull": "Full color",
+  "lookMono": "One color",
+  "barInfo": "Save keeps the design in Loner-Strike's folder, to open and change later (Designs & templates). Install makes the spray from it and puts it in the game (tempdecal.wad); the spray you had is kept first, to put back.",
+  "replacesCanvas": "Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.",
+  "opacityInfo": {
+    "fullColor": "In a full-color spray every pixel is either solid or clear: the game has no see-through for them. Below 100%, the layer still blends with the layers under it, but where nothing is under it, 50% or more comes out solid and under 50% disappears.",
+    "mono": "One-color sprays are really see-through in game: the wall shows through as much as you let it. Lower opacity means a fainter coat of paint."
+  }
 }

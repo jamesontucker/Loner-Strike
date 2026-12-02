@@ -687,5 +687,6 @@
   },
   "upMin": "up {{min}} min",
   "upHMin": "up {{h}} h {{min}} min",
-  "sectionsOf": "{{name}} sections"
+  "sectionsOf": "{{name}} sections",
+  "portNumber": "port {{port}}"
 }

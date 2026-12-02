@@ -99,7 +99,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
-                {r.error ?? [r.types?.length ? `sent ${(r.sent ?? []).join(", ") || "nothing new"}` : "nothing to send", r.skipped?.length ? `kept the server's own ${r.skipped.join(", ")}` : "", r.kept?.length ? `kept its own ${r.kept.join(", ")}` : "", lsNote(r.id, r.sent ?? [])].filter(Boolean).join("; ")}
+                {r.error ?? [r.types?.length ? ((r.sent ?? []).length ? tx("result.sent", { types: (r.sent ?? []).join(", ") }) : tx("result.sentNothingNew")) : tx("result.nothingToSend"), r.skipped?.length ? tx("result.keptServers", { types: r.skipped.join(", ") }) : "", r.kept?.length ? tx("result.keptOwn", { types: r.kept.join(", ") }) : "", lsNote(r.id, r.sent ?? [])].filter(Boolean).join("; ")}
               </li>
             ))}
           </ul>

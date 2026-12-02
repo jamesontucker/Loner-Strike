@@ -7,7 +7,7 @@ import type { GbDetails, GbItem, GbJob, GbPage, GbSection } from "../types";
 import { BusyButton, LoadError, SectionHead, Sheet, Skeleton, Switch, useConfirm, useToast } from "../ui";
 import { CommunityLink } from "./tools/community/chip";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
-import { tr, useT, serverText } from "../i18n";
+import { fmtDate, serverText, tr, useT } from "../i18n";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
 
@@ -231,10 +231,10 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
         {/* where what's downloaded is: under the heading, so the tabs sit on the search they go with */}
         {!only && !server && (
           <p className="muted small-note">
-            What you've downloaded is in My library, to remove what you don't want:{" "}
+            {tr("getMore:libraryNote")}{" "}
             {LIBRARY().map(([id, f, name], i) => (
               <span key={id}>
-                {i ? (i === LIBRARY().length - 1 ? " and " : ", ") : ""}
+                {i ? (i === LIBRARY().length - 1 ? tr("common:listLastSep") : tr("common:listSep")) : ""}
                 <button type="button" className="link inline" onClick={() => useNav.getState().go(id, f)}>{name}</button>
               </span>
             ))}
@@ -331,7 +331,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
           <div className="sheet-pic">{open.images[0] && <img src={open.images[0]} alt="" />}</div>
           <div className="sheet-body">
             <h2>{open.name}</h2>
-            <p className="muted">by {open.author}{open.type ? ` · ${open.type}` : ""}</p>
+            <p className="muted">{open.type ? tr("getMore:byAuthorType", { author: open.author, type: open.type }) : tr("getMore:byAuthor", { author: open.author })}</p>
             {open.audio && <audio controls src={open.audio} className="preview" />}
             <p className="gb-text">{open.text}</p>
             <LicenseTerms licence={(open as { licence?: Licence }).licence} />{/* (credits: the terms before download) */}
@@ -391,8 +391,8 @@ function SlotsBar() {
   const near = (n?: number) => (n ?? 0) >= d.limit - 32;
   return (
     <p className={`small-note slots-bar${near(s.models) || near(s.sounds) ? " err-text" : " muted"}`}>
-      {s.map ? `${s.map}: ` : ""}models {s.models} of {d.limit}, sounds {s.sounds} of {d.limit}.
-      {near(s.models) || near(s.sounds) ? " That's close to the limit: a map that loads more stops the server. Take something off before adding more." : " Each skin uses one to three model slots, a player model one."}
+      {s.map ? tr("getMore:slotsMap", { map: s.map, models: s.models, sounds: s.sounds, limit: d.limit }) : tr("getMore:slots", { models: s.models, sounds: s.sounds, limit: d.limit })}
+      {" "}{near(s.models) || near(s.sounds) ? tr("getMore:slotsNear") : tr("getMore:slotsNote")}
     </p>
   );
 }
@@ -449,9 +449,9 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
               <i className="role-badge">{SECTION_NAME()[it.section] ?? it.section}</i>
             </span>
             <span className="person-sub">
-              {it.local ? t("addedFromAFile") : it.author ? `by ${it.author}` : ""}
-              {it.maps?.length ? ` · ${it.maps.length > 3 ? `${it.maps.length} maps` : it.maps.join(", ")}` : ""}
-              {it.date ? ` · added ${new Date(it.date * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" })}` : ""}
+              {it.local ? t("addedFromAFile") : it.author ? tr("getMore:byAuthor", { author: it.author }) : ""}
+              {it.maps?.length ? ` · ${it.maps.length > 3 ? tr("getMore:mapCount", { count: it.maps.length }) : it.maps.join(", ")}` : ""}
+              {it.date ? tr("getMore:addedOn", { date: fmtDate(it.date * 1000, { day: "numeric", month: "short", year: "numeric" }) }) : ""}
             </span>
           </div>
           <div className="row">
@@ -460,7 +460,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
                 <select aria-label={t("whoSees", { name: it.name })} value={it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => setItem(it, { who: e.target.value })}>
                   {WHO().map(([w, l]) => <option key={w} value={w}>{l}</option>)}
                 </select>
-                <Switch on={it.on !== false} label={`${it.name} on`} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
+                <Switch on={it.on !== false} label={tr("getMore:nameOn", { name: it.name })} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
               </>
             )}
             {it.url && <a className="btn" href={it.url} target="_blank" rel="noreferrer">{t("openOnGamebanana")}</a>}

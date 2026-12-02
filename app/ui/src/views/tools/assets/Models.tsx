@@ -72,7 +72,7 @@ export function Models() {
         <select value={kind} onChange={(e) => setKind(e.target.value as ModelKind | "all")} aria-label={tx("kindModel")}>
           {KINDS().map(([k, label]) => <option key={k} value={k}>{label}</option>)}
         </select>
-        <p className="muted assets-count">{list.length} model{list.length === 1 ? "" : "s"}</p>
+        <p className="muted assets-count">{tx("modelCount", { count: list.length })}</p>
         <ul className="assets-list" aria-label={tx("models")}>
           {list.slice(0, shown).map((m) => (
             <li key={`${m.folder}/${m.path}`}>
@@ -199,14 +199,14 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
         <dl className="assets-facts">
           <dt>{tx("triangles")}</dt><dd>{b ? Math.round(triangles).toLocaleString() : "…"}</dd>
           <dt>{tx("bones")}</dt><dd>{b ? b.bones.length : "…"}</dd>
-          <dt>{tx("file")}</dt><dd>{(item.size / 1024).toFixed(0)} KB</dd>
+          <dt>{tx("file")}</dt><dd>{tr("common:units.kb", { n: (item.size / 1024).toFixed(0) })}</dd>
           {info.data && info.data.maps.length > 0 && (<>
             <dt>{tx("placed")}</dt>
             <dd>
               {info.data.maps.slice(0, 12).map((m, i) => (
                 <span key={m}>{i > 0 && ", "}<button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)}>{m}</button></span>
               ))}
-              {info.data.maps.length > 12 && ` and ${info.data.maps.length - 12} more`}
+              {info.data.maps.length > 12 && tx("andMoreSuffix", { count: info.data.maps.length - 12 })}
             </dd>
           </>)}
         </dl>

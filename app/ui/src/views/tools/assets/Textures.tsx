@@ -117,9 +117,9 @@ export function Textures() {
               <span className="spinner" aria-hidden="true" /> {tx("readingTextures")}
             </>
           ) : (
-            `${found.length} texture${found.length === 1 ? "" : "s"}${needle ? ` matching "${q.trim()}" in ${inWords}` : ""}`
+            (needle ? tx("textureCountMatching", { count: found.length, query: q.trim(), where: inWords }) : tx("textureCount", { count: found.length }))
           )}
-          {scope === "maps" && " · textures that maps carry inside them"}
+          {scope === "maps" && tx("mapsScopeSuffix")}
           {needle && chosen && scope !== "all" && scope !== "maps" && (
             <>
               {" · "}
@@ -210,7 +210,7 @@ function TextureDetail({ item }: { item: Item | null }) {
               <button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)} title={tx("openMapViewer")}>{m}</button>
             </li>
           ))}
-          {!allMaps && maps.length > 24 && <li><button className="link" onClick={() => setAllMaps(true)}>and {maps.length - 24} more</button></li>}
+          {!allMaps && maps.length > 24 && <li><button className="link" onClick={() => setAllMaps(true)}>{tx("andMore", { count: maps.length - 24 })}</button></li>}
         </ul>
       )}
     </div>

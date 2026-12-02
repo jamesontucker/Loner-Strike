@@ -232,7 +232,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         {title}
         <span className="push" />
-        {hasCurrent && <Segmented label={tx("show")} values="ours split installed" labels="New|Side by side|Installed now" current={mode} onPick={(v) => setShow(v as Show)} />}
+        {hasCurrent && <Segmented label={tx("show")} values="ours split installed" labels={[tx("showNew"), tx("showSplit"), tx("showInstalled")].join("|")} current={mode} onPick={(v) => setShow(v as Show)} />}
       </div>
       {i.inUse && <Banner><Trans t={tx} k="theGameHasLoadedIt" vars={{ map }} /></Banner>}
 
@@ -303,7 +303,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             </div>
             <div className="tools-field">
               <span>{tx("turn")} <Info text={tx("autoTurnsPictureMap")} /></span>
-              <Segmented label={tx("turn")} values="auto north turned" labels="Auto|North up|Sideways" current={choice.orient} onPick={(v) => set({ orient: v as Choice["orient"] })} />
+              <Segmented label={tx("turn")} values="auto north turned" labels={[tx("turnAuto"), tx("turnNorth"), tx("turnSideways")].join("|")} current={choice.orient} onPick={(v) => set({ orient: v as Choice["orient"] })} />
             </div>
           </section>
 
@@ -339,7 +339,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
         dirty={!done}
         working={busy === "install" ? tx("installing") : busy === "restore" ? tx("puttingBack") : null}
         status={busy ? undefined : done ? <span className="tl-ab-state saved">{tx("installed2")}</span> : <span className="tl-ab-state">{i.current ? tx("notInstalledGameStill") : tx("notInstalledYet")}</span>}
-        where={`${i.game}/overviews/${map}.txt and .${format}`}
+        where={tx("writesFiles", { game: i.game, map, format })}
         info={tx("gameReadsOverviewMap")}
         save={{ label: i.current ? tx("installReplacingOldOne") : tx("installOverview"), busyLabel: tx("installing"), onClick: install, disabled: busy !== null || !!ours.error }}
         more={i.backups ? [{ label: tx("putOldOneBack"), busyLabel: tx("puttingBack"), onClick: restore }] : []}
@@ -361,5 +361,6 @@ function writes(orient: string, frame: { zoom: number; rotated: boolean }): stri
   const auto = orient === "auto";
   const rotated = auto ? frame.rotated : orient === "north";
   const way = rotated ? "north up" : "sideways";
-  return `Writes ${auto ? `${way} (Auto)` : way}${rotated === frame.rotated ? ` · zoom ${frame.zoom.toFixed(2)}` : ""}`;
+  const what = auto ? tx("wayAuto", { way }) : way;
+  return rotated === frame.rotated ? tx("writesZoom", { what, zoom: frame.zoom.toFixed(2) }) : tx("writes", { what });
 }

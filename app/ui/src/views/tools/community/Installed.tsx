@@ -157,7 +157,7 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
       if (r.error) return toast(r.error, true);
       const bad = r.updates.filter((u) => u.error);
       const waiting = r.updates.filter((u) => u.result?.state === "waiting").length;
-      toast(bad.length ? tx("couldntUpdated", { count: bad.length, name: bad[0].name, error: bad[0].error }) : `${r.updates.length - waiting} updating${waiting ? `, ${waiting} waiting for the next map change` : ""}.`, bad.length > 0);
+      toast(bad.length ? tx("couldntUpdated", { count: bad.length, name: bad[0].name, error: bad[0].error }) : (waiting ? tx("updatingWaiting", { count: r.updates.length - waiting, waiting }) : tx("updatingCount", { count: r.updates.length - waiting })), bad.length > 0);
       setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 4000);
     });
   if (q.isPending) return <Loading text={tx("loadingInstalled")} />;
@@ -172,9 +172,9 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
   return (
     <div className="stack-tight">
       <div className="toolbar cm-toolbar">
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels="All Maps Modes Prefabs Sprays Textures" current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures")].join("|")} current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
-          {q.data.items.length} installed{updates ? tx("updatesAvailable", { count: updates }) : ""}
+          {tx("installedCount", { count: q.data.items.length })}{updates ? tx("updatesAvailable", { count: updates }) : ""}
           {q.data.waiting ? tx("waitingNextMapChange2", { waiting: q.data.waiting }) : ""}
         </span>
         {updates > 1 && <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("updating")} label={tx("updateAll")} onClick={all} />}

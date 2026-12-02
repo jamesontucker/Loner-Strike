@@ -26,7 +26,7 @@ function nameProblem(n: string, names: string[]): string | null {
   if (!n.trim()) return tx("typeName");
   if (n.trim() !== n) return tx("noSpacesStartEnd");
   if (n.includes('"')) return tx("noQuotesGameCouldnt");
-  if (/^[;#]/.test(n)) return "Can't start with ; or #.";
+  if (/^[;#]/.test(n)) return tx("nameStartsBad");
   if (new TextEncoder().encode(n).length >= 32) return tx("keepUnder32Characters");
   if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYears19502039");
   if (names.includes(n)) return tx("nameAlreadyList");
@@ -72,7 +72,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
     <div className="pp-form">
       <ProblemList list={problems} />
       <Rows bare>
-        <Row name={tx("chatsLike")} info="The chat personality the bot talks with: which lines in botchat.ini it says. Each kind acts as one.">
+        <Row name={tx("chatsLike")} info={tx("chatsLikeInfo")}>
           <select value={arch.letter} aria-label={tx("chatsLike")} onChange={(e) => onChange({ ...arch, letter: e.target.value })}>
             {!catalog.letters.some((l) => l.letter === arch.letter) && <option value={arch.letter}>{tx("pickOne")}</option>}
             {catalog.letters.map((l) => (
@@ -141,7 +141,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
               )}
             </Row>
           ))}
-        <Row name={tx("hobby")} info="Something they bring up now and then. Everyone has two; this fixes one of them.">
+        <Row name={tx("hobby")} info={tx("hobbyInfo")}>
           <select value={fixed("hobby")} aria-label={tx("hobby")} onChange={(e) => setFixed("hobby", e.target.value)}>
             <option value="">{tx("random")}</option>
             {catalog.hobbies.map((h) => (
@@ -499,7 +499,7 @@ export default function People() {
                               {archLabel(w.arch)}
                             </button>
                           ) : null}
-                          {w?.traits && ` · ${word(w.traits.skill)}, ${word(w.traits.style).toLowerCase()}, ${word(w.traits.talk).toLowerCase()}, from ${word(w.traits.region)}`}
+                          {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style).toLowerCase(), talk: word(w.traits.talk).toLowerCase(), region: word(w.traits.region) })}
                           {w?.hacker && (
                             <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
                               <Trans t={tx} k="asAHacker" vars={{ level: w.hacker.level, join: w.hacker.cheats.join(", ") }} />
@@ -556,8 +556,8 @@ export default function People() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={`people.ini for ${st.game}`}
-        info="Saved into the game's people.ini, and a copy of the old one is kept first. A running game picks it up straight away; name changes show from the next map. Loner-Strike's updates keep your changes and put their own version beside yours."
+        where={tx("fileFor", { game: st.game })}
+        info={tx("savedInfo")}
         save={{ onClick: save }}
         undo={() => reset(st)}
         more={[

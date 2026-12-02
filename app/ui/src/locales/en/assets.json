@@ -118,5 +118,17 @@
   "matching": " matching \"{{q}}\" in {{inWords}}",
   "mapCount_one": "{{count}} map",
   "mapCount_other": "{{count}} maps",
-  "damagedModel": "This model couldn't be read. The file may be damaged."
+  "damagedModel": "This model couldn't be read. The file may be damaged.",
+  "modelCount_one": "{{count}} model",
+  "modelCount_other": "{{count}} models",
+  "andMoreSuffix": " and {{count}} more",
+  "tabTextures": "Textures",
+  "tabModels": "Models",
+  "tabGet": "Get more",
+  "textureCount_one": "{{count}} texture",
+  "textureCount_other": "{{count}} textures",
+  "textureCountMatching_one": "{{count}} texture matching \"{{query}}\" in {{where}}",
+  "textureCountMatching_other": "{{count}} textures matching \"{{query}}\" in {{where}}",
+  "mapsScopeSuffix": " · textures that maps carry inside them",
+  "andMore": "and {{count}} more"
 }

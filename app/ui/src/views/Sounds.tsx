@@ -274,7 +274,7 @@ export function Sounds({ target }: { target: string }) {
           setRestarted(true);
           if (target !== "local") reloadServers();
         }), tt("restartingMap"))} />}>
-          Sound changes start on the next map.
+          {tt("nextMapNote")}
         </Banner>
       ) : (
         <Banner>{tt("appliesNextStart")}</Banner>

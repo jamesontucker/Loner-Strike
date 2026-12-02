@@ -179,5 +179,11 @@
   "ninja": "Ninja",
   "halo": "Halo",
   "awp": "the AWP",
-  "hisGirlfriend": "his girlfriend"
+  "hisGirlfriend": "his girlfriend",
+  "nameStartsBad": "Can't start with ; or #.",
+  "chatsLikeInfo": "The chat personality the bot talks with: which lines in botchat.ini it says. Each kind acts as one.",
+  "hobbyInfo": "Something they bring up now and then. Everyone has two; this fixes one of them.",
+  "traitsLine": " · {{skill}}, {{style}}, {{talk}}, from {{region}}",
+  "fileFor": "people.ini for {{game}}",
+  "savedInfo": "Saved into the game's people.ini, and a copy of the old one is kept first. A running game picks it up straight away; name changes show from the next map. Loner-Strike's updates keep your changes and put their own version beside yours."
 }

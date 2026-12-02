@@ -27,7 +27,7 @@ type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "rese
 type Busy = "open" | "save" | "compile" | "try" | "stop" | "reset" | "rename" | null;
 type Tab = "problems" | "log" | "output" | "help";
 /** what the action bar says while each runs */
-const WORKING = (): Record<Exclude<Busy, null>, string> => ({ open: "Opening…", save: "Saving…", compile: "Compiling…", try: tx("compilingLoading"), stop: tx("taking"), reset: "Resetting…", rename: "Renaming…" });
+const WORKING = (): Record<Exclude<Busy, null>, string> => ({ open: tx("busy.opening"), save: tx("busy.saving"), compile: tx("busy.compiling"), try: tx("compilingLoading"), stop: tx("taking"), reset: tx("busy.resetting"), rename: tx("busy.renaming") });
 
 const keyOf = (folder: FolderId, name: string) => `${folder}/${name}`;
 const stemOf = (name: string) => name.replace(/\.[^.]+$/, "");
@@ -469,7 +469,7 @@ export default function PluginStudio(_: ToolProps) {
             <button type="button" className="btn small ps-files-toggle" aria-controls="ps-files" aria-expanded={filesOpen} onClick={() => setFilesOpen((o) => !o)}>
               {tx("files")}
             </button>
-            <span className="ps-title" title={open ? `${open.folder === "mine" ? "My plugins" : open.folder === "game" ? "Game's plugins" : "Include files"} / ${open.name}` : undefined}>
+            <span className="ps-title" title={open ? tx("fileIn", { folder: open.folder === "mine" ? tx("folder.mine") : open.folder === "game" ? tx("folder.game") : tx("folder.include"), name: open.name }) : undefined}>
               {open ? open.name : tx("noFileOpen")}
               {key && dirty.has(key) && <span className="ps-dirty" role="img" aria-label={tx("notSaved")} title={tx("notSaved")} />}
               {open?.readOnly && <span className="tag">{tx("read")}</span>}
@@ -569,8 +569,8 @@ export default function PluginStudio(_: ToolProps) {
       <ActionBar
         dirty={!!key && dirty.has(key)}
         working={busy ? WORKING()[busy] : null}
-        where={open ? `${open.folder === "mine" ? "My plugins" : open.folder === "game" ? "game's plugins" : "include files"} / ${open.name}` : undefined}
-        info="Saving keeps the version before (History). Compile checks it; Try it in my game puts it in your game and restarts the map. Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles."
+        where={open ? tx("fileIn", { folder: open.folder === "mine" ? tx("folder.mine") : open.folder === "game" ? tx("folder.game") : tx("folder.include"), name: open.name }) : undefined}
+        info={tx("barInfo")}
         status={open?.readOnly ? <span className="tl-ab-state">{tx("read")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
         save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING().save } : null}
         actions={[
@@ -609,7 +609,7 @@ export default function PluginStudio(_: ToolProps) {
           <div className="sheet-body">
             <h2>{tx("historyRestore")}</h2>
             <p className="muted"><Trans t={tx} k="everyTimeIsSavedThe" vars={{ file: open?.name ?? tx("file") }} /></p>
-            <HistoryPanel match={[history]} none="No earlier versions yet: they're kept from the first time the file is saved here." />
+            <HistoryPanel match={[history]} none={tx("noHistory")} />
             <div className="row">
               <button className="btn" onClick={() => setHistory(null)}>{tx("close")}</button>
             </div>

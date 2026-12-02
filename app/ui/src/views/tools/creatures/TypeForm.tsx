@@ -60,9 +60,9 @@ const OPEN_KEY = "ls.creatures.sections";
 function useOpen() {
   const [closed, setClosed] = useState<string[]>(() => {
     try {
-      return JSON.parse(localStorage.getItem(OPEN_KEY) || '["Finer points"]');
+      return JSON.parse(localStorage.getItem(OPEN_KEY) || '["finerPoints"]');
     } catch {
-      return [tx("finerPoints")];
+      return ["finerPoints"];
     }
   });
   const toggle = (k: string, open: boolean) => {
@@ -111,8 +111,9 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
   const n = (k: keyof Creature, label: string, opts: { step?: number; unit?: string; sliderMax?: number } = {}) => (
     <Num value={t[k] as number} onChange={(v) => set(k, v as never)} min={r(k).min} max={r(k).max} label={label} {...opts} />
   );
-  const sec = (title: string, hint: string, fields: string[], body: ReactNode) => (
-    <Section title={title} hint={hint} open={isOpen(title)} onToggle={(o) => toggle(title, o)} problems={count(...fields)}>
+  // id: its title's key (section.<id>), and what's kept to remember it closed
+  const sec = (id: string, hint: string, fields: string[], body: ReactNode) => (
+    <Section title={tx(`section.${id}`)} hint={hint} open={isOpen(id)} onToggle={(o) => toggle(id, o)} problems={count(...fields)}>
       {body}
     </Section>
   );
@@ -124,7 +125,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
   return (
     <div className="cs-form">
       <Problems list={p("", "base")} />
-      {sec(tx("nameKind"), `${t.name} · ${CATEGORY_WORDS()[t.category] ?? t.category}`, ["name", "display", "category"], (
+      {sec("nameKind", `${t.name} · ${CATEGORY_WORDS()[t.category] ?? t.category}`, ["name", "display", "category"], (
         <>
           <Field name={tx("typeName")} note={builtin ? tx("builtNameStays") : isNew ? tx("smallLettersDigitsModes") : tx("duplicateRenameSavedType")} problems={p("name")}>
             <input className="search cs-name" value={t.name} maxLength={limits.maxName} disabled={!isNew} aria-label={tx("typeName")} spellCheck={false} onChange={(e) => set("name", e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "_"))} />
@@ -143,7 +144,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Look", t.model.split(/\s+/)[0]?.replace(/^models\//, "") ?? "", ["model", "glow", "scale", "blood"], (
+      {sec("look", t.model.split(/\s+/)[0]?.replace(/^models\//, "") ?? "", ["model", "glow", "scale", "blood"], (
         <>
           <Field name={tx("model")} note={tx("halfLifeStyleModels")} problems={p("model")}>
             <ModelPicker value={t.model} onChange={(v) => set("model", v)} report={checked?.models ?? look?.report} />
@@ -163,7 +164,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec(tx("healthSpeed"), `${t.hp} health${t.moves ? `, runs ${t.speed}` : ", doesn't move"}`, ["hp", "moves", "speed", "walk_speed"], (
+      {sec("healthSpeed", t.moves ? tx("hint.healthRuns", { hp: t.hp, speed: t.speed }) : tx("hint.healthStill", { hp: t.hp }), ["hp", "moves", "speed", "walk_speed"], (
         <>
           <Field name={tx("health")} note={tx("player100")} problems={p("hp")}>
             {n("hp", "Health", { sliderMax: 5000, step: 5 })}
@@ -184,7 +185,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Senses", `sees ${t.detect_radius} units`, ["aggression", "detect_radius", "detect_fov", "hearing"], (
+      {sec("senses", tx("hint.sees", { units: t.detect_radius }), ["aggression", "detect_radius", "detect_fov", "hearing"], (
         <>
           <Field name={tx("aggression")} note={aggressionWords(t.aggression)} problems={p("aggression")}>
             {n("aggression", "Aggression", { step: 0.05 })}
@@ -201,7 +202,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Attack", t.attack === "none" ? "never attacks" : tx("damage", { toLowerCase: ATTACK_WORDS()[t.attack]?.toLowerCase() ?? "", damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
+      {sec("attack", t.attack === "none" ? tx("hint.neverAttacks") : tx("damage", { toLowerCase: ATTACK_WORDS()[t.attack]?.toLowerCase() ?? "", damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
         <>
           <Field name={tx("attack")} note={ranged ? tx("shootsTraceTracer") : t.attack === "melee" ? tx("hitsCloseAfterWind") : tx("neverAttacks")} problems={p("attack")}>
             <Segmented label={tx("attack")} values={limits.attacks.join(" ")} labels={limits.attacks.map((a) => ATTACK_WORDS()[a] ?? a).join("|")} current={t.attack} onPick={(v) => set("attack", v)} />
@@ -230,7 +231,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Behavior", BEHAVIOUR_WORDS()[t.behaviour]?.label ?? t.behaviour, ["behaviour", "radius", "target", "hates", "friendly", "flee_hp", "flee_home", "respawn", "corpse_time"], (
+      {sec("behavior", BEHAVIOUR_WORDS()[t.behaviour]?.label ?? t.behaviour, ["behaviour", "radius", "target", "hates", "friendly", "flee_hp", "flee_home", "respawn", "corpse_time"], (
         <>
           <Field name={tx("does")} note={BEHAVIOUR_WORDS()[t.behaviour]?.help} problems={p("behaviour")}>
             <select value={t.behaviour} aria-label={tx("behavior")} onChange={(e) => set("behaviour", e.target.value)}>
@@ -280,7 +281,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec(tx("tiersEnrage"), t.enrage_below > 0 ? `enraged below ${Math.round(t.enrage_below * 100)}%` : "never enraged", ["enrage_below", "enrage_speed", "enrage_damage", "enrage_anim", "tier2_skin", "tier2_body", "tier2_hp", "tier3_skin", "tier3_body", "tier3_hp"], (
+      {sec("tiersEnrage", t.enrage_below > 0 ? tx("hint.enragedBelow", { percent: Math.round(t.enrage_below * 100) }) : tx("hint.neverEnraged"), ["enrage_below", "enrage_speed", "enrage_damage", "enrage_anim", "tier2_skin", "tier2_body", "tier2_hp", "tier3_skin", "tier3_body", "tier3_hp"], (
         <>
           <Field name={tx("enragedHurt")} note={t.enrage_below > 0 ? tx("belowHealthDeepRoar", { round: Math.round(t.enrage_below * 100) }) : tx("neverHeavies40")} problems={p("enrage_below")}>
             <Num value={Math.round(t.enrage_below * 100)} onChange={(v) => set("enrage_below", v / 100)} min={0} max={95} unit="%" label={tx("enragedHurt")} />
@@ -320,9 +321,9 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("Sounds", tx("n7EventsSounds", { count: t.snd.filter((s) => s.trim()).length }), SND_KEYS, <SoundTable snd={t.snd} reports={checked?.sounds} onChange={(snd) => onChange({ ...t, snd })} />)}
+      {sec("sounds", tx("n7EventsSounds", { count: t.snd.filter((s) => s.trim()).length }), SND_KEYS, <SoundTable snd={t.snd} reports={checked?.sounds} onChange={(snd) => onChange({ ...t, snd })} />)}
 
-      {sec("Rewards", `$${t.money}, ${t.frags} score`, ["money", "frags"], (
+      {sec("rewards", tx("hint.rewards", { money: t.money, score: t.frags }), ["money", "frags"], (
         <>
           <Field name={tx("money")} note={tx("whoeverKillsLastStand")} problems={p("money")}>
             {n("money", "Money", { sliderMax: 3000, step: 50, unit: "$" })}
@@ -333,7 +334,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec(tx("finerPoints"), "animations, body size, skin, stand-in tint", [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow"], (
+      {sec("finerPoints", tx("hint.finerPoints"), [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow"], (
         <>
           {ANIM_WORDS().map((a, i) => (
             <Field key={a} name={tx("animation", { a })} note={look?.picks?.[i]?.seq != null && !t.anim[i] ? tx("gamePlays", { name: look.sequences?.[look.picks[i].seq!]?.name ?? "" }) : undefined} problems={p(ANIM_KEYS[i])}>

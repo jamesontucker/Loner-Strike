@@ -746,7 +746,7 @@ export function ServerPage(props: {
             <h2 className="server-title">{s.name}{role && <> <span className={`tag role-${role}`}>{ROLE_NAME()[role]}</span></>}</h2>
             <p className="muted">
               {/* each part keeps its " ·" after it, so a line never starts with a lone separator */}
-              {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : `port ${s.port}`])
+              {(role ? [tr("servers:servers.sharedWithYou"), GAME()[s.game], s.connect] : [s.host ? tr("servers:serverPage.linuxServer") : tr("servers:serverPage.dedicatedServer"), GAME()[s.game], s.host || s.public_address ? serverAddress(s) : tr("servers:portNumber", { port: s.port })])
                 .filter(Boolean)
                 .map((part, i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{part} · </span>)}
               <span style={{ whiteSpace: "nowrap" }}><StateTag s={s} inline /></span>{!role && <> <CrashBadge id={s.id} inline /></>}

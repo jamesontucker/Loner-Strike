@@ -432,5 +432,46 @@
   "built": "built in",
   "enraged": "Enraged",
   "fromCommunityReadOnly_one": "<strong>From Community, read only.</strong> It came with an item you installed and goes when it's removed. {{base}}",
-  "fromCommunityReadOnly_other": "<strong>From Community, read only.</strong> It came with {{count}} items you installed and goes when they're all removed. {{base}}"
+  "fromCommunityReadOnly_other": "<strong>From Community, read only.</strong> It came with {{count}} items you installed and goes when they're all removed. {{base}}",
+  "bossEveryWaves": "every <n/> waves",
+  "rangeTo": "to",
+  "result": {
+    "sent": "sent {{types}}",
+    "sentNothingNew": "sent nothing new",
+    "nothingToSend": "nothing to send",
+    "keptServers": "kept the server's own {{types}}",
+    "keptOwn": "kept its own {{types}}"
+  },
+  "partTypes": "Creature types",
+  "partWaves": "Waves & spawn groups",
+  "or": "or",
+  "tagChanged": "changed",
+  "tagYours": "yours",
+  "typesOfMax_one": "{{count}} of {{max}} types",
+  "typesOfMax_other": "{{count}} of {{max}} types",
+  "tagMap": "map",
+  "fileFor": "creatures.ini for {{game}}",
+  "typesOwn": "the type's own",
+  "section": {
+    "nameKind": "Name and kind",
+    "look": "Look",
+    "healthSpeed": "Health and speed",
+    "senses": "Senses",
+    "attack": "Attack",
+    "behavior": "Behavior",
+    "tiersEnrage": "Tiers and enrage",
+    "sounds": "Sounds",
+    "rewards": "Rewards",
+    "finerPoints": "Finer points"
+  },
+  "hint": {
+    "healthRuns": "{{hp}} health, runs {{speed}}",
+    "healthStill": "{{hp}} health, doesn't move",
+    "sees": "sees {{units}} units",
+    "neverAttacks": "never attacks",
+    "enragedBelow": "enraged below {{percent}}%",
+    "neverEnraged": "never enraged",
+    "rewards": "${{money}}, {{score}} score",
+    "finerPoints": "animations, body size, skin, stand-in tint"
+  }
 }

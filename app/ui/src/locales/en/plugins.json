@@ -169,5 +169,20 @@
   "nameWord": "name",
   "fromIncludeFilesCount_one": "From {{count}} include file in your game, loner.inc and ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "From {{count}} include files in your game, loner.inc and ls_components.inc. {{nothing}}",
-  "fromYourIncludeFiles": "From your include files in your game, loner.inc and ls_components.inc. {{nothing}}"
+  "fromYourIncludeFiles": "From your include files in your game, loner.inc and ls_components.inc. {{nothing}}",
+  "busy": {
+    "opening": "Opening…",
+    "saving": "Saving…",
+    "compiling": "Compiling…",
+    "resetting": "Resetting…",
+    "renaming": "Renaming…"
+  },
+  "fileIn": "{{folder}} / {{name}}",
+  "folder": {
+    "mine": "My plugins",
+    "game": "Game's plugins",
+    "include": "Include files"
+  },
+  "barInfo": "Saving keeps the version before (History). Compile checks it; Try it in my game puts it in your game and restarts the map. Ctrl/⌘+S saves, Ctrl/⌘+Enter compiles.",
+  "noHistory": "No earlier versions yet: they're kept from the first time the file is saved here."
 }

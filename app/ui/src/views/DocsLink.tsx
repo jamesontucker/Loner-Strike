@@ -35,10 +35,10 @@ export const ExternalIcon = () => (
 /** `small`: the tools' header size (the default); a page's title row passes false to match its
  *  full-size buttons. */
 /** Tools with a page in the generated reference (lonerstrike.com/reference/…). */
-export const TOOL_REFERENCE: Record<string, { page: string; what: string }> = {
-  studio: { page: "nodes.html", what: "every Game Mode Studio node" },
-  editor: { page: "editor.html", what: "the map editor's tools and keys (and its entities)" },
-};
+export const TOOL_REFERENCE = (): Record<string, { page: string; what: string }> => ({
+  studio: { page: "nodes.html", what: tr("misc:docs.referenceStudio") },
+  editor: { page: "editor.html", what: tr("misc:docs.referenceEditor") },
+});
 
 /** A book, drawn like the Docs and Focus icons. */
 const BookIcon = () => (

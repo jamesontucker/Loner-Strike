@@ -192,11 +192,10 @@ function IconButton({ d, label, pressed, onClick }: { d: string; label: string; 
 }
 
 /** What Opacity does in the game, for each color mode (checked in CS 1.6 and Condition Zero). */
-export const OPACITY_INFO = {
-  colour:
-    "In a full-color spray every pixel is either solid or clear: the game has no see-through for them. Below 100%, the layer still blends with the layers under it, but where nothing is under it, 50% or more comes out solid and under 50% disappears.",
-  mono: "One-color sprays are really see-through in game: the wall shows through as much as you let it. Lower opacity means a fainter coat of paint.",
-} as const;
+export const OPACITY_INFO = () => ({
+  colour: tx("opacityInfo.fullColor"),
+  mono: tx("opacityInfo.mono"),
+});
 
 export function Inspector({ layer, look = "colour", onChange, onReplacePicture, onCentre, onFit }: {
   layer: Layer | null;
@@ -245,7 +244,7 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
         <Field name={tx("turn")}>
           <Slider label={tx("turn")} value={layer.rot} min={-180} max={180} step={1} unit="°" onChange={(v) => set({ rot: v }, "rot")} />
         </Field>
-        <Field name={tx("opacity")} info={OPACITY_INFO[look]}>
+        <Field name={tx("opacity")} info={OPACITY_INFO()[look]}>
           <Slider label={tx("opacity")} value={layer.opacity} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ opacity: v }, "opacity")} />
           {layer.opacity < 1 && (
             <small className="muted sc-opacity-note" data-look={look}>

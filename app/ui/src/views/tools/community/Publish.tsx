@@ -25,7 +25,7 @@ import {
   modeReadiness, publish, publishMode, readiness, register, reveal, sizeText, studioGraphs,
   type AssetCredit, type Form, type MapOrigin, type MineState, type Package, type Readiness, type Shot, type SourceProject,
 } from "./communityApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 const MAX_SHOTS = 6;
@@ -47,11 +47,11 @@ export default function Publish({ maps, map, onMap, onDone }: { maps: MapInfo[];
         <RegisterForm file="" onDone={onDone} />
       </details>
       <Step n={1} title={tx("publishing")}>
-        <Segmented label={tx("publish3")} values="map mode prefab" labels="A map|A game mode|A prefab" current={what} onPick={(v) => setWhat(v as What)} />
+        <Segmented label={tx("publish3")} values="map mode prefab" labels={[tx("whatMap"), tx("whatMode"), tx("whatPrefab")].join("|")} current={what} onPick={(v) => setWhat(v as What)} />
         {what === "map" && (
           <>
             <p className="muted small-note">{tx("mapMadeCheckedPacked")}</p>
-            <MapList maps={maps} onPick={onMap} placeholder={tx("pickMapPublish")} filter={(m) => m.source !== "stock"} order={mineFirst} none="Only maps you made or added can be published; the game's own maps can't." note={(m) => (m.nav ? null : "no bot nav yet")} />
+            <MapList maps={maps} onPick={onMap} placeholder={tx("pickMapPublish")} filter={(m) => m.source !== "stock"} order={mineFirst} none={tx("onlyYourMaps")} note={(m) => (m.nav ? null : tx("noBotNavYet"))} />
           </>
         )}
         {what === "mode" && <ModeList onPick={(id) => onMap(`mode:${id}`)} />}
@@ -236,7 +236,7 @@ function PrefabList({ onPick }: { onPick: (id: string) => void }) {
           <li key={p.id}>
             <button className="tl-map" onClick={() => onPick(p.id)}>
               <span className="tl-map-name">{p.name}</span>
-              <span className="muted small-note">{p.brushes} brushes{p.entities ? tx("entities", { entities: p.entities }) : ""}</span>
+              <span className="muted small-note">{tx("brushCount", { count: p.brushes })}{p.entities ? tx("entities", { entities: p.entities }) : ""}</span>
             </button>
           </li>
         ))}
@@ -319,7 +319,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
 function MadeIt({ origin, maker, mine, setMine, allowed, setAllowed }: { origin: MapOrigin; maker: string; mine: "yes" | "no" | null; setMine: (v: "yes" | "no") => void; allowed: boolean; setAllowed: (v: boolean) => void }) {
   const why =
     origin.kind === "download"
-      ? `It was downloaded from GameBanana${origin.author ? `, where it's by ${origin.author}` : ""}.`
+      ? (origin.author ? tx("downloadedFromGbBy", { author: origin.author }) : tx("downloadedFromGb"))
       : origin.named
         ? tx("ownTextSays", { named: origin.named })
         : tx("wasntMadeLonerStrikes");
@@ -327,7 +327,7 @@ function MadeIt({ origin, maker, mine, setMine, allowed, setAllowed }: { origin:
     <div className="cm-made-it" data-testid="cm-made-it">
       <b>{tx("makeMap")}</b>
       <p className="muted small-note">{why}</p>
-      <Segmented label={tx("makeMap")} values="yes no" labels="Yes, I made it|No, someone else did" current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
+      <Segmented label={tx("makeMap")} values="yes no" labels={[tx("mineYes"), tx("mineNo")].join("|")} current={mine ?? ""} onPick={(v) => setMine(v as "yes" | "no")} />
       {mine === "no" && (
         <label className="cm-wide-check">
           <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} /> {tx("i")} {maker ? `${maker}'s` : tx("makers")} {tx("permissionShare")}
@@ -360,7 +360,7 @@ function SourceStep({ projects, project, setProject, on, setOn }: { projects: So
       {on && <p className="muted small-note">{tx("addsSourcePackageProject")}</p>}
       {picked?.remixOf && (
         <p className="small-note">
-          {tx("remix2")} <b>{picked.remixOf.name}</b> by {picked.remixOf.author}{tx("packageReadmeGamebananaText")}
+          <Trans t={tx} k="remixCreditLine" vars={{ name: picked.remixOf.name, author: picked.remixOf.author }} components={{ b: <b /> }} />
         </p>
       )}
     </div>
@@ -449,7 +449,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
         </p>
       </Step>
       <Step n={2} title={tx("details")}>
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="One or two sentences: what it is and what makes it fun" />
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMap")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       <Step n={3} title={tx("gameModesMade")} note={tx("pickedMapsOwnMade")}>
@@ -474,7 +474,7 @@ function PublishMap({ map, onBack, onDone }: { map: string; onBack: () => void; 
       <Step n={5} title={tx("creditsPermissions")} id="cm-credits" note={tx("fileMapShipsCame")}>
         {theirs && (
           <p className="small-note" data-testid="cm-map-maker">
-            {tx("mapItself")} {otherMaker ? <>by <b>{otherMaker}</b></> : tx("someoneElses")}{tx("nameAboutAddMaps")}
+            {otherMaker ? <Trans t={tx} k="mapMakerBy" vars={{ maker: otherMaker }} components={{ b: <b /> }} /> : tx("mapMakerSomeone")}
           </p>
         )}
         {(r.assets ?? []).some((a) => a.source !== "stock" && a.source !== "mine") ? (
@@ -571,8 +571,8 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   // what players need beyond the game: the package and its page say so (QA4-G F6)
   const nd = r.requirements?.needs;
   if (nd && (nd.componentsPlugin || nd.creatures.length || nd.features.length)) {
-    const brain = [nd.modeVer ? `bots version ${nd.modeVer}` : "", nd.creatureVer ? `creatures version ${nd.creatureVer}` : ""].filter(Boolean).join(" and ");
-    const parts = [nd.componentsPlugin ? tx("lonerStrikesComponents") : "", nd.creatures.length ? `creatures (${nd.creatures.includes("all") ? "the wave spawner's types" : nd.creatures.join(", ")})` : "", brain ? `the bot brain, ${brain} or newer (${nd.features.map((f) => f.name).join("; ")})` : ""].filter(Boolean);
+    const brain = nd.modeVer && nd.creatureVer ? tx("brainBoth", { bots: nd.modeVer, creatures: nd.creatureVer }) : nd.modeVer ? tx("brainBots", { version: nd.modeVer }) : nd.creatureVer ? tx("brainCreatures", { version: nd.creatureVer }) : "";
+    const parts = [nd.componentsPlugin ? tx("lonerStrikesComponents") : "", nd.creatures.length ? tx("needsCreatures", { types: nd.creatures.includes("all") ? tx("waveSpawnersTypes") : nd.creatures.join(", ") }) : "", brain ? tx("needsBrain", { brain, features: nd.features.map((f) => f.name).join("; ") }) : ""].filter(Boolean);
     checks.push({ state: "ok", title: tx("playersNeed"), why: tx("needsPackageReadmePage", { parts: parts.join(", ") }) });
   }
   const cr = creatureCheck(r.creatures);
@@ -590,10 +590,10 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
       {head}
       <Step n={1} title={tx("checks")}><Checks rows={checks} /></Step>
       <Step n={2} title={tx("details")}>
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="How it plays, in a sentence or two" />
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutMode")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
-      <Step n={3} title={tx("wellBotsPlay")} note={`${BOT_RATING_INFO}${r.botsSuggested ? " The Studio suggested one from the graph." : ""}`}>
+      <Step n={3} title={tx("wellBotsPlay")} note={r.botsSuggested ? tx("botRatingSuggested", { info: BOT_RATING_INFO }) : BOT_RATING_INFO}>
         <Chips
           choices={[{ id: "", name: tx("notSaying") }, ...(["great", "ok", "weak", "none"] as const).map((k) => ({ id: k, name: BOT_NOTE[k] }))]}
           picked={[bots]}
@@ -702,7 +702,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="What it is, in a sentence" />
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutPrefab")} />
         {(r.creatures?.length ?? 0) > 0 && <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />}
       </Step>
       {r.credits.length > 0 && (
@@ -781,7 +781,7 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
-        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about="What it does, in a sentence" />
+        <Details title={title} setTitle={setTitle} author={author} setAuthor={setAuthor} summary={summary} setSummary={setSummary} about={tx("aboutThing")} />
         <MemberField known={r.member ?? 0} value={memberText} setValue={setMemberText} />
       </Step>
       <Step n={3} title={tx("picture3")} note={tx("turnGoodAngleTake")}>
@@ -948,7 +948,7 @@ function RegisterForm({ file, onDone }: { file: string; onDone: () => void }) {
             ) : result.state === "pending" ? (
               <p className="cm-line ok" data-testid="register-result">{tx("sentLonerStrikeModerator")}</p>
             ) : result.state === "refused" ? (
-              <Refused why={result.error || "the Loner-Strike list gave no reason."} />
+              <Refused why={result.error ? serverText(result) : tx("listGaveNoReason")} />
             ) : (
               <>
                 <p className="cm-line warn" data-testid="register-result">{tx("pageChecksButLoner")}</p>

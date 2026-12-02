@@ -102,5 +102,16 @@
   "playName": "Play {{name}}",
   "getName": "Get {{name}}",
   "installedDone": "Installed.",
-  "installedDoneRemote": "Installed. To remove it, use the computer running Loner-Strike."
+  "installedDoneRemote": "Installed. To remove it, use the computer running Loner-Strike.",
+  "libraryNote": "What you've downloaded is in My library, to remove what you don't want:",
+  "byAuthor": "by {{author}}",
+  "byAuthorType": "by {{author}} · {{type}}",
+  "slots": "models {{models}} of {{limit}}, sounds {{sounds}} of {{limit}}.",
+  "slotsMap": "{{map}}: models {{models}} of {{limit}}, sounds {{sounds}} of {{limit}}.",
+  "slotsNear": "That's close to the limit: a map that loads more stops the server. Take something off before adding more.",
+  "slotsNote": "Each skin uses one to three model slots, a player model one.",
+  "mapCount_one": "{{count}} map",
+  "mapCount_other": "{{count}} maps",
+  "addedOn": " · added {{date}}",
+  "nameOn": "{{name}} on"
 }

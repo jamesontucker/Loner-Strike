@@ -157,7 +157,7 @@ export function WavesTab() {
               </select>
               {w.boss && !w.own_rounds && (
                 <label className="cs-inline">
-                  every <input className="search cs-numbox" type="number" min={0} max={100} value={w.boss_every} aria-label={tx("bossManyWaves")} onChange={(e) => setW({ ...w, boss_every: Math.max(0, Math.round(Number(e.target.value) || 0)) })} /> waves
+                  <Trans t={tx} k="bossEveryWaves" components={{ n: <input className="search cs-numbox" type="number" min={0} max={100} value={w.boss_every} aria-label={tx("bossManyWaves")} onChange={(e) => setW({ ...w, boss_every: Math.max(0, Math.round(Number(e.target.value) || 0)) })} /> }} />
                 </label>
               )}
             </span>
@@ -218,7 +218,7 @@ export function WavesTab() {
                     </button>
                   ) : (
                     <>
-                      to <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("wave3")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                      {tx("rangeTo")} <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("wave3")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
                       <button type="button" className="btn small" title={tx("lineGoesWaveAfter")} onClick={() => setRow(i, { ...r, to: null })}>
                         +
                       </button>

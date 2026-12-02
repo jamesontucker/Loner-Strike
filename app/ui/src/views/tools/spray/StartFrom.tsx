@@ -78,7 +78,7 @@ export function StartFrom({
   const sorted = useMemo(() => [...designs].sort((a, b) => b.updated - a.updated), [designs]);
 
   return (
-    <EditorDialog title={tx("startSpray")} subtitle={tx("pickTemplateMakeOwn")} size="lg" onClose={onClose} bodyClass="sc-start" footerNote="Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.">
+    <EditorDialog title={tx("startSpray")} subtitle={tx("pickTemplateMakeOwn")} size="lg" onClose={onClose} bodyClass="sc-start" footerNote={tx("replacesCanvas")}>
       <section className="sc-start-section" aria-labelledby="sc-start-yours">
         <div className="sc-start-head">
           <h3 id="sc-start-yours">{tx("designs")}</h3>

@@ -243,7 +243,7 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
         {saving ? (
           <>
             <span className="spinner" aria-hidden="true" />
-            Saving…
+            {tr("bots:saving")}
           </>
         ) : (
           strength(value)

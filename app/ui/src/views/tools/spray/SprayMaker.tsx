@@ -362,7 +362,7 @@ export function SprayMaker() {
               </span>
               <Segmented label={tx("shape")} options={(Object.keys(SHAPES()) as Shape[]).map((k) => [k, SHAPES()[k].label] as const)} current={doc.shape} onPick={(v) => setDoc({ shape: v as Shape })} />
               <span className="sc-bar-group">
-                <Segmented label={tx("background")} values=",colour" labels="No background|Color" current={doc.background ? "colour" : ""} onPick={(v) => setDoc({ background: v ? "#202020" : "" })} />
+                <Segmented label={tx("background")} values=",colour" labels={[tx("bgNone"), tx("bgColor")].join("|")} current={doc.background ? "colour" : ""} onPick={(v) => setDoc({ background: v ? "#202020" : "" })} />
                 {doc.background && <input type="color" className="sc-colour" value={doc.background} aria-label={tx("backgroundColor")} title={tx("backgroundColor")} onChange={(e) => setDoc({ background: e.target.value }, "bg")} />}
               </span>
               <button type="button" className="btn small sc-snap" aria-pressed={snap} onClick={() => setSnap(!snap)} title={tx("snapMiddleEdgesOther")}>
@@ -421,7 +421,7 @@ export function SprayMaker() {
             <div className="sc-field">
               <span className="sc-field-name">{tx("size")}</span>
               <div className="sc-field-control">
-                <Segmented label={tx("size")} values="small medium large" labels="Small|Medium|Large" current={choice.size} onPick={(v) => setC({ size: v as Choice["size"] })} />
+                <Segmented label={tx("size")} values="small medium large" labels={[tx("sizeSmall"), tx("sizeMedium"), tx("sizeLarge")].join("|")} current={choice.size} onPick={(v) => setC({ size: v as Choice["size"] })} />
                 <small className="muted">{SIZE_NOTE()[choice.size]}</small>
               </div>
             </div>
@@ -431,7 +431,7 @@ export function SprayMaker() {
                 <Info text={tx("fullColorKeepsDesigns")} />
               </span>
               <div className="sc-field-control">
-                <Segmented label={tx("colors2")} values="colour mono" labels="Full color|One color" current={choice.look} onPick={(v) => setC({ look: v as Choice["look"] })} />
+                <Segmented label={tx("colors2")} values="colour mono" labels={[tx("lookFull"), tx("lookMono")].join("|")} current={choice.look} onPick={(v) => setC({ look: v as Choice["look"] })} />
               </div>
             </div>
             {choice.look === "mono" ? (
@@ -520,7 +520,7 @@ export function SprayMaker() {
         dirty={dirty}
         working={working}
         where={design.id ? tx("design", { name: design.name }) : tx("newDesign")}
-        info="Save keeps the design in Loner-Strike's folder, to open and change later (Designs & templates). Install makes the spray from it and puts it in the game (tempdecal.wad); the spray you had is kept first, to put back."
+        info={tx("barInfo")}
         status={
           done && !dirty && !working ? (
             <span className="tl-ab-state saved">{tx("installed")}</span>

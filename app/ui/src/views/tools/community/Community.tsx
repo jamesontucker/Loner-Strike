@@ -32,7 +32,7 @@ import InstalledList, { InstalledActions } from "./Installed";
 import "./community.css";
 import { BOT_NOTE, BOT_RATING_INFO } from "../../../games";
 import { DiscordButton } from "../../DiscordButton";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 type Tab = "browse" | "installed" | "publish" | "yours";
@@ -98,7 +98,7 @@ export default function Community({ maps }: ToolProps) {
   return (
     <div className="cm stack-tight">
       <div className="cm-tabs">
-        <Segmented label={tx("community2")} values="browse installed publish yours" labels="Browse|Installed|Publish|Yours" current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("community2")} values="browse installed publish yours" labels={[tx("tabBrowse"), tx("tabInstalled"), tx("tabPublish"), tx("tabYours")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
       {tab === "browse" && !open && <DiscordButton note={tx("showOffMadeFind")} />}
       {tab === "browse" && (open ? <CreationPage model={open.model} id={open.id} onBack={() => setOpen(null)} /> : <BrowseList kind={kind} setKind={setKind} onOpen={(e) => setOpen({ model: e.model, id: e.id })} />)}
@@ -148,7 +148,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
-        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature" labels="All Maps Modes Prefabs Sprays Textures Creatures" current={kind} onPick={setKind} />
+        <Segmented label={tx("kind")} values="all map mode prefab spray texture creature" labels={[tx("kindAll"), tx("kindMaps"), tx("kindModes"), tx("kindPrefabs"), tx("kindSprays"), tx("kindTextures"), tx("kindCreatures")].join("|")} current={kind} onPick={setKind} />
         <label className="cm-sort">
           <span className="muted small-note">{tx("sort")}</span>
           <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label={tx("sort")}>
@@ -171,7 +171,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
         )}
         <label className="cm-checkonly">
           <input type="checkbox" checked={checkedOnly} onChange={(e) => setCheckedOnly(e.target.checked)} />
-          <span title={CHECKED_HELP}>{tx("checked2")}</span>
+          <span title={CHECKED_HELP()}>{tx("checked2")}</span>
         </label>
         <BusyButton className="btn" busy={list.isFetching} label={tx("refresh")} busyLabel={tx("loading")} onClick={again} />
       </div>
@@ -271,7 +271,7 @@ function ModeNeeds({ needs }: { needs: Needs }) {
           <ul>
             {needs.content.map((c) => (
               <li key={c.path}>
-                <code>{c.path}</code> {mark(c.have)} {c.link && <span className="muted small-note">from {c.link.name || `page ${c.link.id}`}</span>}
+                <code>{c.path}</code> {mark(c.have)} {c.link && <span className="muted small-note">{tx("fromLink", { name: c.link.name || tx("pageNumber", { id: c.link.id }) })}</span>}
               </li>
             ))}
           </ul>
@@ -281,12 +281,12 @@ function ModeNeeds({ needs }: { needs: Needs }) {
   );
 }
 
-const CHECKED_HELP = "Its package passed Loner-Strike's automatic checks.";
+const CHECKED_HELP = () => tx("checkedHelp");
 
 function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust; listed?: boolean }) {
   return (
     <span className="cm-badges">
-      {listed && <span className="tag cm-badge cm-badge-listed" data-testid="cm-checked" title={CHECKED_HELP}>{tx("checked")}</span>}
+      {listed && <span className="tag cm-badge cm-badge-listed" data-testid="cm-checked" title={CHECKED_HELP()}>{tx("checked")}</span>}
       {list.map((b) => (
         <span key={b} className={`tag cm-badge cm-badge-${b}`} title={BADGE_LABEL()[b].help}>{BADGE_LABEL()[b].label}</span>
       ))}
@@ -341,7 +341,7 @@ function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack:
     <div className="tl-head">
       <div className="tl-head-title">
         <h3>{q.data?.name ?? tx("creation")}</h3>
-        {q.data && <span className="muted">{KIND_LABEL()[q.data.kind]}{q.data.author ? ` by ${q.data.author}` : ""}</span>}
+        {q.data && <span className="muted">{KIND_LABEL()[q.data.kind]}{q.data.author ? tx("byAuthorSuffix", { author: q.data.author }) : ""}</span>}
       </div>
       <div className="tl-head-actions">
         <button className="btn" onClick={onBack}>{tx("backList")}</button>
@@ -376,10 +376,10 @@ function Creation({ d }: { d: Details }) {
   const getEverything = async () => {
     const notes: string[] = [];
     for (const it of missingNeeds) {
-      setGetting(`Getting ${it.name || `item ${it.id}`}…`);
+      setGetting(tx("gettingItem", { name: it.name || tx("itemNumber", { id: it.id }) }));
       const r = await tryIt(it.model, it.id, false);
       if (r.error) {
-        notes.push(`${it.name || `Item ${it.id}`}: ${r.error}`);
+        notes.push(tx("itemNote", { name: it.name || tx("itemNumberCap", { id: it.id }), note: serverText(r) }));
         continue;
       }
       if (r.job) {
@@ -390,7 +390,7 @@ function Creation({ d }: { d: Details }) {
           const j = Array.isArray(list) ? list.find((x) => x.id === r.job) : undefined;
           if (!j || j.state === "done") break;
           if (j.state === "error") {
-            notes.push(`${it.name || `Item ${it.id}`}: ${j.message || "couldn't install it"}`);
+            notes.push(tx("itemNote", { name: it.name || tx("itemNumberCap", { id: it.id }), note: j.message ? serverText(j, "message") : tx("couldntInstallIt") }));
             break;
           }
         }

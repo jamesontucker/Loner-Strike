@@ -77,7 +77,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           <div className="section-actions">
             <ToolHistory tool={entry.id} />
             {docs && <DocsLink to={docs} what={docs === "publishing" ? "publishing" : entry.label} />}
-            {TOOL_REFERENCE[entry.id] && <ReferenceLink page={TOOL_REFERENCE[entry.id].page} what={TOOL_REFERENCE[entry.id].what} />}
+            {TOOL_REFERENCE()[entry.id] && <ReferenceLink page={TOOL_REFERENCE()[entry.id].page} what={TOOL_REFERENCE()[entry.id].what} />}
             <FocusButton />
           </div>
         </div>

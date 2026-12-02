@@ -122,7 +122,9 @@
     "reference": "Open the reference: {{what}}, in your browser",
     "docs": "Open the docs about {{what}} in your browser",
     "referenceLabel": "Reference",
-    "docsLabel": "Docs"
+    "docsLabel": "Docs",
+    "referenceStudio": "every Game Mode Studio node",
+    "referenceEditor": "the map editor's tools and keys (and its entities)"
   },
   "discord": {
     "title": "Opens the Loner-Strike Discord in your browser",
