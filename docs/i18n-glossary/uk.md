@@ -241,3 +241,48 @@ Ordinals in Ukrainian have no suffix forms: write `key_ordinal_other` only ("к�
 | Spawn protection | Захист після спавну |
 | Welcome screen | Вітальний екран |
 | Random (spawns) | Випадкові |
+
+### Servers, hosting, sharing, moderation
+
+| English | Ukrainian | Notes |
+|---|---|---|
+| Join (a server) | Зайти | busy: Підключення… |
+| machine (VPS / computer a server runs on) | машина | never "сервер" |
+| Linux server | Linux-сервер | |
+| guide (hosting guide) | посібник | |
+| Wipe and rebuild / Reinstall | Стерти й перебудувати / Перевстановити | |
+| Valve's server files | серверні файли Valve | "Update Valve's server files" = Оновити серверні файли Valve |
+| bot brain | мозок ботів | |
+| console password (RCON) | пароль консолі | |
+| tick rate | тикрейт | |
+| crash / crashes | збій / збої | |
+| start options | параметри запуску | |
+| Shared with you | Надані тобі | card: "· наданий тобі" |
+| owner / helper | власник / помічник | role names: Власник, Адмін, Модератор, VIP |
+| access / take away access | доступ / забрати доступ | |
+| What people changed (activity log) | Що змінювали люди | log lines impersonal past: "Запущено сервер" |
+| Find servers | Пошук серверів | |
+| On the Loner-Strike server list | У списку серверів Loner-Strike | |
+| This network | Ця мережа | with "Будь-хто з адресою", "У списку Steam" |
+| Direct (way in) | Напряму | from `friends` |
+| Rotation & extras (tab) | Ротація та інше | |
+| Spectators & demos (tab) | Глядачі й демо | |
+| Website, downloads & Discord (tab) | Сайт, завантаження й Discord | |
+| Fast downloads | Швидке завантаження | |
+| mirror (fast downloads) | дзеркало | |
+| the service (web service on the machine) | служба | |
+| webhook | вебхук | |
+| Daily restart | Щоденний перезапуск | |
+| away (AFK) players | AFK-гравці | |
+| swear filter / star it out | фільтр матів / замінити зірочками | |
+| chat log | журнал чату | |
+| claim (a server, Discord roles) | закріпити / закріплення | |
+| supporter (of Loner-Strike) | підтримувач | |
+| perks / abilities | привілеї / здібності | |
+| reserved slot | зарезервований слот | |
+| spawn gear | спорядження на спавні | |
+| grappling hook / double jump | гак-кішка / подвійний стрибок | |
+| defuse kit | дефьюз-кіт | |
+| firewall / router / forward a port | фаєрвол / роутер / прокинути порт | |
+| upload speed | вихідна швидкість | |
+| passphrase (SSH) | passphrase | provider UI names (Shape, security list, droplet) stay English |
