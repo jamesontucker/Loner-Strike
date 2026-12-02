@@ -1272,7 +1272,7 @@ bool:may_start(id, bool:ban)
 	new need = clamp(get_pcvar_num(g_pVoteMin), 2, 32)
 	if (humans() < need)
 	{
-		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, ban ? "EX_VOTE_BAN_NEEDS" : "EX_VOTE_KICK_NEEDS", need)
+		client_print_color(id, print_team_default, "^4[%L]^1 %L", id, "EX_TAG", id, ls_pkey(id, ban ? "EX_VOTE_BAN_NEEDS" : "EX_VOTE_KICK_NEEDS", need), need)
 		return false
 	}
 	new wait = floatround(g_VoteEnded + clamp(get_pcvar_num(g_pVoteCool), 0, 60) * 60.0 - get_gametime(), floatround_ceil)

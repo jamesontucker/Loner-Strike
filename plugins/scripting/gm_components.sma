@@ -11298,7 +11298,7 @@ stock perk_why_not(s, id, k, out[], len)
 	if (perk_has(id, k))
 		formatex(out, len, "%L", id, "CP_WHY_HAVE_IT");
 	else if (mx > 0 && g_nperks[id] >= mx)
-		formatex(out, len, "%L", id, "CP_WHY_PERKS_AT_MOST", mx);
+		formatex(out, len, "%L", id, ls_pkey(id, "CP_WHY_PERKS_AT_MOST", mx), mx);
 	else if (cs_get_user_money(id) < perk_price_at(s, id))
 		formatex(out, len, "%L", id, "CP_WHY_MONEY");
 }

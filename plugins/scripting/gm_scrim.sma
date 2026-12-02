@@ -240,6 +240,22 @@ public srv_scrim()
 // a dictionary line in chat for one player or everyone (id 0), each in their own language
 // (data/lang/loner_*.txt, SC_). @HOST@ in a value becomes "The host" in that language
 // (only as the one who did something: "%s started the match.").
+/* msg(0, ...) for a line with a count: each player gets the plural form of their language
+ * (ls_pkey), the server console the server's. The line takes the count as its only value. */
+msg_count(const base[], n)
+{
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && !is_user_bot(p))
+			msg(p, ls_pkey(p, base, n), n)
+	new tmpl[384], buf[384], key[48]
+	copy(key, charsmax(key), ls_pkey(0, base, n))
+	if (!ls_lookup(tmpl, charsmax(tmpl), key, LANG_SERVER))
+		copy(tmpl, charsmax(tmpl), key)
+	formatex(buf, charsmax(buf), tmpl, n)
+	markers(LANG_SERVER, buf, charsmax(buf))
+	server_print("[Match] %s", buf)
+}
+
 msg(id, const key[], any:...)
 {
 	new tmpl[384], buf[384], tag[48]
@@ -480,7 +496,7 @@ enter_warmup(bool:restart)
 		for (new p = 1; p <= MaxClients; p++)
 			if (is_user_connected(p) && on_team(p) && !is_user_alive(p))
 				queue_respawn(p, 1.0)
-	msg(0, "SC_WARMUP", needed())
+	msg_count("SC_WARMUP", needed())
 }
 
 restore_one(const cvar[])
