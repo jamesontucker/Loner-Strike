@@ -453,3 +453,74 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | rock the vote / nominate | rock the vote / nominēt |
 | report (GC) | sūdzība; muted = "Tev ir liegts rakstīt čatā" |
 | _1/_N count pairs | one wording for both: "(balsis: %d)" |
+
+## Studio node titles (studio/nodes.json)
+
+Node titles are translated and short (node header, add-node list). In help text, node titles
+and pin/setting names go in „…” with their Latvian wording; when the sentence needs a case,
+put "mezgls" in front and keep the title undeclined („izmanto mezglu „Nogalināt””, examples:
+„Kad sākas raunds, izpildās mezgls „T”.”).
+
+- **Events** (something happened): subject + past participle / past tense: „Raunds sācies”,
+  „Spēlētājs nogalināts”, „Bumba nolikta”, „Vilnis notīrīts”, „Perks nopirkts”, „Piecēlās”.
+- **Actions**: infinitive first, like Latvian buttons: „Iedot ieroci”, „Beigt raundu”,
+  „Spawnot radību”, „Mainīt karti”. Set X = „Iestatīt X” (acc.), Get X = „Nolasīt X”
+  („Nolasīt mainīgo”, „Nolasīt iestatījumu”); Give = „Iedot”, Remove = „Noņemt”.
+  Set Setting (cvar) = „Mainīt iestatījumu” (pair of „Nolasīt iestatījumu”).
+- **Getters** „X Of” = „Spēlētāja X” („Spēlētāja veselība/komanda/vārds/nauda/punkti/nāves”);
+  plain values stay nouns („Raunda laiks”, „Gravitācija”, „Spēlētāju skaits”). World pairs:
+  „Pirkšanas laiks” / „Iestatīt pirkšanas laiku”. Max = „Maks.”.
+- **Checks** Is/Has = „Ir …” („Ir bots”, „Ir dzīvs”, „Ir komanda”, „Ir loma”, „Ir perks”,
+  „Ir nokautēts”, „Ir derīgs”).
+- Flow nodes: Branch „Zarošanās”, Compare „Salīdzināt”, And / Or „Un / Vai”, Not „Nē (Not)”,
+  Math „Matemātika”, Delay „Aizture”, Repeat „Atkārtot”, Countdown „Atpakaļskaitīšana”,
+  For Each Player „Katram spēlētājam”, For Each Entity „Katrai entītijai”, For Each
+  (Arrays) „Katram”, Function „Funkcija”, Call Function „Izsaukt Funkciju”.
+- Titles of later parts already used in part 1's help text (use these): Is Valid „Ir
+  derīgs”, For Each Creature „Katrai radībai”, Select „Izvēlēties”, Get Transform „Nolasīt
+  transformāciju”, Get Entity Transform „Nolasīt entītijas transformāciju”, Player About To Be
+  Hurt „Spēlētājs tūlīt tiks ievainots”, Switch To Weapon „Pārslēgties uz ieroci”, Remove
+  Weapon „Noņemt ieroci”, Players In Radius „Spēlētāji rādiusā”, Entities In Radius
+  „Entītijas rādiusā”, Find Entities „Atrast entītijas”, Play Sound 2D „Atskaņot skaņu 2D”,
+  Kill Feed Line „Kilu plūsmas rinda”, Make Color „Izveidot krāsu”, Color (node) „Krāsa”.
+  Palette group names in help: Arrays „Masīvi”, Messages „Ziņas”.
+
+| Pin / label | Latvian |
+|---|---|
+| pin types Flow / Yes/No / Number / Text / Vector / Anything / Timer | Plūsma / Jā/Nē / Skaitlis / Teksts / Vektors / Jebkas / Taimeris |
+| pin types Model / Sprite / Sound / Decal / Color / Creature / Projectile | Modelis / Spraits / Skaņa / Decal / Krāsa / Radība / Šāviņš |
+| pin types Trigger Volume / Objective Marker / Component / Sound Loop | Trigera zona / Mērķa marķieris / Komponents / Skaņas cilpa |
+| Then / Each (loop body, Repeat tick) | Tad / Katru reizi |
+| True / False (Branch outputs) | Patiess / Nepatiess |
+| Break / Index / Done / Result / In | Pārtraukt / Indekss / Gatavs / Rezultāts / Ieeja |
+| Condition / Value / Amount / Who / Only these | Nosacījums / Vērtība / Daudzums / Kas / Tikai šie (entities: Tikai šīs) |
+| Found / None | Atrasts / Neviens (choice None = Nav) |
+| Spawned / Failed / Success / Moved / Failure reason | Nospawnots / Neizdevās / Izdevās / Pārvietots / Kļūmes iemesls |
+| At entity / At position / At / To | Pie entītijas / Pozīcijā / Pie / Uz |
+| Local offset / Rotation (pitch, yaw, roll) / Rotation offset | Lokālā nobīde / Rotācija (slīpums, pagrieziens, sānsvere) / Rotācijas nobīde |
+| Face the way At entity faces | Skatīties kā entītija |
+| If the spot is blocked (choices) | Vienmēr spawnot, ignorēt sadursmes / Mēģināt tuvāku vietu, bet vienmēr spawnot / … nespawnot, ja joprojām aizņemts / Nespawnot, ja aizņemts / Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm |
+| Velocity / Speed / Scale / Direction | Ātrums / Ātrums / Mērogs / Virziens |
+| Health / Armor / Damage / Attacker / Victim / Killer | Veselība / Bruņas / Bojājumi / Uzbrucējs / Upuris / Slepkava |
+| Hit Position / Hit zone / Hitgroup / Normal | Trāpījuma pozīcija / Trāpījuma zona / Trāpījuma grupa / Normāle |
+| On Hit / On Expired (projectile) | Trāpot / Beidzoties |
+| Score (frags) / Deaths / Kills | Punkti / Nāves / Kili |
+| knocked down / bleed out / get up / revive | nokautēts / noasiņot / piecelties / atdzīvināt |
+| turret / kit / pickup / interactable | tornis / komplekts / paceļamais (priekšmets) / interaktīvs objekts |
+| tier / rarity / pack / boss / Defenders | pakāpe / retums / bars / bosis / Aizstāvji |
+| Speaker / Line / Reply N / Timed out / Walked away / Picked | Runātājs / Rinda / Atbilde N / Laiks beidzies / Aizgāja / Izvēlēts |
+| Terrorists / Counter-Terrorists / Everyone / Draw | Teroristi / Pretteroristi / Visi / Neizšķirts |
+
+Stock help phrases: „Izpilda šo mezglu.” (exec in), „Turpina, kad pabeigts.” (then),
+„Izpildās, ja atbilde ir jā/nē.”, „Izpildās gadījumā „X”.” (Runs on X), „X: skaitlis / jā vai
+nē / teksts / spēlētājs / komanda / entītija (objekts kartē) / pozīcija vai virziens (X, Y,
+Z).”, „Spēlētājs. Vajag vadu.”, „… Pēc izvēles.” (Optional), „Atstāj tukšu, lai izmantotu
+iestatījumu.”, „Ja tāda paša nosaukuma pinā ir vads, izmanto to.”, „Izvēlies: a, b, c.”,
+„Skaitlis no 0 līdz 100.” (decimal comma 0,1), „Ieslēgts vai izslēgts.”, „Nosaukums, kā to zina
+karte vai spēle (burti, cipari, _ . -).”, „Izvēlēts no šī režīma paša elementiem.” Examples:
+„Kad sākas raunds / Kad spēlētājs spawnojas, izpildās mezgls „T”.”, „… mezgls „T” tiek
+nolasīts un izvadīts servera konsolē.”, „Mezgls „T” izvada savu rezultātu servera konsolē.”,
+„…, izpildās mezgls „T”, un tā rezultāts tiek izvadīts.”
+
+Part 1 = pinTypes + the first 221 nodes (event~round_started … world~set_footsteps); part 2
+starts at world~all_talk.
