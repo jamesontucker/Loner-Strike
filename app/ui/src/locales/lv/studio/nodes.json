@@ -105,8 +105,8 @@
     },
     "event~player_spawned": {
       "title": "Spēlētājs spawnojies",
-      "help": "Izpildās, kad spēlētājs atdzīvojas (katru raundu vai pēc atdzimšanas).",
-      "more": "Izpildās katru reizi, kad spēlētājs atdzīvojas: katru raundu un pēc „Atdzīvināt”. Vieta ekipējumam un katra spēlētāja sagatavošanai.",
+      "help": "Izpildās, kad spēlētājs spawnojas (katru raundu vai pēc respawna).",
+      "more": "Izpildās katru reizi, kad spēlētājs spawnojas: katru raundu un pēc „Respawnot”. Vieta ekipējumam un katra spēlētāja sagatavošanai.",
       "example": "Mezgls „Spēlētājs spawnojies” izvada savu rezultātu servera konsolē.",
       "out": {
         "then": {
@@ -735,7 +735,7 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: A + B, A - B, A × B, A ÷ B, mazākais, lielākais, A ÷ B atlikums, A pakāpē B.",
           "choices": {
             "add": "A + B",
@@ -876,7 +876,7 @@
     },
     "game~count_alive": {
       "title": "Dzīvo skaits",
-      "help": "Cik spēlētāju no komandas ir dzīvi (vai visi).",
+      "help": "Cik komandas spēlētāju ir dzīvi (vai dzīvo spēlētāju kopā).",
       "example": "Kad sākas raunds, mezgls „Dzīvo skaits” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "team": {
@@ -886,8 +886,8 @@
       },
       "out": {
         "out": {
-          "label": "Dzīvs",
-          "help": "Dzīvs: skaitlis."
+          "label": "Dzīvie",
+          "help": "Dzīvie: skaitlis."
         }
       },
       "params": {
@@ -1116,7 +1116,7 @@
     },
     "timer~stop_all": {
       "title": "Apturēt taimerus",
-      "help": "Aptur visas šī režīma „Aizture”, „Atkārtot” un „Atpakaļskaitīšana”.",
+      "help": "Aptur visus šī režīma mezglus „Aizture”, „Atkārtot” un „Atpakaļskaitīšana”.",
       "example": "Kad sākas raunds, izpildās mezgls „Apturēt taimerus”.",
       "in": {
         "exec": {
@@ -1556,7 +1556,7 @@
       "params": {
         "kind": {
           "label": "Komponents",
-          "help": "Izvēlies: Ieņemšanas punkts, Drošā zona, Sarūkoša zona, Bojājumu zona, Lūta konteiners, Ieroču spawneris, Gaisa krava, Viļņu spawneris, Evakuācijas punkts, Kontrolpunkts, Lamatas, Atdzimšanas punkts un vēl 6.",
+          "help": "Izvēlies: Ieņemšanas punkts, Drošā zona, Sarūkoša zona, Bojājumu zona, Lūta konteiners, Ieroču spawneris, Gaisa krava, Viļņu spawneris, Evakuācijas punkts, Kontrolpunkts, Lamatas, Respawna punkts un vēl 6.",
           "choices": {
             "ls_capture_point": "Ieņemšanas punkts",
             "ls_safe_zone": "Drošā zona",
@@ -1569,7 +1569,7 @@
             "ls_extraction": "Evakuācijas punkts",
             "ls_checkpoint": "Kontrolpunkts",
             "ls_trap": "Lamatas",
-            "ls_respawn_point": "Atdzimšanas punkts",
+            "ls_respawn_point": "Respawna punkts",
             "ls_shop": "Veikals (lete, items=Name|price|give|what;...)",
             "ls_perk_machine": "Perku automāts",
             "ls_upgrade_bench": "Uzlabošanas galds",
@@ -1769,8 +1769,8 @@
           "help": "Punkts: entītija (objekts kartē). Vajag vadu."
         },
         "open": {
-          "label": "Atvērt",
-          "help": "Atvērt: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Atvērts",
+          "help": "Atvērts: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
         }
       },
       "out": {
@@ -1780,7 +1780,7 @@
       },
       "params": {
         "open": {
-          "label": "Atvērt",
+          "label": "Atvērts",
           "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         }
       }
@@ -1805,7 +1805,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Atvērt, Aizvērt.",
           "choices": {
             "open": "Atvērt",
@@ -2091,12 +2091,12 @@
         },
         "tier": {
           "label": "Pakāpe (izskats un niknums; 0 nav)",
-          "help": "Izvēlies: nav, Pakāpe 1, Pakāpe 2, Pakāpe 3.",
+          "help": "Izvēlies: Nav, 1. pakāpe, 2. pakāpe, 3. pakāpe.",
           "choices": {
             "0": "Nav",
-            "1": "Pakāpe 1",
-            "2": "Pakāpe 2",
-            "3": "Pakāpe 3"
+            "1": "1. pakāpe",
+            "2": "2. pakāpe",
+            "3": "3. pakāpe"
           }
         },
         "pay": {
@@ -2227,7 +2227,7 @@
     },
     "event~chat_command": {
       "title": "Čata komanda",
-      "help": "Izpildās, kad spēlētājs čatā raksta /komanda vai !komanda (shop priekš /shop un !shop); „Argumenti” ir pārējā rinda („/give 5”: 5).",
+      "help": "Izpildās, kad spēlētājs čatā raksta /komanda vai !komanda (shop nozīmē /shop un !shop); „Argumenti” ir pārējā rinda („/give 5”: 5).",
       "example": "Mezgls „Čata komanda” izvada savu rezultātu servera konsolē.",
       "out": {
         "then": {
@@ -2423,9 +2423,9 @@
       }
     },
     "flow~pick_player": {
-      "title": "Nejaušs spēlētājs",
+      "title": "Izvēlēties nejaušu spēlētāju",
       "help": "Izvēlas vienu nejaušu atbilstošu spēlētāju („Atrasts”) vai izpilda „Neviens”. „Kas” un „Komanda” var pievienot ar vadu; „Tikai šie” tā vietā izvēlas no spēlētāju saraksta.",
-      "example": "Kad sākas raunds, izpildās mezgls „Nejaušs spēlētājs”, un tā rezultāts tiek izvadīts.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izvēlēties nejaušu spēlētāju”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -2476,9 +2476,9 @@
       }
     },
     "flow~pick_entity": {
-      "title": "Nejauša entītija",
+      "title": "Izvēlēties nejaušu entītiju",
       "help": "Izvēlas vienu nejaušu noteikta veida vai nosaukuma entītiju („Atrasts”) vai izpilda „Neviens”. Veidu vai nosaukumu var pievienot ar vadu; „Tikai šīs” tā vietā izvēlas no entītiju saraksta.",
-      "example": "Kad sākas raunds, izpildās mezgls „Nejauša entītija”, un tā rezultāts tiek izvadīts.",
+      "example": "Kad sākas raunds, izpildās mezgls „Izvēlēties nejaušu entītiju”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -2550,7 +2550,7 @@
     },
     "timer~stop": {
       "title": "Apturēt taimeri",
-      "help": "Aptur vienu „Aizture”, „Atkārtot” vai „Atpakaļskaitīšana”.",
+      "help": "Aptur vienu mezglu „Aizture”, „Atkārtot” vai „Atpakaļskaitīšana”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -2679,7 +2679,7 @@
     },
     "player~give_item": {
       "title": "Iedot priekšmetu",
-      "help": "Iedod dzīvam spēlētājam bruņas, atmīnēšanas komplektu vai nakts redzamību.",
+      "help": "Iedod dzīvam spēlētājam bruņas, atmīnēšanas komplektu vai nakts redzi.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iedot priekšmetu”.",
       "in": {
         "exec": {
@@ -2698,12 +2698,12 @@
       "params": {
         "item": {
           "label": "Priekšmets",
-          "help": "Izvēlies: Kevlārs, Kevlārs un ķivere, Atmīnēšanas komplekts, Nakts redzamība.",
+          "help": "Izvēlies: Kevlārs, Kevlārs un ķivere, Atmīnēšanas komplekts, Nakts redze.",
           "choices": {
             "vest": "Kevlārs",
             "vesthelm": "Kevlārs un ķivere",
             "defuser": "Atmīnēšanas komplekts",
-            "nvg": "Nakts redzamība"
+            "nvg": "Nakts redze"
           }
         }
       }
@@ -2769,7 +2769,7 @@
           "help": "Spēlētājs. Vajag vadu."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot „Krāsa” izvēles vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: izvēle „Krāsa”."
         }
       },
@@ -2795,7 +2795,7 @@
     },
     "player~set_model": {
       "title": "Iestatīt modeli",
-      "help": "Ietērpj spēlētāju kā vienu no spēles tēliem (vai atpakaļ savējā).",
+      "help": "Ietērpj spēlētāju kā vienu no spēles tēliem (vai atgriež viņa paša modeli).",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt modeli”.",
       "in": {
         "exec": {
@@ -2830,10 +2830,10 @@
       }
     },
     "player~respawn": {
-      "title": "Atdzīvināt",
+      "title": "Respawnot",
       "help": "Atgriež mirušu spēlētāju spawna punktā.",
       "more": "Atgriež mirušu spēlētāju spawna punktā. Nekas nenotiek, ja viņš ir dzīvs vai skatītājs.",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atdzīvināt”.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Respawnot”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -3076,7 +3076,7 @@
     },
     "game~play_sound": {
       "title": "Atskaņot skaņu",
-      "help": "Atskaņo vienu no spēles skaņām vienam spēlētājam vai visiem. To aizstāj „Atskaņot skaņu 2D” (skaļums, augstums, izdzišana); šis joprojām darbojas.",
+      "help": "Atskaņo vienu no spēles skaņām vienam spēlētājam vai visiem. To aizstāj „Atskaņot skaņu 2D” (skaļums, tonis, vājināšanās); šis joprojām darbojas.",
       "example": "Kad sākas raunds, izpildās mezgls „Atskaņot skaņu”.",
       "in": {
         "exec": {
@@ -3134,7 +3134,7 @@
       "params": {
         "cvar": {
           "label": "Iestatījums",
-          "help": "Izvēlies: Visi pret visiem (1 iesl.), Uguns pa savējiem (1 iesl.), Gravitācija (800 normāla), Pirkšanas laiks (minūtes), Sākuma nauda, Kontrole gaisā (10 normāla), Raunda laiks (minūtes, nākamais raunds), Sasalšanas laiks (sekundes, nākamais raunds), Raundi beidzas tikai tad, kad režīms saka (1 iesl.), Komandu balanss (1 iesl.), Maks. spēlētāju vairāk nekā otrai komandai (0 jebkurš), Bumba teroristiem (1 iesl.) un vēl 2.",
+          "help": "Izvēlies: Visi pret visiem (1 iesl.), Uguns pa savējiem (1 iesl.), Gravitācija (800 normāla), Pirkšanas laiks (minūtes), Sākuma nauda, Kontrole gaisā (10 normāla), Raunda laiks (minūtes, nākamais raunds), Sasalšanas laiks (sekundes, nākamais raunds), Raundi beidzas tikai tad, kad režīms saka (1 iesl.), Komandu balanss (1 iesl.), Maks. spēlētāju pārsvars pār otru komandu (0: bez limita), Bumba teroristiem (1 iesl.) un vēl 2.",
           "choices": {
             "mp_freeforall": "Visi pret visiem (1 iesl.)",
             "mp_friendlyfire": "Uguns pa savējiem (1 iesl.)",
@@ -3146,7 +3146,7 @@
             "mp_freezetime": "Sasalšanas laiks (sekundes, nākamais raunds)",
             "mp_round_infinite": "Raundi beidzas tikai tad, kad režīms saka (1 iesl.)",
             "mp_autoteambalance": "Komandu balanss (1 iesl.)",
-            "mp_limitteams": "Maks. spēlētāju vairāk nekā otrai komandai (0 jebkurš)",
+            "mp_limitteams": "Maks. spēlētāju pārsvars pār otru komandu (0: bez limita)",
             "mp_give_player_c4": "Bumba teroristiem (1 iesl.)",
             "ls_down_finish": "Ienaidnieki var piebeigt nokautētos (1 iesl.; komponenti)",
             "ls_down_hp": "Nokautēta spēlētāja veselība, kad viņu var piebeigt (komponenti)"
@@ -3192,8 +3192,8 @@
           "help": "Spēlētājs. Vajag vadu."
         },
         "mult": {
-          "label": "Reizes",
-          "help": "Reizes: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Reizinātājs",
+          "help": "Reizinātājs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         }
       },
       "out": {
@@ -3216,14 +3216,14 @@
           }
         },
         "mult": {
-          "label": "Reizes",
+          "label": "Reizinātājs",
           "help": "Skaitlis no 0,1 līdz 10. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         }
       }
     },
     "up~mod_get": {
       "title": "Spēlētāja modifikators",
-      "help": "Kāds ir spēlētāja modifikators tagad (režīma reizinātājs reiz perku).",
+      "help": "Kāds ir spēlētāja modifikators tagad (režīma reizinātājs, pareizināts ar perku reizinātāju).",
       "example": "Kad spēlētājs spawnojas, mezgls „Spēlētāja modifikators” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "player": {
@@ -3233,8 +3233,8 @@
       },
       "out": {
         "out": {
-          "label": "Reizes",
-          "help": "Reizes: skaitlis."
+          "label": "Reizinātājs",
+          "help": "Reizinātājs: skaitlis."
         }
       },
       "params": {
@@ -3255,7 +3255,7 @@
     },
     "up~perk_give": {
       "title": "Iedot perku",
-      "help": "Iedod spēlētājam perku (zaudē, kad nokautēts vai miris).",
+      "help": "Iedod spēlētājam perku (to zaudē, kad spēlētājs ir nokautēts vai miris).",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iedot perku”.",
       "in": {
         "exec": {
@@ -3405,9 +3405,9 @@
       }
     },
     "up~box": {
-      "title": "Noslēpumu kastes izloze",
+      "title": "Izlozēt no noslēpumu kastes",
       "help": "Spēlētājs izlozē noslēpumu kasti (to, kas ir ārā, vai pievienoto) par tās cenu.",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Noslēpumu kastes izloze”.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Izlozēt no noslēpumu kastes”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -3591,9 +3591,9 @@
       }
     },
     "kd~enable": {
-      "title": "Nokauti ieslēgti",
-      "help": "Iesl.: trāpījums, kas nogalinātu spēlētāju (komandā vai jebkuru), viņu nokautē: viņš rāpo un dažu sekunžu laikā noasiņo; komandas biedrs (ar vienībām – vienības biedrs), 4 s turot USE, viņu pieceļ ar 50 veselības. Izsl.: neviens jauns netiek nokautēts.",
-      "example": "Kad sākas raunds, izpildās mezgls „Nokauti ieslēgti”.",
+      "title": "Nokautēšana (iesl./izsl.)",
+      "help": "Iesl.: trāpījums, kas nogalinātu spēlētāju (noteiktas komandas vai jebkuru), viņu nokautē: viņš rāpo un dažu sekunžu laikā noasiņo; komandas biedrs (ar vienībām – vienības biedrs), 4 s turot USE, viņu pieceļ ar 50 veselības. Izsl.: neviens jauns netiek nokautēts.",
+      "example": "Kad sākas raunds, izpildās mezgls „Nokautēšana (iesl./izsl.)”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -3682,9 +3682,9 @@
       }
     },
     "kd~revive": {
-      "title": "Piecelties",
+      "title": "Piecelt",
       "help": "Pieceļ nokautētu spēlētāju (pievienotais spēlētājs vai neviens).",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Piecelties”.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Piecelt”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -3790,8 +3790,8 @@
           "help": "Veikals: entītija (objekts kartē). Vajag vadu."
         },
         "open": {
-          "label": "Atvērt",
-          "help": "Atvērt: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Atvērts",
+          "help": "Atvērts: jā vai nē. Atstāj tukšu, lai izmantotu iestatījumu."
         }
       },
       "out": {
@@ -3801,7 +3801,7 @@
       },
       "params": {
         "open": {
-          "label": "Atvērt",
+          "label": "Atvērts",
           "help": "Ieslēgts vai izslēgts. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         }
       }
@@ -4402,7 +4402,7 @@
     },
     "proj~spawn": {
       "title": "Spawnot šāviņu",
-      "help": "Izšauj modeli vai spraitu (ielādētu kopā ar karti). No kurienes: „Pozīcijā”, citādi „Pie entītijas” (spēlētāja acis), pārvietots par „Lokālā nobīde” pa tās priekšu, labo pusi un augšu (16 uz priekšu, ja tur nekas nav pievienots), citādi no īpašnieka acīm. Kurā virzienā: „Virziens”, citādi „Rotācija”, citādi tur, kur skatās „Pie entītijas” (vai īpašnieks), ja „Skatīties kā entītija” ir ieslēgts, pagriezts par „Rotācijas nobīde”; „Ātrums”, ja pievienots, iestata kustību tieši. „Gravitācija” 0 lido taisni; 1 krīt kā granāta. „Atlēcieni”: no sienām, pirms tas apstājas. „Bojājumi”: tam, kam tas trāpa, vai visam „Rādiuss” robežās (tālāk mazāk, ja ir „Izdzišana”). Kili tiek ieskaitīti īpašniekam. „Trāpot” izpildās vēlāk tikai šim šāviņam, ar to, kam tas trāpīja (arī pie katra atlēciena); „Beidzoties”, kad tā laiks beidzas. Lido ne vairāk kā 64; jauns raunds tos notīra. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: tas var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvu nozīmē „Maks. attālums” robežās; „Pārvietots” saka, ka tas tika pārvietots. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tas ir izveidots, „Neizdevās”, kad tas padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (aizņemts, beigušās entītiju vietas, sasniegts limits, trūkst faila, mēģinājumi izsmelti, slikta ievade) ļauj izmēģināt rezerves variantu, piemēram, citu vietu.",
+      "help": "Izšauj modeli vai spraitu (ielādētu kopā ar karti). No kurienes: „Pozīcijā”, citādi „Pie entītijas” (spēlētāja acis), pārvietots par „Lokālā nobīde” pa tās priekšu, labo pusi un augšu (16 uz priekšu, ja tur nekas nav pievienots), citādi no īpašnieka acīm. Kurā virzienā: „Virziens”, citādi „Rotācija”, citādi tur, kur skatās „Pie entītijas” (vai īpašnieks), ja „Skatīties kā entītija” ir ieslēgts, pagriezts par „Rotācijas nobīde”; „Ātrums”, ja pievienots, iestata kustību tieši. Ar „Gravitācija” 0 tas lido taisni, ar 1 krīt kā granāta. „Atlēcieni”: no sienām, pirms tas apstājas. „Bojājumi”: tam, kam tas trāpa, vai visam „Rādiuss” robežās (tālāk mazāk, ja ir „Izdzišana”). Kili tiek ieskaitīti īpašniekam. „Trāpot” izpildās vēlāk tikai šim šāviņam, ar to, kam tas trāpīja (arī pie katra atlēciena); „Beidzoties”, kad tā laiks beidzas. Lido ne vairāk kā 64; jauns raunds tos notīra. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: tas var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvu nozīmē „Maks. attālums” robežās; „Pārvietots” saka, ka tas tika pārvietots. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tas ir izveidots, „Neizdevās”, kad tas padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (aizņemts, beigušās entītiju vietas, sasniegts limits, trūkst faila, mēģinājumi izsmelti, slikta ievade) ļauj izmēģināt rezerves variantu, piemēram, citu vietu.",
       "example": "Kad sākas raunds, izpildās mezgls „Spawnot šāviņu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -4560,7 +4560,7 @@
           "help": "Skaitlis no 0 līdz 2000."
         },
         "falloff": {
-          "label": "Izdzišana",
+          "label": "Vājināšanās",
           "help": "Ieslēgts vai izslēgts."
         },
         "explode": {
@@ -4568,7 +4568,7 @@
           "help": "Ieslēgts vai izslēgts."
         },
         "trail": {
-          "label": "Sliede",
+          "label": "Taka",
           "help": "Ieslēgts vai izslēgts."
         },
         "spin": {
@@ -4629,8 +4629,8 @@
           "help": "Normāle: pozīcija vai virziens (X, Y, Z)."
         },
         "hit": {
-          "label": "Trāpīts",
-          "help": "Trāpīts: entītija (objekts kartē)."
+          "label": "Trāpītais",
+          "help": "Trāpītais: entītija (objekts kartē)."
         },
         "world": {
           "label": "Pasaule",
@@ -4781,24 +4781,24 @@
       "params": {
         "vest": {
           "label": "Veste",
-          "help": "Izvēlies: paturēt, nav, Līmenis 1, Līmenis 2, Līmenis 3.",
+          "help": "Izvēlies: Paturēt, Nav, 1. līmenis, 2. līmenis, 3. līmenis.",
           "choices": {
             "-1": "Paturēt",
             "0": "Nav",
-            "1": "Līmenis 1",
-            "2": "Līmenis 2",
-            "3": "Līmenis 3"
+            "1": "1. līmenis",
+            "2": "2. līmenis",
+            "3": "3. līmenis"
           }
         },
         "helmet": {
           "label": "Ķivere",
-          "help": "Izvēlies: paturēt, nav, Līmenis 1, Līmenis 2, Līmenis 3.",
+          "help": "Izvēlies: Paturēt, Nav, 1. līmenis, 2. līmenis, 3. līmenis.",
           "choices": {
             "-1": "Paturēt",
             "0": "Nav",
-            "1": "Līmenis 1",
-            "2": "Līmenis 2",
-            "3": "Līmenis 3"
+            "1": "1. līmenis",
+            "2": "2. līmenis",
+            "3": "3. līmenis"
           }
         }
       }
@@ -5013,7 +5013,7 @@
     },
     "br~squad_size": {
       "title": "Vienības lielums",
-      "help": "Iestata vienības lielumu: 1 solo, 2 pa divi, 4 vienības...",
+      "help": "Iestata vienības lielumu: 1 – solo, 2 – pa divi, 4 – vienības pa 4...",
       "example": "Kad sākas raunds, izpildās mezgls „Vienības lielums”.",
       "in": {
         "exec": {
@@ -5130,12 +5130,12 @@
           "help": "Izpilda šo mezglu."
         },
         "count": {
-          "label": "Skaits reiz",
-          "help": "Skaits reiz: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Skaita reizinātājs",
+          "help": "Skaita reizinātājs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "hp": {
-          "label": "Veselība reiz",
-          "help": "Veselība reiz: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Veselības reizinātājs",
+          "help": "Veselības reizinātājs: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         }
       },
       "out": {
@@ -5145,11 +5145,11 @@
       },
       "params": {
         "count": {
-          "label": "Skaits reiz",
+          "label": "Skaita reizinātājs",
           "help": "Skaitlis no 0,1 līdz 10. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "hp": {
-          "label": "Veselība reiz",
+          "label": "Veselības reizinātājs",
           "help": "Skaitlis no 0,1 līdz 10. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         }
       }
@@ -5214,8 +5214,8 @@
           "help": "Izveidots līdz šim: skaitlis."
         },
         "hp": {
-          "label": "Veselība reiz",
-          "help": "Veselība reiz: skaitlis."
+          "label": "Veselības reizinātājs",
+          "help": "Veselības reizinātājs: skaitlis."
         },
         "boss": {
           "label": "Bosa raunds",
@@ -5261,7 +5261,7 @@
     },
     "turret~setup": {
       "title": "Torņi",
-      "help": "Torņi: draudzīgas radības, kas šauj bariem. Komplektu („Iedot torņa komplektu” vai veikala rinda ar give=turret) novieto ar USE tur, kur spēlētājs skatās; botiem tiek piedāvātas torņu vietas par šo cenu. Cena 0: izslēgts.",
+      "help": "Torņi: draudzīgas radības, kas apšauda zombiju baru. Komplektu („Iedot torņa komplektu” vai veikala rinda ar give=turret) novieto ar USE tur, kur spēlētājs skatās; botiem tiek piedāvātas torņu vietas par šo cenu. Cena 0: izslēgts.",
       "example": "Kad sākas raunds, izpildās mezgls „Torņi”.",
       "in": {
         "exec": {
@@ -5440,9 +5440,9 @@
       }
     },
     "game~max_players": {
-      "title": "Maks. spēlētāju",
+      "title": "Maks. spēlētāji",
       "help": "Cik spēlētāju serveris uzņem.",
-      "example": "Kad sākas raunds, mezgls „Maks. spēlētāju” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Maks. spēlētāji” tiek nolasīts un izvadīts servera konsolē.",
       "out": {
         "out": {
           "label": "Maks.",
@@ -5463,7 +5463,7 @@
       "params": {
         "which": {
           "label": "Kas",
-          "help": "Izvēlies: Visi, Cilvēki, Boti, Teroristi, Pretteroristi, Skatītāji, Dzīvs.",
+          "help": "Izvēlies: Visi, Cilvēki, Boti, Teroristi, Pretteroristi, Skatītāji, Dzīvie.",
           "choices": {
             "all": "Visi",
             "humans": "Cilvēki",
@@ -5471,7 +5471,7 @@
             "t": "Teroristi",
             "ct": "Pretteroristi",
             "spec": "Skatītāji",
-            "alive": "Dzīvs"
+            "alive": "Dzīvie"
           }
         }
       }
@@ -5631,7 +5631,7 @@
     "game~run_command": {
       "title": "Palaist servera komandu",
       "help": "Palaiž servera konsoles komandu, piemēram, sv_gravity 400 vai mp_restartgame 1. Komandas, kas skar paroles, failus, spraudņus vai aizver serveri, tiek atteiktas, un tikai viena komanda vienlaikus (bez ; ). Kopienas režīmi, kas to izmanto, rāda „palaiž servera komandas”.",
-      "risk": "Atļauti tikai spēles iestatījumi un īss drošu komandu saraksts; viss cits tiek atteikts, un mezgla „Izpildīts” ir „Nē”. Kopienas režīms, kam tas ir, rāda „palaiž servera komandas”.",
+      "risk": "Atļauti tikai spēles iestatījumi un īss drošu komandu saraksts; viss cits tiek atteikts, un pins „Izpildīts” ir „Nē”. Kopienas režīms, kam tas ir, rāda „palaiž servera komandas”.",
       "example": "Kad sākas raunds, izpildās mezgls „Palaist servera komandu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -5762,7 +5762,7 @@
     },
     "world~max_speed": {
       "title": "Maks. ātrums",
-      "help": "Ātrākais, ar ko kāds var skriet (320 normāli). (sv_maxspeed)",
+      "help": "Lielākais ātrums, ar kādu var skriet (320 normāli). (sv_maxspeed)",
       "example": "Kad sākas raunds, mezgls „Maks. ātrums” tiek nolasīts un izvadīts servera konsolē.",
       "out": {
         "out": {
@@ -5834,7 +5834,7 @@
     },
     "world~freeze_time": {
       "title": "Sasalšanas laiks",
-      "help": "Cik sekunžu sasaldēts raunda sākumā. (mp_freezetime)",
+      "help": "Cik sekundes visi ir sasaldēti raunda sākumā. (mp_freezetime)",
       "example": "Kad sākas raunds, mezgls „Sasalšanas laiks” tiek nolasīts un izvadīts servera konsolē.",
       "out": {
         "out": {
@@ -6061,7 +6061,7 @@
     },
     "world~set_c4_timer": {
       "title": "Iestatīt C4 taimeri",
-      "help": "Iestata, pēc cik sekundēm uzliktā bumba uzsprāgst. (mp_c4timer)",
+      "help": "Iestata, pēc cik sekundēm noliktā bumba uzsprāgst. (mp_c4timer)",
       "example": "Kad sākas raunds, izpildās mezgls „Iestatīt C4 taimeri”.",
       "in": {
         "exec": {
@@ -6597,7 +6597,7 @@
     },
     "player~by_index": {
       "title": "Spēlētājs pēc indeksa",
-      "help": "Spēlētājs šajā vietā (no 1 līdz „Maks. spēlētāju”; neviens, ja tukša).",
+      "help": "Spēlētājs šajā vietā (no 1 līdz „Maks. spēlētāji”; neviens, ja tukša).",
       "example": "Kad sākas raunds, mezgls „Spēlētājs pēc indeksa” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "i": {
@@ -6833,7 +6833,7 @@
           "help": "Spēlētājs. Vajag vadu."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot „Krāsa” izvēles vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: izvēle „Krāsa”."
         }
       },
@@ -6894,7 +6894,7 @@
     },
     "player~godmode": {
       "title": "Dieva režīms",
-      "help": "Spēlētāju nekas nesavaino (vai atpakaļ uz parasto).",
+      "help": "Spēlētāju nekas nesavaino (vai atgriež parasto stāvokli).",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Dieva režīms”.",
       "in": {
         "exec": {
@@ -6919,7 +6919,7 @@
     },
     "player~noclip": {
       "title": "Noclip",
-      "help": "Spēlētājs lido cauri sienām (vai atpakaļ uz parasto).",
+      "help": "Spēlētājs lido cauri sienām (vai atgriež parasto stāvokli).",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Noclip”.",
       "in": {
         "exec": {
@@ -7422,7 +7422,7 @@
     },
     "ent~spawn_prop": {
       "title": "Spawnot rekvizītu",
-      "help": "Modelis (models/...mdl, ielādēts kopā ar karti) entītijas vietā; ciets vai ne. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvāka vieta nozīmē „Maks. attālums” robežās; „Pārvietots” pasaka, ka tas tika pārvietots. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tas ir radīts, „Neizdevās”, kad tas padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ļauj mēģināt rezerves variantu, piemēram, citu vietu. Kur: „Pie entītijas” (tās vieta, nobīdīta par „Lokālā nobīde” pa tās pašas priekšu, labo pusi un augšu; tas skatās tāpat kā entītija, ja „Skatīties kā entītija” ir ieslēgts, pagriezts par „Rotācijas nobīde”) vai „Pozīcijā”. „Rotācija (slīpums, pagrieziens, sānsvere)” iestata virzienu tieši; „Ātrums” iekustina to (nekustīgs objekts tad krīt un slīd); „Mērogs” maina modeļu un spraitu izmēru. Sadursme: Kā saka „Ciets” (32 vienību kaste), Nav (var iet cauri), Kaste, tikai spēlētāji, vai Kaste, spēlētāji un lodes: kaste modeļa paša izmērā. Spēles laikā abas kastes aptur arī lodes (dzinējam entītijai nav ciets „tikai spēlētājiem”; karšu redaktorā „tikai spēlētāji” ir neredzams CLIP brašs).",
+      "help": "Modelis (models/...mdl, ielādēts kopā ar karti) entītijas vietā; ciets vai ne. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvāka vieta nozīmē „Maks. attālums” robežās; „Pārvietots” pasaka, ka tas tika pārvietots. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tas ir radīts, „Neizdevās”, kad tas padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) ļauj mēģināt rezerves variantu, piemēram, citu vietu. Kur: „Pie entītijas” (tās vieta, nobīdīta par „Lokālā nobīde” pa tās pašas priekšu, labo pusi un augšu; tas skatās tāpat kā entītija, ja „Skatīties kā entītija” ir ieslēgts, pagriezts par „Rotācijas nobīde”) vai „Pozīcijā”. „Rotācija (slīpums, pagrieziens, sānsvere)” iestata virzienu tieši; „Ātrums” iekustina to (nekustīgs objekts tad krīt un slīd); „Mērogs” maina modeļu un spraitu izmēru. Sadursme: Kā saka „Ciets” (32 vienību kaste), Nav (var iet cauri), Kaste, tikai spēlētāji, vai Kaste, spēlētāji un lodes: kaste modeļa paša izmērā. Spēles laikā abas kastes aptur arī lodes (dzinējs nevar padarīt entītiju cietu tikai spēlētājiem; karšu redaktorā „tikai spēlētāji” ir neredzams CLIP brašs).",
       "more": "Novieto modeli pasaulē entītijas vietā. Modelis tiek ielādēts, kad ielādējas karte, tāpēc tam jābūt failam, kas ir serverim un spēlētājiem.",
       "risk": "Katrs rekvizīts ir entītija; spēlei ir limits (apmēram 900). Noņem rekvizītus, kas vairs nav vajadzīgi.",
       "example": "Kad sākas raunds, izpildās mezgls „Spawnot rekvizītu”, un tā rezultāts tiek izvadīts.",
@@ -7686,7 +7686,7 @@
           "help": "Uz: pozīcija vai virziens (X, Y, Z). Vajag vadu."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot „Krāsa” izvēles vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: izvēle „Krāsa”."
         }
       },
@@ -7715,7 +7715,7 @@
     },
     "fx~sound_at": {
       "title": "Atskaņot skaņu pozīcijā (vecais)",
-      "help": "Skaņa (sound/...wav, ielādēta kopā ar karti), kas dzirdama ap pozīciju. To aizstāj „Atskaņot skaņu vietā” (skaļums, augstums, izdzišana); šis joprojām darbojas.",
+      "help": "Skaņa (sound/...wav, ielādēta kopā ar karti), kas dzirdama ap pozīciju. To aizstāj „Atskaņot skaņu vietā” (skaļums, tonis, vājināšanās); šis joprojām darbojas.",
       "example": "Kad sākas raunds, izpildās mezgls „Atskaņot skaņu pozīcijā (vecais)”.",
       "in": {
         "exec": {
@@ -7744,7 +7744,7 @@
     },
     "fx~sound_to": {
       "title": "Atskaņot skaņu spēlētājam",
-      "help": "Skaņa, ko dzird tikai viens spēlētājs (no spēles pašas skaņām). To aizstāj „Atskaņot skaņu 2D” (skaļums, augstums, izdzišana); šis joprojām darbojas.",
+      "help": "Skaņa, ko dzird tikai viens spēlētājs (no spēles pašas skaņām). To aizstāj „Atskaņot skaņu 2D” (skaļums, tonis, vājināšanās); šis joprojām darbojas.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atskaņot skaņu spēlētājam”.",
       "in": {
         "exec": {
@@ -7802,7 +7802,7 @@
     },
     "msg~status_icon": {
       "title": "Statusa ikona",
-      "help": "Parāda, liek mirgot vai paslēpj vienu no spēles pašas HUD statusa ikonām (pirkšanas zonas ratiņi, C4, atmīnētājs, glābšanas zona...) vienam spēlētājam vai visiem (bez „Spēlētājs”), noteiktā krāsā. Tikai ikonas, kas ir katra spēlētāja spēlē (tās hud.txt): saviem attēliem izmanto „Mērķa marķieris” vai „Rādīt HUD tekstu”. „Līdz nāvei”: tā pazūd, kad spēlētājs nomirst vai iziet.",
+      "help": "Parāda, liek mirgot vai paslēpj vienu no spēles pašas HUD statusa ikonām (pirkšanas zonas ratiņi, C4, atmīnēšanas komplekts, glābšanas zona...) vienam spēlētājam vai visiem (bez „Spēlētājs”), noteiktā krāsā. Tikai ikonas, kas ir katra spēlētāja spēlē (tās hud.txt): saviem attēliem izmanto „Mērķa marķieris” vai „Rādīt HUD tekstu”. „Līdz nāvei”: tā pazūd, kad spēlētājs nomirst vai iziet.",
       "example": "Kad sākas raunds, izpildās mezgls „Statusa ikona”.",
       "in": {
         "exec": {
@@ -7813,7 +7813,7 @@
           "help": "Spēlētājs. Pēc izvēles."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
         }
       },
@@ -7825,11 +7825,11 @@
       "params": {
         "icon": {
           "label": "Ikona",
-          "help": "Izvēlies: Pirkšanas zona (ratiņi), C4, Atmīnētājs, Glābšanas zona, Bēgšanas zona, VIP drošības zona, Hronometrs, Galvaskauss, Mazs C4, Mazs VIP, Ķīlnieks, Dolāra zīme un vēl 13.",
+          "help": "Izvēlies: Pirkšanas zona (ratiņi), C4, Atmīnēšanas komplekts, Glābšanas zona, Bēgšanas zona, VIP drošības zona, Hronometrs, Galvaskauss, Mazs C4, Mazs VIP, Ķīlnieks, Dolāra zīme un vēl 13.",
           "choices": {
             "buyzone": "Pirkšanas zona (ratiņi)",
             "c4": "C4",
-            "defuser": "Atmīnētājs",
+            "defuser": "Atmīnēšanas komplekts",
             "rescue": "Glābšanas zona",
             "escape": "Bēgšanas zona",
             "vipsafety": "VIP drošības zona",
@@ -7902,7 +7902,7 @@
           "help": "Spēlētājs (vienam spēlētājam): spēlētājs. Pēc izvēles."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
         },
         "sprite": {
@@ -7916,7 +7916,7 @@
         },
         "out": {
           "label": "Marķieris",
-          "help": "Marķieris: mērķa marķieris (mezgla „Mērķa marķieris” rokturis)."
+          "help": "Marķieris: mērķa marķieris (mezgla „Mērķa marķieris” atsauce)."
         }
       },
       "params": {
@@ -7970,7 +7970,7 @@
         },
         "marker": {
           "label": "Marķieris",
-          "help": "Mērķa marķieris, ko noņemt (mezgla „Mērķa marķieris” rokturis). Bez vada: visi."
+          "help": "Mērķa marķieris, ko noņemt (mezgla „Mērķa marķieris” atsauce). Bez vada: visi."
         }
       },
       "out": {
@@ -8018,7 +8018,7 @@
     },
     "fun~burn": {
       "title": "Aizdedzināt",
-      "help": "Aizdedzina dzīvu spēlētāju uz dažām sekundēm: bojājumi katru sekundi (kils tiek „Aizdedzinātājs”), liesmas uz viņa. Ūdens vai laika beigas to nodzēš; tāpat „Nodzēst uguni”, nāve vai jauns raunds.",
+      "help": "Aizdedzina dzīvu spēlētāju uz dažām sekundēm: bojājumi katru sekundi (kilu iegūst „Aizdedzinātājs”), liesmas uz viņa. Ūdens vai laika beigas to nodzēš; tāpat „Nodzēst uguni”, nāve vai jauns raunds.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Aizdedzināt”.",
       "in": {
         "exec": {
@@ -8070,18 +8070,18 @@
     },
     "fun~trail": {
       "title": "Taka",
-      "help": "Krāsaina taka aiz spēlētāja vai entītijas, kad tas kustas (iesl.), vai nekas (izsl.). Tā atgriežas pēc atdzimšanas un kad viņi atkal sāk kustēties.",
+      "help": "Krāsaina taka aiz spēlētāja vai entītijas, kad tas kustas (iesl.), vai nekas (izsl.). Tā atgriežas pēc respawna un kad viņi atkal sāk kustēties.",
       "example": "Kad sākas raunds, izpildās mezgls „Taka”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
         },
         "ent": {
-          "label": "Uz",
-          "help": "Uz: entītija (objekts kartē). Vajag vadu."
+          "label": "Kam",
+          "help": "Kam: entītija (objekts kartē). Vajag vadu."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
         }
       },
@@ -8134,7 +8134,7 @@
           "help": "Pozīcija. Pēc izvēles."
         },
         "color": {
-          "label": "Krāsa (svarīgāka par iestatījumu)",
+          "label": "Krāsa (aizstāj iestatījumu)",
           "help": "Krāsa, ko izmantot iestatījumu „Sarkans”, „Zaļš” un „Zils” vietā: pievieno mezglu „Krāsa” (izvēlies ar tā krāsu izvēlni), „Izveidot krāsu” vai krāsas mainīgo. Ja nav pievienots: iestatījumi „Sarkans”, „Zaļš” un „Zils”."
         }
       },
@@ -8244,7 +8244,7 @@
     },
     "fun~camera": {
       "title": "Iestatīt kameru",
-      "help": "Spēlētāja skats: trešā persona (no aizmugures), atpakaļ uz pirmo personu vai otrs no abiem. „Atpakaļ uz pirmo personu pēc nāves/atdzimšanas”: ieslēgts – nāve to beidz; izslēgts – viņš paliek trešajā personā arī pēc nāvēm un atdzimšanām. Iziešana vienmēr to beidz.",
+      "help": "Spēlētāja skats: trešā persona (no aizmugures), atpakaļ uz pirmo personu vai otrs no abiem. „Atpakaļ uz pirmo personu pēc nāves/respawna”: ieslēgts – nāve to beidz; izslēgts – viņš paliek trešajā personā arī pēc nāvēm un atdzimšanām. Iziešana vienmēr to beidz.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Iestatīt kameru”.",
       "in": {
         "exec": {
@@ -8271,15 +8271,15 @@
           }
         },
         "reset": {
-          "label": "Atpakaļ uz pirmo personu pēc nāves/atdzimšanas",
+          "label": "Atpakaļ uz pirmo personu pēc nāves/respawna",
           "help": "Ieslēgts vai izslēgts."
         }
       }
     },
     "fun~is_third": {
-      "title": "Ir trešā persona",
+      "title": "Ir trešās personas skats",
       "help": "Vai spēlētāja skats ir trešajā personā („Iestatīt kameru”)?",
-      "example": "Kad spēlētājs spawnojas, mezgls „Ir trešā persona” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir trešās personas skats” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "player": {
           "label": "Spēlētājs",
@@ -8440,11 +8440,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Spēlētājs",
@@ -8468,11 +8468,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Radība",
@@ -8592,7 +8592,7 @@
             "ls_zone_shrinker": "Sarūkoša zona",
             "ls_damage_zone": "Bojājumu zona",
             "ls_weapon_spawner": "Ieroču spawneris",
-            "ls_respawn_point": "Atdzimšanas punkts",
+            "ls_respawn_point": "Respawna punkts",
             "ls_player_class": "Spēlētāja klase",
             "ls_pickup": "Paceļamais",
             "ls_npc": "NPC",
@@ -8781,7 +8781,7 @@
     },
     "event~weapon_fired": {
       "title": "Spēlētājs šāva",
-      "help": "Izpildās, kad spēlētājs šauj (ne vairāk kā 10 reizes sekundē katram spēlētājam). Bieži: turi plūsmu īsu.",
+      "help": "Izpildās, kad spēlētājs šauj (ne vairāk kā 10 reizes sekundē katram spēlētājam). Izpildās bieži: turi plūsmu īsu.",
       "cost": "Izpildās pie katra šāviena (ne vairāk kā desmit reizes sekundē katram spēlētājam). Turi to, kas seko, nelielu, citādi noslogots serveris palēninās.",
       "example": "Mezgls „Spēlētājs šāva” izvada savu rezultātu servera konsolē.",
       "out": {
@@ -8846,7 +8846,7 @@
     },
     "bots~phase": {
       "title": "Boti: fāze",
-      "help": "Pasaka botiem, kura spēles daļa tā ir: Lūtošana (neviens nav ienaidnieks: viņi apbruņojas un turas atsevišķi), Cīņa vai atpakaļ uz parasto. Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
+      "help": "Pasaka botiem, kura spēles daļa tā ir: Lūtošana (neviens nav ienaidnieks: viņi apbruņojas un turas atsevišķi), Cīņa vai Parasti (kā ierasts). Rakstura ietekme: 0 – viņi paklausa precīzi; 50 – kā parasti; 100 – izlemj katra bota raksturs un prasmes (piesardzīgs var atteikties no riskanta uzdevuma, lēns sāk vēlāk).",
       "example": "Kad sākas raunds, izpildās mezgls „Boti: fāze”.",
       "in": {
         "exec": {
@@ -8942,7 +8942,7 @@
           }
         },
         "a_tag": {
-          "label": "A birka",
+          "label": "A grupas birka",
           "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
         },
         "b": {
@@ -8957,7 +8957,7 @@
           }
         },
         "b_tag": {
-          "label": "B birka",
+          "label": "B grupas birka",
           "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
         },
         "on": {
@@ -9091,8 +9091,8 @@
           "help": "Prioritāte: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "secs": {
-          "label": "Uz (sekundes)",
-          "help": "Uz (sekundes): skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Ilgums (sekundes)",
+          "help": "Ilgums (sekundes): skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "influence": {
           "label": "Rakstura ietekme",
@@ -9137,7 +9137,7 @@
           "help": "Skaitlis no 0 līdz 100. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "secs": {
-          "label": "Uz (sekundes)",
+          "label": "Ilgums (sekundes)",
           "help": "Skaitlis no 1 līdz 3600. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "radius": {
@@ -9186,13 +9186,13 @@
         },
         "kind": {
           "label": "Mērķi",
-          "help": "Izvēlies: Visi, Aizstāvēt, Ieņemt, Izmantot, Lūtot, Aiziet un noturēt.",
+          "help": "Izvēlies: Visi, Aizstāvēt, Ieņemt, Izmantot, Izlūtot, Aiziet un noturēt.",
           "choices": {
             "0": "Visi",
             "defend": "Aizstāvēt",
             "capture": "Ieņemt",
             "use": "Izmantot",
-            "loot": "Lūtot",
+            "loot": "Izlūtot",
             "go_hold": "Aiziet un noturēt"
           }
         }
@@ -9335,7 +9335,7 @@
           "help": "Nosaukums, kā to zina karte vai spēle (burti, cipari, _ . -)."
         },
         "secs": {
-          "label": "Uz (sekundes, 0 – līdz atbrīvošanai)",
+          "label": "Ilgums (sekundes, 0 – līdz atbrīvošanai)",
           "help": "Skaitlis no 0 līdz 600."
         }
       }
@@ -9584,9 +9584,9 @@
       }
     },
     "comp~zone_next": {
-      "title": "Nākamā zona",
+      "title": "Zonas nākamā kustība",
       "help": "Kad zona nākamreiz kustēsies: sekundes līdz sākumam (vai, kamēr tā sarūk, līdz beigām), tās nākamais rādiuss un vai tā sarūk tagad. Sekundes ir -1, ja nekas nav ieplānots.",
-      "example": "Kad sākas raunds, mezgls „Nākamā zona” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Zonas nākamā kustība” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "zone": {
           "label": "Zona",
@@ -9630,9 +9630,9 @@
       }
     },
     "comp~respawn_at": {
-      "title": "Atdzīvināt punktā",
-      "help": "Atdzīvina mirušu spēlētāju atdzimšanas punktā (ls_respawn_point) vai pārvieto tur dzīvu.",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atdzīvināt punktā”.",
+      "title": "Respawnot punktā",
+      "help": "Respawno mirušu spēlētāju respawna punktā (ls_respawn_point) vai pārvieto tur dzīvu.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Respawnot punktā”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -9679,8 +9679,8 @@
       "example": "Kad sākas raunds, mezgls „Dzīvās radības” tiek nolasīts un izvadīts servera konsolē.",
       "out": {
         "out": {
-          "label": "Dzīvas",
-          "help": "Dzīvas: skaitlis."
+          "label": "Dzīvās",
+          "help": "Dzīvās: skaitlis."
         }
       }
     },
@@ -9744,9 +9744,9 @@
       }
     },
     "dmg~scale": {
-      "title": "Mērogot bojājumus",
+      "title": "Reizināt bojājumus",
       "help": "Sareizina bojājumus (0,5 tos uz pusi samazina). Tikai plūsmā „Spēlētājs tūlīt tiks ievainots”.",
-      "example": "Kad spēlētājs tūlīt tiks ievainots, izpildās mezgls „Mērogot bojājumus”.",
+      "example": "Kad spēlētājs tūlīt tiks ievainots, izpildās mezgls „Reizināt bojājumus”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -10224,7 +10224,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Pauzēt, Turpināt.",
           "choices": {
             "pause": "Pauzēt",
@@ -10302,7 +10302,7 @@
     },
     "fn~call": {
       "title": "Call",
-      "help": "Izpilda Funkciju (ar tās pašas grafu), tad turpina ar tās izejām.",
+      "help": "Izpilda Funkciju (tai ir savs grafs), tad turpina ar tās izejām.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -10482,11 +10482,11 @@
       "out": {
         "a": {
           "label": "A",
-          "help": "Izpildās pirmajā reizē, tad ik pēc reizes."
+          "help": "Izpildās pirmajā reizē, tad katru otro reizi."
         },
         "b": {
           "label": "B",
-          "help": "Izpildās otrajā reizē, tad ik pēc reizes."
+          "help": "Izpildās otrajā reizē, tad katru otro reizi."
         },
         "is_a": {
           "label": "Ir A",
@@ -10729,7 +10729,7 @@
     },
     "flow~if_valid": {
       "title": "Ja derīgs",
-      "help": "Iet uz „Ir derīgs”, ja entītija ir, citādi uz „Nav derīgs”. Der jebkurš entītijas rokturis: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
+      "help": "Iet uz „Ir derīgs”, ja entītija ir, citādi uz „Nav derīgs”. Der jebkura entītijas atsauce: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
       "example": "Kad sākas raunds, izpildās mezgls „Ja derīgs”.",
       "in": {
         "exec": {
@@ -10783,7 +10783,7 @@
     },
     "timer~by_function": {
       "title": "Set Timer by Function",
-      "help": "Izpilda Funkciju (ar tās pašas grafu) pēc dažām sekundēm, atkal un atkal, ja ieslēgts „Atkārtoti”. Tās ievadi neko nesaņem (0, tukšs).",
+      "help": "Pēc dažām sekundēm izpilda Funkciju (tai ir savs grafs), atkal un atkal, ja ieslēgts „Atkārtoti”. Tās ievadi neko nesaņem (0, tukšs).",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -10855,7 +10855,7 @@
     },
     "event~custom": {
       "title": "Custom Event",
-      "help": "Izpildās, kad kaut kas izsauc šo pielāgoto notikumu (Call Custom Event, Set Timer by Event vai karte: ls_event entītija vai info_target ar nosaukumu lsev_ un tālāk tā nosaukums kartē, kad tā tiek iedarbināta). Tā ievadi ir tā paša (Mans režīms, Pielāgotie notikumi).",
+      "help": "Izpildās, kad kaut kas izsauc šo pielāgoto notikumu (Call Custom Event, Set Timer by Event vai karte: ls_event entītija vai info_target ar nosaukumu lsev_ un tālāk tā nosaukums kartē, kad tā tiek iedarbināta). Tā ievadus iestata pie paša notikuma (Mans režīms, Pielāgotie notikumi).",
       "out": {
         "then": {
           "help": "Turpina, kad pabeigts."
@@ -10996,9 +10996,9 @@
       }
     },
     "creature~can_see": {
-      "title": "Redz",
+      "title": "Radība redz",
       "help": "Vai no radības acīm līdz spēlētājam vai entītijai ir brīva redzamība?",
-      "example": "Kad sākas raunds, mezgls „Redz” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Radība redz” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "creature": {
           "label": "Radība",
@@ -11101,7 +11101,7 @@
     },
     "creature~resume": {
       "title": "Radība atsāk MI",
-      "help": "Atdod radību tās pašas MI: ko tās tips dara pats (klejo, patrulē, sargā vai medī), tās spawna vieta kā mājas, bez uzspiesta mērķa. Ar vecākām botu smadzenēm tā tā vietā medī.",
+      "help": "Atdod radību atpakaļ tās MI vadībā: ko tās tips dara pats (klejo, patrulē, sargā vai medī), tās spawna vieta kā mājas, bez uzspiesta mērķa. Ar vecākām botu smadzenēm tā tā vietā vienkārši medī.",
       "example": "Kad sākas raunds, izpildās mezgls „Radība atsāk MI”.",
       "in": {
         "exec": {
@@ -11158,7 +11158,7 @@
     },
     "creature~set_speed": {
       "title": "Iestatīt radības ātrumu",
-      "help": "Reizina radības parasto iešanas un skriešanas ātrumu (0,2 līdz 3; 1 ir tās pašas), līdz tā mirst. Niknums nāk virsū. Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
+      "help": "Reizina radības parasto iešanas un skriešanas ātrumu (0,2 līdz 3; 1 – tās parastais ātrums), līdz tā mirst. Niknums tiek pieskaitīts papildus. Vajag botu smadzenes ar radību vadību 2 (ls_creature_ver 2); ja tās ir vecākas, režīms to pasaka servera žurnālā.",
       "example": "Kad sākas raunds, izpildās mezgls „Iestatīt radības ātrumu”.",
       "in": {
         "exec": {
@@ -11487,9 +11487,9 @@
     },
     "timeline~play": {
       "title": "Timeline",
-      "help": "Atskaņo laika līniju (Mans režīms, Laika līnijas): vērtības, kas mainās laikā (skaitlis, pozīcija, krāsa), un notikumi noteiktos brīžos. „Atjaunināt” izpildās katrā tikšķī, kamēr tā spēlē; „Pabeigts” – beigās. Funkcijā ar ievadu „Spēlētājs” katram spēlētājam ir sava. Dubultklikšķis, lai rediģētu tās celiņus.",
+      "help": "Atskaņo laika līniju (Mans režīms, Laika līnijas): vērtības, kas mainās laikā (skaitlis, pozīcija, krāsa), un notikumi noteiktos brīžos. „Atjaunināt” izpildās katrā tikā, kamēr tā tiek atskaņota; „Pabeigts” – beigās. Funkcijā ar ievadu „Spēlētājs” katram spēlētājam ir sava. Dubultklikšķis, lai rediģētu tās celiņus.",
       "more": "Katrs atslēgkadrs nosaka, kā celiņš iet līdz nākamajam: Linear, Constant (pakāpiens), Ease In, Ease Out, Ease In-Out vai Custom, kur tu velc atslēgkadra pieskaru rokturus, lai veidotu līkni (Alt velk vienu pusi; Auto tangents tos atliek atpakaļ). Spraudnis aprēķina līknes ar dažām reizināšanām tikšķī, bez tabulām.",
-      "cost": "Laika līnija Funkcijā ar ievadu „Spēlētājs” izpildās katram spēlētājam: līdz 32 kopijām, katra tikšķ 20 reizes sekundē ar noklusējuma „Tikšķis”.",
+      "cost": "Laika līnija Funkcijā ar ievadu „Spēlētājs” izpildās katram spēlētājam: līdz 32 kopijām, katra tik 20 reizes sekundē ar noklusējuma „Tikšķis”.",
       "in": {
         "exec": {
           "label": "Atskaņot",
@@ -11546,7 +11546,7 @@
       }
     },
     "timer~clear": {
-      "title": "Notīrīt taimeri",
+      "title": "Apturēt taimeri",
       "help": "Aptur taimeri: „Taimeris” no „Aizture”, „Atkārtot”, „Atpakaļskaitīšana”, „Set Timer by Function” vai „Set Timer by Event”.",
       "in": {
         "exec": {
@@ -11679,7 +11679,7 @@
     },
     "cond~is_valid": {
       "title": "Ir derīgs",
-      "help": "Vai entītija ir? Der jebkurš entītijas rokturis: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
+      "help": "Vai entītija ir? Der jebkura entītijas atsauce: spēlētājs vai bots, rekvizīts, radība, NPC, interaktīvs objekts, komponents, nospawnota entītija vai ierocis (spawna mezgla „Entītija”), kartes entītija. Noņemta entītija nav derīga.",
       "example": "Kad sākas raunds, mezgls „Ir derīgs” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "in": {
@@ -11730,7 +11730,7 @@
     },
     "math~fn": {
       "title": "Matemātiska funkcija",
-      "help": "Absolūtā vērtība, noapaļošana, kvadrātsakne un citas; „Atmest daļu” atmet daļskaitli virzienā uz nulli (-2,7 kļūst par -2, kur „Noapaļot uz leju” dod -3).",
+      "help": "Absolūtā vērtība, noapaļošana, kvadrātsakne un citas; „Atmest daļu” atmet daļu virzienā uz nulli (-2,7 kļūst par -2, bet „Noapaļot uz leju” dod -3).",
       "example": "Kad sākas raunds, mezgls „Matemātiska funkcija” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
@@ -11750,7 +11750,7 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Absolūtā (bez mīnusa), Noapaļot, Noapaļot uz leju, Noapaļot uz augšu, Kvadrātsakne, Mīnuss, Zīme (-1, 0, 1), Atmest daļu (uz nulli).",
           "choices": {
             "abs": "Absolūtā (bez mīnusa)",
@@ -12023,9 +12023,9 @@
       }
     },
     "text~to_number": {
-      "title": "Teksts uz skaitli",
+      "title": "Teksts → skaitlis",
       "help": "Tekstā ierakstītais skaitlis (0, ja tāda nav).",
-      "example": "Kad sākas raunds, mezgls „Teksts uz skaitli” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Teksts → skaitlis” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
           "label": "Teksts",
@@ -12040,7 +12040,7 @@
       }
     },
     "text~from": {
-      "title": "Uz tekstu",
+      "title": "Par tekstu",
       "help": "Vērtība kā teksts: skaitlis, spēlētāja vārds, vektors, uzskaitījuma nosaukums...",
       "in": {
         "a": {
@@ -12257,7 +12257,7 @@
       },
       "params": {
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: A + B, A - B.",
           "choices": {
             "add": "A + B",
@@ -12401,7 +12401,7 @@
     },
     "ent~transform": {
       "title": "Nolasīt entītijas transformāciju",
-      "help": "Jebkuras entītijas vieta un kustība: spēlētājs, radība, rekvizīts, kartes entītija. Pozīcija (brush entītijai – tās vidus, ja tai nav origin), Rotācija (slīpums, pagrieziens, sānsvere; spēlētājam – skata virziens), Ātrums, tās kaste (Mins, Maxs, Centrs) un vai tā stāv uz zemes.",
+      "help": "Jebkuras entītijas vieta un kustība: spēlētājs, radība, rekvizīts, kartes entītija. Pozīcija (braša entītijai – tās vidus, ja tai nav origin), Rotācija (slīpums, pagrieziens, sānsvere; spēlētājam – skata virziens), Ātrums, tās kaste (Mins, Maxs, Centrs) un vai tā stāv uz zemes.",
       "example": "Kad sākas raunds, mezgls „Nolasīt entītijas transformāciju” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "in": {
@@ -12446,7 +12446,7 @@
     },
     "ent~position": {
       "title": "Nolasīt entītijas pozīciju",
-      "help": "Kur atrodas entītija (spēlētājs, radība, rekvizīts; brush entītijai – tās vidus).",
+      "help": "Kur atrodas entītija (spēlētājs, radība, rekvizīts; braša entītijai – tās vidus).",
       "example": "Kad sākas raunds, mezgls „Nolasīt entītijas pozīciju” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "in": {
@@ -12538,7 +12538,7 @@
     },
     "vec~entity": {
       "title": "Entītijas pozīcija",
-      "help": "Kur atrodas entītija (brush entītijai – tās vidus).",
+      "help": "Kur atrodas entītija (braša entītijai – tās vidus).",
       "example": "Kad sākas raunds, mezgls „Entītijas pozīcija” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "in": {
@@ -12686,7 +12686,7 @@
       }
     },
     "enum~to_number": {
-      "title": "Uzskaitījums uz skaitli",
+      "title": "Uzskaitījums → skaitlis",
       "help": "Uzskaitījuma vērtības numurs (pirmajai – 0).",
       "in": {
         "in": {
@@ -12709,7 +12709,7 @@
     },
     "array~make": {
       "title": "Izveidot masīvu",
-      "help": "Masīvs no ievadīto vadu elementiem (katru reizi, kad to aprēķina, – jauns).",
+      "help": "Masīvs no pievienotajiem elementiem (katru reizi, kad to aprēķina, – jauns).",
       "in": {
         "i": {
           "label": "Elements",
@@ -13428,7 +13428,7 @@
     },
     "eng~hide_hud": {
       "title": "Paslēpt HUD daļas",
-      "help": "Paslēpj daļas no spēlētāja (vai visu) HUD: tēmēkli, naudu, raunda taimeri, radaru ar veselību un bruņām (spēlē tas ir viens slēdzis), ieroča un munīcijas paneli, lukturīša ikonu. Ja nekas nav atzīmēts, viss atkal tiek rādīts. Tas saglabājas, arī kad spēle pārzīmē HUD; „Atpakaļ uz parasto pēc nāves/respawna” to tur arī beidz.",
+      "help": "Paslēpj spēlētāja (vai visu spēlētāju) HUD daļas: tēmēkli, naudu, raunda taimeri, radaru ar veselību un bruņām (spēlē tas ir viens slēdzis), ieroča un munīcijas paneli, lukturīša ikonu. Ja nekas nav atzīmēts, viss atkal tiek rādīts. Tas saglabājas, arī kad spēle pārzīmē HUD; „Atjaunot pēc nāves/respawna” to tur arī beidz.",
       "more": "Izmanto pašas spēles HUD slēdžus (HideWeapon), tāpēc, kamēr tas ieslēgts, tas neko nemaksā. Counter-Strike radars, veselība un bruņas ir viens slēdzis. Skatītāja paša HUD netiek aiztikts.",
       "example": "Kad sākas raunds, izpildās mezgls „Paslēpt HUD daļas”.",
       "in": {
@@ -13471,14 +13471,14 @@
           "help": "Ieslēgts vai izslēgts."
         },
         "reset": {
-          "label": "Atpakaļ uz parasto pēc nāves/respawna",
+          "label": "Atjaunot pēc nāves/respawna",
           "help": "Ieslēgts vai izslēgts."
         }
       }
     },
     "eng~fov": {
       "title": "Iestatīt redzesloku",
-      "help": "Cik plaši spēlētājs (vai visi) redz: 90 ir parasti, mazāk pietuvina, vairāk ir „zivs acs”. Snaipera tēmēklis joprojām pietuvina un atgriežas pie šī. „Atpakaļ uz parasto pēc nāves/respawna” tur atliek atpakaļ 90.",
+      "help": "Cik plaši spēlētājs (vai visi) redz: 90 ir parasti, mazāk pietuvina, vairāk ir „zivs acs”. Snaipera tēmēklis joprojām pietuvina un atgriežas pie šī. „Atjaunot pēc nāves/respawna” tur atliek atpakaļ 90.",
       "more": "Tēmēkļi joprojām strādā: snaiperis pietuvina un atgriežas pie šī redzesloka. Ļoti plats vai ļoti šaurs skats var radīt nelabumu; ilgai spēlei turi to starp 60 un 120.",
       "example": "Kad sākas raunds, izpildās mezgls „Iestatīt redzesloku”.",
       "in": {
@@ -13505,7 +13505,7 @@
           "help": "Skaitlis no 10 līdz 170. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "reset": {
-          "label": "Atpakaļ uz parasto pēc nāves/respawna",
+          "label": "Atjaunot pēc nāves/respawna",
           "help": "Ieslēgts vai izslēgts."
         }
       }
@@ -13599,7 +13599,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Ieslēgt, Izslēgt, Ļaut lietot, Neļaut lietot.",
           "choices": {
             "on": "Ieslēgt",
@@ -13615,9 +13615,9 @@
       }
     },
     "eng~nightvision": {
-      "title": "Nakts redzamība",
-      "help": "Iedod spēlētājam nakts redzamības brilles vai tās atņem, vai ieslēdz vai izslēdz tās (vajadzības gadījumā vispirms iedodot). Vienādi Counter-Strike un Condition Zero.",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Nakts redzamība”.",
+      "title": "Nakts redze",
+      "help": "Iedod spēlētājam nakts redzes brilles vai tās atņem, vai ieslēdz vai izslēdz tās (vajadzības gadījumā vispirms iedodot). Vienādi Counter-Strike un Condition Zero.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Nakts redze”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -13634,7 +13634,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Iedot brilles, Atņemt brilles, Ieslēgt, Izslēgt.",
           "choices": {
             "give": "Iedot brilles",
@@ -13765,7 +13765,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Skatīties uz mērķi, Atbrīvot.",
           "choices": {
             "watch": "Skatīties uz mērķi",
@@ -13795,7 +13795,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Atskaņot, Apturēt.",
           "choices": {
             "play": "Atskaņot",
@@ -13844,7 +13844,7 @@
     "in~pressed": {
       "title": "Spēlētājs nospieda pogu",
       "help": "Izpildās, kad spēlētājs nospiež (vai atlaiž) pogu, ko spēle zina: šaut, labais klikšķis, lietot, lēkt, pietupties, pārlādēt, iet vai kustības taustiņš. Tas pienāk ar spēlētāja pingu, kā viss, ko viņš dara. „Tikai šis spēlētājs”: pievieno vadu ar spēlētāju (no mainīgā), lai klausītos tikai vienu spēlētāju. „Ieskaitot botus”: arī boti spiež pogas.",
-      "more": "Strādā vienādi tavā spēlē, listen serverī un dedicated Linux serverī: serveris redz pogu, kad spēlētāja spēle to atsūta, tāpēc tā pienāk ar viņa pingu (spēlētāja ar 100 ms nospiešana parādās apmēram 100 ms pēc tam, kad viņš nospieda). Tikai pogas, kas ir pašai spēlei: šaut, labais klikšķis, lietot, lēkt, pietupties, pārlādēt, iet un kustības taustiņi. Jebkuram citam taustiņam izmanto mezglu „Spēlētāja komanda” (spēlētāji piesaista taustiņu tai). „Ieskaitot botus”: arī boti spiež pogas (pēc noklusējuma ieslēgts); noņem atzīmi tam, ko drīkst iedarbināt tikai cilvēki.",
+      "more": "Strādā vienādi tavā spēlē, listen serverī un dedikētajā Linux serverī: serveris redz pogu, kad spēlētāja spēle to atsūta, tāpēc tā pienāk ar viņa pingu (ja spēlētāja pings ir 100 ms, nospiešana parādās apmēram 100 ms pēc tam, kad viņš nospieda). Tikai pogas, kas ir pašai spēlei: šaut, labais klikšķis, lietot, lēkt, pietupties, pārlādēt, iet un kustības taustiņi. Jebkuram citam taustiņam izmanto mezglu „Spēlētāja konsoles komanda” (spēlētāji piesaista taustiņu tai). „Ieskaitot botus”: arī boti spiež pogas (pēc noklusējuma ieslēgts); noņem atzīmi tam, ko drīkst iedarbināt tikai cilvēki.",
       "cost": "Katra spēlētāja pogu pārbaude katrā servera kadrā, tikai ja režīmā ir šis mezgls; plūsma izpildās tikai pēc nospiešanas.",
       "example": "Mezgls „Spēlētājs nospieda pogu” izvada savu rezultātu servera konsolē.",
       "in": {
@@ -13900,10 +13900,10 @@
       }
     },
     "in~holding": {
-      "title": "Tur pogu",
+      "title": "Ir nospiesta poga",
       "help": "Vai spēlētājs šobrīd tur šo pogu nospiestu? (Tas, kas sasniedza serveri: tas atpaliek no viņa ekrāna par viņa pingu.)",
       "more": "Tas, kas sasniedza serveri, tāpēc tas atpaliek no spēlētāja ekrāna par viņa pingu. Izmanto to plūsmā, kas jau notiek (taimerī, mezglā „Katrā tikā”), lai uzzinātu, vai šaušana vai pietupšanās šobrīd ir nospiesta.",
-      "example": "Kad spēlētājs spawnojas, mezgls „Tur pogu” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad spēlētājs spawnojas, mezgls „Ir nospiesta poga” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "player": {
           "label": "Spēlētājs",
@@ -13937,11 +13937,11 @@
       }
     },
     "in~command": {
-      "title": "Spēlētāja komanda",
-      "help": "Izpildās, kad spēlētājs izmanto konsoles komandu, ko nosauc režīms (ls_ un burti, piemēram, ls_dash): viņš var tai piesaistīt jebkuru taustiņu (bind f \"ls_dash\"). „Argumenti” ir pārējā rinda, tikai kā teksts: tā nekad netiek izpildīta. Katrs spēlētājs to var izmantot ne vairāk kā dažas reizes sekundē (Player Command uses a second, režīma Limits iestatījumos).",
-      "more": "Taustiņš, kuram spēlē nav pogas (F, G, peles poga), joprojām var sākt plūsmu: nosauc komandu (ls_ un burti, piemēram, ls_dash), un spēlētāji savā konsolē tai piesaista taustiņu (bind f \"ls_dash\"); mezgls „Liek spēlētājam piesaistīt” parāda viņiem šo rindu. „Argumenti” ir viss, kas nāca pēc komandas, tikai kā teksts: režīms to var nolasīt, bet tas nekad netiek izpildīts kā komanda. Player Command uses a second (katram spēlētājam) neļauj turētam vai skriptētam taustiņam pārpludināt serveri: iestatījums režīma Limits grupā, sākumā 5 (pārbaudes brīdina virs 20).",
+      "title": "Spēlētāja konsoles komanda",
+      "help": "Izpildās, kad spēlētājs izmanto konsoles komandu, ko nosauc režīms (ls_ un burti, piemēram, ls_dash): viņš var tai piesaistīt jebkuru taustiņu (bind f \"ls_dash\"). „Argumenti” ir pārējā rinda, tikai kā teksts: tā nekad netiek izpildīta. Katrs spēlētājs to var izmantot ne vairāk kā dažas reizes sekundē („„Spēlētāja konsoles komandas” lietojumi sekundē” režīma Limits iestatījumos).",
+      "more": "Taustiņš, kuram spēlē nav pogas (F, G, peles poga), joprojām var sākt plūsmu: nosauc komandu (ls_ un burti, piemēram, ls_dash), un spēlētāji savā konsolē tai piesaista taustiņu (bind f \"ls_dash\"); mezgls „Liek spēlētājam piesaistīt” parāda viņiem šo rindu. „Argumenti” ir viss, kas nāca pēc komandas, tikai kā teksts: režīms to var nolasīt, bet tas nekad netiek izpildīts kā komanda. „„Spēlētāja konsoles komandas” lietojumi sekundē” (katram spēlētājam) neļauj turētam vai skriptētam taustiņam pārpludināt serveri: iestatījums režīma Limits grupā, sākumā 5 (pārbaudes brīdina virs 20).",
       "risk": "Drošs pēc uzbūves: komandas nosaukums var būt tikai ls_ un burti (nekad kāda no pašas spēles komandām), un argumenti nekad netiek izpildīti.",
-      "example": "Mezgls „Spēlētāja komanda” izvada savu rezultātu servera konsolē.",
+      "example": "Mezgls „Spēlētāja konsoles komanda” izvada savu rezultātu servera konsolē.",
       "out": {
         "then": {
           "help": "Turpina, kad pabeigts."
@@ -13964,7 +13964,7 @@
     },
     "in~tell_bind": {
       "title": "Liek spēlētājam piesaistīt",
-      "help": "Parāda, kā piesaistīt taustiņu mezglam „Spēlētāja komanda”: rindu, kas jāieraksta konsolē (bind f \"ls_dash\"). Nekas netiek piesaistīts viņa vietā: spēle nekad neļauj serverim mainīt spēlētāja taustiņus.",
+      "help": "Parāda, kā piesaistīt taustiņu mezglam „Spēlētāja konsoles komanda”: rindu, kas jāieraksta konsolē (bind f \"ls_dash\"). Nekas netiek piesaistīts viņa vietā: spēle nekad neļauj serverim mainīt spēlētāja taustiņus.",
       "more": "Spēle nekad neļauj serverim mainīt spēlētāja taustiņus, tāpēc šis tikai pasaka, ko ierakstīt: parāda rindu čatā. Nekas netiek piesaistīts viņa vietā.",
       "example": "Kad sākas raunds, izpildās mezgls „Liek spēlētājam piesaistīt”.",
       "in": {
@@ -14151,10 +14151,10 @@
       }
     },
     "item~picked_up": {
-      "title": "Pacēla",
+      "title": "Priekšmets pacelts",
       "help": "Izpildās, kad spēlētājs paceļ ieroci vai priekšmetu no zemes (ne tad, kad viņš to nopērk vai režīms to iedod). „Priekšmets” ir tā īsais nosaukums: ak47, kevlar, hegrenade...",
       "more": "Ieroči un granātas no zemes (nomestie vai kartes arsenāls) un bruņas no kartes arsenāla. Ne tas, kas nopirkts, režīma iedots vai izdalīts pie spawna.",
-      "example": "Mezgls „Pacēla” izvada savu rezultātu servera konsolē.",
+      "example": "Mezgls „Priekšmets pacelts” izvada savu rezultātu servera konsolē.",
       "out": {
         "then": {
           "help": "Turpina, kad pabeigts."
@@ -14170,9 +14170,9 @@
       }
     },
     "item~dropped": {
-      "title": "Nometa",
+      "title": "Ierocis nomests",
       "help": "Izpildās, kad spēlētājs nomet ieroci (G, vai režīms liek to darīt). „Arī nāvē”: arī tad, kad mirstoša spēlētāja ierocis nokrīt.",
-      "example": "Mezgls „Nometa” izvada savu rezultātu servera konsolē.",
+      "example": "Mezgls „Ierocis nomests” izvada savu rezultātu servera konsolē.",
       "out": {
         "then": {
           "help": "Turpina, kad pabeigts."
@@ -14236,7 +14236,7 @@
       "title": "Šaušanas ātrums",
       "help": "Liek spēlētāja ieročiem šaut ātrāk (2 = divreiz ātrāk) vai lēnāk (0,5 = uz pusi). 1 ir parasti. „Atiestatīt nāvē”: atpakaļ uz 1, kad viņš nomirst.",
       "more": "Maina laiku starp šāvieniem pēc katra šāviena, tāpēc tas seko katra ieroča paša ātrumam (2 liek AK-47 šaut divreiz ātrāk). Ļoti lielas vērtības var izskatīties dīvaini: animācijas ir ieroča pašas.",
-      "cost": "Āķis uz katra ieroča šāvienu, tikai ja režīmā ir ieroču regulēšanas mezgls.",
+      "cost": "Pārtvērējs (hook) katra ieroča šāvienam, tikai ja režīmā ir ieroču regulēšanas mezgls.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Šaušanas ātrums”.",
       "in": {
         "exec": {
@@ -14269,8 +14269,8 @@
     },
     "wpn~recoil": {
       "title": "Atsitiens",
-      "help": "Mērogo, cik ļoti spēlētāja skats paraujas, kad viņš šauj: 0 nemaz, 0,5 uz pusi, 1 parasti, 2 divreiz. „Atiestatīt nāvē”: atpakaļ uz 1, kad viņš nomirst.",
-      "more": "Mērogo skata parāvienu, ko dod katrs šāviens. Izkliede (kur lido lodes) ir pašas spēles un nemainās.",
+      "help": "Maina, cik ļoti spēlētāja skats paraujas, kad viņš šauj: 0 nemaz, 0,5 uz pusi, 1 parasti, 2 divreiz. „Atiestatīt nāvē”: atpakaļ uz 1, kad viņš nomirst.",
+      "more": "Reizina skata parāvienu, ko dod katrs šāviens. Izkliede (kur lido lodes) ir pašas spēles un nemainās.",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Atsitiens”.",
       "in": {
         "exec": {
@@ -14423,8 +14423,8 @@
     },
     "save~top": {
       "title": "Labākie spēlētāji",
-      "help": "Labākie spēlētāji pēc saglabātas vērtības (mezgla „Saglabātā vērtība” nosaukums), augstākie vai zemākie vispirms, arī bezsaistes spēlētāji (saglabāšanas fails glabā viņu vārdus): „Katru reizi” izpildās vienreiz par katru vietu ar „Vieta”, „Vārds” un „Vērtība”, tad „Tad”. Cik vietu: Top Players places, režīma Limits iestatījumos (sākumā 10).",
-      "more": "Nolasa katra spēlētāja vienas „Saglabātās vērtības” vērtību (pēc tās nosaukuma) no saglabāšanas faila, tāpēc skaitās arī spēlētāji, kas nav serverī, ar vārdu, kāds viņiem bija pēdējo reizi. „Katru reizi” izpildās vienreiz par katru vietu, labākais vispirms. Vietu skaits ir Top Players places – iestatījums režīma Limits grupā, sākumā 10 (pārbaudes brīdina virs 50).",
+      "help": "Labākie spēlētāji pēc saglabātas vērtības (mezgla „Saglabātā vērtība” nosaukums), augstākie vai zemākie vispirms, arī bezsaistes spēlētāji (saglabāšanas fails glabā viņu vārdus): „Katru reizi” izpildās vienreiz par katru vietu ar „Vieta”, „Vārds” un „Vērtība”, tad „Tad”. Cik vietu: „„Labāko spēlētāju” vietas” režīma Limits iestatījumos (sākumā 10).",
+      "more": "Nolasa katra spēlētāja vienas „Saglabātās vērtības” vērtību (pēc tās nosaukuma) no saglabāšanas faila, tāpēc skaitās arī spēlētāji, kas nav serverī, ar vārdu, kāds viņiem bija pēdējo reizi. „Katru reizi” izpildās vienreiz par katru vietu, labākais vispirms. Vietu skaits ir „„Labāko spēlētāju” vietas” – iestatījums režīma Limits grupā, sākumā 10 (pārbaudes brīdina virs 50).",
       "cost": "Katru reizi, kad izpildās, iziet cauri visam saglabāšanas failam: izpildi to reizēm (raunda sākumā, pēc čata komandas), ne katrā tikā.",
       "example": "Kad sākas raunds, izpildās mezgls „Labākie spēlētāji”, un tā rezultāts tiek izvadīts.",
       "in": {
@@ -14543,7 +14543,7 @@
     },
     "col~semiclip": {
       "title": "Spēlētāji iet cauri cits citam",
-      "help": "Ļauj spēlētājiem iet cauri cits citam (semiclip): nevienam, visiem, tikai komandas biedriem vai izvēlētiem spēlētājiem (katram pievienotajam spēlētājam ieslēdz vai izslēdz; izvēlēts spēlētājs iet cauri visiem). Lodes joprojām trāpa. Izslēdzot to, ikviens, kas palicis kāda cita iekšā, tiek pabīdīts brīvs. Boti iet savus ceļus kā parasti.",
+      "help": "Ļauj spēlētājiem iet cauri cits citam (semiclip): nevienam, visiem, tikai komandas biedriem vai izvēlētiem spēlētājiem (katram pievienotajam spēlētājam ieslēdz vai izslēdz; izvēlēts spēlētājs iet cauri visiem). Lodes joprojām trāpa. Izslēdzot to, ikviens, kas palicis kāda cita iekšā, tiek pabīdīts nost. Boti iet savus ceļus kā parasti.",
       "example": "Kad sākas raunds, izpildās mezgls „Spēlētāji iet cauri cits citam”.",
       "in": {
         "exec": {
@@ -14634,15 +14634,15 @@
       },
       "params": {
         "minx": {
-          "label": "Min X",
+          "label": "Min. X",
           "help": "Skaitlis no -4096 līdz 4096."
         },
         "miny": {
-          "label": "Min Y",
+          "label": "Min. Y",
           "help": "Skaitlis no -4096 līdz 4096."
         },
         "minz": {
-          "label": "Min Z",
+          "label": "Min. Z",
           "help": "Skaitlis no -4096 līdz 4096."
         },
         "maxx": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Spawnot trigera zonu",
-      "help": "Neredzama kaste vai sfēra, kas pasaka, kas ieiet un iziet (mezgli „Pārklāšanās sākās”, „Pārklāšanās beidzās”). Kur: „Pozīcija” vai „Pie entītijas” plus „Lokālā nobīde” (X uz priekšu, Y pa labi, Z uz augšu pēc tās skata virziena) – piestiprināta, tā seko entītijai un griežas līdzi. „Rotācija” (slīpums, pagrieziens, sānsvere) pagriež kasti; sfēra to ignorē. Izmēram ir savs iestatījums; „Ātrums” un „Mērogs” neattiecas (zona pati nekustas). Kas skaitās: spēlētāji, radības vai jebkas. Pārbauda desmit reizes sekundē (viena meklēšana katrai zonai). Nosaukums ļauj mezglam „Spēlētājs pieskārās” un pārklāšanās notikumiem to atšķirt. „Tad” izpildās uzreiz, lai kas notiktu; „Nospawnots” vai „Neizdevās” pasaka, kas notika, un „Kļūmes iemesls” – kāpēc (Beigušās entītiju vietas, Sasniegts limits: Trigger volumes at once sadaļā Limits, vai Slikta ievade: „Pie entītijas” vairs nav un nav „Pozīcijas”). Tā nav cieta, tāpēc vietu nekad nepārbauda.",
+      "help": "Neredzama kaste vai sfēra, kas pasaka, kas ieiet un iziet (mezgli „Pārklāšanās sākās”, „Pārklāšanās beidzās”). Kur: „Pozīcija” vai „Pie entītijas” plus „Lokālā nobīde” (X uz priekšu, Y pa labi, Z uz augšu pēc tās skata virziena) – piestiprināta, tā seko entītijai un griežas līdzi. „Rotācija” (slīpums, pagrieziens, sānsvere) pagriež kasti; sfēra to ignorē. Izmēram ir savs iestatījums; „Ātrums” un „Mērogs” neattiecas (zona pati nekustas). Kas skaitās: spēlētāji, radības vai jebkas. Pārbauda desmit reizes sekundē (viena meklēšana katrai zonai). Nosaukums ļauj mezglam „Spēlētājs pieskārās” un pārklāšanās notikumiem to atšķirt. „Tad” izpildās uzreiz, lai kas notiktu; „Nospawnots” vai „Neizdevās” pasaka, kas notika, un „Kļūmes iemesls” – kāpēc (Beigušās entītiju vietas, Sasniegts limits: „Trigera zonas vienlaikus” sadaļā Limits, vai Slikta ievade: „Pie entītijas” vairs nav un nav „Pozīcijas”). Tā nav cieta, tāpēc vietu nekad nepārbauda.",
       "example": "Kad sākas raunds, izpildās mezgls „Spawnot trigera zonu”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -14848,9 +14848,9 @@
       }
     },
     "vol~is_overlapping": {
-      "title": "Ir zonā",
+      "title": "Ir trigera zonā",
       "help": "Vai šī entītija (spēlētājs, radība…) šobrīd ir trigera zonā (un tāda, ko tās filtrs skaita)?",
-      "example": "Kad sākas raunds, mezgls „Ir zonā” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Ir trigera zonā” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "volume": {
           "label": "Zona",
@@ -15089,7 +15089,7 @@
     },
     "damage~deal": {
       "title": "Nodarīt bojājumus",
-      "help": "Ievaino spēlētāju vai jebkuru entītiju, ko var ievainot (plīstošu objektu, NPC, radību), par „Daudzums”, it kā to būtu izdarījis „Uzbrucējs”: kili, kilu plūsma, punkti un „Spēlētājs ievainots” / „Spēlētājs nogalināts” skaitās kā parasti. Bez uzbrucēja: to izdarīja pasaule. „Veids” ir tas, par ko tas skaitās (apdegums, kritiens…); „Trāpījuma zona” – kur (trāpījums galvā kilu plūsmā rādās kā hedšots; daudzums netiek reizināts). Bruņas paņem savu daļu, ja vien nav „Ignorēt bruņas”.",
+      "help": "Ievaino spēlētāju vai jebkuru entītiju, ko var ievainot (plīstošu objektu, NPC, radību), par pinā „Daudzums” norādīto vērtību, it kā to būtu izdarījis „Uzbrucējs”: kili, kilu plūsma, punkti un „Spēlētājs ievainots” / „Spēlētājs nogalināts” skaitās kā parasti. Bez uzbrucēja: to izdarīja pasaule. „Veids” ir tas, par ko tas skaitās (apdegums, kritiens…); „Trāpījuma zona” – kur (trāpījums galvā kilu plūsmā rādās kā hedšots; daudzums netiek reizināts). Bruņas paņem savu daļu, ja vien nav „Ignorēt bruņas”.",
       "example": "Kad sākas raunds, izpildās mezgls „Nodarīt bojājumus”.",
       "in": {
         "exec": {
@@ -15197,7 +15197,7 @@
     },
     "ent~prop_set": {
       "title": "Iestatīt entītijas īpašību",
-      "help": "Maina jebkuras entītijas īpašību: renderēšanas režīmu, efektu un krāsu (lai rekvizīti un NPC varētu spīdēt vai izbalēt), daudzumu, skinu, ķermeni, mērogu, gravitāciju, kustību, sadursmes, veselību vai animācijas ātrumu. „Vērtība” ir skaitliskajām īpašībām; „Izvēle” – nosauktajām (renderēšanas režīms, efekts, kustība, sadursme); „Krāsa” – krāsai. Spēlētājiem šeit strādā renderēšana, krāsa, skins, ķermenis, gravitācija un veselība; kustība un sadursme paliek viņu pašu (izmanto „Noclip”, „Sasaldēt”).",
+      "help": "Maina jebkuras entītijas īpašību: renderēšanas režīmu, efektu un krāsu (lai rekvizīti un NPC varētu spīdēt vai izbalēt), daudzumu, skinu, ķermeni, mērogu, gravitāciju, kustību, sadursmes, veselību vai animācijas ātrumu. „Vērtība” ir skaitliskajām īpašībām; „Izvēle” – nosauktajām (renderēšanas režīms, efekts, kustība, sadursme); „Krāsa” – krāsai. Spēlētājiem šeit strādā renderēšana, krāsa, skins, ķermenis, gravitācija un veselība; kustību un sadursmi šeit mainīt nevar (izmanto „Noclip”, „Sasaldēt”).",
       "example": "Kad sākas raunds, izpildās mezgls „Iestatīt entītijas īpašību”.",
       "in": {
         "exec": {
@@ -15443,7 +15443,7 @@
     },
     "player~push": {
       "title": "Pagrūst",
-      "help": "Pagrūž spēlētāju vai entītiju: tēmēšanas virzienā, skata virzienā (horizontāli), pievienotajā „Virziens”, prom no punkta vai taisni uz augšu, ar „Stiprums” (vienības sekundē). „Pieskaitīt” patur ātrumu un pieskaita tam; „Aizstāt” to iestata. „Pacelt” pieliek nedaudz grūdiena uz augšu, lai berze neturētu tos, kas uz zemes. Lēciena paliktņi, dash, atsitiens.",
+      "help": "Pagrūž spēlētāju vai entītiju: tēmēšanas virzienā, skata virzienā (horizontāli), pinā „Virziens” pievienotajā virzienā, prom no punkta vai taisni uz augšu, ar pina „Stiprums” spēku (vienības sekundē). „Pieskaitīt” patur ātrumu un pieskaita tam; „Aizstāt” to iestata. „Pacelt” pieliek nedaudz grūdiena uz augšu, lai berze neturētu tos, kas uz zemes. Lēciena paliktņi, dash, atsitiens.",
       "example": "Kad sākas raunds, izpildās mezgls „Pagrūst”.",
       "in": {
         "exec": {
@@ -15541,11 +15541,11 @@
           "help": "Ieslēgts vai izslēgts."
         },
         "reset_death": {
-          "label": "Atpakaļ uz parasto pēc nāves",
+          "label": "Pēc nāves atjaunot parasto",
           "help": "Ieslēgts vai izslēgts."
         },
         "reset_round": {
-          "label": "Atpakaļ uz parasto jaunā raundā",
+          "label": "Jaunā raundā atjaunot parasto",
           "help": "Ieslēgts vai izslēgts."
         }
       }
@@ -15803,7 +15803,7 @@
     },
     "game~remove_objectives": {
       "title": "Noņemt kartes mērķus",
-      "help": "Noņem kartes mērķus (atzīmē, kurus): pirkšanas zonas, bumbas vietas, ķīlniekus, ķīlnieku glābšanas zonas, VIP drošības zonas, bēgšanas zonas. Spēle to pamana nākamajā raundā (bumba netiek iedota, nav ķīlnieku, ko glābt); noņemtas pirkšanas zonas neatgriežas pie pirkšanas spawnā. Labāk mezglā „Karte sākusies”.",
+      "help": "Noņem kartes mērķus (atzīmē, kurus): pirkšanas zonas, bumbas punktus, ķīlniekus, ķīlnieku glābšanas zonas, VIP drošības zonas, bēgšanas zonas. Spēle to pamana nākamajā raundā (bumba netiek iedota, nav ķīlnieku, ko glābt); noņemtas pirkšanas zonas neatgriežas pie pirkšanas spawnā. Labāk mezglā „Karte sākusies”.",
       "example": "Kad sākas raunds, izpildās mezgls „Noņemt kartes mērķus”.",
       "in": {
         "exec": {
@@ -15821,7 +15821,7 @@
           "help": "Ieslēgts vai izslēgts."
         },
         "bomb": {
-          "label": "Bumbas vietas",
+          "label": "Bumbas punkti",
           "help": "Ieslēgts vai izslēgts."
         },
         "hostages": {
@@ -15852,8 +15852,8 @@
           "help": "Tips: teksts."
         },
         "bomb": {
-          "label": "Ir bumbas vietas",
-          "help": "Ir bumbas vietas: jā vai nē."
+          "label": "Ir bumbas punkti",
+          "help": "Ir bumbas punkti: jā vai nē."
         },
         "hostage": {
           "label": "Ir ķīlnieki",
@@ -15960,7 +15960,7 @@
     },
     "msg~radio": {
       "title": "Atskaņot radio",
-      "help": "Atskaņo vienu no spēles radio frāzēm vai diktora vārdiem spēlētājam, komandai vai visiem, ar radio tekstu čatā (no „No”, ja pievienots spēlētājs). Tikai pašas spēles skaņas: nekas nav jāielādē.",
+      "help": "Atskaņo vienu no spēles radio frāzēm vai diktora vārdiem spēlētājam, komandai vai visiem, ar radio tekstu čatā (pina „No” spēlētāja vārdā, ja tas pievienots). Tikai pašas spēles skaņas: nekas nav jāielādē.",
       "example": "Kad sākas raunds, izpildās mezgls „Atskaņot radio”.",
       "in": {
         "exec": {
@@ -15999,8 +15999,8 @@
             "inpos": "Esmu pozīcijā.",
             "reportingin": "Ziņoju.",
             "blow": "Prom no turienes, tūlīt sprāgs!",
-            "negative": "Negatīvi.",
-            "enemydown": "Ienaidnieks nolikts.",
+            "negative": "Nē.",
+            "enemydown": "Ienaidnieks likvidēts.",
             "coverme": "Piesedz mani!",
             "takepoint": "Tu ej pirmais.",
             "position": "Noturēt šo pozīciju.",
@@ -16012,7 +16012,7 @@
             "a_ctwin": "Diktors: Pretteroristi uzvar!",
             "a_draw": "Diktors: Neizšķirts raunds.",
             "a_bombpl": "Diktors: Bumba ir nolikta.",
-            "a_bombdef": "Diktors: Bumba ir neitralizēta.",
+            "a_bombdef": "Diktors: Bumba ir atmīnēta.",
             "a_rescued": "Diktors: Visi ķīlnieki ir izglābti.",
             "a_letsgo": "Diktors: Aiziet! (raunda sākums)",
             "a_locknload": "Diktors: Pielādēt un gatavībā.",
@@ -16036,7 +16036,7 @@
     },
     "player~in_zone": {
       "title": "Kartes zonā",
-      "help": "Vai spēlētājs šobrīd ir kādā no kartes zonām: pirkšanas zonā, bumbas vietā, ķīlnieku glābšanas zonā, bēgšanas zonā vai VIP drošības zonā (kartes pašas, kā tās redz spēle).",
+      "help": "Vai spēlētājs šobrīd ir kādā no kartes zonām: pirkšanas zonā, bumbas punktā, ķīlnieku glābšanas zonā, bēgšanas zonā vai VIP drošības zonā (kartes pašas, kā tās redz spēle).",
       "example": "Kad spēlētājs spawnojas, mezgls „Kartes zonā” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "player": {
@@ -16056,7 +16056,7 @@
           "help": "Izvēlies: Pirkšanas zona, Bumbas vieta, Ķīlnieku glābšanas zona, Bēgšanas zona, VIP drošības zona.",
           "choices": {
             "buy": "Pirkšanas zona",
-            "bomb": "Bumbas vieta",
+            "bomb": "Bumbas punkts",
             "rescue": "Ķīlnieku glābšanas zona",
             "escape": "Bēgšanas zona",
             "vip": "VIP drošības zona"
@@ -16083,7 +16083,7 @@
           "help": "Izvēlies: Pirkšanas zona, Bumbas vieta, Ķīlnieku glābšanas zona, Bēgšanas zona, VIP drošības zona.",
           "choices": {
             "buy": "Pirkšanas zona",
-            "bomb": "Bumbas vieta",
+            "bomb": "Bumbas punkts",
             "rescue": "Ķīlnieku glābšanas zona",
             "escape": "Bēgšanas zona",
             "vip": "VIP drošības zona"
@@ -16110,7 +16110,7 @@
           "help": "Izvēlies: Pirkšanas zona, Bumbas vieta, Ķīlnieku glābšanas zona, Bēgšanas zona, VIP drošības zona.",
           "choices": {
             "buy": "Pirkšanas zona",
-            "bomb": "Bumbas vieta",
+            "bomb": "Bumbas punkts",
             "rescue": "Ķīlnieku glābšanas zona",
             "escape": "Bēgšanas zona",
             "vip": "VIP drošības zona"
@@ -16299,12 +16299,12 @@
       "params": {
         "rule": {
           "label": "Raundi nebeidzas, kad",
-          "help": "Izvēlies: (Beigas kā parasti), Komanda iznīcināta, Beidzas laiks, Jebkurā (tos beidz tikai „Beigt raundu”).",
+          "help": "Izvēlies: (Beigas kā parasti), Komanda iznīcināta, Beidzas laiks, Abos gadījumos (tos beidz tikai „Beigt raundu”).",
           "choices": {
             "normal": "(Beigas kā parasti)",
             "elim": "Komanda iznīcināta",
             "time": "Beidzas laiks",
-            "both": "Jebkurā (tos beidz tikai „Beigt raundu”)"
+            "both": "Abos gadījumos (tos beidz tikai „Beigt raundu”)"
           }
         }
       }
@@ -16494,9 +16494,9 @@
       }
     },
     "hostage~follow": {
-      "title": "Ķīlnieks seko",
+      "title": "Likt ķīlniekam sekot",
       "help": "Liek ķīlniekam sekot spēlētājam (it kā viņš būtu nospiedis USE uz tā), jebkurai komandai.",
-      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Ķīlnieks seko”.",
+      "example": "Kad spēlētājs spawnojas, izpildās mezgls „Likt ķīlniekam sekot”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -16517,9 +16517,9 @@
       }
     },
     "hostage~stop": {
-      "title": "Ķīlnieks apstājas",
+      "title": "Apturēt ķīlnieku",
       "help": "Liek ķīlniekam beigt sekot un gaidīt, kur tas ir.",
-      "example": "Kad sākas raunds, izpildās mezgls „Ķīlnieks apstājas”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Apturēt ķīlnieku”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -16536,9 +16536,9 @@
       }
     },
     "hostage~is_following": {
-      "title": "Seko",
+      "title": "Vai seko",
       "help": "Vai ķīlnieks kādam seko, un kam.",
-      "example": "Kad sākas raunds, mezgls „Seko” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Vai seko” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "hostage": {
           "label": "Ķīlnieks",
@@ -16590,12 +16590,12 @@
         },
         "skill": {
           "label": "Grūtība",
-          "help": "Izvēlies: Hosta iestatījums, Viegls, Normāls, Grūts, Eksperts.",
+          "help": "Izvēlies: Hosta iestatījums, Viegla, Normāla, Grūta, Eksperts.",
           "choices": {
             "host": "Hosta iestatījums",
-            "0": "Viegls",
-            "1": "Normāls",
-            "2": "Grūts",
+            "0": "Viegla",
+            "1": "Normāla",
+            "2": "Grūta",
             "3": "Eksperts"
           }
         }
@@ -16686,7 +16686,7 @@
     },
     "fx~icon_over": {
       "title": "Ikona virs spēlētāja",
-      "help": "Spraits, kas peld virs spēlētāja galvas (spēles pašas, piemēram, sprites/iplayervip.spr, vai tavs), uz dažām sekundēm vai līdz noņemšanai (0), redzams visiem, komandai vai tikai „Skatītājam”. „Noņemt” noņem ikonas no šī spēlētāja.",
+      "help": "Spraits, kas peld virs spēlētāja galvas (spēles pašas, piemēram, sprites/iplayervip.spr, vai tavs), uz dažām sekundēm vai līdz noņemšanai (0), redzams visiem, komandai vai tikai pinā „Kam redzams” norādītajam spēlētājam. „Noņemt” noņem ikonas no šī spēlētāja.",
       "more": "Ikona seko spēlētāja galvai katra ekrānā, kas to redz. Redzams komandai nozīmē komandai tajā brīdī, kad tā parādīta. Spraita fails, kura nav serverī, tiek izlaists (nekas nerādās).",
       "example": "Kad spēlētājs spawnojas, izpildās mezgls „Ikona virs spēlētāja”.",
       "in": {
@@ -16698,8 +16698,8 @@
           "help": "Spēlētājs. Vajag vadu."
         },
         "viewer": {
-          "label": "Skatītājs",
-          "help": "Skatītājs: spēlētājs. Pēc izvēles."
+          "label": "Kam redzams",
+          "help": "Kam redzams: spēlētājs. Pēc izvēles."
         }
       },
       "out": {
@@ -16709,7 +16709,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Rādīt, Noņemt.",
           "choices": {
             "show": "Rādīt",
@@ -16730,12 +16730,12 @@
         },
         "who": {
           "label": "Kas redz",
-          "help": "Izvēlies: Visi, Teroristi, Pretteroristi, Tikai skatītājs.",
+          "help": "Izvēlies: Visi, Teroristi, Pretteroristi, Tikai „Kam redzams”.",
           "choices": {
             "all": "Visi",
             "t": "Teroristi",
             "ct": "Pretteroristi",
-            "player": "Tikai skatītājs"
+            "player": "Tikai „Kam redzams”"
           }
         }
       }
@@ -16778,9 +16778,9 @@
       }
     },
     "fx~tracer": {
-      "title": "Trasētājs",
-      "help": "Lodes trasētāja švīka no vienas pozīcijas uz citu.",
-      "example": "Kad sākas raunds, izpildās mezgls „Trasētājs”.",
+      "title": "Trasējošā lode",
+      "help": "Trasējošās lodes švīka no vienas pozīcijas uz citu.",
+      "example": "Kad sākas raunds, izpildās mezgls „Trasējošā lode”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Radara punkts",
-      "help": "Punkts spēlētāju radarā pozīcijā vai pie entītijas (visu, komandas vai tikai „Skatītāja”), vai noņem to. Ķīlnieku punkti: četras vietas, katrā viens punkts (ķīlnieku kartes pašas ķīlnieki dala spēles punktus). Bumbas punkts: viens, nomestās bumbas punkts (spēle to pārvieto, kad īstā bumba tiek nomesta vai pacelta).",
+      "help": "Punkts spēlētāju radarā pozīcijā vai pie entītijas (visu, komandas vai tikai pinā „Kam redzams” norādītā spēlētāja), vai noņem to. Ķīlnieku punkti: četras vietas, katrā viens punkts (ķīlnieku kartes pašas ķīlnieki dala spēles punktus). Bumbas punkts: viens, nomestās bumbas punkts (spēle to pārvieto, kad īstā bumba tiek nomesta vai pacelta).",
       "more": "Radarā ir vieta tikai dažiem punktiem: četri ķīlnieku punkti (vietas 1 līdz 4) un viens nomestās bumbas punkts. Ķīlnieku kartē īstie ķīlnieki izmanto tāda paša veida punktus. Spēle pārzīmē bumbas punktu, kad īstā bumba tiek nomesta vai pacelta.",
       "example": "Kad sākas raunds, izpildās mezgls „Radara punkts”.",
       "in": {
@@ -16829,7 +16829,7 @@
       },
       "params": {
         "do": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Rādīt, Noņemt.",
           "choices": {
             "show": "Rādīt",
@@ -16855,7 +16855,7 @@
             "all": "Visi",
             "t": "Teroristi",
             "ct": "Pretteroristi",
-            "player": "Tikai skatītājs"
+            "player": "Tikai „Kam redzams”"
           }
         }
       }
@@ -17074,7 +17074,7 @@
     },
     "fx~gibs": {
       "title": "Sašķelt gabalos",
-      "help": "Gabali izlido no pozīcijas vai entītijas vidus, kā kad kaut kas saplīst: koks, stikls, metāls, akmeņi, miesa vai tava modeļa daļas („Pielāgots modelis”). „Materiāla skaņa” ir skaņa, ko tie rada. „Lielums” ir tas, cik liela ir telpa, no kuras tie izlido.",
+      "help": "Gabali izlido no pozīcijas vai entītijas vidus kā tad, kad kaut kas saplīst: koks, stikls, metāls, akmeņi, miesa vai tava modeļa daļas („Pielāgots modelis”). „Materiāla skaņa” ir skaņa, ko tie rada. „Lielums” ir tas, cik liela ir telpa, no kuras tie izlido.",
       "example": "Kad sākas raunds, izpildās mezgls „Sašķelt gabalos”.",
       "in": {
         "exec": {
@@ -17226,7 +17226,7 @@
     },
     "snd~play_2d": {
       "title": "Atskaņot skaņu 2D",
-      "help": "Skaņa, kas dzirdama tāda, kāda ir, nevis no kādas vietas: vienam spēlētājam, komandai vai visiem. Jebkura skaņa: spēles pašas vai tava. Skaļums 0 līdz 1, tonis 50 līdz 255 (100 parasti). Kartes skaņām labāk mono: stereo .wav dzirdams galvas vidū, nevis no vietas, kur tas skan. Tavas skaņas (sound/custom/...wav) tiek ielādētas kopā ar karti un, publicējot režīmu, iet tam līdzi.",
+      "help": "Skaņa, kas dzirdama tāda, kāda ir, nevis no kādas vietas: vienam spēlētājam, komandai vai visiem. Jebkura skaņa: spēles pašas vai tava. Skaļums 0 līdz 1, tonis 50 līdz 255 (100 parasti). Izmanto mono .wav failus: stereo fails dzirdams galvas vidū, nevis no vietas, kur tas skan. Tavas skaņas (sound/custom/...wav) tiek ielādētas kopā ar karti un, publicējot režīmu, iet tam līdzi.",
       "example": "Kad sākas raunds, izpildās mezgls „Atskaņot skaņu 2D”.",
       "in": {
         "exec": {
@@ -17281,7 +17281,7 @@
     },
     "snd~play_at": {
       "title": "Atskaņot skaņu vietā",
-      "help": "Skaņa no vietas (pozīcijas vai vietas, kur šobrīd ir entītija), tuvumā dzirdama skaļāk. „Dzirdams” ir tas, cik tālu tā aiziet. Skaļums 0 līdz 1, tonis 50 līdz 255 (100 parasti). Kartes skaņām labāk mono: stereo .wav dzirdams galvas vidū, nevis no vietas, kur tas skan. Tavas skaņas (sound/custom/...wav) tiek ielādētas kopā ar karti un, publicējot režīmu, iet tam līdzi.",
+      "help": "Skaņa no vietas (pozīcijas vai vietas, kur šobrīd ir entītija), tuvumā dzirdama skaļāk. „Dzirdams” ir tas, cik tālu tā aiziet. Skaļums 0 līdz 1, tonis 50 līdz 255 (100 parasti). Izmanto mono .wav failus: stereo fails dzirdams galvas vidū, nevis no vietas, kur tas skan. Tavas skaņas (sound/custom/...wav) tiek ielādētas kopā ar karti un, publicējot režīmu, iet tam līdzi.",
       "example": "Kad sākas raunds, izpildās mezgls „Atskaņot skaņu vietā”.",
       "in": {
         "exec": {
@@ -17407,9 +17407,9 @@
       }
     },
     "snd~loop": {
-      "title": "Skaņa cilpā",
+      "title": "Atskaņot cilpā",
       "help": "Skaņa, kas turpina skanēt vietā vai braucot uz entītijas, līdz mezgls „Apturēt skaņu” saņem tās atsauci (vai raunds beidzas kopā ar entītiju). .wav ar cilpas punktiem atkārtojas pats; tam, kuram to nav, iestati „Atskaņot atkal ik pēc (sekundēm)”. Cik daudz skan vienlaikus, ir režīma iestatījums (Limits: Loop sounds at once, sākumā 16). Kartes skaņām labāk mono: stereo .wav dzirdams galvas vidū, nevis no vietas, kur tas skan. Tavas skaņas (sound/custom/...wav) tiek ielādētas kopā ar karti un, publicējot režīmu, iet tam līdzi.",
-      "example": "Kad sākas raunds, izpildās mezgls „Skaņa cilpā”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Atskaņot cilpā”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -17479,7 +17479,7 @@
     },
     "snd~stop": {
       "title": "Apturēt skaņu",
-      "help": "Aptur mezglu „Skaņa cilpā” (pēc tā atsauces), to, kas skan entītijas kanālā, vai katru skaņu, ko spēlētājs šobrīd dzird.",
+      "help": "Aptur mezglu „Atskaņot cilpā” (pēc tā atsauces), to, kas skan entītijas kanālā, vai katru skaņu, ko spēlētājs šobrīd dzird.",
       "example": "Kad sākas raunds, izpildās mezgls „Apturēt skaņu”.",
       "in": {
         "exec": {
@@ -17508,7 +17508,7 @@
           "label": "Apturēt",
           "help": "Izvēlies: Skaņu cilpā (atsauce), Entītijas kanālu, Visu, ko dzird spēlētājs.",
           "choices": {
-            "loop": "Skaņu cilpā (atsauce)",
+            "loop": "Skaņu no „Atskaņot cilpā” (atsauce)",
             "entity": "Entītijas kanālu",
             "player": "Visu, ko dzird spēlētājs"
           }
@@ -17530,7 +17530,7 @@
     },
     "ent~spawn_entity": {
       "title": "Spawnot entītiju",
-      "help": "Izveido vienu no spēles entītijām ar tavām atslēgām (atslēga=vērtība pāri kā kartē, starp tiem |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sarakstā ir tikai klases, kuras droši var izveidot spēles laikā: efekti, skaņas, marķieri, releji, paceļamie priekšmeti. Nekad spēlētāji, worldspawn, game_* servera vadības vai kaut kas, kas izpilda komandas. Faili, ko nosauc tās atslēgas, tiek ielādēti kopā ar karti; ja kāda nav serverī, tas tiek izlaists, nekad avārija. Kur: „Pie entītijas” (tās vietā, pārvietota par „Lokālā nobīde” pa tās priekšu, labo pusi un augšu; tā skatās tajā pašā virzienā kā entītija, ja „Skatīties kā entītija” ir ieslēgts, pagriezta par „Rotācijas nobīde”) vai „Pozīcijā”. „Rotācija (slīpums, pagrieziens, sānsvere)” iestata virzienu tieši; „Ātrums” iekustina to (nekustīga lieta tad krīt un slīd); „Mērogs” maina modeļu un spraitu izmēru. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: tā var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvu nozīmē „Maks. attālums” robežās; „Pārvietots” saka, ka tā tika pārvietota. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tā ir izveidota, „Neizdevās”, kad tā padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (aizņemts, beigušās entītiju vietas, sasniegts limits, trūkst faila, mēģinājumi izsmelti, slikta ievade) ļauj izmēģināt rezerves variantu, piemēram, citu vietu. Sadursme (modeļa klasei: cycler_sprite, cycler): Kā to izveido klase, Nav (var iet cauri), Kaste, tikai spēlētāji, vai Kaste, spēlētāji un lodes: kaste modeļa paša izmērā. Spēles laikā abas kastes aptur arī lodes (dzinējam nav entītijai tikai spēlētājiem cietas sadursmes; karšu redaktorā „tikai spēlētāji” ir neredzams CLIP brush).",
+      "help": "Izveido vienu no spēles entītijām ar tavām atslēgām (atslēga=vērtība pāri kā kartē, starp tiem |: model=sprites/glow01.spr|rendercolor=255 0 0|targetname=door_fx). Sarakstā ir tikai klases, kuras droši var izveidot spēles laikā: efekti, skaņas, marķieri, releji, paceļamie priekšmeti. Nekad spēlētāji, worldspawn, game_* servera vadības vai kaut kas, kas izpilda komandas. Faili, ko nosauc tās atslēgas, tiek ielādēti kopā ar karti; ja kāda faila nav serverī, tas tiek izlaists – bez avārijas. Kur: „Pie entītijas” (tās vietā, pārvietota par „Lokālā nobīde” pa tās priekšu, labo pusi un augšu; tā skatās tajā pašā virzienā kā entītija, ja „Skatīties kā entītija” ir ieslēgts, pagriezta par „Rotācijas nobīde”) vai „Pozīcijā”. „Rotācija (slīpums, pagrieziens, sānsvere)” iestata virzienu tieši; „Ātrums” iekustina to (nekustīga lieta tad krīt un slīd); „Mērogs” maina modeļu un spraitu izmēru. Ja vieta ir aizņemta (Unreal Spawn Collision Handling): Vienmēr spawnot, ignorēt sadursmes (Unreal Always Spawn: tā var iestrēgt); Mēģināt tuvāku vietu, bet vienmēr spawnot (Adjust If Possible But Always Spawn); Mēģināt tuvāku vietu, nespawnot, ja joprojām aizņemts (Adjust If Possible But Don't Spawn If Colliding); Nespawnot, ja aizņemts (Do Not Spawn); vai Mēģināt vēlreiz ik pēc N sekundēm līdz M reizēm (0: kamēr atbrīvojas). Tuvu nozīmē „Maks. attālums” robežās; „Pārvietots” saka, ka tā tika pārvietota. Izejas: „Tad” turpina uzreiz; „Nospawnots”, kad tā ir izveidota, „Neizdevās”, kad tā padodas (ar atkārtošanu tie var nākt vēlāk); „Entītija”, „Izdevās”, „Pārvietots” un „Kļūmes iemesls” (aizņemts, beigušās entītiju vietas, sasniegts limits, trūkst faila, mēģinājumi izsmelti, slikta ievade) ļauj izmēģināt rezerves variantu, piemēram, citu vietu. Sadursme (modeļa klasei: cycler_sprite, cycler): Kā to izveido klase, Nav (var iet cauri), Kaste, tikai spēlētāji, vai Kaste, spēlētāji un lodes: kaste modeļa paša izmērā. Spēles laikā abas kastes aptur arī lodes (dzinējam nav entītijai tikai spēlētājiem cietas sadursmes; karšu redaktorā „tikai spēlētāji” ir neredzams CLIP brush).",
       "example": "Kad sākas raunds, izpildās mezgls „Spawnot entītiju”, un tā rezultāts tiek izvadīts.",
       "in": {
         "exec": {
@@ -18029,7 +18029,7 @@
     },
     "random~chance": {
       "title": "Nejauša iespēja",
-      "help": "„Jā” „Procenti” % gadījumu (katru reizi, kad to aprēķina, – jauns metiens).",
+      "help": "„Jā” tik % gadījumu, cik norādīts pinā „Procenti” (katru reizi, kad to aprēķina, – jauns metiens).",
       "example": "Kad sākas raunds, mezgls „Nejauša iespēja” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "pct": {
@@ -18093,7 +18093,7 @@
     },
     "math~map_range": {
       "title": "Pārnest diapazonu",
-      "help": "Vērtība no viena diapazona pārnesta citā: In Min..In Max kļūst par Out Min..Out Max („Ierobežot” to tur iekšā).",
+      "help": "Vērtība no viena diapazona pārnesta citā: „No min.”..„No maks.” kļūst par „Uz min.”..„Uz maks.” („Ierobežot” to tur iekšā).",
       "example": "Kad sākas raunds, mezgls „Pārnest diapazonu” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
@@ -18101,20 +18101,20 @@
           "help": "Vērtība: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "in_min": {
-          "label": "In Min",
-          "help": "In Min: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "No min.",
+          "help": "No min.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "in_max": {
-          "label": "In Max",
-          "help": "In Max: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "No maks.",
+          "help": "No maks.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "out_min": {
-          "label": "Out Min",
-          "help": "Out Min: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Uz min.",
+          "help": "Uz min.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         },
         "out_max": {
-          "label": "Out Max",
-          "help": "Out Max: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
+          "label": "Uz maks.",
+          "help": "Uz maks.: skaitlis. Atstāj tukšu, lai izmantotu iestatījumu."
         }
       },
       "out": {
@@ -18129,19 +18129,19 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "in_min": {
-          "label": "In Min",
+          "label": "No min.",
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "in_max": {
-          "label": "In Max",
+          "label": "No maks.",
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "out_min": {
-          "label": "Out Min",
+          "label": "Uz min.",
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "out_max": {
-          "label": "Out Max",
+          "label": "Uz maks.",
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "clamp": {
@@ -18172,7 +18172,7 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Sin, Cos, Tan.",
           "choices": {
             "sin": "Sin",
@@ -18251,7 +18251,7 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: Grādi uz radiāniem, Radiāni uz grādiem.",
           "choices": {
             "to_rad": "Grādi uz radiāniem",
@@ -18430,9 +18430,9 @@
       }
     },
     "text~trim": {
-      "title": "Apgriezt tekstu",
+      "title": "Nogriezt atstarpes",
       "help": "Teksts bez atstarpēm sākumā un beigās.",
-      "example": "Kad sākas raunds, mezgls „Apgriezt tekstu” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Nogriezt atstarpes” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
           "label": "Teksts",
@@ -18859,9 +18859,9 @@
       }
     },
     "vec~to_angles": {
-      "title": "Virziens uz leņķiem",
+      "title": "Virziens → leņķi",
       "help": "Virziens kā leņķi (slīpums, pagrieziens, 0) tēmēšanai un „Skatīties uz” aprēķiniem.",
-      "example": "Kad sākas raunds, mezgls „Virziens uz leņķiem” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Virziens → leņķi” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
           "label": "Virziens",
@@ -18876,9 +18876,9 @@
       }
     },
     "vec~forward": {
-      "title": "Leņķi uz priekšas vektoru",
+      "title": "Leņķi uz virziena vektoru",
       "help": "Leņķi (slīpums, pagrieziens, sānsvere) kā virziens, uz kuru tie vērsti, garums 1.",
-      "example": "Kad sākas raunds, mezgls „Leņķi uz priekšas vektoru” tiek nolasīts un izvadīts servera konsolē.",
+      "example": "Kad sākas raunds, mezgls „Leņķi uz virziena vektoru” tiek nolasīts un izvadīts servera konsolē.",
       "in": {
         "a": {
           "label": "Leņķi",
@@ -19232,7 +19232,7 @@
     },
     "debug~draw_line": {
       "title": "Zīmēt atkļūdošanas līniju",
-      "help": "Uz dažām sekundēm uzzīmē līniju no A uz B, lai redzētu, kur kas atrodas. Rāda tikai testējot (Playtest un testa palaišana); gatavs režīms neko nezīmē.",
+      "help": "Uz dažām sekundēm uzzīmē līniju no A uz B, lai redzētu, kur kas atrodas. Rāda tikai testējot (testēšanā un testa palaišanā); gatavs režīms neko nezīmē.",
       "example": "Kad sākas raunds, izpildās mezgls „Zīmēt atkļūdošanas līniju”.",
       "in": {
         "exec": {
@@ -19357,9 +19357,9 @@
       }
     },
     "debug~log_line": {
-      "title": "Žurnāla rinda",
+      "title": "Ierakstīt žurnālā",
       "help": "Ieraksta rindu AMX Mod X žurnālā (addons/amxmodx/logs), ne vairāk kā „Maks. sekundē” (šī iestatījuma rindu skaits) no šī mezgla; pārējās tiek saskaitītas nākamajā rindā.",
-      "example": "Kad sākas raunds, izpildās mezgls „Žurnāla rinda”.",
+      "example": "Kad sākas raunds, izpildās mezgls „Ierakstīt žurnālā”.",
       "in": {
         "exec": {
           "help": "Izpilda šo mezglu."
@@ -19415,7 +19415,7 @@
           "help": "Skaitlis no -100000 līdz 100000. Ja tāda paša nosaukuma pinā ir vads, izmanto to."
         },
         "op": {
-          "label": "Darīt",
+          "label": "Darbība",
           "help": "Izvēlies: And (&), Or (|), Xor (^), Not (~A), Bīdīt pa kreisi (<<), Bīdīt pa labi (>>).",
           "choices": {
             "and": "And (&)",
@@ -19494,7 +19494,7 @@
     },
     "cast~npc": {
       "title": "Kā NPC",
-      "help": "Kastēšana: vai šī entītija ir NPC (ls_npc, gm_components)? „Izdevās” ar to kā šī veida, citādi „Neizdevās”. Labojums ar vienu klikšķi, kur entītijas vads iet šī veida pinā.",
+      "help": "Kastēšana: vai šī entītija ir NPC (ls_npc, gm_components)? „Izdevās” – ar to kā šī veida objektu, citādi „Neizdevās”. Labojums ar vienu klikšķi, kur entītijas vads iet šī veida pinā.",
       "example": "Kad sākas raunds, izpildās mezgls „Kā NPC”.",
       "in": {
         "exec": {
@@ -19508,11 +19508,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "NPC",
@@ -19536,11 +19536,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Šāviņš",
@@ -19564,11 +19564,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Trigera zona",
@@ -19592,11 +19592,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Mērķa marķieris",
@@ -19620,11 +19620,11 @@
       "out": {
         "ok": {
           "label": "Izdevās",
-          "help": "Izpildās, ja tas ir tas."
+          "help": "Izpildās, ja entītija ir šāda veida."
         },
         "fail": {
           "label": "Neizdevās",
-          "help": "Izpildās, ja tas nav tas."
+          "help": "Izpildās, ja entītija nav šāda veida."
         },
         "out": {
           "label": "Komponents",
