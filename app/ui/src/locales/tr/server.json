@@ -78,7 +78,7 @@
     "files_other": "{{part}} ({{count}} dosya)",
     "hltvIsntSetMachine": "HLTV bu makinede henüz kurulmadı: {{reason}}",
     "installRecordBackupDamaged": "Yedekteki kurulum kaydı bozuk, bu yüzden modlar geri konamadı.",
-    "itSharedSomeListsAdmins": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu. {{game}} şu an uygulamanın kullandığı oyun değil, bu yüzden geri eklenmedi: istersen o oyuna geç ve Adminler'de yeniden ayarla.",
+    "itSharedSomeListsAdmins": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu. {{game}} şu an uygulamanın kullandığı oyun değil, bu yüzden geri eklenmedi: istersen o oyuna geç ve \"Adminler\"de yeniden ayarla.",
     "leftOutAsYouChose": "Seçtiğin gibi dışarıda bırakıldı: {{skipped}}.",
     "lonerStrikesInstallRecordHere": "Loner-Strike'ın buradaki kurulum kaydı bozuk, bu yüzden modlar geri konamadı.",
     "lookingUpOnGamebanana": "GameBanana'da aranıyor: {{name}}",
@@ -98,7 +98,7 @@
     "restored": "Geri yüklendi: {{done}}.",
     "setupInstallsLs": "Kurulum, Loner-Strike'ı kendi doğrulanmış indirmelerinden kurar (yedeğin asla getirmediği program dosyaları).",
     "setupInstallsParts": "Kurulum, {{names}} parçalarını kendi doğrulanmış indirmelerinden kurar (yedeğin asla getirmediği program dosyaları).",
-    "sharedListsNotHere": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı Adminler'de yeniden ayarla.",
+    "sharedListsNotHere": "Bazı listeleri (adminler, banlar...) başka sunucularla paylaşıyordu, ama buradakilerin hiçbiriyle değil; bu yüzden kendi listelerini tutuyor. İstersen paylaşımı \"Adminler\"de yeniden ayarla.",
     "somethingElseIsBeingSet": "Şu an başka bir şey kuruluyor. Bitmesini bekle, sonra geri yükle.",
     "stopFirstThenRestore": "Önce {{name}} sunucusunu durdur, sonra geri yükle.",
     "thatsBeingRestoredAlready": "Bu zaten geri yükleniyor.",
@@ -431,7 +431,7 @@
     "keepAtLeastOneMap": "Döngüde en az bir harita bırak.",
     "keepItToMessages": "En fazla {{max}} mesaj olabilir.",
     "keepTheRotationToMaps": "Döngüde en fazla {{max}} harita olabilir.",
-    "lonerStrikeHitAnInternal": "Loner-Strike dahili bir hataya takıldı. Tekrar dene; devam ederse Ayarlar'dan tanılama bilgilerini kopyala.",
+    "lonerStrikeHitAnInternal": "Loner-Strike dahili bir hataya takıldı. Tekrar dene; devam ederse \"Ayarlar\"dan tanılama bilgilerini kopyala.",
     "pickATimeLike": "05:00 gibi bir saat seç.",
     "pickFolderOutsideGames": "Oyunun klasörü dışında bir klasör seç.",
     "pickTheMapToGo": "Geri dönülecek haritayı seç.",
@@ -505,7 +505,7 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_other": "Bir AI ajanı, {{map}} haritasının nav dosyasına (botların haritası) {{count}} bölge adı yazmak istiyor. Eski nav, Geçmiş'te saklanır. İzin verilsin mi?"
+      "aiAgentWantsWritePlace_other": "Bir AI ajanı, {{map}} haritasının nav dosyasına (botların haritası) {{count}} bölge adı yazmak istiyor. Eski nav, \"Geçmiş\"te saklanır. İzin verilsin mi?"
     }
   },
   "modevote": {
@@ -650,7 +650,7 @@
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "{{cache}} indirme klasörü oluşturulamadı ({{reason}}).",
-      "downloadIsntFileLoner": "İndirilen {{what}}, Loner-Strike'ın test edildiği dosya değil; oyununu korumak için kurulum durdu. Ayarlar'dan Loner-Strike güncellemesi olup olmadığına bak ya da daha sonra tekrar dene.",
+      "downloadIsntFileLoner": "İndirilen {{what}}, Loner-Strike'ın test edildiği dosya değil; oyununu korumak için kurulum durdu. \"Ayarlar\"dan Loner-Strike güncellemesi olup olmadığına bak ya da daha sonra tekrar dene.",
       "downloading": "İndiriliyor: {{what}}",
       "downloadingMb": "İndiriliyor: {{what}} ({{done}} MB)",
       "downloadingOfMb": "İndiriliyor: {{what}} ({{done}}/{{size}} MB)",
@@ -746,7 +746,7 @@
       "couldntSaveWhy": "Kaydedilemedi: {{reason}}",
       "gameAlready": "Oyunda zaten {{path}} var.",
       "gameMoreOneApp": "Oyunda birden fazla {{file}} var, bu yüzden uygulama hangisini değiştireceğini bilemiyor.",
-      "modelsAddedHereRemoved": "Burada yalnızca burada eklenen modeller kaldırılabilir. Diğerleri Daha fazlası'ndan kaldırılır.",
+      "modelsAddedHereRemoved": "Burada yalnızca burada eklenen modeller kaldırılabilir. Diğerleri \"Daha fazlası\"ndan kaldırılır.",
       "saved": "Kaydedildi: {{file}}.",
       "thatFileOnlyHoldsAnother": "Bu dosya yalnızca başka bir modelin texture'larını tutuyor. Onun yerine ana modeli (sonunda T olmayanı) ekle.",
       "thatFilesNameHasCharacters": "Bu dosyanın adında oyunun kullanamadığı karakterler var. Yeniden adlandır (harf, rakam, - ve _) ve tekrar dene.",
@@ -803,7 +803,7 @@
       "noneOfThePagesFiles": "Sayfadaki dosyaların hiçbiri uygulamanın oluşturduğu paket değil. O zip'i (değiştirmeden) yükle, GameBanana'nın kontrol etmesini bekle, sonra tekrar dene.",
       "onGamebananasTechnicalTabUnder": "GameBanana'nın Technical sekmesinde, Tags altında {{tag}} değeriyle bir Custom Tag ekle (başlık boş kalabilir), sonra + düğmesine bas ve kaydet. Sonra tekrar dene.",
       "onlyOwnPrefabs": "Yalnızca senin yaptığın (ya da eklediğin) prefab'lar yayınlanabilir.",
-      "pageDoesntCarryLoner": "Bu sayfada Loner-Strike etiketi yok, bu yüzden buradan kurulmaz. Onun yerine Daha fazlası'nı kullan.",
+      "pageDoesntCarryLoner": "Bu sayfada Loner-Strike etiketi yok, bu yüzden buradan kurulmaz. Onun yerine \"Daha fazlası\"nı kullan.",
       "pasteLinkGamebananaPage": "GameBanana sayfanın linkini yapıştır (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Düzenlenebilir kaynak için haritanın projesini seç (ya da bunu kapat).",
       "pickWhatsWrong": "Sorunun ne olduğunu seç.",
@@ -852,7 +852,7 @@
       "noEarlierVersionGo": "Geri dönülecek önceki bir sürüm yok.",
       "onlyGameModeStudioModes": "Yalnızca Game Mode Studio modları remix yapılabilir.",
       "serverIsntSetMore": "Bu sunucu (artık) kurulu değil.",
-      "thatIsntInstalledFromCommunity": "Bu (artık) Topluluk'tan kurulu değil.",
+      "thatIsntInstalledFromCommunity": "Bu (artık) topluluktan kurulu değil.",
       "theEarlierVersionsGraphIsnt": "Önceki sürümün grafiği saklanmıyor.",
       "theModeCouldntBeBuilt": "Mod bu bilgisayarda derlenemedi ({{reason}}).",
       "theresNoGameModeStudio": "İçinde Game Mode Studio grafiği yok.",
@@ -990,7 +990,7 @@
         "edictsWhat": "oyunda yaşayan entity'ler (adsız ışıklar ve func_detail derlemede kalkar), artı 32 oyuncu",
         "entitiesFix": "Daha az entity ya da daha kısa key'ler.",
         "entitiesName": "Entity'ler",
-        "entitiesWhat": "haritadaki her entity, dünya dahil",
+        "entitiesWhat": "haritadaki her entity, world dahil",
         "faces_other": "{{texture}}, {{count}} yüzeyde",
         "fromLastCompile": "son derlemeden",
         "geometryFix": "Küçük detayları func_detail'e bağla ki world'ün leaf'lerini bölmesin; yuvarlak şekillerde daha az kenar; kimsenin görmediği yüzeylerde NULL.",
@@ -1001,7 +1001,7 @@
         "liveTexturesFix": "Az kullanılan texture'ları haritada zaten olanlarla değiştir (Düzen > Bul ve değiştir).",
         "modelsFix": "Hiç hareket etmeyen ve değişmeyen func_wall'ları tek bir func_wall'da birleştir ya da func_detail yap.",
         "modelsName": "Brush entity'leri (modeller)",
-        "modelsWhat": "her brush entity bir modeldir, artı dünya (func_detail ve func_group değil)",
+        "modelsWhat": "her brush entity bir modeldir, artı world (func_detail ve func_group değil)",
         "texinfoFix": "Daha az farklı texture hizalaması: \"Grid'e oturt\" ve eşleşen yüzeylerde aynı ölçek.",
         "texturesFix": "Daha az farklı texture ya da daha küçükleri; büyük WAD'ları wadinclude etme.",
         "texturesName": "Farklı texture'lar",
@@ -1015,7 +1015,7 @@
         "couldntWriteTheComponentFile": "Bileşen dosyası yazılamadı ({{reason}}).",
         "thatComponentFileIsToo": "Bu bileşen dosyası çok büyük.",
         "thatFileHasNoComponents": "Bu dosyada editörün okuyabileceği bir bileşen yok.",
-        "thereAreNoComponentsLs": "Haritada kaydedilecek bileşen (ls_ entity'leri) yok. Bileşenler'den birkaçını sürükle."
+        "thereAreNoComponentsLs": "Haritada kaydedilecek bileşen (ls_ entity'leri) yok. \"Bileşenler\"den birkaçını sürükle."
       },
       "couldntWriteFilePick": "Dosya oraya yazılamadı. Başka bir klasör seç.",
       "filemgr": {
@@ -1032,7 +1032,7 @@
       "importexport": {
         "importMostFilesOnce": "Tek seferde en fazla {{max}} dosya içe aktar.",
         "importedFiles_other": "{{count}} dosya içe aktarıldı.",
-        "saveTheProjectFirstImported": "Önce projeyi kaydet: içe aktarılan dosyalar onun klasörüne gider. Ya da Araçlar › Kendininkini ekle ile oyuna koy.",
+        "saveTheProjectFirstImported": "Önce projeyi kaydet: içe aktarılan dosyalar onun klasörüne gider. Ya da \"Araçlar › Kendi dosyanı ekle\" ile oyuna koy.",
         "thatsMoreMbOne": "Tek seferde {{maxMb}} MB'tan fazla. Daha az dosya içe aktar."
       },
       "keyValueTooLong": "Bu key ya da değer çok uzun.",
@@ -1212,7 +1212,7 @@
       "thatScreenshotCouldntBeTurned": "Bu ekran görüntüsü PNG'ye dönüştürülemedi."
     },
     "plugins": {
-      "alreadyFileCalledMy": "Pluginlerim'de zaten {{file}} adlı bir dosya var.",
+      "alreadyFileCalledMy": "\"Pluginlerim\"de zaten {{file}} adlı bir dosya var.",
       "alreadyFileCalledPick": "Zaten {{file}} adlı bir dosya var. Başka bir ad seç.",
       "amxModXIsnt": "AMX Mod X oyununda henüz kurulu değil. Önce temelleri kur (Modlar sayfası).",
       "amxModXIsntInstalled": "AMX Mod X oyununda henüz kurulu değil. Önce temelleri kur.",
@@ -1230,13 +1230,13 @@
       "crossoverIsntInstalledInApplications": "CrossOver, Uygulamalar klasöründe kurulu değil, bu yüzden bu Mac'te plugin derlenemiyor.",
       "didntCompileErrorsFix_other": "Derlenmedi: düzeltilecek {{count}} hata var.",
       "fileIsntGameNothing": "Bu dosya oyununda değil, bu yüzden sıfırlanacak bir şey yok: Loner-Strike'ın kendi kopyası kullanılıyor.",
-      "filesMyPluginsRenamed": "Burada yalnızca Pluginlerim'deki dosyalar yeniden adlandırılabilir.",
+      "filesMyPluginsRenamed": "Burada yalnızca \"Pluginlerim\"deki dosyalar yeniden adlandırılabilir.",
       "folderIsntOnePlugin": "Bu klasör Plugin Studio'nun kullandığı bir klasör değil.",
       "gameAlreadyPluginCalled": "Oyununda Plugin Studio'nun koymadığı {{name}}.amxx adlı bir plugin zaten var. Denemek için seninkini başka bir adla kaydet.",
       "includeFileIsnt": "Bu include dosyası orada yok.",
       "includeNotSaved": "{{inc}} oraya kaydedilemedi ({{reason}}).",
       "keepTheSameEndingSma": "Aynı uzantıyı koru (.sma ya da .inc).",
-      "onlyFilesInMyPlugins": "Burada yalnızca Pluginlerim'deki dosyalar silinebilir.",
+      "onlyFilesInMyPlugins": "Burada yalnızca \"Pluginlerim\"deki dosyalar silinebilir.",
       "onlyPluginSourcesSmaCompile": "Yalnızca plugin kaynakları (.sma) derlenir; include dosyaları onları kullanan pluginlerle birlikte derlenir.",
       "saveTheFileFirst": "Önce dosyayı kaydet.",
       "thatFileCantBeOpened": "Bu dosya açılamıyor.",
@@ -1385,6 +1385,6 @@
     "pageBytesGameShows": "Sayfa {{html}} bayt, oyun ise yalnızca {{max}} bayt gösteriyor. Kısalt ya da web sayfası olarak yayınla.",
     "thatWebAddressDoesntLook": "Bu web adresi doğru görünmüyor.",
     "unknownStyle": "Bilinmeyen stil.",
-    "writePageFirstPick": "Önce sayfayı yaz ya da hazır olanı seç."
+    "writePageFirstPick": "Önce sayfayı yaz ya da yerleşik olanı seç."
   }
 }

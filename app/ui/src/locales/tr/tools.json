@@ -31,7 +31,7 @@
     },
     "share": {
       "label": "Paylaş",
-      "blurb": "Başkalarının Loner-Strike ile yaptıklarını bul, kendininkini paylaş."
+      "blurb": "Başkalarının Loner-Strike ile yaptıklarını bul, kendi yaptıklarını paylaş."
     }
   },
   "lonerStrikeCantFind": "Loner-Strike oyununda henüz hiç harita bulamıyor. \"Daha fazlası\" ya da \"Haritalar\" sayfasından birkaç harita ekle, sonra içlerine bakmak için geri gel.",
@@ -121,11 +121,11 @@
     },
     "assets": {
       "label": "Texture ve modeller",
-      "blurb": "Oyunundaki tüm texture ve modellere göz at, kendininkini ekle ya da daha fazlasını al."
+      "blurb": "Oyunundaki tüm texture ve modellere göz at, kendi dosyalarını ekle ya da daha fazlasını al."
     },
     "community": {
       "label": "Topluluk",
-      "blurb": "Loner-Strike ile yapılmış harita, mod ve fazlasını bul, tek tıkla dene; kendininkini yayınla."
+      "blurb": "Loner-Strike ile yapılmış harita, mod ve fazlasını bul, tek tıkla dene; kendi eserlerini yayınla."
     }
   },
   "replaysComeMapSimulator": "Replay'ler Harita simülatöründen gelir: botlar bir haritayı oynar, sen de nereye gittiklerini izlersin.",

@@ -564,7 +564,7 @@
     }
   },
   "pbr_deathmatch": {
-    "name": "Paintball yeniden doğma",
+    "name": "Paintball respawn",
     "options": {
       "0": "Eleme",
       "1": "3 sn sonra respawn"
@@ -941,7 +941,7 @@
     }
   },
   "mp_forcerespawn": {
-    "name": "Yeniden doğma",
+    "name": "Respawn",
     "options": {
       "0": "Kapalı",
       "1": "1 sn sonra",
@@ -1065,14 +1065,14 @@
     }
   },
   "gmdm_random_spawns": {
-    "name": "Doğma noktaları",
+    "name": "Spawn noktaları",
     "options": {
       "0": "Rastgele",
       "1": "Takım spawn'ları"
     }
   },
   "gmdm_respawn_delay": {
-    "name": "Yeniden doğma gecikmesi",
+    "name": "Respawn gecikmesi",
     "options": {
       "0": "0,5 sn",
       "1": "1,5 sn",
@@ -1106,21 +1106,21 @@
     }
   },
   "gg_dm": {
-    "name": "Yeniden doğma",
+    "name": "Respawn",
     "options": {
       "0": "Anında",
       "1": "Sonraki raunt"
     }
   },
   "gg_dm_spawn_random": {
-    "name": "Doğma noktaları",
+    "name": "Spawn noktaları",
     "options": {
       "0": "Rastgele",
       "1": "Takım spawn'ları"
     }
   },
   "gg_dm_spawn_delay": {
-    "name": "Yeniden doğma gecikmesi",
+    "name": "Respawn gecikmesi",
     "options": {
       "0": "0,5 sn",
       "1": "1,5 sn",
@@ -1199,7 +1199,7 @@
     }
   },
   "zp_deathmatch": {
-    "name": "Yeniden doğma",
+    "name": "Respawn",
     "options": {
       "0": "Kapalı",
       "1": "İnsan olarak",
@@ -1209,7 +1209,7 @@
     }
   },
   "zp_spawn_delay": {
-    "name": "Yeniden doğma gecikmesi",
+    "name": "Respawn gecikmesi",
     "options": {
       "0": "2 sn",
       "1": "5 sn",

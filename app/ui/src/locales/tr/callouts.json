@@ -72,7 +72,7 @@
   "theGameHasLoadedYou": "Oyunda şu harita yüklü: {{map}}. Bölgelere ad verebilirsin ama kaydetmek harita değişene (ya da oyunu kapatana) kadar bekler.",
   "gameMapLoaded": "Bu harita oyunda yüklü",
   "navNoAreas": "Nav'da hiç alan yok",
-  "oldNavKeptBak": "Eski nav ilk seferde {{file}}.bak olarak saklanır, her kayıt da Geçmiş'te. Adlar alanları taşımaz, yani botların harita bilgisi hâlâ uyar.",
+  "oldNavKeptBak": "Eski nav ilk seferde {{file}}.bak olarak saklanır, her kayıt da \"Geçmiş\"te. Adlar alanları taşımaz, yani botların harita bilgisi hâlâ uyar.",
   "usualCallouts": "Bilinen callout'lar",
   "theresNothingNameTeach": "Adlandırılacak bir şey yok. Harita doktorunda botlara haritayı yeniden öğret.",
   "to": "Üst",

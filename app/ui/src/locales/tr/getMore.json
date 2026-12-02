@@ -100,7 +100,7 @@
   "getName": "{{name}} al",
   "installedDone": "Kuruldu.",
   "installedDoneRemote": "Kuruldu. Kaldırmak için Loner-Strike'ın çalıştığı bilgisayarı kullan.",
-  "libraryNote": "İndirdiklerin Kütüphanem'de; istemediklerini oradan kaldırabilirsin:",
+  "libraryNote": "İndirdiklerin \"Kütüphanem\"de; istemediklerini oradan kaldırabilirsin:",
   "byAuthor": "yapan: {{author}}",
   "byAuthorType": "yapan: {{author}} · {{type}}",
   "slots": "model {{models}}/{{limit}}, ses {{sounds}}/{{limit}}.",

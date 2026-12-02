@@ -105,8 +105,8 @@
     },
     "event~player_spawned": {
       "title": "Oyuncu spawn oldu",
-      "help": "Bir oyuncu canlanınca çalışır (her raunt ya da yeniden doğma).",
-      "more": "Bir oyuncu her canlandığında çalışır: her raunt ve \"Yeniden doğur\"dan sonra. Teçhizat ve oyuncu başına hazırlık için doğru yer.",
+      "help": "Bir oyuncu canlanınca çalışır (her raunt ya da respawn).",
+      "more": "Bir oyuncu her canlandığında çalışır: her raunt ve \"Respawn et\"dan sonra. Teçhizat ve oyuncu başına hazırlık için doğru yer.",
       "example": "\"Oyuncu spawn oldu\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
@@ -1569,7 +1569,7 @@
             "ls_extraction": "Tahliye noktası",
             "ls_checkpoint": "Checkpoint",
             "ls_trap": "Tuzak",
-            "ls_respawn_point": "Yeniden doğma noktası",
+            "ls_respawn_point": "Respawn noktası",
             "ls_shop": "Dükkân (tezgâh, items=Name|price|give|what;...)",
             "ls_perk_machine": "Perk makinesi",
             "ls_upgrade_bench": "Geliştirme tezgâhı",
@@ -2138,7 +2138,7 @@
     },
     "event~player_hurt": {
       "title": "Oyuncu hasar aldı",
-      "help": "Bir oyuncu hasar alınca, aldığı canla birlikte çalışır (engellenen hasar sayılmaz). Vuruş konumu: merminin veya bıçağın değdiği yer (yoksa kurbanın ortası); Yön: vuruşun hangi yöne gittiği (saldırandan). Nerede olduklarını bulmak için Kurban/Saldıran üzerinde \"Transform al\" kullan.",
+      "help": "Bir oyuncu hasar alınca, aldığı canla birlikte çalışır (engellenen hasar sayılmaz). Vuruş konumu: kurşunun veya bıçağın değdiği yer (yoksa kurbanın ortası); Yön: vuruşun hangi yöne gittiği (saldırandan). Nerede olduklarını bulmak için Kurban/Saldıran üzerinde \"Transform al\" kullan.",
       "more": "Hasar verildikten sonra, gerçekten alınanla çalışır: engellendiyse hiçbir şey, zırh bir kısmını aldıysa daha az. Hasar işlemeden önce değiştirmek için \"Oyuncu hasar almak üzere\" kullan.",
       "cost": "Her vuruşta çalışır, çatışmada çoğu zaman saniyede defalarca. Arkasından gelenleri az tut.",
       "example": "\"Oyuncu hasar aldı\" verdiği her şeyi sunucu konsoluna yazar.",
@@ -2160,7 +2160,7 @@
         },
         "headshot": {
           "label": "Headshot",
-          "help": "Mermi veya bıçak kafaya geldiyse evet."
+          "help": "Kurşun veya bıçak kafaya geldiyse evet."
         },
         "left": {
           "label": "Kalan can",
@@ -2168,7 +2168,7 @@
         },
         "hitgroup": {
           "label": "Vuruş yeri",
-          "help": "Merminin vurduğu yer: kafa, göğüs, mide, kol, bacak; diğer her şey için gövde (el bombaları, düşmeler)."
+          "help": "Kurşunun vurduğu yer: kafa, göğüs, mide, kol, bacak; diğer her şey için gövde (el bombaları, düşmeler)."
         },
         "weapon": {
           "label": "Silah",
@@ -2218,7 +2218,7 @@
     "event~new_round": {
       "title": "Yeni raunt",
       "help": "Yeni raunt kurulunca çalışır (donma süresi başlar), \"Raunt başladı\"dan önce.",
-      "more": "Yeni raunt kurulurken, donma süresinden önce çalışır. Oyuncular yeniden doğuyor, o yüzden oyuncu başına işler \"Oyuncu spawn oldu\"da daha iyi yapılır.",
+      "more": "Yeni raunt kurulurken, donma süresinden önce çalışır. Oyuncular respawn oluyor, o yüzden oyuncu başına işler \"Oyuncu spawn oldu\"da daha iyi yapılır.",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -2307,7 +2307,7 @@
     "flow~for_each_player": {
       "title": "Her oyuncu için",
       "help": "Uyan her oyuncu için \"Her seferinde\"yi bir kez çalıştırır, sonra \"Sonra\"yı. Kim ve Takım kabloyla verilebilir (bir değişken, bir Seç); \"Sadece bunlar\" ise arama yerine bir oyuncu listesini gezer (\"Yarıçaptaki oyuncular\"...). \"Döngüden çık\" erken durdurur. Kendi listelerin için \"Array'ler > Her biri için\" kullan.",
-      "more": "Eşleşen her oyuncu için \"Her seferinde\"yi bir kez çalıştırır, sonra \"Sonra\"yı. \"Her seferinde\" içinde Oyuncu pini o anki oyuncudur. Kim'e bir şey bağlanana kadar ayar geçerlidir (Kim enum'undan bir değişken, bir Seç); Takım bağlanırsa o karar verir. Kendi yaptığın bir liste için \"Array'ler > Her biri için\" kullan.",
+      "more": "Eşleşen her oyuncu için \"Her seferinde\"yi bir kez çalıştırır, sonra \"Sonra\"yı. \"Her seferinde\" içinde Oyuncu pini o anki oyuncudur. \"Kim\"e bir şey bağlanana kadar ayar geçerlidir (Kim enum'undan bir değişken, bir Seç); Takım bağlanırsa o karar verir. Kendi yaptığın bir liste için \"Array'ler > Her biri için\" kullan.",
       "cost": "En fazla 32 oyuncu, yani ucuz. Sık tick atan bir \"Tekrarla\" içinde birikir.",
       "example": "Raunt başlayınca \"Her oyuncu için\" çalışır ve sonucu konsola yazılır.",
       "in": {
@@ -2323,7 +2323,7 @@
           "help": "Hangi oyuncular, yerleşik Kim enum'u olarak (bir değişken veya bir Seç bağla). Bağlı değilse: Kim ayarı."
         },
         "team": {
-          "label": "Takım (Kim'i geçersiz kılar)",
+          "label": "Takım (\"Kim\"i geçersiz kılar)",
           "help": "Sadece bu takımın oyuncuları (bağlı olan, hayatta ya da değil). Bağlıysa Kim yerine o karar verir."
         },
         "only": {
@@ -2424,7 +2424,7 @@
     },
     "flow~pick_player": {
       "title": "Rastgele oyuncu seç",
-      "help": "Uyan oyunculardan rastgele birini seçer (Bulundu) ya da Yok'u çalıştırır. Kim ve Takım kabloyla verilebilir; \"Sadece bunlar\" ise bir oyuncu listesinden seçer.",
+      "help": "Uyan oyunculardan rastgele birini seçer (Bulundu) ya da \"Yok\"u çalıştırır. Kim ve Takım kabloyla verilebilir; \"Sadece bunlar\" ise bir oyuncu listesinden seçer.",
       "example": "Raunt başlayınca \"Rastgele oyuncu seç\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -2435,7 +2435,7 @@
           "help": "Hangi oyuncular, yerleşik Kim enum'u olarak (bir değişken veya bir Seç bağla). Bağlı değilse: Kim ayarı."
         },
         "team": {
-          "label": "Takım (Kim'i geçersiz kılar)",
+          "label": "Takım (\"Kim\"i geçersiz kılar)",
           "help": "Sadece bu takımın oyuncuları. Bağlıysa Kim yerine o karar verir."
         },
         "only": {
@@ -2477,7 +2477,7 @@
     },
     "flow~pick_entity": {
       "title": "Rastgele entity seç",
-      "help": "Bir türdeki ya da bir adı taşıyan entity'lerden rastgele birini seçer (Bulundu) ya da Yok'u çalıştırır. Tür veya ad kabloyla verilebilir; \"Sadece bunlar\" ise bir entity listesinden seçer.",
+      "help": "Bir türdeki ya da bir adı taşıyan entity'lerden rastgele birini seçer (Bulundu) ya da \"Yok\"u çalıştırır. Tür veya ad kabloyla verilebilir; \"Sadece bunlar\" ise bir entity listesinden seçer.",
       "example": "Raunt başlayınca \"Rastgele entity seç\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -2830,10 +2830,10 @@
       }
     },
     "player~respawn": {
-      "title": "Yeniden doğur",
-      "help": "Ölü bir oyuncuyu bir doğma noktasında geri getirir.",
-      "more": "Ölü bir oyuncuyu bir doğma noktasında geri getirir. Hayattaysa veya izleyiciyse hiçbir şey olmaz.",
-      "example": "Oyuncu spawn olunca \"Yeniden doğur\" çalışır.",
+      "title": "Respawn et",
+      "help": "Ölü bir oyuncuyu bir spawn noktasında geri getirir.",
+      "more": "Ölü bir oyuncuyu bir spawn noktasında geri getirir. Hayattaysa veya izleyiciyse hiçbir şey olmaz.",
+      "example": "Oyuncu spawn olunca \"Respawn et\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -3558,7 +3558,7 @@
     },
     "up~on_creature_hurt": {
       "title": "Yaratık hasar aldı",
-      "help": "Bir yaratık hasar aldı (vuruş kafaya geldiyse Headshot). Vuruş konumu: merminin veya bıçağın değdiği yer (yoksa ortası); Yön: vuruşun hangi yöne gittiği. Nerede olduklarını bulmak için Yaratık üzerinde \"Entity transform al\" ya da Saldıran üzerinde \"Transform al\" kullan.",
+      "help": "Bir yaratık hasar aldı (vuruş kafaya geldiyse Headshot). Vuruş konumu: kurşunun veya bıçağın değdiği yer (yoksa ortası); Yön: vuruşun hangi yöne gittiği. Nerede olduklarını bulmak için Yaratık üzerinde \"Entity transform al\" ya da Saldıran üzerinde \"Transform al\" kullan.",
       "example": "\"Yaratık hasar aldı\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
@@ -4084,7 +4084,7 @@
     },
     "npc~behave": {
       "title": "NPC davranışı ayarla",
-      "help": "Bir NPC'nin kendi başına ne yaptığı: durur, yerinin yakınında dolaşır, hedefleri arasında devriye gezer ya da bir süre bir oyuncuyu (Takip et'e bağlanan) takip eder.",
+      "help": "Bir NPC'nin kendi başına ne yaptığı: durur, yerinin yakınında dolaşır, hedefleri arasında devriye gezer ya da bir süre bir oyuncuyu (\"Takip et\"e bağlanan) takip eder.",
       "example": "Raunt başlayınca \"NPC davranışı ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -6671,7 +6671,7 @@
     },
     "player~transform": {
       "title": "Transform al",
-      "help": "Oyuncunun nerede olduğu, nereye baktığı (pitch, yaw), ne kadar hızlı hareket ettiği ve yerde mi, çömelmiş mi olduğu.",
+      "help": "Oyuncunun nerede olduğu, nereye baktığı (pitch, yaw), ne kadar hızlı hareket ettiği ve yerde mi, eğilmiş mi olduğu.",
       "example": "Oyuncu spawn olunca \"Transform al\" okunur ve sunucu konsoluna yazılır.",
       "in": {
         "player": {
@@ -6697,8 +6697,8 @@
           "help": "Yerde: evet veya hayır."
         },
         "duck": {
-          "label": "Çömelmiş",
-          "help": "Çömelmiş: evet veya hayır."
+          "label": "Eğilmiş",
+          "help": "Eğilmiş: evet veya hayır."
         },
         "transform": {
           "label": "Transform",
@@ -7883,7 +7883,7 @@
     },
     "fx~marker": {
       "title": "Hedef işareti",
-      "help": "Bir entity'nin üstünde süzülen (Takip et'e kablolanan: oyuncu, NPC, etkileşimli nesne, bileşen; onu takip eder) ya da bir konumda duran bir sprite; herkes, bir takım ya da tek bir oyuncu için. Sprite oyununkilerden biri (sprites/arrow1.spr) ya da senin kendi sprite'ın (sprites/...spr: diğer dosyaları gibi modla birlikte gider). \"İşareti kaldır\" ile kaldır; takip ettiği şey yok olunca kendiliğinden gider.",
+      "help": "Bir entity'nin üstünde süzülen (\"Takip et\"e kablolanan: oyuncu, NPC, etkileşimli nesne, bileşen; onu takip eder) ya da bir konumda duran bir sprite; herkes, bir takım ya da tek bir oyuncu için. Sprite oyununkilerden biri (sprites/arrow1.spr) ya da senin kendi sprite'ın (sprites/...spr: diğer dosyaları gibi modla birlikte gider). \"İşareti kaldır\" ile kaldır; takip ettiği şey yok olunca kendiliğinden gider.",
       "example": "Raunt başlayınca \"Hedef işareti\" çalışır.",
       "in": {
         "exec": {
@@ -8070,7 +8070,7 @@
     },
     "fun~trail": {
       "title": "İz",
-      "help": "Bir oyuncunun ya da entity'nin arkasında hareket ettikçe renkli bir iz (açık) ya da iz yok (kapalı). Yeniden doğduktan sonra ve tekrar hareket etmeye başlayınca geri gelir.",
+      "help": "Bir oyuncunun ya da entity'nin arkasında hareket ettikçe renkli bir iz (açık) ya da iz yok (kapalı). Respawn olduktan sonra ve tekrar hareket etmeye başlayınca geri gelir.",
       "example": "Raunt başlayınca \"İz\" çalışır.",
       "in": {
         "exec": {
@@ -8244,7 +8244,7 @@
     },
     "fun~camera": {
       "title": "Kamera ayarla",
-      "help": "Oyuncunun görüşü: üçüncü şahıs (arkadan), birinci şahsa dönüş ya da ikisinden diğeri. Ölünce/doğunca birinci şahsa dön: açıksa ölüm bunu bitirir; kapalıysa ölümler ve doğuşlar boyunca üçüncü şahısta kalır. Oyundan çıkmak her zaman bitirir.",
+      "help": "Oyuncunun görüşü: üçüncü şahıs (arkadan), birinci şahsa dönüş ya da ikisinden diğeri. Ölünce/respawn olunca birinci şahsa dön: açıksa ölüm bunu bitirir; kapalıysa ölümler ve respawn'lar boyunca üçüncü şahısta kalır. Oyundan çıkmak her zaman bitirir.",
       "example": "Oyuncu spawn olunca \"Kamera ayarla\" çalışır.",
       "in": {
         "exec": {
@@ -8271,7 +8271,7 @@
           }
         },
         "reset": {
-          "label": "Ölünce/doğunca birinci şahsa dön",
+          "label": "Ölünce/respawn olunca birinci şahsa dön",
           "help": "Açık veya kapalı."
         }
       }
@@ -8295,7 +8295,7 @@
     },
     "fun~view_from": {
       "title": "Buradan izlet",
-      "help": "Sinematik bir görüş: seçilen oyuncular (kablolanan, bir takım ya da herkes; her biri kendi kamerasını alır) birkaç saniye boyunca (0: \"Görüşü geri ver\"e kadar) bir konumdan ve açıdan ya da bir entity'den (onu takip ederek, Üstündeki kaydırma kadar yukarıdan) bakar. Şuna bak: kameranın sürekli baktığı bir entity ya da konum (açıları hesaplanır, Açılar'ın yerine geçer). Şuraya kay: Kayma süresi boyunca oraya süzülür. Konuşmayı çerçevele: kablolanan oyuncu ve Şuna bak'taki bir NPC ile kamera ikisinin yanında durur, NPC'ye bakar (\"Söyle ve seçtir\" için); Konuşma bitene kadar, konuşma bitince görüşü geri verir. Ölüm, oyundan çıkma ve yeni raunt görüşü kendiliğinden geri verir. Dondur: bu sırada hareket edemez ve ateş edemezler. Haritanın kendi trigger_camera'sı da çalışır.",
+      "help": "Sinematik bir görüş: seçilen oyuncular (kablolanan, bir takım ya da herkes; her biri kendi kamerasını alır) birkaç saniye boyunca (0: \"Görüşü geri ver\"e kadar) bir konumdan ve açıdan ya da bir entity'den (onu takip ederek, Üstündeki kaydırma kadar yukarıdan) bakar. Şuna bak: kameranın sürekli baktığı bir entity ya da konum (açıları hesaplanır, \"Açılar\"ın yerine geçer). Şuraya kay: Kayma süresi boyunca oraya süzülür. Konuşmayı çerçevele: kablolanan oyuncu ve \"Şuna bak\"taki bir NPC ile kamera ikisinin yanında durur, NPC'ye bakar (\"Söyle ve seçtir\" için); Konuşma bitene kadar, konuşma bitince görüşü geri verir. Ölüm, oyundan çıkma ve yeni raunt görüşü kendiliğinden geri verir. Dondur: bu sırada hareket edemez ve ateş edemezler. Haritanın kendi trigger_camera'sı da çalışır.",
       "example": "Raunt başlayınca \"Buradan izlet\" çalışır.",
       "in": {
         "exec": {
@@ -8592,7 +8592,7 @@
             "ls_zone_shrinker": "Daralan bölge",
             "ls_damage_zone": "Hasar bölgesi",
             "ls_weapon_spawner": "Silah spawner'ı",
-            "ls_respawn_point": "Yeniden doğma noktası",
+            "ls_respawn_point": "Respawn noktası",
             "ls_player_class": "Oyuncu sınıfı",
             "ls_pickup": "Bonus",
             "ls_npc": "NPC",
@@ -9630,9 +9630,9 @@
       }
     },
     "comp~respawn_at": {
-      "title": "Noktada yeniden doğur",
-      "help": "Ölü bir oyuncuyu bir yeniden doğma noktasında (ls_respawn_point) geri getirir ya da yaşayan birini oraya taşır.",
-      "example": "Oyuncu spawn olunca \"Noktada yeniden doğur\" çalışır.",
+      "title": "Noktada respawn et",
+      "help": "Ölü bir oyuncuyu bir respawn noktasında (ls_respawn_point) geri getirir ya da yaşayan birini oraya taşır.",
+      "example": "Oyuncu spawn olunca \"Noktada respawn et\" çalışır.",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -9650,7 +9650,7 @@
     },
     "comp~drop_call": {
       "title": "Destek paketi çağır",
-      "help": "Bir entity'nin üstüne destek paketi çağırır (Nerede'ye kablolanan ya da bu adı taşıyan).",
+      "help": "Bir entity'nin üstüne destek paketi çağırır (\"Nerede\"ye kablolanan ya da bu adı taşıyan).",
       "example": "Raunt başlayınca \"Destek paketi çağır\" çalışır.",
       "in": {
         "exec": {
@@ -10284,7 +10284,7 @@
     },
     "fn~entry": {
       "title": "Fonksiyon girişi",
-      "help": "Fonksiyonun başladığı yer. Çıkışları fonksiyonun girişleridir (Detaylar'dan ekle).",
+      "help": "Fonksiyonun başladığı yer. Çıkışları fonksiyonun girişleridir (\"Detaylar\"dan ekle).",
       "out": {
         "then": {
           "help": "Bitince devam eder."
@@ -10293,7 +10293,7 @@
     },
     "fn~return": {
       "title": "Dönüş node'u",
-      "help": "Fonksiyonu bitirir ve çıkışlarını geri verir (Detaylar'dan ekle).",
+      "help": "Fonksiyonu bitirir ve çıkışlarını geri verir (\"Detaylar\"dan ekle).",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -10351,7 +10351,7 @@
     "flow~sequence": {
       "title": "Sıra",
       "help": "Her çıkışı sırayla, yukarıdan aşağıya çalıştırır.",
-      "more": "En fazla 32 çıkış: node'daki \"+ Pin ekle\"ye bas (ya da Detaylar'da Çıkışlar'ı ayarla); yanındaki eksi, kablo bağlı değilse sonuncuyu kaldırır.",
+      "more": "En fazla 32 çıkış: node'daki \"+ Pin ekle\"ye bas (ya da \"Detaylar\"da \"Çıkışlar\"ı ayarla); yanındaki eksi, kablo bağlı değilse sonuncuyu kaldırır.",
       "example": "Raunt başlayınca \"Sıra\" çalışır.",
       "in": {
         "exec": {
@@ -13428,7 +13428,7 @@
     },
     "eng~hide_hud": {
       "title": "HUD parçalarını gizle",
-      "help": "Bir oyuncunun (veya herkesin) HUD'ının parçalarını gizler: nişangâh, para, raunt sayacı, can ve zırhla birlikte radar (oyunda tek anahtar), silah ve mermi paneli, fener ikonu. Hiçbiri işaretli değilse hepsi yeniden görünür. Oyun HUD'ı yeniden çizse de kalır; \"Ölünce/yeniden doğunca normale dön\" onu orada bitirir.",
+      "help": "Bir oyuncunun (veya herkesin) HUD'ının parçalarını gizler: nişangâh, para, raunt sayacı, can ve zırhla birlikte radar (oyunda tek anahtar), silah ve mermi paneli, fener ikonu. Hiçbiri işaretli değilse hepsi yeniden görünür. Oyun HUD'ı yeniden çizse de kalır; \"Ölünce/respawn olunca normale dön\" onu orada bitirir.",
       "more": "Oyunun kendi HUD anahtarlarını (HideWeapon) kullanır, açıkken hiçbir yük getirmez. Radar, can ve zırh Counter-Strike'ta tek anahtardır. İzleyicinin kendi HUD'ına dokunulmaz.",
       "example": "Raunt başlayınca \"HUD parçalarını gizle\" çalışır.",
       "in": {
@@ -13471,14 +13471,14 @@
           "help": "Açık veya kapalı."
         },
         "reset": {
-          "label": "Ölünce/yeniden doğunca normale dön",
+          "label": "Ölünce/respawn olunca normale dön",
           "help": "Açık veya kapalı."
         }
       }
     },
     "eng~fov": {
       "title": "Görüş açısı ayarla",
-      "help": "Bir oyuncunun (veya herkesin) ne kadar geniş gördüğü: 90 normal, daha azı yakınlaştırır, daha fazlası balık gözü olur. Sniper dürbünü yine yakınlaştırır ve sonra buna döner. \"Ölünce/yeniden doğunca normale dön\" orada 90'ı geri koyar.",
+      "help": "Bir oyuncunun (veya herkesin) ne kadar geniş gördüğü: 90 normal, daha azı yakınlaştırır, daha fazlası balık gözü olur. Sniper dürbünü yine yakınlaştırır ve sonra buna döner. \"Ölünce/respawn olunca normale dön\" orada 90'ı geri koyar.",
       "more": "Dürbünler yine çalışır: sniper yakınlaştırır ve sonra bu görüş açısına döner. Çok geniş veya çok dar görüş insanların midesini bulandırabilir; uzun oyun için 60 ile 120 arasında tut.",
       "example": "Raunt başlayınca \"Görüş açısı ayarla\" çalışır.",
       "in": {
@@ -13505,7 +13505,7 @@
           "help": "10 ile 170 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
         },
         "reset": {
-          "label": "Ölünce/yeniden doğunca normale dön",
+          "label": "Ölünce/respawn olunca normale dön",
           "help": "Açık veya kapalı."
         }
       }
@@ -13673,7 +13673,7 @@
     },
     "eng~score_tag": {
       "title": "Skor tablosu etiketi",
-      "help": "Herkesin skor tablosunda oyuncunun adının yanında VIP, Bomb veya Dead gösterir (ya da hiçbiri: yine oyunun kendisi). Sadece etiket: gerçekten VIP değildir, bombayı taşımaz veya ölü değildir. \"Ölünce/yeniden doğunca temizle\" onu orada bitirir.",
+      "help": "Herkesin skor tablosunda oyuncunun adının yanında VIP, Bomb veya Dead gösterir (ya da hiçbiri: oyunun kendi etiketi). Sadece etiket: gerçekten VIP değildir, bombayı taşımaz veya ölü değildir. \"Ölünce/respawn olunca temizle\" onu orada bitirir.",
       "more": "Biri ölünce, spawn olunca veya bombayı alınca oyun etiketleri yeniden gönderir; bu etiket \"Yok\" yapılana kadar her seferinde geri konur.",
       "example": "Oyuncu spawn olunca \"Skor tablosu etiketi\" çalışır.",
       "in": {
@@ -13693,16 +13693,16 @@
       "params": {
         "tag": {
           "label": "Etiket",
-          "help": "Birini seç: Yok (oyunun kendisi), VIP, Bomb, Dead.",
+          "help": "Birini seç: Yok (oyunun kendi etiketi), VIP, Bomb, Dead.",
           "choices": {
-            "none": "Yok (oyunun kendisi)",
+            "none": "Yok (oyunun kendi etiketi)",
             "vip": "VIP",
             "bomb": "Bomb",
             "dead": "Dead"
           }
         },
         "reset": {
-          "label": "Ölünce/yeniden doğunca temizle",
+          "label": "Ölünce/respawn olunca temizle",
           "help": "Açık veya kapalı."
         }
       }
@@ -13742,8 +13742,8 @@
     },
     "eng~spectate": {
       "title": "İzlemeye zorla",
-      "help": "Ölü bir oyuncuya veya izleyiciye \"Hedef\"i onun gözünden izletir ve \"Bırak\"a kadar (veya Hedef çıkana kadar) onu Hedef'te tutar. Yaşayan oyuncu reddedilir.",
-      "more": "İzleyen, Hedef'in gözünden görür ve bu sürerken başkasına geçemez. Hedef ölünce, \"Bırak\"a veya yeni bir Hedef'e kadar cesedi izlemeye devam eder.",
+      "help": "Ölü bir oyuncuya veya izleyiciye \"Hedef\"i onun gözünden izletir ve \"Bırak\"a kadar (veya Hedef çıkana kadar) onu \"Hedef\"te tutar. Yaşayan oyuncu reddedilir.",
+      "more": "İzleyen, \"Hedef\"in gözünden görür ve bu sürerken başkasına geçemez. Hedef ölünce, \"Bırak\"a veya yeni bir \"Hedef\"e kadar cesedi izlemeye devam eder.",
       "example": "Oyuncu spawn olunca \"İzlemeye zorla\" çalışır.",
       "in": {
         "exec": {
@@ -13766,9 +13766,9 @@
       "params": {
         "do": {
           "label": "İşlem",
-          "help": "Birini seç: Hedef'i izle, Bırak.",
+          "help": "Birini seç: Hedefi izle, Bırak.",
           "choices": {
-            "watch": "Hedef'i izle",
+            "watch": "Hedefi izle",
             "release": "Bırak"
           }
         }
@@ -14270,7 +14270,7 @@
     "wpn~recoil": {
       "title": "Geri tepme",
       "help": "Oyuncu ateş edince görüşünün ne kadar teptiğini ölçekler: 0 hiç, 0,5 yarı, 1 normal, 2 iki kat. Ölünce sıfırla: ölünce 1'e döner.",
-      "more": "Her atışın verdiği görüş tepmesini ölçekler. Spread (kurşunların gittiği yer) oyunun kendisinindir ve değişmez.",
+      "more": "Her atışın verdiği görüş tepmesini ölçekler. Spread (kurşunların gittiği yer) oyunun kendi ayarıdır ve değişmez.",
       "example": "Oyuncu spawn olunca \"Geri tepme\" çalışır.",
       "in": {
         "exec": {
@@ -14740,7 +14740,7 @@
     },
     "vol~spawn": {
       "title": "Tetikleme alanı oluştur",
-      "help": "Kimin girip çıktığını söyleyen görünmez bir kutu veya küre (\"Alana girdi\", \"Alandan çıktı\"). Nerede: bir Konum veya \"Entity'de\" artı bir \"Yerel kaydırma\" (yönüne göre X ileri, Y sağ, Z yukarı) - bağlıyken entity'yi takip eder ve onunla döner. Dönüş (pitch, yaw, roll) kutuyu döndürür; küre onu yok sayar. Boyut kendi ayarıdır; Hız vektörü ve Ölçek uygulanmaz (alan kendi kendine hareket etmez). Kim sayılır: oyuncular, yaratıklar veya her şey. Saniyede on kez kontrol edilir (her alan için bir arama turu). Bir ad, \"Tetikleyiciye girdi\"nin ve alan event'lerinin onu ayırt etmesini sağlar. \"Sonra\" ne olursa olsun hemen çalışır; \"Oluştu\" veya \"Başarısız\" hangisi olduğunu, \"Hata nedeni\" de nedenini söyler (Out of entity slots, Limit reached: Sınırlar'daki \"Aynı anda tetikleme alanları\", veya Bad input: \"Entity'de\" verilen entity yok ve Konum da yok). Katı değildir, bu yüzden yeri asla kontrol etmez.",
+      "help": "Kimin girip çıktığını söyleyen görünmez bir kutu veya küre (\"Alana girdi\", \"Alandan çıktı\"). Nerede: bir Konum veya \"Entity'de\" artı bir \"Yerel kaydırma\" (yönüne göre X ileri, Y sağ, Z yukarı) - bağlıyken entity'yi takip eder ve onunla döner. Dönüş (pitch, yaw, roll) kutuyu döndürür; küre onu yok sayar. Boyut kendi ayarıdır; Hız vektörü ve Ölçek uygulanmaz (alan kendi kendine hareket etmez). Kim sayılır: oyuncular, yaratıklar veya her şey. Saniyede on kez kontrol edilir (her alan için bir arama turu). Bir ad, \"Tetikleyiciye girdi\"nin ve alan event'lerinin onu ayırt etmesini sağlar. \"Sonra\" ne olursa olsun hemen çalışır; \"Oluştu\" veya \"Başarısız\" hangisi olduğunu, \"Hata nedeni\" de nedenini söyler (Out of entity slots, Limit reached: Sınırlar ayarlarındaki \"Aynı anda tetikleme alanları\", veya Bad input: \"Entity'de\" verilen entity yok ve Konum da yok). Katı değildir, bu yüzden yeri asla kontrol etmez.",
       "example": "Raunt başlayınca \"Tetikleme alanı oluştur\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -14918,7 +14918,7 @@
     },
     "col~on_touch": {
       "title": "Entity'ye dokundu",
-      "help": "Bir entity başka birine dokununca çalışır (prop'lar, mermiler, NPC'ler, yaratıklar, oyuncular; dünyanın duvarları ve zeminleri değil). Ad: sadece bu adlı bir entity (boş: hepsi). Her entity için N saniyede ilk dokunuş (bir prop'un üstünde duran oyuncular ona her karede dokunurdu).",
+      "help": "Bir entity başka bir entity'ye dokununca çalışır (prop'lar, mermiler, NPC'ler, yaratıklar, oyuncular; dünyanın duvarları ve zeminleri değil). Ad: sadece bu adlı bir entity (boş: hepsi). Her entity için N saniyede ilk dokunuş (bir prop'un üstünde duran oyuncular ona her karede dokunurdu).",
       "example": "\"Entity'ye dokundu\" verdiği her şeyi sunucu konsoluna yazar.",
       "out": {
         "then": {
@@ -15416,8 +15416,8 @@
           "help": "Yerde: evet veya hayır."
         },
         "duck": {
-          "label": "Çömelmiş",
-          "help": "Çömelmiş: evet veya hayır."
+          "label": "Eğilmiş",
+          "help": "Eğilmiş: evet veya hayır."
         },
         "water": {
           "label": "Suda",
@@ -16742,7 +16742,7 @@
     },
     "fx~sprite_at": {
       "title": "Konumda sprite",
-      "help": "Bir konumda veya entity'de bir kez bir sprite gösterir (oyunun kendisi veya seninki), bir boyutta ve parlaklıkta.",
+      "help": "Bir konumda veya entity'de bir kez bir sprite gösterir (oyunun kendi sprite'ı veya seninki), bir boyutta ve parlaklıkta.",
       "example": "Raunt başlayınca \"Konumda sprite\" çalışır.",
       "in": {
         "exec": {
@@ -16802,7 +16802,7 @@
     },
     "hud~radar_blip": {
       "title": "Radar noktası",
-      "help": "Oyuncuların radarında bir konumda veya entity'de bir nokta (herkesin, bir takımın veya sadece İzleyen'in) gösterir ya da kaldırır. Rehine noktaları: dört slot, her biri bir nokta (rehine haritasının kendi rehineleri oyunun noktalarını paylaşır). Bomba noktası: bir tane, düşen bomba noktası (gerçek bomba düşünce veya alınınca oyun onu taşır).",
+      "help": "Oyuncuların radarında bir konumda veya entity'de bir nokta (herkesin, bir takımın veya sadece \"İzleyen\"in) gösterir ya da kaldırır. Rehine noktaları: dört slot, her biri bir nokta (rehine haritasının kendi rehineleri oyunun noktalarını paylaşır). Bomba noktası: bir tane, düşen bomba noktası (gerçek bomba düşünce veya alınınca oyun onu taşır).",
       "more": "Radarda sadece birkaç noktaya yer var: dört rehine noktası (slot 1-4) ve bir düşen bomba noktası. Rehine haritasında gerçek rehineler de aynı tür noktaları kullanır. Gerçek bomba düşürülünce veya alınınca oyun bomba noktasını yeniden çizer.",
       "example": "Raunt başlayınca \"Radar noktası\" çalışır.",
       "in": {
@@ -16896,7 +16896,7 @@
     },
     "world~weather": {
       "title": "Hava durumu ayarla",
-      "help": "Herkes veya tek oyuncu için yağmur, kar veya açık hava, yeniden doğunca da korunur (Counter-Strike 1.6 ve Condition Zero çizer; ne kadarı oyuncunun ayarlarına bağlı).",
+      "help": "Herkes veya tek oyuncu için yağmur, kar veya açık hava, respawn olunca da korunur (Counter-Strike 1.6 ve Condition Zero çizer; ne kadarı oyuncunun ayarlarına bağlı).",
       "more": "Ayarlarında hava efektlerini kapatan oyuncular hiçbir şey görmez; sadece görüntüdür (ses yok, yavaşlama yok).",
       "example": "Raunt başlayınca \"Hava durumu ayarla\" çalışır.",
       "in": {
@@ -16927,7 +16927,7 @@
     },
     "world~fog": {
       "title": "Sis ayarla",
-      "help": "Herkes veya tek oyuncu için bir renkte ve yoğunlukta sis (0 yoğunluk: yok), yeniden doğunca da korunur. Oyuncunun renderer'ına bağlı: OpenGL çizer, software modu çizmez.",
+      "help": "Herkes veya tek oyuncu için bir renkte ve yoğunlukta sis (0 yoğunluk: yok), respawn olunca da korunur. Oyuncunun renderer'ına bağlı: OpenGL çizer, software modu çizmez.",
       "more": "OpenGL sisi çizer; software renderer çizmez. 0,001 ile 0,005 arası yoğunluk hafif bir pus; 0,02 ve üstü biraz uzaktaki şeyleri gizler.",
       "risk": "Yoğun sis oyuncuları insanlardan gizler ama botlardan gizlemez.",
       "example": "Raunt başlayınca \"Sis ayarla\" çalışır.",
@@ -17226,7 +17226,7 @@
     },
     "snd~play_2d": {
       "title": "2D ses çal",
-      "help": "Bir yerden değil, olduğu gibi duyulan bir ses: tek oyuncu, bir takım veya herkes duyar. Her ses: oyunun kendisi veya seninki. Ses seviyesi 0 ile 1 arası, perde 50 ile 255 arası (100 normal). Mono .wav dosyaları kullan: stereo bir dosya çaldığı yerden değil, oyuncunun kafasının içinden duyulur. Kendi seslerin (sound/custom/...wav) haritayla birlikte yüklenir ve modu yayınlayınca modla birlikte gider.",
+      "help": "Bir yerden değil, olduğu gibi duyulan bir ses: tek oyuncu, bir takım veya herkes duyar. Her ses: oyunun kendi sesi veya seninki. Ses seviyesi 0 ile 1 arası, perde 50 ile 255 arası (100 normal). Mono .wav dosyaları kullan: stereo bir dosya çaldığı yerden değil, oyuncunun kafasının içinden duyulur. Kendi seslerin (sound/custom/...wav) haritayla birlikte yüklenir ve modu yayınlayınca modla birlikte gider.",
       "example": "Raunt başlayınca \"2D ses çal\" çalışır.",
       "in": {
         "exec": {
@@ -17673,7 +17673,7 @@
     },
     "ent~spawn_weapon": {
       "title": "Yere silah koy",
-      "help": "Yerde duran, haritanın kendi silahları gibi alınan bir silah veya eşya: herhangi bir Counter-Strike silahı, bombası, zırh veya kalkan (kalkan ve listede M249'dan sonraki silahlar Loner-Strike'ın oyun DLL'ini ister). Yedek mermi alınca onunla birlikte verilir (-1: oyunun her zamanki miktarı). \"Şu süre sonra geri gelir\", alındıktan o kadar saniye sonra onu geri getirir (0: oyunun yaptığı gibi sonraki rauntta). Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; \"Kaydırıldı\" yerinin değiştiğini söyler. Çıkışlar: \"Sonra\" hemen devam eder; \"Oluştu\" var olunca, \"Başarısız\" vazgeçince çalışır (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer.",
+      "help": "Yerde duran, haritanın kendi silahları gibi alınan bir silah veya eşya: herhangi bir Counter-Strike silahı, el bombası, zırh veya kalkan (kalkan ve listede M249'dan sonraki silahlar Loner-Strike'ın oyun DLL'ini ister). Yedek mermi alınca onunla birlikte verilir (-1: oyunun her zamanki miktarı). \"Şu süre sonra geri gelir\", alındıktan o kadar saniye sonra onu geri getirir (0: oyunun yaptığı gibi sonraki rauntta). Yer: Entity'de (onun yeri, kendi ileri, sağ ve yukarı yönünde Yerel kaydırma kadar kaydırılır; \"Entity'nin yönüne bak\" açıksa entity'nin baktığı yöne bakar, Dönüş kaydırması kadar döndürülür) veya Konumda. Dönüş (pitch, yaw, roll) bakış yönünü doğrudan belirler; Hız vektörü onu harekete geçirir (duran bir şey sonra düşer ve kayar); Ölçek modelleri ve sprite'ları boyutlandırır. Yer doluysa (Unreal'daki Spawn Collision Handling): Her zaman oluştur, çarpışmayı yok say (Unreal'daki Always Spawn: sıkışabilir); Yakında bir yer dene, ama her zaman oluştur (Adjust If Possible But Always Spawn); Yakında bir yer dene, hâlâ doluysa oluşturma (Adjust If Possible But Don't Spawn If Colliding); Doluysa oluşturma (Do Not Spawn); ya da N saniyede bir, en fazla M kez tekrar dene (0: boşalana kadar). Yakın, Max mesafe içinde demek; \"Kaydırıldı\" yerinin değiştiğini söyler. Çıkışlar: \"Sonra\" hemen devam eder; \"Oluştu\" var olunca, \"Başarısız\" vazgeçince çalışır (Tekrar dene bunları geciktirebilir); Entity, Başarılı, Kaydırıldı ve Hata nedeni (Blocked, Out of entity slots, Limit reached, Missing file, Retries used up, Bad input) yedek bir plan denemene yarar, örneğin başka bir yer.",
       "example": "Raunt başlayınca \"Yere silah koy\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -17825,7 +17825,7 @@
     },
     "spatial~players_in_radius": {
       "title": "Yarıçaptaki oyuncular",
-      "help": "Bir noktanın veya entity'nin Yarıçap'ı içindeki her oyuncu, array olarak (bağlanan entity'nin kendisi sayılmaz).",
+      "help": "Bir noktanın veya entity'nin \"Yarıçap\"ı içindeki her oyuncu, array olarak (bağlanan entity'nin kendisi sayılmaz).",
       "in": {
         "pos": {
           "label": "Şu noktanın etrafında",
@@ -17921,7 +17921,7 @@
     },
     "spatial~entities_in_radius": {
       "title": "Yarıçaptaki entity'ler",
-      "help": "Bir noktanın veya entity'nin Yarıçap'ı içindeki, bir sınıftan veya herhangi entity'ler, array olarak (modun Sınırlar ayarına kadar, başta 64). Oyuncular listelenmez (\"Yarıçaptaki oyuncular\" kullan).",
+      "help": "Bir noktanın veya entity'nin \"Yarıçap\"ı içindeki, bir sınıftan veya herhangi entity'ler, array olarak (modun Sınırlar ayarına kadar, başta 64). Oyuncular listelenmez (\"Yarıçaptaki oyuncular\" kullan).",
       "in": {
         "pos": {
           "label": "Şu noktanın etrafında",
@@ -18301,7 +18301,7 @@
     },
     "text~split": {
       "title": "Metni böl",
-      "help": "Her Ayırıcı'da kesilen metin, metinlerden bir array olarak (en fazla 64 parça; boş parçalar korunur).",
+      "help": "Her \"Ayırıcı\"da kesilen metin, metinlerden bir array olarak (en fazla 64 parça; boş parçalar korunur).",
       "in": {
         "a": {
           "label": "Metin",
@@ -18759,7 +18759,7 @@
     },
     "vec~random_in_radius": {
       "title": "Yarıçapta rastgele nokta",
-      "help": "Merkez'in Yarıçap'ı içinde rastgele bir nokta: düz bir çemberde (2D, Z korunur) veya bir kürede (3D).",
+      "help": "\"Merkez\"in \"Yarıçap\"ı içinde rastgele bir nokta: düz bir çemberde (2D, Z korunur) veya bir kürede (3D).",
       "example": "Raunt başlayınca \"Yarıçapta rastgele nokta\" okunur ve sunucu konsoluna yazılır.",
       "in": {
         "c": {
@@ -19074,7 +19074,7 @@
     },
     "aim~point": {
       "title": "Nişan noktası",
-      "help": "Bir oyuncunun neye nişan aldığı, Max mesafe'ye kadar: gözlerinden çıkan çizginin değdiği yer, değdiği entity, yüzeyin normali ve bir şeye değip değmediği (oyuncu yok sayılır).",
+      "help": "Bir oyuncunun neye nişan aldığı, \"Max mesafe\"ye kadar: gözlerinden çıkan çizginin değdiği yer, değdiği entity, yüzeyin normali ve bir şeye değip değmediği (oyuncu yok sayılır).",
       "example": "Oyuncu spawn olunca \"Nişan noktası\" okunur ve sunucu konsoluna yazılır.",
       "in": {
         "player": {
@@ -19110,7 +19110,7 @@
     "flow~multi_gate": {
       "title": "Çoklu geçit",
       "help": "Her akış geldiğinde sonraki çıkıştan çıkar (sırayla veya rastgele); sonuncudan sonra durur veya Döngü ile baştan başlar. \"Sıfırla\" yeniden \"Başlangıç indeksi\"nden başlatır.",
-      "more": "En fazla 32 çıkış: node'daki \"+ Pin ekle\"ye bas (ya da Detaylar'da Çıkışlar'ı ayarla); yanındaki eksi, kablo bağlı değilse sonuncuyu kaldırır.",
+      "more": "En fazla 32 çıkış: node'daki \"+ Pin ekle\"ye bas (ya da \"Detaylar\"da \"Çıkışlar\"ı ayarla); yanındaki eksi, kablo bağlı değilse sonuncuyu kaldırır.",
       "example": "Raunt başlayınca \"Çoklu geçit\" çalışır.",
       "in": {
         "exec": {
@@ -19430,7 +19430,7 @@
     },
     "spatial~free_spot": {
       "title": "Yakında boş yer bul",
-      "help": "Bir noktanın yakınında bir oyuncunun (veya seçtiğin hull'un) sığdığı bir yer: boşsa noktanın kendisi, değilse etrafındaki halkalarda en yakın boş yer, Max mesafe'ye kadar (en fazla modun Sınırlar ayarındaki deneme sayısı, başta 64). Yer yoksa \"Bulundu\" hayırdır (o zaman Konum noktanın kendisidir).",
+      "help": "Bir noktanın yakınında bir oyuncunun (veya seçtiğin hull'un) sığdığı bir yer: boşsa noktanın kendisi, değilse etrafındaki halkalarda en yakın boş yer, \"Max mesafe\"ye kadar (en fazla modun Sınırlar ayarındaki deneme sayısı, başta 64). Yer yoksa \"Bulundu\" hayırdır (o zaman Konum noktanın kendisidir).",
       "example": "Raunt başlayınca \"Yakında boş yer bul\" okunur ve sunucu konsoluna yazılır.",
       "in": {
         "pos": {
@@ -19862,7 +19862,7 @@
     },
     "asset~file_name": {
       "title": "Dosya adı",
-      "help": "Bir Model'in, Sprite'ın veya Ses'in dosya adı metin olarak (models/....mdl; sound/ içinden bir ses), göstermek veya log'a yazmak için. Yoksa boş.",
+      "help": "Bir modelin, sprite'ın veya sesin dosya adı metin olarak (models/....mdl; sound/ içinden bir ses), göstermek veya log'a yazmak için. Yoksa boş.",
       "in": {
         "file": {
           "label": "Dosya",

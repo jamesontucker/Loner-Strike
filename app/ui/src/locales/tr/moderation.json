@@ -36,7 +36,7 @@
     "rankIsTheOrderRank": "Sıra, /rank ve /top15'in kullandığı düzendir: öldürmeler eksi ölümler ve takım öldürmeleri. HS, öldürmelerin headshot oranı; İsabet, isabet eden atışların oranı.",
     "nobodyMatchesThat": "Eşleşen kimse yok.",
     "noRankedPlayersYetStats": "Henüz sıralamada oyuncu yok. İstatistikler biri bir raunt oynayınca sayılmaya başlar.",
-    "noStatsYetTheyShow": "Henüz istatistik yok. Bir harita bitince ya da oyun çalışırken Yenile'ye basınca görünürler.",
+    "noStatsYetTheyShow": "Henüz istatistik yok. Bir harita bitince ya da oyun çalışırken \"Yenile\"ye basınca görünürler.",
     "playersByRank": "Sıraya göre oyuncular",
     "player": "Oyuncu",
     "kills": "Öldürme",

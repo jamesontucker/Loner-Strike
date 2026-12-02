@@ -62,7 +62,7 @@
   "spectateOnAndPressThe": "Görmek için {{map}} haritasında izleyici ol ve overview tuşuna bas.",
   "style": "Stil",
   "theGameHasLoadedIt": "Oyunda şu harita yüklü: {{map}}. Overview harita yüklenirken okunur, yani yenisi bir sonraki harita değişiminde görünür.",
-  "gameReadsOverviewMap": "Oyun overview'u harita yüklenirken okur. Değiştirilen dosyalar saklanır (.bak ve Geçmiş'te), yani geri koyabilirsin.",
+  "gameReadsOverviewMap": "Oyun overview'u harita yüklenirken okur. Değiştirilen dosyalar saklanır (.bak ve \"Geçmiş\"te), yani geri koyabilirsin.",
   "gamesOwnOverviewsBright": "Oyunun kendi overview'larında haritanın etrafı parlak yeşildir. Siyah gözü daha az yorar.",
   "newOverview": "{{map}} için yeni overview",
   "oldFilesKeptBak": "Eski dosyalar saklanır (.bak), yani geri koyabilirsin.",

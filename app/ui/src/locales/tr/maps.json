@@ -16,7 +16,7 @@
     "hiddenNote": "Üzerinde oyun başlatmak için tekrar göster.",
     "madeByMe": "Bu haritayı sen yaptın (Loner-Strike'ta derlendi ya da yayımlandı)",
     "notLearned": "Botlar bunu öğrenmedi",
-    "originalUpdated": "Remikslediğin harita Topluluk'ta güncellendi. Neyin değiştiğini görmek için haritayı aç.",
+    "originalUpdated": "Remikslediğin harita toplulukta güncellendi. Neyin değiştiğini görmek için haritayı aç.",
     "sendNav": "Botların bu harita hakkında öğrendiklerini (.nav dosyasını) şimdi tüm sunucularına gönderir. Sadece o dosya gider: haritanın kendisi olmayan bir sunucuya yine harita gerekir.",
     "startServer": "Oynamak için sunucuyu başlat."
   },
@@ -55,7 +55,7 @@
   "noMapsYet": "Henüz harita yok",
   "noOtherMatch": "Bu filtrelere uyan başka harita yok.",
   "nowHidden": "{{name}} gizlendi. \"Göster: Gizli\" filtresiyle bulabilirsin.",
-  "openInTools": "Araçlar'da aç",
+  "openInTools": "Araçlar sayfasında aç",
   "origin": {
     "cs16": "Counter-Strike 1.6'dan. Genelde Condition Zero'da da çalışır",
     "czOnly": "Condition Zero için: Counter-Strike 1.6 bunu yükleyemez",

@@ -112,7 +112,7 @@
   "filterLabel": "Ayarları filtrele",
   "filterExamples": {
     "1": "\"zorluk\" veya \"silah\"",
-    "2": "\"raunt\" veya \"doğma\"",
+    "2": "\"raunt\" veya \"respawn\"",
     "3": "\"yerçekimi\" veya \"mermi\"",
     "other": "\"süre\""
   },

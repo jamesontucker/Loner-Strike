@@ -19,7 +19,7 @@
   "copyFailed": "Kopyalanamadı. Metni seçip elle kopyala.",
   "didnTWork": "Olmadı",
   "done": "Tamam",
-  "intro": "Claude Code gibi kodlama ajanlarının Loner-Strike'ın Araçlar'ını (Beta) kullanmasına izin ver: haritaları okumak, botlar için kontrol etmek, harita editöründe yapı kurmak, nav'ları düzeltmek, sunucularını yönetmek. Sadece bu bilgisayarda token'ı olan programlar bağlanabilir.",
+  "intro": "Claude Code gibi kodlama ajanlarının Loner-Strike'ın \"Araçlar\"ını (Beta) kullanmasına izin ver: haritaları okumak, botlar için kontrol etmek, harita editöründe yapı kurmak, nav'ları düzeltmek, sunucularını yönetmek. Sadece bu bilgisayarda token'ı olan programlar bağlanabilir.",
   "limits": {
     "secrets": "Şifreler, token'lar ve anahtarlar ajanlara asla gösterilmez.",
     "text": "Ajanlar uygulamada senin yapabildiklerini, aynı sayfaların kurallarıyla yapabilir. Silen, kaldıran, kickleyen ya da banlayan, içinde insan olan bir sunucuyu durduran, oyununu kapatan ya da herkese açık veya çevrim içi olan her şeyden önce burada sana sorulur. Bunlar sadece sende kalır:",

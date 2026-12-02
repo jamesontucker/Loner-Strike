@@ -50,7 +50,7 @@
   "off": {
     "text": "Maç modu açık değil. Oyuncuların sunucuya gelince bu moda geç; herkes /ready yazana kadar ısınma oynar."
   },
-  "openMods": "Modlar'ı aç",
+  "openMods": "Modlar sayfasını aç",
   "overtime": "Uzatma",
   "pause": "Mola",
   "pauseAtFreeze": "Mola sonraki donma süresinde başlar",

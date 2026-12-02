@@ -1,6 +1,6 @@
 {
   "anglesWatch": "İzledikleri açılar",
-  "areasTintedMuchSee": "Alanlar ne kadar gördüklerine göre renklenir. Bir alan seç, oradan görünen her yere çizgi çekilsin (sarı: orada çömelmiş bir oyuncuyu bile görür).",
+  "areasTintedMuchSee": "Alanlar ne kadar gördüklerine göre renklenir. Bir alan seç, oradan görünen her yere çizgi çekilsin (sarı: orada eğilmiş bir oyuncuyu bile görür).",
   "bombSites": "Bomba bölgeleri",
   "bombSitesPoints": "Bomba bölgeleri (noktalar)",
   "bot": "Bot",
@@ -40,7 +40,7 @@
   "following": "Takipte",
   "go": "Git: {{classname}}",
   "gravityZones": "Yerçekimi bölgeleri",
-  "greenAreasShelteredRed": "Yeşil alanlar korunaklı, kırmızılar açık. Bir alan seç, 16 yönde ne kadar açık olduğunu gör (sarı çömelmiş, mavi ayakta).",
+  "greenAreasShelteredRed": "Yeşil alanlar korunaklı, kırmızılar açık. Bir alan seç, 16 yönde ne kadar açık olduğunu gör (sarı eğilmiş, mavi ayakta).",
   "group": "Grup",
   "heatMap": "Isı haritası",
   "height": "Yükseklik",

@@ -45,7 +45,7 @@
   "invite": {
     "join": "{{game}} oyunuma gel.",
     "joinNamed": "{{game}} oyunuma gel: \"{{name}}\".",
-    "lanTab": "Oyunda Sunucu Bul'u, sonra LAN'ı açıp katıl. Ya da konsolu (~) açıp şunu yaz:",
+    "lanTab": "Oyunda \"Find Servers\", sonra \"LAN\" sekmesini açıp katıl. Ya da konsolu (~) açıp şunu yaz:",
     "browser": "Bunu tarayıcının adres çubuğuna yapıştır, Steam oyunu açıp sunucuya bağlanır:",
     "console": "Ya da oyunda konsolu (~) açıp şunu yaz:",
     "password": "Şifre: {{pw}}",
@@ -112,7 +112,7 @@
   "playit": {
     "account": "Ücretsiz bir playit.gg hesabı aç",
     "accountInfo": "playit.gg oyun trafiğini kendi sunucularından geçirir, yani modemine dokunmazsın ve arkadaşlar hiçbir şey kurmaz. Ping, aktarıcının ne kadar uzakta olduğuna göre \"Doğrudan\" bağlantıdan biraz yüksektir.",
-    "done": "Tamam.",
+    "done": "Bitti.",
     "signUp": "<link>playit.gg'ye kaydol</link>, sonra gönderdikleri e-postayı onayla. Ücretsiz plan yeterli.",
     "connect": "Bu bilgisayarı hesabına bağla",
     "disconnect": "Bağlantıyı kes",

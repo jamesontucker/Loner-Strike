@@ -7,14 +7,14 @@
     "restarting": "Yeniden başlatılıyor…",
     "restartingMap": "Harita yeniden başlatılıyor…",
     "restartToApply": "Eklenti değişikliklerinin uygulanması için haritayı yeniden başlat.",
-    "none": "Kurulu eklenti yok. Modlar'dan al.",
-    "openMods": "Modlar'ı aç",
-    "builtIn": "Dahili",
+    "none": "Kurulu eklenti yok. Modlar sayfasından al.",
+    "openMods": "Modlar sayfasını aç",
+    "builtIn": "Yerleşik",
     "builtInTitle": "Loner-Strike ile gelir",
     "afterRestart": "harita restart'ından sonra uygulanır",
-    "onInSounds": "Açık. Sesler'den açıp kapat.",
-    "offInSounds": "Kapalı. Sesler'den açıp kapat.",
-    "openSounds": "Sesler'i aç",
+    "onInSounds": "Açık. Sesler sayfasından açıp kapat.",
+    "offInSounds": "Kapalı. Sesler sayfasından açıp kapat.",
+    "openSounds": "Sesler sayfasını aç",
     "turningOn": "Açılıyor: {{name}}…",
     "turningOff": "Kapatılıyor: {{name}}…",
     "changingName": "Değiştiriliyor: {{name}}…"
@@ -144,7 +144,7 @@
   "welcome": {
     "style": {
       "builtin": {
-        "name": "Hazır sayfa",
+        "name": "Yerleşik sayfa",
         "blurb": "Sunucu, mod, harita ve komutlar, artı senin mesajın"
       },
       "custom": {

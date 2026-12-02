@@ -42,8 +42,8 @@
     "scan": "Telefonunun kamerasıyla tara.",
     "orOpen": "Ya da bu adresi telefonunda açıp ana ekranına ekle:",
     "firstVisit": "İlk girişte kod gerekir (QR'ın içinde). Sonra telefonda oturum açık kalır.",
-    "windowsPrivate": "Telefon açamıyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: Ayarlar > Ağ ve İnternet'te Wi-Fi ağını aç ve \"Özel ağ\"ı seç.",
-    "macFirewall": "Mac'in Loner-Strike'ın gelen bağlantıları kabul edip etmeyeceğini sorduysa İzin Ver'i seç. Sonradan değiştirmek için: Sistem Ayarları, Ağ, Güvenlik Duvarı.",
+    "windowsPrivate": "Telefon açamıyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: \"Ayarlar › Ağ ve İnternet\" altında Wi-Fi ağını aç ve \"Özel ağ\"ı seç.",
+    "macFirewall": "Mac'in Loner-Strike'ın gelen bağlantıları kabul edip etmeyeceğini sorduysa \"İzin Ver\" seçeneğini seç. Sonradan değiştirmek için: \"Sistem Ayarları › Ağ › Güvenlik Duvarı\".",
     "loadFailed": "Telefon erişimi yüklenemedi.",
     "signOutAll": "Tüm telefonlarda oturumu kapat",
     "signOutAllNote": "Kaybolan bir telefon ya da yanlışlıkla paylaşılan bir kod için. Her telefonun yeni kodu taraması gerekir.",
@@ -72,7 +72,7 @@
     "title": "Bildirimler",
     "note": "Uygulama arka plandayken Loner-Strike'ın çalıştığı bilgisayarda gösterilir. Her dedicated sunucunun kendi ayarı var: Genel bakış sekmesinde (girenler) ve Ortak kontrol sekmesinde (yardımcılar). Oyuncu şikâyetleri (/report yaz) her zaman bildirilir.",
     "joins": "Oyunuma biri girince haber ver",
-    "joinsNote": "Oyna'dan açtığın oyuna bir insan (bot değil) girdiğinde. Kendi ayarı olmayan dedicated sunucular da bunu izler.",
+    "joinsNote": "\"Oyna\" sayfasından açtığın oyuna bir insan (bot değil) girdiğinde. Kendi ayarı olmayan dedicated sunucular da bunu izler.",
     "joinsLabel": "Biri girince haber ver"
   },
   "game": {
@@ -120,7 +120,7 @@
     "removeAskOther": "Loner-Strike {{game}} oyunundan kaldırılıp orijinal dosyaları geri yüklensin mi? Önce oyunu kapat. {{other}} etkilenmez: istersen ona geçip oradan da kaldır. Ayarların, adminlerin ve istatistiklerin, tekrar kurarsan diye saklanır.",
     "removingFrom": "Loner-Strike {{game}} oyunundan kaldırılıyor. Bitince uygulama yeniden başlar.",
     "removingFromBusy": "Loner-Strike {{game}} oyunundan kaldırılıyor…",
-    "lostTrack": "Kaldırma işlemi takip edilemedi. Bitip bitmediğini Modlar'dan kontrol et, sonra Loner-Strike'ı yeniden başlat.",
+    "lostTrack": "Kaldırma işleminin izini kaybettik. Bitip bitmediğini \"Modlar\" sayfasından kontrol et, sonra Loner-Strike'ı yeniden başlat.",
     "removeFailed": "Her şey kaldırılamadı. Hiçbir şey yeniden başlatılmadı."
   },
   "backup": {
@@ -194,17 +194,17 @@
     "removing": "Her şey kaldırılıyor…",
     "quitting": "Kapanıyor…",
     "left": "Geri kalan her şey kaldırıldı ama bunlar silinemedi. Elle sil:",
-    "thenTrash": "Sonra Loner-Strike'ı Çöp Sepeti'ne sürükle.",
-    "thenWindows": "Sonra Windows Ayarları, Uygulamalar'dan Loner-Strike'ı kaldır.",
+    "thenTrash": "Sonra Loner-Strike'ı \"Çöp Sepeti\"ne sürükle.",
+    "thenWindows": "Sonra \"Windows Ayarları › Uygulamalar\" bölümünden Loner-Strike'ı kaldır.",
     "thenLinux": "Sonra Loner-Strike uygulama dosyasını sil (ya da paketini kaldır).",
     "quit": "Loner-Strike'tan çık",
     "intro": "Bu, Loner-Strike'ı bu bilgisayardan tamamen kaldırır:",
     "games": "Şu oyunlardan kaldırılır ve orijinal dosyaları geri konur: {{games}}. Loner-Strike'tan önceki kendi haritaların ve dosyaların kalır.",
     "servers": "Bu bilgisayardaki sunucular durdurulur ve klasörleriyle birlikte silinir: {{servers}}.",
     "data": "Ayarları, sunucu listesi, harita kayıtları, önbellekleri ve indirilenleri silinir; normal kaldırmanın sakladığı istatistikler, adminler ve XP de. Sonra uygulama kapanır.",
-    "afterMac": "Uygulamanın kendisi kalır. Sonra Loner-Strike'ı Çöp Sepeti'ne sürükle.",
-    "afterWindows": "Uygulamanın kendisi kalır. Sonra Windows Ayarları, Uygulamalar'dan kaldır.",
-    "away": "Başka makinelerdeki sunuculara dokunulmaz, çalışmaya devam ederler: {{servers}}. Birini de kapatmak istersen önce Sunucular'dan sil.",
+    "afterMac": "Uygulamanın kendisi kalır. Sonra Loner-Strike'ı \"Çöp Sepeti\"ne sürükle.",
+    "afterWindows": "Uygulamanın kendisi kalır. Sonra \"Windows Ayarları › Uygulamalar\" bölümünden kaldır.",
+    "away": "Başka makinelerdeki sunuculara dokunulmaz, çalışmaya devam ederler: {{servers}}. Birini de kapatmak istersen önce \"Sunucular\"dan sil.",
     "sure": "Bunun geri alınamayacağını anlıyorum",
     "cancel": "İptal"
   }

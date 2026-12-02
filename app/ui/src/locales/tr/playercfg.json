@@ -178,7 +178,7 @@
   "motionJumping": "Zıplıyor",
   "motionShooting": "Ateş ediyor",
   "userconfigOf": "{{game}} userconfig.cfg",
-  "savedInfo": "Oyunun her açılışta kendi config.cfg'sinden sonra çalıştırdığı userconfig.cfg'ye kaydedilir. Sadece oyunun ayarından farklı olanlar girer, yani geri kalanı hâlâ oyunun Seçenekler'ini takip eder. O dosyadaki kendi satırların kalır ve önce eski dosyanın bir kopyası saklanır.",
+  "savedInfo": "Oyunun her açılışta kendi config.cfg'sinden sonra çalıştırdığı userconfig.cfg'ye kaydedilir. Sadece oyunun ayarından farklı olanlar girer, yani geri kalanı hâlâ oyunun \"Seçenekler\"ini takip eder. O dosyadaki kendi satırların kalır ve önce eski dosyanın bir kopyası saklanır.",
   "reserved": {
     "f3": "{{keyLabel}} Game Mode Menu'yü açar: başka bir tuş seç.",
     "f4": "{{keyLabel}} hızlı menüyü açar: başka bir tuş seç."

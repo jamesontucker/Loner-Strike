@@ -59,7 +59,7 @@
   },
   "update": {
     "checkFailed": "Güncellemeler kontrol edilemedi.",
-    "outInstall": "Loner-Strike {{version}} çıktı. Ayarlar'dan kur.",
+    "outInstall": "Loner-Strike {{version}} çıktı. Ayarlar sayfasından kur.",
     "latest": "En son sürümü kullanıyorsun.",
     "checking": "Güncellemeler kontrol ediliyor…",
     "didntInstall": "Güncelleme kurulamadı.",
@@ -165,8 +165,8 @@
   "waiting": {
     "gameOpenComputer": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama bir oyun host etmiyor: \"New Game\" menüsünden bir oyun başlat ya da \"Oyna\" sayfasından birini seç, Loner-Strike oyunu yeniden başlatır.",
     "gameOpenPhone": "Bu, senin açtığın bir oyunda çalışır. {{game}} açık ama bir oyun host etmiyor: \"New Game\" menüsünden bir oyun başlat ya da bilgisayarda kapatıp \"Oyna\" sayfasından bir oyun başlat.",
-    "start": "Bu, senin açtığın bir oyunda çalışır. Oyna'dan bir oyun başlat, bu sayfa kendiliğinden dolar.",
-    "goToPlay": "Oyna'ya git",
+    "start": "Bu, senin açtığın bir oyunda çalışır. \"Oyna\" sayfasından bir oyun başlat, bu sayfa kendiliğinden dolar.",
+    "goToPlay": "Oyna sayfasına git",
     "startGame": "Oyun başlat",
     "notSetUp": "Loner-Strike bu oyunda henüz kurulu değil, yani kontrol edecek bir şey yok.",
     "setUp": "Kur"
