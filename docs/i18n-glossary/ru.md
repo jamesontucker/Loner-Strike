@@ -335,3 +335,34 @@ Phones: iOS «Поделиться» → «На экран «Домой»»; And
 | heat map / layers / trace | тепловая карта / слои / трейс | |
 | cover / wallbangs / corners | укрытия / прострелы / углы | |
 | recording (Replay) | запись | |
+
+## Community, Creature Studio, spray maker, bot people (community, creatures, spray, people)
+
+| English | Russian | Note |
+|---|---|---|
+| creation (community) | работа | «Работы», «Поиск работ» |
+| Browse / Installed / Publish / Yours (tabs) | Обзор / Установленное / Публикация / Твоё | |
+| Try it / Get | Попробовать / Получить | |
+| unlist / list again | скрыть из списка / вернуть в список | |
+| credits / credit (verb) | авторы / указать автора | «Авторы и разрешения» |
+| badges: Works with bots, Checked with bots, Featured, Made with Loner-Strike, Must fix, Worth a look | Работает с ботами, Проверено с ботами, Рекомендуем, Сделано в Loner-Strike, Исправить, Стоит глянуть | |
+| cover card | обложка | |
+| GameBanana UI words (Technical, Tags, Custom Tag, Authors, Credits, Prefabs, Skins) | kept in English | as GameBanana shows them |
+| bot nav | nav для ботов | |
+| wave / wave mix / lineup | волна / состав волны / список волн | |
+| tier | тир | «Тир 2» |
+| enraged / enrage | в ярости / ярость | |
+| stand-in (missing model) | замена | «модель-замена» |
+| spawner / wave spawner | спавнер / спавнер волн | |
+| aggression; hunt / guard / patrol / wander / keep away / flee | агрессия; охота / охрана / патруль / бродить / держаться подальше / отступать | |
+| home range | радиус дома | |
+| Half-Life creatures | хедкраб, гарг, гонарх, вортигонт, хаундай, снарк | |
+| design (spray) / layer / sticker / template / lettering | дизайн / слой / стикер / шаблон / надпись | |
+| one color / full color (spray) | одноцветный / полноцветный | |
+| snap | привязка | |
+| read-only | только для чтения | |
+| trait / value / weight | черта / значение / вес | |
+| fixed / random trait | фиксированная / случайная черта | |
+| regular (bot) / passing through | завсегдатай / залётный | |
+| play styles: rusher, roamer, lurker, camper, knifer | рашер, бродяга, люркер, кемпер, ножевик | |
+| skill | скилл | |
