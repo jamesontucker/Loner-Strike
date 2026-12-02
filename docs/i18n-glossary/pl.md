@@ -307,8 +307,8 @@ Collapse to Function/Macro Zwiń do Funkcji/Makra · casting rzutowanie · Conte
 Quick check / Full check Szybka kontrola / Pełna kontrola · Compile Kompiluj (Kompilacja) · Test run Test na botach
 (toolbar Test) · Playtest Playtest · Install Zainstaluj · breakpoint breakpoint · debugger debugger · component
 komponent · Make it mine Zrób własną kopię · Your modes Twoje tryby · Blank mode Pusty tryb · tour samouczek.
-Node titles (Get, Set, Call, Branch, Switch on …, Set Timer by …, Round Started, Find Marker) stay English, as the
-nodes themselves are English for now. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
+Node titles in studio.json's own strings (Call {{name}}, Switch on …, Set Timer by …) stay as they are; the
+node catalog (studio/nodes.json) is translated: see „Studio node titles” below. Type names: Liczba, Tak/Nie, Tekst, Gracz, Encja, Drużyna, Wektor, Timer,
 Model, Sprite, Dźwięk, Decal, Kolor, NPC, Stwór, Pocisk, Strefa triggera, Znacznik celu, Komponent, Pętla dźwięku.
 
 ## Community, Creature Studio, Spray maker, Bot people (settled)
@@ -374,3 +374,65 @@ loot loot · crate skrzynka · zone strefa · supply drop zrzut zaopatrzenia · 
 meeting zebranie · upgrade bench stół ulepszeń · mystery box Mystery box · rarity Pospolity, Niepospolity, Rzadki,
 Epicki, Legendarny (P N R E L) · perks Twardziel, Szybkie ręce, Double tap, Quick revive, Lekkie stopy · compass
 N/NE/E... kept · USE kept · race place „%d.” („3. miejsce”).
+
+## Studio node titles (studio/nodes.json)
+
+Titles are translated and short (node header, add-node list). Part 1 = pinTypes + the first 221 nodes
+(event~round_started … world~set_footsteps); parts 2-3 start at world~all_talk.
+
+- **Events** (something happened): subject + participle, or past tense when no participle fits: „Runda
+  rozpoczęta”, „Gracz zabity”, „Bomba podłożona”, „Punkt przejęty”, „Fala odparta”, „Perk kupiony”, „Gracz
+  dołączył”, „Gracz wyszedł”, „Bomba wybuchła”, „Gracz wstał”, „Gracz się wykrwawił”, „Zrzut wylądował”.
+- **Actions**: imperative singular, like buttons: „Daj broń”, „Ustaw HP”, „Zakończ rundę”, „Zespawnuj stwora”,
+  „Zmień mapę”, „Teleportuj”. Set X = „Ustaw X” (world setters: „Ustaw czas rundy”, „Ustaw friendly fire”);
+  Get X = „Odczytaj X” („Odczytaj zmienną”, „Odczytaj ustawienie”); Get Transform = „Pobierz transformację”.
+- **Getters** „X Of” = „X gracza” („HP gracza”, „Drużyna gracza”, „Kasa gracza”, „Nick gracza”, „Punkty gracza”,
+  „Zgony gracza”); plain values stay nouns („Czas rundy”, „Grawitacja”, „Liczba graczy”, „Kasa na start”).
+- **Checks** Is/Has = „Czy …” („Czy żyje”, „Czy bot”, „Czy w drużynie”, „Czy ma perka”, „Czy leży”, „Czy
+  freezetime”).
+- **Flow**: Branch „Rozgałęzienie”, Delay „Opóźnienie”, Repeat „Powtarzaj”, Countdown „Odliczanie”, For Each
+  Player „Dla każdego gracza”, For Each Entity „Dla każdej encji”, Compare „Porównaj”, Math „Działanie”, And / Or
+  „I / Lub”, Not „Zaprzeczenie”, Function „Funkcja”, Call Function „Wywołaj Funkcję”, Pick Random Player „Losowy
+  gracz”, Random Number „Losowa liczba”.
+- In help text, node titles go in „…” with their Polish wording („użyj „Dla każdego gracza””); pin and setting
+  names are written bare, capitalized as on the node (Potem, Kto, Tylko ci, Zostaw nóż).
+- Titles of later nodes already named in part 1's help (use these): Is Valid „Czy prawidłowy”, For Each Creature
+  „Dla każdego stwora”, Select „Wybór”, Arrays > For Each „Tablice > Dla każdego”, Players In Radius „Gracze w
+  promieniu”, Entities In Radius „Encje w promieniu”, Find Entities „Znajdź encje”, Get Transform „Pobierz
+  transformację”, Get Entity Transform „Pobierz transformację encji”, Player About To Be Hurt „Gracz zaraz
+  oberwie”, Switch To Weapon „Przełącz na broń”, Remove Weapon „Zabierz broń”, Play Sound 2D „Odtwórz dźwięk 2D”,
+  Kill Feed Line „Linia killfeedu” (category Messages „Wiadomości”), Make Color „Utwórz kolor”, Color (node)
+  „Kolor”, Give Turret Kit „Daj zestaw działka”, Pickup Taken „Znajdźka zebrana”, Lobby Ended „Lobby
+  zakończone”, Kill „Zabij”, Respawn „Respawnij”, Buy Perk „Kup perka”, Strip Weapons „Zabierz bronie”, Set Setting
+  „Ustaw ustawienie”, Creature Killed „Stwór zabity”, Player Spawned „Gracz zespawnowany”.
+
+| Pin / label | Polski |
+|---|---|
+| pin types Flow / Yes/No / Anything / Struct / Trigger Volume / Objective Marker | Przepływ / Tak/Nie / Cokolwiek / Struktura / Strefa triggera / Znacznik celu |
+| Then / Each (loop body, Repeat tick) | Potem / Za każdym razem |
+| True / False | Prawda / Fałsz |
+| Break / Index / Done / Result / In / Value | Przerwij / Indeks / Gotowe / Wynik / Wejście / Wartość |
+| Condition / Who / Only these / Found / None | Warunek / Kto / Tylko ci (entities: Tylko te) / Znaleziono / Brak |
+| Spawned / Failed / Success / Moved / Failure reason | Zespawnowany / Nieudany / Sukces / Przesunięty / Powód porażki |
+| At entity / At position / At / Local offset / Rotation offset | Przy encji / Na pozycji / Przy / Lokalne przesunięcie / Obrót dodatkowy |
+| Face the way At entity faces | Obróć jak encja |
+| If the spot is blocked (+ its 5 choices) | Gdy miejsce jest zajęte: Zawsze spawnuj, ignoruj kolizje · Spróbuj obok, ale zawsze spawnuj · Spróbuj obok, nie spawnuj, jeśli dalej zajęte · Nie spawnuj, gdy zajęte · Ponawiaj co N sekund, do M prób (Unreal names kept in parentheses in help) |
+| Velocity / Speed / Scale / Gravity | Prędkość / Prędkość / Skala / Grawitacja |
+| Health / Armor / Damage / Attacker / Victim / Killer | HP / Pancerz / Obrażenia / Atakujący / Ofiara / Zabójca |
+| Hit Position / Direction / Hit zone / Normal | Miejsce trafienia / Kierunek / Strefa trafienia / Normalna |
+| Name (player) / Name (entity) | Nick / Nazwa |
+| knocked down / down / bleed out / get up / revive | powalony / leży / wykrwawić się / podnieść, wstać / podnoszenie |
+| turret / turret kit / round table / tier / pack / boss | działko / zestaw działka / tabela rund / tier / stado / boss |
+| interactable / prompt / pickup / loot / crate | obiekt interaktywny / podpowiedź / znajdźka / loot / skrzynka |
+| perk / modifier / Times (multiplier) | perk (perka, perki) / modyfikator / Razy |
+| speaker / line / reply / Picked / Timed out / Walked away | Mówiący / Kwestia / Odpowiedź / Wybrano / Czas minął / Odszedł |
+
+Stock help phrases: „Uruchamia ten node.” (exec in), „Idzie dalej, gdy skończy.” (then), „Uruchamia się, gdy
+odpowiedź brzmi tak/nie.”, „Zostaw puste, aby użyć ustawienia.”, „Wymaga kabla.”, „Opcjonalne.”, „Kabel w pinie
+o tej samej nazwie ma pierwszeństwo.”, „Wybierz: a, b, c.”, „Liczba od 0 do 100.” (decimal comma: 0,1), „Wł.
+albo wył.”, „Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -).”, „Tekst: litery, cyfry, spacje i
+zwykła interpunkcja.”, „Wybierane z elementów tego trybu.”, „Uruchamia się przy: X.” (Runs on X), „X: encja
+(obiekt na mapie).” / „X: liczba.” / „X: gracz.” / „X: tak lub nie.” / „X: tekst.” / „X: pozycja lub kierunek
+(X, Y, Z).”. Examples: „„T” wypisuje w konsoli serwera to, co zwraca.” / „Gdy runda się zaczyna, uruchamia się
+„T”.” / „Gdy gracz się spawnuje, …” / „…, wynik „T” trafia do konsoli serwera.” / „…, uruchamia się „T”, a jego
+wynik trafia do konsoli serwera.”
