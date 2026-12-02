@@ -244,3 +244,37 @@ Eski toprak (Old-timers), Veteranlar, Tam odak (Locked in), Tanrılar, Hileciler
 | latency (column) | Ping | |
 | webhook | webhook | |
 | tunnel / token | tünel / token | Cloudflare UI names kept in English |
+
+## Backend messages and map editor (added with server)
+
+| English | Turkish | Notes |
+|---|---|---|
+| Couldn't X ({{reason}}). | X yapılamadı ({{reason}}). | passive "-ılamadı/-enemedi", reason stays at the end |
+| hidden server | gizli sunucu | bot training / test runs |
+| simulation | simülasyon | |
+| map knowledge | harita bilgisi | |
+| area (nav) / place name | alan / bölge adı | |
+| hints (bot) | ipuçları | |
+| creature / creature type | yaratık / yaratık türü | Creature Studio kept |
+| kinds of people (people.ini) | insan tipleri | |
+| graph (Studio) | grafik | Timeline, Tick, Update, node kept |
+| data table | veri tablosu | |
+| brush, entity, texture, classname, prefab, visgroup, WAD, grid | same, apostrophe for suffixes (brush'ı, entity'nin, texture'ı) | |
+| face (brush) | yüzey | |
+| corner / vertex | köşe | |
+| shear, carve, hollow | shear, oyma (carve), hollow | |
+| component (ls_ entities) | bileşen | |
+| kit (mode map kit) | kit / mod harita kiti | |
+| compiler | derleyici | |
+| remix | remix | |
+| editable source | düzenlenebilir kaynak | |
+| screenshot | ekran görüntüsü | |
+| catalog (setup) | katalog | |
+| install record | kurulum kaydı | |
+| checksum | checksum | |
+| CrossOver bottle | CrossOver bottle'ı | |
+| Applications (Mac folder) | Uygulamalar klasörü | |
+| My plugins | Pluginlerim | "plugin" takes suffixes without apostrophe: plugini, pluginler |
+| picker (file) | seçici | |
+| design (spray) | tasarım | |
+| claim (token) | sahiplenme (token'ı) | |
