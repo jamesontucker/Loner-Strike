@@ -6,7 +6,7 @@ import { BusyButton, Info, Sheet, useConfirm, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
 import type { Job } from "./Setup";
 import { capName, NameLeft } from "../serverName";
-import { serverText, tr, Trans } from "../i18n";
+import { serverText, tr, Trans, fmtDate } from "../i18n";
 
 /** Backing up servers and this computer's own game to a .lsbackup file, and restoring
  *  one: onto a new server here or on a Linux machine, over a server, or onto the game. */
@@ -284,7 +284,7 @@ function PrefsBack({ file, prefs }: { file: string; prefs: AppPrefs }) {
 function made(stamp: string) {
   const m = /^(\d{4})(\d{2})(\d{2})/.exec(stamp);
   if (!m) return "";
-  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  return fmtDate(Date.UTC(+m[1], +m[2] - 1, +m[3]), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 /** The Restore window: pick a backup, what's restored from it and where. */

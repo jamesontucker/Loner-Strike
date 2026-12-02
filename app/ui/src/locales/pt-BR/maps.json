@@ -40,6 +40,7 @@
   "hidden": "Ocultos",
   "hiddenNote": "Mapas ocultos continuam instalados, mas ficam de fora das listas, do menu de mapas no jogo e das votações de mapa. Os bots levam alguns minutos para aprender um mapa na primeira vez que ele é jogado. No Counter-Strike 1.6, os mapas próprios do Condition Zero (que o 1.6 não carrega) só aparecem quando você os escolhe aqui.",
   "hiding": "Ocultando…",
+  "hide": "Ocultar",
   "hint": {
     "playNow": "Escolha um mapa para jogar nele no modo atual.",
     "start": "Escolha um mapa para iniciar um jogo nele.",

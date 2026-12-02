@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { copyText, getJsonAt, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, LoadError, SectionHead, Switch, useConfirm, useToast } from "../ui";
-import { useT, serverText } from "../i18n";
+import { useT, serverText, fmtDate } from "../i18n";
 
 // Settings > AI agents: Loner-Strike's Tools for coding agents (Claude Code and others) over
 // MCP. The server side is app/src-tauri/src/mcp/; how to connect is in docs/MCP.md.
@@ -186,7 +186,7 @@ export function AgentSettings() {
                 <ul className="agent-log" style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: 260, overflowY: "auto", display: "grid", gap: 4 }}>
                   {log.map((r) => (
                     <li key={r.n} className={`agent-log-${r.outcome}`}>
-                      <span className="muted">{new Date(r.at * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>{" "}
+                      <span className="muted">{fmtDate(r.at * 1000, { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>{" "}
                       <b>{r.tool}</b>
                       {r.detail && <span className="mono small"> {r.detail}</span>}
                       {r.outcome !== "done" && <span className={r.outcome === "failed" ? "err-text" : "muted"}> {t(OUTCOME[r.outcome])}{r.note ? `: ${r.note}` : ""}</span>}

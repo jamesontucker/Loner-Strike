@@ -6,7 +6,7 @@ import { BusyButton, Info, Sheet, Switch, useConfirm, useToast } from "../ui";
 import { openTab } from "./goto";
 import { describeRoles, previewInvite } from "./communityRoles"; // P5: community roles
 import { DocsLink } from "./DocsLink"; // P5
-import { tr, Trans, serverText } from "../i18n";
+import { tr, Trans, serverText, fmtDate } from "../i18n";
 
 /**
  * Shared control (control/ in the app): friends with Loner-Strike help run a server from
@@ -56,7 +56,7 @@ const keyOf = (a: Activity) => a.id ?? `${a.member}:${a.at}`;
 /** "20261107-142233" -> "7 Nov 2026" */
 function made(stamp: string) {
   const m = /^(\d{4})(\d{2})(\d{2})/.exec(stamp ?? "");
-  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+  return m ? fmtDate(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), { day: "numeric", month: "short", year: "numeric" }) : "";
 }
 
 /** "in 23 hours", "in 40 minutes" */
@@ -99,7 +99,7 @@ export function ago(unix: number | null | undefined) {
   if (s < 3600) return tr("sharing:timeAgo.minutes", { count: Math.round(s / 60) });
   if (s < 86400) return tr("sharing:timeAgo.hours", { count: Math.round(s / 3600) });
   if (s < 172800) return tr("sharing:ago.yesterday");
-  return new Date(unix * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  return fmtDate(unix * 1000, { day: "numeric", month: "short" });
 }
 
 const CMD_WORDS = (): Record<string, string> => ({

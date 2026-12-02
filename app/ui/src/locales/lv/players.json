@@ -142,6 +142,11 @@
   "slaying": "Nogalina…",
   "spectate": "Skatīties",
   "steamidCopied": "SteamID nokopēts",
+  "teamName": {
+    "t": "Teroristi",
+    "ct": "Pretteroristi",
+    "spec": "Skatītāji"
+  },
   "swapping": "Maina…",
   "switching": "Pārslēdz…",
   "unfreezing": "Atsaldē…",
@@ -158,6 +163,8 @@
     "elites": "Dual Elites",
     "grenades": "Granātu komplekts"
   },
+  "whoPeople": "Cilvēki",
+  "whoBots": "Boti",
   "you": "Tu",
   "role": {
     "nowAdmin": "{{name}} tagad ir admins",

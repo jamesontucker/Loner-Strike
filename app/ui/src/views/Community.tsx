@@ -10,7 +10,7 @@ import { ck, failed, OFFLINE, STEAMID, MuteControl, type Data, type Err, type Fi
 import { ShareList } from "./ShareList";
 import { BanList, PlayerHistory } from "./Admins";
 import { takeSub, TabLink } from "./goto";
-import { tr, Trans, serverText } from "../i18n";
+import { tr, Trans, serverText, fmtDate, fmtNumber } from "../i18n";
 
 type StatRow = {
   pos: number;
@@ -52,8 +52,8 @@ const HEAD = (): Record<CommunityPart, [string, string]> => ({
 function clockTime(t: number) {
   const d = new Date(t * 1000);
   const today = new Date();
-  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  return d.toDateString() === today.toDateString() ? time : `${d.toLocaleDateString([], { day: "numeric", month: "short" })} ${time}`;
+  const time = fmtDate(d, { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === today.toDateString() ? time : `${fmtDate(d, { day: "numeric", month: "short" })} ${time}`;
 }
 
 function played(s: number) {
@@ -378,13 +378,13 @@ function StatsTab({ d, setD }: { d: Data; setD: SetData }) {
                   <li key={key} className="cm-stat-item">
                     <button className="cm-stat" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}>
                       <span className="cm-pos">{p.pos}</span>
-                      <span className="cm-name">{p.name}</span>
-                      <span data-label="Kills">{p.k}</span>
-                      <span data-label="Deaths">{p.d}</span>
-                      <span data-label="K/D">{p.kd.toFixed(2)}</span>
-                      <span data-label="HS">{p.hs_pct}%</span>
-                      <span data-label="Acc.">{p.shots ? `${p.acc}%` : "-"}</span>
-                      <span data-label="Played">{played(p.time)}</span>
+                      <span className="cm-name" title={p.name}>{p.name}</span>
+                      <span data-label={tr("moderation:statsTab.kills")}>{p.k}</span>
+                      <span data-label={tr("moderation:statsTab.deaths")}>{p.d}</span>
+                      <span data-label={tr("moderation:statsTab.kD")}>{p.kd.toFixed(2)}</span>
+                      <span data-label={tr("moderation:statsTab.hs")}>{p.hs_pct}%</span>
+                      <span data-label={tr("moderation:statsTab.acc")}>{p.shots ? `${p.acc}%` : "-"}</span>
+                      <span data-label={tr("moderation:statsTab.played")}>{played(p.time)}</span>
                     </button>
                     {open === key && <StatDetail p={p} d={d} setD={setD} />}
                   </li>
@@ -432,8 +432,8 @@ function StatDetail({ p, d, setD }: { p: StatRow; d: Data; setD: SetData }) {
       <dl className="cm-facts">
         <div><dt>{tr("moderation:statDetail.serverRank")}</dt><dd>{p.rank}</dd></div>
         <div><dt>{tr("moderation:statDetail.headshots")}</dt><dd>{p.hs}</dd></div>
-        <div><dt>{tr("moderation:statDetail.damage")}</dt><dd>{p.dmg.toLocaleString()}</dd></div>
-        <div><dt>{tr("moderation:statDetail.shotsHits")}</dt><dd>{p.shots.toLocaleString()} / {p.hits.toLocaleString()}</dd></div>
+        <div><dt>{tr("moderation:statDetail.damage")}</dt><dd>{fmtNumber(p.dmg)}</dd></div>
+        <div><dt>{tr("moderation:statDetail.shotsHits")}</dt><dd>{fmtNumber(p.shots)} / {fmtNumber(p.hits)}</dd></div>
         <div><dt>{tr("moderation:statDetail.teamKills")}</dt><dd>{p.tk}</dd></div>
         <div><dt>{tr("moderation:statDetail.bombs")}</dt><dd>{tr("moderation:statDetail.plantedWentOffDefused", { planted: p.bomb.planted, exploded: p.bomb.exploded, defused: p.bomb.defused })}</dd></div>
       </dl>

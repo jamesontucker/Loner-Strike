@@ -421,8 +421,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
               ) : (
                 !currentTarget() && !picked.hidden && <button className="btn primary" onClick={() => startOn(picked.name)}>{t("startOn", { map: picked.name })}</button>
               )}
-              <BusyButton busy={busy(key(`flag:fav:${picked.name}`))} label={picked.fav ? t("removeFromFavorites") : "Favorite"} busyLabel={t("saving")} onClick={() => flag(picked, "fav", !picked.fav)} />
-              <BusyButton busy={busy(key(`flag:hidden:${picked.name}`))} label={picked.hidden ? t("showAgain") : "Hide"} busyLabel={picked.hidden ? t("showing") : t("hiding")} onClick={() => flag(picked, "hidden", !picked.hidden)} />
+              <BusyButton busy={busy(key(`flag:fav:${picked.name}`))} label={picked.fav ? t("removeFromFavorites") : t("addToFavorites")} busyLabel={t("saving")} onClick={() => flag(picked, "fav", !picked.fav)} />
+              <BusyButton busy={busy(key(`flag:hidden:${picked.name}`))} label={picked.hidden ? t("showAgain") : t("hide")} busyLabel={picked.hidden ? t("showing") : t("hiding")} onClick={() => flag(picked, "hidden", !picked.hidden)} />
               {canTeach && picked.nav && (
                 <span className="row">
                   <BusyButton busy={busy(key(`send:${picked.name}`))} label={t("sendToServers")} busyLabel={t("sending")} onClick={() => sendNav(picked.name)} />

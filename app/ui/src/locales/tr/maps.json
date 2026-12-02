@@ -40,6 +40,7 @@
   "hidden": "Gizli",
   "hiddenNote": "Gizli haritalar kurulu kalır ama listelerde, oyun içi harita menüsünde ve harita oylamalarında yer almaz. Botlar bir haritayı ilk oynandığında birkaç dakikada öğrenir. Counter-Strike 1.6'da Condition Zero'nun kendi haritaları (1.6 bunları yükleyemez) sadece burada seçersen görünür.",
   "hiding": "Gizleniyor…",
+  "hide": "Gizle",
   "hint": {
     "playNow": "Şu anki modda oynamak için bir harita seç.",
     "start": "Üzerinde oyun başlatmak için bir harita seç.",

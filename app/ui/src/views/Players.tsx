@@ -6,7 +6,7 @@ import type { AdminList, AdminReply, AdminRole, Online, Player } from "../types"
 import { BusyButton, SectionHead, useAskText, useCommand, useConfirm, useToast } from "../ui";
 import { ck, failed, MuteControl, OFFLINE, STEAMID, type Data as CommunityData, type Err } from "./MuteControl";
 import { TabLink } from "./goto";
-import { serverText, tr, Trans, useT } from "../i18n";
+import { serverText, tr, Trans, useT, fmtDate, fmtNumber } from "../i18n";
 
 const WEAPONS = (): [string, string][] => [
   ["weapon_ak47", "AK-47"], ["weapon_m4a1", "M4A1"], ["weapon_awp", "AWP"], ["weapon_deagle", tr("players:weapons.deagle")],
@@ -34,8 +34,8 @@ function addDays(day: string, n: number) {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
-const dayDate = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const shortDate = (t: number) => new Date(t * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+const dayDate = (day: string) => fmtDate(new Date(`${day}T00:00:00Z`), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const shortDate = (t: number) => fmtDate(t * 1000, { day: "numeric", month: "short", year: "numeric" });
 
 export function Players({ data, refresh }: { data: Online; refresh: () => void }) {
   const { t } = useT("players");
@@ -52,7 +52,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   const [who, setWho] = useState<"all" | "people" | "bots">("all");
   const counted = data.players.filter((p) => p.team === "T" || p.team === "CT" || p.team === "SPEC");
   const nBots = counted.filter((p) => p.bot).length;
-  const teams: [string, string, string][] = [["T", "Terrorists", "t"], ["CT", "Counter-Terrorists", "ct"], ["SPEC", "Spectators", "spec"]];
+  const teams: [string, string, string][] = [["T", t("teamName.t"), "t"], ["CT", t("teamName.ct"), "ct"], ["SPEC", t("teamName.spec"), "spec"]];
 
   const admins = useAdminList();
   const roster = admins.data;
@@ -289,7 +289,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           {nBots > 0 && nBots < counted.length && (
             <div className="row" role="group" aria-labelledby="pa-show">
               <span className="pa-label" id="pa-show">{t("show")}</span>
-              {([["all", "Everyone", counted.length], ["people", "People", counted.length - nBots], ["bots", "Bots", nBots]] as const).map(([id, label, n]) => (
+              {([["all", t("everyone"), counted.length], ["people", t("whoPeople"), counted.length - nBots], ["bots", t("whoBots"), nBots]] as const).map(([id, label, n]) => (
                 <button key={id} className="chip" aria-pressed={who === id} onClick={() => setWho(id)}>
                   {label} <span className="chip-n">{n}</span>
                 </button>
@@ -335,7 +335,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
                         <span className={`hp${p.hp && p.hp < 35 ? " low" : ""}`} role="meter" aria-label={t("health")} aria-valuenow={Math.max(0, p.hp)} aria-valuemin={0} aria-valuemax={Math.max(100, p.hp)}>
                           <i style={{ width: `${Math.min(100, p.hp)}%` }} />
                         </span>
-                        <span className="num"><span className="ls-sr">{t("money")} </span>${p.money.toLocaleString()}</span>
+                        <span className="num"><span className="ls-sr">{t("money")} </span>${fmtNumber(p.money)}</span>
                         <span className="num kd"><span className="ls-sr">{t("killsDeaths")} </span>{p.frags}/{p.deaths}</span>
                       </button>
                       <div className="prow-act">{rowActions(p)}</div>
@@ -428,5 +428,5 @@ function line(e: Record<string, unknown>) {
 }
 
 function timeOf(t: number) {
-  return t ? new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+  return t ? fmtDate(t * 1000, { hour: "2-digit", minute: "2-digit" }) : "";
 }

@@ -138,6 +138,11 @@
   "slaying": "处死中…",
   "spectate": "观战",
   "steamidCopied": "已复制 SteamID",
+  "teamName": {
+    "t": "恐怖分子",
+    "ct": "反恐精英",
+    "spec": "观察者"
+  },
   "swapping": "交换中…",
   "switching": "切换中…",
   "unfreezing": "解冻中…",
@@ -154,6 +159,8 @@
     "elites": "双枪（Dual Elites）",
     "grenades": "手雷包"
   },
+  "whoPeople": "真人",
+  "whoBots": "机器人",
   "you": "你",
   "role": {
     "nowAdmin": "{{name}} 现在是管理员了",

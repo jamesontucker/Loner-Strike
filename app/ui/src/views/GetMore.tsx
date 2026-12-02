@@ -483,7 +483,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
 /** What you have of some kinds of GameBanana content in your own game, with Remove on each
  *  and a way to get more of that kind (Get more, opened on it): a chip per kind when there's
  *  more than one. */
-const KIND_NAMES = (): Record<string, string> => ({ skins: tr("getMore:weaponSkins"), players: tr("getMore:playerModels"), sprays: "Sprays", sprites: "Effects", gui: tr("getMore:hudMenus"), sounds: "Sounds", textures: "Textures" });
+const KIND_NAMES = (): Record<string, string> => ({ skins: tr("getMore:weaponSkins"), players: tr("getMore:playerModels"), sprays: tr("getMore:section.sprays.name"), sprites: tr("getMore:effects"), gui: tr("getMore:hudMenus"), sounds: tr("getMore:sounds"), textures: tr("getMore:section.textures.name") });
 export function MyContent({ kinds, title, note, empty }: { kinds: string[]; title: string; note: string; empty: string }) {
   const { t } = useT("getMore");
   const [kind, setKind] = useState<string>(kinds.length > 1 ? "all" : kinds[0]);

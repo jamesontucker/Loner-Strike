@@ -40,6 +40,7 @@
   "hidden": "Hidden",
   "hiddenNote": "Hidden maps stay installed but are left out of lists, the in-game map menu and map votes. Bots spend a few minutes learning a map the first time it's played. In Counter-Strike 1.6, Condition Zero's own maps (which 1.6 can't load) show only when you pick them here.",
   "hiding": "Hiding…",
+  "hide": "Hide",
   "hint": {
     "playNow": "Pick a map to play it in the current mode.",
     "start": "Pick a map to start a game on it.",

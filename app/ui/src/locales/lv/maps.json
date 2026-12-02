@@ -40,6 +40,7 @@
   "hidden": "Paslēptās",
   "hiddenNote": "Paslēptās kartes paliek instalētas, bet netiek rādītas sarakstos, spēles karšu izvēlnē un karšu balsojumos. Kad karti spēlē pirmo reizi, boti dažas minūtes to mācās. Spēlē Counter-Strike 1.6 Condition Zero kartes (ko 1.6 nevar ielādēt) rādās tikai tad, ja izvēlies tās šeit.",
   "hiding": "Paslēpj…",
+  "hide": "Paslēpt",
   "hint": {
     "playNow": "Izvēlies karti, lai spēlētu to pašreizējā režīmā.",
     "start": "Izvēlies karti, lai sāktu tajā spēli.",

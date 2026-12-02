@@ -142,6 +142,11 @@
   "slaying": "Dando slay…",
   "spectate": "Espectar",
   "steamidCopied": "SteamID copiado",
+  "teamName": {
+    "t": "Terroristas",
+    "ct": "Contra-Terroristas",
+    "spec": "Espectadores"
+  },
   "swapping": "Trocando…",
   "switching": "Trocando…",
   "unfreezing": "Descongelando…",
@@ -158,6 +163,8 @@
     "elites": "Dual Elites",
     "grenades": "Pacote de granadas"
   },
+  "whoPeople": "Pessoas",
+  "whoBots": "Bots",
   "you": "Você",
   "role": {
     "nowAdmin": "{{name}} agora é admin",

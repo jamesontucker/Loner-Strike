@@ -40,6 +40,7 @@
   "hidden": "Ausgeblendet",
   "hiddenNote": "Ausgeblendete Maps bleiben installiert, fehlen aber in Listen, im Map-Menü im Spiel und in Map-Votes. Bots brauchen ein paar Minuten, um eine Map zu lernen, wenn sie zum ersten Mal gespielt wird. In Counter-Strike 1.6 erscheinen die eigenen Maps von Condition Zero (die 1.6 nicht laden kann) nur, wenn du sie hier auswählst.",
   "hiding": "Blendet aus…",
+  "hide": "Ausblenden",
   "hint": {
     "playNow": "Wähle eine Map, um sie im aktuellen Modus zu spielen.",
     "start": "Wähle eine Map, um darauf ein Spiel zu starten.",

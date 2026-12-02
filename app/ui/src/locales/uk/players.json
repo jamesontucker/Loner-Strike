@@ -144,6 +144,11 @@
   "slaying": "Вбивство…",
   "spectate": "У глядачі",
   "steamidCopied": "SteamID скопійовано",
+  "teamName": {
+    "t": "Терористи",
+    "ct": "Контртерористи",
+    "spec": "Глядачі"
+  },
   "swapping": "Обмін…",
   "switching": "Перемикання…",
   "unfreezing": "Розморожування…",
@@ -160,6 +165,8 @@
     "elites": "Dual Elites",
     "grenades": "Набір гранат"
   },
+  "whoPeople": "Люди",
+  "whoBots": "Боти",
   "you": "Ти",
   "role": {
     "nowAdmin": "{{name}} тепер адмін",

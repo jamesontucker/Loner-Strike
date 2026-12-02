@@ -8,7 +8,7 @@ import { NeedsSetup } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { LinkHelp, SupporterVip } from "./Roles"; // P5: community roles
 import { useDirty, useNav } from "../store";
-import { tr, Trans, serverText } from "../i18n";
+import { tr, Trans, serverText, fmtDate } from "../i18n";
 
 type Role = "owner" | "admin" | "moderator" | "vip";
 type Person = { id: string; name: string; role: Role; expires: string | null; note: string; expired: boolean };
@@ -66,7 +66,7 @@ function addDays(day: string, n: number) {
 function niceDate(day: string, today: string) {
   const d = new Date(`${day}T00:00:00Z`);
   const sameYear = day.slice(0, 4) === today.slice(0, 4);
-  return d.toLocaleDateString([], { day: "numeric", month: "short", year: sameYear ? undefined : "numeric", timeZone: "UTC" });
+  return fmtDate(d, { day: "numeric", month: "short", year: sameYear ? undefined : "numeric", timeZone: "UTC" });
 }
 
 function expiry(p: Person, today: string) {
@@ -80,7 +80,7 @@ function ago(t: number) {
   if (s < 3600) return tr("admins:ago.justNow");
   if (s < 86400) return tr("common:units.hAgo", { n: Math.floor(s / 3600) });
   if (s < 86400 * 30) return tr("common:units.dAgo", { n: Math.floor(s / 86400) });
-  return new Date(t * 1000).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+  return fmtDate(t * 1000, { day: "numeric", month: "short", year: "numeric" });
 }
 
 /** What the "Give…" menu offers: a role, and for VIP how long. */

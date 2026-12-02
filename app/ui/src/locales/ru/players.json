@@ -144,6 +144,11 @@
   "slaying": "Убийство…",
   "spectate": "В наблюдатели",
   "steamidCopied": "SteamID скопирован",
+  "teamName": {
+    "t": "Террористы",
+    "ct": "Спецназ",
+    "spec": "Наблюдатели"
+  },
   "swapping": "Смена…",
   "switching": "Переключение…",
   "unfreezing": "Разморозка…",
@@ -160,6 +165,8 @@
     "elites": "Dual Elites",
     "grenades": "Набор гранат"
   },
+  "whoPeople": "Люди",
+  "whoBots": "Боты",
   "you": "Ты",
   "role": {
     "nowAdmin": "{{name}} теперь админ",

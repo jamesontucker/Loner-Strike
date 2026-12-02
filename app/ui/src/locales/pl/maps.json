@@ -40,6 +40,7 @@
   "hidden": "Ukryte",
   "hiddenNote": "Ukryte mapy zostają zainstalowane, ale nie ma ich na listach, w menu map w grze ani w głosowaniach. Za pierwszym razem boty uczą się mapy kilka minut. W Counter-Strike 1.6 mapy Condition Zero (których 1.6 nie wczyta) pojawiają się tylko, gdy je tu wybierzesz.",
   "hiding": "Ukrywanie…",
+  "hide": "Ukryj",
   "hint": {
     "playNow": "Wybierz mapę, żeby zagrać na niej w obecnym trybie.",
     "start": "Wybierz mapę, żeby zacząć na niej grę.",

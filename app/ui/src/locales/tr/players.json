@@ -138,6 +138,11 @@
   "slaying": "Slay ediliyor…",
   "spectate": "İzle",
   "steamidCopied": "SteamID kopyalandı",
+  "teamName": {
+    "t": "Teröristler",
+    "ct": "Anti-Teröristler",
+    "spec": "İzleyiciler"
+  },
   "swapping": "Değiştiriliyor…",
   "switching": "Değiştiriliyor…",
   "unfreezing": "Dondurma kaldırılıyor…",
@@ -154,6 +159,8 @@
     "elites": "Dual Elites",
     "grenades": "El bombası paketi"
   },
+  "whoPeople": "Kişiler",
+  "whoBots": "Botlar",
   "you": "Sen",
   "role": {
     "nowAdmin": "{{name}} artık admin",
