@@ -37,9 +37,9 @@
     }
   },
   "bot_join_team": {
-    "name": "Bots entram no",
+    "name": "Time dos bots",
     "options": {
-      "0": "Qualquer time",
+      "0": "Qualquer",
       "1": "TR",
       "2": "CT"
     }
@@ -147,7 +147,7 @@
     }
   },
   "gm_hack_noflash": {
-    "name": "No flash e no smoke",
+    "name": "No flash / no smoke",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -421,7 +421,7 @@
     }
   },
   "gm_rtv": {
-    "name": "Rock the vote (rtv)",
+    "name": "Votação de mapa (rtv)",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
@@ -474,7 +474,7 @@
     }
   },
   "wc3_xp_multiplier": {
-    "name": "Velocidade de level",
+    "name": "Velocidade para upar",
     "options": {
       "0": "Muito rápida",
       "1": "Rápida",
@@ -539,7 +539,7 @@
     }
   },
   "hns_hidetime": {
-    "name": "Tempo para esconder",
+    "name": "Tempo para se esconder",
     "options": {
       "0": "5s",
       "1": "10s",
@@ -548,7 +548,7 @@
     }
   },
   "hns_hiders_flashbangs": {
-    "name": "Flashbangs de quem esconde",
+    "name": "Flashbangs de quem se esconde",
     "options": {
       "0": "Nenhuma",
       "1": "Uma",
@@ -559,7 +559,7 @@
     "name": "Atravessar jogadores",
     "options": {
       "0": "Desligado",
-      "1": "Companheiros",
+      "1": "Só o time",
       "2": "Todos"
     }
   },
@@ -713,7 +713,7 @@
     }
   },
   "dr_bot_trap_chance": {
-    "name": "Vontade do bot de ativar",
+    "name": "Vontade do bot de ativar armadilhas",
     "options": {
       "0": "Baixa",
       "1": "Normal",
@@ -1171,9 +1171,9 @@
     }
   },
   "gg_kills_botmod": {
-    "name": "Kills em bots valem",
+    "name": "Valor das kills em bots",
     "options": {
-      "0": "Inteira",
+      "0": "Inteiro",
       "1": "Metade"
     }
   },
@@ -1384,7 +1384,7 @@
     }
   },
   "gm_autorespawn": {
-    "name": "Respawn instantâneo",
+    "name": "Respawn instantâneo para mim",
     "options": {
       "0": "Desligado",
       "1": "Ligado"
