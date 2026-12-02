@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { copyText, getJsonAt, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, LoadError, SectionHead, Switch, useConfirm, useToast } from "../ui";
+import { useT, serverText } from "../i18n";
 
 // Settings > AI agents: Loner-Strike's Tools for coding agents (Claude Code and others) over
 // MCP. The server side is app/src-tauri/src/mcp/; how to connect is in docs/MCP.md.
@@ -26,10 +27,12 @@ type Agents = {
 type Setup = { client: string; label: string; kind: "stdio" | "http"; where: string; text: string };
 
 const KEY = ["mcpAgents"];
-const OUTCOME: Record<Row["outcome"], string> = { done: "Done", refused: "Not allowed", failed: "Didn't work" };
+// (keys: translated when shown)
+const OUTCOME: Record<Row["outcome"], string> = { done: "agents:done", refused: "agents:notAllowed", failed: "agents:didnTWork" };
 
 /** The AI agents section (computer only: it shows the token). */
 export function AgentSettings() {
+  const { t } = useT("agents");
   const q = useQuery({
     queryKey: KEY,
     queryFn: ({ signal }) => getJsonAt<Agents>("/api/mcp", null, signal),
@@ -48,35 +51,35 @@ export function AgentSettings() {
   const [portText, setPortText] = useState<string | null>(null);
 
   type Answer = Partial<Agents> & { error?: string | null };
-  const post = (path: string, body: unknown = {}) => postJson<Answer>(path, body).catch((): Answer => ({ error: "Couldn't reach the app." }));
+  const post = (path: string, body: unknown = {}) => postJson<Answer>(path, body).catch((): Answer => ({ error: t("couldnTReachTheApp") }));
   const save = (key: string, body: { enabled?: boolean; changes?: boolean; keep?: boolean; port?: number }, label: string) =>
     run(key, async () => {
       const r = await post("/api/mcp", body);
-      if (r.enabled === undefined) return toast(r.error ?? "Couldn't change that setting.", true);
+      if (r.enabled === undefined) return toast(r.error ?? t("couldnTChangeThatSetting"), true);
       queryClient.setQueryData(KEY, r);
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
     }, label);
-  const setOn = (enabled: boolean) => save("mcp:on", { enabled }, enabled ? "Turning on AI agents…" : "Turning off AI agents…");
+  const setOn = (enabled: boolean) => save("mcp:on", { enabled }, enabled ? t("turningOnAiAgents") : t("turningOffAiAgents"));
   const setChanges = async (changes: boolean) => {
-    if (changes && !(await ask("Let AI agents change things? They can then edit maps and navs in the tools and start, stop and change your servers. You're asked here before anything that overwrites a file or stops people playing.", { ok: "Allow changes" }))) return;
-    await save("mcp:changes", { changes }, "Saving the setting…");
+    if (changes && !(await ask(t("letAiAgentsChangeThings"), { ok: t("allowChanges") }))) return;
+    await save("mcp:changes", { changes }, t("savingTheSetting"));
   };
   const newToken = async () => {
-    if (!(await ask("Make a new token? HTTP setups with the old one stop working until you copy the setup again. The stdio bridge picks up the new one by itself.", { ok: "New token", danger: true }))) return;
+    if (!(await ask(t("makeANewTokenHttp"), { ok: t("newToken"), danger: true }))) return;
     await run("mcp:token", async () => {
       const r = await post("/api/mcp/token");
-      if (r.error && !r.token) return toast(r.error, true);
+      if (r.error && !r.token) return toast(serverText(r), true);
       queryClient.setQueryData(KEY, r);
-      toast("New token made.");
-    }, "Making a new token…");
+      toast(t("newTokenMade"));
+    }, t("makingANewToken"));
   };
   const clearLog = () => run("mcp:clear", async () => {
     const r = await post("/api/mcp/log/clear");
     if (r.token) queryClient.setQueryData(KEY, r);
-  }, "Clearing…");
+  }, t("clearing"));
   const copy = async (s: Setup | undefined) => {
-    if (s && (await copyText(s.text))) toast(s.where.startsWith("Run") ? "Copied. Paste it in a terminal." : `Copied. Paste it into ${s.where.split(" (")[0]}.`);
-    else toast("Couldn't copy. Select the text and copy it by hand.", true);
+    if (s && (await copyText(s.text))) toast(s.where.startsWith("Run") ? t("copiedTerminal") : t("copiedInto", { where: s.where.split(" (")[0] }));
+    else toast(t("couldnTCopySelectThe"), true);
   };
   const pickClient = (c: string) => {
     setClient(c);
@@ -89,45 +92,45 @@ export function AgentSettings() {
     const n = Number(portText);
     setPortText(null);
     if (!a || !portText || n === a.port_pref) return;
-    if (!Number.isInteger(n) || n < 1024 || n > 65535) return toast("Pick a port from 1024 to 65535.", true);
-    save("mcp:port", { port: n }, "Moving to the new port…");
+    if (!Number.isInteger(n) || n < 1024 || n > 65535) return toast(t("pickAPortFrom1024"), true);
+    save("mcp:port", { port: n }, t("movingToTheNewPort"));
   };
   const log = [...(a?.log ?? [])].reverse();
 
   return (
     <section>
-      <SectionHead docs="mcp" title="AI agents" note="Let coding agents like Claude Code use Loner-Strike's Tools (Beta): read maps, check them for bots, build in the map editor, fix navs, run your servers. Only programs on this computer with the token can connect." />
+      <SectionHead docs="mcp" title={t("aiAgents")} note={t("letCodingAgentsLikeClaude")} />
       <div className="panel settings-list agent-settings">
-        {q.isError && !a && <LoadError text="Couldn't load this setting." onRetry={() => q.refetch()} />}
+        {q.isError && !a && <LoadError text={t("couldnTLoadThisSetting")} onRetry={() => q.refetch()} />}
         <div className="row between setting-line toggle">
           <div>
-            <b>Let AI agents connect</b>
-            <p className="muted">Off unless you turn it on. Agents can only look until you also allow changes.</p>
+            <b>{t("letAiAgentsConnect")}</b>
+            <p className="muted">{t("offUnlessYouTurnIt")}</p>
           </div>
-          <Switch on={!!a?.enabled} label="Let AI agents connect" disabled={!a || busy("mcp:on")} onChange={setOn} />
+          <Switch on={!!a?.enabled} label={t("letAiAgentsConnect")} disabled={!a || busy("mcp:on")} onChange={setOn} />
         </div>
         {a?.enabled && (
           <>
             <div className="row between setting-line toggle">
               <div>
-                <b>Allow changes</b>
-                <p className="muted">Edit maps and navs, start and stop servers. You're asked before anything that overwrites a file or stops people playing.</p>
+                <b>{t("allowChanges")}</b>
+                <p className="muted">{t("editMapsAndNavsStart")}</p>
               </div>
-              <Switch on={a.changes} label="Allow AI agents to change things" disabled={busy("mcp:changes")} onChange={setChanges} />
+              <Switch on={a.changes} label={t("allowAiAgentsToChange")} disabled={busy("mcp:changes")} onChange={setChanges} />
             </div>
             {a.error && <p className="err-text">{a.error}</p>}
             {a.running && setup && (
               <div className="setting-line stack-tight">
                 <div className="row between">
                   <div>
-                    <b>Connect an agent</b>
-                    <p className="muted">Set it up once. The usual setup starts Loner-Strike's bridge, which finds the app by itself, so it keeps working after restarts.</p>
+                    <b>{t("connectAnAgent")}</b>
+                    <p className="muted">{t("setItUpOnceThe")}</p>
                   </div>
                   <div className="row nowrap">
-                    <select value={setup.client} onChange={(e) => pickClient(e.target.value)} aria-label="Your agent">
+                    <select value={setup.client} onChange={(e) => pickClient(e.target.value)} aria-label={t("yourAgent")}>
                       {clients.map((c) => <option key={c.client} value={c.client}>{c.label}</option>)}
                     </select>
-                    <button className="btn primary" onClick={() => copy(setup)}>Copy</button>
+                    <button className="btn primary" onClick={() => copy(setup)}>{t("copy")}</button>
                   </div>
                 </div>
                 <p className="muted">{setup.where}</p>
@@ -135,7 +138,7 @@ export function AgentSettings() {
                 {hasHttp && (
                   <label className="row nowrap">
                     <input type="checkbox" checked={http} onChange={(e) => setHttp(e.target.checked)} /> Connect over HTTP with the token instead
-                    <Info text="For agents that can't start programs, or if you prefer HTTP. The address and token are in the setup: keep the same token across restarts below, or copy it again after each restart." />
+                    <Info text={t("forAgentsThatCanT")} />
                   </label>
                 )}
               </div>
@@ -144,41 +147,41 @@ export function AgentSettings() {
               <div className="setting-line stack-tight">
                 <div className="row between toggle">
                   <div>
-                    <b>Keep the same token across restarts</b>
-                    <p className="muted">For HTTP setups. Off: a new token each time Loner-Strike starts, so an old one stops working by itself.</p>
+                    <b>{t("keepTheSameTokenAcross")}</b>
+                    <p className="muted">{t("forHttpSetupsOffA")}</p>
                   </div>
-                  <Switch on={a.keep} label="Keep the same token across restarts" disabled={busy("mcp:keep")} onChange={(keep) => save("mcp:keep", { keep }, "Saving the setting…")} />
+                  <Switch on={a.keep} label={t("keepTheSameTokenAcross")} disabled={busy("mcp:keep")} onChange={(keep) => save("mcp:keep", { keep }, t("savingTheSetting"))} />
                 </div>
                 <div className="row between">
                   <p className="muted">
                     Port{" "}
-                    <input className="search narrow" type="number" min={1024} max={65535} aria-label="Port for AI agents" value={portText ?? String(a.port_pref)} disabled={busy("mcp:port")} onChange={(e) => setPortText(e.target.value)} onBlur={savePort} onKeyDown={(e) => e.key === "Enter" && savePort()} />
+                    <input className="search narrow" type="number" min={1024} max={65535} aria-label={t("portForAiAgents")} value={portText ?? String(a.port_pref)} disabled={busy("mcp:port")} onChange={(e) => setPortText(e.target.value)} onBlur={savePort} onKeyDown={(e) => e.key === "Enter" && savePort()} />
                     {"  "}Token: <span className="mono">{showToken ? a.token : "•".repeat(12)}</span>{" "}
                     <button className="link inline" onClick={() => setShowToken((s) => !s)}>{showToken ? "Hide" : "Show"}</button>
                   </p>
-                  <BusyButton className="btn" busy={busy("mcp:token")} label="New token" busyLabel="Making…" onClick={newToken} />
+                  <BusyButton className="btn" busy={busy("mcp:token")} label={t("newToken")} busyLabel={t("making")} onClick={newToken} />
                 </div>
                 {a.port_note && <p className="muted">{a.port_note}</p>}
               </div>
             )}
             <div className="setting-line stack-tight">
-              <b>What agents can't do</b>
-              <p className="muted">Agents can do what you can in the app, through the same pages' rules. You're asked here first before anything that deletes, removes, kicks or bans, stops a server people are on, closes your game, or goes public or online. These stay yours alone:</p>
+              <b>{t("whatAgentsCanTDo")}</b>
+              <p className="muted">{t("agentsCanDoWhatYou")}</p>
               <ul className="muted" style={{ margin: 0, paddingLeft: 18 }}>
                 {(a.userOnly ?? []).map((t) => <li key={t}>{t}</li>)}
               </ul>
-              <p className="muted">Passwords, tokens and keys are never shown to agents.</p>
+              <p className="muted">{t("passwordsTokensAndKeysAre")}</p>
             </div>
             <div className="setting-line stack-tight">
               <div className="row between">
                 <div>
-                  <b>What agents did</b>
-                  <p className="muted">Since Loner-Strike started, newest first.</p>
+                  <b>{t("whatAgentsDid")}</b>
+                  <p className="muted">{t("sinceLonerStrikeStartedNewest")}</p>
                 </div>
-                {log.length > 0 && <BusyButton className="btn small" busy={busy("mcp:clear")} label="Clear" busyLabel="Clearing…" onClick={clearLog} />}
+                {log.length > 0 && <BusyButton className="btn small" busy={busy("mcp:clear")} label={t("clear")} busyLabel={t("clearing")} onClick={clearLog} />}
               </div>
               {log.length === 0 ? (
-                <p className="muted">Nothing yet.</p>
+                <p className="muted">{t("nothingYet")}</p>
               ) : (
                 <ul className="agent-log" style={{ listStyle: "none", margin: 0, padding: 0, maxHeight: 260, overflowY: "auto", display: "grid", gap: 4 }}>
                   {log.map((r) => (
@@ -186,7 +189,7 @@ export function AgentSettings() {
                       <span className="muted">{new Date(r.at * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span>{" "}
                       <b>{r.tool}</b>
                       {r.detail && <span className="mono small"> {r.detail}</span>}
-                      {r.outcome !== "done" && <span className={r.outcome === "failed" ? "err-text" : "muted"}> {OUTCOME[r.outcome]}{r.note ? `: ${r.note}` : ""}</span>}
+                      {r.outcome !== "done" && <span className={r.outcome === "failed" ? "err-text" : "muted"}> {t(OUTCOME[r.outcome])}{r.note ? `: ${r.note}` : ""}</span>}
                     </li>
                   ))}
                 </ul>
