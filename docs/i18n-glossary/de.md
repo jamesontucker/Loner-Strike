@@ -311,3 +311,34 @@ Mausrad hoch/runter, Ziffernblock.
 | model (3D) / model (AI, speech) | Model / Modell | |
 | voice (server voice program) | Voice | |
 | report (simulation) | Bericht | player reports: Meldung |
+
+## Map editor (editor)
+
+| English | German | Note |
+|---|---|---|
+| pick / what's picked | auswählen / Auswahl | „Wähle zuerst etwas aus.“ |
+| world brush / brush entity / point entity | World-Brush / Brush-Entity / Point-Entity | World stays English |
+| face | Face, pl. Faces | |
+| texture / WAD | Textur / WAD | |
+| texture lock / scale lock | Textur-Lock / Skalier-Lock | |
+| compile | kompilieren; „Kompilieren“ (panel, button) | |
+| Playtest / Publish | Playtest / Veröffentlichen | |
+| leak / leak line / pointfile | Leak / Leak-Linie / Pointfile | |
+| cordon / seal | Cordon / Abschluss | |
+| component / mode kit | Komponente / Mode-Kit | |
+| Content browser / drawer / Mine | Content-Browser / Content-Schublade / Eigene | |
+| Outline / Inspect / Checks / History | Gliederung / Inspektor / Prüfungen / Verlauf | dock tabs |
+| frame (camera) | ins Bild holen; button „Ins Bild“ | |
+| pane / view | Ansicht | Top / Front / Side: Oben / Vorne / Seite |
+| dock / float | andocken / schweben | |
+| snap (to grid) | einrasten | |
+| hollow / carve / merge / clip | Aushöhlen / Carven / Verschmelzen / Clip | |
+| tie to entity / move to world | An Entity binden / Zur World | |
+| group / ungroup | gruppieren / Gruppierung aufheben | |
+| set off (trigger) | auslösen | Löst aus / Ausgelöst von |
+| key / value (entity) | Key / Wert | keyboard key: Taste |
+| key set | Tastenset | |
+| tools: Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Auswahl, Bewegen, Drehen, Skalieren, Vertex, Box, Clip, Entity, Textur, Messen, Hinweis | |
+| orbit / pan / mouse-look | orbiten / schwenken / Maus-Look | |
+| wireframe / collision | Drahtgitter / Kollision | |
+| unit (map) | Unit, pl. Units | |
