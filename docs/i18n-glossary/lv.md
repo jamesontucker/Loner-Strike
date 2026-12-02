@@ -291,3 +291,34 @@ parentheses ("Kopīgot: {{label}}", "Nobanoja uz 5 minūtēm: {{who}}") rather t
 | status page / visit counter | statusa lapa / apmeklējumu skaitītājs |
 | "Line {{line}}:" | „{{line}}. rinda:” |
 | English fragments passed in a value (`{{who}}`, `{{where}}`, `{{kind}}`, `{{words}}`, `{{rate}}`) | put after a colon or in parentheses |
+
+## Settled while translating (editor namespace)
+
+| English | Latvian |
+|---|---|
+| world brush / brush entity / point entity | pasaules brašs / braša entītija / punkta entītija |
+| key / value (entity property) | atslēga / vērtība (keyboard key = taustiņš) |
+| set off / sets off / set off by | iedarbināt / Iedarbina / To iedarbina |
+| pick / select; what's picked | atlasīt; atlasītais, atlase |
+| frame (camera) | fokusēt |
+| pane / dock / float | skats / piestiprināt / atdalīt |
+| playtest | testēt (button), testēšana (noun) |
+| publish | publicēt |
+| leak / leak line / pointfile | noplūde / noplūdes līnija / pointfile |
+| cordon / seal | kordons / noslēgums |
+| budget / precache | budžets / priekšielāde |
+| checks (panel) | pārbaudes |
+| component / mode kit / marker | komponents / režīma komplekts / marķieris |
+| texture lock / scale lock | tekstūras fiksācija / mēroga fiksācija |
+| carve / hollow / merge / clip | izgriezt formu / izdobt / apvienot / šķelt (cut = griezums) |
+| tie to entity / move to world | piesaistīt entītijai / pārvietot uz pasauli |
+| group / ungroup | grupēt / izjaukt grupu |
+| Content browser / drawer / Mine | satura pārlūks / satura atvilktne / Mani |
+| panels: Content, Inspect, Outline, Gameplay, Hints | Saturs, Īpašības, Struktūra, Spēlēšana, Norādes |
+| tools: Select, Move, Rotate, Scale, Vertex, Box, Clip, Entity, Texture, Measure, Hint | Atlasīt, Pārvietot, Pagriezt, Mērogot, Stūri, Kaste, Šķelt, Entītija, Tekstūra, Mērīt, Norāde |
+| roll / pitch / yaw | sānsvere / slīpums / pagrieziens |
+| wireframe / collision (render) | karkass / sadursmes |
+| Community (Tools page) | Kopiena |
+| map hints | kartes norādes |
+| tour (first map) | ceļvedis |
+| menus File, Edit, View, Map, Help | Fails, Rediģēt, Skats, Karte, Palīdzība |
