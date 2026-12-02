@@ -1,0 +1,36 @@
+{
+  "loading": "Loading",
+  "retry": "Try again",
+  "actions": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "ok": "OK",
+    "back": "Back"
+  },
+  "errors": {
+    "unreachable": "Couldn't reach the app.",
+    "somethingWrong": "Something went wrong. Try again."
+  },
+  "working": "Working…",
+  "all": "All",
+  "whatsThis": "What's this?",
+  "mayTakeMinutes": "This may take a few minutes.",
+  "pageFailed": {
+    "title": "This page didn't load",
+    "text": "Loner-Strike may have been updated since this page was opened, or the connection dropped."
+  },
+  "toast": {
+    "undo": "Undo",
+    "undone": "Undone.",
+    "dismiss": "Dismiss",
+    "undoSave": "Undo that save?"
+  },
+  "scale": {
+    "small": "Small",
+    "normal": "Normal",
+    "large": "Large",
+    "larger": "Larger"
+  }
+}

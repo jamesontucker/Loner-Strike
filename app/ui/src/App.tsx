@@ -29,6 +29,7 @@ import { anySetUp, Setup } from "./views/Setup";
 // the list of tools only (each tool's page is its own lazy chunk)
 import { TOOL_GROUPS, TOOLS } from "./views/tools/registry";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
+import { tr, Trans, useT } from "./i18n";
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -44,32 +45,33 @@ const Tools = lazyPage(() => import("./views/tools/Tools"));
 
 // Your own game's pages, grouped like a server's tabs (Game, People), then the rest.
 // ⌘1-⌘9 follow this order.
-const NAV: { id: Section; label: string; icon: string; group?: string; live?: boolean; beta?: boolean }[] = [
-  { id: "play", label: "Play", icon: "play", group: "Game" },
-  { id: "bots", label: "Bots", icon: "bots", live: true },
-  { id: "match", label: "Rules", icon: "rules", live: true },
-  { id: "fun", label: "Fun", icon: "effects", live: true },
-  { id: "addons", label: "Add-ons", icon: "addons", live: true },
-  { id: "extras", label: "Rotation & extras", icon: "extras" },
-  { id: "players", label: "Players", icon: "players", live: true, group: "People" },
-  { id: "community", label: "Moderation", icon: "moderation" },
-  { id: "stats", label: "Stats", icon: "stats" },
-  { id: "admins", label: "Admins", icon: "admins" },
-  { id: "welcome", label: "Welcome page", icon: "welcome" },
-  { id: "friends", label: "Play with friends", icon: "friends", group: "Online" },
-  { id: "browser", label: "Find servers", icon: "browser" },
-  { id: "maps", label: "Maps", icon: "maps", group: "My library" },
-  { id: "mods", label: "Mods", icon: "mods" },
-  { id: "skins", label: "Skins & models", icon: "skins" },
-  { id: "sounds", label: "Sounds", icon: "sound" },
-  { id: "more", label: "Get more", icon: "more" },
-  { id: "servers", label: "Servers", icon: "server", group: "Hosting" },
+// (names: nav.json section.<id>, group.<group>)
+const NAV: { id: Section; icon: string; group?: string; live?: boolean; beta?: boolean }[] = [
+  { id: "play", icon: "play", group: "game" },
+  { id: "bots", icon: "bots", live: true },
+  { id: "match", icon: "rules", live: true },
+  { id: "fun", icon: "effects", live: true },
+  { id: "addons", icon: "addons", live: true },
+  { id: "extras", icon: "extras" },
+  { id: "players", icon: "players", live: true, group: "people" },
+  { id: "community", icon: "moderation" },
+  { id: "stats", icon: "stats" },
+  { id: "admins", icon: "admins" },
+  { id: "welcome", icon: "welcome" },
+  { id: "friends", icon: "friends", group: "online" },
+  { id: "browser", icon: "browser" },
+  { id: "maps", icon: "maps", group: "library" },
+  { id: "mods", icon: "mods" },
+  { id: "skins", icon: "skins" },
+  { id: "sounds", icon: "sound" },
+  { id: "more", icon: "more" },
+  { id: "servers", icon: "server", group: "hosting" },
   // looking inside maps, right after Servers: on the computer only (3D over Wi-Fi on a phone
   // isn't a goal)
   // its own group: the sidebar lists every tool under it (ToolsNav)
-  ...(ON_THIS_COMPUTER ? [{ id: "tools" as Section, label: "Tools", icon: "tools", group: "Tools" }] : []),
+  ...(ON_THIS_COMPUTER ? [{ id: "tools" as Section, icon: "tools", group: "tools" }] : []),
   // (the sidebar keeps it below the list, always in view)
-  { id: "settings", label: "Settings", icon: "settings", group: "App" },
+  { id: "settings", icon: "settings", group: "app" },
 ];
 
 applyScale(savedScale());
@@ -90,6 +92,7 @@ export default function App() {
 }
 
 function Shell() {
+  const { t } = useT("nav");
   const { state, reconnecting, lost, refresh } = useGameState();
   const { section, server: openServer, moreOpen, setupOpen, setupIntro, setupLater, go, openServer: enterServer, openServerTab, setMoreOpen, setSetupOpen, laterSetup } = useNav();
   const appQ = useAppInfo();
@@ -143,10 +146,10 @@ function Shell() {
    *  one already in use. The one way both the sidebar and Settings do it. */
   const switchGame = (hl: string | null, game: string) =>
     once(`app:game:${hl ?? ""}:${game}`, async () => {
-      if (hasUnsavedEdits() && !(await ask("Switch game without saving your changes?", { ok: "Switch", danger: true }))) return;
+      if (hasUnsavedEdits() && !(await ask(tr("nav:switchGame.unsaved"), { ok: tr("nav:switchGame.ok"), danger: true }))) return;
       // (switching while a game is going: the app then controls the other game, and starting
       // one there would close the game being played)
-      if ((!!localOnline || localGameOpen) && !(await ask(`Switch to ${gameTitle(game)}? The game that's open keeps going, but the app shows ${gameTitle(game)} until you switch back.`, { ok: "Switch" }))) return;
+      if ((!!localOnline || localGameOpen) && !(await ask(tr("nav:switchGame.whileOpen", { game: gameTitle(game) }), { ok: tr("nav:switchGame.ok") }))) return;
       const r = hl
         ? await postJson<{ ok?: boolean; error?: string }>("/api/app/game", { hl, game })
         : await postJson<{ ok?: boolean; error?: string }>("/api/servers/select", { id: `local:${game}` });
@@ -159,7 +162,7 @@ function Shell() {
       for (const k of ["maps", "admins", "reports", "state"]) queryClient.removeQueries({ queryKey: [k] });
       await queryClient.invalidateQueries();
       reloadMaps();
-    }, `Switching to ${gameTitle(game)}…`);
+    }, tr("nav:switchGame.busy", { game: gameTitle(game) }));
 
   const current = openServer ? servers?.servers.find((x) => x.id === openServer) ?? null : null;
   // the open server was deleted (or its folder went away): back to your own game
@@ -215,14 +218,14 @@ function Shell() {
         await nav("settings", "updates");
         // same key as Settings' Check now button, so it shows there too
         await once("app:update:check", async () => {
-          const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; version?: string; error?: string } => ({ error: "Couldn't check for updates." }));
+          const r = await postJson<{ available?: boolean; version?: string; error?: string }>("/api/app/update/check").catch((): { available?: boolean; version?: string; error?: string } => ({ error: tr("nav:update.checkFailed") }));
           if (r.error) toast(r.error, true);
           else {
             noteUpdateChecked();
-            toast(r.available ? `Loner-Strike ${r.version} is out. Install it from Settings.` : "You're on the latest version.");
+            toast(r.available ? tr("nav:update.outInstall", { version: r.version }) : tr("nav:update.latest"));
           }
           reloadAppInfo();
-        }, "Checking for updates…");
+        }, tr("nav:update.checking"));
       }
     };
     window.addEventListener("ls-menu", onMenu);
@@ -246,7 +249,7 @@ function Shell() {
       if (to.section === now.section && to.server === now.server) return;
       if (hasUnsavedEdits()) {
         asking = true;
-        const leave = await ask("Leave without saving your changes?", { ok: "Leave", danger: true });
+        const leave = await ask(tr("nav:leave.unsaved"), { ok: tr("nav:leave.ok"), danger: true });
         // let the question's sheet finish taking its entry off before deciding
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
@@ -316,15 +319,15 @@ function Shell() {
         x.unreachable || x.state === "crashed" || x.state === "failed" || (x.state === "running" && waitsForRestart(x))
         // (updates waiting that aren't going in already)
         || (!x.shared && !x.updating && !x.update_queued && (x.outdated?.length ?? 0) > 0 && x.state !== "setting-up")).length,
-      why: "to look at: servers with updates waiting, not answering, stopped by a crash, not finished setting up or waiting for a restart",
+      why: "servers",
     },
-    mods: { n: localApp?.game?.outdated?.length ?? 0, why: "to update: parts of Loner-Strike with updates waiting" },
-    community: { n: reports, why: "to read: player reports nobody has looked at yet" },
-    settings: { n: localApp?.update ? 1 : 0, why: "update for Loner-Strike" },
+    mods: { n: localApp?.game?.outdated?.length ?? 0, why: "mods" },
+    community: { n: reports, why: "community" },
+    settings: { n: localApp?.update ? 1 : 0, why: "settings" },
   };
   const pill = (id: Section, cls = "attn") => {
     const a = attention[id];
-    return a && a.n > 0 ? <span className={cls} title={`${a.n} ${a.why}`} aria-label={`${a.n} ${a.why}`}>{a.n}</span> : null;
+    return a && a.n > 0 ? <span className={cls} title={t(`attention.${a.why}`, { n: a.n })} aria-label={t(`attention.${a.why}`, { n: a.n })}>{a.n}</span> : null;
   };
   const tabbar = tabbarFor(!!servers?.servers.length);
 
@@ -336,8 +339,8 @@ function Shell() {
       return (
         <div className="splash">
           <LoadError
-            title={isSignedOut(scanQ.error) ? "Not signed in" : "Loner-Strike isn't answering"}
-            text={isSignedOut(scanQ.error) ? SIGNED_OUT : ON_THIS_COMPUTER ? "The app's own server didn't start. Restart Loner-Strike." : "Can't reach your computer. Check it's on and on the same Wi-Fi as this phone."}
+            title={isSignedOut(scanQ.error) ? t("splash.signedOut") : t("splash.notAnswering")}
+            text={isSignedOut(scanQ.error) ? SIGNED_OUT : ON_THIS_COMPUTER ? t("splash.serverDidntStart") : t("splash.cantReachComputer")}
             onRetry={() => queryClient.invalidateQueries()}
           />
         </div>
@@ -345,7 +348,7 @@ function Shell() {
     }
     return (
       <div className="splash" aria-busy="true">
-        <span className="spinner" aria-hidden="true" /> Loading…
+        <span className="spinner" aria-hidden="true" /> {t("splash.loading")}
       </div>
     );
   }
@@ -357,11 +360,11 @@ function Shell() {
       return (
         <div className="splash">
           <div className="waiting">
-            <h2>Finish setup on your computer</h2>
-            <p className="muted">Loner-Strike isn't set up yet. Open it on the computer the game is on, set it up there, and this page fills in.</p>
+            <h2>{t("phoneSetup.title")}</h2>
+            <p className="muted">{t("phoneSetup.text")}</p>
             <div className="row">
-              <button className="btn primary" onClick={() => reloadScan()}>Check again</button>
-              <button className="btn" onClick={laterSetup}>Use it anyway</button>
+              <button className="btn primary" onClick={() => reloadScan()}>{t("phoneSetup.checkAgain")}</button>
+              <button className="btn" onClick={laterSetup}>{t("phoneSetup.useAnyway")}</button>
             </div>
           </div>
         </div>
@@ -392,14 +395,14 @@ function Shell() {
       key={n.id}
       className={`${cls}${n.live && !localOnline && !worksSaved(n.id) ? " needs-game" : ""}`}
       aria-current={section === n.id ? "page" : undefined}
-      title={n.live && !localOnline && !worksSaved(n.id) ? "Needs a game you're hosting" : undefined}
+      title={n.live && !localOnline && !worksSaved(n.id) ? t("needsHostedGame") : undefined}
       onClick={() => nav(n.id)}
     >
       <Icon name={n.icon} />
-      {n.label}
-      {n.beta && <span className="tag nav-beta">Beta</span>}
+      {t(`section.${n.id}`)}
+      {n.beta && <span className="tag nav-beta">{t("beta")}</span>}
       {/* the title above doesn't show on touch: the More sheet says it */}
-      {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">Needs a game</small>}
+      {sub && n.live && !localOnline && !worksSaved(n.id) && <small className="nav-sub">{t("needsGame")}</small>}
       {n.id === "players" && myPlayers > 0 && <span className="count">{myPlayers}</span>}
       {pill(n.id)}
     </button>
@@ -414,9 +417,9 @@ function Shell() {
         <div className="drag-strip" data-tauri-drag-region />
         <div className="brand">Loner-Strike</div>
         {localGames.length > 1 && (
-          <div className="game-switch" role="group" aria-label="Your game">
+          <div className="game-switch" role="group" aria-label={t("yourGame")}>
             {localGames.map((g) => (
-              <button key={g} title={openServer ? `Back to your game${myGame && myGame !== g ? `, then switch to ${gameTitle(g)}` : ""}` : g === "cstrike" ? "Counter-Strike 1.6" : "Counter-Strike: Condition Zero"} aria-pressed={myGame === g} disabled={useActivityKeys.some((k) => k.startsWith("app:game:"))} onClick={() => void pickGame(g)}>
+              <button key={g} title={openServer ? (myGame && myGame !== g ? t("gameSwitch.backThenSwitch", { game: gameTitle(g) }) : t("gameSwitch.back")) : g === "cstrike" ? "Counter-Strike 1.6" : "Counter-Strike: Condition Zero"} aria-pressed={myGame === g} disabled={useActivityKeys.some((k) => k.startsWith("app:game:"))} onClick={() => void pickGame(g)}>
                 {g === "cstrike" ? "CS 1.6" : "CZ"}
               </button>
             ))}
@@ -425,21 +428,21 @@ function Shell() {
         <FadingNav>
           {/* with a server open, these still go to your own game: said, and a little dimmer */}
           {openServer && (
-            <div className="nav-mine-head" title={`These pages are your own game${myGameName ? ` (${myGameName})` : ""}, not ${current?.name ?? "the server"}`}>
-              My game{myGameName && <span>{gameShort(localApp?.game?.id)}</span>}
+            <div className="nav-mine-head" title={myGameName ? t("mine.titleGame", { game: myGameName, server: current?.name ?? t("mine.theServer") }) : t("mine.title", { server: current?.name ?? t("mine.theServer") })}>
+              {t("mine.head")}{myGameName && <span>{gameShort(localApp?.game?.id)}</span>}
             </div>
           )}
           <div className={openServer ? "nav-mine away" : "nav-mine"}>
             {NAV.slice(0, hostingAt).map((n) => (
               <div key={n.id}>
-                {n.group && <div className="nav-group">{n.group}</div>}
+                {n.group && <div className="nav-group">{t(`group.${n.group}`)}</div>}
                 {navButton(n)}
               </div>
             ))}
           </div>
           {NAV.slice(hostingAt).filter((n) => n.id !== "settings").map((n) => (
             <div key={n.id}>
-              {n.group && n.id !== "tools" && <div className="nav-group">{n.group}</div>}
+              {n.group && n.id !== "tools" && <div className="nav-group">{t(`group.${n.group}`)}</div>}
               {n.id === "servers" ? (
                 <ServersNav
                   servers={servers?.servers ?? []}
@@ -468,13 +471,13 @@ function Shell() {
         <div className="nav-pinned">{navButton(NAV.find((n) => n.id === "settings")!)}</div>
         <div className="side-foot">
           <div>
-            <a href="https://lonerstrike.com" target="_blank" rel="noreferrer">Website</a>
+            <a href="https://lonerstrike.com" target="_blank" rel="noreferrer">{t("foot.website")}</a>
             <span aria-hidden="true"> · </span>
-            <a href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">Docs</a>
+            <a href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("foot.docs")}</a>
             {localApp?.version && <><span aria-hidden="true"> · </span>v{localApp.version}</>}
           </div>
           <div className="made-by">
-            Made by <a href="https://nanoshrine.com" target="_blank" rel="noreferrer">nanoshrine</a>
+            <Trans t={t} k="foot.madeBy" components={{ link: <a href="https://nanoshrine.com" target="_blank" rel="noreferrer" /> }} />
           </div>
         </div>
       </aside>
@@ -485,7 +488,7 @@ function Shell() {
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
         <main className="content">
           {/* the app stopped answering: said once, at the top, with a way to try again */}
-          {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? "Not signed in" : "Can't reach Loner-Strike"} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
+          {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <HomeScreenHint />
           <WhatsNew version={app?.version} />
           {section !== "settings" && <AppUpdateBar app={localApp} />}
@@ -495,7 +498,7 @@ function Shell() {
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
             <>
-              <Waiting label={NAV.find((n) => n.id === section)!.label} game={gameName} gameOpen={gameOpen} reason={state.online ? "" : state.reason} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
+              <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online ? "" : state.reason} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
               {/* set up and try Smarter chat before a game is running */}
               {SMARTER_CHAT && section === "bots" && !openServer && (
                 <SmarterChat />
@@ -514,11 +517,11 @@ function Shell() {
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}
               {section === "match" && online && (
-                <SettingsPage title="Rules" note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
+                <SettingsPage title={t("section.match")} note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
                   <MatchButtons refresh={refresh} data={online} />
                 </SettingsPage>
               )}
-              {section === "fun" && (online ? <SettingsPage title="Fun & effects" note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
+              {section === "fun" && (online ? <SettingsPage title={t("funTitle")} note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
               {section === "players" && online && <Players data={online} refresh={refresh} />}
               {section === "addons" && (online || !lost) && <Addons data={online} refresh={refresh} />}
               {section === "friends" && <Friends data={online} refresh={refresh} />}
@@ -561,14 +564,14 @@ function Shell() {
       </div>
 
       {/* phones: the most used sections, the rest under More */}
-      <nav className="tabbar" aria-label="Sections">
+      <nav className="tabbar" aria-label={t("sections")}>
         {tabbar.map((id) => {
           const n = NAV.find((x) => x.id === id)!;
           return (
             // with a server open, Players is that server's Players tab (the server stays open)
             <button key={id} aria-current={section === id && !moreOpen ? "page" : undefined} onClick={() => (id === "players" && openServer ? openServerTab("players") : nav(id))}>
               <Icon name={n.icon} size={22} />
-              <span>{n.label}</span>
+              <span>{t(`section.${n.id}`)}</span>
               {id === "players" && players > 0 && <i className="tab-count">{players}</i>}
               {pill(id, "tab-count attn-tab")}
             </button>
@@ -576,21 +579,21 @@ function Shell() {
         })}
         <button aria-current={moreOpen || !tabbar.includes(section) ? "page" : undefined} aria-expanded={moreOpen} onClick={() => setMoreOpen(!moreOpen)}>
           <Icon name="menu" size={22} />
-          <span>More</span>
+          <span>{t("more.tab")}</span>
           {/* what needs a look in the sections under More, added up */}
           {(() => {
             const n = NAV.filter((x) => !tabbar.includes(x.id)).reduce((t, x) => t + (attention[x.id]?.n ?? 0), 0);
-            return n > 0 ? <i className="tab-count attn-tab" aria-label={`${n} to look at`}>{n}</i> : null;
+            return n > 0 ? <i className="tab-count attn-tab" aria-label={t("more.toLookAt", { n })}>{n}</i> : null;
           })()}
         </button>
       </nav>
       {moreOpen && (
-        <Sheet label="More sections" className="more-sheet" bottom keepApp onClose={() => setMoreOpen(false)}>
-          {current && <p className="more-mine">These open your own game, not {current.name}.</p>}
+        <Sheet label={t("more.sheet")} className="more-sheet" bottom keepApp onClose={() => setMoreOpen(false)}>
+          {current && <p className="more-mine">{t("more.mine", { server: current.name })}</p>}
           {NAV.filter((n) => !tabbar.includes(n.id)).map((n, i, list) => (
             <div key={n.id}>
               {/* the sidebar's groups, so 13 items aren't one long list */}
-              {(i === 0 || groupOf(n.id) !== groupOf(list[i - 1].id)) && groupOf(n.id) && <div className="nav-group">{groupOf(n.id)}</div>}
+              {(i === 0 || groupOf(n.id) !== groupOf(list[i - 1].id)) && groupOf(n.id) && <div className="nav-group">{t(`group.${groupOf(n.id)}`)}</div>}
               {navButton(n, "nav-item", true)}
             </div>
           ))}
@@ -605,6 +608,7 @@ function Shell() {
  *  section), with the same install as Settings. Hidden for that version once closed. */
 const UPDATE_HIDDEN = "ls.updateHidden";
 function AppUpdateBar({ app }: { app: AppInfo | null }) {
+  const { t } = useT("nav");
   const toast = useToast();
   const { run, busy } = useActions();
   const version = app?.update?.version;
@@ -628,20 +632,20 @@ function AppUpdateBar({ app }: { app: AppInfo | null }) {
   };
   // (the same key and words as Settings' Install, so both show it's going in)
   const install = () => run("app:update:install", async () => {
-    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: "The update didn't install." }));
+    const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/update/install").catch(() => ({ error: tr("nav:update.didntInstall") }));
     if (r.error) toast(r.error, true);
     else {
       setRestarting(true);
-      toast("Installed. Restarting…");
+      toast(tr("nav:update.installedRestarting"));
     }
-  }, `Installing Loner-Strike ${version}…`);
+  }, tr("nav:update.installingVersion", { version }));
   return (
     <div className="files-bar app-update-bar" role="status">
-      <span>Loner-Strike {version} is out</span>
+      <span>{t("update.out", { version })}</span>
       <span className="files-bar-actions">
-        <button type="button" className="btn small" onClick={() => useNav.getState().go("settings", "updates")}>Details</button>
-        <BusyButton className="btn small primary" busy={busy("app:update:install") || restarting} label="Install" busyLabel={restarting ? "Restarting…" : "Installing…"} onClick={install} />
-        <button type="button" className="files-bar-close" aria-label={`Hide until the next update`} title="Hide until the next update" onClick={hide}>×</button>
+        <button type="button" className="btn small" onClick={() => useNav.getState().go("settings", "updates")}>{t("update.details")}</button>
+        <BusyButton className="btn small primary" busy={busy("app:update:install") || restarting} label={t("update.install")} busyLabel={restarting ? t("update.restarting") : t("update.installing")} onClick={install} />
+        <button type="button" className="files-bar-close" aria-label={t("update.hide")} title={t("update.hide")} onClick={hide}>×</button>
       </span>
     </div>
   );
@@ -676,7 +680,7 @@ function FadingNav({ children }: { children: React.ReactNode }) {
       n.removeEventListener("scroll", check);
     };
   }, []);
-  return <nav ref={ref} className="nav" aria-label="Sections">{children}</nav>;
+  return <nav ref={ref} className="nav" aria-label={tr("nav:sections")}>{children}</nav>;
 }
 
 const SIDE_SERVERS = 8;
@@ -688,6 +692,7 @@ const SERVERS_FOLD = "ls.serversOpen";
  * and New server.
  */
 function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen }: { servers: ServerInfo[]; section: Section; openId: string | null; pill: React.ReactNode; onOverview: () => void; onNew: () => void; onOpen: (id: string) => void }) {
+  const { t } = useT("nav");
   const [folded, setFolded] = useState(() => {
     try {
       return localStorage.getItem(SERVERS_FOLD) === "0";
@@ -715,12 +720,12 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
   const shown = own.slice(0, SIDE_SERVERS);
   const sharedShown = shared.slice(0, Math.max(0, SIDE_SERVERS - shown.length));
   const dot = (s: ServerInfo) => (s.shared && !s.shared.reachable ? "warn" : s.unreachable ? "warn" : s.state === "running" ? "on" : s.state === "failed" || s.state === "crashed" ? "warn" : "");
-  const say = (s: ServerInfo) => (s.unreachable ? "can't reach it" : s.state === "running" ? "running" : s.state === "setting-up" ? "setting up" : s.state === "failed" ? "not finished" : s.state === "crashed" ? "crashed" : "stopped");
+  const say = (s: ServerInfo) => t(`serverState.${s.unreachable ? "unreachable" : s.state === "running" ? "running" : s.state === "setting-up" ? "settingUp" : s.state === "failed" ? "failed" : s.state === "crashed" ? "crashed" : "stopped"}`);
   return (
     <>
       <button className="nav-item nav-fold" aria-expanded={open} aria-controls="side-servers" onClick={toggle}>
         <Icon name="server" />
-        Servers
+        {t("section.servers")}
         {pill}
         <svg className="fold-caret" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
@@ -735,7 +740,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
               <rect x="4" y="13" width="7" height="7" />
               <rect x="13" y="13" width="7" height="7" />
             </svg>
-            <span className="side-server-name">All servers</span>
+            <span className="side-server-name">{t("servers.all")}</span>
           </button>
           {shown.map((s) => (
             <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${say(s)}`} onClick={() => onOpen(s.id)}>
@@ -744,18 +749,18 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
               <span className="sr-only">, {say(s)}</span>
             </button>
           ))}
-          {sharedShown.length > 0 && <div className="side-div">Shared</div>}
+          {sharedShown.length > 0 && <div className="side-div">{t("servers.shared")}</div>}
           {sharedShown.map((s) => (
-            <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · shared with you · ${s.shared!.role === "admin" ? "Admin" : "Moderator"} · ${say(s)}`} onClick={() => onOpen(s.id)}>
+            <button key={s.id} className="side-server" aria-current={here && openId === s.id ? "page" : undefined} title={`${s.name} · ${t("servers.sharedWithYou")} · ${s.shared!.role === "admin" ? t("servers.admin") : t("servers.moderator")} · ${say(s)}`} onClick={() => onOpen(s.id)}>
               <span className={`side-dot ${dot(s)}`} aria-hidden="true" />
               <span className="side-server-name">{s.name}</span>
               <span className={`side-role role-${s.shared!.role}`} aria-hidden="true">{s.shared!.role === "admin" ? "A" : "M"}</span>
-              <span className="sr-only">, shared with you, {s.shared!.role}, {say(s)}</span>
+              <span className="sr-only">, {t("servers.sharedWithYou")}, {s.shared!.role === "admin" ? t("servers.admin") : t("servers.moderator")}, {say(s)}</span>
             </button>
           ))}
           {servers.length > shown.length + sharedShown.length && (
             <button className="side-server more" onClick={onOverview}>
-              <span className="side-server-name">All servers ({servers.length})</span>
+              <span className="side-server-name">{t("servers.allCount", { n: servers.length })}</span>
             </button>
           )}
           {ON_THIS_COMPUTER && (
@@ -763,7 +768,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen 
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
                 <path d="M12 5v14M5 12h14" />
               </svg>
-              <span className="side-server-name">New server</span>
+              <span className="side-server-name">{t("servers.new")}</span>
             </button>
           )}
         </div>
@@ -780,6 +785,7 @@ const TOOLS_FOLD = "ls.toolsOpen";
  * (views/tools/registry.tsx), each straight to its page. Opening a tool unfolds it.
  */
 function ToolsNav({ section, onOpen }: { section: Section; onOpen: (focus: string) => void }) {
+  const { t } = useT("nav");
   const tool = useToolPage((s) => s.tool);
   const here = section === "tools";
   // folded until it's been opened once (a first run starts with the core sections: QA4-CORE UX 12)
@@ -809,25 +815,25 @@ function ToolsNav({ section, onOpen }: { section: Section; onOpen: (focus: strin
     <button key={focus} className="nav-item" aria-current={current ? "page" : undefined} title={title} onClick={() => onOpen(focus === "community" && updates ? "community:installed:updates" : focus)}>
       <Icon name={icon} />
       {label}
-      {focus === "community" && <CountBadge n={updates} title={`${updates} update${updates === 1 ? "" : "s"} ready`} />}
+      {focus === "community" && <CountBadge n={updates} title={t("tools.updatesReady", { count: updates })} />}
     </button>
   );
   return (
     <>
       <button className="nav-group nav-group-fold" aria-expanded={open} aria-controls="side-tools" onClick={toggle}>
-        Tools
-        {folded && <CountBadge n={updates} title={`${updates} community update${updates === 1 ? "" : "s"} ready`} />}
+        {t("section.tools")}
+        {folded && <CountBadge n={updates} title={t("tools.communityUpdatesReady", { count: updates })} />}
         <svg className="fold-caret" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d={open ? "M6 9l6 6 6-6" : "M9 6l6 6-6 6"} />
         </svg>
       </button>
       {open && (
         <div id="side-tools">
-          {item("overview", "Overview", "tool-overview", here && !tool)}
+          {item("overview", t("tools.overview"), "tool-overview", here && !tool)}
           {TOOL_GROUPS.map((g) => (
             <div key={g} role="group" aria-label={g}>
               <div className="nav-subgroup">{g}</div>
-              {TOOLS.filter((t) => t.group === g).map((t) => item(t.id, t.label, t.icon ?? "tools", here && tool === t.id, t.blurb))}
+              {TOOLS.filter((x) => x.group === g).map((x) => item(x.id, x.label, x.icon ?? "tools", here && tool === x.id, x.blurb))}
             </div>
           ))}
         </div>
@@ -853,6 +859,7 @@ const tabbarFor = (hosting: boolean): Section[] => (hosting ? ["play", "maps", "
  *  slim line along the bottom of the top bar on phones (the bar itself has no room for it
  *  there); only one of the two shows, by screen size. */
 function Working({ phone }: { phone?: boolean }) {
+  const { t } = useT("nav");
   const acts = useActivity().filter(([, label]) => label);
   if (!acts.length) return null;
   return (
@@ -860,7 +867,7 @@ function Working({ phone }: { phone?: boolean }) {
       <span className="spinner" aria-hidden="true" />
       <span className="working-label">
         {acts[0][1]}
-        {acts.length > 1 ? ` (+${acts.length - 1} more)` : ""}
+        {acts.length > 1 ? ` ${t("working.more", { n: acts.length - 1 })}` : ""}
       </span>
     </span>
   );
@@ -906,6 +913,7 @@ export function StripThumb({ map }: { map: string }) {
 }
 
 function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }: { data: Online | null; reconnecting: boolean; lost: boolean; reason: string; app: AppInfo | null; server?: string; srv?: ServerInfo | null; gameOpen: boolean }) {
+  const { t } = useT("nav");
   if (!data) {
     return (
       <header className="strip" data-tauri-drag-region>
@@ -917,7 +925,7 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
         <div className="strip-actions">
           {ON_THIS_COMPUTER && <RadioButton />}
           <Working />
-          <span className={`live${lost ? " off-line" : ""}`}>{lost ? "Can't reach it" : gameOpen ? "Not hosting" : "Not running"}</span>
+          <span className={`live${lost ? " off-line" : ""}`}>{lost ? t("strip.cantReach") : gameOpen ? t("strip.notHosting") : t("strip.notRunning")}</span>
         </div>
         <Working phone />
       </header>
@@ -937,24 +945,24 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
       <div className="strip-map">
         <StripThumb key={st.map} map={st.map} />
         <div>
-          <button type="button" className="map-name strip-link" title="Maps" onClick={() => openPage("maps")}>{st.map}</button>
+          <button type="button" className="map-name strip-link" title={t("section.maps")} onClick={() => openPage("maps")}>{st.map}</button>
           <div className="strip-meta">
             {mode} ·{" "}
-            <button type="button" className="strip-link" title="Players" onClick={() => openPage("players")}>
-              {st.humans + st.bots}/{st.maxplayers} players
+            <button type="button" className="strip-link" title={t("section.players")} onClick={() => openPage("players")}>
+              {t("strip.players", { n: st.humans + st.bots, max: st.maxplayers })}
             </button>
-            {st.bots > 0 && <span className="strip-slots"> ({st.bots} {st.bots === 1 ? "bot" : "bots"})</span>}
-            {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${clock(st.timeleft)} left` : ""}
-            {st.nextmap ? <span className="strip-next"> · next {st.nextmap}</span> : null}
-            {st.paused ? <span className="strip-pill">Paused</span> : null}
-            {st.recording ? <span className="strip-pill rec">Recording</span> : null}
+            {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
+            {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}
+            {st.nextmap ? <span className="strip-next"> · {t("strip.next", { map: st.nextmap })}</span> : null}
+            {st.paused ? <span className="strip-pill">{t("strip.paused")}</span> : null}
+            {st.recording ? <span className="strip-pill rec">{t("strip.recording")}</span> : null}
           </div>
         </div>
       </div>
       {/* rounds won, or (a mode without rounds, like deathmatch) kills by team */}
-      <div className="score" role="group" aria-label={`${byRounds ? "Rounds won" : "Kills"}: T ${tScore}, CT ${ctScore}`} title={`${byRounds ? "Rounds won" : "Kills by team"}: T ${tScore}, CT ${ctScore}`}>
+      <div className="score" role="group" aria-label={t(byRounds ? "strip.scoreRounds" : "strip.scoreKills", { t: tScore, ct: ctScore })} title={t(byRounds ? "strip.scoreRounds" : "strip.scoreKillsByTeam", { t: tScore, ct: ctScore })}>
         <span className="score-side score-side-t">T</span>
-        <span className="score-kind">{byRounds ? "rounds" : "kills"}</span>
+        <span className="score-kind">{byRounds ? t("strip.rounds") : t("strip.kills")}</span>
         <span className="score-side score-side-ct">CT</span>
         <span className="score-n t">{shortCount(tScore)}</span>
         <span className="vs" aria-hidden="true">:</span>
@@ -962,14 +970,14 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, gameOpen }:
       </div>
       <div className="strip-actions">
         {/* a server: how long it's been up, and its updates (to the Health tab) */}
-        {srv && !srv.shared && srv.updating ? <span className="strip-pill">Updating…</span>
+        {srv && !srv.shared && srv.updating ? <span className="strip-pill">{t("strip.updating")}</span>
           : srv && !srv.shared && (srv.outdated?.length ?? 0) > 0 ? (
-            <button type="button" className="strip-pill strip-pill-btn" title="Its Health tab" onClick={() => useNav.getState().openServerTab("health" as Section)}>Update waiting</button>
+            <button type="button" className="strip-pill strip-pill-btn" title={t("strip.healthTab")} onClick={() => useNav.getState().openServerTab("health" as Section)}>{t("strip.updateWaiting")}</button>
           ) : null}
         {srv && srv.state === "running" && srv.uptime > 0 && <span className="strip-up">{srvUptime(srv.uptime)}</span>}
         {ON_THIS_COMPUTER && <RadioButton />}
         <Working />
-        <span className={`live${reconnecting ? "" : " on"}`}>{reconnecting ? "Reconnecting…" : "Live"}</span>
+        <span className={`live${reconnecting ? "" : " on"}`}>{reconnecting ? t("strip.reconnecting") : t("strip.live")}</span>
       </div>
       <Working phone />
     </header>
@@ -988,24 +996,25 @@ const NO_ROUNDS = new Set(["csdm", "csdm_ffa", "gungame", "gungame_team", "gunga
 
 /** "up 2 h 5 min", for a server's top bar. */
 function srvUptime(s: number) {
-  if (s < 60) return "just started";
-  if (s < 3600) return `up ${Math.floor(s / 60)} min`;
-  if (s < 86400) return `up ${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
-  return `up ${Math.floor(s / 86400)} d ${Math.floor((s % 86400) / 3600)} h`;
+  if (s < 60) return tr("nav:uptime.justStarted");
+  if (s < 3600) return tr("nav:uptime.min", { m: Math.floor(s / 60) });
+  if (s < 86400) return tr("nav:uptime.hours", { h: Math.floor(s / 3600), m: Math.floor((s % 3600) / 60) });
+  return tr("nav:uptime.days", { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600) });
 }
 
 /** Which game the page controls, under the top bar on every page: your own game, or the
  *  open server with a way back. */
 function Where({ server, game, listing, onBack }: { server: ServerInfo | null; game: string | null; listing?: boolean; onBack: () => void }) {
+  const { t } = useT("nav");
   if (server) {
     return (
       <div className="where away">
         <Icon name="server" size={16} />
         <span className="where-text">
-          Server: <b>{server.name}</b>
-          {server.shared && <span className="where-note"> · shared with you as {server.shared.role === "admin" ? "admin" : "moderator"}</span>}
+          <Trans t={t} k="where.server" vars={{ name: server.name }} components={{ b: <b /> }} />
+          {server.shared && <span className="where-note"> · {server.shared.role === "admin" ? t("where.sharedAdmin") : t("where.sharedModerator")}</span>}
         </span>
-        <button className="btn small where-back" onClick={onBack}>Back to my game</button>
+        <button className="btn small where-back" onClick={onBack}>{t("where.back")}</button>
       </div>
     );
   }
@@ -1014,7 +1023,7 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
     return (
       <div className="where">
         <Icon name="server" size={16} />
-        <span className="where-text"><b>All servers</b></span>
+        <span className="where-text"><b>{t("servers.all")}</b></span>
       </div>
     );
   }
@@ -1022,13 +1031,14 @@ function Where({ server, game, listing, onBack }: { server: ServerInfo | null; g
     <div className="where">
       <Icon name="play" size={16} />
       <span className="where-text">
-        Your game{game && <> · <b>{game}</b></>}
+        {t("where.yourGame")}{game && <> · <b>{game}</b></>}
       </span>
     </div>
   );
 }
 
 function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { label: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
+  const { t } = useT("nav");
   return (
     <div className="waiting">
       <h2>{label}</h2>
@@ -1036,17 +1046,17 @@ function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { 
         <>
           <p className="muted">
             {gameOpen
-              ? `This works in a game you host. ${game} is open, but not hosting a game: start a game from its New Game menu, or ${ON_THIS_COMPUTER ? "pick one on Play and Loner-Strike restarts it" : "close it on the computer and start one from Play"}.`
-              : "This works in a game you host. Start one from Play and this page fills in."}
+              ? t(ON_THIS_COMPUTER ? "waiting.gameOpenComputer" : "waiting.gameOpenPhone", { game })
+              : t("waiting.start")}
           </p>
           {/* the plain "nothing loaded" reason only repeats the line above */}
           {reason && !gameOpen && !reason.startsWith("No game is loaded") && <p className="muted small-note">{reason}</p>}
-          <button className={gameOpen ? "btn" : "btn primary"} onClick={onPlay}>{gameOpen ? "Go to Play" : "Start a game"}</button>
+          <button className={gameOpen ? "btn" : "btn primary"} onClick={onPlay}>{gameOpen ? t("waiting.goToPlay") : t("waiting.startGame")}</button>
         </>
       ) : (
         <>
-          <p className="muted">Loner-Strike isn't set up on this game yet, so there's nothing to control.</p>
-          {ON_THIS_COMPUTER ? <button className="btn primary" onClick={openSetup}>Set it up</button> : <p className="muted">{SETUP_ON_COMPUTER}</p>}
+          <p className="muted">{t("waiting.notSetUp")}</p>
+          {ON_THIS_COMPUTER ? <button className="btn primary" onClick={openSetup}>{t("waiting.setUp")}</button> : <p className="muted">{SETUP_ON_COMPUTER}</p>}
         </>
       )}
     </div>
@@ -1058,6 +1068,7 @@ const PHONE_QUERY = "(max-width: 760px), (pointer: coarse) and (max-height: 500p
 
 /** On a phone in the browser: how to put the panel on the home screen, so it opens like an app. */
 function HomeScreenHint() {
+  const { t } = useT("nav");
   const [gone, setGone] = useState(() => {
     try {
       return localStorage.getItem("ls.homeHint") === "1";
@@ -1086,9 +1097,9 @@ function HomeScreenHint() {
   return (
     <div className="banner home-hint">
       <div>
-        Put Loner-Strike on your home screen: {ios ? <>tap <b>Share</b>, then <b>Add to Home Screen</b>. It opens like an app.</> : <>tap <b>⋮</b>, then <b>Add to Home screen</b>.</>}
+        <Trans t={t} k={ios ? "homeHint.ios" : "homeHint.android"} components={{ b: <b /> }} />
       </div>
-      <button className="btn" onClick={hide}>Got it</button>
+      <button className="btn" onClick={hide}>{t("homeHint.gotIt")}</button>
     </div>
   );
 }
