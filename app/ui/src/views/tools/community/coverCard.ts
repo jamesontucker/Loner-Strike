@@ -103,6 +103,6 @@ export async function drawCover(info: CoverInfo): Promise<string> {
   g.fillStyle = C.signal;
   g.fillRect(420, COVER_H - 96, 64, 6);
   g.font = `700 32px ${text}`;
-  g.fillText(tx("madeWithLonerStrike"), 420, COVER_H - 50);
+  g.fillText(tx("madeLonerStrike"), 420, COVER_H - 50);
   return canvas.toDataURL("image/png");
 }

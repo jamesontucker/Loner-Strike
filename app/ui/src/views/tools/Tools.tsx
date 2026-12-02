@@ -54,8 +54,8 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
       <>
         <SectionHead title={tx("tools")} />
         <div className="panel">
-          <h3>{tx("onTheComputerOnly")}</h3>
-          <p className="muted measure">{tx("toolsWorkOnTheComputer")}</p>
+          <h3>{tx("computer")}</h3>
+          <p className="muted measure">{tx("toolsWorkComputerRunning")}</p>
         </div>
       </>
     );
@@ -103,7 +103,7 @@ function Overview() {
         title={tx("tools")}
         note={
           <>
-            {tx("makeYourOwnMapsAnd")}
+            {tx("makeOwnMapsModes")}
           </>
         }
       />

@@ -47,22 +47,22 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
     try {
       setReading({ title: d.title, text: (await d.load()).default });
     } catch {
-      setReading({ title: d.title, text: tx("thisDocumentCouldnTBe") });
+      setReading({ title: d.title, text: tx("documentCouldntLoaded") });
     }
   };
   return (
     <div className="ps-help">
-      <section className="ps-help-search" aria-label={tx("searchTheDocs")}>
+      <section className="ps-help-search" aria-label={tx("searchDocs")}>
         <input
           type="search"
           className="ps-help-box"
-          placeholder={words ? tx("searchFunctionsForwardsAndConstants", { toLocaleString: words.symbols.length.toLocaleString() }) : tx("readingTheIncludeFiles")}
+          placeholder={words ? tx("searchFunctionsForwardsConstants", { toLocaleString: words.symbols.length.toLocaleString() }) : tx("readingIncludeFiles")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          aria-label={tx("searchTheDocs")}
+          aria-label={tx("searchDocs")}
           spellCheck={false}
         />
-        {query.trim() && found.length === 0 && <p className="muted">{tx("nothingCalledThatTryFewer")}</p>}
+        {query.trim() && found.length === 0 && <p className="muted">{tx("nothingCalledTryFewer")}</p>}
         <ul className="ps-help-hits">
           {found.map((s) => {
             const open = picked === `${s.file}:${s.name}`;
@@ -97,7 +97,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
                     ))}
                     {s.error && <p className="muted"><Trans t={tx} k="errors" vars={{ error: s.error }} /></p>}
                     <div className="row">
-                      <button className="btn small" onClick={() => onInsert(s)}>{tx("putItInMyCode")}</button>
+                      <button className="btn small" onClick={() => onInsert(s)}>{tx("putMyCode")}</button>
                       <button className="btn small" onClick={() => onOpen(s)}><Trans t={tx} k="openAtIt" vars={{ pop: s.file.split("/").pop() }} /></button>
                       {url && <a className="btn small" href={url} target="_blank" rel="noreferrer">{tx("amxModXDocs")}</a>}
                     </div>
@@ -109,12 +109,12 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
         </ul>
         {words && (
           <p className="muted small-note">
-            <Trans t={tx} k="fromIncludeFilesInYour" vars={{ v1: words.files ?? "your", v2: words.empty?.length ? tx("nothingInToList", { join: words.empty.join(", "), v2: words.empty.length === 1 ? "it" : "them" }) : "" }} />
+            <Trans t={tx} k="fromIncludeFilesInYour" vars={{ v1: words.files ?? "your", v2: words.empty?.length ? tx("nothingList", { join: words.empty.join(", "), v2: words.empty.length === 1 ? "it" : "them" }) : "" }} />
           </p>
         )}
       </section>
       <section className="ps-help-guides" aria-label={tx("guides")}>
-        <h4>{tx("lonerStrikeSDocs")}</h4>
+        <h4>{tx("lonerStrikesDocs")}</h4>
         <ul>
           {OWN_DOCS().map((d) => (
             <li key={d.id}>
@@ -123,7 +123,7 @@ export function HelpPanel({ words, query, setQuery, onOpen, onInsert }: {
             </li>
           ))}
         </ul>
-        <h4>{tx("guidesOnTheWeb")}</h4>
+        <h4>{tx("guidesWeb")}</h4>
         <ul>
           {GUIDES.map((g) => (
             <li key={g.url}>

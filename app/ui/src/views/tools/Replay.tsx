@@ -46,35 +46,35 @@ function RecordingList() {
         void list.refetch();
         openReplay(r.id, r.recording?.map ?? null);
       } catch (e) {
-        toast(e instanceof ToolsError ? e.message : tx("couldnTOpenThatFile"), true);
+        toast(e instanceof ToolsError ? e.message : tx("couldntOpenFile"), true);
       }
-    }, tx("openingARecording"));
+    }, tx("openingRecording"));
   const recs = list.data?.recordings ?? [];
-  const openButton = <BusyButton className="btn" busy={busy("tools:replay:open")} label={tx("openARecording")} busyLabel={tx("opening")} onClick={open} />;
+  const openButton = <BusyButton className="btn" busy={busy("tools:replay:open")} label={tx("openRecording")} busyLabel={tx("opening")} onClick={open} />;
   return (
     <div className="stack-tight">
       {list.isLoading ? (
         <Skeleton rows={3} />
       ) : list.error ? (
-        <LoadError text={list.error instanceof Error ? list.error.message : tx("couldnTListTheRecordings")} onRetry={() => void list.refetch()} />
+        <LoadError text={list.error instanceof Error ? list.error.message : tx("couldntListRecordings")} onRetry={() => void list.refetch()} />
       ) : !recs.length ? (
         <Empty
           title={tx("noRecordingsYet")}
           text={
             <>
-              {tx("replaysComeFromTheMap")}
+              {tx("replaysComeMapSimulator")}
               <Info
                 text={
                   <>
-                    {tx("aRecordingIsACsv")}
-                    {list.data?.folders?.[0] ? <>{tx("orPutThemIn")} <span className="mono">{list.data.folders[0]}</span> {tx("andTheyShowUpHere")}</> : ""}.
+                    {tx("recordingCsvFilePer")}
+                    {list.data?.folders?.[0] ? <>{tx("put")} <span className="mono">{list.data.folders[0]}</span> {tx("show")}</> : ""}.
                   </>
                 }
               />
             </>
           }
         >
-          <button className="btn primary" onClick={() => useNav.getState().go("tools", "health")}>{tx("openTheMapSimulator")}</button>
+          <button className="btn primary" onClick={() => useNav.getState().go("tools", "health")}>{tx("openMapSimulator")}</button>
           {openButton}
         </Empty>
       ) : (
@@ -85,7 +85,7 @@ function RecordingList() {
           </div>
         <div className="tools-recs">
           {recs.map((r) => (
-            <button key={r.id} className="tools-rec" disabled={!!r.error} title={r.error ?? tx("clickToWatchIt", { file: r.file })} onClick={() => openReplay(r.id, r.map)}>
+            <button key={r.id} className="tools-rec" disabled={!!r.error} title={r.error ?? tx("clickWatch", { file: r.file })} onClick={() => openReplay(r.id, r.map)}>
               <span className="tools-rec-map">{r.map || tx("unknownMap")}</span>
               {r.source && <span className="small-note tools-rec-source">{r.source}</span>}
               <span className="muted small-note">{when(r.when)}</span>
@@ -95,7 +95,7 @@ function RecordingList() {
                 <span className="small-note">
                   {mins(r.seconds)} · {who(r)}
                   {r.kills > 0 ? ` · ${count(r.kills, "kill", "kills")}` : ""}
-                  {r.hasTrace ? tx("withBotThoughts") : ""}
+                  {r.hasTrace ? tx("botThoughts") : ""}
                 </span>
               )}
             </button>
@@ -117,7 +117,7 @@ function ReplayOpen({ id }: { id: string }) {
     if (rec.data?.map && rec.data.map !== map) useTools.setState({ map: rec.data.map });
   }, [rec.data, map]);
   const back = () => openReplay(null);
-  if (rec.isLoading) return <Loading text={tx("readingTheRecording")} />;
+  if (rec.isLoading) return <Loading text={tx("readingRecording")} />;
   if (rec.error || !rec.data) {
     // only a failed connection or a server hiccup is worth trying again; a file that isn't a
     // recording, is too big or damaged stays that way (QA4 L8)
@@ -125,18 +125,18 @@ function ReplayOpen({ id }: { id: string }) {
     const retry = !(e instanceof BundleError) && !(e instanceof ToolsError && ((e.status >= 400 && e.status < 500) || (e.json && e.status < 500)));
     return (
       <LoadError
-        title={tx("couldnTOpenThisRecording")}
+        title={tx("couldntOpenRecording")}
         text={e instanceof Error ? e.message : tx("somethingWentWrong")}
-        action={{ label: tx("backToRecordings"), run: back }}
+        action={{ label: tx("backRecordings"), run: back }}
         onRetry={retry ? () => void rec.refetch() : undefined}
       />
     );
   }
   if (!rec.data.map || !rec.data.mapInstalled)
     return (
-      <Empty title={tx("thatMapIsnTOn")} text={tx("thisRecordingIsOfGet", { v1: rec.data.map || tx("aMapYourGameDoesn") })}>
-        <button className="btn primary" onClick={() => useNav.getState().go("maps")}>{tx("getTheMap")}</button>
-        <button className="btn" onClick={back}>{tx("backToRecordings")}</button>
+      <Empty title={tx("mapIsntComputer")} text={tx("recordingGetMapOpen", { v1: rec.data.map || tx("mapGameDoesnt") })}>
+        <button className="btn primary" onClick={() => useNav.getState().go("maps")}>{tx("getMap")}</button>
+        <button className="btn" onClick={back}>{tx("backRecordings")}</button>
       </Empty>
     );
   const file = rec.data.id;
@@ -147,7 +147,7 @@ function ReplayOpen({ id }: { id: string }) {
         data: rec.data,
         trace: trace.data ?? null,
         title: rec.data.map,
-        note: tx("text", { count: count(rec.data.players.length, "player", "players"), mins: mins(rec.data.end - rec.data.start), v3: rec.data.hasTrace ? tx("withBotThoughts") : "" }),
+        note: tx("text", { count: count(rec.data.players.length, "player", "players"), mins: mins(rec.data.end - rec.data.start), v3: rec.data.hasTrace ? tx("botThoughts") : "" }),
         onBack: back,
       }}
       key={`${file}:${rec.data.map}`}

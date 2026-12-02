@@ -91,7 +91,7 @@ export function CreaturePicker({
           }}
         />
         {names && (
-          <select className="creature-picker-add" value="" aria-label={list ? (label ? tx("addATypeTo", { label }) : tx("addAType")) : label ? tx("pick", { label }) : tx("pickAType")} onChange={(e) => pick(e.target.value)}>
+          <select className="creature-picker-add" value="" aria-label={list ? (label ? tx("addType2", { label }) : tx("addType")) : label ? tx("pick", { label }) : tx("pickType")} onChange={(e) => pick(e.target.value)}>
             <option value="">{list ? tx("add") : tx("pick2")}</option>
             <Groups n={names} />
           </select>
@@ -100,7 +100,7 @@ export function CreaturePicker({
       {!list && names && (
         <datalist id={listId}>
           {names.builtin.map((t) => (
-            <option key={t} value={t} label={tx("builtIn")} />
+            <option key={t} value={t} label={tx("built")} />
           ))}
           {names.own.map((t) => (
             <option key={t} value={t} label={tx("yours")} />
@@ -113,7 +113,7 @@ export function CreaturePicker({
       {!list && names?.installed.find((t) => t.name === value)?.label && <span className="creature-picker-shown muted">{names.installed.find((t) => t.name === value)!.label}</span>}
       {unknown.length > 0 && (
         <span className="creature-picker-warn" role="status">
-          <Trans t={tx} k="makeItInTheCreature" vars={{ v1: unknown.length === 1 ? tx("thisGameHasNoCreature", { v1: unknown[0] }) : tx("thisGameHasNoCreature2", { join: unknown.join(", ") }) }} />
+          <Trans t={tx} k="makeItInTheCreature" vars={{ v1: unknown.length === 1 ? tx("gameNoCreatureType", { v1: unknown[0] }) : tx("gameNoCreatureTypes", { join: unknown.join(", ") }) }} />
         </span>
       )}
     </span>
@@ -123,7 +123,7 @@ export function CreaturePicker({
 function Groups({ n }: { n: CreatureNames }) {
   return (
     <>
-      <optgroup label={tx("builtIn")}>
+      <optgroup label={tx("built")}>
         {n.builtin.map((t) => (
           <option key={t} value={t}>
             {t}

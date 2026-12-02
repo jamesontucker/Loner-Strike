@@ -27,13 +27,13 @@ import { FALLBACK, fontsReady } from "./sysfonts";
 import { TEMPLATES } from "./templates";
 
 /** a template's stand-in words, to be replaced by the player's */
-const PLACEHOLDERS = () => (["NAME", "YOUR\nTAG", tx("yourTag")]);
+const PLACEHOLDERS = () => (["NAME", "YOUR\nTAG", tx("tag")]);
 import "./spray.css";
 
 const SIZE_NOTE = (): Record<Choice["size"], string> => ({
-  small: tx("aboutTheSizeOfThe"),
-  medium: tx("aBitBigger"),
-  large: tx("theBiggestTheGameAllows"),
+  small: tx("aboutSizeGamesOwn"),
+  medium: tx("bitBigger"),
+  large: tx("biggestGameAllows"),
 });
 
 /** Walls to see the spray on: one drawn here, two from the game's own textures (when there). */
@@ -153,7 +153,7 @@ export function SprayMaker() {
           }
         } else add(imageLayer(doc, p.src, p.w, p.h, p.name));
       } catch (e) {
-        toast(errorText(e, tx("couldnTOpenThatPicture")), true);
+        toast(errorText(e, tx("couldntOpenPicture")), true);
       }
     }
   };
@@ -224,7 +224,7 @@ export function SprayMaker() {
       if (!live) return;
       setPreviewing(false);
       if (r.error || !("png" in r) || !r.png) {
-        setPreviewError(r.error || tx("couldnTMakeTheSpray"));
+        setPreviewError(r.error || tx("couldntMakeSpray"));
         setPreview(null);
       } else {
         setPreviewError(null);
@@ -248,12 +248,12 @@ export function SprayMaker() {
     run("Saving…", async () => {
       await imagesReady(doc);
       const r = await saveDesign(asNew ? null : design.id, design.name, strip(doc), thumb());
-      if (r.error || !r.id) return toast(r.error || tx("couldnTSaveTheDesign"), true);
+      if (r.error || !r.id) return toast(r.error || tx("couldntSaveDesign"), true);
       setDesign({ id: r.id, name: r.name ?? design.name, saved: doc });
       qc.invalidateQueries({ queryKey: ["tools", "spray", "designs"] });
-      toast(tx("saved", { v1: r.name ?? design.name }));
+      toast(tx("saved", { name: r.name ?? design.name }));
     });
-  const leaveOk = async () => !dirty || (await ask(tx("dropTheChangesToThis"), { ok: tx("dropThem") }));
+  const leaveOk = async () => !dirty || (await ask(tx("dropChangesDesignHavent"), { ok: tx("drop") }));
   const startFrom = async (d: Doc, name: string) => {
     if (!(await leaveOk())) return;
     h.reset(d);
@@ -277,7 +277,7 @@ export function SprayMaker() {
     });
   };
   const removeDesign = async (d: DesignInfo) => {
-    if (!(await ask(tx("deleteTheDesignItCan", { name: d.name }), { ok: tx("delete"), danger: true }))) return;
+    if (!(await ask(tx("deleteDesignCantBrought", { name: d.name }), { ok: tx("delete"), danger: true }))) return;
     const r = await deleteDesign(d.id);
     if (r.error) return toast(r.error, true);
     if (design.id === d.id) setDesign((x) => ({ ...x, id: null, saved: null }));
@@ -286,7 +286,7 @@ export function SprayMaker() {
   // the template's own words still there (QA4-T2 UX-L7): ask before installing "NAME"
   const placeholder = doc.layers.find((l) => l.kind === "text" && PLACEHOLDERS().includes(l.text.trim().toUpperCase()));
   const install = async () => {
-    if (placeholder && placeholder.kind === "text" && !(await ask(tx("yourSprayStillSaysInstall", { replace: placeholder.text.replace(/\n/g, " ") }), { ok: tx("installAnyway") }))) {
+    if (placeholder && placeholder.kind === "text" && !(await ask(tx("sprayStillSaysInstall", { replace: placeholder.text.replace(/\n/g, " ") }), { ok: tx("installAnyway") }))) {
       setSelected(placeholder.id);
       return;
     }
@@ -300,8 +300,8 @@ export function SprayMaker() {
       const u = await sendDrawn(design.name, toPng(doc));
       if (u.error) return toast(u.error, true);
       const r = await installSpray(choice, targets, lock);
-      if (r.error || !r.ok) return toast(r.error || tx("couldnTInstallTheSpray"), true);
-      const msg = r.message || tx("sprayInstalledPressTIn");
+      if (r.error || !r.ok) return toast(r.error || tx("couldntInstallSpray"), true);
+      const msg = r.message || tx("sprayInstalledPressT");
       setDone(msg);
       toast(msg);
       qc.invalidateQueries({ queryKey: ["tools", "spray"] });
@@ -310,17 +310,17 @@ export function SprayMaker() {
     setRestoring(g.game);
     const r = await restoreSpray(g.game);
     setRestoring(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldnTPutYourOld"), true);
-    toast(r.message || tx("yourPreviousSprayIsBack"));
+    if (r.error || !r.ok) return toast(r.error || tx("couldntPutOldSpray"), true);
+    toast(r.message || tx("previousSprayBack"));
     setDone(null);
     qc.invalidateQueries({ queryKey: ["tools", "spray"] });
   };
 
   if (status.isPending) return <Skeleton rows={4} />;
-  if (status.isError) return <LoadError text={tx("couldnTLoadTheSpray")} onRetry={() => status.refetch()} />;
+  if (status.isError) return <LoadError text={tx("couldntLoadSprayMaker")} onRetry={() => status.refetch()} />;
   if (status.data?.error) return <LoadError text={status.data.error} onRetry={() => status.refetch()} />;
   if (games.length === 0)
-    return <Empty title={tx("noGameFound")} text={tx("couldnTFindCounterStrike")} />;
+    return <Empty title={tx("noGameFound")} text={tx("couldntFindCounterStrike")} />;
 
   const [gw, gh] = fitSize(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h, SIZE_PIXELS[choice.size]);
   const wallTex = WALLS().find((w) => w.id === wall && !badWalls.includes(w.id))?.tex;
@@ -365,7 +365,7 @@ export function SprayMaker() {
                 <Segmented label={tx("background")} values=",colour" labels="No background|Color" current={doc.background ? "colour" : ""} onPick={(v) => setDoc({ background: v ? "#202020" : "" })} />
                 {doc.background && <input type="color" className="sc-colour" value={doc.background} aria-label={tx("backgroundColor")} title={tx("backgroundColor")} onChange={(e) => setDoc({ background: e.target.value }, "bg")} />}
               </span>
-              <button type="button" className="btn small sc-snap" aria-pressed={snap} onClick={() => setSnap(!snap)} title={tx("snapToTheMiddleThe")}>
+              <button type="button" className="btn small sc-snap" aria-pressed={snap} onClick={() => setSnap(!snap)} title={tx("snapMiddleEdgesOther")}>
                 <BarIcon d="M4 4v6a8 8 0 0 0 16 0V4h-5v6a3 3 0 0 1-6 0V4zM4 7h5M15 7h5" />
                 {tx("snap")}
               </button>
@@ -382,10 +382,10 @@ export function SprayMaker() {
         </div>
       </div>
 
-      <section className="panel sc-game" aria-label={tx("inGame")}>
+      <section className="panel sc-game" aria-label={tx("game")}>
         <div className="sc-game-head">
-          <h3>{tx("inGame")}</h3>
-          <Info text={tx("theSprayAsTheGame")} />
+          <h3>{tx("game")}</h3>
+          <Info text={tx("sprayGameDrawShrunk")} />
           {preview && (
             <span className="sc-facts">
               <span className="tag"><Trans t={tx} k="inGame2" vars={{ width: preview.width, height: preview.height }} /></span>
@@ -403,14 +403,14 @@ export function SprayMaker() {
               <div className={`spray-wall sc-wall${wallTex ? " tex" : ""}`} style={wallTex ? { backgroundImage: `url(${wallTex})`, backgroundSize: `${(wallW[wall] ?? 128) * zoom}px auto` } : undefined}>
                 {wallTex && <img src={wallTex} alt="" hidden onLoad={(e) => { const w = e.currentTarget.naturalWidth; setWallW((m) => ({ ...m, [wall]: w })); }} onError={() => setBadWalls((b) => [...b, wall])} />}
                 {preview ? (
-                  <img className="spray-img sc-pixel" src={preview.png} width={preview.width * zoom} height={preview.height * zoom} alt={tx("yourSprayOnAWall")} />
+                  <img className="spray-img sc-pixel" src={preview.png} width={preview.width * zoom} height={preview.height * zoom} alt={tx("sprayWallLooksGame")} />
                 ) : (
-                  <p className="spray-empty">{previewError ?? (previewing ? tx("makingYourSpray") : tx("addSomethingToSeeIt"))}</p>
+                  <p className="spray-empty">{previewError ?? (previewing ? tx("makingSpray") : tx("addSomethingSee"))}</p>
                 )}
-                {previewing && preview && <span className="spinner spray-busy" aria-label={tx("updatingThePreview")} />}
+                {previewing && preview && <span className="spinner spray-busy" aria-label={tx("updatingPreview")} />}
               </div>
               <figure className="sc-view">
-                <div className="sc-actual">{preview && <img className="sc-pixel" src={preview.png} width={preview.width} height={preview.height} alt={tx("yourSprayAtItsReal")} />}</div>
+                <div className="sc-actual">{preview && <img className="sc-pixel" src={preview.png} width={preview.width} height={preview.height} alt={tx("sprayRealSize")} />}</div>
                 <figcaption className="muted">{tx("realSize")}</figcaption>
               </figure>
             </div>
@@ -440,7 +440,7 @@ export function SprayMaker() {
                 <div className="sc-field-control sc-inline">
                   <input className="sc-colour" type="color" value={choice.paint} aria-label={tx("paintColor")} onChange={(e) => setC({ paint: e.target.value })} />
                   <label className="sc-inline">
-                    <Switch on={choice.invert} onChange={(v) => setC({ invert: v })} label={tx("paintTheLightParts")} /> {tx("paintTheLightParts")}
+                    <Switch on={choice.invert} onChange={(v) => setC({ invert: v })} label={tx("paintLightParts")} /> {tx("paintLightParts")}
                   </label>
                 </div>
               </div>
@@ -455,7 +455,7 @@ export function SprayMaker() {
             )}
             {games.length > 1 && (
               <div className="sc-field">
-                <span className="sc-field-name">{tx("installFor")}</span>
+                <span className="sc-field-name">{tx("install")}</span>
                 <div className="sc-field-control tl-checks">
                   {games.map((g) => (
                     <Check key={g.game} label={g.label} checked={!skip.includes(g.game)} onChange={(on) => (setSkip((s) => (on ? s.filter((x) => x !== g.game) : [...s, g.game])), setDone(null))} />
@@ -465,35 +465,35 @@ export function SprayMaker() {
             )}
             <div className="sc-field">
               <span className="sc-field-name">
-                {tx("keepIt")}
-                <Info text={tx("pickingASprayInThe")} />
+                {tx("keep")}
+                <Info text={tx("pickingSprayGamesOptions")} />
               </span>
               <div className="sc-field-control sc-inline">
-                <Switch on={lock} onChange={setLock} label={tx("keepItFromBeingReplaced")} />
-                <small className="muted">{tx("fromBeingReplacedByThe")}</small>
+                <Switch on={lock} onChange={setLock} label={tx("keepBeingReplaced")} />
+                <small className="muted">{tx("beingReplacedGamesOptions")}</small>
               </div>
             </div>
             {done && (
               <p className="spray-done" role="status">
-                {done} <span className="muted">{tx("ifTheGameIsOpen")}</span>
+                {done} <span className="muted">{tx("gameOpenShowsNext")}</span>
               </p>
             )}
           </div>
         </div>
       </section>
 
-      <section className="panel sc-now" aria-label={tx("yourSprayNow")}>
-        <h3>{tx("yourSprayNow")}</h3>
+      <section className="panel sc-now" aria-label={tx("sprayNow")}>
+        <h3>{tx("sprayNow")}</h3>
         <div className="spray-now">
           {games.map((g) => (
             <div className="spray-now-game" key={g.game}>
               <div className="spray-wall small">
-                {g.current && !g.current.error ? <img className="spray-img" src={(g.current as SprayImage).png} alt={tx("yourSprayIn", { label: g.label })} /> : <span className="muted">{g.current?.error ? tx("canTReadIt") : tx("noneYet")}</span>}
+                {g.current && !g.current.error ? <img className="spray-img" src={(g.current as SprayImage).png} alt={tx("spray2", { label: g.label })} /> : <span className="muted">{g.current?.error ? tx("cantRead") : tx("noneYet")}</span>}
               </div>
               <div>
                 <strong>{g.label}</strong>
-                <p className="muted">{g.current && !g.current.error ? (g.readOnly ? tx("readOnlySoTheGame") : tx("theGameMayReplaceIt")) : g.current?.error ? g.current.error : tx("theGameMakesOneWhen")}</p>
-                {g.canRestore && <BusyButton className="btn small" busy={restoring === g.game} label={tx("putBackThePreviousOne")} busyLabel={tx("puttingBack")} onClick={() => restore(g)} />}
+                <p className="muted">{g.current && !g.current.error ? (g.readOnly ? tx("readGameKeeps") : tx("gameMayReplaceOptions")) : g.current?.error ? g.current.error : tx("gameMakesOnePick")}</p>
+                {g.canRestore && <BusyButton className="btn small" busy={restoring === g.game} label={tx("putBackPreviousOne")} busyLabel={tx("puttingBack")} onClick={() => restore(g)} />}
               </div>
             </div>
           ))}
@@ -519,7 +519,7 @@ export function SprayMaker() {
       <ActionBar
         dirty={dirty}
         working={working}
-        where={design.id ? tx("design", { name: design.name }) : tx("aNewDesign")}
+        where={design.id ? tx("design", { name: design.name }) : tx("newDesign")}
         info="Save keeps the design in Loner-Strike's folder, to open and change later (Designs & templates). Install makes the spray from it and puts it in the game (tempdecal.wad); the spray you had is kept first, to put back."
         status={
           done && !dirty && !working ? (
@@ -530,11 +530,11 @@ export function SprayMaker() {
         }
         actions={[{ label: tx("saveDesign"), busyLabel: tx("saving"), onClick: () => save(), disabled: !dirty && !!design.id }]}
         more={[
-          { label: tx("saveAsANewDesign"), busyLabel: tx("saving"), onClick: () => save(true), hidden: !design.id },
-          { label: tx("addAPicture"), onClick: () => pickPictures() },
-          { label: tx("startABlankDesign"), onClick: () => void startFrom(blankDoc(doc.shape as Shape), tx("mySpray")) },
+          { label: tx("saveNewDesign"), busyLabel: tx("saving"), onClick: () => save(true), hidden: !design.id },
+          { label: tx("addPicture"), onClick: () => pickPictures() },
+          { label: tx("startBlankDesign"), onClick: () => void startFrom(blankDoc(doc.shape as Shape), tx("mySpray")) },
         ]}
-        save={{ label: tx("installSpray"), busyLabel: tx("installing"), onClick: install, disabled: !preview || targets.length === 0, title: !preview ? tx("addSomethingFirst") : targets.length === 0 ? tx("tickAGameToInstall") : undefined }}
+        save={{ label: tx("installSpray"), busyLabel: tx("installing"), onClick: install, disabled: !preview || targets.length === 0, title: !preview ? tx("addSomethingFirst") : targets.length === 0 ? tx("tickGameInstall") : undefined }}
       />
     </div>
   );

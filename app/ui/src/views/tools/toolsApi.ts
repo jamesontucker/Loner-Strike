@@ -56,11 +56,11 @@ const noServer = (e: ToolsError) => import.meta.env.DEV && !e.json && [0, 404, 5
 
 // ---- requests ------------------------------------------------------------------------------
 
-const fetchOk = (path: string, signal?: AbortSignal) => fetchOkShared(path, { signal }, tx("thatMapIsnTIn"));
+const fetchOk = (path: string, signal?: AbortSignal) => fetchOkShared(path, { signal }, tx("mapIsntGameMore"));
 const withActivity = busy;
 
 async function getMesh(map: string, signal?: AbortSignal): Promise<MeshBundle> {
-  return withActivity(`tools:open:${map}`, tx("readingTheMap"), async () => {
+  return withActivity(`tools:open:${map}`, tx("readingMap"), async () => {
     if (forcedMock() || mockOn) return (await loadMock()).mockBundle();
     let buf: ArrayBuffer;
     try {
@@ -152,13 +152,13 @@ export function useToolsInfo(map: string | null, ready = true) {
 // ---- the bots' data: nav, knowledge, recordings (agent C's routes) --------------------------
 
 async function getNav(map: string, signal?: AbortSignal): Promise<Nav> {
-  if (forcedMock() || mockOn) throw new ToolsError(tx("theTestRoomHasNo"), 200, true);
+  if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoNav"), 200, true);
   const r = checked<Record<string, unknown>>(await (await fetchOk(`${base(map)}/nav`, signal)).json());
   return toNav(r);
 }
 
 async function getKnow(map: string, signal?: AbortSignal): Promise<Know> {
-  if (forcedMock() || mockOn) throw new ToolsError(tx("theTestRoomHasNo2"), 200, true);
+  if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoKnowledge"), 200, true);
   return decodeKnow(await (await fetchOk(`${base(map)}/know`, signal)).arrayBuffer());
 }
 
@@ -195,7 +195,7 @@ export function useReplay(id: string | null) {
   return useQuery({
     queryKey: ["tools", "recording", id],
     queryFn: ({ signal }) =>
-      withActivity(`tools:replay:${id}`, tx("readingTheRecording"), async () => decodeReplay(await (await fetchOk(`/api/tools/recording/${encodeURIComponent(id!)}`, signal)).arrayBuffer())),
+      withActivity(`tools:replay:${id}`, tx("readingRecording"), async () => decodeReplay(await (await fetchOk(`/api/tools/recording/${encodeURIComponent(id!)}`, signal)).arrayBuffer())),
     enabled: !!id,
     retry: false,
     staleTime: Infinity,

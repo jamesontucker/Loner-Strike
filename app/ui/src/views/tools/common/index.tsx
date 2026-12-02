@@ -110,7 +110,7 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
       .sort((a, b) => (order ? order(a) - order(b) : 0) || COLLATOR.compare(a.name, b.name));
   }, [all, q, order]);
   if (!all.length)
-    return <Empty title={tx("noMapsHereYet")} text={maps.length && none ? none : tx("lonerStrikeCanTFind")} />;
+    return <Empty title={tx("noMapsYet")} text={maps.length && none ? none : tx("lonerStrikeCantFind")} />;
   return (
     <div className="stack-tight">
       <div className="toolbar">
@@ -127,7 +127,7 @@ export function MapList({ maps, onPick, placeholder, note, filter, none, order }
                   <span className="tl-map-name">{m.name}</span>
                   {m.title && m.title !== m.name && <span className="muted tl-map-title">{m.title}</span>}
                   {m.source === "download" && <span className="tag">{tx("downloaded")}</span>}
-                  {m.source === "server" && <span className="tag">{tx("fromAServer")}</span>}
+                  {m.source === "server" && <span className="tag">{tx("server")}</span>}
                   {n && <span className="muted small-note push">{n}</span>}
                 </button>
               </li>

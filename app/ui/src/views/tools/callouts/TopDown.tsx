@@ -337,7 +337,7 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
         ref={canvas}
         style={{ width: size.w, height: size.h, cursor: drag?.kind === "pan" ? "grabbing" : tool === "pick" ? "default" : "crosshair" }}
         role="img"
-        aria-label={tx("theBotNavSeenFrom")}
+        aria-label={tx("botNavSeenAbove")}
         onMouseDown={onDown}
         onMouseMove={onHover}
         onMouseLeave={() => (setHover(null), onHoverArea?.(null))}
@@ -351,8 +351,8 @@ export function TopDown({ areas, colours, selected, onSelect, zRange, fitKey, to
         </div>
       )}
       <div className="co-zoom">
-        <button className="btn small" onClick={() => zoom(1.3)} aria-label={tx("zoomIn")}>+</button>
-        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label={tx("zoomOut")}>−</button>
+        <button className="btn small" onClick={() => zoom(1.3)} aria-label={tx("zoom")}>+</button>
+        <button className="btn small" onClick={() => zoom(1 / 1.3)} aria-label={tx("zoom2")}>−</button>
         <button className="btn small" onClick={fit}>{tx("fit")}</button>
       </div>
     </div>

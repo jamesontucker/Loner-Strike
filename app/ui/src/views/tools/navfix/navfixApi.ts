@@ -74,13 +74,13 @@ export async function openFix(map: string, signal?: AbortSignal): Promise<FixSta
     r = await fetch(base(map), { credentials: "same-origin", headers: { "X-Panel": "1" }, signal });
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
-    throw new FixError(tx("couldnTReachTheApp"));
+    throw new FixError(tx("couldntReachAppTry"));
   }
   let raw: Record<string, unknown>;
   try {
     raw = await r.json();
   } catch {
-    throw new FixError(r.status === 404 ? tx("theNavFixerIsnT") : tx("somethingWentWrongOpeningThe"));
+    throw new FixError(r.status === 404 ? tx("navFixerIsntVersion") : tx("somethingWentWrongOpening"));
   }
   return toState(raw);
 }
@@ -98,7 +98,7 @@ export const reloadNav = (map: string) => post(map, "reload");
 /** Starts rebuilding the bots' map knowledge for the saved nav (a setup job). */
 export async function rebuildKnowledge(map: string): Promise<string> {
   const r = await postJson<{ ok?: boolean; job?: string }>(`${base(map)}/rebuild`);
-  if (r.error || !r.job) throw new FixError(r.error ?? tx("theRebuildDidnTStart"));
+  if (r.error || !r.job) throw new FixError(r.error ?? tx("rebuildDidntStart"));
   return r.job;
 }
 

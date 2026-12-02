@@ -69,11 +69,11 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
         <form className="cm-credit-form" onSubmit={(e) => { e.preventDefault(); save(); }}>
           {a.source === "unknown" ? (
             <>
-              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder={tx("whoMadeIt")} aria-label={tx("whoMadeIt")} />
-              <input value={page} maxLength={200} onChange={(e) => setPage(e.target.value)} placeholder={tx("itsGamebananaPageOptional")} aria-label={tx("itsPage")} />
+              <input value={who} maxLength={60} onChange={(e) => setWho(e.target.value)} placeholder={tx("made3")} aria-label={tx("made3")} />
+              <input value={page} maxLength={200} onChange={(e) => setPage(e.target.value)} placeholder={tx("gamebananaPageOptional")} aria-label={tx("page")} />
             </>
           ) : (
-            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder={tx("howYouGotPermissionWho")} aria-label={tx("howYouGotPermission")} />
+            <input value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} placeholder={tx("gotPermissionSaidYes")} aria-label={tx("gotPermission")} />
           )}
           <BusyButton type="submit" className="btn small primary" busy={working !== null} busyLabel={tx("saving")} label={tx("save")} disabled={a.source === "unknown" ? !who.trim() : !note.trim()} />
           <button type="button" className="btn small" onClick={() => setOpen(false)}>{tx("cancel")}</button>
@@ -89,8 +89,8 @@ export function CreditsPanel({ assets, onChanged }: { assets: CreditAsset[]; onC
   if (!shown.length) return null;
   return (
     <section className="cm-credits">
-      <h4>{tx("creditsForTheFilesIt")}</h4>
-      <p className="muted small-note">{tx("lonerStrikeTracesEachFile")}</p>
+      <h4>{tx("creditsFilesUses")}</h4>
+      <p className="muted small-note">{tx("lonerStrikeTracesFile")}</p>
       <ul>{shown.map((a) => <Row key={a.rel} a={a} onChanged={onChanged} />)}</ul>
     </section>
   );

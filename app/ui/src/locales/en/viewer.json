@@ -1,11 +1,11 @@
 {
   "anglesWatched": "Angles watched",
-  "areas": "{{v1}} areas",
+  "areas": "{{sees}} areas",
   "hp": "{{name}} · {{hp}} hp",
-  "likeTheGameTheLight": "Like the game: the light, colors, sky, water and see-through parts as Counter-Strike draws them, with your game's own brightness and gamma settings. Bright: the same, lifted, for looking into dark corners.",
+  "likeGameLightColors": "Like the game: the light, colors, sky, water and see-through parts as Counter-Strike draws them, with your game's own brightness and gamma settings. Bright: the same, lifted, for looking into dark corners.",
   "look": "Look",
   "openAround": "Open around",
   "reading": "Reading {{map}}…",
-  "thisWasPreparedByA": "This was prepared by a newer Loner-Strike. Update the app to view it.",
-  "unitsOnAverage": "{{round}} units on average"
+  "preparedNewerLonerStrike": "This was prepared by a newer Loner-Strike. Update the app to view it.",
+  "unitsAverage": "{{round}} units on average"
 }

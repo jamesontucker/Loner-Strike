@@ -48,7 +48,7 @@ export function checked<T>(v: unknown): T {
 }
 
 /** fetch that throws ToolsError (with the app's words when it gave some) unless the answer is ok. */
-export async function fetchOk(path: string, init: RequestInit = {}, notFound = tx("thatIsnTThereAny")): Promise<Response> {
+export async function fetchOk(path: string, init: RequestInit = {}, notFound = tx("isntMore")): Promise<Response> {
   let r: Response;
   try {
     // X-Panel on every request: some GETs answer only our own pages (scripts/test-panel-gets.mjs)
@@ -93,7 +93,7 @@ export async function tryGet<T>(path: string, signal?: AbortSignal): Promise<T &
     const r = await fetch(path, { credentials: "same-origin", headers: { "X-Panel": "1" }, signal });
     if (!r.ok && r.status !== 400) {
       const v = await r.json().catch(() => null);
-      return { error: (v && typeof v.error === "string" && v.error) || (r.status === 404 ? tx("thatIsnTThereAny") : WENT_WRONG) } as T & Err;
+      return { error: (v && typeof v.error === "string" && v.error) || (r.status === 404 ? tx("isntMore") : WENT_WRONG) } as T & Err;
     }
     return (await r.json()) as T & Err;
   } catch (e) {
@@ -117,7 +117,7 @@ export async function post<T>(path: string, body: unknown = {}): Promise<T & Err
     const undo = r.headers.get("x-ls-undo");
     if (undo) offerUndo(undo);
     if (v && typeof v === "object") return v as T & Err;
-    return { error: r.ok ? WENT_WRONG : r.status === 404 ? tx("thisVersionOfTheApp") : WENT_WRONG } as T & Err;
+    return { error: r.ok ? WENT_WRONG : r.status === 404 ? tx("versionAppCantYet") : WENT_WRONG } as T & Err;
   } catch {
     return { error: NOT_REACHED } as T & Err;
   }

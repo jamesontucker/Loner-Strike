@@ -59,7 +59,7 @@ export function Textures() {
     if (scope === "maps") {
       const u = usage.data;
       if (!u) return [];
-      return u.embedded.map(([m, name, w, h]) => ({ name, width: w, height: h, url: mapTextureUrl(u.maps[m], name), where: tx("inside", { v1: u.maps[m] }), source: { kind: "map", map: u.maps[m], tex: name } as ExportSource }));
+      return u.embedded.map(([m, name, w, h]) => ({ name, width: w, height: h, url: mapTextureUrl(u.maps[m], name), where: tx("inside", { maps: u.maps[m] }), source: { kind: "map", map: u.maps[m], tex: name } as ExportSource }));
     }
     const from = (w: WadInfo, ts: WadTexture[]) =>
       ts.map((t) => ({ name: t.name, width: t.width, height: t.height, url: wadTextureUrl(w.folder, w.name, t.name), where: `${w.folder}/${w.name}`, kind: t.kind, source: { kind: "wad", folder: w.folder, wad: w.name, tex: t.name } as ExportSource }));
@@ -82,7 +82,7 @@ export function Textures() {
     <div className="assets-split">
       <div className="panel assets-browse">
         <div className="row assets-filters">
-          <input className="search assets-search" type="search" placeholder={tx("searchTexturesByName")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tx("searchTextures")} />
+          <input className="search assets-search" type="search" placeholder={tx("searchTexturesName")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tx("searchTextures")} />
           <select value={source} onChange={(e) => (setSource(e.target.value), setChosen(true))} aria-label={tx("whereFrom")}>
             <option value="all"><Trans t={tx} k="everyWad" vars={{ count: readable.length }} /></option>
             <option value="maps">{tx("insideMaps")}</option>
@@ -92,7 +92,7 @@ export function Textures() {
               </option>
             ))}
           </select>
-          <button className="btn" onClick={() => setMaking((v) => !v)} aria-expanded={making}>{tx("makeYourOwn")}</button>
+          <button className="btn" onClick={() => setMaking((v) => !v)} aria-expanded={making}>{tx("makeOwn")}</button>
           <MakeSpriteIntoGame />
         </div>
         {one?.error && <p className="muted">{one.error}</p>}
@@ -124,7 +124,7 @@ export function Textures() {
             <>
               {" · "}
               <button type="button" className="link" onClick={() => setChosen(false)}>
-                {tx("searchEveryTextureFile")}
+                {tx("searchTextureFile")}
               </button>
             </>
           )}
@@ -164,8 +164,8 @@ function TextureDetail({ item }: { item: Item | null }) {
   if (!item) {
     return (
       <div className="panel assets-detail">
-        <h3>{tx("pickATexture")}</h3>
-        <p className="muted measure">{tx("clickAnyTextureToSee")}</p>
+        <h3>{tx("pickTexture")}</h3>
+        <p className="muted measure">{tx("clickTextureSeeLarge")}</p>
       </div>
     );
   }
@@ -178,36 +178,36 @@ function TextureDetail({ item }: { item: Item | null }) {
     const r = await exportPng(item.source);
     setSaving(false);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || tx("couldnTSaveThePicture"), true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSavePicture"), true);
     toast(r.message || tx("saved"));
   };
   return (
     <div className="panel assets-detail">
       <h3 className="assets-detail-name">{item.name}</h3>
       <div className="assets-big">
-        <img src={item.url} alt={tx("theTexture", { name: item.name })} width={item.width * zoom} height={item.height * zoom} />
+        <img src={item.url} alt={tx("texture", { name: item.name })} width={item.width * zoom} height={item.height * zoom} />
       </div>
       <dl className="assets-facts">
         <dt>{tx("size")}</dt>
         <dd>{item.width} × {item.height}{zoom > 1 ? <span className="muted"> {" "}<Trans t={tx} k="shownBigger" vars={{ zoom }} /></span> : null}</dd>
         <dt>{tx("from")}</dt>
-        <dd>{item.where}{item.kind === "decal" ? <span className="muted"> {tx("aDecal")}</span> : null}</dd>
+        <dd>{item.where}{item.kind === "decal" ? <span className="muted"> {tx("decal")}</span> : null}</dd>
         {flags && (<><dt>{tx("special")}</dt><dd>{flags}</dd></>)}
       </dl>
       <div className="row">
-        <BusyButton className="btn" busy={saving} label={tx("saveAsPicture")} busyLabel={tx("saving")} onClick={save} />
+        <BusyButton className="btn" busy={saving} label={tx("savePicture")} busyLabel={tx("saving")} onClick={save} />
       </div>
       <h4>
-        {tx("usedBy")} {usage.isLoading ? "…" : tx("map", { count: maps.length, v2: maps.length === 1 ? "" : "s" })}{" "}
-        <Info text={tx("mapsWhoseTexturesIncludeOne")} />
+        {tx("used")} {usage.isLoading ? "…" : tx("map", { count: maps.length, v2: maps.length === 1 ? "" : "s" })}{" "}
+        <Info text={tx("mapsWhoseTexturesInclude")} />
       </h4>
-      {usage.isLoading ? <p className="muted">{tx("lookingThroughYourMaps")} <span className="spinner" aria-hidden /></p> : maps.length === 0 ? (
-        <p className="muted">{tx("noneOfYourMapsUse")}</p>
+      {usage.isLoading ? <p className="muted">{tx("lookingThroughMaps")} <span className="spinner" aria-hidden /></p> : maps.length === 0 ? (
+        <p className="muted">{tx("noneMapsUse")}</p>
       ) : (
         <ul className="assets-maps">
           {(allMaps ? maps : maps.slice(0, 24)).map((m) => (
             <li key={m}>
-              <button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)} title={tx("openInTheMapViewer")}>{m}</button>
+              <button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)} title={tx("openMapViewer")}>{m}</button>
             </li>
           ))}
           {!allMaps && maps.length > 24 && <li><button className="link" onClick={() => setAllMaps(true)}>and {maps.length - 24} more</button></li>}
@@ -219,9 +219,9 @@ function TextureDetail({ item }: { item: Item | null }) {
 
 /** What a texture name's first character means to the game. */
 function describe(name: string): string | null {
-  if (name.startsWith("{")) return tx("seeThroughWhereItS");
+  if (name.startsWith("{")) return tx("seeThroughBlue");
   if (name.startsWith("!") || name.startsWith("*")) return tx("water");
-  if (/^\+[0-9a-j]/i.test(name)) return tx("animatedOneFrameOfA");
+  if (/^\+[0-9a-j]/i.test(name)) return tx("animatedOneFrameSet");
   if (/^-[0-9]/.test(name)) return tx("randomTiling");
   if (/^sky$/i.test(name)) return tx("sky");
   return null;
@@ -258,7 +258,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
       if (!live) return;
       setPreviewing(false);
       if (r.error || !r.png) {
-        setProblem(r.error || tx("couldnTMakeTheTexture"));
+        setProblem(r.error || tx("couldntMakeTexture"));
         setPreview(null);
       } else {
         setProblem(null);
@@ -276,7 +276,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     const r = await pickPicture();
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.name) return toast(r.error || tx("couldnTOpenThatPicture"), true);
+    if (r.error || !r.name) return toast(r.error || tx("couldntOpenPicture"), true);
     setPicture({ name: r.name, width: r.width ?? 0, height: r.height ?? 0 });
     if (r.suggested) setName(r.suggested);
   };
@@ -284,7 +284,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     setBusy("save");
     const r = await saveTexture({ name, size: Number(size), wad });
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldnTSaveTheTexture"), true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSaveTexture"), true);
     toast(r.message || tx("textureSaved"));
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wads"] });
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "wad"] });
@@ -293,28 +293,28 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
 
   return (
     <div className="assets-make">
-      <h4>{tx("makeYourOwnTexture")}</h4>
+      <h4>{tx("makeOwnTexture")}</h4>
       <p className="muted measure">
-        {tx("aPictureBecomesATexture")} {"{"} {tx("toMakeItsClearParts")}
+        {tx("pictureBecomesTextureWad")} {"{"} {tx("makeClearPartsSee")}
       </p>
       <div className="row assets-make-body">
         <div className="assets-make-preview">
-          {preview ? <img src={preview.png} alt={tx("yourTextureAsTheGame")} /> : <span className="muted">{picture ? (problem ?? tx("makingAPreview")) : tx("noPictureYet")}</span>}
-          {previewing && preview && <span className="spinner assets-make-busy" aria-label={tx("updatingThePreview")} />}
+          {preview ? <img src={preview.png} alt={tx("textureGameDraws")} /> : <span className="muted">{picture ? (problem ?? tx("makingPreview")) : tx("noPictureYet")}</span>}
+          {previewing && preview && <span className="spinner assets-make-busy" aria-label={tx("updatingPreview")} />}
         </div>
         <div className="assets-make-form">
           <Rows>
             <Row name={tx("picture")} note={picture ? `${picture.name} · ${picture.width} × ${picture.height}` : undefined}>
-              <BusyButton className="btn" busy={busy === "pick"} label={picture ? tx("chooseAnother") : tx("chooseAPicture")} busyLabel={tx("opening")} onClick={pick} />
+              <BusyButton className="btn" busy={busy === "pick"} label={picture ? tx("chooseAnother") : tx("choosePicture")} busyLabel={tx("opening")} onClick={pick} />
             </Row>
-            <Row name={tx("textureName")} note={tx("upTo15LettersDigits")}>
+            <Row name={tx("textureName")} note={tx("n15LettersDigits")}>
               <input className="search" aria-label={tx("textureName")} value={name} maxLength={15} onChange={(e) => setName(e.target.value.toLowerCase())} spellCheck={false} />
             </Row>
-            <Row name={tx("biggestSide")} note={preview ? tx("comesOut", { width: preview.width, height: preview.height }) : undefined}>
+            <Row name={tx("biggestSide")} note={preview ? tx("comes", { width: preview.width, height: preview.height }) : undefined}>
               <Segmented values={SIZES.join(" ")} labels={SIZES.join("|")} current={size} onPick={setSize} label={tx("biggestSide")} />
             </Row>
-            <Row name={tx("saveIn")} note={tx("aWadYouMadeHere")}>
-              <span className="row nowrap"><input className="search" aria-label={tx("wadToSaveIn")} value={wad} maxLength={40} onChange={(e) => setWad(e.target.value)} spellCheck={false} /><span className="muted">.wad</span></span>
+            <Row name={tx("save2")} note={tx("wadMadeNewOne")}>
+              <span className="row nowrap"><input className="search" aria-label={tx("wadSave")} value={wad} maxLength={40} onChange={(e) => setWad(e.target.value)} spellCheck={false} /><span className="muted">.wad</span></span>
             </Row>
           </Rows>
           <div className="row assets-make-actions">

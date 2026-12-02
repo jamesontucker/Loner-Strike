@@ -65,7 +65,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
     run("Checking…", async () => {
       const r = await filesToReset(match);
       if (r.error) return toast(r.error, true);
-      if (!r.files.length) return toast(match.length ? tx("everythingHereIsAlreadyLoner") : tx("thisToolHasNoFiles"));
+      if (!r.files.length) return toast(match.length ? tx("everythingAlreadyLonerStrikes") : tx("toolNoFilesReset"));
       setFiles(r.files);
     });
 
@@ -75,7 +75,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
       const r = await post<{ message?: string }>("/api/safety/defaults", { ids: list.map((f) => f.id) });
       setFiles(null);
       if (r.error) return toast(r.error, true);
-      toast(r.message || tx("backToLonerStrikeS"));
+      toast(r.message || tx("backLonerStrikesDefaults"));
       qc.invalidateQueries();
       window.dispatchEvent(new CustomEvent("ls-files-restored"));
       // the page reads its files again (unsaved edits were in the sheet's warning)
@@ -83,11 +83,11 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
     });
 
   const sheet: ReactNode = files && (
-    <Sheet className="sheet tl-reset" label={tx("resetToLonerStrikeS")} onClose={() => setFiles(null)}>
+    <Sheet className="sheet tl-reset" label={tx("resetLonerStrikesDefault")} onClose={() => setFiles(null)}>
       <div className="sheet-body">
-        <h2>{tx("resetToLonerStrikeS2")}</h2>
+        <h2>{tx("resetLonerStrikesDefault2")}</h2>
         <p>
-          {files.length === 1 ? tx("thisFileChanges") : tx("theseFilesChange", { count: files.length })}
+          {files.length === 1 ? tx("fileChanges") : tx("filesChange", { count: files.length })}
         </p>
         <ul className="tl-reset-files">
           {files.map((f) => (
@@ -98,7 +98,7 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
           ))}
         </ul>
         <p className="muted">
-          <Trans t={tx} k="keptFirstHistoryAtThe" vars={{ v1: opts.dirty ? tx("changesYouHavenTSaved") : "", v2: files.length === 1 ? tx("theFileAsItIs") : tx("theFilesAsTheyAre"), v3: files.length === 1 ? "it" : "them" }} />
+          <Trans t={tx} k="keptFirstHistoryAtThe" vars={{ v1: opts.dirty ? tx("changesHaventSavedDropped") : "", v2: files.length === 1 ? tx("fileNow") : tx("filesNow"), v3: files.length === 1 ? "it" : "them" }} />
         </p>
         <div className="row ask-buttons">
           <button type="button" className="btn" autoFocus onClick={() => setFiles(null)}>
@@ -118,5 +118,5 @@ export function useResetDefaults(tool: string, opts: { match?: string[]; dirty?:
     </Sheet>
   );
 
-  return { open, sheet, working, available: match.length > 0, label: opts.label ?? tx("resetToLonerStrikeS3") };
+  return { open, sheet, working, available: match.length > 0, label: opts.label ?? tx("resetLonerStrikesDefault3") };
 }

@@ -23,13 +23,13 @@ const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 /** A name problem the game would trip on (gm_pubserver's rules), or null. */
 function nameProblem(n: string, names: string[]): string | null {
-  if (!n.trim()) return tx("typeAName");
-  if (n.trim() !== n) return tx("noSpacesAtTheStart");
-  if (n.includes('"')) return tx("noQuotesTheGameCouldn");
+  if (!n.trim()) return tx("typeName");
+  if (n.trim() !== n) return tx("noSpacesStartEnd");
+  if (n.includes('"')) return tx("noQuotesGameCouldnt");
   if (/^[;#]/.test(n)) return "Can't start with ; or #.";
-  if (new TextEncoder().encode(n).length >= 32) return tx("keepItUnder32Characters");
-  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYears1950To2039");
-  if (names.includes(n)) return tx("thatNameIsAlreadyIn");
+  if (new TextEncoder().encode(n).length >= 32) return tx("keepUnder32Characters");
+  if (/(^|\D)(19[5-9]\d|20[0-3]\d)(\D|$)/.test(n)) return tx("noYears19502039");
+  if (names.includes(n)) return tx("nameAlreadyList");
   return null;
 }
 
@@ -82,9 +82,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={TRAIT_WORDS().style.label} note={arch.style === "-" ? tx("randomAnyStyleByHow") : STYLE_NOTES()[arch.style]} info={TRAIT_WORDS().style.info}>
+        <Row name={TRAIT_WORDS().style.label} note={arch.style === "-" ? tx("randomStyleCommon") : STYLE_NOTES()[arch.style]} info={TRAIT_WORDS().style.info}>
           <select value={arch.style} aria-label={tx("playsLike")} onChange={(e) => onChange({ ...arch, style: e.target.value })}>
-            <option value="-">{tx("anyRandom")}</option>
+            <option value="-">{tx("random2")}</option>
             {catalog.traits.find((t) => t.key === "style")?.values.map((v) => (
               <option key={v} value={v}>
                 {word(v)}
@@ -92,18 +92,18 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={tx("weight")} info={tx("biggerIsMoreCommonEach")} note={arch.weight === 0 ? tx("neverPickedForANew") : tx("aboutInEvery100New", { v1: share < 1 ? share.toFixed(1) : Math.round(share) })}>
+        <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { v1: share < 1 ? share.toFixed(1) : Math.round(share) })}>
           <span className="pp-num">
             <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
             <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label={tx("weightNumber")} onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
           </span>
         </Row>
-        <Row name={tx("name")} note={tx("lettersDigitsAndOnlyBots")}>
+        <Row name={tx("name")} note={tx("lettersDigitsBotsRemember")}>
           <input className="search pp-name" value={arch.name} maxLength={31} aria-label={tx("name")} onChange={(e) => onChange({ ...arch, name: e.target.value.replace(/\s/g, "_") })} />
         </Row>
-        <Row name={tx("group")} note={tx("whichGroupItSListed")}>
+        <Row name={tx("group")} note={tx("groupListedUnderFile")}>
           {newGroup ? (
-            <input className="search" autoFocus placeholder={tx("aNewGroup")} aria-label={tx("newGroup")} onBlur={(e) => {
+            <input className="search" autoFocus placeholder={tx("newGroup2")} aria-label={tx("newGroup")} onBlur={(e) => {
               setNewGroup(false);
               if (e.target.value.trim()) onChange({ ...arch, group: `; ---- ${e.target.value.trim()}` });
             }} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
@@ -114,13 +114,13 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
                   {groupLabel(g)}
                 </option>
               ))}
-              <option value={"\u0000new"}>{tx("newGroup2")}</option>
+              <option value={"\u0000new"}>{tx("newGroup3")}</option>
             </select>
           )}
         </Row>
       </Rows>
       <h4 className="pp-sub">
-        {tx("fixedTraits")} <Info text={tx("aFixedTraitIsThe")} />
+        {tx("fixedTraits")} <Info text={tx("fixedTraitSameBot")} />
       </h4>
       <Rows bare>
         {catalog.traits
@@ -191,7 +191,7 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
               {t.values.map((v, i) => (
                 <label key={v} className="pp-weight-row">
                   <span className="pp-weight-name">{word(v)}</span>
-                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("howCommon", { word: word(v) })} onChange={(e) => set(i, Number(e.target.value))} />
+                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("common", { word: word(v) })} onChange={(e) => set(i, Number(e.target.value))} />
                   <span className="muted pp-pct">{Math.round((vals[i] / sum) * 100)}%</span>
                 </label>
               ))}
@@ -231,22 +231,22 @@ function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel
   };
   return (
     <div className="panel">
-      <p className="muted pp-hint">{tx("aBotNeverHasBoth")}</p>
+      <p className="muted pp-hint">{tx("botNeverBothPair")}</p>
       <ProblemList list={problems.filter((p) => p.where.startsWith("conflict:"))} />
       <div className="pp-never">
         {people.conflicts.map((_, i) => (
           <div className="pp-never-row" key={i}>
             {pick(i, "a")}
-            <span className="muted">{tx("neverWith")}</span>
+            <span className="muted">{tx("never")}</span>
             {pick(i, "b")}
-            <button type="button" className="btn small" aria-label={tx("removeThisPair")} onClick={() => onChange({ ...people, conflicts: people.conflicts.filter((__, j) => j !== i) })}>
+            <button type="button" className="btn small" aria-label={tx("removePair")} onClick={() => onChange({ ...people, conflicts: people.conflicts.filter((__, j) => j !== i) })}>
               {tx("remove")}
             </button>
           </div>
         ))}
       </div>
       <button type="button" className="btn" onClick={() => onChange({ ...people, conflicts: [...people.conflicts, { a: { key: "age", value: "kid" }, b: { key: "skill", value: "pro" } }] })}>
-        {tx("addAPair")}
+        {tx("addPair")}
       </button>
     </div>
   );
@@ -311,8 +311,8 @@ export default function People() {
   const dirty = peopleDirty || namesDirty || forget.length > 0;
   const errors = problems.filter((p) => p.error);
 
-  if (status.isPending) return <Loading text={tx("readingWhoTheBotsAre")} />;
-  if (status.isError) return <LoadError text={errorText(status.error, tx("couldnTReadTheBots"))} onRetry={() => status.refetch()} />;
+  if (status.isPending) return <Loading text={tx("readingBots")} />;
+  if (status.isError) return <LoadError text={errorText(status.error, tx("couldntReadBotsPeople"))} onRetry={() => status.refetch()} />;
   const st = status.data;
   if (!st || !people) return <Empty title={tx("noBotPeople")} text={tx("couldntReadPeopleIni")} />;
   const catalog = st.catalog;
@@ -340,7 +340,7 @@ export default function People() {
     setSel(at);
   };
   const remove = async () => {
-    if (!arch || !(await ask(tx("removeRegularsOfThisKind", { archLabel: archLabel(arch.name) }), { ok: tx("remove"), danger: true }))) return;
+    if (!arch || !(await ask(tx("removeRegularsKindBecome", { archLabel: archLabel(arch.name) }), { ok: tx("remove"), danger: true }))) return;
     setPeople({ ...people, archetypes: people.archetypes.filter((_, j) => j !== sel) });
     setSel(Math.max(0, sel - 1));
   };
@@ -377,16 +377,16 @@ export default function People() {
   const save = () => run("Saving…", async () => after(await savePeople(peopleDirty ? people : null, edits, forget), "Saved."));
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
-    if (r.error || !r.people) return toast(r.error || tx("couldnTReadThat"), true);
+    if (r.error || !r.people) return toast(r.error || tx("couldntRead"), true);
     setPeople(r.people);
     setSel(0);
     toast(words);
   };
   const fromShipped = async () => {
-    if (peopleDirty && !(await ask(tx("startOverFromLonerStrike"), { ok: tx("startOver") }))) return;
-    await run("Loading…", async () => loadInto(await shippedPeople(), tx("lonerStrikeSOwnKinds")));
+    if (peopleDirty && !(await ask(tx("startOverLonerStrikes"), { ok: tx("startOver") }))) return;
+    await run("Loading…", async () => loadInto(await shippedPeople(), tx("lonerStrikesOwnKinds")));
   };
-  const doImport = () => run("Opening…", async () => loadInto(await importPeople(), tx("readTheFileLookIt")));
+  const doImport = () => run("Opening…", async () => loadInto(await importPeople(), tx("readFileLookOver")));
   const doExport = () =>
     run("Exporting…", async () => {
       const r = await exportPeople(people);
@@ -405,24 +405,24 @@ export default function People() {
   return (
     <div className="pp tl-page">
       {st.newBeside && (
-        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startFromLonerStrikeS")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
+        <Banner action={<BusyButton className="btn" busy={working === "Loading…"} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights never names" labels={tx("kindsOfPeopleHowCommon")} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="kinds weights never names" labels={tx("kindsPeopleCommonTraits")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 
       {tab === "kinds" && (
         <div className="pp-kinds">
           <div className="panel pp-list">
-            <input className="search" type="search" placeholder={tx("searchKinds")} aria-label={tx("searchKindsOfPeople")} value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul role="listbox" aria-label={tx("kindsOfPeople")}>
+            <input className="search" type="search" placeholder={tx("searchKinds")} aria-label={tx("searchKindsPeople")} value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul role="listbox" aria-label={tx("kindsPeople")}>
               {filtered.map(({ a, i }, k) => (
                 <li key={i}>
                   {(k === 0 || filtered[k - 1].a.group !== a.group) && <span className="pp-group">{groupLabel(a.group)}</span>}
                   <button type="button" role="option" aria-selected={i === sel} className={`pp-item${i === sel ? " on" : ""}`} onClick={() => setSel(i)}>
                     <span>{archLabel(a.name)}</span>
-                    {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title={tx("somethingToFix")} /> : <span className="muted pp-w">{a.weight}</span>}
+                    {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title={tx("somethingFix")} /> : <span className="muted pp-w">{a.weight}</span>}
                   </button>
                 </li>
               ))}
@@ -447,7 +447,7 @@ export default function People() {
                 <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} onChange={(a) => setArch(sel, a)} />
               </>
             ) : (
-              <Empty plain title={tx("noKindsOfPeople")} text={tx("addOneOrStartFrom")} />
+              <Empty plain title={tx("noKindsPeople")} text={tx("addOneStartLoner")} />
             )}
           </div>
         </div>
@@ -462,9 +462,9 @@ export default function People() {
             <h3>
               {tx("names")} <span className="muted pp-count">{names.length}</span>
             </h3>
-            <p className="muted pp-hint">{tx("theNamesBotRegularsGet")}</p>
+            <p className="muted pp-hint">{tx("namesBotRegularsGet")}</p>
             <div className="row pp-add">
-              <input className="search pp-newname" value={newName} placeholder={tx("addAName")} aria-label={tx("addAName")} maxLength={40} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addName()} />
+              <input className="search pp-newname" value={newName} placeholder={tx("addName")} aria-label={tx("addName")} maxLength={40} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addName()} />
               <button type="button" className="btn" disabled={!!nameProblem(newName, names)} onClick={addName}>
                 {tx("add")}
               </button>
@@ -478,7 +478,7 @@ export default function People() {
                   <li key={n} className="pp-name-row">
                     {renaming?.from === n ? (
                       <span className="row">
-                        <input className="search pp-newname" autoFocus value={renaming.to} aria-label={tx("newNameFor", { n })} onChange={(e) => setRenaming({ from: n, to: e.target.value })} onKeyDown={(e) => {
+                        <input className="search pp-newname" autoFocus value={renaming.to} aria-label={tx("newName", { n })} onChange={(e) => setRenaming({ from: n, to: e.target.value })} onKeyDown={(e) => {
                           if (e.key === "Escape") setRenaming(null);
                           if (e.key === "Enter" && !nameProblem(renaming.to, names.filter((x) => x !== n))) renameName(n, renaming.to);
                         }} />
@@ -492,7 +492,7 @@ export default function People() {
                         <strong className="pp-name-text">{n}</strong>
                         <span className="muted pp-who">
                           {w?.arch ? (
-                            <button type="button" className="pp-link" title={tx("openThisKind")} onClick={() => {
+                            <button type="button" className="pp-link" title={tx("openKind")} onClick={() => {
                               setSel(w.archIndex ?? 0);
                               setTab("kinds");
                             }}>
@@ -501,7 +501,7 @@ export default function People() {
                           ) : null}
                           {w?.traits && ` · ${word(w.traits.skill)}, ${word(w.traits.style).toLowerCase()}, ${word(w.traits.talk).toLowerCase()}, from ${word(w.traits.region)}`}
                           {w?.hacker && (
-                            <span className="pp-hack" title={tx("withHackersAndHowBlatant")}>
+                            <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
                               <Trans t={tx} k="asAHacker" vars={{ level: w.hacker.level, join: w.hacker.cheats.join(", ") }} />
                             </span>
                           )}
@@ -523,10 +523,10 @@ export default function People() {
             {names.length > 0 && nameMatches.length === PAGE && <p className="muted"><Trans t={tx} k="showingTheFirstSearchTo" vars={{ PAGE }} /></p>}
           </div>
           <div className="panel">
-            <h3>{tx("whoHasWhichName")}</h3>
-            <p className="muted pp-hint">{tx("eachBotProfileKeepsThe")}</p>
+            <h3>{tx("name2")}</h3>
+            <p className="muted pp-hint">{tx("botProfileKeepsName")}</p>
             {st.regulars.length === 0 ? (
-              <p className="muted">{tx("noBotHasARegular")}</p>
+              <p className="muted">{tx("noBotRegularName")}</p>
             ) : (
               <>
                 <ul className="pp-regs">
@@ -544,7 +544,7 @@ export default function People() {
                   })}
                 </ul>
                 <button type="button" className="btn" onClick={() => setForget(forget.length === st.regulars.length ? [] : st.regulars.map((r) => r.profile))}>
-                  {forget.length === st.regulars.length ? tx("keepEveryoneS") : tx("freshNamesForEveryone")}
+                  {forget.length === st.regulars.length ? tx("keepEveryones") : tx("freshNamesEveryone")}
                 </button>
               </>
             )}
@@ -562,9 +562,9 @@ export default function People() {
         undo={() => reset(st)}
         more={[
           { label: tx("import"), busyLabel: tx("opening"), onClick: doImport, note: tx("readPeopleIniFile") },
-          { label: tx("export"), busyLabel: tx("exporting"), onClick: doExport, note: tx("saveThesePeopleToA") },
-          { label: tx("startFromLonerStrikeS"), busyLabel: tx("loading"), onClick: fromShipped, hidden: st.newBeside, note: tx("loadTheShippedKindsOf") },
-          { label: tx("putBackThePreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !st.canRestore },
+          { label: tx("export"), busyLabel: tx("exporting"), onClick: doExport, note: tx("savePeopleFile") },
+          { label: tx("startLonerStrikes"), busyLabel: tx("loading"), onClick: fromShipped, hidden: st.newBeside, note: tx("loadShippedKindsPeople") },
+          { label: tx("putBackPreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !st.canRestore },
         ]}
         reset={{ tool: "people", match: ["addons/amxmodx/configs/gamemodes/people.ini", "addons/amxmodx/configs/gamemodes/regular_names.ini"] }}
       >

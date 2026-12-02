@@ -44,9 +44,9 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
   };
   const keep = async (replace: boolean) => {
     if (!got) return;
-    if (replace && s.hints.length && !(await confirm(tx("replaceTheHintsHereWith", { count: s.hints.length, count2: got.hints.length }), { ok: tx("replace"), danger: true }))) return;
+    if (replace && s.hints.length && !(await confirm(tx("replaceHintsImportedOnes", { count: s.hints.length, count2: got.hints.length }), { ok: tx("replace"), danger: true }))) return;
     s.take(got.hints, replace);
-    toast(tx("addedHintsFromTheWaypoints", { count: got.hints.length }));
+    toast(tx("addedHintsWaypointsCheck", { count: got.hints.length }));
     setGot(null);
   };
 
@@ -55,9 +55,9 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
       <h3>
         {tx("mapHints")} <Info text={LIKE_WAYPOINTS} />
       </h3>
-      <p className="small-note">{tx("likeWaypointsOnTopOf")}</p>
+      <p className="small-note">{tx("likeWaypointsTopNav")}</p>
       {s.error && <p className="small-note hints-error">{s.error}</p>}
-      <div className="hints-kinds" role="group" aria-label={tx("hintToPlace")}>
+      <div className="hints-kinds" role="group" aria-label={tx("hintPlace")}>
         {KINDS().map((k) => (
           <button key={k.kind} type="button" aria-pressed={s.kind === k.kind} title={k.help} onClick={() => s.set({ kind: k.kind, route: [], armed: null })}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
@@ -78,19 +78,19 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
         </div>
       )}
       {picked && s.sel != null && <Picked i={s.sel} h={picked} />}
-      <div className="hints-row hints-counts" aria-label={tx("hintsOnThisMap")}>
+      <div className="hints-row hints-counts" aria-label={tx("hintsMap")}>
         {counts.length ? counts.map(([k, n]) => (
           <span key={k.kind} className="hints-count" title={k.help}>
             <span className="hints-dot" style={{ background: k.color }} aria-hidden="true" />
             {n} {k.label.toLowerCase()}
             {n === 1 ? "" : "s"}
           </span>
-        )) : <span className="small-note">{tx("noHintsOnThisMap")}</span>}
+        )) : <span className="small-note">{tx("noHintsMapYet")}</span>}
       </div>
       <div className="hints-row">
-        <BusyButton busy={importing} label={tx("importWaypoints")} busyLabel={tx("reading")} className="btn small" title={tx("yapbGraphPodbotSypbPwf")} onClick={() => fileBox.current?.click()} disabled={!!s.busy} />
+        <BusyButton busy={importing} label={tx("importWaypoints")} busyLabel={tx("reading")} className="btn small" title={tx("yapbGraphPodbotSypb")} onClick={() => fileBox.current?.click()} disabled={!!s.busy} />
         <input ref={fileBox} type="file" hidden accept=".graph,.pwf,.ewp,.wpt" aria-label={tx("waypointFile")} onChange={(e) => void pick(e.target.files?.[0]).then(() => (e.target.value = ""))} />
-        <button type="button" className="btn small" disabled={!s.past.length || !!s.busy} onClick={s.undo} title={tx("undoTheLastHintChange")}>
+        <button type="button" className="btn small" disabled={!s.past.length || !!s.busy} onClick={s.undo} title={tx("undoLastHintChange")}>
           {tx("undo")}
         </button>
         <button type="button" className="btn small" disabled={!s.future.length || !!s.busy} onClick={s.redo}>
@@ -140,29 +140,29 @@ function Picked({ i, h }: { i: number; h: Hint }) {
             {tx("team")}
             <select value={h.team ?? ""} onChange={(e) => s.update(i, { team: (e.target.value || undefined) as Hint["team"] })}>
               <option value="">{tx("both")}</option>
-              <option value="t">{tx("tOnly")}</option>
-              <option value="ct">{tx("ctOnly")}</option>
+              <option value="t">{tx("t")}</option>
+              <option value="ct">{tx("ct")}</option>
             </select>
           </label>
         ) : null}
         {h.kind === "use" && (
-          <label title={tx("leaveEmptyForTheButton")}>
+          <label title={tx("leaveEmptyButtonNearest")}>
             {tx("button")}
             <input value={h.ent ?? ""} placeholder="nearest" maxLength={64} spellCheck={false} onChange={(e) => s.update(i, { ent: e.target.value.replace(/[^A-Za-z0-9*_.-]/g, "") || undefined })} />
           </label>
         )}
         <label className="hints-note-field">
           {tx("note")}
-          <input value={h.note ?? ""} maxLength={120} placeholder={tx("forPeopleBotsSkipIt")} onChange={(e) => s.update(i, { note: e.target.value || undefined })} />
+          <input value={h.note ?? ""} maxLength={120} placeholder={tx("peopleBotsSkip")} onChange={(e) => s.update(i, { note: e.target.value || undefined })} />
         </label>
       </div>
       <div className="hints-row">
-        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title={tx("thenClickWhereItGoes")}>
-          {s.armed === "move" ? tx("clickWhereItGoes") : tx("move")}
+        <button type="button" className="btn small" aria-pressed={s.armed === "move"} onClick={() => s.set({ armed: s.armed === "move" ? null : "move" })} title={tx("clickGoes2")}>
+          {s.armed === "move" ? tx("clickGoes") : tx("move")}
         </button>
         {info.faces && (
-          <button type="button" className="btn small" aria-pressed={s.armed === "face"} onClick={() => s.set({ armed: s.armed === "face" ? null : "face" })} title={tx("thenClickWhatItLooks")}>
-            {s.armed === "face" ? tx("clickWhatItFaces") : tx("faceASpot")}
+          <button type="button" className="btn small" aria-pressed={s.armed === "face"} onClick={() => s.set({ armed: s.armed === "face" ? null : "face" })} title={tx("clickLooks")}>
+            {s.armed === "face" ? tx("clickFaces") : tx("faceSpot")}
           </button>
         )}
         <span className="push" />
@@ -178,7 +178,7 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
   return (
     <Sheet label={tx("importWaypoints2")} onClose={onClose}>
       <div className="hints-import">
-        <h3>{tx("waypointsToHints")}</h3>
+        <h3>{tx("waypointsHints")}</h3>
         <p className="small-note">
           <Trans t={tx} k="versionWaypoints" vars={{ format: got.format, version: got.version, v3: got.map ? tx("for", { map: got.map }) : "", v4: got.author ? tx("by2", { author: got.author }) : "", nodes: got.nodes }} />
         </p>
@@ -196,17 +196,17 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
             })}
           </ul>
         ) : (
-          <p>{tx("nothingInItTurnsInto")}</p>
+          <p>{tx("nothingTurnsHintNo")}</p>
         )}
         <details>
-          <summary>{tx("leftOut")}</summary>
+          <summary>{tx("left3")}</summary>
           <ul className="small-note">
             {got.skipped.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
         </details>
-        <p className="small-note">{tx("theyReAddedToThe")}</p>
+        <p className="small-note">{tx("theyreAddedMapsHints")}</p>
         <div className="hints-row">
           <button type="button" className="btn" onClick={onClose}>
             {tx("cancel")}

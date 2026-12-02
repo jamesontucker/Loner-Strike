@@ -126,12 +126,12 @@ export function ViewerTools({ map }: { map: string }) {
 
   const addBookmark = () => {
     const p = control.pose?.();
-    if (!p) return toast(tx("the3dViewIsnT"), true);
+    if (!p) return toast(tx("n3dViewIsntYet"), true);
     const name = tx("spot", { v1: marks.length + 1 });
     const next = [...marks, { name, pos: round(p.pos), target: round(p.target) }].slice(-MAX_BOOKMARKS);
     setMarks(next);
     saveBookmarks(map, next);
-    toast(tx("keptAs", { name }));
+    toast(tx("kept", { name }));
   };
   const removeBookmark = (i: number) => {
     const next = marks.filter((_, k) => k !== i);
@@ -147,7 +147,7 @@ export function ViewerTools({ map }: { map: string }) {
   const picture = async () => {
     if (saving) return;
     const blob = await control.shot?.();
-    if (!blob) return toast(tx("couldnTTakeAPicture"), true);
+    if (!blob) return toast(tx("couldntTakePictureView"), true);
     setSaving(true);
     try {
       const name = `${map}-${new Date().toISOString().slice(0, 19).replace(/[T:]/g, "-")}.png`;
@@ -171,8 +171,8 @@ export function ViewerTools({ map }: { map: string }) {
     const t = useTools.getState();
     const at = t.selection?.kind === "face" ? t.selection.point : p ? p.target : t.status?.pos;
     const link = `ls-tools:${spotAddress("map", map, at ?? null)}`;
-    if (await copyText(link)) toast(tx("copiedALinkToThis"));
-    else toast(tx("couldnTCopy"), true);
+    if (await copyText(link)) toast(tx("copiedLinkSpotPaste"));
+    else toast(tx("couldntCopy"), true);
   };
 
   // G go to, B bookmark, P picture (not while typing, flying with the mouse, or in a dialog)
@@ -193,9 +193,9 @@ export function ViewerTools({ map }: { map: string }) {
   }, []);
 
   return (
-    <section className="tools-panel tools-goto" aria-label={tx("goTo")}>
+    <section className="tools-panel tools-goto" aria-label={tx("go2")}>
       <h3>
-        {tx("goTo")} <Info text={tx("typeXYZGame")} />
+        {tx("go2")} <Info text={tx("typeXYZ")} />
       </h3>
       <form
         className="row tools-goto-row"
@@ -208,8 +208,8 @@ export function ViewerTools({ map }: { map: string }) {
           ref={input}
           className={bad ? "search bad" : "search"}
           aria-invalid={bad || undefined}
-          aria-label={tx("whereToGoXY")}
-          placeholder={tx("xYZOrA")}
+          aria-label={tx("goXYZ")}
+          placeholder={tx("xYZLink")}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
@@ -221,12 +221,12 @@ export function ViewerTools({ map }: { map: string }) {
           {tx("go")}
         </button>
       </form>
-      {bad && <p className="small-note bad-text">{tx("thatIsnTThreeNumbers")}</p>}
+      {bad && <p className="small-note bad-text">{tx("isntThreeNumbersLink")}</p>}
       <div className="row tools-goto-actions">
-        <button className="btn small" onClick={addBookmark} title={tx("keepWhereTheCameraIs")}>
-          {tx("keepThisView")}
+        <button className="btn small" onClick={addBookmark} title={tx("keepCameraNowB")}>
+          {tx("keepView")}
         </button>
-        <button className="btn small" onClick={() => void picture()} disabled={saving} title={tx("saveAPictureOfThe")}>
+        <button className="btn small" onClick={() => void picture()} disabled={saving} title={tx("savePictureViewP")}>
           {saving ? (
             <>
               <span className="spinner" aria-hidden="true" /> {tx("saving")}
@@ -235,7 +235,7 @@ export function ViewerTools({ map }: { map: string }) {
             tx("picture")
           )}
         </button>
-        <button className="btn small" onClick={() => void copyLink()} title={tx("copyALinkToThe")}>
+        <button className="btn small" onClick={() => void copyLink()} title={tx("copyLinkSpotYoure")}>
           {tx("copyLink")}
         </button>
       </div>
@@ -251,7 +251,7 @@ export function ViewerTools({ map }: { map: string }) {
                 className="link inline muted"
                 aria-label={tx("rename", { name: b.name })}
                 onClick={() => {
-                  const name = window.prompt(tx("nameThisView"), b.name);
+                  const name = window.prompt(tx("nameView"), b.name);
                   if (name !== null) rename(i, name.trim());
                 }}
               >

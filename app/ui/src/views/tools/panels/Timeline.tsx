@@ -90,7 +90,7 @@ export function Timeline({ replay }: { replay: Replay }) {
         </div>
         <input type="range" aria-label={tx("time")} min={replay.start} max={replay.end} step={0.1} value={Math.min(replay.end, Math.max(replay.start, time))} onChange={(e) => setTime(Number(e.target.value))} />
       </div>
-      <p className="small-note muted">{tx("redMarksAreKillsPink")}</p>
+      <p className="small-note muted">{tx("redMarksKillsPink")}</p>
       <h4>{tx("players")}</h4>
       <ul className="tools-links tools-players">
         {players.map((p) => {
@@ -100,7 +100,7 @@ export function Timeline({ replay }: { replay: Replay }) {
             <li key={p.id} className={alive ? "" : "muted"}>
               <button type="button" className="link inline" style={{ color: TEAM_COLOUR[p.team] }} aria-pressed={picked} onClick={() => select({ kind: "bot", id: p.id })}>{p.name}</button>
               {alive && (
-                <button type="button" className={`chip tools-follow${follow === p.id ? " on" : ""}`} aria-pressed={follow === p.id} title={tx("keepTheCameraOnThis")} onClick={() => {
+                <button type="button" className={`chip tools-follow${follow === p.id ? " on" : ""}`} aria-pressed={follow === p.id} title={tx("keepCameraPlayerOrbit")} onClick={() => {
                   setFollow(follow === p.id ? null : p.id);
                   if (follow !== p.id && useTools.getState().camera !== "orbit") useTools.getState().setCamera("orbit");
                 }}>{follow === p.id ? tx("following") : tx("follow")}</button>
@@ -112,7 +112,7 @@ export function Timeline({ replay }: { replay: Replay }) {
       </ul>
       {recent.length > 0 && (
         <>
-          <h4>{tx("justNow")}</h4>
+          <h4>{tx("now")}</h4>
           <ul className="tools-links">
             {recent.map((k, i) => (
               <li key={i}>
@@ -121,7 +121,7 @@ export function Timeline({ replay }: { replay: Replay }) {
                   setTime(Math.max(replay.start, (k.fall?.fromT ?? k.t) - 2));
                   useTools.getState().look(k.at, 200);
                 }}>
-                  {k.fall ? tx("fellUnits", { v1: name.get(k.victim) ?? "?", round: Math.round(k.fall.drop) }) : k.cause === "world" || k.cause === "trigger_hurt" ? tx("diedToTheMap", { v1: name.get(k.victim) ?? "?" }) : tx("killed", { v1: name.get(k.killer) ?? "?", v2: name.get(k.victim) ?? "?" })}
+                  {k.fall ? tx("fellUnits", { v1: name.get(k.victim) ?? "?", drop: Math.round(k.fall.drop) }) : k.cause === "world" || k.cause === "trigger_hurt" ? tx("diedMap", { v1: name.get(k.victim) ?? "?" }) : tx("killed", { v1: name.get(k.killer) ?? "?", v2: name.get(k.victim) ?? "?" })}
                 </button>
               </li>
             ))}
@@ -139,7 +139,7 @@ function FallList({ replay, names }: { replay: Replay; names: Map<number, string
   if (!falls.length) return null;
   return (
     <details className="tools-groups">
-      <summary>{tx("fallsAndMapDeaths")} <span className="muted">{falls.length}</span></summary>
+      <summary>{tx("fallsMapDeaths")} <span className="muted">{falls.length}</span></summary>
       <ul className="tools-links">
         {falls.map((k, i) => (
           <li key={i}>

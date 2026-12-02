@@ -4,16 +4,16 @@ const tx = (k: string, v?: Vars) => tr(k, v, "people");
 // docs/bot-people.md).
 
 export const TRAIT_WORDS = (): Record<string, { label: string; info: string }> => ({
-  warmth: { label: tx("warmth"), info: tx("howFriendlyTheyAreA") },
+  warmth: { label: tx("warmth"), info: tx("friendlyWarmOneSays") },
   ego: { label: tx("ego"), info: tx("showOffBragsAbout") },
-  temper: { label: tx("temper"), info: tx("howFastTheyGetSalty") },
-  talk: { label: tx("talk"), info: tx("howMuchTheyChatMost") },
-  humor: { label: tx("humor"), info: tx("whatKindOfJokesThey") },
+  temper: { label: tx("temper"), info: tx("fastGetSaltyThings") },
+  talk: { label: tx("talk"), info: tx("muchChatMostReal") },
+  humor: { label: tx("humor"), info: tx("kindJokesMakeDry") },
   age: { label: tx("age"), info: tx("kidsTeensTypeJoke") },
-  skill: { label: tx("skill"), info: tx("howGoodTheyAreAnd") },
-  role: { label: tx("role"), info: tx("theirPlaceOnTheServer") },
-  region: { label: tx("from"), info: tx("whereTheyReFromTheir") },
-  style: { label: tx("playsLike"), info: tx("howTheBotPlaysWhere") },
+  skill: { label: tx("skill"), info: tx("goodTalkLikeBot") },
+  role: { label: tx("role"), info: tx("placeServerRegularSomeone") },
+  region: { label: tx("from"), info: tx("theyreEnglishShowsNow") },
+  style: { label: tx("playsLike"), info: tx("botPlaysGoesBuys") },
 });
 
 export const VALUE_WORDS = (): Record<string, string> => ({
@@ -27,21 +27,21 @@ export const VALUE_WORDS = (): Record<string, string> => ({
   regular: tx("regular"), drifter: tx("passingThrough"), admin: tx("adminWannabe"), clan: tx("clanMember"), afk: tx("oftenAway"),
   us: "USA", uk: "UK", de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
   rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: "AWPer", knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
-  wc3: tx("warcraftIii"), wow: tx("worldOfWarcraft"), halo: tx("halo"), school: "school", work: "work", cars: "cars", music: "music", lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: "sleep", food: "food", girlfriend: tx("hisGirlfriend"), footy: "football", metal: "metal",
+  wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: "school", work: "work", cars: "cars", music: "music", lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: "sleep", food: "food", girlfriend: tx("hisGirlfriend"), footy: "football", metal: "metal",
 });
 
 export const STYLE_NOTES = (): Record<string, string> => ({
-  rusher: tx("firstOutOfSpawnStraight"),
-  roamer: tx("movesAroundTheMapNever"),
-  lurker: tx("sneaksAroundAloneCatchesPeople"),
-  careful: tx("slowAndSteadyChecksCorners"),
-  camper: tx("holdsOneSpotAndWaits"),
-  awper: tx("alwaysWantsTheAwp"),
-  knifer: tx("lovesAKnifeKill"),
-  nader: tx("throwsLotsOfGrenades"),
-  ninja: tx("sneakyAndQuietGoesFor"),
-  objective: tx("playsTheBombAndThe"),
-  weirdgun: tx("playsOddGunsShotgunsThe"),
+  rusher: tx("firstSpawnStraightEnemy"),
+  roamer: tx("movesAroundMapNever"),
+  lurker: tx("sneaksAroundAloneCatches"),
+  careful: tx("slowSteadyChecksCorners"),
+  camper: tx("holdsOneSpotWaits"),
+  awper: tx("alwaysWantsAwp"),
+  knifer: tx("lovesKnifeKill"),
+  nader: tx("throwsLotsGrenades"),
+  ninja: tx("sneakyQuietGoesBomb"),
+  objective: tx("playsBombHostages"),
+  weirdgun: tx("playsOddGunsShotguns"),
 });
 
 export const word = (v: string) => VALUE_WORDS()[v] ?? v;

@@ -6,27 +6,27 @@ import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const ROWS = (): [keyof LayerSet, string, string][] => ([
-  ["textures", tx("textures"), tx("theMapSOwnPictures")],
-  ["lighting", tx("lighting"), tx("theLightAndShadowBaked")],
-  ["entities", tx("spawnsItems"), tx("spawnPointsTOrangeCt")],
-  ["moving", tx("doorsBreakables"), tx("doorsBreakableGlassAndBoxes")],
-  ["triggers", tx("triggersZones"), tx("invisibleAreasBuyZonesBomb")],
+  ["textures", tx("textures"), tx("mapsOwnPicturesSurface")],
+  ["lighting", tx("lighting"), tx("lightShadowBakedMap")],
+  ["entities", tx("spawnsItems"), tx("spawnPointsTOrange")],
+  ["moving", tx("doorsBreakables"), tx("doorsBreakableGlassBoxes")],
+  ["triggers", tx("triggersZones"), tx("invisibleAreasBuyZones")],
 ]);
 
 const KNOW = (): [KnowMode, string][] => ([
   ["off", tx("nothing")],
   ["cover", tx("cover")],
-  ["sight", tx("whatTheySee")],
+  ["sight", tx("see")],
   ["bangs", tx("wallbangs")],
   ["corners", tx("corners")],
-  ["angles", tx("anglesTheyWatch")],
+  ["angles", tx("anglesWatch")],
 ]);
 const KNOW_HELP = (): Record<KnowMode, string> => ({
   off: "",
-  cover: tx("greenAreasAreShelteredRed"),
-  sight: tx("areasTintedByHowMuch"),
-  bangs: tx("wallsBotsLearnedToShoot"),
-  corners: tx("cornersBotsPeekAroundWith"),
+  cover: tx("greenAreasShelteredRed"),
+  sight: tx("areasTintedMuchSee"),
+  bangs: tx("wallsBotsLearnedShoot"),
+  corners: tx("cornersBotsPeekAround"),
   angles: tx("pickAreaAnglesBots"),
 });
 
@@ -59,35 +59,35 @@ export function Layers({ overlays }: { overlays: Overlays }) {
       </div>
       {layers.nav && (
         <div className="tools-sub">
-          {overlays.navLoading && <p className="small-note muted"><span className="spinner" aria-hidden="true" />{tx("readingTheNav")}</p>}
+          {overlays.navLoading && <p className="small-note muted"><span className="spinner" aria-hidden="true" />{tx("readingNav")}</p>}
           {overlays.navError && <p className="small-note tools-warn">{overlays.navError}</p>}
           {nav?.warning && <p className="small-note tools-warn">{nav.warning}</p>}
-          {nav?.matchesMap === false && <p className="small-note tools-warn">{tx("thisNavWasMadeFor")}</p>}
+          {nav?.matchesMap === false && <p className="small-note tools-warn">{tx("navMadeAnotherVersion")}</p>}
           {nav && (
             <>
               <p className="small-note muted">
-                {nav.areas.length} areas{nav.islands > 1 ? tx("cutOffRest", { value: nav.islands - 1 }) : ""}{nav.oneWay.length ? tx("oneWayLinks", { oneWayCount: nav.oneWay.length }) : ""}{nav.ladders.length ? tx("ladders2", { laddersCount: nav.ladders.length }) : ""}.
+                {nav.areas.length} areas{nav.islands > 1 ? tx("cutOffRest", { islands: nav.islands - 1 }) : ""}{nav.oneWay.length ? tx("oneWayLinks", { oneWayCount: nav.oneWay.length }) : ""}{nav.ladders.length ? tx("ladders2", { laddersCount: nav.ladders.length }) : ""}.
               </p>
               <label className="tools-field">
-                <span>{tx("colorBy")}</span>
+                <span>{tx("color")}</span>
                 <select value={navColour} onChange={(e) => setNavColour(e.target.value as NavColour)}>
-                  <option value="island">{tx("connectedOrCutOff")}</option>
+                  <option value="island">{tx("connectedCutOff")}</option>
                   <option value="place" disabled={!nav.places.length}><Trans t={tx} k="placeNames" vars={{ v1: nav.places.length ? "" : " (none)" }} /></option>
-                  <option value="moves">{tx("crouchAndJumpSpots")}</option>
+                  <option value="moves">{tx("crouchJumpSpots")}</option>
                 </select>
               </label>
               <label className="tools-field">
-                <span>{tx("whatBotsLearned")}</span>
+                <span>{tx("botsLearned")}</span>
                 <select value={know} onChange={(e) => setKnow(e.target.value as KnowMode)}>
                   {KNOW().map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </select>
               </label>
               {know !== "off" && (
                 <>
-                  {overlays.knowLoading && <p className="small-note muted"><span className="spinner" aria-hidden="true" />{tx("readingWhatBotsLearned")}</p>}
+                  {overlays.knowLoading && <p className="small-note muted"><span className="spinner" aria-hidden="true" />{tx("readingBotsLearned")}</p>}
                   {overlays.knowError && <p className="small-note tools-warn">{overlays.knowError}</p>}
                   {overlays.know?.warning && <p className="small-note tools-warn">{overlays.know.warning}</p>}
-                  {overlays.know && !overlays.know.warning && overlays.know.count !== nav.areas.length && <p className="small-note tools-warn">{tx("knowledgeWasBuiltForA")}</p>}
+                  {overlays.know && !overlays.know.warning && overlays.know.count !== nav.areas.length && <p className="small-note tools-warn">{tx("knowledgeBuiltDifferentNav")}</p>}
                   {overlays.know && !overlays.know.done && <p className="small-note muted"><Trans t={tx} k="stillLearningStage" vars={{ stageName: overlays.know.stageName }} /></p>}
                   <p className="small-note muted">{KNOW_HELP()[know]}</p>
                 </>
@@ -98,7 +98,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
       )}
       {overlays.replay && (
         <label className="tools-field">
-          <span>{tx("heatMap")}<Info text={tx("wherePlayersSpentTheirTime")} /></span>
+          <span>{tx("heatMap")}<Info text={tx("playersSpentTimeDied")} /></span>
           <select value={heat} onChange={(e) => setHeat(e.target.value as HeatMode)} disabled={!overlays.replay.heat}>
             <option value="off">{tx("off")}</option>
             <option value="time">{tx("timeSpent")}</option>

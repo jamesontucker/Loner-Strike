@@ -117,7 +117,7 @@ export function CrosshairPreview({ colour, size, translucent, dynamic, show, mot
     g.fillRect(x, y + dist, 1, bar);
     g.globalCompositeOperation = "source-over";
   }, [colour, size, translucent, dynamic, show, motion, width]);
-  return <canvas ref={ref} className="pc-canvas" width={W} height={H} style={{ width: W * zoom }} role="img" aria-label={tx("yourCrosshairOnADust")} />;
+  return <canvas ref={ref} className="pc-canvas" width={W} height={H} style={{ width: W * zoom }} role="img" aria-label={tx("crosshairDustLikeWall")} />;
 }
 
 /** A preset's crosshair, small: the middle of the screen at 1024 wide, a few times bigger. */

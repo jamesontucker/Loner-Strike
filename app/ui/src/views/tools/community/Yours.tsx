@@ -12,9 +12,9 @@ import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 
 function MineState({ m }: { m: Mine }) {
-  if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">{tx("listedInCommunityItShows")}</span>;
-  if (m.state === "pending") return <span className="cm-warn">{tx("waitingForAModeratorTo")}</span>;
-  if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ v1: m.error || tx("theLonerStrikeListTurned") }} /></span>;
+  if (m.state === "listed" || m.state === "sent") return <span className="cm-ok">{tx("listedCommunityShowsOnce")}</span>;
+  if (m.state === "pending") return <span className="cm-warn">{tx("waitingModeratorLook")}</span>;
+  if (m.state === "refused") return <span className="cm-bad"><Trans t={tx} k="refusedFixItAndAdd" vars={{ v1: m.error || tx("lonerStrikeListTurned") }} /></span>;
   return <span className="cm-warn">{tx("waitingSentLonerStrike")}</span>;
 }
 
@@ -43,19 +43,19 @@ function UnlistControl({ m }: { m: Mine }) {
       if (r.state === "needs-proof") return setProof(r);
       setProof(null);
       setListed(r.state === "listed");
-      toast(r.state === "unlisted" ? tx("isUnlisted", { name: m.item.name, v2: r.note ?? "" }) : tx("isOnTheListAgain", { name: m.item.name, v2: r.note ?? "" }));
+      toast(r.state === "unlisted" ? tx("unlisted", { name: m.item.name, note: r.note ?? "" }) : tx("listAgain2", { name: m.item.name, note: r.note ?? "" }));
     } finally {
       setBusy(false);
     }
   };
   return (
     <div className="stack-tight">
-      <BusyButton className="btn small" busy={busy} busyLabel={tx("checking")} label={proof ? tx("iVeAddedItCheck") : listed ? tx("unlist") : tx("listAgain")} onClick={() => void ask()} />
+      <BusyButton className="btn small" busy={busy} busyLabel={tx("checking")} label={proof ? tx("iveAddedCheckAgain") : listed ? tx("unlist") : tx("listAgain")} onClick={() => void ask()} />
       {proof?.code && (
         <div className="small-note">
           <p>
             {proof.how} <code>{proof.code}</code>{" "}
-            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? tx("copied") : tx("couldnTCopyIt"))}>{tx("copy")}</button>
+            <button type="button" className="btn small" onClick={async () => toast((await copyText(proof.code ?? "")) ? tx("copied") : tx("couldntCopy2"))}>{tx("copy")}</button>
           </p>
           {proof.note && <p className="muted">{proof.note}</p>}
         </div>
@@ -67,13 +67,13 @@ function UnlistControl({ m }: { m: Mine }) {
 export default function Yours({ onPublish }: { onPublish: () => void }) {
   const toast = useToast();
   const q = useQuery({ queryKey: ["tools", "community", "mine"], queryFn: ({ signal }) => mine(signal), retry: false });
-  if (q.isPending) return <Loading text={tx("loadingWhatYouVePublished")} />;
-  if (q.isError) return <LoadError text={errorText(q.error, tx("couldnTLoadWhatYou2"))} onRetry={() => q.refetch()} />;
+  if (q.isPending) return <Loading text={tx("loadingYouvePublished")} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("couldntLoadYouvePublished"))} onRetry={() => q.refetch()} />;
   const { mine: list, packages } = q.data;
   if (!list.length && !packages.length)
     return (
-      <Empty title={tx("nothingPublishedYet")} text={tx("makeAPackageOfA")}>
-        <button className="btn primary" onClick={onPublish}>{tx("publishAMap")}</button>
+      <Empty title={tx("nothingPublishedYet")} text={tx("makePackageMapBuilt")}>
+        <button className="btn primary" onClick={onPublish}>{tx("publishMap")}</button>
       </Empty>
     );
   const show = async (file: string) => {
@@ -87,7 +87,7 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
       </div>
       {list.length > 0 && (
         <section className="panel">
-          <h3>{tx("onGamebanana")}</h3>
+          <h3>{tx("gamebanana")}</h3>
           <ul className="cm-mine">
             {list.map((m) => (
               <li key={`${m.item.model}:${m.item.gb}`}>
@@ -115,7 +115,7 @@ export default function Yours({ onPublish }: { onPublish: () => void }) {
                 <div>
                   <strong>{p.name}</strong> <span className="muted small-note"><code>{p.file}</code> · {sizeText(p.size)} · {ago(p.made)}</span>
                 </div>
-                <button className="btn small" onClick={() => show(p.file)}>{tx("showInFolder")}</button>
+                <button className="btn small" onClick={() => show(p.file)}>{tx("showFolder")}</button>
               </li>
             ))}
           </ul>

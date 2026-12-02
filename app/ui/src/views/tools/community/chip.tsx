@@ -62,7 +62,7 @@ export function CommunityLink({ kind, label, link, before }: { kind: string; lab
     <button
       type="button"
       className={link ? "link" : "btn small"}
-      title={tx("opensToolsCommunityThingsOther")}
+      title={tx("opensToolsCommunityThings")}
       onClick={() => {
         before?.();
         useNav.getState().go("tools", `community:browse:${kind}`);
@@ -85,7 +85,7 @@ export function useCommunityUpdateNotice(n: number) {
   useEffect(() => {
     if (n > told) {
       told = n;
-      toast(tx("communityUpdateReadyToolsCommunity", { n, v2: n === 1 ? "" : "s" }));
+      toast(tx("communityUpdateReadyTools", { n, v2: n === 1 ? "" : "s" }));
     }
   }, [n, toast]);
 }
@@ -122,13 +122,13 @@ export function originText(o?: Origin | null): string {
   if (!o) return "";
   switch (o.kind) {
     case "mine":
-      return tx("madeByMe");
+      return tx("madeMe");
     case "community":
       return tx("community3", { part: o.author ? ` · ${o.author}` : "" });
     case "remix":
-      return tx("remix2", { of: o.of || "a community mode", part: o.author ? ` by ${o.author}` : "" });
+      return tx("remix3", { of: o.of || "a community mode", part: o.author ? ` by ${o.author}` : "" });
     case "file":
-      return tx("fromAFile");
+      return tx("file2");
   }
 }
 
@@ -146,7 +146,7 @@ export function OriginTag({ o }: { o?: Origin | null }) {
 
 export type SourceKind = "builtin" | "mine" | "community" | "added";
 export type Source = { kind: SourceKind; label: string; title: string };
-export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: "Built-in", mine: tx("madeByYou"), community: tx("community2"), added: tx("added") });
+export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: "Built-in", mine: tx("made2"), community: tx("community2"), added: tx("added") });
 
 /** A mode's source: Community (the library knows the creator), your own Studio mode or remix, or
  *  else one that ships with Loner-Strike (nothing else records an origin for those). */
@@ -155,10 +155,10 @@ export function modeSource(id: string, lib: CommunityLookup | undefined, origins
   if (cm) return { kind: "community", label: tx("community3", { part: cm.author ? ` · ${cm.author}` : "" }), title: tx("community4", { name: cm.name, part: cm.author ? ` by ${cm.author}` : "" }) };
   const o = origins?.modes[id];
   if (o?.kind === "community") return { kind: "community", label: originText(o), title: tx("community5", { part: o.name ? `: ${o.name}` : "" }) };
-  if (o?.kind === "remix") return { kind: "mine", label: tx("madeByYou"), title: originText(o) };
-  if (o?.kind === "mine") return { kind: "mine", label: tx("madeByYou"), title: tx("madeInGameModeStudio") };
-  if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFromAFile") };
-  return { kind: "builtin", label: "Built-in", title: tx("comesWithLonerStrike") };
+  if (o?.kind === "remix") return { kind: "mine", label: tx("made2"), title: originText(o) };
+  if (o?.kind === "mine") return { kind: "mine", label: tx("made2"), title: tx("madeGameModeStudio") };
+  if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFile") };
+  return { kind: "builtin", label: "Built-in", title: tx("comesLonerStrike") };
 }
 
 /** The source as a small tag (not a link: safe inside a card's button). */

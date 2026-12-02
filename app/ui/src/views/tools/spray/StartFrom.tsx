@@ -78,10 +78,10 @@ export function StartFrom({
   const sorted = useMemo(() => [...designs].sort((a, b) => b.updated - a.updated), [designs]);
 
   return (
-    <EditorDialog title={tx("startASpray")} subtitle={tx("pickATemplateToMake")} size="lg" onClose={onClose} bodyClass="sc-start" footerNote="Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.">
+    <EditorDialog title={tx("startSpray")} subtitle={tx("pickTemplateMakeOwn")} size="lg" onClose={onClose} bodyClass="sc-start" footerNote="Opening one replaces the canvas. You'll be asked first if it has changes you haven't saved.">
       <section className="sc-start-section" aria-labelledby="sc-start-yours">
         <div className="sc-start-head">
-          <h3 id="sc-start-yours">{tx("yourDesigns")}</h3>
+          <h3 id="sc-start-yours">{tx("designs")}</h3>
           {sorted.length > 0 && <span className="muted">{sorted.length}</span>}
         </div>
         {loading ? (
@@ -93,7 +93,7 @@ export function StartFrom({
             </svg>
             <div>
               <strong>{tx("noSavedDesignsYet")}</strong>
-              <p className="muted">{tx("saveDesignKeepsWhatYou")}</p>
+              <p className="muted">{tx("saveDesignKeepsMake")}</p>
             </div>
           </div>
         ) : (
@@ -119,7 +119,7 @@ export function StartFrom({
       <section className="sc-start-section" aria-labelledby="sc-start-templates">
         <div className="sc-start-head">
           <h3 id="sc-start-templates">{tx("templates")}</h3>
-          <span className="muted">{tx("madeToReadWellAt")}</span>
+          <span className="muted">{tx("madeReadWellGames")}</span>
         </div>
         <div className="sc-start-grid" role="list" onKeyDown={moveInGrid}>
           {TEMPLATES().map((t, i) => (

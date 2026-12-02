@@ -18,15 +18,15 @@ const keyOf = (model: Model, id: number) => `${model === "Spray" ? "spray" : "mo
 function where(it: Installed): string {
   switch (it.kind) {
     case "map":
-      return it.maps.length ? tx("inYourMaps", { join: it.maps.join(", ") }) : tx("inYourMaps2");
+      return it.maps.length ? tx("maps2", { join: it.maps.join(", ") }) : tx("maps3");
     case "mode":
-      return it.mode ? tx("inYourModesAs", { mode: it.mode }) : tx("inYourModes2");
+      return it.mode ? tx("modes4", { mode: it.mode }) : tx("modes3");
     case "prefab":
       return `In the map editor's prefab library${it.prefabs.length > 1 ? ` (${it.prefabs.length} prefabs)` : ""}`;
     case "spray":
-      return tx("yourSprayInTheGame");
+      return tx("sprayGame");
     case "texture":
-      return tx("textureFilesInYourGame");
+      return tx("textureFilesGame");
     default:
       return "";
   }
@@ -51,7 +51,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
       setSure(false);
       if (r.error) return toast(r.error, true);
       // a map that comes with Loner-Strike: only Community's record went, the map stays
-      toast(r.kept?.length ? tx("comesWithLonerStrikeSo", { join: r.kept.join(", ") }) : tx("removed", { name: it.name }));
+      toast(r.kept?.length ? tx("comesLonerStrikeStays", { join: r.kept.join(", ") }) : tx("removed", { name: it.name }));
       refresh();
     });
   const [notes, setNotes] = useState(false);
@@ -60,41 +60,41 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
       const r = await update(it.key);
       setNotes(false);
       if (r.error) return toast(r.error, true);
-      toast(r.state === "waiting" ? r.message ?? tx("isInUseTheNew", { name: it.name }) : r.job ? tx("downloadingTheNewVersionOf", { name: it.name }) : tx("isUpdated", { name: it.name }));
+      toast(r.state === "waiting" ? r.message ?? tx("useNewVersionGoes", { name: it.name }) : r.job ? tx("downloadingNewVersion", { name: it.name }) : tx("updated", { name: it.name }));
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const back = () =>
     run("Going back…", async () => {
       const r = await goBack(it.key);
       if (r.error) return toast(r.error, true);
-      toast(tx("theEarlierVersionIsBack", { name: it.name }));
+      toast(tx("earlierVersionBack", { name: it.name }));
       setTimeout(refresh, r.job ? 4000 : 0);
     });
   const rmx = () =>
     run("Making your copy…", async () => {
       const r = await remix(it.key);
       if (r.error) return toast(r.error, true);
-      toast(tx("isInYourGameMode", { name: r.name, v2: it.author || tx("itsMaker") }));
+      toast(tx("gameModeStudioModes", { name: r.name, author: it.author || tx("maker") }));
       useNav.getState().go("tools", `studio:${r.id}`);
     });
   return (
     <div className="cm-installed">
       <div className="row cm-actions">
         {it.update && !notes && <button className="btn primary" disabled={working !== null} onClick={() => setNotes(true)}>{tx("update")}</button>}
-        {it.pending > 0 && <span className="small-note cm-warn">{tx("newVersionWaitingItGoes")}</span>}
+        {it.pending > 0 && <span className="small-note cm-warn">{tx("newVersionWaitingGoes")}</span>}
         {it.canGoBack && (
-          <BusyButton className="btn" busy={working === "Going back…"} busyLabel={tx("goingBack")} label={tx("goBackToThePrevious")} disabled={working !== null} onClick={back} />
+          <BusyButton className="btn" busy={working === "Going back…"} busyLabel={tx("goingBack")} label={tx("goBackPreviousVersion")} disabled={working !== null} onClick={back} />
         )}
         {it.kind === "mode" && (
-          <BusyButton className="btn" busy={working === "Making your copy…"} busyLabel={tx("makingYourCopy")} label={tx("remixInGameModeStudio")} disabled={working !== null} onClick={rmx} />
+          <BusyButton className="btn" busy={working === "Making your copy…"} busyLabel={tx("makingCopy")} label={tx("remixGameModeStudio")} disabled={working !== null} onClick={rmx} />
         )}
         {!sure ? (
           <button className="btn" disabled={working !== null} onClick={() => setSure(true)}>{tx("remove")}</button>
         ) : (
-          <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("removeIt")}>
-            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, v2: it.kind === "map" ? tx("andItsFiles") : "" }} /></>}</span>
+          <span className="cm-confirm-inline" role="alertdialog" aria-label={tx("remove3")}>
+            <span>{it.builtin ? <><Trans t={tx} k="removeFromCommunityItComes" vars={{ name: it.name }} /></> : <><Trans t={tx} k="removeServersCarryingItDrop" vars={{ name: it.name, v2: it.kind === "map" ? tx("files2") : "" }} /></>}</span>
             <BusyButton className="btn danger" busy={working === "Removing…"} busyLabel={tx("removing")} label={tx("remove")} onClick={remove} />
-            <button className="btn" onClick={() => setSure(false)}>{tx("keepIt")}</button>
+            <button className="btn" onClick={() => setSure(false)}>{tx("keep")}</button>
           </span>
         )}
       </div>
@@ -109,7 +109,7 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
         </div>
       )}
       {it.gone && !it.pulled && <p className="muted small-note">{it.gone}</p>}
-      {it.pulled && <p className="cm-warn small-note">{tx("theLonerStrikeTeamPulled")}</p>}
+      {it.pulled && <p className="cm-warn small-note">{tx("lonerStrikeTeamPulled")}</p>}
     </div>
   );
 }
@@ -117,8 +117,8 @@ export function InstalledActions({ d, it: given, onChanged }: { d?: Details; it?
 /** The creator's update notes from GameBanana (what changed), newest first. */
 function UpdateNotes({ model, id }: { model: Model; id: number }) {
   const q = useQuery({ queryKey: ["tools", "community", "notes", model, id], queryFn: ({ signal }) => updateNotes(model, id, signal), retry: false, staleTime: 300_000 });
-  if (q.isPending) return <Loading text={tx("readingWhatChanged")} />;
-  if (q.isError || !q.data.notes.length) return <p className="muted small-note">{tx("theCreatorDidnTWrite")}</p>;
+  if (q.isPending) return <Loading text={tx("readingChanged")} />;
+  if (q.isError || !q.data.notes.length) return <p className="muted small-note">{tx("creatorDidntWriteUpdate")}</p>;
   return (
     <div className="cm-notes">
       {q.data.notes.slice(0, 3).map((n, i) => (
@@ -157,14 +157,14 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
       if (r.error) return toast(r.error, true);
       const bad = r.updates.filter((u) => u.error);
       const waiting = r.updates.filter((u) => u.result?.state === "waiting").length;
-      toast(bad.length ? tx("couldnTBeUpdated", { count: bad.length, name: bad[0].name, error: bad[0].error }) : `${r.updates.length - waiting} updating${waiting ? `, ${waiting} waiting for the next map change` : ""}.`, bad.length > 0);
+      toast(bad.length ? tx("couldntUpdated", { count: bad.length, name: bad[0].name, error: bad[0].error }) : `${r.updates.length - waiting} updating${waiting ? `, ${waiting} waiting for the next map change` : ""}.`, bad.length > 0);
       setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 4000);
     });
-  if (q.isPending) return <Loading text={tx("loadingWhatYouInstalled")} />;
-  if (q.isError) return <LoadError text={errorText(q.error, tx("couldnTLoadWhatYou"))} onRetry={() => q.refetch()} />;
+  if (q.isPending) return <Loading text={tx("loadingInstalled")} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("couldntLoadInstalled"))} onRetry={() => q.refetch()} />;
   if (!q.data.items.length)
     return (
-      <Empty title={tx("nothingInstalledFromCommunityYet")} text={tx("tryAMapModeOr")}>
+      <Empty title={tx("nothingInstalledCommunityYet")} text={tx("tryMapModePrefab")}>
         <button className="btn primary" onClick={onBrowse}>{tx("browseCreations")}</button>
       </Empty>
     );
@@ -174,19 +174,19 @@ export default function InstalledList({ onOpen, onBrowse }: { onOpen: (model: Mo
       <div className="toolbar cm-toolbar">
         <Segmented label={tx("kind")} values="all map mode prefab spray texture" labels="All Maps Modes Prefabs Sprays Textures" current={kind} onPick={setKind} />
         <span className="muted small-note" aria-live="polite">
-          {q.data.items.length} installed{updates ? tx("updateAvailable2", { count: updates }) : ""}
+          {q.data.items.length} installed{updates ? tx("updatesAvailable", { count: updates }) : ""}
           {q.data.waiting ? tx("waitingNextMapChange2", { waiting: q.data.waiting }) : ""}
         </span>
         {updates > 1 && <BusyButton className="btn primary" busy={working !== null} busyLabel={working ?? tx("updating")} label={tx("updateAll")} onClick={all} />}
       </div>
       {items.length === 0 ? (
-        <Empty plain title={tx("noneOfThese")} text={tx("pickAllToSeeEverything")} />
+        <Empty plain title={tx("none2")} text={tx("pickAllSeeEverything")} />
       ) : (
-        <ul className="cm-lib" aria-label={tx("installedFromCommunity")}>
+        <ul className="cm-lib" aria-label={tx("installedCommunity")}>
           {items.map((it) => (
             <li key={it.key} className="panel cm-lib-row">
               <div className="cm-lib-main">
-                <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openItsPage")}>{it.name}</button>
+                <button className="cm-lib-name" onClick={() => onOpen(it.model, it.gb)} title={tx("openPage2")}>{it.name}</button>
                 <span className="muted small-note">
                   <Trans t={tx} k="installed2" vars={{ v1: KIND_LABEL()[it.kind], v2: it.author ? tx("by", { author: it.author }) : "", ago: ago(it.installed) }} />
                 </span>

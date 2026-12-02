@@ -37,10 +37,10 @@ export default function ServerContent({ server }: { server: { id: string; name: 
     [items, maps, modes],
   );
   if (q.isPending) return <Loading text={tx("loadingCommunityContent")} />;
-  if (q.isError) return <LoadError text={errorText(q.error, tx("couldnTLoadThisServer"))} onRetry={() => q.refetch()} />;
+  if (q.isError) return <LoadError text={errorText(q.error, tx("couldntLoadServersCommunity"))} onRetry={() => q.refetch()} />;
   if (!items.length)
     return (
-      <Empty title={tx("nothingFromCommunityToCarry")} text={tx("mapsAndGameModeStudio")}>
+      <Empty title={tx("nothingCommunityCarryYet")} text={tx("mapsGameModeStudio")}>
         <button className="btn primary" onClick={() => useNav.getState().go("tools", "community")}>{tx("browseCommunity")}</button>
       </Empty>
     );
@@ -55,8 +55,8 @@ export default function ServerContent({ server }: { server: { id: string; name: 
       const r = await setServerContent(server.id, { maps: [...maps], modes: [...modes] });
       if (r.error) return toast(r.error, true);
       setProblems(r.problems ?? []);
-      setModesNote(r.modes === "next_map" ? (r.modesNote ?? tx("availableAfterTheNextMap")) : null);
-      if (r.uploaded === false) toast(tx("savedButCouldnTBe", { name: server.name }), true);
+      setModesNote(r.modes === "next_map" ? (r.modesNote ?? tx("availableAfterNextMap")) : null);
+      if (r.uploaded === false) toast(tx("savedButCouldntReached", { name: server.name }), true);
       if (r.job) setCopying(true);
       else toast(tx("done"));
       qc.invalidateQueries({ queryKey: ["tools", "community", "server", server.id] });
@@ -76,7 +76,7 @@ export default function ServerContent({ server }: { server: { id: string; name: 
             </span>
           </span>
         </label>
-        <span className={`small-note ${i.there ? "cm-ok" : "muted"}`}>{i.there ? tx("onTheServer") : on ? tx("notThereYet") : ""}</span>
+        <span className={`small-note ${i.there ? "cm-ok" : "muted"}`}>{i.there ? tx("server") : on ? tx("notYet") : ""}</span>
       </li>
     );
   };
@@ -87,12 +87,12 @@ export default function ServerContent({ server }: { server: { id: string; name: 
       <div className="section-head">
         <div className="section-title"><h2>{tx("communityContent")}</h2></div>
         <p>
-          <Trans t={tx} k="mapsAndGameModeStudio2" vars={{ name: server.name, v2: q.data.server.remote ? tx("andUploaded") : "" }} />
+          <Trans t={tx} k="mapsAndGameModeStudio2" vars={{ name: server.name, v2: q.data.server.remote ? tx("uploaded") : "" }} />
         </p>
       </div>
       {copying && (
         <JobProgress
-          title={tx("copyingMapsTo", { name: server.name })}
+          title={tx("copyingMaps", { name: server.name })}
           onEnd={() => {
             setCopying(false);
             qc.invalidateQueries({ queryKey: ["tools", "community", "server", server.id] });

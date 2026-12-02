@@ -26,7 +26,7 @@ export default function AssetBrowser(_: ToolProps) {
     <div className="assets">
       <div className="row between assets-head">
         <Segmented values="textures models get" labels="Textures|Models|Get more" current={tab} onPick={(v) => setTab(v as Tab)} label={tx("show")} />
-        <span className="muted assets-note">{tx("browsingChangesNothingInYour")}</span>
+        <span className="muted assets-note">{tx("browsingChangesNothingGame")}</span>
       </div>
       {tab === "textures" && <Textures />}
       {tab === "models" && <Models />}

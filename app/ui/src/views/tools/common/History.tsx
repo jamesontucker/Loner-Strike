@@ -119,8 +119,8 @@ function changeText(v: SafetyVersion, afterSize: number | null): string {
   if (v.same) return tx("noVisibleChange");
   if (v.added !== undefined && v.removed !== undefined) {
     const parts = [];
-    if (v.added) parts.push(tx("line", { count: v.added }));
-    if (v.removed) parts.push(tx("line2", { count: v.removed }));
+    if (v.added) parts.push(tx("lines", { count: v.added }));
+    if (v.removed) parts.push(tx("lines2", { count: v.removed }));
     return parts.length ? parts.join(", ") : tx("linesMoved");
   }
   if (afterSize !== null && afterSize !== v.size) {
@@ -131,9 +131,9 @@ function changeText(v: SafetyVersion, afterSize: number | null): string {
 }
 
 function defaultWords(f: SafetyFile): string {
-  if (f.default === "shipped") return tx("putBackTheWayLoner", { rel: f.rel });
-  if (f.defaultGone) return tx("removeItWasnTThere", { rel: f.rel });
-  return tx("putBackTheWayIt", { rel: f.rel });
+  if (f.default === "shipped") return tx("putBackWayLoner", { rel: f.rel });
+  if (f.defaultGone) return tx("removeWasntBeforeLoner", { rel: f.rel });
+  return tx("putBackWayBefore", { rel: f.rel });
 }
 
 const KEPT_NOTE = "The file as it is now is kept in its history, so you can undo this.";
@@ -210,10 +210,10 @@ function Compare({ file, v, onClose }: { file: SafetyFile; v: SafetyVersion; onC
         </p>
         {q.isPending && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {tx("readingBothVersions")}</p>}
         {q.isError && <p className="hist-error" role="alert">{(q.error as Error).message}</p>}
-        {q.data && q.data.binary && <p className="muted"><Trans t={tx} k="thisIsnTAText" vars={{ sizeText: sizeText(v.size), v2: file.exists ? tx("andNow", { sizeText: sizeText(file.size ?? 0) }) : tx("andNotThereNow") }} /></p>}
-        {q.data && !q.data.binary && !q.data.thenExists && <p className="muted">{tx("theFileWasnTThere")}</p>}
-        {q.data && !q.data.binary && q.data.thenExists && !diff && <p className="muted">{tx("theseVersionsAreTooBig")}</p>}
-        {diff && changes === 0 && <p className="muted">{tx("thisVersionIsTheSame")}</p>}
+        {q.data && q.data.binary && <p className="muted"><Trans t={tx} k="thisIsnTAText" vars={{ sizeText: sizeText(v.size), v2: file.exists ? tx("now", { sizeText: sizeText(file.size ?? 0) }) : tx("notNow") }} /></p>}
+        {q.data && !q.data.binary && !q.data.thenExists && <p className="muted">{tx("fileWasntRestoringVersion")}</p>}
+        {q.data && !q.data.binary && q.data.thenExists && !diff && <p className="muted">{tx("versionsTooBigCompare")}</p>}
+        {diff && changes === 0 && <p className="muted">{tx("versionSameFileNow")}</p>}
         {diff && changes > 0 && (
           <pre className="hist-diff" tabIndex={0} aria-label={tx("differences")}>
             {folded(diff).map((l, i) =>
@@ -253,8 +253,8 @@ function useSafetyActions(refresh: () => void) {
     window.dispatchEvent(new CustomEvent("ls-files-restored"));
   };
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
-    const what = v.existed ? tx("putBackTheWayIt2", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeItWasnTThere2", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
-    if (!(await ask(`${what} ${KEPT_NOTE}`, { ok: v.existed ? tx("restore") : tx("removeIt") }))) return;
+    const what = v.existed ? tx("putBackWayBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntBefore2", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
+    if (!(await ask(`${what} ${KEPT_NOTE}`, { ok: v.existed ? tx("restore") : tx("remove2") }))) return;
     await run("Restoring…", async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };
   const defaults = async (files: SafetyFile[]) => {
@@ -263,7 +263,7 @@ function useSafetyActions(refresh: () => void) {
     const text =
       list.length === 1
         ? `${defaultWords(list[0])} ${KEPT_NOTE}`
-        : tx("putTheseFilesBackTo", { count: list.length, join: list.map((f) => f.rel).join(", "), KEPT_NOTE });
+        : tx("putFilesBackLoner", { count: list.length, join: list.map((f) => f.rel).join(", "), KEPT_NOTE });
     if (!(await ask(text, { ok: list.length === 1 ? tx("restoreDefault") : tx("restoreDefaults"), danger: true }))) return;
     await run("Restoring defaults…", async () => done(await post("/api/safety/defaults", { ids: list.map((f) => f.id) })));
   };
@@ -278,8 +278,8 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
     <details className="hist-file" open={open}>
       <summary>
         <span className="hist-name">{f.name}</span>
-        {!f.exists && <span className="tag hist-gone">{tx("notThereNow")}</span>}
-        {f.changed && f.default === "shipped" && <span className="tag">{tx("changedFromLonerStrikeS")}</span>}
+        {!f.exists && <span className="tag hist-gone">{tx("notNow2")}</span>}
+        {f.changed && f.default === "shipped" && <span className="tag">{tx("changedLonerStrikesDefault")}</span>}
         {f.changed && f.default === "original" && <span className="tag">{tx("changed")}</span>}
         <span className="muted hist-count"><Trans t={tx} k="earlierVersion" vars={{ count: f.versions.length, v2: f.versions.length === 1 ? "" : "s" }} /></span>
       </summary>
@@ -287,7 +287,7 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
       {f.changed && f.default && (
         <div className="row">
           <button className="btn small" disabled={!!actions.working} onClick={() => actions.defaults([f])}>
-            {f.default === "shipped" ? tx("restoreLonerStrikeSDefault") : f.defaultGone ? tx("removeItItWasnT") : tx("restoreTheOriginal")}
+            {f.default === "shipped" ? tx("restoreLonerStrikesDefault") : f.defaultGone ? tx("removeWasntBefore") : tx("restoreOriginal")}
           </button>
         </div>
       )}
@@ -302,15 +302,15 @@ function FileHistory({ f, actions, open }: { f: SafetyFile; actions: ReturnType<
                   <b>{v.tool}</b>: {v.reason}
                 </span>
                 <span className="muted">{changeText(v, afterSize)}</span>
-                {v.original && <span className="tag" title={tx("theFileBeforeLonerStrike")}>{tx("original")}</span>}
+                {v.original && <span className="tag" title={tx("fileBeforeLonerStrikes")}>{tx("original")}</span>}
               </div>
               <div className="row nowrap hist-buttons">
                 {v.existed && v.text && (f.text ?? true) && (
-                  <button className="btn small" onClick={() => setCompare(v)} aria-label={tx("compareTheVersionFromWith", { whenText: whenText(v.time) })}>
+                  <button className="btn small" onClick={() => setCompare(v)} aria-label={tx("compareVersionNow", { whenText: whenText(v.time) })}>
                     {tx("compare2")}
                   </button>
                 )}
-                <button className="btn small" disabled={!!actions.working || !v.kept} title={v.kept ? undefined : tx("thisVersionWasTooBig")} onClick={() => actions.restore(f, v)} aria-label={tx("restoreTheVersionFrom", { whenText: whenText(v.time) })}>
+                <button className="btn small" disabled={!!actions.working || !v.kept} title={v.kept ? undefined : tx("versionTooBigKeep")} onClick={() => actions.restore(f, v)} aria-label={tx("restoreVersion", { whenText: whenText(v.time) })}>
                   {v.existed ? tx("restore") : tx("remove")}
                 </button>
               </div>
@@ -340,9 +340,9 @@ export function HistoryPanel({ match, tools = [], none }: { match: string[]; too
           <span className="spinner" aria-hidden="true" /> {actions.working}
         </p>
       )}
-      {q.isPending && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {tx("readingTheHistory")}</p>}
+      {q.isPending && <p className="muted" role="status"><span className="spinner" aria-hidden="true" /> {tx("readingHistory")}</p>}
       {q.isError && <p className="hist-error" role="alert">{(q.error as Error).message}</p>}
-      {q.data && !files.length && <p className="muted">{none ?? tx("nothingChangedHereYetEach")}</p>}
+      {q.data && !files.length && <p className="muted">{none ?? tx("nothingChangedYetTime")}</p>}
       {changed.length > 1 && (
         <div className="row">
           <button className="btn" disabled={!!actions.working} onClick={() => actions.defaults(changed)}>
@@ -370,7 +370,7 @@ export function HistoryButton({ match, tools, label = "History", title = tx("his
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button className={small ? "btn small tools-history-btn" : "btn"} onClick={() => setOpen(true)} title={tx("earlierVersionsOfTheFiles")}>
+      <button className={small ? "btn small tools-history-btn" : "btn"} onClick={() => setOpen(true)} title={tx("earlierVersionsFilesTool")}>
         {small && <HistoryIcon />}
         {label}
       </button>
@@ -378,7 +378,7 @@ export function HistoryButton({ match, tools, label = "History", title = tx("his
         <Sheet className="sheet wide hist-sheet" label={title} onClose={() => setOpen(false)}>
           <div className="sheet-body">
             <h2>{title}</h2>
-            <p className="muted">{tx("everyTimeAFileIs")}</p>
+            <p className="muted">{tx("timeFileSavedVersion")}</p>
             <HistoryPanel match={match} tools={tools} />
             <div className="row">
               <button className="btn" onClick={() => setOpen(false)}>{tx("close")}</button>

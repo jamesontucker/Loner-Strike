@@ -69,7 +69,7 @@ export function Models() {
     <div className="assets-models">
       <div className="panel assets-model-list">
         <input className="search assets-search" type="search" placeholder={tx("searchModels")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tx("searchModels")} />
-        <select value={kind} onChange={(e) => setKind(e.target.value as ModelKind | "all")} aria-label={tx("kindOfModel")}>
+        <select value={kind} onChange={(e) => setKind(e.target.value as ModelKind | "all")} aria-label={tx("kindModel")}>
           {KINDS().map(([k, label]) => <option key={k} value={k}>{label}</option>)}
         </select>
         <p className="muted assets-count">{list.length} model{list.length === 1 ? "" : "s"}</p>
@@ -128,15 +128,15 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
     const r = await exportPng({ kind: "model", folder: item.folder, path: item.path, i });
     setBusy(null);
     if (r.cancelled) return;
-    if (r.error || !r.ok) return toast(r.error || tx("couldnTSaveThePicture"), true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntSavePicture"), true);
     toast(r.message || tx("saved"));
   };
   const remove = async () => {
-    if (!(await ask(tx("removeItWasAddedWith", { name: item.name }), { ok: tx("remove"), danger: true }))) return;
+    if (!(await ask(tx("removeAddedBrowserFile", { name: item.name }), { ok: tx("remove"), danger: true }))) return;
     setBusy("remove");
     const r = await removeModel(item);
     setBusy(null);
-    if (r.error || !r.ok) return toast(r.error || tx("couldnTRemoveIt"), true);
+    if (r.error || !r.ok) return toast(r.error || tx("couldntRemove"), true);
     toast(tx("removed", { name: item.name }));
     await qc.invalidateQueries({ queryKey: ["tools", "assets", "models"] });
     onRemoved();
@@ -146,15 +146,15 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
     <div className="assets-model">
       <div className="panel assets-stage">
         {!webgl ? (
-          <p className="muted">{tx("yourSystemCanTShow")}</p>
+          <p className="muted">{tx("systemCantShow3d")}</p>
         ) : bundle.isLoading ? (
-          <div className="assets-stage-wait"><span className="spinner" aria-hidden /> {tx("readingTheModel")}</div>
+          <div className="assets-stage-wait"><span className="spinner" aria-hidden /> {tx("readingModel")}</div>
         ) : bundle.error ? (
           <LoadError text={(bundle.error as Error).message} onRetry={() => bundle.refetch()} />
         ) : b ? (
           <ModelView key={lost} item={item} bundle={b} skin={skin} body={body} anim={anim.data ?? null} playing={playing && !!anim.data} loop={loop} speed={speed} onEnded={() => setPlaying(false)} wire={wire} onLost={() => setTimeout(() => setLost((n) => n + 1), 500)} />
         ) : null}
-        {anim.isFetching && <span className="spinner assets-stage-busy" aria-label={tx("readingTheAnimation")} />}
+        {anim.isFetching && <span className="spinner assets-stage-busy" aria-label={tx("readingAnimation")} />}
       </div>
       <div className="panel assets-model-side">
         <h3 className="assets-detail-name">{item.name}</h3>
@@ -162,13 +162,13 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
         {b && (
           <Rows bare>
             {b.sequences.length > 0 && (
-              <Row name={tx("animation")} note={anim.error ? (anim.error as Error).message : tx("inThisModel", { count: b.sequences.length })} stacked>
+              <Row name={tx("animation")} note={anim.error ? (anim.error as Error).message : tx("model", { count: b.sequences.length })} stacked>
                   <select value={seq} onChange={(e) => { setSeq(Number(e.target.value)); setLoop(null); }} aria-label={tx("animation")}>
                     {b.sequences.map((s, i) => <option key={i} value={i}>{s.name || `#${i}`}{s.frames > 1 ? ` (${s.frames})` : ""}</option>)}
                   </select>
                   <div className="assets-anim-row">
                     <button className="btn" onClick={() => setPlaying((v) => !v)} aria-pressed={playing}>{playing ? tx("pause") : tx("play")}</button>
-                    <label className="assets-anim-loop" title={b.sequences[seq]?.loop ? tx("thisAnimationLoopsInThe") : tx("thisAnimationPlaysOnceIn")}>
+                    <label className="assets-anim-loop" title={b.sequences[seq]?.loop ? tx("animationLoopsGame") : tx("animationPlaysOnceGame")}>
                       <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} /> {tx("loop")}
                     </label>
                     <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label={tx("speed")} title={tx("speed")}>
@@ -187,11 +187,11 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
             {b.bodyparts.map((p, pi) => p.models.length > 1 && (
               <Row key={pi} name={p.name || tx("part", { v1: pi + 1 })}>
                 <select value={body[pi] ?? 0} onChange={(e) => setBody((old) => old.map((v, k) => (k === pi ? Number(e.target.value) : v)))} aria-label={p.name || tx("part", { v1: pi + 1 })}>
-                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { v1: mi + 1 }) : tx("empty", { v1: m.name || "Nothing" })}</option>)}
+                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { v1: mi + 1 }) : tx("empty", { name: m.name || "Nothing" })}</option>)}
                 </select>
               </Row>
             ))}
-            <Row name={tx("wireframe")} note={tx("theModelSTriangles")}>
+            <Row name={tx("wireframe")} note={tx("modelsTriangles")}>
               <Switch on={wire} onChange={setWire} label={tx("wireframe")} />
             </Row>
           </Rows>
@@ -201,7 +201,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
           <dt>{tx("bones")}</dt><dd>{b ? b.bones.length : "…"}</dd>
           <dt>{tx("file")}</dt><dd>{(item.size / 1024).toFixed(0)} KB</dd>
           {info.data && info.data.maps.length > 0 && (<>
-            <dt>{tx("placedIn")}</dt>
+            <dt>{tx("placed")}</dt>
             <dd>
               {info.data.maps.slice(0, 12).map((m, i) => (
                 <span key={m}>{i > 0 && ", "}<button className="link" onClick={() => useNav.getState().go("tools", `map:${m}`)}>{m}</button></span>
@@ -227,7 +227,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
         )}
         {item.imported && (
           <div className="row">
-            <BusyButton className="btn danger" busy={busy === "remove"} label={tx("removeThisModel")} busyLabel={tx("removing")} onClick={remove} />
+            <BusyButton className="btn danger" busy={busy === "remove"} label={tx("removeModel")} busyLabel={tx("removing")} onClick={remove} />
           </div>
         )}
       </div>

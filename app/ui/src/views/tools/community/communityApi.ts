@@ -175,11 +175,11 @@ export const register = (url: string, file: string) =>
 
 export type ReportReason = "broken" | "malware" | "stolen" | "offensive" | "not-loner-strike" | "other";
 export const REPORT_REASONS = (): { id: ReportReason; label: string }[] => ([
-  { id: "broken", label: tx("itDoesnTWorkCrashes") },
-  { id: "malware", label: tx("itLooksHarmfulMalwareSomething") },
-  { id: "stolen", label: tx("itSSomeoneElseS") },
-  { id: "offensive", label: tx("itSOffensiveOrInappropriate") },
-  { id: "not-loner-strike", label: tx("itIsnTALoner") },
+  { id: "broken", label: tx("doesntWorkCrashesMissing") },
+  { id: "malware", label: tx("looksHarmfulMalwareSomething") },
+  { id: "stolen", label: tx("someoneElsesWork") },
+  { id: "offensive", label: tx("offensiveInappropriate") },
+  { id: "not-loner-strike", label: tx("isntLonerStrikeCreation") },
   { id: "other", label: tx("somethingElse") },
 ]);
 export const NOTE_MAX = 500;
@@ -255,11 +255,11 @@ export const KIND_LABEL = (): Record<Kind, string> => ({ map: tx("map2"), mode: 
 export const remixCreature = (name: string, to = "") => post<{ ok?: boolean; name?: string; message?: string; error?: string }>("/api/tools/community/remix-creature", { name, to });
 
 export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> => ({
-  featured: { label: tx("featured"), help: tx("pickedByTheLonerStrike") },
-  bots: { label: tx("worksWithBots"), help: tx("shipsWithABotNav") },
-  nav: { label: tx("botNav"), help: tx("shipsWithABotNav2") },
-  checked: { label: tx("checkedWithBots"), help: tx("aLonerStrikeMapSimulation") },
-  data: { label: tx("settingsOnly"), help: tx("aGameModeStudioMode") },
+  featured: { label: tx("featured"), help: tx("pickedLonerStrikeTeam") },
+  bots: { label: tx("worksBots"), help: tx("shipsBotNavFinished") },
+  nav: { label: tx("botNav"), help: tx("shipsBotNavBots") },
+  checked: { label: tx("checkedBots"), help: tx("lonerStrikeMapSimulation") },
+  data: { label: tx("settings"), help: tx("gameModeStudioMode") },
 });
 
 export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { toFixed: (b / (1 << 20)).toFixed(1) }) : tx("kb", { max: Math.max(1, Math.round(b / 1024)) }));

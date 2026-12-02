@@ -19,17 +19,17 @@ const PICTURES = ".png,.jpg,.jpeg,.bmp,.tga,.webp";
 const MAX_FRAMES = 64;
 const SIDES = [8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512];
 const TYPES = (): [string, string][] => ([
-  ["2", tx("alwaysFacesYouParallel")],
-  ["0", tx("facesYouStaysUpright")],
-  ["1", tx("turnsToYouStaysUpright")],
-  ["3", tx("flatAsPlacedOriented")],
-  ["4", tx("facesYouKeepsItsRoll")],
+  ["2", tx("alwaysFacesParallel")],
+  ["0", tx("facesStaysUpright")],
+  ["1", tx("turnsStaysUpright")],
+  ["3", tx("flatPlacedOriented")],
+  ["4", tx("facesKeepsRoll")],
 ]);
 const FORMATS = (): [string, string, string][] => ([
   ["normal", tx("normal"), tx("solidColorsClearParts")],
-  ["additive", tx("glowAdditive"), tx("addedToWhatSBehind")],
+  ["additive", tx("glowAdditive"), tx("addedWhatsBehindBlack")],
   ["alphatest", tx("seeThroughColor"), tx("clearPartsSeeThrough")],
-  ["indexalpha", tx("oneColor"), tx("oneColorFadedByEach")],
+  ["indexalpha", tx("oneColor"), tx("oneColorFadedPixels")],
 ]);
 
 type Frame = { name: string; url: string };
@@ -73,9 +73,9 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
 
   const add = async (files: FileList | File[]) => {
     const list = [...files].filter((f) => /\.(png|jpe?g|bmp|tga|webp)$/i.test(f.name));
-    if (!list.length) return void toast(tx("pickPngJpegBmpTga"), true);
+    if (!list.length) return void toast(tx("pickPngJpegBmp"), true);
     const room = MAX_FRAMES - frames.length;
-    if (list.length > room) toast(tx("aSpriteHoldsFramesLeft", { MAX_FRAMES, v2: list.length - room }), true);
+    if (list.length > room) toast(tx("spriteHoldsFramesLeft", { MAX_FRAMES, listCount: list.length - room }), true);
     const read = await Promise.all(list.slice(0, Math.max(room, 0)).map(async (f) => ({ name: f.name, url: await readUrl(f) })));
     if (!frames.length && read[0]) setName(cleanName(read[0].name));
     setFrames((fr) => [...fr, ...read]);
@@ -122,11 +122,11 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
   }, [count, fps]);
 
   const make = async () => {
-    if (!/^[a-z0-9_-]{1,40}$/.test(name)) return void toast(tx("aNameIsSmallLetters"), true);
+    if (!/^[a-z0-9_-]{1,40}$/.test(name)) return void toast(tx("nameSmallLettersDigits"), true);
     setSaving(true);
     try {
       const r = await buildSprite(body());
-      if (r.error || !r.data) return void toast(r.error || tx("theSpriteCouldnTBe"), true);
+      if (r.error || !r.data) return void toast(r.error || tx("spriteCouldntMade"), true);
       const bytes = Uint8Array.from(atob(r.data), (c) => c.charCodeAt(0));
       if (await onMade(new File([bytes], `${name}.spr`, { type: "application/octet-stream" }))) onClose();
     } finally {
@@ -137,9 +137,9 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
   const fmt = FORMATS().find((f) => f[0] === format)!;
   return (
     // (an alertdialog: the picker it was opened from stays open behind it, as for its rename question)
-    <Sheet className="sheet wide sm-sheet" label={tx("makeASprite")} onClose={onClose} role="alertdialog">
+    <Sheet className="sheet wide sm-sheet" label={tx("makeSprite2")} onClose={onClose} role="alertdialog">
       <div className="sheet-body sm">
-        <h2>{tx("makeASprite")}</h2>
+        <h2>{tx("makeSprite2")}</h2>
         <p className="muted">{tx("onePictureSeveralFrames")}</p>
         <div className="sm-grid">
           <div className="sm-left">
@@ -160,8 +160,8 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               <button type="button" className="btn" onClick={() => fileBox.current?.click()}>
                 {frames.length ? tx("addFrames") : tx("choosePictures")}
               </button>
-              <span className="muted">{tx("orDropThemHere")}</span>
-              <input ref={fileBox} type="file" hidden multiple accept={PICTURES} aria-label={tx("picturesForTheSprite")} onChange={(e) => e.target.files && void add(e.target.files)} />
+              <span className="muted">{tx("drop")}</span>
+              <input ref={fileBox} type="file" hidden multiple accept={PICTURES} aria-label={tx("picturesSprite")} onChange={(e) => e.target.files && void add(e.target.files)} />
             </div>
             {frames.length > 0 && (
               <ol className="sm-frames" aria-label={tx("frames")}>
@@ -177,11 +177,11 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             )}
             <div className="sm-preview" aria-label={tx("preview")}>
               {built?.preview?.length ? (
-                <img src={built.preview[Math.min(shown, built.preview.length - 1)]} alt={tx("theSpriteAsTheGame")} style={{ width: Math.min(256, built.width! * 2), imageRendering: "pixelated" }} />
+                <img src={built.preview[Math.min(shown, built.preview.length - 1)]} alt={tx("spriteGameDraws")} style={{ width: Math.min(256, built.width! * 2), imageRendering: "pixelated" }} />
               ) : (
-                <span className="muted">{built?.error ?? (frames.length ? (sizeBad ? tx("theSizeMustBeA") : tx("makingAPreview")) : tx("noPicturesYet"))}</span>
+                <span className="muted">{built?.error ?? (frames.length ? (sizeBad ? tx("sizeMustMultiple8") : tx("makingPreview")) : tx("noPicturesYet"))}</span>
               )}
-              {building && frames.length > 0 && <span className="spinner sm-busy" aria-label={tx("updatingThePreview")} />}
+              {building && frames.length > 0 && <span className="spinner sm-busy" aria-label={tx("updatingPreview")} />}
             </div>
             {built?.ok && (
               <p className="muted sm-facts" role="status">
@@ -190,7 +190,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             )}
             {count > 1 && (
               <label className="sm-fps">
-                {tx("speed")} <input type="range" min={1} max={30} value={fps} aria-label={tx("previewSpeedFramesASecond")} onChange={(e) => setFps(Number(e.target.value))} /> {fps} {tx("aSecond")}
+                {tx("speed")} <input type="range" min={1} max={30} value={fps} aria-label={tx("previewSpeedFramesSecond")} onChange={(e) => setFps(Number(e.target.value))} /> {fps} {tx("second")}
               </label>
             )}
           </div>
@@ -227,11 +227,11 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               <Segmented values="contain cover stretch" labels="Whole|Fill|Stretch" current={fit} onPick={setFit} label={tx("fit")} />
             </div>
             <details className="sm-crop">
-              <summary>{tx("cropEveryFrame")}</summary>
+              <summary>{tx("cropFrame")}</summary>
               {(["x", "y", "w", "h"] as const).map((k) => (
                 <label key={k} className="sm-crop-row">
-                  <span>{{ x: tx("fromLeft"), y: tx("fromTop"), w: "Width", h: "Height" }[k]}</span>
-                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { v1: { x: tx("fromLeft2"), y: tx("fromTop2"), w: "width", h: "height" }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
+                  <span>{{ x: tx("left"), y: tx("top"), w: "Width", h: "Height" }[k]}</span>
+                  <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { v1: { x: tx("left2"), y: tx("top2"), w: "width", h: "height" }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
                   <span className="muted">{crop[k]}%</span>
                 </label>
               ))}
@@ -241,7 +241,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             </details>
             <label className="sm-field">
               <span>{tx("faces")}</span>
-              <select aria-label={tx("howItFacesYou")} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
+              <select aria-label={tx("faces2")} value={orientation} onChange={(e) => setOrientation(e.target.value)}>
                 {TYPES().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -250,8 +250,8 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
               </select>
             </label>
             <label className="sm-field">
-              <span>{tx("drawnAs")}</span>
-              <select aria-label={tx("howItSDrawn")} value={format} onChange={(e) => setFormat(e.target.value)}>
+              <span>{tx("drawn")}</span>
+              <select aria-label={tx("drawn2")} value={format} onChange={(e) => setFormat(e.target.value)}>
                 {FORMATS().map(([v, l]) => (
                   <option key={v} value={v}>
                     {l}
@@ -262,18 +262,18 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite") }: {
             <p className="muted sm-note">{fmt[2]}</p>
             {(format === "alphatest" || format === "indexalpha") && (
               <label className="sm-field">
-                <span>{format === "indexalpha" ? tx("itsColor") : tx("seeThroughColor")}</span>
-                <input type="color" aria-label={format === "indexalpha" ? tx("itsColor") : tx("seeThroughColor")} value={tint} onChange={(e) => setTint(e.target.value)} />
+                <span>{format === "indexalpha" ? tx("color") : tx("seeThroughColor")}</span>
+                <input type="color" aria-label={format === "indexalpha" ? tx("color") : tx("seeThroughColor")} value={tint} onChange={(e) => setTint(e.target.value)} />
               </label>
             )}
             <label className="tl-check sm-key">
-              <input type="checkbox" checked={useKey} onChange={(e) => setUseKey(e.target.checked)} /> {tx("makeAColorClear")}
-              {useKey && <input type="color" aria-label={tx("colorToMakeClear")} value={key} onChange={(e) => setKey(e.target.value)} />}
+              <input type="checkbox" checked={useKey} onChange={(e) => setUseKey(e.target.checked)} /> {tx("makeColorClear")}
+              {useKey && <input type="color" aria-label={tx("colorMakeClear")} value={key} onChange={(e) => setKey(e.target.value)} />}
             </label>
           </div>
         </div>
         <div className="row sm-actions">
-          <BusyButton className="btn primary" busy={saving} disabled={!frames.length || sizeBad || !!built?.error} label={saveLabel} busyLabel={tx("makingTheSprite")} onClick={() => void make()} />
+          <BusyButton className="btn primary" busy={saving} disabled={!frames.length || sizeBad || !!built?.error} label={saveLabel} busyLabel={tx("makingSprite")} onClick={() => void make()} />
           <button type="button" className="btn" onClick={onClose}>
             {tx("cancel")}
           </button>
@@ -288,8 +288,8 @@ export function MakeSpriteButton({ onMade, className = "btn small" }: { onMade: 
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} title={tx("makeASpriteFromPictures")}>
-        {tx("makeSprite2")}
+      <button type="button" className={className} onClick={() => setOpen(true)} title={tx("makeSpritePictures")}>
+        {tx("makeSprite3")}
       </button>
       {open && <SpriteMaker onClose={() => setOpen(false)} onMade={onMade} />}
     </>

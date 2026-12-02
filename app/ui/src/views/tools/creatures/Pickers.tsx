@@ -88,9 +88,9 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
           <code>{first.replace(/^models\//, "") || tx("noModel")}</code>
           <span aria-hidden="true">▾</span>
         </button>
-        <Popover open={open} onClose={() => setOpen(false)} label={tx("pickAModel")}>
+        <Popover open={open} onClose={() => setOpen(false)} label={tx("pickModel")}>
           <ImportZone imp={imp}>
-          <input className="search" type="search" autoFocus placeholder={tx("searchModelsZombieGargPlayer")} value={q} aria-label={tx("searchModels")} onChange={(e) => setQ(e.target.value)} />
+          <input className="search" type="search" autoFocus placeholder={tx("searchModelsZombieGarg")} value={q} aria-label={tx("searchModels")} onChange={(e) => setQ(e.target.value)} />
           <ImportBar kind="model" imp={imp} onRefresh={rescan} refreshing={models.isFetching} />
           {models.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("findingModels")}</p>}
           <ul className="cs-pop-list">
@@ -111,13 +111,13 @@ export function ModelPicker({ value, onChange, report }: { value: string; onChan
       {c && (
         <p className="cs-note">
           <span className={`cs-kind ${c.kind}`}>{KIND_WORDS()[c.kind]}</span> {c.note}
-          {report?.standIn && tx("yourGameDoesnTHave", { path: report.candidates[report.picked ?? 0]?.path ?? "" })}
+          {report?.standIn && tx("gameDoesntStands", { path: report.candidates[report.picked ?? 0]?.path ?? "" })}
         </p>
       )}
       <CreditLine credit={credit} />
       <label className="tl-check cs-check">
-        <input type="checkbox" checked={standIn} disabled={!first || first === STAND_IN} title={!first ? tx("pickAModelFirst") : first === STAND_IN ? tx("theStandInIsThe") : undefined} onChange={(e) => setStandIn(e.target.checked)} />
-        {tx("standInWhereItS")}
+        <input type="checkbox" checked={standIn} disabled={!first || first === STAND_IN} title={!first ? tx("pickModelFirst") : first === STAND_IN ? tx("standModelAlready") : undefined} onChange={(e) => setStandIn(e.target.checked)} />
+        {tx("standMissingHostageTinted")}
       </label>
     </div>
   );
@@ -146,7 +146,7 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
   const chip = (f: string, gi: number, fi: number) => {
     const found = report?.groups[gi]?.files.find((x) => x.file === f)?.found;
     return (
-      <span key={`${gi}-${f}-${fi}`} className={`cs-chip${found === false ? " missing" : ""}`} title={found === false ? tx("notInYourGameS", { f }) : f}>
+      <span key={`${gi}-${f}-${fi}`} className={`cs-chip${found === false ? " missing" : ""}`} title={found === false ? tx("notGamesFolders", { f }) : f}>
         <button type="button" className="cs-chip-btn" aria-label={tx("play2", { f })} onClick={() => playSound(f)}>
           ▶
         </button>
@@ -172,9 +172,9 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
             <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
               {tx("add")}
             </button>
-            <Popover open={open} onClose={() => setOpen(false)} label={tx("addASound", { toLowerCase: w.label.toLowerCase() })}>
+            <Popover open={open} onClose={() => setOpen(false)} label={tx("addSound", { toLowerCase: w.label.toLowerCase() })}>
               <ImportZone imp={imp}>
-              <input className="search" type="search" autoFocus placeholder={tx("searchSoundsZombieGargPain")} value={q} aria-label={tx("searchSounds")} onChange={(e) => setQ(e.target.value)} />
+              <input className="search" type="search" autoFocus placeholder={tx("searchSoundsZombieGarg")} value={q} aria-label={tx("searchSounds")} onChange={(e) => setQ(e.target.value)} />
               <ImportBar kind="sound" imp={imp} onRefresh={rescan} refreshing={sounds.isFetching} />
               {sounds.isPending && <p className="muted"><span className="spinner" aria-hidden="true" /> {tx("findingSounds")}</p>}
               <ul className="cs-pop-list">
@@ -197,8 +197,8 @@ function SoundRow({ i, value, onChange, report }: { i: number; value: string; on
           </span>
         </div>
         {groups.slice(1).some((g) => g.length) && (
-          <div className="cs-chips cs-fallback" title={tx("playedOnlyWhenNoneOf")}>
-            <span className="muted cs-fallback-label">{tx("ifThoseAreMissing")}</span>
+          <div className="cs-chips cs-fallback" title={tx("playedNoneFilesAbove")}>
+            <span className="muted cs-fallback-label">{tx("missing")}</span>
             {groups.slice(1).map((g, k) => g.map((f, fi) => chip(f, k + 1, fi)))}
           </div>
         )}

@@ -107,7 +107,7 @@ const base = (doc: Doc, name: string): Base => {
   return { id: newId(), name, x: s.w / 2, y: s.h / 2, rot: 0, scale: 1, flipX: false, flipY: false, opacity: 1, hidden: false, locked: false };
 };
 
-export function textLayer(doc: Doc, text = tx("yourName"), over: Partial<TextLayer> = {}): TextLayer {
+export function textLayer(doc: Doc, text = tx("name2"), over: Partial<TextLayer> = {}): TextLayer {
   return { ...base(doc, "Words"), kind: "text", text, font: FONTS[1][0], size: 96, bold: false, italic: false, colour: "#ffffff", outline: 8, outlineColour: "#111111", shadow: true, shadowColour: "#000000", ...over };
 }
 
@@ -376,7 +376,7 @@ export function imagesReady(doc: Doc): Promise<void> {
 /** Reads a picture file into a data URL no bigger than 1024 on its long side. */
 export function readPicture(file: File): Promise<{ src: string; w: number; h: number; name: string }> {
   return new Promise((ok, fail) => {
-    if (file.size > 40 << 20) return fail(new Error(tx("isTooBigPickOne", { name: file.name })));
+    if (file.size > 40 << 20) return fail(new Error(tx("tooBigPickOne", { name: file.name })));
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
@@ -392,7 +392,7 @@ export function readPicture(file: File): Promise<{ src: string; w: number; h: nu
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      fail(new Error(tx("isnTAPictureLoner", { name: file.name })));
+      fail(new Error(tx("isntPictureLonerStrike", { name: file.name })));
     };
     img.src = url;
   });

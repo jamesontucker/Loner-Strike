@@ -58,7 +58,7 @@ export async function saveHints(map: string, hints: Hint[]): Promise<Loaded> {
 }
 
 export async function importWaypoints(map: string, file: File): Promise<Imported> {
-  if (file.size > 16 << 20) throw new Error(tx("thatFileIsTooBig"));
+  if (file.size > 16 << 20) throw new Error(tx("fileTooBigWaypoint"));
   const buf = new Uint8Array(await file.arrayBuffer());
   let bin = "";
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
@@ -138,7 +138,7 @@ export const useHints = create<HintsState>((set, get) => ({
   error: null,
   load: async (map, force) => {
     if (!force && get().map === map) return;
-    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: tx("readingTheHints"), error: null });
+    set({ map, file: null, hints: [], savedJson: "[]", sel: null, armed: null, route: [], past: [], future: [], busy: tx("readingHints"), error: null });
     try {
       const r = await loadHints(map);
       if (get().map !== map) return;

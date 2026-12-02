@@ -48,7 +48,7 @@ export function AddPanel({ onPicture, onWords, onSticker }: { onPicture: () => v
       </div>
       <div className="sc-stickers" role="group" aria-label={tx("stickers")}>
         {STICKERS().map((s) => (
-          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx("addASticker", { toLowerCase: s.label.toLowerCase() })} onClick={() => onSticker(s.id)}>
+          <button key={s.id} type="button" className="sc-sticker" title={s.label} aria-label={tx("addSticker", { toLowerCase: s.label.toLowerCase() })} onClick={() => onSticker(s.id)}>
             <StickerIcon s={s} size={30} />
           </button>
         ))}
@@ -90,7 +90,7 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
         <Info text={tx("topListDrawnTop")} />
       </div>
       {top.length === 0 ? (
-        <p className="muted sc-none">{tx("nothingYetAddAPicture")}</p>
+        <p className="muted sc-none">{tx("nothingYetAddPicture")}</p>
       ) : (
         <ul className="sc-layer-list" role="listbox" aria-label={tx("layersTopFirst")}>
           {top.map((l) => (
@@ -113,7 +113,7 @@ export function LayerList({ doc, selected, onSelect, onChange, onMove, onDuplica
         </ul>
       )}
       <div className="sc-layer-actions">
-        <button type="button" className="btn small" disabled={!sel || at === doc.layers.length - 1} onClick={() => sel && onMove(sel.id, 1)} title={tx("moveUp")}>
+        <button type="button" className="btn small" disabled={!sel || at === doc.layers.length - 1} onClick={() => sel && onMove(sel.id, 1)} title={tx("move")}>
           {tx("up")}
         </button>
         <button type="button" className="btn small" disabled={!sel || at === 0} onClick={() => sel && onMove(sel.id, -1)} title={tx("moveDown")}>
@@ -212,18 +212,18 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
     return (
       <section className="panel sc-inspector" aria-label={tx("nothingPicked")}>
         <h3>{tx("nothingPicked")}</h3>
-        <p className="muted sc-hint">{tx("clickALayerOnThe")}</p>
+        <p className="muted sc-hint">{tx("clickLayerCanvasList")}</p>
         <ul className="sc-tips">
-          <li>{tx("addAPictureWordsOr")}</li>
-          <li>{tx("theCanvasBarSetsThe")}</li>
-          <li>{tx("belowTheCanvasHowIt")}</li>
+          <li>{tx("addPictureWordsSticker")}</li>
+          <li>{tx("canvasBarSetsSprays")}</li>
+          <li>{tx("belowCanvasLooksGame")}</li>
         </ul>
       </section>
     );
 
   const set = (v: Partial<Layer>, key?: string) => onChange(v, key);
   return (
-    <section className="panel sc-inspector" aria-label={tx("settings", { v1: KIND_WORD()[layer.kind] })}>
+    <section className="panel sc-inspector" aria-label={tx("settings", { kindword: KIND_WORD()[layer.kind] })}>
       <div className="sc-insp-head">
         <h3>{KIND_WORD()[layer.kind]}</h3>
         {layer.locked && <span className="tag">{tx("locked")}</span>}
@@ -249,7 +249,7 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
           <Slider label={tx("opacity")} value={layer.opacity} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ opacity: v }, "opacity")} />
           {layer.opacity < 1 && (
             <small className="muted sc-opacity-note" data-look={look}>
-              {look === "mono" ? tx("inGameSeeThroughAs") : tx("inGameSolidWhereNothing")}
+              {look === "mono" ? tx("gameSeeThroughShown") : tx("gameSolidNothingUnder")}
             </small>
           )}
         </Field>
@@ -258,8 +258,8 @@ export function Inspector({ layer, look = "colour", onChange, onReplacePicture, 
             <IconButton d={FLIP_X} label={tx("flipLeftRight")} pressed={layer.flipX} onClick={() => set({ flipX: !layer.flipX })} />
             <IconButton d={FLIP_Y} label={tx("flipUpsideDown")} pressed={layer.flipY} onClick={() => set({ flipY: !layer.flipY })} />
             <span className="sc-sep" aria-hidden="true" />
-            <IconButton d={CENTRE} label={tx("centerOnTheCanvas")} onClick={onCentre} />
-            <IconButton d={FILL} label={tx("fillTheCanvas")} onClick={onFit} />
+            <IconButton d={CENTRE} label={tx("centerCanvas")} onClick={onCentre} />
+            <IconButton d={FILL} label={tx("fillCanvas")} onClick={onFit} />
           </span>
         </Field>
       </Section>
@@ -330,7 +330,7 @@ function ShapeFields({ l, set }: { l: ShapeLayer; set: (v: Partial<ShapeLayer>, 
           <Colour label={tx("outlineColor")} value={l.outlineColour} onChange={(c) => set({ outlineColour: c }, "ocolour")} />
         </span>
       </Field>
-      <Field name={tx("width")} info={tx("stretchTheStickerBeforeIts")}>
+      <Field name={tx("width")} info={tx("stretchStickerBeforeSize")}>
         <Slider label={tx("width")} value={l.w} min={10} max={1024} step={1} onChange={(v) => set({ w: v }, "w")} />
       </Field>
       <Field name={tx("height")}>
@@ -348,12 +348,12 @@ function ImageFields({ l, set, onReplace }: { l: ImageLayer; set: (v: Partial<Im
           {tx("replace")}
         </button>
       </Field>
-      <Field name={tx("clearItsBackground")} info={tx("makesTheColorInThe")}>
-        <Switch on={l.keyOut} onChange={(v) => set({ keyOut: v })} label={tx("clearItsBackground")} />
+      <Field name={tx("clearBackground")} info={tx("makesColorPicturesTop")}>
+        <Switch on={l.keyOut} onChange={(v) => set({ keyOut: v })} label={tx("clearBackground")} />
       </Field>
-      <Field name={tx("colorIt")}>
+      <Field name={tx("color2")}>
         <span className="sc-inline sc-grow">
-          <Slider label={tx("colorIt")} value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
+          <Slider label={tx("color2")} value={l.tintAmount} min={0} max={1} step={0.01} scale={100} unit="%" onChange={(v) => set({ tintAmount: v }, "tint")} />
           <Colour label={tx("color")} value={l.tint} onChange={(c) => set({ tint: c }, "tintc")} />
         </span>
       </Field>

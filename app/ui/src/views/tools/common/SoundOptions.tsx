@@ -49,7 +49,7 @@ export function SoundOptions() {
   return (
     <details className="ai-sound-opts">
       <summary>{tx("soundOptions")}</summary>
-      <p className="muted">{tx("wavMp3OggAndFlac")}</p>
+      <p className="muted">{tx("wavMp3OggFlac")}</p>
       <label>
         {tx("rate")}{" "}
         <select value={o.rate} aria-label={tx("sampleRate")} onChange={(e) => set({ rate: Number(e.target.value) as SoundOpts["rate"] })}>
@@ -65,8 +65,8 @@ export function SoundOptions() {
           <option value={8}>{tx("n8BitSmall")}</option>
         </select>
       </label>
-      <label className="tl-check" title={tx("stereoPlaysOnlyForSounds")}>
-        <input type="checkbox" checked={o.stereo} onChange={(e) => set({ stereo: e.target.checked })} /> {tx("n2dOnlyKeepStereo")}
+      <label className="tl-check" title={tx("stereoPlaysSoundsWithout")}>
+        <input type="checkbox" checked={o.stereo} onChange={(e) => set({ stereo: e.target.checked })} /> {tx("n2dKeepStereo")}
       </label>
       <label className="tl-check">
         <input type="checkbox" checked={o.trim} onChange={(e) => set({ trim: e.target.checked })} /> {tx("trimSilence")}

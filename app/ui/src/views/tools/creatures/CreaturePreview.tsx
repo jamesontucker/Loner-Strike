@@ -33,7 +33,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
     setError(null);
     getModel(item, ac.signal).then(
       (b) => !ac.signal.aborted && setShown({ key, item, bundle: b }),
-      () => !ac.signal.aborted && setError(tx("couldnTReadThisModel")),
+      () => !ac.signal.aborted && setError(tx("couldntReadModel")),
     );
     return () => ac.abort();
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -84,7 +84,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
         ) : null}
         {(!current || waiting) && (
           <p className={`muted cs-preview-wait${shown ? " over" : ""}`}>
-            <span className="spinner" aria-hidden="true" /> {tx("openingTheModel")}
+            <span className="spinner" aria-hidden="true" /> {tx("openingModel")}
           </p>
         )}
       </div>
@@ -93,17 +93,17 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
           const p = look.picks?.[i];
           const none = p?.seq == null;
           return (
-            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("thisModelHasNothingThe") : i === 2 && look.noRun ? tx("noRunOfItsOwn") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
+            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
               {m}
             </button>
           );
         })}
       </div>
       <p className="cs-note">
-        {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, v2: runIsWalk ? tx("spedUpThisModelHas") : look.picks?.[move]?.how === "activity" ? tx("pickedByWhatItS") : look.picks?.[move]?.how === "player" ? tx("aPlayerModelName") : "" }} /></> : tx("nothingToPlayForThis")}
-        {look.noRun && move !== 2 && tx("noRunAnimationItRuns")}
-        {color && (on(glow) ? tx("tintedAsInTheGame") : tx("tintedTheStandInModel"))}
-        {scale !== 1 && tx("drawnAt", { scale })}
+        {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, v2: runIsWalk ? tx("spedModelNoRun") : look.picks?.[move]?.how === "activity" ? tx("picked") : look.picks?.[move]?.how === "player" ? tx("playerModelName") : "" }} /></> : tx("nothingPlay")}
+        {look.noRun && move !== 2 && tx("noRunAnimationRuns")}
+        {color && (on(glow) ? tx("tintedGame") : tx("tintedStandModelPlays"))}
+        {scale !== 1 && tx("drawn", { scale })}
       </p>
     </div>
   );

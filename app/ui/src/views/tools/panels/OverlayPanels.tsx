@@ -35,8 +35,8 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
       <h3><Trans t={tx} k="navArea" vars={{ id: a.id }} /></h3>
       {a.place > 0 && <p className="small-note muted">{nav.places[a.place - 1]}</p>}
       <div className="row">
-        <button className="btn small" onClick={() => look(nav.centres[index], 200)}>{tx("lookAt")}</button>
-        <button className="btn small" onClick={async () => toast((await copyText(fmtVec(nav.centres[index]))) ? tx("centerCopied", { fmtVec: fmtVec(nav.centres[index]) }) : tx("couldnTCopy"))}>{tx("copyCenter")}</button>
+        <button className="btn small" onClick={() => look(nav.centres[index], 200)}>{tx("look")}</button>
+        <button className="btn small" onClick={async () => toast((await copyText(fmtVec(nav.centres[index]))) ? tx("centerCopied", { fmtVec: fmtVec(nav.centres[index]) }) : tx("couldntCopy"))}>{tx("copyCenter")}</button>
         <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
       </div>
       <dl className="tools-keys">
@@ -47,7 +47,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
         <dt>{tx("moves")}</dt>
         <dd>{moves.length ? moves.join(", ") : "walk"}</dd>
         <dt>{tx("group")}</dt>
-        <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffFromTheRest2")}</span>}</dd>
+        <dd>{nav.island[index] === 0 ? tx("connectedRest") : <span className="tools-warn">{tx("cutOffRest2")}</span>}</dd>
         <dt>{tx("hidingSpots")}</dt>
         <dd>{a.hiding.length}</dd>
         {knowOk && knowFacts(know, index).map(([k, v]) => (
@@ -57,7 +57,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
           </div>
         ))}
       </dl>
-      <h4>{tx("leadsTo")}</h4>
+      <h4>{tx("leads")}</h4>
       <dl className="tools-keys">
         {a.conns.map((ids, d) => (
           <div key={d} className="tools-key">
@@ -66,7 +66,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
               {ids.length ? ids.map((id, k) => (
                 <span key={id}>
                   {k > 0 && " "}
-                  <button type="button" className={`link inline${oneWayOut.includes(id) ? " tools-oneway" : ""}`} title={oneWayOut.includes(id) ? tx("oneWayThereSNo") : undefined} onClick={() => goTo(id)}>{id}</button>
+                  <button type="button" className={`link inline${oneWayOut.includes(id) ? " tools-oneway" : ""}`} title={oneWayOut.includes(id) ? tx("oneWayTheresNo") : undefined} onClick={() => goTo(id)}>{id}</button>
                 </span>
               )) : <span className="muted">—</span>}
             </dd>
@@ -75,7 +75,7 @@ export function AreaPanel({ nav, know, index }: { nav: Nav; know: Know | null; i
       </dl>
       {oneWayIn.length > 0 && (
         <p className="small-note muted">
-          {tx("oneWayInFrom")}{" "}
+          {tx("oneWay")}{" "}
           {oneWayIn.map((id, k) => (
             <span key={id}>{k > 0 && ", "}<button type="button" className="link inline" onClick={() => goTo(id)}>{id}</button></span>
           ))}
@@ -101,12 +101,12 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
       <h3 style={{ color: TEAM_COLOUR[p.team] }}>{p.name}</h3>
       <p className="small-note muted">{p.bot ? tx("bot") : tx("player")} · {p.team === 1 ? tx("terrorist") : p.team === 2 ? "Counter-Terrorist" : tx("noTeam")}{s ? tx("hp", { hp: s.hp }) : tx("dead")}</p>
       <div className="row">
-        {s && <button className="btn small" onClick={() => look(s.pos, 120)}>{tx("lookAt")}</button>}
+        {s && <button className="btn small" onClick={() => look(s.pos, 120)}>{tx("look")}</button>}
         {s && <button className="btn small" onClick={() => setFollow(id)}>{tx("follow")}</button>}
         <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>
       </div>
       {!trace ? (
-        <p className="small-note muted">{replay.hasTrace ? tx("readingTheBotSThoughts") : tx("thisRecordingHasNoBot")}</p>
+        <p className="small-note muted">{replay.hasTrace ? tx("readingBotsThoughts") : tx("recordingNoBotTrace")}</p>
       ) : row ? (
         <>
           <h4>{tx("thinking")}</h4>
@@ -135,7 +135,7 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
           <p className="small-note muted">{tx("yellowLineHeadingYellow")}</p>
         </>
       ) : (
-        <p className="small-note muted"><Trans t={tx} k="noTraceForThisMoment" vars={{ v1: trace.matches ? "" : tx("theTraceDoesnTMatch") }} /></p>
+        <p className="small-note muted"><Trans t={tx} k="noTraceForThisMoment" vars={{ v1: trace.matches ? "" : tx("traceDoesntMatchRecording") }} /></p>
       )}
       {notes.length > 0 && (
         <>

@@ -184,7 +184,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
             </circle>
             {corners.map((p, i) => (
               <rect key={i} data-handle="scale" className="sc-handle" x={p[0] - hs / 2} y={p[1] - hs / 2} width={hs} height={hs} strokeWidth={1.5 * k}>
-                <title>{tx("dragToResize")}</title>
+                <title>{tx("dragResize")}</title>
               </rect>
             ))}
           </>
@@ -195,7 +195,7 @@ export function Stage({ doc, selected, onSelect, onBegin, onLive, snap, canvasRe
 
   return (
     <div className={`sc-stage${doc.background ? "" : " clear"}`} style={{ aspectRatio: `${W} / ${H}` }}>
-      <canvas ref={canvas} width={W * RES} height={H * RES} aria-label={tx("yourSprayDesign")} role="img" />
+      <canvas ref={canvas} width={W * RES} height={H * RES} aria-label={tx("sprayDesign")} role="img" />
       <svg
         ref={svg}
         viewBox={`0 0 ${W} ${H}`}

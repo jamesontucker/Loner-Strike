@@ -116,7 +116,7 @@ export async function getModel(m: { folder: string; path: string }, signal?: Abo
 export type Animation = { fps: number; frames: number; bones: number; loop: boolean; data: Float32Array };
 
 export async function getAnimation(m: { folder: string; path: string }, seq: number, signal?: AbortSignal): Promise<Animation> {
-  const msg = tx("thatAnimationCouldnTBe");
+  const msg = tx("animationCouldntRead");
   const { header: h, get } = readLsmb(await fetchBin(`/api/tools/assets/model/anim?${modelQuery(m)}&seq=${seq}`, signal), msg);
   const data = get("frames");
   const frames = Number(h.frames) || 0, bones = Number(h.bones) || 0;

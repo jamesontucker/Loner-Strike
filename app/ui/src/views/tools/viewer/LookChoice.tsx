@@ -12,7 +12,7 @@ export function LookChoice() {
     <div className="setting">
       <span className="name">
         {tx("look")}
-        <Info text={tx("likeTheGameTheLight")} />
+        <Info text={tx("likeGameLightColors")} />
       </span>
       <Segmented values="game bright" labels="Like the game|Bright" current={mode} onPick={(v) => setMode(v === "bright" ? "bright" : "game")} label={tx("look")} />
     </div>

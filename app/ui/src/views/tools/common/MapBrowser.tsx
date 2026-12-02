@@ -40,10 +40,10 @@ export type MapFilter = { id: string; label: string; test: (m: MapInfo, f: MapFa
 /** The filters every map browser offers (pass `filters` to change them). */
 export const MAP_FILTERS = (): MapFilter[] => ([
   { id: "recent", label: tx("recentlyUsed"), test: (m, _f, c) => c.recent.has(m.name) },
-  { id: "nav", label: tx("hasBotNav"), test: (m, f) => !!(f ? f.nav : m.nav) },
+  { id: "nav", label: tx("botNav"), test: (m, f) => !!(f ? f.nav : m.nav) },
   { id: "nonav", label: tx("noNavYet"), test: (m, f) => !(f ? f.nav : m.nav) },
-  { id: "overview", label: tx("hasOverview"), test: (m) => m.thumb === "radar" },
-  { id: "callouts", label: tx("hasCallouts"), test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
+  { id: "overview", label: tx("overview"), test: (m) => m.thumb === "radar" },
+  { id: "callouts", label: tx("callouts"), test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
   { id: "problems", label: tx("problemsFound"), test: (m, f) => !!defaultProblem(m, f) },
 ]);
 
@@ -202,7 +202,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
     return (
       <div className="tl-mb">
         {title && <h3 className="tl-mb-title">{title}</h3>}
-        <Empty title={tx("noMapsHereYet")} text={maps.length && none ? none : tx("lonerStrikeCanTFind")} />
+        <Empty title={tx("noMapsYet")} text={maps.length && none ? none : tx("lonerStrikeCantFind")} />
       </div>
     );
 
@@ -236,7 +236,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
         <span className="muted tl-mb-count" aria-live="polite">
           {shown.length === all.length ? tx("maps", { count: all.length }) : tx("of", { count: shown.length, count2: all.length })}
         </span>
-        <div className="seg tl-mb-view" role="group" aria-label={tx("showAs")}>
+        <div className="seg tl-mb-view" role="group" aria-label={tx("show")}>
           <button type="button" aria-pressed={view === "grid"} onClick={() => setViewSaved("grid")} title={tx("cards")}>
             <GridIcon /> <span className="tl-mb-view-word">{tx("cards")}</span>
           </button>
@@ -295,7 +295,7 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
       {shown.length ? (
         <Windowed ref={grid} items={shown} view={view} current={current} onPick={pick} render={(m) => ({ facts: factOf(m), badges: badges?.(m, factOf(m)) ?? [], problem: problem(m, factOf(m)), action: actionOf(m) })} />
       ) : (
-        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), v2: on.length || kind ? tx("withTheseFilters") : "" }) : tx("noMapsWithTheseFilters")}>
+        <Empty plain text={q.trim() ? tx("noMapsMatch2", { trim: q.trim(), v2: on.length || kind ? tx("filters2") : "" }) : tx("noMapsFilters")}>
           <button type="button" className="btn" onClick={() => (setQ(""), setOn([]), setKind(""))}>
             {tx("showAllMaps")}
           </button>
@@ -450,7 +450,7 @@ const Card = memo(function Card({ m, i, id, view, tab, here, bits, onPick }: { m
         </span>
         <span className="tl-mb-badges">
           {m.source === "download" && <span className="tl-badge">{tx("downloaded")}</span>}
-          {m.source === "server" && <span className="tl-badge" title={tx("theGameGotItFrom")}>{tx("fromAServer")}</span>}
+          {m.source === "server" && <span className="tl-badge" title={tx("gameGotServerJoined")}>{tx("server")}</span>}
           {bits.badges.map((b, k) => (
             <span key={k} className={`tl-badge${b.tone ? ` ${b.tone}` : ""}`} title={b.title}>
               {b.text}

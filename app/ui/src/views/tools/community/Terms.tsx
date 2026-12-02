@@ -32,16 +32,16 @@ export function LicenseTerms({ licence }: { licence?: Licence | null }) {
   const defaults = c.parts_gb === "ask" && c.parts_other === "ask" && c.commercial === "no";
   const people = (licence.credits ?? []).flatMap((g) => g.authors.map((a) => `${a.name}${g.group ? ` (${g.group})` : ""}`));
   return (
-    <div className="panel" style={{ display: "grid", gap: 4, padding: "10px 12px", margin: "8px 0" }} aria-label={tx("itsTerms")}>
-      <strong>{tx("itsTerms")}</strong>
+    <div className="panel" style={{ display: "grid", gap: 4, padding: "10px 12px", margin: "8px 0" }} aria-label={tx("terms")}>
+      <strong>{tx("terms")}</strong>
       <span className="small-note">
-        {tx("freeToInstall")} {WORD()[c.install ?? "ask"]} {tx("useInAMapYou")} <strong>{share}</strong> {tx("commercialUse")} {WORD()[c.commercial ?? "ask"]}
+        {tx("freeInstall")} {WORD()[c.install ?? "ask"]} {tx("useMapShare")} <strong>{share}</strong> {tx("commercialUse")} {WORD()[c.commercial ?? "ask"]}
       </span>
-      {defaults && <span className="muted small-note">{tx("gamebananaSDefaultTermsAsk")}</span>}
-      {licence.ported && <span className="muted small-note">{tx("markedAsPortedFromAnother")}</span>}
+      {defaults && <span className="muted small-note">{tx("gamebananasDefaultTermsAsk")}</span>}
+      {licence.ported && <span className="muted small-note">{tx("markedPortedAnotherGame")}</span>}
       {people.length > 0 && <span className="muted small-note"><Trans t={tx} k="credits2" vars={{ join: people.join(", ") }} /></span>}
       {licence.licence && <span className="muted small-note">{licence.licence}</span>}
-      <span className="muted small-note">{tx("byDownloadingYouAgreeTo")}</span>
+      <span className="muted small-note">{tx("downloadingAgreeTermsLoner")}</span>
     </div>
   );
 }

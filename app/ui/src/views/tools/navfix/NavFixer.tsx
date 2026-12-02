@@ -45,16 +45,16 @@ export default function NavFixer({ maps }: ToolProps) {
         tool="navfix"
         maps={maps}
         onPick={setMap}
-        title={tx("pickAMapToFix")}
-        note={<>{tx("onlyMapsWithABot")} <Info text={tx("addTheWalkableSpotsThe")} /></>}
+        title={tx("pickMapFixNav")}
+        note={<>{tx("mapsBotNav")} <Info text={tx("addWalkableSpotsBots")} /></>}
         action="Fix nav"
         filter={(m, f) => !!(f ? f.nav : m.nav)}
         none="None of your maps has a bot nav yet. The map doctor can teach bots a map; then it shows up here."
         badges={(_m, f) => {
           if (!f?.nav) return [];
           const b: MapBadge[] = [];
-          if (f.nav.matchesMap === false) b.push({ text: tx("navForAnotherVersion"), tone: "bad" });
-          if (f.lsv?.done) b.push({ text: tx("botsKnowIt"), tone: "ok" });
+          if (f.nav.matchesMap === false) b.push({ text: tx("navAnotherVersion"), tone: "bad" });
+          if (f.lsv?.done) b.push({ text: tx("botsKnow"), tone: "ok" });
           return b;
         }}
       />
@@ -65,11 +65,11 @@ export default function NavFixer({ maps }: ToolProps) {
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
 const KINDS = (): [string, string][] => ([
-  ["unreachable", tx("botsCanTGetThere")],
-  ["trap", tx("botsCanTGetBack2")],
-  ["falls", tx("onlyByFallingIn")],
+  ["unreachable", tx("botsCantGet2")],
+  ["trap", tx("botsCantGetBack2")],
+  ["falls", tx("falling")],
   ["ladder", tx("ladders")],
-  ["cramped", tx("noRoomToStand")],
+  ["cramped", tx("noRoomStand")],
   ["dangling", tx("brokenLinks")],
   ["self", tx("brokenLinks")],
   ["duplicate", tx("damagedAreas")],
@@ -78,10 +78,10 @@ const KINDS = (): [string, string][] => ([
 const kindLabel = (k: string) => KINDS().find((x) => x[0] === k)?.[1] ?? "Other";
 
 const HINTS = (): Record<Mode, string> => ({
-  select: tx("clickAnAreaToPick"),
-  draw: tx("dragOnTheFloorTo"),
-  link: tx("clickAnAreaThenThe"),
-  hints: tx("clickTheMapToPlace"),
+  select: tx("clickAreaPickShift"),
+  draw: tx("dragFloorDrawArea"),
+  link: tx("clickAreaOneLeads"),
+  hints: tx("clickMapPlaceHint"),
 });
 const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H" };
 const MODE_NAME = (): Record<Mode, string> => ({ select: tx("select"), draw: tx("drawArea"), link: tx("link"), hints: tx("hints") });
@@ -191,9 +191,9 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       void qc.invalidateQueries({ queryKey: ["tools", "know", map] });
     });
   const startOver = async () => {
-    if (st?.dirty && !(await confirm(tx("throwAwayYourChangesAnd"), { ok: tx("startOver"), danger: true }))) return;
+    if (st?.dirty && !(await confirm(tx("throwAwayChangesRead"), { ok: tx("startOver"), danger: true }))) return;
     setSaved(null);
-    await act(tx("readingTheNav"), () => reloadNav(map));
+    await act(tx("readingNav"), () => reloadNav(map));
   };
   const rebuild = async () => {
     if (busy) return;
@@ -220,7 +220,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     setSelected(new Set());
   };
   const del = (ids: number[]) =>
-    ids.length && edit(ids.length === 1 ? tx("deletingTheArea") : tx("deletingTheAreas"), { op: "delete", ids }, () => (setSelected(new Set()), said(ids.length === 1 ? tx("deletedArea", { v1: ids[0] }) : tx("deletedAreas", { count: ids.length }))));
+    ids.length && edit(ids.length === 1 ? tx("deletingArea") : tx("deletingAreas"), { op: "delete", ids }, () => (setSelected(new Set()), said(ids.length === 1 ? tx("deletedArea", { ids: ids[0] }) : tx("deletedAreas", { count: ids.length }))));
 
   const onPick = useCallback(
     (id: number | null, shift: boolean) => {
@@ -229,7 +229,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         if (linkFrom === null || linkFrom === id) return setLinkFrom(id === linkFrom ? null : id);
         const one = shift || oneWay;
         const from = linkFrom;
-        void edit(one ? tx("makingTheDrop") : "Linking…", { op: "link", a: from, b: id, oneWay: one }, () => setLinkFrom(id));
+        void edit(one ? tx("makingDrop") : "Linking…", { op: "link", a: from, b: id, oneWay: one }, () => setLinkFrom(id));
         return;
       }
       setShown(new Set());
@@ -246,10 +246,10 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   );
   const onDraw = useCallback(
     (x: [number, number], y: [number, number], z: number) =>
-      edit(tx("addingTheArea"), { op: "add", x, y, z, snap: true }, (s) => {
+      edit(tx("addingArea"), { op: "add", x, y, z, snap: true }, (s) => {
         if (s.newId == null) return;
         setSelected(new Set([s.newId]));
-        said(tx("addedAreaLinkItTo", { newId: s.newId, round: Math.round(x[1] - x[0]), round2: Math.round(y[1] - y[0]) }));
+        said(tx("addedAreaLinkNeighbors", { newId: s.newId, round: Math.round(x[1] - x[0]), round2: Math.round(y[1] - y[0]) }));
       }),
     [edit, said],
   );
@@ -313,7 +313,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         const h = useFix.getState();
         if (box) h.look(box.at, box.size);
         else if (h.hoverPoint) h.look(h.hoverPoint, 128);
-        else toast(tx("pickAnAreaFirstThen"));
+        else toast(tx("pickAreaFirstF"));
       } else if ((e.key === "Delete" || e.key === "Backspace") && selected.size && mode === "select") {
         e.preventDefault();
         void del([...selected]);
@@ -350,29 +350,29 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       <div className="tools-bar">
         <span className="map-title">{map}</span>
         {st?.file && <span className="muted small-note">{st.file}</span>}
-        <button className="btn small" onClick={async () => (!(st?.dirty || hintsDirty) || (await confirm(tx("leaveWithoutSavingYourChanges"), { ok: tx("leave"), danger: true }))) && onBack()}>
+        <button className="btn small" onClick={async () => (!(st?.dirty || hintsDirty) || (await confirm(tx("leaveWithoutSavingChanges"), { ok: tx("leave"), danger: true }))) && onBack()}>
           {tx("otherMap")}
         </button>
         <span className="push" />
-        <div className="navfix-tools" role="group" aria-label={tx("whatClicksDo")}>
+        <div className="navfix-tools" role="group" aria-label={tx("clicks")}>
           {(["select", "draw", "link", "hints"] as Mode[]).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} disabled={m !== "select" && !ready} title={`${HINTS()[m]} (${MODE_KEY[m]})`} onClick={() => setMode(mode === m && m !== "select" ? "select" : m)}>
               {MODE_NAME()[m]}<kbd>{MODE_KEY[m]}</kbd>
             </button>
           ))}
         </div>
-        <button className="btn" disabled={!st?.undo || !!busy} title={st?.undo ? tx("undoModZ", { undo: st.undo }) : tx("nothingToUndo")} onClick={undo}>{tx("undo")}</button>
-        <button className="btn" disabled={!st?.redo || !!busy} title={st?.redo ? tx("redoShiftModZ", { redo: st.redo }) : tx("nothingToRedo")} onClick={redo}>{tx("redo")}</button>
+        <button className="btn" disabled={!st?.undo || !!busy} title={st?.undo ? tx("undoModZ", { undo: st.undo }) : tx("nothingUndo")} onClick={undo}>{tx("undo")}</button>
+        <button className="btn" disabled={!st?.redo || !!busy} title={st?.redo ? tx("redoShiftModZ", { redo: st.redo }) : tx("nothingRedo")} onClick={redo}>{tx("redo")}</button>
       </div>
       {st?.nav.warning && <Banner>{st.nav.warning}</Banner>}
-      {st?.nav.matchesMap === false && <Banner>{tx("thisNavWasMadeFor")}</Banner>}
+      {st?.nav.matchesMap === false && <Banner>{tx("navMadeDifferentVersion")}</Banner>}
       {!webgl ? (
-        <LoadError title={tx("yourSystemCanTShow")} text={tx("lonerStrikeCouldnTStart")} />
+        <LoadError title={tx("systemCantShow3d")} text={tx("lonerStrikeCouldntStart")} />
       ) : failed ? (
         <LoadError
-          title={mesh.error ? tx("couldnTOpen", { map }) : tx("couldnTOpenSNav", { map })}
+          title={mesh.error ? tx("couldntOpen", { map }) : tx("couldntOpenSNav", { map })}
           text={failed}
-          action={stuck ? { label: tx("checkItInTheMap"), run: () => useNav.getState().go("tools", `doctor:${map}`) } : undefined}
+          action={stuck ? { label: tx("checkMapDoctor"), run: () => useNav.getState().go("tools", `doctor:${map}`) } : undefined}
           onRetry={stuck ? undefined : () => (mesh.error ? void mesh.refetch() : void q.refetch())}
         />
       ) : (
@@ -381,14 +381,14 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
             <div className={`tools-canvas navfix-canvas navfix-${mode} navfix-layout-${layout}`}>
               {!ready ? (
                 <div className="tools-overlay">
-                  <Loading text={mesh.data ? tx("readingTheNav") : tx("readingTheMap")} />
+                  <Loading text={mesh.data ? tx("readingNav") : tx("readingMap")} />
                 </div>
               ) : lost ? (
                 <div className="tools-overlay">
-                  <LoadError title={tx("the3dViewStopped")} text={tx("yourComputerSGraphicsStopped")} onRetry={() => (setLost(false), setN((v) => v + 1))} />
+                  <LoadError title={tx("n3dViewStopped")} text={tx("computersGraphicsStoppedDrawing")} onRetry={() => (setLost(false), setN((v) => v + 1))} />
                 </div>
               ) : (
-                <SceneBoundary key={n} fallback={<div className="tools-overlay"><LoadError title={tx("the3dViewStopped")} text={tx("yourComputerSGraphicsStopped")} onRetry={() => setN((v) => v + 1)} /></div>}>
+                <SceneBoundary key={n} fallback={<div className="tools-overlay"><LoadError title={tx("n3dViewStopped")} text={tx("computersGraphicsStoppedDrawing")} onRetry={() => setN((v) => v + 1)} /></div>}>
                   <div className="navfix-views">
                     {(layout === "split" ? (["top", "orbit"] as ViewKind[]) : [layout]).map((v) => (
                       // (one view keeps its canvas when it turns between 3D and top-down)
@@ -423,9 +423,9 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                 <div className="navfix-cam">
                   <Segmented
                     options={[
-                      ["orbit", <span key="o" title={tx("turnRoundTheMapO")}>3D</span>],
-                      ["top", <span key="t" title={tx("straightDownNorthUpT")}>Top-down</span>],
-                      ["split", <span key="s" title={tx("topDownAnd3dSide")}>{tx("split")}</span>],
+                      ["orbit", <span key="o" title={tx("turnRoundMapO")}>3D</span>],
+                      ["top", <span key="t" title={tx("straightDownNorthT")}>Top-down</span>],
+                      ["split", <span key="s" title={tx("topDown3dSide")}>{tx("split")}</span>],
                     ]}
                     current={layout}
                     onPick={(v) => setLayout(v as Layout)}
@@ -453,11 +453,11 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                 <ReachPanel st={st} colourBy={colourBy} setColourBy={setColourBy} links={links} setLinks={setLinks} onShow={showReach} />
                 {mode !== "select" && mode !== "hints" && (
                   <section className="tools-panel navfix-mode">
-                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawAnArea")} <Info text={mode === "link" ? tx("clickTheAreaToLink") : tx("dragBoxFloorPlayers")} /></h3>
+                    <h3>{mode === "link" ? tx("linkAreas") : tx("drawArea2")} <Info text={mode === "link" ? tx("clickAreaLinkOne") : tx("dragBoxFloorPlayers")} /></h3>
                     {mode === "link" ? (
                       <>
-                        <p className="small-note">{linkFrom === null ? tx("clickTheAreaToLink2") : tx("fromAreaClickTheArea", { linkFrom })}</p>
-                        <Check checked={oneWay} onChange={setOneWay} label={tx("oneWayADrop")} title={tx("aDropBotsCanT")} />
+                        <p className="small-note">{linkFrom === null ? tx("clickAreaLink") : tx("areaClickAreaLeads", { linkFrom })}</p>
+                        <Check checked={oneWay} onChange={setOneWay} label={tx("oneWayDrop")} title={tx("dropBotsCantClimb")} />
                       </>
                     ) : (
                       <p className="small-note"><Trans t={tx} k="dragOnTheFloorCorners" vars={{ v1: fly && layout !== "top" ? tx("middle") : tx("right") }} /></p>
@@ -477,8 +477,8 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
           dirty={st.dirty}
           working={busy}
           where={saved ?? (st.dirty ? `${st.steps} change${st.steps === 1 ? "" : "s"}${st.did ? ` · last: ${st.did}` : ""}` : st.file)}
-          info={tx("savingKeepsTheNavAs")}
-          save={{ label: tx("saveTheNav"), onClick: save }}
+          info={tx("savingKeepsNavFirst")}
+          save={{ label: tx("saveNav"), onClick: save }}
           undo={startOver}
         />
       )}
@@ -493,8 +493,8 @@ function FlySwitch() {
   return (
     <Segmented
       options={[
-        ["orbit", <span key="o" title={tx("dragToTurnRoundA")}>{tx("orbit")}</span>],
-        ["fly", <span key="f" title={tx("holdRightMouseToLook")}>{tx("fly")}</span>],
+        ["orbit", <span key="o" title={tx("dragTurnRoundPoint")}>{tx("orbit")}</span>],
+        ["fly", <span key="f" title={tx("holdRightMouseLook")}>{tx("fly")}</span>],
       ]}
       current={fly ? "fly" : "orbit"}
       onPick={(v) => setFly(v === "fly")}
@@ -507,11 +507,11 @@ function Status({ mode, linkFrom, oneWay, fly }: { mode: Mode; linkFrom: number 
   const hover = useTools((s) => s.hover);
   // Fly (a 3D view on screen): the right button looks, so drawing pans with the middle button or Shift+drag
   const hint = fly
-    ? tx("holdRightMouseWasdTo", { replace: HINTS()[mode].replace("right-drag pans", "middle-drag pans") })
+    ? tx("holdRightMouseWasd", { replace: HINTS()[mode].replace("right-drag pans", "middle-drag pans") })
     : HINTS()[mode];
   return (
     <div className="tools-status" aria-live="off">
-      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linkingFrom", { linkFrom, v2: oneWay ? tx("oneWay") : "" }) : ""}</span>
+      <span className="mono">{mode === "link" && linkFrom !== null ? tx("linking2", { linkFrom, v2: oneWay ? tx("oneWay") : "" }) : ""}</span>
       <span className="tools-hover mono">{hover ? <>{hover.label}{hover.point && <span className="muted"> at {fmtVec(hover.point)}</span>}</> : ""}</span>
       <span className="tools-hint">{hint}</span>
     </div>
@@ -526,20 +526,20 @@ function ModeChip({ mode, linkFrom, oneWay, setOneWay, onDone, fly }: { mode: Mo
       <strong>{mode === "draw" ? tx("drawingAreas") : mode === "hints" ? tx("mapHints") : tx("linking")}</strong>
       <span className="navfix-chip-text">
         {mode === "draw"
-          ? tx("dragOnTheFloorDrag", { v1: fly ? "middle" : "right" })
+          ? tx("dragFloorDragPans", { v1: fly ? "middle" : "right" })
           : mode === "hints"
-            ? tx("likeWaypointsOnTopOf")
+            ? tx("likeWaypointsTopNav")
             : linkFrom === null
-            ? tx("clickTheAreaToLink3")
-            : tx("fromClickTheAreaIt", { linkFrom })}
+            ? tx("clickAreaLink2")
+            : tx("clickAreaLeads2", { linkFrom })}
       </span>
       {mode === "link" && (
         <span className="seg navfix-chip-seg" role="group" aria-label={tx("linkDirection")}>
           <button type="button" aria-pressed={!oneWay} onClick={() => setOneWay(false)} title={tx("botsWalkBothWays")}>{tx("bothWays")}</button>
-          <button type="button" aria-pressed={oneWay} onClick={() => setOneWay(true)} title={tx("aDropBotsCanT2")}>{tx("oneWay2")}</button>
+          <button type="button" aria-pressed={oneWay} onClick={() => setOneWay(true)} title={tx("dropBotsCantClimb2")}>{tx("oneWay2")}</button>
         </span>
       )}
-      <button type="button" className="btn small" onClick={onDone} title={tx("backToSelectEsc")}><Trans t={tx} k="doneEsc" components={{ kbd: <kbd /> }} /></button>
+      <button type="button" className="btn small" onClick={onDone} title={tx("backSelectEsc")}><Trans t={tx} k="doneEsc" components={{ kbd: <kbd /> }} /></button>
     </div>
   );
 }
@@ -557,17 +557,17 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
   let tone = "";
   if (mode === "draw") {
     if (draft && (draft.w || draft.h)) {
-      text = tx("text", { round: Math.round(draft.w), round2: Math.round(draft.h), v3: draft.snapped ? tx("linedUpWithTheArea") : "" });
+      text = tx("text", { round: Math.round(draft.w), round2: Math.round(draft.h), v3: draft.snapped ? tx("linedAreaNext") : "" });
       tone = draft.snapped ? "snap" : "";
-    } else text = tx("dragToDrawAnArea");
-  } else if (linkFrom === null) text = area !== null ? tx("linkFromArea", { area }) : tx("clickAnAreaToStart");
-  else if (area === null || area === linkFrom) text = area === linkFrom ? tx("nowClickTheAreaIt") : tx("clickTheAreaItLeads");
+    } else text = tx("dragDrawArea");
+  } else if (linkFrom === null) text = area !== null ? tx("linkArea", { area }) : tx("clickAreaStart");
+  else if (area === null || area === linkFrom) text = area === linkFrom ? tx("nowClickAreaLeads") : tx("clickAreaLeads");
   else {
     const a = st.nav.areas[st.nav.index.get(linkFrom) ?? -1];
     const there = !!a?.conns.flat().includes(area);
     const back = !!st.nav.areas[st.nav.index.get(area) ?? -1]?.conns.flat().includes(linkFrom);
     const one = oneWay || shift;
-    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, v2: one ? "→" : "↔", area, v4: one ? tx("oneWayADrop2") : tx("bothWays2") });
+    text = there && (one ? !back : back) ? tx("alreadyLinked", { linkFrom, area }) : tx("text2", { linkFrom, v2: one ? "→" : "↔", area, v4: one ? tx("oneWayDrop2") : tx("bothWays2") });
     tone = one ? "out" : "link";
   }
   const host = document.querySelector(".navfix-canvas")?.getBoundingClientRect();
@@ -616,7 +616,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
   const setPlace = async (v: string) => {
     let name = v;
     if (v === "\u0000new") {
-      const typed = await askText(tx("nameForTheseAreasAs"), { label: tx("placeName"), max: 63, placeholder: tx("catwalk") }, { ok: tx("nameThem") });
+      const typed = await askText(tx("nameAreasBotsSay"), { label: tx("placeName"), max: 63, placeholder: tx("catwalk") }, { ok: tx("name") });
       if (typed === null || !typed.trim()) return;
       name = typed.trim();
     }
@@ -626,7 +626,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
     <section className="tools-panel">
       <h3>{one ? tx("area", { id: one.id }) : tx("areas2", { count: areas.length })}</h3>
       {one && <AreaFacts st={st} a={one} busy={busy} edit={edit} />}
-      <h4>{tx("howBotsMoveHere")}</h4>
+      <h4>{tx("botsMove")}</h4>
       <div className="navfix-attrs">
         {ATTRS().map((t) => {
           const bit = bits[t.bit];
@@ -660,7 +660,7 @@ function Selection({ st, ids, busy, edit, del }: { st: FixState; ids: number[]; 
         <button className="btn small" title="F" onClick={() => {
           const box = areasBox(st, ids);
           if (box) useFix.getState().look(box.at, box.size);
-        }}>{tx("lookAt")}</button>
+        }}>{tx("look")}</button>
       </div>
     </section>
   );
@@ -681,13 +681,13 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
   const apply = () => {
     const v = Object.fromEntries(Object.entries(box).map(([k, s]) => [k, Number(s)])) as Record<keyof typeof box, number>;
     if (Object.values(v).some((x) => !Number.isFinite(x))) return;
-    void edit(tx("movingTheArea"), { op: "reshape", id: a.id, x: [v.x0, v.x1], y: [v.y0, v.y1], z: v.z, snap: true });
+    void edit(tx("movingArea"), { op: "reshape", id: a.id, x: [v.x0, v.x1], y: [v.y0, v.y1], z: v.z, snap: true });
   };
   const changed = JSON.stringify(box) !== JSON.stringify(boxOf(a));
   return (
     <>
       <p className="small-note muted">
-        <Trans t={tx} k="unitsFloorAt" vars={{ round: Math.round(a.se[0] - a.nw[0]), round2: Math.round(a.se[1] - a.nw[1]), round3: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), v4: a.place ? ` · ${st.nav.places[a.place - 1]}` : "", v5: reach === REACH_NEVER ? tx("botsCanTGetHere") : reach === REACH_TRAP ? tx("botsCanTGetBack") : reach === REACH_FALLS ? tx("botsOnlyGetHereBy") : "", v6: a.hiding.length ? tx("hidingSpot", { count: a.hiding.length, v2: a.hiding.length === 1 ? "" : "s" }) : "" }} />
+        <Trans t={tx} k="unitsFloorAt" vars={{ round: Math.round(a.se[0] - a.nw[0]), round2: Math.round(a.se[1] - a.nw[1]), round3: Math.round(Math.min(a.nw[2], a.se[2], a.neZ, a.swZ)), v4: a.place ? ` · ${st.nav.places[a.place - 1]}` : "", v5: reach === REACH_NEVER ? tx("botsCantGet") : reach === REACH_TRAP ? tx("botsCantGetBack") : reach === REACH_FALLS ? tx("botsGetFallingNo") : "", v6: a.hiding.length ? tx("hidingSpot", { count: a.hiding.length, v2: a.hiding.length === 1 ? "" : "s" }) : "" }} />
       </p>
       <h4>
         {tx("links")} <Info text={tx("botsWalkAreaOnes")} />
@@ -697,7 +697,7 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
           {out.map((l) => (
             <li key={`${l.id}-${l.d}`}>
               <span>{l.back ? "↔" : "↓"} {l.id} <span className="muted">({DIRS[l.d]}{l.back ? "" : tx("oneWay3")})</span></span>
-              <button className="btn small" disabled={busy} title={tx("removeThisLinkBothWays")} onClick={() => void edit("Unlinking…", { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
+              <button className="btn small" disabled={busy} title={tx("removeLinkBothWays")} onClick={() => void edit("Unlinking…", { op: "unlink", a: a.id, b: l.id, both: true })}>{tx("unlink")}</button>
             </li>
           ))}
           {into.map((id) => (
@@ -708,18 +708,18 @@ function AreaFacts({ st, a, busy, edit }: { st: FixState; a: NavArea; busy: bool
           ))}
         </ul>
       ) : (
-        <p className="small-note">{tx("noLinksBotsCanT")}</p>
+        <p className="small-note">{tx("noLinksBotsCant")}</p>
       )}
       <details className="navfix-box">
-        <summary>{tx("positionAndSize")}</summary>
+        <summary>{tx("positionSize")}</summary>
         <div className="navfix-grid">
           <span>x</span>{num("x0")}{num("x1")}
           <span>y</span>{num("y0")}{num("y1")}
           <span>floor</span>{num("z")}<span />
         </div>
         <div className="row">
-          <button className="btn small" disabled={busy || !changed} onClick={apply}>{tx("moveIt")}</button>
-          <button className="btn small" disabled={busy} title={tx("dropEachCornerToThe")} onClick={() => void edit("Snapping…", { op: "reshape", id: a.id, x: [a.nw[0], a.se[0]], y: [a.nw[1], a.se[1]], snap: true })}>{tx("snapToFloor")}</button>
+          <button className="btn small" disabled={busy || !changed} onClick={apply}>{tx("move")}</button>
+          <button className="btn small" disabled={busy} title={tx("dropCornerFloorBelow")} onClick={() => void edit("Snapping…", { op: "reshape", id: a.id, x: [a.nw[0], a.se[0]], y: [a.nw[1], a.se[1]], snap: true })}>{tx("snapFloor")}</button>
         </div>
       </details>
     </>
@@ -741,11 +741,11 @@ function Problems({ st, busy, onShow, edit, fixAll }: { st: FixState; busy: bool
     <section className="tools-panel">
       <h3>
         {tx("problems")} <span className="muted small-note">{st.problems.length + st.moreProblems || ""}</span>
-        <Info text={tx("checkedAfterEveryChangeAreas")} />
+        <Info text={tx("checkedAfterChangeAreas")} />
       </h3>
       {st.checkNote && <p className="small-note muted">{st.checkNote}</p>}
       {!st.problems.length ? (
-        <p className="small-note navfix-clear">{tx("nothingFoundBotsCanReach")}</p>
+        <p className="small-note navfix-clear">{tx("nothingFoundBotsReach")}</p>
       ) : (
         [...groups.entries()].map(([label, list]) => {
           const isOpen = open[label] ?? groups.size <= 2;
@@ -757,7 +757,7 @@ function Problems({ st, busy, onShow, edit, fixAll }: { st: FixState; busy: bool
                   <span className="navfix-caret" aria-hidden="true">{isOpen ? "▾" : "▸"}</span>
                   {label} <span className="muted">{list.length}</span>
                 </button>
-                {fixable.length > 1 && <button className="btn small" disabled={busy} title={tx("oneUndoTakesThemAll")} onClick={() => void fixAll(fixable)}><Trans t={tx} k="fix" vars={{ count: fixable.length }} /></button>}
+                {fixable.length > 1 && <button className="btn small" disabled={busy} title={tx("oneUndoTakesAll")} onClick={() => void fixAll(fixable)}><Trans t={tx} k="fix" vars={{ count: fixable.length }} /></button>}
               </div>
               {isOpen && (
                 <ul className="navfix-problems">
@@ -789,15 +789,15 @@ function ReachPanel({ st, colourBy, setColourBy, links, setLinks, onShow }: { st
   for (const r of st.reach) if (r >= 0 && r <= 3) n[r]++;
   const total = st.reach.length || 1;
   const rows: [number, string, string][] = [
-    [REACH_OK, "k-ok", tx("botsGetThereAndBack")],
-    [REACH_NEVER, "k-never", tx("canTGetThere")],
-    [REACH_TRAP, "k-trap", tx("canTGetBack")],
-    [REACH_FALLS, "k-falls", tx("onlyByFallingIn")],
+    [REACH_OK, "k-ok", tx("botsGetBack")],
+    [REACH_NEVER, "k-never", tx("cantGet")],
+    [REACH_TRAP, "k-trap", tx("cantGetBack")],
+    [REACH_FALLS, "k-falls", tx("falling")],
   ];
   return (
     <section className="tools-panel">
       <h3>
-        {tx("reachCheck")} <Info text={tx("fromTheSpawnsAlongLinks")} />
+        {tx("reachCheck")} <Info text={tx("spawnsAlongLinksLadders")} />
       </h3>
       <div className="navfix-bar" aria-hidden="true">
         {rows.map(([r, cls]) => n[r] > 0 && <i key={r} className={cls} style={{ flexGrow: n[r] / total }} />)}
@@ -816,13 +816,13 @@ function ReachPanel({ st, colourBy, setColourBy, links, setLinks, onShow }: { st
         <Segmented label={tx("colors")} values="reach place moves" labels="Reach|Places|Moves" current={colourBy} onPick={(v) => setColourBy(v as ColourBy)} />
       </div>
       <div className="tools-field">
-        <span>{tx("links")} <Info text={tx("pickedTheLinksOfThe")} /></span>
+        <span>{tx("links")} <Info text={tx("pickedLinksAreaUnder")} /></span>
         <Segmented label={tx("links")} values="picked all" labels="Picked|All" current={links} onPick={(v) => setLinks(v as LinkShow)} />
       </div>
       <p className="navfix-legend small-note" aria-label={tx("linkColors")}>
         <span><i style={{ background: LINK.both }} />{tx("bothWays3")}</span>
-        <span><i style={{ background: LINK.out }} />{tx("oneWayOut")}</span>
-        <span><i style={{ background: LINK.into }} />{tx("dropIntoIt")}</span>
+        <span><i style={{ background: LINK.out }} />{tx("oneWay4")}</span>
+        <span><i style={{ background: LINK.into }} />{tx("drop")}</span>
       </p>
     </section>
   );
@@ -833,23 +833,23 @@ function ReachPanel({ st, colourBy, setColourBy, links, setLinks, onShow }: { st
 function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; busy: string | null; rebuilding: boolean; onRebuild: () => void; onDone: () => void }) {
   const k = st.knowledge;
   const status = !k
-    ? tx("theBotsHavenTStudied")
+    ? tx("botsHaventStudiedMap")
     : k.fits && k.done
-      ? tx("upToDateMadeFor")
+      ? tx("dateMadeNav")
       : k.fits
-        ? tx("halfDoneForThisNav")
+        ? tx("halfDoneNavBots")
         : st.dirty
-          ? tx("madeForTheNavBefore")
-          : tx("madeForTheOldNav");
+          ? tx("madeNavBeforeChanges")
+          : tx("madeOldNavRebuild");
   const needed = !k || !k.fits || !k.done;
   return (
     <section className="tools-panel">
       <h3>
-        {tx("botKnowledge")} <Info text={tx("whatTheBotsWorkOut")} />
+        {tx("botKnowledge")} <Info text={tx("botsWorkNavSightlines")} />
       </h3>
       <p className="small-note">{status}</p>
       {rebuilding ? (
-        <JobProgress title={tx("botsAreStudyingTheNew")} onEnd={onDone} onClose={onDone} />
+        <JobProgress title={tx("botsStudyingNewNav")} onEnd={onDone} onClose={onDone} />
       ) : (
         <>
           <BusyButton

@@ -215,7 +215,7 @@ export function useToolsShell(startFrom: (address: string | null) => void) {
       if (to.tools === now) return;
       if (hasUnsavedEdits() && !sameEdits(to.tools, now)) {
         asking = true;
-        const leave = await ask(tx("leaveWithoutSavingYourChanges"), { ok: tx("leave"), danger: true });
+        const leave = await ask(tx("leaveWithoutSavingChanges"), { ok: tx("leave"), danger: true });
         await new Promise((r) => setTimeout(r, 50));
         asking = false;
         if (!leave) {
@@ -313,13 +313,13 @@ function useTrail(): Crumb[] {
     const entry = TOOLS.find((t) => t.id === tool);
     if (!entry) return [{ label: tx("tools") }];
     const trail: Crumb[] = [
-      { label: tx("tools"), address: "overview", title: tx("everyTool") },
-      { label: entry.label, address: tool, title: tx("backToTheStart", { label: entry.label }) },
+      { label: tx("tools"), address: "overview", title: tx("tool") },
+      { label: entry.label, address: tool, title: tx("backStart", { label: entry.label }) },
     ];
     if (reported) trail.push(...reported);
     else {
       const a = parseAddress(addr);
-      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recordingOn", { replayMap }) : tx("recording")) : a.map });
+      if (a.tool === tool && a.map) trail.push({ label: tool === "replay" ? (replayMap ? tx("recording2", { replayMap }) : tx("recording")) : a.map });
     }
     // the last one is where you are, not a link
     const last = trail[trail.length - 1];
@@ -347,8 +347,8 @@ export function Breadcrumbs() {
   if (trail.length < 2) return null;
   const up = [...trail].reverse().find((c) => c.address)?.address ?? null;
   return (
-    <nav className="tools-crumbs" aria-label={tx("whereYouAreInTools")}>
-      <button type="button" className="tools-back" title={tx("backOrTheMouseS", { BACK_KEY })} aria-label={tx("back")} onClick={() => goBack(up, ask)}>
+    <nav className="tools-crumbs" aria-label={tx("tools2")}>
+      <button type="button" className="tools-back" title={tx("backMousesBackButton", { BACK_KEY })} aria-label={tx("back")} onClick={() => goBack(up, ask)}>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           <path d="M15 6l-6 6 6 6" />
         </svg>
@@ -432,10 +432,10 @@ export function FocusButton() {
       {hint && (
         <span className="tools-focus-hint" role="status">
           <span className="tools-focus-hint-text">
-            {tx("needMoreRoom")} <b>{tx("focus")}</b> {tx("fillsTheWindowWithThis")} <span className="tools-focus-hint-key">({FOCUS_KEY})</span>.
+            {tx("needMoreRoom")} <b>{tx("focus")}</b> {tx("fillsWindowTool")} <span className="tools-focus-hint-key">({FOCUS_KEY})</span>.
           </span>
           <button type="button" className="btn small tools-focus-hint-x" onClick={close}>
-            {tx("gotIt")}
+            {tx("got")}
           </button>
         </span>
       )}
@@ -452,7 +452,7 @@ export function FocusPill({ label }: { label?: string }): ReactNode {
   return (
     <div className="tools-focus-bar">
       <span className="tools-focus-bar-name">{label}</span>
-      <button type="button" className="tools-focus-pill" title={tx("showTheAppAroundThe", { FOCUS_KEY })} onClick={() => toggleFocus(false)}>
+      <button type="button" className="tools-focus-pill" title={tx("showAppAroundTool", { FOCUS_KEY })} onClick={() => toggleFocus(false)}>
         <FocusIcon on />
         {tx("exitFocus")} <kbd>{FOCUS_KEY}</kbd>
       </button>

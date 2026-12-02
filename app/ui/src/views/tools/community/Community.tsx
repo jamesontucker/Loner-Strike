@@ -100,7 +100,7 @@ export default function Community({ maps }: ToolProps) {
       <div className="cm-tabs">
         <Segmented label={tx("community2")} values="browse installed publish yours" labels="Browse|Installed|Publish|Yours" current={tab} onPick={(v) => setTab(v as Tab)} />
       </div>
-      {tab === "browse" && !open && <DiscordButton note={tx("showOffWhatYouMade")} />}
+      {tab === "browse" && !open && <DiscordButton note={tx("showOffMadeFind")} />}
       {tab === "browse" && (open ? <CreationPage model={open.model} id={open.id} onBack={() => setOpen(null)} /> : <BrowseList kind={kind} setKind={setKind} onOpen={(e) => setOpen({ model: e.model, id: e.id })} />)}
       {tab === "installed" && <InstalledList onOpen={(m, id) => { setOpen({ model: m, id }); setTab("browse"); }} onBrowse={() => setTab("browse")} />}
       {tab === "publish" && <Publish maps={maps} map={publishMap} onMap={setPublishMap} onDone={() => setTab("yours")} />}
@@ -144,7 +144,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
   return (
     <>
       <p className="muted measure">
-        {tx("mapsGameModesAndMore")}
+        {tx("mapsGameModesMore")}
       </p>
       <div className="toolbar cm-toolbar">
         <input className="search" type="search" aria-label={tx("searchCreations")} placeholder={tx("searchNamesAuthorsModes")} value={text} onChange={(e) => setText(e.target.value)} />
@@ -171,7 +171,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
         )}
         <label className="cm-checkonly">
           <input type="checkbox" checked={checkedOnly} onChange={(e) => setCheckedOnly(e.target.checked)} />
-          <span title={CHECKED_HELP}>{tx("checkedOnly")}</span>
+          <span title={CHECKED_HELP}>{tx("checked2")}</span>
         </label>
         <BusyButton className="btn" busy={list.isFetching} label={tx("refresh")} busyLabel={tx("loading")} onClick={again} />
       </div>
@@ -179,15 +179,15 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
       {list.isPending ? (
         <Loading text={tx("findingCreations")} />
       ) : list.isError ? (
-        <LoadError text={errorText(list.error, tx("couldnTLoadTheCommunity"))} onRetry={again} />
+        <LoadError text={errorText(list.error, tx("couldntLoadCommunityList"))} onRetry={again} />
       ) : shown.length === 0 ? (
         <Empty
-          title={q || kind !== "all" || filtered ? tx("nothingMatches") : tx("nothingHereYet")}
+          title={q || kind !== "all" || filtered ? tx("nothingMatches") : tx("nothingYet")}
           text={
             filtered && list.data.items.length > 0
-              ? tx("nothingHerePassesThoseFilters")
+              ? tx("nothingPassesFiltersTurn")
               : q || kind !== "all"
-              ? tx("tryOtherWordsOrAll")
+              ? tx("tryOtherWordsAll")
               : <><Trans t={tx} k="nobodyHasPublishedWithLoner" components={{ code: <code /> }} /></>
           }
         />
@@ -206,11 +206,11 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
 
 function SourceNote({ data }: { data: { index: string; gamebanana: string } }) {
   if (data.gamebanana === "offline" && data.index === "none")
-    return <Banner>{tx("couldnTReachGamebananaOr")}</Banner>;
-  if (data.gamebanana === "offline") return <Banner>{tx("gamebananaDidnTAnswerSo")}</Banner>;
-  if (data.index === "newer") return <Banner><Trans t={tx} k="updateLonerStrikeToSee" vars={{ v1: data.gamebanana === "offline" ? "." : tx("soBadgesMayBeMissing") }} /></Banner>;
-  if (data.index === "none") return <p className="muted small-note">{tx("theLonerStrikeListCouldn")}</p>;
-  if (data.index === "cached") return <p className="muted small-note">{tx("showingTheLonerStrikeList")}</p>;
+    return <Banner>{tx("couldntReachGamebananaLoner")}</Banner>;
+  if (data.gamebanana === "offline") return <Banner>{tx("gamebananaDidntAnswerLoner")}</Banner>;
+  if (data.index === "newer") return <Banner><Trans t={tx} k="updateLonerStrikeToSee" vars={{ v1: data.gamebanana === "offline" ? "." : tx("badgesMayMissingEarlier") }} /></Banner>;
+  if (data.index === "none") return <p className="muted small-note">{tx("lonerStrikeListCouldnt")}</p>;
+  if (data.index === "cached") return <p className="muted small-note">{tx("showingLonerStrikeList")}</p>;
   return null;
 }
 
@@ -221,7 +221,7 @@ const needsSomething = (b: BrainNeeds) => b.componentsPlugin || b.components.len
 function BrainNeedsList({ b }: { b: BrainNeeds }) {
   if (!needsSomething(b)) return null;
   const mark = (have: boolean | undefined) =>
-    have ? <span className="tag cm-badge-bots">{tx("youHaveIt")}</span> : <span className="tag cm-trust-unreviewed" title={tx("aNewerLonerStrikeBrings")}>{b.here ? tx("updateLonerStrike") : tx("needsTheGameSetUp")}</span>;
+    have ? <span className="tag cm-badge-bots">{tx("youHaveIt")}</span> : <span className="tag cm-trust-unreviewed" title={tx("newerLonerStrikeBrings")}>{b.here ? tx("updateLonerStrike") : tx("needsGameSet")}</span>;
   return (
     <>
       <h4>{tx("needs")}</h4>
@@ -233,7 +233,7 @@ function BrainNeedsList({ b }: { b: BrainNeeds }) {
         )}
         {b.creatures.length > 0 && (
           <li>
-            <Trans t={tx} k="creatures" vars={{ v1: b.creatures.includes("all") ? tx("theWaveSpawnerSTypes") : b.creatures.join(", ") }} components={{ mark: mark(b.creaturesHave) }} />
+            <Trans t={tx} k="creatures" vars={{ v1: b.creatures.includes("all") ? tx("waveSpawnersTypes") : b.creatures.join(", ") }} components={{ mark: mark(b.creaturesHave) }} />
           </li>
         )}
         {b.features.map((f) => (
@@ -253,12 +253,12 @@ function ModeNeeds({ needs }: { needs: Needs }) {
     <div className="cm-needs">
       {needs.maps.length > 0 && (
         <>
-          <h4>{tx("playsOn")}</h4>
+          <h4>{tx("plays")}</h4>
           <ul>
             {needs.maps.map((m) => (
               <li key={m.name}>
                 {m.name}
-                {m.name === needs.defaultMap ? tx("default") : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">{tx("notSharedOnTheCommunity")}</span>}
+                {m.name === needs.defaultMap ? tx("default") : ""} {mark(m.have)} {!m.have && !m.item && <span className="muted small-note">{tx("notSharedCommunityList")}</span>}
               </li>
             ))}
           </ul>
@@ -267,7 +267,7 @@ function ModeNeeds({ needs }: { needs: Needs }) {
       {needs.brain && <BrainNeedsList b={needs.brain} />}
       {needs.content.length > 0 && (
         <>
-          <h4>{needs.brain && needsSomething(needs.brain) ? tx("alsoNeeds") : tx("needs")}</h4>
+          <h4>{needs.brain && needsSomething(needs.brain) ? tx("needs2") : tx("needs")}</h4>
           <ul>
             {needs.content.map((c) => (
               <li key={c.path}>
@@ -295,7 +295,7 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
         <span className={`tag cm-trust cm-trust-${trust.level}`} title={trust.note}>{trust.label}</span>
       )}
       {trust?.risks?.map((r) => (
-        <span key={r} className="tag cm-risk" title={tx("thisModeDoesMoreThan")}>
+        <span key={r} className="tag cm-risk" title={tx("modeMoreOwnGame")}>
           {r}
         </span>
       ))}
@@ -317,12 +317,12 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
         </span>
         {e.modes.length > 0 && <span className="muted small-note"><Trans t={tx} k="modes" vars={{ join: e.modes.join(", ") }} /></span>}
         {(e.creatures ?? 0) > 0 && (
-          <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeWithIt")}>
+          <span className="muted small-note" data-testid="cm-card-creatures" title={tx("customCreaturesComeGo")}>
             <Trans t={tx} k="includesCreature" vars={{ creatures: e.creatures, v2: e.creatures === 1 ? "" : "s" }} />
           </span>
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
-        {e.otherGame && <span className="tag cm-risk" title={tx("madeForTheOtherGame")}><Trans t={tx} k="for" vars={{ v1: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike16") }} /></span>}
+        {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ v1: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike16") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
     </button>
@@ -344,16 +344,16 @@ function CreationPage({ model, id, onBack }: { model: Model; id: number; onBack:
         {q.data && <span className="muted">{KIND_LABEL()[q.data.kind]}{q.data.author ? ` by ${q.data.author}` : ""}</span>}
       </div>
       <div className="tl-head-actions">
-        <button className="btn" onClick={onBack}>{tx("backToTheList")}</button>
-        {q.data && <a className="btn" href={q.data.url} target="_blank" rel="noreferrer">{tx("openOnGamebanana")}</a>}
+        <button className="btn" onClick={onBack}>{tx("backList")}</button>
+        {q.data && <a className="btn" href={q.data.url} target="_blank" rel="noreferrer">{tx("openGamebanana")}</a>}
         <button className="btn" aria-expanded={reporting} onClick={() => setReporting((v) => !v)}>{tx("report")}</button>
       </div>
     </div>
     {reporting && <ReportForm model={model} id={id} name={q.data?.name} onClose={() => setReporting(false)} />}
     </>
   );
-  if (q.isPending) return <div className="panel">{head}<Loading text={tx("openingIt")} /></div>;
-  if (q.isError) return <div className="panel">{head}<LoadError text={errorText(q.error, tx("couldnTOpenThatOne"))} onRetry={() => q.refetch()} /></div>;
+  if (q.isPending) return <div className="panel">{head}<Loading text={tx("opening")} /></div>;
+  if (q.isError) return <div className="panel">{head}<LoadError text={errorText(q.error, tx("couldntOpenOne"))} onRetry={() => q.refetch()} /></div>;
   return <div className="panel">{head}<Creation d={q.data} /></div>;
 }
 
@@ -420,7 +420,7 @@ function Creation({ d }: { d: Details }) {
         // (the library notes it a moment after the job ends)
         setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 1500);
       }
-      else if (j.state === "error") setStage({ state: "failed", message: j.message || tx("couldnTInstallIt") });
+      else if (j.state === "error") setStage({ state: "failed", message: j.message || tx("couldntInstall") });
       else setStage({ state: "installing", job: stage.job, got: j.got, size: j.size, message: j.message });
     };
     const t = setInterval(tick, 1000);
@@ -463,7 +463,7 @@ function Creation({ d }: { d: Details }) {
       return;
     }
     if (r.error || !r.job) {
-      setStage({ state: "failed", message: r.error || tx("couldnTStartTheInstall") });
+      setStage({ state: "failed", message: r.error || tx("couldntStartInstall") });
       return;
     }
     setStage({ state: "installing", job: r.job });
@@ -476,7 +476,7 @@ function Creation({ d }: { d: Details }) {
     // (a mode starts on its default map, else the first it's made for)
     const r = await launch(m ?? d.needs?.defaultMap ?? d.item?.mode?.maps?.[0] ?? null, mode);
     if (r.error) toast(r.error, true);
-    else toast(tx("startingTheGame"));
+    else toast(tx("startingGame"));
   };
 
   const already = d.have && d.kind === "map";
@@ -520,7 +520,7 @@ function Creation({ d }: { d: Details }) {
                 </li>
               ))}
             </ul>
-            <p className="muted small-note">{tx("theseCreaturesGoInYour")}</p>
+            <p className="muted small-note">{tx("creaturesGoGameKept")}</p>
           </div>
         )}
 
@@ -529,7 +529,7 @@ function Creation({ d }: { d: Details }) {
             <div className="cm-confirm" role="alertdialog" aria-label={tx("beforeInstalling")}>
               <p>{ask || d.trust.confirm}</p>
               <div className="row">
-                <button className="btn primary" onClick={() => go(true)}>{tx("installIt")}</button>
+                <button className="btn primary" onClick={() => go(true)}>{tx("install")}</button>
                 <button className="btn" onClick={() => setStage({ state: "idle" })}>{tx("cancel")}</button>
               </div>
             </div>
@@ -540,27 +540,27 @@ function Creation({ d }: { d: Details }) {
             </div>
           ) : done && map ? (
             <div className="stack-tight">
-              <p className="cm-ok">{already && stage.state !== "done" ? tx("isInYourGame", { map }) : tx("installedReadyToPlay")}</p>
+              <p className="cm-ok">{already && stage.state !== "done" ? tx("game2", { map }) : tx("installedReadyPlay")}</p>
               <div className="row cm-play">
-                <button className="btn primary" onClick={() => play()}>{tx("playWithBots")}</button>
+                <button className="btn primary" onClick={() => play()}>{tx("playBots")}</button>
                 {playable.map((m) => (
                   <button key={m.id} className="btn" onClick={() => play(m.id)}><Trans t={tx} k="play" vars={{ name: m.name }} /></button>
                 ))}
               </div>
               {wanted.length > playable.length && modes.data && (
-                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), v2: wanted.length - playable.length === 1 ? tx("thatMode") : tx("thoseModes"), v3: wanted.length - playable.length === 1 ? "it" : "them" }} /></p>
+                <p className="muted small-note"><Trans t={tx} k="madeForTooAddIn" vars={{ join: wanted.filter((w) => !playable.some((p) => p.id === w)).join(", "), v2: wanted.length - playable.length === 1 ? tx("mode3") : tx("modes5"), v3: wanted.length - playable.length === 1 ? "it" : "them" }} /></p>
               )}
             </div>
           ) : (stage.state === "done" && stage.mode) || (d.kind === "mode" && d.installed?.mode && stage.state !== "done") ? (
             <div className="stack-tight">
-              <p className="cm-ok">{stage.state === "done" ? tx("builtOnThisComputerAnd") : tx("inYourModes")}</p>
+              <p className="cm-ok">{stage.state === "done" ? tx("builtComputerAddedModes") : tx("modes2")}</p>
               <div className="row cm-play">
-                <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>{tx("playWithBots")}</button>
+                <button className="btn primary" onClick={() => play(stage.state === "done" ? stage.mode : d.installed!.mode)}>{tx("playBots")}</button>
               </div>
             </div>
           ) : (stage.state === "done" && stage.creatures) || (d.kind === "creature" && d.installed && stage.state !== "done") ? (
             <div className="stack-tight" data-testid="cm-creature-done">
-              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedToYourCreatures") : tx("inYourCreatures")}</p>
+              <p className="cm-ok">{stage.state === "done" ? stage.message || tx("addedCreatures") : tx("creatures2")}</p>
               <div className="row">
                 <button className="btn primary" onClick={() => useNav.getState().go("tools", "creatures")}>{tx("openCreatureStudio")}</button>
                 <RemixCreatureButton name={(stage.state === "done" ? stage.creatures?.[stage.creatures.length - 1] : undefined) ?? d.item?.creatures?.[d.item.creatures.length - 1]?.name ?? ""} title={d.name} />
@@ -570,17 +570,17 @@ function Creation({ d }: { d: Details }) {
             <div className="stack-tight">
               <p className="cm-ok"><Trans t={tx} k="addedToYourPrefabLibrary" vars={{ join: stage.prefabs.join(", ") }} /></p>
               <div className="row">
-                <button className="btn primary" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>{tx("openTheMapEditor")}</button>
+                <button className="btn primary" onClick={() => useNav.getState().go("tools", "editor:prefabs")}>{tx("openMapEditor")}</button>
               </div>
             </div>
           ) : done ? (
-            <p className="cm-ok"><Trans t={tx} k="installed" vars={{ v1: d.kind === "spray" ? tx("pickItInGetMore") : "" }} /></p>
+            <p className="cm-ok"><Trans t={tx} k="installed" vars={{ v1: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("justTheMode") : d.kind === "creature" ? tx("get") : tx("tryIt")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : d.trust.note) : undefined} onClick={() => go(false)}>{missingNeeds.length ? tx("mode2") : d.kind === "creature" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
-                <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("theModePlusTheMaps")}>
+                <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>
                   {getting !== null ? (
                     <>
                       <span className="spinner" aria-hidden="true" />
@@ -604,13 +604,13 @@ function Creation({ d }: { d: Details }) {
 
         {d.text && (
           <details className="cm-more" open={!d.item?.summary}>
-            <summary>{tx("aboutItFromGamebanana")}</summary>
+            <summary>{tx("aboutGamebanana")}</summary>
             <p className="cm-text">{d.text}</p>
           </details>
         )}
         {d.files.length > 0 && (
           <details className="cm-more">
-            <summary>{tx("filesOnThePage")}</summary>
+            <summary>{tx("filesPage")}</summary>
             <ul className="cm-files">
               {d.files.map((f) => (
                 <li key={f.id}>
@@ -655,9 +655,9 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
       </div>
     );
   return (
-    <form className="cm-report" aria-label={tx("reportThisCreation")} onSubmit={(e) => { e.preventDefault(); send(); }}>
+    <form className="cm-report" aria-label={tx("reportCreation")} onSubmit={(e) => { e.preventDefault(); send(); }}>
       <fieldset>
-        <legend>{tx("whatSWrongWithIt")}</legend>
+        <legend>{tx("whatsWrong")}</legend>
         {REPORT_REASONS().map((r) => (
           <label key={r.id} className="cm-report-reason">
             <input type="radio" name="reason" value={r.id} checked={reason === r.id} onChange={() => setReason(r.id)} />
@@ -669,7 +669,7 @@ function ReportForm({ model, id, name, onClose }: { model: Model; id: number; na
         <span className="muted small-note"><Trans t={tx} k="anythingThatHelpsOptionalCharacters" vars={{ v1: NOTE_MAX - note.length }} /></span>
         <textarea rows={3} maxLength={NOTE_MAX} value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
-      <p className="muted small-note">{tx("onlyThisPageTheReason")}</p>
+      <p className="muted small-note">{tx("pageReasonNoteSent")}</p>
       {error && <p className="cm-bad" role="alert">{error}</p>}
       <div className="row">
         <BusyButton type="submit" className="btn primary" busy={working !== null} busyLabel={working ?? tx("sending")} label={tx("sendReport")} disabled={!reason} />
@@ -697,7 +697,7 @@ function TrustNote({ trust, listed }: { trust: Trust; listed: boolean }) {
   return (
     <p className={`cm-trustline ${tone}`}>
       <strong>{trust.label}.</strong> {trust.note}
-      {!listed && trust.level === "content" ? tx("itIsnTInThe") : ""}
+      {!listed && trust.level === "content" ? tx("isntLonerStrikeList") : ""}
     </p>
   );
 }
@@ -707,12 +707,12 @@ function BotFacts({ d }: { d: Details }) {
   const h = d.item!.health;
   return (
     <ul className="cm-facts">
-      <li>{m.nav ? (m.lsv ? tx("botsKnowThisMapFrom") : tx("comesBotNavMap")) : tx("noBotNavBotsLearn")}</li>
-      {m.nav && m.places && <li>{tx("placesAreNamedSoBots")}</li>}
+      <li>{m.nav ? (m.lsv ? tx("botsKnowMapFirst") : tx("comesBotNavMap")) : tx("noBotNavBots")}</li>
+      {m.nav && m.places && <li>{tx("placesNamedBotsCall")}</li>}
       {m.modes.length > 0 && <li><Trans t={tx} k="madeFor" vars={{ join: m.modes.join(", ") }} /></li>}
       {h && (
         <li>
-          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, v3: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("aFewThingsWorthA") : tx("realProblemsFound"), v4: h.falls ? tx("falls", { falls: h.falls }) : "", toFixed: h.stuckPct.toFixed(1), v6: h.coveragePct != null ? tx("botsUsedOfTheMap", { round: Math.round(h.coveragePct) }) : "" }} />
+          <Trans t={tx} k="botSimulationMinBotsStuck" vars={{ minutes: h.minutes, bots: h.bots, v3: h.verdict === "good" ? tx("noRealProblems") : h.verdict === "warn" ? tx("fewThingsWorthLook") : tx("realProblemsFound"), v4: h.falls ? tx("falls", { falls: h.falls }) : "", toFixed: h.stuckPct.toFixed(1), v6: h.coveragePct != null ? tx("botsUsedMap", { coveragePct: Math.round(h.coveragePct) }) : "" }} />
         </li>
       )}
     </ul>
@@ -727,7 +727,7 @@ function RemixCreatureButton({ name, title }: { name: string; title: string }) {
     run("Remixing…", async () => {
       const r = await remixCreature(name);
       if (r.error) return toast(r.error, true);
-      toast(r.message || tx("isYoursToChangeA", { name: r.name, title }));
+      toast(r.message || tx("yoursChangeRemix", { name: r.name, title }));
       useNav.getState().go("tools", "creatures");
     });
   if (!name) return null;
@@ -742,7 +742,7 @@ function RemixButton({ model, id, name }: { model: Model; id: number; name: stri
     run("Remixing…", async () => {
       const r = await remixMap(model, id);
       if (r.error) return toast(r.error, true);
-      toast(tx("isYoursToChangeA2", { name: r.name, name2: name }));
+      toast(tx("yoursChangeRemixPublishing", { name: r.name, name2: name }));
       useNav.getState().go("tools", "editor");
     });
   return (
@@ -750,7 +750,7 @@ function RemixButton({ model, id, name }: { model: Model; id: number; name: stri
       className="btn"
       busy={working !== null}
       busyLabel={working ?? tx("remixing")}
-      label={tx("remixThisMap")}
+      label={tx("remixMap")}
       onClick={go}
     />
   );

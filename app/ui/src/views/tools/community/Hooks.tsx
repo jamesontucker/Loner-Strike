@@ -42,7 +42,7 @@ function Rows({ rows, what }: { rows: Row[]; what: string }) {
       {rows.map((r) => (
         <li key={r.key} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 12px" }}>
           <strong>{r.name}</strong>
-          <a className="tag" style={{ fontSize: 11, padding: "0 6px", textDecoration: "none" }} href={r.url} target="_blank" rel="noreferrer" title={tx("opensItsPage")}>
+          <a className="tag" style={{ fontSize: 11, padding: "0 6px", textDecoration: "none" }} href={r.url} target="_blank" rel="noreferrer" title={tx("opensPage")}>
             <Trans t={tx} k="community" vars={{ v1: r.author ? ` · ${r.author}` : "" }} />
           </a>
           {r.update && <span className="tag" style={{ fontSize: 11, padding: "0 6px" }}>{tx("updateAvailable")}</span>}
@@ -65,14 +65,14 @@ export function CommunityModes() {
   return (
     <section>
       <div className="section-head">
-        <div className="section-title"><h3>{tx("modesFromCommunity")}</h3></div>
+        <div className="section-title"><h3>{tx("modesCommunity")}</h3></div>
         <p>{tx("madeOthersGameMode")}</p>
         <div className="section-actions"><CommunityLink kind="mode" label={tx("browseCommunityModes")} /></div>
       </div>
       {rows.length ? (
         <Rows rows={rows} what={tx("putOneDedicatedServer")} />
       ) : (
-        <p className="muted small-note">{tx("noneYetOtherPlayersGame")}</p>
+        <p className="muted small-note">{tx("noneYetOtherPlayers")}</p>
       )}
     </section>
   );
@@ -87,8 +87,8 @@ export function OwnModes() {
   return (
     <section>
       <div className="section-head">
-        <div className="section-title"><h3>{tx("yourGameModeStudioModes")}</h3></div>
-        <p>{tx("modesYouMadeAndRemixes")}</p>
+        <div className="section-title"><h3>{tx("gameModeStudioModes2")}</h3></div>
+        <p>{tx("modesMadeRemixesCommunity")}</p>
       </div>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
         {rows.map(([id, o]) => (
@@ -96,7 +96,7 @@ export function OwnModes() {
             <strong>{id}</strong>
             <span className="tag" style={{ fontSize: 11, padding: "0 6px" }}>{originText(o)}</span>
             <span style={{ flex: 1 }} />
-            <button className="btn small" onClick={() => useNav.getState().go("tools", `studio:${id}`)}>{tx("openInStudio")}</button>
+            <button className="btn small" onClick={() => useNav.getState().go("tools", `studio:${id}`)}>{tx("openStudio")}</button>
           </li>
         ))}
       </ul>
@@ -111,7 +111,7 @@ export function CommunitySprays() {
   return (
     <section className="panel" style={{ display: "grid", gap: 6 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <h3 style={{ margin: 0 }}>{tx("spraysFromCommunity")}</h3>
+        <h3 style={{ margin: 0 }}>{tx("spraysCommunity")}</h3>
         <CommunityLink kind="spray" label={tx("browseCommunitySprays")} />
       </div>
       {rows.length ? (

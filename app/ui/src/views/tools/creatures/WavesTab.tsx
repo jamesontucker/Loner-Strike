@@ -16,7 +16,7 @@ const COLOURS = ["#c9b458", "#8c9a6a", "#d9774b", "#7aa6c2", "#b07cc6", "#6fbf8e
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 
 function rowLabel(r: WaveRow) {
-  return r.to == null ? tx("waveAndAfter", { from: r.from }) : r.to === r.from ? tx("wave", { from: r.from }) : tx("wavesTo", { from: r.from, to: r.to });
+  return r.to == null ? tx("waveAfter", { from: r.from }) : r.to === r.from ? tx("wave", { from: r.from }) : tx("waves3", { from: r.from, to: r.to });
 }
 
 /** Problems a person can fix here (the server checks again on save). */
@@ -24,14 +24,14 @@ function localProblems(w: WaveSet, types: string[]): string[] {
   const out: string[] = [];
   const rows = [...w.rows].sort((a, b) => a.from - b.from);
   rows.forEach((r, i) => {
-    if (r.from < 1 || (r.to != null && r.to < r.from)) out.push(tx("wavesStartAt1And", { rowLabel: rowLabel(r) }));
+    if (r.from < 1 || (r.to != null && r.to < r.from)) out.push(tx("wavesStart1Last", { rowLabel: rowLabel(r) }));
     const next = rows[i + 1];
-    if (next && (r.to == null || r.to >= next.from)) out.push(tx("overlapsTheLineForWave", { rowLabel: rowLabel(r), from: next.from }));
-    if (!r.mix.some(([, n]) => n > 0)) out.push(tx("giveAtLeastOneType", { rowLabel: rowLabel(r) }));
-    for (const [t, n] of r.mix) if (n > 0 && !types.includes(t)) out.push(tx("thereSNoTypeCalled", { rowLabel: rowLabel(r), t }));
+    if (next && (r.to == null || r.to >= next.from)) out.push(tx("overlapsLineWave", { rowLabel: rowLabel(r), from: next.from }));
+    if (!r.mix.some(([, n]) => n > 0)) out.push(tx("giveLeastOneType", { rowLabel: rowLabel(r) }));
+    for (const [t, n] of r.mix) if (n > 0 && !types.includes(t)) out.push(tx("theresNoTypeCalled", { rowLabel: rowLabel(r), t }));
   });
-  if (!w.rows.length) out.push(tx("addAtLeastOneWave"));
-  if (w.boss && !types.includes(w.boss)) out.push(tx("thereSNoTypeCalled2", { boss: w.boss }));
+  if (!w.rows.length) out.push(tx("addLeastOneWave"));
+  if (w.boss && !types.includes(w.boss)) out.push(tx("theresNoTypeCalled2", { boss: w.boss }));
   return out;
 }
 
@@ -66,8 +66,8 @@ export function WavesTab() {
   }, [w]);
   const cols = used.length ? used : types.slice(0, 3);
 
-  if (st.isPending) return <Loading text={tx("readingTheWaves")} />;
-  if (st.isError) return <LoadError text={errorText(st.error, tx("couldnTReadTheWaves"))} onRetry={() => st.refetch()} />;
+  if (st.isPending) return <Loading text={tx("readingWaves")} />;
+  if (st.isError) return <LoadError text={errorText(st.error, tx("couldntReadWaves"))} onRetry={() => st.refetch()} />;
   if (!w) return null;
   const info = st.data.modes.find((m) => m.id === w.mode);
   const problems = localProblems(w, types);
@@ -111,8 +111,8 @@ export function WavesTab() {
       {info?.reads && (
         <p className="cs-hint muted" role="note">
           {saved
-            ? tx("thisGameSUsesYour", { modeName })
-            : tx("belowIsSOwnLineup", { modeName, modeName2: modeName })}
+            ? tx("gamesUsesListBelow", { modeName })
+            : tx("belowSOwnLineup", { modeName, modeName2: modeName })}
         </p>
       )}
       <div className="panel">
@@ -132,7 +132,7 @@ export function WavesTab() {
                 ))}
                 <option value={"\u0000other"}>{tx("anotherMode")}</option>
               </select>
-              {mode === "\u0000other" && <input className="search" placeholder={tx("modeIdEGMy")} value={other} aria-label={tx("modeId")} onChange={(e) => setOther(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />}
+              {mode === "\u0000other" && <input className="search" placeholder={tx("modeIdEG")} value={other} aria-label={tx("modeId")} onChange={(e) => setOther(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} />}
             </span>
           </Row>
           <Row
@@ -141,7 +141,7 @@ export function WavesTab() {
               w.own_rounds
                 ? tx("sOwnBabyGarg", { modeName })
                 : w.boss
-                  ? tx("aLeadsEveryThWave", { boss: w.boss, v2: w.boss_every || "—" })
+                  ? tx("leadsThWave", { boss: w.boss, bossevery: w.boss_every || "—" })
                   : tx("noBossWaves")
             }
           >
@@ -157,31 +157,31 @@ export function WavesTab() {
               </select>
               {w.boss && !w.own_rounds && (
                 <label className="cs-inline">
-                  every <input className="search cs-numbox" type="number" min={0} max={100} value={w.boss_every} aria-label={tx("bossEverySoManyWaves")} onChange={(e) => setW({ ...w, boss_every: Math.max(0, Math.round(Number(e.target.value) || 0)) })} /> waves
+                  every <input className="search cs-numbox" type="number" min={0} max={100} value={w.boss_every} aria-label={tx("bossManyWaves")} onChange={(e) => setW({ ...w, boss_every: Math.max(0, Math.round(Number(e.target.value) || 0)) })} /> waves
                 </label>
               )}
             </span>
           </Row>
-          <Row name={tx("howMany")} note={tx("timesTheModeSOwn")}>
+          <Row name={tx("many")} note={tx("timesModesOwnNumber")}>
             <input className="search cs-numbox" type="number" min={0.1} max={10} step={0.1} value={w.count_scale} aria-label={tx("enemyCountScale")} onChange={(e) => setW({ ...w, count_scale: Number(e.target.value) })} />
           </Row>
-          <Row name={tx("health")} note={w.type_hp ? tx("eachEnemyHasItsType") : tx("timesTheModeSOwn2")} info={tx("lastStandGivesItsEnemies")}>
+          <Row name={tx("health")} note={w.type_hp ? tx("enemyTypesHealthTypes") : tx("timesModesOwnHealth")} info={tx("lastStandGivesEnemies")}>
             <span className="row">
               <input className="search cs-numbox" type="number" min={0.1} max={10} step={0.1} value={w.hp_scale} aria-label={tx("healthScale")} onChange={(e) => setW({ ...w, hp_scale: Number(e.target.value) })} />
               <label className="tl-check">
-                <input type="checkbox" checked={w.type_hp} onChange={(e) => setW({ ...w, type_hp: e.target.checked })} /> {tx("useEachTypeSOwn")}
+                <input type="checkbox" checked={w.type_hp} onChange={(e) => setW({ ...w, type_hp: e.target.checked })} /> {tx("useTypesOwnHealth")}
               </label>
             </span>
           </Row>
-          <Row name={tx("creaturesHuntPlayers")} note={w.hunt === false ? tx("eachTypeKeepsItsOwn") : tx("theyGoForTheDefenders")}>
+          <Row name={tx("creaturesHuntPlayers")} note={w.hunt === false ? tx("typeKeepsOwnAggression") : tx("goDefendersAnywhere")}>
             <label className="tl-check">
               <input type="checkbox" checked={w.hunt !== false} onChange={(e) => setW({ ...w, hunt: e.target.checked ? null : false })} /> {tx("hunt")}
             </label>
           </Row>
-          <Row name={tx("fleeWhenBadlyHurt")} note={w.flee === "own" ? tx("atEachTypeSOwn") : tx("theyKeepComing")}>
-            <select value={w.flee === "own" ? "own" : "never"} aria-label={tx("fleeWhenBadlyHurt")} onChange={(e) => setW({ ...w, flee: e.target.value === "own" ? "own" : null })}>
+          <Row name={tx("fleeBadlyHurt")} note={w.flee === "own" ? tx("typesOwnFleePoint") : tx("keepComing")}>
+            <select value={w.flee === "own" ? "own" : "never"} aria-label={tx("fleeBadlyHurt")} onChange={(e) => setW({ ...w, flee: e.target.value === "own" ? "own" : null })}>
               <option value="never">{tx("never")}</option>
-              <option value="own">{tx("creatureSOwn")}</option>
+              <option value="own">{tx("creaturesOwn")}</option>
             </select>
           </Row>
         </Rows>
@@ -189,7 +189,7 @@ export function WavesTab() {
 
       <div className="panel cs-wave-table-wrap">
         <h4 className="cs-sub">
-          {tx("theMix")} <Info text={tx("eachEnemyAWaveBrings")} />
+          {tx("mix2")} <Info text={tx("enemyWaveBringsOne")} />
         </h4>
         <div className="cs-wave-table" role="table" aria-label={tx("waveMixes")}>
           <div className="cs-wave-head" role="row" style={{ gridTemplateColumns: `minmax(150px, 1.2fr) repeat(${cols.length}, minmax(64px, 90px)) minmax(120px, 1fr) minmax(200px, auto) 36px` }}>
@@ -202,7 +202,7 @@ export function WavesTab() {
             ))}
             <span role="columnheader">{tx("mix")}</span>
             <span role="columnheader">
-              {tx("theseWaves")} <Info text={tx("huntFleeWavesDefault")} />
+              {tx("waves2")} <Info text={tx("huntFleeWavesDefault")} />
             </span>
             <span />
           </div>
@@ -211,15 +211,15 @@ export function WavesTab() {
             return (
               <div key={i} className="cs-wave-row" role="row" style={{ gridTemplateColumns: `minmax(150px, 1.2fr) repeat(${cols.length}, minmax(64px, 90px)) minmax(120px, 1fr) minmax(200px, auto) 36px` }}>
                 <span className="cs-wave-range" role="cell">
-                  <input className="search cs-numbox" type="number" min={1} value={r.from} aria-label={tx("fromWave")} onChange={(e) => setRow(i, { ...r, from: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                  <input className="search cs-numbox" type="number" min={1} value={r.from} aria-label={tx("wave2")} onChange={(e) => setRow(i, { ...r, from: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
                   {r.to == null ? (
-                    <button type="button" className="btn small" title={tx("makeThisLineEndAt")} onClick={() => setRow(i, { ...r, to: r.from })}>
-                      {tx("andAfter")}
+                    <button type="button" className="btn small" title={tx("makeLineEndWave")} onClick={() => setRow(i, { ...r, to: r.from })}>
+                      {tx("after")}
                     </button>
                   ) : (
                     <>
-                      to <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("toWave")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
-                      <button type="button" className="btn small" title={tx("thisLineGoesOnFor")} onClick={() => setRow(i, { ...r, to: null })}>
+                      to <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("wave3")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                      <button type="button" className="btn small" title={tx("lineGoesWaveAfter")} onClick={() => setRow(i, { ...r, to: null })}>
                         +
                       </button>
                     </>
@@ -237,13 +237,13 @@ export function WavesTab() {
                     <option value="1">{tx("hunt")}</option>
                     <option value="0">{tx("ownAggression")}</option>
                   </select>
-                  <select value={r.flee ?? ""} aria-label={tx("fleeWhenBadlyHurt2", { rowLabel: rowLabel(r) })} onChange={(e) => setRow(i, { ...r, flee: e.target.value || null })}>
+                  <select value={r.flee ?? ""} aria-label={tx("fleeBadlyHurt2", { rowLabel: rowLabel(r) })} onChange={(e) => setRow(i, { ...r, flee: e.target.value || null })}>
                     <option value="">{tx("fleeDefault")}</option>
                     <option value="never">{tx("neverFlee")}</option>
-                    <option value="own">{tx("creatureSOwn")}</option>
+                    <option value="own">{tx("creaturesOwn")}</option>
                   </select>
                 </span>
-                <button type="button" className="btn small" aria-label={tx("remove3", { rowLabel: rowLabel(r) })} disabled={w.rows.length <= 1} title={w.rows.length <= 1 ? tx("aWaveNeedsAtLeast") : undefined} onClick={() => setW({ ...w, rows: w.rows.filter((_, j) => j !== i) })}>
+                <button type="button" className="btn small" aria-label={tx("remove3", { rowLabel: rowLabel(r) })} disabled={w.rows.length <= 1} title={w.rows.length <= 1 ? tx("waveNeedsLeastOne") : undefined} onClick={() => setW({ ...w, rows: w.rows.filter((_, j) => j !== i) })}>
                   ×
                 </button>
               </div>
@@ -252,10 +252,10 @@ export function WavesTab() {
         </div>
         <div className="row cs-wave-actions">
           <button type="button" className="btn small" onClick={addRow}>
-            {tx("addALine")}
+            {tx("addLine")}
           </button>
-          <select value="" aria-label={tx("addATypeToThe")} onChange={(e) => addType(e.target.value)}>
-            <option value="">{tx("addAType")}</option>
+          <select value="" aria-label={tx("addTypeMix")} onChange={(e) => addType(e.target.value)}>
+            <option value="">{tx("addType")}</option>
             {types.filter((t) => !cols.includes(t)).map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -264,7 +264,7 @@ export function WavesTab() {
           </select>
           {own && (
             <button type="button" className="btn small" onClick={() => setW(clone(own))}>
-              {tx("startFromTheModeS")}
+              {tx("startModesOwnMix")}
             </button>
           )}
           {own && saved && (
@@ -274,7 +274,7 @@ export function WavesTab() {
                   <span className="spinner" aria-hidden="true" /> {tx("resetting")}
                 </>
               ) : (
-                tx("resetToSOwn", { modeName })
+                tx("resetSOwn", { modeName })
               )}
             </button>
           )}
@@ -291,10 +291,10 @@ export function WavesTab() {
       </div>
 
       <div className="panel">
-        <h4 className="cs-sub">{tx("whereTheyComeFrom")}</h4>
+        <h4 className="cs-sub">{tx("come")}</h4>
         <p className="muted cs-hint">{tx("wavesComeWaveSpawners")}</p>
         <button type="button" className="btn" onClick={() => go("tools", "editor:components")}>
-          {tx("placeInMap")}
+          {tx("placeMap")}
         </button>
       </div>
 

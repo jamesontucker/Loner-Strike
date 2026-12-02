@@ -145,7 +145,7 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
                 <div key={i.group + i.value} role="presentation">
                   {(n === 0 && i.group === "builtin") || n === firstSystem ? (
                     <div className="sc-font-group" role="presentation">
-                      {i.group === "builtin" ? "Built-in" : tx("onThisComputer")}
+                      {i.group === "builtin" ? "Built-in" : tx("computer")}
                     </div>
                   ) : null}
                   <div
@@ -165,15 +165,15 @@ export function FontPicker({ value, onPick }: { value: string; onPick: (font: st
               {firstSystem < 0 && (
                 <>
                   <div className="sc-font-group" role="presentation">
-                    {tx("onThisComputer")}
+                    {tx("computer")}
                   </div>
                   <p className="muted sc-font-note" role="status">
                     {fonts.isPending ? (
                       <>
-                        <span className="spinner" aria-hidden="true" /> {tx("lookingForFonts")}
+                        <span className="spinner" aria-hidden="true" /> {tx("lookingFonts")}
                       </>
                     ) : fonts.data?.error || fonts.isError ? (
-                      tx("couldnTListThisComputer")
+                      tx("couldntListComputersFonts")
                     ) : q ? (
                       tx("noInstalledFontMatches")
                     ) : (

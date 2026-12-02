@@ -99,8 +99,8 @@ export function knowFacts(know: Know, i: number): [string, string][] {
   let open = 0;
   for (let d = 0; d < 16; d++) open += Math.min(1024, know.coverHigh[i * 16 + d]);
   return [
-    ["Sees", tx("areas", { v1: know.sees[i] })],
-    [tx("openAround"), tx("unitsOnAverage", { round: Math.round(open / 16) })],
+    ["Sees", tx("areas", { sees: know.sees[i] })],
+    [tx("openAround"), tx("unitsAverage", { round: Math.round(open / 16) })],
     ["Corners", String(know.cornerCount[i])],
     [tx("anglesWatched"), String(know.angleCount[i])],
   ];

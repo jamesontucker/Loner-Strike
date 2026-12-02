@@ -23,120 +23,120 @@ const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator
 const mod = (k: string) => k.replace(/Mod\+/g, MAC ? "⌘" : "Ctrl+");
 
 const EVERYWHERE = (): Keys => ([
-  ["?", tx("thisListOfKeys")],
-  ["/", tx("searchThePageSSearch")],
-  [tx("esc"), tx("closeThisListLetGo")],
+  ["?", tx("listKeys")],
+  ["/", tx("searchPagesSearchBox")],
+  [tx("esc"), tx("closeListLetGo")],
   [tx("altAlt"), tx("backForwardMousesBack")],
-  [tx("shiftModEnter"), tx("focusModeTheToolFills")],
+  [tx("shiftModEnter"), tx("focusModeToolFills")],
 ]);
 
 const VIEW_3D = (): Keys => ([
-  ["O", tx("orbitCameraDragToTurn")],
-  ["F", tx("flyCameraClickTheView")],
+  ["O", tx("orbitCameraDragTurn")],
+  ["F", tx("flyCameraClickView")],
   ["T", tx("topDownCamera")],
-  ["G", tx("goToASpotType")],
-  ["B", tx("keepThisCameraAsA")],
-  ["P", tx("saveAPictureOfThe2")],
+  ["G", tx("goSpotTypeX")],
+  ["B", tx("keepCameraBookmark")],
+  ["P", tx("savePictureView")],
 ]);
 
 export const SHORTCUTS = (): Record<string, Keys> => ({
   map: VIEW_3D(),
-  replay: [...VIEW_3D(), [tx("space"), tx("playOrPause")]],
+  replay: [...VIEW_3D(), [tx("space"), tx("playPause")]],
   navfix: [
     ["V", tx("selectShiftClickAdds")],
     ["D", tx("drawAreaLeftDrag")],
-    ["L", tx("linkClickOneAreaThen")],
-    ["O / T / S", tx("n3dTopDownOrBoth")],
-    ["F", tx("lookAtThePickedAreas")],
-    [tx("scroll"), tx("zoomTowardTheMouse")],
+    ["L", tx("linkClickOneArea")],
+    ["O / T / S", tx("n3dTopDownBoth")],
+    ["F", tx("lookPickedAreasWhats")],
+    [tx("scroll"), tx("zoomTowardMouse")],
     [tx("dragRightDrag"), tx("turnAround3dPan")],
-    ["Double-click", tx("goToThatSpot")],
-    [tx("delete"), tx("deleteThePickedAreas")],
+    ["Double-click", tx("goSpot")],
+    [tx("delete"), tx("deletePickedAreas")],
     [tx("modZ"), tx("undo")],
-    [tx("shiftModZCtrlY"), tx("redo")],
-    [tx("esc"), tx("oneStepBackTheLink")],
+    [tx("shiftModZCtrl"), tx("redo")],
+    [tx("esc"), tx("oneStepBackLinks")],
   ],
-  spray: [[tx("dragCornerDot"), tx("moveResizeTurnShiftStraight")], [tx("arrows"), tx("nudgeThePickedLayerShift")], [tx("modD"), tx("duplicate")], [tx("delete"), tx("deleteThePickedLayer")], ["[ / ]", tx("moveItDownUpThe")], [tx("modZ"), tx("undo")], [tx("shiftModZCtrlY"), tx("redo")], [tx("esc"), tx("pickNothing")]],
+  spray: [[tx("dragCornerDot"), tx("moveResizeTurnShift")], [tx("arrows"), tx("nudgePickedLayerShift")], [tx("modD"), tx("duplicate")], [tx("delete"), tx("deletePickedLayer")], ["[ / ]", tx("moveDownLayers")], [tx("modZ"), tx("undo")], [tx("shiftModZCtrl"), tx("redo")], [tx("esc"), tx("pickNothing")]],
   radar: [
-    ["1 / 2 / 3", tx("theNewPictureSideBy")],
-    ["+ / − / 0", tx("zoomInOutFitScroll")],
+    ["1 / 2 / 3", tx("newPictureSideSide")],
+    ["+ / − / 0", tx("zoomFitScrollDrag")],
   ],
   callouts: [
-    ["V", tx("pickClickShiftClickDrag")],
-    ["P", tx("paintTheNameInThe")],
-    ["E", tx("eraseTakeTheNameOff")],
-    [tx("rightDragSpace"), tx("moveTheMapScrollZooms")],
+    ["V", tx("pickClickShiftClick")],
+    ["P", tx("paintNameBoxArea")],
+    ["E", tx("eraseTakeNameOff")],
+    [tx("rightDragSpace"), tx("moveMapScrollZooms")],
     [tx("modZ"), tx("undo")],
     [tx("shiftModZ"), tx("redo")],
-    [tx("esc"), tx("clearThePickAndWhat")],
+    [tx("esc"), tx("clearPickWhatsShown")],
   ],
   // (studio/StudioPage.tsx and studio/Canvas.tsx; never while typing in a box)
   studio: [
     [tx("modS"), tx("save")],
-    [tx("modZShiftModZ"), tx("undoRedo")],
-    [tx("modCModXMod"), tx("copyCutPaste")],
-    [tx("modD"), tx("duplicateTheSelection")],
-    [tx("deleteBackspace"), tx("deleteTheSelection")],
-    [tx("mod"), tx("selectEverythingOnThisGraph")],
-    [tx("shiftClickModClick"), tx("addANodeToThe")],
-    [tx("shiftDragOnEmptySpace"), tx("selectWithABox")],
-    [tx("fTap"), tx("frameTheSelectionOrEverything")],
+    [tx("modZShiftMod"), tx("undoRedo")],
+    [tx("modCModX"), tx("copyCutPaste")],
+    [tx("modD"), tx("duplicateSelection")],
+    [tx("deleteBackspace"), tx("deleteSelection")],
+    [tx("mod"), tx("selectEverythingGraph")],
+    [tx("shiftClickModClick"), tx("addNodeSelectionTake")],
+    [tx("shiftDragEmptySpace"), tx("selectBox")],
+    [tx("fTap"), tx("frameSelectionEverything")],
     [tx("home"), tx("frameEverything")],
-    [tx("modF"), tx("findInThisMode")],
-    [tx("spaceRightClick"), tx("addANode")],
-    ["C", tx("commentAroundTheSelection")],
-    ["Q", tx("straightenLineTheSelectedNodes")],
-    ["F9", tx("breakpointOnTheSelectedNode")],
-    [tx("modBOrF7"), tx("compileTheFullCheckThe")],
+    [tx("modF"), tx("findMode")],
+    [tx("spaceRightClick"), tx("addNode")],
+    ["C", tx("commentAroundSelection")],
+    ["Q", tx("straightenLineSelectedNodes")],
+    ["F9", tx("breakpointSelectedNode")],
+    [tx("modBF7"), tx("compileFullCheckReal")],
     ["F5", tx("playtest")],
-    [tx("modW"), tx("closeThisGraphTab")],
-    [tx("ctrlTabCtrlShiftTab"), tx("nextPreviousGraphTab")],
-    [tx("altClickAWire"), tx("breakIt")],
-    [tx("doubleClickAWire"), tx("addAReroutePoint")],
-    [tx("doubleClickACallOr"), tx("openItsGraph")],
-    ["F1", tx("nodeHelpOnTheSelected")],
-    [tx("shiftMod19Mod"), tx("keepThisViewAsA")],
+    [tx("modW"), tx("closeGraphTab")],
+    [tx("ctrlTabCtrlShift"), tx("nextPreviousGraphTab")],
+    [tx("altClickWire"), tx("break")],
+    [tx("doubleClickWire"), tx("addReroutePoint")],
+    [tx("doubleClickCallMacro"), tx("openGraph")],
+    ["F1", tx("nodeHelpSelectedNode")],
+    [tx("shiftMod19"), tx("keepViewBookmarkJump")],
     [tx("esc"), tx("closeMenuDropChoice")],
     // quick add: hold the key and click empty space
     [tx("bClick"), tx("quickAddBranch")],
     [tx("sClick"), tx("quickAddSequence")],
     [tx("dClick"), tx("quickAddDelay")],
-    [tx("fClick"), tx("quickAddForEachPlayer")],
-    [tx("lClick"), tx("quickAddForLoop")],
+    [tx("fClick"), tx("quickAddPlayer")],
+    [tx("lClick"), tx("quickAddLoop")],
     [tx("gClick"), tx("quickAddGate")],
-    [tx("oClick"), tx("quickAddDoOnce")],
-    [tx("nClick"), tx("quickAddDoN")],
+    [tx("oClick"), tx("quickAddOnce")],
+    [tx("nClick"), tx("quickAddN")],
     [tx("rClick"), tx("quickAddRepeat")],
     [tx("pClick"), tx("quickAddPrintString")],
     [tx("wClick"), tx("quickAddWhileLoop")],
     // dragging from My mode
-    [tx("modDragAVariable"), tx("dropAGetOntoA")],
-    [tx("altDragAVariable"), tx("dropASetOntoA")],
-    [tx("modDragACustomEvent"), tx("dropACallAltIts")],
-    [tx("altDragATableOr"), tx("forEachRowBreakNo")],
+    [tx("modDragVariable"), tx("dropGetOntoPin")],
+    [tx("altDragVariable"), tx("dropSetOntoFlow")],
+    [tx("modDragCustomEvent"), tx("dropCallAltEvent")],
+    [tx("altDragTableStruct"), tx("rowBreakNoKey")],
   ],
   editor: [
     ["Q W E R", tx("selectMoveRotateScale")],
-    ["V", tx("vertexDragABrushS")],
-    ["B / C", tx("drawABoxAnotherShape")],
-    ["X", tx("clipTabWhichSideStays")],
-    ["N", tx("placeAnEntity")],
-    ["T", tx("texturePaintSlideAndTurn")],
+    ["V", tx("vertexDragBrushsCorners")],
+    ["B / C", tx("drawBoxAnotherShape")],
+    ["X", tx("clipTabSideStays")],
+    ["N", tx("placeEntity")],
+    ["T", tx("texturePaintSlideTurn")],
     ["M", tx("measure")],
-    ["F", tx("flyOrOrbit3dView")],
-    [tx("shift14"), tx("n3dTopFrontOrSide")],
-    [tx("n19Ctrl19"), tx("goToKeepACamera")],
-    ["[ ]", tx("smallerOrBiggerGrid")],
-    [tx("alt"), tx("holdToIgnoreTheGrid")],
+    ["F", tx("flyOrbit3dView")],
+    [tx("shift14"), tx("n3dTopFrontSide")],
+    [tx("n19Ctrl1"), tx("goKeepCamera")],
+    ["[ ]", tx("smallerBiggerGrid")],
+    [tx("alt"), tx("holdIgnoreGrid")],
     [tx("arrowsPgupPgdn"), tx("nudgeOneGridStep")],
     [tx("modD"), tx("duplicate")],
-    [tx("modCModXMod"), tx("copyCutPasteShiftMod")],
+    [tx("modCModX"), tx("copyCutPasteShift")],
     [tx("modH"), tx("hollow")],
-    [tx("hShiftHU"), tx("hideHideTheRestShow")],
+    [tx("hShiftHU"), tx("hideHideRestShow")],
     [tx("mod"), tx("pickEverything")],
-    [tx("delete"), tx("deleteWhatSPicked")],
-    [tx("modZShiftModZ2"), tx("undoRedo")],
-    [tx("modSShiftModS"), tx("saveSaveAs")],
+    [tx("delete"), tx("deleteWhatsPicked")],
+    [tx("modZShiftMod2"), tx("undoRedo")],
+    [tx("modSShiftMod"), tx("saveSave")],
   ],
 });
 
@@ -182,19 +182,19 @@ export function ToolKeys() {
   const keys = SHORTCUTS()[tool] ?? [];
   const copyLink = async () => {
     const a = currentAddress();
-    if (await copyText(`ls-tools:${a || "overview"}`)) toast(tx("copiedPasteItInGo"));
-    else toast(tx("couldnTCopy"), true);
+    if (await copyText(`ls-tools:${a || "overview"}`)) toast(tx("copiedPasteGoG"));
+    else toast(tx("couldntCopy"), true);
   };
   return (
     <Sheet label={tx("keys")} onClose={() => setOpen(false)} className="sheet tools-keysheet">
       <h2><Trans t={tx} k="keys2" vars={{ v1: entry ? ` · ${entry.label}` : "" }} /></h2>
       {keys.length > 0 && <KeyTable keys={keys} />}
-      <h3>{tx("onEveryTool")}</h3>
+      <h3>{tx("tool2")}</h3>
       <KeyTable keys={EVERYWHERE()} />
       <div className="row tools-keysheet-foot">
         {tool && (
-          <button className="btn small" onClick={() => void copyLink()} title={tx("aLinkToThisTool")}>
-            {tx("copyLinkToHere")}
+          <button className="btn small" onClick={() => void copyLink()} title={tx("linkToolMapSpot")}>
+            {tx("copyLink2")}
           </button>
         )}
         <span className="push" />

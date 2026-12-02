@@ -45,23 +45,23 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
   const unlisted = (srv: ServerCreatures | undefined, names: string[]) => (srv?.limits ?? []).filter((m) => names.some((n) => !m.types.includes(n)));
   const lsNote = (id: string, sentNames: string[]) => {
     const modes = unlisted(servers.find((x) => x.id === id), sentNames);
-    return modes.length ? tx("onlyLoadTheTypesThey", { join: modes.map((m) => m.name).join(", "), join2: sentNames.join(", ") }) : "";
+    return modes.length ? tx("loadTypesListAdd", { join: modes.map((m) => m.name).join(", "), join2: sentNames.join(", ") }) : "";
   };
-  const sending = tx("sendingToServer", { count: picked.length, v2: picked.length === 1 ? "" : "s" });
+  const sending = tx("sendingServer", { count: picked.length, v2: picked.length === 1 ? "" : "s" });
 
   return (
-    <Sheet className="sheet wide cs-send" label={tx("sendMyCreaturesTo")} onClose={busy ? undefined : onClose}>
+    <Sheet className="sheet wide cs-send" label={tx("sendMyCreatures")} onClose={busy ? undefined : onClose}>
       <div className="sheet-body">
-        <h2>{tx("sendMyCreaturesTo")}</h2>
-        <p className="muted">{tx("yourTypesGoToYour")}</p>
+        <h2>{tx("sendMyCreatures")}</h2>
+        <p className="muted">{tx("typesGoServersModels")}</p>
         {q.isPending ? (
           <p className="muted">
-            <span className="spinner" aria-hidden="true" /> {tx("lookingAtYourServers")}
+            <span className="spinner" aria-hidden="true" /> {tx("lookingServers")}
           </p>
         ) : q.data?.error ? (
           <p className="cs-error">{q.data.error}</p>
         ) : servers.length === 0 ? (
-          <p className="muted">{tx("youHaveNoServersYet")}</p>
+          <p className="muted">{tx("noServersYetMake")}</p>
         ) : (
           <div className="cs-send-grid">
             <fieldset>
@@ -75,9 +75,9 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
               ))}
             </fieldset>
             <fieldset>
-              <legend>{tx("yourTypes")}</legend>
+              <legend>{tx("types")}</legend>
               {own.length === 0 ? (
-                <p className="muted">{tx("makeATypeOfYour2")}</p>
+                <p className="muted">{tx("makeTypeOwnFirst2")}</p>
               ) : (
                 own.map((n) => (
                   <label key={n} className="tl-check">
@@ -95,7 +95,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
           </button>
         </div>
         {summary && (
-          <ul className="cs-send-summary" aria-label={tx("whatWasSent")}>
+          <ul className="cs-send-summary" aria-label={tx("sent2")}>
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
@@ -104,12 +104,12 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
             ))}
           </ul>
         )}
-        {servers.length > 0 && <h3 className="cs-send-h">{tx("whatSOnEachServer")}</h3>}
+        {servers.length > 0 && <h3 className="cs-send-h">{tx("whatsServer")}</h3>}
         {servers.map((s: ServerCreatures) => (
           <section key={s.id} className="cs-send-server" aria-label={tx("on", { name: s.name })}>
             <h4>{s.name}</h4>
             {s.types.length === 0 ? (
-              <p className="muted">{tx("noneOfYourTypes")}</p>
+              <p className="muted">{tx("noneTypes")}</p>
             ) : (
               <ul>
                 {s.types.map((t) => (
@@ -122,7 +122,7 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                     {t.state === "missing" && (
                       <BusyButton className="btn small" busy={busy === `add:${s.id}:${t.name}`} disabled={!!busy} label={tx("add2")} busyLabel={tx("adding")} onClick={() => void run(`add:${s.id}:${t.name}`, [s.id], [t.name], [])} />
                     )}
-                    {(s.limits?.length ?? 0) > 0 && (t.state === "current" || t.state === "changed") && s.limits!.every((m) => m.types.includes(t.name)) && <span className="cs-tag">{tx("inTheirLists")}</span>}
+                    {(s.limits?.length ?? 0) > 0 && (t.state === "current" || t.state === "changed") && s.limits!.every((m) => m.types.includes(t.name)) && <span className="cs-tag">{tx("lists")}</span>}
                     {(t.state === "current" || t.state === "changed" || t.state === "gone") && (
                       <BusyButton className="btn small" busy={busy === `rm:${s.id}:${t.name}`} disabled={!!busy} label={tx("remove")} busyLabel={tx("removing")} onClick={() => void run(`rm:${s.id}:${t.name}`, [s.id], [], [t.name])} />
                     )}
@@ -143,10 +143,10 @@ export function SendToServers({ own, start, onClose }: { own: string[]; start?: 
                   </p>
                   <div className="row">
                     {modes.map((m) => (
-                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={tx("addToSCreatures", { name: m.name })} busyLabel={tx("adding")} onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
+                      <BusyButton key={m.id} className="btn small" busy={busy === `mode:${s.id}:${m.id}`} disabled={!!busy} label={tx("addSCreatures", { name: m.name })} busyLabel={tx("adding")} onClick={() => void run(`mode:${s.id}:${m.id}`, [s.id], m.missing, [], [m.id])} />
                     ))}
                     {modes.length > 1 && (
-                      <BusyButton className="btn small" busy={busy === `modes:${s.id}`} disabled={!!busy} label={tx("addToAllOfThem")} busyLabel={tx("adding")} onClick={() => void run(`modes:${s.id}`, [s.id], names, [], [])} />
+                      <BusyButton className="btn small" busy={busy === `modes:${s.id}`} disabled={!!busy} label={tx("addAll")} busyLabel={tx("adding")} onClick={() => void run(`modes:${s.id}`, [s.id], names, [], [])} />
                     )}
                   </div>
                 </div>
