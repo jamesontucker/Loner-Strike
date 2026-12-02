@@ -334,7 +334,7 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   };
   return (
     <aside ref={box} className={`ed-dock-area ed-dock-side ${side}`}>
-      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={tr("editor:dock.resizeThePanels", { side })} />
+      <div className={`ed-dock-edge v ${side}`} onPointerDown={resize} role="separator" aria-orientation="vertical" aria-label={tr(`editor:dock.resizePanels.${side}`)} />
       {side === "left" ? (
         <Stack area="left" />
       ) : (

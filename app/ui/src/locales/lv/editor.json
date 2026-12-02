@@ -4,11 +4,23 @@
     "choose": "Izvēlēties…",
     "useSelected": "Lietot atlasīto",
     "readingTheGamesFolders": "Lasa spēles mapes…",
-    "pickAFromTheGames": "Izvēlies no spēles failiem ({{kind}})",
     "showInTheContentBrowser": "Parādīt {{label}} satura pārlūkā",
-    "pickAInTheContent": "Vispirms izvēlies satura pārlūkā ({{kind}})",
     "usePickedInTheContent": "Lietot {{path}} (izvēlēts satura pārlūkā)",
-    "kind": "Izvēlēties ({{kind}})"
+    "pickFromGame": {
+      "model": "Izvēlies modeli no spēles failiem",
+      "sprite": "Izvēlies spraitu no spēles failiem",
+      "sound": "Izvēlies skaņu no spēles failiem"
+    },
+    "pickInContentFirst": {
+      "model": "Vispirms izvēlies modeli satura pārlūkā",
+      "sprite": "Vispirms izvēlies spraitu satura pārlūkā",
+      "sound": "Vispirms izvēlies skaņu satura pārlūkā"
+    },
+    "chooseKind": {
+      "model": "Izvēlies modeli",
+      "sprite": "Izvēlies spraitu",
+      "sound": "Izvēlies skaņu"
+    }
   },
   "assetPreview": {
     "notFound": "nav atrasts",
@@ -38,23 +50,23 @@
     "over90PlaytestAndPublish": "Virs 90%: {{count}}. Testēšana un publicēšana vispirms jautās.",
     "precachedModels": "Priekšielādētie modeļi",
     "precachedSounds": "Priekšielādētās skaņas",
-    "modelsWhatMode": "spēle, karte un spraudņi pirms radībām (ap {{base}}, mērījis Y), šīs kartes {{map}} (modeļi, spraiti un {{brushEntities}} braša entītijas) un režīma {{mode}} {{modeCount}}; svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
-    "soundsWhatMode": "spēle, karte un spraudņi pirms radībām (ap {{base}}, mērījis Y), šīs kartes {{map}} un režīma {{mode}} {{modeCount}} (2 skaņas uz katru veidu); svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
+    "modelsWhatMode": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}} (modeļi, spraiti un {{brushEntities}} braša entītijas) un režīma {{mode}} {{modeCount}}; svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
+    "soundsWhatMode": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}} un režīma {{mode}} {{modeCount}} (2 skaņas uz katru veidu); svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
     "modelsFix": "Lieto mazāk dažādu modeļu un spraitu; katra braša entītija arī skaitās (func_detail neskaitās).",
     "soundsFix": "Lieto tās pašas skaņas durvīm, pogām un ambient_generic; katrs radību veids atnes visas savas skaņas.",
     "headroomMode": "{{mode}}: brīva vieta vēl <b>{{sounds}} skaņām</b> un <b>{{models}} modeļiem</b> (pēc sarga rezerves).",
     "headroomRoster": "{{mode}} ar šo sastāvu ({{roster}}): brīva vieta vēl <b>{{sounds}} skaņām</b> un <b>{{models}} modeļiem</b> (pēc sarga rezerves).",
     "headroomNoMode": "Brīva vieta vēl <b>{{sounds}} skaņām</b> un <b>{{models}} modeļiem</b> pēc sarga rezerves (režīms nav izvēlēts: Spēlēšana › Režīmu komplekti › Veidots priekš pievieno tā radības).",
-    "gameShare": "Spēles daļa ir Y mērījums Loner-Strike kartē; standarta kartēs tā atšķiras.",
+    "gameShare": "Spēles daļa izmērīta testa serverī ar Loner-Strike karti; standarta kartēs tā atšķiras.",
     "slotsTheCreatureGuardKeeps": "{{reserve}} vietas, ko radību sargs tur brīvas (ls_creature_reserve)",
     "compileAgainToUpdate": ". Kompilē vēlreiz, lai to atjauninātu.",
     "countAgainAndRead": "Saskaitīt vēlreiz (un nolasīt pēdējo kompilāciju)",
     "clickForWhatUses": "{{what}}. Klikšķini, lai redzētu, kas to izmanto.",
-    "shares": "Daļas: {{basis}}.",
     "precachedModelsAboutCount": "Priekšielādētie modeļi: ap {{count}} no 512",
     "precachedSoundsAboutCount": "Priekšielādētās skaņas: ap {{count}} no 512",
-    "modelsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, mērījis Y), šīs kartes {{map}} (modeļi, spraiti un {{brushEntities}} braša entītijas); svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
-    "soundsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, mērījis Y), šīs kartes {{map}}; svītrotā beigu daļa ir sarga rezerve – {{reserve}}"
+    "modelsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}} (modeļi, spraiti un {{brushEntities}} braša entītijas); svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
+    "soundsWhat": "spēle, karte un spraudņi pirms radībām (ap {{base}}, izmērīts testa serverī), šīs kartes {{map}}; svītrotā beigu daļa ir sarga rezerve – {{reserve}}",
+    "sharesEstimate": "Daļas ir aplēse pēc katra braša virsmām (slīpas virsmas maksā vairāk); pašas kompilācijas skaitļi ir augstāk."
   },
   "checksPanel": {
     "checks": "Pārbaudes",
@@ -109,7 +121,6 @@
       "performance": "Veiktspēja",
       "files": "Faili un režīmi"
     },
-    "fixAll": "Labot visas ({{count}}): {{fix}}",
     "dotsWhereTheProblems": "Punkti, kur ir problēmas, un mīksti burbuļi virs smagiem skatiem un tumšām telpām",
     "select": "Atlasīt to",
     "flyThe3dView": "Aizlidot ar 3D skatu turp",
@@ -117,7 +128,10 @@
     "noProblemsFoundLeaks": "Problēmas nav atrastas. (Noplūdes atrod, kad karti kompilē.)",
     "texturesArentCheckedUntil": "Tekstūras netiek pārbaudītas, kamēr spēle nav uzstādīta šajā datorā.",
     "clickAFloor": "Klikšķini uz grīdas skatā, lai to novietotu.",
-    "replace": "Aizstāt ar {{texture}}"
+    "replace": "Aizstāt ar {{texture}}",
+    "fixAll_zero": "Labot visas ({{count}}): {{fix}}",
+    "fixAll_one": "Labot visas ({{count}}): {{fix}}",
+    "fixAll_other": "Labot visas ({{count}}): {{fix}}"
   },
   "commandPalette": {
     "findACommand": "Meklēt komandu",
@@ -175,14 +189,11 @@
     "bots": "Boti",
     "teachBotsTheMapFirst": "Vispirms iemācīt botiem karti",
     "skipStartsTheGameNow": "Izlaižot spēle sākas uzreiz. Boti klīdīs, līdz iemācīsies karti.",
-    "compiled": "Kompilēts",
     "cancel": "Atcelt",
     "goToLeak": "Uz noplūdi",
     "goToItsStart": "Uz tās sākumu",
     "goToItsEnd": "Uz tās beigām",
-    "lastCompile": "Pēdējā kompilācija",
     "openTheFullLog": "Atvērt pilno žurnālu",
-    "lastPlaytest": "Pēdējā testēšana",
     "openThePlaytestLog": "Atvērt testēšanas žurnālu",
     "compilerOutput": "Kompilatora izvade",
     "itsOwnLicense": "sava licence",
@@ -209,7 +220,7 @@
     "botsWerentTaught": "Botiem netika iemācīta {{map}}: {{error}}",
     "botsLearned": "Boti iemācījās {{map}}.",
     "notSentToServers": "Nav nosūtīts uz serveriem: {{error}}",
-    "usesAllCores": "Izmanto visus {{cores}} kodolus",
+    "usesAllCores": "Izmanto visus {{cores}} kodolus, ar zemu prioritāti.",
     "soFar": "līdz šim {{time}}",
     "bigMapsLikeThisOne": "Lielas kartes kā šī ({{brushes}} braši) var aizņemt 20 minūtes vai vairāk.",
     "cameFromCommunity": "{{map}} ir no kopienas.",
@@ -236,15 +247,12 @@
     "playtestAnyway": "Testēt tik un tā",
     "teachingBots": "Māca botus…",
     "downloadSdhlt": "Lejupielādēt SDHLT ({{size}})",
-    "lowPriority": ", ar zemu prioritāti.",
     "made": " (veidots priekš)",
     "notRun": "Nav palaists",
     "inTheGamesMaps": " Tā ir spēles karšu mapē.",
     "makeAPackageToShare": "Izveido pakotni, lai to kopīgotu sadaļā Rīki > Kopiena",
     "save": "Saglabāt kā",
     "sharedWithoutItsEditable": "{{name}} tika kopīgota bez rediģējamā avota; kopiena to norāda, ja to nevar remiksēt",
-    "startedTheGame": "palaida spēli",
-    "didntStartTheGame": "nepalaida spēli",
     "justNow": "tikko",
     "botsDidntLearn": "Boti neiemācījās {{map}}. {{reason}} Viņi atradīs ceļu, spēlējot.",
     "teachBots": "Mācīt botus",
@@ -268,7 +276,7 @@
     "sendingToServers_zero": "Sūta uz {{count}} serveriem…",
     "sendingToServers_one": "Sūta uz {{count}} serveri…",
     "sendingToServers_other": "Sūta uz {{count}} serveriem…",
-    "usesSomeCores": "Izmanto {{threads}} no {{cores}} kodoliem",
+    "usesSomeCores": "Izmanto {{threads}} no {{cores}} kodoliem, ar zemu prioritāti.",
     "needsSdhlt": "Karšu kompilēšanai vajag <b>SDHLT</b> – bezmaksas GoldSrc karšu kompilatoru (ap {{size}}). Lejupielādēt?",
     "aHiddenServerLoads": "Slēpts serveris ielādē karti un bots to izstaigā, lai boti zinātu ceļu jau no pirmā raunda.",
     "flyAlongTheLine": "Aizlidot pa līniju līdz caurumam un atlasīt brašu blakus tam",
@@ -289,7 +297,21 @@
     "puttingTheMap": "Ieliek karti spēlē…",
     "theMap": " Karte, kas tur bija, ir saglabāta rezerves kopijā.",
     "skippedTeachBots": "Izlaists (Mācīt botus ir izslēgts).",
-    "mapInTime": "{{map}} sakompilēta {{time}} laikā."
+    "mapInTime": "{{map}} sakompilēta {{time}} laikā.",
+    "compiledIn": "Kompilēts <b>{{map}}</b> ({{size}}) {{time}} laikā.",
+    "lastCompileOk": "<b>Pēdējā kompilācija</b> ({{map}}): kompilēta {{when}}.",
+    "lastCompileStopped": "<b>Pēdējā kompilācija</b> ({{map}}): apturēta {{when}}.",
+    "lastCompileFailed": "<b>Pēdējā kompilācija</b> ({{map}}): nepabeidzās {{when}}.",
+    "lastPlaytestOk": "<b>Pēdējā testēšana</b>: palaida spēli {{when}}.",
+    "lastPlaytestStopped": "<b>Pēdējā testēšana</b>: apturēta {{when}}.",
+    "lastPlaytestFailed": "<b>Pēdējā testēšana</b>: nepalaida spēli {{when}}.",
+    "took": "Ilga {{time}}.",
+    "problems_zero": "{{count}} problēmas.",
+    "problems_one": "{{count}} problēma.",
+    "problems_other": "{{count}} problēmas.",
+    "warnings_zero": "{{count}} brīdinājumi.",
+    "warnings_one": "{{count}} brīdinājums.",
+    "warnings_other": "{{count}} brīdinājumi."
   },
   "componentPanel": {
     "searchComponents": "Meklēt komponentus",
@@ -451,11 +473,22 @@
     "dropAFileHere": "{{folder}}: nomet failu šeit, lai to pārvietotu",
     "uses": "{{name}} lietojumi",
     "wasTakenSaved": "{{from}} bija aizņemts: saglabāts kā {{to}}",
-    "setUpTheGame": "Uzstādi spēli šajā datorā, lai pārlūkotu tās saturu ({{section}}).",
     "nothingUsedYet": "Vēl nekas nav lietots: šeit parādās tas, ko novieto vai izvēlies.",
     "newFolder2": "Jauna mape mapē {{folder}}:",
     "name": "Pārdēvēt {{name}} uz:",
-    "onlyTheFirst6000AreListed": "Parādīti tikai pirmie 6000: meklē, lai atrastu pārējos."
+    "onlyTheFirst6000AreListed": "Parādīti tikai pirmie 6000: meklē, lai atrastu pārējos.",
+    "setUpTheGameFor": {
+      "model": "Uzstādi spēli šajā datorā, lai pārlūkotu tās modeļus.",
+      "sprite": "Uzstādi spēli šajā datorā, lai pārlūkotu tās spraitus.",
+      "sound": "Uzstādi spēli šajā datorā, lai pārlūkotu tās skaņas."
+    },
+    "searchIn": {
+      "model": "Meklēt modeļus",
+      "sprite": "Meklēt spraitus",
+      "sound": "Meklēt skaņas"
+    },
+    "sourceDownloaded": "Lejupielādētie",
+    "sourceCommunity": "Kopiena"
   },
   "cordonPanel": {
     "cordon": "Kordons",
@@ -624,7 +657,6 @@
     "dockItOnTheRight": "Piestiprināt labajā pusē",
     "tryAgain": "Mēģināt vēlreiz",
     "aSeparateWindowCouldntOpen": "Atsevišķu logu šeit neizdevās atvērt, tāpēc panelis peld redaktora iekšpusē.",
-    "resizeThePanels": "Mainīt paneļu izmēru ({{side}})",
     "thePanelStoppedWorking": "Panelis {{title}} pārstāja darboties.",
     "openTheBottomPanels": "Atvērt apakšējos paneļus",
     "foldTheBottomPanels": "Sakļaut apakšējos paneļus",
@@ -643,7 +675,12 @@
     "dockPanel": "Piestiprināt: {{name}}",
     "windowTitle": "{{name}} · Karšu redaktors",
     "dock": "Piestiprināt: {{area}}",
-    "theirTabsTheViews": "Sakļaut apakšējos paneļus līdz cilnēm (skatiem vairāk vietas)"
+    "theirTabsTheViews": "Sakļaut apakšējos paneļus līdz cilnēm (skatiem vairāk vietas)",
+    "resizePanels": {
+      "left": "Mainīt kreiso paneļu izmēru",
+      "right": "Mainīt labo paneļu izmēru",
+      "bottom": "Mainīt apakšējo paneļu izmēru"
+    }
   },
   "dockPanels": {
     "content": "Saturs",
@@ -754,7 +791,6 @@
     "toTheWorld": "Pret pasauli",
     "toTheFace": "Pret virsmu",
     "toTheView": "Pret skatu",
-    "picksUpAFacesTexture": "paņem virsmas tekstūru.",
     "textureLockWhenMovingBrushes": "Tekstūras fiksācija, pārvietojot brašus",
     "slideLeftPixels": "Bīdīt pa kreisi par {{grid}} pikseļiem",
     "slideRightPixels": "Bīdīt pa labi par {{grid}} pikseļiem",
@@ -763,19 +799,14 @@
     "clickAFace": "Klikšķini uz virsmas…",
     "face": "Virsma",
     "pickUp": "Paņemt",
-    "rightClick": "labais klikšķis",
-    "aFaceToPaint": "uz virsmas to nokrāso ar „",
-    "altRightClick": "Alt+labais klikšķis",
-    "paintItAndCarry": "to nokrāso un pārnes uz to šīs virsmas līdzinājumu (tekstūra turpinās ap stūri, kā Hammer);",
-    "altClick": "Alt+klikšķis",
     "paintHint": "{{texture}} (dubultklikšķis nokrāso atlasītās virsmas)",
     "shiftClickFaces": "Shift+klikšķis uz virsmām skatā atlasa vēl. Velc atlasītu virsmu, lai bīdītu tās tekstūru; velc apaļos rokturus, lai to pagrieztu (gredzens) vai izstieptu (bultu gali).",
     "putTheCurrentTexture": "Uzlikt pašreizējo tekstūru atlasītajām virsmām",
     "lineTheTextureUp": "Nolīdzināt tekstūru ar virsmas malu, centrēt to vai ietilpināt vienreiz.",
     "texturesStayPut": "Tekstūras paliek vietā uz virsmas, kad pārvieto, pagriez vai izstiep brašu",
-    "inThe3dView": "3D skatā ar rīku Tekstūra:",
     "lookAtTheFace": "Vispirms apskati virsmu skatā.",
-    "unitsPerTexturePixel": "Vienības uz tekstūras pikseli (1 ir normāli, 0,5 – divreiz blīvāk)"
+    "unitsPerTexturePixel": "Vienības uz tekstūras pikseli (1 ir normāli, 0,5 – divreiz blīvāk)",
+    "mouseHelp": "3D skatā ar rīku Tekstūra: <b>labais klikšķis</b> uz virsmas to nokrāso ar „{{texture}}“; <b>Alt+labais klikšķis</b> to nokrāso un pārnes uz to šīs virsmas līdzinājumu (tekstūra turpinās ap stūri, kā Hammer); <b>Alt+klikšķis</b> paņem virsmas tekstūru."
   },
   "frameTime": {
     "frameTime": "Kadra laiks",
@@ -850,7 +881,20 @@
     "texturesStayPut": "Tekstūras paliek vietā uz virsmas, kad pārvieto, pagriez vai izstiep brašu",
     "belongs": "Pieder",
     "onFacesClickOne": "{{count}} uz {{faces}} virsmām · klikšķini uz vienas, lai krāsotu ar to",
-    "worksWithTextureLock": "Darbojas ar ieslēgtu tekstūras fiksāciju"
+    "worksWithTextureLock": "Darbojas ar ieslēgtu tekstūras fiksāciju",
+    "axisWord": {
+      "X": "austrumi",
+      "Y": "ziemeļi",
+      "Z": "augša"
+    },
+    "dir": {
+      "up": "uz augšu (+Z)",
+      "down": "uz leju (−Z)",
+      "east": "uz austrumiem (+X)",
+      "west": "uz rietumiem (−X)",
+      "north": "uz ziemeļiem (+Y)",
+      "south": "uz dienvidiem (−Y)"
+    }
   },
   "iOPanel": {
     "show": "Rādīt",
@@ -874,7 +918,10 @@
     "afterSeconds": "pēc {{seconds}} s",
     "whatTriggers": "Kas iedarbina ko",
     "findAName": "Meklēt nosaukumu vai klasi",
-    "frameItBring": "Fokusēt: pārnest skata vidū"
+    "frameItBring": "Fokusēt: pārnest skata vidū",
+    "entityNamed": "{{classname}} „{{name}}”",
+    "entityNumber": "{{classname}} #{{id}}",
+    "frameEntity": "Fokusēt {{entity}}"
   },
   "kitPanel": {
     "thenClickOnTheMap": "Tad klikšķini kartē",
@@ -971,11 +1018,6 @@
     "holdLeftWasdToFly": "Turi kreiso + WASD, lai lidotu, Z: skatīties ar peli. Vilkšana ar labo pārvieto, ar vidējo – bīda.",
     "flyWasdToMoveEsc": "Lidot: WASD – kustēties, Esc atlaiž peli. F: riņķot.",
     "dragToTurnRightDrag": "Velc, lai grieztu, velc ar labo, lai bīdītu, ritini, lai tālummainītu. F: lidot.",
-    "unsavedWork": "Nesaglabātais darbs no „",
-    "kept": "” tika saglabāts",
-    "stillOpen": "” joprojām ir atvērts",
-    "unsavedChanges": " (ar nesaglabātām izmaiņām)",
-    "back": "Atpakaļ uz",
     "importFromHammerJ": "Importēt no Hammer / J.A.C.K.",
     "recent": "Nesenie",
     "flyHint": "Turi labo peles pogu, lai skatītos, WASD/QE – lidot, ritini – ātrums. Alt+vilkt riņķo, vilkšana ar vidējo bīda. F: fokusēt.",
@@ -988,7 +1030,12 @@
     "aNewMapStarts": "Jauna karte sākas kā istaba zem klajām debesīm ar diviem spawniem katrai komandai.",
     "dragOnEmptySpace": "Velc tukšā vietā, lai atlasītu ar kasti. Velc ar labo, lai bīdītu, ritini, lai tālummainītu.",
     "leave": "Atstāt",
-    "entitiesTheEditorMay": "entītijas. Redaktors, iespējams, aizvērās, pirms tas tika saglabāts."
+    "untitled": "Bez nosaukuma",
+    "recovered": "Nesaglabātais darbs no „{{name}}” tika saglabāts: {{brushes}}, {{entities}}. Redaktors, iespējams, aizvērās, pirms tas tika saglabāts.",
+    "recoveredWhen": "Nesaglabātais darbs no „{{name}}” tika saglabāts ({{when}}): {{brushes}}, {{entities}}. Redaktors, iespējams, aizvērās, pirms tas tika saglabāts.",
+    "stillOpen": "„{{name}}” joprojām ir atvērts.",
+    "stillOpenDirty": "„{{name}}” joprojām ir atvērts (ar nesaglabātām izmaiņām).",
+    "backTo": "Atpakaļ uz {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Kā kaste atlasa: velc pa labi – pilnībā iekšā, pa kreisi – pieskaras (Auto), vai vienmēr vienā veidā",
@@ -1040,7 +1087,17 @@
     "compileItPut": "Kompilēt, ielikt spēlē un spēlēt ar botiem, kā iestatīts panelī Kompilēt",
     "changeItAnyTime": "Maini to jebkurā brīdī izvēlnē Skats. Taustiņu lapa (?) uzskaita kustības.",
     "hasUnsavedChangesLeave": "„{{name}}” ir nesaglabātas izmaiņas. Atstāt tās un atvērt {{other}}?",
-    "leave": "Atstāt"
+    "leave": "Atstāt",
+    "menu": {
+      "file": "Fails",
+      "edit": "Rediģēt",
+      "brush": "Brašs",
+      "view": "Skats",
+      "select": "Atlasīt",
+      "map": "Karte",
+      "tools": "Rīki",
+      "help": "Palīdzība"
+    }
   },
   "modelPreview": {
     "openingTheModel": "Atver modeli…",
@@ -1070,7 +1127,6 @@
     "hideWhatsPicked": "Paslēpt atlasīto",
     "newFolderFromWhatsPicked": "Jauna mape no atlasītā",
     "takeOutOfItsFolder": "Izņemt no mapes",
-    "showMore": "Rādīt vairāk (",
     "fold": "Sakļaut",
     "unfold": "Izvērst",
     "show": "Rādīt",
@@ -1080,8 +1136,6 @@
     "name": "Nosaukums",
     "type": "Veids",
     "texture": "Tekstūra",
-    "picked": "atlasīts",
-    "doubleClickToFrameRight": ". Dubultklikšķis – fokusēt; labais klikšķis – vairāk; velc uz mapi.",
     "intoThisFolder": "· šajā mapē",
     "brushEntities": "Braša entītijas",
     "pointEntities": "Punkta entītijas",
@@ -1091,7 +1145,37 @@
     "hiddenShow": "Paslēpts: parādīt",
     "lockedCantBePicked": "Bloķēts (skatos nevar atlasīt): atslēgt",
     "lockCantBePicked": "Bloķēt (skatos nevar atlasīt)",
-    "ungroupKeepWhats": "Izjaukt grupu (paturēt saturu)"
+    "ungroupKeepWhats": "Izjaukt grupu (paturēt saturu)",
+    "filter": {
+      "all": "Visi",
+      "entities": "Entītijas",
+      "brushes": "Braši",
+      "lights": "Gaismas",
+      "spawns": "Spawni",
+      "triggers": "Trigeri",
+      "hidden": "Paslēptie",
+      "locked": "Bloķētie"
+    },
+    "filterCount": "{{label}} ({{count}})",
+    "frame": "Fokusēt",
+    "renameF2": "Pārdēvēt… (F2)",
+    "duplicate": "Dublēt",
+    "delete": "Dzēst",
+    "things_zero": "{{count}} objekti",
+    "things_one": "{{count}} objekts",
+    "things_other": "{{count}} objekti",
+    "brushN": "Brašs {{id}}",
+    "folderN": "Mape {{n}}",
+    "showMoreLeft_zero": "Rādīt vairāk (palika {{count}})",
+    "showMoreLeft_one": "Rādīt vairāk (palika {{count}})",
+    "showMoreLeft_other": "Rādīt vairāk (palika {{count}})",
+    "pickedCount_zero": "atlasīti {{count}}",
+    "pickedCount_one": "atlasīts {{count}}",
+    "pickedCount_other": "atlasīti {{count}}",
+    "hiddenCount_zero": "paslēpti {{count}}",
+    "hiddenCount_one": "paslēpts {{count}}",
+    "hiddenCount_other": "paslēpti {{count}}",
+    "footLine": "{{stats}}. Dubultklikšķis – fokusēt; labais klikšķis – vairāk; velc uz mapi."
   },
   "p5Dialogs": {
     "findAndReplace": "Meklēt un aizstāt",
@@ -1175,10 +1259,6 @@
     "offFree": "Izslēgts (brīvi)",
     "brushesEntities": "Braši: {{brushes}}, entītijas: {{entities}}",
     "editorUsesTheGames": "Redaktors izmanto spēles pašas koordinātas, tādas pašas kā Hammer, J.A.C.K. un .map fails:",
-    "points": "punkti",
-    "zIsHeightAPlayer": " (Z ir augstums; spēlētājs ir 72 vienības garš)",
-    "theRight": " (pa labi augšskatā)",
-    "upTheScreen": " (augšup pa ekrānu augšskatā)",
     "numbersNeverChange": "Skaitļi nekad nemainās līdz ar taustiņu komplektu (Hammer, TrenchBroom, Unreal): mainās tikai taustiņi un pele. Arī Unreal un Blender liek Z uz augšu, bet Unreal Y rāda uz otru pusi un vienības atšķiras, tāpēc no turienes nokopēta pozīcija būs spoguļota. Statusa josla rāda kursora pozīciju kā X Y Z; trijsaskaņa katra skata stūrī rāda, kurp asis vērstas no šī skata.",
     "replaceThings_zero": "Aizstāt {{count}} atlasītos objektus ar…",
     "replaceThings_one": "Aizstāt {{count}} atlasīto objektu ar…",
@@ -1210,17 +1290,28 @@
     "degreesAnticlockwiseSeen": "Grādi (pretēji pulksteņrādītājam, skatoties no ass gala)",
     "goToABrush": "Pāriet uz brašu vai entītiju",
     "snapToBrushCorners": "Piesaistīt brašu stūriem un malām",
-    "thereAreEntitiesBesides": "Entītijas bez pasaules: {{count}} (no 1 līdz {{count}}).",
     "textureLock2": "Tekstūras fiksācija ieslēgta",
     "foundInPlaces_zero": "Atrasts {{count}} vietās: {{what}}.",
     "foundInPlaces_one": "Atrasts {{count}} vietā: {{what}}.",
     "foundInPlaces_other": "Atrasts {{count}} vietās: {{what}}.",
-    "theWorldHasBrushes": "Pasaules braši: {{count}} (no 0 līdz {{last}}).",
-    "hasBrushEs": "{{classname}} braši: {{count}}.",
     "changedEntities_zero": "{{count}} entītijas pārvērstas par {{classname}}.",
     "changedEntities_one": "{{count}} entītija pārvērsta par {{classname}}.",
     "changedEntities_other": "{{count}} entītijas pārvērstas par {{classname}}.",
-    "flatViews": "Gaišākas līnijas ik pēc 64 vienībām (plakanie skati)"
+    "flatViews": "Gaišākas līnijas ik pēc 64 vienībām (plakanie skati)",
+    "axisLine": {
+      "X": "<b>X</b> rāda uz austrumiem (pa labi augšskatā)",
+      "Y": "<b>Y</b> rāda uz ziemeļiem (augšup pa ekrānu augšskatā)",
+      "Z": "<b>Z</b> rāda uz augšu (Z ir augstums; spēlētājs ir 72 vienības garš)"
+    },
+    "theWorldHasBrushes_zero": "Pasaules braši: {{count}} (no 0 līdz {{last}}).",
+    "theWorldHasBrushes_one": "Pasaules braši: {{count}} (no 0 līdz {{last}}).",
+    "theWorldHasBrushes_other": "Pasaules braši: {{count}} (no 0 līdz {{last}}).",
+    "thereAreEntitiesBesides_zero": "Entītijas bez pasaules: {{count}} (no 1 līdz {{count}}).",
+    "thereAreEntitiesBesides_one": "Entītijas bez pasaules: {{count}} (no 1 līdz {{count}}).",
+    "thereAreEntitiesBesides_other": "Entītijas bez pasaules: {{count}} (no 1 līdz {{count}}).",
+    "entityHasBrushes_zero": "{{classname}} braši: {{count}}.",
+    "entityHasBrushes_one": "{{classname}} braši: {{count}}.",
+    "entityHasBrushes_other": "{{classname}} braši: {{count}}."
   },
   "prefabPanel": {
     "searchPrefabs": "Meklēt prefabus",
@@ -1268,7 +1359,6 @@
     "dragOneOntoTheMap": "Velc vienu uz kartes vai Novietot un klikšķini: tas nostājas uz grīdām, karājas no griestiem un skatās ārā no sienām, ar stūri uz režģa (Alt: ārpus režģa). R to pagriež novietošanas laikā. Tas ienāk kā viena grupa; izjauc grupu, lai mainītu gabalus.",
     "replacePrefab": "Aizstāt prefabu",
     "savePrefab": "Saglabāt prefabu",
-    "keepBoth": "Paturēt abus („",
     "newerWaiting": "Gaida jaunāks „{{name}}” no tās pašas vietas. Tas maina: {{changes}}.",
     "added": "Pievienots: {{names}}.",
     "addedWithWads": "Pievienots: {{names}} (un {{wads}} spēles mapē).",
@@ -1285,11 +1375,12 @@
     "replace": "Aizstāt",
     "deleteThePrefabMaps": "Dzēst prefabu „{{name}}”? Kartes, kurās tas ir, patur savu kopiju.",
     "saveThePickedBrushes": "Saglabāt atlasītos brašus un entītijas kā prefabu",
-    "youAlready": "Tev jau ir „",
     "textures": "Tekstūras no {{wads}}",
     "moreForName": "Vairāk: {{name}}",
     "theyHelpSearch": "Atdali tās ar komatiem; tās palīdz meklēšanā.",
-    "updateForName": "Atjauninājums: {{name}}"
+    "updateForName": "Atjauninājums: {{name}}",
+    "youAlreadyHave": "Tev jau ir „{{name}}”.",
+    "keepBothAs": "Paturēt abus („{{name}}”)"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Izvēlies mapi (kartes lejupielādi, citas spēles cstrike mapi…): tur atrastie trūkstošie faili tiek nokopēti spēlē un blakus projektam",
@@ -1365,9 +1456,11 @@
     "sides": "Malas",
     "tubeWidth": "Caurules platums",
     "wall": "Siena",
-    "oneBrush": "Viens brašs. ",
-    "dragItOut": "Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
-    "theTopsSize": "Augšas izmērs kā daļa no pamatnes: 0 saiet smailē, vairāk to nogriež plakanu"
+    "theTopsSize": "Augšas izmērs kā daļa no pamatnes: 0 saiet smailē, vairāk to nogriež plakanu",
+    "oneBrushHelp": "Viens brašs. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
+    "brushesHelp_zero": "{{count}} braši. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
+    "brushesHelp_one": "{{count}} brašs. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs.",
+    "brushesHelp_other": "{{count}} braši. Izvelc to 3D vai augšskatā; kaste, ko velc, ir tās ārējais izmērs."
   },
   "tour": {
     "firstMapTour": "Pirmās kartes ceļvedis",
@@ -1398,8 +1491,8 @@
   "vertexActions": {
     "merging": "Apvieno…",
     "mergeCorners": "Apvienot stūrus",
-    "dragAnEdgeOrFace": "+vilkt malas vai virsmas vidu, lai to sadalītu.",
-    "thePickedCorners": "Atlasītie braša stūri kļūst par vienu stūri to vidū (nometot stūri uz cita, tie arī apvienojas)"
+    "thePickedCorners": "Atlasītie braša stūri kļūst par vienu stūri to vidū (nometot stūri uz cita, tie arī apvienojas)",
+    "keyDragToSplit": "{{key}}+vilkt malas vai virsmas vidu, lai to sadalītu."
   },
   "commands": {
     "lockedItCantBePicked": "Bloķēts: to nevar atlasīt skatos, kamēr neatslēdz (Struktūra vai Shift+L visiem).",
@@ -1618,7 +1711,9 @@
     "findWhatsInside": "Vispirms kaut ko atlasi, lai atrastu, kas tajā ir.",
     "pickSomethingFirstToHide": "Vispirms kaut ko atlasi, lai to paslēptu.",
     "pickSomethingFirstToLock": "Vispirms kaut ko atlasi, lai to bloķētu.",
-    "frame": "Vispirms kaut ko atlasi, lai to fokusētu."
+    "frame": "Vispirms kaut ko atlasi, lai to fokusētu.",
+    "undoWhat": "Atsaukt: {{what}}",
+    "redoWhat": "Atcelt atsaukšanu: {{what}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1675,7 +1770,13 @@
     "pasteIntoEntities": "Ielīmēt {{key}} (entītijas: {{count}})",
     "copyAValueFirst": "Vispirms nokopē vērtību",
     "itsKeysButNot": "Tās atslēgas, bet ne klasi, vietu, braša modeli vai nosaukumu",
-    "paste": "Ielīmēt {{key}}"
+    "paste": "Ielīmēt {{key}}",
+    "copyRow": "Kopēt: {{what}}",
+    "pasteRow": "Ielīmēt: {{what}}",
+    "copyKey": "Kopēt {{key}}",
+    "emptyValue": "(tukšs)",
+    "quotedValue": "„{{value}}”",
+    "quotedFrom": "„{{value}}” (no {{key}})"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "Viens burts katram rīkam, Ctrl – rediģēšanai",
@@ -1840,11 +1941,9 @@
     "keepBoth": "Paturēt abas",
     "keepBehind": "Paturēt aizmuguri",
     "show": "Rādīt",
-    "worldBrushes": "Pasaules braši (",
     "nothingHidden": "Nekas nav paslēpts",
     "clickToChooseDoubleClick": "Klikšķini, lai izvēlētos. Dubultklikšķis nokrāso atlasīto.",
     "notFound": "nav atrasts",
-    "showMore2": "Rādīt vairāk (",
     "texturesDot_zero": "{{count}} tekstūras.",
     "texturesDot_one": "{{count}} tekstūra.",
     "texturesDot_other": "{{count}} tekstūras.",
@@ -1877,7 +1976,8 @@
     "facetsRoundTheMiddle": "Šķautnes ap vidu (4-32)",
     "howManyPieces3": "Cik gabalu (3-64)",
     "showEverythingBrings": "Pagaidām paslēpt atlasīto (Rādīt visu to atgriež)",
-    "brush": "Brašs"
+    "brush": "Brašs",
+    "worldBrushesCount": "Pasaules braši ({{count}})"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Kamera {{number}} saglabāta. Nospied {{number}}, lai atgrieztos šeit.",

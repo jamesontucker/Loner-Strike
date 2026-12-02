@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { Info } from "../../../ui";
 import { alignOf, texUrl } from "./editorApi";
 import { facesOf, useEditor, type FaceRef } from "./store";
-import { tr } from "../../../i18n";
+import { tr, Trans } from "../../../i18n";
 
 const round = (x: number, k = 1000) => Math.round(x * k) / k;
 
@@ -206,7 +206,7 @@ export function FaceSheet() {
         </button>
       </div>
       <p className="small-note muted p5-face-mouse">
-        {tr("editor:faceSheet.inThe3dView")} <b>{tr("editor:faceSheet.rightClick")}</b> {tr("editor:faceSheet.aFaceToPaint")}{texture}”; <b>{tr("editor:faceSheet.altRightClick")}</b> {tr("editor:faceSheet.paintItAndCarry")}{" "}<b>{tr("editor:faceSheet.altClick")}</b> {tr("editor:faceSheet.picksUpAFacesTexture")}
+        <Trans t={tr} k="editor:faceSheet.mouseHelp" vars={{ texture }} components={{ b: <b /> }} />
       </p>
       <label className="editor-check" title={tr("editor:faceSheet.texturesStayPut")}>
         <input type="checkbox" checked={lock} onChange={(e) => s.set({ textureLock: e.target.checked })} /> {tr("editor:faceSheet.textureLockWhenMovingBrushes")}

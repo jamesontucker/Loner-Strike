@@ -636,7 +636,7 @@ export function Outline() {
         </button>
       )}
       <button type="button" className="editor-tree-head" aria-expanded={open.world} onClick={() => toggle("world")}>
-        {tr("editor:panels.worldBrushes")}{world.length})
+        {tr("editor:panels.worldBrushesCount", { count: world.length })}
       </button>
       {open.world &&
         world.slice(0, more).map((b) => (
@@ -838,7 +838,7 @@ export function TextureBrowser() {
       </div>
       {all.length > more && (
         <button type="button" className="btn small" onClick={() => setMore(more + 200)}>
-          {tr("editor:panels.showMore2")}{all.length - more} left)
+          {tr("editor:outlinePanel.showMoreLeft", { count: all.length - more })}
         </button>
       )}
     </section>

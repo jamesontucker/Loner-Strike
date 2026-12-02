@@ -19,10 +19,10 @@ export function propItems(): MenuItem[] {
 
 /** A Transform row's menu (or the whole Transform's, from its header). */
 export function transformItems(row?: XfRow): MenuItem[] {
-  const what = row ? rowWord(row) : "Transform";
+  const what = row ? rowWord(row) : tr("editor:inspectParts.transform");
   return [
-    { label: `Copy ${what}`, run: () => copyTransform(row), keys: row ? undefined : k("edit.copyTransform") },
-    { label: `Paste ${what}`, run: () => void pasteTransform(row), disabled: !canPasteTransform(row), keys: row ? undefined : k("edit.pasteTransform") },
+    { label: tr("editor:inspectMenus.copyRow", { what }), run: () => copyTransform(row), keys: row ? undefined : k("edit.copyTransform") },
+    { label: tr("editor:inspectMenus.pasteRow", { what }), run: () => void pasteTransform(row), disabled: !canPasteTransform(row), keys: row ? undefined : k("edit.pasteTransform") },
     ...(row ? [{ get label() { return tr("editor:inspectMenus.copyTheWholeTransform"); }, run: () => copyTransform() }, { get label() { return tr("editor:inspectMenus.pasteTheWholeTransform"); }, run: () => void pasteTransform(), disabled: !canPasteTransform() }] : []),
     null,
     ...propItems(),
@@ -34,8 +34,8 @@ export function keyItems(key: string, value: string): MenuItem[] {
   const c = clipNow();
   const n = useEditor.getState().sel.entities.length;
   return [
-    { label: `Copy ${key}`, run: () => copyValue(key, value), tip: value ? `"${value}"` : "(empty)" },
-    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, count: n }) : tr("editor:inspectMenus.paste", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? `"${c.value}" (from ${c.key})` : tr("editor:inspectMenus.copyAValueFirst") },
+    { label: tr("editor:inspectMenus.copyKey", { key }), run: () => copyValue(key, value), tip: value ? tr("editor:inspectMenus.quotedValue", { value }) : tr("editor:inspectMenus.emptyValue") },
+    { label: n > 1 ? tr("editor:inspectMenus.pasteIntoEntities", { key, count: n }) : tr("editor:inspectMenus.paste", { key }), run: () => void pasteValue(key), disabled: c?.kind !== "value", tip: c?.kind === "value" ? tr("editor:inspectMenus.quotedFrom", { value: c.value, key: c.key }) : tr("editor:inspectMenus.copyAValueFirst") },
     null,
     ...propItems(),
   ];

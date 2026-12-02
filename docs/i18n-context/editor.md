@@ -69,15 +69,16 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 ## Keys
 
 ### assetPicker, assetPreview, modelPreview
-- `pickAFromTheGames`, `kind`: `{{kind}}` is an English word for now (model, sprite, sound).
+- `pickFromGame.*`, `pickInContentFirst.*`, `chooseKind.*`: one key per kind (model, sprite, sound).
 
 ### axisTriad, p5Dialogs (coordinates)
 - Z up, X east, Y north: keep the axis letters; "east/north" are compass words.
 
 ### budgetPanel: engine limits panel
 - `precache`: a tab name (noun, "Precache"), tight.
-- "Y" in `modelsWhatMode`, `soundsWhatMode`, `modelsWhat`, `soundsWhat`, `gameShare` is a
-  name (who measured it). Keep "Y" as is.
+- `modelsWhatMode`, `soundsWhatMode`, `modelsWhat`, `soundsWhat`, `gameShare`: the game's share
+  was measured once on a test server.
+- `sharesEstimate`: under the list of what uses a budget (an estimate, not the compiler's count).
 - `compileAgainToUpdate` starts with ". " and is appended to the previous sentence.
 - `headroom*`: `<b>` around the numbers with their nouns.
 
@@ -98,8 +99,11 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `compile`, `playtest`: buttons, very tight. `quality` options `fast` / `normal` / `final`.
 - `step.*`: status of each stage (Waiting, Running, Done...), tight.
 - `teachBots`: verb ("teach the bots the map"); bots learn paths on a hidden server.
-- `lowPriority`, `made`, `inTheGamesMaps`, `theMap`: fragments appended to other text (note the
-  leading space or comma).
+- `made`, `inTheGamesMaps`, `theMap`: appended to other text (note the leading space).
+- `compiledIn`, `lastCompileOk`/`Stopped`/`Failed`, `lastPlaytestOk`/`Stopped`/`Failed`: whole
+  lines, `<b>` around the label; `{{when}}` is "just now", "5 min ago" or a date. `took`,
+  `problems`, `warnings`: short sentences that may follow the last compile line.
+- `usesAllCores`, `usesSomeCores`: whole sentences (low priority included).
 - `save`: label "Save as" before a map name field.
 - `remix`: verb (make your own copy of a Community map).
 
@@ -113,8 +117,8 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `favorite` (noun/heading), `favorites` (tab with ★), `recent` (tab).
 - `in`, `from`, `used`, `where`: detail labels (In folder, From source, Used by).
 - `make`: button "Make it" (create the new folder).
-- `setUpTheGame`: `{{section}}s` adds an English "s" to a section word; build the sentence so it
-  reads well, keep `{{section}}`.
+- `setUpTheGameFor.*`, `searchIn.*`: one key per kind (model, sprite, sound).
+- `sourceDownloaded`, `sourceCommunity`: where a file came from (tooltip/label).
 - `theGamesOwn`, `valveTheGamesOwn`: files shipped with the game (Valve's).
 - `dragOntoTheMap` contains `\n` (a line break in a tooltip): keep it.
 
@@ -132,7 +136,7 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 ### dock, dockPanels, dockState, layout, panes: panel docking and views
 - `dockPanels.*` short tab names (Content, Inspect, Outline...), very tight.
 - `dock.letGoToCancel`, `floatHere`, `here`: start with "· " and follow a drop hint.
-- `dock.resizeThePanels`: `{{side}}` is English left/right/bottom for now.
+- `dock.resizePanels.*`: one key per side (left, right, bottom).
 - `panes.single` / `quad` / `two`: layout button labels, tight.
 - `dockState.hammer`, `defaultUnrealLike`: layout preset names.
 
@@ -140,26 +144,29 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `entityForm.newKey`, `value`: entity property name/value fields.
 - `entityForm.help.*`: help for raw keys; keep the numbers and code values.
 - `inspectParts.angleRound.*`: Roll/Pitch/Yaw (rotation names). Use your 3D community's words.
-- `inspectParts.typeAPositionOrDrag`: `{{id}}` is X/Y/Z, `{{part}}` Location/Size, `{{step}}`
-  a number of units.
-- `inspectParts.pickedTheFirstFaces`: `{{facing}}` is a direction phrase like "up".
-- `inspectClip.theTransform`: fills `{{what}}` in `copied`/`pasted`.
+- `inspectParts.typeAPositionOrDrag`: `{{id}}` is X/Y/Z, `{{part}}` its compass word
+  (`inspectParts.axisWord.*`: east, north, up), `{{step}}` a number of units.
+- `inspectParts.dir.*`: which way a face points ("up (+Z)", "east (+X)"). Shown alone after
+  "Facing", and as `{{facing}}` in `mostlySloped` and `pickedTheFirstFaces`: write them so they
+  fit all three (an adverb like "upward"/"to the east" usually does).
+- `inspectClip.copied`/`pasted`/`onlyPointEntitiesTake`: `{{what}}`/`{{part}}` is a Transform
+  row name (`inspectParts.location`, `rotation`, `size`, `scale`) or `inspectClip.theTransform`.
+- `inspectMenus.copyRow`/`pasteRow`: `{{what}}` the same row names (or `inspectParts.transform`).
 
 ### faceSheet: texture alignment sheet
 - `shift`, `scale`, `turn`, `fit`, `align`, `justify`: short column/button labels.
   "Shift" here means move the texture (offset), not the Shift key.
 - `across` / `down`: the texture's horizontal and vertical directions on the face.
 - `toTheWorld`, `toTheFace`, `toTheView`: alignment modes (projection).
-- Sentence split around bold key names: `inThe3dView` + `rightClick` + `aFaceToPaint` +
-  texture + `altRightClick` + `paintItAndCarry` + `altClick` + `picksUpAFacesTexture`.
-  Translate the pieces so they read in that order; `aFaceToPaint` ends with an opening quote
-  “ that the texture name closes.
+- `mouseHelp`: one paragraph, `<b>` around the mouse actions, `{{texture}}` a texture name.
 
 ### frameTime
 - `stats`: `\n` line breaks; fps, p50, p95, ms stay.
 
 ### hintsDock, historyPanel, iOPanel (I/O: what triggers what)
 - `iOPanel.nothingHasThisName` starts with ”: and follows a quoted name.
+- `iOPanel.entityNamed` / `entityNumber`: how an entity is named in the list (class and name, or
+  class and number).
 - `ioGraph.*`: arrow labels between entities (fires, kills, waits on, points at), lowercase.
 - `iOPanel.afterSeconds`: delay on a link.
 
@@ -168,8 +175,9 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `gapNextToMore`: `{{brush}}` is a brush number; `{{others}}` more numbers.
 
 ### mapEditor: start screen and status
-- `unsavedWork` + name + `kept`/`stillOpen` + ": N brushes, N " + `entitiesTheEditorMay`:
-  one sentence in pieces (quotes split across keys). The count words between are English.
+- `recovered`, `recoveredWhen`: `{{brushes}}`/`{{entities}}` are `count.brushes`/`count.entities`
+  ("3 brushes"), `{{when}}` a date and time. `stillOpen`, `stillOpenDirty`, `backTo`: the map
+  still open in the app. `untitled`: name of a map never saved.
 - `beta`: a badge, keep short.
 - `zUp`: small axis label.
 - `stats`, `statsAutosaved`: status bar, `{{time}}` is a clock time.
@@ -179,6 +187,8 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
   is a count phrase.
 
 ### menuBar, commands: the menu bar and every command
+- `menuBar.menu.*`: the menu names (File, Edit, Brush...), very tight.
+- `commands.undoWhat`/`redoWhat`: `{{what}}` is the step's own label.
 - `commands.*` are menu items and command-palette entries (short, verbs) paired with a
   longer hint key (sentence). Menu items: keep them short.
 - `menuBar.view`, `top`, `front`, `side`: view names (Top = seen from above). Tight.
@@ -197,22 +207,22 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `navHelp.*`: same pattern; `f`, `z` are key letters, don't translate.
 
 ### outlinePanel: the Outline list
-- `showMore`, `panels.worldBrushes`, `panels.showMore2`: end with "(" and a number follows.
-- `doubleClickToFrameRight` starts with ". " and follows a name.
+- `filter.*`: the "Show only" choices; `filterCount` adds a number to one.
+- `showMoreLeft` (also used by Panels), `panels.worldBrushesCount`: counts in parentheses.
+- `footLine`: `{{stats}}` is `things`, `pickedCount` and `hiddenCount` joined with " · ".
+- `brushN`, `folderN`: default names (a new folder's name is saved in the map).
 - `lock`, `unlock`, `hide`, `show`, `fold`, `unfold`: icon button tooltips (verbs).
 
 ### p5Dialogs: Find and replace, Transform, Line up, Go to number, Grid, Map information
 - `compilerNumbers` vs `editorNumbers`: brush/entity numbering in compiler messages vs here.
 - `bottoms`, `lowSides`, `tops`, `highSides`, `middles`: alignment options.
-- `points`: unit word after a number. `theRight`, `upTheScreen`, `zIsHeightAPlayer`: start with
-  a space and a parenthesis, appended after an axis line.
+- `axisLine.X`/`Y`/`Z`: one line per axis in Help > Coordinates; `<b>` around the letter.
 - `entity0Brush12`: an example value, keep "Entity 0, Brush 12" structure.
-- `hasBrushEs`: "brush(es)" in English, but it gets a numeric `{{count}}`, so your language
-  can add `hasBrushEs_one`, `_few`, `_other` forms.
+- `entityHasBrushes`, `theWorldHasBrushes`, `thereAreEntitiesBesides`: plurals by `{{count}}`.
 
 ### prefabPanel
 - `doorWall`, `coverWood`, `marketStall`: placeholder examples in fields; translate.
-- `keepBoth` + name + ”): `keepBoth` ends with an opening quote. `youAlready` likewise.
+- `youAlreadyHave`, `keepBothAs`: `{{name}}` is a prefab name (`keepBothAs` the free name it would get).
 - `madeByMe`, `fromCommunity`, `fromAFile`, `starterPrefabs`: filter options.
 
 ### projectPanel, unsaved, store
@@ -237,10 +247,11 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 
 ### tour: first map tour
 - `room`, `hollow`, `light`, `spawns`, `play`: step tick labels, one word.
+- `{{keys}}`: the step's shortcut in parentheses with a leading space (" (B)", " (B or Shift+B)"),
+  or empty.
 
 ### vertexActions
-- `ctrl` + `dragAnEdgeOrFace`: "Ctrl-drag an edge…"; second half starts with "-drag". On Mac
-  the key shown is still "Ctrl" here.
+- `keyDragToSplit`: `{{key}}` is Ctrl (or ⌘ on a Mac), as in "Ctrl-drag an edge…".
 
 ### count, classes, flatHandles, extrude, sceneExtras, contentApi
 - `classes.*`: friendly names for entity classes in pickers (key = class name, stays).

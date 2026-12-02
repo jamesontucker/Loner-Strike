@@ -13,9 +13,9 @@ import { PaneCtx } from "./panes";
 import { tr } from "../../../i18n";
 
 export const AXES = [
-  { id: "X", word: "east", colour: "#ff5f56", three: new THREE.Vector3(1, 0, 0) },
-  { id: "Y", word: "north", colour: "#5fd35f", three: new THREE.Vector3(0, 0, -1) },
-  { id: "Z", word: "up", colour: "#5aa0ff", three: new THREE.Vector3(0, 1, 0) },
+  { id: "X", colour: "#ff5f56", three: new THREE.Vector3(1, 0, 0) },
+  { id: "Y", colour: "#5fd35f", three: new THREE.Vector3(0, 0, -1) },
+  { id: "Z", colour: "#5aa0ff", three: new THREE.Vector3(0, 1, 0) },
 ] as const;
 
 /** (a getter: text in the current language) */

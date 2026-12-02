@@ -34,7 +34,7 @@ import { EMPTY_SEL, facesOf, useEditor, type ViewId } from "./store";
 /** How often unsaved changes are written to the autosave file. */
 const AUTOSAVE_MS = 3 * 60 * 1000;
 import "./editor.css";
-import { tr } from "../../../i18n";
+import { fmtDate, tr } from "../../../i18n";
 import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selection
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
@@ -108,7 +108,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
     void api.getRecentShown().then((r) => !r.error && setRecent(r.files ?? []));
     void api.getRecovery().then((r) => !r.error && setRec(r));
   }, []);
-  const when = rec?.time ? new Date(rec.time * 1000).toLocaleString() : "";
+  const when = rec?.time ? fmtDate(rec.time * 1000, { dateStyle: "short", timeStyle: "short" }) : "";
   return (
     <div className="tools-page">
       <section className="panel editor-start">
@@ -122,7 +122,7 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
         {rec?.found && (
           <div className="banner editor-recover" role="status">
             <span>
-              {tr("editor:mapEditor.unsavedWork")}{rec.name || "Untitled"}{tr("editor:mapEditor.kept")}{when ? ` (${when})` : ""}: {rec.brushes ?? 0} brushes, {rec.entities ?? 0} {tr("editor:mapEditor.entitiesTheEditorMay")}
+              {tr(when ? "editor:mapEditor.recoveredWhen" : "editor:mapEditor.recovered", { name: rec.name || tr("editor:mapEditor.untitled"), when, brushes: tr("editor:count.brushes", { count: rec.brushes ?? 0 }), entities: tr("editor:count.entities", { count: rec.entities ?? 0 }) })}
             </span>
             <span className="editor-recover-actions">
               <button type="button" className="btn small primary" disabled={!!busy} onClick={() => onPick("recover")}>
@@ -138,11 +138,11 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
         {open && (
           <div className="banner editor-recover" role="status">
             <span>
-              “{open.name}{tr("editor:mapEditor.stillOpen")}{open.dirty ? tr("editor:mapEditor.unsavedChanges") : ""}.
+              {tr(open.dirty ? "editor:mapEditor.stillOpenDirty" : "editor:mapEditor.stillOpen", { name: open.name })}
             </span>
             <span className="editor-recover-actions">
               <button type="button" className="btn small primary" disabled={!!busy} onClick={open.go}>
-                {tr("editor:mapEditor.back")}{" "}{open.name}
+                {tr("editor:mapEditor.backTo", { name: open.name })}
               </button>
             </span>
           </div>

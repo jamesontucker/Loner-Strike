@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useConfirm } from "../../../ui";
 import { CommandPalette, CheatSheet, KeyEditor } from "./CommandPalette";
-import { askHooks, commands, fileHooks, importOther, playtestNow, publishMap, type Command, type Menu } from "./commands";
+import { askHooks, commands, fileHooks, importOther, menuName, playtestNow, publishMap, type Command, type Menu } from "./commands";
 import * as api from "./editorApi";
 import type { RecentFile } from "./editorApi";
 import { BusyLabel } from "./Panels";
@@ -88,7 +88,7 @@ export function MenuBar() {
               onClick={() => setOpen(open === m ? null : m)}
               onPointerEnter={() => open && open !== m && setOpen(m)}
             >
-              {m}
+              {menuName(m)}
             </button>
             {open === m && <MenuList menu={m} onDone={() => setOpen(null)} recent={m === "File" ? recent : []} openRecent={openRecent} removeMissing={() => setRecent(api.removeMissingRecent(recent))} />}
           </div>

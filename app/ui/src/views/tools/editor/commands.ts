@@ -29,6 +29,8 @@ import { tr } from "../../../i18n";
 
 // 1.0.1: Brush (Hammer's Tools menu) holds what shapes brushes, so Edit fits a short window
 export type Menu = "File" | "Edit" | "Brush" | "View" | "Select" | "Tools" | "Map" | "Help";
+/** A menu's name in the current language. */
+export const menuName = (m: Menu) => tr(`editor:menuBar.menu.${m.toLowerCase()}`);
 export type Command = {
   id: string;
   label: string;
@@ -244,8 +246,8 @@ export function commands(): Command[] {
     { id: "file.props", get label() { return tr("editor:commands.mapProperties"); }, menu: "File", get hint() { return tr("editor:commands.skyWadsSunAndRules"); }, run: () => S().set({ dialog: "props" }) },
 
     // Edit
-    { id: "edit.undo", get label() { return tr("editor:commands.undo"); }, menu: "Edit", hint: s.doc?.undo ? `Undo ${s.doc.undo}` : undefined, when: () => !!S().doc?.undo, get needs() { return tr("editor:commands.nothingToUndo"); }, run: () => void S().undo(), fly: true },
-    { id: "edit.redo", get label() { return tr("editor:commands.redo"); }, menu: "Edit", hint: s.doc?.redo ? `Redo ${s.doc.redo}` : undefined, when: () => !!S().doc?.redo, get needs() { return tr("editor:commands.nothingToRedo"); }, run: () => void S().redo(), fly: true },
+    { id: "edit.undo", get label() { return tr("editor:commands.undo"); }, menu: "Edit", hint: s.doc?.undo ? tr("editor:commands.undoWhat", { what: s.doc.undo }) : undefined, when: () => !!S().doc?.undo, get needs() { return tr("editor:commands.nothingToUndo"); }, run: () => void S().undo(), fly: true },
+    { id: "edit.redo", get label() { return tr("editor:commands.redo"); }, menu: "Edit", hint: s.doc?.redo ? tr("editor:commands.redoWhat", { what: s.doc.redo }) : undefined, when: () => !!S().doc?.redo, get needs() { return tr("editor:commands.nothingToRedo"); }, run: () => void S().redo(), fly: true },
     { id: "edit.history", get label() { return tr("editor:commands.undoHistory"); }, menu: "Edit", get hint() { return tr("editor:commands.clickAStepToGo"); }, run: () => openTab("history") },
     { id: "edit.cut", get label() { return tr("editor:commands.cut"); }, menu: "Edit", sep: true, when: hasSel, needs: tr("editor:commands.pickSomethingFirst"), run: () => void copySelection(true) },
     { id: "edit.copy", get label() { return tr("editor:commands.copy"); }, menu: "Edit", when: hasSel, needs: tr("editor:commands.pickSomethingFirstToCopy"), run: () => void copySelection(false) },

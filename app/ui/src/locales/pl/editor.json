@@ -4,11 +4,23 @@
     "choose": "Wybierz…",
     "useSelected": "Użyj zaznaczonego",
     "readingTheGamesFolders": "Odczytywanie folderów gry…",
-    "pickAFromTheGames": "Wybierz z plików gry (typ: {{kind}})",
     "showInTheContentBrowser": "Pokaż {{label}} w przeglądarce zasobów",
-    "pickAInTheContent": "Najpierw wybierz w przeglądarce zasobów (typ: {{kind}})",
     "usePickedInTheContent": "Użyj {{path}} (wybrane w przeglądarce zasobów)",
-    "kind": "Wybierz (typ: {{kind}})"
+    "pickFromGame": {
+      "model": "Wybierz model z plików gry",
+      "sprite": "Wybierz sprite'a z plików gry",
+      "sound": "Wybierz dźwięk z plików gry"
+    },
+    "pickInContentFirst": {
+      "model": "Najpierw wybierz model w przeglądarce zasobów",
+      "sprite": "Najpierw wybierz sprite'a w przeglądarce zasobów",
+      "sound": "Najpierw wybierz dźwięk w przeglądarce zasobów"
+    },
+    "chooseKind": {
+      "model": "Wybierz model",
+      "sprite": "Wybierz sprite'a",
+      "sound": "Wybierz dźwięk"
+    }
   },
   "assetPreview": {
     "notFound": "nie znaleziono",
@@ -38,23 +50,23 @@
     "over90PlaytestAndPublish": "Powyżej 90%: {{count}}. Playtest i Publikacja najpierw zapytają.",
     "precachedModels": "Modele w precache",
     "precachedSounds": "Dźwięki w precache",
-    "modelsWhatMode": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone przez Y), {{map}} tej mapy (modele, sprite'y i brush-encje: {{brushEntities}}) oraz {{modeCount}} trybu {{mode}}; paskowany koniec to rezerwa strażnika: {{reserve}}",
-    "soundsWhatMode": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone przez Y), {{map}} tej mapy oraz {{modeCount}} trybu {{mode}} (2 dźwięki na rodzaj); paskowany koniec to rezerwa strażnika: {{reserve}}",
+    "modelsWhatMode": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy (modele, sprite'y i brush-encje: {{brushEntities}}) oraz {{modeCount}} trybu {{mode}}; paskowany koniec to rezerwa strażnika: {{reserve}}",
+    "soundsWhatMode": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy oraz {{modeCount}} trybu {{mode}} (2 dźwięki na rodzaj); paskowany koniec to rezerwa strażnika: {{reserve}}",
     "modelsFix": "Używaj mniej różnych modeli i sprite'ów; każda brush-encja też się liczy (func_detail nie).",
     "soundsFix": "Używaj tych samych dźwięków na drzwiach, przyciskach i ambient_generic; każdy typ stwora wnosi wszystkie swoje dźwięki.",
     "headroomMode": "{{mode}}: zapas <b>{{sounds}} dźwięków</b> i <b>{{models}} modeli</b> (po rezerwie strażnika).",
     "headroomRoster": "{{mode}} z tym składem ({{roster}}): zapas <b>{{sounds}} dźwięków</b> i <b>{{models}} modeli</b> (po rezerwie strażnika).",
     "headroomNoMode": "Zapas <b>{{sounds}} dźwięków</b> i <b>{{models}} modeli</b> po rezerwie strażnika (nie wybrano trybu: Rozgrywka › Zestawy trybów › Zrobiona dla dodaje jego stwory).",
-    "gameShare": "Udział gry to pomiar Y na mapie Loner-Strike; mapy standardowe się różnią.",
+    "gameShare": "Udział gry zmierzono na serwerze testowym z mapą Loner-Strike; mapy standardowe się różnią.",
     "slotsTheCreatureGuardKeeps": "Sloty, które strażnik stworów trzyma wolne: {{reserve}} (ls_creature_reserve)",
     "compileAgainToUpdate": ". Skompiluj ponownie, aby zaktualizować.",
     "countAgainAndRead": "Policz ponownie (i odczytaj ostatnią kompilację)",
     "clickForWhatUses": "{{what}}. Kliknij, aby zobaczyć, co tego używa.",
-    "shares": "Udziały: {{basis}}.",
     "precachedModelsAboutCount": "Modele w precache: około {{count}} z 512",
     "precachedSoundsAboutCount": "Dźwięki w precache: około {{count}} z 512",
-    "modelsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone przez Y), {{map}} tej mapy (modele, sprite'y i brush-encje: {{brushEntities}}); paskowany koniec to rezerwa strażnika: {{reserve}}",
-    "soundsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone przez Y), {{map}} tej mapy; paskowany koniec to rezerwa strażnika: {{reserve}}"
+    "modelsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy (modele, sprite'y i brush-encje: {{brushEntities}}); paskowany koniec to rezerwa strażnika: {{reserve}}",
+    "soundsWhat": "gra, mapa i pluginy przed stworami (około {{base}}, zmierzone na serwerze testowym), {{map}} tej mapy; paskowany koniec to rezerwa strażnika: {{reserve}}",
+    "sharesEstimate": "Udziały to szacunek na podstawie ścian każdego brusha (skośne ściany kosztują więcej); liczby samej kompilacji są wyżej."
   },
   "checksPanel": {
     "checks": "Kontrola",
@@ -109,7 +121,6 @@
       "performance": "Wydajność",
       "files": "Pliki i tryby"
     },
-    "fixAll": "Napraw wszystkie ({{count}}): {{fix}}",
     "dotsWhereTheProblems": "Kropki tam, gdzie są problemy, i miękkie kule nad ciężkimi widokami i ciemnymi pomieszczeniami",
     "select": "Zaznacz",
     "flyThe3dView": "Przeleć tam widokiem 3D",
@@ -117,7 +128,11 @@
     "noProblemsFoundLeaks": "Nie znaleziono problemów. (Leaki wychodzą przy kompilacji mapy).",
     "texturesArentCheckedUntil": "Tekstury nie są sprawdzane, dopóki gra nie zostanie zainstalowana na tym komputerze.",
     "clickAFloor": "Kliknij podłogę w widoku, aby to postawić.",
-    "replace": "Zamień na {{texture}}"
+    "replace": "Zamień na {{texture}}",
+    "fixAll_one": "Napraw wszystkie ({{count}}): {{fix}}",
+    "fixAll_few": "Napraw wszystkie ({{count}}): {{fix}}",
+    "fixAll_many": "Napraw wszystkie ({{count}}): {{fix}}",
+    "fixAll_other": "Napraw wszystkie ({{count}}): {{fix}}"
   },
   "commandPalette": {
     "findACommand": "Znajdź polecenie",
@@ -176,14 +191,11 @@
     "bots": "Boty",
     "teachBotsTheMapFirst": "Najpierw naucz boty mapy",
     "skipStartsTheGameNow": "Pomiń uruchamia grę od razu. Boty będą błądzić, dopóki nie poznają mapy.",
-    "compiled": "Skompilowano",
     "cancel": "Anuluj",
     "goToLeak": "Idź do leaka",
     "goToItsStart": "Idź na początek",
     "goToItsEnd": "Idź na koniec",
-    "lastCompile": "Ostatnia kompilacja",
     "openTheFullLog": "Otwórz pełny log",
-    "lastPlaytest": "Ostatni playtest",
     "openThePlaytestLog": "Otwórz log playtestu",
     "compilerOutput": "Wyjście kompilatora",
     "itsOwnLicense": "własna licencja",
@@ -210,7 +222,7 @@
     "botsWerentTaught": "Boty nie zostały nauczone {{map}}: {{error}}",
     "botsLearned": "Boty poznały {{map}}.",
     "notSentToServers": "Nie wysłano na serwery: {{error}}",
-    "usesAllCores": "Używa wszystkich rdzeni ({{cores}})",
+    "usesAllCores": "Używa wszystkich rdzeni ({{cores}}), z niskim priorytetem.",
     "soFar": "Na razie {{time}}",
     "bigMapsLikeThisOne": "Duże mapy jak ta (brushe: {{brushes}}) mogą zająć 20 minut lub więcej.",
     "cameFromCommunity": "{{map}} pochodzi ze Społeczności.",
@@ -237,15 +249,12 @@
     "playtestAnyway": "Mimo to playtest",
     "teachingBots": "Uczenie botów…",
     "downloadSdhlt": "Pobierz SDHLT ({{size}})",
-    "lowPriority": ", z niskim priorytetem.",
     "made": " (zrobiona dla)",
     "notRun": "Nie uruchomiono",
     "inTheGamesMaps": " Jest w folderze map gry.",
     "makeAPackageToShare": "Zrób paczkę, aby udostępnić ją w Narzędzia > Społeczność",
     "save": "Zapisz jako",
     "sharedWithoutItsEditable": "{{name}} udostępniono bez edytowalnego źródła; Społeczność to zaznacza, jeśli nie da się zrobić remiksu",
-    "startedTheGame": "uruchomiono grę",
-    "didntStartTheGame": "nie uruchomiono gry",
     "justNow": "przed chwilą",
     "botsDidntLearn": "Boty nie nauczyły się {{map}}. {{reason}} Znajdą drogę w trakcie gry.",
     "teachBots": "Naucz boty",
@@ -272,7 +281,7 @@
     "sendingToServers_few": "Wysyłanie na {{count}} serwery…",
     "sendingToServers_many": "Wysyłanie na {{count}} serwerów…",
     "sendingToServers_other": "Wysyłanie na {{count}} serwera…",
-    "usesSomeCores": "Używa {{threads}} z {{cores}} rdzeni",
+    "usesSomeCores": "Używa {{threads}} z {{cores}} rdzeni, z niskim priorytetem.",
     "needsSdhlt": "Kompilacja map wymaga <b>SDHLT</b>, darmowego kompilatora map GoldSrc (około {{size}}). Pobrać?",
     "aHiddenServerLoads": "Ukryty serwer wczytuje mapę, a bot ją przechodzi, więc boty znają drogę od pierwszej rundy.",
     "flyAlongTheLine": "Przeleć wzdłuż linii do dziury i zaznacz brush obok niej",
@@ -293,7 +302,23 @@
     "puttingTheMap": "Wrzucanie mapy do gry…",
     "theMap": " Poprzednia mapa o tej nazwie ma kopię zapasową.",
     "skippedTeachBots": "Pominięto (nauka botów wyłączona).",
-    "mapInTime": "Skompilowano {{map}} w {{time}}."
+    "mapInTime": "Skompilowano {{map}} w {{time}}.",
+    "compiledIn": "Skompilowano <b>{{map}}</b> ({{size}}) w {{time}}.",
+    "lastCompileOk": "<b>Ostatnia kompilacja</b> {{map}}: skompilowano {{when}}.",
+    "lastCompileStopped": "<b>Ostatnia kompilacja</b> {{map}}: zatrzymano {{when}}.",
+    "lastCompileFailed": "<b>Ostatnia kompilacja</b> {{map}}: nie skończyła się {{when}}.",
+    "lastPlaytestOk": "<b>Ostatni playtest</b>: uruchomiono grę {{when}}.",
+    "lastPlaytestStopped": "<b>Ostatni playtest</b>: zatrzymano {{when}}.",
+    "lastPlaytestFailed": "<b>Ostatni playtest</b>: nie uruchomiono gry {{when}}.",
+    "took": "Trwała {{time}}.",
+    "problems_one": "{{count}} problem.",
+    "problems_few": "{{count}} problemy.",
+    "problems_many": "{{count}} problemów.",
+    "problems_other": "{{count}} problemu.",
+    "warnings_one": "{{count}} ostrzeżenie.",
+    "warnings_few": "{{count}} ostrzeżenia.",
+    "warnings_many": "{{count}} ostrzeżeń.",
+    "warnings_other": "{{count}} ostrzeżenia."
   },
   "componentPanel": {
     "searchComponents": "Szukaj komponentów",
@@ -466,11 +491,22 @@
     "dropAFileHere": "{{folder}}: upuść tu plik, aby go przenieść",
     "uses": "Użycia {{name}}",
     "wasTakenSaved": "{{from}} jest zajęte: zapisano jako {{to}}",
-    "setUpTheGame": "Zainstaluj grę na tym komputerze, aby przeglądać jej pliki ({{section}}).",
     "nothingUsedYet": "Jeszcze nic nie użyto: tu pojawi się to, co postawisz lub wybierzesz.",
     "newFolder2": "Nowy folder w {{folder}}:",
     "name": "Zmień nazwę {{name}} na:",
-    "onlyTheFirst6000AreListed": "Pokazano tylko pierwsze 6000: użyj wyszukiwania, aby znaleźć resztę."
+    "onlyTheFirst6000AreListed": "Pokazano tylko pierwsze 6000: użyj wyszukiwania, aby znaleźć resztę.",
+    "setUpTheGameFor": {
+      "model": "Zainstaluj grę na tym komputerze, aby przeglądać jej modele.",
+      "sprite": "Zainstaluj grę na tym komputerze, aby przeglądać jej sprite'y.",
+      "sound": "Zainstaluj grę na tym komputerze, aby przeglądać jej dźwięki."
+    },
+    "searchIn": {
+      "model": "Szukaj modeli",
+      "sprite": "Szukaj sprite'ów",
+      "sound": "Szukaj dźwięków"
+    },
+    "sourceDownloaded": "Pobrane",
+    "sourceCommunity": "Społeczność"
   },
   "cordonPanel": {
     "cordon": "Kordon",
@@ -502,37 +538,37 @@
     "removeBox": "Usuń ramkę {{number}}",
     "summary": {
       "on": {
-        "black_one": "Tylko w 1 ramce, zamknięcie czarne",
+        "black_one": "Tylko w {{count}} ramce, zamknięcie czarne",
         "black_few": "Tylko w {{count}} ramkach, zamknięcie czarne",
         "black_many": "Tylko w {{count}} ramkach, zamknięcie czarne",
         "black_other": "Tylko w {{count}} ramki, zamknięcie czarne",
-        "blackLights_one": "Tylko w 1 ramce, zamknięcie czarne, światła zachowane",
+        "blackLights_one": "Tylko w {{count}} ramce, zamknięcie czarne, światła zachowane",
         "blackLights_few": "Tylko w {{count}} ramkach, zamknięcie czarne, światła zachowane",
         "blackLights_many": "Tylko w {{count}} ramkach, zamknięcie czarne, światła zachowane",
         "blackLights_other": "Tylko w {{count}} ramki, zamknięcie czarne, światła zachowane",
-        "sky_one": "Tylko w 1 ramce, zamknięcie niebem",
+        "sky_one": "Tylko w {{count}} ramce, zamknięcie niebem",
         "sky_few": "Tylko w {{count}} ramkach, zamknięcie niebem",
         "sky_many": "Tylko w {{count}} ramkach, zamknięcie niebem",
         "sky_other": "Tylko w {{count}} ramki, zamknięcie niebem",
-        "skyLights_one": "Tylko w 1 ramce, zamknięcie niebem, światła zachowane",
+        "skyLights_one": "Tylko w {{count}} ramce, zamknięcie niebem, światła zachowane",
         "skyLights_few": "Tylko w {{count}} ramkach, zamknięcie niebem, światła zachowane",
         "skyLights_many": "Tylko w {{count}} ramkach, zamknięcie niebem, światła zachowane",
         "skyLights_other": "Tylko w {{count}} ramki, zamknięcie niebem, światła zachowane"
       },
       "off": {
-        "black_one": "Wyłączony: 1 ramka, zamknięcie czarne",
+        "black_one": "Wyłączony: {{count}} ramka, zamknięcie czarne",
         "black_few": "Wyłączony: {{count}} ramki, zamknięcie czarne",
         "black_many": "Wyłączony: {{count}} ramek, zamknięcie czarne",
         "black_other": "Wyłączony: {{count}} ramki, zamknięcie czarne",
-        "blackLights_one": "Wyłączony: 1 ramka, zamknięcie czarne, światła zachowane",
+        "blackLights_one": "Wyłączony: {{count}} ramka, zamknięcie czarne, światła zachowane",
         "blackLights_few": "Wyłączony: {{count}} ramki, zamknięcie czarne, światła zachowane",
         "blackLights_many": "Wyłączony: {{count}} ramek, zamknięcie czarne, światła zachowane",
         "blackLights_other": "Wyłączony: {{count}} ramki, zamknięcie czarne, światła zachowane",
-        "sky_one": "Wyłączony: 1 ramka, zamknięcie niebem",
+        "sky_one": "Wyłączony: {{count}} ramka, zamknięcie niebem",
         "sky_few": "Wyłączony: {{count}} ramki, zamknięcie niebem",
         "sky_many": "Wyłączony: {{count}} ramek, zamknięcie niebem",
         "sky_other": "Wyłączony: {{count}} ramki, zamknięcie niebem",
-        "skyLights_one": "Wyłączony: 1 ramka, zamknięcie niebem, światła zachowane",
+        "skyLights_one": "Wyłączony: {{count}} ramka, zamknięcie niebem, światła zachowane",
         "skyLights_few": "Wyłączony: {{count}} ramki, zamknięcie niebem, światła zachowane",
         "skyLights_many": "Wyłączony: {{count}} ramek, zamknięcie niebem, światła zachowane",
         "skyLights_other": "Wyłączony: {{count}} ramki, zamknięcie niebem, światła zachowane"
@@ -650,7 +686,6 @@
     "dockItOnTheRight": "Przypnij po prawej",
     "tryAgain": "Spróbuj ponownie",
     "aSeparateWindowCouldntOpen": "Nie udało się tu otworzyć osobnego okna, więc panel pływa wewnątrz edytora.",
-    "resizeThePanels": "Zmień rozmiar paneli ({{side}})",
     "thePanelStoppedWorking": "Panel {{title}} przestał działać.",
     "openTheBottomPanels": "Rozwiń dolne panele",
     "foldTheBottomPanels": "Zwiń dolne panele",
@@ -669,7 +704,12 @@
     "dockPanel": "Przypnij: {{name}}",
     "windowTitle": "{{name}} · Edytor map",
     "dock": "Przypnij: {{area}}",
-    "theirTabsTheViews": "Zwiń dolne panele do zakładek (widoki dostają miejsce)"
+    "theirTabsTheViews": "Zwiń dolne panele do zakładek (widoki dostają miejsce)",
+    "resizePanels": {
+      "left": "Zmień rozmiar lewych paneli",
+      "right": "Zmień rozmiar prawych paneli",
+      "bottom": "Zmień rozmiar dolnych paneli"
+    }
   },
   "dockPanels": {
     "content": "Zasoby",
@@ -781,7 +821,6 @@
     "toTheWorld": "Do świata",
     "toTheFace": "Do ściany",
     "toTheView": "Do widoku",
-    "picksUpAFacesTexture": "pobiera teksturę ściany.",
     "textureLockWhenMovingBrushes": "Blokada tekstur przy przesuwaniu brushy",
     "slideLeftPixels": "Przesuń w lewo o {{grid}} px",
     "slideRightPixels": "Przesuń w prawo o {{grid}} px",
@@ -790,19 +829,14 @@
     "clickAFace": "Kliknij ścianę…",
     "face": "Ściana",
     "pickUp": "Pobierz",
-    "rightClick": "prawy klik",
-    "aFaceToPaint": "na ścianę maluje ją teksturą „",
-    "altRightClick": "Alt+prawy klik",
-    "paintItAndCarry": "maluje ją i przenosi na nią wyrównanie tej ściany (tekstura biegnie dalej za róg, jak w Hammerze);",
-    "altClick": "Alt+klik",
     "paintHint": "{{texture}} (kliknij dwukrotnie, aby pomalować zaznaczone ściany)",
     "shiftClickFaces": "Shift+klik na ściany w widoku zaznacza więcej. Przeciągnij zaznaczoną ścianę, aby przesunąć jej teksturę; przeciągaj okrągłe uchwyty, aby ją obrócić (pierścień) lub rozciągnąć (końce strzałek).",
     "putTheCurrentTexture": "Nałóż bieżącą teksturę na zaznaczone ściany",
     "lineTheTextureUp": "Wyrównaj teksturę do krawędzi ściany, wyśrodkuj ją albo dopasuj raz.",
     "texturesStayPut": "Tekstury zostają na miejscu, gdy przesuwasz, obracasz lub rozciągasz brush",
-    "inThe3dView": "W widoku 3D z narzędziem Tekstura:",
     "lookAtTheFace": "Najpierw spójrz na ścianę w widoku.",
-    "unitsPerTexturePixel": "Jednostki na piksel tekstury (1 to normalnie, 0,5 to dwa razy gęściej)"
+    "unitsPerTexturePixel": "Jednostki na piksel tekstury (1 to normalnie, 0,5 to dwa razy gęściej)",
+    "mouseHelp": "W widoku 3D z narzędziem Tekstura: <b>prawy klik</b> na ścianę maluje ją teksturą „{{texture}}”; <b>Alt+prawy klik</b> maluje ją i przenosi na nią wyrównanie tej ściany (tekstura biegnie dalej za róg, jak w Hammerze); <b>Alt+klik</b> pobiera teksturę ściany."
   },
   "frameTime": {
     "frameTime": "Czas klatki",
@@ -878,7 +912,20 @@
     "texturesStayPut": "Tekstury zostają na miejscu, gdy przesuwasz, obracasz lub rozciągasz brush",
     "belongs": "Należy do",
     "onFacesClickOne": "{{count}} na ścianach: {{faces}} · kliknij jedną, aby nią malować",
-    "worksWithTextureLock": "Działa z włączoną blokadą tekstur"
+    "worksWithTextureLock": "Działa z włączoną blokadą tekstur",
+    "axisWord": {
+      "X": "wschód",
+      "Y": "północ",
+      "Z": "góra"
+    },
+    "dir": {
+      "up": "w górę (+Z)",
+      "down": "w dół (−Z)",
+      "east": "na wschód (+X)",
+      "west": "na zachód (−X)",
+      "north": "na północ (+Y)",
+      "south": "na południe (−Y)"
+    }
   },
   "iOPanel": {
     "show": "Pokaż",
@@ -902,7 +949,10 @@
     "afterSeconds": "po {{seconds}} s",
     "whatTriggers": "Co odpala co",
     "findAName": "Szukaj nazwy lub klasy",
-    "frameItBring": "Pokaż: przenieś na środek widoku"
+    "frameItBring": "Pokaż: przenieś na środek widoku",
+    "entityNamed": "{{classname}} „{{name}}”",
+    "entityNumber": "{{classname}} #{{id}}",
+    "frameEntity": "Pokaż {{entity}}"
   },
   "kitPanel": {
     "thenClickOnTheMap": "Potem kliknij na mapie",
@@ -1000,11 +1050,6 @@
     "holdLeftWasdToFly": "Trzymaj lewy + WASD, aby latać, Z: rozglądanie myszą. Prawy przycisk przesuwa, środkowy przewija widok.",
     "flyWasdToMoveEsc": "Lot: WASD do ruchu, Esc puszcza mysz. F: orbita.",
     "dragToTurnRightDrag": "Przeciągnij, aby obracać, prawym, aby przesuwać, kółko: zoom. F: lot.",
-    "unsavedWork": "Niezapisana praca z „",
-    "kept": "” została zachowana",
-    "stillOpen": "” jest nadal otwarta",
-    "unsavedChanges": " (z niezapisanymi zmianami)",
-    "back": "Wróć do",
     "importFromHammerJ": "Importuj z Hammera / J.A.C.K.",
     "recent": "Ostatnie",
     "flyHint": "Trzymaj prawy przycisk, aby się rozglądać, WASD/QE, aby latać, kółko: prędkość. Alt+przeciąganie: orbita, środkowy: przesuwanie. F: pokaż.",
@@ -1017,7 +1062,12 @@
     "aNewMapStarts": "Nowa mapa zaczyna się jako pomieszczenie z otwartym niebem i dwoma spawnami dla każdej drużyny.",
     "dragOnEmptySpace": "Przeciągnij po pustym miejscu, aby zaznaczyć ramką. Prawy przycisk: przesuwanie, kółko: zoom.",
     "leave": "Zostaw",
-    "entitiesTheEditorMay": "encji. Edytor mógł się zamknąć przed zapisem."
+    "untitled": "Bez nazwy",
+    "recovered": "Niezapisana praca z „{{name}}” została zachowana: {{brushes}}, {{entities}}. Edytor mógł się zamknąć przed zapisem.",
+    "recoveredWhen": "Niezapisana praca z „{{name}}” została zachowana ({{when}}): {{brushes}}, {{entities}}. Edytor mógł się zamknąć przed zapisem.",
+    "stillOpen": "„{{name}}” jest nadal otwarta.",
+    "stillOpenDirty": "„{{name}}” jest nadal otwarta (z niezapisanymi zmianami).",
+    "backTo": "Wróć do {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Jak zaznacza ramka: w prawo – tylko całe w środku, w lewo – dotykane (Auto), albo zawsze jednym sposobem",
@@ -1069,7 +1119,17 @@
     "compileItPut": "Skompiluj, wrzuć do gry i zagraj z botami, tak jak ustawiono w panelu Kompilacja",
     "changeItAnyTime": "Zmienisz to w każdej chwili w menu Widok. Ściąga klawiszy (?) wymienia ruchy.",
     "hasUnsavedChangesLeave": "„{{name}}” ma niezapisane zmiany. Zostawić je i otworzyć {{other}}?",
-    "leave": "Zostaw"
+    "leave": "Zostaw",
+    "menu": {
+      "file": "Plik",
+      "edit": "Edycja",
+      "brush": "Brush",
+      "view": "Widok",
+      "select": "Zaznacz",
+      "map": "Mapa",
+      "tools": "Narzędzia",
+      "help": "Pomoc"
+    }
   },
   "modelPreview": {
     "openingTheModel": "Otwieranie modelu…",
@@ -1099,7 +1159,6 @@
     "hideWhatsPicked": "Ukryj zaznaczenie",
     "newFolderFromWhatsPicked": "Nowy folder z zaznaczenia",
     "takeOutOfItsFolder": "Wyjmij z folderu",
-    "showMore": "Pokaż więcej (",
     "fold": "Zwiń",
     "unfold": "Rozwiń",
     "show": "Pokaż",
@@ -1109,8 +1168,6 @@
     "name": "Nazwa",
     "type": "Typ",
     "texture": "Tekstura",
-    "picked": "zaznaczone",
-    "doubleClickToFrameRight": ". Dwuklik: pokaż; prawy przycisk: więcej; przeciągnij na folder.",
     "intoThisFolder": "· do tego folderu",
     "brushEntities": "Brush-encje",
     "pointEntities": "Encje punktowe",
@@ -1120,7 +1177,41 @@
     "hiddenShow": "Ukryte: pokaż",
     "lockedCantBePicked": "Zablokowane (nie da się zaznaczyć w widokach): odblokuj",
     "lockCantBePicked": "Zablokuj (nie da się zaznaczyć w widokach)",
-    "ungroupKeepWhats": "Rozgrupuj (zachowaj zawartość)"
+    "ungroupKeepWhats": "Rozgrupuj (zachowaj zawartość)",
+    "filter": {
+      "all": "Wszystkie",
+      "entities": "Encje",
+      "brushes": "Brushe",
+      "lights": "Światła",
+      "spawns": "Spawny",
+      "triggers": "Triggery",
+      "hidden": "Ukryte",
+      "locked": "Zablokowane"
+    },
+    "filterCount": "{{label}} ({{count}})",
+    "frame": "Pokaż",
+    "renameF2": "Zmień nazwę… (F2)",
+    "duplicate": "Duplikuj",
+    "delete": "Usuń",
+    "things_one": "{{count}} obiekt",
+    "things_few": "{{count}} obiekty",
+    "things_many": "{{count}} obiektów",
+    "things_other": "{{count}} obiektu",
+    "brushN": "Brush {{id}}",
+    "folderN": "Folder {{n}}",
+    "showMoreLeft_one": "Pokaż więcej (został {{count}})",
+    "showMoreLeft_few": "Pokaż więcej (zostały {{count}})",
+    "showMoreLeft_many": "Pokaż więcej (zostało {{count}})",
+    "showMoreLeft_other": "Pokaż więcej (zostało {{count}})",
+    "pickedCount_one": "zaznaczono {{count}}",
+    "pickedCount_few": "zaznaczono {{count}}",
+    "pickedCount_many": "zaznaczono {{count}}",
+    "pickedCount_other": "zaznaczono {{count}}",
+    "hiddenCount_one": "ukryto {{count}}",
+    "hiddenCount_few": "ukryto {{count}}",
+    "hiddenCount_many": "ukryto {{count}}",
+    "hiddenCount_other": "ukryto {{count}}",
+    "footLine": "{{stats}}. Dwuklik: pokaż; prawy przycisk: więcej; przeciągnij na folder."
   },
   "p5Dialogs": {
     "findAndReplace": "Znajdź i zamień",
@@ -1204,10 +1295,6 @@
     "offFree": "Wył. (swobodnie)",
     "brushesEntities": "Brushe: {{brushes}}, encje: {{entities}}",
     "editorUsesTheGames": "Edytor używa współrzędnych samej gry, tak jak Hammer, J.A.C.K. i plik .map:",
-    "points": "wskazuje",
-    "zIsHeightAPlayer": " (Z to wysokość; gracz ma 72 jednostki wzrostu)",
-    "theRight": " (w prawo w widoku z góry)",
-    "upTheScreen": " (w górę ekranu w widoku z góry)",
     "numbersNeverChange": "Liczby nigdy nie zmieniają się z zestawem klawiszy (Hammer, TrenchBroom, Unreal): zmieniają się tylko klawisze i mysz. Unreal i Blender też mają Z w górę, ale w Unrealu Y wskazuje w drugą stronę i jednostki są inne, więc pozycja skopiowana stamtąd będzie odbita. Pasek stanu pokazuje pozycję kursora jako X Y Z; trójnóg osi w rogu każdego widoku pokazuje, gdzie wskazują osie z tego widoku.",
     "replaceThings_one": "Zamień {{count}} zaznaczony element na…",
     "replaceThings_few": "Zamień {{count}} zaznaczone elementy na…",
@@ -1240,23 +1327,33 @@
     "degreesAnticlockwiseSeen": "Stopnie (przeciwnie do ruchu wskazówek zegara, patrząc od końca osi)",
     "goToABrush": "Idź do brusha lub encji",
     "snapToBrushCorners": "Przyciągaj do wierzchołków i krawędzi brushy",
-    "thereAreEntitiesBesides": "Encje poza światem: {{count}} (od 1 do {{count}}).",
     "textureLock2": "Blokada tekstur wł.",
     "foundInPlaces_one": "Znaleziono w {{count}} miejscu: {{what}}.",
     "foundInPlaces_few": "Znaleziono w {{count}} miejscach: {{what}}.",
     "foundInPlaces_many": "Znaleziono w {{count}} miejscach: {{what}}.",
     "foundInPlaces_other": "Znaleziono w {{count}} miejsca: {{what}}.",
-    "theWorldHasBrushes": "Brushe świata: {{count}} (od 0 do {{last}}).",
-    "hasBrushEs": "{{classname}}: brushe: {{count}}.",
-    "hasBrushEs_one": "{{classname}} ma {{count}} brush.",
-    "hasBrushEs_few": "{{classname}} ma {{count}} brushe.",
-    "hasBrushEs_many": "{{classname}} ma {{count}} brushy.",
-    "hasBrushEs_other": "{{classname}} ma {{count}} brusha.",
     "changedEntities_one": "Zmieniono {{count}} encję na {{classname}}.",
     "changedEntities_few": "Zmieniono {{count}} encje na {{classname}}.",
     "changedEntities_many": "Zmieniono {{count}} encji na {{classname}}.",
     "changedEntities_other": "Zmieniono {{count}} encji na {{classname}}.",
-    "flatViews": "Jaśniejsze linie co 64 jednostki (widoki płaskie)"
+    "flatViews": "Jaśniejsze linie co 64 jednostki (widoki płaskie)",
+    "axisLine": {
+      "X": "<b>X</b> wskazuje wschód (w prawo w widoku z góry)",
+      "Y": "<b>Y</b> wskazuje północ (w górę ekranu w widoku z góry)",
+      "Z": "<b>Z</b> wskazuje górę (Z to wysokość; gracz ma 72 jednostki wzrostu)"
+    },
+    "theWorldHasBrushes_one": "Brushe świata: {{count}} (od 0 do {{last}}).",
+    "theWorldHasBrushes_few": "Brushe świata: {{count}} (od 0 do {{last}}).",
+    "theWorldHasBrushes_many": "Brushe świata: {{count}} (od 0 do {{last}}).",
+    "theWorldHasBrushes_other": "Brushe świata: {{count}} (od 0 do {{last}}).",
+    "thereAreEntitiesBesides_one": "Encje poza światem: {{count}} (od 1 do {{count}}).",
+    "thereAreEntitiesBesides_few": "Encje poza światem: {{count}} (od 1 do {{count}}).",
+    "thereAreEntitiesBesides_many": "Encje poza światem: {{count}} (od 1 do {{count}}).",
+    "thereAreEntitiesBesides_other": "Encje poza światem: {{count}} (od 1 do {{count}}).",
+    "entityHasBrushes_one": "{{classname}} ma {{count}} brush.",
+    "entityHasBrushes_few": "{{classname}} ma {{count}} brushe.",
+    "entityHasBrushes_many": "{{classname}} ma {{count}} brushy.",
+    "entityHasBrushes_other": "{{classname}} ma {{count}} brusha."
   },
   "prefabPanel": {
     "searchPrefabs": "Szukaj prefabów",
@@ -1304,7 +1401,6 @@
     "dragOneOntoTheMap": "Przeciągnij jeden na mapę albo Postaw i kliknij: staje na podłodze, wisi pod sufitem i wystaje ze ścian, z narożnikiem na siatce (Alt: poza siatką). R obraca go podczas stawiania. Wchodzi jako jedna grupa; rozgrupuj go, aby zmieniać części.",
     "replacePrefab": "Zastąp prefab",
     "savePrefab": "Zapisz prefab",
-    "keepBoth": "Zachowaj oba („",
     "newerWaiting": "Czeka nowszy „{{name}}” z tego samego źródła. Zmienia się: {{changes}}.",
     "added": "Dodano {{names}}.",
     "addedWithWads": "Dodano {{names}} (i {{wads}} do folderu gry).",
@@ -1321,11 +1417,12 @@
     "replace": "Zastąp",
     "deleteThePrefabMaps": "Usunąć prefab „{{name}}”? Mapy, w których jest, zachowują swoją kopię.",
     "saveThePickedBrushes": "Zapisz zaznaczone brushe i encje jako prefab",
-    "youAlready": "Masz już „",
     "textures": "Tekstury z {{wads}}",
     "moreForName": "Więcej dla {{name}}",
     "theyHelpSearch": "Oddziel je przecinkami; pomagają w wyszukiwaniu.",
-    "updateForName": "Aktualizacja dla {{name}}"
+    "updateForName": "Aktualizacja dla {{name}}",
+    "youAlreadyHave": "Masz już „{{name}}”.",
+    "keepBothAs": "Zachowaj oba („{{name}}”)"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Wybierz folder (pobrane pliki mapy, folder cstrike innej gry…): brakujące pliki, które się tam znajdą, zostaną skopiowane do gry i obok projektu",
@@ -1404,9 +1501,12 @@
     "sides": "Boki",
     "tubeWidth": "Szerokość rury",
     "wall": "Ściana",
-    "oneBrush": "Jeden brush. ",
-    "dragItOut": "Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar.",
-    "theTopsSize": "Rozmiar góry jako część podstawy: 0 zbiega się w szpic, więcej ścina płasko"
+    "theTopsSize": "Rozmiar góry jako część podstawy: 0 zbiega się w szpic, więcej ścina płasko",
+    "oneBrushHelp": "Jeden brush. Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar.",
+    "brushesHelp_one": "{{count}} brush. Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar.",
+    "brushesHelp_few": "{{count}} brushe. Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar.",
+    "brushesHelp_many": "{{count}} brushy. Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar.",
+    "brushesHelp_other": "{{count}} brusha. Przeciągnij go w widoku 3D lub z góry; przeciągnięta ramka to jego zewnętrzny rozmiar."
   },
   "tour": {
     "firstMapTour": "Pierwsza mapa: samouczek",
@@ -1437,8 +1537,8 @@
   "vertexActions": {
     "merging": "Scalanie…",
     "mergeCorners": "Scal wierzchołki",
-    "dragAnEdgeOrFace": "+przeciągnij środek krawędzi lub ściany, aby ją podzielić.",
-    "thePickedCorners": "Zaznaczone wierzchołki brusha stają się jednym, w ich środku (upuszczenie wierzchołka na inny też je scala)"
+    "thePickedCorners": "Zaznaczone wierzchołki brusha stają się jednym, w ich środku (upuszczenie wierzchołka na inny też je scala)",
+    "keyDragToSplit": "{{key}}+przeciągnij środek krawędzi lub ściany, aby ją podzielić."
   },
   "commands": {
     "lockedItCantBePicked": "Zablokowane: nie da się tego zaznaczyć w widokach, dopóki nie odblokujesz (Struktura albo Shift+L dla wszystkiego).",
@@ -1658,7 +1758,9 @@
     "findWhatsInside": "Najpierw coś zaznacz, aby znaleźć, co jest w środku.",
     "pickSomethingFirstToHide": "Najpierw coś zaznacz, aby to ukryć.",
     "pickSomethingFirstToLock": "Najpierw coś zaznacz, aby to zablokować.",
-    "frame": "Najpierw coś zaznacz, aby to pokazać."
+    "frame": "Najpierw coś zaznacz, aby to pokazać.",
+    "undoWhat": "Cofnij: {{what}}",
+    "redoWhat": "Ponów: {{what}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1715,7 +1817,13 @@
     "pasteIntoEntities": "Wklej do {{key}} (encje: {{count}})",
     "copyAValueFirst": "Najpierw skopiuj wartość",
     "itsKeysButNot": "Jej klucze, ale bez klasy, miejsca, modelu brusha i nazwy",
-    "paste": "Wklej do {{key}}"
+    "paste": "Wklej do {{key}}",
+    "copyRow": "Kopiuj: {{what}}",
+    "pasteRow": "Wklej: {{what}}",
+    "copyKey": "Kopiuj {{key}}",
+    "emptyValue": "(puste)",
+    "quotedValue": "„{{value}}”",
+    "quotedFrom": "„{{value}}” (z {{key}})"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "Jedna litera na narzędzie, Ctrl do edycji",
@@ -1882,11 +1990,9 @@
     "keepBoth": "Zostaw oba",
     "keepBehind": "Zostaw tył",
     "show": "Pokaż",
-    "worldBrushes": "Brushe świata (",
     "nothingHidden": "Nic nie jest ukryte",
     "clickToChooseDoubleClick": "Kliknij, aby wybrać. Dwuklik maluje zaznaczenie.",
     "notFound": "nie znaleziono",
-    "showMore2": "Pokaż więcej (",
     "texturesDot_one": "{{count}} tekstura.",
     "texturesDot_few": "{{count}} tekstury.",
     "texturesDot_many": "{{count}} tekstur.",
@@ -1921,7 +2027,8 @@
     "facetsRoundTheMiddle": "Ścianki wokół środka (4-32)",
     "howManyPieces3": "Ile kawałków (3-64)",
     "showEverythingBrings": "Na razie ukryj zaznaczenie (Pokaż wszystko je przywraca)",
-    "brush": "Brush"
+    "brush": "Brush",
+    "worldBrushesCount": "Brushe świata ({{count}})"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Zapisano kamerę {{number}}. Naciśnij {{number}}, aby tu wrócić.",

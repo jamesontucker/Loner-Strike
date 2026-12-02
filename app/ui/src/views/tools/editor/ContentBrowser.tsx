@@ -55,7 +55,7 @@ import { useNav } from "../../../store";
 import type { Vec3 } from "../viewer/coords";
 import { MakeSpriteButton } from "../common/SpriteMaker"; // T1fix
 import "./p5.css";
-import { useLang, tr } from "../../../i18n";
+import { fmtNumber, useLang, tr } from "../../../i18n";
 
 const GetMore = lazy(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
 const ModelPreview = lazy(() => import("./ModelPreview"));
@@ -69,7 +69,7 @@ const SECTIONS: { id: Section; label: string }[] = [
   { id: "prefab", get label() { return tr("editor:contentBrowser.prefabs"); } },
   { id: "gamebanana", label: "GameBanana" },
 ];
-const SOURCE_LABEL: Record<string, string> = { get game() { return tr("editor:contentBrowser.theGamesOwn"); }, downloaded: "Downloaded", community: "Community", get mine() { return tr("editor:contentBrowser.yoursNextToTheProject"); }, get other() { return tr("editor:contentBrowser.otherFilesInTheGame"); } };
+const SOURCE_LABEL: Record<string, string> = { get game() { return tr("editor:contentBrowser.theGamesOwn"); }, get downloaded() { return tr("editor:contentBrowser.sourceDownloaded"); }, get community() { return tr("editor:contentBrowser.sourceCommunity"); }, get mine() { return tr("editor:contentBrowser.yoursNextToTheProject"); }, get other() { return tr("editor:contentBrowser.otherFilesInTheGame"); } };
 
 const pref = (k: string, f: string) => {
   try {
@@ -85,7 +85,7 @@ const keep = (k: string, v: string) => {
     /* private window */
   }
 };
-const kb = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const kb = (n: number) => (n >= 1048576 ? tr("common:units.mb", { n: fmtNumber(n / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : tr("common:units.kb", { n: fmtNumber(Math.max(1, Math.round(n / 1024))) }));
 
 /** What a tile drags onto the map ("asset:<kind>:<folder>:<path>", extras.ts places it). */
 export const assetDragId = (a: AssetItem) => `asset:${a.kind}:${a.folder}:${a.path}`;
@@ -389,7 +389,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
         </div>
         {kind && (
           <>
-            <input type="search" className="p5-cb-search" placeholder={`Search ${SECTIONS.find((s) => s.id === section)!.label.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:contentBrowser.search")} />
+            <input type="search" className="p5-cb-search" placeholder={tr(`editor:contentBrowser.searchIn.${kind}`)} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr("editor:contentBrowser.search")} />
             <label className="p5-cb-size" title={tr("editor:contentBrowser.thumbnailSize")}>
               <span aria-hidden="true">▫</span>
               <input
@@ -525,7 +525,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
                 <span className="spinner" aria-hidden="true" /> {tr("editor:contentBrowser.readingTheGamesFolders")}
               </p>
             ) : !list.game ? (
-              <p className="small-note muted">{tr("editor:contentBrowser.setUpTheGame", { section })}</p>
+              <p className="small-note muted">{tr(`editor:contentBrowser.setUpTheGameFor.${kind ?? "model"}`)}</p>
             ) : !shown.length ? (
               <p className="small-note muted">{source === "favorites" ? tr("editor:contentBrowser.noFavoritesYetRightClick") : source === "recent" ? tr("editor:contentBrowser.nothingUsedYet") : q ? tr("editor:contentBrowser.nothingMatches") : tr("editor:contentBrowser.nothingHere")}</p>
             ) : (

@@ -19,7 +19,7 @@ import "./compile.css";
 import { useNav } from "../../../store";
 import { CordonPanel } from "./CordonPanel";
 import { cameraPos, cordonOf } from "./extras";
-import { fmtNumber, tr, Trans } from "../../../i18n";
+import { fmtDate, fmtNumber, tr, Trans } from "../../../i18n";
 import { madeForOf } from "./kits"; // P5: the modes the map is made for come first
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
@@ -31,16 +31,16 @@ const PRESETS: { id: Preset; label: string; hint: string }[] = [
 ];
 
 const KEEP_LINES = 3000;
-const mb = (b: number) => `${(b / 1_048_576).toFixed(1)} MB`;
-const secs = (s: number) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`);
+const mb = (b: number) => tr("common:units.mb", { n: fmtNumber(b / 1_048_576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) });
+const secs = (s: number) => (s < 60 ? tr("common:units.sec", { n: s }) : s < 3600 ? tr("common:units.minSec", { min: Math.floor(s / 60), sec: s % 60 }) : tr("common:units.hMin", { h: Math.floor(s / 3600), min: Math.floor((s % 3600) / 60) }));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** 1.0.1: "just now", "5 min ago", "3 h ago", else the date. */
 function ago(when: number) {
   const s = Math.max(0, Math.round(Date.now() / 1000 - when));
   if (s < 60) return tr("editor:compilePanel.justNow");
   if (s < 3600) return tr("editor:compilePanel.minAgo", { minutes: Math.floor(s / 60) });
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
-  return new Date(when * 1000).toLocaleDateString();
+  if (s < 86400) return tr("common:units.hAgo", { n: Math.floor(s / 3600) });
+  return fmtDate(when * 1000);
 }
 
 // 1.0.1: a playtest's steps, each timed, with what happened
@@ -48,7 +48,6 @@ type StepId = "compile" | "res" | "teach" | "game";
 type StepState = "waiting" | "running" | "done" | "skipped" | "failed" | "stopped";
 type PtStep = { id: StepId; label: string; state: StepState; started?: number; seconds?: number; note?: string };
 const stepWord = (s: StepState) => tr(`editor:compilePanel.step.${s}`);
-const STAGE_WORDS: Record<api.StageRow["state"], string> = { waiting: "Waiting", running: "Running", done: "Done", failed: "Failed", stopped: "Stopped" };
 /** Maps this many brushes or more count as big when bots learn them (br_valley, 5,426 brushes, took 25 minutes). */
 const BIG_MAP = 2000;
 
@@ -750,7 +749,7 @@ export function CompilePanel() {
       </label>
       {status.cores != null && (
         <p className="small-note muted">
-          {allCores ? tr("editor:compilePanel.usesAllCores", { cores: status.cores }) : tr("editor:compilePanel.usesSomeCores", { threads: status.threads ?? Math.max(1, status.cores - 2), cores: status.cores })}{tr("editor:compilePanel.lowPriority")}
+          {allCores ? tr("editor:compilePanel.usesAllCores", { cores: status.cores }) : tr("editor:compilePanel.usesSomeCores", { threads: status.threads ?? Math.max(1, status.cores - 2), cores: status.cores })}
         </p>
       )}
 
@@ -827,7 +826,7 @@ export function CompilePanel() {
                   {r.state === "running" && <span className="spinner" aria-hidden="true" />}
                   {r.name}
                 </span>
-                <span className="compile-stage-state">{STAGE_WORDS[r.state]}</span>
+                <span className="compile-stage-state">{stepWord(r.state)}</span>
                 <span className="compile-stage-time">{r.seconds != null ? secs(r.seconds) : ""}</span>
               </li>
             ))}
@@ -883,7 +882,8 @@ export function CompilePanel() {
 
       {done && (
         <p className="small-note">
-          {tr("editor:compilePanel.compiled")} <strong>{done.map}</strong> ({mb(done.bytes ?? 0)}) in {secs(job!.seconds)}.{done.installed ? tr("editor:compilePanel.inTheGamesMaps") : ""}
+          <Trans t={tr} k="editor:compilePanel.compiledIn" vars={{ map: done.map, size: mb(done.bytes ?? 0), time: secs(job!.seconds) }} components={{ b: <strong /> }} />
+          {done.installed ? tr("editor:compilePanel.inTheGamesMaps") : ""}
           {done.backup ? tr("editor:compilePanel.theMap") : ""}
           {done.installed && (
             <>
@@ -982,10 +982,10 @@ export function CompilePanel() {
           {last.compile && (
             <div className="compile-last-line">
               <span className="small-note">
-                <strong>{tr("editor:compilePanel.lastCompile")}</strong> of {last.compile.map}: {last.compile.outcome === "ok" ? "compiled" : last.compile.outcome === "stopped" ? "stopped" : "didn't finish"} {ago(last.compile.when)}
-                {last.compile.seconds ? `, took ${secs(last.compile.seconds)}` : ""}
-                {last.compile.errors ? `, ${last.compile.errors} problem${last.compile.errors === 1 ? "" : "s"}` : ""}
-                {last.compile.warnings ? `, ${last.compile.warnings} warning${last.compile.warnings === 1 ? "" : "s"}` : ""}.
+                <Trans t={tr} k={last.compile.outcome === "ok" ? "editor:compilePanel.lastCompileOk" : last.compile.outcome === "stopped" ? "editor:compilePanel.lastCompileStopped" : "editor:compilePanel.lastCompileFailed"} vars={{ map: last.compile.map, when: ago(last.compile.when) }} components={{ b: <strong /> }} />
+                {last.compile.seconds ? ` ${tr("editor:compilePanel.took", { time: secs(last.compile.seconds) })}` : ""}
+                {last.compile.errors ? ` ${tr("editor:compilePanel.problems", { count: last.compile.errors })}` : ""}
+                {last.compile.warnings ? ` ${tr("editor:compilePanel.warnings", { count: last.compile.warnings })}` : ""}
               </span>
               <button type="button" className="linklike small-note" onClick={() => void openLog(last.map, "compile")}>
                 {tr("editor:compilePanel.openTheFullLog")}
@@ -1008,7 +1008,7 @@ export function CompilePanel() {
           {last.playtest && (
             <div className="compile-last-line">
               <span className="small-note">
-                <strong>{tr("editor:compilePanel.lastPlaytest")}</strong>: {last.playtest.outcome === "ok" ? tr("editor:compilePanel.startedTheGame") : last.playtest.outcome === "stopped" ? "stopped" : tr("editor:compilePanel.didntStartTheGame")} {ago(last.playtest.when)}.
+                <Trans t={tr} k={last.playtest.outcome === "ok" ? "editor:compilePanel.lastPlaytestOk" : last.playtest.outcome === "stopped" ? "editor:compilePanel.lastPlaytestStopped" : "editor:compilePanel.lastPlaytestFailed"} vars={{ when: ago(last.playtest.when) }} components={{ b: <strong /> }} />
               </span>
               <button type="button" className="linklike small-note" onClick={() => void openLog(last.map, "playtest")}>
                 {tr("editor:compilePanel.openThePlaytestLog")}

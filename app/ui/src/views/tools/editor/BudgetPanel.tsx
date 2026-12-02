@@ -155,7 +155,7 @@ function BarRow({ b, open, onToggle }: { b: Bar; open: boolean; onToggle: () => 
       {open && b.contributors && (
         <div className="p5-bud-more">
           {b.contributors.fix && <p className="small-note">{b.contributors.fix}</p>}
-          {b.contributors.basis && <p className="small-note muted">{tr("editor:budgetPanel.shares", { basis: b.contributors.basis })}</p>}
+          {b.contributors.basis && <p className="small-note muted">{tr("editor:budgetPanel.sharesEstimate")}</p>}
           {b.contributors.rows.length ? (
             <ul>
               {b.contributors.rows.map((c, i) => (

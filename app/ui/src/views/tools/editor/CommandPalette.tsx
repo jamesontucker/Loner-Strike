@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTools } from "../../../stores/tools";
 import { Sheet } from "../../../ui";
-import { commands, frame, selectIds, type Command, type Menu } from "./commands";
+import { commands, frame, menuName, selectIds, type Command, type Menu } from "./commands";
 import { setLayout } from "./panes";
 import { useP5 } from "./p5store";
 import { NAV_HELP, NAV_PRESETS, useNav } from "./navigation";
@@ -30,7 +30,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   const items: Item[] = useMemo(() => {
     const w = words(q);
     const cmds = all.filter((c) => {
-      const text = `${c.label} ${c.hint ?? ""} ${c.menu}`.toLowerCase();
+      const text = `${c.label} ${c.hint ?? ""} ${menuName(c.menu)}`.toLowerCase();
       return w.every((x) => text.includes(x));
     });
     // commands whose label starts with what's typed come first
@@ -105,7 +105,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                   <span className="muted small-note"> {it.kind === "cmd" ? (it.c.hint ? `· ${it.c.hint}` : "") : `· ${it.note}`}</span>
                 </span>
                 <span className="ed-palette-side">
-                  <span className="muted small-note">{it.kind === "cmd" ? it.c.menu : tr("editor:commandPalette.go")}</span>
+                  <span className="muted small-note">{it.kind === "cmd" ? menuName(it.c.menu) : tr("editor:commandPalette.go")}</span>
                   {k && <kbd>{showKey(k)}</kbd>}
                 </span>
               </button>
@@ -160,7 +160,7 @@ export function CheatSheet({ onClose }: { onClose: () => void }) {
           if (!rows.length) return null;
           return (
             <section key={m}>
-              <h3>{m}</h3>
+              <h3>{menuName(m)}</h3>
               <dl>
                 {rows.map((c) => (
                   <div key={c.id}>
@@ -228,7 +228,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
   const all = commands();
   const clash = clashes(st);
   const w = words(q);
-  const rows = all.filter((c) => w.every((x) => `${c.label} ${c.menu} ${keysOf(c.id, st).join(" ")}`.toLowerCase().includes(x)));
+  const rows = all.filter((c) => w.every((x) => `${c.label} ${menuName(c.menu)} ${keysOf(c.id, st).join(" ")}`.toLowerCase().includes(x)));
 
   // the next key pressed becomes the command's key
   useEffect(() => {
@@ -282,7 +282,7 @@ export function KeyEditor({ onClose }: { onClose: () => void }) {
           return (
             <div key={c.id} className="ed-keyedit-row">
               <span>
-                <span className="muted ed-keyedit-menu">{c.menu} › </span>
+                <span className="muted ed-keyedit-menu">{menuName(c.menu)} › </span>
                 {c.label}
               </span>
               <span className="ed-keyedit-keys">

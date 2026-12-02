@@ -16,7 +16,7 @@ import { tr } from "../../../i18n";
 
 type Filter = "all" | "broken" | "chain";
 
-const label = (e: DocEntity | undefined) => (e ? `${e.classname}${keyOf(e.keys, "targetname") ? ` “${keyOf(e.keys, "targetname")}”` : ` #${e.id}`}` : "?");
+const label = (e: DocEntity | undefined) => (e ? (keyOf(e.keys, "targetname") ? tr("editor:iOPanel.entityNamed", { classname: e.classname, name: keyOf(e.keys, "targetname") }) : tr("editor:iOPanel.entityNumber", { classname: e.classname, id: e.id })) : "?");
 
 function centre(e: DocEntity, brushes: Map<number, BrushGeo>): Vec3 | null {
   if (!e.brushes.length) return originOf(e.keys);
@@ -113,7 +113,7 @@ export function IOPanel() {
                   <button type="button" className="linklike" onClick={() => pick(from)} onDoubleClick={() => look(e)} title={tr("editor:iOPanel.pickItDoubleClickLook")}>
                     {label(e)}
                   </button>
-                  <button type="button" className="btn small icon" aria-label={`Frame ${label(e)}`} title={tr("editor:iOPanel.frameItBring")} onClick={() => look(e)}>
+                  <button type="button" className="btn small icon" aria-label={tr("editor:iOPanel.frameEntity", { entity: label(e) })} title={tr("editor:iOPanel.frameItBring")} onClick={() => look(e)}>
                     ◎
                   </button>
                 </div>

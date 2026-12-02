@@ -4,11 +4,23 @@
     "choose": "Choose…",
     "useSelected": "Use selected",
     "readingTheGamesFolders": "Reading the game's folders…",
-    "pickAFromTheGames": "Pick a {{kind}} from the game's files",
     "showInTheContentBrowser": "Show {{label}} in the Content browser",
-    "pickAInTheContent": "Pick a {{kind}} in the Content browser first",
     "usePickedInTheContent": "Use {{path}} (picked in the Content browser)",
-    "kind": "Choose a {{kind}}"
+    "pickFromGame": {
+      "model": "Pick a model from the game's files",
+      "sprite": "Pick a sprite from the game's files",
+      "sound": "Pick a sound from the game's files"
+    },
+    "pickInContentFirst": {
+      "model": "Pick a model in the Content browser first",
+      "sprite": "Pick a sprite in the Content browser first",
+      "sound": "Pick a sound in the Content browser first"
+    },
+    "chooseKind": {
+      "model": "Choose a model",
+      "sprite": "Choose a sprite",
+      "sound": "Choose a sound"
+    }
   },
   "assetPreview": {
     "notFound": "not found",
@@ -38,23 +50,23 @@
     "over90PlaytestAndPublish": "{{count}} over 90%: Playtest and Publish will ask first.",
     "precachedModels": "Precached models",
     "precachedSounds": "Precached sounds",
-    "modelsWhatMode": "the game, map and plugins before creatures (about {{base}}, measured by Y), this map's {{map}} (models, sprites and {{brushEntities}} brush entities), and {{mode}}'s {{modeCount}}; the striped end is the guard's reserve of {{reserve}}",
-    "soundsWhatMode": "the game, map and plugins before creatures (about {{base}}, measured by Y), this map's {{map}}, and {{mode}}'s {{modeCount}} (2 sounds per kind); the striped end is the guard's reserve of {{reserve}}",
+    "modelsWhatMode": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}} (models, sprites and {{brushEntities}} brush entities), and {{mode}}'s {{modeCount}}; the striped end is the guard's reserve of {{reserve}}",
+    "soundsWhatMode": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}}, and {{mode}}'s {{modeCount}} (2 sounds per kind); the striped end is the guard's reserve of {{reserve}}",
     "modelsFix": "Use fewer different models and sprites; each brush entity counts too (func_detail doesn't).",
     "soundsFix": "Reuse the same sounds on doors, buttons and ambient_generics; a creature type brings all its sounds.",
     "headroomMode": "{{mode}}: <b>{{sounds}} sounds</b> and <b>{{models}} models</b> of headroom (after the guard's reserve).",
     "headroomRoster": "{{mode}} with this roster ({{roster}}): <b>{{sounds}} sounds</b> and <b>{{models}} models</b> of headroom (after the guard's reserve).",
     "headroomNoMode": "<b>{{sounds}} sounds</b> and <b>{{models}} models</b> of headroom after the guard's reserve (no mode chosen: Gameplay › Mode kits › Made for adds its creatures).",
-    "gameShare": "The game's share is Y's measurement on a Loner-Strike map; stock maps differ.",
+    "gameShare": "The game's share was measured on a test server with a Loner-Strike map; stock maps differ.",
     "slotsTheCreatureGuardKeeps": "{{reserve}} slots the creature guard keeps free (ls_creature_reserve)",
     "compileAgainToUpdate": ". Compile again to update it.",
     "countAgainAndRead": "Count again (and read the last compile)",
     "clickForWhatUses": "{{what}}. Click for what uses it.",
-    "shares": "Shares are {{basis}}.",
     "precachedModelsAboutCount": "Precached models: about {{count}} of 512",
     "precachedSoundsAboutCount": "Precached sounds: about {{count}} of 512",
-    "modelsWhat": "the game, map and plugins before creatures (about {{base}}, measured by Y), this map's {{map}} (models, sprites and {{brushEntities}} brush entities); the striped end is the guard's reserve of {{reserve}}",
-    "soundsWhat": "the game, map and plugins before creatures (about {{base}}, measured by Y), this map's {{map}}; the striped end is the guard's reserve of {{reserve}}"
+    "modelsWhat": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}} (models, sprites and {{brushEntities}} brush entities); the striped end is the guard's reserve of {{reserve}}",
+    "soundsWhat": "the game, map and plugins before creatures (about {{base}}, measured on a test server), this map's {{map}}; the striped end is the guard's reserve of {{reserve}}",
+    "sharesEstimate": "Shares are an estimate from each brush's faces (sloped faces cost more); the compile's own numbers are above."
   },
   "checksPanel": {
     "checks": "Checks",
@@ -109,7 +121,6 @@
       "performance": "Performance",
       "files": "Files and modes"
     },
-    "fixAll": "Fix all {{count}}: {{fix}}",
     "dotsWhereTheProblems": "Dots where the problems are, and soft balls over heavy views and dark rooms",
     "select": "Select it",
     "flyThe3dView": "Fly the 3D view there",
@@ -117,7 +128,9 @@
     "noProblemsFoundLeaks": "No problems found. (Leaks are found when the map is compiled.)",
     "texturesArentCheckedUntil": "Textures aren't checked until the game is set up on this computer.",
     "clickAFloor": "Click a floor in the view to place it.",
-    "replace": "Replace with {{texture}}"
+    "replace": "Replace with {{texture}}",
+    "fixAll_one": "Fix all {{count}}: {{fix}}",
+    "fixAll_other": "Fix all {{count}}: {{fix}}"
   },
   "commandPalette": {
     "findACommand": "Find a command",
@@ -174,14 +187,11 @@
     "bots": "Bots",
     "teachBotsTheMapFirst": "Teach bots the map first",
     "skipStartsTheGameNow": "Skip starts the game now. Bots will wander until they learn the map.",
-    "compiled": "Compiled",
     "cancel": "Cancel",
     "goToLeak": "Go to leak",
     "goToItsStart": "Go to its start",
     "goToItsEnd": "Go to its end",
-    "lastCompile": "Last compile",
     "openTheFullLog": "Open the full log",
-    "lastPlaytest": "Last playtest",
     "openThePlaytestLog": "Open the playtest log",
     "compilerOutput": "Compiler output",
     "itsOwnLicense": "its own license",
@@ -208,7 +218,7 @@
     "botsWerentTaught": "Bots weren't taught {{map}}: {{error}}",
     "botsLearned": "Bots learned {{map}}.",
     "notSentToServers": "Not sent to servers: {{error}}",
-    "usesAllCores": "Uses all {{cores}} cores",
+    "usesAllCores": "Uses all {{cores}} cores, at low priority.",
     "soFar": "{{time}} so far",
     "bigMapsLikeThisOne": "Big maps like this one ({{brushes}} brushes) can take 20 minutes or more.",
     "cameFromCommunity": "{{map}} came from Community.",
@@ -235,15 +245,12 @@
     "playtestAnyway": "Playtest anyway",
     "teachingBots": "Teaching bots…",
     "downloadSdhlt": "Download SDHLT ({{size}})",
-    "lowPriority": ", at low priority.",
     "made": " (made for)",
     "notRun": "Not run",
     "inTheGamesMaps": " It's in the game's maps folder.",
     "makeAPackageToShare": "Make a package to share it in Tools > Community",
     "save": "Save as",
     "sharedWithoutItsEditable": "{{name}} was shared without its editable source; Community says so if it can't be remixed",
-    "startedTheGame": "started the game",
-    "didntStartTheGame": "didn't start the game",
     "justNow": "just now",
     "botsDidntLearn": "Bots didn't learn {{map}}. {{reason}} They'll find their way as they play.",
     "teachBots": "Teach bots",
@@ -264,7 +271,7 @@
     "botsNotTaught": "Bots weren't taught {{map}}. {{reason}}",
     "sendingToServers_one": "Sending to {{count}} server…",
     "sendingToServers_other": "Sending to {{count}} servers…",
-    "usesSomeCores": "Uses {{threads}} of {{cores}} cores",
+    "usesSomeCores": "Uses {{threads}} of {{cores}} cores, at low priority.",
     "needsSdhlt": "Compiling maps needs <b>SDHLT</b>, a free GoldSrc map compiler (about {{size}}). Download it?",
     "aHiddenServerLoads": "A hidden server loads the map and a bot walks it, so bots know their way from the first round.",
     "flyAlongTheLine": "Fly along the line to the hole and pick the brush beside it",
@@ -285,7 +292,19 @@
     "puttingTheMap": "Putting the map in the game…",
     "theMap": " The map that was there is backed up.",
     "skippedTeachBots": "Skipped (Teach bots is off).",
-    "mapInTime": "Compiled {{map}} in {{time}}."
+    "mapInTime": "Compiled {{map}} in {{time}}.",
+    "compiledIn": "Compiled <b>{{map}}</b> ({{size}}) in {{time}}.",
+    "lastCompileOk": "<b>Last compile</b> of {{map}}: compiled {{when}}.",
+    "lastCompileStopped": "<b>Last compile</b> of {{map}}: stopped {{when}}.",
+    "lastCompileFailed": "<b>Last compile</b> of {{map}}: didn't finish {{when}}.",
+    "lastPlaytestOk": "<b>Last playtest</b>: started the game {{when}}.",
+    "lastPlaytestStopped": "<b>Last playtest</b>: stopped {{when}}.",
+    "lastPlaytestFailed": "<b>Last playtest</b>: didn't start the game {{when}}.",
+    "took": "Took {{time}}.",
+    "problems_one": "{{count}} problem.",
+    "problems_other": "{{count}} problems.",
+    "warnings_one": "{{count}} warning.",
+    "warnings_other": "{{count}} warnings."
   },
   "componentPanel": {
     "searchComponents": "Search components",
@@ -436,11 +455,22 @@
     "dropAFileHere": "{{folder}}: drop a file here to move it",
     "uses": "Uses of {{name}}",
     "wasTakenSaved": "{{from}} was taken: saved as {{to}}",
-    "setUpTheGame": "Set up the game on this computer to browse its {{section}}s.",
     "nothingUsedYet": "Nothing used yet: what you place or choose shows here.",
     "newFolder2": "New folder in {{folder}}:",
     "name": "Rename {{name}} to:",
-    "onlyTheFirst6000AreListed": "Only the first 6000 are listed: search to find the rest."
+    "onlyTheFirst6000AreListed": "Only the first 6000 are listed: search to find the rest.",
+    "setUpTheGameFor": {
+      "model": "Set up the game on this computer to browse its models.",
+      "sprite": "Set up the game on this computer to browse its sprites.",
+      "sound": "Set up the game on this computer to browse its sounds."
+    },
+    "searchIn": {
+      "model": "Search models",
+      "sprite": "Search sprites",
+      "sound": "Search sounds"
+    },
+    "sourceDownloaded": "Downloaded",
+    "sourceCommunity": "Community"
   },
   "cordonPanel": {
     "cordon": "Cordon",
@@ -472,23 +502,23 @@
     "removeBox": "Remove box {{number}}",
     "summary": {
       "on": {
-        "black_one": "Only inside 1 box, black seal",
+        "black_one": "Only inside {{count}} box, black seal",
         "black_other": "Only inside {{count}} boxes, black seal",
-        "blackLights_one": "Only inside 1 box, black seal, lights kept",
+        "blackLights_one": "Only inside {{count}} box, black seal, lights kept",
         "blackLights_other": "Only inside {{count}} boxes, black seal, lights kept",
-        "sky_one": "Only inside 1 box, sky seal",
+        "sky_one": "Only inside {{count}} box, sky seal",
         "sky_other": "Only inside {{count}} boxes, sky seal",
-        "skyLights_one": "Only inside 1 box, sky seal, lights kept",
+        "skyLights_one": "Only inside {{count}} box, sky seal, lights kept",
         "skyLights_other": "Only inside {{count}} boxes, sky seal, lights kept"
       },
       "off": {
-        "black_one": "Off: 1 box, black seal",
+        "black_one": "Off: {{count}} box, black seal",
         "black_other": "Off: {{count}} boxes, black seal",
-        "blackLights_one": "Off: 1 box, black seal, lights kept",
+        "blackLights_one": "Off: {{count}} box, black seal, lights kept",
         "blackLights_other": "Off: {{count}} boxes, black seal, lights kept",
-        "sky_one": "Off: 1 box, sky seal",
+        "sky_one": "Off: {{count}} box, sky seal",
         "sky_other": "Off: {{count}} boxes, sky seal",
-        "skyLights_one": "Off: 1 box, sky seal, lights kept",
+        "skyLights_one": "Off: {{count}} box, sky seal, lights kept",
         "skyLights_other": "Off: {{count}} boxes, sky seal, lights kept"
       }
     },
@@ -598,7 +628,6 @@
     "dockItOnTheRight": "Dock it on the right",
     "tryAgain": "Try again",
     "aSeparateWindowCouldntOpen": "A separate window couldn't open here, so the panel floats inside the editor instead.",
-    "resizeThePanels": "Resize the {{side}} panels",
     "thePanelStoppedWorking": "The {{title}} panel stopped working.",
     "openTheBottomPanels": "Open the bottom panels",
     "foldTheBottomPanels": "Fold the bottom panels",
@@ -617,7 +646,12 @@
     "dockPanel": "Dock {{name}}",
     "windowTitle": "{{name}} · Map editor",
     "dock": "Dock: {{area}}",
-    "theirTabsTheViews": "Fold the bottom panels to their tabs (the views get the room)"
+    "theirTabsTheViews": "Fold the bottom panels to their tabs (the views get the room)",
+    "resizePanels": {
+      "left": "Resize the left panels",
+      "right": "Resize the right panels",
+      "bottom": "Resize the bottom panels"
+    }
   },
   "dockPanels": {
     "content": "Content",
@@ -727,7 +761,6 @@
     "toTheWorld": "To the world",
     "toTheFace": "To the face",
     "toTheView": "To the view",
-    "picksUpAFacesTexture": "picks up a face's texture.",
     "textureLockWhenMovingBrushes": "Texture lock when moving brushes",
     "slideLeftPixels": "Slide left {{grid}} pixels",
     "slideRightPixels": "Slide right {{grid}} pixels",
@@ -736,19 +769,14 @@
     "clickAFace": "Click a face…",
     "face": "Face",
     "pickUp": "Pick up",
-    "rightClick": "right-click",
-    "aFaceToPaint": "a face to paint it with “",
-    "altRightClick": "Alt+right-click",
-    "paintItAndCarry": "to paint it and carry this face's alignment onto it (the texture runs on round the corner, like Hammer);",
-    "altClick": "Alt+click",
     "paintHint": "{{texture}} (double-click to paint the picked faces)",
     "shiftClickFaces": "Shift-click faces in the view to pick more. Drag a picked face to slide its texture; drag the round handles to turn it (ring) or stretch it (the ends of the arrows).",
     "putTheCurrentTexture": "Put the current texture on the picked faces",
     "lineTheTextureUp": "Line the texture up with an edge of the face, or center it, or fit it once.",
     "texturesStayPut": "Textures stay put on the surface when you move, turn or stretch a brush",
-    "inThe3dView": "In the 3D view with the Texture tool:",
     "lookAtTheFace": "Look at the face in a view first.",
-    "unitsPerTexturePixel": "Units per texture pixel (1 is normal, 0.5 is twice as dense)"
+    "unitsPerTexturePixel": "Units per texture pixel (1 is normal, 0.5 is twice as dense)",
+    "mouseHelp": "In the 3D view with the Texture tool: <b>right-click</b> a face to paint it with “{{texture}}”; <b>Alt+right-click</b> to paint it and carry this face's alignment onto it (the texture runs on around the corner, like Hammer); <b>Alt+click</b> picks up a face's texture."
   },
   "frameTime": {
     "frameTime": "Frame time",
@@ -822,7 +850,20 @@
     "texturesStayPut": "Textures stay put on the surface when you move, turn or stretch a brush",
     "belongs": "Belongs to",
     "onFacesClickOne": "{{count}} on {{faces}} faces · click one to paint with it",
-    "worksWithTextureLock": "Works with texture lock on"
+    "worksWithTextureLock": "Works with texture lock on",
+    "axisWord": {
+      "X": "east",
+      "Y": "north",
+      "Z": "up"
+    },
+    "dir": {
+      "up": "up (+Z)",
+      "down": "down (−Z)",
+      "east": "east (+X)",
+      "west": "west (−X)",
+      "north": "north (+Y)",
+      "south": "south (−Y)"
+    }
   },
   "iOPanel": {
     "show": "Show",
@@ -846,7 +887,10 @@
     "afterSeconds": "after {{seconds}} s",
     "whatTriggers": "What triggers what",
     "findAName": "Find a name or a class",
-    "frameItBring": "Frame it: bring it into the middle of the view"
+    "frameItBring": "Frame it: bring it into the middle of the view",
+    "entityNamed": "{{classname}} “{{name}}”",
+    "entityNumber": "{{classname}} #{{id}}",
+    "frameEntity": "Frame {{entity}}"
   },
   "kitPanel": {
     "thenClickOnTheMap": "Then click on the map",
@@ -942,11 +986,6 @@
     "holdLeftWasdToFly": "Hold left + WASD to fly, Z: mouse-look. Right-drag moves, middle-drag pans.",
     "flyWasdToMoveEsc": "Fly: WASD to move, Esc lets go of the mouse. F: orbit.",
     "dragToTurnRightDrag": "Drag to turn, right-drag to pan, scroll to zoom. F: fly.",
-    "unsavedWork": "Unsaved work from “",
-    "kept": "” was kept",
-    "stillOpen": "” is still open",
-    "unsavedChanges": " (with unsaved changes)",
-    "back": "Back to",
     "importFromHammerJ": "Import from Hammer / J.A.C.K.",
     "recent": "Recent",
     "flyHint": "Hold right mouse to look, WASD/QE to fly, scroll for speed. Alt+drag orbits, middle-drag pans. F: frame.",
@@ -959,7 +998,12 @@
     "aNewMapStarts": "A new map starts as an open-sky room with two spawns for each team.",
     "dragOnEmptySpace": "Drag on empty space to box-pick. Right-drag to pan, scroll to zoom.",
     "leave": "Leave them",
-    "entitiesTheEditorMay": "entities. The editor may have closed before it was saved."
+    "untitled": "Untitled",
+    "recovered": "Unsaved work from “{{name}}” was kept: {{brushes}}, {{entities}}. The editor may have closed before it was saved.",
+    "recoveredWhen": "Unsaved work from “{{name}}” was kept ({{when}}): {{brushes}}, {{entities}}. The editor may have closed before it was saved.",
+    "stillOpen": "“{{name}}” is still open.",
+    "stillOpenDirty": "“{{name}}” is still open (with unsaved changes).",
+    "backTo": "Back to {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "How a box picks: drag right for fully inside, left for touching (Auto), or always one way",
@@ -1011,7 +1055,17 @@
     "compileItPut": "Compile it, put it in the game and play it with bots, as the Compile panel is set",
     "changeItAnyTime": "Change it any time in View. The keys sheet (?) lists the moves.",
     "hasUnsavedChangesLeave": "“{{name}}” has unsaved changes. Leave them and open {{other}}?",
-    "leave": "Leave them"
+    "leave": "Leave them",
+    "menu": {
+      "file": "File",
+      "edit": "Edit",
+      "brush": "Brush",
+      "view": "View",
+      "select": "Select",
+      "map": "Map",
+      "tools": "Tools",
+      "help": "Help"
+    }
   },
   "modelPreview": {
     "openingTheModel": "Opening the model…",
@@ -1041,7 +1095,6 @@
     "hideWhatsPicked": "Hide what's picked",
     "newFolderFromWhatsPicked": "New folder from what's picked",
     "takeOutOfItsFolder": "Take out of its folder",
-    "showMore": "Show more (",
     "fold": "Fold",
     "unfold": "Unfold",
     "show": "Show",
@@ -1051,8 +1104,6 @@
     "name": "Name",
     "type": "Type",
     "texture": "Texture",
-    "picked": "picked",
-    "doubleClickToFrameRight": ". Double-click to frame; right-click for more; drag onto a folder.",
     "intoThisFolder": "· into this folder",
     "brushEntities": "Brush entities",
     "pointEntities": "Point entities",
@@ -1062,7 +1113,33 @@
     "hiddenShow": "Hidden: show it",
     "lockedCantBePicked": "Locked (can't be picked in the views): unlock",
     "lockCantBePicked": "Lock (can't be picked in the views)",
-    "ungroupKeepWhats": "Ungroup (keep what's in it)"
+    "ungroupKeepWhats": "Ungroup (keep what's in it)",
+    "filter": {
+      "all": "All",
+      "entities": "Entities",
+      "brushes": "Brushes",
+      "lights": "Lights",
+      "spawns": "Spawns",
+      "triggers": "Triggers",
+      "hidden": "Hidden",
+      "locked": "Locked"
+    },
+    "filterCount": "{{label}} ({{count}})",
+    "frame": "Frame",
+    "renameF2": "Rename… (F2)",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "things_one": "{{count}} thing",
+    "things_other": "{{count}} things",
+    "brushN": "Brush {{id}}",
+    "folderN": "Folder {{n}}",
+    "showMoreLeft_one": "Show more ({{count}} left)",
+    "showMoreLeft_other": "Show more ({{count}} left)",
+    "pickedCount_one": "{{count}} picked",
+    "pickedCount_other": "{{count}} picked",
+    "hiddenCount_one": "{{count}} hidden",
+    "hiddenCount_other": "{{count}} hidden",
+    "footLine": "{{stats}}. Double-click to frame; right-click for more; drag onto a folder."
   },
   "p5Dialogs": {
     "findAndReplace": "Find and replace",
@@ -1146,10 +1223,6 @@
     "offFree": "Off (free)",
     "brushesEntities": "{{brushes}} brushes, {{entities}} entities",
     "editorUsesTheGames": "The editor uses the game's own coordinates, the same as Hammer, J.A.C.K. and the .map file:",
-    "points": "points",
-    "zIsHeightAPlayer": " (Z is height; a player stands 72 units tall)",
-    "theRight": " (to the right in the Top view)",
-    "upTheScreen": " (up the screen in the Top view)",
     "numbersNeverChange": "The numbers never change with the key set (Hammer, TrenchBroom, Unreal): only the keys and mouse do. Unreal and Blender also put Z up, but Unreal's Y points the other way and its units differ, so a position copied from there will be mirrored. The status bar shows the cursor's position as X Y Z; the triad in each view's corner shows where the axes point from that view.",
     "replaceThings_one": "Replace {{count}} picked thing with…",
     "replaceThings_other": "Replace {{count}} picked things with…",
@@ -1180,15 +1253,23 @@
     "degreesAnticlockwiseSeen": "Degrees (anticlockwise seen from the end of the axis)",
     "goToABrush": "Go to a brush or entity",
     "snapToBrushCorners": "Snap to brush corners and edges",
-    "thereAreEntitiesBesides": "There are {{count}} entities besides the world (1 to {{count}}).",
     "textureLock2": "Texture lock on",
     "foundInPlaces_one": "Found in {{count}} place: {{what}}.",
     "foundInPlaces_other": "Found in {{count}} places: {{what}}.",
-    "theWorldHasBrushes": "The world has {{count}} brushes (0 to {{last}}).",
-    "hasBrushEs": "{{classname}} has {{count}} brush(es).",
     "changedEntities_one": "Changed {{count}} entity to {{classname}}.",
     "changedEntities_other": "Changed {{count}} entities to {{classname}}.",
-    "flatViews": "Brighter lines every 64 units (flat views)"
+    "flatViews": "Brighter lines every 64 units (flat views)",
+    "axisLine": {
+      "X": "<b>X</b> points east (to the right in the Top view)",
+      "Y": "<b>Y</b> points north (up the screen in the Top view)",
+      "Z": "<b>Z</b> points up (Z is height; a player stands 72 units tall)"
+    },
+    "theWorldHasBrushes_one": "The world has {{count}} brush (0 to {{last}}).",
+    "theWorldHasBrushes_other": "The world has {{count}} brushes (0 to {{last}}).",
+    "thereAreEntitiesBesides_one": "There is {{count}} entity besides the world (1 to {{count}}).",
+    "thereAreEntitiesBesides_other": "There are {{count}} entities besides the world (1 to {{count}}).",
+    "entityHasBrushes_one": "{{classname}} has {{count}} brush.",
+    "entityHasBrushes_other": "{{classname}} has {{count}} brushes."
   },
   "prefabPanel": {
     "searchPrefabs": "Search prefabs",
@@ -1236,7 +1317,6 @@
     "dragOneOntoTheMap": "Drag one onto the map, or Place and click: it stands on floors, hangs from ceilings and faces out of walls, corner on the grid (Alt: off the grid). R turns it while placing. It comes in as one group; Ungroup it to change the pieces.",
     "replacePrefab": "Replace prefab",
     "savePrefab": "Save prefab",
-    "keepBoth": "Keep both (“",
     "newerWaiting": "A newer “{{name}}” from the same place is waiting. It changes: {{changes}}.",
     "added": "Added {{names}}.",
     "addedWithWads": "Added {{names}} (and {{wads}} to the game folder).",
@@ -1253,11 +1333,12 @@
     "replace": "Replace it",
     "deleteThePrefabMaps": "Delete the prefab “{{name}}”? Maps it's in keep their copy.",
     "saveThePickedBrushes": "Save the picked brushes and entities as a prefab",
-    "youAlready": "You already have “",
     "textures": "Textures from {{wads}}",
     "moreForName": "More for {{name}}",
     "theyHelpSearch": "Separate them with commas; they help search.",
-    "updateForName": "Update for {{name}}"
+    "updateForName": "Update for {{name}}",
+    "youAlreadyHave": "You already have “{{name}}”.",
+    "keepBothAs": "Keep both (“{{name}}”)"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project",
@@ -1330,9 +1411,10 @@
     "sides": "Sides",
     "tubeWidth": "Tube width",
     "wall": "Wall",
-    "oneBrush": "One brush. ",
-    "dragItOut": "Drag it out in the 3D or Top view; the box you drag is its outside size.",
-    "theTopsSize": "The top's size as a share of the base: 0 comes to a point, more cuts it off flat"
+    "theTopsSize": "The top's size as a share of the base: 0 comes to a point, more cuts it off flat",
+    "oneBrushHelp": "One brush. Drag it out in the 3D or Top view; the box you drag is its outside size.",
+    "brushesHelp_one": "{{count}} brush. Drag it out in the 3D or Top view; the box you drag is its outside size.",
+    "brushesHelp_other": "{{count}} brushes. Drag it out in the 3D or Top view; the box you drag is its outside size."
   },
   "tour": {
     "firstMapTour": "First map tour",
@@ -1363,8 +1445,8 @@
   "vertexActions": {
     "merging": "Merging…",
     "mergeCorners": "Merge corners",
-    "dragAnEdgeOrFace": "-drag an edge or face middle to split it.",
-    "thePickedCorners": "The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)"
+    "thePickedCorners": "The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)",
+    "keyDragToSplit": "{{key}}-drag an edge or face middle to split it."
   },
   "commands": {
     "lockedItCantBePicked": "Locked: it can't be picked in the views until you unlock it (Outline, or Shift+L for all).",
@@ -1582,7 +1664,9 @@
     "findWhatsInside": "Pick something first to find what's inside it.",
     "pickSomethingFirstToHide": "Pick something first to hide it.",
     "pickSomethingFirstToLock": "Pick something first to lock it.",
-    "frame": "Pick something first to frame it."
+    "frame": "Pick something first to frame it.",
+    "undoWhat": "Undo {{what}}",
+    "redoWhat": "Redo {{what}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1639,7 +1723,13 @@
     "pasteIntoEntities": "Paste into {{key}} ({{count}} entities)",
     "copyAValueFirst": "Copy a value first",
     "itsKeysButNot": "Its keys, but not its class, place, brush model or name",
-    "paste": "Paste into {{key}}"
+    "paste": "Paste into {{key}}",
+    "copyRow": "Copy {{what}}",
+    "pasteRow": "Paste {{what}}",
+    "copyKey": "Copy {{key}}",
+    "emptyValue": "(empty)",
+    "quotedValue": "“{{value}}”",
+    "quotedFrom": "“{{value}}” (from {{key}})"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "One letter per tool, Ctrl for edits",
@@ -1802,11 +1892,9 @@
     "keepBoth": "Keep both",
     "keepBehind": "Keep behind",
     "show": "Show",
-    "worldBrushes": "World brushes (",
     "nothingHidden": "Nothing hidden",
     "clickToChooseDoubleClick": "Click to choose. Double-click to paint what's picked.",
     "notFound": "not found",
-    "showMore2": "Show more (",
     "texturesDot_one": "{{count}} texture.",
     "texturesDot_other": "{{count}} textures.",
     "sizeCenter": "Size {{size}} · center {{center}}",
@@ -1837,7 +1925,8 @@
     "facetsRoundTheMiddle": "Facets round the middle (4-32)",
     "howManyPieces3": "How many pieces (3-64)",
     "showEverythingBrings": "Hide what's picked for now (Show everything brings it back)",
-    "brush": "Brush"
+    "brush": "Brush",
+    "worldBrushesCount": "World brushes ({{count}})"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Camera {{number}} stored. Press {{number}} to come back here.",

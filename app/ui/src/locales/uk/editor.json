@@ -4,11 +4,23 @@
     "choose": "Обрати…",
     "useSelected": "Використати вибране",
     "readingTheGamesFolders": "Читаю теки гри…",
-    "pickAFromTheGames": "Обери {{kind}} з файлів гри",
     "showInTheContentBrowser": "Показати {{label}} у браузері контенту",
-    "pickAInTheContent": "Спершу обери {{kind}} у браузері контенту",
     "usePickedInTheContent": "Використати {{path}} (вибране в браузері контенту)",
-    "kind": "Обрати: {{kind}}"
+    "pickFromGame": {
+      "model": "Обери модель з файлів гри",
+      "sprite": "Обери спрайт з файлів гри",
+      "sound": "Обери звук з файлів гри"
+    },
+    "pickInContentFirst": {
+      "model": "Спершу обери модель у браузері контенту",
+      "sprite": "Спершу обери спрайт у браузері контенту",
+      "sound": "Спершу обери звук у браузері контенту"
+    },
+    "chooseKind": {
+      "model": "Обери модель",
+      "sprite": "Обери спрайт",
+      "sound": "Обери звук"
+    }
   },
   "assetPreview": {
     "notFound": "не знайдено",
@@ -38,23 +50,23 @@
     "over90PlaytestAndPublish": "Понад 90%: {{count}}. Плейтест і публікація спершу запитають.",
     "precachedModels": "Моделі в прекеші",
     "precachedSounds": "Звуки в прекеші",
-    "modelsWhatMode": "гра, мапа й плагіни до істот (близько {{base}}, виміряв Y), ця мапа — {{map}} (моделі, спрайти й браш-ентіті: {{brushEntities}}), і {{mode}} — {{modeCount}}; заштрихований кінець — резерв охоронця: {{reserve}}",
-    "soundsWhatMode": "гра, мапа й плагіни до істот (близько {{base}}, виміряв Y), ця мапа — {{map}}, і {{mode}} — {{modeCount}} (по 2 звуки на тип); заштрихований кінець — резерв охоронця: {{reserve}}",
+    "modelsWhatMode": "гра, мапа й плагіни до істот (близько {{base}}, виміряно на тестовому сервері), ця мапа — {{map}} (моделі, спрайти й браш-ентіті: {{brushEntities}}), і {{mode}} — {{modeCount}}; заштрихований кінець — резерв охоронця: {{reserve}}",
+    "soundsWhatMode": "гра, мапа й плагіни до істот (близько {{base}}, виміряно на тестовому сервері), ця мапа — {{map}}, і {{mode}} — {{modeCount}} (по 2 звуки на тип); заштрихований кінець — резерв охоронця: {{reserve}}",
     "modelsFix": "Використовуй менше різних моделей і спрайтів; кожне браш-ентіті теж рахується (func_detail — ні).",
     "soundsFix": "Використовуй ті самі звуки на дверях, кнопках і ambient_generic; тип істоти приносить усі свої звуки.",
     "headroomMode": "{{mode}}: запас — <b>{{sounds}} звуків</b> і <b>{{models}} моделей</b> (після резерву охоронця).",
     "headroomRoster": "{{mode}} з цим складом ({{roster}}): запас — <b>{{sounds}} звуків</b> і <b>{{models}} моделей</b> (після резерву охоронця).",
     "headroomNoMode": "Запас після резерву охоронця — <b>{{sounds}} звуків</b> і <b>{{models}} моделей</b> (режим не обрано: Геймплей › Набори режимів › Зроблено для — додає його істот).",
-    "gameShare": "Частка гри — це вимір Y на мапі Loner-Strike; на стандартних мапах інакше.",
+    "gameShare": "Частку гри виміряно на тестовому сервері з мапою Loner-Strike; на стандартних мапах інакше.",
     "slotsTheCreatureGuardKeeps": "Слоти, які охоронець істот тримає вільними: {{reserve}} (ls_creature_reserve)",
     "compileAgainToUpdate": ". Скомпілюй ще раз, щоб оновити.",
     "countAgainAndRead": "Порахувати знову (і прочитати останню компіляцію)",
     "clickForWhatUses": "{{what}}. Клацни, щоб побачити, що це використовує.",
-    "shares": "Частки: {{basis}}.",
     "precachedModelsAboutCount": "Моделі в прекеші: близько {{count}} з 512",
     "precachedSoundsAboutCount": "Звуки в прекеші: близько {{count}} з 512",
-    "modelsWhat": "гра, мапа й плагіни до істот (близько {{base}}, виміряв Y), ця мапа — {{map}} (моделі, спрайти й браш-ентіті: {{brushEntities}}); заштрихований кінець — резерв охоронця: {{reserve}}",
-    "soundsWhat": "гра, мапа й плагіни до істот (близько {{base}}, виміряв Y), ця мапа — {{map}}; заштрихований кінець — резерв охоронця: {{reserve}}"
+    "modelsWhat": "гра, мапа й плагіни до істот (близько {{base}}, виміряно на тестовому сервері), ця мапа — {{map}} (моделі, спрайти й браш-ентіті: {{brushEntities}}); заштрихований кінець — резерв охоронця: {{reserve}}",
+    "soundsWhat": "гра, мапа й плагіни до істот (близько {{base}}, виміряно на тестовому сервері), ця мапа — {{map}}; заштрихований кінець — резерв охоронця: {{reserve}}",
+    "sharesEstimate": "Частки — це оцінка за гранями кожного браша (похилі грані коштують більше); числа самої компіляції — вище."
   },
   "checksPanel": {
     "checks": "Перевірки",
@@ -109,7 +121,6 @@
       "performance": "Продуктивність",
       "files": "Файли й режими"
     },
-    "fixAll": "Виправити всі ({{count}}): {{fix}}",
     "dotsWhereTheProblems": "Точки там, де проблеми, і м'які кулі над важкими ракурсами й темними кімнатами",
     "select": "Виділити",
     "flyThe3dView": "Перелетіти туди в 3D-виді",
@@ -117,7 +128,11 @@
     "noProblemsFoundLeaks": "Проблем не знайдено. (Ліки знаходяться під час компіляції мапи.)",
     "texturesArentCheckedUntil": "Текстури не перевіряються, доки гру не налаштовано на цьому комп'ютері.",
     "clickAFloor": "Клацни підлогу у виді, щоб поставити.",
-    "replace": "Замінити на {{texture}}"
+    "replace": "Замінити на {{texture}}",
+    "fixAll_one": "Виправити всі ({{count}}): {{fix}}",
+    "fixAll_few": "Виправити всі ({{count}}): {{fix}}",
+    "fixAll_many": "Виправити всі ({{count}}): {{fix}}",
+    "fixAll_other": "Виправити всі ({{count}}): {{fix}}"
   },
   "commandPalette": {
     "findACommand": "Знайти команду",
@@ -176,14 +191,11 @@
     "bots": "Боти",
     "teachBotsTheMapFirst": "Спершу навчити ботів мапи",
     "skipStartsTheGameNow": "«Пропустити» запускає гру зараз. Боти блукатимуть, доки не вивчать мапу.",
-    "compiled": "Скомпільовано",
     "cancel": "Скасувати",
     "goToLeak": "До ліку",
     "goToItsStart": "До його початку",
     "goToItsEnd": "До його кінця",
-    "lastCompile": "Остання компіляція",
     "openTheFullLog": "Відкрити повний журнал",
-    "lastPlaytest": "Останній плейтест",
     "openThePlaytestLog": "Відкрити журнал плейтесту",
     "compilerOutput": "Вивід компілятора",
     "itsOwnLicense": "власна ліцензія",
@@ -210,7 +222,7 @@
     "botsWerentTaught": "Ботів не навчено {{map}}: {{error}}",
     "botsLearned": "Боти вивчили {{map}}.",
     "notSentToServers": "Не надіслано на сервери: {{error}}",
-    "usesAllCores": "Використовує всі ядра ({{cores}})",
+    "usesAllCores": "Використовує всі ядра ({{cores}}), з низьким пріоритетом.",
     "soFar": "Уже {{time}}",
     "bigMapsLikeThisOne": "Великі мапи, як ця (брашів: {{brushes}}), можуть компілюватися 20 хвилин і довше.",
     "cameFromCommunity": "{{map}} — зі Спільноти.",
@@ -237,15 +249,12 @@
     "playtestAnyway": "Однаково тестувати",
     "teachingBots": "Навчаю ботів…",
     "downloadSdhlt": "Завантажити SDHLT ({{size}})",
-    "lowPriority": ", з низьким пріоритетом.",
     "made": " (зроблено для)",
     "notRun": "Не запускався",
     "inTheGamesMaps": " Вона в теці мап гри.",
     "makeAPackageToShare": "Створи пакет, щоб поділитися ним в Інструменти > Спільнота",
     "save": "Зберегти як",
     "sharedWithoutItsEditable": "{{name}} опубліковано без редагованого вихідника; Спільнота покаже, якщо ремікс неможливий",
-    "startedTheGame": "гру запущено",
-    "didntStartTheGame": "гру не запущено",
     "justNow": "щойно",
     "botsDidntLearn": "Боти не вивчили {{map}}. {{reason}} Вони знайдуть дорогу під час гри.",
     "teachBots": "Навчити ботів",
@@ -272,7 +281,7 @@
     "sendingToServers_few": "Надсилаю на {{count}} сервери…",
     "sendingToServers_many": "Надсилаю на {{count}} серверів…",
     "sendingToServers_other": "Надсилаю на {{count}} сервера…",
-    "usesSomeCores": "Використовує {{threads}} з {{cores}} ядер",
+    "usesSomeCores": "Використовує {{threads}} з {{cores}} ядер, з низьким пріоритетом.",
     "needsSdhlt": "Для компіляції мап потрібен <b>SDHLT</b> — безкоштовний компілятор мап GoldSrc (близько {{size}}). Завантажити?",
     "aHiddenServerLoads": "Прихований сервер завантажує мапу, і бот її обходить, тож боти знають дорогу з першого раунду.",
     "flyAlongTheLine": "Пролетіти вздовж лінії до дірки й виділити браш поруч",
@@ -293,7 +302,23 @@
     "puttingTheMap": "Кладу мапу в гру…",
     "theMap": " Попередню мапу збережено в резервній копії.",
     "skippedTeachBots": "Пропущено («Навчити ботів» вимкнено).",
-    "mapInTime": "{{map}} скомпільовано за {{time}}."
+    "mapInTime": "{{map}} скомпільовано за {{time}}.",
+    "compiledIn": "Скомпільовано <b>{{map}}</b> ({{size}}) за {{time}}.",
+    "lastCompileOk": "<b>Остання компіляція</b> {{map}}: скомпільовано {{when}}.",
+    "lastCompileStopped": "<b>Остання компіляція</b> {{map}}: зупинено {{when}}.",
+    "lastCompileFailed": "<b>Остання компіляція</b> {{map}}: не завершилася {{when}}.",
+    "lastPlaytestOk": "<b>Останній плейтест</b>: гру запущено {{when}}.",
+    "lastPlaytestStopped": "<b>Останній плейтест</b>: зупинено {{when}}.",
+    "lastPlaytestFailed": "<b>Останній плейтест</b>: гру не запущено {{when}}.",
+    "took": "Тривала {{time}}.",
+    "problems_one": "{{count}} проблема.",
+    "problems_few": "{{count}} проблеми.",
+    "problems_many": "{{count}} проблем.",
+    "problems_other": "{{count}} проблеми.",
+    "warnings_one": "{{count}} попередження.",
+    "warnings_few": "{{count}} попередження.",
+    "warnings_many": "{{count}} попереджень.",
+    "warnings_other": "{{count}} попередження."
   },
   "componentPanel": {
     "searchComponents": "Пошук компонентів",
@@ -466,11 +491,22 @@
     "dropAFileHere": "{{folder}}: перетягни файл сюди, щоб перемістити",
     "uses": "Використання {{name}}",
     "wasTakenSaved": "{{from}} зайнято: збережено як {{to}}",
-    "setUpTheGame": "Налаштуй гру на цьому комп'ютері, щоб переглядати її файли ({{section}}).",
     "nothingUsedYet": "Ще нічого не використано: тут з'явиться те, що ти ставиш або обираєш.",
     "newFolder2": "Нова тека в {{folder}}:",
     "name": "Перейменувати {{name}} на:",
-    "onlyTheFirst6000AreListed": "Показано лише перші 6000: скористайся пошуком, щоб знайти решту."
+    "onlyTheFirst6000AreListed": "Показано лише перші 6000: скористайся пошуком, щоб знайти решту.",
+    "setUpTheGameFor": {
+      "model": "Налаштуй гру на цьому комп'ютері, щоб переглядати її моделі.",
+      "sprite": "Налаштуй гру на цьому комп'ютері, щоб переглядати її спрайти.",
+      "sound": "Налаштуй гру на цьому комп'ютері, щоб переглядати її звуки."
+    },
+    "searchIn": {
+      "model": "Пошук моделей",
+      "sprite": "Пошук спрайтів",
+      "sound": "Пошук звуків"
+    },
+    "sourceDownloaded": "Завантажене",
+    "sourceCommunity": "Спільнота"
   },
   "cordonPanel": {
     "cordon": "Кордон",
@@ -650,7 +686,6 @@
     "dockItOnTheRight": "Закріпити праворуч",
     "tryAgain": "Спробувати ще раз",
     "aSeparateWindowCouldntOpen": "Окреме вікно тут не відкрилося, тож панель плаває всередині редактора.",
-    "resizeThePanels": "Змінити розмір панелей ({{side}})",
     "thePanelStoppedWorking": "Панель «{{title}}» перестала працювати.",
     "openTheBottomPanels": "Розгорнути нижні панелі",
     "foldTheBottomPanels": "Згорнути нижні панелі",
@@ -669,7 +704,12 @@
     "dockPanel": "Закріпити {{name}}",
     "windowTitle": "{{name}} · Редактор мап",
     "dock": "Закріпити: {{area}}",
-    "theirTabsTheViews": "Згорнути нижні панелі до вкладок (види отримають місце)"
+    "theirTabsTheViews": "Згорнути нижні панелі до вкладок (види отримають місце)",
+    "resizePanels": {
+      "left": "Змінити розмір лівих панелей",
+      "right": "Змінити розмір правих панелей",
+      "bottom": "Змінити розмір нижніх панелей"
+    }
   },
   "dockPanels": {
     "content": "Контент",
@@ -781,7 +821,6 @@
     "toTheWorld": "До світу",
     "toTheFace": "До грані",
     "toTheView": "До виду",
-    "picksUpAFacesTexture": "бере текстуру грані.",
     "textureLockWhenMovingBrushes": "Блокування текстур під час руху брашів",
     "slideLeftPixels": "Зсунути ліворуч на {{grid}} пікс.",
     "slideRightPixels": "Зсунути праворуч на {{grid}} пікс.",
@@ -790,19 +829,14 @@
     "clickAFace": "Клацни грань…",
     "face": "Грань",
     "pickUp": "Взяти",
-    "rightClick": "права кнопка",
-    "aFaceToPaint": "по грані фарбує її в “",
-    "altRightClick": "Alt+права кнопка",
-    "paintItAndCarry": "фарбує й переносить на неї вирівнювання цієї грані (текстура продовжується за кутом, як у Hammer);",
-    "altClick": "Alt+клац",
     "paintHint": "{{texture}} (двічі клацни, щоб пофарбувати виділені грані)",
     "shiftClickFaces": "Shift+клац по гранях у виді додає їх до виділення. Тягни виділену грань, щоб зсунути текстуру; тягни круглі ручки, щоб повернути її (кільце) або розтягнути (кінці стрілок).",
     "putTheCurrentTexture": "Накласти поточну текстуру на виділені грані",
     "lineTheTextureUp": "Вирівняти текстуру за краєм грані, відцентрувати або вмістити один раз.",
     "texturesStayPut": "Текстури лишаються на місці на поверхні, коли рухаєш, обертаєш або розтягуєш браш",
-    "inThe3dView": "У 3D-виді з інструментом «Текстура»:",
     "lookAtTheFace": "Спершу подивись на грань у виді.",
-    "unitsPerTexturePixel": "Юнітів на піксель текстури (1 — звичайно, 0,5 — удвічі щільніше)"
+    "unitsPerTexturePixel": "Юнітів на піксель текстури (1 — звичайно, 0,5 — удвічі щільніше)",
+    "mouseHelp": "У 3D-виді з інструментом «Текстура»: <b>права кнопка</b> по грані фарбує її в “{{texture}}”; <b>Alt+права кнопка</b> фарбує й переносить на неї вирівнювання цієї грані (текстура продовжується за кутом, як у Hammer); <b>Alt+клац</b> бере текстуру грані."
   },
   "frameTime": {
     "frameTime": "Час кадру",
@@ -878,7 +912,20 @@
     "texturesStayPut": "Текстури лишаються на місці на поверхні, коли рухаєш, обертаєш або розтягуєш браш",
     "belongs": "Належить до",
     "onFacesClickOne": "{{count}} на гранях: {{faces}} · клацни одну, щоб фарбувати нею",
-    "worksWithTextureLock": "Працює з увімкненим блокуванням текстур"
+    "worksWithTextureLock": "Працює з увімкненим блокуванням текстур",
+    "axisWord": {
+      "X": "схід",
+      "Y": "північ",
+      "Z": "верх"
+    },
+    "dir": {
+      "up": "вгору (+Z)",
+      "down": "вниз (−Z)",
+      "east": "на схід (+X)",
+      "west": "на захід (−X)",
+      "north": "на північ (+Y)",
+      "south": "на південь (−Y)"
+    }
   },
   "iOPanel": {
     "show": "Показати",
@@ -902,7 +949,10 @@
     "afterSeconds": "через {{seconds}} с",
     "whatTriggers": "Що що запускає",
     "findAName": "Знайти ім'я або клас",
-    "frameItBring": "Показати: перенести в центр виду"
+    "frameItBring": "Показати: перенести в центр виду",
+    "entityNamed": "{{classname}} «{{name}}»",
+    "entityNumber": "{{classname}} #{{id}}",
+    "frameEntity": "Показати {{entity}}"
   },
   "kitPanel": {
     "thenClickOnTheMap": "Потім клацни на мапі",
@@ -1000,11 +1050,6 @@
     "holdLeftWasdToFly": "Тримай ліву + WASD — політ, Z — огляд мишею. Права кнопка — рух, середня — панорама.",
     "flyWasdToMoveEsc": "Політ: WASD — рух, Esc відпускає мишу. F — орбіта.",
     "dragToTurnRightDrag": "Тягни — поворот, права кнопка — панорама, коліщатко — масштаб. F — політ.",
-    "unsavedWork": "Незбережену роботу з «",
-    "kept": "» збережено",
-    "stillOpen": "» досі відкрито",
-    "unsavedChanges": " (із незбереженими змінами)",
-    "back": "Назад до",
     "importFromHammerJ": "Імпорт із Hammer / J.A.C.K.",
     "recent": "Недавні",
     "flyHint": "Тримай праву кнопку — огляд, WASD/QE — політ, коліщатко — швидкість. Alt+тягни — орбіта, середня кнопка — панорама. F — показати.",
@@ -1017,7 +1062,12 @@
     "aNewMapStarts": "Нова мапа починається як кімната під відкритим небом із двома спавнами для кожної команди.",
     "dragOnEmptySpace": "Тягни по порожньому місцю, щоб виділити рамкою. Права кнопка — панорама, коліщатко — масштаб.",
     "leave": "Покинути",
-    "entitiesTheEditorMay": "ентіті. Редактор міг закритися до збереження."
+    "untitled": "Без назви",
+    "recovered": "Незбережену роботу з «{{name}}» збережено: {{brushes}}, {{entities}}. Редактор міг закритися до збереження.",
+    "recoveredWhen": "Незбережену роботу з «{{name}}» збережено ({{when}}): {{brushes}}, {{entities}}. Редактор міг закритися до збереження.",
+    "stillOpen": "«{{name}}» досі відкрито.",
+    "stillOpenDirty": "«{{name}}» досі відкрито (із незбереженими змінами).",
+    "backTo": "Назад до {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "Як виділяє рамка: тягни праворуч — повністю всередині, ліворуч — дотик (Авто), або завжди одним способом",
@@ -1069,7 +1119,17 @@
     "compileItPut": "Скомпілювати, покласти в гру й зіграти з ботами, як налаштовано на панелі «Компіляція»",
     "changeItAnyTime": "Змінити можна будь-коли в меню «Вид». Довідка клавіш (?) перелічує рухи.",
     "hasUnsavedChangesLeave": "У «{{name}}» є незбережені зміни. Покинути їх і відкрити {{other}}?",
-    "leave": "Покинути"
+    "leave": "Покинути",
+    "menu": {
+      "file": "Файл",
+      "edit": "Правка",
+      "brush": "Браш",
+      "view": "Вигляд",
+      "select": "Виділення",
+      "map": "Мапа",
+      "tools": "Інструменти",
+      "help": "Довідка"
+    }
   },
   "modelPreview": {
     "openingTheModel": "Відкриваю модель…",
@@ -1099,7 +1159,6 @@
     "hideWhatsPicked": "Сховати виділене",
     "newFolderFromWhatsPicked": "Нова тека з виділеного",
     "takeOutOfItsFolder": "Вийняти з теки",
-    "showMore": "Показати ще (",
     "fold": "Згорнути",
     "unfold": "Розгорнути",
     "show": "Показати",
@@ -1109,8 +1168,6 @@
     "name": "Назва",
     "type": "Тип",
     "texture": "Текстура",
-    "picked": "виділено",
-    "doubleClickToFrameRight": ". Подвійний клац — показати; права кнопка — більше; перетягни на теку.",
     "intoThisFolder": "· у цю теку",
     "brushEntities": "Браш-ентіті",
     "pointEntities": "Точкові ентіті",
@@ -1120,7 +1177,41 @@
     "hiddenShow": "Сховано: показати",
     "lockedCantBePicked": "Заблоковано (не виділяється у видах): розблокувати",
     "lockCantBePicked": "Заблокувати (не виділятиметься у видах)",
-    "ungroupKeepWhats": "Розгрупувати (вміст лишається)"
+    "ungroupKeepWhats": "Розгрупувати (вміст лишається)",
+    "filter": {
+      "all": "Усі",
+      "entities": "Ентіті",
+      "brushes": "Браші",
+      "lights": "Світло",
+      "spawns": "Спавни",
+      "triggers": "Тригери",
+      "hidden": "Сховані",
+      "locked": "Заблоковані"
+    },
+    "filterCount": "{{label}} ({{count}})",
+    "frame": "Показати",
+    "renameF2": "Перейменувати… (F2)",
+    "duplicate": "Дублювати",
+    "delete": "Видалити",
+    "things_one": "{{count}} об'єкт",
+    "things_few": "{{count}} об'єкти",
+    "things_many": "{{count}} об'єктів",
+    "things_other": "{{count}} об'єкта",
+    "brushN": "Браш {{id}}",
+    "folderN": "Тека {{n}}",
+    "showMoreLeft_one": "Показати ще (лишився {{count}})",
+    "showMoreLeft_few": "Показати ще (лишилося {{count}})",
+    "showMoreLeft_many": "Показати ще (лишилося {{count}})",
+    "showMoreLeft_other": "Показати ще (лишилося {{count}})",
+    "pickedCount_one": "виділено {{count}}",
+    "pickedCount_few": "виділено {{count}}",
+    "pickedCount_many": "виділено {{count}}",
+    "pickedCount_other": "виділено {{count}}",
+    "hiddenCount_one": "сховано {{count}}",
+    "hiddenCount_few": "сховано {{count}}",
+    "hiddenCount_many": "сховано {{count}}",
+    "hiddenCount_other": "сховано {{count}}",
+    "footLine": "{{stats}}. Подвійний клац — показати; права кнопка — більше; перетягни на теку."
   },
   "p5Dialogs": {
     "findAndReplace": "Знайти й замінити",
@@ -1204,10 +1295,6 @@
     "offFree": "Вимк. (вільно)",
     "brushesEntities": "Браші: {{brushes}}, ентіті: {{entities}}",
     "editorUsesTheGames": "Редактор використовує власні координати гри, як Hammer, J.A.C.K. і файл .map:",
-    "points": "вказує",
-    "zIsHeightAPlayer": " (Z — висота; гравець має зріст 72 юніти)",
-    "theRight": " (праворуч у виді згори)",
-    "upTheScreen": " (вгору екрана у виді згори)",
     "numbersNeverChange": "Числа не змінюються з набором клавіш (Hammer, TrenchBroom, Unreal): змінюються лише клавіші й миша. Unreal і Blender теж мають Z вгору, але Y в Unreal дивиться в інший бік, а юніти інші, тож скопійоване звідти положення буде дзеркальним. Рядок стану показує положення курсора як X Y Z; тріада в куті кожного виду показує, куди дивляться осі з цього виду.",
     "replaceThings_one": "Замінити {{count}} виділений об'єкт на…",
     "replaceThings_few": "Замінити {{count}} виділені об'єкти на…",
@@ -1240,19 +1327,33 @@
     "degreesAnticlockwiseSeen": "Градуси (проти годинникової стрілки, якщо дивитися з кінця осі)",
     "goToABrush": "Перейти до браша або ентіті",
     "snapToBrushCorners": "Прив'язка до кутів і ребер брашів",
-    "thereAreEntitiesBesides": "Ентіті, окрім світу: {{count}} (від 1 до {{count}}).",
     "textureLock2": "Блокування текстур увімк.",
     "foundInPlaces_one": "Знайдено в {{count}} місці: {{what}}.",
     "foundInPlaces_few": "Знайдено в {{count}} місцях: {{what}}.",
     "foundInPlaces_many": "Знайдено в {{count}} місцях: {{what}}.",
     "foundInPlaces_other": "Знайдено в {{count}} місця: {{what}}.",
-    "theWorldHasBrushes": "Брашів у світі: {{count}} (від 0 до {{last}}).",
-    "hasBrushEs": "{{classname}}: брашів — {{count}}.",
     "changedEntities_one": "{{count}} ентіті змінено на {{classname}}.",
     "changedEntities_few": "{{count}} ентіті змінено на {{classname}}.",
     "changedEntities_many": "{{count}} ентіті змінено на {{classname}}.",
     "changedEntities_other": "{{count}} ентіті змінено на {{classname}}.",
-    "flatViews": "Яскравіші лінії кожні 64 юніти (пласкі види)"
+    "flatViews": "Яскравіші лінії кожні 64 юніти (пласкі види)",
+    "axisLine": {
+      "X": "<b>X</b> вказує на схід (праворуч у виді згори)",
+      "Y": "<b>Y</b> вказує на північ (вгору екрана у виді згори)",
+      "Z": "<b>Z</b> вказує вгору (Z — висота; гравець має зріст 72 юніти)"
+    },
+    "theWorldHasBrushes_one": "Брашів у світі: {{count}} (від 0 до {{last}}).",
+    "theWorldHasBrushes_few": "Брашів у світі: {{count}} (від 0 до {{last}}).",
+    "theWorldHasBrushes_many": "Брашів у світі: {{count}} (від 0 до {{last}}).",
+    "theWorldHasBrushes_other": "Брашів у світі: {{count}} (від 0 до {{last}}).",
+    "thereAreEntitiesBesides_one": "Ентіті, окрім світу: {{count}} (від 1 до {{count}}).",
+    "thereAreEntitiesBesides_few": "Ентіті, окрім світу: {{count}} (від 1 до {{count}}).",
+    "thereAreEntitiesBesides_many": "Ентіті, окрім світу: {{count}} (від 1 до {{count}}).",
+    "thereAreEntitiesBesides_other": "Ентіті, окрім світу: {{count}} (від 1 до {{count}}).",
+    "entityHasBrushes_one": "У {{classname}} {{count}} браш.",
+    "entityHasBrushes_few": "У {{classname}} {{count}} браші.",
+    "entityHasBrushes_many": "У {{classname}} {{count}} брашів.",
+    "entityHasBrushes_other": "У {{classname}} {{count}} браша."
   },
   "prefabPanel": {
     "searchPrefabs": "Пошук префабів",
@@ -1300,7 +1401,6 @@
     "dragOneOntoTheMap": "Перетягни префаб на мапу або натисни «Поставити» й клацни: він стає на підлогу, звисає зі стелі й дивиться зі стін, кут — на сітці (Alt — поза сіткою). R повертає його під час розміщення. Він ставиться однією групою; розгрупуй, щоб змінювати частини.",
     "replacePrefab": "Замінити префаб",
     "savePrefab": "Зберегти префаб",
-    "keepBoth": "Залишити обидва (“",
     "newerWaiting": "Чекає новіший «{{name}}» з того ж джерела. Зміни: {{changes}}.",
     "added": "Додано {{names}}.",
     "addedWithWads": "Додано {{names}} (і {{wads}} у теку гри).",
@@ -1317,11 +1417,12 @@
     "replace": "Замінити",
     "deleteThePrefabMaps": "Видалити префаб «{{name}}»? Мапи, де він є, зберігають свою копію.",
     "saveThePickedBrushes": "Зберегти виділені браші й ентіті як префаб",
-    "youAlready": "У тебе вже є “",
     "textures": "Текстури з {{wads}}",
     "moreForName": "Ще для {{name}}",
     "theyHelpSearch": "Розділяй комами; вони допомагають пошуку.",
-    "updateForName": "Оновлення для {{name}}"
+    "updateForName": "Оновлення для {{name}}",
+    "youAlreadyHave": "У тебе вже є «{{name}}».",
+    "keepBothAs": "Залишити обидва («{{name}}»)"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Обери теку (завантаження мапи, теку cstrike іншої гри…): знайдені там відсутні файли скопіюються в гру й поруч із проєктом",
@@ -1400,9 +1501,12 @@
     "sides": "Сторони",
     "tubeWidth": "Ширина труби",
     "wall": "Стінка",
-    "oneBrush": "Один браш. ",
-    "dragItOut": "Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір.",
-    "theTopsSize": "Розмір верху як частка основи: 0 сходиться в точку, більше — зрізає пласко"
+    "theTopsSize": "Розмір верху як частка основи: 0 сходиться в точку, більше — зрізає пласко",
+    "oneBrushHelp": "Один браш. Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір.",
+    "brushesHelp_one": "{{count}} браш. Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір.",
+    "brushesHelp_few": "{{count}} браші. Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір.",
+    "brushesHelp_many": "{{count}} брашів. Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір.",
+    "brushesHelp_other": "{{count}} браша. Розтягни її в 3D або у виді згори; рамка, яку тягнеш, — її зовнішній розмір."
   },
   "tour": {
     "firstMapTour": "Тур першої мапи",
@@ -1433,8 +1537,8 @@
   "vertexActions": {
     "merging": "Об'єднання…",
     "mergeCorners": "Об'єднати вершини",
-    "dragAnEdgeOrFace": "+тягни ребро або центр грані, щоб розділити.",
-    "thePickedCorners": "Виділені вершини браша стають однією вершиною в їхньому центрі (вершина, кинута на іншу, теж з'єднується з нею)"
+    "thePickedCorners": "Виділені вершини браша стають однією вершиною в їхньому центрі (вершина, кинута на іншу, теж з'єднується з нею)",
+    "keyDragToSplit": "{{key}}+тягни ребро або центр грані, щоб розділити."
   },
   "commands": {
     "lockedItCantBePicked": "Заблоковано: не виділяється у видах, доки не розблокуєш («Структура» або Shift+L для всіх).",
@@ -1654,7 +1758,9 @@
     "findWhatsInside": "Спершу щось виділи, щоб знайти, що всередині.",
     "pickSomethingFirstToHide": "Спершу щось виділи, щоб сховати.",
     "pickSomethingFirstToLock": "Спершу щось виділи, щоб заблокувати.",
-    "frame": "Спершу щось виділи, щоб показати його."
+    "frame": "Спершу щось виділи, щоб показати його.",
+    "undoWhat": "Скасувати: {{what}}",
+    "redoWhat": "Повторити: {{what}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1711,7 +1817,13 @@
     "pasteIntoEntities": "Вставити в {{key}} ({{count}} ентіті)",
     "copyAValueFirst": "Спершу скопіюй значення",
     "itsKeysButNot": "Його ключі, але без класу, місця, браш-моделі й імені",
-    "paste": "Вставити в {{key}}"
+    "paste": "Вставити в {{key}}",
+    "copyRow": "Копіювати: {{what}}",
+    "pasteRow": "Вставити: {{what}}",
+    "copyKey": "Копіювати {{key}}",
+    "emptyValue": "(порожньо)",
+    "quotedValue": "«{{value}}»",
+    "quotedFrom": "«{{value}}» (з {{key}})"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "Одна літера на інструмент, Ctrl для редагування",
@@ -1878,11 +1990,9 @@
     "keepBoth": "Лишити обидві",
     "keepBehind": "Лишити задню",
     "show": "Показати",
-    "worldBrushes": "Світові браші (",
     "nothingHidden": "Нічого не сховано",
     "clickToChooseDoubleClick": "Клацни, щоб обрати. Подвійний клац фарбує виділене.",
     "notFound": "не знайдено",
-    "showMore2": "Показати ще (",
     "texturesDot_one": "{{count}} текстура.",
     "texturesDot_few": "{{count}} текстури.",
     "texturesDot_many": "{{count}} текстур.",
@@ -1917,7 +2027,8 @@
     "facetsRoundTheMiddle": "Граней по колу (4-32)",
     "howManyPieces3": "Скільки частин (3-64)",
     "showEverythingBrings": "Тимчасово сховати виділене («Показати все» поверне)",
-    "brush": "Браш"
+    "brush": "Браш",
+    "worldBrushesCount": "Світові браші ({{count}})"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "Камеру {{number}} збережено. Натисни {{number}}, щоб повернутися сюди.",

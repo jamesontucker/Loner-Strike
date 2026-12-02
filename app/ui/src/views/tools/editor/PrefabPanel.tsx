@@ -372,10 +372,10 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
             note={
               same && (
                 <span className="p5-clash">
-                  {tr("editor:prefabPanel.youAlready")}{same.name}”.{" "}
+                  {tr("editor:prefabPanel.youAlreadyHave", { name: same.name })}{" "}
                   <span className="seg" role="group" aria-label={tr("editor:prefabPanel.aPrefabWithThisName")}>
                     <button type="button" aria-pressed={clash === "both"} onClick={() => setClash("both")}>
-                      {tr("editor:prefabPanel.keepBoth")}{nextFreeName(name, taken)}”)
+                      {tr("editor:prefabPanel.keepBothAs", { name: nextFreeName(name, taken) })}
                     </button>
                     <button type="button" aria-pressed={clash === "replace"} onClick={() => setClash("replace")}>
                       {tr("editor:prefabPanel.replace")}

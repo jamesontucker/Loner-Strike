@@ -4,11 +4,23 @@
     "choose": "选择…",
     "useSelected": "使用所选",
     "readingTheGamesFolders": "正在读取游戏文件夹…",
-    "pickAFromTheGames": "从游戏文件中选一个 {{kind}}",
     "showInTheContentBrowser": "在内容浏览器中显示 {{label}}",
-    "pickAInTheContent": "先在内容浏览器中选一个 {{kind}}",
     "usePickedInTheContent": "使用 {{path}}（在内容浏览器中选中的）",
-    "kind": "选择一个 {{kind}}"
+    "pickFromGame": {
+      "model": "从游戏文件中选一个模型",
+      "sprite": "从游戏文件中选一个 Sprite",
+      "sound": "从游戏文件中选一个声音"
+    },
+    "pickInContentFirst": {
+      "model": "先在内容浏览器中选一个模型",
+      "sprite": "先在内容浏览器中选一个 Sprite",
+      "sound": "先在内容浏览器中选一个声音"
+    },
+    "chooseKind": {
+      "model": "选择模型",
+      "sprite": "选择 Sprite",
+      "sound": "选择声音"
+    }
   },
   "assetPreview": {
     "notFound": "未找到",
@@ -38,23 +50,23 @@
     "over90PlaytestAndPublish": "{{count}} 项超过 90%：试玩和发布前会先问你。",
     "precachedModels": "预缓存模型",
     "precachedSounds": "预缓存声音",
-    "modelsWhatMode": "生物之前的游戏、地图和插件（约 {{base}}，由 Y 测得），本地图的 {{map}}（模型、sprite 和 {{brushEntities}} 个笔刷实体），以及 {{mode}} 的 {{modeCount}}；条纹末端是守护保留的 {{reserve}}",
-    "soundsWhatMode": "生物之前的游戏、地图和插件（约 {{base}}，由 Y 测得），本地图的 {{map}}，以及 {{mode}} 的 {{modeCount}}（每种 2 个声音）；条纹末端是守护保留的 {{reserve}}",
+    "modelsWhatMode": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}（模型、sprite 和 {{brushEntities}} 个笔刷实体），以及 {{mode}} 的 {{modeCount}}；条纹末端是守护保留的 {{reserve}}",
+    "soundsWhatMode": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}，以及 {{mode}} 的 {{modeCount}}（每种 2 个声音）；条纹末端是守护保留的 {{reserve}}",
     "modelsFix": "少用几种不同的模型和 sprite；每个笔刷实体也算一个（func_detail 不算）。",
     "soundsFix": "门、按钮和 ambient_generic 尽量复用相同的声音；一种生物会带上它的全部声音。",
     "headroomMode": "{{mode}}：还有 <b>{{sounds}} 个声音</b>和 <b>{{models}} 个模型</b>的余量（已扣除守护保留）。",
     "headroomRoster": "{{mode}} 用这套阵容（{{roster}}）：还有 <b>{{sounds}} 个声音</b>和 <b>{{models}} 个模型</b>的余量（已扣除守护保留）。",
     "headroomNoMode": "扣除守护保留后还有 <b>{{sounds}} 个声音</b>和 <b>{{models}} 个模型</b>的余量（未选模式：玩法 › 模式套件 › 适用于 会加入它的生物）。",
-    "gameShare": "游戏占用的部分是 Y 在一张 Loner-Strike 地图上测得的；原版地图会有所不同。",
+    "gameShare": "游戏占用的部分是在测试服务器上用一张 Loner-Strike 地图测得的；原版地图会有所不同。",
     "slotsTheCreatureGuardKeeps": "生物守护预留的 {{reserve}} 个空位（ls_creature_reserve）",
     "compileAgainToUpdate": "。重新编译即可更新。",
     "countAgainAndRead": "重新统计（并读取上次编译结果）",
     "clickForWhatUses": "{{what}}。点击查看哪些在用它。",
-    "shares": "占比：{{basis}}。",
     "precachedModelsAboutCount": "预缓存模型：约 {{count}} / 512",
     "precachedSoundsAboutCount": "预缓存声音：约 {{count}} / 512",
-    "modelsWhat": "生物之前的游戏、地图和插件（约 {{base}}，由 Y 测得），本地图的 {{map}}（模型、sprite 和 {{brushEntities}} 个笔刷实体）；条纹末端是守护保留的 {{reserve}}",
-    "soundsWhat": "生物之前的游戏、地图和插件（约 {{base}}，由 Y 测得），本地图的 {{map}}；条纹末端是守护保留的 {{reserve}}"
+    "modelsWhat": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}（模型、sprite 和 {{brushEntities}} 个笔刷实体）；条纹末端是守护保留的 {{reserve}}",
+    "soundsWhat": "生物之前的游戏、地图和插件（约 {{base}}，在测试服务器上测得），本地图的 {{map}}；条纹末端是守护保留的 {{reserve}}",
+    "sharesEstimate": "占比是根据每个笔刷的面估算的（斜面开销更大）；编译自己的数字在上面。"
   },
   "checksPanel": {
     "checks": "检查",
@@ -109,7 +121,6 @@
       "performance": "性能",
       "files": "文件和模式"
     },
-    "fixAll": "全部修复 {{count}} 项：{{fix}}",
     "dotsWhereTheProblems": "用圆点标出问题位置，并用柔和的球标出负担重的视角和暗房间",
     "select": "选中它",
     "flyThe3dView": "把 3D 视图飞过去",
@@ -117,7 +128,8 @@
     "noProblemsFoundLeaks": "没发现问题。（漏洞在编译地图时才会查出。）",
     "texturesArentCheckedUntil": "在这台电脑上装好游戏之前，不会检查纹理。",
     "clickAFloor": "在视图中点击一处地面来放置。",
-    "replace": "换成 {{texture}}"
+    "replace": "换成 {{texture}}",
+    "fixAll_other": "全部修复（{{count}}）：{{fix}}"
   },
   "commandPalette": {
     "findACommand": "查找命令",
@@ -173,14 +185,11 @@
     "bots": "机器人",
     "teachBotsTheMapFirst": "先让机器人学习地图",
     "skipStartsTheGameNow": "跳过会立即启动游戏。机器人学会地图之前会到处乱逛。",
-    "compiled": "已编译",
     "cancel": "取消",
     "goToLeak": "前往漏洞",
     "goToItsStart": "前往起点",
     "goToItsEnd": "前往终点",
-    "lastCompile": "上次编译",
     "openTheFullLog": "打开完整日志",
-    "lastPlaytest": "上次试玩",
     "openThePlaytestLog": "打开试玩日志",
     "compilerOutput": "编译器输出",
     "itsOwnLicense": "它自己的许可协议",
@@ -207,7 +216,7 @@
     "botsWerentTaught": "机器人没有学习 {{map}}：{{error}}",
     "botsLearned": "机器人已学会 {{map}}。",
     "notSentToServers": "没有发送到服务器：{{error}}",
-    "usesAllCores": "使用全部 {{cores}} 个核心",
+    "usesAllCores": "使用全部 {{cores}} 个核心，低优先级。",
     "soFar": "已用 {{time}}",
     "bigMapsLikeThisOne": "像这样的大地图（{{brushes}} 个笔刷）可能要 20 分钟以上。",
     "cameFromCommunity": "{{map}} 来自社区。",
@@ -234,15 +243,12 @@
     "playtestAnyway": "仍然试玩",
     "teachingBots": "机器人学习中…",
     "downloadSdhlt": "下载 SDHLT（{{size}}）",
-    "lowPriority": "，低优先级。",
     "made": "（适用于）",
     "notRun": "未运行",
     "inTheGamesMaps": "它在游戏的 maps 文件夹里。",
     "makeAPackageToShare": "打包后可在 工具 > 社区 中分享",
     "save": "另存为",
     "sharedWithoutItsEditable": "{{name}} 分享时没有附带可编辑源文件；如果不能改编，社区页面会注明",
-    "startedTheGame": "已启动游戏",
-    "didntStartTheGame": "没有启动游戏",
     "justNow": "刚刚",
     "botsDidntLearn": "机器人没学会 {{map}}。{{reason}} 它们会边玩边找路。",
     "teachBots": "让机器人学习",
@@ -260,7 +266,7 @@
     },
     "botsNotTaught": "机器人没有学习 {{map}}。{{reason}}",
     "sendingToServers_other": "正在发送到 {{count}} 个服务器…",
-    "usesSomeCores": "使用 {{cores}} 个核心中的 {{threads}} 个",
+    "usesSomeCores": "使用 {{cores}} 个核心中的 {{threads}} 个，低优先级。",
     "needsSdhlt": "编译地图需要 <b>SDHLT</b>，一个免费的 GoldSrc 地图编译器（约 {{size}}）。要下载吗？",
     "aHiddenServerLoads": "隐藏服务器会加载地图，让一个机器人走一遍，这样机器人从第一回合就认路。",
     "flyAlongTheLine": "沿着线飞到漏洞处，并选中旁边的笔刷",
@@ -281,7 +287,17 @@
     "puttingTheMap": "正在把地图放进游戏…",
     "theMap": "原来的同名地图已备份。",
     "skippedTeachBots": "已跳过（“让机器人学习”已关闭）。",
-    "mapInTime": "{{map}} 编译完成，用时 {{time}}。"
+    "mapInTime": "{{map}} 编译完成，用时 {{time}}。",
+    "compiledIn": "已编译 <b>{{map}}</b>（{{size}}），用时 {{time}}。",
+    "lastCompileOk": "<b>上次编译</b> {{map}}：{{when}}已编译。",
+    "lastCompileStopped": "<b>上次编译</b> {{map}}：{{when}}已停止。",
+    "lastCompileFailed": "<b>上次编译</b> {{map}}：{{when}}没有完成。",
+    "lastPlaytestOk": "<b>上次试玩</b>：{{when}}已启动游戏。",
+    "lastPlaytestStopped": "<b>上次试玩</b>：{{when}}已停止。",
+    "lastPlaytestFailed": "<b>上次试玩</b>：{{when}}没有启动游戏。",
+    "took": "用时 {{time}}。",
+    "problems_other": "{{count}} 个问题。",
+    "warnings_other": "{{count}} 个警告。"
   },
   "componentPanel": {
     "searchComponents": "搜索组件",
@@ -421,11 +437,22 @@
     "dropAFileHere": "{{folder}}：把文件拖到这里来移动",
     "uses": "{{name}} 的用处",
     "wasTakenSaved": "{{from}} 已被占用：保存为 {{to}}",
-    "setUpTheGame": "在这台电脑上装好游戏后才能浏览它的 {{section}}。",
     "nothingUsedYet": "还没用过任何东西：你放置或选择的会显示在这里。",
     "newFolder2": "在 {{folder}} 中新建文件夹：",
     "name": "把 {{name}} 重命名为：",
-    "onlyTheFirst6000AreListed": "只列出前 6000 个：用搜索查找其余的。"
+    "onlyTheFirst6000AreListed": "只列出前 6000 个：用搜索查找其余的。",
+    "setUpTheGameFor": {
+      "model": "在这台电脑上装好游戏后才能浏览它的模型。",
+      "sprite": "在这台电脑上装好游戏后才能浏览它的 Sprite。",
+      "sound": "在这台电脑上装好游戏后才能浏览它的声音。"
+    },
+    "searchIn": {
+      "model": "搜索模型",
+      "sprite": "搜索 Sprite",
+      "sound": "搜索声音"
+    },
+    "sourceDownloaded": "已下载",
+    "sourceCommunity": "社区"
   },
   "cordonPanel": {
     "cordon": "隔离区",
@@ -572,7 +599,6 @@
     "dockItOnTheRight": "停靠到右侧",
     "tryAgain": "重试",
     "aSeparateWindowCouldntOpen": "这里无法打开独立窗口，所以面板改为浮动在编辑器内。",
-    "resizeThePanels": "调整 {{side}} 面板大小",
     "thePanelStoppedWorking": "{{title}} 面板停止工作了。",
     "openTheBottomPanels": "展开底部面板",
     "foldTheBottomPanels": "收起底部面板",
@@ -591,7 +617,12 @@
     "dockPanel": "停靠 {{name}}",
     "windowTitle": "{{name}} · 地图编辑器",
     "dock": "停靠：{{area}}",
-    "theirTabsTheViews": "把底部面板收起成标签（让视图占用空间）"
+    "theirTabsTheViews": "把底部面板收起成标签（让视图占用空间）",
+    "resizePanels": {
+      "left": "调整左侧面板大小",
+      "right": "调整右侧面板大小",
+      "bottom": "调整底部面板大小"
+    }
   },
   "dockPanels": {
     "content": "内容",
@@ -700,7 +731,6 @@
     "toTheWorld": "对齐世界",
     "toTheFace": "对齐面",
     "toTheView": "对齐视图",
-    "picksUpAFacesTexture": "吸取面的纹理。",
     "textureLockWhenMovingBrushes": "移动笔刷时锁定纹理",
     "slideLeftPixels": "向左移 {{grid}} 像素",
     "slideRightPixels": "向右移 {{grid}} 像素",
@@ -709,19 +739,14 @@
     "clickAFace": "点击一个面…",
     "face": "面",
     "pickUp": "吸取",
-    "rightClick": "右键",
-    "aFaceToPaint": "点击面，涂上“",
-    "altRightClick": "Alt+右键",
-    "paintItAndCarry": "涂上纹理并把这个面的对齐方式延续过去（纹理绕过转角继续铺，和 Hammer 一样）；",
-    "altClick": "Alt+点击",
     "paintHint": "{{texture}}（双击给选中的面涂上）",
     "shiftClickFaces": "在视图中 Shift+点击面可以多选。拖动选中的面来移动纹理；拖动圆形手柄来旋转（圆环）或拉伸（箭头末端）。",
     "putTheCurrentTexture": "给选中的面贴上当前纹理",
     "lineTheTextureUp": "让纹理与面的一条边对齐，或居中，或适配一次。",
     "texturesStayPut": "移动、旋转或拉伸笔刷时，纹理在表面上保持不动",
-    "inThe3dView": "在 3D 视图中使用纹理工具：",
     "lookAtTheFace": "请先在视图中看着这个面。",
-    "unitsPerTexturePixel": "每个纹理像素对应的单位（1 为正常，0.5 为两倍密度）"
+    "unitsPerTexturePixel": "每个纹理像素对应的单位（1 为正常，0.5 为两倍密度）",
+    "mouseHelp": "在 3D 视图中使用纹理工具：<b>右键</b>点击面，涂上“{{texture}}”；<b>Alt+右键</b>涂上纹理并把这个面的对齐方式延续过去（纹理绕过转角继续铺，和 Hammer 一样）；<b>Alt+点击</b>吸取面的纹理。"
   },
   "frameTime": {
     "frameTime": "帧时间",
@@ -794,7 +819,20 @@
     "texturesStayPut": "移动、旋转或拉伸笔刷时，纹理在表面上保持不动",
     "belongs": "属于",
     "onFacesClickOne": "{{count}} 种，共 {{faces}} 个面 · 点击一种来涂",
-    "worksWithTextureLock": "在纹理锁定开启时生效"
+    "worksWithTextureLock": "在纹理锁定开启时生效",
+    "axisWord": {
+      "X": "东",
+      "Y": "北",
+      "Z": "上"
+    },
+    "dir": {
+      "up": "上 (+Z)",
+      "down": "下 (−Z)",
+      "east": "东 (+X)",
+      "west": "西 (−X)",
+      "north": "北 (+Y)",
+      "south": "南 (−Y)"
+    }
   },
   "iOPanel": {
     "show": "显示",
@@ -818,7 +856,10 @@
     "afterSeconds": "{{seconds}} 秒后",
     "whatTriggers": "谁触发谁",
     "findAName": "查找名称或类",
-    "frameItBring": "聚焦：把它移到视图中央"
+    "frameItBring": "聚焦：把它移到视图中央",
+    "entityNamed": "{{classname}}“{{name}}”",
+    "entityNumber": "{{classname}} #{{id}}",
+    "frameEntity": "聚焦 {{entity}}"
   },
   "kitPanel": {
     "thenClickOnTheMap": "然后在地图上点击",
@@ -913,11 +954,6 @@
     "holdLeftWasdToFly": "按住左键 + WASD 飞行，Z：鼠标视角。右键拖动移动，中键拖动平移。",
     "flyWasdToMoveEsc": "飞行：WASD 移动，Esc 释放鼠标。F：环绕。",
     "dragToTurnRightDrag": "拖动旋转，右键拖动平移，滚轮缩放。F：飞行。",
-    "unsavedWork": "“",
-    "kept": "”的未保存工作已保留",
-    "stillOpen": "”的未保存工作仍然开着",
-    "unsavedChanges": "（有未保存的修改）",
-    "back": "返回",
     "importFromHammerJ": "从 Hammer / J.A.C.K. 导入",
     "recent": "最近",
     "flyHint": "按住右键环顾，WASD/QE 飞行，滚轮调速度。Alt+拖动环绕，中键拖动平移。F：聚焦。",
@@ -930,7 +966,12 @@
     "aNewMapStarts": "新地图一开始是一个露天房间，每队两个出生点。",
     "dragOnEmptySpace": "在空白处拖动可框选。右键拖动平移，滚轮缩放。",
     "leave": "不管它们",
-    "entitiesTheEditorMay": "个实体。编辑器可能在保存前就关闭了。"
+    "untitled": "未命名",
+    "recovered": "“{{name}}”的未保存工作已保留：{{brushes}}、{{entities}}。编辑器可能在保存前就关闭了。",
+    "recoveredWhen": "“{{name}}”的未保存工作已保留（{{when}}）：{{brushes}}、{{entities}}。编辑器可能在保存前就关闭了。",
+    "stillOpen": "“{{name}}”仍然开着。",
+    "stillOpenDirty": "“{{name}}”仍然开着（有未保存的修改）。",
+    "backTo": "返回 {{name}}"
   },
   "marquee": {
     "howABoxPicksDrag": "框选方式：向右拖动选完全在内的，向左拖动选碰到的（自动），或者始终用一种方式",
@@ -982,7 +1023,17 @@
     "compileItPut": "按编译面板的设置编译、放进游戏并带机器人试玩",
     "changeItAnyTime": "随时可在“视图”中更改。按键表（?）列出了所有操作。",
     "hasUnsavedChangesLeave": "“{{name}}”有未保存的修改。不管它们，打开 {{other}} 吗？",
-    "leave": "不管它们"
+    "leave": "不管它们",
+    "menu": {
+      "file": "文件",
+      "edit": "编辑",
+      "brush": "笔刷",
+      "view": "视图",
+      "select": "选择",
+      "map": "地图",
+      "tools": "工具",
+      "help": "帮助"
+    }
   },
   "modelPreview": {
     "openingTheModel": "正在打开模型…",
@@ -1012,7 +1063,6 @@
     "hideWhatsPicked": "隐藏所选",
     "newFolderFromWhatsPicked": "用所选新建文件夹",
     "takeOutOfItsFolder": "移出文件夹",
-    "showMore": "显示更多 (",
     "fold": "折叠",
     "unfold": "展开",
     "show": "显示",
@@ -1022,8 +1072,6 @@
     "name": "名称",
     "type": "类型",
     "texture": "纹理",
-    "picked": "个已选",
-    "doubleClickToFrameRight": "。双击聚焦；右键查看更多；可拖到文件夹上。",
     "intoThisFolder": "· 放进这个文件夹",
     "brushEntities": "笔刷实体",
     "pointEntities": "点实体",
@@ -1033,7 +1081,29 @@
     "hiddenShow": "已隐藏：显示",
     "lockedCantBePicked": "已锁定（在视图中无法选中）：解锁",
     "lockCantBePicked": "锁定（在视图中无法选中）",
-    "ungroupKeepWhats": "取消编组（保留其中内容）"
+    "ungroupKeepWhats": "取消编组（保留其中内容）",
+    "filter": {
+      "all": "全部",
+      "entities": "实体",
+      "brushes": "笔刷",
+      "lights": "光源",
+      "spawns": "出生点",
+      "triggers": "触发器",
+      "hidden": "已隐藏",
+      "locked": "已锁定"
+    },
+    "filterCount": "{{label}}（{{count}}）",
+    "frame": "聚焦",
+    "renameF2": "重命名…（F2）",
+    "duplicate": "复制一份",
+    "delete": "删除",
+    "things_other": "{{count}} 个对象",
+    "brushN": "笔刷 {{id}}",
+    "folderN": "文件夹 {{n}}",
+    "showMoreLeft_other": "显示更多（还剩 {{count}} 个）",
+    "pickedCount_other": "已选 {{count}} 个",
+    "hiddenCount_other": "已隐藏 {{count}} 个",
+    "footLine": "{{stats}}。双击聚焦；右键查看更多；可拖到文件夹上。"
   },
   "p5Dialogs": {
     "findAndReplace": "查找和替换",
@@ -1117,10 +1187,6 @@
     "offFree": "关（自由）",
     "brushesEntities": "{{brushes}} 个笔刷，{{entities}} 个实体",
     "editorUsesTheGames": "编辑器使用游戏自己的坐标，与 Hammer、J.A.C.K. 和 .map 文件相同：",
-    "points": "指向",
-    "zIsHeightAPlayer": "（Z 是高度；玩家站着高 72 单位）",
-    "theRight": "（在顶视图中朝右）",
-    "upTheScreen": "（在顶视图中朝屏幕上方）",
     "numbersNeverChange": "无论用哪套按键（Hammer、TrenchBroom、Unreal），数字都不会变：变的只是按键和鼠标操作。Unreal 和 Blender 也是 Z 向上，但 Unreal 的 Y 方向相反、单位也不同，所以从那里复制的位置会是镜像的。状态栏以 X Y Z 显示光标位置；每个视图角落的坐标轴指示器会显示从该视图看坐标轴的朝向。",
     "replaceThings_other": "把 {{count}} 个选中的东西替换为…",
     "wholeValueOnly": "仅完整值",
@@ -1150,13 +1216,18 @@
     "degreesAnticlockwiseSeen": "度数（从轴的末端看为逆时针）",
     "goToABrush": "跳到笔刷或实体",
     "snapToBrushCorners": "吸附到笔刷的顶点和边",
-    "thereAreEntitiesBesides": "除世界外共有 {{count}} 个实体（1 到 {{count}}）。",
     "textureLock2": "纹理锁定开启",
     "foundInPlaces_other": "在 {{count}} 处找到：{{what}}。",
-    "theWorldHasBrushes": "世界有 {{count}} 个笔刷（0 到 {{last}}）。",
-    "hasBrushEs": "{{classname}} 有 {{count}} 个笔刷。",
     "changedEntities_other": "已把 {{count}} 个实体改为 {{classname}}。",
-    "flatViews": "每 64 单位画一条亮线（平面视图）"
+    "flatViews": "每 64 单位画一条亮线（平面视图）",
+    "axisLine": {
+      "X": "<b>X</b> 指向东（在顶视图中朝右）",
+      "Y": "<b>Y</b> 指向北（在顶视图中朝屏幕上方）",
+      "Z": "<b>Z</b> 指向上（Z 是高度；玩家站着高 72 单位）"
+    },
+    "theWorldHasBrushes_other": "世界有 {{count}} 个笔刷（0 到 {{last}}）。",
+    "thereAreEntitiesBesides_other": "除世界外有 {{count}} 个实体（1 到 {{count}}）。",
+    "entityHasBrushes_other": "{{classname}} 有 {{count}} 个笔刷。"
   },
   "prefabPanel": {
     "searchPrefabs": "搜索预制件",
@@ -1204,7 +1275,6 @@
     "dragOneOntoTheMap": "把一个拖到地图上，或点“放置”再点击地图：它会立在地面上、挂在天花板下、从墙面朝外，顶点对齐网格（Alt：不对齐）。放置时按 R 旋转。它作为一个组放入；取消编组后可以修改其中的部件。",
     "replacePrefab": "替换预制件",
     "savePrefab": "保存预制件",
-    "keepBoth": "两个都保留（“",
     "newerWaiting": "同一来源有更新版的“{{name}}”。变化：{{changes}}。",
     "added": "已添加 {{names}}。",
     "addedWithWads": "已添加 {{names}}（并把 {{wads}} 放进游戏文件夹）。",
@@ -1221,11 +1291,12 @@
     "replace": "替换",
     "deleteThePrefabMaps": "删除预制件“{{name}}”吗？已用到它的地图保留原来的副本。",
     "saveThePickedBrushes": "把选中的笔刷和实体保存为预制件",
-    "youAlready": "你已经有“",
     "textures": "纹理来自 {{wads}}",
     "moreForName": "{{name}} 的更多操作",
     "theyHelpSearch": "用逗号分隔；有助于搜索。",
-    "updateForName": "{{name}} 的更新"
+    "updateForName": "{{name}} 的更新",
+    "youAlreadyHave": "你已经有“{{name}}”了。",
+    "keepBothAs": "两个都保留（“{{name}}”）"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "选择一个文件夹（地图的下载包、其他游戏的 cstrike 文件夹…）：在那里找到的缺失文件会复制到游戏中和项目旁边",
@@ -1295,9 +1366,9 @@
     "sides": "边数",
     "tubeWidth": "管子宽度",
     "wall": "墙厚",
-    "oneBrush": "一个笔刷。",
-    "dragItOut": "在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。",
-    "theTopsSize": "顶部尺寸占底部的比例：0 收成尖顶，更大则是平顶"
+    "theTopsSize": "顶部尺寸占底部的比例：0 收成尖顶，更大则是平顶",
+    "oneBrushHelp": "一个笔刷。在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。",
+    "brushesHelp_other": "{{count}} 个笔刷。在 3D 或顶视图中拖出它；拖出的方框就是它的外部尺寸。"
   },
   "tour": {
     "firstMapTour": "第一张地图教程",
@@ -1328,8 +1399,8 @@
   "vertexActions": {
     "merging": "合并中…",
     "mergeCorners": "合并顶点",
-    "dragAnEdgeOrFace": "+拖动边或面的中点可将其拆分。",
-    "thePickedCorners": "笔刷上选中的顶点合并成一个，位于它们的中心（把一个顶点拖到另一个上也会合并）"
+    "thePickedCorners": "笔刷上选中的顶点合并成一个，位于它们的中心（把一个顶点拖到另一个上也会合并）",
+    "keyDragToSplit": "{{key}}+拖动边或面的中点可将其拆分。"
   },
   "commands": {
     "lockedItCantBePicked": "已锁定：解锁前在视图中无法选中（在大纲中解锁，或按 Shift+L 全部解锁）。",
@@ -1546,7 +1617,9 @@
     "findWhatsInside": "请先选中东西，再查找它里面的东西。",
     "pickSomethingFirstToHide": "请先选中东西再隐藏。",
     "pickSomethingFirstToLock": "请先选中东西再锁定。",
-    "frame": "请先选中东西再聚焦。"
+    "frame": "请先选中东西再聚焦。",
+    "undoWhat": "撤销：{{what}}",
+    "redoWhat": "重做：{{what}}"
   },
   "navigation": {
     "unreal": "Unreal",
@@ -1603,7 +1676,13 @@
     "pasteIntoEntities": "粘贴到 {{key}}（{{count}} 个实体）",
     "copyAValueFirst": "请先复制一个值",
     "itsKeysButNot": "它的键，不含类、位置、笔刷模型和名称",
-    "paste": "粘贴到 {{key}}"
+    "paste": "粘贴到 {{key}}",
+    "copyRow": "复制{{what}}",
+    "pasteRow": "粘贴{{what}}",
+    "copyKey": "复制 {{key}}",
+    "emptyValue": "（空）",
+    "quotedValue": "“{{value}}”",
+    "quotedFrom": "“{{value}}”（来自 {{key}}）"
   },
   "shortcuts": {
     "oneLetterPerToolCtrl": "每个工具一个字母键，Ctrl 用于编辑",
@@ -1764,11 +1843,9 @@
     "keepBoth": "两侧都保留",
     "keepBehind": "保留后侧",
     "show": "显示",
-    "worldBrushes": "世界笔刷 (",
     "nothingHidden": "没有隐藏的东西",
     "clickToChooseDoubleClick": "点击选择。双击给所选涂上。",
     "notFound": "未找到",
-    "showMore2": "显示更多 (",
     "texturesDot_other": "{{count}} 个纹理。",
     "sizeCenter": "尺寸 {{size}} · 中心 {{center}}",
     "mapStats": "{{brushes}} 个笔刷，{{entities}} 个实体，{{textures}} 个纹理。选中东西即可修改。",
@@ -1797,7 +1874,8 @@
     "facetsRoundTheMiddle": "绕中心的面数（4-32）",
     "howManyPieces3": "分几段（3-64）",
     "showEverythingBrings": "暂时隐藏所选（“全部显示”可恢复）",
-    "brush": "笔刷"
+    "brush": "笔刷",
+    "worldBrushesCount": "世界笔刷（{{count}}）"
   },
   "sceneExtras": {
     "cameraStoredPressToCome": "已保存镜头 {{number}}。按 {{number}} 回到这里。",

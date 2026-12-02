@@ -37,7 +37,7 @@ export function VertexActions() {
           tr("editor:vertexActions.mergeCorners")
         )}
       </button>
-      <span className="muted">{MAC ? "⌘" : keyName("Ctrl")}{tr("editor:vertexActions.dragAnEdgeOrFace")}</span>
+      <span className="muted">{tr("editor:vertexActions.keyDragToSplit", { key: MAC ? "⌘" : keyName("Ctrl") })}</span>
     </>
   );
 }

@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { create } from "zustand";
-import { tr } from "../../../i18n";
+import { fmtNumber, tr } from "../../../i18n";
 
 const KEY = "ls.editor.frameTime";
 const WINDOW_MS = 5000;
@@ -83,7 +83,7 @@ function Readout() {
       title={tr("editor:frameTime.framesASecondAndFrame")}
       style={{ position: "fixed", right: 12, bottom: 34, zIndex: 40, pointerEvents: "none", font: "12px/1.35 ui-monospace, Menlo, Consolas, monospace", padding: "4px 8px", borderRadius: 2, background: "rgba(0,0,0,.72)", color: tone === " bad" ? "#f0b9a6" : tone === " meh" ? "#f1d58a" : "#cfe8c6", whiteSpace: "pre" }}
     >
-      {shown ? tr("editor:frameTime.stats", { fps: shown.fps.toFixed(0), p50: shown.p50.toFixed(1), p95: shown.p95.toFixed(1), worst: shown.worst.toFixed(0) }) : tr("editor:frameTime.measuring")}
+      {shown ? tr("editor:frameTime.stats", { fps: fmtNumber(shown.fps, { maximumFractionDigits: 0 }), p50: fmtNumber(shown.p50, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), p95: fmtNumber(shown.p95, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), worst: fmtNumber(shown.worst, { maximumFractionDigits: 0 }) }) : tr("editor:frameTime.measuring")}
     </div>
   );
 }

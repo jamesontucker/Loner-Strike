@@ -80,7 +80,7 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
   const fits = selected?.kind === kind;
   return (
     <span className="p5-ap" ref={box}>
-      <button type="button" className="btn small" aria-haspopup="listbox" aria-expanded={open} title={tr("editor:assetPicker.pickAFromTheGames", { kind })} onClick={() => setOpen(!open)}>
+      <button type="button" className="btn small" aria-haspopup="listbox" aria-expanded={open} title={tr(`editor:assetPicker.pickFromGame.${kind}`)} onClick={() => setOpen(!open)}>
         {tr("editor:assetPicker.choose")}
       </button>
       <button
@@ -100,7 +100,7 @@ export function AssetButtons({ kind, value, set, label }: { kind: AssetKind; val
         type="button"
         className="btn small"
         disabled={!fits}
-        title={fits ? tr("editor:assetPicker.usePickedInTheContent", { path: selected!.path }) : tr("editor:assetPicker.pickAInTheContent", { kind })}
+        title={fits ? tr("editor:assetPicker.usePickedInTheContent", { path: selected!.path }) : tr(`editor:assetPicker.pickInContentFirst.${kind}`)}
         onClick={() => {
           if (!selected) return;
           set(keyValue(selected));
@@ -144,9 +144,9 @@ function Chooser({ kind, value, onPick }: { kind: AssetKind; value: string; onPi
     return (items ?? []).filter((a) => words.every((w) => a.path.toLowerCase().includes(w))).slice(0, 150);
   }, [items, q]);
   return (
-    <div className="p5-ap-pop" role="dialog" aria-label={tr("editor:assetPicker.kind", { kind })}>
+    <div className="p5-ap-pop" role="dialog" aria-label={tr(`editor:assetPicker.chooseKind.${kind}`)}>
       <ImportZone imp={imp}>
-      <input autoFocus type="search" placeholder={`Search ${kind}s`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Search ${kind}s`} />
+      <input autoFocus type="search" placeholder={tr(`editor:contentBrowser.searchIn.${kind}`)} value={q} onChange={(e) => setQ(e.target.value)} aria-label={tr(`editor:contentBrowser.searchIn.${kind}`)} />
       <ImportBar kind={kind} imp={imp} onRefresh={rescan} />
       {!items ? (
         <p className="small-note muted" role="status">

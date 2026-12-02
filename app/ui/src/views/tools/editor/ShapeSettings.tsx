@@ -132,7 +132,7 @@ function ShapePopover() {
         )}
       </div>
       <p className="pa-shape-note muted">
-        {p.shape === "arch" || p.shape === "torus" ? `${p.sides} brushes. ` : tr("editor:shapeSettings.oneBrush")}{tr("editor:shapeSettings.dragItOut")}
+        {p.shape === "arch" || p.shape === "torus" ? tr("editor:shapeSettings.brushesHelp", { count: p.sides }) : tr("editor:shapeSettings.oneBrushHelp")}
       </p>
     </div>
   );

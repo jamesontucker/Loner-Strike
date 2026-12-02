@@ -12,7 +12,7 @@ import { useFgd } from "./fgd";
 import { cmd2, useP5, type FindSpec, type Found } from "./p5store";
 import { originOf, selectionBounds, useEditor } from "./store";
 import { AXES } from "./AxisTriad";
-import { tr } from "../../../i18n";
+import { tr, Trans } from "../../../i18n";
 
 export function P5Dialogs() {
   const dialog = useP5((s) => s.dialog);
@@ -322,7 +322,7 @@ export function byMapNumber(entity: number, brush: number | null): { brushes: nu
   if (!e) return tr("editor:p5Dialogs.thereAreEntitiesBesides", { count: ents.length });
   if (brush == null) return { brushes: [], entities: [e.id] };
   const b = brushesOf(e.id)[brush];
-  return b ? { brushes: [b.id], entities: [] } : tr("editor:p5Dialogs.hasBrushEs", { classname: e.classname, count: brushesOf(e.id).length });
+  return b ? { brushes: [b.id], entities: [] } : tr("editor:p5Dialogs.entityHasBrushes", { classname: e.classname, count: brushesOf(e.id).length });
 }
 
 function GoTo({ onClose }: { onClose: () => void }) {
@@ -661,8 +661,7 @@ function Coordinates({ onClose }: { onClose: () => void }) {
       <ul className="ed-axes">
         {AXES.map((a) => (
           <li key={a.id}>
-            <b style={{ color: a.colour }}>{a.id}</b> {tr("editor:p5Dialogs.points")}{" "}{a.word}
-            {a.id === "Z" ? tr("editor:p5Dialogs.zIsHeightAPlayer") : a.id === "X" ? tr("editor:p5Dialogs.theRight") : tr("editor:p5Dialogs.upTheScreen")}
+            <Trans t={tr} k={`editor:p5Dialogs.axisLine.${a.id}`} components={{ b: <b style={{ color: a.colour }} /> }} />
           </li>
         ))}
       </ul>

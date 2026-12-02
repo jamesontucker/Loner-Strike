@@ -84,7 +84,7 @@ export function copyTransform(row?: XfRow) {
   S().notify(tr("editor:inspectClip.copied", { what: row ? rowWord(row) : tr("editor:inspectClip.theTransform") }));
 }
 
-export const rowWord = (r: XfRow) => ({ location: "Location", rotation: "Rotation", size: "Size", scale: "Scale" })[r];
+export const rowWord = (r: XfRow) => tr(`editor:inspectParts.${r}`);
 
 /** Can the clipboard's Transform (or one row of it) go onto what's picked? */
 export function canPasteTransform(row?: XfRow) {
@@ -115,7 +115,7 @@ export async function pasteTransform(row?: XfRow) {
   }
   if (want("scale") && c.scale !== undefined) for (const e of pointEnts()) sets.push([e.id, "scale", num(c.scale)]);
   if (sets.length) {
-    const r = await s.cmd({ op: "set_keys", sets, label: row ? `Paste ${rowWord(row)}` : tr("editor:inspectClip.pasteTransform"), merge });
+    const r = await s.cmd({ op: "set_keys", sets, label: row ? tr("editor:inspectMenus.pasteRow", { what: rowWord(row) }) : tr("editor:inspectClip.pasteTransform"), merge });
     if (!r.error) did++;
   }
   if (want("size") && c.size && now.size && ids.brushes.length) {

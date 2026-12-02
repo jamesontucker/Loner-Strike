@@ -207,7 +207,7 @@ export function TransformSection({ entity }: { entity?: DocEntity }) {
             value={centre[i]}
             step={moveStep}
             unit=""
-            title={tr("editor:inspectParts.typeAPositionOrDrag", { id: AXES[i].id, part: AXES[i].word, step: moveStep })}
+            title={tr("editor:inspectParts.typeAPositionOrDrag", { id: AXES[i].id, part: tr(`editor:inspectParts.axisWord.${AXES[i].id}`), step: moveStep })}
             onSet={(v) => void move(i, v - centre[i])}
             onScrub={(total) => scrub.to(total, (d, m) => move(i, d, m))}
             onScrubEnd={() => scrub.end()}
@@ -362,18 +362,19 @@ export function BrushFacts({ brushIds }: { brushIds: number[] }) {
 }
 
 const DIRS: [Vec3, string][] = [
-  [[0, 0, 1], "up (+Z)"],
-  [[0, 0, -1], "down (−Z)"],
-  [[1, 0, 0], "east (+X)"],
-  [[-1, 0, 0], "west (−X)"],
-  [[0, 1, 0], "north (+Y)"],
-  [[0, -1, 0], "south (−Y)"],
+  [[0, 0, 1], "up"],
+  [[0, 0, -1], "down"],
+  [[1, 0, 0], "east"],
+  [[-1, 0, 0], "west"],
+  [[0, 1, 0], "north"],
+  [[0, -1, 0], "south"],
 ];
 
 /** Which way a face points, in words. */
 export function facing(n: Vec3): string {
   const best = DIRS.map(([d, w]) => [d[0] * n[0] + d[1] * n[1] + d[2] * n[2], w] as const).sort((a, b) => b[0] - a[0])[0];
-  return best[0] > 0.999 ? best[1] : tr("editor:inspectParts.mostlySloped", { facing: best[1] });
+  const word = tr(`editor:inspectParts.dir.${best[1]}`);
+  return best[0] > 0.999 ? word : tr("editor:inspectParts.mostlySloped", { facing: word });
 }
 
 /** World (projected from the nearest axis, Hammer's default) or face (lying flat on it). */
