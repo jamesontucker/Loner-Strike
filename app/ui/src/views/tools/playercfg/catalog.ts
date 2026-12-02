@@ -115,17 +115,21 @@ export function keyFromCode(code: string): string | null {
 /** MouseEvent.button to the game's name. */
 export const MOUSE = ["mouse1", "mouse3", "mouse2", "mouse4", "mouse5"];
 
+// the game's key names -> common:keyNames.* (as the player's keyboard says them: i18n/keys.ts)
 const SHOW: Record<string, string> = {
-  space: "Space", tab: "Tab", enter: "Enter", shift: "Shift", ctrl: "Ctrl", alt: "Alt", backspace: "Backspace", capslock: "Caps Lock", ins: "Insert", del: "Delete", home: "Home", end: "End",
-  pgup: "Page Up", pgdn: "Page Down", pause: "Pause", uparrow: "Up", downarrow: "Down", leftarrow: "Left", rightarrow: "Right", mouse1: "Left mouse", mouse2: "Right mouse", mouse3: "Middle mouse",
-  mouse4: "Mouse 4", mouse5: "Mouse 5", mwheelup: "Wheel up", mwheeldown: "Wheel down", kp_enter: "Keypad Enter", kp_5: "Keypad 5",
+  space: "space", tab: "tab", enter: "enter", shift: "shift", ctrl: "ctrl", alt: "alt", backspace: "backspace", capslock: "capsLock", ins: "insert", del: "delete", home: "home", end: "end",
+  pgup: "pageUp", pgdn: "pageDown", pause: "pause", uparrow: "up", downarrow: "down", leftarrow: "left", rightarrow: "right", mouse1: "mouse1", mouse2: "mouse2", mouse3: "mouse3",
+  mouse4: "mouse4", mouse5: "mouse5", mwheelup: "wheelUp", mwheeldown: "wheelDown", kp_enter: "keypadEnter",
 };
 
-/** A key's name as people say it. */
+/** A key's name as people say it (in the app's language). */
 export function keyLabel(k: string): string {
-  if (SHOW[k]) return SHOW[k];
-  if (k.startsWith("kp_")) return "Keypad " + k.slice(3).replace("arrow", "");
-  return k.length === 1 ? k.toUpperCase() : k.toUpperCase();
+  if (SHOW[k]) return tr(`common:keyNames.${SHOW[k]}`);
+  if (k.startsWith("kp_")) {
+    const rest = k.slice(3);
+    return tr("common:keyNames.keypad", { key: SHOW[rest] ? tr(`common:keyNames.${SHOW[rest]}`) : rest.toUpperCase() });
+  }
+  return k.toUpperCase();
 }
 
 /** Plain words for a command already on a key (from config.cfg), for "replaces …". */

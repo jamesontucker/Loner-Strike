@@ -15,12 +15,13 @@ import { TOOLS } from "../registry";
 import { currentAddress } from "./address";
 import "./qol.css";
 import { tr, Trans, type Vars } from "../../../i18n";
+import { keysText } from "../../../i18n/keys";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 type Keys = [string, string][];
 
-const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-const mod = (k: string) => k.replace(/Mod\+/g, MAC ? "⌘" : "Ctrl+");
+// (the key column: "Mod" and key names the app's way, i18n/keys.ts)
+const mod = (k: string) => keysText(k);
 
 const EVERYWHERE = (): Keys => ([
   ["?", tx("listKeys")],
@@ -187,7 +188,7 @@ export function ToolKeys() {
   };
   return (
     <Sheet label={tx("keys")} onClose={() => setOpen(false)} className="sheet tools-keysheet">
-      <h2><Trans t={tx} k="keys2" vars={{ v1: entry ? ` · ${entry.label}` : "" }} /></h2>
+      <h2><Trans t={tx} k="keys2" vars={{ entry: entry ? ` · ${entry.label}` : "" }} /></h2>
       {keys.length > 0 && <KeyTable keys={keys} />}
       <h3>{tx("tool2")}</h3>
       <KeyTable keys={EVERYWHERE()} />

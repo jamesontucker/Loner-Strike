@@ -15,6 +15,7 @@ import { useEditor } from "./store";
 import { blenderFly, NAV_KEYS, useNav } from "./navigation";
 import { navWantsKey } from "./NavCamera";
 import { tr } from "../../../i18n";
+import { shortcut } from "../../../i18n/keys";
 
 export const MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -270,10 +271,8 @@ export function keyName(e: KeyboardEvent): string | null {
 
 /** How a key reads on this computer: ⌘ on a Mac. */
 export function showKey(k: string): string {
-  return norm(k)
-    .replace(/^Mod\+/, MAC ? "⌘" : "Ctrl+")
-    .replace(/Alt\+/, MAC ? "⌥" : "Alt+")
-    .replace(/Shift\+/, MAC ? "⇧" : "Shift+");
+  // (key names in the app's language: i18n/keys.ts)
+  return shortcut(norm(k));
 }
 
 const isField = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
@@ -302,7 +301,7 @@ let wasdTold = false;
 /** The keys of a command in the current key set, as shown (" (⌘H)"), or "". */
 export function keyHint(id: string): string {
   const k = keysOf(id).slice(0, 2).map(showKey);
-  return k.length ? ` (${k.join(" or ")})` : "";
+  return k.length ? ` (${k.length > 1 ? tr("common:keyNames.alternatives", { first: k[0], second: k[1] }) : k[0]})` : "";
 }
 
 /** P5: every button with `data-cmd="<command id>"` shows that command's keys (from the key set

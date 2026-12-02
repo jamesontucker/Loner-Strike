@@ -7,6 +7,7 @@ places with text people read:
 | Where | Files | Format |
 |---|---|---|
 | The app (and the phone panel) | `app/ui/src/locales/<lang>/*.json` | i18next JSON v4 |
+| The Game Mode Studio's nodes | `app/ui/src/locales/<lang>/studio/nodes.json` | the same, keyed by node id |
 | Messages the app's backend sends the app | `app/ui/src/locales/<lang>/server.json` | the same |
 | In game: menus and chat from our plugins | `plugins/game/addons/amxmodx/data/lang/loner_<code>.txt` | AMX Mod X dictionary |
 | What bots say | `plugins/configs/gamemodes/botchat*.ini` | English only for now (see Bot chat) |
@@ -54,6 +55,27 @@ What the work on the system left to convert, and the plumbing notes, are in
   names that players type (de_dust2, `/rtv`), console commands and cvars.
 - Match the app's voice: short, plain, friendly; say what happened and what to do.
 - Longer text is fine, but buttons and tabs are tight: check them with the app open.
+
+### Key names
+
+Shortcut keys are written the way the player's keyboard labels them: `common:keyNames.*`
+(Ctrl, Shift, Alt, Delete, Enter, Esc, Space, Page Up, the mouse buttons...). Translate them
+to your keyboards' labels: German `Strg`, `Umschalt`, `Alt`, `Entf`, `Eingabe`; French `Ctrl`,
+`Maj`, `Alt`, `Suppr`, `Entrée`; keep the English one where your keyboards print it. On a
+Mac the app shows the symbols (⌘ ⌥ ⇧ ⌃) in every language. Shortcuts the app builds
+(menus, tooltips, the shortcut lists) use these names by themselves; a key named inside a
+sentence of another text ("Ctrl+Z undoes") is part of that text: write it your way there.
+
+### The Game Mode Studio's nodes
+
+The Studio's ~660 nodes (titles, help, pins, settings, choices) are a catalog of their own,
+`app/ui/src/locales/<lang>/studio/nodes.json`, keyed by node id ("." in an id is "~":
+`event~round_started`). The English source is `locales/en/studio/nodes.json`, written by
+`python3 scripts/i18n-studio-nodes.py` from the node files (run it after the nodes change;
+`--check` says when it's out of date). Translate the values; keep the ids. A node or field a
+language leaves out shows in English. Saved modes and the generated plugin only use ids, so
+a translation never changes what a mode does. Category names are in the studio catalog
+(`studio:palette.category.*`).
 
 ## Quality: translate meaning, then validate twice
 
@@ -206,6 +228,8 @@ Nothing is set up yet. What either would need:
   - app: `app/ui/src/locales/*/<namespace>.json`, format "i18next JSON v4", source `en`.
     One component per namespace (`common`, `nav`, `play`, `settings`, `server`, ...).
   - `_meta.json` is not a translation file: leave it out (the `!**/_meta.json` filter).
+  - the Studio's nodes: `app/ui/src/locales/*/studio/nodes.json`, the same format, source
+    `en` (generated: never edit the English one by hand).
   - in game: `plugins/game/addons/amxmodx/data/lang/loner_*.txt`. Neither tool reads AMX
     Mod X dictionaries; a small script converting them to and from a JSON file per
     language (`KEY = text` lines are a flat key/value map) would make them a normal

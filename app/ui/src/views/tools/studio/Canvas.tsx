@@ -50,6 +50,7 @@ import { createPortal } from "react-dom";
 import { usePanels } from "./panels";
 import type { Graph } from "./schema";
 import { tr } from "../../../i18n";
+import { modPrefix, shortcut } from "../../../i18n/keys";
 
 /** The real ends of a wire (through reroutes), for lighting up the path the flow took. */
 function realEnds(g: Graph, e: Graph["edges"][number]): [string, string] {
@@ -564,7 +565,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     return { ...p, left, top };
   };
   const cm = useContextMenu();
-  const MOD = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "⌘" : "Ctrl+";
+  const MOD = modPrefix();
 
   const onKey = useCallback(
     async (e: ReactKeyboardEvent) => {
@@ -884,7 +885,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
             { get label() { return tr("studio:canvas.selectEverythingLinked"); }, run: pickLinked("all") },
             "-",
             ...(typeof target === "string" && target ? [{ get label() { return tr("studio:canvas.openItsGraph"); }, run: () => openTab(target) }, "-" as const] : []),
-            { label: many > 1 ? tr("studio:canvas.duplicateNodes", { count: many }) : tr("studio:canvas.duplicate"), keys: `${MOD}D`, run: duplicateSelected },
+            { label: many > 1 ? tr("studio:canvas.duplicateNodes", { count: many }) : tr("studio:canvas.duplicate"), keys: shortcut("Mod+D"), run: duplicateSelected },
             { get label() { return tr("studio:canvas.commentAround"); }, keys: "C", run: commentAround },
             { label: n?.breakpoint ? tr("studio:canvas.removeTheBreakpoint") : tr("studio:canvas.breakpointHere"), keys: "F9", run: () => edit((g) => toggleBreakpoint(g, node.id)) },
             "-",

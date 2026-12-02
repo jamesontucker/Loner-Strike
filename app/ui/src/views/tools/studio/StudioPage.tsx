@@ -45,6 +45,7 @@ import * as api from "./studioApi";
 import { nodeDef } from "./registry";
 import "./studio.css";
 import { tr } from "../../../i18n";
+import { modPrefix } from "../../../i18n/keys";
 
 const PREFS = "ls.studio.playtest";
 
@@ -162,7 +163,8 @@ function findNodes(g: Graph, q: string) {
 }
 
 /** the shortcut key, as the shortcut list writes it (one notation: UX review M12) */
-const MODK = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "⌘" : "Ctrl+";
+// (Ctrl+ or ⌘ in the app's language: i18n/keys.ts)
+const MODK = () => modPrefix();
 
 function Studio({ maps }: ToolProps) {
   const graph = useStudio((s) => s.graph);
@@ -771,12 +773,12 @@ function Studio({ maps }: ToolProps) {
     </button>
   );
   const undoBtn = (
-    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={tr("studio:studioPage.undoKey", { mod: MODK })}>
+    <button type="button" className="btn" onClick={st.undo} disabled={!history.past.length} title={tr("studio:studioPage.undoKey", { mod: MODK() })}>
       {tr("studio:studioPage.undo")}
     </button>
   );
   const redoBtn = (
-    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={tr("studio:studioPage.redoShiftZ", { mod: MODK })}>
+    <button type="button" className="btn" onClick={st.redo} disabled={!history.future.length} title={tr("studio:studioPage.redoShiftZ", { mod: MODK() })}>
       {tr("studio:studioPage.redo")}
     </button>
   );
@@ -884,7 +886,7 @@ function Studio({ maps }: ToolProps) {
               <span className="spinner" /> {tr("studio:studioPage.compiling")}
             </span>
           ) : (
-            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompiler", { mod: MODK })}>
+            <button type="button" className="btn" data-testid="studio-compile" onClick={() => void compileNow()} disabled={!!working} title={tr("studio:studioPage.runTheRealCompiler", { mod: MODK() })}>
               {tr("studio:studioPage.compile")}
             </button>
           )}

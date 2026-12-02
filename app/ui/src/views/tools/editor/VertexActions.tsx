@@ -4,6 +4,7 @@ import { useState } from "react";
 import { mergePickedCorners } from "./extrude";
 import { useEditor } from "./store";
 import { tr } from "../../../i18n";
+import { keyName } from "../../../i18n/keys";
 
 const MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
@@ -36,7 +37,7 @@ export function VertexActions() {
           tr("editor:vertexActions.mergeCorners")
         )}
       </button>
-      <span className="muted">{MAC ? "⌘" : tr("editor:vertexActions.ctrl")}{tr("editor:vertexActions.dragAnEdgeOrFace")}</span>
+      <span className="muted">{MAC ? "⌘" : keyName("Ctrl")}{tr("editor:vertexActions.dragAnEdgeOrFace")}</span>
     </>
   );
 }

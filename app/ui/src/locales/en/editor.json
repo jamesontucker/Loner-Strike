@@ -1366,7 +1366,6 @@
   "vertexActions": {
     "merging": "Merging…",
     "mergeCorners": "Merge corners",
-    "ctrl": "Ctrl",
     "dragAnEdgeOrFace": "-drag an edge or face middle to split it.",
     "thePickedCorners": "The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)"
   },

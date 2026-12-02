@@ -10,8 +10,10 @@ import { usePanels } from "./panels";
 import { useAskText, useToast } from "../../../ui";
 import { refreshReport, refreshSummary } from "./refreshOps";
 import { tr } from "../../../i18n";
+import { modPrefix, shortcut } from "../../../i18n/keys";
 
-const MOD = typeof navigator !== "undefined" && /Mac/.test(navigator.platform) ? "⌘" : "Ctrl+";
+// (Ctrl+ or ⌘ in the app's language: i18n/keys.ts)
+const MOD = () => modPrefix();
 
 export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const graph = useStudio((s) => s.graph);
@@ -61,7 +63,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
   const free = list.findIndex((b) => !b);
   return (
     <div className="st-help-menu" ref={box}>
-      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:bookmarksMenu.tidyUpTheMinimap", { mod: MOD })} data-testid="studio-view-menu">
+      <button type="button" className="btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} title={tr("studio:bookmarksMenu.tidyUpTheMinimap", { mod: MOD() })} data-testid="studio-view-menu">
         {tr("studio:bookmarksMenu.view2")}
       </button>
       {open && (
@@ -80,7 +82,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
             b ? (
               <div key={i} className="st-bookmark-row">
                 <button type="button" role="menuitem" onClick={() => go(b)}>
-                  {b.name} <span className="st-muted">· {tabName(b.tab)}</span> <kbd>{MOD}{i + 1}</kbd>
+                  {b.name} <span className="st-muted">· {tabName(b.tab)}</span> <kbd>{shortcut(`Mod+${i + 1}`)}</kbd>
                 </button>
                 <button type="button" className="st-bookmark-x" aria-label={tr("studio:bookmarksMenu.clearBookmark", { number: i + 1 })} title={tr("studio:bookmarksMenu.clear")} onClick={() => clear(i)}>
                   ×
@@ -90,7 +92,7 @@ export function ViewMenu({ onTidy }: { onTidy: () => void }) {
           )}
           {free >= 0 ? (
             <button type="button" role="menuitem" onClick={() => void set(free)}>
-              {tr("studio:bookmarksMenu.bookmark")} <kbd>{MOD}Shift+{free + 1}</kbd>
+              {tr("studio:bookmarksMenu.bookmark")} <kbd>{shortcut(`Mod+Shift+${free + 1}`)}</kbd>
             </button>
           ) : (
             <p className="st-muted st-menu-note">{tr("studio:bookmarksMenu.allNineAreKeptClear")}</p>
