@@ -51,6 +51,11 @@ What the work on the system left to convert, and the plumbing notes, are in
 - Plurals: English has `key_one` and `key_other`. Write the forms your language needs
   (`_one`, `_few`, `_many`, `_other` for Ukrainian; `_zero`, `_one`, `_other` for Latvian),
   following the CLDR plural rules. The app picks the form with `Intl.PluralRules`.
+  Ordinals ("every 3rd wave") are `key_ordinal_one` / `_two` / `_few` / `_other` in English,
+  picked by the ordinal rules (code: `t("key", { count: n, ordinal: true })`); a language without
+  ordinal suffixes writes `key_ordinal_other` only.
+- In game, a value with choices separated by `|` (`GMS_*_V`: `Off|On`) keeps the same number of
+  choices in the same order; the checker counts them.
 - Don't translate names: Loner-Strike, Counter-Strike, Condition Zero, map names, mode
   names that players type (de_dust2, `/rtv`), console commands and cvars.
 - Match the app's voice: short, plain, friendly; say what happened and what to do.

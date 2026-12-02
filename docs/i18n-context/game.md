@@ -177,8 +177,8 @@ standings `RC_STAND*`) and **HUD** (`RC_HUD*`).
 
 - `RC_FINISHED`: name, place ("1st"), time. `RC_HUD_FINISHED`: place, time.
 - `RC_PLACE`: how places are written. English leaves it `-` (meaning "use English 1st,
-  2nd, 3rd"). Set it to your language's pattern with `%d`, e.g. `%d.` or `%d-й`.
-  (Note: the checker may flag `%d` here because English has none; that's expected.)
+  2nd, 3rd"). Set it to your language's pattern with `%d`, e.g. `%d.` or `%d-й` (the checker
+  doesn't compare one-character English values like this one).
 - `RC_STAND`: position number, name, lap, checkpoint/total.
 
 ### SC_ : Scrim / match mode (gm_scrim.sma)
@@ -238,7 +238,8 @@ AFK and high-ping kicks, join/leave lines, vote kick/ban, scheduled restarts, an
 **menus** (`EX_VOTE_*_TITLE`, `EX_VOTE_*_WHO`, `EX_YES/NO`), **kick reasons** (`EX_KICK_*`,
 shown in the disconnect box), **console** (`EX_LINK_CONSOLE`), **HUD** (`EX_LINK_CODE_IN_THE`).
 
-- `EX_LONER_STRIKE_*`: keep the `^4[Loner-Strike]^1` tag; these are long, keep them tight.
+- `EX_LONER_STRIKE_*`: shown after a green `[Loner-Strike]` tag (`EX_LS_TAG`, keep that name); long lines are split
+  over two chat lines, but keep them tight.
   `EX_LONER_STRIKE_YOUR_LINK`: the code twice. `EX_LONER_STRIKE_LINKING_NEEDS`: the player's
   SteamID as the server sees it.
 - `EX_JOINED`: name, country. `EX_YOUR_PING_IS_HIGH`: ping, limit, warning n of m.

@@ -174,6 +174,27 @@ fn templates() -> &'static [Template] {
     })
 }
 
+/// Words a message takes as its {{what}} ("That {{what}} couldn't be read."): every key with
+/// a `what` part in its path (caps.what.demo), by its English text. annotate puts the word's
+/// key beside the value (what_key), so the panel shows the word translated too.
+fn words() -> &'static std::collections::HashMap<String, String> {
+    static W: OnceLock<std::collections::HashMap<String, String>> = OnceLock::new();
+    W.get_or_init(|| {
+        fn walk(v: &Value, pre: &str, out: &mut std::collections::HashMap<String, String>) {
+            match v {
+                Value::Object(o) => o.iter().for_each(|(k, v)| walk(v, &if pre.is_empty() { k.clone() } else { format!("{pre}.{k}") }, out)),
+                Value::String(s) if pre.split('.').rev().nth(1) == Some("what") => {
+                    out.entry(s.clone()).or_insert_with(|| pre.to_string());
+                }
+                _ => {}
+            }
+        }
+        let mut out = std::collections::HashMap::new();
+        walk(&serde_json::from_str(CATALOG).unwrap_or(Value::Null), "", &mut out);
+        out
+    })
+}
+
 /// The key and values of a message in English, when it's one of the templates.
 fn recognize(text: &str) -> Option<(&'static str, Value)> {
     if !text.contains(' ') {
@@ -188,6 +209,11 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
         if let Some(m) = c.get(i + 1) {
             args.entry(n.clone()).or_insert_with(|| arg_value(n, m.as_str()));
         }
+    }
+    if let Some(k) = args.get("what").and_then(|w| w.as_str()).and_then(|w| words().get(w)) {
+        let k = k.clone();
+        args.insert("what_key".into(), json!(k));
+        args.insert("what_args".into(), json!({}));
     }
     Some((t.key.as_str(), Value::Object(args)))
 }

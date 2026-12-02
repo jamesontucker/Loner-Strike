@@ -23,15 +23,13 @@ The reader just clicked something and it didn't work, or a long job is reporting
 - `{{path}}`, `{{file}}`, `{{name}}` (often), `{{key}}`, `{{cache}}`, `{{inc}}`, `{{game_dir}}`: file names
   and paths. `{{host}}`, `{{address}}`: machine name or IP. `{{port}}`, `{{ssh_port}}`: numbers.
   `{{status}}`: HTTP status code. `{{version}}`: version number.
-- Known leftovers that still pass English words in a placeholder: `caps.*` `{{what}}` ("demo", "sound",
-  "answer"), `tools.editor.theIsOutOfRange` `{{what}}`, `remote.theServerDidnt` `{{action}}`
-  (systemctl verbs start/stop/restart), `backup.files_*` `{{part}}` (backup part name),
-  `editor.checks.surfaces.*` `{{void}}` / `{{saving}}` (English clauses), `tools.people.theName`
-  `{{reason}}` (English clause). Place them where an English word won't break the sentence.
-- Some `{{count}}` values hold a name, not a number (they are not plurals): `editor.history.fileCalledAlready`,
-  `tools.assetimport.theGameHasItsOwn`, `tools.creaturekind.noTypeCalledCreatures`,
-  `tools.creaturepack.theresAlreadyACreatureType`, `tools.creaturepack.youAlreadyHaveACreature`,
-  `tools.creaturepack.theDownloadChangesTheBuilt`, `tools.people.saved`, `tools.people.theName`, `tools.assets.saved`.
+- `{{what}}` in `caps.*` and `tools.editor.theIsOutOfRange` is a word from `caps.what.*` / `tools.editor.what.*`
+  ("demo", "sound", "radius"): the panel puts in your translation of it. Write the sentence so a noun fits there.
+- Still English inside a value: `backup.files_*` `{{part}}` (a backup part's name) and `backup.restored` `{{done}}`
+  (a list of those).
+- `editor.checks.surfaces.hidden*`: `{{void}}` how many of the faces are against the void, `{{kb}}` kilobytes,
+  `{{kept}}` faces the compiler would keep (the `SavesOne` keys are for exactly 1).
+- `tools.people.name*`: `{{name}}` is the name in quotes.
 - `{{game}}`, `{{game2}}`: "Counter-Strike 1.6" or "Condition Zero" (names). `{{max}}`, `{{maxMb}}`, `{{size}}`:
   numbers or sizes like "8 MB". `{{names}}`, `{{files}}`, `{{servers}}`: comma lists of names.
 - `{{note}}` (`setup.noteForGame`), `{{done}}` (`backup.restored`), `{{what}}` in `setup.fetch.*` (a component

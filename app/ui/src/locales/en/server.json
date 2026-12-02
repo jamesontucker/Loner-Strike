@@ -143,7 +143,27 @@
     "thatPictureCouldntBeRead": "That picture couldn't be read.",
     "thatPictureIsTooBig": "That picture is too big: {{width}}×{{height}} — the most is {{max}}×{{max}}.",
     "thatPictureLooksDamaged": "That picture looks damaged.",
-    "theCouldntBeRead": "The {{what}} couldn't be read."
+    "theCouldntBeRead": "The {{what}} couldn't be read.",
+    "what": {
+      "answer": "answer",
+      "demo": "demo",
+      "design": "design",
+      "fastDownloadManifest": "fast download manifest",
+      "file": "file",
+      "include": "include",
+      "knowledgeFile": "knowledge file",
+      "map": "map",
+      "mapProject": "map project",
+      "modeGraph": "mode's graph",
+      "nav": "nav",
+      "picture": "picture",
+      "prefabInfo": "prefab info",
+      "savedNav": "saved nav",
+      "serverList": "server list",
+      "sound": "sound",
+      "sprite": "sprite",
+      "statusPage": "status page"
+    }
   },
   "community": {
     "aMuteCanLastA": "A mute can last a year at most. Pick \"until removed\" for longer.",
@@ -257,8 +277,18 @@
         "thatProblemCantBeFixed": "That problem can't be fixed here."
       },
       "surfaces": {
-        "facesNobodyCanSeeAren_one": "{{count}} face nobody can see{{void}} aren't NULL.{{saving}}",
-        "facesNobodyCanSeeAren_other": "{{count}} faces nobody can see{{void}} aren't NULL.{{saving}}"
+        "hiddenSavesOne_one": "{{count}} face nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.",
+        "hiddenSavesOne_other": "{{count}} faces nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.",
+        "hiddenSaves_one": "{{count}} face nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.",
+        "hiddenSaves_other": "{{count}} faces nobody can see aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.",
+        "hiddenTidy_one": "{{count}} face nobody can see aren't NULL. The compiler drops these itself, so NULL only tidies the map.",
+        "hiddenTidy_other": "{{count}} faces nobody can see aren't NULL. The compiler drops these itself, so NULL only tidies the map.",
+        "hiddenVoidSavesOne_one": "{{count}} face nobody can see ({{void}} face the void outside the map) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.",
+        "hiddenVoidSavesOne_other": "{{count}} faces nobody can see ({{void}} face the void outside the map) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and 1 face the compiler would keep.",
+        "hiddenVoidSaves_one": "{{count}} face nobody can see ({{void}} face the void outside the map) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.",
+        "hiddenVoidSaves_other": "{{count}} faces nobody can see ({{void}} face the void outside the map) aren't NULL. Making them NULL saves about {{kb}} KB of lighting and {{kept}} faces the compiler would keep.",
+        "hiddenVoidTidy_one": "{{count}} face nobody can see ({{void}} face the void outside the map) aren't NULL. The compiler drops these itself, so NULL only tidies the map.",
+        "hiddenVoidTidy_other": "{{count}} faces nobody can see ({{void}} face the void outside the map) aren't NULL. The compiler drops these itself, so NULL only tidies the map."
       },
       "textureIsntMapsWads_one": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brush).",
       "textureIsntMapsWads_other": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brushes).",
@@ -301,7 +331,7 @@
       "listChoicesNeverClosed": "A list of choices is never closed."
     },
     "history": {
-      "fileCalledAlready": "There's a file called {{count}} there already.",
+      "fileCalledAlready": "There's a file called {{file}} there already.",
       "keysAndValuesCantContain": "Keys and values can't contain quotes.",
       "makeBetweenAndCopies": "Make between 1 and 256 copies.",
       "pickSomeBrushesFirst": "Pick some brushes first.",
@@ -572,12 +602,15 @@
     "couldntSeePortsUse": "Couldn't see which ports are in use on the machine.",
     "couldntSend": "Couldn't send {{name}} ({{reason}}).",
     "keyFileIsnt": "The key file {{key}} isn't there.",
+    "serverCommandFailed": "The server didn't do that ({{details}}).",
     "serverDidntAcceptKey": "The server didn't accept the key.",
+    "serverDidntRestart": "The server didn't restart ({{details}}).",
+    "serverDidntStart": "The server didn't start ({{details}}).",
+    "serverDidntStop": "The server didn't stop ({{details}}).",
     "sshDidntStart": "SSH didn't start ({{reason}}).",
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
-    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}}).",
-    "theServerDidnt": "The server didn't {{action}} ({{details}})."
+    "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}})."
   },
   "roles": {
     "couldntSaveTheClaim": "Couldn't save the claim ({{reason}})."
@@ -723,7 +756,7 @@
       "nothingToImport": "Nothing to import.",
       "thatsMoreThanMb": "That's more than {{maxMb}} MB.",
       "theFilePickerIsntAvailable": "The file picker isn't available.",
-      "theGameHasItsOwn": "The game has its own file called {{count}}. Pick another name.",
+      "theGameHasItsOwn": "The game has its own file called {{file}}. Pick another name.",
       "thisPickerTakes": "This picker takes {{kind}}.",
       "thisServerIsOnAnother": "This server is on another computer: add files to it there.",
       "tooManyFilesAtOnce": "Too many files at once."
@@ -740,7 +773,7 @@
       "gameAlready": "The game already has {{path}}.",
       "gameMoreOneApp": "The game has more than one {{file}}, so the app can't tell which one to replace.",
       "modelsAddedHereRemoved": "Only models added here can be removed here. Others are removed in Get more.",
-      "saved": "Saved {{count}}.",
+      "saved": "Saved {{file}}.",
       "thatFileOnlyHoldsAnother": "That file only holds another model's textures. Add the main model (without the T) instead.",
       "thatFilesNameHasCharacters": "That file's name has characters the game can't use. Rename it (letters, digits, - and _) and try again.",
       "thatIsntAFile": "That isn't a .{{ext}} file.",
@@ -866,7 +899,7 @@
       "couldntNoteWhereItCame": "Couldn't note where it came from ({{reason}}).",
       "couldntSaveThePreview": "Couldn't save the preview ({{reason}}).",
       "madeOwnCopyShare": "Made {{name}}, your own copy of {{name2}}. Share it when you've made it yours.",
-      "noTypeCalledCreatures": "There's no type called {{count}} in your creatures. Save it in Creature Studio first."
+      "noTypeCalledCreatures": "There's no type called {{name}} in your creatures. Save it in Creature Studio first."
     },
     "creaturepack": {
       "aCreatureInTheDownload": "A creature in the download names a file it can't use ({{file}}).",
@@ -890,15 +923,15 @@
       "theCreaturesModelsAndSounds": "The creatures' models and sounds are over {{maxMb}} MB.",
       "theDownloadBringsWhichIsnt": "The download brings {{file}}, which isn't in its uploader's own folder, so it wasn't installed.",
       "theDownloadBringsWhichNone": "The download brings {{file}}, which none of its NPCs use, so it wasn't installed.",
-      "theDownloadChangesTheBuilt": "The download changes the built-in creature {{count}}, so it wasn't installed.",
+      "theDownloadChangesTheBuilt": "The download changes the built-in creature {{name}}, so it wasn't installed.",
       "theDownloadListsAFile": "The download lists a file none of its creatures use ({{file}}).",
       "theDownloadNamesACreature": "The download names a creature file it can't use ({{file}}).",
       "theDownloadNamesAnNpc": "The download names an NPC file it can't use ({{file}}).",
       "theDownloadsCreaturesArentNamed": "The download's creatures aren't named for who made them: {{reason}}",
       "theKeptCreatureListCouldnt": "The kept creature list couldn't be read.",
-      "theresAlreadyACreatureType": "There's already a creature type called {{count}} there, so it wasn't added.",
+      "theresAlreadyACreatureType": "There's already a creature type called {{name}} there, so it wasn't added.",
       "theresAlreadyATypeCalled": "There's already a type called {{new_name}}.",
-      "youAlreadyHaveACreature": "You already have a creature type called {{count}}, so this download's isn't added. Rename yours in the Creature Studio to use it."
+      "youAlreadyHaveACreature": "You already have a creature type called {{name}}, so this download's isn't added. Rename yours in the Creature Studio to use it."
     },
     "creatures": {
       "aIsInTheGame": "A {{kind}} is in the game {{where}}.",
@@ -1076,6 +1109,20 @@
       "theBoxIsTooThin": "The box is too thin: drag out a bigger one.",
       "theClipboardDoesntHoldMap": "The clipboard doesn't hold map pieces. Copy some brushes or entities first.",
       "theIsOutOfRange": "The {{what}} is out of range.",
+      "what": {
+        "addHeight": "add height",
+        "angle": "angle",
+        "arc": "arc",
+        "distance": "distance",
+        "grid": "grid",
+        "height": "height",
+        "radius": "radius",
+        "startAngle": "start angle",
+        "topSize": "top size",
+        "tubeWidth": "tube width",
+        "value": "value",
+        "wallThickness": "wall thickness"
+      },
       "workspace": {
         "replacedPlaces_one": "Replaced {{count}} place.",
         "replacedPlaces_other": "Replaced {{count}} places."
@@ -1159,10 +1206,16 @@
       "couldntKeepCopyWhy": "Couldn't keep a copy of {{file}}: {{reason}}",
       "couldntReadTheKeptCopy": "Couldn't read the kept copy: {{reason}}",
       "couldntSaveTheFile": "Couldn't save the file: {{reason}}",
+      "nameControl": "The name {{name}} has a control character in it.",
+      "nameEmpty": "The name {{name}} is empty.",
+      "nameLong": "The name {{name}} is 32 characters or more.",
+      "nameNote": "The name {{name}} starts with ; or # (read as a note).",
+      "nameQuote": "The name {{name}} has a quote in it (the game couldn't kick that bot).",
+      "nameSpace": "The name {{name}} starts or ends with a space.",
+      "nameYear": "The name {{name}} has a year in it (1950 to 2039), which the game skips.",
       "nothingChanged": "Nothing changed.",
-      "saved": "Saved as {{count}}.",
+      "saved": "Saved as {{file}}.",
       "thatFileHasNoKinds": "That file has no kinds of people in it (an [archetypes] section). Is it a people.ini?",
-      "theName": "The name {{count}} {{reason}}.",
       "theresNoEarlierPeopleIni": "There's no earlier people.ini kept.",
       "thisServerIsOnAnother": "This server is on another computer: edit its bots' people there."
     },

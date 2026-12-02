@@ -119,7 +119,7 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
             return Err(format!("{n} isn't really a .{e} file (its first bytes say otherwise)."));
         }
         if stock(&rel, e, game) || stock(&format!("{}/{n}", rel.split('/').next().unwrap_or("")), e, game) {
-            return Err(crate::i18n::Msg::new("tools.assetimport.theGameHasItsOwn", "The game has its own file called {{count}}. Pick another name.").arg("count", &n).en());
+            return Err(crate::i18n::Msg::new("tools.assetimport.theGameHasItsOwn", "The game has its own file called {{file}}. Pick another name.").arg("file", &n).en());
         }
         targets.push(rel);
     }

@@ -55,7 +55,7 @@ fn own_type(ini: &str, name: &str) -> Result<(), String> {
     }
     let (user, _) = cp::split_blocks(ini);
     if !user.lines().any(|l| l.trim().strip_prefix('[').and_then(|r| r.split(']').next()).is_some_and(|s| s.trim().eq_ignore_ascii_case(&n))) {
-        return Err(crate::i18n::Msg::new("tools.creaturekind.noTypeCalledCreatures", "There's no type called {{count}} in your creatures. Save it in Creature Studio first.").arg("count", &n).en());
+        return Err(crate::i18n::Msg::new("tools.creaturekind.noTypeCalledCreatures", "There's no type called {{name}} in your creatures. Save it in Creature Studio first.").arg("name", &n).en());
     }
     Ok(())
 }

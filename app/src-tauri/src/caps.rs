@@ -99,6 +99,38 @@ pub fn decode_picture(bytes: &[u8], format: Option<image::ImageFormat>, max_side
 mod tests {
     use super::*;
 
+    /// The words passed as {{what}}: each has a key (caps.what.*), so the panel shows it translated.
+    /// i18n::annotate finds them by their English; a new word needs a line here (scripts/i18n-rust.py).
+    const WHAT: &[crate::i18n::Msg] = &[
+        crate::i18n::Msg::new("caps.what.answer", "answer"),
+        crate::i18n::Msg::new("caps.what.demo", "demo"),
+        crate::i18n::Msg::new("caps.what.design", "design"),
+        crate::i18n::Msg::new("caps.what.fastDownloadManifest", "fast download manifest"),
+        crate::i18n::Msg::new("caps.what.file", "file"),
+        crate::i18n::Msg::new("caps.what.include", "include"),
+        crate::i18n::Msg::new("caps.what.knowledgeFile", "knowledge file"),
+        crate::i18n::Msg::new("caps.what.mapProject", "map project"),
+        crate::i18n::Msg::new("caps.what.map", "map"),
+        crate::i18n::Msg::new("caps.what.modeGraph", "mode's graph"),
+        crate::i18n::Msg::new("caps.what.nav", "nav"),
+        crate::i18n::Msg::new("caps.what.picture", "picture"),
+        crate::i18n::Msg::new("caps.what.prefabInfo", "prefab info"),
+        crate::i18n::Msg::new("caps.what.savedNav", "saved nav"),
+        crate::i18n::Msg::new("caps.what.serverList", "server list"),
+        crate::i18n::Msg::new("caps.what.sound", "sound"),
+        crate::i18n::Msg::new("caps.what.sprite", "sprite"),
+        crate::i18n::Msg::new("caps.what.statusPage", "status page"),
+    ];
+
+    #[test]
+    fn what_words_have_keys() {
+        for w in WHAT {
+            let mut v = serde_json::json!({"error": format!("The {} was too big — the most is 1 KB.", w.en())});
+            crate::i18n::annotate(&mut v);
+            assert_eq!(v["error_args"]["what_key"], w.error_json()["error_key"], "{}", w.en());
+        }
+    }
+
     fn png(w: u32, h: u32) -> Vec<u8> {
         let mut b = Vec::new();
         image::GrayImage::new(w, h).write_to(&mut std::io::Cursor::new(&mut b), image::ImageFormat::Png).unwrap();

@@ -218,7 +218,7 @@ impl<'a> Tx<'a> {
                 return Err(format!("{} isn't there any more.", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
             }
             if b.exists() {
-                return Err(crate::i18n::Msg::new("editor.history.fileCalledAlready", "There's a file called {{count}} there already.").arg("count", &(b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en());
+                return Err(crate::i18n::Msg::new("editor.history.fileCalledAlready", "There's a file called {{file}} there already.").arg("file", &(b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en());
             }
         }
         let mut done: Vec<(std::path::PathBuf, std::path::PathBuf)> = Vec::new();

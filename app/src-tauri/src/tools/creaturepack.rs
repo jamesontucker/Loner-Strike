@@ -891,7 +891,7 @@ pub fn parse_pack(text: &str) -> Result<Parsed, String> {
             L::Section(n) => {
                 let n = n.to_ascii_lowercase();
                 if is_builtin(&n) || !n.contains('.') && creatures::builtin(&n).is_some() {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadChangesTheBuilt", "The download changes the built-in creature {{count}}, so it wasn't installed.").arg("count", &n).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadChangesTheBuilt", "The download changes the built-in creature {{name}}, so it wasn't installed.").arg("name", &n).en());
                 }
                 if let Some(e) = shared_name_problem(&n) {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.theDownloadsCreaturesArentNamed", "The download's creatures aren't named for who made them: {{reason}}").arg("reason", &e).en());
@@ -1144,7 +1144,7 @@ fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing: &str) -> R
     let (user, blocks) = split_blocks(&read_ini(game_dir)?);
     let own: BTreeSet<String> = sections_in(&user).into_iter().collect();
     if let Some(n) = p.types.iter().find(|t| own.contains(*t)) {
-        return Err(crate::i18n::Msg::new("tools.creaturepack.youAlreadyHaveACreature", "You already have a creature type called {{count}}, so this download's isn't added. Rename yours in the Creature Studio to use it.").arg("count", &n).en());
+        return Err(crate::i18n::Msg::new("tools.creaturepack.youAlreadyHaveACreature", "You already have a creature type called {{name}}, so this download's isn't added. Rename yours in the Creature Studio to use it.").arg("name", &n).en());
     }
     let others: Vec<Block> = blocks.into_iter().filter(|b| b.id != replacing).collect();
     if let Some(e) = namespace_problem(&p, &others, namespace) {
@@ -1213,7 +1213,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             let p = parse_pack(text)?;
             let (user, _) = split_blocks(&read_ini(game_dir)?);
             if let Some(n) = p.types.iter().find(|t| sections_in(&user).contains(t)) {
-                return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyACreatureType", "There's already a creature type called {{count}} there, so it wasn't added.").arg("count", &n).en());
+                return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyACreatureType", "There's already a creature type called {{name}} there, so it wasn't added.").arg("name", &n).en());
             }
             (p, owner)
         }

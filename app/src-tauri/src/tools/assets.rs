@@ -1037,7 +1037,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Expo
                 };
                 let dest = dest.into_path().map_err(|e| e.to_string())?;
                 std::fs::write(&dest, png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
-                Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{count}}.").arg("count", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
+                Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{file}}.").arg("file", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
             })
             .await
         }

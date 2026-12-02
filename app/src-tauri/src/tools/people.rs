@@ -427,29 +427,26 @@ pub fn check(p: &People) -> Vec<Problem> {
 
 /// A name gm_pubserver hands out (load_names): no quote, not a comment, under 32 characters,
 /// no year in it.
-pub fn name_problem(n: &str) -> Option<&'static str> {
-    if n.trim().is_empty() {
-        return Some("is empty");
-    }
-    if n.trim() != n {
-        return Some("starts or ends with a space");
-    }
-    if n.contains('"') {
-        return Some("has a quote in it (the game couldn't kick that bot)");
-    }
-    if n.starts_with(';') || n.starts_with('#') {
-        return Some("starts with ; or # (read as a note)");
-    }
-    if n.len() >= 32 {
-        return Some("is 32 characters or more");
-    }
-    if n.chars().any(|c| c.is_control()) {
-        return Some("has a control character in it");
-    }
-    if has_year(n) {
-        return Some("has a year in it (1950 to 2039), which the game skips");
-    }
-    None
+pub fn name_problem(n: &str) -> Option<crate::i18n::Msg> {
+    use crate::i18n::Msg;
+    let m = if n.trim().is_empty() {
+        Msg::new("tools.people.nameEmpty", "The name {{name}} is empty.")
+    } else if n.trim() != n {
+        Msg::new("tools.people.nameSpace", "The name {{name}} starts or ends with a space.")
+    } else if n.contains('"') {
+        Msg::new("tools.people.nameQuote", "The name {{name}} has a quote in it (the game couldn't kick that bot).")
+    } else if n.starts_with(';') || n.starts_with('#') {
+        Msg::new("tools.people.nameNote", "The name {{name}} starts with ; or # (read as a note).")
+    } else if n.len() >= 32 {
+        Msg::new("tools.people.nameLong", "The name {{name}} is 32 characters or more.")
+    } else if n.chars().any(|c| c.is_control()) {
+        Msg::new("tools.people.nameControl", "The name {{name}} has a control character in it.")
+    } else if has_year(n) {
+        Msg::new("tools.people.nameYear", "The name {{name}} has a year in it (1950 to 2039), which the game skips.")
+    } else {
+        return None;
+    };
+    Some(m.arg("name", format!("{:?}", n)))
 }
 
 fn has_year(n: &str) -> bool {
@@ -499,7 +496,7 @@ impl NameEdits {
 pub fn edit_names(text: &str, e: &NameEdits) -> Result<String, String> {
     for n in e.renamed.iter().map(|(_, n)| n).chain(e.added.iter()) {
         if let Some(why) = name_problem(n) {
-            return Err(crate::i18n::Msg::new("tools.people.theName", "The name {{count}} {{reason}}.").arg("count", format!("{:?}", n)).arg("reason", &why).en());
+            return Err(why.en());
         }
     }
     let crlf = text.contains("\r\n");
@@ -1091,7 +1088,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckR
         };
         let path = path.into_path().map_err(|e| e.to_string())?;
         crate::sys::write_latin1_atomic(&path, &parse(&base).write(&r.people)).map_err(|e| crate::i18n::Msg::new("tools.people.couldntSaveTheFile", "Couldn't save the file: {{reason}}").arg("reason", &e).en())?;
-        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.saved", "Saved as {{count}}.").arg("count", &(path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
+        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.saved", "Saved as {{file}}.").arg("file", &(path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
     })
     .await
 }
@@ -1219,7 +1216,7 @@ mod tests {
         assert!(edit_names(&text, &NameEdits { added: vec!["nacho2004".into()], ..Default::default() }).is_err());
         assert!(edit_names(&text, &NameEdits { added: vec!["a\"b".into()], ..Default::default() }).is_err());
         assert!(edit_names(&text, &NameEdits { renamed: vec![("Crackle".into(), "Ember".into())], ..Default::default() }).is_err());
-        assert_eq!(name_problem("x".repeat(32).as_str()), Some("is 32 characters or more"));
+        assert_eq!(name_problem("x".repeat(32).as_str()).map(|m| m.en()), Some(format!("The name {:?} is 32 characters or more.", "x".repeat(32))));
         assert_eq!(name_problem("thunder123"), None);
     }
 

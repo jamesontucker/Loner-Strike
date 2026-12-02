@@ -1366,7 +1366,13 @@ pub fn systemctl(r: &RemoteInfo, id: &str, action: &str) -> Result<(), String> {
     // on the quick connection: Start and Stop don't wait for an upload to finish
     let (code, out) = exec_quick_for(r, &format!("sudo systemctl {action} {}", unit(id)), 90)?;
     if code != 0 {
-        return Err(crate::i18n::Msg::new("remote.theServerDidnt", "The server didn't {{action}} ({{details}}).").arg("action", &action).arg("details", &out.trim()).en());
+        let m = match action {
+            "start" => crate::i18n::Msg::new("remote.serverDidntStart", "The server didn't start ({{details}})."),
+            "stop" => crate::i18n::Msg::new("remote.serverDidntStop", "The server didn't stop ({{details}})."),
+            "restart" => crate::i18n::Msg::new("remote.serverDidntRestart", "The server didn't restart ({{details}})."),
+            _ => crate::i18n::Msg::new("remote.serverCommandFailed", "The server didn't do that ({{details}})."),
+        };
+        return Err(m.arg("details", out.trim()).en());
     }
     Ok(())
 }

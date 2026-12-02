@@ -67,7 +67,7 @@ async fn api_screenshot(State(st): State<Shared>, h: HeaderMap, Query(q): Query<
             };
             let dest = dest.into_path().map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
             std::fs::write(&dest, png).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, format!("Couldn't save it: {e}")))?;
-            Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{count}}.").arg("count", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
+            Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{file}}.").arg("file", &(dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en()}))
         })
         .await,
     )

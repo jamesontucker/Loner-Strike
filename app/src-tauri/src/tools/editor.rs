@@ -2538,6 +2538,32 @@ pub fn routes_in(dir: PathBuf) -> Router<Shared> {
 mod tests {
     use super::*;
 
+    /// The words passed as {{what}}: each has a key (tools.editor.what.*), so the panel shows it translated.
+    /// i18n::annotate finds them by their English; a new word needs a line here (scripts/i18n-rust.py).
+    const WHAT: &[crate::i18n::Msg] = &[
+        crate::i18n::Msg::new("tools.editor.what.radius", "radius"),
+        crate::i18n::Msg::new("tools.editor.what.height", "height"),
+        crate::i18n::Msg::new("tools.editor.what.grid", "grid"),
+        crate::i18n::Msg::new("tools.editor.what.wallThickness", "wall thickness"),
+        crate::i18n::Msg::new("tools.editor.what.arc", "arc"),
+        crate::i18n::Msg::new("tools.editor.what.startAngle", "start angle"),
+        crate::i18n::Msg::new("tools.editor.what.addHeight", "add height"),
+        crate::i18n::Msg::new("tools.editor.what.topSize", "top size"),
+        crate::i18n::Msg::new("tools.editor.what.tubeWidth", "tube width"),
+        crate::i18n::Msg::new("tools.editor.what.distance", "distance"),
+        crate::i18n::Msg::new("tools.editor.what.angle", "angle"),
+        crate::i18n::Msg::new("tools.editor.what.value", "value"),
+    ];
+
+    #[test]
+    fn what_words_have_keys() {
+        for w in WHAT {
+            let mut v = serde_json::json!({"error": format!("The {} is out of range.", w.en())});
+            crate::i18n::annotate(&mut v);
+            assert_eq!(v["error_args"]["what_key"], w.error_json()["error_key"], "{}", w.en());
+        }
+    }
+
     /// A placed sprite starts Additive (env_glow: Glow) and fully drawn; one with a draw mode
     /// given keeps it; other classes are left alone.
     #[test]
