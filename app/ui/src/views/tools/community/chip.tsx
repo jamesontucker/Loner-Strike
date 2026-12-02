@@ -124,19 +124,22 @@ export function originText(o?: Origin | null): string {
     case "mine":
       return tx("madeMe");
     case "community":
-      return tx("communityNote", { part: o.author ? ` · ${o.author}` : "" });
+      return o.author ? tx("communityBy", { author: o.author }) : tx("communityAlt");
     case "remix":
-      return tx("remixAlt", { of: o.of || "a community mode", part: o.author ? ` by ${o.author}` : "" });
+      return o.of ? (o.author ? tx("remixOfBy", { of: o.of, author: o.author }) : tx("remixOf", { of: o.of })) : o.author ? tx("remixCommunityModeBy", { author: o.author }) : tx("remixCommunityMode");
     case "file":
       return tx("file");
   }
 }
 
+/** "From Community: name (by author)". */
+const fromCommunity = (name: string, author?: string | null) => (author ? tx("communityLabelBy", { name, author }) : tx("communityLabel", { name }));
+
 /** A small origin tag (not a link: safe inside a card's button). */
 export function OriginTag({ o }: { o?: Origin | null }) {
   if (!o) return null;
   return (
-    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? tx("communityLabel", { name: o.name ?? "", part: o.author ? ` by ${o.author}` : "" }) : originText(o)}>
+    <span className="tag cm-chip" style={STYLE} title={o.kind === "community" ? fromCommunity(o.name ?? "", o.author) : originText(o)}>
       {originText(o)}
     </span>
   );
@@ -146,15 +149,15 @@ export function OriginTag({ o }: { o?: Origin | null }) {
 
 export type SourceKind = "builtin" | "mine" | "community" | "added";
 export type Source = { kind: SourceKind; label: string; title: string };
-export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: "Built-in", mine: tx("madeAlt"), community: tx("communityAlt"), added: tx("added") });
+export const SOURCE_LABEL = (): Record<SourceKind, string> => ({ builtin: tx("builtIn"), mine: tx("madeAlt"), community: tx("communityAlt"), added: tx("added") });
 
 /** A mode's source: Community (the library knows the creator), your own Studio mode or remix, or
  *  else one that ships with Loner-Strike (nothing else records an origin for those). */
 export function modeSource(id: string, lib: CommunityLookup | undefined, origins: Origins | undefined): Source {
   const cm = communityMode(lib, id);
-  if (cm) return { kind: "community", label: tx("communityNote", { part: cm.author ? ` · ${cm.author}` : "" }), title: tx("communityLabel", { name: cm.name, part: cm.author ? ` by ${cm.author}` : "" }) };
+  if (cm) return { kind: "community", label: cm.author ? tx("communityBy", { author: cm.author }) : tx("communityAlt"), title: fromCommunity(cm.name, cm.author) };
   const o = origins?.modes[id];
-  if (o?.kind === "community") return { kind: "community", label: originText(o), title: tx("communityText", { part: o.name ? `: ${o.name}` : "" }) };
+  if (o?.kind === "community") return { kind: "community", label: originText(o), title: o.name ? tx("communityLabel", { name: o.name }) : tx("communityText") };
   if (o?.kind === "remix") return { kind: "mine", label: tx("madeAlt"), title: originText(o) };
   if (o?.kind === "mine") return { kind: "mine", label: tx("madeAlt"), title: tx("madeGameModeStudio") };
   if (o?.kind === "file") return { kind: "added", label: tx("added"), title: tx("addedFile") };

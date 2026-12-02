@@ -22,7 +22,9 @@ a real server crowd.
 ## Placeholders
 - `about100NewBots`: `{{share}}` a number (share of new bots).
 - `regularsOfThisKind`: `{{join}}` bot names, `{{more}}` "…" or empty.
-- `asAHacker`: `{{level}}` a level word, `{{join}}` cheat names.
+- `asAHacker`: `{{level}}` is `hackerCloset`/`hackerMixed`/`hackerRage`, `{{join}}` cheat names (kept in English: wallhack, aimbot...).
+- `traitsLine`: `{{skill}}`, `{{style}}`, `{{talk}}` trait words as they are (capitalized), `{{region}}` a country name.
+- `keepUnder32Characters`: the game limits names to 32 bytes; letters outside English take more than one.
 - `common`: `{{word}}` a trait name ("Temper, how common").
 - `for`: `{{game}}` a game name. `newName`, `removeAlt`: `{{n}}` a name.
 - `removeRegularsKindBecome`: `{{archLabel}}` a kind's name.

@@ -73,7 +73,6 @@ export function Textures() {
   const loading = scope === "maps" ? usage.isLoading : scope === "all" ? all.some((x) => x.isLoading) : single.isLoading;
   const error = (scope === "maps" ? usage.error : single.error) as Error | null;
   const unreadable = list.filter((w) => w.error);
-  const inWords = scope === "all" ? "every texture file" : scope === "maps" ? "maps" : one?.name ?? "";
 
   if (wads.isLoading) return <Skeleton rows={6} />;
   if (wads.error) return <LoadError text={(wads.error as Error).message} onRetry={() => wads.refetch()} />;
@@ -117,7 +116,7 @@ export function Textures() {
               <span className="spinner" aria-hidden="true" /> {tx("readingTextures")}
             </>
           ) : (
-            (needle ? tx("textureCountMatching", { count: found.length, query: q.trim(), where: inWords }) : tx("textureCount", { count: found.length }))
+            (needle ? tx(scope === "all" ? "textureCountMatchingAll" : scope === "maps" ? "textureCountMatchingMaps" : "textureCountMatching", { count: found.length, query: q.trim(), where: one?.name ?? "" }) : tx("textureCount", { count: found.length }))
           )}
           {scope === "maps" && tx("mapsScopeSuffix")}
           {needle && chosen && scope !== "all" && scope !== "maps" && (
@@ -295,7 +294,7 @@ function MakeTexture({ onDone }: { onDone: (wad: string | null) => void }) {
     <div className="assets-make">
       <h4>{tx("makeOwnTexture")}</h4>
       <p className="muted measure">
-        {tx("pictureBecomesTextureWad")} {"{"} {tx("makeClearPartsSee")}
+        {tx("pictureBecomesTextureWad")}
       </p>
       <div className="row assets-make-body">
         <div className="assets-make-preview">

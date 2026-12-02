@@ -38,7 +38,7 @@
   "noDemosYet": "Henüz demo yok",
   "noHltvDemosYet": "Henüz HLTV demosu yok. Sunucularından birindeki HLTV maçların tamamını kaydeder: Sunucular, sonra sunucunun HLTV'si.",
   "opening": "Açılıyor…",
-  "playersSeen": "Görülen oyuncular ({{count}} {{limit}})",
+  "playersSeen": "Görülen oyuncular ({{count}}{{limit}})",
   "problem": "Sorun",
   "readingDemo": "Demo okunuyor…",
   "recordOneInTheGame": "Oyunda bir tane kaydet: konsolu aç (~ tuşu), <code>record mydemo</code> yaz, oyna, sonra <code2>stop</code2> yaz. Sunucularındaki HLTV de maçların tamamını kaydedebilir (Sunucular, sonra HLTV). Burada görünürler.",

@@ -1,7 +1,7 @@
 // Community creations' server side (tools/community.rs). Files live on GameBanana; the
 // Loner-Strike index adds modes, bot readiness, bot simulation results and trust.
 
-import { tr, type Vars } from "../../../i18n";
+import { fmtNumber, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "community");
 import { get, post, tryGet } from "../common/api";
 
@@ -262,13 +262,13 @@ export const BADGE_LABEL = (): Record<Badge, { label: string; help: string }> =>
   data: { label: tx("settings"), help: tx("gameModeStudioMode") },
 });
 
-export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { n: (b / (1 << 20)).toFixed(1) }) : tx("kb", { n: Math.max(1, Math.round(b / 1024)) }));
+export const sizeText = (b: number) => (b >= 1 << 20 ? tx("mb", { n: fmtNumber(b / (1 << 20), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : tx("kb", { n: Math.max(1, Math.round(b / 1024)) }));
 
 export const ago = (ts: number) => {
   if (!ts) return "";
   const d = Math.max(0, Date.now() / 1000 - ts);
-  if (d < 3600) return "just now";
-  if (d < 86400) return tx("hAgo", { round: Math.round(d / 3600) });
-  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? "yesterday" : tx("daysAgo", { round: Math.round(d / 86400) });
+  if (d < 3600) return tx("justNow");
+  if (d < 86400) return tx("hAgo", { count: Math.round(d / 3600) });
+  if (d < 86400 * 60) return Math.round(d / 86400) === 1 ? tx("yesterday") : tx("daysAgo", { count: Math.round(d / 86400) });
   return new Date(ts * 1000).toLocaleDateString();
 };

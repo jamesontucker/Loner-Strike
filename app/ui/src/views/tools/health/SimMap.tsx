@@ -11,7 +11,7 @@ import { DEFAULT_CHOICE, overviewInfo, previewBytes, type OverviewInfo } from ".
 import { FIT, PanZoom, type View } from "../overview/PanZoom";
 import "../overview/overview.css";
 import type { Report, Spot } from "./healthApi";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const W = 1024, H = 768;
@@ -64,7 +64,7 @@ function pinsOf(r: Report): Pin[] {
   add("stuck", r.stuckSpots, (s) => tx("stuckSAll", { placeOr: placeOr(s), seconds: Math.round(s.seconds) }));
   add("hurt", r.hurtSpots, (s) => tx("mapKilled", { placeOr: placeOr(s), count: s.count }));
   (r.fightSpots ?? []).forEach((s) =>
-    p.push({ kind: "fight", at: [s.at[0], s.at[1]], text: tx("diedTCt", { placeOr: placeOr(s), deaths: s.deaths, tDeaths: s.tDeaths, ctDeaths: s.ctDeaths }), size: s.deaths }),
+    p.push({ kind: "fight", at: [s.at[0], s.at[1]], text: tx("diedTCt", { placeOr: placeOr(s), count: s.deaths, tDeaths: s.tDeaths, ctDeaths: s.ctDeaths }), size: s.deaths }),
   );
   return p;
 }
@@ -136,7 +136,7 @@ export function SimMap({ r }: { r: Report }) {
     const i = cy * heat.w + cx;
     const t = heat.time[i] ?? 0, d = heat.deaths[i] ?? 0, k = heat.kills[i] ?? 0;
     if (!t && !d && !k) return setHover(tx("noBotCame", { round: Math.round(x), round2: Math.round(y) }));
-    setHover(tx("spotHover", { x: Math.round(x), y: Math.round(y), time: t >= 60 ? tx("botMinutes", { n: (t / 60).toFixed(1) }) : tx("botSeconds", { n: Math.round(t) }), deaths: tx("deathCount", { count: d }), kills: tx("killsMadeHere", { count: k }) }));
+    setHover(tx("spotHover", { x: Math.round(x), y: Math.round(y), time: t >= 60 ? tx("botMinutes", { n: fmtNumber(t / 60, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : tx("botSeconds", { n: Math.round(t) }), deaths: tx("deathCount", { count: d }), kills: tx("killsMadeHere", { count: k }) }));
   };
 
   const unit = 8192 / (f.zoom * W);

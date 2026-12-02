@@ -38,9 +38,11 @@ a server's Community content tab.
 - `{{name}}`, `{{title}}`, `{{name2}}`: a creation's name. `{{author}}`, `{{named}}`: a person.
 - `{{map}}`, `{{mode}}`: map or mode names. `{{join}}`: a comma-separated list of names.
 - `{{note}}`, `{{why}}`, `{{reason}}`, `{{error}}`: another sentence or a server's reason (may be English).
-- `{{ago}}`: "3 days ago"-style text from `daysAgo`/`hAgo`. `{{date}}`: a date.
-- `{{part}}`, `{{author}}` in `community`/`communityNote`-`5`, `communityOpensPage`, `remixAlt`,
+- `{{ago}}`: "3 days ago"-style text from `daysAgo_*`/`hAgo_*`, `justNow` or `yesterday`. `{{date}}`: a date.
+- `{{part}}`, `{{author}}` in `community`, `communityOpensPage`,
   `remixPackagePageCredit`: an optional fragment such as `byAlt` (" · by Someone") or empty.
+- Where a mode came from (chips and tooltips): `communityBy`, `communityLabel`/`communityLabelBy`,
+  `communityText`, `remixOf`/`remixOfBy`, `remixCommunityMode`/`remixCommunityModeBy`, `builtIn`.
 - `installedAlt`: `{{kind}}` a kind word (Map, Spray...), `{{author}}` optional " · by ...".
 - `installed`: `{{sprayNote}}` is `pickGetMoreSprays` (starts with a space) or empty.
 - `inThePackageTheMap`: `{{nav}}` is `botNavAlt`, `{{knowledge}}` is `botMapKnowledgeAlt` (both start

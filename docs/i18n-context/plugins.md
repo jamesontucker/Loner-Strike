@@ -28,8 +28,8 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
 - `everyTimeIsSavedThe`: `{{file}}` a file name or `file` ("the file").
 - `fromIncludeFilesCount_*` / `fromYourIncludeFiles`: `{{nothing}}` is `nothingList_*` or empty.
 - `nothingList_*`: `{{join}}` file names; starts with " (".
-- `renameToUseLettersNumbers_*`: `{{hidden}}` is `n1FileHidden` or `filesHidden`.
-- `thatAFunctionTookOver_*`: `{{notes}}` is `n1Note` or `notes`.
+- `renameToUseLettersNumbers_*`, `thatAFunctionTookOver_*`: `{{count}}` how many files / notes are hidden.
+- `wholePlugin`, `fromTemplate`: short gray descriptions beside code completion items.
 - `lettersNumbersAndItBecomes`: `{{file}}` the typed name or `nameWord` ("name").
 - `searchFunctionsForwardsConstants`: `{{total}}` a formatted number.
 - `deprecated`: `{{deprecated}}` the docs' English note. `suggestionsAndDocsArenT`, `errors`: error text.
@@ -46,8 +46,7 @@ Used by plugin writers (more technical than the Game Mode Studio's users).
 - `delete` / `deleteAlt` / `deleteNote`, `rename` / `renameNote` / `renameAlt`: aria label with name,
   menu item with "…", and button.
 - `start` ("Start from"): label before the template picker.
-- `communityDoesntTakePlugins` + Show in Finder/Explorer + `underMoreShareMode` + link "Game Mode
-  Studio" + ".": one sentence in four pieces; keep the order working.
+- `communityShareNote`: `{{show}}` is the "Show in Finder/Explorer/folder" menu item's name; `<studio>` links to the Game Mode Studio.
 - Template names and blurbs (`emptyPlugin`, `newGameMode`, `newChatCommand`, `playerKilled`,
   `giveItemsSpawn`, `hudMessage`, `menu`, `timer` and their descriptions): menu items in the
   New plugin picker.

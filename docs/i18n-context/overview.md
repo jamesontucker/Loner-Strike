@@ -15,6 +15,7 @@ hosts draw one from the map, install it into the game and send it to players.
 - Keep untranslated: map names in `{{map}}`, HLTV.
 
 ## Keys
+- `writes` / `writesZoom`: `{{what}}` is `turnNorth` or `turnSideways` (the radar's orientation; also the option labels), or `wayAuto` around one of them; `{{zoom}}` a number.
 - `n2WhatSDrawn`, `n3Install`: numbered step headings; keep `<span>2</span>` / `<span>3</span>`.
 - `byNav`, `height`: the two choices for which roofs to leave out (by the bot nav, or by height).
 - `height`: option label "By height" (color by height), not a measurement.

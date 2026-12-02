@@ -29,7 +29,7 @@ import {
 } from "./healthApi";
 import { SimMap } from "./SimMap";
 import "./health.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 const MINUTES = ["2", "5", "10", "15"];
@@ -374,7 +374,7 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
 }
 
 const KNOWLEDGE = (): Record<string, string> => ({ loaded: "Loaded", rebuilt: tx("didntFit"), none: tx("notLoaded") });
-const pct = (v: number | null | undefined) => (v == null ? "—" : `${v.toFixed(v < 10 ? 1 : 0)}%`);
+const pct = (v: number | null | undefined) => (v == null ? "—" : fmtNumber(v / 100, { style: "percent", minimumFractionDigits: v < 10 ? 1 : 0, maximumFractionDigits: v < 10 ? 1 : 0 }));
 
 function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
   const toast = useToast();
@@ -454,12 +454,12 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
         <h3>{tx("numbers")}</h3>
         <div className="health-stats">
           <Stat label={tx("botsPlayed")} value={tx("of", { botsSeen: r.botsSeen, botsWanted: r.botsWanted })} />
-          <Stat label={tx("killsBotMinute")} value={r.killsPerBotMin.toFixed(2)} note={tx("killsBotMinutes", { kills: r.kills, botMinutes: Math.round(r.botMinutes) })} help={tx("killsMinuteBotAlive")} />
+          <Stat label={tx("killsBotMinute")} value={fmtNumber(r.killsPerBotMin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} note={tx("killsBotMinutes", { kills: r.kills, botMinutes: Math.round(r.botMinutes) })} help={tx("killsMinuteBotAlive")} />
           <Stat label={tx("stuck")} value={pct(r.stuckPct)} note={tx("botTime")} help={tx("tryingMoveWalkingKeys")} />
           <Stat label={tx("standingStill")} value={pct(r.stillPct)} note={tx("noEnemySight")} help={tx("normalHoldingAngleWaiting")} />
           <Stat label={tx("mapUsed")} value={pct(r.coveragePct)} note={r.navAreas ? tx("navAreas", { navAreas: r.navAreas }) : tx("noNav")} help={tx("muchBotsNavWalked")} />
           <Stat label={tx("neverLeftSpawn")} value={tx("ofAlt", { spawnSitters: r.spawnSitters, botRounds: r.botRounds })} note={tx("timesRound")} />
-          <Stat label={tx("deathsMap")} value={tx("ofNote", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={`${r.falls} ${r.falls === 1 ? "fall" : "falls"}`} />
+          <Stat label={tx("deathsMap")} value={tx("ofNote", { worldDeaths: r.worldDeaths, deaths: r.deaths })} note={tx("fallsCount", { count: r.falls })} />
           <Stat label={tx("mapKnowledge")} value={KNOWLEDGE()[r.knowledge] ?? r.knowledge} help={tx("botsLearnedAboutMaps")} />
           <Stat label={tx("pluginErrors")} value={String(r.pluginErrors)} />
         </div>
@@ -506,7 +506,7 @@ function RoundsPanel({ r }: { r: Report }) {
     <div className="panel">
       <h3>{tx("roundsSides")}</h3>
       {decided > 0 ? (
-        <div className="sim-sides" role="img" aria-label={tx("terroristsWonRoundsCts", { t, ct })}>
+        <div className="sim-sides" role="img" aria-label={tx("terroristsWonRoundsCts", { count: t, ct })}>
           <span className="sim-side t" style={{ flexGrow: Math.max(t, 0.001) }}>
             {t > 0 && `T ${t}`}
           </span>

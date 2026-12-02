@@ -38,7 +38,7 @@
   "noDemosYet": "No demos yet",
   "noHltvDemosYet": "No HLTV demos yet. HLTV on one of your servers records whole matches: Servers, then the server's HLTV.",
   "opening": "Opening…",
-  "playersSeen": "Players seen ({{count}} {{limit}})",
+  "playersSeen": "Players seen ({{count}}{{limit}})",
   "problem": "Problem",
   "readingDemo": "Reading the demo…",
   "recordOneInTheGame": "Record one in the game: open the console (the ~ key) and type <code>record mydemo</code>, play, then type <code2>stop</code2>. HLTV on your servers can record whole matches too (Servers, then HLTV). They show up here.",

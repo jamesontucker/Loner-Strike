@@ -33,7 +33,7 @@ side, and a recording to watch in Replay. Used by map makers and mode makers tes
 - `{{placeOr}}`: a place name (callout) or a position. `noBotCame`: `{{round}} {{round2}}` are coordinates.
 - `terrorists`: `{{round}}` is a percentage number.
 - `roundTime`, `roundTWin`, `roundCtWin`: a round bar's tooltip; `{{round}}` the round number, `{{duration}}` its length. T = Terrorists, CT = Counter-Terrorists.
-- `stuckAll_*`, `hurtAreasCrushersExplosions_*`, `falls2_*`: per-spot counts in the spot lists.
+- `stuckAll_*`, `hurtAreasCrushersExplosions_*`, `falls2_*`: per-spot counts in the spot lists; `stuckAll_*` also has `{{duration}}`, the total stuck time ("2 min 10 s"). `fallsCount_*`: the falls under "Deaths by the map".
 - `middle`: describes the median round length.
 - `spotHover`: tooltip on the heat map: `{{x}} {{y}}` a square's position, then `{{time}}`
   (`botMinutes`/`botSeconds`), `{{deaths}}` (`deathCount_*`), `{{kills}}` (`killsMadeHere_*`).

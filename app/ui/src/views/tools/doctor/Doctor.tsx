@@ -19,7 +19,7 @@ import { Empty, Loading } from "../common";
 import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import "./doctor.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "doctor");
 
 export default function Doctor({ maps }: ToolProps) {
@@ -289,7 +289,7 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
             <h3>{tx("map")}</h3>
             <dl className="doc-facts">
               <dt>{tx("game")}</dt><dd>{r.game}</dd>
-              {r.size != null && <><dt>{tx("size")}</dt><dd>{tr("common:units.mb", { n: (r.size / 1048576).toFixed(1) })}</dd></>}
+              {r.size != null && <><dt>{tx("size")}</dt><dd>{tr("common:units.mb", { n: fmtNumber(r.size / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}</dd></>}
               <dt>{tx("textures")}</dt><dd>{r.textures.total}{r.textures.embedded ? tx("built", { embedded: r.textures.embedded }) : ""}</dd>
               {r.nav.exists && <><dt>{tx("nav")}</dt><dd>{plural(r.nav.areas ?? 0, "area")}, {plural(r.nav.places ?? 0, "place")}</dd></>}
               {r.gamebanana && <><dt>{tx("from")}</dt><dd><a href={r.gamebanana.url} target="_blank" rel="noreferrer">{r.gamebanana.name}</a></dd></>}
@@ -355,7 +355,7 @@ function buildChecks(r: Report, ov: Awaited<ReturnType<typeof overviewInfo>> | u
 
   // ---- map and files
   add(r.bsp.ok
-    ? { id: "bsp", group: "files", tone: "ok", title: tx("mapFileReadsFine"), detail: r.size ? tx("mb", { n: (r.size / 1048576).toFixed(1) }) : undefined }
+    ? { id: "bsp", group: "files", tone: "ok", title: tx("mapFileReadsFine"), detail: r.size ? tx("mb", { n: fmtNumber(r.size / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : undefined }
     : { id: "bsp", group: "files", tone: "bad", title: tx("mapFileDamaged"), detail: tx("gameMayNotLoad", { error: String(r.bsp.error ?? "").replace(/\.+$/, "") }) });
   const kinds: [FileRow["kind"], string][] = [["sky", "Sky"], ["model", "Models"], ["sprite", "Sprites"], ["sound", "Sounds"]];
   for (const [k, label] of kinds) {

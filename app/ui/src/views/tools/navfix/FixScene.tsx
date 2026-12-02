@@ -519,7 +519,7 @@ function Picker({ root, tiles, view, nav, onPick, onDraw, setDraft }: {
       // hover: the area and the point under the mouse, in the status bar and both views
       const id = areaAt(e);
       const p = surfaceAt(e);
-      useTools.getState().setHover(id !== null ? tx("navArea", { id }) : p ? "Map" : null, p);
+      useTools.getState().setHover(id !== null ? tx("navArea", { id }) : p ? tx("mapHover") : null, p);
       useFix.getState().setHover(id, p, view, mouse);
     };
     const release = (e: PointerEvent) => {

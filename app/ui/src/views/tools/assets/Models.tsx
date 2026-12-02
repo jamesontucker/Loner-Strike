@@ -10,7 +10,7 @@ import { exportPng, getAnimation, getModel, modelTextureUrl, removeModel, useMod
 import { Row, Rows } from "../common";
 import { ModelView } from "./ModelView";
 import { matches, searchWords } from "../common/search";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "assets");
 
 const KINDS = (): [ModelKind | "all", string][] => ([
@@ -178,7 +178,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
               </Row>
             )}
             {skins > 1 && (
-              <Row name={tx("skin")} note={tx("looks", { skins })}>
+              <Row name={tx("skin")} note={tx("looks", { count: skins })}>
                 <select value={skin} onChange={(e) => setSkin(Number(e.target.value))} aria-label={tx("skin")}>
                   {Array.from({ length: skins }, (_, i) => <option key={i} value={i}><Trans t={tx} k="skinAlt" vars={{ number: i + 1 }} /></option>)}
                 </select>
@@ -187,7 +187,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
             {b.bodyparts.map((p, pi) => p.models.length > 1 && (
               <Row key={pi} name={p.name || tx("part", { number: pi + 1 })}>
                 <select value={body[pi] ?? 0} onChange={(e) => setBody((old) => old.map((v, k) => (k === pi ? Number(e.target.value) : v)))} aria-label={p.name || tx("part", { number: pi + 1 })}>
-                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { number: mi + 1 }) : tx("empty", { name: m.name || "Nothing" })}</option>)}
+                  {p.models.map((m, mi) => <option key={mi} value={mi}>{m.triangles ? m.name || tx("choice", { number: mi + 1 }) : (m.name ? tx("empty", { name: m.name }) : tx("nothingEmpty"))}</option>)}
                 </select>
               </Row>
             ))}
@@ -199,7 +199,7 @@ function ModelPanel({ item, onRemoved }: { item: ModelItem; onRemoved: () => voi
         <dl className="assets-facts">
           <dt>{tx("triangles")}</dt><dd>{b ? Math.round(triangles).toLocaleString() : "…"}</dd>
           <dt>{tx("bones")}</dt><dd>{b ? b.bones.length : "…"}</dd>
-          <dt>{tx("file")}</dt><dd>{tr("common:units.kb", { n: (item.size / 1024).toFixed(0) })}</dd>
+          <dt>{tx("file")}</dt><dd>{tr("common:units.kb", { n: fmtNumber(Math.round(item.size / 1024)) })}</dd>
           {info.data && info.data.maps.length > 0 && (<>
             <dt>{tx("placed")}</dt>
             <dd>

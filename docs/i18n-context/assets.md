@@ -20,15 +20,14 @@ makers looking for textures and by players curious about models.
 ## Placeholders
 - `choice`, `part`, `skinAlt`: `{{number}}` is a number. `showMoreLeft`: `{{left}}` a number.
 - `comes`: the resulting texture size in pixels. `shownBigger`: `{{zoom}}` a number.
-- `looks`: `{{skins}}` a number of skins ("3 looks"). `model`: "{{count}} in this model".
+- `looks_*`: `{{count}}` a number of skins ("3 looks"). `model`: "{{count}} in this model".
 - `mapCount_*`: "N maps" (used after "Used by"). `textureFileCanTBe_*`: N unreadable WAD files.
-- `matching`: fragment after a count, `{{q}}` the search text, `{{inWords}}` where it searched.
+- `textureCountMatching_*` (in one file, `{{where}}` its name), `textureCountMatchingAll_*`, `textureCountMatchingMaps_*`: `{{query}}` the search text.
 - `empty`, `texture`, `removed`, `removeAddedBrowserFile`: `{{name}}` a file or texture name.
 
 ## Keys
 - `decal`, `yours`, `cantRead`: fragments starting with "· " appended after a name.
-- `pictureBecomesTextureWad`: help text; the cut-off sentence explains the `{` / `!` name prefixes.
-- `makeClearPartsSee`: continues a sentence ("Start the name with { …to make its clear parts see-through").
+- `pictureBecomesTextureWad`: help text; keep the `{` (the name prefix that makes a texture's blue parts see-through).
 - `save` ("Save…") opens a menu; `saveAlt` ("Save in") labels the WAD picker; `saveTexture` is the button.
 - `placed` ("Placed in"), `used` ("Used by", followed by a count of maps), `inside` ("Inside {{maps}}"):
   labels in the texture detail panel.

@@ -18,7 +18,7 @@ import type { ToolProps } from "../registry";
 import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, type Area, type CalloutNav, type Change } from "./calloutsApi";
 import { TopDown, type Tool } from "./TopDown";
 import "./callouts.css";
-import { tr, Trans, useLang, type Vars } from "../../../i18n";
+import { serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
 export default function Callouts({ maps }: ToolProps) {
@@ -207,7 +207,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
       push(next, from === "marks" ? tx("historyFromMarks") : from === "usual" ? tx("historyUsual") : tx("historyOtherNav"));
       showAreas(c.map((x) => x.id));
     }
-    toast((r.message || "Done.") + (kept ? tx("areaNamedYourselfKept", { kept, names: kept === 1 ? tx("nameAlt") : tx("names"), count: kept }) : ""));
+    toast((serverText(r, "message") || tx("done")) + (kept ? tx("areaNamedYourselfKept", { count: kept }) : ""));
   };
 
   const save = async () => {

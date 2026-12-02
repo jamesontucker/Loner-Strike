@@ -10,9 +10,9 @@ import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
 import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
-import { archLabel, groupLabel, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
+import { archLabel, groupLabel, HACKER_LEVEL, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtList, fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "never" | "names";
@@ -92,7 +92,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
             ))}
           </select>
         </Row>
-        <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { share: share < 1 ? share.toFixed(1) : Math.round(share) })}>
+        <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { share: fmtNumber(share, { minimumFractionDigits: share < 1 ? 1 : 0, maximumFractionDigits: share < 1 ? 1 : 0 }) })}>
           <span className="pp-num">
             <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
             <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label={tx("weightNumber")} onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
@@ -499,10 +499,10 @@ export default function People() {
                               {archLabel(w.arch)}
                             </button>
                           ) : null}
-                          {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style).toLowerCase(), talk: word(w.traits.talk).toLowerCase(), region: word(w.traits.region) })}
+                          {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style), talk: word(w.traits.talk), region: word(w.traits.region) })}
                           {w?.hacker && (
                             <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
-                              <Trans t={tx} k="asAHacker" vars={{ level: w.hacker.level, join: w.hacker.cheats.join(", ") }} />
+                              <Trans t={tx} k="asAHacker" vars={{ level: HACKER_LEVEL()[w.hacker.level] ?? w.hacker.level, join: fmtList(w.hacker.cheats, "unit") }} />
                             </span>
                           )}
                         </span>

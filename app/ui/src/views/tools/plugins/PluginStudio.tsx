@@ -20,7 +20,7 @@ import { RESERVED_NAME, windowsReserved } from "../common/fileNames";
 import { compile, deleteFile, exportFile, importFiles, importPick, overview, revealFile, pluginLog, readFile, renameFile, resetFile, saveFile, stopTrying, tryIt, words, type CompileResult, type Diag, type FolderId, type LogLine, type OpenedFile, type SourceFile } from "./pluginsApi";
 import { TEMPLATES } from "./templates";
 import "./plugins.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "plugins");
 
 type Open = Pick<OpenedFile, "folder" | "name" | "encoding" | "readOnly" | "reset" | "resetHint" | "history">;
@@ -541,7 +541,7 @@ export default function PluginStudio(_: ToolProps) {
               {result && (
                 <span className={`ps-result ${result.ok ? (result.warnings ? "warn" : "ok") : "bad"}`}>
                   {result.message}
-                  {result.ok && result.size ? tx("kb", { n: (result.size / 1024).toFixed(1) }) : ""}
+                  {result.ok && result.size ? tx("kb", { n: fmtNumber(result.size / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) : ""}
                 </span>
               )}
             </div>
@@ -596,11 +596,8 @@ export default function PluginStudio(_: ToolProps) {
         <div className="ps-share row">
           <BusyButton className="btn small" busy={io === "export"} disabled={!open || !!io} label={tx("export")} busyLabel={tx("exporting")} onClick={() => void exportNow()} />
           <BusyButton className="btn small" busy={io === "import"} disabled={!!io} label={tx("import")} busyLabel={tx("importing")} onClick={() => void importNow()} />
-        <p className="ps-share-note muted">{tx("communityDoesntTakePlugins")}{SHOW_IN()} {tx("underMoreShareMode")}{" "}
-          <button type="button" className="link inline" onClick={() => go("tools", "studio")}>
-            {tx("gameModeStudio")}
-          </button>
-          .
+        <p className="ps-share-note muted">
+          <Trans t={tx} k="communityShareNote" vars={{ show: SHOW_IN() }} components={{ studio: <button type="button" className="link inline" onClick={() => go("tools", "studio")} /> }} />
         </p>
         </div>
       </ActionBar>
@@ -668,7 +665,7 @@ function FolderList(p: {
           {p.files.length === 0 && <p className="muted ps-folder-empty">{p.empty}</p>}
           {p.hidden > 0 && (
             <p className="muted ps-folder-empty" title={p.path}>
-              <Trans t={tx} k="renameToUseLettersNumbers" vars={{ hidden: p.hidden === 1 ? tx("n1FileHidden") : tx("filesHidden", { hidden: p.hidden }), count: p.hidden }} />
+              <Trans t={tx} k="renameToUseLettersNumbers" vars={{ count: p.hidden }} />
             </p>
           )}
           <ul className="ps-file-list">
@@ -820,7 +817,7 @@ function GameLog({ name, trying, running }: { name: string | null; trying: boole
       <div className="ps-log" ref={box} role="log" aria-live="polite">
         {slow > 0 && (
           <p className="muted ps-log-slow">
-            <Trans t={tx} k="thatAFunctionTookOver" vars={{ notes: slow === 1 ? tx("n1Note") : tx("notes", { slow }), count: slow }} />
+            <Trans t={tx} k="thatAFunctionTookOver" vars={{ count: slow }} />
           </p>
         )}
         {shown.length === 0 ? (

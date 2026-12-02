@@ -23,7 +23,7 @@ import type { ToolProps } from "../registry";
 import { currentUrl, DEFAULT_CHOICE, installOverview, overviewInfo, previewUrl, restoreOverview, type Choice, type Format, type MarkKind, type OverviewInfo, type Style } from "./overviewApi";
 import { FIT, PanZoom, zoomBy, type View } from "./PanZoom";
 import "./overview.css";
-import { tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "overview");
 
 export default function OverviewMaker({ maps }: ToolProps) {
@@ -360,7 +360,7 @@ function zoomCentre(v: View, f: number): View {
 function writes(orient: string, frame: { zoom: number; rotated: boolean }): string {
   const auto = orient === "auto";
   const rotated = auto ? frame.rotated : orient === "north";
-  const way = rotated ? "north up" : "sideways";
+  const way = rotated ? tx("turnNorth") : tx("turnSideways");
   const what = auto ? tx("wayAuto", { way }) : way;
-  return rotated === frame.rotated ? tx("writesZoom", { what, zoom: frame.zoom.toFixed(2) }) : tx("writes", { what });
+  return rotated === frame.rotated ? tx("writesZoom", { what, zoom: fmtNumber(frame.zoom, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }) : tx("writes", { what });
 }
