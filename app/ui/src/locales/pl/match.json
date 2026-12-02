@@ -18,7 +18,7 @@
     "pause": "kapitanowie i admini; pauza zaczyna się w następnym freezetime",
     "start": "admini: start bez czekania na wszystkich",
     "restart": "admini: mecz od nowa od 0 - 0",
-    "warmup": "admini: zatrzymaj mecz"
+    "warmup": "admini: zatrzymanie meczu"
   },
   "counterTerrorists": "Antyterroryści",
   "ctsPicking": "CT wygrali rundę nożową i wybierają stronę",
@@ -36,8 +36,8 @@
   "matchOver": "Koniec meczu",
   "missing": {
     "askOwner": "Poproś właściciela serwera, żeby go dodał (zakładka Mody, Napraw).",
-    "repairServer": "Żeby go dodać, otwórz zakładkę Mody tego serwera i kliknij Napraw. Jego ustawienia, admini i mapy zostają.",
-    "runSetup": "Żeby go dodać, użyj Uruchom pełną instalację w Modach."
+    "repairServer": "Żeby go dodać, otwórz zakładkę Mody tego serwera i kliknij „Napraw”. Jego ustawienia, admini i mapy zostają.",
+    "runSetup": "Żeby go dodać, użyj „Uruchom pełną instalację” w Modach."
   },
   "noMatchGame": "Ta gra nie ma jeszcze trybu meczowego.",
   "noMatchServer": "Ten serwer nie ma jeszcze trybu meczowego.",
@@ -57,14 +57,14 @@
   "pauseCalled": "Ogłoszono pauzę",
   "pauseEnd": "Zakończ pauzę",
   "pauseEnded": "Pauza zakończona",
-  "pauseLeft_one": "{{count}} sekunda, zanim ktokolwiek będzie mógł ją zakończyć",
-  "pauseLeft_few": "{{count}} sekundy, zanim ktokolwiek będzie mógł ją zakończyć",
-  "pauseLeft_many": "{{count}} sekund, zanim ktokolwiek będzie mógł ją zakończyć",
-  "pauseLeft_other": "{{count}} sekundy, zanim ktokolwiek będzie mógł ją zakończyć",
+  "pauseLeft_one": "Za {{count}} sekundę każdy będzie mógł ją zakończyć",
+  "pauseLeft_few": "Za {{count}} sekundy każdy będzie mógł ją zakończyć",
+  "pauseLeft_many": "Za {{count}} sekund każdy będzie mógł ją zakończyć",
+  "pauseLeft_other": "Za {{count}} sekundy każdy będzie mógł ją zakończyć",
   "pausing": "Pauzowanie…",
   "pickingSides": "Wybór stron",
   "restart": {
-    "ask": "Zrestartować mecz od 0 - 0?",
+    "ask": "Zrestartować mecz od 0:0?",
     "knife": "Powtórz rundę nożową",
     "title": "Restart meczu"
   },
@@ -72,7 +72,7 @@
   "restarting": "Restartowanie…",
   "sending": "Wysyłanie",
   "settings": {
-    "botsNote": "Włączone: boty grają zgodnie z twoimi ustawieniami botów (ile i czy Stała, Wypełnij serwer albo Na człowieka), jak w każdym innym trybie, i zawsze liczą się jako gotowe. Wyłączone: tylko ludzie. Zmienia się od razu.",
+    "botsNote": "Włączone: boty grają zgodnie z twoimi ustawieniami botów (ile i czy „Stała”, „Wypełnij serwer” albo „Na człowieka”), jak w każdym innym trybie, i zawsze liczą się jako gotowe. Wyłączone: tylko ludzie. Zmienia się od razu.",
     "kept": "Twoje ustawienia tutaj zostają do tego czasu.",
     "knifeNote": "Przed meczem tylko noże. Zwycięzcy głosują, czy zostać, czy zmienić stronę.",
     "lengthNote": "Do 16 wygranych (MR15) albo do 13 (MR12). Drużyny zmieniają strony w połowie.",

@@ -64,12 +64,12 @@
   "original": "Oryginał",
   "pageFailed": {
     "title": "Ta strona się nie wczytała",
-    "text": "Loner-Strike mógł zostać zaktualizowany od otwarcia tej strony albo zerwało połączenie."
+    "text": "Loner-Strike mógł zostać zaktualizowany od otwarcia tej strony albo połączenie zostało zerwane."
   },
   "pickedHint": "Wybrana wskazówka",
   "playedLately": "Ostatnio grane",
   "preview": "Podgląd",
-  "reading": "Odczytywanie…",
+  "reading": "Wczytywanie…",
   "readingBothVersions": "Odczytywanie obu wersji…",
   "recentlyUsed": "Ostatnio używane",
   "redo": "Ponów",
@@ -100,7 +100,7 @@
     "appUnreachableRetry": "Brak połączenia z aplikacją. Spróbuj ponownie.",
     "addFailed": "Nie udało się dodać tego pliku.",
     "added": "Dodano",
-    "stillAdding": "Wciąż dodaję. Postęp zobaczysz w Pobierz więcej.",
+    "stillAdding": "Wciąż dodaję. Postęp zobaczysz na stronie Pobierz więcej.",
     "lostComputer": "Utracono połączenie z Loner-Strike. Jeśli to się powtarza, uruchom aplikację ponownie.",
     "lostPhone": "Brak połączenia z komputerem. Sprawdź, czy jest włączony i w tej samej sieci Wi-Fi co ten telefon.",
     "leaveAsk": "Wyjść bez zapisywania zmian?",
@@ -115,7 +115,7 @@
   "toast": {
     "undo": "Cofnij",
     "undone": "Cofnięto.",
-    "dismiss": "Odrzuć",
+    "dismiss": "Zamknij",
     "undoSave": "Cofnąć zapis?"
   },
   "undo": "Cofnij",
@@ -136,7 +136,7 @@
     "minSec": "{{min}} min {{sec}} s",
     "hMin": "{{h}} godz. {{min}} min",
     "hAgo": "{{n}} godz. temu",
-    "dAgo": "{{n}} dn. temu",
+    "dAgo": "{{n}} d temu",
     "h": "{{n}} godz."
   },
   "keyNames": {

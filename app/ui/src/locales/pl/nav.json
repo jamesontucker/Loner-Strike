@@ -153,7 +153,7 @@
     "rounds": "rundy",
     "kills": "fragi",
     "updating": "Aktualizowanie…",
-    "healthTab": "Jego zakładka Stan",
+    "healthTab": "Zakładka Stan serwera",
     "updateWaiting": "Czeka aktualizacja",
     "reconnecting": "Ponowne łączenie…",
     "live": "Na żywo"
@@ -162,7 +162,7 @@
     "justStarted": "właśnie wystartował",
     "min": "działa {{m}} min",
     "hours": "działa {{h}} godz. {{m}} min",
-    "days": "działa {{d}} dn. {{h}} godz."
+    "days": "działa {{d}} d {{h}} godz."
   },
   "where": {
     "server": "Serwer: <b>{{name}}</b>",
@@ -172,10 +172,10 @@
     "yourGame": "Twoja gra"
   },
   "waiting": {
-    "gameOpenComputer": "To działa w grze, którą hostujesz. {{game}} jest otwarty, ale nie hostuje gry: zacznij grę z menu Nowa gra albo wybierz ją w Graj, a Loner-Strike uruchomi grę ponownie.",
-    "gameOpenPhone": "To działa w grze, którą hostujesz. {{game}} jest otwarty, ale nie hostuje gry: zacznij grę z menu Nowa gra albo zamknij ją na komputerze i zacznij z Graj.",
-    "start": "To działa w grze, którą hostujesz. Zacznij ją w Graj, a ta strona się wypełni.",
-    "goToPlay": "Przejdź do Graj",
+    "gameOpenComputer": "To działa w grze, którą hostujesz. {{game}} jest otwarty, ale nie hostuje gry: zacznij grę z menu Nowa gra albo wybierz ją na stronie Graj, a Loner-Strike uruchomi go ponownie.",
+    "gameOpenPhone": "To działa w grze, którą hostujesz. {{game}} jest otwarty, ale nie hostuje gry: zacznij grę z menu Nowa gra albo zamknij go na komputerze i zacznij nową na stronie Graj.",
+    "start": "To działa w grze, którą hostujesz. Zacznij grę na stronie Graj, a ta strona się wypełni.",
+    "goToPlay": "Otwórz stronę Graj",
     "startGame": "Zacznij grę",
     "notSetUp": "Loner-Strike nie jest jeszcze skonfigurowany w tej grze, więc nie ma czym sterować.",
     "setUp": "Skonfiguruj"

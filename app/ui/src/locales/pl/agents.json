@@ -23,7 +23,7 @@
   "limits": {
     "secrets": "Hasła, tokeny i klucze nigdy nie są pokazywane agentom.",
     "text": "Agenci mogą robić to, co ty w aplikacji, według zasad tych samych stron. Zanim coś skasują, usuną, wyrzucą albo zbanują, zatrzymają serwer, na którym są ludzie, zamkną twoją grę albo coś upublicznią lub wyślą do sieci, aplikacja najpierw cię tu zapyta. To zostaje tylko dla ciebie:",
-    "title": "Czego agenci nie mogą"
+    "title": "Czego agenci nie mogą robić"
   },
   "loadFailed": "Nie udało się wczytać tego ustawienia.",
   "log": {
@@ -36,7 +36,7 @@
   "saving": "Zapisywanie ustawienia…",
   "setup": {
     "agent": "Twój agent",
-    "http": "Dla agentów, które nie mogą uruchamiać programów, albo jeśli wolisz HTTP. Adres i token są w konfiguracji: zachowaj ten sam token między restartami poniżej albo kopiuj go ponownie po każdym restarcie.",
+    "http": "Dla agentów, którzy nie mogą uruchamiać programów, albo jeśli wolisz HTTP. Adres i token są w konfiguracji: zachowaj ten sam token między restartami (opcja poniżej) albo kopiuj go ponownie po każdym restarcie.",
     "movingPort": "Przenoszenie na nowy port…",
     "note": "Skonfiguruj to raz. Zwykła konfiguracja uruchamia mostek Loner-Strike, który sam znajduje aplikację, więc działa dalej po restartach.",
     "port": "Port dla agentów AI",

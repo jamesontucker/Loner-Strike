@@ -3,7 +3,7 @@
     "couldntReachTheApp": "Brak połączenia z aplikacją."
   },
   "useCopy": {
-    "lostTrackOfTheCopy": "Utracono kontakt z kopiowaniem. Sprawdź mapy serwera, żeby zobaczyć, co dotarło.",
+    "lostTrackOfTheCopy": "Nie wiadomo, jak skończyło się kopiowanie. Sprawdź mapy serwera, żeby zobaczyć, co dotarło.",
     "copied": "Skopiowano.",
     "couldntCopyThoseMaps": "Nie udało się skopiować tych map.",
     "stopping": "Zatrzymywanie…"
@@ -15,7 +15,7 @@
   },
   "copyToServers": {
     "copyToAServer": "Skopiuj {{map}} na serwer",
-    "theMapGoesWithWhat": "Mapa idzie razem z tym, czego potrzebuje (tekstury, niebo, modele, dźwięki, plik botów). Pliki, które serwer już ma, zostają bez zmian.",
+    "theMapGoesWithWhat": "Mapa jest kopiowana razem z tym, czego potrzebuje (tekstury, niebo, modele, dźwięki, plik botów). Pliki, które serwer już ma, zostają bez zmian.",
     "lookingAtYourServers": "Sprawdzanie twoich serwerów…",
     "youHaveNoServersThat": "Nie masz jeszcze żadnego skonfigurowanego serwera.",
     "servers": "Serwery",
@@ -60,7 +60,7 @@
     "copyMaps_other": "Skopiuj {{count}} mapy"
   },
   "copyNote": {
-    "playersDownloadEachMapThe": "Gracze pobierają każdą mapę, gdy pierwszy raz jest grana. Duże kolekcje pobierają się wolno, chyba że serwer ma Szybkie pobieranie (Rotacja i dodatki, Szybkie pobieranie)."
+    "playersDownloadEachMapThe": "Gracze pobierają każdą mapę, gdy pierwszy raz jest grana. Duże kolekcje pobierają się wolno, chyba że serwer ma szybkie pobieranie („Rotacja i dodatki > Szybkie pobieranie”)."
   },
   "cats": {
     "recentlyPlayed": "Ostatnio grane",

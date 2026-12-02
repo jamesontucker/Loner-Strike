@@ -9,14 +9,37 @@ lots of English loanwords, Polish grammar on top (boty, mapy, kampić, zbanować
 - Address the user as **ty** (informal, 2nd person singular), never Pan/Pani or Państwo.
 - Avoid gendered past tense for the user ("zapisałeś/zapisałaś"): use impersonal forms
   (Zapisano, Nie udało się zapisać, Gotowe) or the present/future (Zapiszesz to w…).
+  No other gendered forms for the user or for other people either: „Będziesz móc” (not „mógł”),
+  „z czym połączone jest twoje konto” (not „jesteś połączony”), „Ty też możesz zdecydować” (not
+  „sam”), „oboje” (not „obaj”), and no „(a)” hacks: use a noun or colon form („Decyzja: X”,
+  „autor: X”, „pierwszy raz 3 dni temu”, „Wyciszono: X”, „Inne nicki: …”).
 - Buttons and menu items: imperative singular (Zapisz, Anuluj, Graj, Usuń, Zainstaluj).
   Busy labels: noun + "…" (Zapisywanie…, Wczytywanie…, Instalowanie…). Where code adds "…" itself
   (match `busy.*`), don't.
 - Quotes: „…” (inner ‚…’). Decimal comma (1,5 GB). Space before units (5 min, 12 MB).
   `common:listSep` ", ", `listLastSep` " i ", `sentenceSep` ". ".
 - Sentence case for labels and headings (only the first word capitalized), as Polish UIs do.
+- UI names inside sentences: a page, tab, button, option or section name never stands bare after
+  a preposition or as a subject. Quote it („Zapisz” zapisuje…, wybierz „Każdy z adresem”) or put a
+  noun in front that takes the case (na stronie Graj, w zakładce Twoje, w sekcji „Kto może
+  dołączyć”, przyciskiem „Nowy plugin”, opcja „Usuń”). Menu paths in sentences are always quoted:
+  w „Ustawienia > Kopie i domyślne”. A UI tab is „zakładka”, never „karta”.
+- Inserted names ({{name}}, {{map}}, {{modeName}}, {{server}}): don't decline them and don't make
+  pronouns or verbs agree with them. Add the noun (tryb {{modeName}}, na mapie {{map}}, do serwera
+  {{server}}) or use the colon / parentheses form (Ukrywanie: {{name}}…, Zgłoszenie (%s)).
+- Busy labels: Wczytywanie… (not Odczytywanie), Tworzenie… (not Robienie), Odpytywanie routera…
+  (not „Pytanie…”, which reads as "a question"), Czekam na odpowiedź…
+- "Lost track of X": „Nie wiadomo, jak idzie X.” / „Nie wiadomo, co z tym zadaniem.”; "Lost touch
+  with the compiler": „Brak odpowiedzi od kompilatora.” "and N more": „i jeszcze N”.
+- Loner-Strike as a subject is neuter („Loner-Strike jest otwarte”). {{game}} (Counter-Strike /
+  Condition Zero) is masculine („jest otwarty”).
 - Plurals (CLDR): `_one` 1 (1 bot), `_few` 2-4, 22-24… (2 boty), `_many` 0, 5-21, 25-31…
-  (5 botów), `_other` fractions (1,5 bota, genitive singular). Always write all four.
+  (5 botów), `_other` fractions (1,5 bota, genitive singular). Always write all four. The few form
+  is nominative plural: „2 gracze” (never „2 graczy”), unless a verb or preposition governs the
+  genitive anyway („dla 2 graczy”, „Brakuje 2 plików”).
+- A number with no plural key never gets a declined noun after it („{{units}} jednostek”,
+  „{{damage}} obrażeń”): use the colon form („obrażenia: {{damage}}”, „wbudowane: {{n}}”) or a unit
+  abbreviation that fits any number: jedn., jedn./s, s, min, d (days, not „dn.”), FPS, °.
 - Ordinals: `_ordinal_other` only, "co {{count}}. falę" style (number + dot).
 - Names stay as they are: Loner-Strike, Counter-Strike, Condition Zero, Steam, CrossOver,
   AMX Mod X, ReGameDLL, GameBanana, Discord, map names, console commands, cvars, file names.
@@ -395,7 +418,13 @@ Titles are translated and short (node header, add-node list). Part 1 = pinTypes 
   „I / Lub”, Not „Zaprzeczenie”, Function „Funkcja”, Call Function „Wywołaj Funkcję”, Pick Random Player „Losowy
   gracz”, Random Number „Losowa liczba”.
 - In help text, node titles go in „…” with their Polish wording („użyj „Dla każdego gracza””); pin and setting
-  names are written bare, capitalized as on the node (Potem, Kto, Tylko ci, Zostaw nóż).
+  names are written bare, capitalized as on the node (Potem, Kto, Tylko ci, Zostaw nóż), except where
+  the bare name breaks the sentence: multi-word pins and pins right after a verb go in „…” or after
+  „pin” („Uruchamia „Za każdym razem” raz…, a na koniec „Potem””, „Pin Wraca po przywraca…”).
+- Setters are imperative even when English is a noun: „Ustaw rozmiar squadu”, „Ustaw trudność
+  rundy”, „Ustaw limit żywych”, „Ustaw działka”; Restart Round „Zrestartuj rundę”, Respawn At Point
+  „Respawnij w punkcie”, Kick „Wyrzuć z serwera” (not bare „Wyrzuć”, which is Drop Weapon), Reverse
+  (array) „Odwróć”, Array Max/Min „Maks. / Min. z tablicy”.
 - Titles of later nodes already named in part 1's help (use these): Is Valid „Czy prawidłowy”, For Each Creature
   „Dla każdego stwora”, Select „Wybór”, Arrays > For Each „Tablice > Dla każdego”, Players In Radius „Gracze w
   promieniu”, Entities In Radius „Encje w promieniu”, Find Entities „Znajdź encje”, Get Transform „Pobierz
@@ -421,6 +450,12 @@ Titles are translated and short (node header, add-node list). Part 1 = pinTypes 
 | Health / Armor / Damage / Attacker / Victim / Killer | HP / Pancerz / Obrażenia / Atakujący / Ofiara / Zabójca |
 | Hit Position / Direction / Hit zone / Normal | Miejsce trafienia / Kierunek / Strefa trafienia / Normalna |
 | Name (player) / Name (entity) | Nick / Nazwa |
+| unit in a pin/setting label: (seconds) (minutes) (units) (units/second) (degrees) | (s) (min) (jedn.) (jedn./s) (°) |
+| By (who did it) / Lit by / Revived by / attacker on Knocked Down | Kto / Podpalający / Podnoszący / Sprawca |
+| Alive (count of players / creatures) vs Alive (yes/no) | Żywi / Żywe vs Żyje |
+| Open (action input or choice) vs Open (yes/no state) | Otwórz vs Otwarty |
+| Follow (NPC / hostage walks along) vs Follow (marker, bot, attach) | Idź za vs Śledź |
+| Clear (line of sight) / Dot (product) / Hit (aim line) / Hit World / Hit Zone / Up (direction) | Widać / Iloczyn / Trafiło / Trafił w świat / Strefa trafienia / W górę |
 | knocked down / down / bleed out / get up / revive | powalony / leży / wykrwawić się / podnieść, wstać / podnoszenie |
 | turret / turret kit / round table / tier / pack / boss | działko / zestaw działka / tabela rund / tier / stado / boss |
 | interactable / prompt / pickup / loot / crate | obiekt interaktywny / podpowiedź / znajdźka / loot / skrzynka |
@@ -434,8 +469,8 @@ albo wył.”, „Nazwa, pod jaką zna to mapa lub gra (litery, cyfry, _ . -).�
 zwykła interpunkcja.”, „Wybierane z elementów tego trybu.”, „Uruchamia się przy: X.” (Runs on X), „X: encja
 (obiekt na mapie).” / „X: liczba.” / „X: gracz.” / „X: tak lub nie.” / „X: tekst.” / „X: pozycja lub kierunek
 (X, Y, Z).”. Examples: „„T” wypisuje w konsoli serwera to, co zwraca.” / „Gdy runda się zaczyna, uruchamia się
-„T”.” / „Gdy gracz się spawnuje, …” / „…, wynik „T” trafia do konsoli serwera.” / „…, uruchamia się „T”, a jego
-wynik trafia do konsoli serwera.”
+„T”.” / „Gdy gracz się spawnuje, …” / „…, wynik „T” trafia do konsoli serwera.” / „…, uruchamia się „T”, a wynik
+trafia do konsoli serwera.” (no „jego”: titles have any gender)
 
 Part 2 (world~alltalk … vec~make), settled: getters „X Of” = „X gracza” („Pancerz gracza”, „Amunicja gracza”); lookups
 „Gracz wg Steam ID / nicku / slotu”; bot nodes „Boty: faza / cel / oferta / tag…” and „Bot: idź do / śledź”; creature
@@ -453,7 +488,7 @@ Casting nodes: help starts „Rzutowanie: …”; As Player / As Creature „Jak
 Selection „Wybór”, Default „Domyślnie”, Cases „Przypadki”, Holds „Przechowuje”, Is Valid / Is Not Valid „Prawidłowy /
 Nieprawidłowy”, Personality influence „Wpływ osobowości”, Looping „Zapętlony”, Timeline pins Odtwórz, Odtwórz od
 początku, Stop, Wstecz, Wstecz od końca, Ustaw nowy czas, Aktualizacja, Zakończony. Inputs that run a named pin:
-„Uruchamia: X.” Part-3 title used in part 2: Play Sound at Location „Odtwórz dźwięk w lokacji”.
+„Uruchamia: X.” Part-3 title used in part 2: Play Sound at Location „Odtwórz dźwięk w punkcie”.
 
 Part 3 (vec~break … asset~decal), settled: Break X „Rozbij X” (Make „Utwórz”), Break/Make Struct „Rozbij / Utwórz
 strukturę”; map collection nodes „Mapa: dodaj / usuń / znajdź / klucze…”; array Item „Element” (part 2's For Each pin
@@ -464,3 +499,18 @@ strefę / Wyjście ze strefy”; On Tick „Co tick”; Player Command „Komend
 Volume / Pitch „Głośność / Wysokość tonu”; Casting „Jako NPC / pocisk / strefa triggera / znacznik celu / komponent”.
 Limits setting names (limits.ts, English in the app) stay English in quotes („Top Players places” w Limits). Radio
 lines translated, „Go go go!” kept; Half-Life soundtrack track names kept.
+
+## Settled in the validation round (2026-12)
+
+Terms: solid = z kolizją, Not solid = Bez kolizji (never „niepełne”, „twarde”, „niesolidny”) · revive =
+podnieść / podniesienie (never „wskrzeszenie”) · unmute = zdejmij wyciszenie (never „odcisz”) · "by X" =
+„ · autor: X” (never „od X”) · callouts = callouty (gen. calloutów) · creation = dzieło · Replay = Powtórka ·
+Health in the Studio = HP · node = node (never „węzeł”) · overrun = „Baza padła” · Old-timer = Stary
+wyjadacz · Show-off = Szpaner · Mystery box kept · VIP safety zone = strefa bezpieczeństwa VIP-a (ewakuacja
+is Battle Royale extraction) · Dismiss = Zamknij · Note (lowest check level) = Info · Make owner / Make them
+an Admin = Daj rolę Właściciela / Daj rolę Admina · Your name (a person) = Twój nick · Join password =
+Hasło do serwera everywhere · stock maps = oryginalne mapy gry · macOS Allow = Pozwól · Stencil tag = Tag
+spod szablonu · Arcade (spray template) kept · How blatant (cheaters) = Styl cziterów · Bots join = Drużyna
+botów (Dowolna|TT|CT) · Auto X = Automatyczny/-a/-e X · the 2000s = lata dwutysięczne · drag with a mouse
+button = przeciąganie lewym / prawym / środkowym (przyciskiem), never a bare „Prawym” · CP class line:
+„Od następnego spawnu twoja klasa: %s.” (%s is a class name).

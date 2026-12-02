@@ -29,7 +29,7 @@
     "text": "Loner-Strike dodaje do {{game}} boty, tryby i Menu trybów. Instalacja trwa zwykle od 2 do 8 minut, zależnie od tego, co wybierzesz, a wszystko, co zmienia, ląduje w kopii zapasowej.",
     "setUp": "Skonfiguruj",
     "stillNotOpen": "Wciąż się nie otworzył? <start>Uruchom go ponownie</start>.",
-    "startWithout": "Albo <start>uruchom {{game}} bez tego</start>.",
+    "startWithout": "Albo <start>uruchom {{game}} bez instalacji</start>.",
     "starting": "Uruchamianie {{game}}…"
   },
   "noGame": {
@@ -54,7 +54,7 @@
   },
   "field": {
     "mode": "Tryb",
-    "modeFailedInfo": "Start teraz użyje ostatniego trybu i ustawień gry.",
+    "modeFailedInfo": "Jeśli zaczniesz teraz, gra użyje ostatniego trybu i ustawień.",
     "modesFailed": "Nie udało się wczytać trybów",
     "retry": "Ponów",
     "loadingModes": "Wczytywanie trybów…",
@@ -62,7 +62,7 @@
     "map": "Mapa",
     "mapInfo": "Najpierw ostatnio grane i ulubione mapy, potem mapy zrobione pod ten tryb. Otwórz listę i pisz, żeby szukać.",
     "timeLimit": "Limit czasu",
-    "timeLimitInfo": "Ile trwa mapa przed następną. Brak – gra, dopóki jej nie zmienisz.",
+    "timeLimitInfo": "Ile trwa mapa przed następną. „Brak”: mapa trwa, dopóki jej nie zmienisz.",
     "asMode": "Jak w trybie",
     "none": "Brak",
     "minutes": "{{n}} min",
@@ -72,7 +72,7 @@
     "on": "Wł.",
     "bots": "Boty",
     "botsInfo": "Ile botów gra. Każdy zajmuje slot, więc zostaw miejsce dla znajomych.",
-    "difficulty": "Poziom botów",
+    "difficulty": "Poziom trudności botów",
     "difficultyInfo": "Jak mądre są boty: jak dużo widzą, jaką mają taktykę, jak ruszają się drużynowo. Aim i refleks zależą od stylu botów. Trudny pasuje do większości stylów.",
     "level": {
       "easy": "Łatwy",

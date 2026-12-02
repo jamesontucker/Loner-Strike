@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "Bany czasowe wymagają uruchomionej gry. Ban na zawsze działa zawsze.",
+    "bansForASetTime": "Bany czasowe wymagają uruchomionej gry. Ban na zawsze działa w każdej chwili.",
     "couldntRead": "Nie udało się odczytać {{kind}} ({{reason}}).",
     "couldntReadTheServersUsers": "Nie udało się odczytać users.ini serwera ({{reason}}).",
     "couldntSaveTheAdminList": "Nie udało się zapisać listy adminów ({{reason}}).",
@@ -26,7 +26,7 @@
     "couldntSaveSettingServer": "Nie udało się zapisać ustawienia na serwerze ({{reason}}).",
     "couldntSwitchTheMode": "Nie udało się zmienić trybu ({{reason}}).",
     "doThatFromTheComputer": "Zrób to na komputerze, na którym działa Loner-Strike.",
-    "lonerStrikeHitAnInternal": "Loner-Strike trafił w trakcie na błąd wewnętrzny. Coś mogło zostać niedokończone.",
+    "lonerStrikeHitAnInternal": "W trakcie wystąpił błąd wewnętrzny Loner-Strike. Część rzeczy mogła zostać niedokończona.",
     "somethingBeingSetRestored": "Trwa instalacja lub przywracanie. Poczekaj, aż się skończy, i wtedy zaktualizuj.",
     "somethingBeingSetRestoredWait": "Trwa instalacja lub przywracanie. Poczekaj, aż się skończy, i spróbuj ponownie.",
     "startDedicatedServersServers": "Serwery dedykowane uruchamiasz w zakładce Serwery.",
@@ -41,7 +41,7 @@
     "downloadFileWhoseName": "W tym pobraniu jest plik o dziwnej nazwie ({{file}}: {{reason}}), więc nie zostało zainstalowane.",
     "downloadTwoFilesUnpack": "W tym pobraniu są dwa pliki, które rozpakowują się jako {{path}}, więc nie zostało zainstalowane.",
     "downloadUnpacksFileFar": "To pobranie rozpakowuje się do {{unpacked}} z pliku {{packed}} — dużo więcej niż prawdziwa zawartość gry, więc nie zostało rozpakowane.",
-    "lonerStrikeCreationsCome": "Twórczość do Loner-Strike przychodzi jako pliki .zip; ten nim nie jest, więc nie został zainstalowany.",
+    "lonerStrikeCreationsCome": "Dzieła do Loner-Strike są w plikach .zip; ten plik nim nie jest, więc nie został zainstalowany.",
     "lonerStrikePackagesCome": "Paczki Loner-Strike przychodzą jako pliki .zip; ta nim nie jest, więc nie została zainstalowana.",
     "thisDownloadHasAFile": "W tym pobraniu jest plik nazwany tak, że mógłby trafić gdzie indziej ({{path}}), więc nie zostało zainstalowane.",
     "thisDownloadHasTwoFiles": "W tym pobraniu są dwa pliki, które rozpakowują się jako ten sam, więc nie zostało zainstalowane.",
@@ -58,7 +58,7 @@
     "compiledPluginsBackupWerent_few": "{{count}} skompilowane pluginy z kopii nie zostały przywrócone, tak jak wybrano. Ich źródła (.sma) wróciły, jeśli były w kopii: zbuduj je ponownie na stronie Mody.",
     "compiledPluginsBackupWerent_many": "{{count}} skompilowanych pluginów z kopii nie zostało przywróconych, tak jak wybrano. Ich źródła (.sma) wróciły, jeśli były w kopii: zbuduj je ponownie na stronie Mody.",
     "compiledPluginsBackupWerent_other": "{{count}} skompilowanego pluginu z kopii nie przywrócono, tak jak wybrano. Ich źródła (.sma) wróciły, jeśli były w kopii: zbuduj je ponownie na stronie Mody.",
-    "copyBeforeUndoRestore": "Kopia tego, co było tu wcześniej, jest w {{saved}}. Żeby cofnąć, przywróć ten plik (Ustawienia, Kopia i przywracanie; hasła też wrócą).",
+    "copyBeforeUndoRestore": "Kopia tego, co było tu wcześniej, jest w {{saved}}. Żeby cofnąć, przywróć ten plik („Ustawienia > Kopia i przywracanie”; hasła też wrócą).",
     "couldntDownloadAgain": "Nie udało się pobrać ponownie: {{names}}.",
     "couldntLockThePasswords": "Nie udało się zablokować haseł.",
     "couldntMake": "Nie udało się utworzyć {{path}} ({{reason}}).",
@@ -126,7 +126,7 @@
     "pluginFilesBackupWerent_many": "{{count}} plików pluginów z kopii nie przywrócono: kopia nie wymienia ich jako twoich albo należą do Loner-Strike.",
     "pluginFilesBackupWerent_other": "{{count}} pliku pluginów z kopii nie przywrócono: kopia nie wymienia ich jako twoich albo należą do Loner-Strike.",
     "restored": "Przywrócono: {{done}}.",
-    "setupInstallsLs": "Instalacja instaluje Loner-Strike z własnych sprawdzonych pobrań (plików programów kopia nigdy nie przynosi).",
+    "setupInstallsLs": "Loner-Strike zostanie zainstalowany z własnych, sprawdzonych pobrań instalacji (plików programów kopia nigdy nie zawiera).",
     "setupInstallsParts": "Instalacja instaluje {{names}} z własnych sprawdzonych pobrań (plików programów kopia nigdy nie przynosi).",
     "sharedListsNotHere": "Dzielił niektóre listy (admini, bany...) z innymi serwerami, ale z żadnym tutaj, więc zostaje z własnymi. Skonfiguruj udostępnianie ponownie w Adminach, jeśli chcesz.",
     "somethingElseIsBeingSet": "Trwa inna instalacja. Poczekaj, aż się skończy, i wtedy przywróć.",
@@ -143,11 +143,11 @@
     "couldntReachTheLonerStrike": "Brak połączenia z listą serwerów Loner-Strike. Sprawdź połączenie z internetem.",
     "couldntSaveWhy": "Nie udało się zapisać ({{reason}}).",
     "keepItToFavorites": "Maksymalnie {{max}} ulubionych.",
-    "lonerStrikeHitAnInternal": "Loner-Strike trafił na błąd wewnętrzny. Spróbuj ponownie.",
+    "lonerStrikeHitAnInternal": "Wystąpił błąd wewnętrzny Loner-Strike. Spróbuj ponownie.",
     "passwordsCanUseLettersNumbers": "Hasło może mieć litery, cyfry, - i _ (do 24 znaków).",
     "thatIsntAServerAddress": "To nie jest adres serwera.",
     "theServerDidntAnswer": "Serwer nie odpowiedział.",
-    "thisServerRunsWhichIsnt": "Ten serwer działa na {{game}}, której tu nie ma.",
+    "thisServerRunsWhichIsnt": "Ten serwer używa gry {{game}}, której tu nie zainstalowano.",
     "typeAnAddressLikePlay": "Wpisz adres, np. play.example.com albo 1.2.3.4:27015.",
     "unknownTab": "Nieznana zakładka."
   },
@@ -184,7 +184,7 @@
     }
   },
   "community": {
-    "aMuteCanLastA": "Wyciszenie może trwać najwyżej rok. Na dłużej wybierz „do zdjęcia”.",
+    "aMuteCanLastA": "Wyciszenie może trwać najwyżej rok. Na dłużej wybierz „do odwołania”.",
     "couldntDeleteTheStatsFile": "Nie udało się usunąć pliku statystyk ({{reason}}).",
     "couldntReadTheChatLog": "Nie udało się odczytać logu czatu z serwera ({{reason}}).",
     "couldntReadTheMutes": "Nie udało się odczytać wyciszeń ({{reason}}).",
@@ -203,10 +203,10 @@
     "wordCantStart": "Słowo nie może zaczynać się od ;."
   },
   "connect": {
-    "routerDidntAnswerUpnp": "Router nie odpowiedział. UPnP może być wyłączone w jego ustawieniach: przekieruj port sam albo użyj wirtualnego LAN-u.",
+    "routerDidntAnswerUpnp": "Router nie odpowiedział. UPnP może być wyłączone w jego ustawieniach: przekieruj port ręcznie albo użyj wirtualnego LAN-u.",
     "routerDidntSayInternet": "Router nie podał swojego adresu internetowego. Spróbuj playit.gg.",
     "routerDidntSayInternetAddress": "Router nie podał swojego adresu internetowego.",
-    "routerRefusedOpenPort": "Router odmówił otwarcia portu ({{reason}}). Przekieruj sam TCP {{port}} na ten komputer albo użyj wirtualnego LAN-u.",
+    "routerRefusedOpenPort": "Router odmówił otwarcia portu ({{reason}}). Przekieruj ręcznie port TCP {{port}} na ten komputer albo użyj wirtualnego LAN-u.",
     "yourRouterDidntAnswerUpnp": "Router nie odpowiedział. UPnP może być wyłączone w jego ustawieniach albo nieobsługiwane. Spróbuj playit.gg.",
     "yourRouterRefusedToOpen": "Router odmówił otwarcia portu ({{reason}}). Spróbuj playit.gg."
   },
@@ -232,7 +232,7 @@
       "couldntReadListShared": "Nie udało się odczytać twojej listy udostępnionych serwerów ({{reason}}).",
       "couldntSaveTheSharedServer": "Nie udało się zapisać udostępnionego serwera ({{reason}}).",
       "ipvAddressesArentUsed": "Adresy IPv6 nie są jeszcze używane do udostępniania.",
-      "lonerStrikeHitAnInternal": "Loner-Strike trafił na błąd wewnętrzny.",
+      "lonerStrikeHitAnInternal": "Wystąpił błąd wewnętrzny Loner-Strike.",
       "notAllowed": "Brak uprawnień.",
       "ownersLonerStrikeDidnt": "Loner-Strike właściciela pod {{address}} nie odpowiedział na czas. Zapytaj go, czy jesteś na jego liście; jeśli nie, poproś o nowe zaproszenie.",
       "ownersLonerStrikeDidntAnswer": "Loner-Strike właściciela serwera {{name}} nie odpowiedział na czas.",
@@ -259,11 +259,11 @@
     "couldntReadTheServersCrash": "Nie udało się odczytać plików crashy serwera ({{details}}).",
     "couldntSaveSettingWhy": "Nie udało się zapisać ustawienia ({{reason}}).",
     "couldntSaveTheSetting": "Nie udało się zapisać ustawienia.",
-    "linkThisServersDiscordChannel": "Połącz kanał Discord tego serwera w Strona, pobieranie i Discord.",
+    "linkThisServersDiscordChannel": "Połącz kanał Discord tego serwera w zakładce „Strona, pobieranie i Discord”.",
     "serverIsntMore": "Tego serwera już nie ma.",
-    "thatDidntFinish": "To się nie skończyło.",
-    "theCheckDidntFinish": "Sprawdzanie się nie skończyło.",
-    "thisServerRunsAHam": "Ten serwer używa modułu Ham Sandwich, który nie jest poprawioną wersją od Loner-Strike. Oficjalny moduł używa zwolnionej pamięci przy zmianie mapy i serwery się na nim crashują."
+    "thatDidntFinish": "Nie udało się tego dokończyć.",
+    "theCheckDidntFinish": "Nie udało się dokończyć sprawdzania.",
+    "thisServerRunsAHam": "Ten serwer używa modułu Ham Sandwich, który nie jest poprawioną wersją od Loner-Strike. Oficjalny moduł używa zwolnionej pamięci przy zmianie mapy i serwery przez niego crashują."
   },
   "editor": {
     "bulk": {
@@ -329,7 +329,7 @@
         "onlySpawnsAboutMoreUsual_few": "Tylko {{count}} spawny {{team}} ({{classname}}); zwykle jest ich około 10 lub więcej.",
         "onlySpawnsAboutMoreUsual_many": "Tylko {{count}} spawnów {{team}} ({{classname}}); zwykle jest ich około 10 lub więcej.",
         "onlySpawnsAboutMoreUsual_other": "Tylko {{count}} spawnu {{team}} ({{classname}}); zwykle jest ich około 10 lub więcej.",
-        "spawnsOutsideEveryBuyZone_one": "{{count}} spawn {{team}} jest poza każdą strefą zakupów {{team}}.",
+        "spawnsOutsideEveryBuyZone_one": "{{count}} spawn {{team}} nie leży w żadnej strefie zakupów {{team}}.",
         "spawnsOutsideEveryBuyZone_few": "{{count}} spawny {{team}} są poza każdą strefą zakupów {{team}}.",
         "spawnsOutsideEveryBuyZone_many": "{{count}} spawnów {{team}} jest poza każdą strefą zakupów {{team}}.",
         "spawnsOutsideEveryBuyZone_other": "{{count}} spawnu {{team}} jest poza każdą strefą zakupów {{team}}."
@@ -399,7 +399,7 @@
     "ops": {
       "aFaceCollapsed": "Ściana się zapadła.",
       "cylinderNeedsBetweenSides": "Walec potrzebuje od 3 do 64 boków.",
-      "faceCantGoFar": "Ściana nie może pójść tak daleko: brush wywróciłby się na lewą stronę.",
+      "faceCantGoFar": "Nie da się przesunąć ściany tak daleko: brush wywróciłby się na lewą stronę.",
       "faceCantGoThatFar": "Ściana nie może pójść tak daleko.",
       "hollowingLeftNothing": "Po wydrążeniu nic nie zostało.",
       "pickAtLeastTwoBrushes": "Wybierz co najmniej dwa brushe do scalenia.",
@@ -457,7 +457,7 @@
     },
     "shapes": {
       "aPieceOfTheRing": "Kawałek pierścienia wyszedł płaski: powiększ go albo użyj mniej kawałków.",
-      "addHeightMustBeBetween": "Dodana wysokość musi być od -4096 do 4096.",
+      "addHeightMustBeBetween": "„Dodaj wysokość” musi mieć wartość od -4096 do 4096.",
       "conesTopMustBetween": "Szczyt stożka musi mieć od 0% do 95% podstawy.",
       "pickBetweenAndSides": "Wybierz od 3 do {{max}} boków.",
       "roundingBentPieceArch": "Zaokrąglanie wygięło kawałek łuku.",
@@ -497,7 +497,7 @@
     "keepAtLeastOneMap": "Zostaw w rotacji co najmniej jedną mapę.",
     "keepItToMessages": "Maksymalnie {{max}} wiadomości.",
     "keepTheRotationToMaps": "Rotacja może mieć najwyżej {{max}} map.",
-    "lonerStrikeHitAnInternal": "Loner-Strike trafił na błąd wewnętrzny. Spróbuj ponownie, a jeśli to się powtarza, skopiuj diagnostykę z Ustawień.",
+    "lonerStrikeHitAnInternal": "Wystąpił błąd wewnętrzny Loner-Strike. Spróbuj ponownie, a jeśli to się powtarza, skopiuj diagnostykę z Ustawień.",
     "pickATimeLike": "Wybierz godzinę, np. 05:00.",
     "pickFolderOutsideGames": "Wybierz folder poza folderem gry.",
     "pickTheMapToGo": "Wybierz mapę, do której wrócić.",
@@ -518,9 +518,9 @@
     "unknownServer": "Nieznany serwer."
   },
   "game": {
-    "offline": "Żadna gra nie jest wczytana. Uruchom ją w Graj.",
+    "offline": "Żadna gra nie jest wczytana. Uruchom ją na stronie Graj.",
     "serverUsingGamesPort": "Serwer „{{name}}” używa portu twojej gry ({{port}}). Zatrzymaj go, żeby hostować ze swojej gry.",
-    "theGameIsRunningBut": "Gra działa, ale Loner-Strike w niej nie odpowiada. Zrestartuj mapę; jeśli to nie pomoże, otwórz Mody i kliknij Napraw."
+    "theGameIsRunningBut": "Gra działa, ale Loner-Strike w niej nie odpowiada. Zrestartuj mapę; jeśli to nie pomoże, otwórz stronę Mody i kliknij „Napraw”."
   },
   "gamebanana": {
     "installedFilesReplacingOriginalsCome_one": "Zainstalowano {{name}} ({{count}} plik, zastępuje {{replaced}}; oryginały wrócą, gdy to usuniesz).",
@@ -546,7 +546,7 @@
     "couldntWriteHltvsSettings": "Nie udało się zapisać ustawień HLTV ({{reason}}).",
     "demosServerUseCopy": "Dema są na serwerze. Użyj „Kopiuj do mojej gry”, żeby skopiować któreś do swojej gry.",
     "hltvDidntStart": "HLTV się nie uruchomiło ({{reason}}).",
-    "hltvIsntInThisServers": "HLTV nie ma w plikach tego serwera. Zatrzymaj serwer i kliknij Zaktualizuj w Przegląd, Konserwacja, a potem spróbuj ponownie.",
+    "hltvIsntInThisServers": "HLTV nie ma w plikach tego serwera. Zatrzymaj serwer i kliknij „Zaktualizuj” w „Przegląd > Konserwacja”, a potem spróbuj ponownie.",
     "hltvNeedsPortOwn": "HLTV potrzebuje własnego portu, nie portu serwera.",
     "hltvOnUsesPortPick": "HLTV na „{{name}}” używa portu {{port}}. Wybierz inny.",
     "hltvSetServerBut": "HLTV jest skonfigurowane na serwerze, ale nie udało się tu zapisać jego ustawień ({{reason}}).",
@@ -608,14 +608,14 @@
     "stoppedBotsLearnedMaps_other": "Zatrzymano. Boty nauczyły się {{learned}} z {{count}} mapy.",
     "theHiddenServerDidntStart": "Ukryty serwer się nie uruchomił ({{reason}}).",
     "theHiddenServersStartFile": "Nie udało się zapisać pliku startowego ukrytego serwera ({{reason}}).",
-    "valvesServerForCameWithout": "Serwer Valve dla {{game}} przyszedł bez botów, a twoja gra nie ma ich do pożyczenia. Otwórz Mody i kliknij Napraw, a potem spróbuj ponownie."
+    "valvesServerForCameWithout": "Serwer Valve dla {{game}} przyszedł bez botów, a twoja gra nie ma ich do pożyczenia. Otwórz stronę Mody i kliknij „Napraw”, a potem spróbuj ponownie."
   },
   "panelApi": {
     "couldntFindConditionZero": "Nie znaleziono Condition Zero ani Counter-Strike 1.6 na tym komputerze."
   },
   "phone": {
     "noNetwork": "Ten komputer nie jest teraz w żadnej sieci.",
-    "portBusy": "Inny program używa portu {{port}}, może druga kopia Loner-Strike. Zamknij go, a potem wyłącz i włącz Dostęp z telefonu."
+    "portBusy": "Inny program używa portu {{port}}, może druga kopia Loner-Strike. Zamknij go, a potem wyłącz i włącz „Dostęp z telefonu”."
   },
   "plugins": {
     "amxModXIsntInstalled": "AMX Mod X nie jest tu jeszcze zainstalowany. Najpierw zainstaluj podstawy.",
@@ -623,7 +623,7 @@
     "didntCompile": "Nie skompilowało się: {{errors}}",
     "didntCompileNoReason": "Nie skompilowało się: kompilator nie podał powodu",
     "pickAnAmxModX": "Wybierz plugin AMX Mod X: plik .amxx albo jego źródło .sma.",
-    "pluginIsntOneAdded": "Tego pluginu nie dodano przez ciebie.",
+    "pluginIsntOneAdded": "To nie jest plugin dodany przez ciebie.",
     "renameTheFileToUse": "Najpierw zmień nazwę pliku, żeby miała tylko litery, cyfry, - i _.",
     "theresAlreadyAPluginCalled": "Jest już plugin {{name}}.amxx, którego nie dodano tutaj. Zmień nazwę swojego, żeby go dodać."
   },
@@ -697,7 +697,7 @@
     "couldntReadTheServerList": "Nie udało się odczytać listy serwerów ({{reason}}). Spróbuj ponownie za chwilę.",
     "couldntWriteFriendsCfg": "Nie udało się zapisać friends.cfg ({{reason}}).",
     "pickPortHltv": "Wybierz port od 27015 do 27019 (27020 jest dla HLTV).",
-    "portUsedByHltv": "Port {{port}} jest już zajęty na tej maszynie (używa go HLTV na „{{server}}”). Wybierz inny.",
+    "portUsedByHltv": "Port {{port}} jest już zajęty na tej maszynie (używa go HLTV serwera „{{server}}”). Wybierz inny.",
     "portUsedByServer": "Port {{port}} jest już zajęty na tej maszynie (używa go „{{server}}”). Wybierz inny.",
     "startOptionsBeginLike": "Opcje startowe zaczynają się od - lub +, np. -pingboost 2. Ustawienia gry (grawitacja, czas rundy) należą do Menu trybów: serwer ustawia je ponownie na każdej mapie.",
     "thatsTooManyStartOptions": "Za dużo opcji startowych."
@@ -713,7 +713,7 @@
     "core": {
       "compilerCrashed": "Nie udało się skompilować {{path}}: kompilator się wysypał. Uruchom ponownie pełną instalację, żeby spróbować jeszcze raz.",
       "compilerCrashedCrossover": "Nie udało się skompilować {{path}}: kompilator się wysypał (pod CrossOverem to się czasem zdarza). Uruchom ponownie pełną instalację, żeby spróbować jeszcze raz.",
-      "compiling": "Kompilowanie {{name}} ({{number}} z {{total}})",
+      "compiling": "Kompilowanie: {{name}} ({{number}} z {{total}})",
       "couldntCompile": "Nie udało się skompilować {{path}}: {{reason}}",
       "couldntCompileCrossoverIsntInstalled": "Nie udało się skompilować {{path}}: CrossOver nie jest zainstalowany w Aplikacjach.",
       "couldntCompileTheCompilerDidnt": "Nie udało się skompilować {{path}}: kompilator się nie uruchomił albo trwało to za długo.",
@@ -723,8 +723,8 @@
       "lonerStrikesFilesAreDamaged": "Pliki Loner-Strike są uszkodzone (dźwięki Quake: {{reason}}).",
       "lonerStrikesFilesAreIncomplete": "Pliki Loner-Strike są niekompletne ({{file}}: {{reason}}).",
       "lonerStrikesFilesIncomplete": "Pliki Loner-Strike są niekompletne (dźwięki Quake: {{reason}}).",
-      "theCompilerStoppedPartWay": "Kompilator zatrzymał się w trakcie {{path}}; próba jeszcze raz.",
-      "yourChangesToWereReplaced": "Twoje zmiany w {{path}} zastąpiła wersja z tego wydania; twoja jest zachowana w Ustawienia, Kopie i domyślne."
+      "theCompilerStoppedPartWay": "Kompilator zatrzymał się w połowie {{path}}; próbuję jeszcze raz.",
+      "yourChangesToWereReplaced": "Twoje zmiany w {{path}} zastąpiła wersja z tego wydania; twoja jest zachowana w „Ustawienia > Kopie i domyślne”."
     },
     "fetch": {
       "couldntMakeTheDownloadFolder": "Nie udało się utworzyć folderu pobierania {{cache}} ({{reason}}).",
@@ -753,7 +753,7 @@
     "removedMapDownloads_other": "Usunięto {{count}} pobranej mapy"
   },
   "setupApi": {
-    "couldntLookForTheGame": "Nie udało się poszukać gry.",
+    "couldntLookForTheGame": "Nie udało się wyszukać gry.",
     "setupCouldntStart": "Nie udało się uruchomić instalacji.",
     "somethingWentWrongTryAgain": "Coś poszło nie tak. Spróbuj ponownie.",
     "stopServerFirstTry": "Najpierw zatrzymaj serwer, a potem spróbuj ponownie.",
@@ -822,7 +822,7 @@
     "assets": {
       "added": "Dodano {{path}}.",
       "addingTextures": "Dodawanie {{file}} (tekstury: {{textures}}).",
-      "addingTheGamesOwnFile": "Dodawanie {{file}}. Własny plik gry zostaje zachowany i wróci, jeśli usuniesz ten w Pobierz więcej.",
+      "addingTheGamesOwnFile": "Dodawanie {{file}}. Własny plik gry zostaje zachowany i wróci, jeśli usuniesz nowy w „Pobierz więcej”.",
       "couldntCopyTheModel": "Nie udało się skopiować modelu: {{reason}}",
       "couldntMakeTheFolder": "Nie udało się utworzyć folderu: {{reason}}",
       "couldntRemoveWhy": "Nie udało się usunąć: {{reason}}",
@@ -830,7 +830,7 @@
       "couldntSaveWhy": "Nie udało się zapisać: {{reason}}",
       "gameAlready": "Gra ma już {{path}}.",
       "gameMoreOneApp": "Gra ma więcej niż jeden plik {{file}}, więc aplikacja nie wie, który zastąpić.",
-      "modelsAddedHereRemoved": "Tu można usunąć tylko modele dodane tutaj. Pozostałe usuwa się w Pobierz więcej.",
+      "modelsAddedHereRemoved": "Tu można usunąć tylko modele dodane tutaj. Pozostałe usuwa się w „Pobierz więcej”.",
       "saved": "Zapisano {{file}}.",
       "thatFileOnlyHoldsAnother": "Ten plik zawiera tylko tekstury innego modelu. Dodaj zamiast niego główny model (bez T).",
       "thatFilesNameHasCharacters": "Nazwa pliku ma znaki, których gra nie obsłuży. Zmień ją (litery, cyfry, - i _) i spróbuj ponownie.",
@@ -855,10 +855,10 @@
       "namedFromMarks_few": "Nazwano {{count}} obszary na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
       "namedFromMarks_many": "Nazwano {{count}} obszarów na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
       "namedFromMarks_other": "Nazwano {{count}} obszaru na podstawie bombsite'ów, spawnów i stref mapy. Przejrzyj je i zapisz.",
-      "namedFromUsual_one": "Nazwano {{count}} obszar na podstawie zwykłych callouts tej mapy. Przejrzyj go i zapisz.",
-      "namedFromUsual_few": "Nazwano {{count}} obszary na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
-      "namedFromUsual_many": "Nazwano {{count}} obszarów na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
-      "namedFromUsual_other": "Nazwano {{count}} obszaru na podstawie zwykłych callouts tej mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_one": "Nazwano {{count}} obszar na podstawie typowych calloutów tej mapy. Przejrzyj go i zapisz.",
+      "namedFromUsual_few": "Nazwano {{count}} obszary na podstawie typowych calloutów tej mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_many": "Nazwano {{count}} obszarów na podstawie typowych calloutów tej mapy. Przejrzyj je i zapisz.",
+      "namedFromUsual_other": "Nazwano {{count}} obszaru na podstawie typowych calloutów tej mapy. Przejrzyj je i zapisz.",
       "no": "Nie ma {{file}} w {{game_dir}}.",
       "noAreaNav": "Na tym navie nie ma obszaru {{id}}.",
       "nothingToSaveTheNames": "Nie ma czego zapisać: nazwy są takie same.",
@@ -897,15 +897,15 @@
       "gamebananaStillCheckingPages": "GameBanana wciąż sprawdza plik ze strony. Spróbuj ponownie za kilka minut.",
       "giveItAName": "Nadaj nazwę.",
       "giveNameSayMade": "Nadaj nazwę i podaj autora (twoja nazwa na GameBanana).",
-      "isntOneCreations": "To nie jest twoja praca.",
+      "isntOneCreations": "To nie jest twoje dzieło.",
       "isntOneGameMode": "To nie jest żaden z twoich trybów z Game Mode Studio.",
-      "itBringsYourOwnCreatures": "Zawiera twoje własne stwory: dodaj link do profilu na GameBanana, żeby były podpisane twoim nazwiskiem.",
+      "itBringsYourOwnCreatures": "Zawiera twoje własne stwory: dodaj link do profilu na GameBanana, żeby były podpisane twoim nickiem.",
       "keepTheNoteUnderCharacters": "Notka może mieć najwyżej {{max}} znaków.",
       "makeThePackageFirstPublish": "Najpierw zrób paczkę (Opublikuj), wrzuć ją, a potem wklej link.",
       "noneOfThePagesFiles": "Żaden plik na stronie nie jest paczką zrobioną przez aplikację. Wrzuć ten zip (bez zmian), poczekaj, aż GameBanana go sprawdzi, i spróbuj ponownie.",
       "onGamebananasTechnicalTabUnder": "Na GameBanana w zakładce Technical, w sekcji Tags, dodaj Custom Tag z wartością {{tag}} (tytuł może zostać pusty), kliknij + i zapisz. Potem spróbuj ponownie.",
       "onlyOwnPrefabs": "Opublikować można tylko prefaby zrobione (lub dodane) przez ciebie.",
-      "pageDoesntCarryLoner": "Ta strona nie ma tagu Loner-Strike, więc nie instaluje się stąd. Użyj Pobierz więcej.",
+      "pageDoesntCarryLoner": "Ta strona nie ma tagu Loner-Strike, więc nie instaluje się stąd. Użyj zamiast tego „Pobierz więcej”.",
       "pasteLinkGamebananaPage": "Wklej link do swojej strony na GameBanana (gamebanana.com/mods/…).",
       "pickMapsProjectEditable": "Wybierz projekt mapy jako jej edytowalne źródło (albo to wyłącz).",
       "pickWhatsWrong": "Wybierz, co jest nie tak.",
@@ -950,7 +950,7 @@
       "itsGraphCouldntBeRead": "Nie udało się odczytać jego grafu.",
       "itsGraphIsTooBig": "Jego graf jest za duży, żeby był prawdziwym grafem.",
       "modesGraphCouldntRead": "Nie udało się odczytać grafu tego trybu.",
-      "newVersionCouldntInstalled": "Nie udało się zainstalować nowej wersji ({{reason}}); masz nadal tę, którą miałeś.",
+      "newVersionCouldntInstalled": "Nie udało się zainstalować nowej wersji ({{reason}}); nadal masz poprzednią.",
       "noEarlierVersionGo": "Nie ma wcześniejszej wersji, do której można wrócić.",
       "onlyGameModeStudioModes": "Remiksować można tylko tryby z Game Mode Studio.",
       "serverIsntSetMore": "Ten serwer nie jest (już) skonfigurowany.",
@@ -1013,7 +1013,7 @@
       "couldntFindSpawnPut": "Nie znaleziono spawnu na {{map}}, żeby go tam postawić.",
       "couldntRead": "Nie udało się odczytać {{path}}: {{reason}}",
       "couldntSave": "Nie udało się zapisać {{file}}: {{reason}}",
-      "gameDoesntKnowSave": "Gra jeszcze nie zna {{kind}}: najpierw zapisz, potem Zastosuj w grze.",
+      "gameDoesntKnowSave": "Gra jeszcze nie zna {{kind}}: najpierw zapisz, a potem kliknij „Zastosuj w grze”.",
       "lastStandReadsLaststand": "Last Stand czyta [laststand] na starcie mapy (wymienione tam typy są wczytywane dla tej mapy).",
       "notAModelPath": "To nie jest ścieżka modelu.",
       "notInYourGamesFolders": "Nie ma w folderach twojej gry.",
@@ -1029,10 +1029,10 @@
       "tooManyModels": "Za dużo modeli."
     },
     "creaturesend": {
-      "removedFromServers_one": "Usunięto z {{count}} serwera. Zadziała od ich następnej mapy.",
-      "removedFromServers_few": "Usunięto z {{count}} serwerów. Zadziała od ich następnej mapy.",
-      "removedFromServers_many": "Usunięto z {{count}} serwerów. Zadziała od ich następnej mapy.",
-      "removedFromServers_other": "Usunięto z {{count}} serwera. Zadziała od ich następnej mapy.",
+      "removedFromServers_one": "Usunięto z {{count}} serwera. Zmiana zadziała od następnej mapy.",
+      "removedFromServers_few": "Usunięto z {{count}} serwerów. Zmiana zadziała od następnej mapy.",
+      "removedFromServers_many": "Usunięto z {{count}} serwerów. Zmiana zadziała od następnej mapy.",
+      "removedFromServers_other": "Usunięto z {{count}} serwera. Zmiana zadziała od następnej mapy.",
       "sentToServers_one": "Wysłano na {{count}} serwer. Używa go od następnej mapy.",
       "sentToServers_few": "Wysłano na {{count}} serwery. Używają go od następnej mapy.",
       "sentToServers_many": "Wysłano na {{count}} serwerów. Używają go od następnej mapy.",
@@ -1040,7 +1040,7 @@
       "serverIsntListMore": "Tego serwera nie ma już na twojej liście."
     },
     "credits": {
-      "sayHowYouGotPermission": "Napisz, jak dostałeś zgodę (kto się zgodził, gdzie, kiedy)."
+      "sayHowYouGotPermission": "Napisz, skąd masz zgodę (kto się zgodził, gdzie, kiedy)."
     },
     "demos": {
       "couldntCopyDemoGame": "Nie udało się skopiować dema do twojej gry ({{reason}}).",
@@ -1049,14 +1049,14 @@
       "couldntRenameWhy": "Nie udało się zmienić nazwy ({{reason}}).",
       "couldntShowTheFolder": "Nie udało się pokazać folderu ({{reason}}).",
       "deleted": "Usunięto {{name}}.",
-      "demoRecordedIsntGame": "To demo nagrano na {{map}}, której nie ma w twojej grze. Najpierw zdobądź tę mapę (Mapy albo Pobierz więcej), potem je obejrzyj.",
+      "demoRecordedIsntGame": "To demo nagrano na mapie {{map}}, której nie ma w twojej grze. Najpierw zdobądź tę mapę („Mapy” albo „Pobierz więcej”), potem je obejrzyj.",
       "gameAlreadyDifferentDemo": "Twoja gra ma już inne demo o nazwie {{name}}. Najpierw zmień nazwę jednego z nich.",
       "hltvMayStillBeRecording": "HLTV może wciąż nagrywać to demo. Najpierw zatrzymaj HLTV serwera.",
       "hltvStillRecordingDemo": "HLTV wciąż nagrywa to demo. Najpierw zatrzymaj HLTV serwera albo obejrzyj wcześniejsze.",
       "itIsntAHalfLife": "To nie jest demo Half-Life.",
       "listPartsCutShort": "Jego lista części jest ucięta.",
       "listPartsDamaged": "Jego lista części jest uszkodzona.",
-      "openingThePathInReplay": "Otwieranie ścieżki w Replay…",
+      "openingThePathInReplay": "Otwieranie ścieżki w Powtórce…",
       "renamed": "Zmieniono nazwę na {{name}}.",
       "startingGameDemo": "Uruchamianie gry z twoim demem…",
       "switchedGameDemo": "Przełączono grę na twoje demo.",
@@ -1065,7 +1065,7 @@
       "theresAlreadyADemoCalled": "Jest już demo o nazwie {{name}}.",
       "thisDemoHasNoPlayer": "W tym demie nie ma chodzącego gracza (demo HLTV śledzi kamerę, nie gracza).",
       "thisDemoIsTooBig": "To demo jest za duże, żeby zajrzeć do środka.",
-      "tooShortDemo": "Za krótkie, żeby być demem."
+      "tooShortDemo": "Za krótkie jak na demo."
     },
     "doctor": {
       "couldntCopy": "Nie udało się skopiować {{path}}: {{reason}}",
@@ -1130,9 +1130,9 @@
         "fromLastCompile": "z ostatniej kompilacji",
         "geometryFix": "Podepnij drobne detale pod func_detail, żeby nie dzieliły liści świata; mniej boków w okrągłych kształtach; NULL na ścianach, których nikt nie widzi.",
         "lightingFix": "Większa skala tekstury na dużych ścianach (mniej próbek lightmapy); NULL albo SKY na ścianach, których nikt nie widzi.",
-        "liveEdictsFix": "Mniej żywych encji: światła bez nazwy, func_detail i func_group się nie liczą; env_sprite, cycler_sprite i ambient_generic liczą się każdy.",
+        "liveEdictsFix": "Mniej żywych encji: światła bez nazwy, func_detail i func_group się nie liczą; każdy env_sprite, cycler_sprite i ambient_generic się liczy.",
         "liveEntitiesFix": "Światła bez nazwy znikają przy kompilacji; użyj mniej pomocników info_ i env_ albo jednego multi_managera dla wielu celów.",
-        "liveModelsFix": "Połącz w jeden func_walle, które nigdy się nie ruszają ani nie zmieniają (albo zrób z nich func_detail); każde drzwi, trigger i coś zniszczalnego to jeden model.",
+        "liveModelsFix": "Połącz w jeden func_walle, które nigdy się nie ruszają ani nie zmieniają (albo zrób z nich func_detail); każde drzwi, trigger i func_breakable to osobny model.",
         "liveTexturesFix": "Zamień rzadko używane tekstury na te, które już są na mapie (Edycja > Znajdź i zamień).",
         "modelsFix": "Połącz w jeden func_walle, które nigdy się nie ruszają ani nie zmieniają, albo zrób z nich func_detail.",
         "modelsName": "Brush-encje (modele)",
@@ -1179,10 +1179,10 @@
         "importedFiles_few": "Zaimportowano {{count}} pliki.",
         "importedFiles_many": "Zaimportowano {{count}} plików.",
         "importedFiles_other": "Zaimportowano {{count}} pliku.",
-        "saveTheProjectFirstImported": "Najpierw zapisz projekt: importowane pliki trafiają do jego folderu. Albo dodaj je do gry przez Narzędzia › Dodaj własne.",
+        "saveTheProjectFirstImported": "Najpierw zapisz projekt: importowane pliki trafiają do jego folderu. Albo dodaj je do gry przez „Narzędzia › Dodaj własne”.",
         "thatsMoreMbOne": "To ponad {{maxMb}} MB naraz. Importuj mniej plików jednocześnie."
       },
-      "keyValueTooLong": "Ten klucz lub wartość jest za długa.",
+      "keyValueTooLong": "Ten klucz albo ta wartość są za długie.",
       "keysValuesCantEmpty": "Klucze i wartości nie mogą być puste, bardzo długie ani zawierać cudzysłowów.",
       "kits": {
         "aCreatureNameIsntPlain": "Nazwa stwora ma niedozwolone znaki.",
@@ -1194,18 +1194,18 @@
         "itIsntAPlainFile": "To nie jest zwykły plik.",
         "itIsntValidJson": "To nie jest poprawny JSON ({{reason}}).",
         "itsModeUidIsntA": "Jego uid trybu nie jest UUID.",
-        "modeIdIsntZ": "Jego id trybu nie ma 2–24 znaków a-z, 0-9 i _ zaczynających się od litery.",
+        "modeIdIsntZ": "Id trybu musi mieć 2–24 znaki (a-z, 0-9, _) i zaczynać się od litery.",
         "modeNameDescriptionNotes": "Jego nazwa trybu, opis lub notatki są za długie.",
         "tooBigKit": "Za duży na zestaw.",
         "tooManyKits": "Za dużo zestawów."
       },
-      "pickABrushFirst": "Najpierw wybierz brush.",
-      "pickAFaceFirst": "Najpierw wybierz ścianę.",
+      "pickABrushFirst": "Najpierw zaznacz brush.",
+      "pickAFaceFirst": "Najpierw zaznacz ścianę.",
       "pickAProblemToFix": "Wybierz problem do naprawienia.",
-      "pickSomethingToDeleteFirst": "Najpierw wybierz coś do usunięcia.",
-      "pickSomethingToGroupFirst": "Najpierw wybierz coś do zgrupowania.",
-      "pickSomethingToMoveFirst": "Najpierw wybierz coś do przesunięcia.",
-      "pickSomethingToShearFirst": "Najpierw wybierz coś do pochylenia.",
+      "pickSomethingToDeleteFirst": "Najpierw zaznacz coś do usunięcia.",
+      "pickSomethingToGroupFirst": "Najpierw zaznacz coś do zgrupowania.",
+      "pickSomethingToMoveFirst": "Najpierw zaznacz coś do przesunięcia.",
+      "pickSomethingToShearFirst": "Najpierw zaznacz coś do pochylenia.",
       "pointOutsideMap": "Ten punkt jest poza mapą.",
       "prefabs": {
         "couldntKeepTheUpdate": "Nie udało się zachować aktualizacji ({{reason}}).",
@@ -1234,7 +1234,7 @@
       "thatsTooManyBrushes": "Za dużo brushy naraz.",
       "thatsTooManyCorners": "Za dużo wierzchołków naraz.",
       "thatsTooManyFaces": "Za dużo ścian naraz.",
-      "theBoxIsTooThin": "Prostopadłościan jest za cienki: przeciągnij większy.",
+      "theBoxIsTooThin": "Bryła jest za cienka: przeciągnij większą.",
       "theClipboardDoesntHoldMap": "W schowku nie ma kawałków mapy. Najpierw skopiuj jakieś brushe lub encje.",
       "theIsOutOfRange": "{{what}}: wartość poza zakresem.",
       "what": {
@@ -1309,8 +1309,8 @@
       "areaBiggerMap": "Ten obszar jest większy niż jakakolwiek mapa.",
       "areasAndArentLinked": "Obszary {{first}} i {{second}} nie są połączone.",
       "editIsntOneNav": "Tej zmiany naprawiacz nava nie zna.",
-      "knowledgeCameIsntNav": "Wiedza, która wyszła, nie pasuje do tego nava. Spróbuj ponownie.",
-      "navAreasMostFixer": "Ten nav ma {{max}} obszarów, najwięcej, ile robi naprawiacz.",
+      "knowledgeCameIsntNav": "Zbudowana wiedza nie pasuje do tego nava. Spróbuj ponownie.",
+      "navAreasMostFixer": "Ten nav ma {{max}} obszarów, czyli najwięcej, ile obsługuje naprawiacz.",
       "noAreaNavMay": "W tym navie nie ma obszaru {{id}} (mógł zostać usunięty).",
       "oldFileHiddenServers": "Nie udało się wyczyścić starego pliku w folderze ukrytego serwera.",
       "pickTheAreasFirst": "Najpierw wybierz obszary.",
@@ -1320,11 +1320,11 @@
       "thatAreaIsTooSmall": "Ten obszar jest za mały: narysuj go na co najmniej jednostkę w każdą stronę.",
       "thatsOutsideTheMap": "To jest poza mapą.",
       "theHiddenServersFilesCouldnt": "Nie udało się zmienić plików ukrytego serwera ({{reason}}).",
-      "theKnowledgeCameOutDamaged": "Wiedza wyszła uszkodzona ({{reason}}).",
+      "theKnowledgeCameOutDamaged": "Zbudowana wiedza jest uszkodzona ({{reason}}).",
       "theKnowledgeCouldntBeBuilt": "Nie udało się zbudować wiedzy: {{reason}}",
       "theNavCouldntBeCopied": "Nie udało się skopiować nava ({{reason}}).",
       "thisNavHasTooMany": "Ten nav ma za dużo nazw miejsc.",
-      "yourGameHasADifferent": "Twoja gra ma inny DLL serwera niż mózg botów Loner-Strike, więc nie da się zbudować wiedzy o mapie. Otwórz Mody i kliknij Napraw, a potem spróbuj ponownie."
+      "yourGameHasADifferent": "Twoja gra ma inny DLL serwera niż mózg botów Loner-Strike, więc nie da się zbudować wiedzy o mapie. Otwórz stronę Mody i kliknij „Napraw”, a potem spróbuj ponownie."
     },
     "overview": {
       "couldntMakeTheOverviewsFolder": "Nie udało się utworzyć folderu overviewów ({{reason}}).",
@@ -1357,7 +1357,7 @@
       "noEarlierKept": "Nie ma zachowanego wcześniejszego {{file}} dla {{label}}.",
       "nothingToChangeTheGame": "Nie ma czego zmieniać: gra już używa tych ustawień.",
       "ownGameIsntComputer": "Twojej gry nie ma na tym komputerze.",
-      "previousBack": "Twój poprzedni {{file}} wrócił dla {{label}}.",
+      "previousBack": "Przywrócono poprzedni {{file}} ({{label}}).",
       "tookBuildersSettingsRestart": "Usunięto ustawienia kreatora z {{file}} ({{label}}). Zrestartuj grę, żeby wróciła do własnych."
     },
     "playshots": {
@@ -1376,7 +1376,7 @@
       "compilerStopped": "Kompilator zatrzymał się w trakcie. Spróbuj ponownie.",
       "compilerStoppedCrossover": "Kompilator zatrzymał się w trakcie (pod CrossOverem to się czasem zdarza). Spróbuj ponownie.",
       "couldntAdd": "Nie udało się dodać {{file}} ({{reason}}).",
-      "couldntMakeMyPlugins": "Nie udało się utworzyć Moich pluginów ({{reason}}).",
+      "couldntMakeMyPlugins": "Nie udało się utworzyć folderu „Moje pluginy” ({{reason}}).",
       "couldntMakeTheBuildFolder": "Nie udało się utworzyć folderu budowania ({{reason}}).",
       "couldntMakeTheFolder": "Nie udało się utworzyć folderu ({{reason}}).",
       "couldntRead": "Nie udało się odczytać {{path}} ({{reason}}).",
@@ -1414,7 +1414,7 @@
     },
     "requirements": {
       "aLinkIsAGamebanana": "Link to strona Mod lub Spray na GameBanana.",
-      "atMostRecommendedMaps": "Najwyżej {{max}} polecanych map.",
+      "atMostRecommendedMaps": "Polecane mapy: najwyżej {{max}}.",
       "couldntSaveTheRequirements": "Nie udało się zapisać wymagań ({{reason}}).",
       "noGraphId": "Nie ma grafu o tym id.",
       "thatsTooManyLinks": "Za dużo linków."
@@ -1428,7 +1428,7 @@
       "designIsntMore": "Tego projektu już nie ma.",
       "designIsntMoreSave": "Tego projektu już nie ma. Zapisz go jako nowy.",
       "nothingToSave": "Nie ma czego zapisać.",
-      "savedDesignsTakeMb": "Twoje zapisane projekty zajmują {{maxMb}} MB, najwięcej, ile się trzyma. Najpierw usuń kilka.",
+      "savedDesignsTakeMb": "Twoje zapisane projekty zajmują już {{maxMb}} MB, czyli limit. Najpierw usuń kilka.",
       "sprayInstalledPressGame": "Spray zainstalowany. Wciśnij T w grze, żeby go użyć.",
       "thatDesignsFileIsDamaged": "Plik tego projektu jest uszkodzony.",
       "thatPictureIsTooBig": "Ten obraz jest za duży ({{size}} MB). Wybierz mniejszy niż {{maxMb}} MB.",
@@ -1436,7 +1436,7 @@
       "theDrawnSprayWasDamaged": "Narysowany spray jest uszkodzony.",
       "theresNoEarlierSprayKept": "Nie ma zachowanego wcześniejszego spraya dla {{label}}.",
       "thisDesignIsTooBig": "Ten projekt jest za duży, żeby go zapisać ({{body}} MB). Użyj mniejszych obrazów.",
-      "yourPreviousSprayIsBack": "Twój poprzedni spray wrócił do {{label}}."
+      "yourPreviousSprayIsBack": "Przywrócono poprzedni spray ({{label}})."
     },
     "sprayFonts": {
       "couldntReadThatFont": "Nie udało się odczytać tej czcionki.",
@@ -1519,15 +1519,15 @@
     "itsBeingInstalledAlready": "To już się instaluje.",
     "portComputerUseAnother": "Port {{port}} na tym komputerze jest zajęty przez inny program, więc głos nie mógł się uruchomić.",
     "serverDidntComeVoice": "Serwer nie wstał, więc głos nie został uruchomiony.",
-    "setUpFailed": "Nie udało się skonfigurować głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel Bezpieczeństwo i stan serwera.",
+    "setUpFailed": "Nie udało się skonfigurować głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel „Bezpieczeństwo i stan” tego serwera.",
     "somethingWentWrongInstalling": "Coś poszło nie tak przy instalacji. Spróbuj ponownie.",
     "theVoiceProgramDidntArrive": "Program głosowy nie dotarł w całości na serwer ({{details}}). Spróbuj ponownie.",
-    "turnOffFailed": "Nie udało się wyłączyć głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel Bezpieczeństwo i stan serwera.",
+    "turnOffFailed": "Nie udało się wyłączyć głosu na serwerze ({{reason}}). Spróbuj ponownie; jeśli dalej nie działa, sprawdź panel „Bezpieczeństwo i stan” tego serwera.",
     "voiceDidntStartTryTurning": "Głos się nie uruchomił ({{reason}}). Spróbuj go wyłączyć i włączyć albo usuń i zainstaluj ponownie.",
     "voiceOnALinuxServer": "Głos na serwerze Linux konfiguruje się na jego stronie."
   },
   "webstatus": {
-    "couldntSaveTheDiscordLink": "Nie udało się zapisać połączenia z Discordem ({{reason}}).",
+    "couldntSaveTheDiscordLink": "Nie udało się zapisać linku do Discorda ({{reason}}).",
     "couldntSaveTheToken": "Nie udało się zapisać tokenu ({{reason}}).",
     "couldntTurnTheStatusPage": "Nie udało się wyłączyć strony statusu na serwerze.",
     "discordAnsweredHttpDiscordMay": "Discord odpowiedział HTTP {{status}}. Discord może mieć problemy: sprawdź ponownie za kilka minut.",
@@ -1539,13 +1539,13 @@
     "setUpFailedWhy": "Nie udało się skonfigurować strony statusu na serwerze ({{reason}}).",
     "showingStatusWebsiteNeeds": "Pokazywanie statusu na twojej stronie wymaga adresu, np. status.example.com.",
     "thatDoesntLookLikeA": "To nie wygląda na token tunelu. Skopiuj go ze strony Install connector tunelu w Cloudflare: długi tekst po cloudflared service install.",
-    "theVisitCounterCountsVisits": "Licznik odwiedzin liczy wejścia na twoją stronę. Wpisz swoją stronę w polu Strony, które mogą go pokazywać, np. https://example.com.",
+    "theVisitCounterCountsVisits": "Licznik odwiedzin liczy wejścia na twoją stronę. Wpisz swoją stronę w polu „Strony, które mogą go pokazywać”, np. https://example.com.",
     "theresNoCloudflareTunnelRunning": "Na tej maszynie nie działa żaden Cloudflare Tunnel. Wklej token tunelu z Cloudflare.",
     "unknownSetting": "Nieznane ustawienie.",
     "useHttps": "Użyj https:// dla {{host}}.",
     "useHttpsSiteOwn": "Użyj https:// dla {{host}}. Tylko strona na twoim własnym komputerze (localhost) może używać http://.",
     "waitForTheServersSetup": "Najpierw poczekaj, aż skończy się konfiguracja serwera.",
-    "websiteDownloadsDiscordServers": "Strona, pobieranie i Discord jest dla serwerów na maszynie z Linuksem."
+    "websiteDownloadsDiscordServers": "„Strona, pobieranie i Discord” działa tylko dla serwerów na maszynie z Linuksem."
   },
   "welcome": {
     "enterWebAddressStarts": "Wpisz adres strony zaczynający się od https://.",

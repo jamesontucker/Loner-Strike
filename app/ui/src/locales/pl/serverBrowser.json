@@ -3,7 +3,7 @@
     "justNow": "Przed chwilą",
     "min": "{{count}} min temu",
     "h": "{{count}} godz. temu",
-    "d": "{{count}} dn. temu"
+    "d": "{{count}} d temu"
   },
   "serverBrowser": {
     "lookingForGamesOnYour": "Szukanie gier w twojej sieci…",
@@ -14,7 +14,7 @@
     "addingToFavorites": "Dodawanie do ulubionych…",
     "removingFromFavorites": "Usuwanie z ulubionych…",
     "findServers": "Znajdź serwery",
-    "findServersIsOnThe": "Znajdź serwery jest na komputerze, tam gdzie gra.",
+    "findServersIsOnThe": "„Znajdź serwery” działa na komputerze, na którym jest gra.",
     "serversOtherLonerStrikePlayers": "Serwery udostępniane przez innych graczy Loner-Strike, twoje ulubione, historia i gry w twojej sieci. Kliknij serwer dwa razy, żeby dołączyć.",
     "serverLists": "Listy serwerów",
     "password": "Hasło",
@@ -41,7 +41,7 @@
     "peopleOfSlots_few": "{{count}} osoby, sloty: {{slots}}",
     "peopleOfSlots_many": "{{count}} osób, sloty: {{slots}}",
     "peopleOfSlots_other": "{{count}} osoby, sloty: {{slots}}",
-    "joiningBusy": "Dołączanie do {{server}}…"
+    "joiningBusy": "Dołączanie do serwera {{server}}…"
   },
   "filterBar": {
     "game": "Gra",
@@ -100,10 +100,10 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Na liście nie ma teraz żadnych serwerów. Hostuj własny w zakładce Serwery i włącz „Na liście serwerów Loner-Strike” w jego zakładce Kto może dołączyć.",
-    "noFavoritesYetAddA": "Nie masz jeszcze ulubionych. Dodaj serwer po adresie albo wybierz go w innej zakładce i naciśnij Dodaj do ulubionych.",
+    "noServersAreOnThe": "Na liście nie ma teraz żadnych serwerów. Postaw własny na stronie Serwery i włącz „Na liście serwerów Loner-Strike” w jego zakładce „Kto może dołączyć”.",
+    "noFavoritesYetAddA": "Nie masz jeszcze ulubionych. Dodaj serwer po adresie albo wybierz go w innej zakładce i naciśnij „Dodaj do ulubionych”.",
     "serversYouJoinFromHere": "Tu pojawią się serwery, do których dołączysz stąd.",
-    "noGamesFoundOnYour": "Nie znaleziono gier w twojej sieci. Sprawdź, czy gra działa na drugim komputerze i czy jesteście w tej samej sieci Wi-Fi, a potem kliknij Odśwież wszystko."
+    "noGamesFoundOnYour": "Nie znaleziono gier w twojej sieci. Sprawdź, czy gra działa na drugim komputerze i czy jesteście w tej samej sieci Wi-Fi, a potem kliknij „Odśwież wszystko”."
   },
   "tabs": {
     "internet": "Internet",

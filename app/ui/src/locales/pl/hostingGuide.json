@@ -14,7 +14,7 @@
     "n10To20Mbps": "10 do 20 Mb/s"
   },
   "hostingGuide": {
-    "runAServerOnA": "Postaw serwer na VPS",
+    "runAServerOnA": "Postaw serwer na VPS-ie",
     "lonerStrikeCanSetUp": "Loner-Strike może postawić serwer działający non stop na wynajętej maszynie z Linuksem. Łączy się przez SSH, instaluje tam serwer Valve i Loner-Strike i uruchamia go jako usługę, która działa dalej, gdy twój komputer jest wyłączony. Potrzebujesz Ubuntu albo Debiana na maszynie x86 (AMD lub Intel) z publicznym adresem IPv4. Maszyny Arm (Oracle Ampere, AWS Graviton, Hetzner CAX, Raspberry Pi) nie uruchomią serwera gry. Ten sam poradnik, z krokami dla każdego dostawcy, jest w <a>dokumentacji</a>.",
     "n1ChooseAHostAnd": "1. Wybierz dostawcę i rozmiar",
     "freeOracleCloudsAlwaysFree": "Za darmo: maszyny AMD z Always Free w Oracle Cloud (VM.Standard.E2.1.Micro), gdy Oracle ma wolne miejsca, albo kredyty próbne Oracle. Płatnie: Hetzner, Vultr, DigitalOcean, OVH i Linode mają małe plany x86. Wybierz lokalizację blisko swoich graczy.",
@@ -31,20 +31,20 @@
     "n4OpenUdp2701527020": "4. Otwórz UDP 27015-27020",
     "serversOnALinuxMachine": "Serwery na maszynie z Linuksem używają UDP 27015 do 27019 (po jednym porcie) i 27020 dla HLTV. (Serwery na tym komputerze używają 27016 i wyżej, bo twoja gra zajmuje 27015.)",
     "n5AddItHere": "5. Dodaj ją tutaj",
-    "newServerAndPickA": "Nowy serwer, potem wybierz Serwer Linux (VPS).",
+    "newServerAndPickA": "Kliknij „Nowy serwer”, potem wybierz „Serwer Linux (VPS)”.",
     "addressThePublicIpUser": "Adres: publiczne IP. Użytkownik: <code>ubuntu</code> albo <code2>root</code2>.",
     "sshKeyBrowseToThe": "Klucz SSH: wskaż klucz prywatny, plik bez .pub. Na Macu naciśnij Cmd+Shift+G w oknie wyboru i wpisz <code>~/.ssh</code>.",
     "checkTheServerItShows": "Sprawdź maszynę. Pokaże odcisk (fingerprint) maszyny i czy zgadza się z known_hosts twojego komputera. Przy nowej maszynie porównaj go z tym, co pokazuje <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> w konsoli webowej dostawcy.",
-    "pickANameTheGame": "Wybierz nazwę, grę i Skonfiguruj jak: Moja gra albo Od zera.",
-    "whoCanJoinListedOn": "Kto może dołączyć: Na liście Steam pokazuje go w przeglądarce serwerów; Każdy z adresem trzyma go poza listą. Hasło do serwera i tak zatrzyma obcych.",
+    "pickANameTheGame": "Wybierz nazwę, grę i w „Skonfiguruj jak” opcję „Moja gra” albo „Od zera”.",
+    "whoCanJoinListedOn": "Kto może dołączyć: „Na liście Steam” pokazuje go w przeglądarce serwerów; „Każdy z adresem” trzyma go poza listą. Hasło do serwera i tak zatrzyma obcych.",
     "makeTheServer": "Utwórz serwer.",
     "setupTakes5To15": "Instalacja trwa od 5 do 15 minut; nie zamykaj Loner-Strike, aż się skończy. Pierwszy serwer działa na UDP 27015 jako usługa o nazwie <code>lonerstrike-</code> plus krótka nazwa serwera (pokaże ją <code2>lsctl list</code2>), działa dalej przy zamkniętej aplikacji i restartuje się po crashu albo restarcie maszyny.",
     "n6JoinAndManageIt": "6. Dołącz i zarządzaj",
-    "joinStartStopAndOpen": "Dołącz, Uruchom, Zatrzymaj i Otwórz są na liście serwerów. Dołącz na serwerze z listy działa przy otwartej grze; na serwerze spoza listy restartuje grę, żeby się połączyć. Znajomi wpisują <code>connect &lt;adres&gt;:27015</code> w konsoli gry. Zakładka Przegląd ma konsolę serwera.",
+    "joinStartStopAndOpen": "„Dołącz”, „Uruchom”, „Zatrzymaj” i „Otwórz” są na liście serwerów. „Dołącz” na serwerze z listy działa przy otwartej grze; na serwerze spoza listy restartuje grę, żeby się połączyć. Znajomi wpisują <code>connect &lt;adres&gt;:27015</code> w konsoli gry. Zakładka Przegląd ma konsolę serwera.",
     "overSshLsctlListLsctl": "Przez SSH zarządzasz nim poleceniami <code>lsctl list</code>, <code2>lsctl status</code2>, <code3>lsctl start</code3>, <code4>lsctl stop</code4>, <code5>lsctl restart</code5> i <code6>lsctl logs</code6>. Maszyna sama instaluje aktualizacje bezpieczeństwa; resztę zrobi <code7>sudo apt update &amp;&amp; sudo apt upgrade</code7>. Serwer wraca sam po restarcie maszyny.",
     "keepingItSafe": "Bezpieczeństwo",
     "lonerStrikeDoesTheMachines": "Loner-Strike ogarnia za ciebie stronę maszyny: gra działa w piaskownicy, RCON (konsola) odpowiada tylko z samej maszyny, aktualizacje bezpieczeństwa instalują się same, a fail2ban spowalnia boty, które cały dzień zgadują loginy SSH. Panel Bezpieczeństwo i stan w zakładce Stan serwera sprawdza to wszystko i naprawia, co się da. Kilka rzeczy możesz zrobić tylko ty:",
-    "yourProvidersFirewallAllowOnly": "<b>Zapora dostawcy.</b> Zezwól tylko na UDP 27015-27020 (gra) i TCP 22 (SSH). Jeśli twój domowy adres internetowy się nie zmienia, zezwól na SSH tylko z tego adresu. Nic więcej nie musi być otwarte: z Cloudflare Tunnel nawet porty strony.",
+    "yourProvidersFirewallAllowOnly": "<b>Zapora dostawcy.</b> Zezwól tylko na UDP 27015-27020 (gra) i TCP 22 (SSH). Jeśli twój domowy adres internetowy się nie zmienia, zezwól na SSH tylko z tego adresu. Nic więcej nie musi być otwarte: z Cloudflare Tunnel nie trzeba otwierać nawet portów strony.",
     "yourSshKeyTheFile": "<b>Twój klucz SSH.</b> Plik bez .pub to klucz do maszyny. Nigdy go nikomu nie dawaj ani nigdzie nie wklejaj. Jeśli mógł wyciec, usuń jego linię z <code>~/.ssh/authorized_keys</code> na maszynie i zrób nowy.",
     "passwordLoginsKeepThemOff": "<b>Logowanie hasłem.</b> Trzymaj je wyłączone (panel Bezpieczeństwo to zrobi). Loner-Strike zawsze używa twojego klucza.",
     "helpersOnlyInvitePeopleYou": "<b>Pomocnicy.</b> Zapraszaj tylko ludzi, którym ufasz, z ich SteamID, żeby Moderatorzy nie mogli ich zbanować ani wyciszyć. Po usunięciu kogoś zmień hasło do serwera.",
@@ -53,7 +53,7 @@
     "backupsBackUpServersOn": "<b>Kopie zapasowe.</b> Rób kopię serwerów (Zrób kopię serwerów na liście serwerów) przed dużymi zmianami i co jakiś czas.",
     "troubleshooting": "Rozwiązywanie problemów",
     "removingIt": "Usuwanie",
-    "deleteTheServerHereThat": "Usuń serwer tutaj; to zatrzyma usługę i usunie jej folder na maszynie. Potem usuń maszynę u dostawcy, żeby przestała kosztować.",
+    "deleteTheServerHereThat": "Usuń serwer tutaj; to zatrzyma usługę i usunie folder serwera na maszynie. Potem usuń maszynę u dostawcy, żeby przestała kosztować.",
     "theFullGuideIsOn": "Pełny poradnik jest na ",
     "github": "GitHubie",
     "openPortsRule": "Podczas instalacji aplikacja otwiera porty w zaporze samej maszyny. Do zapory dostawcy (security list, security group, firewall group) nie ma dostępu, więc dodaj tam regułę przychodzącą: protokół UDP, porty 27015-27020, źródło dowolne (<code>0.0.0.0/0</code>). Zostaw otwarte SSH (TCP 22); aplikacja używa go do całej reszty."
@@ -82,6 +82,6 @@
     "theMachineIsAarch64": "Maszyna to aarch64",
     "itsAnArmMachineMake": "To maszyna Arm. Utwórz maszynę x86 (AMD lub Intel).",
     "setupStoppedPartWay": "Instalacja zatrzymała się w połowie",
-    "tryAgainCarriesOnWhere": "Spróbuj ponownie kontynuuje od miejsca, w którym się zatrzymała. Wyczyść i zbuduj od nowa kasuje folder serwera na maszynie i zaczyna od początku."
+    "tryAgainCarriesOnWhere": "„Spróbuj ponownie” kontynuuje od miejsca, w którym instalacja się zatrzymała. „Wyczyść i zbuduj od nowa” kasuje folder serwera na maszynie i zaczyna od początku."
   }
 }

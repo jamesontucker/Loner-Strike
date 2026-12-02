@@ -37,9 +37,9 @@
     }
   },
   "bot_join_team": {
-    "name": "Boty dołączają do",
+    "name": "Drużyna botów",
     "options": {
-      "0": "Dowolnej",
+      "0": "Dowolna",
       "1": "TT",
       "2": "CT"
     }
@@ -97,7 +97,7 @@
     }
   },
   "gm_hack_level": {
-    "name": "Jak jawnie",
+    "name": "Styl cziterów",
     "options": {
       "0": "Ukryty",
       "1": "Mieszany",
@@ -213,7 +213,7 @@
     }
   },
   "gm_autodiff": {
-    "name": "Auto poziom trudności",
+    "name": "Automatyczny poziom trudności",
     "options": {
       "0": "Wył.",
       "1": "Wł. (boty dopasowują się do twojej gry)"
@@ -611,7 +611,7 @@
     }
   },
   "lst_revive": {
-    "name": "Czas na wskrzeszenie",
+    "name": "Czas na podniesienie",
     "options": {
       "0": "Wył.",
       "1": "15 s",
@@ -843,7 +843,7 @@
     }
   },
   "bot_defer_to_human": {
-    "name": "Zostaw cel mapy mnie",
+    "name": "Zostaw mi cel mapy",
     "options": {
       "0": "Wył.",
       "1": "Wł."
@@ -1015,7 +1015,7 @@
     }
   },
   "mp_auto_reload_weapons": {
-    "name": "Auto przeładowanie",
+    "name": "Automatyczne przeładowanie",
     "options": {
       "0": "Wył.",
       "1": "Wł."
@@ -1109,7 +1109,7 @@
     "name": "Respawn",
     "options": {
       "0": "Od razu",
-      "1": "Następna runda"
+      "1": "W następnej rundzie"
     }
   },
   "gg_dm_spawn_random": {
@@ -1205,7 +1205,7 @@
       "1": "Jako człowiek",
       "2": "Jako zombie",
       "3": "Losowo",
-      "4": "Zbalansowany"
+      "4": "Dla balansu drużyn"
     }
   },
   "zp_spawn_delay": {
@@ -1228,10 +1228,10 @@
   "zp_zombie_speed_scale": {
     "name": "Szybkość zombie",
     "options": {
-      "0": "Wolniej",
+      "0": "Wolniejsza",
       "1": "Normalna",
-      "2": "Szybciej",
-      "3": "Dużo szybciej"
+      "2": "Szybsza",
+      "3": "Dużo szybsza"
     }
   },
   "zp_zombie_first_hp": {
@@ -1331,7 +1331,7 @@
     }
   },
   "zp_lighting": {
-    "name": "Ciemność w zombie",
+    "name": "Ciemność (zombie)",
     "options": {
       "0": "Całkiem ciemno",
       "1": "Bardzo ciemno",
@@ -1370,7 +1370,7 @@
     }
   },
   "gm_impacts": {
-    "name": "Pokaż trafienia pocisków",
+    "name": "Miejsca trafień pocisków",
     "options": {
       "0": "Wył.",
       "1": "Wł."

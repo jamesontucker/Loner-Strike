@@ -10,7 +10,7 @@
   "backInList": "{{name}} wróciła na listę.",
   "botsAreLearning": "Boty się uczą…",
   "byType": "Według typu",
-  "cameWithTheGame": "Z gry",
+  "cameWithTheGame": "Dołączone do gry",
   "cancel": "Anuluj",
   "card": {
     "hiddenNote": "Pokaż ją ponownie, żeby zacząć na niej grę.",
@@ -29,8 +29,8 @@
   "downloaded": "Pobrane",
   "downloadedFirst": "Najpierw pobrane",
   "empty": {
-    "game": "Loner-Strike nie znajduje żadnych map w twojej grze. Pobierz je w Pobierz więcej albo dodaj plik mapy.",
-    "server": "Ten serwer nie ma map. Pobierz je przez Pobierz mapy albo sprawdź pliki gry na serwerze."
+    "game": "Loner-Strike nie znajduje żadnych map w twojej grze. Pobierz je w „Pobierz więcej” albo dodaj plik mapy.",
+    "server": "Ten serwer nie ma map. Pobierz je przyciskiem „Pobierz mapy” albo sprawdź pliki gry na serwerze."
   },
   "favorite": "Ulubiona",
   "favoritesFirst": "Najpierw ulubione",
@@ -54,7 +54,7 @@
   "noMapsMatch": "Żadna mapa nie pasuje.",
   "noMapsYet": "Nie ma jeszcze map",
   "noOtherMatch": "Żadna inna mapa nie pasuje do tych filtrów.",
-  "nowHidden": "{{name}} jest ukryta. Znajdziesz ją przez Pokaż: Ukryte.",
+  "nowHidden": "{{name}} jest ukryta. Znajdziesz ją, wybierając „Pokaż: Ukryte”.",
   "openInTools": "Otwórz w Narzędziach",
   "origin": {
     "cs16": "Z Counter-Strike 1.6. Zwykle działa w Condition Zero",
@@ -111,13 +111,13 @@
     "done": "Boty nauczyły się map.",
     "failed": "Boty nie zdołały nauczyć się tych map.",
     "how": "Ukryty serwer na tym komputerze wczytuje każdą mapę, a bot przechodzi ją całą, kilka minut na mapę. Działa w tle z niskim priorytetem; gra nie musi być otwarta. To, czego boty się nauczą, trafia też na twoje serwery.",
-    "lostTrack": "Utracono kontakt z nauką map. Sprawdź listę map, żeby zobaczyć, czego boty się nauczyły.",
+    "lostTrack": "Nie wiadomo, jak idzie nauka map. Sprawdź listę map, żeby zobaczyć, czego boty się nauczyły.",
     "nonePicked": "Nie wybrano jeszcze map.",
     "pickUnknown": "Wybierz te, których boty nie znają",
-    "relearn": "Naucz ponownie map, które boty już znają",
+    "relearn": "Naucz boty ponownie map, które już znają",
     "relearnNote": "Boty uczą się wybranych map od nowa, nawet jeśli już je znają, i zastępują to, czego nauczyły się wcześniej. Przydatne, gdy boty zacinają się na mapie.",
     "start": "Zacznij naukę",
-    "stopNote": "Mapa w trakcie zostanie niedokończona. Mapy już nauczone zostają.",
+    "stopNote": "Bieżąca mapa nie zostanie dokończona. Mapy, których boty już się nauczyły, zostają.",
     "title": "Naucz boty map"
   },
   "unreachable": "Brak połączenia z aplikacją.",
@@ -131,8 +131,8 @@
     "removing": "Usuwanie {{name}} z ulubionych…"
   },
   "sendingNav": "Wysyłanie {{name}} na twoje serwery…",
-  "hidingNamed": "Ukrywanie {{name}}…",
-  "showingNamed": "Ponowne pokazywanie {{name}}…",
+  "hidingNamed": "Ukrywanie: {{name}}…",
+  "showingNamed": "Przywracanie: {{name}}…",
   "fromCommunityName": "Ze Społeczności: {{name}}",
   "fromCommunityBy": "Ze Społeczności: {{name}}, autor: {{author}}",
   "community": "Społeczność",

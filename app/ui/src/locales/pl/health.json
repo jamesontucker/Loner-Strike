@@ -174,7 +174,7 @@
   "killsMadeHere_few": "{{count}} fragi stąd",
   "killsMadeHere_many": "{{count}} fragów stąd",
   "killsMadeHere_other": "{{count}} fraga stąd",
-  "spotAt": "Miejsce w {{at}}",
+  "spotAt": "Miejsce na pozycji {{at}}",
   "fellTimes_one": "{{count}} raz",
   "fellTimes_few": "{{count}} razy",
   "fellTimes_many": "{{count}} razy",
