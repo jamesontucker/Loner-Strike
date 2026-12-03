@@ -36,7 +36,7 @@ fn runtime_dir() -> PathBuf {
 pub fn server_exe() -> Option<PathBuf> {
     let name = if cfg!(windows) { "llama-server.exe" } else { "llama-server" };
     let root = runtime_dir();
-    // the archive puts it at the top or in one folder (llama-b11722/)
+    // the archive puts it at the top or in one folder (llama-b12858/)
     let direct = root.join(name);
     if direct.is_file() {
         return Some(direct);

@@ -97,7 +97,8 @@ pub fn model(id: &str) -> Option<&'static Model> {
 }
 
 /// llama.cpp's server, one build per platform, all from the same release.
-pub const LLAMA_CPP_TAG: &str = "b11722";
+/// (b12858: Qwen3.5's tensor names as the trained model was converted with, -ctxcp, post_sampling_probs)
+pub const LLAMA_CPP_TAG: &str = "b12858";
 
 pub struct Runtime {
     pub os: &'static str,
@@ -111,23 +112,23 @@ pub const RUNTIMES: &[Runtime] = &[
     Runtime {
         os: "macos",
         arch: "aarch64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-macos-arm64.tar.gz",
-        sha256: "2c570f3ed66b84ee40cd7581a2258018dd4da0e3d78c41e9486c9dbab589778e",
-        size: 12_292_666,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-arm64.tar.gz",
+        sha256: "dcbce69c616b9638b6bd0b2eb256567cce633d926497f96a790d6505e515f99c",
+        size: 16_968_191,
     },
     Runtime {
         os: "macos",
         arch: "x86_64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-macos-x64.tar.gz",
-        sha256: "8c63af67b9981212a1371bcbaa47ee3fabc5a769267dc6ff5edb32967a99bb0c",
-        size: 11_781_401,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-x64.tar.gz",
+        sha256: "06adcb26fd8addd4de9f1e107019edd00b1f75c3801a0ed4fc5418e1aa81e88e",
+        size: 12_700_231,
     },
     Runtime {
         os: "windows",
         arch: "x86_64",
-        url: "https://github.com/ggml-org/llama.cpp/releases/download/b11722/llama-b11722-bin-win-cpu-x64.zip",
-        sha256: "0449f7320b6019519974c3d02596edb84e7f18af9f04aaa6972ba0a960f4b8e5",
-        size: 19_666_948,
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-win-cpu-x64.zip",
+        sha256: "6be1a0b1e55219299935126468fe50f5b9b74656bbb940492627574dc1c77f31",
+        size: 25_421_298,
     },
 ];
 
