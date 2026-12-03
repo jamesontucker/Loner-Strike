@@ -284,4 +284,14 @@ mod tests {
         assert_eq!(slots(&server("c", 27015, 2)), 4);
         assert!(remove_sh("a").contains("lonerstrike-a-chatty"));
     }
+
+    /// For a hands-on check on a Linux box: LS_CHATTY_SH=<file> cargo test print_linux_script -- --ignored
+    /// writes the setup script for server "t" (port 27230, 11 players) there.
+    #[test]
+    #[ignore]
+    fn print_linux_script() {
+        if let Some(p) = std::env::var_os("LS_CHATTY_SH") {
+            std::fs::write(p, remote_sh(&server("t", 27230, 11), true)).unwrap();
+        }
+    }
 }
