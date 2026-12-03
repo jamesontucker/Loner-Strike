@@ -146,6 +146,17 @@ fn clean_note(n: &str) -> String {
     n.chars().map(|c| if c.is_control() { ' ' } else { c }).collect::<String>().trim().chars().take(120).collect()
 }
 
+/// A hints file that came in a download is installed only when it's one: at most 1 MB, text,
+/// an `lsh` first line and at least one hint this app can read (archive::plan).
+pub fn installable(p: &std::path::Path) -> bool {
+    if std::fs::metadata(p).map_or(true, |m| m.len() > MAX_FILE) {
+        return false;
+    }
+    let Ok(text) = std::fs::read(p).map(String::from_utf8) else { return false };
+    let Ok(text) = text else { return false };
+    !text.contains('\0') && parse(&text).is_ok_and(|(hints, _)| !hints.is_empty())
+}
+
 /// The hints in a file's text, and what was skipped (lines it couldn't read). A file that
 /// isn't a hints file (no `lsh` line) is an error.
 pub fn parse(text: &str) -> Result<(Vec<Hint>, Vec<String>), String> {

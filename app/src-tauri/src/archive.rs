@@ -892,7 +892,15 @@ fn normpath(p: &str) -> String {
 pub fn plan(root: &Path) -> (Vec<(PathBuf, String)>, Vec<String>) {
     let files = walk(root);
     let rels: Vec<Vec<String>> = files.iter().map(|p| rel_parts(root, p)).collect();
-    let (picked, mut skipped) = plan_rels(&rels);
+    let (mut picked, mut skipped) = plan_rels(&rels);
+    // map hints the bot brain would read: only real ones
+    picked.retain(|(i, d)| {
+        let ok = !d.to_ascii_lowercase().ends_with(".lsh") || crate::tools::hints::installable(&files[*i]);
+        if !ok {
+            skipped.push(format!("{} (not a map hints file)", rels[*i].join("/")));
+        }
+        ok
+    });
     // what the unpack left out for safety comes first, so it shows within the 40
     let mut dropped = take_dropped();
     dropped.append(&mut skipped);
@@ -1087,6 +1095,8 @@ mod tests {
         put(&r, "loose/bad name.bsp", b"bsp");
         put(&r, "loose/inner.zip", b"zip");
         put(&r, "other/maps/de_test.bsp", b"dupe");
+        put(&r, "MyPack/cstrike/maps/de_test.lsh", b"lsh 1\ncamp 1 2 3\n");
+        put(&r, "MyPack/cstrike/maps/de_junk.lsh", b"\x00\x01 not hints");
         let (plan, skipped) = plan(&r);
         let dests: Vec<&str> = plan.iter().map(|(_, d)| d.as_str()).collect();
         for want in [
@@ -1099,12 +1109,15 @@ mod tests {
             "gfx/env/skyup.tga",
             "gfx/env/coolskyft.bmp",
             "sprites/glow.spr",
+            "maps/de_test.lsh",
         ] {
             assert!(dests.contains(&want), "missing {want} in {dests:?}");
         }
         assert_eq!(dests.iter().filter(|d| **d == "maps/de_test.bsp").count(), 1);
         assert!(!dests.iter().any(|d| d.contains("dll") || d.contains("cfg") || d.contains("readme")));
         assert!(skipped.iter().any(|s| s == "loose/evil.dll"));
+        assert!(skipped.iter().any(|s| s == "MyPack/cstrike/maps/de_junk.lsh (not a map hints file)"), "{skipped:?}");
+        assert!(!dests.contains(&"maps/de_junk.lsh"));
         assert!(skipped.iter().any(|s| s == "loose/server.cfg"));
         assert!(skipped.iter().any(|s| s.starts_with("loose/bad name.bsp (name has")));
         assert!(!skipped.iter().any(|s| s.contains("inner.zip")));
