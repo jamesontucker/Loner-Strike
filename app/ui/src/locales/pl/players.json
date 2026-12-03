@@ -76,7 +76,11 @@
     "joiningCT": "Dołączanie do Antyterrorystów…",
     "joiningT": "Dołączanie do Terrorystów…",
     "spectating": "Przenoszenie cię do widzów…",
-    "t": "Dołącz do Terrorystów"
+    "t": "Dołącz do Terrorystów",
+    "prisoners": "Dołącz do więźniów",
+    "guards": "Dołącz do strażników",
+    "joiningPrisoners": "Dołączanie do więźniów…",
+    "joiningGuards": "Dołączanie do strażników…"
   },
   "joining": "Dołączanie…",
   "kick": "Wyrzuć",

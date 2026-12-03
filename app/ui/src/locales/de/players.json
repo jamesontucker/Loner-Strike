@@ -74,7 +74,11 @@
     "joiningCT": "Du wechselst zu den Counter-Terroristen…",
     "joiningT": "Du wechselst zu den Terroristen…",
     "spectating": "Du wirst zu den Zuschauern verschoben…",
-    "t": "Zu den Terroristen"
+    "t": "Zu den Terroristen",
+    "prisoners": "Zu den Gefangenen",
+    "guards": "Zu den Wärtern",
+    "joiningPrisoners": "Du wechselst zu den Gefangenen…",
+    "joiningGuards": "Du wechselst zu den Wärtern…"
   },
   "joining": "Wechselt…",
   "kick": "Kicken",

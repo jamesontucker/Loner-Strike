@@ -283,8 +283,8 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
           {!currentTarget() && (
             <div className="row" role="group" aria-labelledby="pa-you">
               <span className="pa-label" id="pa-you">{t("you")}</span>
-              <BusyButton busy={busy(key("team:t"))} label={t("join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t("join.joiningT"))} />
-              <BusyButton busy={busy(key("team:ct"))} label={t("join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t("join.joiningCT"))} />
+              <BusyButton busy={busy(key("team:t"))} label={t(jail ? "join.prisoners" : "join.t")} busyLabel={t("joining")} onClick={() => all("team:t", "gm_team", ["t"], t(jail ? "join.joiningPrisoners" : "join.joiningT"))} />
+              <BusyButton busy={busy(key("team:ct"))} label={t(jail ? "join.guards" : "join.ct")} busyLabel={t("joining")} onClick={() => all("team:ct", "gm_team", ["ct"], t(jail ? "join.joiningGuards" : "join.joiningCT"))} />
               <BusyButton busy={busy(key("team:spec"))} label={t("spectate")} busyLabel={t("moving")} onClick={() => all("team:spec", "gm_team", ["spec"], t("join.spectating"))} />
             </div>
           )}

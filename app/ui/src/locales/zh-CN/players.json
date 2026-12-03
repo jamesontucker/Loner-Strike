@@ -73,7 +73,11 @@
     "joiningCT": "正在加入反恐精英…",
     "joiningT": "正在加入恐怖分子…",
     "spectating": "正在把你移到观察者…",
-    "t": "加入恐怖分子"
+    "t": "加入恐怖分子",
+    "prisoners": "加入囚犯",
+    "guards": "加入狱警",
+    "joiningPrisoners": "正在加入囚犯…",
+    "joiningGuards": "正在加入狱警…"
   },
   "joining": "加入中…",
   "kick": "踢出",

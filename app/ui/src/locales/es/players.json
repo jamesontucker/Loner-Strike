@@ -75,7 +75,11 @@
     "joiningCT": "Uniéndote a los Antiterroristas…",
     "joiningT": "Uniéndote a los Terroristas…",
     "spectating": "Pasándote a espectadores…",
-    "t": "Unirse a los Terroristas"
+    "t": "Unirse a los Terroristas",
+    "prisoners": "Unirse a los presos",
+    "guards": "Unirse a los guardias",
+    "joiningPrisoners": "Uniéndote a los presos…",
+    "joiningGuards": "Uniéndote a los guardias…"
   },
   "joining": "Uniéndote…",
   "kick": "Kickear",

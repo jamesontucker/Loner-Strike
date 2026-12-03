@@ -75,7 +75,11 @@
     "joiningCT": "Pievienojas pretteroristiem…",
     "joiningT": "Pievienojas teroristiem…",
     "spectating": "Pārvieto tevi pie skatītājiem…",
-    "t": "Pievienoties teroristiem"
+    "t": "Pievienoties teroristiem",
+    "prisoners": "Pievienoties ieslodzītajiem",
+    "guards": "Pievienoties sargiem",
+    "joiningPrisoners": "Pievienojas ieslodzītajiem…",
+    "joiningGuards": "Pievienojas sargiem…"
   },
   "joining": "Pievienojas…",
   "kick": "Izmest",

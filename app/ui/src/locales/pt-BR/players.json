@@ -75,7 +75,11 @@
     "joiningCT": "Entrando nos Contra-Terroristas…",
     "joiningT": "Entrando nos Terroristas…",
     "spectating": "Movendo você para os espectadores…",
-    "t": "Entrar nos Terroristas"
+    "t": "Entrar nos Terroristas",
+    "prisoners": "Entrar nos prisioneiros",
+    "guards": "Entrar nos guardas",
+    "joiningPrisoners": "Entrando nos prisioneiros…",
+    "joiningGuards": "Entrando nos guardas…"
   },
   "joining": "Entrando…",
   "kick": "Kickar",

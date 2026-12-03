@@ -73,7 +73,11 @@
     "joiningCT": "Anti-Teröristlere katılınıyor…",
     "joiningT": "Teröristlere katılınıyor…",
     "spectating": "İzleyicilere alınıyorsun…",
-    "t": "Teröristlere katıl"
+    "t": "Teröristlere katıl",
+    "prisoners": "Mahkumlara katıl",
+    "guards": "Gardiyanlara katıl",
+    "joiningPrisoners": "Mahkumlara katılınıyor…",
+    "joiningGuards": "Gardiyanlara katılınıyor…"
   },
   "joining": "Katılınıyor…",
   "kick": "Kickle",
