@@ -480,3 +480,36 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - HTC_level2 0/11. The escape is reached on the nav (651/772, 0 away). Humans are caught on the way at
     (-1200 -1600 -600) and (-3200 -800), holding at shut ways and shooting things open; a survival/route problem.
 - Servers restored. No new navs.
+
+## Round 17: mario, HTC2, jurassic, nuke/atix/HTC1/safe from the BSP
+
+- mario_tower_lg: the climb is broken up by Mario brick blocks (func_breakable, 250 health). Humans put by them
+  shoot them open and go on (up a lift at (-1727 3499)). The way to the bottom is the star room at the tower top
+  (z 2416-2608 round (0 -1450)). Its trigger_teleports send you to info_targets at (0 -2944 -2672). Map I/O does
+  link those (20 of 22 destinations), but the reach count and the escape choice are worked out before it does. The
+  end: the button at (-80 -1664 -2396) calls the cloud (nube_escape_final) from (0 848) to that side and back; the
+  flag button at (-544 1440) starts the end 9.5 s later; the hurt spares the flag's area. The brain reads it right
+  (cloud = escape ride, starter found). In the 20-min run the humans didn't reach the star room: caught on the way
+  at (-800 -2400), (-800 -1600), (800 -3200).
+- HTC_level2: no presses. Humans mill at (-1100 -1225 -550), at the top of a 2-wide ladder (x -853, z -896 to
+  -584) down to a pool; the route goes down it. Put there, they don't take it. Next: going down that ladder, or the
+  drop into the pool beside it (no damage into water).
+- jurassicpark4: the escape is the heli `rescate_jp`. The button at (-3176 -2976 -860) calls it; it comes down
+  slowly at (-2912 -2304 -712), then flies north through the trigger at (368..768 880 -80..160). That fires the end
+  5 s later, and the end hurt is holed along the heli's way (not in its brush at y 1400 and 2000, z 48). New rule:
+  a ride that passes through the end's own trigger is the escape (ls-ze2 `f8def4e`). jurassic now reads it, with
+  its starter. In the run the humans never got near the button: the walk stops at x 2112-2212 (y -2900..-3750),
+  areas at the same height not linked.
+- nuke_v1 (BSP): the train `train_nuke` is called by the button at (2958 3232 -340) (multi_manager train_escape_2,
+  train at 0.5 s). The walk stops at y 800-1200, z 0: areas at the same height, unlinked, with no entity between,
+  so the nav is missing walkable floor or a jump. Not a user question.
+- safe_base4: the body flood (no boosts) finds a way up to the trigger level without a boost: from the floor up a
+  crouch-jump to something at z 47 near (1000 -250), then on up to 208. The nav has no area at 47 there, and its
+  links skip it (0 -> 69 is too high to walk). So the 98-unit boost isn't the intended way, and there's no need for
+  a three-player stack.
+- A pattern across nuke, jurassic, HTC1 and safe: the body flood (a player's hull, steps, crouch-jumps, drops,
+  ladders, teleports) gets places the nav doesn't link. Proposed general fix: links made from the body flood's own
+  moves between nav areas that aren't linked, worked out once per nav (cached) since a full flood is too slow to run
+  at every map start. To decide with the coordinator.
+- atix: not looked at yet.
+- Web search for a ze_safe_base4 walkthrough found nothing useful.
