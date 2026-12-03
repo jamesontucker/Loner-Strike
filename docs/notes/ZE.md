@@ -686,3 +686,30 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   next (floodmove).
 - HTC_level1: the flood-link pass with the fixed flood added 1 link; walked to unchanged (224/839). Sim on that
   nav: 0/11, same places as before (spawn room, (400 -2000)).
+
+## Round 26: nuke's ladder step, regression, safe's long batch, atix
+
+- nuke: the "16 lower, not linked" spot by the first ladder's top isn't a step. At (-850..-722 450) the z 336 floor
+  is a func_wall walkway, and there's a wall (x -786..-754, up past z 450) between it and the z 320 area. Still
+  not found how the walkway leads on to the second ladder (`*76`, z 384..496) and the upper floor.
+- Offline reach checks: the nav file has no ladders (they're built at load), so from now on reach is checked in
+  game (`ls_mode ze reach`, which follows ladders), not with the offline scripts.
+- Flood-link rerun with the fixed flood: glacial_dp 1 link, glacial_1 1 link, keep 0.
+- Regression (v100 = crouch handling and climb fix, on those navs, vs v87 on the old navs, ~17-24 rounds a glacial
+  map, 8-9 on keep):
+  - v100: glacial_dp 2/24, glacial_1 3/19, keep 2/9, together 7/52 (13%)
+  - v87: glacial_dp 3/18, glacial_1 5/17, keep 0/8, together 8/43 (19%)
+  - Both arms are lower than last batch. Over both batches v91/v100 is 17/99 (17%) against v87 19/86 (22%):
+    slightly lower, not significant. Worth watching.
+- safe_base4 long batch (v100, 45 min): 0/11. 118 humans caught: 67 moving, 51 standing. Most in the climb cell
+  (800..1200 -400..0): 35 of the infections. "holding, the way's shut" (187) is the wait at the trigger-broken
+  wall before it goes.
+- atix (BSP): the escape is ride-then-teleport.
+  - Touching the rooftop trigger `*79` calls the heli `heli_y` (60 s later). It flies to (-2805 -571 1051), inside
+    the end teleport `*43`.
+  - The trigger_once `*44` beside it enables that teleport 4 s later. It sends riders to (-3073 -499 -804), the
+    floor the end's hurt spares (the escape the brain reads).
+  - The brain doesn't take the heli as the ride. The heli's only floor is its roof (+105), and no stop has areas
+    beside it: the rooftops are about 210 below the roof.
+  - Ride floors now count with crouch room (38) instead of standing room (`v101`), for cabins; atix's heli still
+    shows only the roof. Not solved.
