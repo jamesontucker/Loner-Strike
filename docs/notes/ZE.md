@@ -736,3 +736,25 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
 - atix_apocalyptic_dp: parked. Its escape needs a special heli boarding rule. The heli (`heli_y`) is a box whose
   only floor is its roof (+105), about 210 above the rooftops it passes, so the ride system finds nowhere to board.
   The way out: ride it to the end teleport `*43`, enabled by `*44` 4 s after arrival.
+
+## Round 28: nuke's upper floor, jurassic's route, HTC2's first win
+
+- New test `ls_mode ze ladders`: each nav ladder's ends, facing and the areas at each end.
+- nuke: in game the upper floor at z ~500 is reached. The walkway at x -812 (z 336, a func_wall) ends at ladder
+  `*76`, whose bottom (382) is 46 above it. The nav ladder joins walkway area 3076 to upper-floor area 3, and
+  `ls_mode ze route` finds the way to (-88 -1188 496) up it. The offline "unreached" was the missing ladders.
+  What's really cut off is the northern hall at z -384 and the train tunnel: no route to either. Still to find
+  how they're entered (from the upper floor down, likely).
+- jurassicpark4: the walk from the spawn to the heli's button is 26,224 units (`ls_mode ze route`): north to the
+  NE corner, back south, down. The map's shortcut is the car ride `rampa_0001`: its button `*45` at (3256 3688)
+  calls it, and it runs fast (1000-1200) from (3136 3648) round to (0 -1048), near the end. The ride system makes
+  no path links of rides that wait for a button ("0 ride links"), so the planner never takes it. General fix to
+  do: a ride with a starter button as a path link, with the press on the way.
+- HTC_level2: its nav ladder (`-853 -1184`, -888..-578, 2 wide), the way down to the pool, had no area at its top,
+  so nobody could take it down: humans milled at its top. BuildLadders found nothing ahead, to the sides or behind.
+  Now a top with nothing ahead or to the sides takes the floor behind, else the nearest floor in sight within 110
+  across and 70 up or down, and the ladder is faced from it (ls-ze2 `76b8cb1`, game_shared, all modes).
+  - HTC2 sims: 1/8, then 0/14. The first human win on HTC_level2 (end button `mmf` pressed, the escape went off).
+  - Regression arm: glacial_dp 2/19 on v105. Its one ladder reads the same in v104 and v105 (`ls_mode ze ladders`
+    diff), so the change can't touch it; the low count is that map's spread (2/24 to 8/16 on the same brain).
+- mario: not looked at this round.
