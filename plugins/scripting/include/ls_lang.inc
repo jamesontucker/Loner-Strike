@@ -354,7 +354,8 @@ stock ls_menu_bytes(menu, const title[], const back[], const next[], const exitn
 	new n = menu_items(menu)
 	new paged = per > 0 && n > per
 	/* (paged: the page number, and the blank lines that keep back / next on 8 / 9) */
-	new head = strlen(title) + 8 + (paged ? 6 + 7 : 0) + extra
+	/* (no pages: the blank lines that put exit on 0) */
+	new head = strlen(title) + 8 + (paged ? 6 + 7 : 9) + extra
 	new foot = 2 + strlen(exitname) + 8
 	if (paged)
 		foot += strlen(back) + 8 + strlen(next) + 8
@@ -459,12 +460,13 @@ stock bool:ls_menu_wrap(const s[], out[], len, indent = 0, limit = LS_MENU_RUN)
 }
 
 /* The items per page (at most maxper) at which every page fits in the client's 512 bytes;
- * maxper 0: 0 when the menu fits on one page without pages, else as for 7. */
+ * maxper 0: 0 when the menu fits on one page without pages and leaves room for 0 (at most 9
+ * items), else as for 7. */
 stock ls_menu_per(menu, const title[], const back[], const next[], const exitname[], maxper = 7, extra = 0)
 {
 	if (maxper <= 0)
 	{
-		if (ls_menu_bytes(menu, title, back, next, exitname, 0, extra) <= LS_MENU_MAX)
+		if (menu_items(menu) <= 9 && ls_menu_bytes(menu, title, back, next, exitname, 0, extra) <= LS_MENU_MAX)
 			return 0
 		maxper = 7
 	}
@@ -525,6 +527,14 @@ stock ls_menu_fit(&menu, const title[], const handler[], const back[], const nex
 		return 7
 	}
 	menu_setprop(menu, MPROP_PERPAGE, per)
+	if (!per)
+	{
+		/* a menu without pages numbers its exit right after the items (6 items: 7), and only
+		   with MEXIT_FORCE: blank lines up to 9 put it on 0, as AMX Mod X's menus have it */
+		for (new b = n; b < 9; b++)
+			menu_addblank2(menu)
+		menu_setprop(menu, MPROP_EXIT, MEXIT_FORCE)
+	}
 	return per
 }
 
@@ -592,8 +602,8 @@ stock ls_mode_desc(id, const mode[], const fallback[], out[], len)
 }
 
 /* For a plugin's own menu: back/next/exit in the player's language (the Game Mode Menu's
- * words; exitkey for another 0 line), exit (MEXIT_*; MEXIT_FORCE shows 0 on a menu without
- * pages) and items per page fitted (ls_menu_fit: the menu may be made again, so pass the
+ * words; exitkey for another 0 line), exit (MEXIT_*; a menu without pages always gets a 0
+ * exit) and items per page fitted (ls_menu_fit: the menu may be made again, so pass the
  * handler and use the variable afterwards). maxper 0: a menu without pages (it gets pages only
  * if it doesn't fit). */
 stock ls_menu_ready(&menu, id, const title[], const handler[], maxper = 7, const exitkey[] = "GM_MENU_CLOSE", exitmode = MEXIT_ALL)
@@ -605,7 +615,7 @@ stock ls_menu_ready(&menu, id, const title[], const handler[], maxper = 7, const
 	menu_setprop(menu, MPROP_BACKNAME, back)
 	menu_setprop(menu, MPROP_NEXTNAME, next)
 	menu_setprop(menu, MPROP_EXITNAME, ex)
-	new per = ls_menu_fit(menu, title, handler, back, next, ex, maxper)
 	menu_setprop(menu, MPROP_EXIT, exitmode)
-	return per
+	/* (a menu without pages gets its 0 exit from ls_menu_fit) */
+	return ls_menu_fit(menu, title, handler, back, next, ex, maxper)
 }

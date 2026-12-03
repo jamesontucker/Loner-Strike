@@ -3054,7 +3054,7 @@ show_main(id)
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_ADMIN"), "admin")
 	if (g_Career)
 		menu_additem(menu, fmt("%L", id, "GM_MAIN_HELP"), "help")
-	menu_setprop(menu, MPROP_PERPAGE, 0)
+	// (one page with 0 to close it; 10 items or too long: pages with 8/9/0)
 	menu_nav(menu, id, "GM_MENU_MORE", "GM_MENU_CLOSE", 0, 0)
 	menu_display(id, menu)
 }

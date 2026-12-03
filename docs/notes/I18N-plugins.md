@@ -266,7 +266,8 @@ Plan:
   the /welcome page. The app shows the same words from `locales/<lang>/gameText.json`, written by
   scripts/i18n-game-to-app.py, which also checks that loner_en.txt matches modes.ini/addons.ini.
 - gm_jail's top-left HUD steps aside (cleared) while the player has any menu open. The warden,
-  games and special-day menus close with 0 (MEXIT_FORCE: they have no pages).
+  games and special-day menus, and the Game Mode Menu's main page, close with 0: menus without
+  pages get blank lines up to 9 and MEXIT_FORCE (ls_menu_fit).
 - ru GM_MENU_PREV/NEXT are Предыдущая/Следующая (Back stays Назад); uk Попередня/Наступна;
   uk and tr now translate the Game Mode Menu (Меню режимів, Mod Menüsü), in the app too.
 - Not done: adverts.ini (host text), mode names (modes.ini names stay as written).
