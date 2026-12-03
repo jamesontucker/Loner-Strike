@@ -12,7 +12,7 @@ archetypes and rules, in stages that each keep everything working.
 | Plugin | Job |
 |---|---|
 | gm_people | Who everyone is: traits, archetype, typing style, relationships and memory. Natives for the rest. |
-| gm_botchat | What gets said: the rules over lines, the director (who speaks, when), typing it out, Smarter chat. |
+| gm_botchat | What gets said: the rules over lines, the director (who speaks, when), typing it out, AI Conversation. |
 | gm_humanbots, gm_botfun, gm_botping | How they play, fidget and connect: read traits from gm_people. |
 
 During the move every archetype also maps to the nearest old personality letter, so code

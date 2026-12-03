@@ -290,7 +290,7 @@ pub fn build(f: &Facts) -> String {
     out.extend(f.installs.iter().map(|i| format!("Game folder: {i}")));
     out.push(format!("Game folders added by hand: {}", f.extra_folders));
     out.push(f.settings.clone());
-    out.push(format!("Smarter chat enabled: {}", yes(f.smart_chat)));
+    out.push(format!("AI Conversation enabled: {}", yes(f.smart_chat)));
     out.push(format!("Game running: {}", yes(f.game_running)));
     out.push(format!("Servers: {}", f.servers.len()));
     for s in &f.servers {
@@ -489,7 +489,7 @@ mod tests {
         // what it should still say
         for s in ["Loner-Strike 0.1.0", "Active game: czero", "Outdated: core", "remote at 178.x.x.x", "service stale: yes", "pending restart: options",
                   "public address set: yes", "tunnel (app's own), status.example.com, last check not_answering", "HLTV: on, running", "last sync: failed 5s ago",
-                  "Smarter chat enabled: no", "Last map copy: copied 2", "Recent errors (2):"] {
+                  "AI Conversation enabled: no", "Last map copy: copied 2", "Recent errors (2):"] {
             assert!(text.contains(s), "missing {s:?}:\n{text}");
         }
     }

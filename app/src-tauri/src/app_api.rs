@@ -52,10 +52,10 @@ pub struct Settings {
     /// where new dedicated servers go (None: Loner-Strike/Servers in the usual place)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub servers_dir: Option<String>,
-    /// Smarter chat (experimental): a local model writes bots' replies (smartchat/)
+    /// AI Conversation (experimental): a local model writes bots' replies (smartchat/)
     #[serde(default)]
     pub smart_chat: bool,
-    /// the Smarter chat model to use (catalog id)
+    /// the AI Conversation model to use (catalog id)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_chat_model: Option<String>,
     /// AI agents (MCP, mcp/): coding agents may use Tools over 127.0.0.1 with this run's token

@@ -499,7 +499,7 @@ function Shell() {
           ) : needsGame && !lost ? (
             <>
               <Waiting label={t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />
-              {/* set up and try Smarter chat before a game is running */}
+              {/* set up and try AI Conversation before a game is running */}
               {SMARTER_CHAT && section === "bots" && !openServer && (
                 <SmarterChat />
               )}

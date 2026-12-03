@@ -118,7 +118,7 @@ fi
 {threads}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
-Description=Loner-Strike chatty bots model {id}
+Description=Loner-Strike AI Conversation model {id}
 After={server}.service
 PartOf={server}.service
 
@@ -246,7 +246,7 @@ pub fn remove_sh(id: &str) -> String {
 }
 
 fn apply(e: &Entry, on: bool) -> Result<(), String> {
-    let r = e.remote.as_ref().ok_or("That server is on this computer: Smarter chat on the Bots page covers it.")?;
+    let r = e.remote.as_ref().ok_or("That server is on this computer: AI Conversation on the Bots page covers it.")?;
     let mut last = String::new();
     let code = remote::exec_stream(r, "bash -s", remote_sh(e, on).as_bytes(), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {

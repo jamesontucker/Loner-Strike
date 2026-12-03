@@ -145,7 +145,7 @@ fn host_of(req: &Request) -> String {
 
 /// Whether a change request (POST) may write the server's files, so a server on another
 /// machine needs a sync after it. Requests that only talk to the game over RCON (a game
-/// command, a kick, a match button) or touch nothing of the server's (smarter chat runs on
+/// command, a kick, a match button) or touch nothing of the server's (AI Conversation runs on
 /// this computer) don't.
 pub(crate) fn writes_files(path: &str) -> bool {
     !matches!(path, "/api/cmd" | "/api/admins/kick" | "/api/scrim/action") && !path.starts_with("/api/smartchat") && !path.starts_with("/api/botchat") && !path.starts_with("/api/backup/")

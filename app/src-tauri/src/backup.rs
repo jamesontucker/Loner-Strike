@@ -111,7 +111,7 @@ impl AppPrefs {
             }
             s.smart_chat = self.smart_chat;
         });
-        // (no note for Smarter chat's missing model: it's hidden this release)
+        // (no note for AI Conversation's missing model: it's hidden this release)
         Vec::new()
     }
 }

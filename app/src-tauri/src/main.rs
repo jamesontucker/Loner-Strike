@@ -156,7 +156,7 @@ fn main() {
             if let Some(res) = tauri::Manager::path(app).resolve("catalog", tauri::path::BaseDirectory::Resource).ok().and_then(|p| p.parent().map(std::path::Path::to_path_buf)) {
                 hamguard::init(res);
             }
-            // Smarter chat's llama-server: only while it's on and a game is hosted here
+            // AI Conversation's llama-server: only while it's on and a game is hosted here
             smartchat::watch(state.clone());
             // AI agents (MCP), if turned on in Settings
             mcp::start(&state);
