@@ -454,3 +454,29 @@ Brain ls-ze2 `3ef7479`, `1ceb098`:
   - keep 1/12
   No regression.
 - Servers restored. No new navs.
+
+## Round 16: moon's bowl, safe's boosts, baseline on the other maps
+
+- moon's bowl at (2675 -1200): its floor is at -96, its rim 32 up at -64, then the drop to -224/-288. The drop link
+  is in the nav; the rim needs a jump. ZE humans now also jump a jump-high lip just ahead on the way to the path's
+  next spot (ls-ze2 `d457df9`). Put in the bowl, the humans walked off west and south (another way round), not over
+  the rim. Not confirmed in a full run.
+- safe's boosts there (0/420): the climb trace shows the climber gets onto the crouched base (z 68) and then can't
+  make the ledge. The link is 98 up. A crouched base gives 36, and a crouch-jump about 63 at best, so 99: 1 unit to
+  spare, and in practice it misses. A standing base can't be got onto (72 is more than a jump), and a base can't
+  stand up under a climber in this engine. So that ledge is a three-player stack or another way up (not found yet).
+- Baseline (v82, 30 min each, 12 bots), wins and first blocker:
+  - mario_tower_lg 0/5. Escape is a cloud ride (mover 1). Nobody presses what calls the cloud; the riders give
+    up waiting ("ride: it isn't coming"). The humans spend most of their time at (-3200 400 1200). Walked to
+    1471/1549; the nearest walk stop is 4578 from the escape (ledges at +80 near (-2900 600)).
+  - nuke_v1 0/11. Only 673 of 1273 areas walked to. Humans pile up at (2400..3200 0 0); the escape train is out of
+    reach (the question already open for the user).
+  - jurassicpark4 0/16. No escape read: the end hurt spares nothing and there's no ride. Humans sit at
+    (2800 0 -1000); walked 1295/1661, nearest 982 from the end switch.
+  - atix_apocalyptic_dp 0/29, rounds about 60 s long. The escape is 1555 from anything walked to (the heli cabin,
+    question open). Humans are caught fast around (-1600 -800).
+  - HTC_level1 0/17. Only 224 of 839 areas walked to; humans are caught at (400 -2000) and (-800 -2800). The way
+    on past the vent/ladder isn't on the nav.
+  - HTC_level2 0/11. The escape is reached on the nav (651/772, 0 away). Humans are caught on the way at
+    (-1200 -1600 -600) and (-3200 -800), holding at shut ways and shooting things open; a survival/route problem.
+- Servers restored. No new navs.
