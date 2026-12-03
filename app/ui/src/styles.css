@@ -1740,7 +1740,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .qmenu-list { position: fixed; }
 }
 
-/* ---- Smarter chat (Bots page) ------------------------------------------------- */
+/* ---- AI Conversation (Bots page) ---------------------------------------------- */
 .sc-status { margin: 0; display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
 .sc-status.ok { color: var(--ok); }
 .sc-status.err { color: var(--weak); }

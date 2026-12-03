@@ -1,4 +1,4 @@
-// Smarter chat (experimental): a small model on this computer writes bots' replies.
+// AI Conversation (experimental): a small model on this computer writes bots' replies.
 // The Bots page's section: models to download, the switch, and a Try it sheet.
 
 import { useQuery } from "@tanstack/react-query";
@@ -35,7 +35,7 @@ function statusLine(s: Status, enabled: boolean): { text: string; tone: "" | "ok
   return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
-/** Smarter chat is hidden for the first release; true brings it back (Bots page, and the
+/** AI Conversation is hidden for the first release; true brings it back (Bots page, and the
  *  bots waiting screen). The backend stays, and only runs when it's switched on. */
 export const SMARTER_CHAT = false;
 

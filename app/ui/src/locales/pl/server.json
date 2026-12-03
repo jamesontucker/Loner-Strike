@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Najpierw pobierz model.",
     "downloadThatModelFirst": "Najpierw pobierz ten model.",
     "itsStillDownloading": "Wciąż się pobiera.",
+    "linuxSetUpFailed": "Nie udało się skonfigurować Rozmów z AI na serwerze ({{reason}}). Spróbuj ponownie.",
+    "linuxTurnOffFailed": "Nie udało się wyłączyć Rozmów z AI na serwerze ({{reason}}). Spróbuj ponownie.",
     "modelIsntList": "Tego modelu nie ma na liście.",
     "modelIsntReady": "Model nie jest jeszcze gotowy.",
     "noAnswerFromTheModel": "Brak odpowiedzi od modelu.",
@@ -778,7 +780,7 @@
       "downloadIsntFileLoner": "Pobrany plik {{what}} nie jest tym, którego oczekuje Loner-Strike (zmienił się u źródła), więc go nie zachowano.",
       "llamaCppDownloadMissing": "W pobranym llama.cpp brakuje llama-server."
     },
-    "smarterChatDoesntRun": "Mądrzejszy czat nie działa jeszcze na tego typu komputerze.",
+    "smarterChatDoesntRun": "Rozmowy z AI nie działają jeszcze na tego typu komputerze.",
     "tooSlowSoAWritten": "Za wolno, więc użyto by gotowej linijki.",
     "typeSomethingFirst": "Najpierw coś wpisz."
   },

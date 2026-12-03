@@ -740,6 +740,8 @@
     "downloadAModelFirst": "Baixe um modelo primeiro.",
     "downloadThatModelFirst": "Baixe esse modelo primeiro.",
     "itsStillDownloading": "Ainda está baixando.",
+    "linuxSetUpFailed": "Não foi possível configurar a Conversa com IA no servidor ({{reason}}). Tente de novo.",
+    "linuxTurnOffFailed": "Não foi possível desligar a Conversa com IA no servidor ({{reason}}). Tente de novo.",
     "modelIsntList": "Esse modelo não está na lista.",
     "modelIsntReady": "O modelo ainda não está pronto.",
     "noAnswerFromTheModel": "O modelo não respondeu.",
@@ -750,7 +752,7 @@
       "downloadIsntFileLoner": "O download de {{what}} não é o arquivo que o Loner-Strike espera (mudou na origem), então não foi mantido.",
       "llamaCppDownloadMissing": "Falta o llama-server no download do llama.cpp."
     },
-    "smarterChatDoesntRun": "O Chat mais esperto ainda não roda neste tipo de computador.",
+    "smarterChatDoesntRun": "A Conversa com IA ainda não roda neste tipo de computador.",
     "tooSlowSoAWritten": "Lento demais, então seria usada uma fala pronta.",
     "typeSomethingFirst": "Digite algo primeiro."
   },

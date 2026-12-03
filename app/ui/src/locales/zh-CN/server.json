@@ -684,6 +684,8 @@
     "downloadAModelFirst": "请先下载一个模型。",
     "downloadThatModelFirst": "请先下载这个模型。",
     "itsStillDownloading": "还在下载中。",
+    "linuxSetUpFailed": "无法在服务器上设置 AI 对话（{{reason}}）。请重试。",
+    "linuxTurnOffFailed": "无法在服务器上关闭 AI 对话（{{reason}}）。请重试。",
     "modelIsntList": "这个模型不在列表里。",
     "modelIsntReady": "模型还没准备好。",
     "noAnswerFromTheModel": "模型没有回复。",
@@ -694,7 +696,7 @@
       "downloadIsntFileLoner": "下载的 {{what}} 不是 Loner-Strike 预期的文件（上游改过了），所以没有保留。",
       "llamaCppDownloadMissing": "下载的 llama.cpp 里缺少 llama-server。"
     },
-    "smarterChatDoesntRun": "“更聪明的聊天”暂时还不能在这类电脑上运行。",
+    "smarterChatDoesntRun": "“AI 对话”暂时还不能在这类电脑上运行。",
     "tooSlowSoAWritten": "太慢了，所以会改用预设的台词。",
     "typeSomethingFirst": "先输入点什么。"
   },

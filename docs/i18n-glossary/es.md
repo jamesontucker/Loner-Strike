@@ -181,7 +181,7 @@ one country.
 | Often / Sometimes / Rarely (choices) | A menudo / A veces / Rara vez | |
 | My library | Mi biblioteca | |
 | AI agent | agente de IA | |
-| Smarter chat | Chat más inteligente | |
+| AI Conversation (was "Smarter chat") | Conversación con IA | longer: "conversación impulsada por IA" |
 | on / off (state) | activado / desactivado | turn on/off = activar/desactivar |
 | join (a game) | entrar | "join a team" = unirse |
 | machine | máquina | rented Linux server |

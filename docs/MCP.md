@@ -236,7 +236,7 @@ every category, the new ones included: Colors and Files.
   an error until it's re-wired or removed (docs/notes/StudioCompat.md).
 - **Help.** `studio_node_help` gives each node's help, pins and settings, the new nodes included.
 
-Bot people, the crosshair and config builder, the community browser, the project panel, GetMore / GameBanana, add-ons, sounds, voice, smarter chat, admins, lists, extras, scrims, the
+Bot people, the crosshair and config builder, the community browser, the project panel, GetMore / GameBanana, add-ons, sounds, voice, AI Conversation, admins, lists, extras, scrims, the
 server browser, backups, map copy and nav learning are all reachable through `app_call`. Use
 `app_routes` with a search word to find the route.
 

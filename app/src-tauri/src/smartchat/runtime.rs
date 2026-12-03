@@ -1,4 +1,4 @@
-//! Smarter chat's files and llama-server: downloading a model or the server (checked by
+//! AI Conversation's files and llama-server: downloading a model or the server (checked by
 //! sha256), unpacking the server, and running it on 127.0.0.1 with a random free port.
 
 use super::catalog::{self, Model};
@@ -117,7 +117,7 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     if let Some(p) = server_exe() {
         return Ok(p);
     }
-    let rt = catalog::runtime().ok_or("Smarter chat doesn't run on this kind of computer yet.")?;
+    let rt = catalog::runtime().ok_or("AI Conversation doesn't run on this kind of computer yet.")?;
     let tmp = dir().join("download");
     let archive = tmp.join(rt.url.rsplit('/').next().unwrap_or("llama.zip"));
     download(rt.url, rt.sha256, &archive, "llama.cpp", progress)?;

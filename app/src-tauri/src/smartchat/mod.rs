@@ -1,4 +1,4 @@
-//! Smarter chat (experimental): a small model on this computer writes bots' replies when
+//! AI Conversation (experimental): a small model on this computer writes bots' replies when
 //! the player talks to them, and short back-and-forths between bots. Game events keep
 //! their written lines (gm_botchat.sma, botchat.ini).
 //!
@@ -490,7 +490,7 @@ async fn api_download(headers: HeaderMap, on: Option<axum::Extension<crate::serv
     }
     let Some(m) = catalog::model(&req.id) else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.modelIsntList", "That model isn't in the list.").en()}))) };
     if catalog::runtime().is_none() {
-        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "Smarter chat doesn't run on this kind of computer yet.").en()})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "AI Conversation doesn't run on this kind of computer yet.").en()})));
     }
     match start_download(m) {
         Ok(()) => (StatusCode::OK, Json(json!({"ok": true}))),

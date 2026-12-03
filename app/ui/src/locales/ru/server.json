@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Сначала скачай модель.",
     "downloadThatModelFirst": "Сначала скачай эту модель.",
     "itsStillDownloading": "Ещё скачивается.",
+    "linuxSetUpFailed": "Не удалось настроить «Разговоры с ИИ» на сервере ({{reason}}). Попробуй ещё раз.",
+    "linuxTurnOffFailed": "Не удалось выключить «Разговоры с ИИ» на сервере ({{reason}}). Попробуй ещё раз.",
     "modelIsntList": "Этой модели нет в списке.",
     "modelIsntReady": "Модель ещё не готова.",
     "noAnswerFromTheModel": "Модель не ответила.",
@@ -778,7 +780,7 @@
       "downloadIsntFileLoner": "Загруженный {{what}} — не тот файл, которого ждёт Loner-Strike (он изменился у источника), поэтому он не сохранён.",
       "llamaCppDownloadMissing": "В загрузке llama.cpp нет llama-server."
     },
-    "smarterChatDoesntRun": "Умный чат пока не работает на таком компьютере.",
+    "smarterChatDoesntRun": "«Разговоры с ИИ» пока не работают на таком компьютере.",
     "tooSlowSoAWritten": "Слишком медленно — была бы использована заготовленная фраза.",
     "typeSomethingFirst": "Сначала напиши что-нибудь."
   },

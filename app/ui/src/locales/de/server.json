@@ -712,6 +712,8 @@
     "downloadAModelFirst": "Lade zuerst ein Modell herunter.",
     "downloadThatModelFirst": "Lade zuerst dieses Modell herunter.",
     "itsStillDownloading": "Es wird noch heruntergeladen.",
+    "linuxSetUpFailed": "KI-Gespräche konnten auf dem Server nicht eingerichtet werden ({{reason}}). Versuch es nochmal.",
+    "linuxTurnOffFailed": "KI-Gespräche konnten auf dem Server nicht ausgeschaltet werden ({{reason}}). Versuch es nochmal.",
     "modelIsntList": "Dieses Modell ist nicht in der Liste.",
     "modelIsntReady": "Das Modell ist noch nicht bereit.",
     "noAnswerFromTheModel": "Keine Antwort vom Modell.",
@@ -722,7 +724,7 @@
       "downloadIsntFileLoner": "Der Download von {{what}} ist nicht die Datei, die Loner-Strike erwartet (sie hat sich an der Quelle geändert), deshalb wurde er nicht behalten.",
       "llamaCppDownloadMissing": "Im Download von llama.cpp fehlt llama-server."
     },
-    "smarterChatDoesntRun": "Smarter Chat läuft auf diesem Computertyp noch nicht.",
+    "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
     "typeSomethingFirst": "Gib zuerst etwas ein."
   },

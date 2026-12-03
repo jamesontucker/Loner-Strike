@@ -740,6 +740,8 @@
     "downloadAModelFirst": "Vispirms lejupielādē modeli.",
     "downloadThatModelFirst": "Vispirms lejupielādē šo modeli.",
     "itsStillDownloading": "Tas vēl lejupielādējas.",
+    "linuxSetUpFailed": "Neizdevās iestatīt MI sarunas serverī ({{reason}}). Mēģini vēlreiz.",
+    "linuxTurnOffFailed": "Neizdevās izslēgt MI sarunas serverī ({{reason}}). Mēģini vēlreiz.",
     "modelIsntList": "Šī modeļa nav sarakstā.",
     "modelIsntReady": "Modelis vēl nav gatavs.",
     "noAnswerFromTheModel": "Modelis neatbildēja.",
@@ -750,7 +752,7 @@
       "downloadIsntFileLoner": "Lejupielādētais {{what}} nav tas fails, ko gaida Loner-Strike (avotā tas ir mainījies), tāpēc tas netika paturēts.",
       "llamaCppDownloadMissing": "llama.cpp lejupielādē trūkst llama-server."
     },
-    "smarterChatDoesntRun": "Gudrāks čats šāda veida datorā vēl nedarbojas.",
+    "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
     "typeSomethingFirst": "Vispirms ieraksti kaut ko."
   },

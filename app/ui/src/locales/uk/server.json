@@ -768,6 +768,8 @@
     "downloadAModelFirst": "Спершу завантаж модель.",
     "downloadThatModelFirst": "Спершу завантаж цю модель.",
     "itsStillDownloading": "Вона ще завантажується.",
+    "linuxSetUpFailed": "Не вдалося налаштувати «Розмови з ШІ» на сервері ({{reason}}). Спробуй ще раз.",
+    "linuxTurnOffFailed": "Не вдалося вимкнути «Розмови з ШІ» на сервері ({{reason}}). Спробуй ще раз.",
     "modelIsntList": "Цієї моделі немає в списку.",
     "modelIsntReady": "Модель ще не готова.",
     "noAnswerFromTheModel": "Модель не відповіла.",
@@ -778,7 +780,7 @@
       "downloadIsntFileLoner": "Завантажений файл {{what}} — не той, на який розраховує Loner-Strike (його змінили в джерелі), тому його не збережено.",
       "llamaCppDownloadMissing": "У завантаженні llama.cpp немає llama-server."
     },
-    "smarterChatDoesntRun": "Розумніший чат поки не працює на такому комп'ютері.",
+    "smarterChatDoesntRun": "«Розмови з ШІ» поки не працюють на такому комп'ютері.",
     "tooSlowSoAWritten": "Надто повільно, тож буде використано написану фразу.",
     "typeSomethingFirst": "Спершу щось напиши."
   },

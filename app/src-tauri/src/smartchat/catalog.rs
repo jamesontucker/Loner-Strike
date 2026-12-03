@@ -1,4 +1,4 @@
-//! What Smarter chat can download: the models (pinned to one Hugging Face revision and
+//! What AI Conversation can download: the models (pinned to one Hugging Face revision and
 //! checked by sha256) and llama.cpp's llama-server (pinned to one GitHub release).
 //! Edit here to add, swap or update a model; nothing else needs to change.
 
@@ -44,7 +44,7 @@ pub struct Model {
 pub const MODELS: &[Model] = &[
     Model {
         id: "loner-chatty-8",
-        name: "Loner-Strike Chatty",
+        name: "Loner-Strike Conversation",
         size: 547_308_064,
         speed: "Fast",
         good_at: "Made for this game: knows each bot's facts and takes odd-worded orders.",
