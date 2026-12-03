@@ -345,6 +345,7 @@ new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 new g_pAiModel, g_pAiModelWait, g_pAiModelWaitMax, g_pAiModelLog, bool:g_Regex
 new g_pAiOrderP                             // how sure the model must be of an order (its first tokens' probability)
 new g_pAiSlots                              // gm_ai_model_slots
+new g_pAiWarmGap                            // gm_ai_model_warm_gap
 new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
@@ -707,6 +708,9 @@ public plugin_init()
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
 	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
 	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
+	// seconds from one prompt warm-up to the next; a small Linux box sharing its cores with game
+	// servers gets 4 (chatty.cfg, smartchat/linux.rs)
+	g_pAiWarmGap = register_cvar("gm_ai_model_warm_gap", "1.0")
 	set_task(2.0, "task_last_gun", 0, "", 0, "b")
 	set_task(1.0, "task_model_warm", 0, "", 0, "b")
 
@@ -11583,6 +11587,10 @@ model_done(bot, const said[], const how[])
 public task_model_warm()
 {
 	if (!model_on() || g_WarmState)
+		return
+	// (g_WarmAt is from the last map when the clock is behind it)
+	new Float:now = get_gametime()
+	if (now >= g_WarmAt && now - g_WarmAt < get_pcvar_float(g_pAiWarmGap) - 0.05)
 		return
 	if (model_fmt() >= 8)
 	{
